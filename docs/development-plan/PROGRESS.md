@@ -172,3 +172,7 @@
 ### 2026-12-27 — ChatGPT / Muse 실제 작업 큐 및 착수 게이트 명확화
 - develop `1029645943be45085e262a8be41622541231c81b`, gh-pages `cdb3490d205f89108ef45e589d2d9f5cc0119dfd`에서 r73 RUN-008 잔여 수정·배포 커밋 확인. Muse의 새 main r73 구현자 단위 32/32·일부 Playwright PASS 기록과 잔여 검증을 보존. ChatGPT 독립 실제 플레이는 미수행, PASS/VERIFIED 변경 없음.
 - ROADMAP 현재 실행 큐: 동기화 → P0 저장/NET 권위 잔여 → r73 P1 UI 재검증 → 핵심 게임 진행 → QA-041 성장/밸런스 → P2 및 통합 회귀 → Phase 7 독립 QA/Tomi 승인 → Phase 8 단계별 설계 승인/지역별 완결 개발/검증. 외부 차단 작업은 기록 후 가능한 독립 기존 작업 지속; Phase 8 신규 구현은 승인 전 금지. 기존 QA/Backlog ID·구현 상태·릴리스 게이트 보존, 문서만 변경.
+
+### 2026-12-27 — Tomi / ChatGPT: 전투 중 토미 2명 표시 (P1 사용자 모바일 재현)
+- 심연 3층 정예 전투의 본체 Lv41와 화면 하단 동일 외형 Lv1 동시 표시 캡처 확인. [QA-034 상세 추가](./qa/reports/QA_MOBILE_REGRESSION_20261227.md) 및 QA-019/023, 기존 GP-005/GP-009/UI-005/T57에 연결. develop 10296459의 remoteSprites/전투 visibility 경계 후보 검토, 정확한 빌드/계정/세션 미확인. 실제 권위·계정 중복이면 NET-001 소유권 별도 적용.
+- r73 기존 구현 기록 보존, 새 P1 재검증 TODO. ROADMAP의 기존 작업 큐 단계 2~3에서 재현·수정·회귀(Phase 8 신규 콘텐츠 변경 없음). 실제 독립 실행/코드·배포 변경 없음.
