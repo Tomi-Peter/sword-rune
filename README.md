@@ -1,12 +1,21 @@
-# 검과 룬 — 새벽의 등대 (Phase 1 Vertical Slice)
+# 검과 룬 — 새벽의 등대 (Phase 2 Progression)
 
-TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG 버티컬 슬라이스.
+TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG.
 단일 HTML 파일로 배포되며 에셋이 인라인되어 있다.
 
+## Phase 1 Vertical Slice
 - 마을 + 새벽 초원 탐험 (탭 이동 / WASD, 카메라 추적, 충돌, 안개, 미니맵)
 - NPC 리아 퀘스트: 몬스터 처치 → 등대 수호자 보스 → 룬 등대 재점화
-- ATB 자동 전투, 스킬 3종, 배속 1~3x, 오토/수동, 도망
-- 보상·레벨업·장비 장착, IndexedDB + localStorage 저장
-- WebAudio 합성 효과음·BGM
+- ATB 자동 전투, 배속 1~3x, 오토/수동, 도망
+- IndexedDB + localStorage 저장, WebAudio 합성 효과음·BGM
+
+## Phase 2 Progression
+- 직업 4종 전환: 검사 / 마법사 / 수호자 / 궁수 (직업별 스프라이트·스탯)
+- 스킬 트리: 스킬 포인트 투자, 액티브 3 + 패시브 2 장착, 직업별 스킬 4종
+- 전직 1단계: Lv.5 + 골드 300 (듀얼리스트 / 아크메이지 / 팔라딘 / 레인저)
+- 인벤토리·장비: 6슬롯, 랜덤 옵션, 강화(+10), 분해(룬 정수), 세트 효과, 비교, 자동 장착
+- AI 동료·파티 최대 4인: 리아(힐러) / 카이(딜러) / 솜이(서포터), 역할별 자동 행동, 동료 강화, 탐험 팔로워
+- 방치형 성장: 오프라인 보상 정산(최대 36시간, 등대 보너스 x2), 자동 사냥
+- 세이브 v2 마이그레이션 (Phase 1 세이브 호환)
 
 소스: `phase1/` (src/domain.ts, src/data.ts, src/main.ts), 설계: `docs/`
