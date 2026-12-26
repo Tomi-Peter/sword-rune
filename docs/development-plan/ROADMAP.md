@@ -22,7 +22,7 @@
 - 각 페이즈의 구현은 Muse, 독립 QA와 수정 요구사항은 ChatGPT, 범위 결정은 Tomi. 일정 추정 및 실현 날짜는 PROGRESS에 기록한다.
 
 ## Phase 7.1 — 모바일 UI/UX 전면 정비 (2026-12-27 사용자 요청, IMPLEMENTED — ChatGPT/Tomi 독립 QA·실기기 승인 대기)
-Phase 7의 출시 전 필수 서브페이즈. Phase 6/6.9의 완료 기록은 유지하고 수정은 기존 UI/GP/FIX ID로 추적한다. [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md)와 [QA_MOBILE_REGRESSION_20261227.md](./qa/reports/QA_MOBILE_REGRESSION_20261227.md)를 수행 기준으로 한다.
+Phase 7의 출시 전 필수 서브페이즈. Phase 6/6.9의 완료 기록은 유지하고 수정은 기존 UI/GP/FIX ID로 추적한다. [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md)와 [QA_MOBILE_REGRESSION_20261227.md](./QA_MOBILE_REGRESSION_20261227.md)를 수행 기준으로 한다.
 | 작업 | 담당 | 완료 게이트 |
 |---|---|---|
 | 7.1-A 레퍼런스 확인/전체 화면 인벤토리/공통 디자인 규격 | Muse | 현재 화면·하위 메뉴·스크롤·타이포·터치 크기 기록, 독자적 TO-BE |
@@ -33,3 +33,5 @@ Phase 7의 출시 전 필수 서브페이즈. Phase 6/6.9의 완료 기록은 �
 
 ### 실행 지시 및 단계 경계
 [PHASE_7_1_MOBILE_UI_UX_PROMPT.md](./PHASE_7_1_MOBILE_UI_UX_PROMPT.md)가 실행 프롬프트다. 현재 Phase 7 QA/최신 배포 확인 → Phase 7.1 UI/UX 미충족 항목만 보완 → Phase 7 통합 회귀 및 출시 게이트. 7.1은 신규 콘텐츠/저장/서버/전투 도메인 개발 단계가 아니다. 기존 FIX(4.5)/NET(5)/GP(6.9)의 로직 이슈는 각각 기존 담당 범위에서만 한 번 수정하며 7.1에서 새 중복 ID/구현 금지. Phase 6/6.9 혹은 이미 완료된 7.1 작업을 재시작하지 않는다. P0/차단 P1은 우선/의존성 확인. 최근 PROGRESS 기준 실제 구현 및 배포를 먼저 대조한다.
+
+- 2026-12-27 Phase 7.1 직업·전직(QA-036~040/T62~66) IMPLEMENTED·배포 r=72 (gh-pages 905d0e92, develop 9c060b49). ChatGPT 독립 QA·Tomi 실기기 승인 대기, 릴리스 BLOCKED 유지.
