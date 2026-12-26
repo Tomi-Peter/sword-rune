@@ -1417,7 +1417,7 @@ class GameScene extends Phaser.Scene {
     this.showModal('전체 지도', `
       <p><b>현재 목표</b> · ${this.currentObjectiveHtml()}</p>
       <canvas id="fullMap" width="640" height="900" style="width:100%;border:2px solid #8a6d2f;border-radius:14px;background:#24402e"></canvas>
-      <p style="font-size:12px;margin-top:6px">● 현재 위치(화살표=목표 방향) &nbsp; ◆ 포털 &nbsp; ★ 퀘스트 목표 &nbsp; ● 보스 &nbsp; ● NPC &nbsp; 잠긴 지역은 어둡게 표시</p>
+      <p style="font-size:12px;margin-top:6px;line-height:1.7"><span style="color:#fff">●</span> 현재 위치(화살표=목표) <span style="color:#7ae8ff">◆</span> 포털 <span style="color:#ffe45e">★</span> 퀘스트 목표 <span style="color:#e23b2e">●</span> 보스 <span style="color:#ffd97a">●</span> NPC · 잠긴 지역은 어둡게</p>
       <div class="row"><button class="bigBtn" id="fullMapTravel">지역 이동 · 던전</button>
       <button class="bigBtn" id="fullMapClose">닫기</button></div>`);
     const cv = document.getElementById('fullMap') as HTMLCanvasElement;
