@@ -69,3 +69,10 @@
 - develop 브랜치: main에서 생성, 소스 스냅샷 `6f6c77cb2440184c5b658929f35f740bc2ff41a2` + grants 마이그레이션 `a5d5107c03150bf80e50d1045c1546eac1b9515b`. 원본 경로/구조는 위 Phase 6 기록 및 develop README 참조.
 - Supabase 마이그레이션 GitHub 연동 적용 확인: sr_players 테이블 생성됨, 초기 GRANT 누락(42501) → `20261226235500_sword_rune_grants.sql` main `95f32e864941fd2aca62c8096c90ebb53dad0151` 반영 후 REST select 200, 게스트 행 insert 201 확인(QA검증 테스트 행 1개 잔존).
 - 남은 실검증: 실제 2클라이언트 파티/공유 월드/협동(T20~24), Edge Function 권위 판정.
+
+
+### 2026-12-27 — Tomi / ChatGPT — 긴급 QA-022 및 전투 화면 QA-023~024
+- 사용자 초기화 후 던전에 남는 장애 보고. P0 FIX-003 신규 등록. 최신 확인 배포 gh-pages 47bc76cece420e1cb660ff3c3c6a5c20a9db7783 및 develop main.ts blob d906f771b0405f9be31a631e8e9cd531aac931fb 코드 확인: resetGame freshSave→reload, pagehide/visibilitychange→persist→기존 hero 좌표 재기록·revision 증가 가능. QA debug reset도 동일 위험. 독립 실제 초기화 재현은 미완료(사용자 세이브 삭제하지 않음).
+- Muse 인계: 현재 페이즈에 대한 최소 P0 핫픽스 및 격리 테스트 T39~41 우선. 쓰기 경합 및 LS/IDB/클라우드 분리·복구까지 검증. 구현 커밋/배포 이후 ChatGPT 독립 QA. 코드 직접 변경하지 않음.
+- 사용자 전투 화면의 텍스트/몹/버튼 가림, 펫 뒤를 보고 걷는 현상 추가 보고. QA-023/024, UI-005/ART-003, T42~45 문서화. 일반/보스/던전/협동 씬, 카메라·레이어·터치·이름표/HP·데미지, 펫 및 동료 이동 방향, 전투 동작/성능·회귀 검증. Phase 6 표시 문제를 기존 UI/ART와 통합하고 Phase 6.9 전투 게임성은 기존 GP 범위 유지.
+- QA 1~5 순서는 P0 검증 후 재개. 모든 신규 항목은 재현/수정/독립 검증 전 VERIFIED 금지.
