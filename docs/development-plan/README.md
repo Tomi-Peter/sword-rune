@@ -15,6 +15,16 @@
 4. [PROGRESS.md](PROGRESS.md) — 현재 진행 상태 및 인계
 5. [BACKLOG.md](BACKLOG.md) — 구현·수정 요구사항의 단일 현황
 6. [QA.md](QA.md) — 현재 이슈 인덱스 및 QA 상세 보고서/테스트 링크. 과거 근거는 [qa/reports/](qa/reports/)에서 확인.
+7. [MOBILE_UI_UX_REFERENCE.md](MOBILE_UI_UX_REFERENCE.md) — UI/UX 작업 및 모바일 검증의 공통 디자인·측정 규격. 작업 관련 상세 QA 보고서도 반드시 읽는다.
+
+## 단일 기준 문서 운영 (SSOT)
+- MASTER_PROMPT: 전체 기획·아키텍처·공통 개발 원칙과 실행 절차.
+- ROADMAP: Phase별 범위·소유권·작업 순서·의존성. Phase 7.1 실행 지침도 이곳에 통합.
+- MOBILE_UI_UX_REFERENCE: 화면별 설계 및 모바일 디자인·수치·측정 규격.
+- BACKLOG: 기존 작업 ID별 구현·우선순위·담당·상태.
+- QA: 기존 QA ID/테스트/통합 완료 기준 및 상세 보고서 링크. 세부 재현·행동별 수용 계약/근거는 qa/reports/의 해당 보고서.
+- PROGRESS: 시간순 작업·커밋·배포·검증 기록 및 인계. 구현·검증 결과, 변경 파일·측정값·전후 캡처 링크·미해결 오류·다음 작업을 기록한다.
+- 동일 요구사항은 소유 문서의 기존 항목만 갱신하고 다른 문서는 링크한다. 새 Phase별 프롬프트나 같은 요구사항의 중복 문서 금지. 기존 이슈 ID·검증 이력을 보존하며 PROGRESS만 시간순 이력을 누적한다. 최신 상태 확인 전 작업을 재시작하거나 상태를 바꾸지 않는다.
 
 ## 작업 순환
 1. Muse가 작업 전 최신 main 문서를 읽고 현재 페이즈/담당 작업을 확인한다.
@@ -37,5 +47,6 @@ git show origin/main:docs/development-plan/ROADMAP.md
 git show origin/main:docs/development-plan/PROGRESS.md
 git show origin/main:docs/development-plan/BACKLOG.md
 git show origin/main:docs/development-plan/QA.md
+git show origin/main:docs/development-plan/MOBILE_UI_UX_REFERENCE.md
 ```
 GitHub 접근 또는 작업 권한이 없는 환경은 Tomi에게 알려 필요한 문서를 제공받는다. 문서에 기록되었다는 사실만으로 구현되었다고 판단하지 않는다.

@@ -79,7 +79,7 @@
 - 다음: Phase 7 독립 QA (ChatGPT).
 
 ### 2026-12-27 — ChatGPT / Tomi — 모바일 우선 실플레이 QA
-- [QA_MOBILE_PLAYTEST_20261227.md](./QA_MOBILE_PLAYTEST_20261227.md)에 사용자 보고와 소스 검토 및 제한된 직접 플레이 결과를 독립 보존. QA-022~031, T39~54. 기존 Muse Phase 6.9 기록 유지. 과거 동시 갱신으로 빠진 긴급 QA를 복원.
+- [QA_MOBILE_PLAYTEST_20261227.md](./qa/reports/QA_MOBILE_PLAYTEST_20261227.md)에 사용자 보고와 소스 검토 및 제한된 직접 플레이 결과를 독립 보존. QA-022~031, T39~54. 기존 Muse Phase 6.9 기록 유지. 과거 동시 갱신으로 빠진 긴급 QA를 복원.
 - 다음 작업: Muse FIX-003 P0 먼저 수정·격리 테스트, GP-008 이동/조작, UI-005/ART-003/GP-009 전투·펫, UI-006 지역 이동·전체 모바일 UI, FIX-002/GP-007 방치·경제 재검증. 실제 폰에서 직접 터치·5~30초 기다리기·목표 유지·가림 없는 조작 기준 테스트, 구현 커밋/기기/스크린샷/결과 기록. 코드 직접 변경 없음. ChatGPT 독립 실행 모바일/실기기 미검증. 두 에이전트는 최신 SHA 읽기 후 기록 병합, 독립 보고서 덮어쓰기 금지.
 
 ### 2026-12-27 — Muse / Phase 7 QA + 모바일 실플레이 QA-022~031 적용 (IMPLEMENTED, ChatGPT VERIFIED 대기)
@@ -113,12 +113,12 @@
 - 미확인/잔여: 실기기 터치/60FPS/사운드/PWA, 브라우저 2클라이언트 실플레이, Auth RLS, 손그림 프레임, ChatGPT 독립 재검증. 릴리스 판정 BLOCKED 유지.
 
 ### 2026-12-27 — Tomi/ChatGPT / RUN-006 + Phase 7.1 모바일 UI/UX 전면 정비 등록
-- [QA_MOBILE_REGRESSION_20261227.md](./QA_MOBILE_REGRESSION_20261227.md): QA-032~035, T55~61 및 QA-020 추가 근거. 사용자 실기기 캡처(전투 결과/가방 22개)·제한된 독립 실제 플레이·최신 소스 후보를 구분. 가방 한 화면 중심 사용자 결정 반영. 정확한 실행 SHA/최신 동일 빌드 실기기 재검증 남음.
+- [QA_MOBILE_REGRESSION_20261227.md](./qa/reports/QA_MOBILE_REGRESSION_20261227.md): QA-032~035, T55~61 및 QA-020 추가 근거. 사용자 실기기 캡처(전투 결과/가방 22개)·제한된 독립 실제 플레이·최신 소스 후보를 구분. 가방 한 화면 중심 사용자 결정 반영. 정확한 실행 SHA/최신 동일 빌드 실기기 재검증 남음.
 - [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md): Knighthood, Diablo Immortal, Torchlight: Infinite, AFK Journey, Sword x Staff 등 공개 UI 사례 기반의 독자적 설계 요구사항. 모든 화면(타이틀/모험/캐릭터/가방/동료/퀘스트/지도·던전/전투·결과/온라인/설정/대화·방치 등) 포함. 레퍼런스 직접 설치 플레이는 하지 않음.
 - ROADMAP Phase 7.1은 Phase 7 출시 전 서브페이즈, BACKLOG 기존 ID에 추가 작업/테스트 연결. Muse: 최신 원본/문서/레퍼런스 확인→공통 디자인/가방 우선→모든 메뉴→실제 모바일 회귀→구현 커밋/배포/문서 갱신. ChatGPT/Tomi 독립 QA 후 승인. 기존 6/6.9 및 저장·온라인 기능 보존, P0 우선. 소스/배포/세이브 직접 수정 없음.
 
 ### 2026-12-27 — ChatGPT / Muse 실행 프롬프트 중앙화 및 페이즈 경계 확정
-- [PHASE_7_1_MOBILE_UI_UX_PROMPT.md](./PHASE_7_1_MOBILE_UI_UX_PROMPT.md)을 main에 등록, AGENTS.md 및 MASTER_PROMPT/ROADMAP/BACKLOG/레퍼런스에 연결. 모바일 뷰포트/타이포/터치/가방/모달/전투 표시 기준 및 모든 화면 QA를 한 실행 지침에서 읽는다.
+- [PHASE_7_1_MOBILE_UI_UX_PROMPT.md (당시 원본)](https://github.com/Tomi-Peter/sword-rune/blob/60d1e668eb5e5f0f0e690d3a6aae99afb26c1b9c/docs/development-plan/PHASE_7_1_MOBILE_UI_UX_PROMPT.md)을 main에 등록, AGENTS.md 및 MASTER_PROMPT/ROADMAP/BACKLOG/레퍼런스에 연결. 모바일 뷰포트/타이포/터치/가방/모달/전투 표시 기준 및 모든 화면 QA를 한 실행 지침에서 읽는다.
 - Phase 7 QA → 7.1 UI 교정 → 7 통합 회귀/출시 게이트. 기존 4.5 저장, 5 네트워크, 6.9 게임 로직은 기존 ID에서 한 번만 수정하며 7.1과 중복 개발 금지. 최신 배포/원본에 이미 적용된 변경은 보존하고 미충족 UI만 보완·검증한다. 문서만 등록, 실제 코드 수정·실기기 테스트는 미수행.
 
 ### 2026-12-27 — Muse / Phase 7.1 모바일 UI/UX + QA-032~035·QA-020 적용 (IMPLEMENTED, ChatGPT/Tomi VERIFIED 대기)
@@ -133,7 +133,7 @@
 - 미확인/잔여: 실기기 터치·큰 글꼴 200%·주소창 실변동·백그라운드 복귀(T59), 일일 날짜 경계(T60), PWA 캐시 교체(T61), 브라우저 2클라이언트 실온라인, Auth RLS, 손그림 프레임, ChatGPT 독립 QA·Tomi 실기기 승인. 릴리스 판정 BLOCKED 유지 (Phase 7 최종 게이트 전).
 
 ### 2026-12-27 — ChatGPT / RUN-007 직업·전직 화면 QA 및 개선안
-- [QA_CLASS_ADVANCEMENT_20261227.md](./QA_CLASS_ADVANCEMENT_20261227.md): 공개 r71 웹 직접 캐릭터→직업전직→잠긴 2차, 프리셋 확인/취소, 잠긴 특화→스킬 탭 조작. 원격 1363×936에서 Lv.6/1252G/13SP 상태, 294px 내부 스크롤·잠금 표현 미흡·프리셋 예상 소비 없음 관찰; 사전 가드·취소 확인. 성공 전직/직업 전환/실제 투자 및 실폰 미실행. 소스 검토로 직업 전환/패시브/단계 표시 후보 확인. 
+- [QA_CLASS_ADVANCEMENT_20261227.md](./qa/reports/QA_CLASS_ADVANCEMENT_20261227.md): 공개 r71 웹 직접 캐릭터→직업전직→잠긴 2차, 프리셋 확인/취소, 잠긴 특화→스킬 탭 조작. 원격 1363×936에서 Lv.6/1252G/13SP 상태, 294px 내부 스크롤·잠금 표현 미흡·프리셋 예상 소비 없음 관찰; 사전 가드·취소 확인. 성공 전직/직업 전환/실제 투자 및 실폰 미실행. 소스 검토로 직업 전환/패시브/단계 표시 후보 확인. 
 - 개선: 4개 콤팩트 후보→단계 계보→다음 행동/부족 조건, 프리셋과 특화 선택 상세 분리, 골드/SP/스킬·스탯 변화 확인. QA-036~040/T62~66, 기존 UI-002/004/006·GP-004/REL-001 연결. Muse는 현재 r71 구현과 격차만 수정, 7.1 UI 소유권 및 기존 GP-004 로직 범위 유지, 새 페이즈 없음. 소스 변경 없음. 독립 VERIFIED 대기.
 
 ### 2026-12-27 — Antigravity / RUN-008 독립 브라우저 플레이 QA (gh-pages 096c002f)
@@ -147,13 +147,14 @@
 - BACKLOG 상태: 기존 `IMPLEMENTED` 기록 보존, 관련 항목에 RUN-008 잔여 결함 병기(`VERIFIED` 변경 없음).
 - 다음 담당과 다음 작업: Muse는 P1 4건(빈 가방 `grid-column: 1 / -1`, `Escape` 핸들러 복구, 토스트/`#atbWrap` 위치 분리, 전투 이름표/Y간격) 및 P2(`캐릭터` 탭 `disabled`, 스킬 아이콘 SVG `fill:none;stroke`, 지도 범례/라벨, 위험 버튼, `0a2af07` 터치/폰트 토큰) 수정 후 `0a2af07d` 이후 동일 빌드로 재검증. 릴리스 `BLOCKED` 유지.
 
+### 2026-12-27 — ChatGPT / QA 문서 구조 정리
+- 4개 기존 QA 상세 보고서를 qa/reports/에 이동하고 이전 QA.md 전체를 QA_HISTORY_20261227.md로 보존. QA.md는 QA-001~040의 현재 인덱스 + T01~66 원문 링크로 유지. 기존 QA 번호·원본 기록·BACKLOG 상태/소유권 보존. 상대 링크 및 필수 문서 읽기 규칙 갱신. 문서 경로 변경만, 게임 소스/배포/QA 판정 변경 없음.
+
 ### 2026-12-27 — Muse / Phase 7.1 직업·전직 화면 개선 QA-036~040 (IMPLEMENTED, ChatGPT/Tomi VERIFIED 대기)
-- 기준: main bed4e9a8 (QA_CLASS_ADVANCEMENT_20261227 RUN-007, PHASE_7_1_MOBILE_UI_UX_PROMPT, MOBILE_UI_UX_REFERENCE), develop 36b914ce, gh-pages 0a2af07d (r=71). 신규 페이즈 없음, UI는 Phase 7.1(UI-002/004/006), 성장 정합은 GP-004 범위에서만 수정. 저장/장비 ID/전투/온라인/전직 비용·레벨 변경 없음.
-- QA-036: 직업 탭 재구성 — 상단 현재 직업(기본·단계)/Lv/골드/남은 SP 1줄, 4직업 콤팩트 후보 카드(390폭 83×99px, 초상/기본 이름/역할/현재·단계 배지, 카드 전체 터치), 후보 탭은 미리보기만(실제 직업 변경 없음), 기본→1차→2차 성장 경로 노드(완료✓/현재/가능/잠금), 다음 행동 CTA 1개. 프리셋/특화는 별도 상세 영역으로 분리(진입 1탭).
-- QA-037: 레벨·골드·선행 전직 조건과 부족 수치를 동시 표시(예: 레벨 4 부족·골드 248 부족), 조건 미충족 전직/특화 버튼 비활성화+잠금 문구.
-- QA-038 (GP-004): 패시브 보너스를 현재 직업 장착분으로 한정(passiveBonusFor), 직업 전환 시 새 직업 학습 패시브만 재장착(타 직업 투자 유지·미장착), 자동 첫 스킬 학습 SP 1을 전환 확인창에 명시. 전환/전직 확인창: 전후 전투력·공격·방어·체력·속도, 장착 액티브/패시브, 해금 스킬, SP/골드 소비와 잔여, HP/MP 정책 표시. 취소 시 상태 변경 0·선택/스크롤 보존, 확정 버튼 비활성화로 중복 차감 방지.
-- QA-039: 단계 이름 단일 기준(stageNameOf/stageLabelOf), 기본 직업명 유지(예: 궁수 · 바람의 명사수, 카드 현재·2차 전직).
-- QA-040 (GP-004): 프리셋 상세에서 실제 SP 소비·투자 스킬 Lv 전후·장착 액티브/패시브를 사전 계산(presetPlan)해 표시하고 적용도 같은 계획 사용. 특화 상세에서 선택 전후 전투력 표시.
-- 검증: 단위 32/32 PASS. Playwright qa_class_advance.py 신규(격리 세이브 Lv.6 듀얼리스트/1252G): 변경 전 390×720 내부 스크롤 581px → 변경 후 0px, 카드 83×99. 후보 선택/전환 취소 상태 불변, 전환 확정(자동 SP 1, 마법사 패시브 정합), 검사 복귀 시 투자·전직·패시브 재장착 유지, 2차 전직 CTA 비활성+부족 수치, 프리셋 계획 SP 8=실제 소비 8 일치, 특화 Lv.6 잠금 비활성, Lv.5/300G 궁수 1차 전직 골드 300→0 1회 차감, 2차 이름 표시. 뷰포트 스크롤: 390×844 0, 390×720 0, 412×780 0, 360×640 6px, 320×568 194px(2×2 카드, 기능 누락 없음), 가로 844×390 183px(내부 스크롤). 가로 오버플로 0, 콘솔 에러 0. qa_phase71 회귀 PASS(가방/메뉴/전투 잠금/결과 다이얼로그, 콘솔 에러 0). 전후 스크린샷 phase1/qa/class71-before-390x720.png, class71-after-*.png, 결과 JSON class71-*-results.json (develop 포함, 바이너리 스크린샷은 저장소 미업로드).
-- 배포: gh-pages 905d0e92104cbd7198770a2aa629e5b0ee005c11, https://tomi-peter.github.io/sword-rune/?r=72, 라이브/로컬 SHA-256 20635091623a… 일치, HTTP 200. develop 9c060b498764b104fc8d14d940a4722ecd9af0fb.
-- 미확인/잔여: 실기기 터치·200% 글꼴·T66 실제 폰 조작, RUN-008 잔여 P1/P2(빈 가방/Escape/토스트 겹침 등, 이번 범위 외), 브라우저 2클라이언트 실온라인, Auth RLS, 손그림 프레임. 릴리스 BLOCKED 유지.
+- Muse의 main 93924426 기록을 병합. 원래 구현 검증의 전체 항목·실측·테스트·미확인 범위는 [QA_CLASS_ADVANCEMENT_20261227.md](./qa/reports/QA_CLASS_ADVANCEMENT_20261227.md) 마지막 실행 기록에 원문 보존.
+- 배포: gh-pages 905d0e92104cbd7198770a2aa629e5b0ee005c11, [r72](https://tomi-peter.github.io/sword-rune/?r=72), develop 9c060b498764b104fc8d14d940a4722ecd9af0fb. Muse 단위 32/32·Playwright 구현 검증 및 qa_phase71 회귀 PASS 기록, 390×720 직업 화면 내부 스크롤 581→0px. UI-002/004/006 및 GP-004의 추가 작업 IMPLEMENTED; 독립 VERIFIED 아님.
+- 잔여/다음: QA-036~040/T62~66 독립·실폰 재검증, RUN-008 잔여 P1/P2, 200% 글꼴, 실온라인 2클라이언트/Auth RLS 등 기존 게이트. 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — ChatGPT / Phase 7.1 실행 프롬프트 통합 (Tomi 승인)
+- 별도 Phase 7.1 실행 파일을 제거하고 기존 MASTER_PROMPT(공통 원칙), ROADMAP(단계·실행 순서·소유권 표), MOBILE_UI_UX_REFERENCE(수치·화면 규격), BACKLOG(기존 작업 ID), QA(실제 모바일·T01~66 완료 게이트 및 직업 A~G 계약)로 통합. 동시 갱신된 Muse r72 기록을 보존하고 최신 구현 상태를 반영했으며, 구형 문서 복사로 되돌아간 QA 인덱스/상대 경로를 복원했다. 모든 현행 참조를 새 기준으로 변경하고 당시 프롬프트는 [기존 Git 커밋](https://github.com/Tomi-Peter/sword-rune/blob/60d1e668eb5e5f0f0e690d3a6aae99afb26c1b9c/docs/development-plan/PHASE_7_1_MOBILE_UI_UX_PROMPT.md)에서 확인 가능.
+- AGENTS/README의 Muse 시작 절차에 반영. 앞으로 Phase마다 별도 프롬프트를 생성하지 않는다. 전직 세부 보고서/기존 QA ID·테스트·개발 상태·담당·우선순위 보존; 게임 코드, develop, gh-pages 변경 없음. 릴리스 BLOCKED·독립 QA/실기기 승인 대기 유지. 다음 작업은 Muse가 최신 main 기준을 읽고 기존 잔여 이슈를 이어서 처리.
