@@ -11,8 +11,8 @@ GitHub `main`의 `docs/development-plan/` 폴더 전체 MD 파일 및 루트 AGE
 - [QA.md](./QA.md)
 - [PROGRESS.md](./PROGRESS.md)
 - [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md) — 세부 레퍼런스 URL, 전 메뉴 요구사항, 공통 디자인 및 제8절의 세부 모바일 수치/실측 방법
-- [QA_MOBILE_PLAYTEST_20261227.md](./QA_MOBILE_PLAYTEST_20261227.md)
-- [QA_MOBILE_REGRESSION_20261227.md](./QA_MOBILE_REGRESSION_20261227.md)
+- [QA_MOBILE_PLAYTEST_20261227.md](./qa/reports/QA_MOBILE_PLAYTEST_20261227.md)
+- [QA_MOBILE_REGRESSION_20261227.md](./qa/reports/QA_MOBILE_REGRESSION_20261227.md)
 기존 개발 페이즈와 충돌하지 않도록 하며 이미 구현된 기능을 불필요하게 재개발하지 마라. 상세 기준은 MOBILE_UI_UX_REFERENCE 및 기존 QA/사용자 최신 결정에 따른다. P0 저장/온라인 권위 및 핵심 차단 오류는 우선·병행한다.
 
 ## 1A. 페이즈 충돌 방지 (필수, 가장 중요한 범위 제한)
@@ -175,6 +175,6 @@ Muse는 개발과 구현, ChatGPT는 독립 QA와 수정 요구사항 정리, To
 실제 검증 없이 VERIFIED 또는 Phase 7.1 완료 상태를 선언하지 마라.
 
 ## 12. 직업·전직 화면 세부 QA (RUN-007, 필수 참조)
-[QA_CLASS_ADVANCEMENT_20261227.md](./QA_CLASS_ADVANCEMENT_20261227.md)를 실행 전 읽어라. 4직업 후보·성장 경로·부족 조건/잠금·정확한 스탯/포인트/비용 확인을 중심으로 기존 직업·전직 탭만 재구성한다. 프리셋/특화는 선택 상세/기존 스킬 탭에서 관리하고 현재 직업과 미리보기 후보를 분리한다. 모바일 첫 화면 목표와 T62~66을 검증하라. QA-038/040의 실제 성장 상태 변경은 기존 GP-004 소유, UI 수정과 겹치지 않도록 별도 기존 이슈로 처리한다. 이미 구현된 r71 항목은 재작성 금지.
+[QA_CLASS_ADVANCEMENT_20261227.md](./qa/reports/QA_CLASS_ADVANCEMENT_20261227.md)를 실행 전 읽어라. 4직업 후보·성장 경로·부족 조건/잠금·정확한 스탯/포인트/비용 확인을 중심으로 기존 직업·전직 탭만 재구성한다. 프리셋/특화는 선택 상세/기존 스킬 탭에서 관리하고 현재 직업과 미리보기 후보를 분리한다. 모바일 첫 화면 목표와 T62~66을 검증하라. QA-038/040의 실제 성장 상태 변경은 기존 GP-004 소유, UI 수정과 겹치지 않도록 별도 기존 이슈로 처리한다. 이미 구현된 r71 항목은 재작성 금지.
 
-- **직업·전직 구현 범위 세부 계약:** [QA_CLASS_ADVANCEMENT_20261227.md](./QA_CLASS_ADVANCEMENT_20261227.md) 제6절(A 직업 미리보기, B 실제 전환, C 전직 계보/조건, D 1·2차 전직 실행, E 특화, F 스킬·프리셋, G 상태 회귀)을 필수 준수한다. 후보 선택은 UI 전용 읽기 상태, 실제 전환과 전직은 서로 다른 단일 확인 행동이다. 현재 직업과 후보가 다르면 전환만 허용, 동일하면 현재 단계의 다음 전직만 허용. 완료·잠금·전투 상태 구분. 신규 기능/단계/도메인 재설계 금지. 기존 UI 및 GP-004 이슈의 세부 작업이며 새 Phase/Backlog ID 없음.
+- **직업·전직 구현 범위 세부 계약:** [QA_CLASS_ADVANCEMENT_20261227.md](./qa/reports/QA_CLASS_ADVANCEMENT_20261227.md) 제6절(A 직업 미리보기, B 실제 전환, C 전직 계보/조건, D 1·2차 전직 실행, E 특화, F 스킬·프리셋, G 상태 회귀)을 필수 준수한다. 후보 선택은 UI 전용 읽기 상태, 실제 전환과 전직은 서로 다른 단일 확인 행동이다. 현재 직업과 후보가 다르면 전환만 허용, 동일하면 현재 단계의 다음 전직만 허용. 완료·잠금·전투 상태 구분. 신규 기능/단계/도메인 재설계 금지. 기존 UI 및 GP-004 이슈의 세부 작업이며 새 Phase/Backlog ID 없음.

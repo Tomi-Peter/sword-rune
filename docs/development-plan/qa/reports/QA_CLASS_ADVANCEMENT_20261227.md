@@ -1,6 +1,6 @@
 # QA RUN-007 — 직업·전직 화면 모바일 UX 및 성장 상태 검증
 2026-12-27 KST | ChatGPT 독립 QA 및 개선 방향 | Muse 구현 | Tomi 승인
-기준: 공개 r=71 계열 실제 웹 (https://tomi-peter.github.io/sword-rune/?r=71-qa-class), Muse 기록의 gh-pages 0a2af07d/develop 36b914ce; 코드 검토: develop phase1/src/main.ts blob 31f5678b48d5ff26e5d279d6b037a706c47a7c57, data.ts cf8f4984bcc9ea5f23fb385a217183e20716ac10, domain.ts 007030063f2bf342e69408f8b005dc1ac8c34094. 브라우저 런타임 SHA 직접 비교는 미수행. [Phase 7.1 실행 프롬프트](./PHASE_7_1_MOBILE_UI_UX_PROMPT.md), [모바일 디자인 규격](./MOBILE_UI_UX_REFERENCE.md), 기존 QA-010/012/033/034, UI-002/004/006, GP-004, T07/08/35/56/57과 연결.
+기준: 공개 r=71 계열 실제 웹 (https://tomi-peter.github.io/sword-rune/?r=71-qa-class), Muse 기록의 gh-pages 0a2af07d/develop 36b914ce; 코드 검토: develop phase1/src/main.ts blob 31f5678b48d5ff26e5d279d6b037a706c47a7c57, data.ts cf8f4984bcc9ea5f23fb385a217183e20716ac10, domain.ts 007030063f2bf342e69408f8b005dc1ac8c34094. 브라우저 런타임 SHA 직접 비교는 미수행. [Phase 7.1 실행 프롬프트](../../PHASE_7_1_MOBILE_UI_UX_PROMPT.md), [모바일 디자인 규격](../../MOBILE_UI_UX_REFERENCE.md), 기존 QA-010/012/033/034, UI-002/004/006, GP-004, T07/08/35/56/57과 연결.
 검증 환경: 원격 Chrome 실제 공개 웹 UI, 1363×936 CSS px. 폰 고정 세로/실기기 미검증. Muse Phase 7.1 자동 모바일 결과는 구현자 자체 검증으로 별도 취급. 실제 테스트 캐릭터 Lv.6, 듀얼리스트(1차 완료), 1252골드, 103정수, 전투력 1601, 13/16 SP. 방치 보상 수령·직업 변경·전직 성공·프리셋 실제 적용은 실행하지 않아 유료 게임 재화/직업/스킬 투자를 소비하지 않음. 다른 탭 최신 저장 알림 관찰, 별도 격리 세이브로 변경 성공/경합 재검증 필요.
 
 ## 1. 실제 플레이 QA 결과

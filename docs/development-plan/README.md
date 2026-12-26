@@ -14,14 +14,14 @@
 3. [ROADMAP.md](ROADMAP.md) — 개발 단계와 완료 게이트
 4. [PROGRESS.md](PROGRESS.md) — 현재 진행 상태 및 인계
 5. [BACKLOG.md](BACKLOG.md) — 구현·수정 요구사항의 단일 현황
-6. [QA.md](QA.md) — 재현 절차, 기대 결과, 실제 QA 및 회귀 테스트
+6. [QA.md](QA.md) — 현재 이슈 인덱스 및 QA 상세 보고서/테스트 링크. 과거 근거는 [qa/reports/](qa/reports/)에서 확인.
 
 ## 작업 순환
 1. Muse가 작업 전 최신 main 문서를 읽고 현재 페이즈/담당 작업을 확인한다.
 2. BACKLOG 항목을 IN_PROGRESS로 표시하고 충돌 여부를 확인한다.
 3. 기존 소스 작업 브랜치에서 구현·테스트한다.
 4. 구현 커밋, 테스트 결과, 미해결 항목을 PROGRESS와 BACKLOG에 기록한다.
-5. ChatGPT가 해당 버전 또는 배포 URL을 플레이하여 QA.md에 실제 결과와 증거를 기록한다.
+5. ChatGPT(또는 승인된 QA 담당)가 해당 버전/배포를 플레이하고 QA.md의 해당 기존 ID 및 qa/reports/의 관련 상세 기록을 갱신한다. 같은 요구사항을 다른 문서에 반복 복사하지 않는다.
 6. 실패는 기존 이슈 재오픈 또는 새 ID 발급, 성공은 검증 근거와 함께 VERIFIED 처리한다.
 7. 요구사항 추가·변경 시 MASTER_PROMPT와 ROADMAP의 영향을 검토하고 승인된 범위만 갱신한다.
 
