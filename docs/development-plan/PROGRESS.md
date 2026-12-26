@@ -186,3 +186,7 @@
 - QA-041/GP-007 실측(도메인 계산): Lv40 기본 공격력 174(+장비·전직 시 약 290 추정), 심연 일반몹 HP 885~1050·방어 30~36이라 기본 공격 약 4회, 스킬 배율·치명 시 한 방 가능. 중복 버프 결함 증거 없음 — 원인은 권장 Lv14 콘텐츠 상한과 Lv40 성장 격차로 분류. Phase 8 설계 기준값으로 기록, 기존 수치 임의 변경 없음.
 - 검증: 단위 32/32 PASS, 빌드 성공. 배포 gh-pages e8b619ab, https://tomi-peter.github.io/sword-rune/?r=74 HTTP 200 라이브/로컬 해시 375e90ea… 일치, develop 98a8bc62.
 - 미확인/잔여: 실기기/200% 글꼴/T59~61, 2클라이언트 실온라인/Auth RLS, ChatGPT 독립 QA·Tomi 승인. 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — Tomi / ChatGPT: 가방 55개 UI/UX 실폰 회귀 (QA-033 P1 REOPENED)
+- 사용자 모바일 Chrome 캡처: 55개·장착 6부위 +10, 심연 룬 세트 6개. 오른쪽 열 잘림과 좌우 스크롤 보고, 장비 외형 구별 안 됨·과도한 반복 카드·점수. 이전 22개 테스트로 전체 가방 PASS 불가. develop 10296459의 repeat(N,1fr)/intrinsic 폭, slot별 공용 itemIconSvg 소스 후보 확인(overflow 실제 DOM 미계측). 사용자 빌드 미확인; gh-pages e8b619ab(r74 map legend) 확인.
+- 기존 [QA-033/T56](./qa/reports/QA_MOBILE_REGRESSION_20261227.md), UI-002/UI-006/UI-004의 7.1-B P1 추가 수정. Knighthood 공개 가방 화면·Diablo Immortal 비교 사례·원신 상태 필터를 비교한 [디자인 규격 제3.1/8.3절](./MOBILE_UI_UX_REFERENCE.md) 적용. Muse는 최신 main 및 원본 동기화→대표 가방/상세 시안→가로 overflow 원인 실측·고유 아이템 아트/정보 계층 개선→55개 포함 T56 전체 검증→커밋·배포·캡처 제출. ROADMAP 현재 큐 2에서 수행(P0 우선, Phase 8 대기). 새 파일/이슈/Phase 없이 기존 문서 갱신. 최신 독립 실제 플레이 NOT_TESTED, 게임 소스/배포/세이브 변경 없음.
