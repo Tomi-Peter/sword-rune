@@ -58,3 +58,27 @@
 - [ ] 모든 메뉴 첫 화면에서 핵심 기능 선택 가능, 시각 검사·사람의 입력/판단·5~30초 대기·메뉴 왕복·오류 취소. 자동 DOM 겹침 검사만으로 VERIFIED 금지.
 - [ ] 저장/강제 새로고침/전투 중 메뉴/파티와 온라인 기능/전투 상태/보상/가로·세로/기존 튜토리얼·던전 회귀. QA-032~035 및 T55~61 완료 전 독립 VERIFIED 금지.
 - 작업 순서: 최신 main 문서 + 최신 develop/gh-pages 확인 → UI 공통 토큰/모달 크기 정책 및 가방 우선 구현 → 나머지 메뉴 → 상태 경쟁 수정/검증 → 실제 휴대폰 전체 흐름 재현. FIX-003 등 P0 및 온라인 권위는 별도 기존 담당 범위에서 병행/선처리. 코드 직접 변경은 Muse만. 이 문서의 수치들은 설계 목표이며 사용자 실기기 피드백으로 조정 가능.
+
+## 6. 전체 메뉴 디자인 레퍼런스 및 화면별 구현 (사용자 추가 요청, Phase 7.1)
+사용자는 가방뿐 아니라 모든 메뉴 디자인을 참고 게임에 비추어 재설계할 것을 요청했다. Phase 7.1은 진행 중인 Phase 7 내부 **모바일 UX 전면 정비 서브페이즈**로 등록하며, 기존 6/6.9 구현과 요구사항/ID를 재사용한다. 7.1 검증이 끝나기 전 Phase 7 출시 승인 금지. P0 안정화/기존 온라인 권위 검증을 중단하지 않는다.
+다음은 공개 자료에서 확인한 조작 패턴을 기반으로 한 우리 게임의 TO-BE 요구사항이다. 참고 화면 자체는 복제하지 않는다.
+| 화면/메뉴 | 출처 및 참고할 개념 | Sword & Rune 개선 설계 |
+|---|---|---|
+| 타이틀/메인 메뉴/모험 HUD | [Knighthood Campfire](https://knighthood.wiki.gg/wiki/Campfire), [Knighthood 화면별 UX 분석](https://alanvitek.com/mobile-game-ui-examples-from-knighthood/) — 캐릭터·현재 상태·퀘스트 중심의 네비게이션과 월드 표현 | 기존 타이틀의 이어하기/새 시작 명확, 모험 배경을 넓게, 상단에 핵심 자원·체력/현재 지역·퀘스트 압축, 하단 7개 내비 균등 배치·선택 상태 통일. 불필요한 배너 및 반복 제목 제거. |
+| 캐릭터/전직/스킬 | [Knighthood Knight Menu](https://knighthood.wiki.gg/wiki/Knight_Menu) — 현재 캐릭터 및 구성 탭; [Sword x Staff 장비·스킬 가이드](https://support.bluestacks.com/hc/en-us/articles/46064922440333-Sword-x-Staff-on-PC-with-BlueStacks-5) — 빌드 슬롯과 강화 | 캐릭터 초상/레벨/직업/전투력 + 핵심 스탯, 능력치/직업/스킬 탭. 4직업·전직 조건/잠금·스킬 포인트·프리셋을 첫 화면에서 찾고 선택 시 설명. 가능한 전직/스킬은 구별하고 확인 후 적용. |
+| 가방/장비 | Knighthood 슬롯 선택, Diablo Immortal 비교, Torchlight: Infinite 선택→장착 (위 1~3) | 6장착 아이콘, 필터·정렬 한 행, 22개를 거의 한 화면에 보이는 인벤토리, 선택 상세 시트; 기능 유지. |
+| 동료/펫/파티 | [Knighthood Knight Menu](https://knighthood.wiki.gg/wiki/Knight_Menu) — 장착 중인 영웅/교체; [AFK Journey 리뷰](https://www.pocketgamer.com/afk-journey/review/) — 파티 전략과 자동/수동 선택 | 4인 슬롯 상단, 동료/펫 초상과 역할·배치/미배치·HP·스탯 요약. 강화/AI/스킬은 선택한 동료 상세에서. 전투 중 변경/예약 정책 및 펫 참여 명시. |
+| 퀘스트/모험 목표 | [AFK Journey 초보 가이드](https://progameguides.com/afk-journey/afk-journey-beginner-guide/) — 미니맵 아래 현재 목표, 퀘스트 목록 진입 및 추적 목표 교체; [Knighthood Campfire](https://knighthood.wiki.gg/wiki/Campfire) — 독립 퀘스트 접근 | 핵심 퀘스트 1개 추적 카드, 메인/서브/일일/완료 분리, 진행률+보상·목표 이동 버튼. 퀘스트 목록과 지도/지역 이동 분리, 도착 후 대기·취소·수동 재개. |
+| 지도/지역 이동/던전 | [Knighthood 오버월드 지도 분석](https://alanvitek.com/mobile-game-ui-examples-from-knighthood/), [Sword x Staff 공식 게임 소개](https://play.google.com/store/apps/details?gl=US&id=com.zjcs.android.us) — 지역 탐험과 월드 구조 | 지역 버튼/지도 POI/현재 위치·잠금·권장 레벨/보스 표시. 지도 자체는 보조 내비, 지역 선택→이동 확인. 던전 층/난이도/현재 목표·종료/재도전 CTA 구별; 무한 재입장 금지. |
+| 전투 HUD/보스/결과 팝업 | [Knighthood UI 사례](https://interfaceingame.com/games/knighthood/) Battle/Level up/Overlay와 [보상 UI 분석](https://alanvitek.com/mobile-game-ui-examples-from-knighthood/); [AFK Journey 리뷰](https://www.pocketgamer.com/afk-journey/review/) 전투 게이지·선택과 자동 전투 | 보스와 캐릭터가 중심, 스킬/회피/자동·배속 등 엄지 조작 영역과 HP/이름/피해 수치 겹침 금지. 전투 결과·레벨업·희귀 보상을 짧고 읽기 쉽게 표시, 중요도에 맞는 연출. 반복 보상은 간단한 알림. |
+| 온라인/친구/협동 | [Diablo Immortal 파티·친구 초대 가이드](https://www.androidcentral.com/gaming/android-games/how-to-enable-cross-play-and-play-co-op-in-diablo-immortal) — 독립 친구 목록과 파티 초대 슬롯 | 연결 상태/계정/친구·초대/파티·준비/협동으로 분리; 빈 슬롯 초대, 파티 조건/실제 연결과 로컬 시뮬레이션 구분, 종료/실패/오프라인 안내. 싱글 우선. |
+| 설정/저장/접근성 | [AFK Journey 그래픽 설정 가이드](https://support.bluestacks.com/hc/en-us/articles/26386945792269-Solution-for-FPS-drops-in-AFK-Journey-in-BlueStacks-5) — 설정 내 Graphics 탭 | 게임/그래픽·FPS/오디오/저장·계정 그룹, 한 행당 라벨+단일 스위치·선택 컨트롤(기존 기능만). 백업/복원/초기화 위험 동작 분리 및 확인. |
+| NPC 대화/퀘스트 보상/방치/강화·분해 팝업 | [Knighthood 화면 사례 목록](https://interfaceingame.com/games/knighthood/) Dialogue/Overlay/Progress; [AFK Journey 플레이 리뷰](https://blog.scopique.com/posts/2024-03-28-afk-journey-occasionally/) — 자동 수집과 잉여 장비 관리 | 대화와 짧은 결과는 콘텐츠 높이, 조작 버튼 가시. 방치 보상 품목/시간/수령 상태 명확, 강화·분해 비교/비용/확인 후 1회 지급. 필수 확인과 단순 알림 구분. |
+각 출처는 자료에 나타난 정보 구조/조작 패턴만 참고하고, 실제 스크린샷 크기와 현행 빌드의 상세 디자인 비교는 Muse의 구현 전 검토 및 후속 실기기 QA에 남긴다.
+
+### Phase 7.1 실행 순서 및 산출물
+1. 레퍼런스의 관련 화면·기능 확인 후 현행 전체 화면 인벤토리 작성: 메뉴명/진입/하위탭/CTA/상태/현재 스크롤/글자/버튼 크기/문제. 타이틀부터 모험·전투·모든 하단 메뉴(모험, 캐릭터, 가방, 동료, 퀘스트, 온라인, 설정)와 지도/던전/팝업까지 빠짐없이 포함.
+2. 디자인 시스템 통합: 색상·타이포·간격·아이콘·버튼·선택·잠금·위험·모달/시트·스크롤·안전 영역의 기존 공통 컴포넌트를 수정. 독자적인 시각 디자인으로 TO-BE 및 변경 전/후 화면 캡처 작성.
+3. 가방/장비 우선 → 캐릭터·동료 → 퀘스트·지도 → 온라인·설정 → 탐험·전투·보상/대화. 공통 컴포넌트 재사용, 별도 메뉴별 임시 CSS 중복/코드 전체 재작성 금지.
+4. 사용자 실제 폰 터치 기준으로 메뉴 열기/전환/읽기/누르기/닫기, 글자 크기/시각 위계/엄지 도달/입력 반응/필요 스크롤,/가림/빈 공간/오류·잠금·로딩/접근성 검증. 각 화면 첫 진입에서 핵심 기능 확인 가능하고 짧은 팝업은 콘텐츠에 맞는 높이; 최소 터치 히트박스 유지. 모바일 캡처·실측과 QA T55~61 및 T39~54 회귀 제출. PC 화면은 보조.
+5. QA.md/BACKLOG.md/PROGRESS.md에 구현 커밋/배포 URL/실제 빌드/기기/검증 결과/남아 있는 문제를 등록한다. 새 QA ID 중복 부여 금지, 기존 UI-001~006 및 GP·FIX·NET 연결. 구현은 Muse, 독립 QA는 ChatGPT 및 Tomi, 최종 승인은 Tomi.
