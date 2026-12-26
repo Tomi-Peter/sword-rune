@@ -173,7 +173,7 @@ export const COMPANIONS: CompanionDef[] = [
   { id: 'kai', name: '카이', role: 'dps', roleName: '딜러', sprite: 'comp-kai',
     desc: '떠돌이 소서러. 광역 마법으로 적을 쓸어버린다', cost: 200, hpMult: 0.85, atkMult: 0.95, defMult: 0.75, spd: 64 },
   { id: 'somi', name: '솜이', role: 'support', roleName: '서포터', sprite: 'comp-somi',
-    desc: '룬을 읽는 고양이. 아군 공격을 강화한다', cost: 100, hpMult: 0.7, atkMult: 0.45, defMult: 0.9, spd: 78 },
+    desc: '룬을 읽는 비숑 프리제. 아군 공격을 강화한다', cost: 100, hpMult: 0.7, atkMult: 0.45, defMult: 0.9, spd: 78 },
 ];
 export const MAX_PARTY = 4; // hero + up to 3 companions
 

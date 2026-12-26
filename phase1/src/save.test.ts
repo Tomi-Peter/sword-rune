@@ -10,6 +10,10 @@ describe('QA-001 save coordination', () => {
     expect(isNewerSave(null, { revision: 1 })).toBe(false);
     expect(isNewerSave({ revision: 1 }, null)).toBe(true);
   });
+  it('QA-022 reset epoch beats any older-generation revision', () => {
+    expect(isNewerSave({ epoch: 1, revision: 1 }, { epoch: 0, revision: 999 })).toBe(true);
+    expect(isNewerSave({ epoch: 0, revision: 999 }, { epoch: 1, revision: 1 })).toBe(false);
+  });
   it('pickNewestSave chooses across stores regardless of source', () => {
     const idb = { revision: 3, savedAt: 300, gold: 100 };
     const ls = { revision: 7, savedAt: 200, gold: 9000 };

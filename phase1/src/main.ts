@@ -75,7 +75,7 @@ interface SaveState {
   buildPreset: BuildPresetId | null;
   // Phase 5 online
   onlineName: string; onlineFriendCode: string; serverUrl: string;
-  revision: number; savedAt: number; writerId: string;
+  revision: number; savedAt: number; writerId: string; epoch: number;
   // legacy v1 fields (migration only)
   bag?: string[]; weapon?: string | null; armor?: string | null;
 }
@@ -111,7 +111,7 @@ const freshSave = (): SaveState => ({
   dungeonBestFloor: 0, dungeonUnlockedDiff: 0, endlessBest: 0, companionMode: 'balanced',
   advanced2: {}, specialization: null, buildPreset: null,
   onlineName: '', onlineFriendCode: '', serverUrl: '',
-  revision: 0, savedAt: 0, writerId: '',
+  revision: 0, savedAt: 0, writerId: '', epoch: 0,
 });
 function migrateSave(raw: Partial<SaveState>): SaveState {
   const base = freshSave();
@@ -157,7 +157,7 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   s.idleSince = raw.idleSince ?? Date.now();
   s.onlineName = raw.onlineName ?? ''; s.onlineFriendCode = raw.onlineFriendCode ?? '';
   s.serverUrl = raw.serverUrl ?? '';
-  s.revision = raw.revision ?? 0; s.savedAt = raw.savedAt ?? 0; s.writerId = raw.writerId ?? '';
+  s.revision = raw.revision ?? 0; s.savedAt = raw.savedAt ?? 0; s.writerId = raw.writerId ?? ''; s.epoch = raw.epoch ?? 0;
   delete s.bag; delete s.weapon; delete s.armor;
   return s;
 }
@@ -181,7 +181,8 @@ function idbOpen(): Promise<IDBDatabase | null> {
   });
 }
 function idbWrite(s: SaveState): Promise<boolean> {
-  lastIdbWrite = (async () => {
+  const prev = lastIdbWrite;
+  lastIdbWrite = (async () => { await prev.catch(() => false);
     const db = await idbOpen();
     if (!db) return false;
     return new Promise<boolean>(resolve => {
@@ -376,7 +377,7 @@ class GameScene extends Phaser.Scene {
   autoBattle = true;
   battleSpeed = 1;
   battlePoi: Poi | null = null;
-  dungeonWave = -1; dungeonDiff = 0; dungeonEndless = false; focusFoe = 0; huntSession = { kills: 0, gold: 0, exp: 0 };
+  dungeonWave = -1; dungeonDiff = 0; dungeonEndless = false; focusFoe = 0; resetting = false; questMove = false; interactWait = false; petDir = 1; huntSession = { kills: 0, gold: 0, exp: 0 };
   acting = false;
   rng = makeRng(Date.now() % 100000);
   saveTimer = 0;
@@ -516,6 +517,7 @@ class GameScene extends Phaser.Scene {
     this.leaderRetryTimer = window.setInterval(() => { if (!this.isSaveLeader) tryAcquire(); }, 3000);
   }
   persist(): void {
+    if (this.resetting) return; // QA-022: no pagehide/periodic write during reset
     // QA-001: if another tab saved a newer revision, adopt it instead of
     // overwriting with this tab's stale state.
     const stored = lsReadSave();
@@ -536,6 +538,7 @@ class GameScene extends Phaser.Scene {
     void idbWrite(this.save);
   }
   adoptSave(next: SaveState): void {
+    if ((next.epoch ?? 0) > (this.save.epoch ?? 0)) { this.inBattle = false; this.dungeonWave = -1; this.questMove = false; this.interactWait = false; }
     this.save = next;
     if (this.hero) this.hero.setPosition(next.x, next.y);
     this.moveTarget = null;
@@ -913,7 +916,7 @@ class GameScene extends Phaser.Scene {
       if (e.key !== LS_KEY || !e.newValue) return;
       try {
         const incoming = migrateSave(JSON.parse(e.newValue));
-        if (incoming.writerId !== TAB_ID && isNewerSave(incoming, this.save) && !this.inBattle) {
+        if (incoming.writerId !== TAB_ID && isNewerSave(incoming, this.save) && (!this.inBattle || (incoming.epoch ?? 0) > (this.save.epoch ?? 0))) {
           this.adoptSave(incoming);
         }
       } catch { /* ignore malformed */ }
@@ -931,7 +934,7 @@ class GameScene extends Phaser.Scene {
       scene: this,
       state: () => ({ ...this.save, inBattle: this.inBattle, x: Math.round(this.hero.x), y: Math.round(this.hero.y) }),
       teleport: (x: number, y: number) => { this.hero.setPosition(x, y); this.moveTarget = null; },
-      reset: () => { localStorage.removeItem(LS_KEY); this.save = freshSave(); this.persist(); location.reload(); },
+      reset: () => { void this.resetGame(); },
       grant: (g: Partial<SaveState>) => { Object.assign(this.save, g); this.persist(); this.refreshHud(); this.refreshFollowers(); },
       setIdleHours: (h: number) => { this.save.idleSince = Date.now() - h * 3600_000; this.persist(); this.checkIdleSettlement(); },
       travel: (id: RegionId) => this.travelTo(id),
@@ -994,10 +997,9 @@ class GameScene extends Phaser.Scene {
       </div>
       <div class="row"><button class="bigBtn" id="idleClaim">보상 받기</button></div>`);
     const claimToken = this.save.idleSince;
-    const claimRevision = this.save.revision;
     $('idleClaim').onclick = () => {
-      if (this.save.idleSince !== claimToken) { this.hideModal(); return; } // already settled
-      if (this.save.revision !== claimRevision) { this.checkIdleSettlement(); return; } // QA-004: recompute after tab sync
+      if (this.save.idleSince !== claimToken) { this.hideModal(); this.toast('이미 정산된 보상이다'); return; }
+      const reward = idleReward(this.save.level, Date.now() - claimToken, this.save.lighthouseLit, 36, this.clearedRegionCount());
       this.save.idleSince = Date.now();
       this.save.gold += reward.gold; this.save.essence += reward.essence;
       const lv = gainExp(this.save.level, this.save.exp, reward.exp);
@@ -1149,6 +1151,7 @@ class GameScene extends Phaser.Scene {
         window.setTimeout(() => { title.style.display = 'none'; }, 600);
       };
     }
+    const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '지도 · 지역 이동'; mm.onclick = () => this.showMapPanel(); }
     $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.hideModal(); };
     document.querySelectorAll('.navBtn').forEach(btn => {
       (btn as HTMLButtonElement).onclick = () => {
@@ -1159,17 +1162,17 @@ class GameScene extends Phaser.Scene {
         else if (nav === 'hero') this.showHeroPanel();
         else if (nav === 'bag') this.showBagPanel();
         else if (nav === 'party') this.showPartyPanel();
-        else if (nav === 'quest') this.showQuestPanel();
+        else if (nav === 'quest') { if (this.questTab === 'travel') this.questTab = 'main'; this.showQuestPanel(); }
         else if (nav === 'settings') this.showSettingsPanel();
         else if (nav === 'online') this.showOnlinePanel();
       };
     });
     $('questChip').onclick = () => {
-      if (this.moveTarget) { this.moveTarget = null; this.toast('자동 이동 취소'); return; }
+      if (this.moveTarget || this.interactWait) { this.moveTarget = null; this.questMove = false; this.interactWait = false; this.toast('자동 이동 취소'); return; }
       const target = this.questTarget();
-      if (target) { this.moveTarget = { x: target.x, y: target.y + 70 }; this.toast('목표로 이동 중 · 다시 누르면 취소'); }
+      if (target) { this.questMove = true; this.interactWait = false; this.moveTarget = { x: target.x, y: target.y + 70 }; this.toast('목표로 이동 중 · 다시 누르면 취소'); }
     };
-    ($('interactLabel') as HTMLButtonElement).onclick = () => { if (this.nearPoi) this.interact(this.nearPoi); };
+    ($('interactLabel') as HTMLButtonElement).onclick = () => { this.interactWait = false; this.questMove = false; if (this.nearPoi) this.interact(this.nearPoi); };
     ($('speedBtn') as HTMLButtonElement).onclick = (e) => {
       this.battleSpeed = this.battleSpeed === 1 ? 2 : this.battleSpeed === 2 ? 3 : 1;
       (e.target as HTMLButtonElement).textContent = `배속 x${this.battleSpeed}`;
@@ -1264,6 +1267,7 @@ class GameScene extends Phaser.Scene {
     sfx.coin(); this.persist(); this.refreshHud(); this.showQuestPanel();
     this.toast(`퀘스트 보상 수령! 골드 +${quest.gold}`);
   }
+  showMapPanel(): void { this.questTab = 'travel'; this.showQuestPanel(); }
   showQuestPanel(): void {
     const kindNames: Record<string, string> = { main: '메인', sub: '서브', explore: '탐험', daily: '일일', travel: '지역 이동' };
     const tabs = this.tabsHtml(this.questTab, Object.entries(kindNames) as Array<[string, string]>);
@@ -1291,9 +1295,9 @@ class GameScene extends Phaser.Scene {
       }).join('') || '<p>퀘스트가 없다.</p>';
       if (kind === 'daily') body = `<p>오늘 날짜 ${this.save.dailyDate} · 자정에 초기화된다.</p>` + body;
     }
-    this.showModal('퀘스트 · 지역 이동', `
+    this.showModal(this.questTab === 'travel' ? '지도 · 지역 이동' : '퀘스트', `
       <p><b>현재 목표</b><br>${this.save.quest === 'done' ? this.mainObjectiveText() : QUEST_TEXT[this.save.quest]}</p>
-      ${tabs}${body}`);
+      ${this.questTab === 'travel' ? '' : tabs}${body}`);
     this.bindTabs(id => { this.questTab = id; this.showQuestPanel(); });
     document.querySelectorAll('[data-travel]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => this.travelTo((b as HTMLElement).dataset.travel as RegionId);
@@ -1845,14 +1849,14 @@ class GameScene extends Phaser.Scene {
   syncRemotePlayers(dt: number): void {
     this.onlineTimer -= dt; this.onlineMoveTimer -= dt;
     if (this.onlineTimer <= 0) {
-      this.onlineTimer = 0.25;
+      this.onlineTimer = this.online.adapter.kind === 'local-sim' ? 0.25 : 2;
       this.online.tickLocal(0.25);
       if (this.online.adapter.kind !== 'local-sim' && this.online.account) {
         void this.online.send({ type: 'snapshot' });
       }
     }
     if (this.onlineMoveTimer <= 0 && this.online.snapshot?.me) {
-      this.onlineMoveTimer = 0.6;
+      this.onlineMoveTimer = 1.5;
       void this.online.send({ type: 'move', x: Math.round(this.hero.x), y: Math.round(this.hero.y) });
     }
     const snap = this.online.snapshot;
@@ -1917,15 +1921,25 @@ class GameScene extends Phaser.Scene {
     $('resetConfirmBtn').onclick = () => void this.resetGame();
   }
   async resetGame(): Promise<void> {
-    // QA-006: clear both stores and verify IndexedDB deletion before reload.
+    // QA-022/FIX-003: block every other writer (pagehide, periodic, other
+    // tabs via epoch) so the old position/state cannot resurrect after reset.
+    if (this.resetting) return;
+    this.resetting = true;
+    const nextEpoch = (this.save.epoch ?? 0) + 1;
+    const nextRevision = this.save.revision + 1;
+    this.moveTarget = null; this.questMove = false; this.interactWait = false;
+    this.dungeonWave = -1; this.inBattle = false;
+    this.hero.setPosition(430, 1010);
+    this.pet.setPosition(384, 1020);
     try { localStorage.removeItem(LS_KEY); } catch { /* verified below */ }
     const idbCleared = await idbClearSave();
-    const nextRevision = this.save.revision + 1;
     this.save = freshSave();
+    this.save.epoch = nextEpoch;
     this.save.revision = nextRevision; this.save.savedAt = Date.now(); this.save.writerId = TAB_ID;
     try { localStorage.setItem(LS_KEY, JSON.stringify(this.save)); } catch { /* IDB below */ }
     const idbWritten = await idbWrite(this.save);
     if (!idbCleared || !idbWritten) {
+      this.resetting = false;
       this.toast('초기화 저장 확인에 실패했다. 다시 시도해 주세요');
       return;
     }
@@ -2020,7 +2034,7 @@ class GameScene extends Phaser.Scene {
       const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
       this.persist(); this.refreshHud(); this.toast('체력·마나 회복!');
     } else if (poi.kind === 'portal') {
-      this.showQuestPanel();
+      this.showMapPanel();
     } else if (poi.kind === 'dungeon') {
       this.startDungeon();
     } else if (poi.kind === 'event' && poi.alive) {
@@ -2110,11 +2124,13 @@ class GameScene extends Phaser.Scene {
       this.cameras.main.flash(350, 255, 220, 160);
       this.shakeFx(220, 0.004);
     }
-    poi.sprite.setVisible(false); poi.label.setVisible(false);
+    for (const pp of this.pois) { pp.sprite.setVisible(false); pp.label.setVisible(false); } // QA-023: field POIs must not overlap battle
     this.moveTarget = null; this.heroGauge = 30; this.queuedSkill = null;
     this.heroShield = 0; this.partyAtkBuff = 0;
     for (const f of this.followers) f.img.setVisible(false);
-    this.pet.setVisible(false);
+    const somiDeployed = this.save.companions.somi.recruited && this.save.companions.somi.deployed;
+    this.pet.setVisible(!somiDeployed); // QA-025: pet stays as supporter until recruited/deployed
+    if (!somiDeployed) this.pet.setPosition(this.hero.x - 56, this.hero.y + 26);
     this.cooldowns = {}; this.acting = false;
     this.heroStatsCache = this.stats();
     $('battleUi').style.display = 'block';
@@ -2125,14 +2141,14 @@ class GameScene extends Phaser.Scene {
     // QA-002: landscape height is short; pull foes closer and zoom out so
     // every ally and foe stays inside the view.
     this.cameras.main.zoomTo(landscape ? 0.92 : 1.12, 450);
-    this.cameras.main.setFollowOffset(0, landscape ? 30 : -85);
+    this.cameras.main.setFollowOffset(0, landscape ? 30 : -55);
     sfx.skill();
     this.toast(wave ? wave.label : def.boss ? `${def.name} 등장!` : `${poi.elite ? '정예 ' : ''}${def.name} 무리와 전투!`);
     const n = wave?.count ?? poi.count ?? 1;
     this.foes = [];
     for (let i = 0; i < n; i++) {
       const angle = -Math.PI / 2 + (i - (n - 1) / 2) * 0.62;
-      const dist = landscape ? (def.boss ? 96 : 108) : (def.boss ? 118 : 148);
+      const dist = landscape ? (def.boss ? 88 : 96) : (def.boss ? 96 : 104);
       const fx = Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist, 70, WORLD_W - 70);
       const fy = Phaser.Math.Clamp(this.hero.y + Math.sin(angle) * dist - (landscape ? 8 : 30), 110, WORLD_H - 80);
       const sprite = this.makeChar(def.sprite, fx, fy - 160, def.boss ? 138 : poi.elite || wave?.elite ? 88 : 74,
@@ -2141,7 +2157,7 @@ class GameScene extends Phaser.Scene {
       sprite.setAlpha(0);
       const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999);
       shadow.setData('foeShadow', true);
-      const name = this.addLabel(fx, fy + 6, `${poi.elite || wave?.elite ? '★ 정예 ' : ''}${def.name}`, '#ffb3a3').setDepth(5600);
+      const name = this.addLabel(fx, fy + 18, `${poi.elite || wave?.elite ? '★ 정예 ' : ''}${def.name}`, '#ffb3a3').setDepth(5600);
       const bar = this.add.graphics().setDepth(5600);
       const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false };
       (foe as unknown as { shadow: Phaser.GameObjects.Ellipse }).shadow = shadow;
@@ -2162,7 +2178,7 @@ class GameScene extends Phaser.Scene {
       const shadow = this.add.ellipse(ax, ay + 2, 44, 13, 0x000000, 0.3).setDepth(4999);
       const sprite = this.makeChar(cdef.sprite, ax, ay, cdef.id === 'somi' ? 46 : 72,
         ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay);
-      const nameText = this.addLabel(ax, ay + 6, cdef.name, '#bfe3ff').setDepth(5600);
+      const nameText = this.addLabel(ax, ay + 18, cdef.name, '#bfe3ff').setDepth(5600);
       const bar = this.add.graphics().setDepth(5600);
       const hp = Math.min(Math.max(1, cst.hp), cs.maxHp);
       this.allies.push({ id: cdef.id, name: cdef.name, role: cdef.role, hp, maxHp: cs.maxHp,
@@ -2207,9 +2223,9 @@ class GameScene extends Phaser.Scene {
       f.bar.clear();
       if (!f.dead) {
         const bw = f.def.boss ? 120 : 64;
-        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(f.sprite.x - bw / 2, f.sprite.y + 26, bw, 9);
+        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(f.sprite.x - bw / 2, f.sprite.y + 38, bw, 9);
         f.bar.fillStyle(f.hp / f.maxHp > 0.3 ? 0xe23b2e : 0xff7a3d, 1);
-        f.bar.fillRect(f.sprite.x - bw / 2 + 1, f.sprite.y + 27, (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
+        f.bar.fillRect(f.sprite.x - bw / 2 + 1, f.sprite.y + 39, (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
       }
     });
     this.allies.forEach((a, i) => {
@@ -2218,9 +2234,9 @@ class GameScene extends Phaser.Scene {
       a.bar.clear();
       if (!a.dead) {
         const bw = 56;
-        a.bar.fillStyle(0x000000, 0.55); a.bar.fillRect(a.sprite.x - bw / 2, a.sprite.y + 24, bw, 8);
+        a.bar.fillStyle(0x000000, 0.55); a.bar.fillRect(a.sprite.x - bw / 2, a.sprite.y + 36, bw, 8);
         a.bar.fillStyle(0x3ddc6e, 1);
-        a.bar.fillRect(a.sprite.x - bw / 2 + 1, a.sprite.y + 25, (bw - 2) * Math.max(0, a.hp / a.maxHp), 6);
+        a.bar.fillRect(a.sprite.x - bw / 2 + 1, a.sprite.y + 37, (bw - 2) * Math.max(0, a.hp / a.maxHp), 6);
       }
     });
     for (const sk of this.equippedSkills()) {
@@ -2250,8 +2266,9 @@ class GameScene extends Phaser.Scene {
     this.refreshBattleUi();
   }
   damageNumber(x: number, y: number, text: string, color = '#ffffff', big = false): void {
+    x += (Math.random() - 0.5) * 56; // QA-023 stagger simultaneous numbers
     const t = this.add.text(x, y, text, {
-      fontFamily: 'Malgun Gothic, sans-serif', fontSize: big ? '36px' : '24px', fontStyle: 'bold',
+      fontFamily: 'Malgun Gothic, sans-serif', fontSize: big ? '30px' : '21px', fontStyle: 'bold',
       color, stroke: '#20140a', strokeThickness: 5,
     }).setOrigin(0.5).setDepth(6000).setScale(big ? 1.7 : 1.35);
     this.tweens.add({ targets: t, scale: big ? 1.15 : 1, duration: 130, ease: 'Back.easeOut' });
@@ -2521,7 +2538,7 @@ class GameScene extends Phaser.Scene {
   }
   endBattleCleanup(): void {
     this.battleId++;
-    if (this.battlePoi?.alive) { this.battlePoi.sprite.setVisible(true); this.battlePoi.label.setVisible(true); }
+    for (const pp of this.pois) if (pp.alive) { pp.sprite.setVisible(true); pp.label.setVisible(true); }
     for (const f of this.foes) {
       f.sprite.destroy(); f.bar.destroy(); f.name.destroy();
       (f as unknown as { shadow?: Phaser.GameObjects.Ellipse }).shadow?.destroy();
@@ -2777,11 +2794,11 @@ class GameScene extends Phaser.Scene {
       if (this.keys.right.isDown || this.keys.right2.isDown) vx += 1;
       if (this.keys.up.isDown || this.keys.up2.isDown) vy -= 1;
       if (this.keys.down.isDown || this.keys.down2.isDown) vy += 1;
-      if (vx || vy) this.moveTarget = null;
+      if (vx || vy) { this.moveTarget = null; this.questMove = false; this.interactWait = false; }
       else if (this.moveTarget) {
         const dx = this.moveTarget.x - this.hero.x, dy = this.moveTarget.y - this.hero.y;
         const d = Math.hypot(dx, dy);
-        if (d < 12) this.moveTarget = null;
+        if (d < 12) { this.moveTarget = null; if (this.questMove) { this.questMove = false; this.interactWait = true; this.toast('목표에 도착했다. 버튼을 눌러 진행하자'); } }
         else { vx = dx / d; vy = dy / d; }
       }
     }
@@ -2812,21 +2829,24 @@ class GameScene extends Phaser.Scene {
     this.hero.setDepth(this.hero.y);
     // pet follows
     const petTx = this.hero.x - this.facing * 48, petTy = this.hero.y + 10;
-    this.pet.x += (petTx - this.pet.x) * Math.min(1, dt * 4);
+    const petDx = (petTx - this.pet.x) * Math.min(1, dt * 4);
+    this.pet.x += petDx;
     this.pet.y += (petTy - this.pet.y) * Math.min(1, dt * 4) - (moving ? Math.abs(Math.sin(this.walkPhase * 1.4)) * 0.6 : 0);
     this.pet.setDepth(this.pet.y);
-    this.pet.setFlipX(this.facing < 0);
+    if (Math.abs(petDx) > 0.35) this.petDir = petDx > 0 ? 1 : -1; // QA-024 hysteresis
+    this.pet.setFlipX(this.petDir < 0);
     this.playChar(this.pet, moving ? (running ? 'run' : 'walk') : 'idle');
     this.followers.forEach((f, i) => {
       const tx = this.hero.x - this.facing * (62 + i * 44), ty = this.hero.y + 12 + i * 6;
-      f.img.x += (tx - f.img.x) * Math.min(1, dt * 3.2);
+      const fdx = (tx - f.img.x) * Math.min(1, dt * 3.2);
+      f.img.x += fdx;
       f.img.y += (ty - f.img.y) * Math.min(1, dt * 3.2);
       f.img.setDepth(f.img.y);
-      f.img.setFlipX(this.facing < 0);
+      if (Math.abs(fdx) > 0.35) f.img.setFlipX(fdx < 0);
       this.playChar(f.img, moving ? (running ? 'run' : 'walk') : 'idle');
     });
     // auto hunt: head to nearest alive monster (not boss)
-    if (this.save.autoHunt && !this.moveTarget && !this.dialogueOpen && !this.modalOpen()) {
+    if (this.save.autoHunt && !this.moveTarget && !this.questMove && !this.interactWait && !this.dialogueOpen && !this.modalOpen()) {
       const targets = this.pois.filter(pp => pp.kind === 'monster' && pp.alive && pp.regionId === this.currentRegion().id && time > pp.cooldownUntil)
         .sort((a, b) => Math.hypot(a.x - this.hero.x, a.y - this.hero.y) - Math.hypot(b.x - this.hero.x, b.y - this.hero.y));
       if (targets.length) this.moveTarget = { x: targets[0].x, y: targets[0].y + 40 };
@@ -2839,7 +2859,8 @@ class GameScene extends Phaser.Scene {
     for (const p of this.pois) {
       if (!p.alive) continue;
       const d = Math.hypot(p.x - this.hero.x, p.y - this.hero.y);
-      if ((p.kind === 'monster' || p.kind === 'boss') && d < 98 && time > p.cooldownUntil && !this.dialogueOpen && !this.modalOpen()) {
+      if ((p.kind === 'monster' || p.kind === 'boss') && d < 98 && time > p.cooldownUntil && !this.dialogueOpen && !this.modalOpen()
+        && !((this.questMove || this.interactWait) && this.save.quest !== 'hunt' && this.save.quest !== 'boss')) {
         if (p.kind === 'boss' && p.regionId === 'meadow' && this.save.quest !== 'boss') {
           if (this.save.quest !== 'light' && this.save.quest !== 'done') {
             this.toast('수호자가 잠들어 있다. 먼저 몬스터를 처치하자'); p.cooldownUntil = time + 5000;
