@@ -116,3 +116,7 @@
 - [QA_MOBILE_REGRESSION_20261227.md](./QA_MOBILE_REGRESSION_20261227.md): QA-032~035, T55~61 및 QA-020 추가 근거. 사용자 실기기 캡처(전투 결과/가방 22개)·제한된 독립 실제 플레이·최신 소스 후보를 구분. 가방 한 화면 중심 사용자 결정 반영. 정확한 실행 SHA/최신 동일 빌드 실기기 재검증 남음.
 - [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md): Knighthood, Diablo Immortal, Torchlight: Infinite, AFK Journey, Sword x Staff 등 공개 UI 사례 기반의 독자적 설계 요구사항. 모든 화면(타이틀/모험/캐릭터/가방/동료/퀘스트/지도·던전/전투·결과/온라인/설정/대화·방치 등) 포함. 레퍼런스 직접 설치 플레이는 하지 않음.
 - ROADMAP Phase 7.1은 Phase 7 출시 전 서브페이즈, BACKLOG 기존 ID에 추가 작업/테스트 연결. Muse: 최신 원본/문서/레퍼런스 확인→공통 디자인/가방 우선→모든 메뉴→실제 모바일 회귀→구현 커밋/배포/문서 갱신. ChatGPT/Tomi 독립 QA 후 승인. 기존 6/6.9 및 저장·온라인 기능 보존, P0 우선. 소스/배포/세이브 직접 수정 없음.
+
+### 2026-12-27 — ChatGPT / Muse 실행 프롬프트 중앙화 및 페이즈 경계 확정
+- [PHASE_7_1_MOBILE_UI_UX_PROMPT.md](./PHASE_7_1_MOBILE_UI_UX_PROMPT.md)을 main에 등록, AGENTS.md 및 MASTER_PROMPT/ROADMAP/BACKLOG/레퍼런스에 연결. 모바일 뷰포트/타이포/터치/가방/모달/전투 표시 기준 및 모든 화면 QA를 한 실행 지침에서 읽는다.
+- Phase 7 QA → 7.1 UI 교정 → 7 통합 회귀/출시 게이트. 기존 4.5 저장, 5 네트워크, 6.9 게임 로직은 기존 ID에서 한 번만 수정하며 7.1과 중복 개발 금지. 최신 배포/원본에 이미 적용된 변경은 보존하고 미충족 UI만 보완·검증한다. 문서만 등록, 실제 코드 수정·실기기 테스트는 미수행.
