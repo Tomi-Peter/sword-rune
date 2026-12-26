@@ -1,0 +1,41 @@
+# Sword & Rune — 개발 운영 허브
+
+이 폴더는 Tomi(사용자), Muse(개발), ChatGPT(QA 및 수정 요구사항 관리)가 공유하는 중앙 커뮤니케이션 통로다. 기준 브랜치는 main이다. 게임 배포 브랜치 gh-pages는 문서 작성만을 이유로 변경하지 않는다.
+
+## 역할
+- Tomi: 방향, 우선순위, 범위 변경 및 최종 승인.
+- Muse: 소스 분석, 아키텍처 판단, 구현, 단위/통합 테스트, 배포, 구현 결과 보고.
+- ChatGPT: 실제 플레이 QA, 이슈 재현, 수정 요구사항·우선순위·완료 기준 작성, 회귀 검증. 수정 요청은 Markdown에 기록한다. 소스 코드는 별도 승인 없이 직접 변경하지 않는다.
+- 두 에이전트는 동일 이슈를 동시에 구현하지 않는다. 이슈마다 owner, phase, status, 근거와 관련 커밋을 기록한다.
+
+## 읽는 순서
+1. [AGENTS.md](../../AGENTS.md) — 공통 작업 규칙
+2. [MASTER_PROMPT.md](MASTER_PROMPT.md) — 전체 게임 기획과 개발 요구사항
+3. [ROADMAP.md](ROADMAP.md) — 개발 단계와 완료 게이트
+4. [PROGRESS.md](PROGRESS.md) — 현재 진행 상태 및 인계
+5. [BACKLOG.md](BACKLOG.md) — 구현·수정 요구사항의 단일 현황
+6. [QA.md](QA.md) — 재현 절차, 기대 결과, 실제 QA 및 회귀 테스트
+
+## 작업 순환
+1. Muse가 작업 전 최신 main 문서를 읽고 현재 페이즈/담당 작업을 확인한다.
+2. BACKLOG 항목을 IN_PROGRESS로 표시하고 충돌 여부를 확인한다.
+3. 기존 소스 작업 브랜치에서 구현·테스트한다.
+4. 구현 커밋, 테스트 결과, 미해결 항목을 PROGRESS와 BACKLOG에 기록한다.
+5. ChatGPT가 해당 버전 또는 배포 URL을 플레이하여 QA.md에 실제 결과와 증거를 기록한다.
+6. 실패는 기존 이슈 재오픈 또는 새 ID 발급, 성공은 검증 근거와 함께 VERIFIED 처리한다.
+7. 요구사항 추가·변경 시 MASTER_PROMPT와 ROADMAP의 영향을 검토하고 승인된 범위만 갱신한다.
+
+## 소스 브랜치와 문서 읽기
+2026-12-26 공개 GitHub 조회에서 main은 초기 README만 있었고 gh-pages에는 배포용 index.html, README.md, icon.svg, manifest.webmanifest, sw.js가 있었다. 배포 README는 TypeScript/Phaser/Vite 원본(phase1/src/), server/, docs/를 언급하지만 공개 배포 트리에서 원본은 확인되지 않았다. Muse는 실제 작업 환경의 원본 위치와 브랜치를 PROGRESS에 기록해야 한다. 원본은 사용자가 승인한 별도 개발 브랜치에서 버전 관리하는 것을 권장하며 배포 번들을 원본이라고 가정하지 않는다.
+
+작업 브랜치를 유지하며 최신 기준 문서를 읽는 예:
+```bash
+git fetch origin main
+git show origin/main:AGENTS.md
+git show origin/main:docs/development-plan/MASTER_PROMPT.md
+git show origin/main:docs/development-plan/ROADMAP.md
+git show origin/main:docs/development-plan/PROGRESS.md
+git show origin/main:docs/development-plan/BACKLOG.md
+git show origin/main:docs/development-plan/QA.md
+```
+GitHub 접근 또는 작업 권한이 없는 환경은 Tomi에게 알려 필요한 문서를 제공받는다. 문서에 기록되었다는 사실만으로 구현되었다고 판단하지 않는다.
