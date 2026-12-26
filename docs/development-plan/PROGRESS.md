@@ -52,3 +52,15 @@
 - 6개 메뉴의 실제 클릭 전환 확인(PASS). 모달 전체/가시 높이: 캐릭터 1814/724, 퀘스트 2051/724, 온라인 1130/724; 초기 닫기 버튼 비가시, 설정 388/388, 빈 가방 327/327, 동료 449/449. 잠금과 활성 버튼 CSS 동일, 설정 닫기 후 강조 잔류, Escape 닫기 미작동, 이름표 겹침 및 잔상 관찰. 세로 형태 500×860 전환 순간 중앙 맵 약 40% 표시(안정된 세로/실기기 추가 검증 필요).
 - QA.md RUN-003 및 QA-018~021, T33~38 추가. BACKLOG UI-001~004/ART-001/FIX-002/REL-001 갱신. 기존 QA-010 등 중복 생성하지 않음.
 - 현재 Phase 5 게임 코드는 변경하지 않음. Phase 6 필수 UI/UX 및 비주얼 개선으로 배정. 초기화 위험 표시/데이터 검증은 4.5 범위. 실제 모바일, 장비가 있는 가방, 전투 중 프레이밍/자동 사냥은 후속 재검증.
+
+### 2026-12-26 — Muse / Phase 6 + RUN-002·003 적용 + Supabase + develop 브랜치
+- 시작 기준: main 관리 문서 전체(AGENTS.md, README/MASTER_PROMPT/ROADMAP/PROGRESS/BACKLOG/QA) 및 RUN-002·RUN-003 확인. gh-pages b134333.
+- 실제 개발 원본: Muse 워크스페이스 `~/workspace/sword-rune/` (phase1/ 클라이언트, server/ Node 서버, assets/ 바이너리 에셋, docs/). GitHub 작업 브랜치 **develop** 신규 생성(main에서 분기), 소스 스냅샷 커밋 `6f6c77cb2440184c5b658929f35f740bc2ff41a2` (53개 텍스트 파일: phase1/src, 빌드 설정, QA 스크립트, server/, docs/, supabase/migrations). 바이너리 에셋 45개는 커넥터 UTF-8 제한으로 제외, ASSETS_MANIFEST.txt에 목록 기록. 비밀키/.env/node_modules 제외.
+- Supabase: 무료 프로젝트 **sword-rune**, Seoul **ap-northeast-2**, Project URL https://dmapbchobhcakdxnilod.supabase.co, ref dmapbchobhcakdxnilod, publishable key는 클라이언트 코드(phase1/src/online.ts SUPABASE_PUBLISHABLE_KEY)에만 기록. 비밀키/DB 비밀번호 기록 없음. GitHub Tomi-Peter/sword-rune 연결, production branch main. 스키마 마이그레이션 `supabase/migrations/20261226234000_sword_rune_online.sql` (sr_players/sr_coop_sessions + RLS) main에 반영해 GitHub 연동으로 적용되게 함. 적용 전 REST 확인 결과: 테이블 없음(PGRST205) — 마이그레이션 적용 후 재확인 필요.
+- Phase 6 구현 (IMPLEMENTED, ChatGPT VERIFIED 대기): 타이틀 화면, 지역/보스 배너, 황동·양피지·청록 UI, SVG 아이콘(내비/스킬/아이템/재화), 메뉴 고정 헤더·닫기+내부 스크롤, 캐릭터 탭(능력치 전신/직업·전직/스킬 트리 노드), 가방 그리드+필터+등급 테두리+비교, 동료 초상 카드, 퀘스트 종류 탭+진행바+지역 이동 탭, 가로 좌우 분할, 동료 솜이 비숑 프리제 에셋, 접촉 그림자, 베이크 프레임 선명도 0.5→0.75, Escape 닫기/aria, 닫기 후 모험 강조 복귀, disabled 스타일 구분.
+- RUN-002 수정: QA-015 협동 던전 파티 2인 이상 필수(UI 비활성+권위 로직 동일 검증), QA-016 로컬 시뮬레이션 보상 실제 세이브 미반영(테스트 모드 명시), QA-004 방치 모달 revision 변경 시 재계산. QA-017 실시간 협동 플레이/Edge Function 권위 판정은 미해결(NET-001).
+- Supabase 어댑터 구현: 온라인 화면 'Supabase 실서버로 연결' 버튼, 게스트/가입/로그인, 서버 저장/불러오기, 친구 코드, 파티 생성/합류/초대, 공유 월드 위치, 협동 정산 기록. 협동 판정은 아직 클라이언트 resolveCoopDungeon + 세션 기록이며 Edge Function 이전이 잔여.
+- 테스트: 단위 29/29 PASS. Playwright 390×844 Phase 1·2·3·4·5·6 및 QA fixes 전부 PASS, 콘솔 에러 0(Phase 5 폴백 검증용 의도적 WebSocket 에러 1건 제외), 가로 844×390 오버플로 0. Phase 5 시뮬레이션 협동 골드 변화 0 확인(QA-016). 헤드리스 FPS 탐험 20/전투 16(소프트웨어 렌더링, 실기기 60FPS 미확인).
+- 배포: gh-pages 커밋 `47bc76cece420e1cb660ff3c3c6a5c20a9db7783`, https://tomi-peter.github.io/sword-rune/?r=6 HTTP 200, 라이브/로컬 index.html SHA-256 `43f9b894…` 일치.
+- 미해결: Supabase 마이그레이션 적용 확인 및 실제 2클라이언트 실온라인 검증(T20~24), Edge Function 권위 판정, 손그림 프레임 시트, 실기기 성능/사운드/PWA 설치, GP-002/004~007/012(Phase 6.9).
+- 다음: ChatGPT RUN-003 재검증(UI-001~004/ART-001) 및 Supabase 실온라인 QA. Muse는 Phase 6.9 착수 전 사용자 승인 대기.
