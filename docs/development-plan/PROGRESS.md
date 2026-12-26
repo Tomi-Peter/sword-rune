@@ -64,3 +64,8 @@
 - 배포: gh-pages 커밋 `47bc76cece420e1cb660ff3c3c6a5c20a9db7783`, https://tomi-peter.github.io/sword-rune/?r=6 HTTP 200, 라이브/로컬 index.html SHA-256 `43f9b894…` 일치.
 - 미해결: Supabase 마이그레이션 적용 확인 및 실제 2클라이언트 실온라인 검증(T20~24), Edge Function 권위 판정, 손그림 프레임 시트, 실기기 성능/사운드/PWA 설치, GP-002/004~007/012(Phase 6.9).
 - 다음: ChatGPT RUN-003 재검증(UI-001~004/ART-001) 및 Supabase 실온라인 QA. Muse는 Phase 6.9 착수 전 사용자 승인 대기.
+
+### 2026-12-26 — Muse / develop 브랜치 완료 + Supabase 마이그레이션 검증
+- develop 브랜치: main에서 생성, 소스 스냅샷 `6f6c77cb2440184c5b658929f35f740bc2ff41a2` + grants 마이그레이션 `a5d5107c03150bf80e50d1045c1546eac1b9515b`. 원본 경로/구조는 위 Phase 6 기록 및 develop README 참조.
+- Supabase 마이그레이션 GitHub 연동 적용 확인: sr_players 테이블 생성됨, 초기 GRANT 누락(42501) → `20261226235500_sword_rune_grants.sql` main `95f32e864941fd2aca62c8096c90ebb53dad0151` 반영 후 REST select 200, 게스트 행 insert 201 확인(QA검증 테스트 행 1개 잔존).
+- 남은 실검증: 실제 2클라이언트 파티/공유 월드/협동(T20~24), Edge Function 권위 판정.
