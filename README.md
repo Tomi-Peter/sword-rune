@@ -1,7 +1,7 @@
-# 검과 룬 — 새벽의 등대 (Phase 3 Content Expansion)
+# 검과 룬 — 새벽의 등대 (Phase 4 Polish & Release)
 
 TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG.
-단일 HTML 파일로 배포되며 에셋이 인라인되어 있다.
+단일 HTML 파일로 배포되며 에셋이 인라인되어 있다. PWA 매니페스트·서비스 워커로 설치와 오프라인 플레이를 지원한다.
 
 ## Phase 1 Vertical Slice
 - 마을 + 새벽 초원 탐험 (탭 이동 / WASD, 카메라 추적, 충돌, 안개, 미니맵)
@@ -31,3 +31,12 @@ TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG.
 - 세이브 v3 마이그레이션 (Phase 1·2 세이브 호환), 지역 클리어에 따른 방치 보상 증가
 
 플레이: https://tomi-peter.github.io/sword-rune/
+
+## Phase 4 Polish & Release
+- 프레임 애니메이션: Idle/Walk/Run/Attack/Cast/Skill/Hit/Dodge/Victory/Defeat (주인공·동료·몬스터·보스)
+- 전투 타격감: 히트스톱, 화면 흔들림, 슬래시·파티클·충격파, 투사체, 잔상, 치명타 강조, 회피
+- 성능: 화면 밖 컬링, 안개 텍스처 지역 단위 축소, 전투 UI 갱신 스로틀, 자동 품질 조절과 저사양 모드, FPS 표시
+- UI/UX: 가로/세로 화면 대응, Safe Area, 설정에서 품질·흔들림·FPS 조절
+- 밸런스: 시뮬레이션 기반 보스·지역 몬스터 체력/공격 상향
+- PWA: manifest + service worker + 설치 버튼, 오프라인 플레이
+- 세이브 v4 마이그레이션 (Phase 1·2·3 세이브 호환)
