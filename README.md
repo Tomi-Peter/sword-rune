@@ -47,3 +47,10 @@ TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG.
 - 서버 권위 구조: 캐릭터 검증, 협동 판정·보상 서버 정산 (로컬 권위 시뮬레이션 기본, 실서버 URL 입력 시 WebSocket 전환, 연결 실패 시 로컬 폴백)
 - 백엔드 코드: Node.js REST + WebSocket (`server/`), Render 배포 설정(`render.yaml`) 보존. 무료 인프라 기준 문서는 `docs/Phase45Architecture.md` (Supabase Free 우선 검토)
 - 세이브 v5 마이그레이션 (Phase 1~4 세이브 호환)
+
+## Phase 6 Visual Overhaul + Supabase (2026-12-26)
+- 타이틀 화면, 지역/보스 배너, 황동·양피지 UI, SVG 아이콘, 메뉴 탭/그리드/분할 (GP-008-A)
+- 동료 솜이 비숑 프리제 에셋, 접촉 그림자, 베이크 프레임 선명도 상향
+- Supabase 무료 프로젝트 sword-rune (Seoul ap-northeast-2) 어댑터: 온라인 화면에서 연결
+- 협동 던전 파티 2인 이상 필수, 로컬 시뮬레이션 보상 실제 세이브 미반영
+- 소스 브랜치: develop / 관리 문서: main docs/development-plan/
