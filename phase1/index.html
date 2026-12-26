@@ -438,3 +438,13 @@
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
+
+<style>
+/* RUN-008 residuals (Phase 7.1) */
+.emptyBag{grid-column:1/-1;text-align:center;padding:22px 10px;font-size:13px;font-weight:700;color:#6b5836;background:rgba(255,255,255,.45);border:1.5px dashed rgba(138,109,47,.55);border-radius:12px;line-height:1.6}
+.dangerBtn{background:linear-gradient(#b23a2e,#7e241b)!important;border-color:#5c1710!important;color:#fff!important}
+.skillBtn .ic svg,.invCard .itemIc svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.battle #toast{top:calc(198px + env(safe-area-inset-top))}
+@media (orientation:landscape) and (max-height:500px){body.battle #toast{top:calc(152px + env(safe-area-inset-top))}}
+button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
+</style>

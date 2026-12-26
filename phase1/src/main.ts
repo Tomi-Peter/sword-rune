@@ -1282,6 +1282,12 @@ class GameScene extends Phaser.Scene {
     }
     const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => this.showFullMap(); }
     $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.hideModal(); };
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const sheet = document.getElementById('itemSheet');
+      if (sheet?.classList.contains('open')) { this.hideItemSheet(); return; }
+      if (this.modalOpen()) this.hideModal();
+    });
     document.querySelectorAll('.navBtn').forEach(btn => {
       (btn as HTMLButtonElement).onclick = () => {
         sfx.ensure(); sfx.tone(520, 0.08, 'sine', 0.06);
@@ -1772,6 +1778,8 @@ class GameScene extends Phaser.Scene {
         <p style="margin-top:14px"><b>패시브</b></p><div class="skillTree">${passives}</div>`;
     }
     this.showModal(`토미 · ${this.className()}`, this.battleNoticeHtml() + tabs + body);
+    if (this.inBattle) document.querySelectorAll('[data-invest],[data-eqskill],[data-eqpassive],[data-preset-apply],[data-spec-pick],#presetEntry,#specEntry')
+      .forEach(b => { (b as HTMLButtonElement).disabled = true; });
     this.bindTabs(id => { this.heroTab = id as typeof this.heroTab; this.classDetail = null; this.showHeroPanel(); });
     document.querySelectorAll('[data-pick-class]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
@@ -1998,7 +2006,7 @@ class GameScene extends Phaser.Scene {
         <span class="nm">${it.name}</span>
         <span class="delta ${equipped ? 'deltaUp' : delta >= 0 ? 'deltaUp' : 'deltaDown'}">${equipped ? '장착 중' : `${delta > 0 ? '↑+' : delta < 0 ? '↓' : '='}${delta}점`}</span>
       </button>`;
-    }).join('') : '<p>해당 종류의 장비가 없다. 몬스터를 처치하면 장비를 얻을 수 있다.</p>';
+    }).join('') : '<p class="emptyBag">해당 종류의 장비가 없다.<br>몬스터를 처치하면 장비를 얻을 수 있다.</p>';
     const filterOptions = [['all', '전체'], ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string])]
       .map(([id, label]) => `<option value="${id}" ${this.bagFilter === id ? 'selected' : ''}>${label}</option>`).join('');
     const sortOptions = [['score', '전투력순'], ['grade', '등급순'], ['plus', '강화순'], ['name', '이름순']]
@@ -2362,7 +2370,7 @@ class GameScene extends Phaser.Scene {
       <div class="row">
         <button class="equipBtn" id="shakeToggle">화면 흔들림 ${this.save.shakeFx ? 'ON' : 'OFF'}</button>
         <button class="equipBtn" id="fpsToggle">FPS 표시 ${this.save.showFps ? 'ON' : 'OFF'}</button>
-        <button class="equipBtn" id="saveReset">처음부터 (위험)</button>
+        <button class="equipBtn dangerBtn" id="saveReset">⚠ 처음부터 초기화 (위험)</button>
       </div>`);
     $('soundToggle').onclick = () => {
       this.save.sound = !this.save.sound; sfx.enabled = this.save.sound;
