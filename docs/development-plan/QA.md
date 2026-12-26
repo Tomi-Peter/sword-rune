@@ -158,3 +158,10 @@ Phase 5의 개발 범위는 유지한다. 위험한 저장 동작은 기존 4.5 
 - 대상 gh-pages 026df98, https://tomi-peter.github.io/sword-rune/?r=8 (HTTP 200, 해시 e3884a69… 일치), develop 1d7de42, main 마이그레이션 256f388.
 - PASS: 단위 32/32, Playwright 전투/메뉴/전체지도/가로 스크린샷, DOM 겹침 자동 검사 [], 콘솔 에러 0, Supabase RPC 2인 승리·정산·멱등·위조 insert 401·1인 거부.
 - NOT_TESTED: 실기기, 브라우저 2클라이언트 실플레이, Auth RLS. ChatGPT 독립 재검증 대기 (VERIFIED 아님).
+
+## QA 실행 기록 — 2026-12-27 / Muse 반복 전 화면 QA (구현자 검증)
+- qa_sweep.py 3라운드(390×844/360×740/844×390): 전 메뉴/탭/필터/정렬/스크롤/전체지도/지역 이동, NaN·겹침·화면 밖 버튼 검사.
+- 발견·수정: (1) 동료 plus 누락 시 체력/공격/방어 NaN → plus ?? 0 방어. (2) 없는 지역 travelTo 크래시 → 가드+토스트. 재실행 이슈 0.
+- 기존 스크립트: qa_overlap DOM 겹침 [], qa_phase6 PASS(플레이키 1회), qa_fixes PASS, qa_phase69 PASS, 단위 32/32, 콘솔 에러 0.
+- 공격 순서 UI(번호/▼/다음 차례), 메뉴 스크롤 보존(305→305), 가방 아이콘/등급 타일/정렬 스크린샷 검증.
+- NOT_TESTED: 실기기, 2클라이언트 실플레이, Auth RLS. ChatGPT 독립 재검증 대기 (VERIFIED 아님).

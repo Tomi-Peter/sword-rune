@@ -101,3 +101,13 @@
 - 검증: 단위 32/32 PASS(플레이키 봇 테스트 안정화 포함), Playwright 390×844 전투(사막 정예)/메뉴(캐릭터·동료·퀘스트·지도·전체지도)/가로 844×390 스크린샷 눈 검수, DOM 겹침 자동 검사 [] (profile/gold/minimap/region/atb/battleBtns/battleLeft/fps/nav pairwise), 콘솔 에러 0.
 - 배포: gh-pages 026df989053c27dd464ac18476010d7ce589fb41, https://tomi-peter.github.io/sword-rune/?r=8 HTTP 200, 라이브/로컬 SHA-256 e3884a6915c9… 일치. develop 1d7de42086559746a5d51f9ab4c59bd9363aa9d3.
 - 미확인/잔여: 실기기 터치/60FPS/사운드/PWA, 브라우저 2클라이언트 실플레이(REST/RPC 2계정은 PASS), Auth RLS 강화(게스트 모델 유지), 손그림 프레임 시트, ChatGPT 독립 재검증.
+
+### 2026-12-27 — Muse / 스크린샷 수정 + 공격 순서 + 스크롤 보존 + 가방 아이콘 + 반복 QA (IMPLEMENTED, ChatGPT VERIFIED 대기)
+- 규칙 확정(사용자): 항상 수정은 GitHub에 추가 기록한다.
+- 사용자 스크린샷 수정: 전투 토스트 한 줄 말줄임 배너로 축소(몬스터 가림 제거), 몬스터 이름표/HP바 세로 스태거로 겹침 제거, 아군 피격 이펙트 빨간 실루엣(setTintFill) → 연한 틴트(setTint 0xffc4b8, 80ms), 젬/룬 정수 소수점(235.5) 버그 수정(방치 정수 floor, 세이브 마이그레이션 gold/essence/exp floor, HUD floor 표시).
+- 행동 게이지 → '공격 순서'로 개명: 게이지 충전 ETA 순으로 순위 번호 배지(1~N), 다음 차례 ▼ 화살표+금색 강조+확대, '다음 차례: 이름' 표시, 순위 슬롯 균등 배치.
+- 메뉴 스크롤 튕김 수정: showModal이 같은 패널 재렌더 시 scrollTop 보존(동료 강화 연속 클릭 등 전 메뉴 공통). Playwright 검증 scrollTop 305→305 유지.
+- 가방 아이템 그림: 슬롯별 채색 SVG 아이콘(검/지팡이/활 구분, 투구/갑옷/신발/반지/목걸이), 등급별 아이콘 타일 배경+테두리, 강화 +N 배지, 장착 슬롯 아이콘, 3열 그리드, 정렬(전투력/등급/강화/이름)+슬롯 필터로 스크롤 축소. 옵션 누락 시 NaN 방어(opt ?? 0).
+- 반복 QA(qa_sweep.py 신규): 390×844/360×740/844×390 3라운드, 전 메뉴(캐릭터/가방/동료/퀘스트/온라인/설정)+전 탭·필터·정렬 클릭+스크롤 하단+전체지도+전 지역 이동, NaN/undefined 텍스트·DOM 겹침·버튼 화면 밖 검사. 발견: 동료 plus 누락 시 체력 NaN, 없는 지역 travelTo 크래시(unlockText) → 둘 다 방어 수정 후 재실행 이슈 0. 기존 qa_overlap(DOM 겹침 []), qa_phase6(PASS, 1회 타이밍 플레이키 후 재실행 PASS), qa_fixes(PASS), qa_phase69(PASS), 단위 32/32 PASS, 콘솔 에러 0.
+- 배포: gh-pages 8ccbfef(공격순서/스크롤) → 229b7d8(가방 아이콘) → 621148c(QA 가드), https://tomi-peter.github.io/sword-rune/?r=10, 라이브/로컬 SHA-256 e3277612… (배포 후 확인). develop 637626b → 912f257(qa_sweep 포함).
+- 미확인/잔여: 실기기 터치/60FPS/사운드/PWA, 브라우저 2클라이언트 실플레이, Auth RLS, 손그림 프레임, ChatGPT 독립 재검증. 릴리스 판정 BLOCKED 유지.
