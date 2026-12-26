@@ -70,9 +70,10 @@
 - Supabase 마이그레이션 GitHub 연동 적용 확인: sr_players 테이블 생성됨, 초기 GRANT 누락(42501) → `20261226235500_sword_rune_grants.sql` main `95f32e864941fd2aca62c8096c90ebb53dad0151` 반영 후 REST select 200, 게스트 행 insert 201 확인(QA검증 테스트 행 1개 잔존).
 - 남은 실검증: 실제 2클라이언트 파티/공유 월드/협동(T20~24), Edge Function 권위 판정.
 
-
-### 2026-12-27 — Tomi / ChatGPT — 긴급 QA-022 및 전투 화면 QA-023~024
-- 사용자 초기화 후 던전에 남는 장애 보고. P0 FIX-003 신규 등록. 최신 확인 배포 gh-pages 47bc76cece420e1cb660ff3c3c6a5c20a9db7783 및 develop main.ts blob d906f771b0405f9be31a631e8e9cd531aac931fb 코드 확인: resetGame freshSave→reload, pagehide/visibilitychange→persist→기존 hero 좌표 재기록·revision 증가 가능. QA debug reset도 동일 위험. 독립 실제 초기화 재현은 미완료(사용자 세이브 삭제하지 않음).
-- Muse 인계: 현재 페이즈에 대한 최소 P0 핫픽스 및 격리 테스트 T39~41 우선. 쓰기 경합 및 LS/IDB/클라우드 분리·복구까지 검증. 구현 커밋/배포 이후 ChatGPT 독립 QA. 코드 직접 변경하지 않음.
-- 사용자 전투 화면의 텍스트/몹/버튼 가림, 펫 뒤를 보고 걷는 현상 추가 보고. QA-023/024, UI-005/ART-003, T42~45 문서화. 일반/보스/던전/협동 씬, 카메라·레이어·터치·이름표/HP·데미지, 펫 및 동료 이동 방향, 전투 동작/성능·회귀 검증. Phase 6 표시 문제를 기존 UI/ART와 통합하고 Phase 6.9 전투 게임성은 기존 GP 범위 유지.
-- QA 1~5 순서는 P0 검증 후 재개. 모든 신규 항목은 재현/수정/독립 검증 전 VERIFIED 금지.
+## Phase 6.9 (2026-12-26, Muse IMPLEMENTED, ChatGPT VERIFIED 대기)
+- GP-002 수동 집중 대상(적 클릭, 피해 +15%), GP-003 자동사냥 누적 표시·체력 30% 미만 안전 중지, GP-005 퀘스트 칩 자동이동 취소, GP-006 프리셋 적용 전 확인/포인트 미리보기, GP-007 동료 AI 모드(균형/공격/지원), GP-010 TTK 표시·도메인 밸런스 함수.
+- GP-012/GP-006(백로그) 심연 던전 5층 재설계: 층별 진행/층 보상/최종보스 종료/최고 층·클리어 기록/상위 난이도 4단계 해금/무한 심연 분리/나가기 선택.
+- 배포 https://tomi-peter.github.io/sword-rune/?r=69 HTTP 200, 라이브 해시 5918b479… 로컬 일치, gh-pages d9c569e8de0c44c42c65a0cf5e3e5d06982c9113, develop 6ae62e338ada0c1a3a2821022378d4a8a67bcf9c.
+- 테스트: 단위 31/31 PASS, Playwright qa_phase69 (던전 패널/1층/프리셋 확인/AI 모드/가로 오버플로 0, 콘솔 에러 0), Phase 6 회귀 PASS.
+- 미해결/미확인: 실제 2클라이언트 온라인, 실기기 60FPS/사운드, 손그림 프레임, 탐험 신규 콘텐츠 확장(GP-004 잔여), 장기 밸런스 실플레이.
+- 다음: Phase 7 독립 QA (ChatGPT).
