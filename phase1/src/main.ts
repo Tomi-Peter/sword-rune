@@ -402,6 +402,11 @@ class GameScene extends Phaser.Scene {
   isSaveLeader = true; leaderRetryTimer = 0;
   heroTab: 'stats'|'class'|'skill' = 'stats'; bagFilter: string = 'all'; bagSort: string = 'score'; questTab: string = 'main';
   selectedItemUid: string | null = null; partySel: string = 'ria'; lastRegionId: string = '';
+  // QA-036: preview candidate is separate from the actual class; tapping a
+  // candidate never switches. classDetail separates preset/specialization.
+  classPreview: ClassId | null = null;
+  classDetail: 'preset' | 'spec' | null = null;
+  panelScroll = 0;
   bagSetOpen = false;
   // QA-035: delayed battle-result callbacks are tokenised; a newer battle,
   // travel or reset invalidates older ones, and a result never covers an
@@ -457,10 +462,10 @@ class GameScene extends Phaser.Scene {
     }
     return counts;
   }
-  passiveBonus(): PassiveBonus {
+  passiveBonusFor(classId: ClassId, equipped: string[]): PassiveBonus {
     const b: PassiveBonus = { atkPct: 0, hpPct: 0, defPct: 0, critAdd: 0, spdAdd: 0 };
-    for (const id of this.save.equippedPassive) {
-      const def = PASSIVES.find(x => x.id === id); if (!def) continue;
+    for (const id of equipped) {
+      const def = PASSIVES.find(x => x.id === id); if (!def || def.classId !== classId) continue;
       const lv = this.save.skillLevels[id] ?? 0;
       b.atkPct += (def.atkPct ?? 0) * lv; b.hpPct += (def.hpPct ?? 0) * lv;
       b.defPct += (def.defPct ?? 0) * lv; b.critAdd += (def.critAdd ?? 0) * lv;
@@ -468,12 +473,65 @@ class GameScene extends Phaser.Scene {
     }
     return b;
   }
+  passiveBonus(): PassiveBonus { return this.passiveBonusFor(this.save.classId, this.save.equippedPassive); }
   classDef() { return CLASSES[this.save.classId]; }
-  className(): string {
-    const c = this.classDef();
-    if (this.save.advanced2[this.save.classId]) return c.secondName;
-    return this.save.advanced[this.save.classId] ? c.advancedName : c.name;
+  // QA-039: single stage-name source; base name never disappears.
+  stageNameOf(classId: ClassId): string {
+    const c = CLASSES[classId];
+    return this.save.advanced2[classId] ? c.secondName : this.save.advanced[classId] ? c.advancedName : c.name;
   }
+  stageLabelOf(classId: ClassId): string {
+    return this.save.advanced2[classId] ? '2차 전직' : this.save.advanced[classId] ? '1차 전직' : '기본';
+  }
+  statsFor(classId: ClassId, adv: boolean, adv2: boolean, equippedPassive: string[]): Stats {
+    return classStats(this.save.level, CLASSES[classId], this.equipBonus(),
+      this.passiveBonusFor(classId, equippedPassive), adv, setBonusFor(this.setCounts()),
+      adv2, specializationBonus(this.save.specialization));
+  }
+  // QA-038/040: exact switch outcome, computed before any mutation.
+  switchPlan(classId: ClassId) {
+    const learned = SKILLS.filter(k => k.classId === classId && (this.save.skillLevels[k.id] ?? 0) > 0);
+    const autoLearn = !learned.length && this.skillPoints().available > 0
+      ? SKILLS.find(k => k.classId === classId)! : null;
+    const actives = (autoLearn ? [autoLearn] : learned).slice(0, MAX_EQUIP_ACTIVE);
+    const passives = PASSIVES.filter(k => k.classId === classId && (this.save.skillLevels[k.id] ?? 0) > 0)
+      .slice(0, MAX_EQUIP_PASSIVE);
+    const after = this.statsFor(classId, !!this.save.advanced[classId], !!this.save.advanced2[classId],
+      passives.map(k => k.id));
+    return { actives, passives, autoLearn, after, spCost: autoLearn ? 1 : 0 };
+  }
+  // QA-040: exact preset outcome (SP, investments, equip lists) precomputed.
+  presetPlan(preset: BuildPresetId) {
+    const levels = { ...this.save.skillLevels };
+    let avail = this.skillPoints().available;
+    const changes: Array<{ id: string; from: number; to: number }> = [];
+    const invest = (id: string) => {
+      const from = this.save.skillLevels[id] ?? 0;
+      levels[id] = (levels[id] ?? 0) + 1; avail--;
+      const at = changes.find(c => c.id === id);
+      if (at) at.to = levels[id]; else changes.push({ id, from, to: levels[id] });
+    };
+    const actives = SKILLS.filter(k => k.classId === this.save.classId);
+    const order = buildPresetOrder(preset, actives.map(k => k.id));
+    for (let pass = 0; pass < 4; pass++) {
+      for (const id of order) {
+        const idx = actives.findIndex(k => k.id === id);
+        if (idx === 3 && !this.save.advanced[this.save.classId]) continue;
+        if (idx > 0 && (levels[actives[idx - 1].id] ?? 0) < 1) continue;
+        if ((levels[id] ?? 0) < MAX_SKILL_LEVEL && avail > 0) invest(id);
+      }
+    }
+    const equippedActive = order.filter(id => (levels[id] ?? 0) > 0).slice(0, MAX_EQUIP_ACTIVE);
+    const passives = PASSIVES.filter(k => k.classId === this.save.classId);
+    const passiveOrder = preset === 'survival' ? [...passives].reverse() : passives;
+    for (const passive of passiveOrder) {
+      if ((levels[passive.id] ?? 0) < 1 && avail > 0) invest(passive.id);
+    }
+    const equippedPassive = passiveOrder.filter(k => (levels[k.id] ?? 0) > 0)
+      .slice(0, MAX_EQUIP_PASSIVE).map(k => k.id);
+    return { levels, changes, spCost: this.skillPoints().available - avail, equippedActive, equippedPassive };
+  }
+  className(): string { return this.stageNameOf(this.save.classId); }
   unlocked(): string[] { return unlockedRegions(this.save.lighthouseLit, this.save.clearedBosses); }
   currentRegion() { return regionAtY(this.hero?.y ?? this.save.y); }
   addCounter(key: string, amount = 1): void {
@@ -1473,37 +1531,18 @@ class GameScene extends Phaser.Scene {
   }
   applyBuildPreset(preset: BuildPresetId): void {
     if (this.battleLocked('빌드 프리셋')) return;
-    const actives = SKILLS.filter(k => k.classId === this.save.classId);
-    const order = buildPresetOrder(preset, actives.map(k => k.id));
-    // invest in preset order while respecting the existing skill chain
-    for (let pass = 0; pass < 4; pass++) {
-      for (const id of order) {
-        const idx = actives.findIndex(k => k.id === id);
-        if (idx === 3 && !this.save.advanced[this.save.classId]) continue;
-        if (idx > 0 && (this.save.skillLevels[actives[idx - 1].id] ?? 0) < 1) continue;
-        if ((this.save.skillLevels[id] ?? 0) < MAX_SKILL_LEVEL && this.skillPoints().available > 0) {
-          this.save.skillLevels[id] = (this.save.skillLevels[id] ?? 0) + 1;
-        }
-      }
-    }
-    this.save.equippedActive = order.filter(id => (this.save.skillLevels[id] ?? 0) > 0).slice(0, MAX_EQUIP_ACTIVE);
-    const passives = PASSIVES.filter(k => k.classId === this.save.classId);
-    const passiveOrder = preset === 'survival' ? [...passives].reverse() : passives;
-    for (const passive of passiveOrder) {
-      if ((this.save.skillLevels[passive.id] ?? 0) < 1 && this.skillPoints().available > 0) {
-        this.save.skillLevels[passive.id] = 1;
-      }
-    }
-    this.save.equippedPassive = passiveOrder.filter(k => (this.save.skillLevels[k.id] ?? 0) > 0)
-      .slice(0, MAX_EQUIP_PASSIVE).map(k => k.id);
-    this.save.buildPreset = preset;
+    const plan = this.presetPlan(preset);
+    this.save.skillLevels = plan.levels;
+    this.save.equippedActive = plan.equippedActive;
+    this.save.equippedPassive = plan.equippedPassive;
+    this.save.buildPreset = preset; this.classDetail = null;
     sfx.quest(); this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
-    this.toast(`${BUILD_PRESETS[preset].name} 빌드 적용!`);
+    this.toast(`${BUILD_PRESETS[preset].name} 빌드 적용! (SP ${plan.spCost} 사용)`);
   }
   chooseSpecialization(id: SpecializationId): void {
     if (this.battleLocked('특화')) return;
     if (this.save.level < SPECIALIZE_LEVEL) { this.toast(`특화는 Lv.${SPECIALIZE_LEVEL}부터 선택 가능`); return; }
-    this.save.specialization = id;
+    this.save.specialization = id; this.classDetail = null;
     const st = this.stats(); this.save.hp = Math.min(st.maxHp, this.save.hp); this.save.mp = Math.min(st.maxMp, this.save.mp);
     sfx.levelUp(); this.persist(); this.refreshHud(); this.showHeroPanel();
     this.toast(`${SPECIALIZATIONS[id].name} 선택!`);
@@ -1523,17 +1562,17 @@ class GameScene extends Phaser.Scene {
   }
   switchClass(classId: ClassId): void {
     if (this.battleLocked('직업 전환')) return;
+    if (classId === this.save.classId) return;
     const before = this.stats();
     const hpRatio = this.save.hp / before.maxHp, mpRatio = this.save.mp / before.maxMp;
+    const plan = this.switchPlan(classId);
+    if (plan.autoLearn) this.save.skillLevels[plan.autoLearn.id] = 1;
     this.save.classId = classId;
-    // equip learned actives of the new class; auto-learn the first if points allow
-    let learned = SKILLS.filter(k => k.classId === classId && (this.save.skillLevels[k.id] ?? 0) > 0);
-    if (!learned.length && this.skillPoints().available > 0) {
-      const first = SKILLS.find(k => k.classId === classId)!;
-      this.save.skillLevels[first.id] = 1;
-      learned = [first];
-    }
-    this.save.equippedActive = learned.slice(0, MAX_EQUIP_ACTIVE).map(k => k.id);
+    this.classPreview = classId;
+    this.save.equippedActive = plan.actives.map(k => k.id);
+    // QA-038: equipped passives always belong to the current class;
+    // other classes' investments are kept, just not equipped.
+    this.save.equippedPassive = plan.passives.map(k => k.id);
     const after = this.stats();
     this.save.hp = Math.max(1, Math.round(after.maxHp * hpRatio));
     this.save.mp = Math.round(after.maxMp * mpRatio);
@@ -1617,23 +1656,100 @@ class GameScene extends Phaser.Scene {
             <button class="bigBtn" id="autoHuntBtn">자동 사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}</button>
           </div>
         </div></div>`;
+    } else if (this.heroTab === 'class' && this.classDetail) {
+      // QA-036: preset/specialization live in their own detail area.
+      if (this.classDetail === 'preset') {
+        const skillName = (id: string) => SKILLS.find(k => k.id === id)?.name ?? PASSIVES.find(k => k.id === id)?.name ?? id;
+        const rows = (Object.keys(BUILD_PRESETS) as BuildPresetId[]).map(id => {
+          const plan = this.presetPlan(id);
+          const invests = plan.changes.length
+            ? plan.changes.map(c => `${skillName(c.id)} Lv.${c.from}→${c.to}`).join(', ')
+            : '추가 투자 없음';
+          return `<div class="itemRow" data-preset-plan="${id}" data-sp="${plan.spCost}"><span>
+            <b>${BUILD_PRESETS[id].name}</b>${this.save.buildPreset === id ? ' · 현재' : ''}<br>${BUILD_PRESETS[id].desc}<br>
+            SP <b>${plan.spCost}개</b> 사용 (보유 ${pts.available}) · 투자: ${invests}<br>
+            장착 액티브: ${plan.equippedActive.map(skillName).join(', ') || '없음'} · 패시브: ${plan.equippedPassive.map(skillName).join(', ') || '없음'}</span>
+            <button class="equipBtn" data-preset-apply="${id}" ${this.inBattle ? 'disabled' : ''}>적용</button></div>`;
+        }).join('');
+        body = `<p><b>빌드 프리셋</b> · ${this.classDef().name} 기준 · 남은 SP ${pts.available}<br>
+          적용 전 실제 SP 소비와 투자·장착 결과를 그대로 표시한다. 기존 투자는 초기화되지 않는다.</p>${rows}
+          <div class="row"><button class="bigBtn" id="detailBack">직업·전직으로</button></div>`;
+      } else {
+        const locked = this.save.level < SPECIALIZE_LEVEL;
+        const rows = (Object.keys(SPECIALIZATIONS) as SpecializationId[]).map(id => {
+          const cur = this.save.specialization === id;
+          const after = classStats(this.save.level, this.classDef(), this.equipBonus(), this.passiveBonus(),
+            !!this.save.advanced[this.save.classId], setBonusFor(this.setCounts()),
+            !!this.save.advanced2[this.save.classId], specializationBonus(id));
+          return `<div class="itemRow"><span><b>${SPECIALIZATIONS[id].name}</b>${cur ? ' · 현재' : ''}<br>${SPECIALIZATIONS[id].desc}<br>
+            전투력 ${combatPower(s).toLocaleString()} → ${combatPower(after).toLocaleString()}</span>
+            <button class="equipBtn" data-spec-pick="${id}" ${locked || cur || this.inBattle ? 'disabled' : ''}>${cur ? '선택됨' : locked ? '잠김' : '선택'}</button></div>`;
+        }).join('');
+        body = `<p><b>특화</b> · Lv.${SPECIALIZE_LEVEL}부터 선택 (현재 Lv.${this.save.level}${locked ? `, ${SPECIALIZE_LEVEL - this.save.level}레벨 부족` : ''}) · 비용 없음, 언제든 변경 가능</p>${rows}
+          <div class="row"><button class="bigBtn" id="detailBack">직업·전직으로</button></div>`;
+      }
     } else if (this.heroTab === 'class') {
-      const adv = this.save.advanced[this.save.classId];
-      const classCards = (Object.values(CLASSES)).map(c => `
-        <div class="classCard ${this.save.classId === c.id ? 'current' : ''}">
+      // QA-036~040: compact candidate cards, preview-only selection,
+      // growth path with all unmet conditions, one next-action CTA.
+      const selId = this.classPreview ?? this.save.classId;
+      const sel = CLASSES[selId];
+      const isCurrent = selId === this.save.classId;
+      const adv1 = !!this.save.advanced[selId], adv2 = !!this.save.advanced2[selId];
+      const cards = Object.values(CLASSES).map(c => `
+        <button class="classPick ${selId === c.id ? 'selected' : ''} ${this.save.classId === c.id ? 'current' : ''}"
+          data-pick-class="${c.id}" aria-pressed="${selId === c.id}">
           <img src="${portraits[c.id]}" alt="">
-          <div><b>${this.save.advanced[c.id] ? c.advancedName : c.name}</b></div>
-          <div style="font-size:12px">${c.role}<br>${c.desc}</div>
-          <button class="equipBtn" data-class="${c.id}" ${this.save.classId === c.id ? 'disabled' : ''}>${this.save.classId === c.id ? '현재 직업' : '전환'}</button>
-        </div>`).join('');
-      body = `<p><b>직업 전환</b> (전투 중 불가) · 전직 계보: 기본 → ${this.classDef().advancedName} → ${this.classDef().secondName}</p>
-        <div class="classGrid">${classCards}</div>
-        <div class="row"><button class="bigBtn" id="advanceBtn" ${adv ? 'disabled' : ''}>${adv ? `전직 완료: ${this.className()}` : `전직하기 (Lv.${ADVANCE_LEVEL}, 골드 ${ADVANCE_GOLD})`}</button></div>
-        <div class="row"><button class="bigBtn" id="secondAdvanceBtn" ${this.save.advanced2[this.save.classId] ? 'disabled' : ''}>${this.save.advanced2[this.save.classId] ? `2차 전직 완료: ${this.className()}` : `2차 전직하기 (Lv.${SECOND_ADVANCE_LEVEL}, 골드 ${SECOND_ADVANCE_GOLD})`}</button></div>
-        <p>예상 처치 시간(일반몹 기준) 약 ${estimateTtk(this.stats().atk, 8, 220, this.stats().spd)}초 · 수동 집중 대상 피해 +15%</p><p style="margin-top:12px"><b>클래스 빌드 프리셋</b>${this.save.buildPreset ? ` · 현재 ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</p>
-        ${(Object.keys(BUILD_PRESETS) as BuildPresetId[]).map(id => `<div class="itemRow"><span><b>${BUILD_PRESETS[id].name}</b><br>${BUILD_PRESETS[id].desc}</span><button class="equipBtn" data-preset="${id}">적용</button></div>`).join('')}
-        <p style="margin-top:12px"><b>특화</b> (Lv.${SPECIALIZE_LEVEL}부터${this.save.specialization ? ` · 현재 ${SPECIALIZATIONS[this.save.specialization].name}` : ''})</p>
-        ${(Object.keys(SPECIALIZATIONS) as SpecializationId[]).map(id => `<div class="itemRow"><span><b>${SPECIALIZATIONS[id].name}</b><br>${SPECIALIZATIONS[id].desc}</span><button class="equipBtn" data-spec="${id}">${this.save.specialization === id ? '선택됨' : '선택'}</button></div>`).join('')}`;
+          <b>${c.name}</b><span>${c.role}</span>
+          <span class="classBadge">${this.save.classId === c.id ? '현재 · ' : ''}${this.stageLabelOf(c.id)}</span>
+        </button>`).join('');
+      const cond = (lv: number, gold: number, extra = '') => {
+        const lack: string[] = [];
+        if (this.save.level < lv) lack.push(`레벨 ${lv - this.save.level} 부족`);
+        if (this.save.gold < gold) lack.push(`골드 ${(gold - this.save.gold).toLocaleString()} 부족`);
+        return `Lv.${lv} · 골드 ${gold.toLocaleString()}${extra}${lack.length ? `<br><b class="lack">${lack.join(' · ')}</b>` : ''}`;
+      };
+      const node = (name: string, state: string, cls: string, detail: string) =>
+        `<div class="growthNode ${cls}"><b>${name}</b><span class="growthState">${state}</span><span>${detail}</span></div>`;
+      const advSkill = SKILLS.filter(k => k.classId === selId)[3];
+      const path = `<div class="growthPath">
+        ${node(sel.name, adv1 ? '완료 ✓' : '현재 단계', adv1 ? 'done' : 'now', sel.role)}
+        <span class="growthArrow">›</span>
+        ${node(sel.advancedName, adv1 ? (adv2 ? '완료 ✓' : '현재 단계') : (this.save.level >= ADVANCE_LEVEL && this.save.gold >= ADVANCE_GOLD ? '전직 가능' : '잠금'),
+          adv1 ? (adv2 ? 'done' : 'now') : '', cond(ADVANCE_LEVEL, ADVANCE_GOLD) + `<br>해금: ${advSkill.name} 학습 가능`)}
+        <span class="growthArrow">›</span>
+        ${node(sel.secondName, adv2 ? '현재 단계' : (adv1 && this.save.level >= SECOND_ADVANCE_LEVEL && this.save.gold >= SECOND_ADVANCE_GOLD ? '전직 가능' : '잠금'),
+          adv2 ? 'now' : '', cond(SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, adv1 ? '' : '<br>선행: 1차 전직 필요'))}
+      </div>`;
+      let preview = '', cta = '';
+      if (!isCurrent) {
+        const plan = this.switchPlan(selId);
+        preview = `<p class="classPreview"><b>${sel.name}</b> 미리보기 · 전투력 ${combatPower(s).toLocaleString()} → <b>${combatPower(plan.after).toLocaleString()}</b>
+          · 공격 ${s.atk}→${plan.after.atk} · 방어 ${s.def}→${plan.after.def} · 체력 ${s.maxHp}→${plan.after.maxHp}<br>
+          장착 스킬: ${plan.actives.map(k => k.name).join(', ') || '기본 공격만'}${plan.autoLearn ? ` · 첫 스킬 자동 학습 SP 1 사용` : ''} · 장비·전직 이력 유지</p>`;
+        cta = `<button class="bigBtn" id="classCta" ${this.inBattle ? 'disabled' : ''}>${sel.name}(으)로 전환</button>`;
+      } else if (!adv1 || !adv2) {
+        const second = adv1;
+        const lv = second ? SECOND_ADVANCE_LEVEL : ADVANCE_LEVEL;
+        const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
+        const ready = this.save.level >= lv && this.save.gold >= gold;
+        const after = this.statsFor(selId, true, second, this.save.equippedPassive);
+        preview = `<p class="classPreview">다음 전직 <b>${second ? sel.secondName : sel.advancedName}</b> · 전투력 ${combatPower(s).toLocaleString()} → <b>${combatPower(after).toLocaleString()}</b>
+          · 공격 ${s.atk}→${after.atk} · 방어 ${s.def}→${after.def} · 체력 ${s.maxHp}→${after.maxHp}
+          ${second ? '' : `<br>해금 스킬: ${advSkill.name} (SP로 학습)`} · HP/MP 전회복</p>`;
+        cta = `<button class="bigBtn" id="classCta" ${ready && !this.inBattle ? '' : 'disabled'}>${second ? '2차 ' : ''}전직하기 · 골드 ${gold.toLocaleString()}${ready ? '' : ' (조건 부족)'}</button>`;
+      } else {
+        preview = `<p class="classPreview"><b>${sel.name} · ${sel.secondName}</b> 최종 전직 완료 · 예상 처치 시간 약 ${estimateTtk(s.atk, 8, 220, s.spd)}초 · 수동 집중 피해 +15%</p>`;
+        cta = `<button class="bigBtn" id="classCta" disabled>최종 전직 완료</button>`;
+      }
+      body = `<p class="classTop">현재 <b>${this.classDef().name} · ${this.className()}</b> Lv.${this.save.level} · 골드 ${this.save.gold.toLocaleString()} · 남은 SP ${pts.available}</p>
+        <div class="classPickGrid">${cards}</div>
+        <p class="classSel"><b>${sel.name}</b> · ${sel.role} — ${sel.desc}</p>
+        ${path}${preview}
+        <div class="row">${cta}</div>
+        <div class="row classEntries">
+          <button class="equipBtn" id="presetEntry">빌드 프리셋${this.save.buildPreset ? ` · ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</button>
+          <button class="equipBtn" id="specEntry">특화${this.save.specialization ? ` · ${SPECIALIZATIONS[this.save.specialization].name}` : this.save.level < SPECIALIZE_LEVEL ? ` · Lv.${SPECIALIZE_LEVEL} 잠금` : ' · 선택 가능'}</button>
+        </div>`;
     } else {
       const actives = SKILLS.filter(k => k.classId === this.save.classId).map((k, i) => {
         const lv = this.save.skillLevels[k.id] ?? 0;
@@ -1656,9 +1772,62 @@ class GameScene extends Phaser.Scene {
         <p style="margin-top:14px"><b>패시브</b></p><div class="skillTree">${passives}</div>`;
     }
     this.showModal(`토미 · ${this.className()}`, this.battleNoticeHtml() + tabs + body);
-    this.bindTabs(id => { this.heroTab = id as typeof this.heroTab; this.showHeroPanel(); });
-    document.querySelectorAll('[data-class]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.switchClass((b as HTMLElement).dataset.class as ClassId);
+    this.bindTabs(id => { this.heroTab = id as typeof this.heroTab; this.classDetail = null; this.showHeroPanel(); });
+    document.querySelectorAll('[data-pick-class]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.classPreview = (b as HTMLElement).dataset.pickClass as ClassId;
+        this.showHeroPanel();
+      };
+    });
+    const ctaBtn = document.getElementById('classCta') as HTMLButtonElement | null;
+    if (ctaBtn && !ctaBtn.disabled) ctaBtn.onclick = () => {
+      const selId = this.classPreview ?? this.save.classId;
+      this.panelScroll = $('modalBody').scrollTop;
+      const back = () => { this.showHeroPanel(); requestAnimationFrame(() => { $('modalBody').scrollTop = this.panelScroll; }); };
+      if (selId !== this.save.classId) {
+        const plan = this.switchPlan(selId);
+        const cur = this.stats();
+        this.showModal('직업 전환 확인', `<p><b>${this.classDef().name} · ${this.className()}</b> → <b>${CLASSES[selId].name} · ${this.stageNameOf(selId)}</b><br>
+          전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(plan.after).toLocaleString()} · 공격 ${cur.atk}→${plan.after.atk} · 방어 ${cur.def}→${plan.after.def} · 체력 ${cur.maxHp}→${plan.after.maxHp}<br>
+          장착 액티브: ${plan.actives.map(k => k.name).join(', ') || '기본 공격만'}<br>
+          장착 패시브: ${plan.passives.map(k => k.name).join(', ') || '없음'}<br>
+          SP 소비: <b>${plan.spCost}개</b>${plan.autoLearn ? ` (${plan.autoLearn.name} 자동 학습)` : ''} · 골드 소비 없음<br>
+          HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋/특화 유지</p>
+          <div class="row"><button class="bigBtn" id="confirmYes">전환 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
+        document.getElementById('confirmYes')!.onclick = (e) => { (e.target as HTMLButtonElement).disabled = true; this.switchClass(selId); };
+        document.getElementById('confirmNo')!.onclick = back;
+      } else {
+        const second = !!this.save.advanced[selId];
+        const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
+        const cur = this.stats();
+        const after = this.statsFor(selId, true, second, this.save.equippedPassive);
+        const advSkill = SKILLS.filter(k => k.classId === selId)[3];
+        this.showModal('전직 확인', `<p><b>${this.className()}</b> → <b>${second ? CLASSES[selId].secondName : CLASSES[selId].advancedName}</b><br>
+          전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(after).toLocaleString()} · 공격 ${cur.atk}→${after.atk} · 방어 ${cur.def}→${after.def} · 체력 ${cur.maxHp}→${after.maxHp} · 속도 ${cur.spd}→${after.spd}<br>
+          ${second ? '신규 스킬 없음 · 능력치 강화' : `해금 스킬: ${advSkill.name} (스킬 탭에서 SP로 학습)`}<br>
+          골드 <b>${gold.toLocaleString()}</b> 소비 (잔여 ${(this.save.gold - gold).toLocaleString()}) · HP/MP 전회복</p>
+          <div class="row"><button class="bigBtn" id="confirmYes">전직 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
+        document.getElementById('confirmYes')!.onclick = (e) => {
+          (e.target as HTMLButtonElement).disabled = true;
+          if (second) this.secondAdvance(); else this.advanceClass();
+        };
+        document.getElementById('confirmNo')!.onclick = back;
+      }
+    };
+    const presetEntry = document.getElementById('presetEntry');
+    if (presetEntry) presetEntry.onclick = () => { this.classDetail = 'preset'; this.showHeroPanel(); };
+    const specEntry = document.getElementById('specEntry');
+    if (specEntry) specEntry.onclick = () => { this.classDetail = 'spec'; this.showHeroPanel(); };
+    const detailBack = document.getElementById('detailBack');
+    if (detailBack) detailBack.onclick = () => { this.classDetail = null; this.showHeroPanel(); };
+    document.querySelectorAll('[data-preset-apply]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        (b as HTMLButtonElement).disabled = true;
+        this.applyBuildPreset((b as HTMLElement).dataset.presetApply as BuildPresetId);
+      };
+    });
+    document.querySelectorAll('[data-spec-pick]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.chooseSpecialization((b as HTMLElement).dataset.specPick as SpecializationId);
     });
     document.querySelectorAll('[data-invest]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => this.investSkill((b as HTMLElement).dataset.invest!);
@@ -1669,23 +1838,6 @@ class GameScene extends Phaser.Scene {
     document.querySelectorAll('[data-eqpassive]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => this.toggleEquipSkill((b as HTMLElement).dataset.eqpassive!, true);
     });
-    const advBtn = document.getElementById('advanceBtn');
-    if (advBtn) advBtn.onclick = () => this.advanceClass();
-    document.querySelectorAll('[data-preset]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        const preset = (b as HTMLElement).dataset.preset as BuildPresetId;
-        const avail = this.skillPoints().available;
-        this.showModal('프리셋 적용 확인', `<p><b>${BUILD_PRESETS[preset].name}</b><br>${BUILD_PRESETS[preset].desc}<br>사용 가능한 스킬 포인트 <b>${avail}</b> 중 필요한 만큼만 투자한다. 기존 투자는 초기화되지 않는다.</p>
-          <div class="row"><button class="bigBtn" id="presetYes">적용</button><button class="bigBtn" id="presetNo">취소</button></div>`, 'dialog');
-        document.getElementById('presetYes')!.onclick = () => this.applyBuildPreset(preset);
-        document.getElementById('presetNo')!.onclick = () => this.showHeroPanel();
-      };
-    });
-    document.querySelectorAll('[data-spec]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.chooseSpecialization((b as HTMLElement).dataset.spec as SpecializationId);
-    });
-    const secondBtn = document.getElementById('secondAdvanceBtn');
-    if (secondBtn) secondBtn.onclick = () => this.secondAdvance();
     const idleBtn = document.getElementById('idleClaim2');
     if (idleBtn) idleBtn.onclick = () => {
       const elapsedMin = Math.floor((Date.now() - this.save.idleSince) / 60000);

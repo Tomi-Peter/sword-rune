@@ -327,6 +327,34 @@
     .invCell{min-height:50px}
   }
   .prog{display:block}
+
+  /* QA-036~040 class/advancement compact (Phase 7.1) */
+  .classTop{font-size:13px;margin:0 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .classPickGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .classPick{min-height:92px;border:2px solid var(--brass2);border-radius:12px;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.42));
+    color:var(--ink);cursor:pointer;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;line-height:1.2}
+  .classPick img{height:42px;max-width:100%;object-fit:contain;object-position:50% 100%}
+  .classPick b{font-size:13px}.classPick span{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .classPick.selected{border-color:#274b8f;box-shadow:0 0 0 2px rgba(39,75,143,.35)}
+  .classPick.current{background:linear-gradient(rgba(255,233,176,.9),rgba(255,255,255,.5))}
+  .classBadge{font-size:10px;font-weight:900;color:#7a4d0d}
+  .classSel{font-size:12.5px;margin:7px 0 6px;line-height:1.35}
+  .growthPath{display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr;align-items:stretch;gap:2px}
+  .growthNode{border:1.5px solid rgba(138,109,47,.65);border-radius:11px;background:rgba(255,255,255,.5);
+    padding:6px 5px;font-size:11px;line-height:1.35;display:flex;flex-direction:column;gap:1px;min-width:0;word-break:keep-all}
+  .growthNode b{font-size:12px}
+  .growthNode.done{opacity:.75}.growthNode.now{border-color:#ffd97a;background:rgba(255,233,176,.65)}
+  .growthState{font-weight:900;color:#27616f;font-size:11px}
+  .growthArrow{align-self:center;text-align:center;font-weight:900;color:var(--brass2)}
+  .lack{color:#b03a2e}
+  .classPreview{font-size:12.5px;line-height:1.45;margin:7px 0 0;background:rgba(255,255,255,.45);
+    border:1.5px solid rgba(138,109,47,.5);border-radius:11px;padding:6px 8px}
+  .classEntries .equipBtn{flex:1}
+  @media (max-width:340px){.classPickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.classPick{min-height:76px}.classPick img{height:32px}}
+  @media (max-height:700px){.classPick{min-height:76px}.classPick img{height:30px}.growthNode{padding:4px 5px}.classPreview{padding:5px 7px}.classSel{margin:5px 0 4px}}
+  @media (orientation:landscape) and (max-height:500px){
+    .classPick{min-height:72px}.classPick img{height:30px}.classSel{margin:4px 0}.growthNode{padding:4px}
+  }
   /* item detail bottom sheet */
   #itemSheet{position:fixed;z-index:45;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));
     background:linear-gradient(#f9efd6,#ecd9ae);color:#3a2c14;border:3px solid #8a6d2f;border-radius:18px;
