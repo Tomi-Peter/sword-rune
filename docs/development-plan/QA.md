@@ -153,3 +153,8 @@ Phase 5의 개발 범위는 유지한다. 위험한 저장 동작은 기존 4.5 
 - FAIL(스크립트): qa_phase3.py 구 3웨이브 전제 배속 클릭 타임아웃. 게임 던전 5층은 qa_phase7.py로 PASS.
 - BLOCKED/NOT_TESTED: 브라우저 2클라이언트 Supabase 실플레이(실행 환경 프록시 터널 실패; REST 2계정/파티/세션은 PASS), 실기기 터치/60FPS/사운드/PWA 설치, NET-001 Edge Function 권위·Auth RLS.
 - 판정: Phase 7 릴리스 BLOCKED (NET-001 P0 잔여 + 실기기/실온라인 미검증). ChatGPT 독립 재검증 대기, VERIFIED 아님.
+
+## QA 실행 기록 — 2026-12-27 / Muse 겹침·축소 + NET-001 (구현자 검증)
+- 대상 gh-pages 026df98, https://tomi-peter.github.io/sword-rune/?r=8 (HTTP 200, 해시 e3884a69… 일치), develop 1d7de42, main 마이그레이션 256f388.
+- PASS: 단위 32/32, Playwright 전투/메뉴/전체지도/가로 스크린샷, DOM 겹침 자동 검사 [], 콘솔 에러 0, Supabase RPC 2인 승리·정산·멱등·위조 insert 401·1인 거부.
+- NOT_TESTED: 실기기, 브라우저 2클라이언트 실플레이, Auth RLS. ChatGPT 독립 재검증 대기 (VERIFIED 아님).

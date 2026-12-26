@@ -92,3 +92,12 @@
 - 온라인: Supabase REST 2계정 생성/파티 합류(2인)/협동 세션 기록 201 검증. 브라우저 2클라이언트 실플레이는 실행 환경 프록시 터널 실패로 NOT_TESTED. NET-001 권위(Edge Function/Auth RLS) 잔여로 릴리스 판정은 BLOCKED.
 - 배포: gh-pages b14494ee4898f34b2b7b6946e667f1438fd74b02, https://tomi-peter.github.io/sword-rune/?r=7 HTTP 200, 라이브/로컬 SHA-256 28432b1e… 일치. develop 752fbd7f361e348873c9f9d76fd8965835670697.
 - 미확인/잔여: 실기기 모바일 터치·60FPS·사운드·PWA 설치, 브라우저 2클라이언트 실온라인, NET-001 권위 모델, 손그림 프레임, 전투 이름표 겹침 최종 판정(ChatGPT 재검증).
+
+### 2026-12-27 — Muse / NET-001 권위 판정 + Phase 6 디자인 겹침·축소 전수 적용 (IMPLEMENTED, ChatGPT VERIFIED 대기)
+- 기준: main 88d03d8 (QA-022~031 적용 완료 상태) 이후 신규 QA 없음 확인. 남은 P0 NET-001, 사용자 스크린샷 겹침 보고, 브라우저 QA 15항목, 디자인 확정 리스트를 Phase 6에 통합.
+- NET-001: Supabase RPC `sr_resolve_coop` (SECURITY DEFINER, 마이그레이션 20261227010000, main 256f388) — 파티 멤버십/전투/보상/캐릭터 정산을 서버가 결정, 멱등 키로 중복 지급 방지, sr_coop_sessions 직접 insert 권한 회수(위조 차단). 클라이언트는 RPC 호출만. 실서버 검증: 2인 파티 승리·보상 550G/440EXP/24정수 정산·재호출 idempotent·위조 insert 401·파티 1인 거부 PASS.
+- Phase 6 디자인 규격 (겹침 0 기준): HUD 축소(초상 48/바 96/미니맵 68/지역라벨 분리), FPS 구석 배치(탐험 우하단·전투 좌측), 재화 분리, 행동 게이지 좌측 상단(지역 라벨과 간격), 캐릭터 70/동료 62/솜이 40/몬스터 64·정예 76·보스 118, 전경 오브젝트 0.85배+전투 중 반경 360 투명(0.16), 이름표 13~15px·HP바 발밑 분리·토미 HP바 추가, 적 간격 각도 확대, 스킬 버튼 52/좌측 버튼 축소(터치 44 유지), 메뉴 패널 축소·탭 고정·스크롤 힌트, 텍스트 잘림 금지(keep-all/줄바꿈), 배너 중복 금지(보스 배너+토스트 동시 금지, 토스트 중복 억제·고정 위치), 지역 배너 축소, 타이틀 겹침 금지, 승리창 확인 버튼, 동료 일러스트 통일(object-fit/position), 지도 난이도 버튼 그리드, 가방 그리드 유지, 퀘스트 칩/카드 진행 수치 통일(currentObjectiveHtml), 자동사냥↔전투 오토 연동·설정 유지(save.autoBattle), SafeArea, 가로 HUD·캔버스 리사이즈 갱신, 레이어(그림자<캐릭터<이름표/HP<데미지), 데미지 숫자 분산, 하단 메뉴 축소(50px), 온라인/설정 패널 유지.
+- 전체 지도: 미니맵 클릭 시 전체 지도 모달 — 지역명/권장 레벨/잠금, 포털 ◆, NPC ●, 보스 ●, 퀘스트 목표 ★, 현재 위치+목표 방향 화살표, 닫기/지역 이동 버튼.
+- 검증: 단위 32/32 PASS(플레이키 봇 테스트 안정화 포함), Playwright 390×844 전투(사막 정예)/메뉴(캐릭터·동료·퀘스트·지도·전체지도)/가로 844×390 스크린샷 눈 검수, DOM 겹침 자동 검사 [] (profile/gold/minimap/region/atb/battleBtns/battleLeft/fps/nav pairwise), 콘솔 에러 0.
+- 배포: gh-pages 026df989053c27dd464ac18476010d7ce589fb41, https://tomi-peter.github.io/sword-rune/?r=8 HTTP 200, 라이브/로컬 SHA-256 e3884a6915c9… 일치. develop 1d7de42086559746a5d51f9ab4c59bd9363aa9d3.
+- 미확인/잔여: 실기기 터치/60FPS/사운드/PWA, 브라우저 2클라이언트 실플레이(REST/RPC 2계정은 PASS), Auth RLS 강화(게스트 모델 유지), 손그림 프레임 시트, ChatGPT 독립 재검증.
