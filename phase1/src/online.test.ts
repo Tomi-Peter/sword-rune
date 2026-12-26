@@ -82,7 +82,8 @@ describe('Phase 5 online core', () => {
     await client.send({ type: 'saveCharacter', character: char() });
     const before = client.tickLocal(0.1)!.worldPlayers.map(p => `${p.x},${p.y}`);
     await new Promise(r => setTimeout(r, 30));
-    const after = client.tickLocal(0.5)!.worldPlayers.map(p => `${p.x},${p.y}`);
+    for (let i = 0; i < 10; i++) client.tickLocal(0.5);
+    const after = client.snapshot!.worldPlayers.map(p => `${p.x},${p.y}`);
     expect(after).not.toEqual(before);
     const botId = client.snapshot!.worldPlayers[0].accountId;
     await client.send({ type: 'inviteToParty', accountId: botId });

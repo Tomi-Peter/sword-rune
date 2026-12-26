@@ -528,8 +528,9 @@ interface SrPlayer {
 
 /** Phase 5 real backend: Supabase (free project sword-rune, ap-northeast-2).
  *  PostgREST tables sr_players / sr_coop_sessions, publishable key only.
- *  Coop resolution still runs resolveCoopDungeon client-side and records the
- *  session; moving it to an Edge Function is NET-001 residual work. */
+ *  Coop resolution is server-authoritative via the sr_resolve_coop RPC
+ *  (SECURITY DEFINER, NET-001): party, combat, rewards and settlement are
+ *  decided in Postgres; the client only sends an idempotency key. */
 export class SupabaseAdapter implements NetworkAdapter {
   readonly kind = 'supabase' as const;
   private me: SrPlayer | null = null;
@@ -681,35 +682,28 @@ export class SupabaseAdapter implements NetworkAdapter {
         case 'startCoopDungeon': {
           if (!this.me) return { ok: false, error: '먼저 로그인해 주세요' };
           if (!this.me.character) return { ok: false, error: '먼저 캐릭터를 서버에 저장해 주세요' };
-          const rows = await this.players();
-          const members = this.me.party_code ? rows.filter(r => r.party_code === this.me!.party_code) : [];
-          if (members.length < 2) return { ok: false, error: '협동 던전은 파티 2인 이상이 필요하다. 파티를 만들거나 합류해 주세요' };
-          const combatants: Combatant[] = members.map(r => ({
-            accountId: r.id, name: r.name, level: r.character?.level ?? r.level,
-            classId: r.character?.classId ?? r.class_id,
-          }));
-          const seed = Date.now() % 1_000_000_000;
-          const resolved = resolveCoopDungeon(seed, combatants);
-          const sessionId = `coop-${seed}`;
-          await this.rest('sr_coop_sessions', {
+          if (!this.me.party_code) return { ok: false, error: '협동 던전은 파티 2인 이상이 필요하다. 파티를 만들거나 합류해 주세요' };
+          // Server-authoritative: Postgres decides party/combat/rewards and
+          // settles characters. Idempotency key prevents double payment.
+          const idempotencyKey = `coop-${this.me.party_code}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+          const resolved = await this.rest<{
+            sessionId: string; victory: boolean; wavesCleared: number;
+            events: CoopEvent[]; rewards: CoopResult['rewards'];
+          }>('rpc/sr_resolve_coop', {
             method: 'POST',
             body: JSON.stringify({
-              session_id: sessionId, party_code: this.me.party_code, seed,
-              victory: resolved.victory, rewards: resolved.rewards,
+              p_party_code: this.me.party_code,
+              p_requester_id: this.me.id,
+              p_idempotency_key: idempotencyKey,
             }),
-          }).catch(() => undefined); // session log is best-effort
-          let character = this.me.character;
-          const mine = resolved.rewards[this.me.id];
-          if (mine && character) {
-            const lv = gainExp(character.level, character.exp, mine.exp);
-            character = { ...character, level: lv.level, exp: lv.exp,
-              gold: character.gold + mine.gold, essence: character.essence + mine.essence };
-            await this.patch({ character, character_version: (this.me.character_version ?? 0) + 1, level: character.level });
-          }
+          });
+          const rows = await this.players();
+          const mine = rows.find(r => r.id === this.me!.id);
+          if (mine) this.me = mine;
           return {
             ok: true, snapshot: await this.snapshot(),
-            coop: { sessionId, ...resolved, character },
-            message: resolved.victory ? '협동 던전 클리어! Supabase 정산 완료' : '협동 던전 실패…',
+            coop: { ...resolved, character: this.me.character! },
+            message: resolved.victory ? '협동 던전 클리어! 서버 정산 완료' : '협동 던전 실패…',
           };
         }
         case 'snapshot':
