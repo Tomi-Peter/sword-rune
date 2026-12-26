@@ -162,3 +162,9 @@
 ### 2026-12-27 — Tomi / ChatGPT: 고레벨 성장 곡선 QA와 Phase 8 계획 등록
 - 사용자 보고: 전직 후 Lv40 적 한 방 처치, 던전 이후 지역 추가 및 계속 높아지는 도전 난이도 요구. develop `9c060b49` 코드에서 권장 레벨 1/5/8/11/14 및 기존 심연 난이도 보정 확인. [QA-041 상세](./qa/reports/QA_GAMEPLAY_BALANCE_20261227.md)에 사용자 보고/소스 후보/T30·T31 확장·실측 및 수용 기준 기록. 실제 Lv40 동일 환경 플레이 및 원인 확정은 미실행, GP-007 기존 구현 완료 기록 유지 + 추가 검증 TODO.
 - ROADMAP Phase 8(END-001) 계획으로 신규 지역·던전·보스·장비 성장·난이도 확장 방향 등록. 세부 지역명/레벨대/배율은 제안이며 사용자 승인 후, Phase 7 기존 작업과 충돌 없이 착수. 이전 Phase·r72 기록·세이브/소스/배포 변경 없음.
+
+### 2026-12-27 — Muse / RUN-008 잔여 수정 r73 (IMPLEMENTED, ChatGPT/Tomi VERIFIED 대기)
+- 최신 main(통합 문서) 기준 기존 ID만 갱신, 삭제 파일/이전 구조 복원 없음. QA-033 빈 가방 안내 grid-column 1/-1 전체 폭, QA-018 Escape로 아이템 시트/모달 닫기, QA-023 전투 토스트를 공격 순서 아래로 분리, QA-034 전투 중 캐릭터 탭 투자/장착/프리셋/특화 버튼 disabled, 스킬 아이콘 SVG fill:none·stroke, QA-006 설정 초기화 위험 버튼 빨간 구분, sw.js 캐시 v5.
+- 검증: 단위 32/32 PASS, Playwright 390×844 빈 가방 348/348px 전체 폭·Escape 후 모달 닫힘·위험 버튼 클래스 확인·콘솔 에러 0, 스크린샷 phase1/qa/run008-*.png(로컬).
+- 배포: gh-pages cdb3490d205f89108ef45e589d2d9f5cc0119dfd, https://tomi-peter.github.io/sword-rune/?r=73 HTTP 200 라이브/로컬 SHA-256 99b423be… 일치, develop 1029645943be45085e262a8be41622541231c81b.
+- 미확인/잔여: 지도 범례/라벨 P2, 전투 이름표 겹침 독립 재검증, 실기기/200% 글꼴/T59~61, 2클라이언트 실온라인/Auth RLS, QA-041/Phase 8은 승인 후 착수. 릴리스 BLOCKED 유지.
