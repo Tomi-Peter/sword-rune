@@ -3,11 +3,11 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL,
-  REGIONS, QUESTS, DUNGEON_WAVES, BUILD_PRESETS, SPECIALIZATIONS, regionById, regionAtY,
+  REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, SPECIALIZATIONS, regionById, regionAtY,
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, BuildPresetId, SpecializationId } from './data';
 import { isNewerSave, pickNewestSave } from './save';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
@@ -70,6 +70,7 @@ interface SaveState {
   clearedBosses: Record<string, boolean>; visitedRegions: string[];
   counters: Record<string, number>; claimedQuests: string[]; dailyDate: string;
   openedChests: string[]; foundEvents: string[]; dungeonClears: number;
+  dungeonBestFloor: number; dungeonUnlockedDiff: number; endlessBest: number; companionMode: string;
   advanced2: Record<string, boolean>; specialization: SpecializationId | null;
   buildPreset: BuildPresetId | null;
   // Phase 5 online
@@ -107,6 +108,7 @@ const freshSave = (): SaveState => ({
   idleSince: Date.now(), lastSeen: Date.now(), autoHunt: false,
   clearedBosses: {}, visitedRegions: ['meadow'], counters: {}, claimedQuests: [],
   dailyDate: dailyKey(), openedChests: [], foundEvents: [], dungeonClears: 0,
+  dungeonBestFloor: 0, dungeonUnlockedDiff: 0, endlessBest: 0, companionMode: 'balanced',
   advanced2: {}, specialization: null, buildPreset: null,
   onlineName: '', onlineFriendCode: '', serverUrl: '',
   revision: 0, savedAt: 0, writerId: '',
@@ -138,6 +140,8 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   s.counters = raw.counters ?? {}; s.claimedQuests = raw.claimedQuests ?? [];
   s.openedChests = raw.openedChests ?? (raw.chestOpened ? ['meadow'] : []);
   s.foundEvents = raw.foundEvents ?? []; s.dungeonClears = raw.dungeonClears ?? 0;
+  s.dungeonBestFloor = raw.dungeonBestFloor ?? 0; s.dungeonUnlockedDiff = raw.dungeonUnlockedDiff ?? 0;
+  s.endlessBest = raw.endlessBest ?? 0; s.companionMode = raw.companionMode ?? 'balanced';
   s.advanced2 = raw.advanced2 ?? {}; s.specialization = raw.specialization ?? null;
   s.buildPreset = raw.buildPreset ?? null;
   s.dailyDate = raw.dailyDate ?? dailyKey();
@@ -372,7 +376,7 @@ class GameScene extends Phaser.Scene {
   autoBattle = true;
   battleSpeed = 1;
   battlePoi: Poi | null = null;
-  dungeonWave = -1; // -1 = field battle, 0..2 = dungeon run wave
+  dungeonWave = -1; dungeonDiff = 0; dungeonEndless = false; focusFoe = 0; huntSession = { kills: 0, gold: 0, exp: 0 };
   acting = false;
   rng = makeRng(Date.now() % 100000);
   saveTimer = 0;
@@ -1161,9 +1165,9 @@ class GameScene extends Phaser.Scene {
       };
     });
     $('questChip').onclick = () => {
-      // auto-move toward current quest target
+      if (this.moveTarget) { this.moveTarget = null; this.toast('자동 이동 취소'); return; }
       const target = this.questTarget();
-      if (target) { this.moveTarget = { x: target.x, y: target.y + 70 }; this.toast('목표로 이동 중'); }
+      if (target) { this.moveTarget = { x: target.x, y: target.y + 70 }; this.toast('목표로 이동 중 · 다시 누르면 취소'); }
     };
     ($('interactLabel') as HTMLButtonElement).onclick = () => { if (this.nearPoi) this.interact(this.nearPoi); };
     ($('speedBtn') as HTMLButtonElement).onclick = (e) => {
@@ -1270,7 +1274,9 @@ class GameScene extends Phaser.Scene {
         const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
         return `<div class="itemRow questCard"><span><b>${r.name}</b> · 권장 Lv.${r.recommendedLevel} ${cleared ? '· 클리어' : ''}<br>${unlocked ? `보스 ${MONSTERS[r.bossId].name}` : `잠김: ${r.unlockText}`}</span>
           <button class="equipBtn" data-travel="${r.id}" ${unlocked ? '' : 'disabled'}>${unlocked ? '이동' : '잠김'}</button></div>`;
-      }).join('') + `<div class="row"><button class="bigBtn" id="dungeonBtn" ${this.unlocked().includes('dungeon') ? '' : 'disabled'}>룬 심연 던전 입장 (3웨이브)</button></div>`;
+      }).join('') + `<div class="itemRow questCard"><span><b>룬 심연 던전</b> 5층 · 최고 ${this.save.dungeonBestFloor}층 · 클리어 ${this.save.dungeonClears}회<br>무한 심연 최고 ${this.save.endlessBest}층</span></div>
+        <div class="row">${DUNGEON_DIFF_NAMES.map((n, i) => `<button class="bigBtn" data-dungeon-diff="${i}" ${this.unlocked().includes('dungeon') && i <= this.save.dungeonUnlockedDiff ? '' : 'disabled'}>${n}${i > this.save.dungeonUnlockedDiff ? ' (잠김)' : ''}</button>`).join('')}
+        <button class="bigBtn" id="endlessBtn" ${this.unlocked().includes('dungeon') && this.save.dungeonClears > 0 ? '' : 'disabled'}>무한 심연${this.save.dungeonClears > 0 ? '' : ' (클리어 후)'}</button></div>`;
     } else {
       const kind = this.questTab as 'main' | 'sub' | 'explore' | 'daily';
       body = QUESTS.filter(q => q.kind === kind).map(q => {
@@ -1295,18 +1301,21 @@ class GameScene extends Phaser.Scene {
     document.querySelectorAll('[data-claim]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => this.claimQuest((b as HTMLElement).dataset.claim!);
     });
-    const db = document.getElementById('dungeonBtn');
-    if (db) db.onclick = () => this.startDungeon();
+    document.querySelectorAll('[data-dungeon-diff]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.startDungeon(Number((b as HTMLElement).dataset.dungeonDiff), false);
+    });
+    const eb = document.getElementById('endlessBtn');
+    if (eb) eb.onclick = () => this.startDungeon(0, true);
   }
-  startDungeon(): void {
+  startDungeon(diff = 0, endless = false): void {
     if (this.inBattle) return;
     if (!this.unlocked().includes('dungeon')) { this.toast('빙결 골렘을 처치하면 던전이 열린다'); return; }
     this.hideModal();
     this.hero.setPosition(780, 6520); this.moveTarget = null;
     this.pet.setPosition(732, 6530);
     this.followers.forEach((f, i) => f.img.setPosition(718 - i * 44, 6532 + i * 6));
-    this.dungeonWave = 0;
-    this.toast(DUNGEON_WAVES[0].label);
+    this.dungeonWave = 0; this.dungeonDiff = diff; this.dungeonEndless = endless;
+    this.toast(endless ? '무한 심연 1층' : `${DUNGEON_DIFF_NAMES[diff]} · ${DUNGEON_WAVES[0].label}`);
     const poi = this.pois.find(p => p.kind === 'dungeon')!;
     this.startBattle(poi);
   }
@@ -1463,7 +1472,7 @@ class GameScene extends Phaser.Scene {
         <div class="classGrid">${classCards}</div>
         <div class="row"><button class="bigBtn" id="advanceBtn" ${adv ? 'disabled' : ''}>${adv ? `전직 완료: ${this.className()}` : `전직하기 (Lv.${ADVANCE_LEVEL}, 골드 ${ADVANCE_GOLD})`}</button></div>
         <div class="row"><button class="bigBtn" id="secondAdvanceBtn" ${this.save.advanced2[this.save.classId] ? 'disabled' : ''}>${this.save.advanced2[this.save.classId] ? `2차 전직 완료: ${this.className()}` : `2차 전직하기 (Lv.${SECOND_ADVANCE_LEVEL}, 골드 ${SECOND_ADVANCE_GOLD})`}</button></div>
-        <p style="margin-top:12px"><b>클래스 빌드 프리셋</b>${this.save.buildPreset ? ` · 현재 ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</p>
+        <p>예상 처치 시간(일반몹 기준) 약 ${estimateTtk(this.stats().atk, 8, 220, this.stats().spd)}초 · 수동 집중 대상 피해 +15%</p><p style="margin-top:12px"><b>클래스 빌드 프리셋</b>${this.save.buildPreset ? ` · 현재 ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</p>
         ${(Object.keys(BUILD_PRESETS) as BuildPresetId[]).map(id => `<div class="itemRow"><span><b>${BUILD_PRESETS[id].name}</b><br>${BUILD_PRESETS[id].desc}</span><button class="equipBtn" data-preset="${id}">적용</button></div>`).join('')}
         <p style="margin-top:12px"><b>특화</b> (Lv.${SPECIALIZE_LEVEL}부터${this.save.specialization ? ` · 현재 ${SPECIALIZATIONS[this.save.specialization].name}` : ''})</p>
         ${(Object.keys(SPECIALIZATIONS) as SpecializationId[]).map(id => `<div class="itemRow"><span><b>${SPECIALIZATIONS[id].name}</b><br>${SPECIALIZATIONS[id].desc}</span><button class="equipBtn" data-spec="${id}">${this.save.specialization === id ? '선택됨' : '선택'}</button></div>`).join('')}`;
@@ -1505,7 +1514,14 @@ class GameScene extends Phaser.Scene {
     const advBtn = document.getElementById('advanceBtn');
     if (advBtn) advBtn.onclick = () => this.advanceClass();
     document.querySelectorAll('[data-preset]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.applyBuildPreset((b as HTMLElement).dataset.preset as BuildPresetId);
+      (b as HTMLButtonElement).onclick = () => {
+        const preset = (b as HTMLElement).dataset.preset as BuildPresetId;
+        const avail = this.skillPoints().available;
+        this.showModal('프리셋 적용 확인', `<p><b>${BUILD_PRESETS[preset].name}</b><br>${BUILD_PRESETS[preset].desc}<br>사용 가능한 스킬 포인트 <b>${avail}</b> 중 필요한 만큼만 투자한다. 기존 투자는 초기화되지 않는다.</p>
+          <div class="row"><button class="bigBtn" id="presetYes">적용</button><button class="bigBtn" id="presetNo">취소</button></div>`);
+        document.getElementById('presetYes')!.onclick = () => this.applyBuildPreset(preset);
+        document.getElementById('presetNo')!.onclick = () => this.showHeroPanel();
+      };
     });
     document.querySelectorAll('[data-spec]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => this.chooseSpecialization((b as HTMLElement).dataset.spec as SpecializationId);
@@ -1637,7 +1653,9 @@ class GameScene extends Phaser.Scene {
     }).join('');
     this.showModal('동료 · 파티', `
       <p>파티 <b>${1 + deployedCount}/4</b> (토미 + 동료 ${deployedCount}) · 동료는 전투에서 역할대로 자동 행동한다.<br>
-      힐러는 회복, 딜러는 광역, 서포터 솜이는 공격 강화. 수호자 직업은 도발로 적을 끌어당긴다.</p>${rows}`);
+      힐러는 회복, 딜러는 광역, 서포터 솜이는 공격 강화. 수호자 직업은 도발로 적을 끌어당긴다.<br>
+      AI 모드: ${[['balanced','균형'],['attack','공격'],['support','지원']].map(([id,n]) => `<button class="equipBtn" data-aimode="${id}">${this.save.companionMode===id?'● ':''}${n}</button>`).join(' ')}</p>${rows}`);
+    document.querySelectorAll('[data-aimode]').forEach(b => { (b as HTMLButtonElement).onclick = () => { this.save.companionMode = (b as HTMLElement).dataset.aimode!; this.persist(); this.showPartyPanel(); }; });
     document.querySelectorAll('[data-recruit]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
         const def = COMPANIONS.find(c => c.id === (b as HTMLElement).dataset.recruit)!;
@@ -2081,9 +2099,11 @@ class GameScene extends Phaser.Scene {
   startBattle(poi: Poi): void {
     if (this.inBattle) return;
     if (poi.kind !== 'dungeon') this.dungeonWave = -1;
-    const wave = this.dungeonWave >= 0 ? DUNGEON_WAVES[this.dungeonWave] : null;
+    const wave = this.dungeonWave >= 0 ? DUNGEON_WAVES[this.dungeonWave % DUNGEON_WAVES.length] : null;
     const baseDef = MONSTERS[wave?.monsterId ?? poi.monsterId!];
-    const def: MonsterDef = (wave?.elite || poi.elite) ? eliteStats(baseDef) : baseDef;
+    let def: MonsterDef = (wave?.elite || poi.elite) ? eliteStats(baseDef) : baseDef;
+    if (wave) { const m = dungeonDifficultyMult(this.dungeonDiff) * (this.dungeonEndless ? endlessFloorMult(this.dungeonWave + 1) : 1 + this.dungeonWave * 0.12);
+      def = { ...def, hp: Math.round(def.hp * m), atk: Math.round(def.atk * (1 + (m - 1) * 0.6)), exp: Math.round(def.exp * m), gold: Math.round(def.gold * m) }; }
     this.inBattle = true; this.battlePoi = poi; this.battleId++;
     if (def.boss) {
       this.showRegionBanner(def.name, '보스 출현');
@@ -2126,6 +2146,8 @@ class GameScene extends Phaser.Scene {
       const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false };
       (foe as unknown as { shadow: Phaser.GameObjects.Ellipse }).shadow = shadow;
       this.foes.push(foe);
+      sprite.setInteractive({ useHandCursor: true });
+      sprite.on('pointerdown', () => { this.focusFoe = this.foes.indexOf(foe); this.toast(`집중 대상: ${foe.def.name} (피해 +15%)`); });
       this.tweens.add({ targets: sprite, y: fy, alpha: 1, duration: 420, ease: 'Bounce.easeOut' });
     }
     // party companions join the battle
@@ -2172,7 +2194,7 @@ class GameScene extends Phaser.Scene {
         'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss } as Record<string, string>)[f.def.sprite] ?? foeSlime;
       track.appendChild(img);
     });
-    $('atbLabel').textContent = this.dungeonWave >= 0 ? DUNGEON_WAVES[this.dungeonWave].label : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '행동 게이지';
+    $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '행동 게이지';
   }
   refreshBattleUi(): void {
     const track = $('atbTrack');
@@ -2297,7 +2319,8 @@ class GameScene extends Phaser.Scene {
       this.damageNumber(homeX, homeY - 110, `+${amount}`, '#8dff9a', true);
       await this.tweenP({ targets: this.heroSprite, y: -8, duration: 170, yoyo: true }); this.heroSprite.y = 0;
     } else {
-      const targets = sk?.aoe ? alive : [alive[0]];
+      const focus = this.foes[this.focusFoe] && !this.foes[this.focusFoe].dead ? this.foes[this.focusFoe] : alive[0];
+      const targets = sk?.aoe ? alive : [focus];
       const tx = targets[0].sprite.x, ty = targets[0].sprite.y;
       this.heroSprite.setFlipX(tx < homeX);
       this.heroAnim(sk ? 'skill' : 'attack');
@@ -2320,7 +2343,7 @@ class GameScene extends Phaser.Scene {
       if (sk) { this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown; sfx.skill(); } else sfx.hit();
       for (const foe of targets) {
         const mult = sk ? skillMultAtLevel(sk.mult, this.save.skillLevels[sk.id] ?? 1) : 1;
-        const hit = calcDamage(s.atk * (1 + this.partyAtkBuff), foe.def.def, mult, s.critRate, s.critDmg, this.rng);
+        const hit = calcDamage(s.atk * (1 + this.partyAtkBuff) * (foe === focus && !this.autoBattle ? FOCUS_BONUS : 1), foe.def.def, mult, s.critRate, s.critDmg, this.rng);
         foe.hp -= hit.damage;
         this.slashFx(foe.sprite.x, foe.sprite.y - 45, sk?.aoe ? 0x7ae8ff : 0xffe9b0, hit.crit || !!sk?.aoe);
         this.damageNumber(foe.sprite.x, foe.sprite.y - 105, String(hit.damage), hit.crit ? '#ffd93d' : '#ffffff', hit.crit);
@@ -2368,7 +2391,7 @@ class GameScene extends Phaser.Scene {
           heal: (n: number) => { a.hp = Math.min(a.maxHp, a.hp + n); },
         })),
       ].sort((a, b) => a.ratio - b.ratio);
-      if (wounded[0].ratio < 0.62) {
+      if (wounded[0].ratio < (this.save.companionMode === 'support' ? 0.8 : this.save.companionMode === 'attack' ? 0.4 : 0.62)) {
         const amount = Math.round(s.maxHp * 0.28);
         wounded[0].heal(amount);
         this.playChar(ally.sprite, 'cast', false);
@@ -2381,7 +2404,7 @@ class GameScene extends Phaser.Scene {
       }
     }
     // support: buff party attack every 3rd action
-    if (ally.role === 'support' && ally.acts % 3 === 1) {
+    if (ally.role === 'support' && ally.acts % (this.save.companionMode === 'support' ? 2 : 3) === 1) {
       this.partyAtkBuff = Math.min(0.3, this.partyAtkBuff + 0.1);
       this.playChar(ally.sprite, 'cast', false);
       sfx.skill(); this.sparkle(this.hero.x, this.hero.y - 60, 0xffd97a);
@@ -2542,7 +2565,7 @@ class GameScene extends Phaser.Scene {
     itemText += `<br>룬 정수 +${essenceGain}`;
     // quest counters
     this.addCounter('kills', defs.length); this.addCounter('dailyKills', defs.length);
-    if (poi.elite || (waveIndex >= 0 && DUNGEON_WAVES[waveIndex].elite)) this.addCounter('eliteKills', defs.length);
+    if (poi.elite || (waveIndex >= 0 && DUNGEON_WAVES[waveIndex % DUNGEON_WAVES.length].elite)) this.addCounter('eliteKills', defs.length);
     if (waveIndex < 0) {
       poi.alive = false; poi.sprite.setVisible(false); poi.label.setVisible(false);
       poi.respawnAt = poi.kind === 'boss' ? Infinity : this.time.now + 45000;
@@ -2576,30 +2599,40 @@ class GameScene extends Phaser.Scene {
     window.setTimeout(() => { this.heroAnimState = ''; this.heroAnim('idle'); }, 1400);
     sfx.coin(); if (leveled) { sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d); }
     const rewardText = `경험치 +${drop.exp} · 골드 +${drop.gold}${itemText}${leveled ? `<br><b>레벨 업! Lv.${this.save.level}</b> 체력·마나 회복` : ''}`;
-    if (waveIndex >= 0 && waveIndex < DUNGEON_WAVES.length - 1) {
-      const st = this.stats();
-      this.save.hp = Math.min(st.maxHp, this.save.hp + st.maxHp * 0.25);
-      this.save.mp = Math.min(st.maxMp, this.save.mp + st.maxMp * 0.35);
-      this.persist(); this.refreshHud();
-      if (this.save.autoHunt) {
-        this.toast(`${DUNGEON_WAVES[waveIndex].label} 승리! 다음 웨이브로 진행`);
-        window.setTimeout(() => { this.dungeonWave = waveIndex + 1; this.startBattle(poi); }, 900);
+    if (waveIndex >= 0) {
+      const floor = waveIndex + 1;
+      const fr = dungeonFloorReward(floor, this.dungeonDiff);
+      this.save.gold += fr.gold; this.save.essence += fr.essence;
+      const flv = gainExp(this.save.level, this.save.exp, fr.exp);
+      this.save.level = flv.level; this.save.exp = flv.exp;
+      if (this.dungeonEndless) this.save.endlessBest = Math.max(this.save.endlessBest, floor);
+      else this.save.dungeonBestFloor = Math.max(this.save.dungeonBestFloor, floor);
+      const isFinal = !this.dungeonEndless && waveIndex === DUNGEON_WAVES.length - 1;
+      if (!isFinal) {
+        const st = this.stats();
+        this.save.hp = Math.min(st.maxHp, this.save.hp + st.maxHp * 0.25);
+        this.save.mp = Math.min(st.maxMp, this.save.mp + st.maxMp * 0.35);
+        this.persist(); this.refreshHud();
+        const nextLabel = this.dungeonEndless ? `무한 심연 ${floor + 1}층` : DUNGEON_WAVES[waveIndex + 1].label;
+        if (this.save.autoHunt) {
+          this.toast(`${floor}층 클리어! 층 보상 +${fr.gold}G · 다음 층 진행`);
+          window.setTimeout(() => { this.dungeonWave = waveIndex + 1; this.startBattle(poi); }, 900);
+          return;
+        }
+        window.setTimeout(() => {
+          this.showModal(`${this.dungeonEndless ? `무한 심연 ${floor}층` : DUNGEON_WAVES[waveIndex].label} 클리어!`,
+            `<p>${rewardText}<br><b>층 보상</b> 골드 +${fr.gold} · 경험치 +${fr.exp} · 정수 +${fr.essence}<br>체력 25% · 마나 35% 회복 · 진행 ${this.dungeonEndless ? `${floor}층` : `${floor}/5층`}</p>
+             <div class="row"><button class="bigBtn" id="nextWaveBtn">${nextLabel} 시작</button><button class="bigBtn" id="dungeonExitBtn">던전 나가기</button></div>`);
+          document.getElementById('nextWaveBtn')!.onclick = () => { this.hideModal(); this.dungeonWave = waveIndex + 1; this.startBattle(poi); };
+          document.getElementById('dungeonExitBtn')!.onclick = () => { this.dungeonWave = -1; this.hideModal(); this.toast('던전을 나왔다. 층 보상은 유지된다'); };
+        }, 650);
         return;
       }
-      window.setTimeout(() => {
-        this.showModal(`${DUNGEON_WAVES[waveIndex].label} 승리!`,
-          `<p>${rewardText}<br>체력 25% · 마나 35% 회복</p>
-           <div class="row"><button class="bigBtn" id="nextWaveBtn">${DUNGEON_WAVES[waveIndex + 1].label} 시작</button></div>`);
-        const nb = document.getElementById('nextWaveBtn') as HTMLButtonElement | null;
-        if (nb) nb.onclick = () => { this.hideModal(); this.dungeonWave = waveIndex + 1; this.startBattle(poi); };
-      }, 650);
-      return;
-    }
-    if (waveIndex === DUNGEON_WAVES.length - 1) {
-      const reward = dungeonReward(this.save.dungeonClears);
+      const reward = dungeonFinalReward(this.dungeonDiff, this.save.dungeonClears);
       this.save.dungeonClears++;
       this.save.counters.dungeonClears = this.save.dungeonClears;
       this.addCounter('dailyDungeon');
+      if (this.dungeonDiff >= this.save.dungeonUnlockedDiff && this.save.dungeonUnlockedDiff < DUNGEON_DIFF_NAMES.length - 1) this.save.dungeonUnlockedDiff++;
       this.save.gold += reward.gold; this.save.essence += reward.essence;
       const dlv = gainExp(this.save.level, this.save.exp, reward.exp);
       this.save.level = dlv.level; this.save.exp = dlv.exp;
@@ -2607,18 +2640,20 @@ class GameScene extends Phaser.Scene {
       this.save.items.push(makeItem(guaranteed, this.rng));
       this.dungeonWave = -1;
       this.persist(); this.refreshHud(); sfx.levelUp();
-      if (this.save.autoHunt) {
-        this.toast(`던전 클리어! 골드 +${reward.gold} · 누적 ${this.save.dungeonClears}회`);
-        return;
-      }
       window.setTimeout(() => this.showModal('룬 심연 던전 클리어!',
-        `<p>${rewardText}<br><b>던전 보상</b> 골드 +${reward.gold} · 경험치 +${reward.exp} · 룬 정수 +${reward.essence}<br>
-         확정 장비: <b>${ITEMS[guaranteed].name}</b> [${ITEMS[guaranteed].grade}]<br>누적 클리어 ${this.save.dungeonClears}회</p>`), 650);
+        `<p>${rewardText}<br><b>5층 최종 보상</b> 골드 +${reward.gold} · 경험치 +${reward.exp} · 룬 정수 +${reward.essence}<br>
+         확정 장비: <b>${ITEMS[guaranteed].name}</b> [${ITEMS[guaranteed].grade}]<br>누적 클리어 ${this.save.dungeonClears}회 · 최고 ${this.save.dungeonBestFloor}층<br>상위 난이도와 무한 심연이 열렸다. 재도전은 퀘스트 화면에서 선택.</p>`), 650);
+      return;
+    }
+    this.huntSession.kills += defs.length; this.huntSession.gold += drop.gold; this.huntSession.exp += drop.exp;
+    if (this.save.autoHunt && autoHuntShouldStop(this.save.hp / this.stats().maxHp)) {
+      this.save.autoHunt = false; this.persist();
+      this.toast(`체력이 낮아 자동 사냥 중지 · 누적 처치 ${this.huntSession.kills} 골드 +${this.huntSession.gold}`);
       return;
     }
     if (this.save.autoHunt && poi.kind !== 'boss') {
       // QA-003: auto hunt settles rewards without a blocking popup.
-      this.toast(`승리! 경험치 +${drop.exp} · 골드 +${drop.gold}${leveled ? ` · 레벨 업 Lv.${this.save.level}` : ''}`);
+      this.toast(`승리! +${drop.exp}EXP +${drop.gold}G · 누적 ${this.huntSession.kills}처치 +${this.huntSession.gold}G${leveled ? ` · Lv.${this.save.level}` : ''}`);
       return;
     }
     window.setTimeout(() => this.showModal('전투 승리!', `<p>${rewardText}</p>`), 650);
@@ -2643,7 +2678,7 @@ class GameScene extends Phaser.Scene {
   }
   tryFlee(): void {
     if (!this.inBattle || this.acting) return;
-    if (this.battlePoi?.kind === 'boss' || this.dungeonWave === DUNGEON_WAVES.length - 1) { this.toast('보스전에서는 도망칠 수 없다'); return; }
+    if (this.battlePoi?.kind === 'boss' || (!this.dungeonEndless && this.dungeonWave === DUNGEON_WAVES.length - 1)) { this.toast('최종보스전에서는 도망칠 수 없다'); return; }
     if (this.rng() < 0.75) {
       this.battlePoi!.cooldownUntil = this.time.now + 6000;
       this.dungeonWave = -1;

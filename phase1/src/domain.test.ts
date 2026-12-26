@@ -170,3 +170,19 @@ describe('phase3 dungeon, elite, builds', () => {
     }
   });
 });
+
+import { dungeonFloorReward, dungeonFinalReward, endlessFloorMult, autoHuntShouldStop, estimateTtk, DUNGEON_FLOOR_COUNT } from './domain';
+describe('phase6.9', () => {
+  it('dungeon floors and rewards scale', () => {
+    expect(DUNGEON_FLOOR_COUNT).toBe(5);
+    expect(dungeonFloorReward(5, 1).gold).toBeGreaterThan(dungeonFloorReward(1, 0).gold);
+    expect(dungeonFinalReward(1, 0).gold).toBeGreaterThan(dungeonFinalReward(0, 0).gold);
+    expect(endlessFloorMult(6)).toBeGreaterThan(endlessFloorMult(1));
+  });
+  it('auto hunt stop and ttk', () => {
+    expect(autoHuntShouldStop(0.2)).toBe(true);
+    expect(autoHuntShouldStop(0.8)).toBe(false);
+    expect(estimateTtk(50, 10, 200, 70)).toBeGreaterThan(0);
+    expect(estimateTtk(100, 10, 200, 70)).toBeLessThan(estimateTtk(50, 10, 200, 70));
+  });
+});

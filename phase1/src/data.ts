@@ -236,11 +236,15 @@ export const QUESTS: QuestDef[] = [
 ];
 
 export interface DungeonWave { monsterId: string; count: number; elite?: boolean; label: string; }
-export const DUNGEON_WAVES: DungeonWave[] = [
-  { monsterId: 'dungeonSkeleton', count: 2, label: '1웨이브 · 심연 해골기사' },
-  { monsterId: 'dungeonGoblin', count: 3, elite: true, label: '2웨이브 · 정예 룬 고블린' },
-  { monsterId: 'dungeonBoss', count: 1, label: '최종 웨이브 · 심연의 룬 군주' },
+export const DUNGEON_FLOORS: DungeonWave[] = [
+  { monsterId: 'dungeonSkeleton', count: 2, label: '심연 1층 · 해골기사' },
+  { monsterId: 'dungeonGoblin', count: 3, label: '심연 2층 · 룬 고블린' },
+  { monsterId: 'dungeonPlant', count: 2, elite: true, label: '심연 3층 · 정예 식인꽃' },
+  { monsterId: 'dungeonSkeleton', count: 2, elite: true, label: '심연 4층 · 중간보스 정예 해골기사' },
+  { monsterId: 'dungeonBoss', count: 1, label: '심연 5층 · 최종보스 룬 군주' },
 ];
+export const DUNGEON_WAVES = DUNGEON_FLOORS;
+export const DUNGEON_DIFF_NAMES = ['일반', '어려움', '악몽', '심연'];
 
 export type BuildPresetId = 'single' | 'aoe' | 'survival';
 export const BUILD_PRESETS: Record<BuildPresetId, { name: string; desc: string }> = {

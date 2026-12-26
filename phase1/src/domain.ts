@@ -205,3 +205,32 @@ export function buildPresetOrder(preset: string, skillIds: string[]): string[] {
   const order = preset === 'single' ? [1, 3, 0, 2] : preset === 'survival' ? [2, 0, 1, 3] : [0, 3, 1, 2];
   return order.map(i => skillIds[i]).filter(Boolean);
 }
+
+// ---------- Phase 6.9 gameplay polish ----------
+// GP-012 abyss dungeon: 5 floors, difficulty tiers, endless separate.
+export const DUNGEON_FLOOR_COUNT = 5;
+export function dungeonDifficultyMult(diff: number): number { return 1 + Math.max(0, diff) * 0.45; }
+export function dungeonFloorReward(floor: number, diff: number): { gold: number; exp: number; essence: number } {
+  const f = Math.max(1, floor), m = dungeonDifficultyMult(diff);
+  return { gold: Math.round((120 + f * 60) * m), exp: Math.round((140 + f * 70) * m), essence: Math.round((6 + f * 3) * m) };
+}
+export function dungeonFinalReward(diff: number, clears: number): { gold: number; exp: number; essence: number } {
+  const base = dungeonReward(clears), m = dungeonDifficultyMult(diff);
+  return { gold: Math.round(base.gold * m), exp: Math.round(base.exp * m), essence: Math.round(base.essence * m) };
+}
+export function endlessFloorMult(floor: number): number { return 1 + Math.max(0, floor - 1) * 0.18; }
+// GP-002 manual focus: attacking the player-selected target deals bonus.
+export const FOCUS_BONUS = 1.15;
+// GP-003 auto hunt safety stop.
+export function autoHuntShouldStop(hpRatio: number): boolean { return hpRatio < 0.3; }
+// GP-010 balance helper: estimated seconds to kill.
+export function estimateTtk(atk: number, def: number, foeHp: number, spd: number): number {
+  const perHit = Math.max(1, atk - def * 0.6);
+  const hits = Math.ceil(foeHp / perHit);
+  const interval = 100 / Math.max(1, spd * 0.55);
+  return Math.round(hits * interval * 10) / 10;
+}
+// GP-006 preset preview: points that would be spent given available points.
+export function presetSpendPreview(available: number, slots: number): number {
+  return Math.max(0, Math.min(available, slots));
+}
