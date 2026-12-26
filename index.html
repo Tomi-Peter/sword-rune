@@ -288,10 +288,10 @@
   .bagControls .autoBtn{flex:1.15;min-height:44px;border-radius:11px;border:2px solid #7a4d0d;
     background:linear-gradient(#e8a33d,#c97a1e);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer}
   .invGrid{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
-  .invCell{position:relative;min-height:64px;border:2.5px solid #b8a888;border-radius:13px;
+  .invCell{position:relative;min-height:60px;border:2.5px solid #b8a888;border-radius:13px;
     background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.45));color:var(--ink);
     cursor:pointer;padding:4px 2px 3px;display:flex;flex-direction:column;align-items:center;gap:1px}
-  .invCell .itemIc{position:relative;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .invCell .itemIc{position:relative;width:33px;height:33px;border-radius:10px;display:flex;align-items:center;justify-content:center}
   .invCell .itemIc svg{width:28px;height:28px}
   .invCell .nm{font-size:10px;font-weight:800;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .invCell .delta{font-size:10px;font-weight:900;line-height:1.1}
@@ -308,6 +308,23 @@
     .bagControls{margin-top:5px}.bagControls select{height:38px}.bagControls .autoBtn{min-height:38px}
     #modal.modal-dialog{max-height:calc(100dvh - 20px)}
     .charStage{min-height:110px}.charStage img.heroFull{height:100px}
+  }
+
+  /* short viewports (360x640 / 320x568 / landscape): denser bag header+grid */
+  @media (max-height:700px){
+    .bagTop{font-size:12px;padding-bottom:3px}
+    .equipMini{min-height:44px;font-size:9px}.equipMini .itemIc{width:24px;height:24px}.equipMini .itemIc svg{width:19px;height:19px}
+    .setLine{margin-top:4px;padding:2px 8px;font-size:11.5px}.setLine button{min-height:30px}
+    .bagControls{margin-top:5px}.bagControls select{height:38px}.bagControls .autoBtn{min-height:38px}
+    .invGrid{margin-top:5px;gap:5px}
+    .invCell{min-height:54px;padding:3px 1px 2px}.invCell .itemIc{width:26px;height:26px}.invCell .itemIc svg{width:21px;height:21px}
+    .invCell .nm{font-size:9.5px}.invCell .delta{font-size:9px}
+    .charStage{min-height:104px}.charStage img.heroFull{height:94px}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    .equipMini{min-height:38px}.setLine button{min-height:26px}
+    .bagControls select{height:34px}.bagControls .autoBtn{min-height:34px}
+    .invCell{min-height:50px}
   }
   .prog{display:block}
   /* item detail bottom sheet */
