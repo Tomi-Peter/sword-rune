@@ -161,3 +161,6 @@
 - 각 프로필/메뉴별 device, browser, orientation, DPR, CSS viewport 및 visualViewport, safe-area, 빌드 SHA, 폰트 확대율, 스크롤 전후 캡처, document/body scrollWidth/Height vs clientWidth/Height, 목록 scrollHeight/clientHeight, 최초 가시 슬롯 수, 최소 버튼 hit rectangle, 실제 텍스트 computed font-size/line-height, 캔버스 크기/비율, 클릭/탭 횟수를 기록. 좌표·바운딩박스 기반 겹침 검사 + 사람 시각/터치 검증.
 - 중요한 라벨/버튼/몬스터가 가려짐, 터치 오입력, 화면 밖 CTA, 저장 손실 또는 잘못된 진행: 0건 목표. 서로 의도적으로 겹치는 아이콘 배지/텍스트가 아닌 실제 가림·조작 실패를 판정한다. 숫자만 충족하고 불편하면 FAIL.
 - 자동화는 재현/계측에 이용하되 실폰 실제 조작·회전·대기·브라우저 뒤로/배경→복귀·전체 메뉴 및 전투 플레이에서 최종 검증. 실제 휴대폰 데이터가 없으면 NOT_TESTED. 기기 예외/접근성 트레이드오프는 캡처와 근거, 사용자 승인 후 기록. Phase 7.1 수용 기준 및 이전 T01~61을 모두 연결하며 기존 오류/기능을 삭제해 수치를 맞추지 않는다.
+
+## 9. Muse 실행 프롬프트 및 페이즈 경계
+[PHASE_7_1_MOBILE_UI_UX_PROMPT.md](./PHASE_7_1_MOBILE_UI_UX_PROMPT.md)을 실행 시작점으로 사용한다. 이 문서는 세부 설계/측정 기준이고 실행 프롬프트의 페이즈 소유권 표를 따른다. 본문에 포함된 전투·저장·온라인·게임 진행 의무는 UI 표시/조작·회귀 검증 또는 기존 FIX/NET/GP 이슈에서의 별도 로직 수정이다. 7.1에서 중복 도메인 구현을 하지 않는다. 이미 구현된 기능은 최신 PROGRESS/소스/배포를 기준으로 검증하고 미충족 UI만 변경한다.
