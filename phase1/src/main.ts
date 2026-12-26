@@ -1258,6 +1258,7 @@ class GameScene extends Phaser.Scene {
   travelTo(id: RegionId): void {
     if (this.inBattle) { this.toast('전투 중에는 이동할 수 없다'); return; }
     const region = regionById(id);
+    if (!region) { this.toast('알 수 없는 지역이다'); return; }
     if (!this.unlocked().includes(id)) {
       this.toast(`잠김: ${region.unlockText} 후 개방`);
       return;
@@ -1747,7 +1748,7 @@ class GameScene extends Phaser.Scene {
     const sprites: Record<string, string> = { ria: compRia, kai: compKai, somi: compSomi };
     const rows = COMPANIONS.map(def => {
       const st = this.save.companions[def.id];
-      const cs = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus);
+      const cs = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0);
       const hp = Math.min(st.hp, cs.maxHp);
       const cost = companionEnhanceCost(st.plus);
       return `<div class="itemRow compCard">
@@ -1772,7 +1773,7 @@ class GameScene extends Phaser.Scene {
         this.save.gold -= def.cost;
         const st = this.save.companions[def.id];
         st.recruited = true; st.deployed = true;
-        st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus).maxHp;
+        st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
         sfx.levelUp(); this.persist(); this.refreshHud(); this.refreshFollowers(); this.showPartyPanel();
         this.toast(`${def.name} 영입! 파티에 합류했다`);
       };
@@ -1794,7 +1795,7 @@ class GameScene extends Phaser.Scene {
         if (this.save.gold < cost) { this.toast(`골드 ${cost} 필요`); return; }
         this.save.gold -= cost; st.plus++;
         const def = COMPANIONS.find(c => c.id === id)!;
-        st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus).maxHp;
+        st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
         sfx.coin(); this.persist(); this.showPartyPanel();
         this.toast(`${def.name} +${st.plus} 강화!`);
       };
