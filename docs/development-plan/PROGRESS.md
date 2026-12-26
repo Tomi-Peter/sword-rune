@@ -190,3 +190,7 @@
 ### 2026-12-27 — Tomi / ChatGPT: 가방 55개 UI/UX 실폰 회귀 (QA-033 P1 REOPENED)
 - 사용자 모바일 Chrome 캡처: 55개·장착 6부위 +10, 심연 룬 세트 6개. 오른쪽 열 잘림과 좌우 스크롤 보고, 장비 외형 구별 안 됨·과도한 반복 카드·점수. 이전 22개 테스트로 전체 가방 PASS 불가. develop 10296459의 repeat(N,1fr)/intrinsic 폭, slot별 공용 itemIconSvg 소스 후보 확인(overflow 실제 DOM 미계측). 사용자 빌드 미확인; gh-pages e8b619ab(r74 map legend) 확인.
 - 기존 [QA-033/T56](./qa/reports/QA_MOBILE_REGRESSION_20261227.md), UI-002/UI-006/UI-004의 7.1-B P1 추가 수정. Knighthood 공개 가방 화면·Diablo Immortal 비교 사례·원신 상태 필터를 비교한 [디자인 규격 제3.1/8.3절](./MOBILE_UI_UX_REFERENCE.md) 적용. Muse는 최신 main 및 원본 동기화→대표 가방/상세 시안→가로 overflow 원인 실측·고유 아이템 아트/정보 계층 개선→55개 포함 T56 전체 검증→커밋·배포·캡처 제출. ROADMAP 현재 큐 2에서 수행(P0 우선, Phase 8 대기). 새 파일/이슈/Phase 없이 기존 문서 갱신. 최신 독립 실제 플레이 NOT_TESTED, 게임 소스/배포/세이브 변경 없음.
+
+### 2026-12-27 — Tomi / ChatGPT: 전체 지도 실폰 비주얼·탐색 회귀 (QA-028 P1 REOPENED)
+- 사용자 캡처 1000074742.png: 색띠 5개와 반복 장식 원, 실제 지형 표현 부재·점/라벨 겹침·최초 화면 하단 이동 CTA 미노출. develop 98a8bc62의 showFullMap/drawMinimap 코드 검토(단색/임의 원/고정 곡선), r74(e8b619ab) 범례 수정 기록 보존. 사용 빌드/스크롤 실측·독립 최신 실제 플레이 NOT_TESTED.
+- [QA-028/T49~50 상세 증거](./qa/reports/QA_MOBILE_PLAYTEST_20261227.md), 기존 UI-006/002 Phase 7.1-C, [지도 전용 디자인 규격 제4.1절](./MOBILE_UI_UX_REFERENCE.md) 갱신. Knighthood/AFK Journey 공개 지도와 이동 사례 참고, 독자적 월드/지역 지도/미니맵 아트·위치/POI 정합 및 명시 이동/잠금/첫 화면 CTA. 기존 지도·퀘스트 분리 보존, 새 Phase/지역 ID/저장/권위 변경 없음. Muse: 현재 ROADMAP 큐 2에서 가방 QA-033 이후 지도 시안→구현→실기기/회귀 증거 제출, P0 우선·Phase 8 승인 대기. 코드/배포/사용자 세이브 직접 변경 없음.
