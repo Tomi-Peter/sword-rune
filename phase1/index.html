@@ -231,6 +231,96 @@
     #titleLogo{padding-top:12px}#titleLogo h1{font-size:38px}
     .navBtn{height:46px}.navBtn svg{width:17px;height:17px}
   }
+
+  /* ===== Phase 7.1 / QA-032~035 mobile density ===== */
+  #modal.modal-dialog{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);
+    width:min(364px,calc(100vw - 28px));height:auto;max-height:calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  #modal.modal-dialog #modalBody{flex:none;overflow-y:auto;padding:10px 14px 14px}
+  #modal.modal-dialog #modalTitle{font-size:17px;text-align:center}
+  .rewardGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+  .rewardGrid>div{background:rgba(255,255,255,.6);border:1.5px solid #c9a24d;border-radius:12px;
+    padding:7px 4px;text-align:center;font-size:12px;line-height:1.3}
+  .rewardGrid b{display:block;font-size:15px}
+  .rewardNotes{font-size:13px;line-height:1.5;text-align:center;word-break:keep-all}
+  .battleNotice{background:#7d2a1e;color:#ffe9b0;border-radius:10px;padding:6px 10px;
+    font-size:12.5px;font-weight:800;margin-bottom:8px;line-height:1.35}
+  /* menu density: smaller type/cards, 44px touch targets kept */
+  #modalBody{font-size:13.5px;padding:8px 10px 12px}
+  #modalHead{padding:6px 10px 5px}#modalTitle{font-size:15.5px}
+  #modalClose{width:44px;height:44px}
+  .sheet p{font-size:13.5px;line-height:1.45}
+  .sheet .row{margin-top:8px;gap:7px}
+  #modal .bigBtn{min-height:46px;font-size:14.5px;padding:8px 12px;border-radius:14px}
+  .tabs{gap:5px;margin-bottom:8px;padding:8px 0 6px;top:-10px}
+  .tabBtn{min-height:40px;font-size:12.5px;border-radius:10px;min-width:0;padding:0 4px}
+  .itemRow{padding:7px 9px;margin-top:6px;font-size:13px;border-radius:12px;line-height:1.4}
+  .equipBtn{min-height:44px;padding:5px 11px;font-size:13px;border-radius:11px}
+  .statGrid{font-size:13px;gap:4px 12px;margin:7px 0}
+  .charStage{min-height:138px}.charStage img.heroFull{height:128px}
+  .slotGrid{gap:6px;margin-top:7px}
+  .slot{min-height:50px;padding:6px;font-size:11px;border-radius:11px}
+  .slot b{font-size:12px}.slotIc{width:25px;height:25px}.slotIc svg{width:18px;height:18px}
+  .classGrid{gap:7px}.classCard{padding:7px;border-radius:13px}
+  .classCard img{height:58px}
+  .compCard{grid-template-columns:50px 1fr;gap:8px}
+  .compCard img{width:48px;height:58px}
+  .onlineInput{height:44px;font-size:13px}
+  .diffGrid{gap:6px;margin-top:7px}.diffGrid .equipBtn{min-height:46px;font-size:13px}
+  /* bag one-screen (QA-033) */
+  .bagTop{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;
+    padding:1px 2px 6px;white-space:nowrap}
+  .equipSummary{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+  .equipMini{position:relative;min-height:56px;border:2px solid #b8a888;border-radius:12px;
+    background:rgba(255,255,255,.55);color:var(--ink);cursor:pointer;padding:3px 1px 2px;
+    display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:800}
+  .equipMini .itemIc{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+  .equipMini .itemIc svg{width:25px;height:25px}
+  .equipMini.empty{opacity:.55;border-style:dashed}
+  .setLine{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px;
+    background:rgba(255,255,255,.45);border:1.5px solid rgba(138,109,47,.5);border-radius:10px;padding:4px 8px}
+  .setLine span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .setLine button{flex:none;min-height:36px;padding:0 10px;border-radius:9px;border:1.5px solid var(--brass2);
+    background:rgba(255,255,255,.7);font-weight:900;font-size:12px;cursor:pointer;color:var(--ink)}
+  .setDetail{font-size:12px;line-height:1.5;padding:5px 8px 1px}
+  .bagControls{display:flex;gap:6px;margin-top:7px}
+  .bagControls select{flex:1;min-width:0;height:44px;border-radius:11px;border:2px solid var(--brass2);
+    background:rgba(255,255,255,.8);color:var(--ink);font-size:13px;font-weight:800;padding:0 6px}
+  .bagControls .autoBtn{flex:1.15;min-height:44px;border-radius:11px;border:2px solid #7a4d0d;
+    background:linear-gradient(#e8a33d,#c97a1e);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer}
+  .invGrid{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+  .invCell{position:relative;min-height:64px;border:2.5px solid #b8a888;border-radius:13px;
+    background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.45));color:var(--ink);
+    cursor:pointer;padding:4px 2px 3px;display:flex;flex-direction:column;align-items:center;gap:1px}
+  .invCell .itemIc{position:relative;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .invCell .itemIc svg{width:28px;height:28px}
+  .invCell .nm{font-size:10px;font-weight:800;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .invCell .delta{font-size:10px;font-weight:900;line-height:1.1}
+  .invCell.selected{outline:3px solid #274b8f;outline-offset:-1px}
+  .invCell .eqBadge{position:absolute;left:3px;top:3px;background:#1d7a3a;color:#fff;border-radius:999px;
+    width:17px;height:17px;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:2}
+  .invCell .plusBadge{right:3px;top:3px;padding:0 5px;font-size:10px}
+  @media (max-width:340px){.invGrid{grid-template-columns:repeat(4,1fr)}}
+  @media (orientation:landscape) and (max-height:500px){
+    .invGrid{grid-template-columns:repeat(10,1fr);margin-top:5px}
+    .invCell{min-height:54px}.invCell .itemIc{width:28px;height:28px}.invCell .itemIc svg{width:22px;height:22px}
+    .equipMini{min-height:44px}.equipMini .itemIc{width:24px;height:24px}.equipMini .itemIc svg{width:19px;height:19px}
+    .bagTop{padding-bottom:3px}.setLine{margin-top:4px;padding:2px 8px}.setLine button{min-height:32px}
+    .bagControls{margin-top:5px}.bagControls select{height:38px}.bagControls .autoBtn{min-height:38px}
+    #modal.modal-dialog{max-height:calc(100dvh - 20px)}
+    .charStage{min-height:110px}.charStage img.heroFull{height:100px}
+  }
+  .prog{display:block}
+  /* item detail bottom sheet */
+  #itemSheet{position:fixed;z-index:45;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));
+    background:linear-gradient(#f9efd6,#ecd9ae);color:#3a2c14;border:3px solid #8a6d2f;border-radius:18px;
+    padding:10px 12px 12px;display:none;box-shadow:0 -8px 34px rgba(0,0,0,.6);max-height:64dvh;overflow-y:auto}
+  #itemSheet.open{display:block}
+  #itemSheet h3{font-size:15.5px;margin:0 44px 4px 0;word-break:keep-all}
+  #itemSheet .sub{font-size:12.5px;line-height:1.45}
+  #itemSheetClose{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;
+    border:2px solid var(--brass2);background:linear-gradient(#e8a33d,#c97a1e);color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+  #itemSheet .row{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+  #itemSheet .row .equipBtn{flex:1}
 </style>
 </head>
 <body class="title-on">
@@ -294,6 +384,7 @@
   <div class="row"><button class="bigBtn" id="dlgNext">다음</button></div>
 </div>
 
+<div id="itemSheet" role="dialog" aria-label="장비 상세"></div>
 <div class="sheet" id="modal">
   <div id="modalHead"><h2 id="modalTitle"></h2><button id="modalClose" aria-label="닫기">✕</button></div>
   <div id="modalBody"></div>
