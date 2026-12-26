@@ -9,11 +9,12 @@
 | [QA_MOBILE_REGRESSION_20261227.md](./qa/reports/QA_MOBILE_REGRESSION_20261227.md) | QA-032~035, T55~61: 팝업/가방·UI/UX·파티 상태·콜백·라이프사이클·PWA |
 | [QA_CLASS_ADVANCEMENT_20261227.md](./qa/reports/QA_CLASS_ADVANCEMENT_20261227.md) | QA-036~040, T62~66: 직업·전직 및 상세 A~G 구현 범위 |
 | [QA_REPEAT_PLAYTEST_20261227.md](./qa/reports/QA_REPEAT_PLAYTEST_20261227.md) | 버드의 반복 부분 기능 실플레이 및 관찰; 전체 독립 완주/실기기는 미검증 |
+| [QA_GAMEPLAY_BALANCE_20261227.md](./qa/reports/QA_GAMEPLAY_BALANCE_20261227.md) | QA-041: Lv.40 전직 이후 한 방 처치, 성장·난이도 QA(T30/T31 확장) |
 | [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md) | 모바일 디자인 규격·수치 기준·전체 화면 수용 조건 |
 | [ROADMAP.md](./ROADMAP.md) | Phase별 실행 순서·소유권·출시 단계 |
 
 ## 2. QA 이슈 목록(동일 ID는 한 행만 유지)
-아래는 기존 40개 ID의 탐색용 요약이다. 완료 상태/담당·우선순위 판단은 BACKLOG 및 연결 보고서의 최신 실행 근거를 따른다. 이전 빌드 발견을 최신 FAIL로 단정하지 않는다. 표의 근거 그룹 H=QA_HISTORY, M=QA_MOBILE_PLAYTEST, R=QA_MOBILE_REGRESSION, C=QA_CLASS_ADVANCEMENT(위 문서 링크).
+아래는 기존 및 신규 41개 ID의 탐색용 요약이다. 완료 상태/담당·우선순위 판단은 BACKLOG 및 연결 보고서의 최신 실행 근거를 따른다. 이전 빌드 발견을 최신 FAIL로 단정하지 않는다. 표의 근거 그룹 H=QA_HISTORY, M=QA_MOBILE_PLAYTEST, R=QA_MOBILE_REGRESSION, C=QA_CLASS_ADVANCEMENT(위 문서 링크).
 | QA ID | 이슈 범위 | 상세 근거 |
 |---|---|---|
 | QA-001 | 저장 롤백/최신 저장 경합 | H |
@@ -56,6 +57,7 @@
 | QA-038 | 직업 전환 및 SP·패시브 정합성 후보 | C |
 | QA-039 | 2차 전직 이름 표시 소스 후보 | C |
 | QA-040 | 전직/프리셋 예상 소비·변경 상세 | C |
+| QA-041 | Lv.40 전직 후 한 방 처치·도전 난이도 부족 (USER_REPORTED/실측 대기) | [밸런스 보고서](./qa/reports/QA_GAMEPLAY_BALANCE_20261227.md) |
 
 ## 3. 최신 확인/잔여 검증 인계(원본 근거 링크)
 - Muse: r71/gh-pages 0a2af07d, develop 36b914ce의 가방·팝업·비율 자동 검증은 H 참고. 최신 r72/gh-pages 905d0e92, develop 9c060b49에서 QA-036~040 직업·전직 UI 및 GP-004 수정 IMPLEMENTED(구현자 단위 32/32·Playwright·회귀 PASS 기록). 정확한 조건/측정/결과는 C 마지막 Muse 실행 기록. 실제 폰·ChatGPT 독립 검증 및 릴리스 승인 대기.
@@ -67,7 +69,7 @@
 ## 4. 전체 테스트 범위
 | 테스트 | 기준 |
 |---|---|
-| T01~38 | H의 원문 체크리스트(저장·보상·전직·전투·던전·온라인·성능·UI) |
+| T01~38 | H의 원문 체크리스트(저장·보상·전직·전투·던전·온라인·성능·UI), [T30/T31 고레벨 확장](./qa/reports/QA_GAMEPLAY_BALANCE_20261227.md) |
 | T39~54 | M |
 | T55~61 | R |
 | T62~66 | C |

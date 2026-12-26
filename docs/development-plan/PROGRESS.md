@@ -158,3 +158,7 @@
 ### 2026-12-27 — ChatGPT / Phase 7.1 실행 프롬프트 통합 (Tomi 승인)
 - 별도 Phase 7.1 실행 파일을 제거하고 기존 MASTER_PROMPT(공통 원칙), ROADMAP(단계·실행 순서·소유권 표), MOBILE_UI_UX_REFERENCE(수치·화면 규격), BACKLOG(기존 작업 ID), QA(실제 모바일·T01~66 완료 게이트 및 직업 A~G 계약)로 통합. 동시 갱신된 Muse r72 기록을 보존하고 최신 구현 상태를 반영했으며, 구형 문서 복사로 되돌아간 QA 인덱스/상대 경로를 복원했다. 모든 현행 참조를 새 기준으로 변경하고 당시 프롬프트는 [기존 Git 커밋](https://github.com/Tomi-Peter/sword-rune/blob/60d1e668eb5e5f0f0e690d3a6aae99afb26c1b9c/docs/development-plan/PHASE_7_1_MOBILE_UI_UX_PROMPT.md)에서 확인 가능.
 - AGENTS/README의 Muse 시작 절차에 반영. 앞으로 Phase마다 별도 프롬프트를 생성하지 않는다. 전직 세부 보고서/기존 QA ID·테스트·개발 상태·담당·우선순위 보존; 게임 코드, develop, gh-pages 변경 없음. 릴리스 BLOCKED·독립 QA/실기기 승인 대기 유지. 다음 작업은 Muse가 최신 main 기준을 읽고 기존 잔여 이슈를 이어서 처리.
+
+### 2026-12-27 — Tomi / ChatGPT: 고레벨 성장 곡선 QA와 Phase 8 계획 등록
+- 사용자 보고: 전직 후 Lv40 적 한 방 처치, 던전 이후 지역 추가 및 계속 높아지는 도전 난이도 요구. develop `9c060b49` 코드에서 권장 레벨 1/5/8/11/14 및 기존 심연 난이도 보정 확인. [QA-041 상세](./qa/reports/QA_GAMEPLAY_BALANCE_20261227.md)에 사용자 보고/소스 후보/T30·T31 확장·실측 및 수용 기준 기록. 실제 Lv40 동일 환경 플레이 및 원인 확정은 미실행, GP-007 기존 구현 완료 기록 유지 + 추가 검증 TODO.
+- ROADMAP Phase 8(END-001) 계획으로 신규 지역·던전·보스·장비 성장·난이도 확장 방향 등록. 세부 지역명/레벨대/배율은 제안이며 사용자 승인 후, Phase 7 기존 작업과 충돌 없이 착수. 이전 Phase·r72 기록·세이브/소스/배포 변경 없음.
