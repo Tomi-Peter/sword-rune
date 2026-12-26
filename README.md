@@ -1,4 +1,4 @@
-# 검과 룬 — 새벽의 등대 (Phase 2 Progression)
+# 검과 룬 — 새벽의 등대 (Phase 3 Content Expansion)
 
 TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG.
 단일 HTML 파일로 배포되며 에셋이 인라인되어 있다.
@@ -9,7 +9,7 @@ TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG.
 - ATB 자동 전투, 배속 1~3x, 오토/수동, 도망
 - IndexedDB + localStorage 저장, WebAudio 합성 효과음·BGM
 
-## Phase 2 Progression
+## Phase 3 Content Expansion
 - 직업 4종 전환: 검사 / 마법사 / 수호자 / 궁수 (직업별 스프라이트·스탯)
 - 스킬 트리: 스킬 포인트 투자, 액티브 3 + 패시브 2 장착, 직업별 스킬 4종
 - 전직 1단계: Lv.5 + 골드 300 (듀얼리스트 / 아크메이지 / 팔라딘 / 레인저)
@@ -19,3 +19,15 @@ TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG.
 - 세이브 v2 마이그레이션 (Phase 1 세이브 호환)
 
 소스: `phase1/` (src/domain.ts, src/data.ts, src/main.ts), 설계: `docs/`
+
+## Phase 3 Content Expansion
+- 신규 지역 4곳: 안개숲 / 태양 유적 사막 / 서리 설원 / 룬 심연 던전 (지역별 배경 팔레트, 포털 이동, 권장 레벨)
+- 지역별 몬스터 12종 + 정예 몬스터, 지역 보스 4종 (고대 엔트 / 모래무덤 리치 / 빙결 골렘 / 심연의 룬 군주)
+- 룬 심연 던전: 3웨이브 반복 클리어, 확정 장비 보상
+- 퀘스트: 메인 / 서브 / 탐험 / 일일 퀘스트와 보상 수령, 지역 이동 패널
+- 장비 세트 확장: 숲지기 / 태양 유적 / 설원 수호 / 심연 룬 세트
+- 클래스 빌드 확장: 단일·광역·생존 빌드 프리셋, Lv.8 특화 선택, Lv.10 2차 전직
+- 환경 오브젝트: 지역 NPC, 채집, 탐험 이벤트, 지역 보물상자·여신상
+- 세이브 v3 마이그레이션 (Phase 1·2 세이브 호환), 지역 클리어에 따른 방치 보상 증가
+
+플레이: https://tomi-peter.github.io/sword-rune/
