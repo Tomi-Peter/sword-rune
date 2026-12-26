@@ -1,0 +1,207 @@
+// Domain layer: pure game rules, no Phaser / DOM dependency.
+
+export interface Stats {
+  level: number; hp: number; maxHp: number; mp: number; maxMp: number;
+  atk: number; def: number; spd: number; critRate: number; critDmg: number;
+}
+
+export function heroStats(level: number, equipAtk = 0, equipDef = 0): Stats {
+  const l = Math.max(1, level);
+  return {
+    level: l,
+    maxHp: 120 + (l - 1) * 22, hp: 120 + (l - 1) * 22,
+    maxMp: 40 + (l - 1) * 6, mp: 40 + (l - 1) * 6,
+    atk: 18 + (l - 1) * 4 + equipAtk,
+    def: 6 + (l - 1) * 2 + equipDef,
+    spd: 62 + (l - 1) * 2,
+    critRate: 0.15, critDmg: 1.8,
+  };
+}
+
+export function expForLevel(level: number): number {
+  return Math.round(60 * Math.pow(level, 1.45));
+}
+
+export interface LevelResult { level: number; exp: number; levelsGained: number; }
+export function gainExp(level: number, exp: number, amount: number): LevelResult {
+  let lv = level, e = exp + amount, gained = 0;
+  while (e >= expForLevel(lv)) { e -= expForLevel(lv); lv++; gained++; }
+  return { level: lv, exp: e, levelsGained: gained };
+}
+
+// Seeded RNG (mulberry32) so battles are reproducible.
+export function makeRng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export interface HitResult { damage: number; crit: boolean; blocked: boolean; }
+export function calcDamage(
+  atk: number, def: number, skillMult: number,
+  critRate: number, critDmg: number, rng: () => number,
+  blockRate = 0,
+): HitResult {
+  const variance = 0.9 + rng() * 0.2;
+  let dmg = Math.max(1, (atk * skillMult - def * 0.6) * variance);
+  const crit = rng() < critRate;
+  if (crit) dmg *= critDmg;
+  const blocked = rng() < blockRate;
+  if (blocked) dmg *= 0.5; // blocked hits deal half and lose crit bonus in effect
+  return { damage: Math.round(dmg), crit: crit && !blocked, blocked };
+}
+
+// ATB gauge: fills at spd per second, action at 100.
+export function atbAdvance(gauge: number, spd: number, dtSec: number): number {
+  return Math.min(100, gauge + spd * 0.55 * dtSec);
+}
+export function atbReady(gauge: number): boolean { return gauge >= 100; }
+
+export function combatPower(s: Stats): number {
+  return Math.round(s.atk * 12 + s.def * 9 + s.maxHp * 1.6 + s.spd * 3 + s.critRate * 400);
+}
+
+export interface Drop { gold: number; exp: number; itemId: string | null; }
+export function rollDrop(baseGold: number, baseExp: number, rng: () => number, itemPool: string[]): Drop {
+  const gold = Math.round(baseGold * (0.8 + rng() * 0.5));
+  const itemId = itemPool.length && rng() < 0.45 ? itemPool[Math.floor(rng() * itemPool.length)] : null;
+  return { gold, exp: baseExp, itemId };
+}
+
+// ---------- Phase 2: progression ----------
+export interface ClassMult { hpMult: number; mpMult: number; atkMult: number; defMult: number; spdAdd: number; critAdd: number; }
+export interface EquipBonus { atk: number; def: number; hp: number; }
+export interface PassiveBonus { atkPct: number; hpPct: number; defPct: number; critAdd: number; spdAdd: number; }
+export const NO_PASSIVE: PassiveBonus = { atkPct: 0, hpPct: 0, defPct: 0, critAdd: 0, spdAdd: 0 };
+
+export interface BuildBonus { atkPct: number; hpPct: number; defPct: number; critAdd: number; spdAdd: number; }
+export const NO_BUILD: BuildBonus = { atkPct: 0, hpPct: 0, defPct: 0, critAdd: 0, spdAdd: 0 };
+export function specializationBonus(id: string | null): BuildBonus {
+  if (id === 'assault') return { ...NO_BUILD, atkPct: 0.12 };
+  if (id === 'guard') return { ...NO_BUILD, hpPct: 0.15, defPct: 0.12 };
+  if (id === 'swift') return { ...NO_BUILD, critAdd: 0.06, spdAdd: 12 };
+  return NO_BUILD;
+}
+export function classStats(level: number, cls: ClassMult, equip: EquipBonus, passive: PassiveBonus, advanced: boolean,
+                           setBonus: { atkPct: number; hpPct: number; defPct: number },
+                           secondAdvanced = false, build: BuildBonus = NO_BUILD): Stats {
+  const base = heroStats(level, 0, 0);
+  const adv = (advanced ? 1.15 : 1) * (secondAdvanced ? 1.18 : 1);
+  const maxHp = Math.round((base.maxHp * cls.hpMult + equip.hp) * (1 + passive.hpPct + setBonus.hpPct + build.hpPct) * adv);
+  const maxMp = Math.round(base.maxMp * cls.mpMult * adv);
+  return {
+    level: base.level, hp: maxHp, maxHp, mp: maxMp, maxMp,
+    atk: Math.round((base.atk * cls.atkMult + equip.atk) * (1 + passive.atkPct + setBonus.atkPct + build.atkPct) * adv),
+    def: Math.round((base.def * cls.defMult + equip.def) * (1 + passive.defPct + setBonus.defPct + build.defPct) * adv),
+    spd: base.spd + cls.spdAdd + passive.spdAdd + build.spdAdd + (advanced ? 5 : 0) + (secondAdvanced ? 6 : 0),
+    critRate: Math.min(0.75, base.critRate + cls.critAdd + passive.critAdd + build.critAdd + (advanced ? 0.05 : 0) + (secondAdvanced ? 0.04 : 0)),
+    critDmg: base.critDmg,
+  };
+}
+
+// Skill points: 3 at level 1 (so the first build exists), +1 per level after.
+export function skillPointsForLevel(level: number): number { return 4 + Math.max(1, level) * 2; }
+export function skillMultAtLevel(baseMult: number, skillLevel: number): number {
+  return baseMult * (1 + 0.18 * Math.max(0, skillLevel - 1));
+}
+
+// Equipment instance math
+export function enhancedStat(base: number, plus: number): number {
+  return Math.round(base * (1 + 0.12 * plus));
+}
+export function enhanceCost(plus: number): { gold: number; essence: number } {
+  return { gold: 40 + plus * 35, essence: 2 + plus * 2 };
+}
+export function decomposeYield(grade: string, plus: number): number {
+  const base = grade === '전설' ? 42 : grade === '영웅' ? 26 : grade === '희귀' ? 14 : 6;
+  return base + plus * 3;
+}
+export function itemScore(atk: number, def: number, hp: number): number {
+  return atk * 12 + def * 9 + hp * 1.6;
+}
+export function setBonusFor(counts: Record<string, number>): { atkPct: number; hpPct: number; defPct: number } {
+  let atkPct = 0, hpPct = 0, defPct = 0;
+  if ((counts.meadow ?? 0) >= 2) atkPct += 0.05;
+  if ((counts.meadow ?? 0) >= 4) hpPct += 0.10;
+  if ((counts.dawn ?? 0) >= 2) atkPct += 0.10;
+  if ((counts.dawn ?? 0) >= 4) { hpPct += 0.18; defPct += 0.10; }
+  const tiers: Array<[string, number, number, number]> = [
+    ['forest', 0.12, 0.20, 0.12], ['desert', 0.16, 0.24, 0.15],
+    ['snow', 0.20, 0.30, 0.20], ['abyss', 0.28, 0.40, 0.28],
+  ];
+  for (const [id, atk2, hp4, def4] of tiers) {
+    if ((counts[id] ?? 0) >= 2) atkPct += atk2;
+    if ((counts[id] ?? 0) >= 4) { hpPct += hp4; defPct += def4; }
+  }
+  return { atkPct, hpPct, defPct };
+}
+
+// Companion stats scale with hero level and their own enhancement.
+export function companionStats(level: number, hpMult: number, atkMult: number, defMult: number, spd: number, plus: number): Stats {
+  const base = heroStats(level, 0, 0);
+  const m = 1 + 0.15 * plus;
+  const maxHp = Math.round(base.maxHp * hpMult * m);
+  return {
+    level: base.level, hp: maxHp, maxHp, mp: 30, maxMp: 30,
+    atk: Math.round(base.atk * atkMult * m), def: Math.round(base.def * defMult * m),
+    spd, critRate: 0.1, critDmg: 1.7,
+  };
+}
+export function companionEnhanceCost(plus: number): number { return 80 + plus * 70; }
+
+// Idle / offline rewards: per-minute rates, lighthouse doubles, capped hours.
+export interface IdleReward { minutes: number; gold: number; exp: number; essence: number; }
+export function idleReward(level: number, elapsedMs: number, lighthouseLit: boolean, capHours = 36, clearedRegions = 0): IdleReward {
+  const cappedMs = Math.min(Math.max(0, elapsedMs), capHours * 3600 * 1000);
+  const minutes = Math.floor(cappedMs / 60000);
+  const mult = (lighthouseLit ? 2 : 1) * (1 + Math.max(0, clearedRegions) * 0.25);
+  return {
+    minutes,
+    gold: Math.floor(minutes * (0.5 + level * 0.25) * mult),
+    exp: Math.floor(minutes * (1 + level * 0.4) * mult),
+    essence: Math.floor(minutes / 10) * mult,
+  };
+}
+
+
+// ---------- Phase 3: regions / quests / dungeon ----------
+export const REGION_ORDER = ['meadow', 'forest', 'desert', 'snow', 'dungeon'] as const;
+export function unlockedRegions(lighthouseLit: boolean, clearedBosses: Record<string, boolean>): string[] {
+  const out = ['meadow'];
+  if (!lighthouseLit) return out;
+  out.push('forest');
+  if (!clearedBosses.forest) return out;
+  out.push('desert');
+  if (!clearedBosses.desert) return out;
+  out.push('snow');
+  if (!clearedBosses.snow) return out;
+  out.push('dungeon');
+  return out;
+}
+export function questReady(progress: number, goal: number, claimed: boolean): boolean {
+  return !claimed && progress >= goal;
+}
+export function dailyKey(date = new Date()): string {
+  const y = date.getFullYear(), m = String(date.getMonth() + 1).padStart(2, '0'), d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+export function isNewDaily(savedKey: string, date = new Date()): boolean {
+  return savedKey !== dailyKey(date);
+}
+export function eliteStats<T extends { hp: number; atk: number; def: number; exp: number; gold: number }>(base: T): T {
+  return { ...base, hp: Math.round(base.hp * 1.8), atk: Math.round(base.atk * 1.25),
+    def: Math.round(base.def * 1.3), exp: Math.round(base.exp * 2), gold: Math.round(base.gold * 2) };
+}
+export function dungeonReward(clears: number): { gold: number; exp: number; essence: number } {
+  const repeat = Math.max(0, clears);
+  return { gold: 900 + repeat * 100, exp: 1100 + repeat * 120, essence: 45 + repeat * 5 };
+}
+export function buildPresetOrder(preset: string, skillIds: string[]): string[] {
+  // skillIds are class actives in data order: [aoe-ish, single, sustain, advanced] for every class
+  const order = preset === 'single' ? [1, 3, 0, 2] : preset === 'survival' ? [2, 0, 1, 3] : [0, 3, 1, 2];
+  return order.map(i => skillIds[i]).filter(Boolean);
+}

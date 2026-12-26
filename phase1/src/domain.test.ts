@@ -1,0 +1,172 @@
+import { describe, it, expect } from 'vitest';
+import { heroStats, expForLevel, gainExp, makeRng, calcDamage, atbAdvance, atbReady, combatPower, rollDrop } from './domain';
+
+describe('stats', () => {
+  it('scales with level and equipment', () => {
+    const a = heroStats(1), b = heroStats(5, 13, 11);
+    expect(b.maxHp).toBeGreaterThan(a.maxHp);
+    expect(b.atk).toBe(18 + 16 + 13);
+    expect(combatPower(b)).toBeGreaterThan(combatPower(a));
+  });
+});
+describe('exp', () => {
+  it('levels up and carries remainder', () => {
+    const need = expForLevel(1);
+    const r = gainExp(1, 0, need + 10);
+    expect(r.level).toBe(2); expect(r.exp).toBe(10); expect(r.levelsGained).toBe(1);
+  });
+  it('multi level', () => {
+    const r = gainExp(1, 0, expForLevel(1) + expForLevel(2) + 5);
+    expect(r.level).toBe(3);
+  });
+});
+describe('damage', () => {
+  it('seeded rng is reproducible', () => {
+    const a = calcDamage(30, 5, 1, 0.15, 1.8, makeRng(42));
+    const b = calcDamage(30, 5, 1, 0.15, 1.8, makeRng(42));
+    expect(a).toEqual(b); expect(a.damage).toBeGreaterThan(0);
+  });
+  it('skill multiplier increases damage, defense reduces it', () => {
+    const base = calcDamage(30, 0, 1, 0, 1.8, makeRng(7)).damage;
+    const skill = calcDamage(30, 0, 2.1, 0, 1.8, makeRng(7)).damage;
+    const defended = calcDamage(30, 40, 1, 0, 1.8, makeRng(7)).damage;
+    expect(skill).toBeGreaterThan(base); expect(defended).toBeLessThan(base);
+  });
+  it('boss does not two-shot a level 3 hero (balance guard)', () => {
+    const hero = heroStats(3);
+    let worst = 0;
+    for (let seed = 1; seed <= 50; seed++) {
+      worst = Math.max(worst, calcDamage(24, hero.def, 1.3, 0.1, 1.6, makeRng(seed)).damage);
+    }
+    expect(worst * 2).toBeLessThan(hero.maxHp);
+  });
+});
+describe('atb', () => {
+  it('fills by speed and caps at 100', () => {
+    expect(atbAdvance(0, 62, 1)).toBeCloseTo(34.1);
+    expect(atbAdvance(99, 62, 10)).toBe(100);
+    expect(atbReady(100)).toBe(true); expect(atbReady(99)).toBe(false);
+  });
+});
+describe('drop', () => {
+  it('gold in range, item from pool or null', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const d = rollDrop(20, 40, makeRng(seed), ['sword1']);
+      expect(d.gold).toBeGreaterThanOrEqual(16); expect(d.gold).toBeLessThanOrEqual(26);
+      expect([null, 'sword1']).toContain(d.itemId);
+    }
+  });
+});
+
+import { classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost,
+  decomposeYield, setBonusFor, companionStats, idleReward, NO_PASSIVE } from './domain';
+
+describe('phase2 classes', () => {
+  const guardian = { hpMult: 1.35, mpMult: 0.9, atkMult: 0.88, defMult: 1.5, spdAdd: -6, critAdd: 0 };
+  const archer = { hpMult: 0.92, mpMult: 1.1, atkMult: 1.05, defMult: 0.9, spdAdd: 12, critAdd: 0.12 };
+  it('guardian is tankier, archer crits and is faster', () => {
+    const g = classStats(5, guardian, { atk: 0, def: 0, hp: 0 }, NO_PASSIVE, false, { atkPct: 0, hpPct: 0, defPct: 0 });
+    const a = classStats(5, archer, { atk: 0, def: 0, hp: 0 }, NO_PASSIVE, false, { atkPct: 0, hpPct: 0, defPct: 0 });
+    expect(g.maxHp).toBeGreaterThan(a.maxHp); expect(g.def).toBeGreaterThan(a.def);
+    expect(a.critRate).toBeGreaterThan(g.critRate); expect(a.spd).toBeGreaterThan(g.spd);
+  });
+  it('advancement and passives raise stats', () => {
+    const base = classStats(5, guardian, { atk: 10, def: 5, hp: 20 }, NO_PASSIVE, false, { atkPct: 0, hpPct: 0, defPct: 0 });
+    const adv = classStats(5, guardian, { atk: 10, def: 5, hp: 20 },
+      { atkPct: 0.12, hpPct: 0.2, defPct: 0.2, critAdd: 0, spdAdd: 0 }, true, { atkPct: 0.1, hpPct: 0.18, defPct: 0.1 });
+    expect(adv.atk).toBeGreaterThan(base.atk); expect(adv.maxHp).toBeGreaterThan(base.maxHp);
+  });
+});
+describe('phase2 skills', () => {
+  it('points and level scaling', () => {
+    expect(skillPointsForLevel(1)).toBe(6); expect(skillPointsForLevel(6)).toBe(16);
+    expect(skillMultAtLevel(2, 1)).toBe(2); expect(skillMultAtLevel(2, 3)).toBeCloseTo(2.72);
+  });
+});
+describe('phase2 equipment', () => {
+  it('enhance, decompose, set bonus', () => {
+    expect(enhancedStat(10, 5)).toBe(16);
+    expect(enhanceCost(0).gold).toBe(40); expect(enhanceCost(3).essence).toBe(8);
+    expect(decomposeYield('희귀', 2)).toBeGreaterThan(decomposeYield('일반', 0));
+    expect(setBonusFor({ dawn: 4 }).hpPct).toBeCloseTo(0.18);
+    expect(setBonusFor({ meadow: 2 }).atkPct).toBeCloseTo(0.05);
+    expect(setBonusFor({}).atkPct).toBe(0);
+  });
+});
+describe('phase2 companions and idle', () => {
+  it('companion scales with level and plus', () => {
+    const a = companionStats(3, 0.8, 0.55, 0.8, 58, 0);
+    const b = companionStats(3, 0.8, 0.55, 0.8, 58, 3);
+    expect(b.maxHp).toBeGreaterThan(a.maxHp); expect(b.atk).toBeGreaterThan(a.atk);
+  });
+  it('idle reward caps at 36h and lighthouse doubles', () => {
+    const oneHour = idleReward(3, 3600_000, false);
+    const lit = idleReward(3, 3600_000, true);
+    expect(lit.gold).toBe(oneHour.gold * 2);
+    const capped = idleReward(3, 100 * 3600_000, false);
+    expect(capped.minutes).toBe(36 * 60);
+    expect(idleReward(3, 30_000, false).minutes).toBe(0);
+  });
+});
+
+
+import { unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
+  buildPresetOrder, specializationBonus } from './domain';
+
+describe('phase3 regions and quests', () => {
+  it('unlocks regions in story order only', () => {
+    expect(unlockedRegions(false, {})).toEqual(['meadow']);
+    expect(unlockedRegions(true, {})).toEqual(['meadow', 'forest']);
+    expect(unlockedRegions(true, { forest: true, snow: true })).toEqual(['meadow', 'forest', 'desert']);
+    expect(unlockedRegions(true, { forest: true, desert: true, snow: true }))
+      .toEqual(['meadow', 'forest', 'desert', 'snow', 'dungeon']);
+  });
+  it('quest claim is gated by goal and claimed flag', () => {
+    expect(questReady(2, 3, false)).toBe(false);
+    expect(questReady(3, 3, false)).toBe(true);
+    expect(questReady(99, 3, true)).toBe(false);
+  });
+  it('daily key resets on a new local day', () => {
+    const d = new Date(2026, 11, 26, 23, 59);
+    expect(dailyKey(d)).toBe('2026-12-26');
+    expect(isNewDaily('2026-12-26', d)).toBe(false);
+    expect(isNewDaily('2026-12-25', d)).toBe(true);
+  });
+});
+describe('phase3 dungeon, elite, builds', () => {
+  it('elite and dungeon rewards scale', () => {
+    const e = eliteStats({ hp: 100, atk: 20, def: 10, exp: 50, gold: 30 });
+    expect(e.hp).toBe(180); expect(e.exp).toBe(100);
+    expect(dungeonReward(2).gold).toBeGreaterThan(dungeonReward(0).gold);
+  });
+  it('build presets prioritize different skills', () => {
+    const ids = ['aoe', 'single', 'sustain', 'advanced'];
+    expect(buildPresetOrder('single', ids)[0]).toBe('single');
+    expect(buildPresetOrder('aoe', ids)[0]).toBe('aoe');
+    expect(buildPresetOrder('survival', ids)[0]).toBe('sustain');
+    expect(specializationBonus('assault').atkPct).toBeGreaterThan(0);
+    expect(specializationBonus('guard').hpPct).toBeGreaterThan(0);
+    expect(specializationBonus(null).atkPct).toBe(0);
+  });
+  it('new set tiers and second advancement raise stats', () => {
+    expect(setBonusFor({ abyss: 4 }).atkPct).toBeCloseTo(0.28);
+    expect(setBonusFor({ forest: 2, snow: 4 }).hpPct).toBeCloseTo(0.30);
+    const cls = { hpMult: 1, mpMult: 1, atkMult: 1.1, defMult: 1, spdAdd: 4, critAdd: 0.05 };
+    const a = classStats(12, cls, { atk: 40, def: 30, hp: 120 }, NO_PASSIVE, true, setBonusFor({ snow: 4 }));
+    const b = classStats(12, cls, { atk: 40, def: 30, hp: 120 }, NO_PASSIVE, true, setBonusFor({ snow: 4 }),
+      true, specializationBonus('assault'));
+    expect(b.atk).toBeGreaterThan(a.atk); expect(b.maxHp).toBeGreaterThan(a.maxHp);
+  });
+  it('region bosses do not two-shot a geared hero at recommended level', () => {
+    // recommended level / boss atk / approximate geared defense from region set progression
+    const cases: Array<[number, number, number]> = [[5, 38, 28], [8, 54, 42], [11, 74, 58], [14, 102, 78]];
+    for (const [lv, bossAtk, def] of cases) {
+      const hero = heroStats(lv, 0, def - (6 + (lv - 1) * 2));
+      let worst = 0;
+      for (let seed = 1; seed <= 60; seed++) {
+        worst = Math.max(worst, calcDamage(bossAtk * 1.25, hero.def, 1.35, 0.08, 1.6, makeRng(seed)).damage);
+      }
+      expect(worst * 2).toBeLessThan(hero.maxHp + 220); // region set HP included in geared play
+    }
+  });
+});

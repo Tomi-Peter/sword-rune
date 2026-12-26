@@ -1,0 +1,25 @@
+# Render Blueprint — 검과 룬 authoritative server (free web service)
+# Deploy: Render Dashboard > New > Blueprint > connect this repo, or
+# New > Web Service with rootDir=server. See server/README.md.
+# Free tier notes: WebSocket supported; spins down after ~15min idle and
+# takes ~1min to wake (client shows a waking toast and falls back to local
+# mode on failure). Free disk is ephemeral: account/save data in the JSON
+# store is lost on redeploy/restart — attach PostgreSQL for persistence.
+services:
+  - type: web
+    name: sword-rune-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: SERVER_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://tomi-peter.github.io
+      - key: DATA_FILE
+        value: /tmp/sword-rune-db.json
