@@ -146,3 +146,10 @@ Phase 5의 개발 범위는 유지한다. 위험한 저장 동작은 기존 4.5 
 
 ## 2026-12-27 — 모바일 실제 플레이 QA (RUN-005 / 사용자 보고 + 독립 관찰)
 상세 원문·수용 테스트: [QA_MOBILE_PLAYTEST_20261227.md](./QA_MOBILE_PLAYTEST_20261227.md). QA-022~031 / T39~54 신규 등록(이전 긴급 보고 원문 복원). P0 FIX-003 초기화 후 던전 잔류, P1: 전투 가림·펫 전투 참여·목표 도착 대기·이동 퀘스트 중 강제 전투·지역 이동/퀘스트 분리·전체 모바일 UI·방치 수령, P2: 펫 방향·골드 HUD 회귀. 최신 소스 확인과 사용자 보고는 실제 동일 빌드 재현과 구분. PC 원격 실제 플레이 일부 수행, 모바일 독립 실행 환경 미지원으로 실기기 검증 NOT_TESTED. **실제 모바일에서 사람이 읽고 판단하고 누르는 전체 흐름이 QA 기준**, 자동 클릭 성공만으로 PASS 금지. P0·P1 미해결 릴리스 보류.
+
+## QA 실행 기록 — 2026-12-27 / Muse Phase 7 + QA-022~031 (RUN-005, 구현자 검증)
+- 대상 gh-pages b14494ee4898f34b2b7b6946e667f1438fd74b02, https://tomi-peter.github.io/sword-rune/?r=7 (HTTP 200, 해시 28432b1e… 일치), develop 752fbd7.
+- PASS: 단위 32/32(epoch 포함), 전 메뉴 닫기 가시·Escape, 전 지역 이동, 전 직업 전환, 심연 1~5층→클리어 기록/난이도 해금, 저장 재로드, 다중 탭 동기화, 가로 오버플로 0, PWA manifest/SW, QA-022 던전 초기화→마을 유지, QA-030 방치 수령 단일 지급, QA-028 지도/퀘스트 분리, Phase 1·2·4·6·6.9·fixes 회귀.
+- FAIL(스크립트): qa_phase3.py 구 3웨이브 전제 배속 클릭 타임아웃. 게임 던전 5층은 qa_phase7.py로 PASS.
+- BLOCKED/NOT_TESTED: 브라우저 2클라이언트 Supabase 실플레이(실행 환경 프록시 터널 실패; REST 2계정/파티/세션은 PASS), 실기기 터치/60FPS/사운드/PWA 설치, NET-001 Edge Function 권위·Auth RLS.
+- 판정: Phase 7 릴리스 BLOCKED (NET-001 P0 잔여 + 실기기/실온라인 미검증). ChatGPT 독립 재검증 대기, VERIFIED 아님.

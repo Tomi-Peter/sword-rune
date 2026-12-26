@@ -81,3 +81,14 @@
 ### 2026-12-27 — ChatGPT / Tomi — 모바일 우선 실플레이 QA
 - [QA_MOBILE_PLAYTEST_20261227.md](./QA_MOBILE_PLAYTEST_20261227.md)에 사용자 보고와 소스 검토 및 제한된 직접 플레이 결과를 독립 보존. QA-022~031, T39~54. 기존 Muse Phase 6.9 기록 유지. 과거 동시 갱신으로 빠진 긴급 QA를 복원.
 - 다음 작업: Muse FIX-003 P0 먼저 수정·격리 테스트, GP-008 이동/조작, UI-005/ART-003/GP-009 전투·펫, UI-006 지역 이동·전체 모바일 UI, FIX-002/GP-007 방치·경제 재검증. 실제 폰에서 직접 터치·5~30초 기다리기·목표 유지·가림 없는 조작 기준 테스트, 구현 커밋/기기/스크린샷/결과 기록. 코드 직접 변경 없음. ChatGPT 독립 실행 모바일/실기기 미검증. 두 에이전트는 최신 SHA 읽기 후 기록 병합, 독립 보고서 덮어쓰기 금지.
+
+### 2026-12-27 — Muse / Phase 7 QA + 모바일 실플레이 QA-022~031 적용 (IMPLEMENTED, ChatGPT VERIFIED 대기)
+- 기준: main 182c461 (QA_MOBILE_PLAYTEST_20261227.md, BACKLOG FIX-003/UI-005/ART-003/GP-008/GP-009/UI-006), develop 6ae62e3, gh-pages d9c569e.
+- FIX-003/QA-022 P0: reset epoch 세대 도입(구세대 revision이 새 세이브를 덮지 못함), resetting 플래그로 pagehide/주기 저장 차단, 초기화 시 히어로 마을 좌표(430,1010) 이동, IDB 쓰기 직렬화, debug reset 동일 경로. 던전→초기화→새로고침 Lv1/30골드/마을/quest talk/epoch 1 검증 PASS.
+- QA-026/027: 퀘스트 이동 상태(questMove/interactWait) — 도착 시 정지·상호작용 대기, 자동사냥 재개 금지, 이동 퀘스트 중 강제 전투 방지(처치/보스 퀘스트 제외).
+- QA-023: 전투 중 필드 POI 전체 숨김, 적 거리/카메라 조정, 이름표·HP바 분리, 데미지 숫자 분산·축소. QA-024: 펫/동료 실제 이동 방향+히스테리시스. QA-025: 솜이 설명 비숑 프리제 정정, 미영입 펫 전투 중 서포터로 표시.
+- QA-028: 미니맵 클릭/포털 → '지도 · 지역 이동' 분리(퀘스트 탭 없음), 퀘스트 메뉴는 퀘스트만. QA-029: 터치 타겟 44px(장비/닫기/탭/배속). QA-030: 방치 보상 revision 가드 제거(주기 저장이 revision을 올려 버튼이 무한 재계산되던 원인), 수령 시점 재계산·단일 지급 검증(+90골드). 온라인 폴링 완화(snapshot 2s/move 1.5s, 무료 티어).
+- Phase 7 검증: 단위 32/32 PASS. Playwright 390×844 전 메뉴/전 지역(5)/전 직업(4)/심연 5층 클리어(기록·난이도 해금)/저장 재로드/다중 탭 동기화/가로 오버플로 0/PWA manifest·SW PASS, 콘솔 에러 0. Phase 1·2·4·6·6.9·QA fixes 회귀 PASS. Phase 3 스크립트는 구 3웨이브 전제+배속 클릭 타이밍으로 FAIL(스크립트 노후, 던전 5층은 Phase 7 스크립트로 검증).
+- 온라인: Supabase REST 2계정 생성/파티 합류(2인)/협동 세션 기록 201 검증. 브라우저 2클라이언트 실플레이는 실행 환경 프록시 터널 실패로 NOT_TESTED. NET-001 권위(Edge Function/Auth RLS) 잔여로 릴리스 판정은 BLOCKED.
+- 배포: gh-pages b14494ee4898f34b2b7b6946e667f1438fd74b02, https://tomi-peter.github.io/sword-rune/?r=7 HTTP 200, 라이브/로컬 SHA-256 28432b1e… 일치. develop 752fbd7f361e348873c9f9d76fd8965835670697.
+- 미확인/잔여: 실기기 모바일 터치·60FPS·사운드·PWA 설치, 브라우저 2클라이언트 실온라인, NET-001 권위 모델, 손그림 프레임, 전투 이름표 겹침 최종 판정(ChatGPT 재검증).
