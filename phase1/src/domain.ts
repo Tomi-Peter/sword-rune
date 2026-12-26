@@ -163,7 +163,7 @@ export function idleReward(level: number, elapsedMs: number, lighthouseLit: bool
     minutes,
     gold: Math.floor(minutes * (0.5 + level * 0.25) * mult),
     exp: Math.floor(minutes * (1 + level * 0.4) * mult),
-    essence: Math.floor(minutes / 10) * mult,
+    essence: Math.floor(Math.floor(minutes / 10) * mult),
   };
 }
 

@@ -116,6 +116,7 @@ const freshSave = (): SaveState => ({
 function migrateSave(raw: Partial<SaveState>): SaveState {
   const base = freshSave();
   const s: SaveState = { ...base, ...raw, v: 5 } as SaveState;
+  s.gold = Math.floor(s.gold ?? 0); s.essence = Math.floor(s.essence ?? 0); s.exp = Math.floor(s.exp ?? 0);
   s.quality = raw.quality ?? 'auto'; s.shakeFx = raw.shakeFx ?? true; s.showFps = raw.showFps ?? false;
   s.advanced = raw.advanced ?? {}; s.skillLevels = raw.skillLevels ?? base.skillLevels;
   s.equippedActive = raw.equippedActive ?? base.equippedActive;
@@ -294,7 +295,7 @@ interface Ally {
 interface Foe {
   def: MonsterDef; hp: number; maxHp: number; gauge: number; acts: number;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
-  name: Phaser.GameObjects.Text; homeX: number; homeY: number; dead: boolean;
+  name: Phaser.GameObjects.Text; homeX: number; homeY: number; dead: boolean; labelDy?: number;
 }
 
 
@@ -399,7 +400,7 @@ class GameScene extends Phaser.Scene {
   remoteSprites = new Map<string, { img: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; tx: number; ty: number }>();
   onlineTimer = 0; onlineMoveTimer = 0;
   isSaveLeader = true; leaderRetryTimer = 0;
-  heroTab: 'stats'|'class'|'skill' = 'stats'; bagFilter: string = 'all'; questTab: string = 'main';
+  heroTab: 'stats'|'class'|'skill' = 'stats'; bagFilter: string = 'all'; bagSort: string = 'score'; questTab: string = 'main';
   selectedItemUid: string | null = null; partySel: string = 'ria'; lastRegionId: string = '';
 
   constructor() { super('game'); }
@@ -427,9 +428,9 @@ class GameScene extends Phaser.Scene {
   instStats(inst: ItemInst): { atk: number; def: number; hp: number } {
     const d = ITEMS[inst.defId];
     return {
-      atk: enhancedStat(d.atk, inst.plus) + inst.optAtk,
-      def: enhancedStat(d.def, inst.plus) + inst.optDef,
-      hp: enhancedStat(d.hp, inst.plus) + inst.optHp,
+      atk: enhancedStat(d.atk, inst.plus) + (inst.optAtk ?? 0),
+      def: enhancedStat(d.def, inst.plus) + (inst.optDef ?? 0),
+      hp: enhancedStat(d.hp, inst.plus) + (inst.optHp ?? 0),
     };
   }
   equipBonus(): { atk: number; def: number; hp: number } {
@@ -1052,7 +1053,7 @@ class GameScene extends Phaser.Scene {
     $('hpFill').style.width = `${Math.max(0, (this.save.hp / s.maxHp) * 100)}%`;
     $('mpFill').style.width = `${Math.max(0, (this.save.mp / s.maxMp) * 100)}%`;
     $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
-    $('goldPill').innerHTML = `<span class="cur"><span class="coinIc"></span>${this.save.gold.toLocaleString()}</span><span class="cur"><span class="gemIc"></span>${this.save.essence}</span>`;
+    $('goldPill').innerHTML = `<span class="cur"><span class="coinIc"></span>${this.save.gold.toLocaleString()}</span><span class="cur"><span class="gemIc"></span>${Math.floor(this.save.essence).toLocaleString()}</span>`;
     const q = this.save.quest;
     $('questText').innerHTML = this.currentObjectiveHtml();
     $('questTitle').textContent = q === 'done' ? '새벽의 등대 여정' : '무인도의 여정 (1)';
@@ -1092,10 +1093,16 @@ class GameScene extends Phaser.Scene {
     $('regionLabel').textContent = `${localName} · 권장 Lv.${region.recommendedLevel}`;
   }
   showModal(title: string, html: string): void {
+    // preserve scroll position when re-rendering the same panel
+    // (e.g. repeated companion enhance clicks must not jump to top)
+    const body = $('modalBody');
+    const samePanel = this.modalOpen() && $('modalTitle').textContent === title;
+    const prevScroll = samePanel ? body.scrollTop : 0;
     $('modalTitle').textContent = title;
-    $('modalBody').innerHTML = html;
+    body.innerHTML = html;
     $('modal').style.display = 'flex';
-    $('modalBody').scrollTop = 0;
+    body.scrollTop = prevScroll;
+    if (prevScroll > 0) requestAnimationFrame(() => { body.scrollTop = prevScroll; });
   }
   hideModal(): void {
     $('modal').style.display = 'none';
@@ -1134,17 +1141,23 @@ class GameScene extends Phaser.Scene {
     };
     return `<svg viewBox="0 0 24 24">${paths[id] ?? '<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>'}</svg>`;
   }
-  itemIconSvg(slot: string): string {
-    const paths: Record<string, string> = {
-      weapon: '<path d="M5 19L17 7M14 4l6 6-3 1-4-4zM5 15l4 4"/>',
-      helmet: '<path d="M4 16a8 8 0 0116 0v3H4zM12 8V4M8 19v-4M16 19v-4"/>',
-      armor: '<path d="M8 4L4 7l2 4v9h12v-9l2-4-4-3a4 4 0 01-8 0z"/>',
-      boots: '<path d="M7 3v11l-3 4v3h16v-3l-7-2V3zM7 8h6"/>',
-      ring: '<circle cx="12" cy="15" r="6"/><path d="M9 9l3-5 3 5-3 3z"/>',
-      necklace: '<path d="M5 4a8 8 0 0014 0M12 13l3 4-3 4-3-4z"/>',
+  itemIconSvg(slot: string, defId = ''): string {
+    const kind = slot === 'weapon'
+      ? (/staff|wand/i.test(defId) ? 'staff' : /bow/i.test(defId) ? 'bow' : 'sword')
+      : slot;
+    const art: Record<string, string> = {
+      sword: '<path d="M6 18L17 7l3-3-1 4L8 19z" fill="#dfe9f5" stroke="#5a6b80"/><path d="M5 15l4 4M4 20l2-2" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="9" r="1.6" fill="#7ac7ff"/>',
+      staff: '<path d="M8 21L15 8" stroke="#8a5a2b" stroke-width="2.6" stroke-linecap="round"/><circle cx="16.5" cy="6" r="3.6" fill="#7ac7ff" stroke="#dff3ff"/><path d="M16.5 1v2M21 6h-2M12 6h2" stroke="#ffe9b0" stroke-width="1.6" stroke-linecap="round"/>',
+      bow: '<path d="M7 3a13 13 0 010 18" fill="none" stroke="#a06a35" stroke-width="2.6" stroke-linecap="round"/><path d="M7 3v18" stroke="#eee" stroke-width="1.2"/><path d="M7 12h12M16 9l3 3-3 3" fill="none" stroke="#dfe9f5" stroke-width="2" stroke-linecap="round"/>',
+      helmet: '<path d="M4 17a8 8 0 0116 0v2H4z" fill="#9fb6cc" stroke="#54687c"/><path d="M12 9V4M9 19v-5M15 19v-5" stroke="#54687c" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="#ffd93d"/>',
+      armor: '<path d="M8 4L4 7l2 4v9h12v-9l2-4-4-3a4 4 0 01-8 0z" fill="#7f9fc4" stroke="#46617f"/><path d="M12 11l2.5 3L12 17l-2.5-3z" fill="#ffd93d"/>',
+      boots: '<path d="M7 3v11l-3 4v3h16v-3l-7-2V3z" fill="#a06a35" stroke="#6e4520"/><path d="M7 8h6M4 18h16" stroke="#ffe9b0" stroke-width="1.8"/>',
+      ring: '<circle cx="12" cy="15" r="6" fill="none" stroke="#e8c15a" stroke-width="2.6"/><path d="M9 9l3-5 3 5-3 3z" fill="#7ac7ff" stroke="#dff3ff"/>',
+      necklace: '<path d="M5 4a8 8 0 0014 0" fill="none" stroke="#e8c15a" stroke-width="2"/><path d="M12 13l3 4-3 4-3-4z" fill="#ff8fb0" stroke="#ffe0ea"/>',
     };
-    return `<svg viewBox="0 0 24 24">${paths[slot] ?? paths.weapon}</svg>`;
+    return `<svg viewBox="0 0 24 24">${art[kind] ?? art.sword}</svg>`;
   }
+
 
   bindUi(): void {
     const title = document.getElementById('titleScreen');
@@ -1522,7 +1535,7 @@ class GameScene extends Phaser.Scene {
       const idle = idleReward(this.save.level, Date.now() - this.save.idleSince, this.save.lighthouseLit, 36, this.clearedRegionCount());
       const slots = (Object.keys(SLOT_NAMES) as SlotId[]).map(slot => {
         const inst = this.itemByUid(this.save.equipped[slot]);
-        return `<div class="slot ${inst ? 'filled' : ''}"><span>${SLOT_NAMES[slot]}</span><b>${inst ? ITEMS[inst.defId].name + (inst.plus ? ` +${inst.plus}` : '') : '비어 있음'}</b></div>`;
+        return `<div class="slot ${inst ? 'filled' : ''}"><span class="slotIc">${this.itemIconSvg(slot, inst?.defId ?? '')}</span><span>${SLOT_NAMES[slot]}</span><b>${inst ? ITEMS[inst.defId].name + (inst.plus ? ` +${inst.plus}` : '') : '비어 있음'}</b></div>`;
       }).join('');
       body = `<div class="split">
         <div class="charStage"><div class="stageName">토미 · ${this.className()} · Lv.${this.save.level}</div>
@@ -1667,12 +1680,16 @@ class GameScene extends Phaser.Scene {
       `${SETS[id].name} ${n}개 (${n >= 4 ? SETS[id].two + ', ' + SETS[id].four : n >= 2 ? SETS[id].two : '2개부터 보너스'})`).join('<br>');
     const slots = (Object.keys(SLOT_NAMES) as SlotId[]).map(slot => {
       const inst = this.itemByUid(this.save.equipped[slot]);
-      return `<div class="slot ${inst ? 'filled' : ''}"><span>${SLOT_NAMES[slot]}</span><b>${inst ? ITEMS[inst.defId].name + (inst.plus ? ` +${inst.plus}` : '') : '비어 있음'}</b></div>`;
+      return `<div class="slot ${inst ? 'filled' : ''}"><span class="slotIc">${this.itemIconSvg(slot, inst?.defId ?? '')}</span><span>${SLOT_NAMES[slot]}</span><b>${inst ? ITEMS[inst.defId].name + (inst.plus ? ` +${inst.plus}` : '') : '비어 있음'}</b></div>`;
     }).join('');
     const filterTabs: Array<[string, string]> = [['all', '전체'],
       ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string])];
     const items = this.save.items.filter(inst => this.bagFilter === 'all' || ITEMS[inst.defId].slot === this.bagFilter)
       .sort((a, b) => {
+        const gradeRank: Record<string, number> = { '일반': 0, '희귀': 1, '영웅': 2, '전설': 3, '신화': 4 };
+        if (this.bagSort === 'grade') return (gradeRank[ITEMS[b.defId].grade] ?? 0) - (gradeRank[ITEMS[a.defId].grade] ?? 0) || b.plus - a.plus;
+        if (this.bagSort === 'plus') return b.plus - a.plus;
+        if (this.bagSort === 'name') return ITEMS[a.defId].name.localeCompare(ITEMS[b.defId].name, 'ko');
         const sa = this.instStats(a), sb = this.instStats(b);
         return itemScore(sb.atk, sb.def, sb.hp) - itemScore(sa.atk, sa.def, sa.hp);
       });
@@ -1685,7 +1702,7 @@ class GameScene extends Phaser.Scene {
       const delta = Math.round(itemScore(st.atk, st.def, st.hp) - itemScore(curSt.atk, curSt.def, curSt.hp));
       const cost = enhanceCost(inst.plus);
       return `<div class="invCard grade-${it.grade}">
-        <span class="itemIc">${this.itemIconSvg(it.slot)}</span>
+        <span class="itemIc gradeBg-${it.grade}">${this.itemIconSvg(it.slot, it.id)}${inst.plus ? `<i class="plusBadge">+${inst.plus}</i>` : ''}</span>
         <b>${it.name}${inst.plus ? ` +${inst.plus}` : ''}</b>
         <span>${it.grade} · ${SLOT_NAMES[it.slot]}${it.setId ? ` · ${SETS[it.setId].name}` : ''}</span><br>
         <span>공 ${st.atk} · 방 ${st.def} · 체 ${st.hp}</span><br>
@@ -1697,13 +1714,18 @@ class GameScene extends Phaser.Scene {
         </div></div>`;
     }).join('') : '<p>해당 종류의 장비가 없다. 몬스터를 처치하면 장비를 얻을 수 있다.</p>';
     this.showModal('가방 · 장비', `
-      <p>골드 <b>${this.save.gold.toLocaleString()}</b> · 룬 정수 <b>${this.save.essence}</b> · 보유 ${this.save.items.length}개 (전투력순 정렬)</p>
+      <p>골드 <b>${this.save.gold.toLocaleString()}</b> · 룬 정수 <b>${this.save.essence}</b> · 보유 ${this.save.items.length}개</p>
       <div class="slotGrid">${slots}</div>
       ${setText ? `<p style="margin-top:10px"><b>세트 효과</b><br>${setText}</p>` : ''}
       <div class="row"><button class="bigBtn" id="autoEquipBtn">자동 장착 (최상 장비)</button></div>
       ${this.tabsHtml(this.bagFilter, filterTabs)}
+      <div class="sortRow">${[['score','전투력순'],['grade','등급순'],['plus','강화순'],['name','이름순']].map(([id,label]) =>
+        `<button class="sortBtn ${this.bagSort === id ? 'on' : ''}" data-sort="${id}">${label}</button>`).join('')}</div>
       <div class="invGrid">${cards}</div>`);
     this.bindTabs(id => { this.bagFilter = id; this.showBagPanel(); });
+    document.querySelectorAll('[data-sort]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => { this.bagSort = (b as HTMLElement).dataset.sort!; this.showBagPanel(); };
+    });
     $('autoEquipBtn').onclick = () => this.autoEquipBest();
     document.querySelectorAll('[data-equip]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
@@ -2247,9 +2269,10 @@ class GameScene extends Phaser.Scene {
       sprite.setAlpha(0);
       const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999);
       shadow.setData('foeShadow', true);
-      const name = this.addLabel(fx, fy + 6, `${poi.elite || wave?.elite ? '★ 정예 ' : ''}${def.name}`, '#ffb3a3', 13).setDepth(5600);
+      const labelDy = n > 1 ? (i % 2) * 20 : 0;
+      const name = this.addLabel(fx, fy + 6 + labelDy, `${poi.elite || wave?.elite ? '★ 정예 ' : ''}${def.name}`, '#ffb3a3', 13).setDepth(5600);
       const bar = this.add.graphics().setDepth(5600);
-      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false };
+      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false, labelDy };
       (foe as unknown as { shadow: Phaser.GameObjects.Ellipse }).shadow = shadow;
       this.foes.push(foe);
       sprite.setInteractive({ useHandCursor: true });
@@ -2281,26 +2304,28 @@ class GameScene extends Phaser.Scene {
   }
   buildAtbIcons(): void {
     const track = $('atbTrack'); track.innerHTML = '';
-    const hero = document.createElement('img');
-    hero.className = 'atbIcon'; hero.id = 'atb-hero';
-    hero.src = { swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher }[this.save.classId];
-    track.appendChild(hero);
-    this.allies.forEach((a, i) => {
+    const mkUnit = (id: string, src: string, foe = false) => {
+      const unit = document.createElement('span');
+      unit.className = 'atbUnit'; unit.id = id;
       const img = document.createElement('img');
-      img.className = 'atbIcon'; img.id = `atb-ally-${i}`;
-      img.src = a.id === 'ria' ? compRia : a.id === 'kai' ? compKai : compSomi;
-      img.style.borderColor = '#7ac7ff';
-      track.appendChild(img);
+      img.className = 'atbIcon' + (foe ? ' foe' : ''); img.src = src;
+      const badge = document.createElement('span');
+      badge.className = 'atbBadge'; badge.textContent = '-';
+      unit.appendChild(img); unit.appendChild(badge);
+      track.appendChild(unit);
+      return unit;
+    };
+    mkUnit('atb-hero', { swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher }[this.save.classId]);
+    this.allies.forEach((a, i) => {
+      const unit = mkUnit(`atb-ally-${i}`, a.id === 'ria' ? compRia : a.id === 'kai' ? compKai : compSomi);
+      (unit.querySelector('.atbIcon') as HTMLElement).style.borderColor = '#7ac7ff';
     });
     this.foes.forEach((f, i) => {
-      const img = document.createElement('img');
-      img.className = 'atbIcon foe'; img.id = `atb-foe-${i}`;
-      img.src = ({ 'foe-slime': foeSlime, 'foe-shroom': foeShroom, 'foe-wolf': foeWolf, 'boss-ent': bossEnt,
+      mkUnit(`atb-foe-${i}`, ({ 'foe-slime': foeSlime, 'foe-shroom': foeShroom, 'foe-wolf': foeWolf, 'boss-ent': bossEnt,
         'foe-goblin': foeGoblin, 'foe-plant': foePlant, 'foe-skeleton': foeSkeleton,
-        'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss } as Record<string, string>)[f.def.sprite] ?? foeSlime;
-      track.appendChild(img);
+        'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
     });
-    $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '행동 게이지';
+    $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '공격 순서';
   }
   refreshBattleUi(): void {
     if (this.heroBar) {
@@ -2313,21 +2338,21 @@ class GameScene extends Phaser.Scene {
     const track = $('atbTrack');
     const w = track.clientWidth || 300;
     const heroIcon = $('atb-hero');
-    if (heroIcon) heroIcon.style.left = `${8 + (this.heroGauge / 100) * (w - 16)}px`;
+    if (heroIcon) heroIcon.style.left = `${12 + (this.heroGauge / 100) * (w - 24)}px`;
     this.foes.forEach((f, i) => {
       const el = document.getElementById(`atb-foe-${i}`);
-      if (el) { el.style.left = `${8 + (f.gauge / 100) * (w - 16)}px`; el.style.opacity = f.dead ? '0.25' : '1'; }
+      if (el) { el.style.left = `${12 + (f.gauge / 100) * (w - 24)}px`; el.style.opacity = f.dead ? '0.25' : '1'; }
       f.bar.clear();
       if (!f.dead) {
         const bw = f.def.boss ? 120 : 64;
-        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(f.sprite.x - bw / 2, f.sprite.y + 30, bw, 9);
+        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(f.sprite.x - bw / 2, f.sprite.y + 30 + (f.labelDy ?? 0), bw, 9);
         f.bar.fillStyle(f.hp / f.maxHp > 0.3 ? 0xe23b2e : 0xff7a3d, 1);
-        f.bar.fillRect(f.sprite.x - bw / 2 + 1, f.sprite.y + 31, (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
+        f.bar.fillRect(f.sprite.x - bw / 2 + 1, f.sprite.y + 31 + (f.labelDy ?? 0), (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
       }
     });
     this.allies.forEach((a, i) => {
       const el = document.getElementById(`atb-ally-${i}`);
-      if (el) { el.style.left = `${8 + (a.gauge / 100) * (w - 16)}px`; el.style.opacity = a.dead ? '0.25' : '1'; }
+      if (el) { el.style.left = `${12 + (a.gauge / 100) * (w - 24)}px`; el.style.opacity = a.dead ? '0.25' : '1'; }
       a.bar.clear();
       if (!a.dead) {
         const bw = 56;
@@ -2349,6 +2374,25 @@ class GameScene extends Phaser.Scene {
     const basic = document.getElementById('skill-basic');
     basic?.classList.toggle('queued', this.queuedSkill === 'basic');
     this.refreshHud();
+    // attack order: rank by time until gauge fills; 1 = next, highlighted
+    const eta = (gauge: number, spd: number) => (100 - gauge) / Math.max(1, spd * 0.55);
+    const order: Array<{ id: string; name: string; eta: number }> = [
+      { id: 'atb-hero', name: '토미', eta: eta(this.heroGauge, this.stats().spd) },
+      ...this.allies.filter(a => !a.dead).map((a) => ({ id: `atb-ally-${this.allies.indexOf(a)}`, name: a.name, eta: eta(a.gauge, a.spd) })),
+      ...this.foes.filter(f => !f.dead).map((f) => ({ id: `atb-foe-${this.foes.indexOf(f)}`, name: f.def.name, eta: eta(f.gauge, f.def.spd) })),
+    ].sort((a, b) => a.eta - b.eta);
+    order.forEach((o, rank) => {
+      const el = document.getElementById(o.id);
+      if (!el) return;
+      el.classList.toggle('next', rank === 0);
+      const tw = ($('atbTrack') as HTMLElement | null)?.clientWidth ?? 200;
+      el.style.left = `${order.length > 1 ? 14 + (rank / (order.length - 1)) * (tw - 28) : tw / 2}px`;
+      el.style.zIndex = rank === 0 ? '3' : '1';
+      const badge = el.querySelector('.atbBadge');
+      if (badge) badge.textContent = String(rank + 1);
+    });
+    const nextEl = document.getElementById('atbNext');
+    if (nextEl) nextEl.textContent = order.length ? `다음 차례: ${order[0].name}` : '';
   }
   queueSkill(id: string): void {
     if (!this.inBattle) return;
@@ -2603,8 +2647,8 @@ class GameScene extends Phaser.Scene {
       targetAlly.hp -= hit.damage;
       this.damageNumber(hx, hy - 115, String(hit.damage), '#ff8a7a', hit.crit || bigAttack);
       this.playChar(targetAlly.sprite, targetAlly.hp <= 0 ? 'defeat' : 'hit', false);
-      targetAlly.sprite.setTintFill(0xff6b5e);
-      this.time.delayedCall(110, () => targetAlly.sprite.clearTint());
+      targetAlly.sprite.setTint(0xffc4b8);
+      this.time.delayedCall(80, () => targetAlly.sprite.clearTint());
       if (targetAlly.hp <= 0 && !targetAlly.dead) {
         targetAlly.dead = true; targetAlly.bar.clear();
         this.toast(`${targetAlly.name} 쓰러졌다!`);
@@ -2620,8 +2664,8 @@ class GameScene extends Phaser.Scene {
       this.save.hp -= dmg;
       this.damageNumber(hx, hy - 115, String(dmg), '#ff8a7a', hit.crit || bigAttack);
       this.heroAnimState = ''; this.heroAnim('hit');
-      this.heroSprite.setTintFill(0xff6b5e);
-      this.time.delayedCall(110, () => this.heroSprite.clearTint());
+      this.heroSprite.setTint(0xffc4b8);
+      this.time.delayedCall(80, () => this.heroSprite.clearTint());
     }
     this.shakeFx(bigAttack ? 220 : 110, bigAttack ? 0.007 : 0.0035);
     if (bigAttack) { this.hitStop(70); this.shockwave(hx, hy - 30, 0xff7a6b, 110); }
