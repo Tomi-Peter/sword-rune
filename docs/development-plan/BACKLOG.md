@@ -1,5 +1,5 @@
 # BACKLOG — 필수 구현·수정 요청
-기준일 2026-12-26. 이 문서가 개선 요구사항 상태의 기준이다. QA 근거는 QA.md, 전체 범위는 MASTER_PROMPT, 일정은 ROADMAP 참조. Muse는 개발 담당, ChatGPT는 독립 QA 및 수정 요구사항 문서 담당. 실제 코드 커밋 및 테스트 전 VERIFIED 금지.
+기준일 2026-12-26. 이 문서가 개선 요구사항 상태의 기준이다. QA 근거는 QA.md, 전체 범위는 MASTER_PROMPT, 일정은 ROADMAP 참조. Muse는 개발 담당, ChatGPT는 독립 QA 및 수정 요구사항 문서 담당. 실제 작업 순서 및 선행 게이트는 [ROADMAP.md — Muse 실행 순서](./ROADMAP.md#muse-실행-순서--현재-작업-큐-필수)가 단일 기준이다. 실제 코드 커밋 및 테스트 전 VERIFIED 금지.
 
 상태: TODO → IN_PROGRESS → IMPLEMENTED → VERIFIED; BLOCKED(사유 명시), DEFERRED(사용자 승인 및 새 페이즈 필요). 우선순위 P0 데이터 손실/핵심 기능 불가, P1 진행 차단·핵심 품질, P2 UX/기능 품질, P3 제안. 다음 항목들은 이전 빌드 QA 및 사용자 제안을 통합한 초기 등록이며 최신 빌드에서 이미 해결되었을 수 있다.
 
