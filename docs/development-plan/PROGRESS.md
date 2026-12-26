@@ -111,3 +111,8 @@
 - 반복 QA(qa_sweep.py 신규): 390×844/360×740/844×390 3라운드, 전 메뉴(캐릭터/가방/동료/퀘스트/온라인/설정)+전 탭·필터·정렬 클릭+스크롤 하단+전체지도+전 지역 이동, NaN/undefined 텍스트·DOM 겹침·버튼 화면 밖 검사. 발견: 동료 plus 누락 시 체력 NaN, 없는 지역 travelTo 크래시(unlockText) → 둘 다 방어 수정 후 재실행 이슈 0. 기존 qa_overlap(DOM 겹침 []), qa_phase6(PASS, 1회 타이밍 플레이키 후 재실행 PASS), qa_fixes(PASS), qa_phase69(PASS), 단위 32/32 PASS, 콘솔 에러 0.
 - 배포: gh-pages 8ccbfef(공격순서/스크롤) → 229b7d8(가방 아이콘) → 621148c(QA 가드), https://tomi-peter.github.io/sword-rune/?r=10, 라이브/로컬 SHA-256 e3277612… (배포 후 확인). develop 637626b → 912f257(qa_sweep 포함).
 - 미확인/잔여: 실기기 터치/60FPS/사운드/PWA, 브라우저 2클라이언트 실플레이, Auth RLS, 손그림 프레임, ChatGPT 독립 재검증. 릴리스 판정 BLOCKED 유지.
+
+### 2026-12-27 — Tomi/ChatGPT / RUN-006 + Phase 7.1 모바일 UI/UX 전면 정비 등록
+- [QA_MOBILE_REGRESSION_20261227.md](./QA_MOBILE_REGRESSION_20261227.md): QA-032~035, T55~61 및 QA-020 추가 근거. 사용자 실기기 캡처(전투 결과/가방 22개)·제한된 독립 실제 플레이·최신 소스 후보를 구분. 가방 한 화면 중심 사용자 결정 반영. 정확한 실행 SHA/최신 동일 빌드 실기기 재검증 남음.
+- [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md): Knighthood, Diablo Immortal, Torchlight: Infinite, AFK Journey, Sword x Staff 등 공개 UI 사례 기반의 독자적 설계 요구사항. 모든 화면(타이틀/모험/캐릭터/가방/동료/퀘스트/지도·던전/전투·결과/온라인/설정/대화·방치 등) 포함. 레퍼런스 직접 설치 플레이는 하지 않음.
+- ROADMAP Phase 7.1은 Phase 7 출시 전 서브페이즈, BACKLOG 기존 ID에 추가 작업/테스트 연결. Muse: 최신 원본/문서/레퍼런스 확인→공통 디자인/가방 우선→모든 메뉴→실제 모바일 회귀→구현 커밋/배포/문서 갱신. ChatGPT/Tomi 독립 QA 후 승인. 기존 6/6.9 및 저장·온라인 기능 보존, P0 우선. 소스/배포/세이브 직접 수정 없음.
