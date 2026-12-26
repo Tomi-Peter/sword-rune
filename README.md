@@ -1,4 +1,4 @@
-# 검과 룬 — 새벽의 등대 (Phase 4 Polish & Release)
+# 검과 룬 — 새벽의 등대 (Phase 4.5 + Phase 5 Online)
 
 TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG.
 단일 HTML 파일로 배포되며 에셋이 인라인되어 있다. PWA 매니페스트·서비스 워커로 설치와 오프라인 플레이를 지원한다.
@@ -32,7 +32,7 @@ TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG.
 
 플레이: https://tomi-peter.github.io/sword-rune/
 
-## Phase 4 Polish & Release
+## Phase 4.5 + Phase 5 Online
 - 프레임 애니메이션: Idle/Walk/Run/Attack/Cast/Skill/Hit/Dodge/Victory/Defeat (주인공·동료·몬스터·보스)
 - 전투 타격감: 히트스톱, 화면 흔들림, 슬래시·파티클·충격파, 투사체, 잔상, 치명타 강조, 회피
 - 성능: 화면 밖 컬링, 안개 텍스처 지역 단위 축소, 전투 UI 갱신 스로틀, 자동 품질 조절과 저사양 모드, FPS 표시
@@ -40,3 +40,10 @@ TypeScript + Phaser 3 + Vite로 만든 판타지 어드벤처 RPG.
 - 밸런스: 시뮬레이션 기반 보스·지역 몬스터 체력/공격 상향
 - PWA: manifest + service worker + 설치 버튼, 오프라인 플레이
 - 세이브 v4 마이그레이션 (Phase 1·2·3 세이브 호환)
+
+## Phase 4.5 Architecture Stabilization & Phase 5 Online (로컬 시뮬레이션)
+- 저장 안정화: revision/timestamp/writerId, IndexedDB 트랜잭션 완료 확인, 최신 데이터 판별, Single Writer 다중 탭 동기화
+- 온라인 화면: 계정(게스트/등록/로그인), 친구 코드, 파티 생성/참가/초대, 공유 월드 탐험, 협동 던전
+- 서버 권위 구조: 캐릭터 검증, 협동 판정·보상 서버 정산 (로컬 권위 시뮬레이션 기본, 실서버 URL 입력 시 WebSocket 전환, 연결 실패 시 로컬 폴백)
+- 백엔드 코드: Node.js REST + WebSocket (`server/`), Render 배포 설정(`render.yaml`) 보존. 무료 인프라 기준 문서는 `docs/Phase45Architecture.md` (Supabase Free 우선 검토)
+- 세이브 v5 마이그레이션 (Phase 1~4 세이브 호환)
