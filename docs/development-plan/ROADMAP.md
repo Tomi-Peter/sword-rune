@@ -21,7 +21,7 @@
 - 새 기능은 MASTER_PROMPT와 BACKLOG에 영향 분석, 소유 페이즈, 검증 기준을 기록하고 사용자 승인 조건을 적용한다.
 - 각 페이즈의 구현은 Muse, 독립 QA와 수정 요구사항은 ChatGPT, 범위 결정은 Tomi. 일정 추정 및 실현 날짜는 PROGRESS에 기록한다.
 
-## Phase 7.1 — 모바일 UI/UX 전면 정비 (2026-12-27 사용자 요청, TODO)
+## Phase 7.1 — 모바일 UI/UX 전면 정비 (2026-12-27 사용자 요청, IMPLEMENTED — ChatGPT/Tomi 독립 QA·실기기 승인 대기)
 Phase 7의 출시 전 필수 서브페이즈. Phase 6/6.9의 완료 기록은 유지하고 수정은 기존 UI/GP/FIX ID로 추적한다. [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md)와 [QA_MOBILE_REGRESSION_20261227.md](./QA_MOBILE_REGRESSION_20261227.md)를 수행 기준으로 한다.
 | 작업 | 담당 | 완료 게이트 |
 |---|---|---|
