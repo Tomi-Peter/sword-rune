@@ -4308,7 +4308,7 @@ class GameScene extends Phaser.Scene {
     this.foes.forEach((f, i) => {
       mkUnit(`atb-foe-${i}`, ({ 'foe-slime': foeSlime, 'foe-slime-b': foeSlimeB, 'foe-shroom': foeShroom, 'foe-shroom-b': foeShroomB, 'foe-wolf': foeWolf, 'foe-wolf-b': foeWolfB, 'boss-ent': bossEnt, 'boss-ent-b': bossEntB,
         'foe-goblin': foeGoblin, 'foe-goblin-b': foeGoblinB, 'foe-plant': foePlant, 'foe-plant-b': foePlantB, 'foe-skeleton': foeSkeleton, 'foe-skeleton-b': foeSkeletonB,
-        'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich-b': bossSandLich } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
+        'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich-b': bossSandLichB } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
     });
     $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '공격 순서';
   }
