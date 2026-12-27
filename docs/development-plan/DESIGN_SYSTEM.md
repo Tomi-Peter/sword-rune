@@ -36,6 +36,8 @@
 - **실기기 합격:** 동·서·남·북 및 네 대각 방향 이동, 필드 양 끝/월드 경계, 자유 이동 동안 각 방향 몹 조우, 해당 방향 공격·펫 이동/전투 참여, 중복0, 실제 명중/보상, 도착 후 수동 조작/취소·전환·미니맵 정합. 320/360/390/412 및 390×720/844·가로·safe-area·저사양/200% 확대에서 좌우 overflow=0·가림/잘림=0·핵심 터치≥44px·FPS/로딩/세이브 회귀.
 - **범위:** 사용자 승인 = 개방형 디자인 방향/참고 시안 GitHub 등록. 대규모 월드·캐릭터·오브젝트 재제작/엔진·도메인 변경까지 일괄 착수 승인 아님. 기존 ROADMAP 큐 2.17, 몬스터 로스터 기존 배치/소유권, P0/P1 및 Phase 8 게이트 유지. 진행·배포된 r120/r121 결과 반복 작업 금지. 다음 작업: Muse가 최신 구현/필드/에셋 목록과 시안을 대조하고 변경량·파일 소유·누락·기존 아트 유지/교체 우선순위를 보고, 단계 범위 승인 후 점진 적용. 본 작업은 문서/디자인 참고 이미지뿐이고 QA/배포는 NOT_TESTED.
 
+- **여성 플레이어 직업별 외형 참고:** [B안 4직업 여성 캐릭터 시안](references/visual-concepts/20261227-b-female-classes.png) 및 [캐릭터 화면 레퍼런스](CHARACTER_SCREEN_REFERENCE_20261227.md). 동일 SD 비율·역할 실루엣·기존 직업/장비/세이브 보존. 성별 선택 기능 및 신규 실사용 애니메이션 에셋은 별도 범위 승인 전 공통 방향/제안만 기록.
+
 ## 1. 기준 문서와 충돌 방지
 - [MASTER_PROMPT](MASTER_PROMPT.md) 전체 목표·기능, [ROADMAP](ROADMAP.md) 단계·실행 순서, [BACKLOG](BACKLOG.md) 구현 상태, [QA](QA.md) 독립 테스트, [PROGRESS](PROGRESS.md) 실행 결과의 소유권 유지.
 - [디자인 시스템](DESIGN_SYSTEM.md) 공통 정체성·색/타입/간격/상태·자산 일관성. [MOBILE_UI_UX_REFERENCE](MOBILE_UI_UX_REFERENCE.md)는 기존 화면별 가용 뷰포트·수치·조작 및 QA 상세. [REFERENCE_MEASUREMENTS](REFERENCE_MEASUREMENTS.md)의 Tomi 확정 화면별 수치가 일반 토큰보다 우선. 기존 [Art Style Guide](https://github.com/Tomi-Peter/sword-rune/blob/b174f3332555f6bc919be0ccd55956b3a5535b9b/docs/ArtStyleGuide.md) 지역 팔레트·애니메이션·자산 파이프라인의 기술/화풍 기반을 보존.
