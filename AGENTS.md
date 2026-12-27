@@ -6,6 +6,7 @@
    - 사용자가 제시한 레퍼런스 이미지·문서의 구조, 크기, 배치, 연결 방식, 상태 표시를 그대로 따른다. 임의로 곡선·굵은 선·큰 박스 등으로 바꾸지 않는다.
    - 레퍼런스와 다르게 만들었다면 배포 전에 레퍼런스 기준으로 다시 고치고, 스크린샷으로 대조해 확인한다.
    - 다른 게임의 이미지·고유 디자인을 복제하는 것이 아니라, 레퍼런스의 구조·규칙을 검과 룬의 독창적인 아트에 적용한다.
+   - 레퍼런스의 고정 측정값은 [REFERENCE_MEASUREMENTS.md](./docs/development-plan/REFERENCE_MEASUREMENTS.md)에 저장해 매번 새로 재지 않는다. 새 레퍼런스가 오면 그 문서에 추가·갱신한다.
 
 ## 필수 시작 절차
 1. 최신 main의 docs/development-plan/README.md, MASTER_PROMPT.md, ROADMAP.md, PROGRESS.md, BACKLOG.md, QA.md, MOBILE_UI_UX_REFERENCE.md 및 QA에 연결된 작업 관련 상세 보고서를 읽는다.
