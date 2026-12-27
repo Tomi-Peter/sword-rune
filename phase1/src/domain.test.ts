@@ -137,7 +137,7 @@ describe('phase3 dungeon, elite, builds', () => {
   it('elite and dungeon rewards scale', () => {
     const e = eliteStats({ hp: 100, atk: 20, def: 10, exp: 50, gold: 30 });
     expect(e.hp).toBe(180); expect(e.exp).toBe(100);
-    expect(dungeonReward(2).gold).toBeGreaterThan(dungeonReward(0).gold);
+    expect(dungeonReward(0).gold).toBeGreaterThan(dungeonReward(2).gold); // GP-007 first-clear bonus
   });
   it('build presets prioritize different skills', () => {
     const ids = ['aoe', 'single', 'sustain', 'advanced'];
@@ -184,5 +184,34 @@ describe('phase6.9', () => {
     expect(autoHuntShouldStop(0.8)).toBe(false);
     expect(estimateTtk(50, 10, 200, 70)).toBeGreaterThan(0);
     expect(estimateTtk(100, 10, 200, 70)).toBeLessThan(estimateTtk(50, 10, 200, 70));
+  });
+});
+
+import { expRateForLevelGap, adjustedExp, dungeonRecommendedLevel } from './domain';
+describe('GP-007/QA-041 exp balance', () => {
+  it('level-gap penalty table', () => {
+    expect(expRateForLevelGap(14, 14)).toBe(1);
+    expect(expRateForLevelGap(17, 14)).toBe(1);
+    expect(expRateForLevelGap(21, 14)).toBe(0.8);
+    expect(expRateForLevelGap(26, 14)).toBe(0.5);
+    expect(expRateForLevelGap(33, 14)).toBe(0.2);
+    expect(expRateForLevelGap(43, 14)).toBe(0.05);
+    expect(expRateForLevelGap(50, 14)).toBe(0.01);
+    expect(adjustedExp(1000, 50, 27)).toBe(50); // screenshot sim: Lv50 vs Lv27 = 5%
+    expect(adjustedExp(34, 40, 1)).toBe(1);
+  });
+  it('dungeon first/repeat fixed, no cumulative growth, penalty by floor/diff', () => {
+    expect(dungeonReward(0).exp).toBeGreaterThan(dungeonReward(1).exp);
+    expect(dungeonReward(50)).toEqual(dungeonReward(1));
+    expect(dungeonRecommendedLevel(5, 0)).toBe(18);
+    expect(dungeonRecommendedLevel(5, 3)).toBe(33);
+    expect(dungeonFinalReward(0, 1, 40).exp).toBeLessThan(dungeonFinalReward(0, 1, 18).exp);
+    expect(dungeonFloorReward(1, 0, 40).exp).toBeLessThan(dungeonFloorReward(1, 0, 14).exp);
+  });
+  it('idle exp anchored to content level, not hero level', () => {
+    const atContent = idleReward(14, 3600_000, false, 36, 4, 14);
+    const overleveled = idleReward(40, 3600_000, false, 36, 4, 14);
+    expect(overleveled.exp).toBeLessThan(atContent.exp * 0.1);
+    expect(overleveled.gold).toBe(atContent.gold);
   });
 });

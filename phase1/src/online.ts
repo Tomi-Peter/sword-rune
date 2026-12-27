@@ -6,7 +6,7 @@
 //  - server/ (Node.js): the same command/event protocol over REST + WebSocket.
 // The client talks only through NetworkAdapter, so swapping local sim -> real server
 // is a configuration change (server URL), not a rewrite.
-import { makeRng, calcDamage, atbAdvance, gainExp, heroStats } from './domain';
+import { makeRng, calcDamage, atbAdvance, gainExp, heroStats , adjustedExp } from './domain';
 
 export const PROTOCOL_VERSION = 1;
 
@@ -95,9 +95,9 @@ export function validateCharacter(raw: unknown): { ok: boolean; error?: string; 
 // ---------- authority: co-op dungeon battle resolution (server decides) ----------
 export interface Combatant { accountId: string; name: string; level: number; classId: string; }
 const COOP_WAVES = [
-  { name: '심연 해골기사 무리', hp: 340, atk: 28, def: 10, spd: 58, gold: 90, exp: 70, essence: 4 },
-  { name: '정예 룬 고블린', hp: 500, atk: 36, def: 14, spd: 66, gold: 140, exp: 110, essence: 6 },
-  { name: '심연의 룬 군주', hp: 900, atk: 46, def: 18, spd: 62, gold: 320, exp: 260, essence: 14 },
+  { name: '심연 해골기사 무리', hp: 340, atk: 28, def: 10, spd: 58, gold: 90, exp: 70, essence: 4, level: 14 },
+  { name: '정예 룬 고블린', hp: 500, atk: 36, def: 14, spd: 66, gold: 140, exp: 110, essence: 6, level: 15 },
+  { name: '심연의 룬 군주', hp: 900, atk: 46, def: 18, spd: 62, gold: 320, exp: 260, essence: 14, level: 18 },
 ];
 export function resolveCoopDungeon(seed: number, party: Combatant[]): Omit<CoopResult, 'character' | 'sessionId'> {
   const rng = makeRng(seed);
@@ -151,7 +151,7 @@ export function resolveCoopDungeon(seed: number, party: Combatant[]): Omit<CoopR
       if (m.hp <= 0) m.hp = Math.round(m.maxHp * 0.4); // revive between waves
       else m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * 0.35));
       rewards[m.accountId].gold += wave.gold;
-      rewards[m.accountId].exp += wave.exp;
+      rewards[m.accountId].exp += adjustedExp(wave.exp, m.level, wave.level); // GP-007 same penalty as solo
       rewards[m.accountId].essence += wave.essence;
     }
   }

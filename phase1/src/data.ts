@@ -2,30 +2,30 @@
 
 export interface MonsterDef {
   id: string; name: string; sprite: string; hp: number; atk: number; def: number;
-  spd: number; exp: number; gold: number; scale: number; boss?: boolean;
+  spd: number; exp: number; gold: number; scale: number; level: number; boss?: boolean;
   regionId?: RegionId; tint?: number; pattern?: string;
 }
 export const MONSTERS: Record<string, MonsterDef> = {
-  slime: { id: 'slime', name: '이끼 슬라임', sprite: 'foe-slime', hp: 55, atk: 11, def: 2, spd: 42, exp: 34, gold: 14, scale: 0.62 },
-  shroom: { id: 'shroom', name: '버섯 요정', sprite: 'foe-shroom', hp: 70, atk: 14, def: 3, spd: 50, exp: 46, gold: 18, scale: 0.66 },
-  wolf: { id: 'wolf', name: '초원 늑대', sprite: 'foe-wolf', hp: 88, atk: 17, def: 4, spd: 68, exp: 62, gold: 24, scale: 0.72 },
-  boss: { id: 'boss', name: '등대 수호자 엔트', sprite: 'boss-ent', hp: 820, atk: 31, def: 8, spd: 46, exp: 320, gold: 220, scale: 1.55, boss: true, regionId: 'meadow', pattern: '대지 강타' },
-  forestPlant: { id: 'forestPlant', name: '숲 식인꽃', sprite: 'foe-plant', hp: 215, atk: 27, def: 8, spd: 52, exp: 105, gold: 42, scale: 0.72, regionId: 'forest', tint: 0xb8ffc4 },
-  forestGoblin: { id: 'forestGoblin', name: '숲 고블린', sprite: 'foe-goblin', hp: 240, atk: 31, def: 9, spd: 72, exp: 125, gold: 55, scale: 0.7, regionId: 'forest' },
-  forestWolf: { id: 'forestWolf', name: '그림자 늑대', sprite: 'foe-wolf', hp: 275, atk: 36, def: 10, spd: 82, exp: 150, gold: 62, scale: 0.76, regionId: 'forest', tint: 0x9fb8ff },
-  forestBoss: { id: 'forestBoss', name: '숲의 고대 엔트', sprite: 'boss-ent', hp: 1550, atk: 49, def: 15, spd: 48, exp: 720, gold: 520, scale: 1.65, boss: true, regionId: 'forest', tint: 0x8fe6a0, pattern: '뿌리 강타' },
-  desertGoblin: { id: 'desertGoblin', name: '모래 고블린', sprite: 'foe-goblin', hp: 370, atk: 43, def: 14, spd: 76, exp: 210, gold: 95, scale: 0.72, regionId: 'desert', tint: 0xffd28a },
-  desertSkeleton: { id: 'desertSkeleton', name: '유적 해골병', sprite: 'foe-skeleton', hp: 435, atk: 48, def: 17, spd: 58, exp: 250, gold: 110, scale: 0.74, regionId: 'desert', tint: 0xffe4ae },
-  desertPlant: { id: 'desertPlant', name: '선인장 식인꽃', sprite: 'foe-plant', hp: 480, atk: 52, def: 16, spd: 50, exp: 285, gold: 125, scale: 0.78, regionId: 'desert', tint: 0xffc46b },
-  desertBoss: { id: 'desertBoss', name: '모래무덤 리치', sprite: 'boss-lich', hp: 2650, atk: 70, def: 22, spd: 55, exp: 1250, gold: 950, scale: 1.6, boss: true, regionId: 'desert', tint: 0xffd9a0, pattern: '모래 폭풍' },
-  snowWolf: { id: 'snowWolf', name: '설원 늑대', sprite: 'foe-wolf', hp: 630, atk: 63, def: 22, spd: 88, exp: 380, gold: 160, scale: 0.8, regionId: 'snow', tint: 0xd9f3ff },
-  snowSkeleton: { id: 'snowSkeleton', name: '얼어붙은 해골병', sprite: 'foe-skeleton', hp: 715, atk: 67, def: 26, spd: 60, exp: 440, gold: 185, scale: 0.78, regionId: 'snow', tint: 0xbfe9ff },
-  snowShroom: { id: 'snowShroom', name: '서리 버섯 요정', sprite: 'foe-shroom', hp: 660, atk: 71, def: 23, spd: 68, exp: 470, gold: 200, scale: 0.74, regionId: 'snow', tint: 0xc9f7ff },
-  snowBoss: { id: 'snowBoss', name: '빙결 골렘', sprite: 'boss-golem', hp: 4050, atk: 96, def: 32, spd: 50, exp: 1900, gold: 1450, scale: 1.7, boss: true, regionId: 'snow', tint: 0xbfe9ff, pattern: '빙하 강타' },
-  dungeonSkeleton: { id: 'dungeonSkeleton', name: '심연 해골기사', sprite: 'foe-skeleton', hp: 960, atk: 89, def: 34, spd: 68, exp: 650, gold: 270, scale: 0.82, regionId: 'dungeon', tint: 0xc9a7ff },
-  dungeonGoblin: { id: 'dungeonGoblin', name: '룬 고블린', sprite: 'foe-goblin', hp: 885, atk: 95, def: 30, spd: 90, exp: 700, gold: 320, scale: 0.76, regionId: 'dungeon', tint: 0xb99aff },
-  dungeonPlant: { id: 'dungeonPlant', name: '심연 식인꽃', sprite: 'foe-plant', hp: 1050, atk: 99, def: 36, spd: 58, exp: 760, gold: 340, scale: 0.84, regionId: 'dungeon', tint: 0xd0a2ff },
-  dungeonBoss: { id: 'dungeonBoss', name: '심연의 룬 군주', sprite: 'boss-abyss', hp: 6500, atk: 133, def: 44, spd: 62, exp: 3000, gold: 2400, scale: 1.8, boss: true, regionId: 'dungeon', pattern: '심연 폭발' },
+  slime: { id: 'slime', name: '이끼 슬라임', sprite: 'foe-slime', hp: 55, atk: 11, def: 2, spd: 42, exp: 34, gold: 14, scale: 0.62, level: 1 },
+  shroom: { id: 'shroom', name: '버섯 요정', sprite: 'foe-shroom', hp: 70, atk: 14, def: 3, spd: 50, exp: 46, gold: 18, scale: 0.66, level: 2 },
+  wolf: { id: 'wolf', name: '초원 늑대', sprite: 'foe-wolf', hp: 88, atk: 17, def: 4, spd: 68, exp: 62, gold: 24, scale: 0.72, level: 3 },
+  boss: { id: 'boss', name: '등대 수호자 엔트', sprite: 'boss-ent', hp: 820, atk: 31, def: 8, spd: 46, exp: 320, gold: 220, scale: 1.55, level: 5, boss: true, regionId: 'meadow', pattern: '대지 강타' },
+  forestPlant: { id: 'forestPlant', name: '숲 식인꽃', sprite: 'foe-plant', hp: 215, atk: 27, def: 8, spd: 52, exp: 105, gold: 42, scale: 0.72, level: 5, regionId: 'forest', tint: 0xb8ffc4 },
+  forestGoblin: { id: 'forestGoblin', name: '숲 고블린', sprite: 'foe-goblin', hp: 240, atk: 31, def: 9, spd: 72, exp: 125, gold: 55, scale: 0.7, level: 6, regionId: 'forest' },
+  forestWolf: { id: 'forestWolf', name: '그림자 늑대', sprite: 'foe-wolf', hp: 275, atk: 36, def: 10, spd: 82, exp: 150, gold: 62, scale: 0.76, level: 7, regionId: 'forest', tint: 0x9fb8ff },
+  forestBoss: { id: 'forestBoss', name: '숲의 고대 엔트', sprite: 'boss-ent', hp: 1550, atk: 49, def: 15, spd: 48, exp: 720, gold: 520, scale: 1.65, level: 8, boss: true, regionId: 'forest', tint: 0x8fe6a0, pattern: '뿌리 강타' },
+  desertGoblin: { id: 'desertGoblin', name: '모래 고블린', sprite: 'foe-goblin', hp: 370, atk: 43, def: 14, spd: 76, exp: 210, gold: 95, scale: 0.72, level: 8, regionId: 'desert', tint: 0xffd28a },
+  desertSkeleton: { id: 'desertSkeleton', name: '유적 해골병', sprite: 'foe-skeleton', hp: 435, atk: 48, def: 17, spd: 58, exp: 250, gold: 110, scale: 0.74, level: 9, regionId: 'desert', tint: 0xffe4ae },
+  desertPlant: { id: 'desertPlant', name: '선인장 식인꽃', sprite: 'foe-plant', hp: 480, atk: 52, def: 16, spd: 50, exp: 285, gold: 125, scale: 0.78, level: 10, regionId: 'desert', tint: 0xffc46b },
+  desertBoss: { id: 'desertBoss', name: '모래무덤 리치', sprite: 'boss-lich', hp: 2650, atk: 70, def: 22, spd: 55, exp: 1250, gold: 950, scale: 1.6, level: 11, boss: true, regionId: 'desert', tint: 0xffd9a0, pattern: '모래 폭풍' },
+  snowWolf: { id: 'snowWolf', name: '설원 늑대', sprite: 'foe-wolf', hp: 630, atk: 63, def: 22, spd: 88, exp: 380, gold: 160, scale: 0.8, level: 11, regionId: 'snow', tint: 0xd9f3ff },
+  snowSkeleton: { id: 'snowSkeleton', name: '얼어붙은 해골병', sprite: 'foe-skeleton', hp: 715, atk: 67, def: 26, spd: 60, exp: 440, gold: 185, scale: 0.78, level: 12, regionId: 'snow', tint: 0xbfe9ff },
+  snowShroom: { id: 'snowShroom', name: '서리 버섯 요정', sprite: 'foe-shroom', hp: 660, atk: 71, def: 23, spd: 68, exp: 470, gold: 200, scale: 0.74, level: 13, regionId: 'snow', tint: 0xc9f7ff },
+  snowBoss: { id: 'snowBoss', name: '빙결 골렘', sprite: 'boss-golem', hp: 4050, atk: 96, def: 32, spd: 50, exp: 1900, gold: 1450, scale: 1.7, level: 14, boss: true, regionId: 'snow', tint: 0xbfe9ff, pattern: '빙하 강타' },
+  dungeonSkeleton: { id: 'dungeonSkeleton', name: '심연 해골기사', sprite: 'foe-skeleton', hp: 960, atk: 89, def: 34, spd: 68, exp: 650, gold: 270, scale: 0.82, level: 14, regionId: 'dungeon', tint: 0xc9a7ff },
+  dungeonGoblin: { id: 'dungeonGoblin', name: '룬 고블린', sprite: 'foe-goblin', hp: 885, atk: 95, def: 30, spd: 90, exp: 700, gold: 320, scale: 0.76, level: 15, regionId: 'dungeon', tint: 0xb99aff },
+  dungeonPlant: { id: 'dungeonPlant', name: '심연 식인꽃', sprite: 'foe-plant', hp: 1050, atk: 99, def: 36, spd: 58, exp: 760, gold: 340, scale: 0.84, level: 16, regionId: 'dungeon', tint: 0xd0a2ff },
+  dungeonBoss: { id: 'dungeonBoss', name: '심연의 룬 군주', sprite: 'boss-abyss', hp: 6500, atk: 133, def: 44, spd: 62, exp: 3000, gold: 2400, scale: 1.8, level: 18, boss: true, regionId: 'dungeon', pattern: '심연 폭발' },
 };
 
 // ---------- classes ----------

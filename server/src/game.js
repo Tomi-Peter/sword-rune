@@ -20,6 +20,19 @@ export function heroStats(level) {
   };
 }
 export function expForLevel(level) { return Math.round(60 * Math.pow(level, 1.45)); }
+// GP-007/QA-041: same level-gap EXP penalty as the client domain.
+export function expRateForLevelGap(heroLevel, contentLevel) {
+  const gap = Math.floor(heroLevel) - Math.floor(contentLevel);
+  if (gap <= 3) return 1;
+  if (gap <= 7) return 0.8;
+  if (gap <= 12) return 0.5;
+  if (gap <= 19) return 0.2;
+  if (gap <= 29) return 0.05;
+  return 0.01;
+}
+export function adjustedExp(baseExp, heroLevel, contentLevel) {
+  return baseExp <= 0 ? 0 : Math.max(1, Math.round(baseExp * expRateForLevelGap(heroLevel, contentLevel)));
+}
 export function gainExp(level, exp, amount) {
   let lv = level, e = exp + amount, gained = 0;
   while (e >= expForLevel(lv)) { e -= expForLevel(lv); lv++; gained++; }
@@ -55,9 +68,9 @@ export function validateCharacter(raw) {
 }
 
 const COOP_WAVES = [
-  { name: '심연 해골기사 무리', hp: 340, atk: 28, def: 10, spd: 58, gold: 90, exp: 70, essence: 4 },
-  { name: '정예 룬 고블린', hp: 500, atk: 36, def: 14, spd: 66, gold: 140, exp: 110, essence: 6 },
-  { name: '심연의 룬 군주', hp: 900, atk: 46, def: 18, spd: 62, gold: 320, exp: 260, essence: 14 },
+  { name: '심연 해골기사 무리', hp: 340, atk: 28, def: 10, spd: 58, gold: 90, exp: 70, essence: 4, level: 14 },
+  { name: '정예 룬 고블린', hp: 500, atk: 36, def: 14, spd: 66, gold: 140, exp: 110, essence: 6, level: 15 },
+  { name: '심연의 룬 군주', hp: 900, atk: 46, def: 18, spd: 62, gold: 320, exp: 260, essence: 14, level: 18 },
 ];
 export function resolveCoopDungeon(seed, party) {
   const rng = makeRng(seed);
@@ -111,7 +124,7 @@ export function resolveCoopDungeon(seed, party) {
       if (m.hp <= 0) m.hp = Math.round(m.maxHp * 0.4);
       else m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * 0.35));
       rewards[m.accountId].gold += wave.gold;
-      rewards[m.accountId].exp += wave.exp;
+      rewards[m.accountId].exp += adjustedExp(wave.exp, m.level, wave.level);
       rewards[m.accountId].essence += wave.essence;
     }
   }

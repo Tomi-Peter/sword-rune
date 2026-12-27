@@ -3,7 +3,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL,
@@ -408,6 +408,8 @@ class GameScene extends Phaser.Scene {
   classDetail: 'preset' | 'spec' | null = null;
   panelScroll = 0;
   bagSetOpen = false;
+  mapTab: 'region' | 'world' = 'region'; mapSelRegion: RegionId | null = null;
+  heroAngle = -Math.PI / 2; decorPts: Array<{ key: string; x: number; y: number }> = [];
   // QA-035: delayed battle-result callbacks are tokenised; a newer battle,
   // travel or reset invalidates older ones, and a result never covers an
   // open menu or a running battle (it waits as pendingResult instead).
@@ -539,6 +541,12 @@ class GameScene extends Phaser.Scene {
   }
   clearedRegionCount(): number {
     return REGIONS.filter(r => r.id !== 'meadow' && this.save.clearedBosses[r.id]).length;
+  }
+  idleContentLevel(): number {
+    // GP-007: idle EXP is anchored to the highest unlocked region, so a
+    // high-level hero cannot farm full EXP from low-level content offline.
+    const ids = this.unlocked();
+    return Math.max(1, ...REGIONS.filter(r => ids.includes(r.id)).map(r => r.recommendedLevel));
   }
   stats(): Stats {
     const st = classStats(this.save.level, this.classDef(), this.equipBonus(), this.passiveBonus(),
@@ -722,7 +730,7 @@ class GameScene extends Phaser.Scene {
     if (collideR > 0) this.add.ellipse(x, y - 4, collideR * 1.9, collideR * 0.55, 0x000000, 0.22).setDepth(y - 1);
     const img = this.add.image(x, y, key).setOrigin(0.5, 1);
     img.setScale((h * 0.85) / img.height); img.setDepth(y);
-    this.decor.push(img);
+    this.decor.push(img); this.decorPts.push({ key, x, y });
     if (collideR > 0) this.obstacles.push({ x, y: y - 6, r: collideR });
     return img;
   }
@@ -1057,7 +1065,7 @@ class GameScene extends Phaser.Scene {
   }
   checkIdleSettlement(): void {
     if (this.battleLocked('방치 보상 수령')) return;
-    const reward = idleReward(this.save.level, Date.now() - this.save.idleSince, this.save.lighthouseLit, 36, this.clearedRegionCount());
+    const reward = idleReward(this.save.level, Date.now() - this.save.idleSince, this.save.lighthouseLit, 36, this.clearedRegionCount(), this.idleContentLevel());
     if (reward.minutes < 5) return;
     const hours = Math.floor(reward.minutes / 60), mins = reward.minutes % 60;
     this.showModal('방치 보상 정산', `
@@ -1071,7 +1079,7 @@ class GameScene extends Phaser.Scene {
     const claimToken = this.save.idleSince;
     $('idleClaim').onclick = () => {
       if (this.save.idleSince !== claimToken) { this.hideModal(); this.toast('이미 정산된 보상이다'); return; }
-      const reward = idleReward(this.save.level, Date.now() - claimToken, this.save.lighthouseLit, 36, this.clearedRegionCount());
+      const reward = idleReward(this.save.level, Date.now() - claimToken, this.save.lighthouseLit, 36, this.clearedRegionCount(), this.idleContentLevel());
       this.save.idleSince = Date.now();
       this.save.gold += reward.gold; this.save.essence += reward.essence;
       const lv = gainExp(this.save.level, this.save.exp, reward.exp);
@@ -1129,30 +1137,61 @@ class GameScene extends Phaser.Scene {
     const cv = $('minimap') as HTMLCanvasElement;
     const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height;
     const region = this.currentRegion();
+    const art = this.mapArt(region.id);
+    const sx = (x: number) => (x / WORLD_W) * W;
+    const sy = (y: number) => ((y - region.y0) / (region.y1 - region.y0)) * H;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = region.minimap; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = region.minimapAccent;
-    for (let i = 0; i < 26; i++) {
-      const x = ((i * 67) % W), y = ((i * 97) % H);
-      ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill();
+    const g = ctx.createLinearGradient(0, 0, W * 0.3, H);
+    g.addColorStop(0, art.ground); g.addColorStop(1, art.ground2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // real decor silhouettes (same coordinate transform as region map)
+    for (const d of this.decorPts) {
+      if (d.y < region.y0 || d.y >= region.y1) continue;
+      if (d.key === 'obj-tree' || d.key === 'obj-pine' || d.key === 'obj-bush') {
+        ctx.fillStyle = region.id === 'snow' ? '#5d84a5' : region.id === 'dungeon' ? '#6b4fa1' : '#1f5c38';
+        const x = sx(d.x), y = sy(d.y);
+        ctx.beginPath(); ctx.moveTo(x - 7, y + 6); ctx.lineTo(x, y - 10); ctx.lineTo(x + 7, y + 6); ctx.closePath(); ctx.fill();
+      } else if (d.key === 'obj-rock') {
+        ctx.fillStyle = 'rgba(90,100,110,.9)';
+        ctx.beginPath(); ctx.ellipse(sx(d.x), sy(d.y), 6, 4.5, 0, 0, 7); ctx.fill();
+      } else if (d.key === 'obj-cottage' || d.key === 'obj-lighthouse') {
+        ctx.fillStyle = '#f0e2c4'; ctx.fillRect(sx(d.x) - 6, sy(d.y) - 5, 12, 10);
+        ctx.fillStyle = '#a8542e'; ctx.beginPath();
+        ctx.moveTo(sx(d.x) - 8, sy(d.y) - 5); ctx.lineTo(sx(d.x), sy(d.y) - 13); ctx.lineTo(sx(d.x) + 8, sy(d.y) - 5);
+        ctx.closePath(); ctx.fill();
+      }
     }
-    ctx.strokeStyle = 'rgba(255,240,200,.75)'; ctx.lineWidth = 7; ctx.beginPath();
-    ctx.moveTo(W * 0.3, H); ctx.quadraticCurveTo(W * 0.45, H * 0.55, W * 0.72, H * 0.3); ctx.stroke();
-    const localY = (y: number) => ((y - region.y0) / (region.y1 - region.y0)) * H;
-    const dot = (x: number, y: number, c: string, r: number) => {
-      ctx.fillStyle = c; ctx.beginPath();
-      ctx.arc((x / WORLD_W) * W, localY(y), r, 0, 7); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    if (region.id === 'meadow') {
+      ctx.fillStyle = '#6db8d8'; ctx.beginPath();
+      ctx.ellipse(sx(1060), sy(2070), sx(210), (210 / (region.y1 - region.y0)) * H, 0, 0, 7); ctx.fill();
+    }
+    const target = this.questTarget();
+    const badge = (x: number, y: number, fill: string, glyph: string, r = 13) => {
+      ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = `bold ${r + 3}px Malgun Gothic, sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(glyph, x, y + 1);
     };
     for (const poi of this.pois) {
       if (!poi.alive || poi.regionId !== region.id) continue;
-      if (poi.kind === 'boss') dot(poi.x, poi.y, '#e23b2e', 8);
-      else if (poi.kind === 'npc') dot(poi.x, poi.y, '#ffd97a', 6);
-      else if (poi.kind === 'monster') dot(poi.x, poi.y, poi.elite ? '#c77dff' : '#ff9a3d', poi.elite ? 7 : 5);
-      else if (poi.kind === 'portal' || poi.kind === 'dungeon') dot(poi.x, poi.y, '#7ae8ff', 7);
-      else if (poi.kind === 'chest' || poi.kind === 'event') dot(poi.x, poi.y, '#ffe66d', 5);
+      if (poi === target) continue;
+      if (poi.kind === 'boss') badge(sx(poi.x), sy(poi.y), '#c0392b', '⚔', 14);
+      else if (poi.kind === 'portal' || poi.kind === 'dungeon') badge(sx(poi.x), sy(poi.y), '#2470a8', '◆', 12);
+      else if (poi.kind === 'npc') badge(sx(poi.x), sy(poi.y), '#b8860b', '!', 11);
     }
-    dot(this.hero.x, this.hero.y, '#ffffff', 7);
+    if (target && target.regionId === region.id) {
+      badge(sx(target.x), sy(target.y), '#e8a33d', '★', 15);
+    }
+    // player direction arrow at real position
+    const px = sx(this.hero.x), py = sy(this.hero.y);
+    ctx.save(); ctx.translate(px, py); ctx.rotate(this.heroAngle + Math.PI / 2);
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#274b8f'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, -17); ctx.lineTo(11, 12); ctx.lineTo(0, 6); ctx.lineTo(-11, 12);
+    ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = 'rgba(20,32,26,.72)';
+    ctx.beginPath(); ctx.arc(W - 17, 17, 13, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 15px Malgun Gothic, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('N', W - 17, 18);
     const localName = region.id === 'meadow'
       ? (this.hero.x > 1020 && this.hero.y < 1120 ? '등대 유적' : this.hero.y < 1080 ? '새벽 마을' : '새벽 초원')
       : region.name;
@@ -1166,6 +1205,7 @@ class GameScene extends Phaser.Scene {
     const body = $('modalBody');
     const samePanel = kind === 'panel' && this.modalOpen() && $('modalTitle').textContent === title;
     const prevScroll = samePanel ? body.scrollTop : 0;
+    $('modal').classList.remove('mapModal');
     $('modalTitle').textContent = title;
     body.innerHTML = html;
     const modal = $('modal');
@@ -1251,23 +1291,109 @@ class GameScene extends Phaser.Scene {
     };
     return `<svg viewBox="0 0 24 24">${paths[id] ?? '<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>'}</svg>`;
   }
+  // QA-033 (Phase 7.1-B): defId-specific item art. Same slot items differ by
+  // silhouette, material palette and motif so they are identifiable by shape,
+  // not colour alone. Reused by equipped summary, bag grid and detail sheet.
   itemIconSvg(slot: string, defId = ''): string {
+    // [blade/body, shade, accent, motif] per defId
+    const A: Record<string, [string, string, string, string]> = {
+      sword1: ['#cfd8c8', '#7d8b74', '#5d9c4a', 'leaf'], sword2: ['#dfe9f5', '#7d93ad', '#57b6e8', 'rune'],
+      staff1: ['#a9743f', '#6e4520', '#7ac74f', 'sprout'], bow1: ['#b07f45', '#6e4520', '#a8dcff', 'wind'],
+      armor1: ['#a9743f', '#6e4520', '#d9b380', 'stitch'], armor2: ['#8fb0d4', '#4d6b8f', '#ffd97a', 'lighthouse'],
+      helm1: ['#a9743f', '#6e4520', '#d9b380', 'cap'], helm2: ['#c8d9ec', '#6d87a5', '#ffd97a', 'plume'],
+      boots1: ['#9a6a38', '#5f3d1c', '#c9a24d', 'strap'], boots2: ['#7d93ad', '#43586e', '#ffd97a', 'wing'],
+      ring1: ['#c9d6c0', '#7d8b74', '#9fe8ff', 'drop'], ring2: ['#e8c15a', '#9a7414', '#57b6e8', 'rune'],
+      neck1: ['#e8c15a', '#9a7414', '#ff9fb8', 'flower'], neck2: ['#e8c15a', '#9a7414', '#ffd97a', 'lighthouse'],
+      forestSword: ['#b9d9a8', '#4d7a3a', '#7ac74f', 'vine'], forestArmor: ['#5d8a4a', '#2e4d26', '#a8dc8a', 'moss'],
+      forestHelm: ['#6d9a52', '#33512a', '#ffd97a', 'crownLeaf'], forestBoots: ['#5d7a42', '#2e4222', '#a8dc8a', 'vine'],
+      desertSword: ['#f2d492', '#b9853d', '#ff9a3d', 'sun'], desertArmor: ['#e8c15a', '#9a7414', '#fff0c0', 'sun'],
+      desertHelm: ['#f2d492', '#b9853d', '#ff9a3d', 'sunCrown'], desertBoots: ['#d9a85c', '#8a5f24', '#fff0c0', 'wing'],
+      snowSword: ['#cfeeff', '#6da8cc', '#ffffff', 'ice'], snowArmor: ['#b8d4e8', '#5d84a5', '#ffffff', 'snow'],
+      snowHelm: ['#dceef8', '#7da8c4', '#ffffff', 'iceCrown'], snowBoots: ['#a8c8de', '#4d6b84', '#ffffff', 'fur'],
+      abyssSword: ['#554a78', '#171226', '#b678e8', 'abyssRune'], abyssArmor: ['#5a4e7d', '#1d1830', '#b678e8', 'abyssRune'],
+      abyssHelm: ['#4d426e', '#141020', '#c99aff', 'darkCrown'], abyssBoots: ['#453a63', '#120e1e', '#b678e8', 'void'],
+      abyssRing: ['#6a5896', '#1d1830', '#c99aff', 'abyssRune'], abyssNeck: ['#e8c15a', '#8a5f24', '#ffe9a8', 'lighthouse'],
+    };
+    const [c, d, a, motif] = A[defId] ?? ['#cfd8e4', '#6d7d90', '#ffd97a', 'rune'];
     const kind = slot === 'weapon'
       ? (/staff|wand/i.test(defId) ? 'staff' : /bow/i.test(defId) ? 'bow' : 'sword')
       : slot;
-    const art: Record<string, string> = {
-      sword: '<path d="M6 18L17 7l3-3-1 4L8 19z" fill="#dfe9f5" stroke="#5a6b80"/><path d="M5 15l4 4M4 20l2-2" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="9" r="1.6" fill="#7ac7ff"/>',
-      staff: '<path d="M8 21L15 8" stroke="#8a5a2b" stroke-width="2.6" stroke-linecap="round"/><circle cx="16.5" cy="6" r="3.6" fill="#7ac7ff" stroke="#dff3ff"/><path d="M16.5 1v2M21 6h-2M12 6h2" stroke="#ffe9b0" stroke-width="1.6" stroke-linecap="round"/>',
-      bow: '<path d="M7 3a13 13 0 010 18" fill="none" stroke="#a06a35" stroke-width="2.6" stroke-linecap="round"/><path d="M7 3v18" stroke="#eee" stroke-width="1.2"/><path d="M7 12h12M16 9l3 3-3 3" fill="none" stroke="#dfe9f5" stroke-width="2" stroke-linecap="round"/>',
-      helmet: '<path d="M4 17a8 8 0 0116 0v2H4z" fill="#9fb6cc" stroke="#54687c"/><path d="M12 9V4M9 19v-5M15 19v-5" stroke="#54687c" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="#ffd93d"/>',
-      armor: '<path d="M8 4L4 7l2 4v9h12v-9l2-4-4-3a4 4 0 01-8 0z" fill="#7f9fc4" stroke="#46617f"/><path d="M12 11l2.5 3L12 17l-2.5-3z" fill="#ffd93d"/>',
-      boots: '<path d="M7 3v11l-3 4v3h16v-3l-7-2V3z" fill="#a06a35" stroke="#6e4520"/><path d="M7 8h6M4 18h16" stroke="#ffe9b0" stroke-width="1.8"/>',
-      ring: '<circle cx="12" cy="15" r="6" fill="none" stroke="#e8c15a" stroke-width="2.6"/><path d="M9 9l3-5 3 5-3 3z" fill="#7ac7ff" stroke="#dff3ff"/>',
-      necklace: '<path d="M5 4a8 8 0 0014 0" fill="none" stroke="#e8c15a" stroke-width="2"/><path d="M12 13l3 4-3 4-3-4z" fill="#ff8fb0" stroke="#ffe0ea"/>',
+    const gem = (x: number, y: number, r: number, fill = a) =>
+      `<path d="M${x} ${y - r} L${x + r * 0.8} ${y} L${x} ${y + r} L${x - r * 0.8} ${y} Z" fill="${fill}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>`;
+    const emblem = (x: number, y: number) => {
+      switch (motif) {
+        case 'sun': case 'sunCrown': return `<circle cx="${x}" cy="${y}" r="4.6" fill="${a}"/><path d="M${x} ${y - 8}v3M${x} ${y + 5}v3M${x - 8} ${y}h3M${x + 5} ${y}h3M${x - 6} ${y - 6}l2 2M${x + 4} ${y + 4}l2 2M${x + 6} ${y - 6}l-2 2M${x - 4} ${y + 4}l-2 2" stroke="${a}" stroke-width="1.8" stroke-linecap="round"/>`;
+        case 'snow': case 'ice': case 'iceCrown': return `<path d="M${x} ${y - 7}v14M${x - 6} ${y - 3.5}l12 7M${x + 6} ${y - 3.5}l-12 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="1.8" fill="#dff3ff"/>`;
+        case 'leaf': case 'vine': case 'moss': case 'crownLeaf': case 'sprout':
+          return `<path d="M${x} ${y + 6} C ${x - 7} ${y} ${x - 4} ${y - 7} ${x + 5} ${y - 7} C ${x + 6} ${y + 2} ${x + 4} ${y + 6} ${x} ${y + 6} Z" fill="${a}"/><path d="M${x} ${y + 6} C ${x} ${y} ${x + 2} ${y - 3} ${x + 5} ${y - 7}" fill="none" stroke="${d}" stroke-width="1.4"/>`;
+        case 'lighthouse': return `<path d="M${x - 3} ${y + 7} L${x - 1.6} ${y - 3} h3.2 L${x + 3} ${y + 7} Z" fill="#f4ead2" stroke="${d}"/><path d="M${x - 2.4} ${y + 2} h4.8" stroke="#c0392b" stroke-width="2.4"/><circle cx="${x}" cy="${y - 5.4}" r="2.6" fill="${a}"/><path d="M${x - 8} ${y - 7} L${x - 3} ${y - 5.4} M${x + 8} ${y - 7} L${x + 3} ${y - 5.4}" stroke="${a}" stroke-width="1.6" stroke-linecap="round"/>`;
+        case 'abyssRune': case 'darkCrown': case 'void':
+          return `<path d="M${x} ${y - 7} L${x + 5} ${y} L${x} ${y + 7} L${x - 5} ${y} Z" fill="none" stroke="${a}" stroke-width="1.9"/><path d="M${x} ${y - 7}v14M${x - 5} ${y}h10" stroke="${a}" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="1.7" fill="${a}"/>`;
+        case 'flower': return `<circle cx="${x}" cy="${y - 4}" r="3" fill="${a}"/><circle cx="${x - 4}" cy="${y}" r="3" fill="${a}"/><circle cx="${x + 4}" cy="${y}" r="3" fill="${a}"/><circle cx="${x}" cy="${y + 4}" r="3" fill="${a}"/><circle cx="${x}" cy="${y}" r="2.2" fill="#ffe9a8"/>`;
+        default: return gem(x, y, 5);
+      }
     };
-    return `<svg viewBox="0 0 24 24">${art[kind] ?? art.sword}</svg>`;
+    let body = '';
+    if (kind === 'sword') {
+      const curved = motif === 'vine' || motif === 'leaf';
+      const crystal = motif === 'ice';
+      const dark = motif === 'abyssRune';
+      body = curved
+        ? `<path d="M14 34 C 24 26 34 15 40 4 C 41 16 34 30 22 38 Z" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M18 33 C 26 26 33 17 38 8" fill="none" stroke="${a}" stroke-width="1.6"/>`
+        : crystal
+          ? `<path d="M17 33 L38 5 L41 12 L24 37 Z" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M38 5 L27 26 L24 37 M27 26 L41 12" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M31 15 l3 5 M26 22 l4 3" stroke="#fff" stroke-width="1.4"/>`
+          : dark
+            ? `<path d="M16 34 L36 6 L42 4 L40 12 L24 36 Z" fill="${c}" stroke="${a}" stroke-width="1.5"/><path d="M24 30 l4-2 M28 24 l4-2 M32 18 l4-2" stroke="${a}" stroke-width="1.8"/>`
+            : `<path d="M16 34 L37 7 L42 4 L40 13 L23 36 Z" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M21 32 L37 11" stroke="${d}" stroke-width="1.4" opacity=".65"/>`;
+      body += `<path d="M12 30 L20 38" stroke="${a}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M13 37 L7 43" stroke="#5f3d1c" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M11 35 l3 3 M9 38 l3 3" stroke="#d9b380" stroke-width="1.5"/>${gem(6, 44, 3.4)}`;
+      if (motif === 'sun') body += emblem(33, 15);
+      if (motif === 'rune') body += `<path d="M29 20 l3-4 M30 23 l4-1" stroke="${a}" stroke-width="1.8"/>`;
+    } else if (kind === 'staff') {
+      body = `<path d="M14 44 L30 16" stroke="${c}" stroke-width="4.6" stroke-linecap="round"/>
+        <path d="M18 36 l4 2 M22 28 l4 2" stroke="${d}" stroke-width="1.8"/>
+        <circle cx="34" cy="11" r="7.5" fill="${a}" stroke="#eaffea" stroke-width="1.6"/>
+        <path d="M34 4 C 31 8 31 12 34 15 C 37 12 37 8 34 4 Z" fill="#2e6b34"/>
+        <path d="M27 8 C 24 5 20 5 18 8 C 21 11 25 11 27 8 Z" fill="#5d9c4a"/>`;
+    } else if (kind === 'bow') {
+      body = `<path d="M15 4 C 6 16 6 32 15 44" fill="none" stroke="${c}" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M15 4 L15 44" stroke="#f2ead8" stroke-width="1.4"/>
+        <path d="M13 24 H40 M34 19 L41 24 L34 29" fill="none" stroke="#e8eef5" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M16 20 l-5-4 M16 28 l-5 4" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`;
+    } else if (kind === 'helmet') {
+      if (motif === 'cap') body = `<path d="M10 30 a14 12 0 0128 0 Z" fill="${c}" stroke="${d}" stroke-width="1.8"/><path d="M6 31 h36" stroke="${d}" stroke-width="4.4" stroke-linecap="round"/><path d="M24 18 v11 M15 21 l3 9 M33 21 l-3 9" stroke="${d}" stroke-width="1.5"/>`;
+      else if (motif.includes('Crown') || motif === 'darkCrown') {
+        const spikes = motif === 'iceCrown' ? 'M9 36 L11 14 L18 26 L24 8 L30 26 L37 14 L39 36 Z'
+          : motif === 'darkCrown' ? 'M8 37 L10 12 L17 24 L21 16 L24 6 L27 16 L31 24 L38 12 L40 37 Z'
+          : motif === 'sunCrown' ? 'M8 37 L12 16 L18 27 L24 10 L30 27 L36 16 L40 37 Z'
+          : 'M8 37 L11 18 L18 28 L24 14 L30 28 L37 18 L40 37 Z';
+        body = `<path d="${spikes}" fill="${c}" stroke="${d}" stroke-width="1.8"/><rect x="8" y="35" width="32" height="6" rx="2" fill="${d}"/>${gem(24, 30, 4)}${gem(14, 32, 2.6)}${gem(34, 32, 2.6)}`;
+      } else body = `<path d="M9 36 a15 15 0 0130 0 v4 H9 Z" fill="${c}" stroke="${d}" stroke-width="1.8"/>
+        <path d="M24 21 C 24 12 30 7 38 6 C 34 12 30 17 24 21 Z" fill="${a}"/>
+        <path d="M17 40 V29 M24 40 V27 M31 40 V29" stroke="${d}" stroke-width="2.4"/><rect x="8" y="38" width="32" height="4" rx="2" fill="${d}"/>`;
+    } else if (kind === 'armor') {
+      body = `<path d="M16 7 L8 12 L12 21 V41 H36 V21 L40 12 L32 7 A8 6 0 0124 12 A8 6 0 0116 7 Z" fill="${c}" stroke="${d}" stroke-width="1.9"/>
+        <path d="M12 21 L24 27 L36 21 M24 27 V41" fill="none" stroke="${d}" stroke-width="1.5" opacity=".7"/>
+        <path d="M14 36 h20" stroke="${d}" stroke-width="2.6"/>${emblem(24, 24)}`;
+      if (motif === 'stitch') body += `<path d="M15 14 l4 4 M33 14 l-4 4 M15 33 l4-3 M33 33 l-4-3" stroke="${a}" stroke-width="1.6"/>`;
+      if (motif === 'moss') body += `<circle cx="15" cy="16" r="3.4" fill="${a}" opacity=".8"/><circle cx="34" cy="33" r="3" fill="${a}" opacity=".8"/>`;
+    } else if (kind === 'boots') {
+      body = `<path d="M15 5 h13 v20 l13 6 v9 H8 v-8 l7-6 Z" fill="${c}" stroke="${d}" stroke-width="1.9"/>
+        <rect x="13" y="4" width="17" height="7" rx="2.5" fill="${motif === 'fur' ? '#f4fbff' : d}"/>
+        <path d="M8 40 h33" stroke="${d}" stroke-width="3.4"/><path d="M15 17 h13 M15 23 h13" stroke="${a}" stroke-width="2"/>`;
+      if (motif === 'wing') body += `<path d="M14 20 C 7 16 4 10 5 5 C 10 8 14 13 15 18 Z" fill="${a}"/>`;
+      if (motif === 'vine') body += `<path d="M16 30 C 22 26 28 28 34 33" fill="none" stroke="${a}" stroke-width="2"/><circle cx="25" cy="27" r="2.6" fill="${a}"/>`;
+      if (motif === 'void') body += emblem(24, 31);
+    } else if (kind === 'ring') {
+      body = `<circle cx="24" cy="30" r="12" fill="none" stroke="${c}" stroke-width="5"/>
+        <path d="M15 23 a12 12 0 019-5" fill="none" stroke="#fff6d8" stroke-width="2" opacity=".8"/>${emblem(24, 13)}`;
+    } else { // necklace
+      body = `<path d="M9 6 A17 17 0 0039 6" fill="none" stroke="${c}" stroke-width="2.6"/>
+        <circle cx="13" cy="14" r="1.8" fill="${c}"/><circle cx="35" cy="14" r="1.8" fill="${c}"/>${emblem(24, 30)}`;
+    }
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
   }
-
 
   bindUi(): void {
     const title = document.getElementById('titleScreen');
@@ -1280,7 +1406,7 @@ class GameScene extends Phaser.Scene {
         window.setTimeout(() => { title.style.display = 'none'; }, 600);
       };
     }
-    const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => this.showFullMap(); }
+    const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); }; }
     $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.hideModal(); };
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -1412,73 +1538,331 @@ class GameScene extends Phaser.Scene {
     this.toast(`퀘스트 보상 수령! 골드 +${quest.gold}`);
   }
   showMapPanel(): void { this.questTab = 'travel'; this.showQuestPanel(); }
-  showFullMap(): void {
-    const target = this.questTarget();
-    this.showModal('전체 지도', `
-      <p><b>현재 목표</b> · ${this.currentObjectiveHtml()}</p>
-      <canvas id="fullMap" width="640" height="900" style="width:100%;border:2px solid #8a6d2f;border-radius:14px;background:#24402e"></canvas>
-      <p style="font-size:12px;margin-top:6px;line-height:1.7"><span style="color:#fff">●</span> 현재 위치(화살표=목표) <span style="color:#7ae8ff">◆</span> 포털 <span style="color:#ffe45e">★</span> 퀘스트 목표 <span style="color:#e23b2e">●</span> 보스 <span style="color:#ffd97a">●</span> NPC · 잠긴 지역은 어둡게</p>
-      <div class="row"><button class="bigBtn" id="fullMapTravel">지역 이동 · 던전</button>
-      <button class="bigBtn" id="fullMapClose">닫기</button></div>`);
-    const cv = document.getElementById('fullMap') as HTMLCanvasElement;
-    const ctx = cv.getContext('2d')!;
-    const W = cv.width, H = cv.height;
-    const sx = (x: number) => (x / WORLD_W) * W;
-    const sy = (y: number) => (y / WORLD_H) * H;
-    for (const r of REGIONS) {
-      const unlocked = this.unlocked().includes(r.id);
-      ctx.fillStyle = r.minimap; ctx.fillRect(0, sy(r.y0), W, sy(r.y1) - sy(r.y0));
-      ctx.fillStyle = r.minimapAccent;
-      for (let i = 0; i < 22; i++) {
+  // ===== QA-028 / Phase 7.1-C: world map, region map, minimap =====
+  // Data-driven art metadata: adding a Phase 8 region = one REGIONS entry
+  // plus one MAP_ART entry; no map code changes. World map is a schematic
+  // (1080x1440, 3:4); region map/minimap use real world coordinates.
+  mapArt(id: string): { ground: string; ground2: string; accent: string; node: [number, number] } {
+    const art: Record<string, { ground: string; ground2: string; accent: string; node: [number, number] }> = {
+      meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.42, 0.16] },
+      forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.62, 0.36] },
+      desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.38, 0.55] },
+      snow: { ground: '#dceef8', ground2: '#9fc6de', accent: '#ffffff', node: [0.60, 0.73] },
+      dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.46, 0.90] },
+    };
+    return art[id] ?? art.meadow;
+  }
+  seeded(seed: number): () => number {
+    let s = seed >>> 0;
+    return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  drawMapLandmark(ctx: CanvasRenderingContext2D, kind: string, x: number, y: number, s: number, accent: string): void {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.lineJoin = 'round';
+    if (kind === 'tree' || kind === 'pine') {
+      ctx.fillStyle = '#5f3d1c'; ctx.fillRect(-2.5, 6, 5, 10);
+      ctx.fillStyle = kind === 'pine' ? '#1f5c38' : '#2e7d46';
+      for (const [w, yy] of [[26, 8], [20, -4], [13, -15]] as Array<[number, number]>) {
+        ctx.beginPath(); ctx.moveTo(-w / 2, yy); ctx.lineTo(0, yy - 16); ctx.lineTo(w / 2, yy); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(255,255,255,.28)';
+      ctx.beginPath(); ctx.moveTo(0, -31); ctx.lineTo(5, -19); ctx.lineTo(-1, -19); ctx.closePath(); ctx.fill();
+    } else if (kind === 'house') {
+      ctx.fillStyle = '#f0e2c4'; ctx.fillRect(-17, -4, 34, 22);
+      ctx.fillStyle = '#a8542e'; ctx.beginPath(); ctx.moveTo(-21, -4); ctx.lineTo(0, -21); ctx.lineTo(21, -4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#6e4520'; ctx.fillRect(-4.5, 5, 9, 13);
+      ctx.fillStyle = '#ffd97a'; ctx.fillRect(-13, 2, 7, 7); ctx.fillRect(7, 2, 7, 7);
+    } else if (kind === 'lighthouse') {
+      ctx.fillStyle = '#f4ead2'; ctx.beginPath(); ctx.moveTo(-8, 24); ctx.lineTo(-5, -14); ctx.lineTo(5, -14); ctx.lineTo(8, 24); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#c0392b'; ctx.fillRect(-6.6, -2, 13.2, 7); ctx.fillRect(-7.6, 12, 15.2, 7);
+      ctx.fillStyle = '#3a2c14'; ctx.fillRect(-6, -21, 12, 8);
+      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, -17, 4.6, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,233,168,.75)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-5, -17); ctx.lineTo(-30, -25); ctx.moveTo(5, -17); ctx.lineTo(30, -25); ctx.stroke();
+    } else if (kind === 'ruin') {
+      ctx.fillStyle = '#d9c49a';
+      for (const dx of [-20, -7, 7, 20]) { ctx.fillRect(dx - 3.4, -14, 6.8, 32); ctx.fillRect(dx - 5, -19, 10, 5); }
+      ctx.fillRect(-27, -25, 54, 6);
+      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, -8, 5.5, 0, 7); ctx.fill();
+    } else if (kind === 'peak') {
+      ctx.fillStyle = '#a8c8de'; ctx.beginPath(); ctx.moveTo(-28, 20); ctx.lineTo(0, -26); ctx.lineTo(28, 20); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(-10, -9); ctx.lineTo(0, -26); ctx.lineTo(10, -9); ctx.lineTo(4, -13); ctx.lineTo(0, -8); ctx.lineTo(-5, -13); ctx.closePath(); ctx.fill();
+    } else if (kind === 'crystal') {
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.moveTo(-6, 20); ctx.lineTo(0, -24); ctx.lineTo(7, 20); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.45)';
+      ctx.beginPath(); ctx.moveTo(0, -24); ctx.lineTo(3, 4); ctx.lineTo(0, 20); ctx.lineTo(-3, 2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#7d5fc9';
+      ctx.beginPath(); ctx.moveTo(-18, 20); ctx.lineTo(-12, -8); ctx.lineTo(-5, 20); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(8, 20); ctx.lineTo(15, -4); ctx.lineTo(20, 20); ctx.closePath(); ctx.fill();
+    } else if (kind === 'portal') {
+      ctx.strokeStyle = accent; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.ellipse(0, 0, 13, 20, 0, 0, 7); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 0, 7.5, 14, 0, 0, 7); ctx.stroke();
+    } else if (kind === 'rock') {
+      ctx.fillStyle = '#8d99a6'; ctx.beginPath();
+      ctx.moveTo(-18, 14); ctx.lineTo(-10, -8); ctx.lineTo(4, -15); ctx.lineTo(18, 2); ctx.lineTo(15, 14); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath();
+      ctx.moveTo(-10, -8); ctx.lineTo(4, -15); ctx.lineTo(8, -2); ctx.lineTo(-4, 0); ctx.closePath(); ctx.fill();
+    } else if (kind === 'dune') {
+      ctx.strokeStyle = 'rgba(154,116,20,.55)'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-30, 8); ctx.quadraticCurveTo(-8, -10, 16, 2); ctx.quadraticCurveTo(26, 7, 34, 4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-24, 18); ctx.quadraticCurveTo(0, 4, 28, 15); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  paintWorldMap(cv: HTMLCanvasElement): void {
+    const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height;
+    const sea = ctx.createLinearGradient(0, 0, 0, H);
+    sea.addColorStop(0, '#7fb3b0'); sea.addColorStop(1, '#3d7a80');
+    ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
+    const rnd = this.seeded(20261227);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (let i = 0; i < 90; i++) {
+      const x = rnd() * W, y = rnd() * H, r = 14 + rnd() * 26;
+      ctx.beginPath(); ctx.arc(x, y, r, Math.PI * 0.15, Math.PI * 0.7); ctx.stroke();
+    }
+    // island silhouette (organic, not stacked rectangles)
+    const island = new Path2D();
+    island.moveTo(W * 0.30, H * 0.035);
+    island.bezierCurveTo(W * 0.62, H * 0.01, W * 0.86, H * 0.10, W * 0.84, H * 0.26);
+    island.bezierCurveTo(W * 0.82, H * 0.42, W * 0.90, H * 0.55, W * 0.80, H * 0.70);
+    island.bezierCurveTo(W * 0.72, H * 0.84, W * 0.82, H * 0.94, W * 0.60, H * 0.975);
+    island.bezierCurveTo(W * 0.38, H * 1.0, W * 0.16, H * 0.94, W * 0.18, H * 0.80);
+    island.bezierCurveTo(W * 0.20, H * 0.66, W * 0.10, H * 0.55, W * 0.16, H * 0.40);
+    island.bezierCurveTo(W * 0.21, H * 0.27, W * 0.12, H * 0.10, W * 0.30, H * 0.035);
+    ctx.save(); ctx.clip(island);
+    // terrain zones as overlapping organic blobs in progression order
+    REGIONS.forEach((r, i) => {
+      const art = this.mapArt(r.id);
+      const cy = H * (0.10 + i * 0.20);
+      const g = ctx.createRadialGradient(W * 0.5, cy, 60, W * 0.5, cy, W * 0.62);
+      g.addColorStop(0, art.ground); g.addColorStop(1, art.ground2);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(W * (i % 2 ? 0.56 : 0.44), cy, W * 0.46, H * 0.125, (i % 2 ? -1 : 1) * 0.10, 0, 7);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(W * (i % 2 ? 0.34 : 0.66), cy + H * 0.045, W * 0.30, H * 0.085, 0.2, 0, 7);
+      ctx.fill();
+    });
+    // terrain texture + landmarks per zone
+    const marks: Record<string, string[]> = {
+      meadow: ['tree', 'tree', 'house', 'house', 'lighthouse', 'tree'],
+      forest: ['pine', 'pine', 'pine', 'tree', 'pine', 'pine'],
+      desert: ['dune', 'ruin', 'dune', 'rock', 'dune', 'ruin'],
+      snow: ['peak', 'pine', 'peak', 'rock', 'pine', 'peak'],
+      dungeon: ['crystal', 'rock', 'portal', 'crystal', 'rock', 'crystal'],
+    };
+    REGIONS.forEach((r, i) => {
+      const art = this.mapArt(r.id);
+      const cy = H * (0.10 + i * 0.20);
+      const zr = this.seeded(1000 + i * 77);
+      for (let k = 0; k < 46; k++) {
+        ctx.fillStyle = k % 3 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.10)';
         ctx.beginPath();
-        ctx.arc(((i * 173 + r.y0) % W), sy(r.y0) + ((i * 97) % Math.max(20, sy(r.y1) - sy(r.y0))), 12, 0, 7);
+        ctx.ellipse(W * (0.16 + zr() * 0.68), cy + (zr() - 0.5) * H * 0.19,
+          8 + zr() * 30, 4 + zr() * 10, zr() * 3, 0, 7);
         ctx.fill();
       }
-      if (!unlocked) { ctx.fillStyle = 'rgba(8,14,20,.62)'; ctx.fillRect(0, sy(r.y0), W, sy(r.y1) - sy(r.y0)); }
-      ctx.strokeStyle = 'rgba(255,233,176,.8)'; ctx.lineWidth = 2;
-      ctx.strokeRect(1, sy(r.y0) + 1, W - 2, sy(r.y1) - sy(r.y0) - 2);
-      ctx.fillStyle = '#fff7dd'; ctx.font = 'bold 26px Malgun Gothic, sans-serif';
-      ctx.shadowColor = '#000'; ctx.shadowBlur = 6;
-      ctx.fillText(`${r.name} · 권장 Lv.${r.recommendedLevel}${unlocked ? '' : ' · 잠김'}`, 18, sy(r.y0) + 36);
-      ctx.shadowBlur = 0;
-      // portal diamond
-      const px = sx(r.portal.x), py = sy(r.portal.y);
-      ctx.fillStyle = '#7ae8ff'; ctx.beginPath();
-      ctx.moveTo(px, py - 13); ctx.lineTo(px + 11, py); ctx.lineTo(px, py + 13); ctx.lineTo(px - 11, py);
-      ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.stroke();
-    }
-    for (const poi of this.pois) {
-      if (poi.kind === 'npc' && poi.alive) {
-        ctx.fillStyle = '#ffd97a'; ctx.beginPath();
-        ctx.arc(sx(poi.x), sy(poi.y), 8, 0, 7); ctx.fill();
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-        continue;
+      if (r.id === 'forest') { // fog wisps
+        ctx.fillStyle = 'rgba(230,245,240,.30)';
+        for (let k = 0; k < 7; k++) {
+          ctx.beginPath();
+          ctx.ellipse(W * (0.24 + zr() * 0.52), cy + (zr() - 0.5) * H * 0.16, 90 + zr() * 90, 15 + zr() * 12, 0, 0, 7);
+          ctx.fill();
+        }
       }
-      if (poi.kind !== 'boss' || !poi.alive) continue;
-      ctx.fillStyle = '#e23b2e'; ctx.beginPath();
-      ctx.arc(sx(poi.x), sy(poi.y), 10, 0, 7); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-    }
-    if (target) {
-      const tx = sx(target.x), ty = sy(target.y);
-      ctx.fillStyle = '#ffd93d'; ctx.font = 'bold 40px sans-serif';
-      ctx.shadowColor = '#000'; ctx.shadowBlur = 8;
-      ctx.fillText('★', tx - 20, ty + 14); ctx.shadowBlur = 0;
-      const hx = sx(this.hero.x), hy = sy(this.hero.y);
-      const ang = Math.atan2(ty - hy, tx - hx);
-      const ax = hx + Math.cos(ang) * 30, ay = hy + Math.sin(ang) * 30;
-      ctx.fillStyle = '#ffd93d'; ctx.beginPath();
-      ctx.moveTo(ax + Math.cos(ang) * 16, ay + Math.sin(ang) * 16);
-      ctx.lineTo(ax + Math.cos(ang + 2.5) * 11, ay + Math.sin(ang + 2.5) * 11);
-      ctx.lineTo(ax + Math.cos(ang - 2.5) * 11, ay + Math.sin(ang - 2.5) * 11);
-      ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#7a4d0d'; ctx.stroke();
-    }
-    ctx.fillStyle = '#ffffff'; ctx.beginPath();
-    ctx.arc(sx(this.hero.x), sy(this.hero.y), 11, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#274b8f'; ctx.lineWidth = 4; ctx.stroke();
-    document.getElementById('fullMapClose')!.onclick = () => this.hideModal();
-    document.getElementById('fullMapTravel')!.onclick = () => this.showMapPanel();
+      if (r.id === 'meadow') { // pond
+        ctx.fillStyle = '#6db8d8'; ctx.beginPath();
+        ctx.ellipse(W * 0.70, cy + H * 0.055, 62, 30, -0.3, 0, 7); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 3; ctx.stroke();
+      }
+      marks[r.id].forEach((m, k) => {
+        const x = W * (0.20 + ((k * 37 + i * 13) % 60) / 100);
+        const y = cy + ((k % 3) - 1) * H * 0.052 + (k % 2) * 14;
+        this.drawMapLandmark(ctx, m, x, y, m === 'lighthouse' || m === 'ruin' ? 1.9 : 1.55, art.accent);
+      });
+      if (!this.unlocked().includes(r.id)) {
+        ctx.fillStyle = 'rgba(10,18,26,.30)';
+        ctx.beginPath(); ctx.ellipse(W * 0.5, cy, W * 0.55, H * 0.135, 0, 0, 7); ctx.fill();
+      }
+    });
+    // progression path through nodes (schematic, not walkability)
+    ctx.strokeStyle = 'rgba(255,240,200,.92)'; ctx.lineWidth = 7; ctx.setLineDash([2, 17]);
+    ctx.lineCap = 'round'; ctx.beginPath();
+    REGIONS.forEach((r, i) => {
+      const [nx, ny] = this.mapArt(r.id).node;
+      if (i === 0) ctx.moveTo(nx * W, ny * H);
+      else {
+        const [px, py] = this.mapArt(REGIONS[i - 1].id).node;
+        ctx.quadraticCurveTo(((px + nx) / 2 + (i % 2 ? 0.09 : -0.09)) * W, ((py + ny) / 2) * H, nx * W, ny * H);
+      }
+    });
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+    ctx.strokeStyle = '#e8d9ae'; ctx.lineWidth = 10; ctx.stroke(island);
+    ctx.strokeStyle = 'rgba(90,64,32,.85)'; ctx.lineWidth = 3.5; ctx.stroke(island);
+    // compass rose
+    ctx.save(); ctx.translate(W * 0.90, H * 0.055);
+    ctx.fillStyle = '#fff7dd'; ctx.strokeStyle = '#8a6d2f'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, 34, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#b03a2e'; ctx.beginPath();
+    ctx.moveTo(0, -28); ctx.lineTo(8, 0); ctx.lineTo(-8, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3a2c14'; ctx.font = 'bold 24px Malgun Gothic, sans-serif';
+    ctx.textAlign = 'center'; ctx.fillText('N', 0, 24);
+    ctx.restore();
   }
+  paintRegionMap(cv: HTMLCanvasElement, region: (typeof REGIONS)[number]): void {
+    const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height;
+    const art = this.mapArt(region.id);
+    const sx = (x: number) => (x / WORLD_W) * W;
+    const sy = (y: number) => ((y - region.y0) / (region.y1 - region.y0)) * H;
+    const g = ctx.createLinearGradient(0, 0, W * 0.3, H);
+    g.addColorStop(0, art.ground); g.addColorStop(1, art.ground2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const rnd = this.seeded(region.y0 + 31);
+    for (let i = 0; i < 80; i++) {
+      ctx.fillStyle = i % 3 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.07)';
+      ctx.beginPath();
+      ctx.ellipse(rnd() * W, rnd() * H, 10 + rnd() * 42, 5 + rnd() * 15, rnd() * 3, 0, 7);
+      ctx.fill();
+    }
+    if (region.id === 'meadow') { // real pond obstacle at (1060,2070)
+      ctx.fillStyle = '#6db8d8'; ctx.beginPath();
+      ctx.ellipse(sx(1060), sy(2070), sx(210), (210 / (region.y1 - region.y0)) * H, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 3; ctx.stroke();
+    }
+    if (region.id === 'forest') {
+      ctx.fillStyle = 'rgba(230,245,240,.26)';
+      for (let i = 0; i < 9; i++) {
+        ctx.beginPath(); ctx.ellipse(rnd() * W, rnd() * H, 70 + rnd() * 90, 13 + rnd() * 12, 0, 0, 7); ctx.fill();
+      }
+    }
+    if (region.id === 'desert') {
+      for (let i = 0; i < 9; i++) this.drawMapLandmark(ctx, 'dune', rnd() * W, rnd() * H, 1.1, art.accent);
+    }
+    // real decor objects at their world coordinates
+    const decorKind: Record<string, string> = {
+      'obj-tree': 'tree', 'obj-pine': 'pine', 'obj-rock': 'rock', 'obj-cottage': 'house',
+      'obj-lighthouse': 'lighthouse', 'obj-bush': 'tree', 'obj-mushroom': 'crystal',
+    };
+    for (const d of this.decorPts) {
+      if (d.y < region.y0 || d.y >= region.y1) continue;
+      const kind = decorKind[d.key]; if (!kind) continue;
+      const s = kind === 'lighthouse' ? 1.5 : kind === 'house' ? 1.35 : 1.05;
+      this.drawMapLandmark(ctx, kind, sx(d.x), sy(d.y), s,
+        region.id === 'dungeon' ? '#c99aff' : '#ffe9a8');
+    }
+    ctx.strokeStyle = 'rgba(232,217,174,.9)'; ctx.lineWidth = 5; ctx.strokeRect(2.5, 2.5, W - 5, H - 5);
+  }
+  mapPoiIcon(kind: string): string {
+    return ({ npc: '!', boss: '⚔', portal: '◆', dungeon: '⬟', lighthouse: '✦',
+      chest: '▣', event: '✧', gather: '❀', statue: '♱', monster: '•' } as Record<string, string>)[kind] ?? '•';
+  }
+  showFullMap(): void {
+    if (!this.mapSelRegion) this.mapSelRegion = this.currentRegion().id;
+    const tab = this.mapTab;
+    const region = this.currentRegion();
+    const target = this.questTarget();
+    const sel = regionById(this.mapSelRegion);
+    const selUnlocked = this.unlocked().includes(sel.id);
+    const selCleared = sel.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[sel.id];
+    const isCurrent = sel.id === region.id;
+    let mapHtml = '';
+    if (tab === 'world') {
+      const nodes = REGIONS.map(r => {
+        const [nx, ny] = this.mapArt(r.id).node;
+        const unlocked = this.unlocked().includes(r.id);
+        const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
+        return `<button class="mapNode ${r.id === sel.id ? 'selected' : ''} ${unlocked ? '' : 'locked'}"
+          data-map-region="${r.id}" style="left:${nx * 100}%;top:${ny * 100}%"
+          aria-label="${r.name} 권장 레벨 ${r.recommendedLevel}${unlocked ? '' : ' 잠김'}${r.id === region.id ? ' 현재 위치' : ''}">
+          <span class="mapNodePin">${unlocked ? (cleared ? '✓' : '◆') : '🔒'}</span>
+          <span class="mapNodeLabel">${r.name}<small>Lv.${r.recommendedLevel}${r.id === region.id ? ' · 현재' : ''}</small></span>
+        </button>`;
+      }).join('');
+      mapHtml = `<div class="mapWrap world" style="--ar:0.75"><canvas id="worldMap" width="1080" height="1440"></canvas>${nodes}</div>`;
+    } else {
+      const rh = region.y1 - region.y0;
+      const markers = this.pois
+        .filter(p => p.regionId === region.id && p.alive &&
+          ['npc', 'boss', 'portal', 'dungeon', 'lighthouse', 'chest', 'event', 'gather', 'statue'].includes(p.kind))
+        .map(p => {
+          const left = (p.x / WORLD_W) * 100, top = ((p.y - region.y0) / rh) * 100;
+          const isTarget = target === p;
+          return `<button class="mapPoi poi-${p.kind} ${isTarget ? 'isTarget' : ''}"
+            data-map-poi="${p.kind}:${p.id ?? p.x + ',' + p.y}"
+            style="left:${left}%;top:${top}%" aria-label="${p.label.text}">
+            <span>${isTarget ? '★' : this.mapPoiIcon(p.kind)}</span></button>`;
+        }).join('');
+      const px = (this.hero.x / WORLD_W) * 100, py = ((this.hero.y - region.y0) / rh) * 100;
+      const deg = (this.heroAngle * 180) / Math.PI + 90;
+      mapHtml = `<div class="mapWrap region" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
+        <canvas id="regionMap" width="780" height="${Math.round(780 * rh / WORLD_W)}"></canvas>${markers}
+        <span class="mapPlayer" style="left:${px}%;top:${py}%" aria-label="현재 위치">
+          <span style="transform:rotate(${deg}deg)">▲</span></span></div>`;
+    }
+    const detail = tab === 'world'
+      ? `<div class="mapDetailText"><b>${sel.name}</b> · 권장 Lv.${sel.recommendedLevel}
+          ${isCurrent ? '· 현재 지역' : selCleared ? '· 클리어' : ''}<br>
+          ${selUnlocked ? `보스 ${MONSTERS[sel.bossId].name}` : `잠김: ${sel.unlockText}`}</div>
+         ${sel.id === 'dungeon' && selUnlocked
+           ? '<button class="equipBtn" id="mapDungeonBtn">던전 메뉴</button>' : ''}
+         <button class="bigBtn mapMoveBtn" id="mapMoveBtn" ${!selUnlocked || isCurrent || this.inBattle ? 'disabled' : ''}>
+           ${isCurrent ? '현재 지역' : selUnlocked ? `${sel.name}(으)로 이동` : '잠김'}</button>`
+      : `<div class="mapDetailText" id="mapPoiDetail"><b>${region.name}</b> · 권장 Lv.${region.recommendedLevel}<br>
+          마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로.</div>
+         <button class="bigBtn mapMoveBtn" id="mapToWorldBtn">월드맵에서 이동</button>`;
+    this.showModal('지도', `
+      ${this.battleNoticeHtml()}
+      <div class="tabs mapTabs">
+        <button class="tabBtn ${tab === 'region' ? 'active' : ''}" data-map-tab="region">현재 지역</button>
+        <button class="tabBtn ${tab === 'world' ? 'active' : ''}" data-map-tab="world">월드맵</button>
+      </div>
+      <p class="mapObjective"><b>현재 목표</b> · ${this.currentObjectiveHtml()}</p>
+      <div class="mapLayout"><div class="mapCol">${mapHtml}
+      <p class="mapLegend">▲ 현재 위치 · ★ 목표 · ⚔ 보스 · ◆ 포털 · ! NPC · 🔒 잠김</p>
+      </div><div class="mapDetail">${detail}</div></div>`);
+    document.getElementById('modal')?.classList.add('mapModal');
+    if (tab === 'world') this.paintWorldMap(document.getElementById('worldMap') as HTMLCanvasElement);
+    else this.paintRegionMap(document.getElementById('regionMap') as HTMLCanvasElement, region);
+    document.querySelectorAll('[data-map-tab]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.mapTab = (b as HTMLElement).dataset.mapTab as 'region' | 'world';
+        this.showFullMap();
+      };
+    });
+    document.querySelectorAll('[data-map-region]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.mapSelRegion = (b as HTMLElement).dataset.mapRegion as RegionId;
+        this.showFullMap(); // selection only; travel needs the explicit button
+      };
+    });
+    const moveBtn = document.getElementById('mapMoveBtn');
+    if (moveBtn) moveBtn.onclick = () => this.travelTo(sel.id);
+    const dunBtn = document.getElementById('mapDungeonBtn');
+    if (dunBtn) dunBtn.onclick = () => this.showMapPanel();
+    const toWorld = document.getElementById('mapToWorldBtn');
+    if (toWorld) toWorld.onclick = () => { this.mapTab = 'world'; this.showFullMap(); };
+    document.querySelectorAll('[data-map-poi]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        const key = (b as HTMLElement).dataset.mapPoi!;
+        const poi = this.pois.find(p => `${p.kind}:${p.id ?? p.x + ',' + p.y}` === key);
+        const el = document.getElementById('mapPoiDetail');
+        if (!poi || !el) return;
+        const kindName: Record<string, string> = { npc: 'NPC', boss: '보스', portal: '포털',
+          dungeon: '던전 입장', lighthouse: '룬 등대', chest: '보물상자', event: '탐험 흔적',
+          gather: '채집', statue: '여신상' };
+        el.innerHTML = `<b>${poi.label.text}</b> · ${kindName[poi.kind] ?? poi.kind}` +
+          (poi.kind === 'portal' ? '<br>지역 이동은 월드맵에서 지역을 선택한 뒤 이동 버튼을 눌러라.'
+            : poi.kind === 'dungeon' ? '<br>던전 난이도 선택은 월드맵의 심연 지역에서 던전 메뉴로.'
+            : target === poi ? '<br>현재 퀘스트 목표다.' : '');
+      };
+    });
+  }
+
   showQuestPanel(): void {
     const kindNames: Record<string, string> = { main: '메인', sub: '서브', explore: '탐험', daily: '일일', travel: '지역 이동' };
     const tabs = this.tabsHtml(this.questTab, Object.entries(kindNames) as Array<[string, string]>);
@@ -1639,7 +2023,7 @@ class GameScene extends Phaser.Scene {
     };
     let body = '';
     if (this.heroTab === 'stats') {
-      const idle = idleReward(this.save.level, Date.now() - this.save.idleSince, this.save.lighthouseLit, 36, this.clearedRegionCount());
+      const idle = idleReward(this.save.level, Date.now() - this.save.idleSince, this.save.lighthouseLit, 36, this.clearedRegionCount(), this.idleContentLevel());
       const slots = (Object.keys(SLOT_NAMES) as SlotId[]).map(slot => {
         const inst = this.itemByUid(this.save.equipped[slot]);
         return `<div class="slot ${inst ? 'filled' : ''}"><span class="slotIc">${this.itemIconSvg(slot, inst?.defId ?? '')}</span><span>${SLOT_NAMES[slot]}</span><b>${inst ? ITEMS[inst.defId].name + (inst.plus ? ` +${inst.plus}` : '') : '비어 있음'}</b></div>`;
@@ -1946,8 +2330,11 @@ class GameScene extends Phaser.Scene {
     const sheet = $('itemSheet');
     sheet.innerHTML = `
       <button id="itemSheetClose" aria-label="상세 닫기">✕</button>
-      <h3>${it.name}${inst.plus ? ` +${inst.plus}` : ''} ${equipped ? '· 장착 중 ✓' : ''}</h3>
-      <div class="sub">${it.grade} · ${SLOT_NAMES[it.slot]}${it.setId ? ` · ${SETS[it.setId].name}` : ''} · 전투력 점수 <b>${score}</b></div>
+      <div class="detailHead">
+        <span class="detailArt grade-${it.grade}">${this.itemIconSvg(it.slot, it.id)}</span>
+        <span class="detailTitle"><h3>${it.name}${inst.plus ? ` +${inst.plus}` : ''}</h3>
+        <span class="sub"><i class="gradeChip gradeChip-${it.grade}">${it.grade}</i> ${SLOT_NAMES[it.slot]}${it.setId ? ` · ${SETS[it.setId].name}` : ''}${equipped ? ' · 장착 중 ✓' : ''}<br>비교 점수 <b>${score}</b></span></span>
+      </div>
       <div class="statGrid">
         <span>공격 <b>${st.atk}</b>${equipped ? '' : ` (${diff(st.atk, curSt.atk)})`}</span>
         <span>방어 <b>${st.def}</b>${equipped ? '' : ` (${diff(st.def, curSt.def)})`}</span>
@@ -1980,7 +2367,7 @@ class GameScene extends Phaser.Scene {
       const grade = inst ? ITEMS[inst.defId].grade : '일반';
       return `<button class="equipMini grade-${grade} ${inst ? '' : 'empty'}" data-equip-slot="${slot}"
         aria-label="${SLOT_NAMES[slot]} ${inst ? ITEMS[inst.defId].name : '비어 있음'}">
-        <span class="itemIc gradeBg-${grade}">${this.itemIconSvg(slot, inst?.defId ?? '')}</span>
+        <span class="itemIc">${inst ? this.itemIconSvg(slot, inst.defId) : '<span class="emptySlotMark">·</span>'}</span>
         <span>${SLOT_NAMES[slot]}${inst?.plus ? ` +${inst.plus}` : ''}</span></button>`;
     }).join('');
     const items = this.save.items.filter(inst => this.bagFilter === 'all' || ITEMS[inst.defId].slot === this.bagFilter)
@@ -1999,12 +2386,12 @@ class GameScene extends Phaser.Scene {
       const cur = this.itemByUid(this.save.equipped[it.slot]);
       const curSt = cur ? this.instStats(cur) : { atk: 0, def: 0, hp: 0 };
       const delta = Math.round(itemScore(st.atk, st.def, st.hp) - itemScore(curSt.atk, curSt.def, curSt.hp));
-      return `<button class="invCell grade-${it.grade} ${this.selectedItemUid === inst.uid ? 'selected' : ''}"
-        data-item="${inst.uid}" aria-label="${it.name}${inst.plus ? ` +${inst.plus}` : ''} ${it.grade} ${SLOT_NAMES[it.slot]}${equipped ? ' 장착 중' : ` 장착품 대비 점수 ${delta}`}">
-        ${equipped ? '<span class="eqBadge">✓</span>' : ''}
-        <span class="itemIc gradeBg-${it.grade}">${this.itemIconSvg(it.slot, it.id)}${inst.plus ? `<i class="plusBadge">+${inst.plus}</i>` : ''}</span>
+      return `<button class="invCell grade-${it.grade} ${equipped ? 'isEquipped' : ''} ${this.selectedItemUid === inst.uid ? 'selected' : ''}"
+        data-item="${inst.uid}" aria-label="${it.name}${inst.plus ? ` +${inst.plus}` : ''} ${it.grade} ${SLOT_NAMES[it.slot]}${equipped ? ' 장착 중' : delta > 0 ? ` 장착품보다 비교 점수 ${delta} 높음` : ''}">
+        ${equipped ? '<span class="eqBadge" aria-hidden="true">✓</span>' : delta > 0 ? '<span class="upBadge" aria-hidden="true">↑</span>' : ''}
+        <span class="itemIc">${this.itemIconSvg(it.slot, it.id)}</span>
+        ${inst.plus ? `<i class="plusBadge">+${inst.plus}</i>` : ''}
         <span class="nm">${it.name}</span>
-        <span class="delta ${equipped ? 'deltaUp' : delta >= 0 ? 'deltaUp' : 'deltaDown'}">${equipped ? '장착 중' : `${delta > 0 ? '↑+' : delta < 0 ? '↓' : '='}${delta}점`}</span>
       </button>`;
     }).join('') : '<p class="emptyBag">해당 종류의 장비가 없다.<br>몬스터를 처치하면 장비를 얻을 수 있다.</p>';
     const filterOptions = [['all', '전체'], ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string])]
@@ -2013,7 +2400,8 @@ class GameScene extends Phaser.Scene {
       .map(([id, label]) => `<option value="${id}" ${this.bagSort === id ? 'selected' : ''}>${label}</option>`).join('');
     this.showModal('가방 · 장비', `
       ${this.battleNoticeHtml()}
-      <div class="bagTop"><span>골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence}</span><span>보유 ${this.save.items.length}개</span></div>
+      <div class="bagTop"><span>골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence}</span><span>보유 ${this.save.items.length}개${this.bagFilter !== 'all' ? ` · 표시 ${items.length}개` : ''}</span></div>
+      <div class="bagSectionLabel">장착 중</div>
       <div class="equipSummary">${slots}</div>
       <div class="setLine"><span>세트: ${setSummary}</span><button id="setToggle">${this.bagSetOpen ? '접기' : '자세히'}</button></div>
       ${this.bagSetOpen && setDetail ? `<div class="setDetail">${setDetail}</div>` : ''}
@@ -2022,7 +2410,7 @@ class GameScene extends Phaser.Scene {
         <select id="bagSortSel" aria-label="장비 정렬">${sortOptions}</select>
         <button class="autoBtn" id="autoEquipBtn" ${this.inBattle ? 'disabled' : ''}>자동 장착</button>
       </div>
-      <div class="invGrid">${cells}</div>`);
+      <div class="bagSectionLabel">보유 장비</div><div class="invGrid">${cells}</div>`);
     ($('bagFilterSel') as HTMLSelectElement).onchange = (e) => { this.bagFilter = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
     ($('bagSortSel') as HTMLSelectElement).onchange = (e) => { this.bagSort = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
     $('autoEquipBtn').onclick = () => this.autoEquipBest();
@@ -3015,7 +3403,14 @@ class GameScene extends Phaser.Scene {
     const poi = this.battlePoi!;
     const waveIndex = this.dungeonWave;
     const defs = this.foes.map(f => f.def);
-    const totalExp = defs.reduce((a, d) => a + d.exp, 0);
+    // GP-007/QA-041: level-gap EXP penalty per foe. Dungeon difficulty and
+    // endless floors raise the content level; gold/items stay unreduced so
+    // low-level gear farming remains worthwhile.
+    const contentBonus = waveIndex >= 0
+      ? this.dungeonDiff * 5 + (this.dungeonEndless ? Math.max(0, waveIndex - 4) : 0) : 0;
+    const totalExp = defs.reduce((a, d) => a + adjustedExp(d.exp, this.save.level, d.level + contentBonus), 0);
+    const rawExp = defs.reduce((a, d) => a + d.exp, 0);
+    const expRate = rawExp > 0 ? totalExp / rawExp : 1;
     const regionId = poi.regionId ?? defs[0].regionId ?? 'meadow';
     const pool = poi.kind === 'boss' || waveIndex === DUNGEON_WAVES.length - 1
       ? REGION_DROPS[regionId].boss : REGION_DROPS[regionId].normal;
@@ -3025,7 +3420,8 @@ class GameScene extends Phaser.Scene {
     const leveled = lv.levelsGained > 0;
     this.save.level = lv.level; this.save.exp = lv.exp;
     if (leveled) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; }
-    let itemText = '';
+    let itemText = expRate < 0.995
+      ? `<br>레벨 차이로 경험치 ${Math.round(expRate * 100)}% 지급 (골드·장비 파밍은 그대로)` : '';
     if (drop.itemId) {
       const inst = makeItem(drop.itemId, this.rng);
       this.save.items.push(inst);
@@ -3075,7 +3471,7 @@ class GameScene extends Phaser.Scene {
         ? `<p class="rewardNotes">${itemText.replace(`<br>룬 정수 +${essenceGain}`, '').replace(/^<br>/, '')}${leveled ? `<br><b>레벨 업! Lv.${this.save.level}</b> 체력·마나 회복` : ''}</p>` : '');
     if (waveIndex >= 0) {
       const floor = waveIndex + 1;
-      const fr = dungeonFloorReward(floor, this.dungeonDiff);
+      const fr = dungeonFloorReward(floor, this.dungeonDiff, this.save.level);
       this.save.gold += fr.gold; this.save.essence += fr.essence;
       const flv = gainExp(this.save.level, this.save.exp, fr.exp);
       this.save.level = flv.level; this.save.exp = flv.exp;
@@ -3106,7 +3502,8 @@ class GameScene extends Phaser.Scene {
         });
         return;
       }
-      const reward = dungeonFinalReward(this.dungeonDiff, this.save.dungeonClears);
+      const firstClear = this.save.dungeonClears === 0;
+      const reward = dungeonFinalReward(this.dungeonDiff, this.save.dungeonClears, this.save.level);
       this.save.dungeonClears++;
       this.save.counters.dungeonClears = this.save.dungeonClears;
       this.addCounter('dailyDungeon');
@@ -3287,6 +3684,7 @@ class GameScene extends Phaser.Scene {
       }
       this.hero.setPosition(nx, ny);
       if (vx !== 0) this.facing = vx > 0 ? 1 : -1;
+      this.heroAngle = Math.atan2(vy, vx);
       this.walkPhase += dt * (running ? 15 : 11);
       this.heroSprite.setFlipX(this.facing < 0);
       this.heroAnim(running ? 'run' : 'walk');

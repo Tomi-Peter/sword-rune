@@ -22,6 +22,31 @@ export function expForLevel(level: number): number {
   return Math.round(60 * Math.pow(level, 1.45));
 }
 
+// GP-007/QA-041 experience balance: content far below the hero level pays
+// sharply less EXP so repeating low-level dungeons cannot outpace new
+// content. Gold/items are NOT reduced — low-level gear farming stays open.
+// Gap = hero level - content level. 30+ gap floor is 1% (screenshot cut off;
+// chosen as the minimum so EXP never reads as a hard zero).
+export function expRateForLevelGap(heroLevel: number, contentLevel: number): number {
+  const gap = Math.floor(heroLevel) - Math.floor(contentLevel);
+  if (gap <= 3) return 1;
+  if (gap <= 7) return 0.8;
+  if (gap <= 12) return 0.5;
+  if (gap <= 19) return 0.2;
+  if (gap <= 29) return 0.05;
+  return 0.01;
+}
+export function adjustedExp(baseExp: number, heroLevel: number, contentLevel: number): number {
+  if (baseExp <= 0) return 0;
+  return Math.max(1, Math.round(baseExp * expRateForLevelGap(heroLevel, contentLevel)));
+}
+// Abyss dungeon content level by floor/difficulty (floor 1..5, diff 0..3).
+// Normal floor 5 = Lv.18 boss content; each difficulty tier adds 5 levels so
+// higher tiers stay relevant longer. Endless floors keep rising past 5.
+export function dungeonRecommendedLevel(floor: number, diff: number): number {
+  return 13 + Math.max(1, Math.floor(floor)) + Math.max(0, Math.floor(diff)) * 5;
+}
+
 export interface LevelResult { level: number; exp: number; levelsGained: number; }
 export function gainExp(level: number, exp: number, amount: number): LevelResult {
   let lv = level, e = exp + amount, gained = 0;
@@ -155,14 +180,19 @@ export function companionEnhanceCost(plus: number): number { return 80 + plus * 
 
 // Idle / offline rewards: per-minute rates, lighthouse doubles, capped hours.
 export interface IdleReward { minutes: number; gold: number; exp: number; essence: number; }
-export function idleReward(level: number, elapsedMs: number, lighthouseLit: boolean, capHours = 36, clearedRegions = 0): IdleReward {
+export function idleReward(level: number, elapsedMs: number, lighthouseLit: boolean, capHours = 36, clearedRegions = 0,
+                           contentLevel = level): IdleReward {
   const cappedMs = Math.min(Math.max(0, elapsedMs), capHours * 3600 * 1000);
   const minutes = Math.floor(cappedMs / 60000);
   const mult = (lighthouseLit ? 2 : 1) * (1 + Math.max(0, clearedRegions) * 0.25);
+  // GP-007: rates follow the highest unlocked content, not the hero level,
+  // and EXP takes the same level-gap penalty as field/dungeon/co-op kills.
+  const content = Math.max(1, Math.floor(contentLevel));
+  const rawExp = Math.floor(minutes * (1 + content * 0.4) * mult);
   return {
     minutes,
-    gold: Math.floor(minutes * (0.5 + level * 0.25) * mult),
-    exp: Math.floor(minutes * (1 + level * 0.4) * mult),
+    gold: Math.floor(minutes * (0.5 + content * 0.25) * mult),
+    exp: rawExp > 0 ? adjustedExp(rawExp, level, content) : 0,
     essence: Math.floor(Math.floor(minutes / 10) * mult),
   };
 }
@@ -197,8 +227,11 @@ export function eliteStats<T extends { hp: number; atk: number; def: number; exp
     def: Math.round(base.def * 1.3), exp: Math.round(base.exp * 2), gold: Math.round(base.gold * 2) };
 }
 export function dungeonReward(clears: number): { gold: number; exp: number; essence: number } {
-  const repeat = Math.max(0, clears);
-  return { gold: 900 + repeat * 100, exp: 1100 + repeat * 120, essence: 45 + repeat * 5 };
+  // GP-007: first-clear bonus is separate; repeat clears pay a fixed lower
+  // reward. Cumulative clears never raise EXP/gold without bound.
+  return clears <= 0
+    ? { gold: 900, exp: 1100, essence: 45 }
+    : { gold: 600, exp: 700, essence: 30 };
 }
 export function buildPresetOrder(preset: string, skillIds: string[]): string[] {
   // skillIds are class actives in data order: [aoe-ish, single, sustain, advanced] for every class
@@ -210,13 +243,19 @@ export function buildPresetOrder(preset: string, skillIds: string[]): string[] {
 // GP-012 abyss dungeon: 5 floors, difficulty tiers, endless separate.
 export const DUNGEON_FLOOR_COUNT = 5;
 export function dungeonDifficultyMult(diff: number): number { return 1 + Math.max(0, diff) * 0.45; }
-export function dungeonFloorReward(floor: number, diff: number): { gold: number; exp: number; essence: number } {
+export function dungeonFloorReward(floor: number, diff: number, heroLevel?: number): { gold: number; exp: number; essence: number } {
   const f = Math.max(1, floor), m = dungeonDifficultyMult(diff);
-  return { gold: Math.round((120 + f * 60) * m), exp: Math.round((140 + f * 70) * m), essence: Math.round((6 + f * 3) * m) };
+  const rawExp = Math.round((140 + Math.min(f, DUNGEON_FLOOR_COUNT) * 70) * m);
+  return { gold: Math.round((120 + Math.min(f, DUNGEON_FLOOR_COUNT) * 60) * m),
+    exp: heroLevel == null ? rawExp : adjustedExp(rawExp, heroLevel, dungeonRecommendedLevel(f, diff)),
+    essence: Math.round((6 + Math.min(f, DUNGEON_FLOOR_COUNT) * 3) * m) };
 }
-export function dungeonFinalReward(diff: number, clears: number): { gold: number; exp: number; essence: number } {
+export function dungeonFinalReward(diff: number, clears: number, heroLevel?: number): { gold: number; exp: number; essence: number } {
   const base = dungeonReward(clears), m = dungeonDifficultyMult(diff);
-  return { gold: Math.round(base.gold * m), exp: Math.round(base.exp * m), essence: Math.round(base.essence * m) };
+  const rawExp = Math.round(base.exp * m);
+  return { gold: Math.round(base.gold * m),
+    exp: heroLevel == null ? rawExp : adjustedExp(rawExp, heroLevel, dungeonRecommendedLevel(DUNGEON_FLOOR_COUNT, diff)),
+    essence: Math.round(base.essence * m) };
 }
 export function endlessFloorMult(floor: number): number { return 1 + Math.max(0, floor - 1) * 0.18; }
 // GP-002 manual focus: attacking the player-selected target deals bonus.
