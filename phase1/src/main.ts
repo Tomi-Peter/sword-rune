@@ -4690,7 +4690,9 @@ class GameScene extends Phaser.Scene {
     this.pet.y += (petTy - this.pet.y) * Math.min(1, dt * 4) - (moving ? Math.abs(Math.sin(this.walkPhase * 1.4)) * 0.6 : 0);
     this.pet.setDepth(this.pet.y);
     if (Math.abs(petDx) > 0.35) this.petDir = petDx > 0 ? 1 : -1; // QA-024 hysteresis
-    this.pet.setFlipX(this.petDir < 0);
+    // 솜이 원본 스프라이트는 왼쪽을 보고 있어(머리 왼쪽·꼬리 오른쪽)
+    // 다른 캐릭터와 반대로, 오른쪽으로 갈 때 뒤집어야 거꾸로 가지 않는다.
+    this.pet.setFlipX(this.petDir > 0);
     this.playChar(this.pet, moving ? (running ? 'run' : 'walk') : 'idle');
     this.followers.forEach((f, i) => {
       const tx = this.hero.x - this.facing * (66 + i * 58), ty = this.hero.y + 16 + i * 18;
