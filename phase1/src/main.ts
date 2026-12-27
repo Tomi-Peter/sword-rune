@@ -360,6 +360,7 @@ class GameScene extends Phaser.Scene {
   obstacles: Obstacle[] = [];
   pois: Poi[] = [];
   moveTarget: { x: number; y: number } | null = null;
+  pathPts: Array<{ x: number; y: number }> = []; pathKey = '';
   keys!: Record<string, Phaser.Input.Keyboard.Key>;
   facing = 1;
   walkPhase = 0;
@@ -821,8 +822,10 @@ class GameScene extends Phaser.Scene {
       ['obj-stump', 900, 1000, 70, 26], ['obj-bush', 1250, 1250, 75, 0],
     ];
     for (const [k, x, y, h, r] of nature) this.addObj(k, x, y, h, r);
-    // pond collision (south-east)
-    this.obstacles.push({ x: 1060, y: 2070, r: 210 });
+    // r86: meadow pond removed (user) — portal path must stay open.
+    // Non-colliding dressing where the pond used to be.
+    this.addObj('obj-flowers', 950, 2050, 90, 0); this.addObj('obj-bush', 1150, 2150, 85, 0);
+    this.addObj('obj-flowers', 820, 2220, 80, 0); this.addObj('obj-bush', 1050, 1960, 75, 0);
 
     // ---- POIs ----
     this.addPoi('npc', 455, 965, 'npc-girl', 78, '리아');
@@ -931,6 +934,17 @@ class GameScene extends Phaser.Scene {
     this.addPoi('event', 1240, 9070, 'obj-rock', 110, '황혼 룬 비석', undefined, 1, { id: 'ruins_stone', tint: 0xd8b8ff });
     this.addPoi('gather', 330, 8930, 'obj-rock', 72, '황혼 룬 수정 채집', undefined, 1, { id: 'ruins_gather', tint: 0xd8b8ff });
     this.addPoi('statue', 1000, 8470, 'prop-statue', 110, '폐허 여신상', undefined, 1, { tint: 0xd8b8ff });
+    // r86: denser field monsters (2 extra spawns per region)
+    const extraSpawns: Array<[number, number, string, string, string]> = [
+      [560, 1750, 'foe-slime', '이끼 슬라임', 'slime'], [1180, 1900, 'foe-wolf', '초원 늑대', 'wolf'],
+      [520, 3050, 'foe-plant', '숲 식인꽃', 'forestPlant'], [1150, 2650, 'foe-goblin', '숲 고블린', 'forestGoblin'],
+      [540, 4250, 'foe-goblin', '모래 고블린', 'desertGoblin'], [1120, 3850, 'foe-skeleton', '유적 해골병', 'desertSkeleton'],
+      [540, 5400, 'foe-wolf', '설원 늑대', 'snowWolf'], [1120, 5020, 'foe-shroom', '서리 버섯 요정', 'snowShroom'],
+      [540, 6570, 'foe-skeleton', '심연 해골기사', 'dungeonSkeleton'], [1120, 6190, 'foe-goblin', '룬 고블린', 'dungeonGoblin'],
+      [540, 7740, 'foe-goblin', '협곡 약탈자', 'canyonGoblin'], [1120, 7360, 'foe-skeleton', '협곡 룬 기사', 'canyonSkeleton'],
+      [540, 8910, 'foe-skeleton', '황혼 기사 망령', 'ruinsSkeleton'], [1120, 8530, 'foe-goblin', '폐허 약탈자', 'ruinsGoblin'],
+    ];
+    for (const [x, y, tex, name, mid] of extraSpawns) this.addPoi('monster', x, y, tex, 76, name, mid, 2);
     // meadow event/gather + region portals (travel is the region gate)
     this.addPoi('event', 1240, 1320, 'obj-rock', 100, '바람의 돌', undefined, 1, { id: 'meadow_wind' });
     this.addPoi('gather', 300, 1260, 'obj-flowers', 72, '초원 약초 채집', undefined, 1, { id: 'meadow_gather' });
@@ -1760,11 +1774,6 @@ class GameScene extends Phaser.Scene {
           ctx.fill();
         }
       }
-      if (r.id === 'meadow') { // pond
-        ctx.fillStyle = '#6db8d8'; ctx.beginPath();
-        ctx.ellipse(W * 0.70, cy + H * 0.055, 62, 30, -0.3, 0, 7); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 3; ctx.stroke();
-      }
       (marks[r.id] ?? ['rock', 'tree']).forEach((m, k) => {
         const x = W * (0.20 + ((k * 37 + i * 13) % 60) / 100);
         const y = cy + ((k % 3) - 1) * H * 0.052 + (k % 2) * 14;
@@ -1814,11 +1823,6 @@ class GameScene extends Phaser.Scene {
       ctx.beginPath();
       ctx.ellipse(rnd() * W, rnd() * H, 10 + rnd() * 42, 5 + rnd() * 15, rnd() * 3, 0, 7);
       ctx.fill();
-    }
-    if (region.id === 'meadow') { // real pond obstacle at (1060,2070)
-      ctx.fillStyle = '#6db8d8'; ctx.beginPath();
-      ctx.ellipse(sx(1060), sy(2070), sx(210), (210 / (region.y1 - region.y0)) * H, 0, 0, 7); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 3; ctx.stroke();
     }
     if (region.id === 'forest') {
       ctx.fillStyle = 'rgba(230,245,240,.26)';
@@ -1979,7 +1983,10 @@ class GameScene extends Phaser.Scene {
         const claimed = this.save.claimedQuests.includes(q.id);
         const ready = questReady(progress, q.goal, claimed);
         const pct = Math.round((progress / q.goal) * 100);
-        if (claimed) return `<div class="itemRow questCard doneCard"><span><b>${q.title}</b> · 완료 ✓</span></div>`;
+        if (claimed) return `<div class="itemRow questCard doneCard"><span style="flex:1;min-width:180px"><b>${q.title}</b> · 완료 ✓<br>${q.desc} <b>${q.goal}/${q.goal}</b>
+          <span class="prog"><div style="width:100%"></div></span>
+          보상 수령 완료</span>
+          <button class="equipBtn" disabled>완료</button></div>`;
         return `<div class="itemRow questCard"><span style="flex:1;min-width:180px"><b>${q.title}</b>${ready ? ' · 수령 가능' : ''}<br>${q.desc} <b>${progress}/${q.goal}</b>
           <span class="prog"><div style="width:${pct}%"></div></span>
           보상 골드 ${q.gold.toLocaleString()} · 경험치 ${q.exp.toLocaleString()} · 정수 ${q.essence}</span>
@@ -2930,7 +2937,7 @@ class GameScene extends Phaser.Scene {
       this.save.gold += gold; this.save.essence += essence;
       const st = this.stats(); this.save.hp = Math.min(st.maxHp, this.save.hp + st.maxHp * 0.35);
       poi.alive = false; poi.sprite.setAlpha(0.45); poi.label.setText('발견한 흔적');
-      poi.respawnAt = this.time.now + 90000;
+      poi.respawnAt = this.time.now + 30000;
       sfx.quest(); this.sparkle(poi.x, poi.y - 70, 0x7ae8ff);
       this.persist(); this.refreshHud();
       this.showModal('탐험 이벤트 발견!', `<p class="rewardNotes">${first ? '숨겨진 룬의 흔적을 발견했다.' : '룬의 흔적이 다시 빛난다.'}</p><div class="rewardGrid"><div>골드<b>+${gold}</b></div><div>룬 정수<b>+${essence}</b></div><div>체력<b>+35%</b></div></div><div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog');
@@ -2941,7 +2948,7 @@ class GameScene extends Phaser.Scene {
       this.save.gold += gold; this.save.essence += essence;
       this.addCounter('gathered'); this.addCounter('dailyGathered');
       poi.alive = false; poi.sprite.setAlpha(0.35); poi.label.setText('채집 완료');
-      poi.respawnAt = this.time.now + 60000;
+      poi.respawnAt = this.time.now + 20000;
       sfx.coin(); this.sparkle(poi.x, poi.y - 45, 0x8dff9a);
       this.persist(); this.refreshHud();
       this.toast(`채집 완료! 골드 +${gold}, 정수 +${essence}`);
@@ -3515,7 +3522,7 @@ class GameScene extends Phaser.Scene {
     if (poi.elite || (waveIndex >= 0 && DUNGEON_WAVES[waveIndex % DUNGEON_WAVES.length].elite)) this.addCounter('eliteKills', defs.length);
     if (waveIndex < 0) {
       poi.alive = false; poi.sprite.setVisible(false); poi.label.setVisible(false);
-      poi.respawnAt = poi.kind === 'boss' ? Infinity : this.time.now + 45000;
+      poi.respawnAt = poi.kind === 'boss' ? Infinity : this.time.now + 12000; // r86 fast respawn
     }
     if (this.save.quest === 'hunt' && poi.kind === 'monster' && regionId === 'meadow') {
       this.save.hunt += defs.length;
@@ -3695,6 +3702,44 @@ class GameScene extends Phaser.Scene {
   }
 
   // ---------- main loop ----------
+
+  // r86: grid BFS path around obstacles for auto-move (portal/quest/hunt).
+  computePath(tx: number, ty: number): Array<{ x: number; y: number }> {
+    const region = regionAtY(this.hero.y);
+    const step = 60, x0 = 60, y0 = region.y0 + 60;
+    const cols = Math.floor((WORLD_W - 120) / step) + 1;
+    const rows = Math.floor((region.y1 - region.y0 - 120) / step) + 1;
+    const blocked = (x: number, y: number) =>
+      this.obstacles.some(o => Math.hypot(x - o.x, y - o.y) < o.r + 24);
+    const cell = (x: number, y: number) => ({
+      c: Math.max(0, Math.min(cols - 1, Math.round((x - x0) / step))),
+      r: Math.max(0, Math.min(rows - 1, Math.round((y - y0) / step))),
+    });
+    const start = cell(this.hero.x, this.hero.y), goal = cell(tx, ty);
+    const key = (c: number, r: number) => r * cols + c;
+    const prev = new Map<number, number>(); const seen = new Set([key(start.c, start.r)]);
+    const queue = [start];
+    while (queue.length) {
+      const cur = queue.shift()!;
+      if (cur.c === goal.c && cur.r === goal.r) break;
+      for (const [dc, dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]) {
+        const c = cur.c + dc, r = cur.r + dr;
+        if (c < 0 || r < 0 || c >= cols || r >= rows || seen.has(key(c, r))) continue;
+        const x = x0 + c * step, y = y0 + r * step;
+        if (blocked(x, y) && !(c === goal.c && r === goal.r)) continue;
+        seen.add(key(c, r)); prev.set(key(c, r), key(cur.c, cur.r)); queue.push({ c, r });
+      }
+    }
+    if (!seen.has(key(goal.c, goal.r))) return [{ x: tx, y: ty }];
+    const pts: Array<{ x: number; y: number }> = [];
+    let k: number | undefined = key(goal.c, goal.r);
+    while (k !== undefined && k !== key(start.c, start.r)) {
+      pts.push({ x: x0 + (k % cols) * step, y: y0 + Math.floor(k / cols) * step });
+      k = prev.get(k);
+    }
+    pts.reverse(); pts.push({ x: tx, y: ty });
+    return pts;
+  }
   update(time: number, deltaMs: number): void {
     const dt = Math.min(0.05, deltaMs / 1000);
     // respawns
@@ -3746,8 +3791,15 @@ class GameScene extends Phaser.Scene {
       else if (this.moveTarget) {
         const dx = this.moveTarget.x - this.hero.x, dy = this.moveTarget.y - this.hero.y;
         const d = Math.hypot(dx, dy);
-        if (d < 12) { this.moveTarget = null; if (this.questMove) { this.questMove = false; this.interactWait = true; this.toast('목표에 도착했다. 버튼을 눌러 진행하자'); } }
-        else { vx = dx / d; vy = dy / d; }
+        if (d < (this.questMove ? 64 : 12)) { this.moveTarget = null; this.pathPts = []; this.pathKey = ''; if (this.questMove) { this.questMove = false; this.interactWait = true; this.toast('목표에 도착했다. 버튼을 눌러 진행하자'); } }
+        else {
+          const pk = `${Math.round(this.moveTarget.x)},${Math.round(this.moveTarget.y)}`;
+          if (pk !== this.pathKey) { this.pathKey = pk; this.pathPts = this.computePath(this.moveTarget.x, this.moveTarget.y); }
+          while (this.pathPts.length > 1 && Math.hypot(this.pathPts[0].x - this.hero.x, this.pathPts[0].y - this.hero.y) < 34) this.pathPts.shift();
+          const wp = this.pathPts[0] ?? this.moveTarget;
+          const wx = wp.x - this.hero.x, wy = wp.y - this.hero.y, wd = Math.hypot(wx, wy) || 1;
+          vx = wx / wd; vy = wy / wd;
+        }
       }
     }
     const moving = vx !== 0 || vy !== 0;
