@@ -3055,7 +3055,7 @@ class GameScene extends Phaser.Scene {
           <span class="treeIc2">${this.skillIconSvg(sel.id)}</span>
           <span class="treeRank">${selLv}/${MAX_SKILL_LEVEL}</span>
         </span>
-        <div class="skillDetailMain">${compare}</div></div>`;
+        <div class="skillDetailMain"><div class="skillName">${sel.name}<small>${sel.capstone ? '전직 스킬' : sel.kind === 'active' ? `액티브 · ${sel.meta}` : '패시브'}</small></div>${compare}</div></div>`;
       const ctaOff = selState === 'locked' || selState === 'maxed' || pts.available <= 0;
       const ctaText = selState === 'locked'
         ? (capstoneLocked && missingPres.length === 0 ? '전직 후 해금됩니다' : '선행 스킬을 먼저 올려야 해요')
