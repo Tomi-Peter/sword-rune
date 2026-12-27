@@ -7327,6 +7327,18 @@ button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
   padding:2px;font-size:11px;line-height:1.15;white-space:normal;word-break:keep-all}
 #battleLeft .smallBtn::after{inset:-5px}
 
+/* r87: character stage proportion — fixed height, no tall empty stage;
+   equipment names wrap instead of truncating */
+.split{align-items:start}
+.charStage{height:212px;min-height:212px;max-height:212px}
+.charStage img.heroFull{height:172px;bottom:2px}
+.split .slot{min-height:52px;overflow:visible;align-items:start}
+.split .slot b{white-space:normal;overflow:visible;text-overflow:clip;
+  word-break:keep-all;overflow-wrap:anywhere;line-height:1.25;font-size:10.5px}
+@media (orientation:landscape) and (max-height:500px){
+  .charStage{height:176px;min-height:176px;max-height:176px}
+  .charStage img.heroFull{height:140px}}
+
 /* quest guidance: simple one-line chip */
 #questChip{border-radius:999px;padding:7px 14px;max-width:min(64vw,300px);display:flex;align-items:center;gap:6px}
 #questTitle{display:none}
