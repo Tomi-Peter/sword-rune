@@ -1712,3 +1712,38 @@ button:focus-visible,[tabindex]:focus-visible{
 .mapMoveBtn{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));color:var(--b-ink);border-color:#fff3cf}
 #dialogue{background:linear-gradient(180deg,var(--b-cream),var(--b-cream2));border:2px solid var(--b-gold-dark);color:var(--b-ink)}
 </style>
+<style>
+/* r123 B안 4단계 필드 HUD·전투 통일: navy HUD + ivory text + gold action.
+   기하/위치/터치영역/전투 로직 무변경, 색·테두리·그림자만 통일. */
+#profile{background:linear-gradient(90deg,rgba(30,42,74,.88),rgba(30,42,74,.45) 78%,transparent);border:1.5px solid rgba(233,185,73,.65);border-left:none;color:#fff8e6}
+#portraitWrap{border-color:var(--b-gold);background:var(--b-navy);box-shadow:0 0 0 2px rgba(30,42,74,.85),0 4px 12px rgba(10,16,34,.5)}
+#lvBadge{background:var(--b-navy2);border-color:var(--b-gold);color:#fff8e6}
+#power{background:rgba(30,42,74,.82);border:1px solid rgba(233,185,73,.55);color:#ffe9b0}
+.bar{border-color:rgba(255,248,230,.9);background:rgba(22,32,58,.72)}
+#goldPill{background:linear-gradient(180deg,rgba(44,61,102,.94),rgba(30,42,74,.94));border-color:var(--b-gold);color:#fff8e6;box-shadow:0 3px 10px rgba(10,16,34,.45)}
+#minimap{border-color:var(--b-gold);box-shadow:0 0 0 2px rgba(30,42,74,.9),0 4px 12px rgba(10,16,34,.5)}
+#regionLabel{background:rgba(30,42,74,.88);border:1px solid rgba(233,185,73,.55);color:#fff8e6}
+#questChip{background:linear-gradient(160deg,rgba(44,61,102,.94),rgba(30,42,74,.92));border-color:var(--b-gold);color:#fff8e6;box-shadow:0 6px 18px rgba(10,16,34,.45)}
+#questText::before{color:var(--b-gold)}
+#questText b{color:#ffb3a7}
+#atbWrap{background:rgba(30,42,74,.72);border:1.5px solid rgba(233,185,73,.7);color:#fff8e6;box-shadow:0 4px 14px rgba(10,16,34,.4);backdrop-filter:blur(2px)}
+#atbLabel{color:#ffe9b0}
+#atbNext{color:var(--b-gold)}
+.atbIcon{border-color:#fff8e6;background:var(--b-navy)}
+.atbIcon.foe{border-color:#ff9a8a}
+.atbBadge{background:var(--b-navy2);border-color:var(--b-gold)}
+.atbUnit.next .atbIcon{border-color:var(--b-gold);box-shadow:0 0 10px rgba(233,185,73,.9)}
+.atbUnit.next .atbBadge{background:var(--b-gold);color:var(--b-ink)}
+.atbUnit.next:before{color:var(--b-gold)}
+.skillBtn{background:radial-gradient(circle at 35% 28%,#f4cd6b,#c98f2e 78%);border-color:#fff3cf;color:var(--b-ink);box-shadow:0 4px 12px rgba(10,16,34,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.skillBtn .ic svg{stroke:var(--b-navy)}
+.skillBtn .nm{color:var(--b-ink)}
+.skillBtn .mp{color:#245b8f}
+.skillBtn.potionBtn{background:radial-gradient(circle at 35% 28%,#fffaf0,#f3e3b8 78%);border-color:#e8a49c}
+.skillBtn.queued{border-color:#7dff9a;box-shadow:0 0 14px rgba(125,255,154,.85)}
+#battleLeft .smallBtn,.smallBtn{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));border-color:rgba(233,185,73,.7);color:#fff8e6;box-shadow:0 4px 12px rgba(10,16,34,.4)}
+#autoHuntHud{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));border-color:rgba(233,185,73,.7);color:#ffe9b0;box-shadow:0 4px 12px rgba(10,16,34,.4)}
+#autoHuntHud.on{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));color:var(--b-ink);border-color:#fff3cf;box-shadow:0 0 12px rgba(233,185,73,.65)}
+#fpsMeter{background:rgba(30,42,74,.78);border:1px solid rgba(233,185,73,.45);color:#fff8e6}
+#vignette{background:radial-gradient(115% 80% at 50% 42%,transparent 58%,rgba(22,32,58,.38) 100%),linear-gradient(rgba(255,243,207,.10),transparent 22%)}
+</style>
