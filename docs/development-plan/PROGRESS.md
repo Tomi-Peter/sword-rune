@@ -535,3 +535,4 @@
 - 선행 조건은 첫 습득에만 적용해 기존 세이브/SP/프리셋 호환 유지. 패시브 장착 상한 2, 액티브 장착 상한 3 유지.
 - 검증: 단위 테스트 62/62 PASS, 빌드 성공, qa_r113.py PASS (390×844/390×720, 노드 25개, 직선 24개 곡선 0, 겹침 0, MAX 리본, 잠금 점선 21, 콘솔 에러 0). 스크린샷 qa/skilltree-r113-*.png 육안 검수.
 - 상태: IMPLEMENTED (develop). gh-pages 미배포 (별도 지시 대기), ChatGPT 독립 QA·실기기 확인 전이라 VERIFIED 아님, 릴리스 BLOCKED 유지.
+- 솜이 거꾸로 이동 수정: 원본 스프라이트가 왼쪽을 보고 있어 오른쪽 이동 시 뒤집도록 반전 (qa_somi_flip.py 좌우 이동 PASS, 스크린샷 qa/somi-flip-right.png·left.png).
