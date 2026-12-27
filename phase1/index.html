@@ -1747,3 +1747,64 @@ button:focus-visible,[tabindex]:focus-visible{
 #fpsMeter{background:rgba(30,42,74,.78);border:1px solid rgba(233,185,73,.45);color:#fff8e6}
 #vignette{background:radial-gradient(115% 80% at 50% 42%,transparent 58%,rgba(22,32,58,.38) 100%),linear-gradient(rgba(255,243,207,.10),transparent 22%)}
 </style>
+<style>
+/* r124 B안 전면 재설계 (지적: r122 색만 바꿔 시안 미반영).
+   컴포넌트/프리뷰/슬롯/아이콘/버튼/패널을 미니어처 디오라마 언어로 교체.
+   로직/세이브/측정값(스킬 25노드·지도 비율·메뉴 80%·6탭) 무변경. */
+/* 패널: 아이보리 카드 + 네이비 외곽 + 골드 인너 프레임 + 토이 그림자 */
+#modal{background:linear-gradient(180deg,#fffaf0,#fbf3df 55%,#f3e3b8);border:3px solid var(--b-navy);border-radius:26px;box-shadow:0 18px 44px rgba(10,16,34,.55),inset 0 0 0 2px #fff8e6,inset 0 0 0 5px rgba(233,185,73,.55)}
+#modalHead{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));border-bottom:3px solid var(--b-gold);border-radius:22px 22px 0 0;padding:10px 14px}
+#modalTitle{color:#fff8e6;text-shadow:0 2px 0 rgba(10,16,34,.45);letter-spacing:-.5px}
+#modalClose{background:radial-gradient(circle at 35% 28%,#f4cd6b,var(--b-gold) 75%);border:2.5px solid #fff3cf;box-shadow:0 3px 0 var(--b-gold-dark),0 5px 10px rgba(10,16,34,.35)}
+#modalBody{background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.65),transparent 60%)}
+/* 탭/버튼: 청키 토이 버튼 (하단 입체 그림자) */
+.tabBtn{border:2.5px solid rgba(138,109,47,.65);border-radius:16px;background:linear-gradient(180deg,#fffaf0,#f3e3b8);box-shadow:0 3px 0 rgba(138,109,47,.55)}
+.tabBtn.active{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));border-color:var(--b-gold);box-shadow:0 3px 0 #101a33,0 0 0 2px rgba(233,185,73,.5)}
+.bigBtn{border-radius:999px;border:2.5px solid #fff3cf;box-shadow:0 4px 0 var(--b-gold-dark),0 8px 16px rgba(58,44,20,.3)}
+.bigBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--b-gold-dark)}
+.equipBtn{border-radius:999px;border:2.5px solid rgba(233,185,73,.8);box-shadow:0 3px 0 #101a33}
+.equipBtn.active{box-shadow:0 3px 0 var(--b-gold-dark)}
+.sortBtn,.bagControls select{border-radius:999px;border:2.5px solid rgba(138,109,47,.6);box-shadow:0 2px 0 rgba(138,109,47,.45)}
+.navBtn{border-radius:18px;border-width:2.5px;box-shadow:0 3px 0 rgba(10,16,34,.65),inset 0 1px 0 rgba(255,255,255,.3)}
+.navBtn.active{box-shadow:0 3px 0 var(--b-gold-dark),0 0 12px rgba(233,185,73,.55)}
+/* 프리뷰: 디오라마 스테이지 (하늘→초원, 지면 타원, 골드 프레임) */
+.charStage{border:3px solid var(--b-navy);border-radius:24px;background:linear-gradient(180deg,#bfe0f2 0%,#e8f3d8 46%,#9ccb7a 72%,#6fa855 100%);box-shadow:inset 0 0 0 2px rgba(255,248,230,.8),inset 0 -26px 30px rgba(58,90,40,.35),0 6px 16px rgba(58,44,20,.28)}
+.charStage::after{content:"";position:absolute;left:12%;right:12%;bottom:8px;height:26px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(58,90,40,.5),transparent 70%)}
+.charStage img.heroFull{z-index:1;filter:drop-shadow(0 8px 6px rgba(30,50,20,.4))}
+.charStage .stageName{z-index:2;background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));border:2px solid var(--b-gold);border-radius:999px;box-shadow:0 3px 0 rgba(10,16,34,.5)}
+.classPick{border:2.5px solid rgba(138,109,47,.6);border-radius:20px;box-shadow:0 3px 0 rgba(138,109,47,.4),0 6px 14px rgba(58,44,20,.14)}
+.classPick.selected{border-color:var(--b-navy);box-shadow:0 3px 0 #101a33,0 0 0 3px rgba(233,185,73,.8)}
+.classPreview,.growthNode{border:2px solid rgba(138,109,47,.55);border-radius:18px;background:linear-gradient(180deg,#fffaf0,#fbf3df);box-shadow:inset 0 1px 0 #fff}
+/* 스탯: 카드 셀 */
+.statGrid{gap:6px}
+.statGrid>*{background:linear-gradient(180deg,#fffaf0,#fbf3df);border:2px solid rgba(138,109,47,.45);border-radius:14px;padding:5px 9px;box-shadow:inset 0 1px 0 #fff}
+/* 슬롯: 점선 제거, 아이보리 토이 타일 + 아이콘 메달 */
+.equipMini,.slot{background:linear-gradient(180deg,#fffaf0,#f3e3b8);border:2.5px solid rgba(138,109,47,.6)!important;border-radius:18px;box-shadow:0 3px 0 rgba(138,109,47,.4),inset 0 1px 0 #fff;color:var(--b-ink)}
+.equipMini .slotIc,.slot .slotIc{background:radial-gradient(circle at 35% 28%,#fff8e6,#f4cd6b);border:2px solid var(--b-gold-dark);border-radius:50%;box-shadow:0 2px 0 rgba(138,109,47,.5)}
+.equipSummary>*{background:linear-gradient(180deg,#fffaf0,#f3e3b8);border:2.5px solid rgba(138,109,47,.55);border-radius:16px;box-shadow:0 3px 0 rgba(138,109,47,.35)}
+.emptySlotMark{color:rgba(138,109,47,.75)}
+/* 가방 타일: 등급 프레임 토이 슬롯 */
+.invCell{background:linear-gradient(180deg,#fffaf0,#f3e3b8);border:2.5px solid rgba(138,109,47,.6);border-radius:18px;box-shadow:0 3px 0 rgba(138,109,47,.4),inset 0 1px 0 #fff;color:var(--b-ink)}
+.invCell.selected{outline:3px solid var(--b-navy);box-shadow:0 3px 0 #101a33,0 0 0 5px rgba(233,185,73,.7)}
+.invCell.isEquipped{box-shadow:0 3px 0 rgba(138,109,47,.4),inset 0 0 0 2.5px var(--b-gold)}
+.invCell .itemIc svg{stroke:var(--b-navy)}
+.setLine{border:2px solid rgba(138,109,47,.5);border-radius:16px;background:linear-gradient(180deg,#fffaf0,#fbf3df)}
+#itemSheet{border:3px solid var(--b-navy);border-radius:24px;box-shadow:0 14px 36px rgba(10,16,34,.5),inset 0 0 0 2px #fff8e6,inset 0 0 0 5px rgba(233,185,73,.5)}
+.detailArt{background:radial-gradient(70% 70% at 50% 35%,#fff8e6,#f3e3b8);border:2.5px solid rgba(138,109,47,.6);border-radius:20px;box-shadow:inset 0 1px 0 #fff}
+/* 카드: 퀘스트/동료/아이템 행 */
+.itemRow,.questCard,.compCard{border:2.5px solid rgba(138,109,47,.55);border-radius:20px;background:linear-gradient(180deg,#fffaf0,#fbf3df);box-shadow:0 3px 0 rgba(138,109,47,.35),0 6px 14px rgba(58,44,20,.12)}
+.questCard{border-left:8px solid var(--b-gold)}
+/* 스킬: 네이비 별하늘 캔버스 + 청키 노드 (측정값 유지) */
+.skillTreeScroll{background:radial-gradient(90% 60% at 50% 0%,#2c3d66,#1e2a4a 70%);border:3px solid var(--b-navy);border-radius:22px;box-shadow:inset 0 0 0 2px rgba(233,185,73,.55),inset 0 10px 24px rgba(10,16,34,.5)}
+.skillDetail2{border:2.5px solid rgba(138,109,47,.6);border-radius:20px;box-shadow:0 3px 0 rgba(138,109,47,.4)}
+.skillBadgeTab{border-radius:999px;box-shadow:0 3px 0 #101a33}
+.skillCompare .now,.skillCompare .next{border-radius:999px;border:2px solid rgba(138,109,47,.55)}
+.treeNode2{border-radius:16px;box-shadow:0 3px 0 rgba(10,16,34,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.treeNode2.selected{box-shadow:0 0 0 3px var(--b-gold),0 0 16px rgba(233,185,73,.9),0 3px 0 rgba(10,16,34,.55)}
+/* 지도/대화 */
+.mapWrap.world,.mapWrap.region{border:3px solid var(--b-navy);border-radius:22px;box-shadow:inset 0 0 0 2px rgba(233,185,73,.6),0 6px 16px rgba(58,44,20,.28)}
+.mapDetail{border:2.5px solid rgba(138,109,47,.6);border-radius:20px;box-shadow:0 3px 0 rgba(138,109,47,.4)}
+#dialogue{border:3px solid var(--b-navy);border-radius:24px;box-shadow:0 14px 36px rgba(10,16,34,.5),inset 0 0 0 2px #fff8e6,inset 0 0 0 5px rgba(233,185,73,.5)}
+.rewardGrid>*,.diffGrid>*{border:2px solid rgba(138,109,47,.5);border-radius:16px;background:linear-gradient(180deg,#fffaf0,#fbf3df)}
+</style>
+<style>.equipMini.empty{border-style:solid!important;background:linear-gradient(180deg,#fffaf0,#f3e3b8)}.equipMini .emptySlotMark{font-size:22px;line-height:1;color:rgba(138,109,47,.8)}</style>
