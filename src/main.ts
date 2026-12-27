@@ -1,0 +1,3822 @@
+import Phaser from 'phaser';
+import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rollDrop, Stats,
+  classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
+  itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
+  unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk } from './domain';
+import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
+  REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD,
+  SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL,
+  REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, SPECIALIZATIONS, regionById, regionAtY,
+  QuestStage, MonsterDef, ClassId, SlotId, RegionId, BuildPresetId, SpecializationId } from './data';
+import { isNewerSave, pickNewestSave } from './save';
+import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
+  browserStore, CharacterSnapshot, CommandResult } from './online';
+
+import bgField from '../../assets/bg-field.webp?url';
+import bgForest from '../../assets/bg-forest-crop.webp?url';
+import bgDesert from '../../assets/bg-desert-crop.webp?url';
+import bgSnow from '../../assets/bg-snow-crop.webp?url';
+import bgDungeon from '../../assets/bg-dungeon-crop.webp?url';
+import heroKnight from '../../assets/hero-knight.webp?url';
+import heroMage from '../../assets/hero-mage.webp?url';
+import heroGuardian from '../../assets/hero-guardian.webp?url';
+import heroArcher from '../../assets/hero-archer.webp?url';
+import compRia from '../../assets/hero-healer.webp?url';
+import compKai from '../../assets/hero-sorcerer.webp?url';
+import npcGirl from '../../assets/npc-girl.webp?url';
+import compSomi from '../../assets/comp-somi-bichon.webp?url';
+import foeSlime from '../../assets/foe-slime.webp?url';
+import foeShroom from '../../assets/foe-shroom.webp?url';
+import foeWolf from '../../assets/foe-wolf.webp?url';
+import bossEnt from '../../assets/boss-ent.webp?url';
+import foeGoblin from '../../assets/foe-goblin.webp?url';
+import foePlant from '../../assets/foe-plant.webp?url';
+import foeSkeleton from '../../assets/foe-skeleton.webp?url';
+import bossGolem from '../../assets/boss-golem.webp?url';
+import bossLich from '../../assets/boss-lich.webp?url';
+import bossAbyss from '../../assets/boss-abyss.webp?url';
+import objCottage from '../../assets/obj-cottage.webp?url';
+import objLighthouse from '../../assets/obj-lighthouse.webp?url';
+import objWell from '../../assets/obj-well.webp?url';
+import objSignpost from '../../assets/obj-signpost.webp?url';
+import objPine from '../../assets/obj-pine.webp?url';
+import objTree from '../../assets/obj-tree.webp?url';
+import objBush from '../../assets/obj-bush.webp?url';
+import objRock from '../../assets/obj-rock.webp?url';
+import objFlowers from '../../assets/obj-flowers.webp?url';
+import objMushroom from '../../assets/obj-mushroom.webp?url';
+import objStump from '../../assets/obj-stump.webp?url';
+import propChest from '../../assets/prop-chest.webp?url';
+import propStatue from '../../assets/prop-statue.webp?url';
+import propPortal from '../../assets/prop-portal.webp?url';
+
+const WORLD_W = 1560, WORLD_H = 7020;
+const $ = (id: string) => document.getElementById(id)!;
+
+export interface ItemInst { uid: string; defId: string; plus: number; optAtk: number; optDef: number; optHp: number; }
+interface CompanionState { recruited: boolean; deployed: boolean; plus: number; hp: number; }
+interface SaveState {
+  v: number; level: number; exp: number; gold: number; essence: number; hp: number; mp: number;
+  quest: QuestStage; hunt: number; x: number; y: number;
+  classId: ClassId; advanced: Record<string, boolean>;
+  skillLevels: Record<string, number>; equippedActive: string[]; equippedPassive: string[];
+  items: ItemInst[]; equipped: Record<string, string | null>;
+  companions: Record<string, CompanionState>;
+  chestOpened: boolean; lighthouseLit: boolean; sound: boolean;
+  quality: 'auto' | 'high' | 'low'; shakeFx: boolean; showFps: boolean;
+  idleSince: number; lastSeen: number; autoHunt: boolean; autoBattle?: boolean;
+  // Phase 3
+  clearedBosses: Record<string, boolean>; visitedRegions: string[];
+  counters: Record<string, number>; claimedQuests: string[]; dailyDate: string;
+  openedChests: string[]; foundEvents: string[]; dungeonClears: number;
+  dungeonBestFloor: number; dungeonUnlockedDiff: number; endlessBest: number; companionMode: string;
+  advanced2: Record<string, boolean>; specialization: SpecializationId | null;
+  buildPreset: BuildPresetId | null;
+  // Phase 5 online
+  onlineName: string; onlineFriendCode: string; serverUrl: string;
+  revision: number; savedAt: number; writerId: string; epoch: number;
+  // legacy v1 fields (migration only)
+  bag?: string[]; weapon?: string | null; armor?: string | null;
+}
+let uidSeq = 0;
+const makeItem = (defId: string, rng?: () => number): ItemInst => {
+  const def = ITEMS[defId];
+  const roll = rng ?? Math.random;
+  const rare = def.grade !== '일반';
+  return {
+    uid: `it${Date.now().toString(36)}${(uidSeq++).toString(36)}${Math.floor(roll() * 1e6).toString(36)}`,
+    defId, plus: 0,
+    optAtk: roll() < 0.5 ? Math.floor(roll() * (rare ? 5 : 3)) : 0,
+    optDef: roll() < 0.5 ? Math.floor(roll() * (rare ? 4 : 2)) : 0,
+    optHp: roll() < 0.5 ? Math.floor(roll() * (rare ? 25 : 12)) : 0,
+  };
+};
+const freshSave = (): SaveState => ({
+  v: 5, level: 1, exp: 0, gold: 30, essence: 10, hp: 120, mp: 40,
+  quest: 'talk', hunt: 0, x: 430, y: 1010,
+  classId: 'swordsman', advanced: {},
+  skillLevels: { whirl: 1, heavy: 1, heal: 1 },
+  equippedActive: ['whirl', 'heavy', 'heal'], equippedPassive: [],
+  items: [], equipped: { weapon: null, helmet: null, armor: null, boots: null, ring: null, necklace: null },
+  companions: {
+    ria: { recruited: false, deployed: false, plus: 0, hp: 9999 },
+    kai: { recruited: false, deployed: false, plus: 0, hp: 9999 },
+    somi: { recruited: false, deployed: false, plus: 0, hp: 9999 },
+  },
+  chestOpened: false, lighthouseLit: false, sound: true, quality: 'auto', shakeFx: true, showFps: false,
+  idleSince: Date.now(), lastSeen: Date.now(), autoHunt: false, autoBattle: true,
+  clearedBosses: {}, visitedRegions: ['meadow'], counters: {}, claimedQuests: [],
+  dailyDate: dailyKey(), openedChests: [], foundEvents: [], dungeonClears: 0,
+  dungeonBestFloor: 0, dungeonUnlockedDiff: 0, endlessBest: 0, companionMode: 'balanced',
+  advanced2: {}, specialization: null, buildPreset: null,
+  onlineName: '', onlineFriendCode: '', serverUrl: '',
+  revision: 0, savedAt: 0, writerId: '', epoch: 0,
+});
+function migrateSave(raw: Partial<SaveState>): SaveState {
+  const base = freshSave();
+  const s: SaveState = { ...base, ...raw, v: 5 } as SaveState;
+  s.gold = Math.floor(s.gold ?? 0); s.essence = Math.floor(s.essence ?? 0); s.exp = Math.floor(s.exp ?? 0);
+  s.quality = raw.quality ?? 'auto'; s.shakeFx = raw.shakeFx ?? true; s.showFps = raw.showFps ?? false;
+  s.advanced = raw.advanced ?? {}; s.skillLevels = raw.skillLevels ?? base.skillLevels;
+  s.equippedActive = raw.equippedActive ?? base.equippedActive;
+  s.equippedPassive = raw.equippedPassive ?? [];
+  s.companions = { ...base.companions, ...(raw.companions ?? {}) };
+  s.equipped = { ...base.equipped, ...(raw.equipped ?? {}) };
+  if (!raw.items) {
+    // v1 -> v2: bag ids become instances, weapon/armor become equipped instances
+    s.items = [];
+    for (const id of raw.bag ?? []) if (ITEMS[id]) s.items.push(makeItem(id));
+    const equipLegacy = (id: string | null | undefined) => {
+      if (!id || !ITEMS[id]) return;
+      let inst = s.items.find(i => i.defId === id);
+      if (!inst) { inst = makeItem(id); s.items.push(inst); }
+      s.equipped[ITEMS[id].slot] = inst.uid;
+    };
+    equipLegacy(raw.weapon); equipLegacy(raw.armor);
+  }
+  s.clearedBosses = raw.clearedBosses ?? {};
+  if (raw.quest === 'done' || raw.lighthouseLit) s.lighthouseLit = true;
+  s.visitedRegions = raw.visitedRegions?.length ? raw.visitedRegions : ['meadow'];
+  s.counters = raw.counters ?? {}; s.claimedQuests = raw.claimedQuests ?? [];
+  s.openedChests = raw.openedChests ?? (raw.chestOpened ? ['meadow'] : []);
+  s.foundEvents = raw.foundEvents ?? []; s.dungeonClears = raw.dungeonClears ?? 0;
+  s.dungeonBestFloor = raw.dungeonBestFloor ?? 0; s.dungeonUnlockedDiff = raw.dungeonUnlockedDiff ?? 0;
+  s.endlessBest = raw.endlessBest ?? 0; s.companionMode = raw.companionMode ?? 'balanced';
+  s.advanced2 = raw.advanced2 ?? {}; s.specialization = raw.specialization ?? null;
+  s.buildPreset = raw.buildPreset ?? null;
+  s.dailyDate = raw.dailyDate ?? dailyKey();
+  if (isNewDaily(s.dailyDate)) {
+    s.dailyDate = dailyKey();
+    s.counters.dailyKills = 0; s.counters.dailyGathered = 0; s.counters.dailyDungeon = 0;
+    s.claimedQuests = s.claimedQuests.filter(id => !id.startsWith('daily_'));
+  }
+  s.counters.regionsVisited = s.visitedRegions.length;
+  s.counters.chestsOpened = s.openedChests.length;
+  s.counters.eventsFound = s.foundEvents.length;
+  s.counters.dungeonClears = s.dungeonClears;
+  s.idleSince = raw.idleSince ?? Date.now();
+  s.onlineName = raw.onlineName ?? ''; s.onlineFriendCode = raw.onlineFriendCode ?? '';
+  s.serverUrl = raw.serverUrl ?? '';
+  s.revision = raw.revision ?? 0; s.savedAt = raw.savedAt ?? 0; s.writerId = raw.writerId ?? ''; s.epoch = raw.epoch ?? 0;
+  delete s.bag; delete s.weapon; delete s.armor;
+  return s;
+}
+
+// ---------- persistence: revision-coordinated IndexedDB + LocalStorage ----------
+// QA-001: saves carry revision/savedAt/writerId. Load picks the newest of the
+// two stores; a stale tab detects a newer revision before writing and adopts
+// it instead of overwriting (no rollback). IDB writes are transaction-tracked.
+const LS_KEY = 'sword-rune-save-v1';
+const TAB_ID = `tab-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
+let lastIdbWrite: Promise<boolean> = Promise.resolve(true);
+function idbOpen(): Promise<IDBDatabase | null> {
+  return new Promise(resolve => {
+    try {
+      const req = indexedDB.open('sword-rune', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('kv');
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+      setTimeout(() => resolve(null), 1500);
+    } catch { resolve(null); }
+  });
+}
+function idbWrite(s: SaveState): Promise<boolean> {
+  const prev = lastIdbWrite;
+  lastIdbWrite = (async () => { await prev.catch(() => false);
+    const db = await idbOpen();
+    if (!db) return false;
+    return new Promise<boolean>(resolve => {
+      try {
+        const tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put(JSON.stringify(s), 'save');
+        tx.oncomplete = () => resolve(true);   // transaction completion verified
+        tx.onerror = () => resolve(false);
+        tx.onabort = () => resolve(false);
+      } catch { resolve(false); }
+    });
+  })();
+  return lastIdbWrite;
+}
+async function idbReadRaw(): Promise<string | null> {
+  const db = await idbOpen();
+  if (!db) return null;
+  return new Promise(resolve => {
+    try {
+      const get = db.transaction('kv').objectStore('kv').get('save');
+      get.onsuccess = () => resolve((get.result as string) ?? null);
+      get.onerror = () => resolve(null);
+    } catch { resolve(null); }
+  });
+}
+async function idbClearSave(): Promise<boolean> {
+  const db = await idbOpen();
+  if (!db) return false;
+  const deleted = await new Promise<boolean>(resolve => {
+    try {
+      const tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').delete('save');
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+      tx.onabort = () => resolve(false);
+    } catch { resolve(false); }
+  });
+  if (!deleted) return false;
+  return (await idbReadRaw()) === null; // verify deletion actually landed
+}
+function lsReadSave(): SaveState | null {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    return raw ? migrateSave(JSON.parse(raw)) : null;
+  } catch { return null; }
+}
+async function loadSave(): Promise<SaveState> {
+  const fromLs = lsReadSave();
+  let fromIdb: SaveState | null = null;
+  try {
+    const raw = await idbReadRaw();
+    if (raw) fromIdb = migrateSave(JSON.parse(raw));
+  } catch { /* LS copy still applies */ }
+  return pickNewestSave(fromIdb, fromLs) ?? freshSave();
+}
+
+// ---------- sound: WebAudio synth, no external files ----------
+class SoundFx {
+  ctx: AudioContext | null = null;
+  enabled = true;
+  private bgmTimer: number | null = null;
+  ensure(): void {
+    if (!this.ctx) { try { this.ctx = new AudioContext(); } catch { /* no audio */ } }
+    if (this.ctx?.state === 'suspended') void this.ctx.resume();
+  }
+  tone(freq: number, dur = 0.15, type: OscillatorType = 'sine', vol = 0.12, slide = 0): void {
+    if (!this.enabled) return;
+    this.ensure(); if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(this.ctx.destination); o.start(t); o.stop(t + dur);
+  }
+  hit(): void { this.tone(220, 0.1, 'square', 0.07, -120); }
+  crit(): void { this.tone(660, 0.16, 'square', 0.09, 300); }
+  hurt(): void { this.tone(160, 0.14, 'sawtooth', 0.06, -60); }
+  skill(): void { this.tone(520, 0.25, 'triangle', 0.11, 420); }
+  heal(): void { this.tone(587, 0.3, 'sine', 0.1, 200); }
+  coin(): void { this.tone(988, 0.09, 'sine', 0.09); setTimeout(() => this.tone(1319, 0.14, 'sine', 0.09), 70); }
+  levelUp(): void { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => this.tone(f, 0.28, 'triangle', 0.11), i * 110)); }
+  quest(): void { [659, 880].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'triangle', 0.1), i * 120)); }
+  startBgm(): void {
+    if (this.bgmTimer !== null || !this.enabled) return;
+    const notes = [392, 494, 587, 494, 440, 587, 659, 587];
+    let i = 0;
+    const play = () => { if (this.enabled) this.tone(notes[i++ % notes.length], 0.9, 'sine', 0.028); };
+    play(); this.bgmTimer = window.setInterval(play, 950);
+  }
+}
+const sfx = new SoundFx();
+
+interface Obstacle { x: number; y: number; r: number; }
+interface Poi {
+  kind: 'monster' | 'boss' | 'npc' | 'chest' | 'statue' | 'lighthouse' | 'portal' | 'event' | 'gather' | 'dungeon';
+  id?: string; regionId?: RegionId; elite?: boolean; npcName?: string;
+  x: number; y: number; monsterId?: string; count?: number;
+  sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text;
+  alive: boolean; respawnAt: number; cooldownUntil: number;
+}
+interface Ally {
+  id: string; name: string; role: string; hp: number; maxHp: number; atk: number; def: number;
+  spd: number; gauge: number; acts: number; dead: boolean;
+  sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
+  nameText: Phaser.GameObjects.Text; homeX: number; homeY: number;
+  shadow: Phaser.GameObjects.Ellipse;
+}
+interface Foe {
+  def: MonsterDef; hp: number; maxHp: number; gauge: number; acts: number;
+  sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
+  name: Phaser.GameObjects.Text; homeX: number; homeY: number; dead: boolean; labelDy?: number;
+}
+
+
+type AnimState = 'idle' | 'walk' | 'run' | 'attack' | 'cast' | 'skill' | 'hit' | 'dodge' | 'victory' | 'defeat';
+interface AnimFrame { dx?: number; dy?: number; rot?: number; sx?: number; sy?: number; skew?: number; alpha?: number; }
+const ANIM_FRAMES: Record<AnimState, AnimFrame[]> = {
+  idle: [{}, { dy: -0.012, sy: 1.012 }, { dy: -0.02, sy: 1.02 }, { dy: -0.012, sy: 1.012 }],
+  walk: [
+    { rot: -0.05, sy: 0.985 }, { dy: -0.05, rot: 0.02 }, { dy: -0.015, rot: 0.055, sy: 1.01 },
+    { rot: 0.05, sy: 0.985 }, { dy: -0.05, rot: -0.02 }, { dy: -0.015, rot: -0.055, sy: 1.01 },
+  ],
+  run: [
+    { rot: 0.1, sy: 0.96, sx: 1.04 }, { dy: -0.09, rot: 0.16 }, { dy: -0.03, rot: 0.12, sy: 1.03 },
+    { rot: 0.1, sy: 0.96, sx: 1.04 }, { dy: -0.09, rot: 0.16 }, { dy: -0.03, rot: 0.12, sy: 1.03 },
+  ],
+  attack: [
+    { dx: -0.05, rot: -0.16, sy: 0.97 }, { dx: 0.07, rot: 0.1, skew: -0.22, sx: 1.1 },
+    { dx: 0.13, rot: 0.24, skew: -0.3, sx: 1.14, sy: 0.98 }, { dx: 0.03, rot: 0.05 },
+  ],
+  cast: [
+    { dy: 0.01, sy: 0.97 }, { dy: -0.05, rot: -0.06, sy: 1.04 },
+    { dy: -0.09, rot: 0.06, sy: 1.07, sx: 1.03 }, { dy: -0.03, sy: 1.02 },
+  ],
+  skill: [
+    { dy: 0.02, sy: 0.93, sx: 1.06 }, { dy: -0.1, rot: -0.28, sy: 1.06 },
+    { dy: -0.14, rot: 0.3, skew: -0.25, sx: 1.12 }, { dy: -0.06, rot: 0.14, skew: -0.12 },
+    { dy: -0.01, rot: 0.03 },
+  ],
+  hit: [
+    { dx: -0.09, rot: -0.14, skew: 0.28, sy: 0.95 }, { dx: -0.05, rot: -0.07, skew: 0.14 },
+    { dx: -0.01, rot: -0.02 },
+  ],
+  dodge: [
+    { dx: -0.1, rot: -0.18, alpha: 0.75 }, { dx: -0.2, dy: -0.05, rot: -0.24, alpha: 0.5 },
+    { dx: -0.14, dy: -0.02, rot: -0.12, alpha: 0.8 }, { dx: -0.03, alpha: 1 },
+  ],
+  victory: [
+    { dy: 0.01, sy: 0.95 }, { dy: -0.2, rot: -0.08, sy: 1.05 },
+    { dy: -0.24, rot: 0.08, sy: 1.05 }, { dy: -0.02, sy: 1.01 },
+  ],
+  defeat: [
+    { rot: 0.35, dy: 0.01, alpha: 0.95 }, { rot: 0.85, dy: 0.05, alpha: 0.85 },
+    { rot: 1.35, dy: 0.1, alpha: 0.7 },
+  ],
+};
+const ANIM_RATE: Record<AnimState, number> = {
+  idle: 6, walk: 10, run: 14, attack: 12, cast: 10, skill: 12, hit: 12, dodge: 14, victory: 8, defeat: 6,
+};
+const CHAR_KEYS = new Set(['hero-knight', 'hero-mage', 'hero-guardian', 'hero-archer', 'comp-ria', 'comp-kai',
+  'npc-girl', 'comp-somi', 'foe-slime', 'foe-shroom', 'foe-wolf', 'foe-goblin', 'foe-plant', 'foe-skeleton',
+  'boss-ent', 'boss-golem', 'boss-lich', 'boss-abyss']);
+
+class GameScene extends Phaser.Scene {
+  save!: SaveState;
+  hero!: Phaser.GameObjects.Container;
+  heroSprite!: Phaser.GameObjects.Sprite;
+  pet!: Phaser.GameObjects.Sprite;
+  followers: Array<{ id: string; img: Phaser.GameObjects.Sprite }> = [];
+  fog!: Phaser.GameObjects.RenderTexture;
+  obstacles: Obstacle[] = [];
+  pois: Poi[] = [];
+  moveTarget: { x: number; y: number } | null = null;
+  keys!: Record<string, Phaser.Input.Keyboard.Key>;
+  facing = 1;
+  walkPhase = 0;
+  explored = new Set<string>();
+  nearPoi: Poi | null = null;
+  dialogueOpen = false;
+  // battle
+  inBattle = false;
+  battleId = 0;
+  foes: Foe[] = [];
+  allies: Ally[] = [];
+  heroShield = 0;
+  partyAtkBuff = 0;
+  heroGauge = 0;
+  heroStatsCache!: Stats;
+  cooldowns: Record<string, number> = {};
+  queuedSkill: string | null = null;
+  autoBattle = true;
+  heroBar: Phaser.GameObjects.Graphics | null = null;
+  fadedDecor: Phaser.GameObjects.Image[] = [];
+  battleSpeed = 1;
+  battlePoi: Poi | null = null;
+  dungeonWave = -1; dungeonDiff = 0; dungeonEndless = false; focusFoe = 0; resetting = false; questMove = false; interactWait = false; petDir = 1; huntSession = { kills: 0, gold: 0, exp: 0 };
+  acting = false;
+  rng = makeRng(Date.now() % 100000);
+  saveTimer = 0;
+  minimapTimer = 0;
+  // Phase 4: animation / vfx / performance
+  animReady = new Set<string>();
+  charFrac = new Map<string, number>();
+  decor: Phaser.GameObjects.Image[] = [];
+  butterflies: Phaser.GameObjects.Arc[] = [];
+  effectiveQuality: 'high' | 'low' = 'high';
+  fpsTimer = 0; fpsLowTime = 0; battleUiTimer = 0; cullTimer = 0; dustTimer = 0;
+  lastFogX = -999; lastFogY = -999;
+  heroAnimState = '';
+  hitStopTimer: number | null = null;
+  // Phase 5 online
+  online!: OnlineClient;
+  remoteSprites = new Map<string, { img: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; tx: number; ty: number }>();
+  onlineTimer = 0; onlineMoveTimer = 0;
+  isSaveLeader = true; leaderRetryTimer = 0;
+  heroTab: 'stats'|'class'|'skill' = 'stats'; bagFilter: string = 'all'; bagSort: string = 'score'; questTab: string = 'main';
+  selectedItemUid: string | null = null; partySel: string = 'ria'; lastRegionId: string = '';
+  // QA-036: preview candidate is separate from the actual class; tapping a
+  // candidate never switches. classDetail separates preset/specialization.
+  classPreview: ClassId | null = null;
+  classDetail: 'preset' | 'spec' | null = null;
+  panelScroll = 0;
+  bagSetOpen = false;
+  mapTab: 'region' | 'world' = 'region'; mapSelRegion: RegionId | null = null;
+  heroAngle = -Math.PI / 2; decorPts: Array<{ key: string; x: number; y: number }> = [];
+  // QA-035: delayed battle-result callbacks are tokenised; a newer battle,
+  // travel or reset invalidates older ones, and a result never covers an
+  // open menu or a running battle (it waits as pendingResult instead).
+  resultToken = 0;
+  pendingResult: { token: number; show: () => void } | null = null;
+
+  constructor() { super('game'); }
+
+  init(data: { save: SaveState }): void { this.save = data.save; }
+
+  preload(): void {
+    const imgs: Record<string, string> = {
+      'bg-field': bgField, 'bg-forest': bgForest, 'bg-desert': bgDesert, 'bg-snow': bgSnow, 'bg-dungeon': bgDungeon, 'hero-knight': heroKnight, 'hero-mage': heroMage, 'hero-guardian': heroGuardian,
+      'hero-archer': heroArcher, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
+      'foe-slime': foeSlime, 'foe-shroom': foeShroom, 'foe-wolf': foeWolf, 'boss-ent': bossEnt,
+      'foe-goblin': foeGoblin, 'foe-plant': foePlant, 'foe-skeleton': foeSkeleton,
+      'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss,
+      'obj-cottage': objCottage, 'obj-lighthouse': objLighthouse, 'obj-well': objWell,
+      'obj-signpost': objSignpost, 'obj-pine': objPine, 'obj-tree': objTree, 'obj-bush': objBush,
+      'obj-rock': objRock, 'obj-flowers': objFlowers, 'obj-mushroom': objMushroom,
+      'obj-stump': objStump, 'prop-chest': propChest, 'prop-statue': propStatue, 'prop-portal': propPortal,
+    };
+    for (const [k, url] of Object.entries(imgs)) this.load.image(k, url);
+  }
+
+  itemByUid(uid: string | null): ItemInst | null {
+    return uid ? this.save.items.find(i => i.uid === uid) ?? null : null;
+  }
+  instStats(inst: ItemInst): { atk: number; def: number; hp: number } {
+    const d = ITEMS[inst.defId];
+    return {
+      atk: enhancedStat(d.atk, inst.plus) + (inst.optAtk ?? 0),
+      def: enhancedStat(d.def, inst.plus) + (inst.optDef ?? 0),
+      hp: enhancedStat(d.hp, inst.plus) + (inst.optHp ?? 0),
+    };
+  }
+  equipBonus(): { atk: number; def: number; hp: number } {
+    const total = { atk: 0, def: 0, hp: 0 };
+    for (const uid of Object.values(this.save.equipped)) {
+      const inst = this.itemByUid(uid); if (!inst) continue;
+      const st = this.instStats(inst);
+      total.atk += st.atk; total.def += st.def; total.hp += st.hp;
+    }
+    return total;
+  }
+  setCounts(): Record<string, number> {
+    const counts: Record<string, number> = {};
+    for (const uid of Object.values(this.save.equipped)) {
+      const inst = this.itemByUid(uid); if (!inst) continue;
+      const setId = ITEMS[inst.defId].setId;
+      if (setId) counts[setId] = (counts[setId] ?? 0) + 1;
+    }
+    return counts;
+  }
+  passiveBonusFor(classId: ClassId, equipped: string[]): PassiveBonus {
+    const b: PassiveBonus = { atkPct: 0, hpPct: 0, defPct: 0, critAdd: 0, spdAdd: 0 };
+    for (const id of equipped) {
+      const def = PASSIVES.find(x => x.id === id); if (!def || def.classId !== classId) continue;
+      const lv = this.save.skillLevels[id] ?? 0;
+      b.atkPct += (def.atkPct ?? 0) * lv; b.hpPct += (def.hpPct ?? 0) * lv;
+      b.defPct += (def.defPct ?? 0) * lv; b.critAdd += (def.critAdd ?? 0) * lv;
+      b.spdAdd += (def.spdAdd ?? 0) * lv;
+    }
+    return b;
+  }
+  passiveBonus(): PassiveBonus { return this.passiveBonusFor(this.save.classId, this.save.equippedPassive); }
+  classDef() { return CLASSES[this.save.classId]; }
+  // QA-039: single stage-name source; base name never disappears.
+  stageNameOf(classId: ClassId): string {
+    const c = CLASSES[classId];
+    return this.save.advanced2[classId] ? c.secondName : this.save.advanced[classId] ? c.advancedName : c.name;
+  }
+  stageLabelOf(classId: ClassId): string {
+    return this.save.advanced2[classId] ? '2차 전직' : this.save.advanced[classId] ? '1차 전직' : '기본';
+  }
+  statsFor(classId: ClassId, adv: boolean, adv2: boolean, equippedPassive: string[]): Stats {
+    return classStats(this.save.level, CLASSES[classId], this.equipBonus(),
+      this.passiveBonusFor(classId, equippedPassive), adv, setBonusFor(this.setCounts()),
+      adv2, specializationBonus(this.save.specialization));
+  }
+  // QA-038/040: exact switch outcome, computed before any mutation.
+  switchPlan(classId: ClassId) {
+    const learned = SKILLS.filter(k => k.classId === classId && (this.save.skillLevels[k.id] ?? 0) > 0);
+    const autoLearn = !learned.length && this.skillPoints().available > 0
+      ? SKILLS.find(k => k.classId === classId)! : null;
+    const actives = (autoLearn ? [autoLearn] : learned).slice(0, MAX_EQUIP_ACTIVE);
+    const passives = PASSIVES.filter(k => k.classId === classId && (this.save.skillLevels[k.id] ?? 0) > 0)
+      .slice(0, MAX_EQUIP_PASSIVE);
+    const after = this.statsFor(classId, !!this.save.advanced[classId], !!this.save.advanced2[classId],
+      passives.map(k => k.id));
+    return { actives, passives, autoLearn, after, spCost: autoLearn ? 1 : 0 };
+  }
+  // QA-040: exact preset outcome (SP, investments, equip lists) precomputed.
+  presetPlan(preset: BuildPresetId) {
+    const levels = { ...this.save.skillLevels };
+    let avail = this.skillPoints().available;
+    const changes: Array<{ id: string; from: number; to: number }> = [];
+    const invest = (id: string) => {
+      const from = this.save.skillLevels[id] ?? 0;
+      levels[id] = (levels[id] ?? 0) + 1; avail--;
+      const at = changes.find(c => c.id === id);
+      if (at) at.to = levels[id]; else changes.push({ id, from, to: levels[id] });
+    };
+    const actives = SKILLS.filter(k => k.classId === this.save.classId);
+    const order = buildPresetOrder(preset, actives.map(k => k.id));
+    for (let pass = 0; pass < 4; pass++) {
+      for (const id of order) {
+        const idx = actives.findIndex(k => k.id === id);
+        if (idx === 3 && !this.save.advanced[this.save.classId]) continue;
+        if (idx > 0 && (levels[actives[idx - 1].id] ?? 0) < 1) continue;
+        if ((levels[id] ?? 0) < MAX_SKILL_LEVEL && avail > 0) invest(id);
+      }
+    }
+    const equippedActive = order.filter(id => (levels[id] ?? 0) > 0).slice(0, MAX_EQUIP_ACTIVE);
+    const passives = PASSIVES.filter(k => k.classId === this.save.classId);
+    const passiveOrder = preset === 'survival' ? [...passives].reverse() : passives;
+    for (const passive of passiveOrder) {
+      if ((levels[passive.id] ?? 0) < 1 && avail > 0) invest(passive.id);
+    }
+    const equippedPassive = passiveOrder.filter(k => (levels[k.id] ?? 0) > 0)
+      .slice(0, MAX_EQUIP_PASSIVE).map(k => k.id);
+    return { levels, changes, spCost: this.skillPoints().available - avail, equippedActive, equippedPassive };
+  }
+  className(): string { return this.stageNameOf(this.save.classId); }
+  unlocked(): string[] { return unlockedRegions(this.save.lighthouseLit, this.save.clearedBosses); }
+  currentRegion() { return regionAtY(this.hero?.y ?? this.save.y); }
+  addCounter(key: string, amount = 1): void {
+    this.save.counters[key] = (this.save.counters[key] ?? 0) + amount;
+  }
+  clearedRegionCount(): number {
+    return REGIONS.filter(r => r.id !== 'meadow' && this.save.clearedBosses[r.id]).length;
+  }
+  stats(): Stats {
+    const st = classStats(this.save.level, this.classDef(), this.equipBonus(), this.passiveBonus(),
+      !!this.save.advanced[this.save.classId], setBonusFor(this.setCounts()),
+      !!this.save.advanced2[this.save.classId], specializationBonus(this.save.specialization));
+    st.hp = Math.min(this.save.hp, st.maxHp); st.mp = Math.min(this.save.mp, st.maxMp);
+    return st;
+  }
+  skillPoints(): { total: number; spent: number; available: number } {
+    const total = skillPointsForLevel(this.save.level);
+    const spent = Object.values(this.save.skillLevels).reduce((a, b) => a + b, 0);
+    return { total, spent, available: Math.max(0, total - spent) };
+  }
+  equippedSkills() {
+    return this.save.equippedActive
+      .map(id => SKILLS.find(k => k.id === id))
+      .filter((k): k is NonNullable<typeof k> => !!k && k.classId === this.save.classId && (this.save.skillLevels[k.id] ?? 0) > 0);
+  }
+  acquireSaveLeadership(): void {
+    // Phase 4.5 Single Writer: one tab owns saving (Web Locks); other tabs
+    // adopt the leader's saves. Retries so leadership passes when leader closes.
+    const locks = (navigator as Navigator & { locks?: LockManager }).locks;
+    if (!locks) return; // fallback: revision check in persist() still guards
+    const tryAcquire = () => {
+      // The visible/active tab owns saving; a reloaded active tab steals
+      // leadership back from an idle background tab.
+      const steal = document.visibilityState === 'visible';
+      void locks.request('sword-rune-save-writer', steal ? { steal: true } : { ifAvailable: true }, async (lock) => {
+        if (!lock) {
+          if (this.isSaveLeader) this.toast('다른 탭이 저장을 담당 중 — 이 탭은 최신 저장을 따라간다');
+          this.isSaveLeader = false;
+          return;
+        }
+        this.isSaveLeader = true;
+        await new Promise(() => { /* hold lock for tab lifetime */ });
+      }).catch(() => { /* revision guard remains */ });
+    };
+    tryAcquire();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && !this.isSaveLeader) tryAcquire();
+    });
+    window.addEventListener('focus', () => { if (!this.isSaveLeader) tryAcquire(); });
+    this.leaderRetryTimer = window.setInterval(() => { if (!this.isSaveLeader) tryAcquire(); }, 3000);
+  }
+  persist(): void {
+    if (this.resetting) return; // QA-022: no pagehide/periodic write during reset
+    // QA-001: if another tab saved a newer revision, adopt it instead of
+    // overwriting with this tab's stale state.
+    const stored = lsReadSave();
+    if (!this.isSaveLeader) {
+      if (stored && isNewerSave(stored, this.save)) this.adoptSave(stored);
+      return; // Single Writer: only the leader tab writes
+    }
+    if (stored && stored.writerId !== TAB_ID && isNewerSave(stored, this.save)) {
+      this.adoptSave(stored);
+      return;
+    }
+    this.save.x = Math.round(this.hero.x); this.save.y = Math.round(this.hero.y);
+    this.save.lastSeen = Date.now();
+    this.save.revision = Math.max(this.save.revision, stored?.revision ?? 0) + 1;
+    this.save.savedAt = Date.now();
+    this.save.writerId = TAB_ID;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(this.save)); } catch { /* IDB below */ }
+    void idbWrite(this.save);
+  }
+  adoptSave(next: SaveState): void {
+    if ((next.epoch ?? 0) > (this.save.epoch ?? 0)) { this.inBattle = false; this.dungeonWave = -1; this.questMove = false; this.interactWait = false; }
+    this.save = next;
+    if (this.hero) this.hero.setPosition(next.x, next.y);
+    this.moveTarget = null;
+    this.refreshHud(); this.refreshClassVisual(); this.refreshFollowers(); this.rebuildSkillButtons();
+    this.toast('다른 탭의 최신 저장을 불러왔다');
+  }
+
+
+  // ---------- Phase 4: frame animation ----------
+  // Frame textures are baked at runtime from the painted sprite (squash/stretch/
+  // tilt/offset per frame) and played as real Phaser animations, lazily per key.
+  ensureAnims(key: string, states: AnimState[]): void {
+    const src = this.textures.get(key).getSourceImage() as HTMLImageElement;
+    if (!src || !src.width) return;
+    const scale = 0.75; // Phase 6: sharper baked frames (QA-008)
+    const cw = Math.round(src.width * scale), ch = Math.round(src.height * scale);
+    const padX = Math.round(cw * 0.34), padTop = Math.round(ch * 0.30), padBot = Math.round(ch * 0.06);
+    const W = cw + padX * 2, H = ch + padTop + padBot;
+    this.charFrac.set(key, ch / H);
+    for (const state of states) {
+      const animKey = `${key}-${state}`;
+      if (this.animReady.has(animKey)) continue;
+      this.animReady.add(animKey);
+      const frames: Array<{ key: string }> = [];
+      ANIM_FRAMES[state].forEach((f, i) => {
+        const fk = `${animKey}-f${i}`;
+        if (!this.textures.exists(fk)) {
+          const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+          const ctx = canvas.getContext('2d')!;
+          ctx.translate(W / 2 + (f.dx ?? 0) * ch, H - padBot + (f.dy ?? 0) * ch);
+          ctx.rotate(f.rot ?? 0);
+          ctx.transform(1, 0, f.skew ?? 0, 1, 0, 0);
+          ctx.scale(f.sx ?? 1, f.sy ?? 1);
+          ctx.globalAlpha = f.alpha ?? 1;
+          ctx.drawImage(src, -cw / 2, -ch, cw, ch);
+          this.textures.addCanvas(fk, canvas);
+        }
+        frames.push({ key: fk });
+      });
+      if (!this.anims.exists(animKey)) {
+        this.anims.create({ key: animKey, frames, frameRate: ANIM_RATE[state],
+          repeat: (state === 'idle' || state === 'walk' || state === 'run' || state === 'victory') ? -1 : 0 });
+      }
+    }
+  }
+  fitChar(sprite: Phaser.GameObjects.Sprite, targetH: number): void {
+    const key = sprite.getData('charKey') as string;
+    const frac = this.charFrac.get(key) ?? 0.74;
+    sprite.setData('targetH', targetH);
+    sprite.setScale(targetH / (sprite.height * frac));
+  }
+  makeChar(key: string, x: number, y: number, targetH: number,
+           states: AnimState[] = ['idle', 'walk', 'run', 'attack', 'cast', 'skill', 'hit', 'dodge', 'victory', 'defeat']): Phaser.GameObjects.Sprite {
+    this.ensureAnims(key, states);
+    const sprite = this.add.sprite(x, y, `${key}-idle-f0`).setOrigin(0.5, 1);
+    sprite.setData('charKey', key);
+    this.fitChar(sprite, targetH);
+    sprite.play(`${key}-idle`);
+    return sprite;
+  }
+  playChar(sprite: Phaser.GameObjects.Sprite, state: AnimState, ignoreIfPlaying = true): void {
+    const key = sprite.getData('charKey') as string | undefined;
+    if (!key || !sprite.active) return;
+    this.ensureAnims(key, [state]);
+    const animKey = `${key}-${state}`;
+    if (ignoreIfPlaying && sprite.anims.currentAnim?.key === animKey && sprite.anims.isPlaying) return;
+    sprite.play(animKey);
+  }
+  heroAnim(state: AnimState): void {
+    if (this.heroAnimState === state && (state === 'idle' || state === 'walk' || state === 'run')) return;
+    this.heroAnimState = state;
+    this.playChar(this.heroSprite, state, state === 'idle' || state === 'walk' || state === 'run');
+  }
+  particleScale(): number { return this.effectiveQuality === 'low' ? 0.35 : 1; }
+  burst(x: number, y: number, color: number, count = 14, speed = 130, life = 460): void {
+    const n = Math.max(2, Math.round(count * this.particleScale()));
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, d = speed * (0.35 + Math.random() * 0.85);
+      const c = this.add.circle(x, y, 2 + Math.random() * 3.5, color, 0.95).setDepth(5950);
+      this.tweens.add({ targets: c, x: x + Math.cos(a) * d, y: y + Math.sin(a) * d * 0.7 + 26,
+        alpha: 0, scale: 0.3, duration: life * (0.7 + Math.random() * 0.6),
+        ease: 'Quad.easeOut', onComplete: () => c.destroy() });
+    }
+  }
+  shockwave(x: number, y: number, color = 0xffe9b0, radius = 64): void {
+    if (this.effectiveQuality === 'low') return;
+    const ring = this.add.circle(x, y, 12, color, 0).setStrokeStyle(4, color, 0.9).setDepth(5940);
+    this.tweens.add({ targets: ring, scale: radius / 12, alpha: 0, duration: 340,
+      ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
+  }
+  hitStop(ms: number): void {
+    if (this.effectiveQuality === 'low' || ms <= 0) return;
+    this.tweens.timeScale = 0.06; this.time.timeScale = 0.06;
+    if (this.hitStopTimer !== null) window.clearTimeout(this.hitStopTimer);
+    this.hitStopTimer = window.setTimeout(() => {
+      this.tweens.timeScale = 1; this.time.timeScale = 1; this.hitStopTimer = null;
+    }, ms);
+  }
+  shakeFx(duration: number, intensity: number): void {
+    if (!this.save.shakeFx) return;
+    this.cameras.main.shake(duration, intensity * (this.effectiveQuality === 'low' ? 0.5 : 1));
+  }
+  projectile(x1: number, y1: number, x2: number, y2: number, color: number): Promise<void> {
+    const orb = this.add.circle(x1, y1, 9, color, 0.95).setDepth(5960);
+    const glow = this.add.circle(x1, y1, 17, color, 0.3).setDepth(5959);
+    return new Promise(resolve => {
+      this.tweens.add({ targets: [orb, glow], x: x2, y: y2, duration: 230 / this.battleSpeed,
+        ease: 'Quad.easeIn',
+        onUpdate: () => { if (this.effectiveQuality === 'high' && Math.random() < 0.7) this.burst(orb.x, orb.y, color, 1, 22, 260); },
+        onComplete: () => { orb.destroy(); glow.destroy(); this.burst(x2, y2, color, 16, 120); resolve(); } });
+    });
+  }
+  addObj(key: string, x: number, y: number, h: number, collideR = 0): Phaser.GameObjects.Image {
+    if (collideR > 0) this.add.ellipse(x, y - 4, collideR * 1.9, collideR * 0.55, 0x000000, 0.22).setDepth(y - 1);
+    const img = this.add.image(x, y, key).setOrigin(0.5, 1);
+    img.setScale((h * 0.85) / img.height); img.setDepth(y);
+    this.decor.push(img); this.decorPts.push({ key, x, y });
+    if (collideR > 0) this.obstacles.push({ x, y: y - 6, r: collideR });
+    return img;
+  }
+  addLabel(x: number, y: number, text: string, color = '#ffffff', size = 15): Phaser.GameObjects.Text {
+    return this.add.text(x, y, text, {
+      fontFamily: 'Malgun Gothic, sans-serif', fontSize: `${size}px`, fontStyle: 'bold',
+      color, stroke: '#1c2b1c', strokeThickness: 4,
+    }).setOrigin(0.5, 0).setDepth(y + 500);
+  }
+  addPoi(kind: Poi['kind'], x: number, y: number, spriteKey: string, h: number,
+         label: string, monsterId?: string, count = 1,
+         opts: { id?: string; elite?: boolean; npcName?: string; tint?: number } = {}): Poi {
+    if (CHAR_KEYS.has(spriteKey)) {
+      this.add.ellipse(x, y - 2, h * 0.52, h * 0.16, 0x000000, 0.28).setDepth(y - 1);
+    }
+    const sprite = CHAR_KEYS.has(spriteKey)
+      ? this.makeChar(spriteKey, x, y, Math.round(h * 0.88), ['idle', 'attack', 'hit', 'defeat'])
+      : (this.addObj(spriteKey, x, y, h) as unknown as Phaser.GameObjects.Sprite);
+    sprite.setDepth(y);
+    const defTint = monsterId ? MONSTERS[monsterId]?.tint : undefined;
+    if (opts.tint ?? defTint) sprite.setTint(opts.tint ?? defTint!);
+    const lbl = this.addLabel(x, y + 4, label, kind === 'monster' || kind === 'boss' ? '#ffb3a3' : '#ffe9b0');
+    const poi: Poi = { kind, x, y, monsterId, count, sprite, label: lbl, alive: true, respawnAt: 0,
+      cooldownUntil: this.time.now + 4000, id: opts.id, elite: opts.elite, npcName: opts.npcName,
+      regionId: regionAtY(y).id };
+    this.pois.push(poi);
+    return poi;
+  }
+
+  create(): void {
+    sfx.enabled = this.save.sound;
+    this.online = new OnlineClient(this.save.serverUrl.includes('supabase.co')
+      ? new SupabaseAdapter(this.save.serverUrl)
+      : this.save.serverUrl
+        ? new WebSocketAdapter(this.save.serverUrl)
+        : new LocalAdapter(new LocalAuthoritativeServer(browserStore())));
+    if (this.save.serverUrl) {
+      // Render free tier may need ~1min to wake; play continues offline meanwhile.
+      window.setTimeout(() => this.toast('온라인 서버 깨우는 중… (최대 1분)'), 1200);
+    }
+    void this.online.send({ type: 'snapshot' }).then(r => {
+      if (!r.ok && this.online.adapter.kind === 'websocket') { this.fallbackToLocal(); return; }
+      if (r.snapshot?.me) {
+        this.online.account = { accountId: r.snapshot.me.accountId, name: r.snapshot.me.name,
+          friendCode: this.save.onlineFriendCode };
+      }
+    });
+    // ground: hand-painted field map as world base
+    const bg = this.add.image(0, 0, 'bg-field').setOrigin(0, 0).setDepth(-1000);
+    bg.setDisplaySize(WORLD_W, 2340);
+    // Phase 3 region terrain: one proportional crop per region (no mirrored seam)
+    const regionBg: Record<string, string> = { forest: 'bg-forest', desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon' };
+    for (const region of REGIONS.slice(1)) {
+      const img = this.add.image(0, region.y0, regionBg[region.id]).setOrigin(0, 0).setDepth(-1000);
+      img.setDisplaySize(WORLD_W, region.y1 - region.y0);
+    }
+    const startRegion = regionAtY(this.save.y);
+    this.cameras.main.setBounds(0, startRegion.y0, WORLD_W, startRegion.y1 - startRegion.y0);
+    this.cameras.main.setBackgroundColor('#79b657');
+
+    // ---- village (north-west meadow) ----
+    this.addObj('obj-cottage', 285, 760, 215, 78);
+    this.addObj('obj-cottage', 585, 700, 185, 66);
+    this.addObj('obj-well', 440, 905, 105, 40);
+    this.addObj('obj-signpost', 520, 1010, 95, 14);
+    this.addObj('obj-lighthouse', 845, 640, 300, 62);
+    // ---- nature dressing / obstacles ----
+    const nature: Array<[string, number, number, number, number]> = [
+      ['obj-pine', 150, 560, 150, 30], ['obj-tree', 700, 830, 140, 34],
+      ['obj-pine', 980, 760, 160, 32], ['obj-tree', 180, 1180, 150, 36],
+      ['obj-pine', 1320, 1080, 170, 34], ['obj-tree', 1180, 1420, 150, 36],
+      ['obj-pine', 260, 1620, 160, 32], ['obj-rock', 760, 1180, 95, 44],
+      ['obj-rock', 520, 1850, 110, 50], ['obj-pine', 1400, 1750, 170, 34],
+      ['obj-tree', 150, 2050, 160, 38], ['obj-pine', 640, 2150, 150, 32],
+      ['obj-bush', 360, 1120, 70, 0], ['obj-flowers', 640, 960, 80, 0],
+      ['obj-flowers', 300, 1400, 90, 0], ['obj-mushroom', 880, 1330, 70, 0],
+      ['obj-bush', 1050, 1850, 80, 0], ['obj-flowers', 480, 2050, 90, 0],
+      ['obj-stump', 900, 1000, 70, 26], ['obj-bush', 1250, 1250, 75, 0],
+    ];
+    for (const [k, x, y, h, r] of nature) this.addObj(k, x, y, h, r);
+    // pond collision (south-east)
+    this.obstacles.push({ x: 1060, y: 2070, r: 210 });
+
+    // ---- POIs ----
+    this.addPoi('npc', 455, 965, 'npc-girl', 78, '리아');
+    this.addPoi('lighthouse', 845, 655, 'prop-portal', 1, '룬 등대').sprite.setVisible(false);
+    this.addPoi('monster', 720, 1280, 'foe-slime', 62, '이끼 슬라임', 'slime', 2);
+    this.addPoi('monster', 430, 1520, 'foe-shroom', 70, '버섯 요정', 'shroom', 2);
+    this.addPoi('monster', 980, 1620, 'foe-wolf', 76, '초원 늑대', 'wolf', 2);
+    this.addPoi('monster', 330, 1880, 'foe-slime', 62, '이끼 슬라임', 'slime', 3);
+    this.addPoi('boss', 1075, 815, 'boss-ent', 175, '등대 수호자', 'boss', 1);
+    this.addPoi('chest', 240, 1980, 'prop-chest', 72, '보물상자', undefined, 1, { id: 'meadow' });
+    this.addPoi('statue', 700, 1960, 'prop-statue', 110, '여신상');
+    // ---- Phase 3 regions: environment, monsters, bosses, events ----
+    const tinted = (key: string, x: number, y: number, h: number, r: number, tint: number) => {
+      const img = this.addObj(key, x, y, h, r); img.setTint(tint); return img;
+    };
+    // entrance dressing so each region reads immediately on arrival
+    tinted('obj-flowers', 500, 2860, 85, 0, 0xb8ffd0); tinted('obj-bush', 1080, 2880, 90, 0, 0x5fbf7d);
+    tinted('obj-rock', 480, 4030, 105, 48, 0xffd28a); tinted('obj-bush', 1100, 4050, 85, 0, 0xd9a95c);
+    tinted('obj-pine', 470, 5200, 165, 34, 0xd9f3ff); tinted('obj-rock', 1100, 5220, 110, 50, 0xe8f7ff);
+    tinted('obj-mushroom', 470, 6370, 90, 0, 0xc9a7ff); tinted('obj-rock', 1080, 6390, 120, 54, 0x8d7bb8);
+    // forest (2340-3510)
+    tinted('obj-pine', 180, 2580, 190, 38, 0x7fd69a); tinted('obj-tree', 1320, 2620, 180, 40, 0x69c98a);
+    tinted('obj-mushroom', 360, 2920, 95, 0, 0x9fffe0); tinted('obj-bush', 1180, 3020, 95, 0, 0x5fbf7d);
+    tinted('obj-pine', 240, 3320, 185, 38, 0x7fd69a); tinted('obj-rock', 1260, 3340, 110, 50, 0x8fb8a0);
+    tinted('obj-flowers', 620, 3180, 90, 0, 0xb8ffd0);
+    this.addPoi('npc', 560, 2580, 'npc-girl', 78, '숲지기 노아', undefined, 1, { id: 'noa', npcName: '숲지기 노아', tint: 0xb8ffc4 });
+    this.addPoi('monster', 420, 2820, 'foe-plant', 78, '숲 식인꽃', 'forestPlant', 2);
+    this.addPoi('monster', 1050, 2920, 'foe-goblin', 76, '숲 고블린', 'forestGoblin', 2);
+    this.addPoi('monster', 650, 3180, 'foe-wolf', 82, '그림자 늑대', 'forestWolf', 2);
+    this.addPoi('monster', 1240, 2720, 'foe-goblin', 88, '★ 정예 숲 고블린', 'forestGoblin', 1, { elite: true });
+    this.addPoi('boss', 780, 3280, 'boss-ent', 190, '숲의 고대 엔트', 'forestBoss', 1);
+    this.addPoi('chest', 250, 3420, 'prop-chest', 72, '숲 보물상자', undefined, 1, { id: 'forest' });
+    this.addPoi('event', 1220, 3180, 'prop-statue', 105, '빛나는 고목', undefined, 1, { id: 'forest_tree', tint: 0x9fffe0 });
+    this.addPoi('gather', 330, 3060, 'obj-mushroom', 72, '룬 버섯 채집', undefined, 1, { id: 'forest_gather', tint: 0x9fffe0 });
+    this.addPoi('statue', 980, 2580, 'prop-statue', 105, '숲 여신상', undefined, 1, { tint: 0xb8ffc4 });
+    // desert (3510-4680)
+    tinted('obj-rock', 200, 3780, 130, 58, 0xffd28a); tinted('obj-stump', 1300, 3820, 95, 34, 0xe8b96b);
+    tinted('obj-rock', 1180, 4220, 145, 64, 0xffcf87); tinted('obj-bush', 300, 4380, 85, 0, 0xd9a95c);
+    tinted('obj-signpost', 620, 4020, 100, 14, 0xffe0a3); tinted('obj-flowers', 900, 4420, 80, 0, 0xffd28a);
+    this.addPoi('npc', 560, 3760, 'npc-girl', 78, '유적학자 세라', undefined, 1, { id: 'sera', npcName: '유적학자 세라', tint: 0xffd9a0 });
+    this.addPoi('monster', 430, 4020, 'foe-goblin', 78, '모래 고블린', 'desertGoblin', 2);
+    this.addPoi('monster', 1080, 4100, 'foe-skeleton', 82, '유적 해골병', 'desertSkeleton', 2);
+    this.addPoi('monster', 650, 4380, 'foe-plant', 86, '선인장 식인꽃', 'desertPlant', 2);
+    this.addPoi('monster', 1280, 3920, 'foe-skeleton', 94, '★ 정예 유적 해골병', 'desertSkeleton', 1, { elite: true });
+    this.addPoi('boss', 780, 4450, 'boss-lich', 185, '모래무덤 리치', 'desertBoss', 1);
+    this.addPoi('chest', 250, 4580, 'prop-chest', 72, '유적 보물상자', undefined, 1, { id: 'desert' });
+    this.addPoi('event', 1240, 4380, 'prop-statue', 105, '태양 비석', undefined, 1, { id: 'desert_stone', tint: 0xffd28a });
+    this.addPoi('gather', 330, 4240, 'obj-flowers', 72, '사막 꽃 채집', undefined, 1, { id: 'desert_gather', tint: 0xffc46b });
+    this.addPoi('statue', 1000, 3760, 'prop-statue', 105, '사막 여신상', undefined, 1, { tint: 0xffd9a0 });
+    // snow (4680-5850)
+    tinted('obj-pine', 190, 4940, 190, 38, 0xd9f3ff); tinted('obj-pine', 1340, 4980, 185, 38, 0xc9ecff);
+    tinted('obj-rock', 300, 5380, 125, 56, 0xe8f7ff); tinted('obj-tree', 1240, 5420, 170, 40, 0xd9f3ff);
+    tinted('obj-bush', 620, 5220, 85, 0, 0xeaf9ff); tinted('obj-flowers', 980, 5560, 80, 0, 0xbfe9ff);
+    this.addPoi('npc', 560, 4940, 'npc-girl', 78, '설원 안내자 루미', undefined, 1, { id: 'rumi', npcName: '설원 안내자 루미', tint: 0xd9f3ff });
+    this.addPoi('monster', 430, 5200, 'foe-wolf', 84, '설원 늑대', 'snowWolf', 2);
+    this.addPoi('monster', 1080, 5280, 'foe-skeleton', 84, '얼어붙은 해골병', 'snowSkeleton', 2);
+    this.addPoi('monster', 650, 5540, 'foe-shroom', 80, '서리 버섯 요정', 'snowShroom', 2);
+    this.addPoi('monster', 1280, 5100, 'foe-wolf', 96, '★ 정예 설원 늑대', 'snowWolf', 1, { elite: true });
+    this.addPoi('boss', 780, 5620, 'boss-golem', 200, '빙결 골렘', 'snowBoss', 1);
+    this.addPoi('chest', 250, 5760, 'prop-chest', 72, '설원 보물상자', undefined, 1, { id: 'snow' });
+    this.addPoi('event', 1240, 5560, 'prop-statue', 105, '얼음 거울', undefined, 1, { id: 'snow_mirror', tint: 0xbfe9ff });
+    this.addPoi('gather', 330, 5420, 'obj-mushroom', 72, '서리 약초 채집', undefined, 1, { id: 'snow_gather', tint: 0xc9f7ff });
+    this.addPoi('statue', 1000, 4940, 'prop-statue', 105, '설원 여신상', undefined, 1, { tint: 0xd9f3ff });
+    // dungeon (5850-7020)
+    tinted('obj-rock', 200, 6120, 140, 62, 0x8d7bb8); tinted('obj-mushroom', 1320, 6160, 100, 0, 0xc9a7ff);
+    tinted('obj-rock', 1220, 6600, 150, 66, 0x7d6aa8); tinted('obj-stump', 300, 6760, 95, 34, 0x9a86c9);
+    tinted('obj-bush', 620, 6400, 85, 0, 0x6b4fa1);
+    this.addPoi('npc', 560, 6120, 'npc-girl', 78, '심연 기록자 이브', undefined, 1, { id: 'eve', npcName: '심연 기록자 이브', tint: 0xc9a7ff });
+    this.addPoi('monster', 430, 6380, 'foe-skeleton', 88, '심연 해골기사', 'dungeonSkeleton', 2);
+    this.addPoi('monster', 1080, 6460, 'foe-goblin', 82, '룬 고블린', 'dungeonGoblin', 2);
+    this.addPoi('monster', 650, 6720, 'foe-plant', 92, '심연 식인꽃', 'dungeonPlant', 2);
+    this.addPoi('monster', 1280, 6280, 'foe-skeleton', 100, '★ 정예 심연 해골기사', 'dungeonSkeleton', 1, { elite: true });
+    this.addPoi('boss', 780, 6790, 'boss-abyss', 205, '심연의 룬 군주', 'dungeonBoss', 1);
+    this.addPoi('chest', 250, 6920, 'prop-chest', 72, '심연 보물상자', undefined, 1, { id: 'dungeon' });
+    this.addPoi('event', 1240, 6720, 'prop-statue', 110, '심연 룬석', undefined, 1, { id: 'dungeon_rune', tint: 0xc9a7ff });
+    this.addPoi('gather', 330, 6580, 'obj-mushroom', 72, '심연 수정 채집', undefined, 1, { id: 'dungeon_gather', tint: 0xc9a7ff });
+    this.addPoi('statue', 1000, 6120, 'prop-statue', 110, '심연 여신상', undefined, 1, { tint: 0xc9a7ff });
+    this.addPoi('dungeon', 1240, 6220, 'prop-portal', 110, '룬 심연 던전 입장', undefined, 1, { id: 'abyss_dungeon' });
+    // meadow event/gather + region portals (travel is the region gate)
+    this.addPoi('event', 1240, 1320, 'prop-statue', 100, '바람의 돌', undefined, 1, { id: 'meadow_wind' });
+    this.addPoi('gather', 300, 1260, 'obj-flowers', 72, '초원 약초 채집', undefined, 1, { id: 'meadow_gather' });
+    for (const region of REGIONS) {
+      this.addPoi('portal', region.portal.x, region.portal.y, 'prop-portal', 100,
+        region.id === 'dungeon' ? '지역 이동 포털' : '다음 지역 포털', undefined, 1, { id: region.id });
+    }
+    // boundaries are crossed through portals, not by walking into a locked region
+    const boundaryTints = [0x7fd69a, 0xffd28a, 0xd9f3ff, 0x9a86c9];
+    [2340, 3510, 4680, 5850].forEach((y, bi) => {
+      for (let x = 40; x < WORLD_W; x += 80) this.obstacles.push({ x, y, r: 52 });
+      for (let x = 90, i = 0; x < WORLD_W; x += 155, i++) {
+        const img = this.addObj(i % 2 ? 'obj-rock' : 'obj-pine', x, y + 42, i % 2 ? 105 : 145, 0);
+        img.setTint(boundaryTints[bi]);
+      }
+    });
+    for (const chest of this.pois.filter(pp => pp.kind === 'chest')) {
+      const chestId = chest.id ?? 'meadow';
+      if (this.save.openedChests.includes(chestId)) {
+        chest.alive = false; chest.sprite.setAlpha(0.45); chest.label.setText('빈 상자');
+      }
+    }
+    for (const bossPoi of this.pois.filter(pp => pp.kind === 'boss' && pp.regionId && pp.regionId !== 'meadow')) {
+      if (this.save.clearedBosses[bossPoi.regionId!]) {
+        bossPoi.alive = false; bossPoi.sprite.setVisible(false); bossPoi.label.setVisible(false);
+      }
+    }
+    // idle bobbing for monsters / npc
+    for (const p of this.pois) {
+      if (p.kind === 'portal' || p.kind === 'dungeon') {
+        this.tweens.add({ targets: p.sprite, y: p.y - 6, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      }
+    }
+
+    // ---- hero ----
+    const shadow = this.add.ellipse(0, 2, 44, 14, 0x000000, 0.3);
+    this.heroSprite = this.makeChar(this.classDef().sprite, 0, 0, 70);
+    const name = this.add.text(0, 6, '토미', {
+      fontFamily: 'Malgun Gothic, sans-serif', fontSize: '16px', fontStyle: 'bold',
+      color: '#ffffff', stroke: '#1c2b1c', strokeThickness: 4,
+    }).setOrigin(0.5, 0);
+    this.heroBar = this.add.graphics();
+    this.hero = this.add.container(this.save.x, this.save.y, [shadow, this.heroSprite, name, this.heroBar]);
+    this.autoBattle = this.save.autoBattle !== false;
+    const ab = document.getElementById('autoBtn'); if (ab) ab.textContent = this.autoBattle ? '오토 ON' : '오토 OFF';
+    this.hero.setDepth(this.hero.y);
+    this.pet = this.makeChar('comp-somi', this.save.x - 46, this.save.y + 8, 34,
+      ['idle', 'walk', 'run', 'attack', 'cast', 'hit', 'victory']);
+    this.refreshFollowers();
+
+    // ---- fog of war ----
+    const g = this.make.graphics({ x: 0, y: 0 }, false);
+    for (let r = 170; r > 0; r -= 5) {
+      g.fillStyle(0xffffff, 0.03); g.fillCircle(170, 170, r);
+    }
+    g.generateTexture('fog-brush', 340, 340); g.destroy();
+    this.fog = this.add.renderTexture(0, startRegion.y0, WORLD_W, startRegion.y1 - startRegion.y0).setOrigin(0, 0).setDepth(4000);
+    this.fog.fill(0x0d1f2b, this.save.lighthouseLit ? 0.08 : 0.32);
+    for (let x = 180; x < 1000; x += 90) for (let y = 420; y < 1150; y += 90) this.eraseFog(x, y, 1.6);
+    this.eraseFog(this.save.x, this.save.y, 1.6);
+
+    this.cameras.main.startFollow(this.hero, true, 0.09, 0.09);
+    this.cameras.main.setZoom(1);
+
+    // butterflies for life
+    for (let i = 0; i < 6; i++) {
+      const bx = 200 + Math.random() * 1100, by = 700 + Math.random() * 1300;
+      const dot = this.add.circle(bx, by, 4, i % 2 ? 0xffd1ec : 0xbfe3ff, 0.9).setDepth(3900);
+      this.butterflies.push(dot);
+      this.tweens.add({
+        targets: dot, x: bx + 90 - Math.random() * 180, y: by - 60 + Math.random() * 120,
+        duration: 2600 + Math.random() * 2000, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
+      });
+    }
+
+    // ---- input ----
+    this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+      sfx.ensure(); sfx.startBgm();
+      if (this.inBattle || this.dialogueOpen) return;
+      if (pointer.y > this.scale.height - 84) return; // nav area
+      const wp = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
+      this.moveTarget = { x: Phaser.Math.Clamp(wp.x, 40, WORLD_W - 40), y: Phaser.Math.Clamp(wp.y, 60, WORLD_H - 30) };
+      const ring = this.add.circle(this.moveTarget.x, this.moveTarget.y, 10, 0xffffff, 0)
+        .setStrokeStyle(3, 0xffe9b0, 0.95).setDepth(3950);
+      this.tweens.add({ targets: ring, scale: 2.2, alpha: 0, duration: 450, onComplete: () => ring.destroy() });
+    });
+    const kb = this.input.keyboard!;
+    this.keys = {
+      up: kb.addKey('W'), down: kb.addKey('S'), left: kb.addKey('A'), right: kb.addKey('D'),
+      up2: kb.addKey('UP'), down2: kb.addKey('DOWN'), left2: kb.addKey('LEFT'), right2: kb.addKey('RIGHT'),
+      shift: kb.addKey('SHIFT'),
+    };
+
+    this.bindUi();
+    this.applyQuality();
+    this.scale.on('resize', () => this.cameras.main.setViewport(0, 0, this.scale.width, this.scale.height));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.persist(); });
+    window.addEventListener('pagehide', () => this.persist());
+    this.acquireSaveLeadership();
+    window.addEventListener('storage', (e) => {
+      if (e.key !== LS_KEY || !e.newValue) return;
+      try {
+        const incoming = migrateSave(JSON.parse(e.newValue));
+        if (incoming.writerId !== TAB_ID && isNewerSave(incoming, this.save) && (!this.inBattle || (incoming.epoch ?? 0) > (this.save.epoch ?? 0))) {
+          this.adoptSave(incoming);
+        }
+      } catch { /* ignore malformed */ }
+    });
+    this.refreshHud();
+    this.refreshClassVisual();
+    this.checkIdleSettlement();
+    $('loading').style.display = 'none';
+    if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
+    // QA / debug handle: dev build, or localhost with ?qa=1 only (QA-005).
+    const qaEnabled = import.meta.env.DEV
+      || ((location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+        && new URLSearchParams(location.search).get('qa') === '1');
+    if (qaEnabled) (window as unknown as { __game: unknown }).__game = {
+      scene: this,
+      state: () => ({ ...this.save, inBattle: this.inBattle, x: Math.round(this.hero.x), y: Math.round(this.hero.y) }),
+      teleport: (x: number, y: number) => { this.hero.setPosition(x, y); this.moveTarget = null; },
+      reset: () => { void this.resetGame(); },
+      grant: (g: Partial<SaveState>) => { Object.assign(this.save, g); this.persist(); this.refreshHud(); this.refreshFollowers(); },
+      setIdleHours: (h: number) => { this.save.idleSince = Date.now() - h * 3600_000; this.persist(); this.checkIdleSettlement(); },
+      travel: (id: RegionId) => this.travelTo(id),
+      startDungeon: () => this.startDungeon(),
+      region: () => this.currentRegion().id,
+      fps: () => Math.round(this.game.loop.actualFps),
+      quality: () => this.effectiveQuality,
+      heroAnim: () => this.heroSprite.anims.currentAnim?.key ?? '',
+      animCount: () => this.animReady.size,
+      online: () => ({ mode: this.online.adapter.kind, account: this.online.account,
+        snapshot: this.online.snapshot, remotes: this.remoteSprites.size }),
+      onlineSend: (cmd: never) => this.online.send(cmd),
+      showOnline: () => this.showOnlinePanel(),
+      persistNow: () => this.persist(),
+      idbSettled: () => lastIdbWrite,
+      tabId: TAB_ID,
+    };
+  }
+
+  refreshClassVisual(): void {
+    const sprite = this.classDef().sprite;
+    if (this.heroSprite.getData('charKey') !== sprite) {
+      this.ensureAnims(sprite, ['idle', 'walk', 'run', 'attack', 'cast', 'skill', 'hit', 'dodge', 'victory', 'defeat']);
+      this.heroSprite.setData('charKey', sprite);
+      this.heroSprite.setTexture(`${sprite}-idle-f0`);
+      this.fitChar(this.heroSprite, 70);
+      this.heroAnimState = '';
+      this.heroAnim(this.inBattle ? 'idle' : 'idle');
+      this.burst(this.hero.x, this.hero.y - 50, 0x7ae8ff, 18, 110);
+    }
+    const portraits: Record<ClassId, string> = {
+      swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher,
+    };
+    ($('portrait') as HTMLImageElement).src = portraits[this.save.classId];
+    $('heroName').textContent = `토미 · ${this.className()}`;
+  }
+  refreshFollowers(): void {
+    for (const f of this.followers) f.img.destroy();
+    this.followers = [];
+    for (const def of COMPANIONS) {
+      const st = this.save.companions[def.id];
+      if (!st?.recruited || !st.deployed || def.id === 'somi') continue;
+      const img = this.makeChar(def.sprite, this.hero.x - 60, this.hero.y + 14, 56,
+        ['idle', 'walk', 'run', 'attack', 'cast', 'hit', 'victory']);
+      if (this.inBattle) img.setVisible(false); // QA-034: no field sprite over battle allies
+      this.followers.push({ id: def.id, img });
+    }
+    const npc = this.pois.find(pp => pp.kind === 'npc');
+    if (npc) { const joined = this.save.companions.ria.recruited; npc.sprite.setVisible(!joined); npc.label.setVisible(!joined); }
+  }
+  checkIdleSettlement(): void {
+    if (this.battleLocked('방치 보상 수령')) return;
+    const reward = idleReward(this.save.level, Date.now() - this.save.idleSince, this.save.lighthouseLit, 36, this.clearedRegionCount());
+    if (reward.minutes < 5) return;
+    const hours = Math.floor(reward.minutes / 60), mins = reward.minutes % 60;
+    this.showModal('방치 보상 정산', `
+      <p>자리를 비운 동안 등대지기들이 초원을 지켰다.<br>
+      누적 시간 <b>${hours}시간 ${mins}분</b> (최대 36시간${this.save.lighthouseLit ? ', 등대 보너스 x2' : ''})</p>
+      <div class="statGrid">
+        <span>골드 <b>+${reward.gold}</b></span><span>경험치 <b>+${reward.exp}</b></span>
+        <span>룬 정수 <b>+${reward.essence}</b></span><span>레벨 <b>${this.save.level}</b></span>
+      </div>
+      <div class="row"><button class="bigBtn" id="idleClaim">보상 받기</button></div>`, 'dialog');
+    const claimToken = this.save.idleSince;
+    $('idleClaim').onclick = () => {
+      if (this.save.idleSince !== claimToken) { this.hideModal(); this.toast('이미 정산된 보상이다'); return; }
+      const reward = idleReward(this.save.level, Date.now() - claimToken, this.save.lighthouseLit, 36, this.clearedRegionCount());
+      this.save.idleSince = Date.now();
+      this.save.gold += reward.gold; this.save.essence += reward.essence;
+      const lv = gainExp(this.save.level, this.save.exp, reward.exp);
+      this.save.level = lv.level; this.save.exp = lv.exp;
+      if (lv.levelsGained > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; sfx.levelUp(); }
+      sfx.coin(); this.persist(); this.refreshHud(); this.hideModal();
+      this.toast(`방치 보상 수령! 골드 +${reward.gold}`);
+    };
+  }
+  resetFog(region: { y0: number; y1: number }): void {
+    this.fog.setPosition(0, region.y0);
+    this.fog.resize(WORLD_W, region.y1 - region.y0);
+    this.fog.clear();
+    this.fog.fill(0x0d1f2b, this.save.lighthouseLit ? 0.08 : 0.32);
+    this.lastFogX = -999; this.lastFogY = -999;
+  }
+  eraseFog(x: number, y: number, scale = 1): void {
+    if (scale === 1 && Math.hypot(x - this.lastFogX, y - this.lastFogY) < 26) return;
+    if (scale === 1) { this.lastFogX = x; this.lastFogY = y; }
+    this.fog.erase('fog-brush', x - 170, y - this.fog.y - 170);
+    if (scale !== 1) return;
+    const key = `${Math.floor(x / 130)},${Math.floor(y / 130)}`;
+    this.explored.add(key);
+  }
+
+  // ---------- DOM UI ----------
+  applyQuality(): void {
+    this.effectiveQuality = this.save.quality === 'low' ? 'low' : 'high';
+    this.butterflies.forEach((b, i) => b.setVisible(this.effectiveQuality === 'high' || i < 2));
+    const fpsEl = document.getElementById('fpsMeter');
+    if (fpsEl) fpsEl.style.display = this.save.showFps ? 'block' : 'none';
+  }
+  toastTimer = 0;
+  lastToast = '';
+  toast(msg: string): void {
+    if (msg === this.lastToast && $('toast').style.display === 'block') return;
+    this.lastToast = msg;
+    const el = $('toast'); el.textContent = msg; el.style.display = 'block';
+    window.clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => { el.style.display = 'none'; this.lastToast = ''; }, 2600);
+  }
+  refreshHud(): void {
+    const s = this.stats();
+    $('lvBadge').textContent = `Lv.${this.save.level}`;
+    $('hpFill').style.width = `${Math.max(0, (this.save.hp / s.maxHp) * 100)}%`;
+    $('mpFill').style.width = `${Math.max(0, (this.save.mp / s.maxMp) * 100)}%`;
+    $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
+    $('goldPill').innerHTML = `<span class="cur"><span class="coinIc"></span>${this.save.gold.toLocaleString()}</span><span class="cur"><span class="gemIc"></span>${Math.floor(this.save.essence).toLocaleString()}</span>`;
+    const q = this.save.quest;
+    $('questText').innerHTML = this.currentObjectiveHtml();
+    $('questTitle').textContent = q === 'done' ? '새벽의 등대 여정' : '무인도의 여정 (1)';
+    this.drawMinimap();
+  }
+  drawMinimap(): void {
+    const cv = $('minimap') as HTMLCanvasElement;
+    const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height;
+    const region = this.currentRegion();
+    const art = this.mapArt(region.id);
+    const sx = (x: number) => (x / WORLD_W) * W;
+    const sy = (y: number) => ((y - region.y0) / (region.y1 - region.y0)) * H;
+    ctx.clearRect(0, 0, W, H);
+    const g = ctx.createLinearGradient(0, 0, W * 0.3, H);
+    g.addColorStop(0, art.ground); g.addColorStop(1, art.ground2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // real decor silhouettes (same coordinate transform as region map)
+    for (const d of this.decorPts) {
+      if (d.y < region.y0 || d.y >= region.y1) continue;
+      if (d.key === 'obj-tree' || d.key === 'obj-pine' || d.key === 'obj-bush') {
+        ctx.fillStyle = region.id === 'snow' ? '#5d84a5' : region.id === 'dungeon' ? '#6b4fa1' : '#1f5c38';
+        const x = sx(d.x), y = sy(d.y);
+        ctx.beginPath(); ctx.moveTo(x - 7, y + 6); ctx.lineTo(x, y - 10); ctx.lineTo(x + 7, y + 6); ctx.closePath(); ctx.fill();
+      } else if (d.key === 'obj-rock') {
+        ctx.fillStyle = 'rgba(90,100,110,.9)';
+        ctx.beginPath(); ctx.ellipse(sx(d.x), sy(d.y), 6, 4.5, 0, 0, 7); ctx.fill();
+      } else if (d.key === 'obj-cottage' || d.key === 'obj-lighthouse') {
+        ctx.fillStyle = '#f0e2c4'; ctx.fillRect(sx(d.x) - 6, sy(d.y) - 5, 12, 10);
+        ctx.fillStyle = '#a8542e'; ctx.beginPath();
+        ctx.moveTo(sx(d.x) - 8, sy(d.y) - 5); ctx.lineTo(sx(d.x), sy(d.y) - 13); ctx.lineTo(sx(d.x) + 8, sy(d.y) - 5);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+    if (region.id === 'meadow') {
+      ctx.fillStyle = '#6db8d8'; ctx.beginPath();
+      ctx.ellipse(sx(1060), sy(2070), sx(210), (210 / (region.y1 - region.y0)) * H, 0, 0, 7); ctx.fill();
+    }
+    const target = this.questTarget();
+    const badge = (x: number, y: number, fill: string, glyph: string, r = 13) => {
+      ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = `bold ${r + 3}px Malgun Gothic, sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(glyph, x, y + 1);
+    };
+    for (const poi of this.pois) {
+      if (!poi.alive || poi.regionId !== region.id) continue;
+      if (poi === target) continue;
+      if (poi.kind === 'boss') badge(sx(poi.x), sy(poi.y), '#c0392b', '⚔', 14);
+      else if (poi.kind === 'portal' || poi.kind === 'dungeon') badge(sx(poi.x), sy(poi.y), '#2470a8', '◆', 12);
+      else if (poi.kind === 'npc') badge(sx(poi.x), sy(poi.y), '#b8860b', '!', 11);
+    }
+    if (target && target.regionId === region.id) {
+      badge(sx(target.x), sy(target.y), '#e8a33d', '★', 15);
+    }
+    // player direction arrow at real position
+    const px = sx(this.hero.x), py = sy(this.hero.y);
+    ctx.save(); ctx.translate(px, py); ctx.rotate(this.heroAngle + Math.PI / 2);
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#274b8f'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, -17); ctx.lineTo(11, 12); ctx.lineTo(0, 6); ctx.lineTo(-11, 12);
+    ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = 'rgba(20,32,26,.72)';
+    ctx.beginPath(); ctx.arc(W - 17, 17, 13, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 15px Malgun Gothic, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('N', W - 17, 18);
+    const localName = region.id === 'meadow'
+      ? (this.hero.x > 1020 && this.hero.y < 1120 ? '등대 유적' : this.hero.y < 1080 ? '새벽 마을' : '새벽 초원')
+      : region.name;
+    $('regionLabel').textContent = `${localName} · 권장 Lv.${region.recommendedLevel}`;
+  }
+  // QA-032: 'panel' = full-height management menu, 'dialog' = short
+  // content-height result/confirm popup (never full screen).
+  showModal(title: string, html: string, kind: 'panel' | 'dialog' = 'panel'): void {
+    // preserve scroll position when re-rendering the same panel
+    // (e.g. repeated companion enhance clicks must not jump to top)
+    const body = $('modalBody');
+    const samePanel = kind === 'panel' && this.modalOpen() && $('modalTitle').textContent === title;
+    const prevScroll = samePanel ? body.scrollTop : 0;
+    $('modal').classList.remove('mapModal');
+    $('modalTitle').textContent = title;
+    body.innerHTML = html;
+    const modal = $('modal');
+    modal.classList.toggle('modal-dialog', kind === 'dialog');
+    modal.style.display = 'flex';
+    body.scrollTop = prevScroll;
+    if (prevScroll > 0) requestAnimationFrame(() => { body.scrollTop = prevScroll; });
+  }
+  hideModal(): void {
+    $('modal').style.display = 'none';
+    this.hideItemSheet();
+    document.querySelectorAll('.navBtn').forEach(b =>
+      b.classList.toggle('active', (b as HTMLElement).dataset.nav === 'explore'));
+    // QA-035: a battle result that waited behind this menu shows now.
+    if (this.pendingResult && !this.inBattle) {
+      const pending = this.pendingResult; this.pendingResult = null;
+      if (pending.token === this.resultToken) pending.show();
+    }
+  }
+  hideItemSheet(): void {
+    const sheet = document.getElementById('itemSheet');
+    if (sheet) { sheet.classList.remove('open'); sheet.innerHTML = ''; }
+  }
+  // QA-034: party/equipment/class/skill/economy changes are blocked while a
+  // battle snapshot is running; menus stay readable. Returns true if blocked.
+  battleLocked(action: string): boolean {
+    if (!this.inBattle) return false;
+    this.toast(`전투 중에는 ${action} 변경 불가 · 전투 종료 후 적용 가능`);
+    return true;
+  }
+  battleNoticeHtml(): string {
+    return this.inBattle
+      ? '<div class="battleNotice">전투 중 — 파티·장비·직업·스킬 변경은 전투 종료 후 적용할 수 있다. (읽기만 가능)</div>'
+      : '';
+  }
+  // QA-035: schedule a battle-end result; stale tokens are dropped and the
+  // result waits instead of covering an open menu or a new battle.
+  scheduleResult(delayMs: number, show: () => void): void {
+    const token = ++this.resultToken;
+    window.setTimeout(() => {
+      if (token !== this.resultToken) return; // superseded by newer state
+      if (this.inBattle || this.modalOpen()) {
+        this.pendingResult = { token, show };
+        this.toast('전투 결과 대기 중 — 메뉴를 닫으면 표시된다 (보상은 이미 지급됨)');
+        return;
+      }
+      show();
+    }, delayMs);
+  }
+  invalidatePendingResult(): void {
+    this.resultToken++;
+    this.pendingResult = null;
+  }
+  modalOpen(): boolean { return $('modal').style.display === 'flex'; }
+  tabsHtml(active: string, tabs: Array<[string, string]>): string {
+    return `<div class="tabs">${tabs.map(([id, label]) =>
+      `<button class="tabBtn ${active === id ? 'active' : ''}" data-tab="${id}">${label}</button>`).join('')}</div>`;
+  }
+  bindTabs(fn: (id: string) => void): void {
+    document.querySelectorAll('[data-tab]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => fn((b as HTMLElement).dataset.tab!);
+    });
+  }
+  skillIconSvg(id: string): string {
+    const paths: Record<string, string> = {
+      whirl: '<path d="M20 12a8 8 0 11-2.3-5.6M20 3v5h-5"/>',
+      heavy: '<path d="M5 19L17 7M14 4l6 6-3 1-4-4z"/>',
+      heal: '<path d="M12 3v18M5 10h14M7 21c3-2 7-2 10 0"/>',
+      dawnblade: '<path d="M4 18h16M6 18a6 6 0 0112 0M12 5V3M5 8l-1.5-1.5M19 8l1.5-1.5"/>',
+      firering: '<path d="M12 3c2 4 6 6 6 10a6 6 0 11-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-2 0-4 0-6z"/>',
+      frostbolt: '<path d="M12 3v18M5 7l14 10M19 7L5 17M12 3l-2 3M12 3l2 3M12 21l-2-3M12 21l2-3"/>',
+      manashield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',
+      meteor: '<circle cx="16" cy="16" r="4.5"/><path d="M13 13L4 4M16 10L9 3M10 16L3 9"/>',
+      shieldbash: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 12h6"/>',
+      tauntwall: '<path d="M4 20V9l4 3V9l4 3V9l4 3V9l4 3v8zM4 20h16"/>',
+      holylight: '<circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.5 5.5l2 2M16.5 16.5l2 2M18.5 5.5l-2 2M7.5 16.5l-2 2"/>',
+      judgement: '<path d="M12 4v13M6 7h12M6 7l-3 6a4 4 0 006 0zM18 7l-3 6a4 4 0 006 0zM8 21h8"/>',
+      multishot: '<path d="M4 20L18 6M14 5h5v5M4 14L14 4M10 4h4v4M10 20L20 10M16 10h4v4"/>',
+      pierce: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+      windstep: '<path d="M3 8h11a3 3 0 10-3-3M2 13h15a3 3 0 11-3 3M4 18h7"/>',
+      arrowrain: '<path d="M6 3v10M3.5 10L6 13l2.5-3M12 3v13M9.5 13L12 16l2.5-3M18 3v10M15.5 10L18 13l2.5-3"/>',
+      basic: '<path d="M5 19L17 7M14 4l6 6-3 1-4-4zM5 15l4 4"/>',
+    };
+    return `<svg viewBox="0 0 24 24">${paths[id] ?? '<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>'}</svg>`;
+  }
+  // QA-033 (Phase 7.1-B): defId-specific item art. Same slot items differ by
+  // silhouette, material palette and motif so they are identifiable by shape,
+  // not colour alone. Reused by equipped summary, bag grid and detail sheet.
+  itemIconSvg(slot: string, defId = ''): string {
+    // [blade/body, shade, accent, motif] per defId
+    const A: Record<string, [string, string, string, string]> = {
+      sword1: ['#cfd8c8', '#7d8b74', '#5d9c4a', 'leaf'], sword2: ['#dfe9f5', '#7d93ad', '#57b6e8', 'rune'],
+      staff1: ['#a9743f', '#6e4520', '#7ac74f', 'sprout'], bow1: ['#b07f45', '#6e4520', '#a8dcff', 'wind'],
+      armor1: ['#a9743f', '#6e4520', '#d9b380', 'stitch'], armor2: ['#8fb0d4', '#4d6b8f', '#ffd97a', 'lighthouse'],
+      helm1: ['#a9743f', '#6e4520', '#d9b380', 'cap'], helm2: ['#c8d9ec', '#6d87a5', '#ffd97a', 'plume'],
+      boots1: ['#9a6a38', '#5f3d1c', '#c9a24d', 'strap'], boots2: ['#7d93ad', '#43586e', '#ffd97a', 'wing'],
+      ring1: ['#c9d6c0', '#7d8b74', '#9fe8ff', 'drop'], ring2: ['#e8c15a', '#9a7414', '#57b6e8', 'rune'],
+      neck1: ['#e8c15a', '#9a7414', '#ff9fb8', 'flower'], neck2: ['#e8c15a', '#9a7414', '#ffd97a', 'lighthouse'],
+      forestSword: ['#b9d9a8', '#4d7a3a', '#7ac74f', 'vine'], forestArmor: ['#5d8a4a', '#2e4d26', '#a8dc8a', 'moss'],
+      forestHelm: ['#6d9a52', '#33512a', '#ffd97a', 'crownLeaf'], forestBoots: ['#5d7a42', '#2e4222', '#a8dc8a', 'vine'],
+      desertSword: ['#f2d492', '#b9853d', '#ff9a3d', 'sun'], desertArmor: ['#e8c15a', '#9a7414', '#fff0c0', 'sun'],
+      desertHelm: ['#f2d492', '#b9853d', '#ff9a3d', 'sunCrown'], desertBoots: ['#d9a85c', '#8a5f24', '#fff0c0', 'wing'],
+      snowSword: ['#cfeeff', '#6da8cc', '#ffffff', 'ice'], snowArmor: ['#b8d4e8', '#5d84a5', '#ffffff', 'snow'],
+      snowHelm: ['#dceef8', '#7da8c4', '#ffffff', 'iceCrown'], snowBoots: ['#a8c8de', '#4d6b84', '#ffffff', 'fur'],
+      abyssSword: ['#554a78', '#171226', '#b678e8', 'abyssRune'], abyssArmor: ['#5a4e7d', '#1d1830', '#b678e8', 'abyssRune'],
+      abyssHelm: ['#4d426e', '#141020', '#c99aff', 'darkCrown'], abyssBoots: ['#453a63', '#120e1e', '#b678e8', 'void'],
+      abyssRing: ['#6a5896', '#1d1830', '#c99aff', 'abyssRune'], abyssNeck: ['#e8c15a', '#8a5f24', '#ffe9a8', 'lighthouse'],
+    };
+    const [c, d, a, motif] = A[defId] ?? ['#cfd8e4', '#6d7d90', '#ffd97a', 'rune'];
+    const kind = slot === 'weapon'
+      ? (/staff|wand/i.test(defId) ? 'staff' : /bow/i.test(defId) ? 'bow' : 'sword')
+      : slot;
+    const gem = (x: number, y: number, r: number, fill = a) =>
+      `<path d="M${x} ${y - r} L${x + r * 0.8} ${y} L${x} ${y + r} L${x - r * 0.8} ${y} Z" fill="${fill}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>`;
+    const emblem = (x: number, y: number) => {
+      switch (motif) {
+        case 'sun': case 'sunCrown': return `<circle cx="${x}" cy="${y}" r="4.6" fill="${a}"/><path d="M${x} ${y - 8}v3M${x} ${y + 5}v3M${x - 8} ${y}h3M${x + 5} ${y}h3M${x - 6} ${y - 6}l2 2M${x + 4} ${y + 4}l2 2M${x + 6} ${y - 6}l-2 2M${x - 4} ${y + 4}l-2 2" stroke="${a}" stroke-width="1.8" stroke-linecap="round"/>`;
+        case 'snow': case 'ice': case 'iceCrown': return `<path d="M${x} ${y - 7}v14M${x - 6} ${y - 3.5}l12 7M${x + 6} ${y - 3.5}l-12 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="1.8" fill="#dff3ff"/>`;
+        case 'leaf': case 'vine': case 'moss': case 'crownLeaf': case 'sprout':
+          return `<path d="M${x} ${y + 6} C ${x - 7} ${y} ${x - 4} ${y - 7} ${x + 5} ${y - 7} C ${x + 6} ${y + 2} ${x + 4} ${y + 6} ${x} ${y + 6} Z" fill="${a}"/><path d="M${x} ${y + 6} C ${x} ${y} ${x + 2} ${y - 3} ${x + 5} ${y - 7}" fill="none" stroke="${d}" stroke-width="1.4"/>`;
+        case 'lighthouse': return `<path d="M${x - 3} ${y + 7} L${x - 1.6} ${y - 3} h3.2 L${x + 3} ${y + 7} Z" fill="#f4ead2" stroke="${d}"/><path d="M${x - 2.4} ${y + 2} h4.8" stroke="#c0392b" stroke-width="2.4"/><circle cx="${x}" cy="${y - 5.4}" r="2.6" fill="${a}"/><path d="M${x - 8} ${y - 7} L${x - 3} ${y - 5.4} M${x + 8} ${y - 7} L${x + 3} ${y - 5.4}" stroke="${a}" stroke-width="1.6" stroke-linecap="round"/>`;
+        case 'abyssRune': case 'darkCrown': case 'void':
+          return `<path d="M${x} ${y - 7} L${x + 5} ${y} L${x} ${y + 7} L${x - 5} ${y} Z" fill="none" stroke="${a}" stroke-width="1.9"/><path d="M${x} ${y - 7}v14M${x - 5} ${y}h10" stroke="${a}" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="1.7" fill="${a}"/>`;
+        case 'flower': return `<circle cx="${x}" cy="${y - 4}" r="3" fill="${a}"/><circle cx="${x - 4}" cy="${y}" r="3" fill="${a}"/><circle cx="${x + 4}" cy="${y}" r="3" fill="${a}"/><circle cx="${x}" cy="${y + 4}" r="3" fill="${a}"/><circle cx="${x}" cy="${y}" r="2.2" fill="#ffe9a8"/>`;
+        default: return gem(x, y, 5);
+      }
+    };
+    let body = '';
+    if (kind === 'sword') {
+      const curved = motif === 'vine' || motif === 'leaf';
+      const crystal = motif === 'ice';
+      const dark = motif === 'abyssRune';
+      body = curved
+        ? `<path d="M14 34 C 24 26 34 15 40 4 C 41 16 34 30 22 38 Z" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M18 33 C 26 26 33 17 38 8" fill="none" stroke="${a}" stroke-width="1.6"/>`
+        : crystal
+          ? `<path d="M17 33 L38 5 L41 12 L24 37 Z" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M38 5 L27 26 L24 37 M27 26 L41 12" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M31 15 l3 5 M26 22 l4 3" stroke="#fff" stroke-width="1.4"/>`
+          : dark
+            ? `<path d="M16 34 L36 6 L42 4 L40 12 L24 36 Z" fill="${c}" stroke="${a}" stroke-width="1.5"/><path d="M24 30 l4-2 M28 24 l4-2 M32 18 l4-2" stroke="${a}" stroke-width="1.8"/>`
+            : `<path d="M16 34 L37 7 L42 4 L40 13 L23 36 Z" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M21 32 L37 11" stroke="${d}" stroke-width="1.4" opacity=".65"/>`;
+      body += `<path d="M12 30 L20 38" stroke="${a}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M13 37 L7 43" stroke="#5f3d1c" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M11 35 l3 3 M9 38 l3 3" stroke="#d9b380" stroke-width="1.5"/>${gem(6, 44, 3.4)}`;
+      if (motif === 'sun') body += emblem(33, 15);
+      if (motif === 'rune') body += `<path d="M29 20 l3-4 M30 23 l4-1" stroke="${a}" stroke-width="1.8"/>`;
+    } else if (kind === 'staff') {
+      body = `<path d="M14 44 L30 16" stroke="${c}" stroke-width="4.6" stroke-linecap="round"/>
+        <path d="M18 36 l4 2 M22 28 l4 2" stroke="${d}" stroke-width="1.8"/>
+        <circle cx="34" cy="11" r="7.5" fill="${a}" stroke="#eaffea" stroke-width="1.6"/>
+        <path d="M34 4 C 31 8 31 12 34 15 C 37 12 37 8 34 4 Z" fill="#2e6b34"/>
+        <path d="M27 8 C 24 5 20 5 18 8 C 21 11 25 11 27 8 Z" fill="#5d9c4a"/>`;
+    } else if (kind === 'bow') {
+      body = `<path d="M15 4 C 6 16 6 32 15 44" fill="none" stroke="${c}" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M15 4 L15 44" stroke="#f2ead8" stroke-width="1.4"/>
+        <path d="M13 24 H40 M34 19 L41 24 L34 29" fill="none" stroke="#e8eef5" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M16 20 l-5-4 M16 28 l-5 4" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`;
+    } else if (kind === 'helmet') {
+      if (motif === 'cap') body = `<path d="M10 30 a14 12 0 0128 0 Z" fill="${c}" stroke="${d}" stroke-width="1.8"/><path d="M6 31 h36" stroke="${d}" stroke-width="4.4" stroke-linecap="round"/><path d="M24 18 v11 M15 21 l3 9 M33 21 l-3 9" stroke="${d}" stroke-width="1.5"/>`;
+      else if (motif.includes('Crown') || motif === 'darkCrown') {
+        const spikes = motif === 'iceCrown' ? 'M9 36 L11 14 L18 26 L24 8 L30 26 L37 14 L39 36 Z'
+          : motif === 'darkCrown' ? 'M8 37 L10 12 L17 24 L21 16 L24 6 L27 16 L31 24 L38 12 L40 37 Z'
+          : motif === 'sunCrown' ? 'M8 37 L12 16 L18 27 L24 10 L30 27 L36 16 L40 37 Z'
+          : 'M8 37 L11 18 L18 28 L24 14 L30 28 L37 18 L40 37 Z';
+        body = `<path d="${spikes}" fill="${c}" stroke="${d}" stroke-width="1.8"/><rect x="8" y="35" width="32" height="6" rx="2" fill="${d}"/>${gem(24, 30, 4)}${gem(14, 32, 2.6)}${gem(34, 32, 2.6)}`;
+      } else body = `<path d="M9 36 a15 15 0 0130 0 v4 H9 Z" fill="${c}" stroke="${d}" stroke-width="1.8"/>
+        <path d="M24 21 C 24 12 30 7 38 6 C 34 12 30 17 24 21 Z" fill="${a}"/>
+        <path d="M17 40 V29 M24 40 V27 M31 40 V29" stroke="${d}" stroke-width="2.4"/><rect x="8" y="38" width="32" height="4" rx="2" fill="${d}"/>`;
+    } else if (kind === 'armor') {
+      body = `<path d="M16 7 L8 12 L12 21 V41 H36 V21 L40 12 L32 7 A8 6 0 0124 12 A8 6 0 0116 7 Z" fill="${c}" stroke="${d}" stroke-width="1.9"/>
+        <path d="M12 21 L24 27 L36 21 M24 27 V41" fill="none" stroke="${d}" stroke-width="1.5" opacity=".7"/>
+        <path d="M14 36 h20" stroke="${d}" stroke-width="2.6"/>${emblem(24, 24)}`;
+      if (motif === 'stitch') body += `<path d="M15 14 l4 4 M33 14 l-4 4 M15 33 l4-3 M33 33 l-4-3" stroke="${a}" stroke-width="1.6"/>`;
+      if (motif === 'moss') body += `<circle cx="15" cy="16" r="3.4" fill="${a}" opacity=".8"/><circle cx="34" cy="33" r="3" fill="${a}" opacity=".8"/>`;
+    } else if (kind === 'boots') {
+      body = `<path d="M15 5 h13 v20 l13 6 v9 H8 v-8 l7-6 Z" fill="${c}" stroke="${d}" stroke-width="1.9"/>
+        <rect x="13" y="4" width="17" height="7" rx="2.5" fill="${motif === 'fur' ? '#f4fbff' : d}"/>
+        <path d="M8 40 h33" stroke="${d}" stroke-width="3.4"/><path d="M15 17 h13 M15 23 h13" stroke="${a}" stroke-width="2"/>`;
+      if (motif === 'wing') body += `<path d="M14 20 C 7 16 4 10 5 5 C 10 8 14 13 15 18 Z" fill="${a}"/>`;
+      if (motif === 'vine') body += `<path d="M16 30 C 22 26 28 28 34 33" fill="none" stroke="${a}" stroke-width="2"/><circle cx="25" cy="27" r="2.6" fill="${a}"/>`;
+      if (motif === 'void') body += emblem(24, 31);
+    } else if (kind === 'ring') {
+      body = `<circle cx="24" cy="30" r="12" fill="none" stroke="${c}" stroke-width="5"/>
+        <path d="M15 23 a12 12 0 019-5" fill="none" stroke="#fff6d8" stroke-width="2" opacity=".8"/>${emblem(24, 13)}`;
+    } else { // necklace
+      body = `<path d="M9 6 A17 17 0 0039 6" fill="none" stroke="${c}" stroke-width="2.6"/>
+        <circle cx="13" cy="14" r="1.8" fill="${c}"/><circle cx="35" cy="14" r="1.8" fill="${c}"/>${emblem(24, 30)}`;
+    }
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
+  }
+
+  bindUi(): void {
+    const title = document.getElementById('titleScreen');
+    if (title) {
+      if (new URLSearchParams(location.search).get('qa') === '1') { title.style.display = 'none'; document.body.classList.remove('title-on'); }
+      const start = document.getElementById('titleStart');
+      if (start) start.onclick = () => {
+        sfx.ensure(); sfx.startBgm(); sfx.quest();
+        title.classList.add('hide'); document.body.classList.remove('title-on');
+        window.setTimeout(() => { title.style.display = 'none'; }, 600);
+      };
+    }
+    const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); }; }
+    $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.hideModal(); };
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const sheet = document.getElementById('itemSheet');
+      if (sheet?.classList.contains('open')) { this.hideItemSheet(); return; }
+      if (this.modalOpen()) this.hideModal();
+    });
+    document.querySelectorAll('.navBtn').forEach(btn => {
+      (btn as HTMLButtonElement).onclick = () => {
+        sfx.ensure(); sfx.tone(520, 0.08, 'sine', 0.06);
+        const nav = (btn as HTMLElement).dataset.nav;
+        document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b === btn));
+        if (nav === 'explore') this.hideModal();
+        else if (nav === 'hero') this.showHeroPanel();
+        else if (nav === 'bag') this.showBagPanel();
+        else if (nav === 'party') this.showPartyPanel();
+        else if (nav === 'quest') { if (this.questTab === 'travel') this.questTab = 'main'; this.showQuestPanel(); }
+        else if (nav === 'settings') this.showSettingsPanel();
+        else if (nav === 'online') this.showOnlinePanel();
+      };
+    });
+    $('questChip').onclick = () => {
+      if (this.moveTarget || this.interactWait) { this.moveTarget = null; this.questMove = false; this.interactWait = false; this.toast('자동 이동 취소'); return; }
+      const target = this.questTarget();
+      if (target) { this.questMove = true; this.interactWait = false; this.moveTarget = { x: target.x, y: target.y + 70 }; this.toast('목표로 이동 중 · 다시 누르면 취소'); }
+    };
+    ($('interactLabel') as HTMLButtonElement).onclick = () => { this.interactWait = false; this.questMove = false; if (this.nearPoi) this.interact(this.nearPoi); };
+    ($('speedBtn') as HTMLButtonElement).onclick = (e) => {
+      this.battleSpeed = this.battleSpeed === 1 ? 2 : this.battleSpeed === 2 ? 3 : 1;
+      (e.target as HTMLButtonElement).textContent = `배속 x${this.battleSpeed}`;
+    };
+    ($('autoBtn') as HTMLButtonElement).onclick = (e) => {
+      this.autoBattle = !this.autoBattle; this.save.autoBattle = this.autoBattle; this.persist();
+      (e.target as HTMLButtonElement).textContent = this.autoBattle ? '오토 ON' : '오토 OFF';
+      this.toast(this.autoBattle ? '자동 전투 켜짐' : '수동 전투: 스킬을 눌러 공격');
+    };
+    ($('fleeBtn') as HTMLButtonElement).onclick = () => this.tryFlee();
+    this.rebuildSkillButtons();
+  }
+  rebuildSkillButtons(): void {
+    const wrap = $('battleBtns');
+    wrap.innerHTML = '';
+    const basic = document.createElement('button');
+    basic.className = 'skillBtn'; basic.id = 'skill-basic';
+    basic.innerHTML = `<span class="ic">${this.skillIconSvg('basic')}</span><span class="nm">기본 공격</span>`;
+    basic.onclick = () => this.queueSkill('basic');
+    wrap.appendChild(basic);
+    for (const sk of this.equippedSkills()) {
+      const b = document.createElement('button');
+      b.className = 'skillBtn'; b.id = `skill-${sk.id}`;
+      b.innerHTML = `<span class="ic">${this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
+      b.onclick = () => this.queueSkill(sk.id);
+      wrap.appendChild(b);
+    }
+  }
+  questTarget(): Poi | null {
+    const q = this.save.quest;
+    if (q === 'talk') return this.pois.find(p => p.kind === 'npc') ?? null;
+    if (q === 'hunt') return this.pois.find(p => p.kind === 'monster' && p.alive) ?? null;
+    if (q === 'boss') return this.pois.find(p => p.kind === 'boss') ?? null;
+    if (q === 'light') return this.pois.find(p => p.kind === 'lighthouse') ?? null;
+    const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
+    if (!next) return this.pois.find(p => p.kind === 'dungeon') ?? null;
+    if (this.currentRegion().id !== next.id) {
+      return this.pois.find(p => p.kind === 'portal' && p.regionId === this.currentRegion().id) ?? null;
+    }
+    return this.pois.find(p => p.kind === 'boss' && p.regionId === next.id && p.alive) ?? null;
+  }
+
+  currentObjectiveHtml(): string {
+    const q = this.save.quest;
+    return q === 'hunt'
+      ? `${QUEST_TEXT[q]} <b>${Math.min(this.save.hunt, HUNT_GOAL)}/${HUNT_GOAL}</b>`
+      : q === 'done' ? this.mainObjectiveText() : QUEST_TEXT[q];
+  }
+  mainObjectiveText(): string {
+    const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
+    if (!next) return '심연 던전을 반복 탐사하자';
+    const boss = MONSTERS[next.bossId];
+    return this.currentRegion().id === next.id
+      ? `${next.name}: ${boss.name} 처치`
+      : `${next.name}(으)로 이동해 ${boss.name} 처치`;
+  }
+  showRegionBanner(name: string, sub: string): void {
+    const el = document.getElementById('regionBanner'); if (!el) return;
+    el.querySelector('.rbName')!.textContent = name;
+    el.querySelector('.rbSub')!.textContent = sub;
+    el.classList.add('show');
+    window.setTimeout(() => el.classList.remove('show'), 2100);
+  }
+  travelTo(id: RegionId): void {
+    if (this.inBattle) { this.toast('전투 중에는 이동할 수 없다'); return; }
+    this.invalidatePendingResult();
+    const region = regionById(id);
+    if (!region) { this.toast('알 수 없는 지역이다'); return; }
+    if (!this.unlocked().includes(id)) {
+      this.toast(`잠김: ${region.unlockText} 후 개방`);
+      return;
+    }
+    this.hero.setPosition(region.entrance.x, region.entrance.y);
+    this.moveTarget = null;
+    this.pet.setPosition(region.entrance.x - 48, region.entrance.y + 10);
+    this.followers.forEach((f, i) => f.img.setPosition(region.entrance.x - 62 - i * 44, region.entrance.y + 12 + i * 6));
+    if (!this.save.visitedRegions.includes(id)) this.save.visitedRegions.push(id);
+    this.save.counters.regionsVisited = this.save.visitedRegions.length;
+    this.resetFog(region);
+    this.eraseFog(region.entrance.x, region.entrance.y, 1.6);
+    this.cameras.main.setBounds(0, region.y0, WORLD_W, region.y1 - region.y0);
+    this.cameras.main.centerOn(region.entrance.x, region.entrance.y);
+    sfx.quest(); this.hideModal(); this.persist(); this.refreshHud();
+    this.showRegionBanner(region.name, `권장 Lv.${region.recommendedLevel}`);
+  }
+  questProgress(counter: string): number {
+    if (counter.startsWith('boss_')) return this.save.clearedBosses[counter.slice(5)] ? 1 : 0;
+    return this.save.counters[counter] ?? 0;
+  }
+  claimQuest(id: string): void {
+    if (this.battleLocked('퀘스트 보상 수령')) return;
+    const quest = QUESTS.find(q => q.id === id); if (!quest) return;
+    if (!questReady(this.questProgress(quest.counter), quest.goal, this.save.claimedQuests.includes(id))) {
+      this.toast('아직 완료하지 못한 퀘스트다'); return;
+    }
+    this.save.claimedQuests.push(id);
+    this.save.gold += quest.gold; this.save.essence += quest.essence;
+    const lv = gainExp(this.save.level, this.save.exp, quest.exp);
+    this.save.level = lv.level; this.save.exp = lv.exp;
+    if (lv.levelsGained > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; sfx.levelUp(); }
+    sfx.coin(); this.persist(); this.refreshHud(); this.showQuestPanel();
+    this.toast(`퀘스트 보상 수령! 골드 +${quest.gold}`);
+  }
+  showMapPanel(): void { this.questTab = 'travel'; this.showQuestPanel(); }
+  // ===== QA-028 / Phase 7.1-C: world map, region map, minimap =====
+  // Data-driven art metadata: adding a Phase 8 region = one REGIONS entry
+  // plus one MAP_ART entry; no map code changes. World map is a schematic
+  // (1080x1440, 3:4); region map/minimap use real world coordinates.
+  mapArt(id: string): { ground: string; ground2: string; accent: string; node: [number, number] } {
+    const art: Record<string, { ground: string; ground2: string; accent: string; node: [number, number] }> = {
+      meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.42, 0.16] },
+      forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.62, 0.36] },
+      desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.38, 0.55] },
+      snow: { ground: '#dceef8', ground2: '#9fc6de', accent: '#ffffff', node: [0.60, 0.73] },
+      dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.46, 0.90] },
+    };
+    return art[id] ?? art.meadow;
+  }
+  seeded(seed: number): () => number {
+    let s = seed >>> 0;
+    return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  drawMapLandmark(ctx: CanvasRenderingContext2D, kind: string, x: number, y: number, s: number, accent: string): void {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.lineJoin = 'round';
+    if (kind === 'tree' || kind === 'pine') {
+      ctx.fillStyle = '#5f3d1c'; ctx.fillRect(-2.5, 6, 5, 10);
+      ctx.fillStyle = kind === 'pine' ? '#1f5c38' : '#2e7d46';
+      for (const [w, yy] of [[26, 8], [20, -4], [13, -15]] as Array<[number, number]>) {
+        ctx.beginPath(); ctx.moveTo(-w / 2, yy); ctx.lineTo(0, yy - 16); ctx.lineTo(w / 2, yy); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(255,255,255,.28)';
+      ctx.beginPath(); ctx.moveTo(0, -31); ctx.lineTo(5, -19); ctx.lineTo(-1, -19); ctx.closePath(); ctx.fill();
+    } else if (kind === 'house') {
+      ctx.fillStyle = '#f0e2c4'; ctx.fillRect(-17, -4, 34, 22);
+      ctx.fillStyle = '#a8542e'; ctx.beginPath(); ctx.moveTo(-21, -4); ctx.lineTo(0, -21); ctx.lineTo(21, -4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#6e4520'; ctx.fillRect(-4.5, 5, 9, 13);
+      ctx.fillStyle = '#ffd97a'; ctx.fillRect(-13, 2, 7, 7); ctx.fillRect(7, 2, 7, 7);
+    } else if (kind === 'lighthouse') {
+      ctx.fillStyle = '#f4ead2'; ctx.beginPath(); ctx.moveTo(-8, 24); ctx.lineTo(-5, -14); ctx.lineTo(5, -14); ctx.lineTo(8, 24); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#c0392b'; ctx.fillRect(-6.6, -2, 13.2, 7); ctx.fillRect(-7.6, 12, 15.2, 7);
+      ctx.fillStyle = '#3a2c14'; ctx.fillRect(-6, -21, 12, 8);
+      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, -17, 4.6, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,233,168,.75)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-5, -17); ctx.lineTo(-30, -25); ctx.moveTo(5, -17); ctx.lineTo(30, -25); ctx.stroke();
+    } else if (kind === 'ruin') {
+      ctx.fillStyle = '#d9c49a';
+      for (const dx of [-20, -7, 7, 20]) { ctx.fillRect(dx - 3.4, -14, 6.8, 32); ctx.fillRect(dx - 5, -19, 10, 5); }
+      ctx.fillRect(-27, -25, 54, 6);
+      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, -8, 5.5, 0, 7); ctx.fill();
+    } else if (kind === 'peak') {
+      ctx.fillStyle = '#a8c8de'; ctx.beginPath(); ctx.moveTo(-28, 20); ctx.lineTo(0, -26); ctx.lineTo(28, 20); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(-10, -9); ctx.lineTo(0, -26); ctx.lineTo(10, -9); ctx.lineTo(4, -13); ctx.lineTo(0, -8); ctx.lineTo(-5, -13); ctx.closePath(); ctx.fill();
+    } else if (kind === 'crystal') {
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.moveTo(-6, 20); ctx.lineTo(0, -24); ctx.lineTo(7, 20); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.45)';
+      ctx.beginPath(); ctx.moveTo(0, -24); ctx.lineTo(3, 4); ctx.lineTo(0, 20); ctx.lineTo(-3, 2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#7d5fc9';
+      ctx.beginPath(); ctx.moveTo(-18, 20); ctx.lineTo(-12, -8); ctx.lineTo(-5, 20); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(8, 20); ctx.lineTo(15, -4); ctx.lineTo(20, 20); ctx.closePath(); ctx.fill();
+    } else if (kind === 'portal') {
+      ctx.strokeStyle = accent; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.ellipse(0, 0, 13, 20, 0, 0, 7); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 0, 7.5, 14, 0, 0, 7); ctx.stroke();
+    } else if (kind === 'rock') {
+      ctx.fillStyle = '#8d99a6'; ctx.beginPath();
+      ctx.moveTo(-18, 14); ctx.lineTo(-10, -8); ctx.lineTo(4, -15); ctx.lineTo(18, 2); ctx.lineTo(15, 14); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath();
+      ctx.moveTo(-10, -8); ctx.lineTo(4, -15); ctx.lineTo(8, -2); ctx.lineTo(-4, 0); ctx.closePath(); ctx.fill();
+    } else if (kind === 'dune') {
+      ctx.strokeStyle = 'rgba(154,116,20,.55)'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-30, 8); ctx.quadraticCurveTo(-8, -10, 16, 2); ctx.quadraticCurveTo(26, 7, 34, 4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-24, 18); ctx.quadraticCurveTo(0, 4, 28, 15); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  paintWorldMap(cv: HTMLCanvasElement): void {
+    const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height;
+    const sea = ctx.createLinearGradient(0, 0, 0, H);
+    sea.addColorStop(0, '#7fb3b0'); sea.addColorStop(1, '#3d7a80');
+    ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
+    const rnd = this.seeded(20261227);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (let i = 0; i < 90; i++) {
+      const x = rnd() * W, y = rnd() * H, r = 14 + rnd() * 26;
+      ctx.beginPath(); ctx.arc(x, y, r, Math.PI * 0.15, Math.PI * 0.7); ctx.stroke();
+    }
+    // island silhouette (organic, not stacked rectangles)
+    const island = new Path2D();
+    island.moveTo(W * 0.30, H * 0.035);
+    island.bezierCurveTo(W * 0.62, H * 0.01, W * 0.86, H * 0.10, W * 0.84, H * 0.26);
+    island.bezierCurveTo(W * 0.82, H * 0.42, W * 0.90, H * 0.55, W * 0.80, H * 0.70);
+    island.bezierCurveTo(W * 0.72, H * 0.84, W * 0.82, H * 0.94, W * 0.60, H * 0.975);
+    island.bezierCurveTo(W * 0.38, H * 1.0, W * 0.16, H * 0.94, W * 0.18, H * 0.80);
+    island.bezierCurveTo(W * 0.20, H * 0.66, W * 0.10, H * 0.55, W * 0.16, H * 0.40);
+    island.bezierCurveTo(W * 0.21, H * 0.27, W * 0.12, H * 0.10, W * 0.30, H * 0.035);
+    ctx.save(); ctx.clip(island);
+    // terrain zones as overlapping organic blobs in progression order
+    REGIONS.forEach((r, i) => {
+      const art = this.mapArt(r.id);
+      const cy = H * (0.10 + i * 0.20);
+      const g = ctx.createRadialGradient(W * 0.5, cy, 60, W * 0.5, cy, W * 0.62);
+      g.addColorStop(0, art.ground); g.addColorStop(1, art.ground2);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(W * (i % 2 ? 0.56 : 0.44), cy, W * 0.46, H * 0.125, (i % 2 ? -1 : 1) * 0.10, 0, 7);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(W * (i % 2 ? 0.34 : 0.66), cy + H * 0.045, W * 0.30, H * 0.085, 0.2, 0, 7);
+      ctx.fill();
+    });
+    // terrain texture + landmarks per zone
+    const marks: Record<string, string[]> = {
+      meadow: ['tree', 'tree', 'house', 'house', 'lighthouse', 'tree'],
+      forest: ['pine', 'pine', 'pine', 'tree', 'pine', 'pine'],
+      desert: ['dune', 'ruin', 'dune', 'rock', 'dune', 'ruin'],
+      snow: ['peak', 'pine', 'peak', 'rock', 'pine', 'peak'],
+      dungeon: ['crystal', 'rock', 'portal', 'crystal', 'rock', 'crystal'],
+    };
+    REGIONS.forEach((r, i) => {
+      const art = this.mapArt(r.id);
+      const cy = H * (0.10 + i * 0.20);
+      const zr = this.seeded(1000 + i * 77);
+      for (let k = 0; k < 46; k++) {
+        ctx.fillStyle = k % 3 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.10)';
+        ctx.beginPath();
+        ctx.ellipse(W * (0.16 + zr() * 0.68), cy + (zr() - 0.5) * H * 0.19,
+          8 + zr() * 30, 4 + zr() * 10, zr() * 3, 0, 7);
+        ctx.fill();
+      }
+      if (r.id === 'forest') { // fog wisps
+        ctx.fillStyle = 'rgba(230,245,240,.30)';
+        for (let k = 0; k < 7; k++) {
+          ctx.beginPath();
+          ctx.ellipse(W * (0.24 + zr() * 0.52), cy + (zr() - 0.5) * H * 0.16, 90 + zr() * 90, 15 + zr() * 12, 0, 0, 7);
+          ctx.fill();
+        }
+      }
+      if (r.id === 'meadow') { // pond
+        ctx.fillStyle = '#6db8d8'; ctx.beginPath();
+        ctx.ellipse(W * 0.70, cy + H * 0.055, 62, 30, -0.3, 0, 7); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 3; ctx.stroke();
+      }
+      marks[r.id].forEach((m, k) => {
+        const x = W * (0.20 + ((k * 37 + i * 13) % 60) / 100);
+        const y = cy + ((k % 3) - 1) * H * 0.052 + (k % 2) * 14;
+        this.drawMapLandmark(ctx, m, x, y, m === 'lighthouse' || m === 'ruin' ? 1.9 : 1.55, art.accent);
+      });
+      if (!this.unlocked().includes(r.id)) {
+        ctx.fillStyle = 'rgba(10,18,26,.30)';
+        ctx.beginPath(); ctx.ellipse(W * 0.5, cy, W * 0.55, H * 0.135, 0, 0, 7); ctx.fill();
+      }
+    });
+    // progression path through nodes (schematic, not walkability)
+    ctx.strokeStyle = 'rgba(255,240,200,.92)'; ctx.lineWidth = 7; ctx.setLineDash([2, 17]);
+    ctx.lineCap = 'round'; ctx.beginPath();
+    REGIONS.forEach((r, i) => {
+      const [nx, ny] = this.mapArt(r.id).node;
+      if (i === 0) ctx.moveTo(nx * W, ny * H);
+      else {
+        const [px, py] = this.mapArt(REGIONS[i - 1].id).node;
+        ctx.quadraticCurveTo(((px + nx) / 2 + (i % 2 ? 0.09 : -0.09)) * W, ((py + ny) / 2) * H, nx * W, ny * H);
+      }
+    });
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+    ctx.strokeStyle = '#e8d9ae'; ctx.lineWidth = 10; ctx.stroke(island);
+    ctx.strokeStyle = 'rgba(90,64,32,.85)'; ctx.lineWidth = 3.5; ctx.stroke(island);
+    // compass rose
+    ctx.save(); ctx.translate(W * 0.90, H * 0.055);
+    ctx.fillStyle = '#fff7dd'; ctx.strokeStyle = '#8a6d2f'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, 34, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#b03a2e'; ctx.beginPath();
+    ctx.moveTo(0, -28); ctx.lineTo(8, 0); ctx.lineTo(-8, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3a2c14'; ctx.font = 'bold 24px Malgun Gothic, sans-serif';
+    ctx.textAlign = 'center'; ctx.fillText('N', 0, 24);
+    ctx.restore();
+  }
+  paintRegionMap(cv: HTMLCanvasElement, region: (typeof REGIONS)[number]): void {
+    const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height;
+    const art = this.mapArt(region.id);
+    const sx = (x: number) => (x / WORLD_W) * W;
+    const sy = (y: number) => ((y - region.y0) / (region.y1 - region.y0)) * H;
+    const g = ctx.createLinearGradient(0, 0, W * 0.3, H);
+    g.addColorStop(0, art.ground); g.addColorStop(1, art.ground2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const rnd = this.seeded(region.y0 + 31);
+    for (let i = 0; i < 80; i++) {
+      ctx.fillStyle = i % 3 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.07)';
+      ctx.beginPath();
+      ctx.ellipse(rnd() * W, rnd() * H, 10 + rnd() * 42, 5 + rnd() * 15, rnd() * 3, 0, 7);
+      ctx.fill();
+    }
+    if (region.id === 'meadow') { // real pond obstacle at (1060,2070)
+      ctx.fillStyle = '#6db8d8'; ctx.beginPath();
+      ctx.ellipse(sx(1060), sy(2070), sx(210), (210 / (region.y1 - region.y0)) * H, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 3; ctx.stroke();
+    }
+    if (region.id === 'forest') {
+      ctx.fillStyle = 'rgba(230,245,240,.26)';
+      for (let i = 0; i < 9; i++) {
+        ctx.beginPath(); ctx.ellipse(rnd() * W, rnd() * H, 70 + rnd() * 90, 13 + rnd() * 12, 0, 0, 7); ctx.fill();
+      }
+    }
+    if (region.id === 'desert') {
+      for (let i = 0; i < 9; i++) this.drawMapLandmark(ctx, 'dune', rnd() * W, rnd() * H, 1.1, art.accent);
+    }
+    // real decor objects at their world coordinates
+    const decorKind: Record<string, string> = {
+      'obj-tree': 'tree', 'obj-pine': 'pine', 'obj-rock': 'rock', 'obj-cottage': 'house',
+      'obj-lighthouse': 'lighthouse', 'obj-bush': 'tree', 'obj-mushroom': 'crystal',
+    };
+    for (const d of this.decorPts) {
+      if (d.y < region.y0 || d.y >= region.y1) continue;
+      const kind = decorKind[d.key]; if (!kind) continue;
+      const s = kind === 'lighthouse' ? 1.5 : kind === 'house' ? 1.35 : 1.05;
+      this.drawMapLandmark(ctx, kind, sx(d.x), sy(d.y), s,
+        region.id === 'dungeon' ? '#c99aff' : '#ffe9a8');
+    }
+    ctx.strokeStyle = 'rgba(232,217,174,.9)'; ctx.lineWidth = 5; ctx.strokeRect(2.5, 2.5, W - 5, H - 5);
+  }
+  mapPoiIcon(kind: string): string {
+    return ({ npc: '!', boss: '⚔', portal: '◆', dungeon: '⬟', lighthouse: '✦',
+      chest: '▣', event: '✧', gather: '❀', statue: '♱', monster: '•' } as Record<string, string>)[kind] ?? '•';
+  }
+  showFullMap(): void {
+    if (!this.mapSelRegion) this.mapSelRegion = this.currentRegion().id;
+    const tab = this.mapTab;
+    const region = this.currentRegion();
+    const target = this.questTarget();
+    const sel = regionById(this.mapSelRegion);
+    const selUnlocked = this.unlocked().includes(sel.id);
+    const selCleared = sel.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[sel.id];
+    const isCurrent = sel.id === region.id;
+    let mapHtml = '';
+    if (tab === 'world') {
+      const nodes = REGIONS.map(r => {
+        const [nx, ny] = this.mapArt(r.id).node;
+        const unlocked = this.unlocked().includes(r.id);
+        const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
+        return `<button class="mapNode ${r.id === sel.id ? 'selected' : ''} ${unlocked ? '' : 'locked'}"
+          data-map-region="${r.id}" style="left:${nx * 100}%;top:${ny * 100}%"
+          aria-label="${r.name} 권장 레벨 ${r.recommendedLevel}${unlocked ? '' : ' 잠김'}${r.id === region.id ? ' 현재 위치' : ''}">
+          <span class="mapNodePin">${unlocked ? (cleared ? '✓' : '◆') : '🔒'}</span>
+          <span class="mapNodeLabel">${r.name}<small>Lv.${r.recommendedLevel}${r.id === region.id ? ' · 현재' : ''}</small></span>
+        </button>`;
+      }).join('');
+      mapHtml = `<div class="mapWrap world" style="--ar:0.75"><canvas id="worldMap" width="1080" height="1440"></canvas>${nodes}</div>`;
+    } else {
+      const rh = region.y1 - region.y0;
+      const markers = this.pois
+        .filter(p => p.regionId === region.id && p.alive &&
+          ['npc', 'boss', 'portal', 'dungeon', 'lighthouse', 'chest', 'event', 'gather', 'statue'].includes(p.kind))
+        .map(p => {
+          const left = (p.x / WORLD_W) * 100, top = ((p.y - region.y0) / rh) * 100;
+          const isTarget = target === p;
+          return `<button class="mapPoi poi-${p.kind} ${isTarget ? 'isTarget' : ''}"
+            data-map-poi="${p.kind}:${p.id ?? p.x + ',' + p.y}"
+            style="left:${left}%;top:${top}%" aria-label="${p.label.text}">
+            <span>${isTarget ? '★' : this.mapPoiIcon(p.kind)}</span></button>`;
+        }).join('');
+      const px = (this.hero.x / WORLD_W) * 100, py = ((this.hero.y - region.y0) / rh) * 100;
+      const deg = (this.heroAngle * 180) / Math.PI + 90;
+      mapHtml = `<div class="mapWrap region" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
+        <canvas id="regionMap" width="780" height="${Math.round(780 * rh / WORLD_W)}"></canvas>${markers}
+        <span class="mapPlayer" style="left:${px}%;top:${py}%" aria-label="현재 위치">
+          <span style="transform:rotate(${deg}deg)">▲</span></span></div>`;
+    }
+    const detail = tab === 'world'
+      ? `<div class="mapDetailText"><b>${sel.name}</b> · 권장 Lv.${sel.recommendedLevel}
+          ${isCurrent ? '· 현재 지역' : selCleared ? '· 클리어' : ''}<br>
+          ${selUnlocked ? `보스 ${MONSTERS[sel.bossId].name}` : `잠김: ${sel.unlockText}`}</div>
+         ${sel.id === 'dungeon' && selUnlocked
+           ? '<button class="equipBtn" id="mapDungeonBtn">던전 메뉴</button>' : ''}
+         <button class="bigBtn mapMoveBtn" id="mapMoveBtn" ${!selUnlocked || isCurrent || this.inBattle ? 'disabled' : ''}>
+           ${isCurrent ? '현재 지역' : selUnlocked ? `${sel.name}(으)로 이동` : '잠김'}</button>`
+      : `<div class="mapDetailText" id="mapPoiDetail"><b>${region.name}</b> · 권장 Lv.${region.recommendedLevel}<br>
+          마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로.</div>
+         <button class="bigBtn mapMoveBtn" id="mapToWorldBtn">월드맵에서 이동</button>`;
+    this.showModal('지도', `
+      ${this.battleNoticeHtml()}
+      <div class="tabs mapTabs">
+        <button class="tabBtn ${tab === 'region' ? 'active' : ''}" data-map-tab="region">현재 지역</button>
+        <button class="tabBtn ${tab === 'world' ? 'active' : ''}" data-map-tab="world">월드맵</button>
+      </div>
+      <p class="mapObjective"><b>현재 목표</b> · ${this.currentObjectiveHtml()}</p>
+      <div class="mapLayout"><div class="mapCol">${mapHtml}
+      <p class="mapLegend">▲ 현재 위치 · ★ 목표 · ⚔ 보스 · ◆ 포털 · ! NPC · 🔒 잠김</p>
+      </div><div class="mapDetail">${detail}</div></div>`);
+    document.getElementById('modal')?.classList.add('mapModal');
+    if (tab === 'world') this.paintWorldMap(document.getElementById('worldMap') as HTMLCanvasElement);
+    else this.paintRegionMap(document.getElementById('regionMap') as HTMLCanvasElement, region);
+    document.querySelectorAll('[data-map-tab]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.mapTab = (b as HTMLElement).dataset.mapTab as 'region' | 'world';
+        this.showFullMap();
+      };
+    });
+    document.querySelectorAll('[data-map-region]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.mapSelRegion = (b as HTMLElement).dataset.mapRegion as RegionId;
+        this.showFullMap(); // selection only; travel needs the explicit button
+      };
+    });
+    const moveBtn = document.getElementById('mapMoveBtn');
+    if (moveBtn) moveBtn.onclick = () => this.travelTo(sel.id);
+    const dunBtn = document.getElementById('mapDungeonBtn');
+    if (dunBtn) dunBtn.onclick = () => this.showMapPanel();
+    const toWorld = document.getElementById('mapToWorldBtn');
+    if (toWorld) toWorld.onclick = () => { this.mapTab = 'world'; this.showFullMap(); };
+    document.querySelectorAll('[data-map-poi]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        const key = (b as HTMLElement).dataset.mapPoi!;
+        const poi = this.pois.find(p => `${p.kind}:${p.id ?? p.x + ',' + p.y}` === key);
+        const el = document.getElementById('mapPoiDetail');
+        if (!poi || !el) return;
+        const kindName: Record<string, string> = { npc: 'NPC', boss: '보스', portal: '포털',
+          dungeon: '던전 입장', lighthouse: '룬 등대', chest: '보물상자', event: '탐험 흔적',
+          gather: '채집', statue: '여신상' };
+        el.innerHTML = `<b>${poi.label.text}</b> · ${kindName[poi.kind] ?? poi.kind}` +
+          (poi.kind === 'portal' ? '<br>지역 이동은 월드맵에서 지역을 선택한 뒤 이동 버튼을 눌러라.'
+            : poi.kind === 'dungeon' ? '<br>던전 난이도 선택은 월드맵의 심연 지역에서 던전 메뉴로.'
+            : target === poi ? '<br>현재 퀘스트 목표다.' : '');
+      };
+    });
+  }
+
+  showQuestPanel(): void {
+    const kindNames: Record<string, string> = { main: '메인', sub: '서브', explore: '탐험', daily: '일일', travel: '지역 이동' };
+    const tabs = this.tabsHtml(this.questTab, Object.entries(kindNames) as Array<[string, string]>);
+    let body = '';
+    if (this.questTab === 'travel') {
+      body = REGIONS.map(r => {
+        const unlocked = this.unlocked().includes(r.id);
+        const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
+        return `<div class="itemRow questCard"><span><b>${r.name}</b> · 권장 Lv.${r.recommendedLevel} ${cleared ? '· 클리어' : ''}<br>${unlocked ? `보스 ${MONSTERS[r.bossId].name}` : `잠김: ${r.unlockText}`}</span>
+          <button class="equipBtn" data-travel="${r.id}" ${unlocked ? '' : 'disabled'}>${unlocked ? '이동' : '잠김'}</button></div>`;
+      }).join('') + `<div class="itemRow questCard"><span><b>룬 심연 던전</b> 5층 · 최고 ${this.save.dungeonBestFloor}층 · 클리어 ${this.save.dungeonClears}회<br>무한 심연 최고 ${this.save.endlessBest}층</span></div>
+        <div class="diffGrid">${DUNGEON_DIFF_NAMES.map((n, i) => `<button class="equipBtn" data-dungeon-diff="${i}" ${this.unlocked().includes('dungeon') && i <= this.save.dungeonUnlockedDiff ? '' : 'disabled'}>${n}${i > this.save.dungeonUnlockedDiff ? ' (잠김)' : ''}</button>`).join('')}
+        <button class="equipBtn" id="endlessBtn" ${this.unlocked().includes('dungeon') && this.save.dungeonClears > 0 ? '' : 'disabled'}>무한 심연${this.save.dungeonClears > 0 ? '' : ' (클리어 후)'}</button></div>`;
+    } else {
+      const kind = this.questTab as 'main' | 'sub' | 'explore' | 'daily';
+      body = QUESTS.filter(q => q.kind === kind).map(q => {
+        const progress = Math.min(this.questProgress(q.counter), q.goal);
+        const claimed = this.save.claimedQuests.includes(q.id);
+        const ready = questReady(progress, q.goal, claimed);
+        const pct = Math.round((progress / q.goal) * 100);
+        return `<div class="itemRow questCard"><span style="flex:1;min-width:180px"><b>${q.title}</b> ${claimed ? '· 완료' : ready ? '· 수령 가능' : ''}<br>${q.desc} <b>${progress}/${q.goal}</b>
+          <span class="prog"><div style="width:${pct}%"></div></span>
+          보상 골드 ${q.gold} · 경험치 ${q.exp} · 정수 ${q.essence}</span>
+          <button class="equipBtn" data-claim="${q.id}" ${ready ? '' : 'disabled'}>${claimed ? '완료' : '보상 받기'}</button></div>`;
+      }).join('') || '<p>퀘스트가 없다.</p>';
+      if (kind === 'daily') body = `<p>오늘 날짜 ${this.save.dailyDate} · 자정에 초기화된다.</p>` + body;
+    }
+    this.showModal(this.questTab === 'travel' ? '지도 · 지역 이동' : '퀘스트', `
+      ${this.battleNoticeHtml()}<p><b>현재 목표</b> · ${this.currentObjectiveHtml()}</p>
+      ${this.questTab === 'travel' ? '' : tabs}${body}`);
+    this.bindTabs(id => { this.questTab = id; this.showQuestPanel(); });
+    document.querySelectorAll('[data-travel]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.travelTo((b as HTMLElement).dataset.travel as RegionId);
+    });
+    document.querySelectorAll('[data-claim]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.claimQuest((b as HTMLElement).dataset.claim!);
+    });
+    document.querySelectorAll('[data-dungeon-diff]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.startDungeon(Number((b as HTMLElement).dataset.dungeonDiff), false);
+    });
+    const eb = document.getElementById('endlessBtn');
+    if (eb) eb.onclick = () => this.startDungeon(0, true);
+  }
+  startDungeon(diff = 0, endless = false): void {
+    if (this.battleLocked('던전 입장')) return;
+    this.invalidatePendingResult();
+    if (!this.unlocked().includes('dungeon')) { this.toast('빙결 골렘을 처치하면 던전이 열린다'); return; }
+    this.hideModal();
+    this.hero.setPosition(780, 6520); this.moveTarget = null;
+    this.pet.setPosition(732, 6530);
+    this.followers.forEach((f, i) => f.img.setPosition(718 - i * 44, 6532 + i * 6));
+    this.dungeonWave = 0; this.dungeonDiff = diff; this.dungeonEndless = endless;
+    this.toast(endless ? '무한 심연 1층' : `${DUNGEON_DIFF_NAMES[diff]} · ${DUNGEON_WAVES[0].label}`);
+    const poi = this.pois.find(p => p.kind === 'dungeon')!;
+    this.startBattle(poi);
+  }
+  applyBuildPreset(preset: BuildPresetId): void {
+    if (this.battleLocked('빌드 프리셋')) return;
+    const plan = this.presetPlan(preset);
+    this.save.skillLevels = plan.levels;
+    this.save.equippedActive = plan.equippedActive;
+    this.save.equippedPassive = plan.equippedPassive;
+    this.save.buildPreset = preset; this.classDetail = null;
+    sfx.quest(); this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
+    this.toast(`${BUILD_PRESETS[preset].name} 빌드 적용! (SP ${plan.spCost} 사용)`);
+  }
+  chooseSpecialization(id: SpecializationId): void {
+    if (this.battleLocked('특화')) return;
+    if (this.save.level < SPECIALIZE_LEVEL) { this.toast(`특화는 Lv.${SPECIALIZE_LEVEL}부터 선택 가능`); return; }
+    this.save.specialization = id; this.classDetail = null;
+    const st = this.stats(); this.save.hp = Math.min(st.maxHp, this.save.hp); this.save.mp = Math.min(st.maxMp, this.save.mp);
+    sfx.levelUp(); this.persist(); this.refreshHud(); this.showHeroPanel();
+    this.toast(`${SPECIALIZATIONS[id].name} 선택!`);
+  }
+  secondAdvance(): void {
+    if (this.battleLocked('전직')) return;
+    if (this.save.advanced2[this.save.classId]) return;
+    if (!this.save.advanced[this.save.classId]) { this.toast('먼저 1차 전직을 해야 한다'); return; }
+    if (this.save.level < SECOND_ADVANCE_LEVEL) { this.toast(`2차 전직은 Lv.${SECOND_ADVANCE_LEVEL}부터`); return; }
+    if (this.save.gold < SECOND_ADVANCE_GOLD) { this.toast(`2차 전직 비용 골드 ${SECOND_ADVANCE_GOLD} 필요`); return; }
+    this.save.gold -= SECOND_ADVANCE_GOLD;
+    this.save.advanced2[this.save.classId] = true;
+    const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
+    sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xc9a7ff);
+    this.persist(); this.refreshHud(); this.refreshClassVisual(); this.showHeroPanel();
+    this.toast(`2차 전직 완료! ${this.className()}`);
+  }
+  switchClass(classId: ClassId): void {
+    if (this.battleLocked('직업 전환')) return;
+    if (classId === this.save.classId) return;
+    const before = this.stats();
+    const hpRatio = this.save.hp / before.maxHp, mpRatio = this.save.mp / before.maxMp;
+    const plan = this.switchPlan(classId);
+    if (plan.autoLearn) this.save.skillLevels[plan.autoLearn.id] = 1;
+    this.save.classId = classId;
+    this.classPreview = classId;
+    this.save.equippedActive = plan.actives.map(k => k.id);
+    // QA-038: equipped passives always belong to the current class;
+    // other classes' investments are kept, just not equipped.
+    this.save.equippedPassive = plan.passives.map(k => k.id);
+    const after = this.stats();
+    this.save.hp = Math.max(1, Math.round(after.maxHp * hpRatio));
+    this.save.mp = Math.round(after.maxMp * mpRatio);
+    sfx.quest(); this.persist(); this.refreshHud(); this.refreshClassVisual(); this.rebuildSkillButtons();
+    this.toast(`${this.className()}(으)로 전환!`);
+    this.showHeroPanel();
+  }
+  investSkill(id: string): void {
+    if (this.battleLocked('스킬 투자')) return;
+    const cur = this.save.skillLevels[id] ?? 0;
+    if (cur >= MAX_SKILL_LEVEL) { this.toast('최대 레벨이다'); return; }
+    if (this.skillPoints().available <= 0) { this.toast('스킬 포인트가 부족하다. 레벨업하자'); return; }
+    const actives = SKILLS.filter(k => k.classId === this.save.classId);
+    const idx = actives.findIndex(k => k.id === id);
+    if (idx === 3 && !this.save.advanced[this.save.classId]) { this.toast('전직 후 배울 수 있다'); return; }
+    if (idx > 0 && (this.save.skillLevels[actives[idx - 1].id] ?? 0) < 1) {
+      this.toast(`먼저 ${actives[idx - 1].name}을(를) 배워야 한다`); return;
+    }
+    this.save.skillLevels[id] = cur + 1;
+    if (idx >= 0 && cur === 0 && this.save.equippedActive.length < MAX_EQUIP_ACTIVE) {
+      this.save.equippedActive.push(id);
+    }
+    sfx.coin(); this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
+  }
+  toggleEquipSkill(id: string, passive: boolean): void {
+    if (this.battleLocked('스킬 장착')) return;
+    const list = passive ? this.save.equippedPassive : this.save.equippedActive;
+    const max = passive ? MAX_EQUIP_PASSIVE : MAX_EQUIP_ACTIVE;
+    const at = list.indexOf(id);
+    if (at >= 0) list.splice(at, 1);
+    else {
+      if ((this.save.skillLevels[id] ?? 0) < 1) { this.toast('먼저 스킬을 배워야 한다'); return; }
+      if (list.length >= max) { this.toast(`최대 ${max}개까지 장착 가능`); return; }
+      list.push(id);
+    }
+    sfx.tone(620, 0.08, 'sine', 0.06);
+    this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
+  }
+  advanceClass(): void {
+    if (this.battleLocked('전직')) return;
+    if (this.save.advanced[this.save.classId]) return;
+    if (this.save.level < ADVANCE_LEVEL) { this.toast(`전직은 Lv.${ADVANCE_LEVEL}부터`); return; }
+    if (this.save.gold < ADVANCE_GOLD) { this.toast(`전직 비용 골드 ${ADVANCE_GOLD} 필요`); return; }
+    this.save.gold -= ADVANCE_GOLD;
+    this.save.advanced[this.save.classId] = true;
+    const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
+    sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d);
+    this.persist(); this.refreshHud(); this.refreshClassVisual();
+    this.toast(`전직 완료! ${this.className()}`);
+    this.showHeroPanel();
+  }
+  showHeroPanel(): void {
+    const s = this.stats();
+    const pts = this.skillPoints();
+    const tabs = this.tabsHtml(this.heroTab, [['stats', '능력치'], ['class', '직업·전직'], ['skill', '스킬']]);
+    const portraits: Record<ClassId, string> = {
+      swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher,
+    };
+    let body = '';
+    if (this.heroTab === 'stats') {
+      const idle = idleReward(this.save.level, Date.now() - this.save.idleSince, this.save.lighthouseLit, 36, this.clearedRegionCount());
+      const slots = (Object.keys(SLOT_NAMES) as SlotId[]).map(slot => {
+        const inst = this.itemByUid(this.save.equipped[slot]);
+        return `<div class="slot ${inst ? 'filled' : ''}"><span class="slotIc">${this.itemIconSvg(slot, inst?.defId ?? '')}</span><span>${SLOT_NAMES[slot]}</span><b>${inst ? ITEMS[inst.defId].name + (inst.plus ? ` +${inst.plus}` : '') : '비어 있음'}</b></div>`;
+      }).join('');
+      body = `<div class="split">
+        <div class="charStage"><div class="stageName">토미 · ${this.className()} · Lv.${this.save.level}</div>
+          <img class="heroFull" src="${portraits[this.save.classId]}" alt=""></div>
+        <div>
+          <div class="statGrid">
+            <span>레벨 <b>${this.save.level}</b></span><span>경험치 <b>${this.save.exp}/${expForLevel(this.save.level)}</b></span>
+            <span>체력 <b>${Math.ceil(this.save.hp)}/${s.maxHp}</b></span><span>마나 <b>${Math.floor(this.save.mp)}/${s.maxMp}</b></span>
+            <span>공격 <b>${s.atk}</b></span><span>방어 <b>${s.def}</b></span>
+            <span>속도 <b>${s.spd}</b></span><span>치명타 <b>${Math.round(s.critRate * 100)}%</b></span>
+            <span>전투력 <b>${combatPower(s).toLocaleString()}</b></span><span>룬 정수 <b>${this.save.essence}</b></span>
+          </div>
+          <p><b>장착 장비</b></p><div class="slotGrid">${slots}</div>
+          <p style="margin-top:12px"><b>방치 성장</b> · 누적 ${idle.minutes}분, 골드 +${idle.gold} / 경험치 +${idle.exp} / 정수 +${idle.essence} 대기 중</p>
+          <div class="row">
+            <button class="bigBtn" id="idleClaim2">방치 보상 받기</button>
+            <button class="bigBtn" id="autoHuntBtn">자동 사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}</button>
+          </div>
+        </div></div>`;
+    } else if (this.heroTab === 'class' && this.classDetail) {
+      // QA-036: preset/specialization live in their own detail area.
+      if (this.classDetail === 'preset') {
+        const skillName = (id: string) => SKILLS.find(k => k.id === id)?.name ?? PASSIVES.find(k => k.id === id)?.name ?? id;
+        const rows = (Object.keys(BUILD_PRESETS) as BuildPresetId[]).map(id => {
+          const plan = this.presetPlan(id);
+          const invests = plan.changes.length
+            ? plan.changes.map(c => `${skillName(c.id)} Lv.${c.from}→${c.to}`).join(', ')
+            : '추가 투자 없음';
+          return `<div class="itemRow" data-preset-plan="${id}" data-sp="${plan.spCost}"><span>
+            <b>${BUILD_PRESETS[id].name}</b>${this.save.buildPreset === id ? ' · 현재' : ''}<br>${BUILD_PRESETS[id].desc}<br>
+            SP <b>${plan.spCost}개</b> 사용 (보유 ${pts.available}) · 투자: ${invests}<br>
+            장착 액티브: ${plan.equippedActive.map(skillName).join(', ') || '없음'} · 패시브: ${plan.equippedPassive.map(skillName).join(', ') || '없음'}</span>
+            <button class="equipBtn" data-preset-apply="${id}" ${this.inBattle ? 'disabled' : ''}>적용</button></div>`;
+        }).join('');
+        body = `<p><b>빌드 프리셋</b> · ${this.classDef().name} 기준 · 남은 SP ${pts.available}<br>
+          적용 전 실제 SP 소비와 투자·장착 결과를 그대로 표시한다. 기존 투자는 초기화되지 않는다.</p>${rows}
+          <div class="row"><button class="bigBtn" id="detailBack">직업·전직으로</button></div>`;
+      } else {
+        const locked = this.save.level < SPECIALIZE_LEVEL;
+        const rows = (Object.keys(SPECIALIZATIONS) as SpecializationId[]).map(id => {
+          const cur = this.save.specialization === id;
+          const after = classStats(this.save.level, this.classDef(), this.equipBonus(), this.passiveBonus(),
+            !!this.save.advanced[this.save.classId], setBonusFor(this.setCounts()),
+            !!this.save.advanced2[this.save.classId], specializationBonus(id));
+          return `<div class="itemRow"><span><b>${SPECIALIZATIONS[id].name}</b>${cur ? ' · 현재' : ''}<br>${SPECIALIZATIONS[id].desc}<br>
+            전투력 ${combatPower(s).toLocaleString()} → ${combatPower(after).toLocaleString()}</span>
+            <button class="equipBtn" data-spec-pick="${id}" ${locked || cur || this.inBattle ? 'disabled' : ''}>${cur ? '선택됨' : locked ? '잠김' : '선택'}</button></div>`;
+        }).join('');
+        body = `<p><b>특화</b> · Lv.${SPECIALIZE_LEVEL}부터 선택 (현재 Lv.${this.save.level}${locked ? `, ${SPECIALIZE_LEVEL - this.save.level}레벨 부족` : ''}) · 비용 없음, 언제든 변경 가능</p>${rows}
+          <div class="row"><button class="bigBtn" id="detailBack">직업·전직으로</button></div>`;
+      }
+    } else if (this.heroTab === 'class') {
+      // QA-036~040: compact candidate cards, preview-only selection,
+      // growth path with all unmet conditions, one next-action CTA.
+      const selId = this.classPreview ?? this.save.classId;
+      const sel = CLASSES[selId];
+      const isCurrent = selId === this.save.classId;
+      const adv1 = !!this.save.advanced[selId], adv2 = !!this.save.advanced2[selId];
+      const cards = Object.values(CLASSES).map(c => `
+        <button class="classPick ${selId === c.id ? 'selected' : ''} ${this.save.classId === c.id ? 'current' : ''}"
+          data-pick-class="${c.id}" aria-pressed="${selId === c.id}">
+          <img src="${portraits[c.id]}" alt="">
+          <b>${c.name}</b><span>${c.role}</span>
+          <span class="classBadge">${this.save.classId === c.id ? '현재 · ' : ''}${this.stageLabelOf(c.id)}</span>
+        </button>`).join('');
+      const cond = (lv: number, gold: number, extra = '') => {
+        const lack: string[] = [];
+        if (this.save.level < lv) lack.push(`레벨 ${lv - this.save.level} 부족`);
+        if (this.save.gold < gold) lack.push(`골드 ${(gold - this.save.gold).toLocaleString()} 부족`);
+        return `Lv.${lv} · 골드 ${gold.toLocaleString()}${extra}${lack.length ? `<br><b class="lack">${lack.join(' · ')}</b>` : ''}`;
+      };
+      const node = (name: string, state: string, cls: string, detail: string) =>
+        `<div class="growthNode ${cls}"><b>${name}</b><span class="growthState">${state}</span><span>${detail}</span></div>`;
+      const advSkill = SKILLS.filter(k => k.classId === selId)[3];
+      const path = `<div class="growthPath">
+        ${node(sel.name, adv1 ? '완료 ✓' : '현재 단계', adv1 ? 'done' : 'now', sel.role)}
+        <span class="growthArrow">›</span>
+        ${node(sel.advancedName, adv1 ? (adv2 ? '완료 ✓' : '현재 단계') : (this.save.level >= ADVANCE_LEVEL && this.save.gold >= ADVANCE_GOLD ? '전직 가능' : '잠금'),
+          adv1 ? (adv2 ? 'done' : 'now') : '', cond(ADVANCE_LEVEL, ADVANCE_GOLD) + `<br>해금: ${advSkill.name} 학습 가능`)}
+        <span class="growthArrow">›</span>
+        ${node(sel.secondName, adv2 ? '현재 단계' : (adv1 && this.save.level >= SECOND_ADVANCE_LEVEL && this.save.gold >= SECOND_ADVANCE_GOLD ? '전직 가능' : '잠금'),
+          adv2 ? 'now' : '', cond(SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, adv1 ? '' : '<br>선행: 1차 전직 필요'))}
+      </div>`;
+      let preview = '', cta = '';
+      if (!isCurrent) {
+        const plan = this.switchPlan(selId);
+        preview = `<p class="classPreview"><b>${sel.name}</b> 미리보기 · 전투력 ${combatPower(s).toLocaleString()} → <b>${combatPower(plan.after).toLocaleString()}</b>
+          · 공격 ${s.atk}→${plan.after.atk} · 방어 ${s.def}→${plan.after.def} · 체력 ${s.maxHp}→${plan.after.maxHp}<br>
+          장착 스킬: ${plan.actives.map(k => k.name).join(', ') || '기본 공격만'}${plan.autoLearn ? ` · 첫 스킬 자동 학습 SP 1 사용` : ''} · 장비·전직 이력 유지</p>`;
+        cta = `<button class="bigBtn" id="classCta" ${this.inBattle ? 'disabled' : ''}>${sel.name}(으)로 전환</button>`;
+      } else if (!adv1 || !adv2) {
+        const second = adv1;
+        const lv = second ? SECOND_ADVANCE_LEVEL : ADVANCE_LEVEL;
+        const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
+        const ready = this.save.level >= lv && this.save.gold >= gold;
+        const after = this.statsFor(selId, true, second, this.save.equippedPassive);
+        preview = `<p class="classPreview">다음 전직 <b>${second ? sel.secondName : sel.advancedName}</b> · 전투력 ${combatPower(s).toLocaleString()} → <b>${combatPower(after).toLocaleString()}</b>
+          · 공격 ${s.atk}→${after.atk} · 방어 ${s.def}→${after.def} · 체력 ${s.maxHp}→${after.maxHp}
+          ${second ? '' : `<br>해금 스킬: ${advSkill.name} (SP로 학습)`} · HP/MP 전회복</p>`;
+        cta = `<button class="bigBtn" id="classCta" ${ready && !this.inBattle ? '' : 'disabled'}>${second ? '2차 ' : ''}전직하기 · 골드 ${gold.toLocaleString()}${ready ? '' : ' (조건 부족)'}</button>`;
+      } else {
+        preview = `<p class="classPreview"><b>${sel.name} · ${sel.secondName}</b> 최종 전직 완료 · 예상 처치 시간 약 ${estimateTtk(s.atk, 8, 220, s.spd)}초 · 수동 집중 피해 +15%</p>`;
+        cta = `<button class="bigBtn" id="classCta" disabled>최종 전직 완료</button>`;
+      }
+      body = `<p class="classTop">현재 <b>${this.classDef().name} · ${this.className()}</b> Lv.${this.save.level} · 골드 ${this.save.gold.toLocaleString()} · 남은 SP ${pts.available}</p>
+        <div class="classPickGrid">${cards}</div>
+        <p class="classSel"><b>${sel.name}</b> · ${sel.role} — ${sel.desc}</p>
+        ${path}${preview}
+        <div class="row">${cta}</div>
+        <div class="row classEntries">
+          <button class="equipBtn" id="presetEntry">빌드 프리셋${this.save.buildPreset ? ` · ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</button>
+          <button class="equipBtn" id="specEntry">특화${this.save.specialization ? ` · ${SPECIALIZATIONS[this.save.specialization].name}` : this.save.level < SPECIALIZE_LEVEL ? ` · Lv.${SPECIALIZE_LEVEL} 잠금` : ' · 선택 가능'}</button>
+        </div>`;
+    } else {
+      const actives = SKILLS.filter(k => k.classId === this.save.classId).map((k, i) => {
+        const lv = this.save.skillLevels[k.id] ?? 0;
+        const locked = i === 3 && !this.save.advanced[this.save.classId];
+        return `<div class="skillNode ${lv > 0 ? 'learned' : ''} ${locked ? 'locked' : ''}"><div class="itemRow">
+          <span class="invCard" style="border:none;background:none;padding:0"><span class="itemIc">${this.skillIconSvg(k.id)}</span></span>
+          <span style="flex:1;min-width:150px"><b>${k.name}</b> Lv.${lv}/${MAX_SKILL_LEVEL}${locked ? ' · 전직 후 해금' : ''}<br>${k.desc} (MP ${k.mp})</span>
+          <span><button class="equipBtn" data-invest="${k.id}">투자</button>
+          <button class="equipBtn" data-eqskill="${k.id}">${this.save.equippedActive.includes(k.id) ? '해제' : '장착'}</button></span></div></div>`;
+      }).join('');
+      const passives = PASSIVES.filter(k => k.classId === this.save.classId).map(k => {
+        const lv = this.save.skillLevels[k.id] ?? 0;
+        return `<div class="skillNode ${lv > 0 ? 'learned' : ''}"><div class="itemRow">
+          <span style="flex:1;min-width:150px"><b>${k.name}</b> Lv.${lv}/${MAX_SKILL_LEVEL}<br>${k.desc}</span>
+          <span><button class="equipBtn" data-invest="${k.id}">투자</button>
+          <button class="equipBtn" data-eqpassive="${k.id}">${this.save.equippedPassive.includes(k.id) ? '해제' : '장착'}</button></span></div></div>`;
+      }).join('');
+      body = `<p><b>스킬 트리</b> · 포인트 ${pts.available}/${pts.total} (액티브 ${this.save.equippedActive.length}/${MAX_EQUIP_ACTIVE}, 패시브 ${this.save.equippedPassive.length}/${MAX_EQUIP_PASSIVE} 장착)</p>
+        <div class="skillTree">${actives}</div>
+        <p style="margin-top:14px"><b>패시브</b></p><div class="skillTree">${passives}</div>`;
+    }
+    this.showModal(`토미 · ${this.className()}`, this.battleNoticeHtml() + tabs + body);
+    if (this.inBattle) document.querySelectorAll('[data-invest],[data-eqskill],[data-eqpassive],[data-preset-apply],[data-spec-pick],#presetEntry,#specEntry')
+      .forEach(b => { (b as HTMLButtonElement).disabled = true; });
+    this.bindTabs(id => { this.heroTab = id as typeof this.heroTab; this.classDetail = null; this.showHeroPanel(); });
+    document.querySelectorAll('[data-pick-class]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.classPreview = (b as HTMLElement).dataset.pickClass as ClassId;
+        this.showHeroPanel();
+      };
+    });
+    const ctaBtn = document.getElementById('classCta') as HTMLButtonElement | null;
+    if (ctaBtn && !ctaBtn.disabled) ctaBtn.onclick = () => {
+      const selId = this.classPreview ?? this.save.classId;
+      this.panelScroll = $('modalBody').scrollTop;
+      const back = () => { this.showHeroPanel(); requestAnimationFrame(() => { $('modalBody').scrollTop = this.panelScroll; }); };
+      if (selId !== this.save.classId) {
+        const plan = this.switchPlan(selId);
+        const cur = this.stats();
+        this.showModal('직업 전환 확인', `<p><b>${this.classDef().name} · ${this.className()}</b> → <b>${CLASSES[selId].name} · ${this.stageNameOf(selId)}</b><br>
+          전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(plan.after).toLocaleString()} · 공격 ${cur.atk}→${plan.after.atk} · 방어 ${cur.def}→${plan.after.def} · 체력 ${cur.maxHp}→${plan.after.maxHp}<br>
+          장착 액티브: ${plan.actives.map(k => k.name).join(', ') || '기본 공격만'}<br>
+          장착 패시브: ${plan.passives.map(k => k.name).join(', ') || '없음'}<br>
+          SP 소비: <b>${plan.spCost}개</b>${plan.autoLearn ? ` (${plan.autoLearn.name} 자동 학습)` : ''} · 골드 소비 없음<br>
+          HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋/특화 유지</p>
+          <div class="row"><button class="bigBtn" id="confirmYes">전환 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
+        document.getElementById('confirmYes')!.onclick = (e) => { (e.target as HTMLButtonElement).disabled = true; this.switchClass(selId); };
+        document.getElementById('confirmNo')!.onclick = back;
+      } else {
+        const second = !!this.save.advanced[selId];
+        const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
+        const cur = this.stats();
+        const after = this.statsFor(selId, true, second, this.save.equippedPassive);
+        const advSkill = SKILLS.filter(k => k.classId === selId)[3];
+        this.showModal('전직 확인', `<p><b>${this.className()}</b> → <b>${second ? CLASSES[selId].secondName : CLASSES[selId].advancedName}</b><br>
+          전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(after).toLocaleString()} · 공격 ${cur.atk}→${after.atk} · 방어 ${cur.def}→${after.def} · 체력 ${cur.maxHp}→${after.maxHp} · 속도 ${cur.spd}→${after.spd}<br>
+          ${second ? '신규 스킬 없음 · 능력치 강화' : `해금 스킬: ${advSkill.name} (스킬 탭에서 SP로 학습)`}<br>
+          골드 <b>${gold.toLocaleString()}</b> 소비 (잔여 ${(this.save.gold - gold).toLocaleString()}) · HP/MP 전회복</p>
+          <div class="row"><button class="bigBtn" id="confirmYes">전직 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
+        document.getElementById('confirmYes')!.onclick = (e) => {
+          (e.target as HTMLButtonElement).disabled = true;
+          if (second) this.secondAdvance(); else this.advanceClass();
+        };
+        document.getElementById('confirmNo')!.onclick = back;
+      }
+    };
+    const presetEntry = document.getElementById('presetEntry');
+    if (presetEntry) presetEntry.onclick = () => { this.classDetail = 'preset'; this.showHeroPanel(); };
+    const specEntry = document.getElementById('specEntry');
+    if (specEntry) specEntry.onclick = () => { this.classDetail = 'spec'; this.showHeroPanel(); };
+    const detailBack = document.getElementById('detailBack');
+    if (detailBack) detailBack.onclick = () => { this.classDetail = null; this.showHeroPanel(); };
+    document.querySelectorAll('[data-preset-apply]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        (b as HTMLButtonElement).disabled = true;
+        this.applyBuildPreset((b as HTMLElement).dataset.presetApply as BuildPresetId);
+      };
+    });
+    document.querySelectorAll('[data-spec-pick]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.chooseSpecialization((b as HTMLElement).dataset.specPick as SpecializationId);
+    });
+    document.querySelectorAll('[data-invest]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.investSkill((b as HTMLElement).dataset.invest!);
+    });
+    document.querySelectorAll('[data-eqskill]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.toggleEquipSkill((b as HTMLElement).dataset.eqskill!, false);
+    });
+    document.querySelectorAll('[data-eqpassive]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.toggleEquipSkill((b as HTMLElement).dataset.eqpassive!, true);
+    });
+    const idleBtn = document.getElementById('idleClaim2');
+    if (idleBtn) idleBtn.onclick = () => {
+      const elapsedMin = Math.floor((Date.now() - this.save.idleSince) / 60000);
+      if (elapsedMin < 5) { this.toast(`방치 보상은 5분부터 (현재 ${elapsedMin}분 누적)`); return; }
+      this.checkIdleSettlement();
+    };
+    const huntBtn = document.getElementById('autoHuntBtn');
+    if (huntBtn) huntBtn.onclick = () => {
+      if (this.battleLocked('자동 사냥 설정')) return;
+      this.save.autoHunt = !this.save.autoHunt;
+      if (this.save.autoHunt) { this.autoBattle = true; this.save.autoBattle = true;
+        const ab = document.getElementById('autoBtn'); if (ab) ab.textContent = '오토 ON'; }
+      this.persist();
+      this.toast(this.save.autoHunt ? '자동 사냥 시작 (전투 오토 ON)' : '자동 사냥 중지');
+      this.showHeroPanel();
+    };
+  }
+  bestItemForSlot(slot: SlotId): ItemInst | null {
+    const candidates = this.save.items.filter(i => ITEMS[i.defId].slot === slot);
+    if (!candidates.length) return null;
+    return candidates.reduce((a, b) => {
+      const sa = this.instStats(a), sb = this.instStats(b);
+      return itemScore(sb.atk, sb.def, sb.hp) > itemScore(sa.atk, sa.def, sa.hp) ? b : a;
+    });
+  }
+  autoEquipBest(): void {
+    if (this.battleLocked('자동 장착')) return;
+    const changes: Array<{ slot: SlotId; from: ItemInst | null; to: ItemInst }> = [];
+    for (const slot of Object.keys(SLOT_NAMES) as SlotId[]) {
+      const best = this.bestItemForSlot(slot);
+      if (best && this.save.equipped[slot] !== best.uid) {
+        changes.push({ slot, from: this.itemByUid(this.save.equipped[slot]), to: best });
+      }
+    }
+    if (!changes.length) { this.toast('이미 최상의 장비다'); return; }
+    const nameOf = (inst: ItemInst | null) => inst ? `${ITEMS[inst.defId].name}${inst.plus ? ` +${inst.plus}` : ''}` : '비어 있음';
+    const rows = changes.map(c =>
+      `<div class="itemRow"><span><b>${SLOT_NAMES[c.slot]}</b><br>${nameOf(c.from)} → <b>${nameOf(c.to)}</b></span></div>`).join('');
+    this.showModal('자동 장착 미리보기',
+      `<p class="rewardNotes">전투력 점수가 가장 높은 장비로 ${changes.length}개 교체한다.</p>${rows}
+       <div class="row"><button class="bigBtn" id="autoEquipYes">교체 적용</button>
+       <button class="bigBtn" id="autoEquipNo">취소</button></div>`, 'dialog');
+    document.getElementById('autoEquipYes')!.onclick = () => {
+      if (this.battleLocked('자동 장착')) { this.showBagPanel(); return; }
+      for (const c of changes) this.save.equipped[c.slot] = c.to.uid;
+      sfx.coin(); this.persist(); this.refreshHud(); this.showBagPanel();
+      this.toast(`자동 장착 완료 (${changes.length}개 교체)`);
+    };
+    document.getElementById('autoEquipNo')!.onclick = () => this.showBagPanel();
+  }
+  enhanceItem(uid: string): void {
+    if (this.battleLocked('장비 강화')) return;
+    const inst = this.itemByUid(uid); if (!inst) return;
+    if (inst.plus >= 10) { this.toast('최대 강화 단계다'); return; }
+    const cost = enhanceCost(inst.plus);
+    if (this.save.gold < cost.gold || this.save.essence < cost.essence) {
+      this.toast(`강화 비용 부족 (골드 ${cost.gold}, 정수 ${cost.essence})`); return;
+    }
+    this.save.gold -= cost.gold; this.save.essence -= cost.essence; inst.plus++;
+    sfx.levelUp(); this.persist(); this.refreshHud(); this.showBagPanel(); this.showItemDetail(uid);
+    this.toast(`${ITEMS[inst.defId].name} +${inst.plus} 강화 성공!`);
+  }
+  decomposeItem(uid: string): void {
+    if (this.battleLocked('장비 분해')) return;
+    const inst = this.itemByUid(uid); if (!inst) return;
+    if (Object.values(this.save.equipped).includes(uid)) { this.toast('장착 중인 장비는 분해 불가'); return; }
+    const yieldEssence = decomposeYield(ITEMS[inst.defId].grade, inst.plus);
+    this.save.items = this.save.items.filter(i => i.uid !== uid);
+    if (this.selectedItemUid === uid) this.selectedItemUid = null;
+    this.save.essence += yieldEssence;
+    sfx.coin(); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showBagPanel();
+    this.toast(`분해 완료! 룬 정수 +${yieldEssence}`);
+  }
+  equipItem(uid: string): void {
+    if (this.battleLocked('장비 장착')) return;
+    const inst = this.itemByUid(uid); if (!inst) return;
+    this.save.equipped[ITEMS[inst.defId].slot] = inst.uid;
+    sfx.coin(); this.persist(); this.refreshHud(); this.showBagPanel(); this.showItemDetail(uid);
+    this.toast(`${ITEMS[inst.defId].name} 장착!`);
+  }
+  // QA-033: selected item detail as a bottom sheet; list state is preserved.
+  showItemDetail(uid: string): void {
+    const inst = this.itemByUid(uid); if (!inst) { this.hideItemSheet(); return; }
+    this.selectedItemUid = uid;
+    document.querySelectorAll('.invCell').forEach(c =>
+      c.classList.toggle('selected', (c as HTMLElement).dataset.item === uid));
+    const it = ITEMS[inst.defId];
+    const st = this.instStats(inst);
+    const equipped = this.save.equipped[it.slot] === inst.uid;
+    const cur = this.itemByUid(this.save.equipped[it.slot]);
+    const curSt = cur ? this.instStats(cur) : { atk: 0, def: 0, hp: 0 };
+    const score = Math.round(itemScore(st.atk, st.def, st.hp));
+    const delta = Math.round(itemScore(st.atk, st.def, st.hp) - itemScore(curSt.atk, curSt.def, curSt.hp));
+    const diff = (a: number, b: number) => `${a - b >= 0 ? '+' : ''}${a - b}`;
+    const cost = enhanceCost(inst.plus);
+    const yieldEssence = decomposeYield(it.grade, inst.plus);
+    const locked = this.inBattle;
+    const sheet = $('itemSheet');
+    sheet.innerHTML = `
+      <button id="itemSheetClose" aria-label="상세 닫기">✕</button>
+      <div class="detailHead">
+        <span class="detailArt grade-${it.grade}">${this.itemIconSvg(it.slot, it.id)}</span>
+        <span class="detailTitle"><h3>${it.name}${inst.plus ? ` +${inst.plus}` : ''}</h3>
+        <span class="sub"><i class="gradeChip gradeChip-${it.grade}">${it.grade}</i> ${SLOT_NAMES[it.slot]}${it.setId ? ` · ${SETS[it.setId].name}` : ''}${equipped ? ' · 장착 중 ✓' : ''}<br>비교 점수 <b>${score}</b></span></span>
+      </div>
+      <div class="statGrid">
+        <span>공격 <b>${st.atk}</b>${equipped ? '' : ` (${diff(st.atk, curSt.atk)})`}</span>
+        <span>방어 <b>${st.def}</b>${equipped ? '' : ` (${diff(st.def, curSt.def)})`}</span>
+        <span>체력 <b>${st.hp}</b>${equipped ? '' : ` (${diff(st.hp, curSt.hp)})`}</span>
+        <span>${equipped ? '현재 장착품' : `장착품 대비 점수 <b>${delta >= 0 ? '↑ +' : '↓ '}${delta}</b>`}</span>
+      </div>
+      ${locked ? '<div class="battleNotice">전투 중 — 변경은 전투 종료 후 적용할 수 있다.</div>' : ''}
+      <div class="row">
+        <button class="equipBtn" id="detailEquip" ${equipped || locked ? 'disabled' : ''}>${equipped ? '장착 중' : '장착'}</button>
+        <button class="equipBtn" id="detailEnhance" ${locked || inst.plus >= 10 ? 'disabled' : ''}>강화 (골드 ${cost.gold}·정수 ${cost.essence})</button>
+        <button class="equipBtn" id="detailDecompose" ${equipped || locked ? 'disabled' : ''}>분해 (정수 +${yieldEssence})</button>
+      </div>`;
+    sheet.classList.add('open');
+    $('itemSheetClose').onclick = () => this.hideItemSheet();
+    const eq = document.getElementById('detailEquip'); if (eq) eq.onclick = () => this.equipItem(uid);
+    const en = document.getElementById('detailEnhance'); if (en) en.onclick = () => this.enhanceItem(uid);
+    const de = document.getElementById('detailDecompose'); if (de) de.onclick = () => this.decomposeItem(uid);
+  }
+  showBagPanel(): void {
+    const counts = this.setCounts();
+    const setEntries = Object.entries(counts);
+    const activeSets = setEntries.filter(([, n]) => n >= 2);
+    const setSummary = activeSets.length
+      ? activeSets.map(([id, n]) => `${SETS[id].name} ${n}개 보너스 적용 중`).join(' · ')
+      : '활성 세트 없음 (같은 세트 2개부터 보너스)';
+    const setDetail = setEntries.map(([id, n]) =>
+      `${SETS[id].name} ${n}개 — ${n >= 4 ? `${SETS[id].two}, ${SETS[id].four}` : n >= 2 ? SETS[id].two : '2개부터 보너스'}`).join('<br>');
+    const slots = (Object.keys(SLOT_NAMES) as SlotId[]).map(slot => {
+      const inst = this.itemByUid(this.save.equipped[slot]);
+      const grade = inst ? ITEMS[inst.defId].grade : '일반';
+      return `<button class="equipMini grade-${grade} ${inst ? '' : 'empty'}" data-equip-slot="${slot}"
+        aria-label="${SLOT_NAMES[slot]} ${inst ? ITEMS[inst.defId].name : '비어 있음'}">
+        <span class="itemIc">${inst ? this.itemIconSvg(slot, inst.defId) : '<span class="emptySlotMark">·</span>'}</span>
+        <span>${SLOT_NAMES[slot]}${inst?.plus ? ` +${inst.plus}` : ''}</span></button>`;
+    }).join('');
+    const items = this.save.items.filter(inst => this.bagFilter === 'all' || ITEMS[inst.defId].slot === this.bagFilter)
+      .sort((a, b) => {
+        const gradeRank: Record<string, number> = { '일반': 0, '희귀': 1, '영웅': 2, '전설': 3, '신화': 4 };
+        if (this.bagSort === 'grade') return (gradeRank[ITEMS[b.defId].grade] ?? 0) - (gradeRank[ITEMS[a.defId].grade] ?? 0) || b.plus - a.plus;
+        if (this.bagSort === 'plus') return b.plus - a.plus;
+        if (this.bagSort === 'name') return ITEMS[a.defId].name.localeCompare(ITEMS[b.defId].name, 'ko');
+        const sa = this.instStats(a), sb = this.instStats(b);
+        return itemScore(sb.atk, sb.def, sb.hp) - itemScore(sa.atk, sa.def, sa.hp);
+      });
+    const cells = items.length ? items.map(inst => {
+      const it = ITEMS[inst.defId];
+      const st = this.instStats(inst);
+      const equipped = this.save.equipped[it.slot] === inst.uid;
+      const cur = this.itemByUid(this.save.equipped[it.slot]);
+      const curSt = cur ? this.instStats(cur) : { atk: 0, def: 0, hp: 0 };
+      const delta = Math.round(itemScore(st.atk, st.def, st.hp) - itemScore(curSt.atk, curSt.def, curSt.hp));
+      return `<button class="invCell grade-${it.grade} ${equipped ? 'isEquipped' : ''} ${this.selectedItemUid === inst.uid ? 'selected' : ''}"
+        data-item="${inst.uid}" aria-label="${it.name}${inst.plus ? ` +${inst.plus}` : ''} ${it.grade} ${SLOT_NAMES[it.slot]}${equipped ? ' 장착 중' : delta > 0 ? ` 장착품보다 비교 점수 ${delta} 높음` : ''}">
+        ${equipped ? '<span class="eqBadge" aria-hidden="true">✓</span>' : delta > 0 ? '<span class="upBadge" aria-hidden="true">↑</span>' : ''}
+        <span class="itemIc">${this.itemIconSvg(it.slot, it.id)}</span>
+        ${inst.plus ? `<i class="plusBadge">+${inst.plus}</i>` : ''}
+        <span class="nm">${it.name}</span>
+      </button>`;
+    }).join('') : '<p class="emptyBag">해당 종류의 장비가 없다.<br>몬스터를 처치하면 장비를 얻을 수 있다.</p>';
+    const filterOptions = [['all', '전체'], ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string])]
+      .map(([id, label]) => `<option value="${id}" ${this.bagFilter === id ? 'selected' : ''}>${label}</option>`).join('');
+    const sortOptions = [['score', '전투력순'], ['grade', '등급순'], ['plus', '강화순'], ['name', '이름순']]
+      .map(([id, label]) => `<option value="${id}" ${this.bagSort === id ? 'selected' : ''}>${label}</option>`).join('');
+    this.showModal('가방 · 장비', `
+      ${this.battleNoticeHtml()}
+      <div class="bagTop"><span>골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence}</span><span>보유 ${this.save.items.length}개${this.bagFilter !== 'all' ? ` · 표시 ${items.length}개` : ''}</span></div>
+      <div class="bagSectionLabel">장착 중</div>
+      <div class="equipSummary">${slots}</div>
+      <div class="setLine"><span>세트: ${setSummary}</span><button id="setToggle">${this.bagSetOpen ? '접기' : '자세히'}</button></div>
+      ${this.bagSetOpen && setDetail ? `<div class="setDetail">${setDetail}</div>` : ''}
+      <div class="bagControls">
+        <select id="bagFilterSel" aria-label="장비 종류 필터">${filterOptions}</select>
+        <select id="bagSortSel" aria-label="장비 정렬">${sortOptions}</select>
+        <button class="autoBtn" id="autoEquipBtn" ${this.inBattle ? 'disabled' : ''}>자동 장착</button>
+      </div>
+      <div class="bagSectionLabel">보유 장비</div><div class="invGrid">${cells}</div>`);
+    ($('bagFilterSel') as HTMLSelectElement).onchange = (e) => { this.bagFilter = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
+    ($('bagSortSel') as HTMLSelectElement).onchange = (e) => { this.bagSort = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
+    $('autoEquipBtn').onclick = () => this.autoEquipBest();
+    $('setToggle').onclick = () => { this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
+    document.querySelectorAll('[data-equip-slot]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        const slot = (b as HTMLElement).dataset.equipSlot as SlotId;
+        this.bagFilter = this.bagFilter === slot ? 'all' : slot;
+        this.showBagPanel();
+        const inst = this.itemByUid(this.save.equipped[slot]);
+        if (inst) this.showItemDetail(inst.uid);
+      };
+    });
+    document.querySelectorAll('[data-item]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.showItemDetail((b as HTMLElement).dataset.item!);
+    });
+  }
+  showPartyPanel(): void {
+    const deployedCount = COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed).length;
+    const sprites: Record<string, string> = { ria: compRia, kai: compKai, somi: compSomi };
+    const rows = COMPANIONS.map(def => {
+      const st = this.save.companions[def.id];
+      const cs = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0);
+      const hp = Math.min(st.hp, cs.maxHp);
+      const cost = companionEnhanceCost(st.plus);
+      return `<div class="itemRow compCard">
+        <img src="${sprites[def.id]}" alt="">
+        <span><b>${def.name}</b> · ${def.roleName}${st.plus ? ` +${st.plus}` : ''}${st.recruited && st.deployed ? ' · 파티 중' : ''}<br>${def.desc}<br>
+        ${st.recruited ? `체력 ${Math.ceil(hp)}/${cs.maxHp} · 공격 ${cs.atk} · 방어 ${cs.def}` : `영입 비용 골드 ${def.cost}`}<br>
+        ${st.recruited
+          ? `<button class="equipBtn" data-deploy="${def.id}" ${this.inBattle ? 'disabled' : ''}>${st.deployed ? '배치 해제' : '파티 배치'}</button>
+             <button class="equipBtn" data-cenhance="${def.id}" ${this.inBattle ? 'disabled' : ''}>강화 ${cost}</button>`
+          : `<button class="equipBtn" data-recruit="${def.id}" ${this.inBattle ? 'disabled' : ''}>영입</button>`}</span></div>`;
+    }).join('');
+    this.showModal('동료 · 파티', `
+      ${this.battleNoticeHtml()}
+      <p>파티 <b>${1 + deployedCount}/4</b> · 힐러 회복 / 딜러 광역 / 솜이 공격 강화<br>
+      AI 모드: ${[['balanced','균형'],['attack','공격'],['support','지원']].map(([id,n]) => `<button class="equipBtn" data-aimode="${id}" ${this.inBattle ? 'disabled' : ''}>${this.save.companionMode===id?'● ':''}${n}</button>`).join(' ')}</p>${rows}`);
+    document.querySelectorAll('[data-aimode]').forEach(b => { (b as HTMLButtonElement).onclick = () => { if (this.battleLocked('AI 모드')) return; this.save.companionMode = (b as HTMLElement).dataset.aimode!; this.persist(); this.showPartyPanel(); }; });
+    document.querySelectorAll('[data-recruit]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        if (this.battleLocked('동료 영입')) return;
+        const def = COMPANIONS.find(c => c.id === (b as HTMLElement).dataset.recruit)!;
+        if (def.id === 'ria' && this.save.quest === 'talk') { this.toast('먼저 리아와 이야기하자'); return; }
+        if (this.save.gold < def.cost) { this.toast(`골드 ${def.cost} 필요`); return; }
+        this.save.gold -= def.cost;
+        const st = this.save.companions[def.id];
+        st.recruited = true; st.deployed = true;
+        st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
+        sfx.levelUp(); this.persist(); this.refreshHud(); this.refreshFollowers(); this.showPartyPanel();
+        this.toast(`${def.name} 영입! 파티에 합류했다`);
+      };
+    });
+    document.querySelectorAll('[data-deploy]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        if (this.battleLocked('파티 배치')) return;
+        const id = (b as HTMLElement).dataset.deploy!;
+        const st = this.save.companions[id];
+        if (!st.deployed && deployedCount >= 3) { this.toast('파티는 최대 4인이다'); return; }
+        st.deployed = !st.deployed;
+        this.persist(); this.refreshFollowers(); this.showPartyPanel();
+      };
+    });
+    document.querySelectorAll('[data-cenhance]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        if (this.battleLocked('동료 강화')) return;
+        const id = (b as HTMLElement).dataset.cenhance!;
+        const st = this.save.companions[id];
+        const cost = companionEnhanceCost(st.plus);
+        if (this.save.gold < cost) { this.toast(`골드 ${cost} 필요`); return; }
+        this.save.gold -= cost; st.plus++;
+        const def = COMPANIONS.find(c => c.id === id)!;
+        st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
+        sfx.coin(); this.persist(); this.showPartyPanel();
+        this.toast(`${def.name} +${st.plus} 강화!`);
+      };
+    });
+  }
+
+  // ---------- Phase 5: online (account / friends / party / shared world / co-op) ----------
+  characterSnapshot(): CharacterSnapshot {
+    return { ...this.save, saveVersion: this.save.v, x: Math.round(this.hero.x), y: Math.round(this.hero.y) } as unknown as CharacterSnapshot;
+  }
+  applyServerCharacter(c: CharacterSnapshot): void {
+    if (this.battleLocked('서버 캐릭터 불러오기')) return;
+    // Server is authoritative for progression; merge it over the local save.
+    const merged = migrateSave({ ...this.save, ...(c as Partial<SaveState>) });
+    this.save = merged;
+    this.persist(); this.refreshHud(); this.refreshClassVisual(); this.refreshFollowers(); this.rebuildSkillButtons();
+  }
+  fallbackToLocal(): void {
+    this.online.adapter = new LocalAdapter(new LocalAuthoritativeServer(browserStore()));
+    this.online.account = null;
+    this.toast('서버 연결 실패 — 로컬 모드로 전환했다');
+    void this.online.send({ type: 'snapshot' }).then(r => {
+      if (r.snapshot?.me) this.online.account = { accountId: r.snapshot.me.accountId,
+        name: r.snapshot.me.name, friendCode: this.save.onlineFriendCode };
+      if ($('modalTitle').textContent?.startsWith('온라인')) this.showOnlinePanel();
+    });
+  }
+  async onlineAction(cmd: Parameters<OnlineClient['send']>[0], after?: (r: CommandResult) => void): Promise<void> {
+    let r = await this.online.send(cmd);
+    if (!r.ok && this.online.adapter.kind === 'websocket' && (r.error ?? '').includes('연결 실패')) {
+      this.fallbackToLocal();
+      r = await this.online.send(cmd); // retry once in local mode
+    }
+    if (!r.ok) { this.toast(r.error ?? '온라인 오류'); }
+    else if (r.message) this.toast(r.message);
+    if (r.ok && r.accountId) {
+      this.save.onlineName = r.name ?? this.save.onlineName;
+      this.save.onlineFriendCode = r.friendCode ?? this.save.onlineFriendCode;
+      this.persist();
+    }
+    after?.(r);
+    if ($('modalTitle').textContent?.startsWith('온라인')) this.showOnlinePanel();
+  }
+  showOnlinePanel(): void {
+    const snap = this.online.snapshot;
+    const me = snap?.me;
+    const party = snap?.party;
+    const esc = (t: string) => t.replace(/[<>&"]/g, '');
+    const worldRows = (snap?.worldPlayers ?? []).map(w => `
+      <div class="itemRow"><span><b>${esc(w.name)}</b> Lv.${w.level} ${w.isBot ? '(시뮬레이션)' : ''}<br>공유 월드에서 탐험 중</span>
+      <span><button class="equipBtn" data-invite="${w.accountId}">파티 초대</button></span></div>`).join('')
+      || '<p>공유 월드에 다른 플레이어가 없다.</p>';
+    const friendRows = (snap?.friends ?? []).map(f => `
+      <div class="itemRow"><span><b>${esc(f.name)}</b> Lv.${f.level} · ${f.friendCode}<br>${f.online ? '온라인' : '오프라인'}</span>
+      <span><button class="equipBtn" data-invite="${f.accountId}">파티 초대</button></span></div>`).join('')
+      || '<p>아직 친구가 없다. 친구 코드로 추가해 보자.</p>';
+    const partyRows = party ? party.members.map(m => `
+      <div class="itemRow"><span><b>${esc(m.name)}</b> Lv.${m.level}${m.accountId === party.leaderId ? ' · 파티장' : ''}${m.isBot ? ' (시뮬레이션)' : ''}</span></div>`).join('')
+      : '<p>파티가 없다. 만들거나 초대 코드로 합류하자.</p>';
+    this.showModal('온라인 · 협동', `
+      ${this.battleNoticeHtml()}<p>연결: <b>${this.online.modeLabel}</b><br>
+      ${me ? `계정 <b>${esc(me.name)}</b> · 친구 코드 <b>${esc(this.online.account?.friendCode || this.save.onlineFriendCode || '-')}</b> · 서버 캐릭터 버전 ${snap?.characterVersion ?? 0}`
+           : '로그인하면 서버 저장·친구·파티·협동 던전을 쓸 수 있다.'}</p>
+      ${me ? '' : `
+      <div class="row"><input id="onlineName" class="onlineInput" placeholder="이름 (2~12자)" value="${esc(this.save.onlineName)}" maxlength="12">
+      <input id="onlinePass" class="onlineInput" type="password" placeholder="비밀번호 (가입/로그인)"></div>
+      <div class="row">
+        <button class="bigBtn" id="onlineRegister">가입</button>
+        <button class="bigBtn" id="onlineLogin">로그인</button>
+        <button class="bigBtn" id="onlineGuest">게스트로 시작</button>
+      </div>`}
+      ${me ? `
+      <div class="row">
+        <button class="bigBtn" id="onlineSave">서버에 저장</button>
+        <button class="bigBtn" id="onlineLoad">서버에서 불러오기</button>
+        <button class="bigBtn" id="onlineLogout">로그아웃</button>
+      </div>
+      <p style="margin-top:12px"><b>친구</b></p>
+      <div class="row"><input id="friendCode" class="onlineInput" placeholder="친구 코드 (SR-12345)">
+      <button class="bigBtn" id="addFriendBtn">친구 추가</button></div>
+      ${friendRows}
+      <p style="margin-top:12px"><b>파티</b>${party ? ` · 초대 코드 <b>${party.code}</b> · ${party.members.length}/4인` : ''}</p>
+      ${partyRows}
+      <div class="row">
+        ${party ? '<button class="bigBtn" id="leavePartyBtn">파티 나가기</button>'
+                : '<button class="bigBtn" id="createPartyBtn">파티 만들기</button>'}
+        <input id="partyCode" class="onlineInput" placeholder="파티 코드 (PT-12345)">
+        <button class="bigBtn" id="joinPartyBtn">코드로 합류</button>
+      </div>
+      <p style="margin-top:12px"><b>협동 던전</b> · 파티 2인 이상 필요, 3웨이브, 보상은 서버가 정산한다.${this.online.adapter.kind === 'local-sim' ? '<br>로컬 시뮬레이션 테스트 모드: 보상은 실제 캐릭터에 반영되지 않는다.' : ''}</p>
+      <div class="row"><button class="bigBtn" id="coopBtn" ${party && party.members.length >= 2 ? '' : 'disabled'}>협동 던전 시작${party && party.members.length >= 2 ? '' : ' (파티 2인 이상 필요)'}</button></div>
+      <p style="margin-top:12px"><b>공유 월드</b> · 같은 월드를 탐험 중인 플레이어</p>
+      ${worldRows}` : `
+      <p style="margin-top:12px"><b>공유 월드</b> · 같은 월드를 탐험 중인 플레이어</p>
+      ${worldRows}`}
+      <p style="margin-top:12px"><b>실서버</b> · Supabase 무료 프로젝트 (Seoul)</p>
+      <div class="row"><button class="bigBtn" id="supabaseBtn">Supabase 실서버로 연결</button></div>
+      <p style="margin-top:12px">실서버 주소 (비우면 로컬 시뮬레이션)</p>
+      <div class="row"><input id="serverUrl" class="onlineInput" placeholder="https://your-server.example.com" value="${esc(this.save.serverUrl)}">
+      <button class="bigBtn" id="serverUrlBtn">적용 후 재시작</button></div>`);
+    const val = (id: string) => ($(id) as HTMLInputElement | null)?.value.trim() ?? '';
+    if (!me) {
+      $('onlineRegister').onclick = () => void this.onlineAction({ type: 'register', name: val('onlineName'), password: val('onlinePass') });
+      $('onlineLogin').onclick = () => void this.onlineAction({ type: 'login', name: val('onlineName'), password: val('onlinePass') },
+        r => { if (r.ok && r.character) this.applyServerCharacter(r.character); });
+      $('onlineGuest').onclick = () => void this.onlineAction({ type: 'guest', name: val('onlineName') || '토미' });
+    } else {
+      $('onlineSave').onclick = () => void this.onlineAction({ type: 'saveCharacter', character: this.characterSnapshot() });
+      $('onlineLoad').onclick = () => void this.onlineAction({ type: 'loadCharacter' },
+        r => { if (r.ok && r.character) { this.applyServerCharacter(r.character); this.toast('서버 캐릭터를 불러왔다'); } else if (r.ok) this.toast('서버에 저장된 캐릭터가 없다'); });
+      $('onlineLogout').onclick = () => void this.onlineAction({ type: 'logout' });
+      $('addFriendBtn').onclick = () => void this.onlineAction({ type: 'addFriend', friendCode: val('friendCode') });
+      const createBtn = document.getElementById('createPartyBtn');
+      if (createBtn) createBtn.onclick = () => void this.onlineAction({ type: 'createParty' });
+      const leaveBtn = document.getElementById('leavePartyBtn');
+      if (leaveBtn) leaveBtn.onclick = () => void this.onlineAction({ type: 'leaveParty' });
+      $('joinPartyBtn').onclick = () => void this.onlineAction({ type: 'joinParty', code: val('partyCode') });
+      $('coopBtn').onclick = () => void this.startCoopDungeon();
+    }
+    document.querySelectorAll('[data-invite]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        if (!this.online.snapshot?.me) { this.toast('먼저 로그인해 주세요'); return; }
+        void this.onlineAction({ type: 'inviteToParty', accountId: (b as HTMLElement).dataset.invite! });
+      };
+    });
+    $('supabaseBtn').onclick = () => {
+      if (this.battleLocked('서버 전환')) return;
+      this.save.serverUrl = SUPABASE_URL; this.persist();
+      this.toast('Supabase 실서버 적용, 재시작한다');
+      window.setTimeout(() => location.reload(), 500);
+    };
+    $('serverUrlBtn').onclick = () => {
+      if (this.battleLocked('서버 전환')) return;
+      this.save.serverUrl = val('serverUrl'); this.persist();
+      this.toast(this.save.serverUrl ? '실서버 주소 적용, 재시작한다' : '로컬 시뮬레이션으로 재시작한다');
+      window.setTimeout(() => location.reload(), 500);
+    };
+  }
+  async startCoopDungeon(): Promise<void> {
+    if (this.battleLocked('협동 던전')) return;
+    // Upload first so the server resolves from its authoritative character.
+    const up = await this.online.send({ type: 'saveCharacter', character: this.characterSnapshot() });
+    if (!up.ok) { this.toast(up.error ?? '서버 저장 실패'); return; }
+    const r = await this.online.send({ type: 'startCoopDungeon' });
+    if (!r.ok || !r.coop) { this.toast(r.error ?? '협동 던전 시작 실패'); return; }
+    const coop = r.coop;
+    const isSim = this.online.adapter.kind === 'local-sim';
+    if (!isSim) this.applyServerCharacter(coop.character); // QA-016: sim rewards never touch the real save
+    const myReward = this.online.account ? coop.rewards[this.online.account.accountId] : undefined;
+    const log = coop.events.slice(-14).map(e => `${e.text}`).join('<br>');
+    sfx.levelUp();
+    this.showModal(coop.victory ? '협동 던전 클리어!' : '협동 던전 실패', `
+      <p>${coop.wavesCleared}/3 웨이브 클리어 · ${isSim ? '시뮬레이션 테스트 (보상 미반영)' : '서버 정산 완료'}</p>
+      ${myReward ? `<div class="statGrid"><span>골드 <b>+${myReward.gold}</b></span><span>경험치 <b>+${myReward.exp}</b></span>
+      <span>룬 정수 <b>+${myReward.essence}</b></span><span>레벨 <b>${this.save.level}</b></span></div>` : ''}
+      <p style="font-size:13px;line-height:1.5">${log}</p>
+      <div class="row"><button class="bigBtn" id="coopBackBtn">온라인 화면으로</button></div>`, 'dialog');
+    $('coopBackBtn').onclick = () => this.showOnlinePanel();
+  }
+  syncRemotePlayers(dt: number): void {
+    this.onlineTimer -= dt; this.onlineMoveTimer -= dt;
+    if (this.onlineTimer <= 0) {
+      this.onlineTimer = this.online.adapter.kind === 'local-sim' ? 0.25 : 2;
+      this.online.tickLocal(0.25);
+      if (this.online.adapter.kind !== 'local-sim' && this.online.account) {
+        void this.online.send({ type: 'snapshot' });
+      }
+    }
+    if (this.onlineMoveTimer <= 0 && this.online.snapshot?.me) {
+      this.onlineMoveTimer = 1.5;
+      void this.online.send({ type: 'move', x: Math.round(this.hero.x), y: Math.round(this.hero.y) });
+    }
+    const snap = this.online.snapshot;
+    if (!snap) return;
+    const partyIds = new Set((snap.party?.members ?? []).map(m => m.accountId));
+    const seen = new Set<string>();
+    for (const w of snap.worldPlayers) {
+      seen.add(w.accountId);
+      let rec = this.remoteSprites.get(w.accountId);
+      if (!rec) {
+        const img = this.makeChar(w.sprite, w.x, w.y, 74, ['idle', 'walk', 'run']);
+        const label = this.add.text(w.x, w.y + 4, `${w.name} Lv.${w.level}`, {
+          fontFamily: 'Malgun Gothic, sans-serif', fontSize: '14px', fontStyle: 'bold',
+          color: partyIds.has(w.accountId) ? '#7dff9a' : '#bfe3ff', stroke: '#1c2b1c', strokeThickness: 4,
+        }).setOrigin(0.5, 0);
+        rec = { img, label, tx: w.x, ty: w.y };
+        this.remoteSprites.set(w.accountId, rec);
+      }
+      rec.tx = w.x; rec.ty = w.y;
+      rec.label.setText(`${partyIds.has(w.accountId) ? '👥 ' : ''}${w.name} Lv.${w.level}`);
+      const dx = rec.tx - rec.img.x, dy = rec.ty - rec.img.y;
+      const d = Math.hypot(dx, dy);
+      if (d > 400) { rec.img.setPosition(rec.tx, rec.ty); }
+      else {
+        rec.img.x += dx * Math.min(1, dt * 3);
+        rec.img.y += dy * Math.min(1, dt * 3);
+      }
+      if (Math.abs(dx) > 2) rec.img.setFlipX(dx < 0);
+      this.playChar(rec.img, d > 26 ? 'walk' : 'idle');
+      rec.img.setDepth(rec.img.y);
+      rec.label.setPosition(rec.img.x, rec.img.y + 4);
+      rec.label.setDepth(rec.img.y + 1);
+      const view = this.cameras.main.worldView;
+      const vis = rec.img.x > view.x - 160 && rec.img.x < view.right + 160
+        && rec.img.y > view.y - 160 && rec.img.y < view.bottom + 160;
+      rec.img.setVisible(vis); rec.label.setVisible(vis);
+    }
+    for (const [id, rec] of this.remoteSprites) {
+      if (!seen.has(id)) { rec.img.destroy(); rec.label.destroy(); this.remoteSprites.delete(id); }
+    }
+  }
+
+  confirmReset(): void {
+    this.showModal('처음부터 시작할까?', `
+      <p>현재 진행 상황(레벨 ${this.save.level} · 골드 ${this.save.gold})이 모두 지워진다.<br>
+      초기화 전에 백업 파일을 내려받을 수 있다.</p>
+      <div class="row"><button class="bigBtn" id="resetBackupBtn">백업 다운로드</button></div>
+      <div class="row">
+        <button class="bigBtn" id="resetConfirmBtn">초기화 확인</button>
+        <button class="bigBtn" id="resetCancelBtn">취소</button>
+      </div>`, 'dialog');
+    $('resetBackupBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(this.save, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `sword-rune-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      this.toast('백업 파일을 내려받았다');
+    };
+    $('resetCancelBtn').onclick = () => this.showSettingsPanel();
+    $('resetConfirmBtn').onclick = () => void this.resetGame();
+  }
+  async resetGame(): Promise<void> {
+    if (this.battleLocked('초기화')) return;
+    this.invalidatePendingResult();
+    // QA-022/FIX-003: block every other writer (pagehide, periodic, other
+    // tabs via epoch) so the old position/state cannot resurrect after reset.
+    if (this.resetting) return;
+    this.resetting = true;
+    const nextEpoch = (this.save.epoch ?? 0) + 1;
+    const nextRevision = this.save.revision + 1;
+    this.moveTarget = null; this.questMove = false; this.interactWait = false;
+    this.dungeonWave = -1; this.inBattle = false;
+    this.hero.setPosition(430, 1010);
+    this.pet.setPosition(384, 1020);
+    try { localStorage.removeItem(LS_KEY); } catch { /* verified below */ }
+    const idbCleared = await idbClearSave();
+    this.save = freshSave();
+    this.save.epoch = nextEpoch;
+    this.save.revision = nextRevision; this.save.savedAt = Date.now(); this.save.writerId = TAB_ID;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(this.save)); } catch { /* IDB below */ }
+    const idbWritten = await idbWrite(this.save);
+    if (!idbCleared || !idbWritten) {
+      this.resetting = false;
+      this.toast('초기화 저장 확인에 실패했다. 다시 시도해 주세요');
+      return;
+    }
+    location.reload();
+  }
+  showSettingsPanel(): void {
+    this.showModal('설정', `
+      ${this.battleNoticeHtml()}
+      <p><b>게임</b> · 이동: 화면 터치 / WASD · 전투 자동 + 스킬 직접 발동<br>
+      퀘스트 칩 = 목표로 자동 이동 · 방치 보상은 캐릭터 화면 (최대 36시간)</p>
+      <p style="margin-top:8px"><b>그래픽·사운드</b> · 품질 <b>${this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음'}</b> · 가로 화면 지원</p>
+      <div class="row">
+        <button class="equipBtn" id="soundToggle">소리 ${this.save.sound ? 'ON' : 'OFF'}</button>
+        <button class="equipBtn" id="autoHuntToggle">자동 사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}</button>
+        <button class="equipBtn" id="qualityToggle">품질 ${this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음'}</button>
+      </div>
+      <div class="row">
+        <button class="equipBtn" id="shakeToggle">화면 흔들림 ${this.save.shakeFx ? 'ON' : 'OFF'}</button>
+        <button class="equipBtn" id="fpsToggle">FPS 표시 ${this.save.showFps ? 'ON' : 'OFF'}</button>
+        <button class="equipBtn dangerBtn" id="saveReset">⚠ 처음부터 초기화 (위험)</button>
+      </div>`);
+    $('soundToggle').onclick = () => {
+      this.save.sound = !this.save.sound; sfx.enabled = this.save.sound;
+      this.persist(); this.showSettingsPanel();
+    };
+    $('autoHuntToggle').onclick = () => {
+      if (this.battleLocked('자동 사냥 설정')) return;
+      this.save.autoHunt = !this.save.autoHunt;
+      if (this.save.autoHunt) { this.autoBattle = true; this.save.autoBattle = true;
+        const ab = document.getElementById('autoBtn'); if (ab) ab.textContent = '오토 ON'; }
+      this.persist(); this.showSettingsPanel();
+    };
+    $('qualityToggle').onclick = () => {
+      this.save.quality = this.save.quality === 'auto' ? 'high' : this.save.quality === 'high' ? 'low' : 'auto';
+      this.applyQuality(); this.persist(); this.showSettingsPanel();
+    };
+    $('shakeToggle').onclick = () => {
+      this.save.shakeFx = !this.save.shakeFx; this.persist(); this.showSettingsPanel();
+    };
+    $('fpsToggle').onclick = () => {
+      this.save.showFps = !this.save.showFps; this.applyQuality(); this.persist(); this.showSettingsPanel();
+    };
+    $('saveReset').onclick = () => { if (!this.battleLocked('초기화')) this.confirmReset(); };
+  }
+
+  // ---------- dialogue / interaction ----------
+  dialogue(lines: Array<[string, string]>, onDone?: () => void): void {
+    this.dialogueOpen = true; this.moveTarget = null;
+    let i = 0;
+    const show = () => {
+      $('dlgName').textContent = lines[i][0];
+      $('dlgText').textContent = lines[i][1];
+      $('dialogue').style.display = 'block';
+      ($('dlgNext') as HTMLButtonElement).textContent = i === lines.length - 1 ? '확인' : '다음';
+    };
+    ($('dlgNext') as HTMLButtonElement).onclick = () => {
+      sfx.tone(560, 0.07, 'sine', 0.05);
+      i++;
+      if (i >= lines.length) {
+        $('dialogue').style.display = 'none'; this.dialogueOpen = false;
+        onDone?.();
+      } else show();
+    };
+    show();
+  }
+  interact(poi: Poi): void {
+    sfx.ensure();
+    if (poi.kind === 'npc' && (!poi.id || poi.id === 'ria')) {
+      if (this.save.quest === 'talk') {
+        this.dialogue([
+          ['리아', '토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.'],
+          ['리아', '먼저 초원 몬스터 3마리를 처치해줘. 화면을 눌러 이동하고, 몬스터에게 다가가면 전투가 시작돼.'],
+          ['리아', '그다음 유적의 등대 수호자를 물리치고, 룬 등대에 불을 켜줘!'],
+        ], () => {
+          this.save.quest = 'hunt'; sfx.quest(); this.persist(); this.refreshHud();
+          this.toast('퀘스트: 초원 몬스터 처치 0/3');
+        });
+      } else if (this.save.quest === 'done') {
+        this.dialogue([['리아', '등대에 불이 켜졌어! 마을이 다시 밝아졌어. 고마워, 토미!']]);
+      } else {
+        this.dialogue([['리아', '힘내! 퀘스트 칩을 누르면 목표까지 자동으로 이동해.']]);
+        const s = this.stats(); this.save.hp = s.maxHp; this.save.mp = s.maxMp;
+        this.refreshHud(); this.toast('리아가 체력을 회복해줬다');
+      }
+    } else if (poi.kind === 'npc' && poi.id && poi.id !== 'ria') {
+      const region = regionById(poi.regionId ?? 'meadow');
+      const boss = MONSTERS[region.bossId];
+      this.dialogue([
+        [poi.npcName ?? '안내자', `${region.name}에 온 걸 환영해. 권장 레벨은 ${region.recommendedLevel}이야.`],
+        [poi.npcName ?? '안내자', this.save.clearedBosses[region.id]
+          ? '이 지역의 보스는 이미 물리쳤어. 퀘스트 화면에서 다음 지역으로 이동할 수 있어.'
+          : `지역 보스 ${boss.name}을(를) 처치하면 다음 지역이 열려. 정예 몬스터와 탐험 이벤트도 찾아봐.`],
+      ]);
+      const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
+      this.persist(); this.refreshHud(); this.toast('체력·마나 회복!');
+    } else if (poi.kind === 'portal') {
+      this.showMapPanel();
+    } else if (poi.kind === 'dungeon') {
+      this.startDungeon();
+    } else if (poi.kind === 'event' && poi.alive) {
+      const first = !this.save.foundEvents.includes(poi.id!);
+      if (first) {
+        this.save.foundEvents.push(poi.id!);
+        this.save.counters.eventsFound = this.save.foundEvents.length;
+      }
+      const region = regionById(poi.regionId ?? 'meadow');
+      const gold = first ? 120 + region.recommendedLevel * 35 : 25;
+      const essence = first ? 8 + region.recommendedLevel : 2;
+      this.save.gold += gold; this.save.essence += essence;
+      const st = this.stats(); this.save.hp = Math.min(st.maxHp, this.save.hp + st.maxHp * 0.35);
+      poi.alive = false; poi.sprite.setAlpha(0.45); poi.label.setText('발견한 흔적');
+      poi.respawnAt = this.time.now + 90000;
+      sfx.quest(); this.sparkle(poi.x, poi.y - 70, 0x7ae8ff);
+      this.persist(); this.refreshHud();
+      this.showModal('탐험 이벤트 발견!', `<p class="rewardNotes">${first ? '숨겨진 룬의 흔적을 발견했다.' : '룬의 흔적이 다시 빛난다.'}</p><div class="rewardGrid"><div>골드<b>+${gold}</b></div><div>룬 정수<b>+${essence}</b></div><div>체력<b>+35%</b></div></div><div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog');
+    } else if (poi.kind === 'gather' && poi.alive) {
+      const region = regionById(poi.regionId ?? 'meadow');
+      const gold = 18 + region.recommendedLevel * 6;
+      const essence = 3 + Math.floor(region.recommendedLevel / 2);
+      this.save.gold += gold; this.save.essence += essence;
+      this.addCounter('gathered'); this.addCounter('dailyGathered');
+      poi.alive = false; poi.sprite.setAlpha(0.35); poi.label.setText('채집 완료');
+      poi.respawnAt = this.time.now + 60000;
+      sfx.coin(); this.sparkle(poi.x, poi.y - 45, 0x8dff9a);
+      this.persist(); this.refreshHud();
+      this.toast(`채집 완료! 골드 +${gold}, 정수 +${essence}`);
+    } else if (poi.kind === 'chest' && poi.alive) {
+      poi.alive = false; poi.sprite.setAlpha(0.45); poi.label.setText('빈 상자');
+      const chestId = poi.id ?? 'meadow';
+      if (!this.save.openedChests.includes(chestId)) this.save.openedChests.push(chestId);
+      this.save.counters.chestsOpened = this.save.openedChests.length;
+      if (chestId === 'meadow') this.save.chestOpened = true;
+      const region = regionById(poi.regionId ?? 'meadow');
+      const gold = 120 + region.recommendedLevel * 45;
+      const pool = REGION_DROPS[region.id].boss;
+      const itemId = chestId === 'meadow' ? 'armor1' : pool[Math.floor(this.rng() * pool.length)];
+      this.save.gold += gold;
+      this.save.items.push(makeItem(itemId, this.rng));
+      sfx.coin(); this.persist(); this.refreshHud();
+      this.showModal('보물상자', `<div class="rewardGrid"><div>골드<b>+${gold}</b></div><div>장비<b>${ITEMS[itemId].grade}</b></div><div>획득<b>1개</b></div></div><p class="rewardNotes"><b>${ITEMS[itemId].name}</b> [${ITEMS[itemId].grade}] 획득!<br>가방에서 비교·장착할 수 있다.</p><div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog');
+    } else if (poi.kind === 'statue') {
+      const s = this.stats(); this.save.hp = s.maxHp; this.save.mp = s.maxMp;
+      sfx.heal(); this.persist(); this.refreshHud();
+      this.toast('여신상의 축복으로 체력·마나 회복!');
+      this.sparkle(this.hero.x, this.hero.y - 50, 0xffe9b0);
+    } else if (poi.kind === 'lighthouse') {
+      if (this.save.quest === 'light') {
+        this.save.quest = 'done'; this.save.lighthouseLit = true;
+        sfx.levelUp(); this.persist(); this.refreshHud();
+        this.fog.clear(); this.fog.fill(0x0d1f2b, 0.1);
+        this.sparkle(845, 420, 0x7ae8ff); this.sparkle(845, 520, 0xffe9b0);
+        this.cameras.main.flash(600, 255, 240, 190);
+        this.showModal('등대 재점화!', '<p class="rewardNotes">룬 등대에 불이 켜지며 안개가 걷혔다.<br>새벽 초원에 빛이 돌아왔다.<br><b>안개숲 포털이 열렸다.</b> 퀘스트 화면이나 남쪽 포털에서 이동할 수 있다.</p><div class="row"><button class="bigBtn" onclick="document.getElementById(\'modalClose\').click()">확인</button></div>', 'dialog');
+      } else if (this.save.quest === 'done') {
+        this.toast('등대가 밝게 빛나고 있다');
+      } else {
+        this.toast('수호자를 먼저 물리쳐야 불을 켤 수 있다');
+      }
+    }
+  }
+  sparkle(x: number, y: number, color: number): void {
+    const n = Math.max(3, Math.round(16 * this.particleScale()));
+    for (let i = 0; i < n; i++) {
+      const c = this.add.circle(x, y, 3 + Math.random() * 3, color, 0.95).setDepth(6000);
+      this.tweens.add({
+        targets: c, x: x + (Math.random() - 0.5) * 150, y: y - 40 - Math.random() * 110,
+        alpha: 0, duration: 800 + Math.random() * 500, onComplete: () => c.destroy(),
+      });
+    }
+  }
+
+  // ---------- battle ----------
+  startBattle(poi: Poi): void {
+    if (this.inBattle) return;
+    if (this.pendingResult) this.toast('이전 전투 보상은 이미 지급됨');
+    this.invalidatePendingResult();
+    if (poi.kind !== 'dungeon') this.dungeonWave = -1;
+    const wave = this.dungeonWave >= 0 ? DUNGEON_WAVES[this.dungeonWave % DUNGEON_WAVES.length] : null;
+    const baseDef = MONSTERS[wave?.monsterId ?? poi.monsterId!];
+    let def: MonsterDef = (wave?.elite || poi.elite) ? eliteStats(baseDef) : baseDef;
+    if (wave) { const m = dungeonDifficultyMult(this.dungeonDiff) * (this.dungeonEndless ? endlessFloorMult(this.dungeonWave + 1) : 1 + this.dungeonWave * 0.12);
+      def = { ...def, hp: Math.round(def.hp * m), atk: Math.round(def.atk * (1 + (m - 1) * 0.6)), exp: Math.round(def.exp * m), gold: Math.round(def.gold * m) }; }
+    this.inBattle = true; this.battlePoi = poi; this.battleId++;
+    document.body.classList.add('battle');
+    // foreground trees/rocks near the arena must not cover fighters/nameplates
+    this.fadedDecor = this.decor.filter(img => img.active
+      && Math.hypot(img.x - this.hero.x, img.y - this.hero.y) < 360);
+    for (const img of this.fadedDecor) img.setAlpha(0.16);
+    if (def.boss) {
+      this.showRegionBanner(def.name, '보스 출현');
+      this.cameras.main.flash(350, 255, 220, 160);
+      this.shakeFx(220, 0.004);
+    }
+    for (const pp of this.pois) { pp.sprite.setVisible(false); pp.label.setVisible(false); } // QA-023: field POIs must not overlap battle
+    this.moveTarget = null; this.heroGauge = 30; this.queuedSkill = null;
+    this.heroShield = 0; this.partyAtkBuff = 0;
+    for (const f of this.followers) f.img.setVisible(false);
+    const somiDeployed = this.save.companions.somi.recruited && this.save.companions.somi.deployed;
+    this.pet.setVisible(!somiDeployed); // QA-025: pet stays as supporter until recruited/deployed
+    if (!somiDeployed) this.pet.setPosition(this.hero.x - 56, this.hero.y + 26);
+    this.cooldowns = {}; this.acting = false;
+    this.heroStatsCache = this.stats();
+    $('battleUi').style.display = 'block';
+    $('questChip').style.display = 'none';
+    $('interactBtn').style.display = 'none';
+    this.heroAnimState = ''; this.heroAnim('idle');
+    const landscape = this.scale.width > this.scale.height;
+    // QA-002: landscape height is short; pull foes closer and zoom out so
+    // every ally and foe stays inside the view.
+    this.cameras.main.zoomTo(landscape ? 0.92 : 0.98, 450);
+    this.cameras.main.setFollowOffset(0, landscape ? 30 : -18);
+    sfx.skill();
+    if (!def.boss) this.toast(wave ? wave.label : `${poi.elite ? '정예 ' : ''}${def.name} 무리와 전투!`);
+    const n = wave?.count ?? poi.count ?? 1;
+    this.foes = [];
+    for (let i = 0; i < n; i++) {
+      const angle = -Math.PI / 2 + (i - (n - 1) / 2) * (n > 2 ? 0.78 : 1.0);
+      const dist = landscape ? (def.boss ? 82 : 88) : (def.boss ? 88 : 92);
+      const fx = Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist, 70, WORLD_W - 70);
+      const fy = Phaser.Math.Clamp(this.hero.y + Math.sin(angle) * dist - (landscape ? 4 : 12), 110, WORLD_H - 80);
+      const sprite = this.makeChar(def.sprite, fx, fy - 160, def.boss ? 118 : poi.elite || wave?.elite ? 76 : 64,
+        ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
+      if (def.tint) sprite.setTint(def.tint);
+      sprite.setAlpha(0);
+      const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999);
+      shadow.setData('foeShadow', true);
+      const labelDy = n > 1 ? (i % 2) * 20 : 0;
+      const name = this.addLabel(fx, fy + 6 + labelDy, `${poi.elite || wave?.elite ? '★ 정예 ' : ''}${def.name}`, '#ffb3a3', 13).setDepth(5600);
+      const bar = this.add.graphics().setDepth(5600);
+      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false, labelDy };
+      (foe as unknown as { shadow: Phaser.GameObjects.Ellipse }).shadow = shadow;
+      this.foes.push(foe);
+      sprite.setInteractive({ useHandCursor: true });
+      sprite.on('pointerdown', () => { this.focusFoe = this.foes.indexOf(foe); this.toast(`집중 대상: ${foe.def.name} (피해 +15%)`); });
+      this.tweens.add({ targets: sprite, y: fy, alpha: 1, duration: 420, ease: 'Bounce.easeOut' });
+    }
+    // party companions join the battle
+    this.allies = [];
+    const deployed = COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed);
+    deployed.forEach((cdef, i) => {
+      const cst = this.save.companions[cdef.id];
+      const cs = companionStats(this.save.level, cdef.hpMult, cdef.atkMult, cdef.defMult, cdef.spd, cst.plus);
+      const offsets: Array<[number, number]> = landscape ? [[-82, 6], [82, 6], [0, 46]] : [[-72, 14], [72, 14], [0, 74]];
+      const ax = Phaser.Math.Clamp(this.hero.x + offsets[i][0], 60, WORLD_W - 60);
+      const ay = Phaser.Math.Clamp(this.hero.y + offsets[i][1], 120, WORLD_H - 60);
+      const shadow = this.add.ellipse(ax, ay + 2, 44, 13, 0x000000, 0.3).setDepth(4999);
+      const sprite = this.makeChar(cdef.sprite, ax, ay, cdef.id === 'somi' ? 40 : 62,
+        ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay);
+      const nameText = this.addLabel(ax, ay + 6, cdef.name, '#bfe3ff', 14).setDepth(5600);
+      const bar = this.add.graphics().setDepth(5600);
+      const hp = Math.min(Math.max(1, cst.hp), cs.maxHp);
+      this.allies.push({ id: cdef.id, name: cdef.name, role: cdef.role, hp, maxHp: cs.maxHp,
+        atk: cs.atk, def: cs.def, spd: cs.spd, gauge: 15 + i * 10, acts: 0, dead: false,
+        sprite, bar, nameText, homeX: ax, homeY: ay, shadow });
+    });
+    if (def.boss) { this.shakeFx(350, 0.006); this.shockwave(this.hero.x, this.hero.y - 40, 0xff7a6b, 130); }
+    this.buildAtbIcons();
+    this.refreshBattleUi();
+  }
+  buildAtbIcons(): void {
+    const track = $('atbTrack'); track.innerHTML = '';
+    const mkUnit = (id: string, src: string, foe = false) => {
+      const unit = document.createElement('span');
+      unit.className = 'atbUnit'; unit.id = id;
+      const img = document.createElement('img');
+      img.className = 'atbIcon' + (foe ? ' foe' : ''); img.src = src;
+      const badge = document.createElement('span');
+      badge.className = 'atbBadge'; badge.textContent = '-';
+      unit.appendChild(img); unit.appendChild(badge);
+      track.appendChild(unit);
+      return unit;
+    };
+    mkUnit('atb-hero', { swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher }[this.save.classId]);
+    this.allies.forEach((a, i) => {
+      const unit = mkUnit(`atb-ally-${i}`, a.id === 'ria' ? compRia : a.id === 'kai' ? compKai : compSomi);
+      (unit.querySelector('.atbIcon') as HTMLElement).style.borderColor = '#7ac7ff';
+    });
+    this.foes.forEach((f, i) => {
+      mkUnit(`atb-foe-${i}`, ({ 'foe-slime': foeSlime, 'foe-shroom': foeShroom, 'foe-wolf': foeWolf, 'boss-ent': bossEnt,
+        'foe-goblin': foeGoblin, 'foe-plant': foePlant, 'foe-skeleton': foeSkeleton,
+        'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
+    });
+    $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '공격 순서';
+  }
+  refreshBattleUi(): void {
+    if (this.heroBar) {
+      const st = this.stats(); const bw = 62;
+      this.heroBar.clear();
+      this.heroBar.fillStyle(0x000000, 0.55); this.heroBar.fillRect(-bw / 2, 29, bw, 8);
+      this.heroBar.fillStyle(0x3ddc6e, 1);
+      this.heroBar.fillRect(-bw / 2 + 1, 30, (bw - 2) * Math.max(0, Math.min(1, this.save.hp / st.maxHp)), 6);
+    }
+    const track = $('atbTrack');
+    const w = track.clientWidth || 300;
+    const heroIcon = $('atb-hero');
+    if (heroIcon) heroIcon.style.left = `${12 + (this.heroGauge / 100) * (w - 24)}px`;
+    this.foes.forEach((f, i) => {
+      const el = document.getElementById(`atb-foe-${i}`);
+      if (el) { el.style.left = `${12 + (f.gauge / 100) * (w - 24)}px`; el.style.opacity = f.dead ? '0.25' : '1'; }
+      f.bar.clear();
+      if (!f.dead) {
+        const bw = f.def.boss ? 120 : 64;
+        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(f.sprite.x - bw / 2, f.sprite.y + 30 + (f.labelDy ?? 0), bw, 9);
+        f.bar.fillStyle(f.hp / f.maxHp > 0.3 ? 0xe23b2e : 0xff7a3d, 1);
+        f.bar.fillRect(f.sprite.x - bw / 2 + 1, f.sprite.y + 31 + (f.labelDy ?? 0), (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
+      }
+    });
+    this.allies.forEach((a, i) => {
+      const el = document.getElementById(`atb-ally-${i}`);
+      if (el) { el.style.left = `${12 + (a.gauge / 100) * (w - 24)}px`; el.style.opacity = a.dead ? '0.25' : '1'; }
+      a.bar.clear();
+      if (!a.dead) {
+        const bw = 56;
+        a.bar.fillStyle(0x000000, 0.55); a.bar.fillRect(a.sprite.x - bw / 2, a.sprite.y + 29, bw, 8);
+        a.bar.fillStyle(0x3ddc6e, 1);
+        a.bar.fillRect(a.sprite.x - bw / 2 + 1, a.sprite.y + 30, (bw - 2) * Math.max(0, a.hp / a.maxHp), 6);
+      }
+    });
+    for (const sk of this.equippedSkills()) {
+      const btn = document.getElementById(`skill-${sk.id}`) as HTMLButtonElement | null;
+      if (!btn) continue;
+      const cd = this.cooldowns[sk.id] ?? 0;
+      const cdEl = btn.querySelector('.cd') as HTMLElement;
+      cdEl.style.display = cd > 0 ? 'flex' : 'none';
+      cdEl.textContent = cd > 0 ? String(Math.ceil(cd)) : '';
+      btn.disabled = this.save.mp < sk.mp;
+      btn.classList.toggle('queued', this.queuedSkill === sk.id);
+    }
+    const basic = document.getElementById('skill-basic');
+    basic?.classList.toggle('queued', this.queuedSkill === 'basic');
+    this.refreshHud();
+    // attack order: rank by time until gauge fills; 1 = next, highlighted
+    const eta = (gauge: number, spd: number) => (100 - gauge) / Math.max(1, spd * 0.55);
+    const order: Array<{ id: string; name: string; eta: number }> = [
+      { id: 'atb-hero', name: '토미', eta: eta(this.heroGauge, this.stats().spd) },
+      ...this.allies.filter(a => !a.dead).map((a) => ({ id: `atb-ally-${this.allies.indexOf(a)}`, name: a.name, eta: eta(a.gauge, a.spd) })),
+      ...this.foes.filter(f => !f.dead).map((f) => ({ id: `atb-foe-${this.foes.indexOf(f)}`, name: f.def.name, eta: eta(f.gauge, f.def.spd) })),
+    ].sort((a, b) => a.eta - b.eta);
+    order.forEach((o, rank) => {
+      const el = document.getElementById(o.id);
+      if (!el) return;
+      el.classList.toggle('next', rank === 0);
+      const tw = ($('atbTrack') as HTMLElement | null)?.clientWidth ?? 200;
+      el.style.left = `${order.length > 1 ? 14 + (rank / (order.length - 1)) * (tw - 28) : tw / 2}px`;
+      el.style.zIndex = rank === 0 ? '3' : '1';
+      const badge = el.querySelector('.atbBadge');
+      if (badge) badge.textContent = String(rank + 1);
+    });
+    const nextEl = document.getElementById('atbNext');
+    if (nextEl) nextEl.textContent = order.length ? `다음 차례: ${order[0].name}` : '';
+  }
+  queueSkill(id: string): void {
+    if (!this.inBattle) return;
+    sfx.ensure();
+    if (id !== 'basic') {
+      const sk = SKILLS.find(k => k.id === id)!;
+      if ((this.cooldowns[id] ?? 0) > 0) { this.toast(`${sk.name} 재사용 대기 중`); return; }
+      if (this.save.mp < sk.mp) { this.toast('마나가 부족하다'); return; }
+    }
+    this.queuedSkill = id;
+    sfx.tone(700, 0.08, 'sine', 0.06);
+    this.refreshBattleUi();
+  }
+  damageNumber(x: number, y: number, text: string, color = '#ffffff', big = false): void {
+    x += (Math.random() - 0.5) * 56; // QA-023 stagger simultaneous numbers
+    const t = this.add.text(x, y, text, {
+      fontFamily: 'Malgun Gothic, sans-serif', fontSize: big ? '30px' : '21px', fontStyle: 'bold',
+      color, stroke: '#20140a', strokeThickness: 5,
+    }).setOrigin(0.5).setDepth(6000).setScale(big ? 1.7 : 1.35);
+    this.tweens.add({ targets: t, scale: big ? 1.15 : 1, duration: 130, ease: 'Back.easeOut' });
+    this.tweens.add({ targets: t, y: y - 68, alpha: 0, duration: 880, delay: 90, onComplete: () => t.destroy() });
+    if (big && /^\d+$/.test(text)) {
+      const c = this.add.text(x, y - 34, '치명타!', {
+        fontFamily: 'Malgun Gothic, sans-serif', fontSize: '15px', fontStyle: 'bold',
+        color: '#ffd93d', stroke: '#20140a', strokeThickness: 4,
+      }).setOrigin(0.5).setDepth(6000);
+      this.tweens.add({ targets: c, y: y - 92, alpha: 0, duration: 820, onComplete: () => c.destroy() });
+    }
+  }
+  slashFx(x: number, y: number, color = 0xffe9b0, big = false): void {
+    for (let k = 0; k < (big ? 2 : 1); k++) {
+      const arc = this.add.graphics().setDepth(5900);
+      arc.lineStyle(big ? 10 : 7, color, 0.95);
+      arc.beginPath(); arc.arc(x, y, (big ? 56 : 42) + k * 16, -0.5 + k * 0.9, 2.1 + k * 0.9, false); arc.strokePath();
+      arc.setPosition(x, y); arc.setScale(0.7);
+      this.tweens.add({ targets: arc, alpha: 0, scale: 1.45, angle: big ? 26 : 14, duration: 280,
+        ease: 'Quad.easeOut', onComplete: () => arc.destroy() });
+    }
+    this.burst(x, y, color, big ? 22 : 11, big ? 190 : 130, 420);
+    if (big) this.shockwave(x, y, color, 92);
+  }
+  tweenP(config: Phaser.Types.Tweens.TweenBuilderConfig): Promise<void> {
+    return new Promise(resolve => { this.tweens.add({ ...config, onComplete: () => resolve() }); });
+  }
+  async heroAct(): Promise<void> {
+    const id = this.battleId;
+    this.acting = true;
+    const alive = this.foes.filter(f => !f.dead);
+    if (!alive.length) { this.acting = false; return; }
+    let skillId = this.queuedSkill;
+    this.queuedSkill = null;
+    if (!skillId && this.autoBattle) {
+      const s = this.stats();
+      const ready = this.equippedSkills().filter(k => (this.cooldowns[k.id] ?? 0) <= 0 && this.save.mp >= k.mp);
+      const healSk = ready.find(k => k.heal);
+      const shieldSk = ready.find(k => k.shield);
+      const aoeSk = ready.find(k => k.aoe);
+      const singleSk = ready.filter(k => !k.aoe && !k.heal && !k.shield).sort((a, b) => b.mult - a.mult)[0];
+      if (this.save.hp < s.maxHp * 0.4 && healSk) skillId = healSk.id;
+      else if (this.heroShield <= 0 && this.save.hp < s.maxHp * 0.65 && shieldSk) skillId = shieldSk.id;
+      else if (alive.length > 1 && aoeSk) skillId = aoeSk.id;
+      else if (singleSk) skillId = singleSk.id;
+      else skillId = 'basic';
+    }
+    if (!skillId) skillId = 'basic';
+    const sk = SKILLS.find(k => k.id === skillId);
+    const s = this.stats();
+    const homeX = this.hero.x, homeY = this.hero.y;
+    if (sk?.shield) {
+      this.heroAnim('cast');
+      this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown;
+      this.heroShield += Math.round(s.maxHp * sk.shield * (1 + 0.18 * ((this.save.skillLevels[sk.id] ?? 1) - 1)));
+      sfx.skill(); this.sparkle(homeX, homeY - 60, 0x7ac7ff);
+      this.damageNumber(homeX, homeY - 110, `보호막 +${this.heroShield}`, '#7ac7ff', true);
+      await this.tweenP({ targets: this.heroSprite, y: -8, duration: 170, yoyo: true }); this.heroSprite.y = 0;
+    } else if (sk?.heal) {
+      this.heroAnim('cast');
+      this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown;
+      const amount = Math.round(s.maxHp * sk.heal);
+      this.save.hp = Math.min(s.maxHp, this.save.hp + amount);
+      sfx.heal(); this.sparkle(homeX, homeY - 60, 0x8dff9a);
+      this.damageNumber(homeX, homeY - 110, `+${amount}`, '#8dff9a', true);
+      await this.tweenP({ targets: this.heroSprite, y: -8, duration: 170, yoyo: true }); this.heroSprite.y = 0;
+    } else {
+      const focus = this.foes[this.focusFoe] && !this.foes[this.focusFoe].dead ? this.foes[this.focusFoe] : alive[0];
+      const targets = sk?.aoe ? alive : [focus];
+      const tx = targets[0].sprite.x, ty = targets[0].sprite.y;
+      this.heroSprite.setFlipX(tx < homeX);
+      this.heroAnim(sk ? 'skill' : 'attack');
+      const ranged = this.save.classId === 'mage' || this.save.classId === 'archer';
+      const elemColor = this.save.classId === 'mage' ? 0xff9a3d : this.save.classId === 'archer' ? 0x8dff9a
+        : this.save.classId === 'guardian' ? 0xffe9a3 : 0x7ae8ff;
+      if (ranged) {
+        await this.projectile(homeX, homeY - 58, tx, ty - 48, elemColor);
+      } else {
+        // lunge with afterimage trail
+        if (this.effectiveQuality === 'high') {
+          const ghost = this.add.sprite(homeX, homeY, this.heroSprite.texture.key)
+            .setOrigin(0.5, 1).setScale(this.heroSprite.scaleX, this.heroSprite.scaleY)
+            .setFlipX(this.heroSprite.flipX).setAlpha(0.4).setDepth(4990).setTint(0x7ae8ff);
+          this.tweens.add({ targets: ghost, alpha: 0, duration: 300, onComplete: () => ghost.destroy() });
+        }
+        await this.tweenP({ targets: this.hero, x: homeX + (tx - homeX) * 0.55, y: homeY + (ty - homeY) * 0.55, duration: 170 / this.battleSpeed, ease: 'Quad.easeOut' });
+      }
+      if (id !== this.battleId) return;
+      if (sk) { this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown; sfx.skill(); } else sfx.hit();
+      for (const foe of targets) {
+        const mult = sk ? skillMultAtLevel(sk.mult, this.save.skillLevels[sk.id] ?? 1) : 1;
+        const hit = calcDamage(s.atk * (1 + this.partyAtkBuff) * (foe === focus && !this.autoBattle ? FOCUS_BONUS : 1), foe.def.def, mult, s.critRate, s.critDmg, this.rng);
+        foe.hp -= hit.damage;
+        this.slashFx(foe.sprite.x, foe.sprite.y - 45, sk?.aoe ? 0x7ae8ff : 0xffe9b0, hit.crit || !!sk?.aoe);
+        this.damageNumber(foe.sprite.x, foe.sprite.y - 105, String(hit.damage), hit.crit ? '#ffd93d' : '#ffffff', hit.crit);
+        if (hit.crit) { sfx.crit(); this.hitStop(85); }
+        else if (sk) this.hitStop(40);
+        if (foe.hp > 0) this.playChar(foe.sprite, 'hit', false);
+        this.tweens.add({ targets: foe.sprite, x: foe.homeX + (foe.homeX > homeX ? 14 : -14), duration: 70, yoyo: true });
+        foe.sprite.setTintFill(0xffffff);
+        this.time.delayedCall(90, () => foe.sprite.clearTint());
+        if (foe.hp <= 0 && !foe.dead) this.killFoe(foe);
+      }
+      this.shakeFx(90, 0.0025);
+      await this.tweenP({ targets: this.hero, x: homeX, y: homeY, duration: 200 / this.battleSpeed, ease: 'Quad.easeInOut' });
+    }
+    this.save.mp = Math.min(s.maxMp, this.save.mp + 1.5);
+    if (id === this.battleId && this.inBattle) { this.heroAnimState = ''; this.heroAnim('idle'); }
+    this.acting = false;
+    this.refreshBattleUi();
+    if (this.foes.every(f => f.dead)) this.winBattle();
+  }
+  killFoe(foe: Foe): void {
+    foe.dead = true; foe.bar.clear(); foe.bar.setVisible(false); foe.name.setVisible(false); foe.name.destroy();
+    this.playChar(foe.sprite, 'defeat', false);
+    this.burst(foe.homeX, foe.homeY - 46, 0xffd97a, 20, 160, 560);
+    const shadow = (foe as unknown as { shadow?: Phaser.GameObjects.Ellipse }).shadow;
+    this.tweens.add({
+      targets: [foe.sprite, shadow].filter(Boolean), alpha: 0, y: '-=26', duration: 550,
+      onComplete: () => { foe.sprite.destroy(); shadow?.destroy(); },
+    });
+    this.sparkle(foe.homeX, foe.homeY - 50, 0xffd97a);
+  }
+  async compAct(ally: Ally): Promise<void> {
+    const id = this.battleId;
+    this.acting = true; ally.acts++;
+    const alive = this.foes.filter(f => !f.dead);
+    if (!alive.length || ally.dead) { this.acting = false; return; }
+    const s = this.stats();
+    // healer: heal the most wounded party member
+    if (ally.role === 'healer') {
+      const wounded: Array<{ name: string; ratio: number; heal: (n: number) => void; x: number; y: number }> = [
+        { name: '토미', ratio: this.save.hp / s.maxHp, x: this.hero.x, y: this.hero.y,
+          heal: (n: number) => { this.save.hp = Math.min(s.maxHp, this.save.hp + n); } },
+        ...this.allies.filter(a => !a.dead).map(a => ({
+          name: a.name, ratio: a.hp / a.maxHp, x: a.homeX, y: a.homeY,
+          heal: (n: number) => { a.hp = Math.min(a.maxHp, a.hp + n); },
+        })),
+      ].sort((a, b) => a.ratio - b.ratio);
+      if (wounded[0].ratio < (this.save.companionMode === 'support' ? 0.8 : this.save.companionMode === 'attack' ? 0.4 : 0.62)) {
+        const amount = Math.round(s.maxHp * 0.28);
+        wounded[0].heal(amount);
+        this.playChar(ally.sprite, 'cast', false);
+        sfx.heal(); this.sparkle(wounded[0].x, wounded[0].y - 55, 0x8dff9a);
+        this.damageNumber(wounded[0].x, wounded[0].y - 105, `+${amount}`, '#8dff9a', true);
+        await this.tweenP({ targets: ally.sprite, y: ally.homeY - 12, duration: 150, yoyo: true });
+        if (!ally.dead) this.playChar(ally.sprite, 'idle', false);
+        this.acting = false; this.refreshBattleUi();
+        return;
+      }
+    }
+    // support: buff party attack every 3rd action
+    if (ally.role === 'support' && ally.acts % (this.save.companionMode === 'support' ? 2 : 3) === 1) {
+      this.partyAtkBuff = Math.min(0.3, this.partyAtkBuff + 0.1);
+      this.playChar(ally.sprite, 'cast', false);
+      sfx.skill(); this.sparkle(this.hero.x, this.hero.y - 60, 0xffd97a);
+      this.damageNumber(this.hero.x, this.hero.y - 110, '공격 강화!', '#ffd97a', true);
+      await this.tweenP({ targets: ally.sprite, y: ally.homeY - 12, duration: 150, yoyo: true });
+      this.acting = false; this.refreshBattleUi();
+      return;
+    }
+    const aoe = ally.role === 'dps' && alive.length > 1 && ally.acts % 2 === 0;
+    const targets = aoe ? alive : [alive[0]];
+    const tx = targets[0].sprite.x, ty = targets[0].sprite.y;
+    this.playChar(ally.sprite, 'attack', false);
+    if (ally.id === 'kai' || ally.id === 'ria') {
+      await this.projectile(ally.homeX, ally.homeY - 52, tx, ty - 48, ally.id === 'kai' ? 0xc79aff : 0x8dff9a);
+    } else {
+      await this.tweenP({ targets: ally.sprite, x: ally.homeX + (tx - ally.homeX) * 0.5, y: ally.homeY + (ty - ally.homeY) * 0.5, duration: 160 / this.battleSpeed, ease: 'Quad.easeOut' });
+    }
+    if (id !== this.battleId) return;
+    sfx.hit();
+    for (const foe of targets) {
+      const mult = ally.role === 'dps' ? (aoe ? 1.25 : 1.7) : ally.role === 'healer' ? 0.9 : 1.0;
+      const hit = calcDamage(ally.atk * (1 + this.partyAtkBuff), foe.def.def, mult, 0.1, 1.7, this.rng);
+      foe.hp -= hit.damage;
+      if (foe.hp > 0) this.playChar(foe.sprite, 'hit', false);
+      if (hit.crit) this.hitStop(60);
+      this.slashFx(foe.sprite.x, foe.sprite.y - 45, ally.role === 'dps' ? 0xc79aff : 0xbfe3ff, hit.crit);
+      this.damageNumber(foe.sprite.x, foe.sprite.y - 105, String(hit.damage), hit.crit ? '#ffd93d' : '#cfe8ff', hit.crit);
+      foe.sprite.setTintFill(0xffffff);
+      this.time.delayedCall(90, () => foe.sprite.clearTint());
+      if (foe.hp <= 0 && !foe.dead) this.killFoe(foe);
+    }
+    await this.tweenP({ targets: ally.sprite, x: ally.homeX, y: ally.homeY, duration: 190 / this.battleSpeed, ease: 'Quad.easeInOut' });
+    if (!ally.dead) this.playChar(ally.sprite, 'idle', false);
+    this.acting = false;
+    this.refreshBattleUi();
+    if (this.foes.every(f => f.dead)) this.winBattle();
+  }
+  async foeAct(foe: Foe): Promise<void> {
+    const id = this.battleId;
+    this.acting = true; foe.acts++;
+    const s = this.stats();
+    const enraged = foe.def.boss && foe.hp < foe.maxHp * 0.3;
+    const bigAttack = foe.def.boss && foe.acts % 3 === 0;
+    if (bigAttack) {
+      const warn = this.add.circle(this.hero.x, this.hero.y - 10, 78, 0xe23b2e, 0.28).setDepth(4950)
+        .setStrokeStyle(3, 0xe23b2e, 0.9);
+      this.toast(`${foe.def.name}의 ${foe.def.pattern ?? '강타'} 예고!`);
+      await this.tweenP({ targets: warn, alpha: 0.55, duration: 550 / this.battleSpeed, yoyo: true });
+      warn.destroy();
+      if (id !== this.battleId || foe.dead) { this.acting = false; return; }
+    }
+    // target: guardian taunts; otherwise random party member
+    const aliveAllies = this.allies.filter(a => !a.dead);
+    const taunt = this.save.classId === 'guardian' && this.rng() < 0.7;
+    const targetAlly = !taunt && aliveAllies.length && this.rng() < aliveAllies.length / (aliveAllies.length + 1)
+      ? aliveAllies[Math.floor(this.rng() * aliveAllies.length)] : null;
+    const hx = targetAlly ? targetAlly.homeX : this.hero.x;
+    const hy = targetAlly ? targetAlly.homeY : this.hero.y;
+    this.playChar(foe.sprite, 'attack', false);
+    await this.tweenP({ targets: foe.sprite, x: foe.homeX + (hx - foe.homeX) * 0.5, y: foe.homeY + (hy - foe.homeY) * 0.5, duration: 180 / this.battleSpeed, ease: 'Quad.easeOut' });
+    if (id !== this.battleId) return;
+    // dodge: hero class-based, allies flat
+    const dodgeChance = targetAlly ? 0.08
+      : this.save.classId === 'archer' ? 0.15 : this.save.classId === 'mage' ? 0.08
+      : this.save.classId === 'guardian' ? 0.05 : 0.10;
+    if (!bigAttack && this.rng() < dodgeChance) {
+      this.damageNumber(hx, hy - 115, '회피!', '#7ae8ff', true);
+      if (targetAlly) this.playChar(targetAlly.sprite, 'dodge', false);
+      else { this.heroAnimState = ''; this.heroAnim('dodge'); }
+      sfx.tone(880, 0.12, 'sine', 0.06, 240);
+      await this.tweenP({ targets: foe.sprite, x: foe.homeX, y: foe.homeY, duration: 210 / this.battleSpeed, ease: 'Quad.easeInOut' });
+      if (!foe.dead) this.playChar(foe.sprite, 'idle', false);
+      if (targetAlly && !targetAlly.dead) this.playChar(targetAlly.sprite, 'idle', false);
+      if (!targetAlly) { this.heroAnimState = ''; this.heroAnim('idle'); }
+      this.acting = false; this.refreshBattleUi();
+      return;
+    }
+    const targetDef = targetAlly ? targetAlly.def : s.def;
+    const hit = calcDamage(foe.def.atk * (enraged ? 1.25 : 1), targetDef, bigAttack ? 1.35 : 1, 0.08, 1.6, this.rng);
+    sfx.hurt(); this.slashFx(hx, hy - 50, 0xff9a7a);
+    if (targetAlly) {
+      targetAlly.hp -= hit.damage;
+      this.damageNumber(hx, hy - 115, String(hit.damage), '#ff8a7a', hit.crit || bigAttack);
+      this.playChar(targetAlly.sprite, targetAlly.hp <= 0 ? 'defeat' : 'hit', false);
+      targetAlly.sprite.setTint(0xffc4b8);
+      this.time.delayedCall(80, () => targetAlly.sprite.clearTint());
+      if (targetAlly.hp <= 0 && !targetAlly.dead) {
+        targetAlly.dead = true; targetAlly.bar.clear();
+        this.toast(`${targetAlly.name} 쓰러졌다!`);
+        this.tweens.add({ targets: [targetAlly.sprite, targetAlly.shadow, targetAlly.nameText], alpha: 0.35, duration: 500 });
+      }
+    } else {
+      let dmg = hit.damage;
+      if (this.heroShield > 0) {
+        const absorbed = Math.min(this.heroShield, dmg);
+        this.heroShield -= absorbed; dmg -= absorbed;
+        if (absorbed > 0) this.damageNumber(hx, hy - 140, `보호막 -${absorbed}`, '#7ac7ff');
+      }
+      this.save.hp -= dmg;
+      this.damageNumber(hx, hy - 115, String(dmg), '#ff8a7a', hit.crit || bigAttack);
+      this.heroAnimState = ''; this.heroAnim('hit');
+      this.heroSprite.setTint(0xffc4b8);
+      this.time.delayedCall(80, () => this.heroSprite.clearTint());
+    }
+    this.shakeFx(bigAttack ? 220 : 110, bigAttack ? 0.007 : 0.0035);
+    if (bigAttack) { this.hitStop(70); this.shockwave(hx, hy - 30, 0xff7a6b, 110); }
+    await this.tweenP({ targets: foe.sprite, x: foe.homeX, y: foe.homeY, duration: 210 / this.battleSpeed, ease: 'Quad.easeInOut' });
+    if (!foe.dead) this.playChar(foe.sprite, 'idle', false);
+    if (targetAlly && !targetAlly.dead) this.playChar(targetAlly.sprite, 'idle', false);
+    if (!targetAlly && this.save.hp > 0) { this.heroAnimState = ''; this.heroAnim('idle'); }
+    this.acting = false;
+    this.refreshBattleUi();
+    if (this.save.hp <= 0) this.loseBattle();
+  }
+  endBattleCleanup(): void {
+    this.battleId++;
+    for (const pp of this.pois) if (pp.alive) { pp.sprite.setVisible(true); pp.label.setVisible(true); }
+    for (const f of this.foes) {
+      f.sprite.destroy(); f.bar.destroy(); f.name.destroy();
+      (f as unknown as { shadow?: Phaser.GameObjects.Ellipse }).shadow?.destroy();
+    }
+    for (const a of this.allies) {
+      const cst = this.save.companions[a.id];
+      cst.hp = a.dead ? Math.ceil(a.maxHp * 0.5) : Math.max(1, Math.ceil(a.hp));
+      a.sprite.destroy(); a.bar.destroy(); a.nameText.destroy(); a.shadow.destroy();
+    }
+    this.allies = []; this.heroShield = 0; this.partyAtkBuff = 0;
+    document.body.classList.remove('battle');
+    for (const img of this.fadedDecor) if (img.active) img.setAlpha(1);
+    this.fadedDecor = [];
+    this.heroBar?.clear();
+    this.foes = []; this.inBattle = false; this.acting = false;
+    this.refreshFollowers(); // QA-034: field sprites rebuilt once from saved party
+    this.pet.setVisible(true);
+    $('battleUi').style.display = 'none';
+    $('questChip').style.display = 'block';
+    this.cameras.main.zoomTo(1, 450);
+    this.cameras.main.setFollowOffset(0, 0);
+  }
+  winBattle(): void {
+    if (!this.inBattle) return; // QA-035: reward settles exactly once
+    const poi = this.battlePoi!;
+    const waveIndex = this.dungeonWave;
+    const defs = this.foes.map(f => f.def);
+    const totalExp = defs.reduce((a, d) => a + d.exp, 0);
+    const regionId = poi.regionId ?? defs[0].regionId ?? 'meadow';
+    const pool = poi.kind === 'boss' || waveIndex === DUNGEON_WAVES.length - 1
+      ? REGION_DROPS[regionId].boss : REGION_DROPS[regionId].normal;
+    const drop = rollDrop(defs.reduce((a, d) => a + d.gold, 0), totalExp, this.rng, pool);
+    this.save.gold += drop.gold;
+    const lv = gainExp(this.save.level, this.save.exp, drop.exp);
+    const leveled = lv.levelsGained > 0;
+    this.save.level = lv.level; this.save.exp = lv.exp;
+    if (leveled) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; }
+    let itemText = '';
+    if (drop.itemId) {
+      const inst = makeItem(drop.itemId, this.rng);
+      this.save.items.push(inst);
+      itemText = `<br>장비 획득: <b>${ITEMS[drop.itemId].name}</b> [${ITEMS[drop.itemId].grade}] (가방에서 비교·장착)`;
+    }
+    const essenceGain = poi.kind === 'boss' || waveIndex >= 0 ? 12 + regionById(regionId).recommendedLevel : 2 + Math.floor(regionById(regionId).recommendedLevel / 3);
+    this.save.essence += essenceGain;
+    itemText += `<br>룬 정수 +${essenceGain}`;
+    // quest counters
+    this.addCounter('kills', defs.length); this.addCounter('dailyKills', defs.length);
+    if (poi.elite || (waveIndex >= 0 && DUNGEON_WAVES[waveIndex % DUNGEON_WAVES.length].elite)) this.addCounter('eliteKills', defs.length);
+    if (waveIndex < 0) {
+      poi.alive = false; poi.sprite.setVisible(false); poi.label.setVisible(false);
+      poi.respawnAt = poi.kind === 'boss' ? Infinity : this.time.now + 45000;
+    }
+    if (this.save.quest === 'hunt' && poi.kind === 'monster' && regionId === 'meadow') {
+      this.save.hunt += defs.length;
+      if (this.save.hunt >= HUNT_GOAL) {
+        this.save.quest = 'boss'; sfx.quest();
+        itemText += '<br><b>퀘스트 완료!</b> 유적의 등대 수호자를 처치하자.';
+      }
+    }
+    if (poi.kind === 'boss' && regionId === 'meadow' && this.save.quest === 'boss') {
+      this.save.quest = 'light'; sfx.quest();
+      itemText += '<br><b>수호자 격파!</b> 룬 등대에 불을 켜자.';
+    }
+    if (poi.kind === 'boss' && regionId !== 'meadow' && waveIndex < 0) {
+      const firstClear = !this.save.clearedBosses[regionId];
+      this.save.clearedBosses[regionId] = true;
+      const next = REGIONS[REGIONS.findIndex(r => r.id === regionId) + 1];
+      sfx.quest();
+      itemText += firstClear
+        ? `<br><b>${regionById(regionId).name} 보스 격파!</b>${next ? ` ${next.name} 포털이 열렸다.` : ' 아우렐리아에 새벽이 돌아왔다!'}`
+        : '<br>지역 보스를 다시 물리쳤다.';
+    }
+    this.endBattleCleanup();
+    this.persist(); this.refreshHud();
+    // victory pose + confetti before the result modal
+    this.heroAnimState = ''; this.heroAnim('victory');
+    this.burst(this.hero.x, this.hero.y - 70, 0xffd93d, 26, 170, 700);
+    this.burst(this.hero.x, this.hero.y - 70, 0x7ae8ff, 18, 140, 700);
+    { const bid = this.battleId; window.setTimeout(() => { if (!this.inBattle && bid === this.battleId) { this.heroAnimState = ''; this.heroAnim('idle'); } }, 1400); }
+    sfx.coin(); if (leveled) { sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d); }
+    const rewardText = `경험치 +${drop.exp} · 골드 +${drop.gold}${itemText}${leveled ? `<br><b>레벨 업! Lv.${this.save.level}</b> 체력·마나 회복` : ''}`;
+    const rewardHtml = `<div class="rewardGrid"><div>경험치<b>+${drop.exp}</b></div><div>골드<b>+${drop.gold}</b></div><div>룬 정수<b>+${essenceGain}</b></div></div>`
+      + (itemText.replace(`<br>룬 정수 +${essenceGain}`, '') || leveled
+        ? `<p class="rewardNotes">${itemText.replace(`<br>룬 정수 +${essenceGain}`, '').replace(/^<br>/, '')}${leveled ? `<br><b>레벨 업! Lv.${this.save.level}</b> 체력·마나 회복` : ''}</p>` : '');
+    if (waveIndex >= 0) {
+      const floor = waveIndex + 1;
+      const fr = dungeonFloorReward(floor, this.dungeonDiff);
+      this.save.gold += fr.gold; this.save.essence += fr.essence;
+      const flv = gainExp(this.save.level, this.save.exp, fr.exp);
+      this.save.level = flv.level; this.save.exp = flv.exp;
+      if (this.dungeonEndless) this.save.endlessBest = Math.max(this.save.endlessBest, floor);
+      else this.save.dungeonBestFloor = Math.max(this.save.dungeonBestFloor, floor);
+      const isFinal = !this.dungeonEndless && waveIndex === DUNGEON_WAVES.length - 1;
+      if (!isFinal) {
+        const st = this.stats();
+        this.save.hp = Math.min(st.maxHp, this.save.hp + st.maxHp * 0.25);
+        this.save.mp = Math.min(st.maxMp, this.save.mp + st.maxMp * 0.35);
+        this.persist(); this.refreshHud();
+        const nextLabel = this.dungeonEndless ? `무한 심연 ${floor + 1}층` : DUNGEON_WAVES[waveIndex + 1].label;
+        if (this.save.autoHunt) {
+          this.toast(`${floor}층 클리어! 층 보상 +${fr.gold}G · 다음 층 진행`);
+          { const token = ++this.resultToken;
+            window.setTimeout(() => {
+              if (token !== this.resultToken || this.inBattle || this.modalOpen()) return;
+              this.dungeonWave = waveIndex + 1; this.startBattle(poi);
+            }, 900); }
+          return;
+        }
+        this.scheduleResult(650, () => {
+          this.showModal(`${this.dungeonEndless ? `무한 심연 ${floor}층` : DUNGEON_WAVES[waveIndex].label} 클리어!`,
+            `${rewardHtml}<p class="rewardNotes"><b>층 보상</b> 골드 +${fr.gold} · 경험치 +${fr.exp} · 정수 +${fr.essence}<br>체력 25% · 마나 35% 회복 · 진행 ${this.dungeonEndless ? `${floor}층` : `${floor}/5층`}</p>
+             <div class="row"><button class="bigBtn" id="nextWaveBtn">${nextLabel} 시작</button><button class="bigBtn" id="dungeonExitBtn">던전 나가기</button></div>`, 'dialog');
+          document.getElementById('nextWaveBtn')!.onclick = () => { this.hideModal(); this.dungeonWave = waveIndex + 1; this.startBattle(poi); };
+          document.getElementById('dungeonExitBtn')!.onclick = () => { this.dungeonWave = -1; this.hideModal(); this.toast('던전을 나왔다. 층 보상은 유지된다'); };
+        });
+        return;
+      }
+      const reward = dungeonFinalReward(this.dungeonDiff, this.save.dungeonClears);
+      this.save.dungeonClears++;
+      this.save.counters.dungeonClears = this.save.dungeonClears;
+      this.addCounter('dailyDungeon');
+      if (this.dungeonDiff >= this.save.dungeonUnlockedDiff && this.save.dungeonUnlockedDiff < DUNGEON_DIFF_NAMES.length - 1) this.save.dungeonUnlockedDiff++;
+      this.save.gold += reward.gold; this.save.essence += reward.essence;
+      const dlv = gainExp(this.save.level, this.save.exp, reward.exp);
+      this.save.level = dlv.level; this.save.exp = dlv.exp;
+      const guaranteed = REGION_DROPS.dungeon.boss[Math.floor(this.rng() * REGION_DROPS.dungeon.boss.length)];
+      this.save.items.push(makeItem(guaranteed, this.rng));
+      this.dungeonWave = -1;
+      this.persist(); this.refreshHud(); sfx.levelUp();
+      this.scheduleResult(650, () => this.showModal('룬 심연 던전 클리어!',
+        `${rewardHtml}<p class="rewardNotes"><b>5층 최종 보상</b> 골드 +${reward.gold} · 경험치 +${reward.exp} · 룬 정수 +${reward.essence}<br>
+         확정 장비: <b>${ITEMS[guaranteed].name}</b> [${ITEMS[guaranteed].grade}]<br>누적 클리어 ${this.save.dungeonClears}회 · 최고 ${this.save.dungeonBestFloor}층<br>상위 난이도와 무한 심연이 열렸다. 재도전은 퀘스트 화면에서 선택.</p>
+         <div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog'));
+      return;
+    }
+    this.huntSession.kills += defs.length; this.huntSession.gold += drop.gold; this.huntSession.exp += drop.exp;
+    if (this.save.autoHunt && autoHuntShouldStop(this.save.hp / this.stats().maxHp)) {
+      this.save.autoHunt = false; this.persist();
+      this.toast(`체력이 낮아 자동 사냥 중지 · 누적 처치 ${this.huntSession.kills} 골드 +${this.huntSession.gold}`);
+      return;
+    }
+    if (this.save.autoHunt && poi.kind !== 'boss') {
+      // QA-003: auto hunt settles rewards without a blocking popup.
+      this.toast(`승리! +${drop.exp}EXP +${drop.gold}G · 누적 ${this.huntSession.kills}처치 +${this.huntSession.gold}G${leveled ? ` · Lv.${this.save.level}` : ''}`);
+      return;
+    }
+    this.scheduleResult(650, () => {
+      this.showModal(poi.kind === 'boss' ? '보스 격파!' : '전투 승리!',
+        `${rewardHtml}<div class="row"><button class="bigBtn" id="victoryOk">확인</button></div>`, 'dialog');
+      document.getElementById('victoryOk')!.onclick = () => this.hideModal();
+    });
+  }
+  loseBattle(): void {
+    if (!this.inBattle) return;
+    const poi = this.battlePoi!;
+    const wasDungeon = this.dungeonWave >= 0; this.dungeonWave = -1;
+    poi.cooldownUntil = this.time.now + 6000;
+    this.endBattleCleanup();
+    const s = this.stats();
+    this.save.hp = Math.ceil(s.maxHp * 0.5); this.save.mp = s.maxMp;
+    const lost = Math.floor(this.save.gold * 0.1);
+    this.save.gold -= lost;
+    this.hero.setPosition(wasDungeon ? regionById('dungeon').entrance.x : 430, wasDungeon ? regionById('dungeon').entrance.y : 1010); this.moveTarget = null;
+    const homeRegion = wasDungeon ? regionById('dungeon') : regionById('meadow');
+    this.resetFog(homeRegion); this.eraseFog(this.hero.x, this.hero.y, 1.6);
+    this.cameras.main.setBounds(0, homeRegion.y0, WORLD_W, homeRegion.y1 - homeRegion.y0);
+    this.persist(); this.refreshHud();
+    this.heroAnimState = ''; this.heroAnim('defeat');
+    { const bid = this.battleId; window.setTimeout(() => { if (!this.inBattle && bid === this.battleId) { this.heroAnimState = ''; this.heroAnim('idle'); } }, 1600); }
+    this.scheduleResult(750, () => this.showModal('쓰러졌다…',
+      `<p class="rewardNotes">마을로 돌아왔다. 골드 ${lost}을 잃었다.<br>리아에게 말을 걸면 체력이 회복된다. 장비를 장착하고 다시 도전하자.</p>
+       <div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog'));
+  }
+  tryFlee(): void {
+    if (!this.inBattle || this.acting) return;
+    if (this.battlePoi?.kind === 'boss' || (!this.dungeonEndless && this.dungeonWave === DUNGEON_WAVES.length - 1)) { this.toast('최종보스전에서는 도망칠 수 없다'); return; }
+    if (this.rng() < 0.75) {
+      this.battlePoi!.cooldownUntil = this.time.now + 6000;
+      this.dungeonWave = -1;
+      this.endBattleCleanup(); this.toast('무사히 도망쳤다');
+    } else {
+      this.toast('도망에 실패했다!');
+      this.heroGauge = 0;
+    }
+  }
+
+  updatePerf(dt: number): void {
+    // FPS meter + adaptive quality (auto mode drops to low under sustained low fps)
+    this.fpsTimer -= dt;
+    if (this.fpsTimer <= 0) {
+      this.fpsTimer = 0.5;
+      const fps = this.game.loop.actualFps;
+      if (this.save.showFps) {
+        const el = document.getElementById('fpsMeter');
+        if (el) el.textContent = `${Math.round(fps)} FPS · ${this.effectiveQuality}`;
+      }
+      if (this.save.quality === 'auto') {
+        if (fps > 0 && fps < 42) {
+          this.fpsLowTime += 0.5;
+          if (this.fpsLowTime >= 3 && this.effectiveQuality !== 'low') {
+            this.effectiveQuality = 'low'; this.applyQuality(); this.effectiveQuality = 'low';
+            this.toast('품질을 낮췄다 (설정에서 변경 가능)');
+          }
+        } else this.fpsLowTime = Math.max(0, this.fpsLowTime - 0.5);
+      }
+    }
+    // off-screen culling for decor + POIs (4x/sec)
+    this.cullTimer -= dt;
+    if (this.cullTimer <= 0) {
+      this.cullTimer = 0.25;
+      const view = this.cameras.main.worldView;
+      const m = 260;
+      for (const img of this.decor) {
+        if (!img.active) continue;
+        img.setVisible(img.x > view.x - m && img.x < view.right + m && img.y > view.y - m && img.y < view.bottom + m);
+      }
+      if (!this.inBattle) {
+        for (const poi of this.pois) {
+          if (!poi.alive) continue;
+          const vis = poi.x > view.x - m && poi.x < view.right + m && poi.y > view.y - m && poi.y < view.bottom + m;
+          const screenY = (poi.y - view.y) * this.cameras.main.zoom;
+          poi.sprite.setVisible(vis);
+          poi.label.setVisible(vis && screenY > 178 && screenY < this.scale.height - 96);
+        }
+      }
+    }
+  }
+
+  // ---------- main loop ----------
+  update(time: number, deltaMs: number): void {
+    const dt = Math.min(0.05, deltaMs / 1000);
+    // respawns
+    for (const p of this.pois) {
+      if (!p.alive && (p.kind === 'monster' || p.kind === 'event' || p.kind === 'gather') && time > p.respawnAt) {
+        p.alive = true; p.sprite.setVisible(!this.inBattle); p.label.setVisible(!this.inBattle); p.sprite.setAlpha(1);
+        if (p.kind === 'event') p.label.setText(p.id === 'meadow_wind' ? '바람의 돌' : '탐험 흔적');
+        if (p.kind === 'gather') p.label.setText('채집 오브젝트');
+        p.cooldownUntil = time + 3000;
+      }
+      if (p.alive && (p.kind === 'monster' || p.kind === 'npc' || p.kind === 'portal' || p.kind === 'dungeon')) {
+        p.label.setPosition(p.sprite.x, p.sprite.y + 4);
+      }
+    }
+
+    if (this.inBattle) {
+      if (this.modalOpen() || this.dialogueOpen) return; // panel pauses battle
+      const bdt = dt * this.battleSpeed;
+      for (const k of Object.keys(this.cooldowns)) this.cooldowns[k] = Math.max(0, this.cooldowns[k] - bdt);
+      if (!this.acting) {
+        const s = this.stats();
+        this.heroGauge = atbAdvance(this.heroGauge, s.spd, bdt);
+        for (const f of this.foes) if (!f.dead) f.gauge = atbAdvance(f.gauge, f.def.spd, bdt);
+        for (const a of this.allies) if (!a.dead) a.gauge = atbAdvance(a.gauge, a.spd, bdt);
+        if (this.heroGauge >= 100 && (this.autoBattle || this.queuedSkill)) {
+          this.heroGauge = 0; void this.heroAct();
+        } else {
+          const readyAlly = this.allies.find(a => !a.dead && a.gauge >= 100);
+          const ready = this.foes.find(f => !f.dead && f.gauge >= 100);
+          if (readyAlly && (!ready || readyAlly.gauge >= ready.gauge)) {
+            readyAlly.gauge = 0; void this.compAct(readyAlly);
+          } else if (ready) { ready.gauge = 0; void this.foeAct(ready); }
+        }
+      }
+      this.battleUiTimer -= dt;
+      if (this.battleUiTimer <= 0) { this.battleUiTimer = 0.1; this.refreshBattleUi(); }
+      this.updatePerf(dt);
+      return;
+    }
+
+    // ---- exploration movement ----
+    let vx = 0, vy = 0;
+    if (!this.dialogueOpen) {
+      if (this.keys.left.isDown || this.keys.left2.isDown) vx -= 1;
+      if (this.keys.right.isDown || this.keys.right2.isDown) vx += 1;
+      if (this.keys.up.isDown || this.keys.up2.isDown) vy -= 1;
+      if (this.keys.down.isDown || this.keys.down2.isDown) vy += 1;
+      if (vx || vy) { this.moveTarget = null; this.questMove = false; this.interactWait = false; }
+      else if (this.moveTarget) {
+        const dx = this.moveTarget.x - this.hero.x, dy = this.moveTarget.y - this.hero.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 12) { this.moveTarget = null; if (this.questMove) { this.questMove = false; this.interactWait = true; this.toast('목표에 도착했다. 버튼을 눌러 진행하자'); } }
+        else { vx = dx / d; vy = dy / d; }
+      }
+    }
+    const moving = vx !== 0 || vy !== 0;
+    const targetDist = this.moveTarget ? Math.hypot(this.moveTarget.x - this.hero.x, this.moveTarget.y - this.hero.y) : 0;
+    const running = moving && (this.keys.shift.isDown || targetDist > 240);
+    if (moving) {
+      const len = Math.hypot(vx, vy); vx /= len; vy /= len;
+      const speed = running ? 305 : 215;
+      let nx = Phaser.Math.Clamp(this.hero.x + vx * speed * dt, 36, WORLD_W - 36);
+      let ny = Phaser.Math.Clamp(this.hero.y + vy * speed * dt, 70, WORLD_H - 26);
+      for (const o of this.obstacles) {
+        const dx = nx - o.x, dy = ny - o.y, d = Math.hypot(dx, dy), min = o.r + 16;
+        if (d > 0 && d < min) { nx = o.x + (dx / d) * min; ny = o.y + (dy / d) * min; }
+      }
+      this.hero.setPosition(nx, ny);
+      if (vx !== 0) this.facing = vx > 0 ? 1 : -1;
+      this.heroAngle = Math.atan2(vy, vx);
+      this.walkPhase += dt * (running ? 15 : 11);
+      this.heroSprite.setFlipX(this.facing < 0);
+      this.heroAnim(running ? 'run' : 'walk');
+      if (running && this.effectiveQuality === 'high') {
+        this.dustTimer -= dt;
+        if (this.dustTimer <= 0) { this.dustTimer = 0.14; this.burst(this.hero.x - this.facing * 14, this.hero.y - 2, 0xd8c9a3, 2, 34, 320); }
+      }
+    } else {
+      this.heroAnim('idle');
+    }
+    this.hero.setDepth(this.hero.y);
+    // pet follows
+    const petTx = this.hero.x - this.facing * 48, petTy = this.hero.y + 10;
+    const petDx = (petTx - this.pet.x) * Math.min(1, dt * 4);
+    this.pet.x += petDx;
+    this.pet.y += (petTy - this.pet.y) * Math.min(1, dt * 4) - (moving ? Math.abs(Math.sin(this.walkPhase * 1.4)) * 0.6 : 0);
+    this.pet.setDepth(this.pet.y);
+    if (Math.abs(petDx) > 0.35) this.petDir = petDx > 0 ? 1 : -1; // QA-024 hysteresis
+    this.pet.setFlipX(this.petDir < 0);
+    this.playChar(this.pet, moving ? (running ? 'run' : 'walk') : 'idle');
+    this.followers.forEach((f, i) => {
+      const tx = this.hero.x - this.facing * (66 + i * 58), ty = this.hero.y + 16 + i * 18;
+      const fdx = (tx - f.img.x) * Math.min(1, dt * 3.2);
+      f.img.x += fdx;
+      f.img.y += (ty - f.img.y) * Math.min(1, dt * 3.2);
+      f.img.setDepth(f.img.y);
+      if (Math.abs(fdx) > 0.35) f.img.setFlipX(fdx < 0);
+      this.playChar(f.img, moving ? (running ? 'run' : 'walk') : 'idle');
+    });
+    // auto hunt: head to nearest alive monster (not boss)
+    if (this.save.autoHunt && !this.moveTarget && !this.questMove && !this.interactWait && !this.dialogueOpen && !this.modalOpen()) {
+      const targets = this.pois.filter(pp => pp.kind === 'monster' && pp.alive && pp.regionId === this.currentRegion().id && time > pp.cooldownUntil)
+        .sort((a, b) => Math.hypot(a.x - this.hero.x, a.y - this.hero.y) - Math.hypot(b.x - this.hero.x, b.y - this.hero.y));
+      if (targets.length) this.moveTarget = { x: targets[0].x, y: targets[0].y + 40 };
+    }
+
+    this.eraseFog(this.hero.x, this.hero.y);
+
+    // ---- proximity ----
+    this.nearPoi = null;
+    for (const p of this.pois) {
+      if (!p.alive) continue;
+      const d = Math.hypot(p.x - this.hero.x, p.y - this.hero.y);
+      if ((p.kind === 'monster' || p.kind === 'boss') && d < 98 && time > p.cooldownUntil && !this.dialogueOpen && !this.modalOpen()
+        && !((this.questMove || this.interactWait) && this.save.quest !== 'hunt' && this.save.quest !== 'boss')) {
+        if (p.kind === 'boss' && p.regionId === 'meadow' && this.save.quest !== 'boss') {
+          if (this.save.quest !== 'light' && this.save.quest !== 'done') {
+            this.toast('수호자가 잠들어 있다. 먼저 몬스터를 처치하자'); p.cooldownUntil = time + 5000;
+          }
+          // meadow boss already defeated: no repeat field battle
+        } else {
+          this.startBattle(p);
+          return;
+        }
+      }
+      const interactRange = p.kind === 'lighthouse' || p.kind === 'portal' || p.kind === 'dungeon' ? 150 : 105;
+      if ((p.kind === 'npc' || p.kind === 'chest' || p.kind === 'statue' || p.kind === 'lighthouse' || p.kind === 'portal' || p.kind === 'event' || p.kind === 'gather' || p.kind === 'dungeon') && d < interactRange) {
+        this.nearPoi = p;
+      }
+    }
+    const btn = $('interactBtn');
+    if (this.nearPoi && !this.dialogueOpen && !this.modalOpen()) {
+      btn.style.display = 'block';
+      ($('interactLabel') as HTMLButtonElement).textContent =
+        this.nearPoi.kind === 'npc' ? `${this.nearPoi.npcName ?? '리아'}와 대화하기`
+        : this.nearPoi.kind === 'chest' ? '보물상자 열기'
+        : this.nearPoi.kind === 'portal' ? '지역 이동'
+        : this.nearPoi.kind === 'dungeon' ? '던전 입장'
+        : this.nearPoi.kind === 'event' ? '탐험 흔적 조사'
+        : this.nearPoi.kind === 'gather' ? '채집하기'
+        : this.nearPoi.kind === 'statue' ? '여신상 기도하기' : '룬 등대 살펴보기';
+    } else btn.style.display = 'none';
+
+    this.syncRemotePlayers(dt);
+    this.updatePerf(dt);
+    // periodic save + minimap
+    this.saveTimer += dt; this.minimapTimer += dt;
+    if (this.saveTimer > 4) { this.saveTimer = 0; this.persist(); }
+    if (this.minimapTimer > 0.35) { this.minimapTimer = 0; this.drawMinimap(); }
+  }
+}
+
+function viewportSize(): { width: number; height: number } {
+  const vv = window.visualViewport;
+  return {
+    width: Math.max(1, Math.round(vv?.width ?? window.innerWidth)),
+    height: Math.max(1, Math.round(vv?.height ?? window.innerHeight)),
+  };
+}
+function gameSize(): { width: number; height: number } {
+  const vp = viewportSize();
+  const aspect = vp.width / vp.height;
+  if (aspect >= 1) return { width: Math.min(920, Math.round(390 * aspect)), height: 390 };
+  return { width: 390, height: Math.min(920, Math.round(390 / aspect)) };
+}
+async function boot(): Promise<void> {
+  const save = await loadSave();
+  const size = gameSize();
+  const game = new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: 'game',
+    width: size.width, height: size.height,
+    backgroundColor: '#79b657',
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    fps: { target: 60 },
+    render: { antialias: true, powerPreference: 'high-performance' },
+    scene: [],
+    callbacks: { postBoot: (g) => { g.scene.add('game', GameScene, true, { save }); } },
+  });
+  let resizeTimer = 0;
+  const applyResize = () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      const next = gameSize();
+      if (Math.abs(next.width - game.scale.width) > 2 || Math.abs(next.height - game.scale.height) > 2) {
+        game.scale.setGameSize(next.width, next.height);
+      }
+      game.scale.refresh(); // always recompute FIT style: no stale stretch
+    }, 60);
+  };
+  window.addEventListener('resize', applyResize);
+  window.addEventListener('orientationchange', applyResize);
+  window.visualViewport?.addEventListener('resize', applyResize);
+}
+// PWA: service worker (offline) + install prompt
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => { /* offline unsupported */ });
+  });
+}
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: string }>;
+}
+let deferredInstall: BeforeInstallPromptEvent | null = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstall = e as BeforeInstallPromptEvent;
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.style.display = 'block';
+});
+document.getElementById('installLabel')?.addEventListener('click', async () => {
+  if (!deferredInstall) return;
+  await deferredInstall.prompt();
+  await deferredInstall.userChoice;
+  deferredInstall = null;
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.style.display = 'none';
+});
+void boot();
