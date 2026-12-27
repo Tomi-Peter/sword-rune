@@ -389,42 +389,38 @@ describe('expedition chain pacing (r95)', () => {
   });
 });
 
-import { skillTreeBranch, skillTreeTier, skillTreePrereq } from './domain';
-describe('r113 skill tree 25-node', () => {
-  it('bottom root, branches apart and merges to capstone', () => {
+import { skillTreeBranch, skillTreeTier, skillTreePrereq, skillTreePrereqs, skillTreeCell } from './domain';
+describe('r116 skill tree spec DAG 25-node', () => {
+  it('diamond/bottleneck rows 1-2-3-1-3-2-3-1-3-2-3-1, multi prereqs', () => {
     expect(skillTreeTier('active', 1)).toBe(0);
     expect(skillTreeTier('active', 0)).toBe(1);
-    expect(skillTreeTier('active', 2)).toBe(1);
-    expect(skillTreeTier('passive', 0)).toBe(2);
     expect(skillTreeTier('passive', 2)).toBe(2);
-    expect(skillTreeTier('passive', 1)).toBe(2);
-    expect(skillTreeTier('passive', 3)).toBe(3);
-    expect(skillTreeTier('passive', 4)).toBe(3);
-    expect(skillTreeTier('active', 3)).toBe(9);
     expect(skillTreeTier('passive', 5)).toBe(3);
-    expect(skillTreeTier('passive', 7)).toBe(4);
-    expect(skillTreeTier('passive', 10)).toBe(5);
+    expect(skillTreeTier('passive', 3)).toBe(4);
+    expect(skillTreeTier('active', 4)).toBe(6);
+    expect(skillTreeTier('active', 5)).toBe(7);
+    expect(skillTreeTier('active', 7)).toBe(10);
+    expect(skillTreeTier('active', 3)).toBe(11);
+    expect(skillTreeCell('passive', 0).col).toBe(-1);
+    expect(skillTreeCell('active', 0).col).toBe(-0.5);
     expect(skillTreePrereq('active', 1)).toBeNull();
-    expect(skillTreePrereq('active', 0)).toEqual({ kind: 'active', index: 1 });
-    expect(skillTreePrereq('active', 2)).toEqual({ kind: 'active', index: 1 });
-    expect(skillTreePrereq('passive', 0)).toEqual({ kind: 'active', index: 0 });
-    expect(skillTreePrereq('passive', 2)).toEqual({ kind: 'active', index: 1 });
-    expect(skillTreePrereq('passive', 1)).toEqual({ kind: 'active', index: 2 });
-    expect(skillTreePrereq('passive', 3)).toEqual({ kind: 'passive', index: 0 });
-    expect(skillTreePrereq('passive', 4)).toEqual({ kind: 'passive', index: 1 });
-    expect(skillTreePrereq('active', 3)).toEqual({ kind: 'active', index: 7 });
-    expect(skillTreeTier('active', 4)).toBe(5);
-    expect(skillTreeTier('active', 7)).toBe(8);
-    expect(skillTreeTier('passive', 16)).toBe(8);
-    expect(skillTreePrereq('active', 4)).toEqual({ kind: 'passive', index: 7 });
-    expect(skillTreePrereq('passive', 13)).toEqual({ kind: 'active', index: 5 });
-    expect(skillTreePrereq('passive', 16)).toEqual({ kind: 'passive', index: 14 });
-    expect(skillTreePrereq('passive', 5)).toEqual({ kind: 'passive', index: 2 });
-    expect(skillTreePrereq('passive', 9)).toEqual({ kind: 'passive', index: 6 });
-    expect(skillTreePrereq('passive', 10)).toEqual({ kind: 'passive', index: 8 });
+    expect(skillTreePrereqs('passive', 2)).toEqual([
+      { kind: 'active', index: 0 }, { kind: 'active', index: 2 }]);
+    expect(skillTreePrereqs('passive', 5)).toHaveLength(3);
+    expect(skillTreePrereqs('active', 3)).toEqual([
+      { kind: 'passive', index: 15 }, { kind: 'active', index: 7 },
+      { kind: 'passive', index: 16 }]);
     expect(skillTreeBranch('passive', 3)).toBe(0);
     expect(skillTreeBranch('passive', 4)).toBe(2);
     expect(skillTreeBranch('active', 3)).toBe(1);
+    // every edge joins adjacent rows, 25 cells, rows hold 1..3 nodes
+    const cells = [...Array(8)].map((_, i) => skillTreeCell('active', i))
+      .concat([...Array(17)].map((_, i) => skillTreeCell('passive', i)));
+    expect(cells).toHaveLength(25);
+    for (let r = 0; r < 12; r++) {
+      const n = cells.filter(c => c.row === r).length;
+      expect(n).toBeGreaterThanOrEqual(1); expect(n).toBeLessThanOrEqual(3);
+    }
   });
 });
 

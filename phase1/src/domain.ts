@@ -468,55 +468,59 @@ export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
 // already learned a node keep levelling it. New passive[2..4] start
 // unlearned; save skillLevels/SP/presets stay compatible.
 export type SkillNodeKind = 'active' | 'passive';
-// r113: 25 nodes/class (8 active + 17 passive), 10 tiers bottom->top.
-// Reference structure only: small square boxes, straight connectors,
-// dashed locked lines, MAX ribbon, detail panel on top.
-//   tier9:                active[3] capstone (needs advancement)
-//   tier8:   passive[15]  active[7]   passive[16]
-//   tier7:   active[6]    passive[13] passive[14]
-//   tier6:   passive[11]  active[5]   passive[12]
-//   tier5:   passive[9]   active[4]   passive[10]
-//   tier4:   passive[6]   passive[7]  passive[8]
-//   tier3:   passive[3]   passive[5]  passive[4]
-//   tier2:   passive[0]   passive[2]  passive[1]
-//   tier1:        active[0]        active[2]
-//   tier0:                active[1] root
-// Prereqs gate first learning only, so existing saves keep levelling
-// nodes they already learned (incl. the capstone).
+// r116 SKILL_TREE_CHIIKAWA_SPEC_20261227: diamond/bottleneck DAG,
+// 25 nodes/class in 12 rows (bottom->top 1-2-3-1-3-2-3-1-3-2-3-1).
+// Row pitch 88px, column pitch 71px, tile 50px (spec section 2).
+// Edges are the single source of truth: a node's prereqs are ALL
+// connected lower nodes (first learning only, so existing saves keep
+// levelling learned nodes). Capstone additionally needs advancement.
+export interface SkillTreeCell { row: number; col: number }
+const SKILL_TREE_CELLS: Record<string, SkillTreeCell> = {
+  'active-1': { row: 0, col: 0 },
+  'active-0': { row: 1, col: -0.5 }, 'active-2': { row: 1, col: 0.5 },
+  'passive-0': { row: 2, col: -1 }, 'passive-2': { row: 2, col: 0 }, 'passive-1': { row: 2, col: 1 },
+  'passive-5': { row: 3, col: 0 },
+  'passive-3': { row: 4, col: -1 }, 'passive-7': { row: 4, col: 0 }, 'passive-4': { row: 4, col: 1 },
+  'passive-6': { row: 5, col: -0.5 }, 'passive-8': { row: 5, col: 0.5 },
+  'passive-9': { row: 6, col: -1 }, 'active-4': { row: 6, col: 0 }, 'passive-10': { row: 6, col: 1 },
+  'active-5': { row: 7, col: 0 },
+  'passive-11': { row: 8, col: -1 }, 'passive-13': { row: 8, col: 0 }, 'passive-12': { row: 8, col: 1 },
+  'active-6': { row: 9, col: -0.5 }, 'passive-14': { row: 9, col: 0.5 },
+  'passive-15': { row: 10, col: -1 }, 'active-7': { row: 10, col: 0 }, 'passive-16': { row: 10, col: 1 },
+  'active-3': { row: 11, col: 0 },
+};
+const SKILL_TREE_EDGES: Record<string, Array<[SkillNodeKind, number]>> = {
+  'active-0': [['active', 1]], 'active-2': [['active', 1]],
+  'passive-0': [['active', 0]], 'passive-2': [['active', 0], ['active', 2]],
+  'passive-1': [['active', 2]],
+  'passive-5': [['passive', 0], ['passive', 2], ['passive', 1]],
+  'passive-3': [['passive', 5]], 'passive-7': [['passive', 5]], 'passive-4': [['passive', 5]],
+  'passive-6': [['passive', 3], ['passive', 7]], 'passive-8': [['passive', 7], ['passive', 4]],
+  'passive-9': [['passive', 6]], 'active-4': [['passive', 6], ['passive', 8]],
+  'passive-10': [['passive', 8]],
+  'active-5': [['passive', 9], ['active', 4], ['passive', 10]],
+  'passive-11': [['active', 5]], 'passive-13': [['active', 5]], 'passive-12': [['active', 5]],
+  'active-6': [['passive', 11], ['passive', 13]],
+  'passive-14': [['passive', 13], ['passive', 12]],
+  'passive-15': [['active', 6]], 'active-7': [['active', 6], ['passive', 14]],
+  'passive-16': [['passive', 14]],
+  'active-3': [['passive', 15], ['active', 7], ['passive', 16]],
+};
+export function skillTreeCell(kind: SkillNodeKind, index: number): SkillTreeCell {
+  return SKILL_TREE_CELLS[`${kind}-${index}`] ?? { row: 0, col: 0 };
+}
 export function skillTreeBranch(kind: SkillNodeKind, index: number): number {
-  if (kind === 'active') return index === 0 || index === 6 ? 0 : index === 2 ? 2 : 1;
-  return [0, 3, 6, 9, 11, 15].includes(index) ? 0
-    : [1, 4, 8, 10, 12, 14, 16].includes(index) ? 2 : 1;
+  const col = skillTreeCell(kind, index).col;
+  return col < 0 ? 0 : col > 0 ? 2 : 1;
 }
 export function skillTreeTier(kind: SkillNodeKind, index: number): number {
-  if (kind === 'active') {
-    return index === 1 ? 0 : index === 3 ? 9 : index === 4 ? 5
-      : index === 5 ? 6 : index === 6 ? 7 : index === 7 ? 8 : 1;
-  }
-  return index <= 2 ? 2 : index <= 5 ? 3 : index <= 8 ? 4
-    : index <= 10 ? 5 : index <= 12 ? 6 : index <= 14 ? 7 : 8;
+  return skillTreeCell(kind, index).row;
+}
+export function skillTreePrereqs(kind: SkillNodeKind, index: number):
+  Array<{ kind: SkillNodeKind; index: number }> {
+  return (SKILL_TREE_EDGES[`${kind}-${index}`] ?? []).map(([k, i]) => ({ kind: k, index: i }));
 }
 export function skillTreePrereq(kind: SkillNodeKind, index: number):
   { kind: SkillNodeKind; index: number } | null {
-  if (kind === 'active') {
-    if (index === 0 || index === 2) return { kind: 'active', index: 1 };
-    if (index === 3) return { kind: 'active', index: 7 };
-    if (index === 4) return { kind: 'passive', index: 7 };
-    if (index === 5) return { kind: 'active', index: 4 };
-    if (index === 6) return { kind: 'passive', index: 11 };
-    if (index === 7) return { kind: 'passive', index: 13 };
-    return null;
-  }
-  const pre: Record<number, { kind: SkillNodeKind; index: number }> = {
-    0: { kind: 'active', index: 0 }, 1: { kind: 'active', index: 2 },
-    2: { kind: 'active', index: 1 }, 3: { kind: 'passive', index: 0 },
-    4: { kind: 'passive', index: 1 }, 5: { kind: 'passive', index: 2 },
-    6: { kind: 'passive', index: 3 }, 7: { kind: 'passive', index: 5 },
-    8: { kind: 'passive', index: 4 }, 9: { kind: 'passive', index: 6 },
-    10: { kind: 'passive', index: 8 }, 11: { kind: 'passive', index: 9 },
-    12: { kind: 'passive', index: 10 }, 13: { kind: 'active', index: 5 },
-    14: { kind: 'passive', index: 12 }, 15: { kind: 'active', index: 6 },
-    16: { kind: 'passive', index: 14 },
-  };
-  return pre[index] ?? null;
+  return skillTreePrereqs(kind, index)[0] ?? null;
 }

@@ -1415,3 +1415,118 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 .charStage img.heroFull{height:calc(100% - 6px);max-height:calc(100% - 6px);bottom:3px;object-fit:contain;object-position:50% 100%}
 .charStage .stageName{z-index:2}
 </style>
+<style>
+/* r116 SKILL_TREE_CHIIKAWA_SPEC_20261227 + menu height 80% (user).
+   Spec wins over r114 measurements: row 88 / col 71 / tile 50,
+   3 fixed bands, 4 node states, 2 connector kinds, no lock emoji,
+   gold double glow ring. Menu window 70dvh -> 80dvh. */
+#modal:not(.modal-dialog){height:80dvh;max-height:80dvh}
+.mapWrap.world,.mapWrap.region{width:min(100%,calc((80dvh - 228px) * var(--ar,.75)))}
+/* 3 fixed bands: only the tree canvas scrolls */
+#modalBody:has(.skillTabLayout){display:flex;flex-direction:column;overflow:hidden}
+.skillTabLayout{display:flex;flex-direction:column;flex:1;min-height:0}
+.skillTop{flex:none;margin:2px 0 0}
+.skillTopText{font-size:12.5px;font-weight:800;color:#3d2c10;letter-spacing:-.4px}
+.skillTop .equipBtn{font-size:12px;padding:4px 9px;min-height:34px}
+/* band 1: detail panel 75px, badge tab, thumbnail 50, compare pills */
+.skillDetail2{position:relative;flex:none;height:75px;box-sizing:border-box;
+  width:min(100%,304px);margin:12px auto 0;padding:12px;gap:12px;align-items:center;
+  background:linear-gradient(180deg,#fff8e6,#f3e5c3);
+  border:2px solid rgba(138,109,47,.55);border-radius:10px}
+.skillBadgeTab{position:absolute;left:12px;top:-9px;height:17px;line-height:15px;
+  padding:0 9px;background:#fbf0d4;border:1.5px solid rgba(138,109,47,.55);
+  border-radius:4px;color:#3d2c10;font-size:11px;font-weight:800;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:78%}
+.skillCompare{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.skillCompare span{height:19px;line-height:17px;box-sizing:border-box;
+  background:rgba(255,255,255,.85);border:1.5px solid rgba(138,109,47,.45);
+  border-radius:999px;padding:0 12px;font-size:13px;font-weight:800;color:#3d2c10;
+  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skillCompare span.next{border-color:#e8762d;color:#b84a08;background:#fff1e2}
+.skillCompare i{align-self:center;font-size:9px;line-height:13px;color:#b3541e;font-style:normal}
+/* band 2: scroll tree canvas, flex:1 */
+.skillTreeScroll{flex:1;min-height:220px;height:auto;margin:8px auto 0;
+  width:min(100%,320px);border-radius:13px;border:1px solid rgba(90,62,18,.7);
+  background:radial-gradient(rgba(255,240,200,.13) 1px,transparent 1.4px),
+    linear-gradient(180deg,#2c4634,#1e3325 70%,#16261c);background-size:18px 18px,auto;
+  scrollbar-width:thin}
+@media (max-height:760px){.skillTreeScroll{height:auto;min-height:200px}}
+.skillTreeCanvas{width:320px;margin:0 auto}
+.treeLines{position:absolute;inset:0;width:320px;height:100%;z-index:0}
+/* connectors: 2 kinds, straight, behind nodes */
+.skillTreeCanvas .treeLine{fill:none;stroke-linecap:round;pointer-events:none;filter:none}
+.skillTreeCanvas .treeLine.on{stroke:#e8a33d;stroke-width:3.3;stroke-dasharray:none}
+.skillTreeCanvas .treeLine.on.branch0{stroke:#e8a33d}
+.skillTreeCanvas .treeLine.on.branch1{stroke:#5db8d8}
+.skillTreeCanvas .treeLine.on.branch2{stroke:#7fce63}
+.skillTreeCanvas .treeLine.off{stroke:rgba(233,223,200,.5);stroke-width:2.2;stroke-dasharray:6.5 3}
+.treeLineShadow,.treeLineHi{display:none}
+/* tiles: all 50x50 (48 small), radius 2, icon 25, rank 13-14 */
+.skillTreeCanvas .treeNode2,.treeNode2.detailNode{width:var(--N,50px);height:var(--N,50px);
+  min-height:var(--N,50px);box-sizing:border-box;transform:none;
+  padding:2px 1px 1px;border-radius:2px;border:2px solid #2a1c0e;z-index:1;
+  justify-content:flex-start;animation:none}
+.skillTreeCanvas .treeNode2.capstone,.treeNode2.detailNode.capstone{
+  width:var(--N,50px);height:var(--N,50px);min-height:var(--N,50px);
+  border:2px solid #e8a33d;box-shadow:inset 0 0 0 1px #fff1b8,0 3px 8px rgba(0,0,0,.4)}
+.treeNode2.detailNode{--N:50px;position:relative;flex:none;cursor:default}
+.treeIc2{width:26px;height:26px;margin-top:1px}
+.treeIc2 svg{width:25px;height:25px;stroke-width:2}
+.treeRank{font-size:13.5px;font-weight:900;line-height:1.15;margin-top:auto}
+/* 4 states */
+.treeNode2.maxed{background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 5.5px,transparent 5.5px 11px),
+  linear-gradient(180deg,color-mix(in srgb,var(--bc) 62%,#2a1f12),color-mix(in srgb,var(--bc) 44%,#17110b));
+  border-color:#140d07;box-shadow:inset 0 0 0 1px rgba(255,225,150,.5),0 3px 8px rgba(0,0,0,.45)}
+.treeNode2.maxed .treeIc2{color:#ffe9b0}
+.treeNode2.maxed .treeRank{color:#fff7dd;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.treeNode2.learned,.treeNode2.available{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 30%,#f4ead0),color-mix(in srgb,var(--bc) 16%,#ddd0ac));
+  border-color:#2a1c0e;opacity:1;filter:none}
+.treeNode2.learned .treeIc2,.treeNode2.available .treeIc2{color:#241a0e}
+.treeNode2.learned .treeRank,.treeNode2.available .treeRank{color:#2a1f12;text-shadow:none}
+.treeNode2.available{border-style:dashed;border-color:var(--bc);animation:none}
+.treeNode2.locked{background:linear-gradient(180deg,#55534c,#3a3833);
+  border:2px solid rgba(200,190,170,.55);opacity:1;filter:none}
+.treeNode2.locked .treeIc2{color:#cfc8b4;filter:grayscale(1);opacity:.55}
+.treeNode2.locked .treeRank{color:#e6dec8;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.treeNode2.capstone.locked{border-color:rgba(232,163,61,.65)}
+/* selection: gold double glow ring (overlay, all states) */
+.treeNode2.selected{border-color:#2a1c0e;
+  box-shadow:0 0 0 2px #ffefb0,0 0 0 5px #f2a14e,0 0 0 7px #ffe9a8,0 0 12px rgba(247,164,90,.5)}
+.treeNode2.capstone.selected{border-color:#e8a33d;
+  box-shadow:inset 0 0 0 1px #fff1b8,0 0 0 2px #ffefb0,0 0 0 5px #f2a14e,0 0 0 7px #ffe9a8,0 0 12px rgba(247,164,90,.5)}
+.treeNode2.detailNode.selected{box-shadow:inset 0 0 0 1px rgba(255,225,150,.4)}
+/* MAX ribbon + type badge, no lock emoji */
+.maxRibbon{top:-6px;right:-6px;width:27px;height:12px;line-height:12px;padding:0;
+  text-align:center;font-size:10px}
+.typeBadge{position:absolute;top:2px;left:2px;z-index:2;width:10px;height:10px;pointer-events:none}
+.typeBadge.activeBadge{background:var(--bc);clip-path:polygon(0 0,100% 0,0 100%)}
+.typeBadge.passiveBadge{background:var(--bc);border-radius:50%;width:7px;height:7px;top:3px;left:3px}
+.typeBadge.capstoneBadge{width:auto;height:auto;color:#ffd93d;font-size:9px;line-height:1;
+  text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.treeNode2.locked .typeBadge{opacity:.45;filter:grayscale(1)}
+/* band 3: fixed single CTA capsule 52px */
+.skillActionBar{flex:none;display:flex;justify-content:center;margin:8px 0 2px;padding:0}
+.skillActionBtn{min-width:108px;max-width:84vw;min-height:52px;height:52px;
+  padding:4px 22px;border-radius:999px;font-size:14px;line-height:1.2}
+.skillCta.on{background:linear-gradient(180deg,#ffd27a,#e8a33d);border:2px solid #fff1b8;color:#2a1c0e}
+.skillCta.off{background:linear-gradient(180deg,#8a8a86,#66665f);border:2px solid rgba(255,255,255,.35);
+  color:#f7f2e4;opacity:1;font-size:13.5px}
+.skillActionBtn .skillActionCost{background:transparent;color:inherit;padding:0;
+  font-size:15px;font-weight:900;line-height:1.15}
+.skillActionBtn.dangerBtn{background:linear-gradient(180deg,#d96a4a,#b03a1e);color:#fff;border-color:#ffd9c4}
+@media (max-height:700px){
+  .skillDetail2{height:72px;padding:10px 12px}
+  .skillCompare span{font-size:12.5px}
+}
+</style>
+<style>
+/* r116 fit fixes from QA: canvas 320 must fit inside bordered card */
+.skillTreeScroll{width:min(100%,322px);box-sizing:border-box}
+@media (max-width:380px){
+  .skillTopText{font-size:11px;letter-spacing:-.6px}
+  .skillTop .equipBtn{font-size:11px;padding:4px 7px}
+}
+</style>
+<style>.skillTreeCanvas{width:min(320px,100%)}.treeLines{width:100%}</style>

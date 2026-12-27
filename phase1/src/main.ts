@@ -3,7 +3,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, scaledMonsterStats, skillTreeBranch, skillTreePrereq, skillTreeTier, awakenedSkillMult, offlineHuntReward } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, scaledMonsterStats, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
@@ -585,18 +585,18 @@ class GameScene extends Phaser.Scene {
       for (const id of order) {
         const idx = actives.findIndex(k => k.id === id);
         if (idx === 3 && !this.save.advanced[this.save.classId]) continue;
-        const pre = skillTreePrereq('active', idx);
-        const preId = pre ? (pre.kind === 'active' ? actives[pre.index] : passives[pre.index])?.id : null;
-        if (preId && (levels[id] ?? 0) < 1 && (levels[preId] ?? 0) < 1) continue;
+        const preIds = skillTreePrereqs('active', idx).map(pre =>
+          (pre.kind === 'active' ? actives[pre.index] : passives[pre.index])?.id);
+        if ((levels[id] ?? 0) < 1 && preIds.some(preId => preId && (levels[preId] ?? 0) < 1)) continue;
         if ((levels[id] ?? 0) < MAX_SKILL_LEVEL && avail > 0) invest(id);
       }
     }
     const equippedActive = order.filter(id => (levels[id] ?? 0) > 0).slice(0, MAX_EQUIP_ACTIVE);
     const passiveOrder = preset === 'survival' ? [...passives].reverse() : passives;
     for (const passive of passiveOrder) {
-      const pre = skillTreePrereq('passive', passives.indexOf(passive));
-      const preId = pre ? (pre.kind === 'active' ? actives[pre.index] : passives[pre.index])?.id : null;
-      if (preId && (levels[passive.id] ?? 0) < 1 && (levels[preId] ?? 0) < 1) continue;
+      const preIds = skillTreePrereqs('passive', passives.indexOf(passive)).map(pre =>
+        (pre.kind === 'active' ? actives[pre.index] : passives[pre.index])?.id);
+      if ((levels[passive.id] ?? 0) < 1 && preIds.some(preId => preId && (levels[preId] ?? 0) < 1)) continue;
       if ((levels[passive.id] ?? 0) < 1 && avail > 0) invest(passive.id);
     }
     const equippedPassive = passiveOrder.filter(k => (levels[k.id] ?? 0) > 0)
@@ -2764,10 +2764,12 @@ class GameScene extends Phaser.Scene {
     const idx = actives.findIndex(k => k.id === id);
     const pIdx = passives.findIndex(k => k.id === id);
     if (idx === 3 && !this.save.advanced[this.save.classId]) { this.toast('전직 후 배울 수 있다'); return; }
-    const pre = idx >= 0 ? skillTreePrereq('active', idx) : skillTreePrereq('passive', pIdx);
-    const preDef = pre ? (pre.kind === 'active' ? actives[pre.index] : passives[pre.index]) : null;
-    if (preDef && cur < 1 && (this.save.skillLevels[preDef.id] ?? 0) < 1) {
-      this.toast(`먼저 ${preDef.name}을(를) 배워야 한다`); return;
+    const preDefs = (idx >= 0 ? skillTreePrereqs('active', idx)
+      : skillTreePrereqs('passive', pIdx))
+      .map(pre => pre.kind === 'active' ? actives[pre.index] : passives[pre.index]);
+    const missing = preDefs.find(d => d && (this.save.skillLevels[d.id] ?? 0) < 1);
+    if (missing && cur < 1) {
+      this.toast(`먼저 ${missing.name}을(를) 배워야 한다`); return;
     }
     this.save.skillLevels[id] = cur + 1;
     // r115: no manual equip button. Learning/levelling a skill equips it
@@ -2940,53 +2942,44 @@ class GameScene extends Phaser.Scene {
           <button class="equipBtn" id="specEntry">특화${this.save.specialization ? ` · ${SPECIALIZATIONS[this.save.specialization].name}` : this.save.level < SPECIALIZE_LEVEL ? ` · Lv.${SPECIALIZE_LEVEL} 잠금` : ' · 선택 가능'}</button>
         </div>`;
     } else {
-      // r110 B hybrid 9-node tree (user decision): square nodes, bottom
-      // root branching apart and merging upward, dashed locked / solid
-      // unlocked connectors, orange selected border, MAX ribbon, detail
-      // panel on top with before->after values, scrollable tree that
-      // starts scrolled to the bottom root. Reference images are
-      // structure only; colours/motifs are 검과 룬's own.
+      // r116 SKILL_TREE_CHIIKAWA_SPEC_20261227 (spec wins over older
+      // measurements): diamond/bottleneck DAG, row pitch 88, column
+      // pitch 71, tile 50, 3 fixed bands (detail / scroll tree / CTA),
+      // 4 node states, 2 connector kinds, no lock emoji, gold double
+      // glow ring on selection. Structure only from the reference;
+      // colours/motifs are 검과 룬's own dark fantasy tone.
       const actives = SKILLS.filter(k => k.classId === this.save.classId);
       const passives = PASSIVES.filter(k => k.classId === this.save.classId);
       type Node = { id: string; name: string; desc: string; kind: 'active' | 'passive';
-        index: number; branch: number; capstone: boolean; meta: string; x: number; y: number };
-      // r114 reference tier spacing: canvas 1020px, tier centres 100px apart
-      // so the clear gap between 50px boxes equals one box height and
-      // diagonals run long like the reference. r113 small square boxes,
-      // straight connectors, bottom root -> capstone at the very top.
-      const pos: Record<string, [number, number]> = {
-        'active-1': [50, 95], 'active-0': [26, 85.2], 'active-2': [74, 85.2],
-        'passive-0': [18, 75.4], 'passive-2': [50, 75.4], 'passive-1': [82, 75.4],
-        'passive-3': [18, 65.6], 'passive-5': [50, 65.6], 'passive-4': [82, 65.6],
-        'passive-6': [18, 55.8], 'passive-7': [50, 55.8], 'passive-8': [82, 55.8],
-        'passive-9': [18, 46], 'active-4': [50, 46], 'passive-10': [82, 46],
-        'passive-11': [18, 36.2], 'active-5': [50, 36.2], 'passive-12': [82, 36.2],
-        'active-6': [18, 26.4], 'passive-13': [50, 26.4], 'passive-14': [82, 26.4],
-        'passive-15': [18, 16.6], 'active-7': [50, 16.6], 'passive-16': [82, 16.6],
-        'active-3': [50, 6.8],
-      };
+        index: number; branch: number; capstone: boolean; meta: string;
+        row: number; col: number; cx: number; cy: number };
+      const N = window.innerWidth <= 360 ? 48 : 50;
+      const COL = N * 1.42, ROW = N * 1.76, PAD = 24, W = 320;
+      const ROWS = 12, H = PAD * 2 + N + (ROWS - 1) * ROW;
+      const centre = (row: number, col: number) => ({
+        cx: W / 2 + col * COL,
+        cy: H - PAD - N / 2 - row * ROW,
+      });
       const nodes: Node[] = [
-        ...actives.map((k, i): Node => ({ id: k.id, name: k.name, desc: k.desc,
-          kind: 'active', index: i, branch: skillTreeBranch('active', i),
-          capstone: i === 3, meta: `MP ${k.mp} · 쿨 ${k.cooldown}초`,
-          x: pos[`active-${i}`][0], y: pos[`active-${i}`][1] })),
-        ...passives.map((k, i): Node => ({ id: k.id, name: k.name, desc: k.desc,
-          kind: 'passive', index: i, branch: skillTreeBranch('passive', i),
-          capstone: false, meta: '패시브',
-          x: pos[`passive-${i}`][0], y: pos[`passive-${i}`][1] })),
+        ...actives.map((k, i): Node => { const c = skillTreeCell('active', i);
+          return { id: k.id, name: k.name, desc: k.desc, kind: 'active', index: i,
+            branch: skillTreeBranch('active', i), capstone: i === 3,
+            meta: `MP ${k.mp} · 쿨 ${k.cooldown}초`, row: c.row, col: c.col,
+            ...centre(c.row, c.col) }; }),
+        ...passives.map((k, i): Node => { const c = skillTreeCell('passive', i);
+          return { id: k.id, name: k.name, desc: k.desc, kind: 'passive', index: i,
+            branch: skillTreeBranch('passive', i), capstone: false, meta: '패시브',
+            row: c.row, col: c.col, ...centre(c.row, c.col) }; }),
       ];
       const nodeOf = (kind: string, index: number) =>
         nodes.find(n => n.kind === kind && n.index === index)!;
-      const prereqOf = (n: Node) => {
-        const pre = skillTreePrereq(n.kind, n.index);
-        return pre ? nodeOf(pre.kind, pre.index) : null;
-      };
+      const prereqsOf = (n: Node) =>
+        skillTreePrereqs(n.kind, n.index).map(pre => nodeOf(pre.kind, pre.index));
       const stateOf = (n: Node): string => {
         const lv = this.save.skillLevels[n.id] ?? 0;
         if (lv >= MAX_SKILL_LEVEL) return 'maxed';
         if (lv > 0) return 'learned';
-        const pre = prereqOf(n);
-        if (pre && (this.save.skillLevels[pre.id] ?? 0) < 1) return 'locked';
+        if (prereqsOf(n).some(pre => (this.save.skillLevels[pre.id] ?? 0) < 1)) return 'locked';
         if (n.capstone && !this.save.advanced[this.save.classId]) return 'locked';
         return 'available';
       };
@@ -3013,57 +3006,72 @@ class GameScene extends Phaser.Scene {
           ? (this.save.advanced2[this.save.classId] ? 1.6 : this.save.advanced[this.save.classId] ? 1.3 : 1) : 1;
         return `${k.aoe ? '광역' : '단일'} 피해 ×${(k.mult * scale * awaken).toFixed(2)}`;
       };
+      const typeBadge = (n: Node) => n.capstone
+        ? `<span class="typeBadge capstoneBadge">${this.save.advanced2[this.save.classId] ? '◆◆' : '◆'}</span>`
+        : `<span class="typeBadge ${n.kind}Badge"></span>`;
       const nodeHtml = (n: Node) => {
         const lv = this.save.skillLevels[n.id] ?? 0;
         const st = stateOf(n);
         return `<button class="treeNode2 branch${n.branch} ${st} ${n.capstone ? 'capstone' : ''} ${sel.id === n.id ? 'selected' : ''}"
-          style="left:${n.x}%;top:${n.y}%" data-skill-node="${n.id}" data-tier="${skillTreeTier(n.kind, n.index)}"
-          aria-label="${n.name} ${lv}/${MAX_SKILL_LEVEL}">
+          style="left:${n.cx - N / 2}px;top:${n.cy - N / 2}px" data-skill-node="${n.id}" data-tier="${n.row}"
+          aria-label="${n.name} ${lv}/${MAX_SKILL_LEVEL} ${st}">
           ${st === 'maxed' ? '<span class="maxRibbon">MAX</span>' : ''}
-          ${st === 'locked' ? '<span class="lockBadge">🔒</span>' : ''}
+          ${typeBadge(n)}
           <span class="treeIc2">${this.skillIconSvg(n.id)}</span>
           <span class="treeRank">${lv}/${MAX_SKILL_LEVEL}</span>
         </button>`;
       };
-      const links = nodes.map(n => {
-        const pre = prereqOf(n);
-        if (!pre) return '';
-        const st = stateOf(n);
-        const learned = (this.save.skillLevels[n.id] ?? 0) >= 1;
-        const cls = st === 'locked' ? 'off' : learned ? 'on active' : 'on next';
-        // Reference rule: straight connectors only (no curves, no thick
-        // lines), ending at the box edges so they never cross the boxes.
-        const y1 = pre.y - (pre.capstone ? 2.75 : 2.45);
-        const y2 = n.y + (n.capstone ? 2.75 : 2.45);
-        const d = `M ${pre.x} ${y1} L ${n.x} ${y2}`;
-        return `<path d="${d}" class="treeLine ${cls}"/>`;
-      }).join('');
+      // Connectors: 2 kinds only, straight, centre->centre trimmed at
+      // the square tile boundary. Dashed iff the UPPER node is locked.
+      const links = nodes.flatMap(n => prereqsOf(n).map(pre => {
+        const dx = n.cx - pre.cx, dy = n.cy - pre.cy;
+        const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+        const tt = (N / 2) / Math.max(Math.abs(ux), Math.abs(uy));
+        const x1 = (pre.cx + ux * tt).toFixed(1), y1 = (pre.cy + uy * tt).toFixed(1);
+        const x2 = (n.cx - ux * tt).toFixed(1), y2 = (n.cy - uy * tt).toFixed(1);
+        const cls = stateOf(n) === 'locked' ? 'off' : 'on';
+        return `<path d="M ${x1} ${y1} L ${x2} ${y2}" class="treeLine ${cls} branch${n.branch}"/>`;
+      })).join('');
       const selLv = this.save.skillLevels[sel.id] ?? 0;
-      const selPre = prereqOf(sel);
-      const selEquipped = (sel.kind === 'active' ? this.save.equippedActive
-        : this.save.equippedPassive).includes(sel.id);
+      const selPres = prereqsOf(sel);
+      const missingPres = selPres.filter(pre => (this.save.skillLevels[pre.id] ?? 0) < 1);
       const selState = stateOf(sel);
-      const lockReason = selState === 'locked'
-        ? (sel.capstone && !this.save.advanced[this.save.classId]
-          ? `전직 Lv.${ADVANCE_LEVEL} 후 해금`
-          : selPre ? `선행 ${selPre.name} 습득 필요` : '잠김') : '';
+      const capstoneLocked = sel.capstone && !this.save.advanced[this.save.classId] && selLv < 1;
+      const badgeTab = selState === 'maxed' ? 'MAX'
+        : selState === 'locked'
+          ? (capstoneLocked && missingPres.length === 0 ? `전직 Lv.${ADVANCE_LEVEL} 후`
+            : missingPres.length > 1 ? `선행 ${missingPres.length}개` : `선행: ${missingPres[0]?.name ?? ''}`)
+          : pts.available <= 0 ? 'SP 부족' : `SP 1 · 보유 ${pts.available}`;
+      const compare = selLv <= 0
+        ? `<div class="skillCompare"><span class="now">${effectText(sel, 1)}</span></div>`
+        : selLv >= MAX_SKILL_LEVEL
+          ? `<div class="skillCompare"><span class="now">${effectText(sel, selLv)}</span></div>`
+          : `<div class="skillCompare"><span class="now">${effectText(sel, selLv)}</span><i>▼</i><span class="next">${effectText(sel, selLv + 1)}</span></div>`;
       const detail = `<div class="skillDetail2">
-        <span class="treeNode2 detailNode branch${sel.branch} ${selState} selected">
+        <span class="skillBadgeTab">${badgeTab}</span>
+        <span class="treeNode2 detailNode branch${sel.branch} ${selState} ${sel.capstone ? 'capstone' : ''}">
           ${selState === 'maxed' ? '<span class="maxRibbon">MAX</span>' : ''}
+          ${typeBadge(sel)}
           <span class="treeIc2">${this.skillIconSvg(sel.id)}</span>
           <span class="treeRank">${selLv}/${MAX_SKILL_LEVEL}</span>
         </span>
-        <div class="skillDetailMain">
-          <div class="beforeAfter"><span>${sel.name} · ${effectText(sel, selLv)}</span><i>▼</i><span class="after">${selLv >= MAX_SKILL_LEVEL ? '최대 레벨' : effectText(sel, selLv + 1)}</span></div>
-        </div></div>${lockReason ? `<p class="skillLockReason">🔒 ${lockReason}</p>` : ''}`;
-      body = `<p class="skillTop"><span class="skillTopText"><b>스킬트리 ▲</b> · SP <b>${pts.available}</b>/${pts.total} · 액티브 ${this.save.equippedActive.length}/${MAX_EQUIP_ACTIVE} · 패시브 ${this.save.equippedPassive.length}/${MAX_EQUIP_PASSIVE}</span>
+        <div class="skillDetailMain">${compare}</div></div>`;
+      const ctaOff = selState === 'locked' || selState === 'maxed' || pts.available <= 0;
+      const ctaText = selState === 'locked'
+        ? (capstoneLocked && missingPres.length === 0 ? '전직 후 해금됩니다' : '선행 스킬을 먼저 올려야 해요')
+        : selState === 'maxed' ? '최대 레벨이에요'
+        : pts.available <= 0 ? 'SP가 부족해요'
+        : `${selLv > 0 ? '강화' : '배우기'}<span class="skillActionCost">SP 1</span>`;
+      body = `<div class="skillTabLayout">
+        <p class="skillTop"><span class="skillTopText"><b>스킬트리 ▲</b> · SP <b>${pts.available}</b>/${pts.total} · 액티브 ${this.save.equippedActive.length}/${MAX_EQUIP_ACTIVE} · 패시브 ${this.save.equippedPassive.length}/${MAX_EQUIP_PASSIVE}</span>
         <button class="equipBtn" id="skillPresetEntry">빌드 프리셋</button></p>
         ${detail}
-        <div class="skillTreeScroll" id="skillTreeScroll"><div class="skillTreeCanvas">
-          <svg class="treeLines" viewBox="0 0 100 100" preserveAspectRatio="none">${links}</svg>
+        <div class="skillTreeScroll" id="skillTreeScroll"><div class="skillTreeCanvas" style="height:${H}px;--N:${N}px">
+          <svg class="treeLines" viewBox="0 0 ${W} ${H}">${links}</svg>
           ${nodes.map(nodeHtml).join('')}
         </div></div>
-        <div class="skillActionBar"><button class="skillActionBtn" data-invest="${sel.id}" ${selState === 'locked' || selState === 'maxed' || pts.available <= 0 ? 'disabled' : ''}>${selState === 'locked' ? '아직 배울 수 없어' : selState === 'maxed' ? `${sel.name} 최대 레벨` : selLv > 0 ? `${sel.name} 레벨 업` : `${sel.name} 배우기`}<span class="skillActionCost">SP ${pts.available}</span></button></div>`;
+        <div class="skillActionBar"><button class="skillActionBtn skillCta ${ctaOff ? 'off' : 'on'}" data-invest="${sel.id}" ${ctaOff ? 'disabled aria-disabled="true"' : ''}>${ctaText}</button></div>
+      </div>`;
     }
     this.showModal(`토미 · ${this.className()}`, this.battleNoticeHtml() + tabs + body);
     this.bindTabs(id => { this.heroTab = id as typeof this.heroTab; this.classDetail = null; this.showHeroPanel(); });
@@ -3145,7 +3153,7 @@ class GameScene extends Phaser.Scene {
       (b as HTMLButtonElement).onclick = () => {
         const btn = b as HTMLButtonElement;
         if (btn.dataset.armed !== '1') {
-          btn.dataset.armed = '1'; btn.textContent = '정말 투자? SP 1';
+          btn.dataset.armed = '1'; btn.innerHTML = '정말 투자?<span class="skillActionCost">SP 1</span>';
           btn.classList.add('dangerBtn');
           setTimeout(() => { if (btn.isConnected) { btn.dataset.armed = ''; btn.classList.remove('dangerBtn'); this.showHeroPanel(); } }, 3000);
           return;
