@@ -10,11 +10,13 @@
 | [QA_CLASS_ADVANCEMENT_20261227.md](./qa/reports/QA_CLASS_ADVANCEMENT_20261227.md) | QA-036~040, T62~66: 직업·전직 및 상세 A~G 구현 범위 |
 | [QA_REPEAT_PLAYTEST_20261227.md](./qa/reports/QA_REPEAT_PLAYTEST_20261227.md) | 버드의 반복 부분 기능 실플레이 및 관찰; 전체 독립 완주/실기기는 미검증 |
 | [QA_GAMEPLAY_BALANCE_20261227.md](./qa/reports/QA_GAMEPLAY_BALANCE_20261227.md) | QA-041: Lv.40 전직 이후 한 방 처치, 성장·난이도 QA(T30/T31 확장) |
+| [QA_FULL_AUDIT_20261227_R105.md](./qa/reports/QA_FULL_AUDIT_20261227_R105.md) | r104→r107 독립 전체 감사: ISS-01(QA-042)·ISS-03~05, A/B/D/E표 |
+| [SKILL_TREE_REFERENCE_20261227.md](./SKILL_TREE_REFERENCE_20261227.md) | 스킬·스킬트리 진단 D-01~D-16, 아이콘/프레임, 대안 5종·결정 항목 |
 | [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md) | 모바일 디자인 규격·수치 기준·전체 화면 수용 조건 |
 | [ROADMAP.md](./ROADMAP.md) | Phase별 실행 순서·소유권·출시 단계 |
 
 ## 2. QA 이슈 목록(동일 ID는 한 행만 유지)
-아래는 기존 및 신규 41개 ID의 탐색용 요약이다. 완료 상태/담당·우선순위 판단은 BACKLOG 및 연결 보고서의 최신 실행 근거를 따른다. 이전 빌드 발견을 최신 FAIL로 단정하지 않는다. 표의 근거 그룹 H=QA_HISTORY, M=QA_MOBILE_PLAYTEST, R=QA_MOBILE_REGRESSION, C=QA_CLASS_ADVANCEMENT(위 문서 링크).
+아래는 기존 및 신규 42개 ID의 탐색용 요약이다. 완료 상태/담당·우선순위 판단은 BACKLOG 및 연결 보고서의 최신 실행 근거를 따른다. 이전 빌드 발견을 최신 FAIL로 단정하지 않는다. 표의 근거 그룹 H=QA_HISTORY, M=QA_MOBILE_PLAYTEST, R=QA_MOBILE_REGRESSION, C=QA_CLASS_ADVANCEMENT(위 문서 링크).
 | QA ID | 이슈 범위 | 상세 근거 |
 |---|---|---|
 | QA-001 | 저장 롤백/최신 저장 경합 | H |
@@ -58,6 +60,7 @@
 | QA-039 | 2차 전직 이름 표시 소스 후보 | C |
 | QA-040 | 전직/프리셋 예상 소비·변경 상세 | C |
 | QA-041 | Lv.40 전직 후 한 방 처치·도전 난이도 부족; Lv.42 강화 후 전투력 27,110 및 전직 과속·숫자 중심 성장 보고 (r74 기존 계산 보존, r76 경험치 보정 IMPLEMENTED·독립 재검증 대기, 성장 페이싱 추가 검증 TODO / Phase 8 신규 전직 최소 Lv50·100 사용자 지정; r77 전직 레퍼런스 검토로 기존 Lv5/10 유지+Lv50/100 각성 티어 분리 결정, 각성 예고 UI IMPLEMENTED·독립 재검증 대기; r78 사용자 지정 지역 권장 레벨 10/20/30/40/50/60 허들+몬스터/보스/경험치/장비 스케일링 IMPLEMENTED·독립 재검증 대기) | [밸런스 보고서](./qa/reports/QA_GAMEPLAY_BALANCE_20261227.md) |
+| QA-042 | 오프라인 자동사냥 정산 창을 닫기(✕)로 닫으면 보상 영구 소실 (ISS-01, S2/P1, 재현 4/4) | [전체 감사 보고서](./qa/reports/QA_FULL_AUDIT_20261227_R105.md) §6 ISS-01; 연계 QA-004·QA-030 |
 
 ## 3. 최신 확인/잔여 검증 인계(원본 근거 링크)
 - Muse: r71/gh-pages 0a2af07d, develop 36b914ce의 가방·팝업·비율 자동 검증은 H 참고. 최신 r72/gh-pages 905d0e92, develop 9c060b49에서 QA-036~040 직업·전직 UI 및 GP-004 수정 IMPLEMENTED(구현자 단위 32/32·Playwright·회귀 PASS 기록). 정확한 조건/측정/결과는 C 마지막 Muse 실행 기록. 실제 폰·ChatGPT 독립 검증 및 릴리스 승인 대기.
