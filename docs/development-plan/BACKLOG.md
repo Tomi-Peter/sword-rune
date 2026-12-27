@@ -28,7 +28,7 @@
 | ART-003 | 6/7 | P2 | Muse | IMPLEMENTED(2026-12-27; ChatGPT 재검증 대기)| 펫/동료 실제 이동 방향과 스프라이트 방향 일치, 상태 및 반전 회귀 | QA-024/T44 |
 | GP-008 | 6.9/7 | P1 | Muse | IMPLEMENTED(2026-12-27; ChatGPT 재검증 대기)| 목적지 도착 시 정지/상호작용 대기, 자동 이동 취소·자동사냥 명시 재개, 이동 퀘스트 중 임의 적 대상/강제 전투 방지; GP-003과 통합, 실제 터치 후 5~30초 대기 검증 | QA-026~027/T47~48 |
 | GP-009 | 6.9/7 | P1 | Muse | IMPLEMENTED(2026-12-27; ChatGPT 재검증 대기)| 솜이 탐험/전투 역할 불일치, 실제 출전/공격/버프/복귀 확인 및 비숑 설명 수정; GP-005와 통합 | QA-025/T46 |
-| UI-006 | 6/7 | P1 | Muse | IMPLEMENTED(2026-12-27; ChatGPT 재검증 대기)| 지역 이동/지도와 퀘스트 진입 경로 분리, 모바일 전체 UI/UX·오브젝트·버튼·읽기/조작 여유를 기준으로 재배치 및 검증. 기존 기능/잠금 유지. **7.1-C QA-028 P1 REOPENED / TODO**: r74 범례 개선은 보존, [지도 비주얼·탐색 계약 제4.1절](./MOBILE_UI_UX_REFERENCE.md) 월드/지역/미니맵 아트·좌표 정합·선택/이동 CTA 첫 화면; [실폰 근거](./qa/reports/QA_MOBILE_PLAYTEST_20261227.md) | QA-028~029/T49~52 |
+| UI-006 | 6/7 | P1 | Muse | IMPLEMENTED(2026-12-27; ChatGPT 재검증 대기)| 지역 이동/지도와 퀘스트 진입 경로 분리, 모바일 전체 UI/UX·오브젝트·버튼·읽기/조작 여유를 기준으로 재배치 및 검증. 기존 기능/잠금 유지. **7.1-C QA-028 P1 IMPLEMENTED r75 (2026-12-27; ChatGPT/Tomi 재검증 대기)**: r74 범례 개선은 보존, [지도 비주얼·탐색 계약 제4.1절](./MOBILE_UI_UX_REFERENCE.md) 월드/지역/미니맵 아트·좌표 정합·선택/이동 CTA 첫 화면; [실폰 근거](./qa/reports/QA_MOBILE_PLAYTEST_20261227.md) | QA-028~029/T49~52 |
 | REL-001 | 7 | P1 | Muse+ChatGPT | IN_PROGRESS(2026-12-27 Phase 7 검증, NET-001/실기기 BLOCKED) | 전체 회귀, 실기기, PWA, 장시간 성능, 릴리스/기존 세이브 및 UI 접근성·레이아웃 검증 | T01~66 (QA.md 제4절) |
 
 ## 수정 요청 양식
@@ -49,7 +49,7 @@
 [QA_MOBILE_REGRESSION_20261227.md](./qa/reports/QA_MOBILE_REGRESSION_20261227.md)의 QA-032~035/T55~61 및 [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md) 전 화면 레퍼런스/규격을 기준으로 기존 이슈에 연결한다. 아래 작업의 새 상태는 TODO이며 기존 Muse 구현 기록은 보존한다.
 | 기존 ID | Phase | 우선 | 새 작업 | 상태/테스트 |
 |---|---|---|---|---|
-| UI-002/UI-006/UI-004 | 7.1 | P1 | 모든 메뉴 밀도·큰 글자·반복 카드·긴 스크롤 개선, 가방 6개 아이콘+22개 거의 한 화면, 선택 상세·필터·정렬, 모든 메뉴 UI 디자인 공통 규격, 기능 유지 | IMPLEMENTED(2026-12-27; 가방 390×844·390×720·360×640 22/22, 320×568 16/22, 전 메뉴 첫 화면 스크롤 0) / RUN-008 잔여 중 빈 가방·Escape·스킬 아이콘 r73 IMPLEMENTED, 지도 범례·토큰/터치 잔여 QA-033/QA-018/QA-021/T56; **QA-033 55개 실폰 P1 REOPENED / TODO**: [가방 레퍼런스 기반 미술·UI 교정 제3.1/8.3절](./MOBILE_UI_UX_REFERENCE.md), 가로 overflow 0·defId별 아이콘·정보계층, [T56 확장 근거](./qa/reports/QA_MOBILE_REGRESSION_20261227.md). 이전 구현 기록 보존 |
+| UI-002/UI-006/UI-004 | 7.1 | P1 | 모든 메뉴 밀도·큰 글자·반복 카드·긴 스크롤 개선, 가방 6개 아이콘+22개 거의 한 화면, 선택 상세·필터·정렬, 모든 메뉴 UI 디자인 공통 규격, 기능 유지 | IMPLEMENTED(2026-12-27; 가방 390×844·390×720·360×640 22/22, 320×568 16/22, 전 메뉴 첫 화면 스크롤 0) / RUN-008 잔여 중 빈 가방·Escape·스킬 아이콘 r73 IMPLEMENTED, 지도 범례·토큰/터치 잔여 QA-033/QA-018/QA-021/T56; **QA-033 55개 실폰 P1 IMPLEMENTED r75 (2026-12-27; ChatGPT/Tomi 재검증 대기)**: [가방 레퍼런스 기반 미술·UI 교정 제3.1/8.3절](./MOBILE_UI_UX_REFERENCE.md), 가로 overflow 0·defId별 아이콘·정보계층, [T56 확장 근거](./qa/reports/QA_MOBILE_REGRESSION_20261227.md). 이전 구현 기록 보존 |
 | GP-001/UI-006 | 7.1 | P1 | 결과 팝업 내용에 맞는 높이, 확인·닫기와 반복 사냥·보상 정합 | IMPLEMENTED(2026-12-27; 승리 다이얼로그 228px/방치 229px; RUN-008 승리 약 243px·중복 지급 0 PASS, ChatGPT/실기기 재검증 대기) QA-032/T55 |
 | GP-005/GP-009/UI-005 | 7.1 | P1 | 전투 도중 파티/장비/직업 등 변경 정책과 중복 스프라이트/스탯 정합 | IMPLEMENTED(2026-12-27; 동료/가방 차단·중복 스프라이트 0 PASS) / RUN-008 잔여 중 캐릭터 탭 disabled·전투 토스트 분리 r73 IMPLEMENTED, 적 이름표 가림 독립 재검증 대기; 사용자 캡처 토미 Lv.41/Lv.1 중복 표시 P1 추가 회귀 TODO ([QA-034 상세](./qa/reports/QA_MOBILE_REGRESSION_20261227.md), QA-019/QA-023/T57; 원격 계정/전투 레이어 구분, NET-001 조건부 연계) |
 | GP-001/GP-006 | 7.1 | P1 | 승리/사망 지연 콜백 및 입력/자동사냥/던전 진행 상태 경쟁 검증·수정 | IMPLEMENTED(2026-12-27; 결과 토큰/대기/멱등 가드, 메뉴 경쟁 실측 PASS, ChatGPT 재검증 대기) QA-035/T58 |

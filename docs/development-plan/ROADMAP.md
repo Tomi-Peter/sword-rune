@@ -13,7 +13,7 @@
 | 6 | 비주얼·카메라·UI·UX·오디오 개선 | 구현 완료·배포(2026-12-26, gh-pages 47bc76c), ChatGPT 재검증 대기 | 전투 화면, 에셋, 메뉴 스크롤, 모바일, UI 회귀 |
 | 6.9 | 게임 플레이·탐험·전략·심연 던전·밸런스 | IMPLEMENTED 기록, 잔여/QA-041 고레벨 회귀 대기 | 던전 목표/완료/보상/종료, 수동 및 자동, 성장/밸런스 및 통합 플레이 |
 | 7 | 전 범위 통합 QA·릴리스 | IN_PROGRESS, 릴리스 BLOCKED | P0/P1 미해결 없음, 필수 요구사항 검증 완료, 승인된 잔여 이슈 명시, 배포 검증 |
-| 7.1 | Phase 7 내부 모바일 UI/UX 교정 (7 최종 게이트 선행) | IMPLEMENTED 기록; QA-033 가방/QA-028 지도 P1 재오픈, 추가 수정/독립 QA·실기기 승인 대기 | 기존 QA 및 UI 규격 회귀, Phase 7 통합 게이트 |
+| 7.1 | Phase 7 내부 모바일 UI/UX 교정 (7 최종 게이트 선행) | IMPLEMENTED 기록; QA-033 가방/QA-028 지도 P1 r75 IMPLEMENTED, 독립 QA·실기기 승인 대기 | 기존 QA 및 UI 규격 회귀, Phase 7 통합 게이트 |
 | 8 | 심연 이후 엔드게임·지역 확장·지속 성장/난이도 | 계획(사용자 방향 요청; Phase 7 완료 및 세부 범위 승인 후 착수) | 신규 지역·던전·보스·퀘스트·장비 성장/난이도 곡선, 고레벨 실제 플레이 및 기존 기능/세이브/온라인 회귀 |
 
 ## 의존성과 변경 방지
@@ -41,7 +41,7 @@
 
 **각 작업의 고정 작업 사이클:** 관련 최신 문서와 현재 구현 차이 확인 → 기존 BACKLOG ID 및 QA ID 지정/상태 IN_PROGRESS(아직 구현 전 작업만) → 한 소유 영역에서 최소 변경 → 단위/통합+실제 모바일 사용자 경로 테스트 → develop 커밋/필요 시 배포 → 실제 검증 증거·SHA/미검증/다음 작업 기록 → main 최신 문서 다시 병합 → BACKLOG 구현 상태/QA 현황 갱신, PROGRESS 이력 기록. 구현자 자체 PASS는 독립 VERIFIED가 아니며 최신 배포/실행 근거 확인 없이 완료 금지. 실제 기기 또는 사용자가 필요한 검증은 NOT_TESTED/BLOCKED로 남기고 정확한 요청을 전달한다.
 
-## Phase 7.1 — 모바일 UI/UX 전면 정비 (2026-12-27 사용자 요청, IMPLEMENTED 기록 — QA-033/QA-028 P1 재오픈·ChatGPT/Tomi 독립 QA 대기)
+## Phase 7.1 — 모바일 UI/UX 전면 정비 (2026-12-27 사용자 요청, IMPLEMENTED 기록 — QA-033/QA-028 P1 r75 구현·ChatGPT/Tomi 독립 QA 대기)
 Phase 7의 출시 전 필수 서브페이즈. Phase 6/6.9의 완료 기록은 유지하고 수정은 기존 UI/GP/FIX ID로 추적한다. 상세 디자인은 [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md), 검증 대상/테스트·완료 조건은 [QA.md](./QA.md), 기존 ID별 구현 상태는 [BACKLOG.md](./BACKLOG.md)를 기준으로 한다. 최신 배포/실제 작업은 [PROGRESS.md](./PROGRESS.md) 우선.
 | 작업 | 담당 | 완료 게이트 |
 |---|---|---|
