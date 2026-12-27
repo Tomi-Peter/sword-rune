@@ -430,13 +430,13 @@ describe('END-001 phase8 plateau region + awakening', () => {
     expect(unlockedRegions(true, before)).not.toContain('plateau');
     expect(unlockedRegions(true, { ...before, ruins: true })).toContain('plateau');
   });
-  it('region data complete, Lv.70 band, 8 monster types', () => {
+  it('region data complete, Lv.70 band, 9 monster types (r125 +1)', () => {
     const plateau = REGIONS.find(r => r.id === 'plateau')!;
     expect(plateau.recommendedLevel).toBe(70);
     expect(regionAtY(plateau.entrance.y).id).toBe('plateau');
     expect(MONSTERS[plateau.bossId].level).toBe(74);
     const types = Object.values(MONSTERS).filter(m => m.regionId === 'plateau' && !m.boss);
-    expect(types.length).toBe(8);
+    expect(types.length).toBe(9);
     for (const id of REGION_DROPS.plateau.boss) expect(ITEMS[id].grade).toBe('신화');
     expect(QUESTS.some(q => q.counter === 'boss_plateau')).toBe(true);
     expect(QUESTS.some(q => q.id === 'exp_plateau_1')).toBe(true);

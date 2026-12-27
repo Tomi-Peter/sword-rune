@@ -1808,3 +1808,22 @@ button:focus-visible,[tabindex]:focus-visible{
 .rewardGrid>*,.diffGrid>*{border:2px solid rgba(138,109,47,.5);border-radius:16px;background:linear-gradient(180deg,#fffaf0,#fbf3df)}
 </style>
 <style>.equipMini.empty{border-style:solid!important;background:linear-gradient(180deg,#fffaf0,#f3e3b8)}.equipMini .emptySlotMark{font-size:22px;line-height:1;color:rgba(138,109,47,.8)}</style>
+<style>
+/* r125 B안 구조 2차: 빈 공간 채우기 + 목표 카드 + 편성 디오라마 + 토스트 겹침 해소 */
+#toast{top:auto;bottom:calc(138px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(180deg,var(--b-navy2,#2c3d66),var(--b-navy,#1e2a4a));border:2px solid var(--b-gold,#e9b949);border-radius:999px;color:#fff8e6;box-shadow:0 4px 0 rgba(10,16,34,.6),0 10px 22px rgba(10,16,34,.45)}
+body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
+.invCell.invEmpty{background:rgba(255,250,240,.45);border-style:dashed;box-shadow:none;display:flex;align-items:center;justify-content:center;min-height:64px}
+.invCell.invEmpty .emptySlotMark{font-size:20px;color:rgba(138,109,47,.45)}
+.formationStage{display:flex;gap:6px;justify-content:space-around;align-items:flex-end;padding:14px 8px 8px;margin-bottom:10px;border:3px solid var(--b-navy,#1e2a4a);border-radius:24px;background:linear-gradient(180deg,#bfe0f2,#e8f3d8 48%,#9ccb7a 74%,#6fa855);box-shadow:inset 0 0 0 2px rgba(255,248,230,.8),inset 0 -22px 26px rgba(58,90,40,.35)}
+.formationStage figure{margin:0;text-align:center;width:22%}
+.formationStage img{width:100%;max-height:92px;object-fit:contain;filter:drop-shadow(0 6px 5px rgba(30,50,20,.4))}
+.formationStage figure.off img{filter:brightness(0) opacity(.4)}
+.formationStage figcaption{display:inline-block;margin-top:2px;padding:1px 9px;border-radius:999px;background:linear-gradient(180deg,var(--b-navy2,#2c3d66),var(--b-navy,#1e2a4a));border:1.5px solid var(--b-gold,#e9b949);color:#fff8e6;font-size:11px;font-weight:800}
+.objectiveCard{display:flex;flex-direction:column;gap:3px;padding:12px 14px;margin-bottom:10px;border:3px solid var(--b-navy,#1e2a4a);border-radius:22px;background:linear-gradient(135deg,var(--b-navy2,#2c3d66),var(--b-navy,#1e2a4a) 65%);color:#fff8e6;box-shadow:inset 0 0 0 2px rgba(233,185,73,.55),0 6px 16px rgba(10,16,34,.35)}
+.objectiveCard b{font-size:16px}
+.objectiveCard span:last-child{font-size:12px;color:#f4cd6b;font-weight:700}
+.objectiveBadge{align-self:flex-start;padding:2px 10px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#f2b63c);color:#4a2c05;font-size:11px;font-weight:900;box-shadow:0 2px 0 var(--b-gold-dark,#a87b1e)}
+/* 설정/퀘스트/동료 행을 카드 스택으로, 빈 패널 하단 여백에 디오라마 그라데이션 */
+#modalBody{background:radial-gradient(120% 55% at 50% 0%,rgba(255,255,255,.65),transparent 60%),linear-gradient(180deg,transparent 72%,rgba(156,203,122,.28))}
+.setLine,.itemRow{margin-bottom:8px}
+</style>

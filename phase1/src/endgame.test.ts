@@ -58,7 +58,7 @@ describe('new regions / monsters / bosses', () => {
     }
     expect(REGIONS[12].y1).toBe(16380);
   });
-  it('24 new normals with archetypes, 5 phased bosses, raid + mirror', () => {
+  it('29 endgame normals with archetypes (r125 +5, roster 96), 5 phased bosses, raid + mirror', () => {
     const counts: Record<string, number> = {};
     for (const m of Object.values(MONSTERS)) {
       if (m.regionId && ['citadel', 'trench', 'forge', 'storm', 'temple'].includes(m.regionId)
@@ -68,7 +68,8 @@ describe('new regions / monsters / bosses', () => {
         expect(m.archetype).not.toBe('standard');
       }
     }
-    expect(counts).toEqual({ citadel: 4, trench: 5, forge: 5, storm: 5, temple: 5 });
+    expect(counts).toEqual({ citadel: 5, trench: 6, forge: 6, storm: 6, temple: 6 });
+    expect(Object.keys(MONSTERS).length).toBe(96);
     for (const id of ['citadelBoss', 'trenchBoss', 'forgeBoss', 'stormBoss', 'templeBoss']) {
       expect(MONSTERS[id].boss).toBe(true);
       expect(MONSTERS[id].phases?.length).toBeGreaterThanOrEqual(2);

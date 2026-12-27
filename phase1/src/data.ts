@@ -103,6 +103,20 @@ export const MONSTERS: Record<string, MonsterDef> = {
   templeBoss: { id: 'templeBoss', name: '태초의 룬 군주 아우렐', sprite: 'boss-prime-rune-lord', hp: 1600000, atk: 16000, def: 6120, spd: 64, exp: 384000, gold: 650000, scale: 1.95, level: 184, boss: true, regionId: 'temple', pattern: '태초의 룬 심판', patternId: 'templeBoss', phases: [{atHpPct:0.7,name:'룬 기둥',summon:{id:'templeStatue',count:2}},{atHpPct:0.6,name:'봉인 해제',dmgTakenMult:0.85},{atHpPct:0.3,name:'태초의 분노',atkMult:1.3,aoeBig:true,enrage:true}] },
   raidAstel: { id: 'raidAstel', name: '태초신의 그림자 아스텔', sprite: 'boss-astel-shadow', hp: 9000000, atk: 24000, def: 7500, spd: 78, exp: 8000000, gold: 3000000, scale: 1.95, level: 200, boss: true, regionId: 'temple', pattern: '태초 심판', patternId: 'raidAstel', phases: [{atHpPct:0.75,name:'별의 감옥',dmgTakenMult:0.75,summon:{id:'templeEye',count:2}},{atHpPct:0.45,name:'종말의 룬',atkMult:1.3,spdMult:1.15,aoeBig:true,enrage:true}] },
   towerMirror: { id: 'towerMirror', name: '혼돈의 잔영', sprite: 'boss-chaos-echo', hp: 6500000, atk: 21000, def: 6500, spd: 85, exp: 5000000, gold: 2000000, scale: 1.95, level: 200, boss: true, regionId: 'temple', pattern: '혼돈의 심판', patternId: 'towerMirror', phases: [{atHpPct:0.7,name:'잔영 보호막',shieldPct:0.18,summon:{id:'templeHound',count:1}},{atHpPct:0.35,name:'혼돈 광폭',atkMult:1.25,aoeBig:true}] },
+  // r125 monster roster 83->96: one new unique species per region (13).
+  meadowFox: { id: 'meadowFox', name: '새벽 여우', sprite: 'foe-meadow-fox', hp: 70, atk: 13, def: 3, spd: 74, exp: 120, gold: 18, scale: 0.66, level: 4, regionId: 'meadow', archetype: 'assassin' },
+  forestOwl: { id: 'forestOwl', name: '안개 올빼미', sprite: 'foe-fog-owl', hp: 380, atk: 52, def: 14, spd: 66, exp: 215, gold: 82, scale: 0.7, level: 11, regionId: 'forest', archetype: 'caster' },
+  desertJackal: { id: 'desertJackal', name: '모래 자칼', sprite: 'foe-dune-jackal', hp: 880, atk: 96, def: 30, spd: 88, exp: 500, gold: 220, scale: 0.74, level: 21, regionId: 'desert', archetype: 'assassin' },
+  snowHare: { id: 'snowHare', name: '눈토끼 기사', sprite: 'foe-snow-hare', hp: 1650, atk: 158, def: 58, spd: 72, exp: 1020, gold: 420, scale: 0.72, level: 31, regionId: 'snow', archetype: 'warden' },
+  dungeonMoth: { id: 'dungeonMoth', name: '심연 나방', sprite: 'foe-abyss-moth', hp: 2400, atk: 230, def: 80, spd: 84, exp: 1750, gold: 730, scale: 0.76, level: 41, regionId: 'dungeon', archetype: 'caster' },
+  canyonGoat: { id: 'canyonGoat', name: '협곡 산양', sprite: 'foe-canyon-goat', hp: 4300, atk: 300, def: 128, spd: 70, exp: 3050, gold: 1220, scale: 0.82, level: 51, regionId: 'canyon', archetype: 'bruiser' },
+  ruinsCat: { id: 'ruinsCat', name: '폐허 고양이 망령', sprite: 'foe-ruins-cat', hp: 6800, atk: 390, def: 165, spd: 96, exp: 5100, gold: 2050, scale: 0.74, level: 61, regionId: 'ruins', archetype: 'assassin' },
+  plateauDeer: { id: 'plateauDeer', name: '별빛 사슴', sprite: 'foe-plateau-deer', hp: 11200, atk: 490, def: 215, spd: 80, exp: 7900, gold: 3150, scale: 0.88, level: 71, regionId: 'plateau', archetype: 'caster' },
+  citadelMoonMoth: { id: 'citadelMoonMoth', name: '월광 나방', sprite: 'foe-moon-moth', hp: 44000, atk: 2900, def: 850, spd: 82, exp: 9800, gold: 8000, scale: 0.8, level: 103, regionId: 'citadel', archetype: 'caster' },
+  trenchOctopus: { id: 'trenchOctopus', name: '성해 문어', sprite: 'foe-trench-octopus', hp: 72000, atk: 4100, def: 1350, spd: 68, exp: 15250, gold: 14350, scale: 0.88, level: 122, regionId: 'trench', archetype: 'commander' },
+  forgeSalamander: { id: 'forgeSalamander', name: '용암 도롱뇽', sprite: 'foe-forge-salamander', hp: 98000, atk: 5400, def: 1750, spd: 78, exp: 22000, gold: 24000, scale: 0.82, level: 142, regionId: 'forge', archetype: 'bruiser' },
+  stormRabbit: { id: 'stormRabbit', name: '번개 토끼', sprite: 'foe-storm-rabbit', hp: 132000, atk: 7200, def: 2300, spd: 112, exp: 32500, gold: 40000, scale: 0.78, level: 162, regionId: 'storm', archetype: 'assassin' },
+  templeSerpent: { id: 'templeSerpent', name: '태초 뱀', sprite: 'foe-temple-serpent', hp: 215000, atk: 9500, def: 3900, spd: 74, exp: 48000, gold: 65000, scale: 0.9, level: 183, regionId: 'temple', archetype: 'caster' },
 };
 
 // ---------- classes ----------
