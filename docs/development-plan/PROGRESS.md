@@ -657,3 +657,12 @@
 - 검증: 단위 89/89 PASS, qa_r123/qa_r124 FAIL 0(390x844/390x720/360x640/844x390, 신규 텍스처 11, 6탭, 가로 오버플로 0, 콘솔 0), 전후 비교 bstage-compare-r122-r124.png, bstage5-r124-{field,character,bag,skill,party,quest,settings,map,battle-citadel,battle-trench}, monsters-batch1-citadel-trench-contact(118/64px).
 - 배포: 라이브 https://tomi-peter.github.io/sword-rune/?r=124 HTTP 200, 라이브/로컬 SHA-256 39f7f754… 일치, SW v124, 청크 12개. 커밋 develop cdda4068(r123)+2cc69008(r124), gh-pages 12be6bd1(r123)+30b2b783(r124). 상태 IMPLEMENTED, ChatGPT 독립 QA·실기기 전 VERIFIED 아님, 릴리스 BLOCKED 유지.
 - 잔여: 몬스터 +13종(96 목표), 지역 배경 13종·오브젝트·캐릭터 아트 교체(별도 승인), Supabase 핫픽스 마이그레이션 실서버 적용 미확인.
+
+### 2026-12-28 — Muse / r125 B안 구조 2차 + 몬스터 96종 + P0 점검 (승인 전 다음 단계·추가 배포 중단)
+- 이전 작업 확인: r123·r124는 이미 배포 완료(gh-pages 30b2b783, develop 2cc69008, main bf088f82). 사용자 지적(r122 색만 변경) 대응 r124 위에 구조 2차 적용.
+- r125 구조: 토스트를 모달 헤더 겹침 위치(top 168px)에서 하단 네이비 알약으로 이동, 가방 인벤토리 빈 슬롯 30칸 채우기, 동료 편성 디오라마 스트립(토미+동료 3 실루엣/해금 레벨), 퀘스트 현재 목표 네이비 카드. 로직/세이브/측정값 무변경.
+- 몬스터 96종 현황(실데이터): 기존 83종(고유 스프라이트 80종, 공유 3건 foe-shroom-b/foe-wolf-b/boss-ent-b, 숲 tint 4종) → 지역당 1종 신규 13종 추가(새벽 여우/안개 올빼미/모래 자칼/눈토끼 기사/심연 나방/협곡 산양/폐허 고양이 망령/별빛 사슴/월광 나방/성해 문어/용암 도롱뇽/번개 토끼/태초 뱀, 420px 투명 WebP SD 미니어처, fallback 맵 포함) = **96종 정의, 고유 스프라이트 93종**. 지역 풀 자동 편입, 초원 여우는 필드 POI 추가. 단위 테스트 카운트 갱신(고원 9종, 엔드게임 일반 29종, 총 96종 단언).
+- 검증: 단위 89/89 PASS, qa_r125 FAIL 0(390x844/390x720/360x640/844x390, 신규 텍스처 13, 6탭, 가로 오버플로 0, 콘솔 0), 캡처 bstage6-r125-{field,character,bag,party,quest,settings,skill,map,battle}, 비교 bstage-compare-r124-r125.png, monsters-plus13-contact.png(118/64px). 기능 테스트와 디자인 검증 분리: 디자인은 캡처 육안 대조까지, 시안 완전 일치는 미주장.
+- 배포: 청크 선행 푸시로 라이브 index/청크 불일치가 생겨 P0로 판단, r125 index/sw를 마저 푸시해 일관성 복구. 라이브 https://tomi-peter.github.io/sword-rune/?r=125, SW v125, 청크 13개, index SHA-256 6a1a4679…, gh-pages 763e3be9, develop 88dc2f37.
+- P0 점검: FIX-003 IMPLEMENTED 유지(재검증 대기), FIX-001 부분 PASS 유지, save/online 단위 9/9 PASS. NET-001 P0 미해소: Supabase 레벨200 핫픽스 마이그레이션(20261227223000, least(200)) 파일은 있으나 실서버 적용 미확인, Edge Function 권위/Auth RLS·실제 2클라이언트 협동 NOT_TESTED. 릴리스 BLOCKED 유지, VERIFIED 아님.
+- 지시 반영: 승인 없이 다음 단계/추가 배포 진행하지 않음. 다음 후보(승인 필요): NET-001 실서버 마이그레이션 적용·2클라이언트 검증, 지역 배경 13종·오브젝트 아트, 숲 공유 스프라이트 3건 고유화.
