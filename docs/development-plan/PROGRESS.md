@@ -552,3 +552,9 @@
 - 캐릭터 화면 얼굴 잘림: 스테이지 144px에 280px 이미지가 들어가 머리가 잘리던 것을 스테이지 안에 전신이 들어가게 수정.
 - 검증: 단위 테스트 62/62, 빌드 성공, `qa_r115.py` PASS(390×844/390×720, 상세 버튼 0, 장착 버튼 0, 상세 68px, 하단 버튼 트리 아래, 투자 후 자동 적용, 캐릭터 머리 잘림 0, 콘솔 에러 0). 스크린샷 `phase1/qa/skilltree-r115-390x844-bottom.png`, `charstage-r115-390x844.png`.
 - develop `38b42f7c`. gh-pages 미배포(라이브 ?r=108 유지). 상태 IMPLEMENTED(develop), VERIFIED 아님, 릴리스 BLOCKED 유지.
+
+## r115 배포 (2026-12-27) — r109~r115 gh-pages 배포 + 세이브 검증
+- Tomi 지시 "배포"로 r109~r115 develop 내용을 gh-pages에 배포. 라이브 https://tomi-peter.github.io/sword-rune/?r=115 HTTP 200, 라이브/로컬 index.html SHA-256 `71fef244…` 일치, 서비스워커 캐시 v108→v115.
+- 커밋: gh-pages `8b9bf27a`, develop sw 캐시 `b174f333` (새 브랜치 없음).
+- 세이브 검증: 단위 테스트 62/62. qa_r109.py FAIL 0 — QA-042 정산 ✕ 닫기→자동저장→재접속 같은 보상 재제시(+11,400G), 1회 수령, 중복 지급 0. 구 세이브(신규 필드 없음) 로드 시 진행도 보존·기본값 채움 확인. 자동저장(4초 주기 persist) localStorage 기록·재로드 유지 확인(헤드리스에서는 게임 시간 느려 실측 약 12초).
+- 상태: IMPLEMENTED/배포 완료. ChatGPT 독립 QA·실기기 확인 전 VERIFIED 아님, 릴리스 BLOCKED 유지(NET-001).
