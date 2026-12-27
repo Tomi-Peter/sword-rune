@@ -1617,7 +1617,70 @@ class GameScene extends Phaser.Scene {
       }
     };
     let body = '';
-    if (kind === 'sword') {
+    // Original designs per ITEM_DESIGN_REFERENCE_20261227 proposals,
+    // applied to existing defIds (no new IDs / stats / economy change).
+    if (defId === 'sword1') {
+      // 이음새 새벽검 direction: short straight blade, one wide shoulder,
+      // matte steel + brass guard, single asymmetric rune below the spine.
+      body = `<path d="M16 34 L34 8 L43 4 L41 15 L27 36 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M16 34 L27 36 L24 29 Z" fill="${d}" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M21 32 L36 12" stroke="#fff" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>
+        <path d="M30 23 l4-2 M29 27 l3 1" stroke="#57b6e8" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M10 28 L22 40" stroke="#c9a24d" stroke-width="5.6" stroke-linecap="round"/>
+        <circle cx="10" cy="28" r="2.7" fill="#c9a24d" stroke="${O}" stroke-width="1.4"/><circle cx="22" cy="40" r="2.7" fill="#c9a24d" stroke="${O}" stroke-width="1.4"/>
+        <path d="M15 38 L8 45" stroke="#4a2f16" stroke-width="5.6" stroke-linecap="round"/>${gem(6, 45.6, 3.4, '#7ac74f')}`;
+    } else if (defId === 'staff1') {
+      // 물결 렌즈 지팡이 direction: teal wood shaft, asymmetric open ring,
+      // large milky lens, one short rune mid-shaft.
+      body = `<path d="M11 46 L29 19" stroke="#2e5d54" stroke-width="7" stroke-linecap="round"/>
+        <path d="M11 46 L29 19" stroke="#3f8a76" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M18 35 l5 2 M22 28 l4 1.6" stroke="#a8dcff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M30 20 C 21 17 20 6 27 2.5 C 35 6 41 12 40 20" fill="none" stroke="#2e5d54" stroke-width="4.4" stroke-linecap="round"/>
+        <ellipse cx="31" cy="12" rx="7.6" ry="8.6" fill="#eaf7f2" stroke="${O}" stroke-width="2"/>
+        <ellipse cx="31" cy="12" rx="4.6" ry="5.6" fill="#9fe8d8"/>
+        <circle cx="28.4" cy="8.6" r="2.2" fill="#fff" opacity=".85"/>
+        <path d="M22 16 C 17 12 12 12 9 15 C 12 19 18 19 22 16 Z" fill="#5d9c4a" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>`;
+    } else if (defId === 'bow1') {
+      // 바람매듭 활 direction: one kinked limb, dark wood, teal knot above grip.
+      body = `<path d="M19 2 L10 18 L13 27 L18 46" fill="none" stroke="${O}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19 2 L10 18 L13 27 L18 46" fill="none" stroke="url(#${gid})" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19 2 L18 46" stroke="#f7efdb" stroke-width="1.8"/>
+        <path d="M12 24 H42" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M12 24 H42" stroke="#eef4fa" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M36 17 L45 24 L36 31 Z" fill="${a}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="12.4" cy="20" r="3.6" fill="#2e8a76" stroke="${O}" stroke-width="1.6"/>
+        <path d="M12 23 l-4 6 M14 23 l1 7" stroke="#2e8a76" stroke-width="2.6" stroke-linecap="round"/>`;
+    } else if (defId === 'canyonArmor') {
+      // 층리 수호 갑옷 direction: stacked trapezoid strata plates.
+      body = `<path d="M15 4 L5 10 L9 20 H39 L43 10 L33 4 A9 7 0 0124 11 A9 7 0 0115 4 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M9 20 H39 L37 28 H11 Z" fill="${c}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M11 28 H37 L35.4 36 H12.6 Z" fill="${d}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M12.6 36 H35.4 L34 44 H14 Z" fill="${c}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M14 24 h20 M16 32 h16" stroke="${a}" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+        <path d="M24 12 v5 M21 14.5 h6" stroke="${a}" stroke-width="2.2" stroke-linecap="round"/>`;
+    } else if (defId === 'plateauRing') {
+      // 별틈 반지 direction: thick asymmetric band, large navy square stone.
+      body = `<path d="M24 17 a14 13.4 0 1 1 -9.8 4.2" fill="none" stroke="${O}" stroke-width="9"/>
+        <path d="M24 17 a14 13.4 0 1 1 -9.8 4.2" fill="none" stroke="url(#${gid})" stroke-width="5.8"/>
+        <path d="M15 24 a13.4 12.8 0 0 1 7-6" fill="none" stroke="#fff6d8" stroke-width="2.4" opacity=".85" stroke-linecap="round"/>
+        <rect x="17.5" y="2.5" width="13" height="13" rx="2" transform="rotate(8 24 9)" fill="#1d3355" stroke="${O}" stroke-width="2"/>
+        <path d="M20 5.5 L28 5.5 L24 13 Z" fill="#7ab8e8" opacity=".8"/>
+        <path d="M24 5.8 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1-2.2 -2.2-1 2.2-1 Z" fill="#e8f6ff"/>`;
+    } else if (defId === 'snowHelm') {
+      // 서릿결 투구 direction: low wide brow guard, asymmetric ice plates.
+      body = `<path d="M5 30 L11 12 L19 24 L26 8 L31 22 L40 14 L43 30 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M26 8 L31 22 L24 26 Z" fill="#fff" opacity=".65"/>
+        <rect x="3" y="29" width="42" height="8" rx="3" fill="${d}" stroke="${O}" stroke-width="1.9"/>
+        <path d="M8 40 v4 M40 40 v4" stroke="${d}" stroke-width="4.4" stroke-linecap="round"/>${gem(24, 33, 4, '#dff3ff')}`;
+    } else if (defId === 'snowBoots') {
+      // 서릿결 장화 direction: folded diagonal cuff, wide toe.
+      body = `<path d="M13 10 h16 v16 l15 8 v10 H5 v-11 l8-7 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M11 3 h20 l-3 10 H14 Z" fill="#f4fbff" stroke="${O}" stroke-width="1.9" stroke-linejoin="round"/>
+        <path d="M14 13 l14-8" stroke="#bfe9ff" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M5 44 h39" stroke="${O}" stroke-width="4.6" stroke-linecap="round"/>
+        <path d="M15 22 h14 M15 29 h14" stroke="${a}" stroke-width="2.6" stroke-linecap="round"/>`;
+    }
+    else if (kind === 'sword') {
       // Distinct blade silhouette per tier family, all on the diagonal.
       const blade =
         motif === 'leaf' || motif === 'vine'
@@ -1690,6 +1753,13 @@ class GameScene extends Phaser.Scene {
       body = `<circle cx="24" cy="31" r="13.5" fill="none" stroke="${O}" stroke-width="8.6"/>
         <circle cx="24" cy="31" r="13.5" fill="none" stroke="url(#${gid})" stroke-width="5.6"/>
         <path d="M14 23 a13.5 13.5 0 0110-5.6" fill="none" stroke="#fff6d8" stroke-width="2.4" opacity=".85" stroke-linecap="round"/>${emblem(24, 12)}`;
+    } else if (motif === 'lighthouse') { // necklace: brass trapezoid pendant, milky vertical window, leather cord
+      body = `<path d="M7 3 A19 19 0 0041 3" fill="none" stroke="#4a2f16" stroke-width="4.6"/>
+        <path d="M7 3 A19 19 0 0041 3" fill="none" stroke="#8a5f24" stroke-width="2.4"/>
+        <path d="M17 20 h14 l3 24 H14 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.1" stroke-linejoin="round"/>
+        <rect x="20.6" y="25" width="6.8" height="14" rx="3.2" fill="#f7efdb" stroke="${O}" stroke-width="1.5"/>
+        <circle cx="24" cy="29.4" r="2.3" fill="${a}" stroke="${O}" stroke-width="1.1"/>
+        <path d="M14 20 h20" stroke="${d}" stroke-width="3" stroke-linecap="round"/>`;
     } else { // necklace
       body = `<path d="M7 4 A19 19 0 0041 4" fill="none" stroke="${O}" stroke-width="5"/>
         <path d="M7 4 A19 19 0 0041 4" fill="none" stroke="url(#${gid})" stroke-width="2.8"/>
@@ -1699,9 +1769,16 @@ class GameScene extends Phaser.Scene {
     const defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.28" stop-color="${c}"/><stop offset="0.72" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient><radialGradient id="${gid}g" cx="0.5" cy="0.42" r="0.55"><stop offset="0" stop-color="${aura || a}" stop-opacity=".38"/><stop offset="0.7" stop-color="${aura || a}" stop-opacity=".14"/><stop offset="1" stop-color="${aura || a}" stop-opacity="0"/></radialGradient></defs>`;
     const glow = `<circle cx="24" cy="23" r="22" fill="url(#${gid}g)"/>` + (aura ? `<circle cx="24" cy="23" r="21.5" fill="none" stroke="${aura}" stroke-width="1.3" opacity=".45"/>` : '');
     const shadow = `<ellipse cx="24" cy="45" rx="15" ry="3" fill="rgba(0,0,0,.35)"/>`;
+    // Grade symbol (shape + colour, readable in grayscale / at 28px):
+    // 희귀 circle, 영웅 triangle, 전설 diamond, 신화 star. Bottom-left,
+    // away from equipped (top-left) and +N (bottom-right) badges.
+    const gradeMark = grade === '희귀' ? `<circle cx="6" cy="42" r="3.4" fill="${aura}" stroke="${O}" stroke-width="1.4"/>`
+      : grade === '영웅' ? `<path d="M6 38.4 L10 45.2 H2 Z" fill="${aura}" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`
+      : grade === '전설' ? `<path d="M6 38.2 L10 42 L6 45.8 L2 42 Z" fill="${aura}" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`
+      : grade === '신화' ? `<path d="M6 37.8 L7.5 40.5 L10.4 42 L7.5 43.5 L6 46.2 L4.5 43.5 L1.6 42 L4.5 40.5 Z" fill="${aura}" stroke="${O}" stroke-width="1.2" stroke-linejoin="round"/>` : '';
     const sparkle = (grade === '전설' || grade === '신화' || grade === '영웅')
       ? `<path d="M40 6 l1.4 3.6 3.6 1.4 -3.6 1.4 L40 16 l-1.4-3.6 -3.6-1.4 3.6-1.4 Z" fill="#fff3c4" opacity=".95"/><path d="M8 12 l1 2.6 2.6 1 -2.6 1 L8 19.2 7 16.6 4.4 15.6 7 14.6 Z" fill="#fff" opacity=".8"/>` : '';
-    return `<svg viewBox="0 0 48 48" aria-hidden="true">${defs}${glow}${shadow}${body}${sparkle}</svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">${defs}${glow}${shadow}${body}${sparkle}${gradeMark}</svg>`;
   }
   // Potion bottle icons: distinct silhouettes per kind (round belly / tall
   // flask / ornate large bottle), glass highlight, liquid gradient, bubbles.
