@@ -1381,3 +1381,37 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 .skillTreeCanvas{height:1020px}
 @media (max-height:760px){.skillTreeCanvas{height:1020px}}
 </style>
+<style>
+/* r115 reference action button: detail panel on top has NO buttons;
+   the single level-up action is the big pill below the tree (like the
+   reference bottom button). No equip button: learning auto-applies. */
+.skillTreeScroll{height:min(29dvh,262px)}
+@media (max-height:760px){.skillTreeScroll{height:min(26dvh,212px)}}
+.skillActionBar{display:flex;justify-content:center;margin-top:8px}
+.skillActionBtn{display:flex;flex-direction:column;align-items:center;gap:1px;
+  min-width:190px;min-height:52px;padding:6px 26px;border-radius:26px;cursor:pointer;
+  font:inherit;font-size:15px;font-weight:900;color:#fff7dd;
+  background:linear-gradient(180deg,#8a9a8e,#5c6e60);border:2px solid rgba(233,223,200,.65);
+  box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.skillActionBtn:not(:disabled){background:linear-gradient(180deg,#e8963d,#c25e14);border-color:#ffd9a0}
+.skillActionBtn:disabled{opacity:.75;cursor:default}
+.skillActionBtn.dangerBtn{background:linear-gradient(180deg,#c0392b,#922b21)}
+.skillDetail2{padding:6px 8px;gap:8px;margin-top:6px;border-radius:12px}
+.treeNode2.detailNode{width:46px;min-height:52px}
+.treeNode2.detailNode .treeIc2{width:24px;height:24px}
+.skillDetailMain{font-size:12px;line-height:1.25}
+.beforeAfter{gap:1px;margin-top:2px}
+.beforeAfter span{padding:0 8px;font-size:11px;line-height:1.5}
+.beforeAfter i{font-size:7px}
+.skillDetail2 .skillReq{margin:2px 0 0;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skillLockReason{margin:4px 2px 0;font-size:11px;font-weight:800;color:#ffd9a0;text-align:center}
+.skillDetailMain{display:flex;flex-direction:column;justify-content:center}
+.skillActionCost{background:rgba(255,248,230,.92);color:#8a4a12;border-radius:999px;
+  padding:0 14px;font-size:12px;font-weight:900;line-height:1.5}
+</style>
+<style>
+/* r115 character stage: full body must fit inside the stage (head was
+   cropped by a fixed 280px image in a 144px stage). */
+.charStage img.heroFull{height:calc(100% - 6px);max-height:calc(100% - 6px);bottom:3px;object-fit:contain;object-position:50% 100%}
+.charStage .stageName{z-index:2}
+</style>

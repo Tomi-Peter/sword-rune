@@ -2770,8 +2770,20 @@ class GameScene extends Phaser.Scene {
       this.toast(`먼저 ${preDef.name}을(를) 배워야 한다`); return;
     }
     this.save.skillLevels[id] = cur + 1;
-    if (idx >= 0 && cur === 0 && this.save.equippedActive.length < MAX_EQUIP_ACTIVE) {
-      this.save.equippedActive.push(id);
+    // r115: no manual equip button. Learning/levelling a skill equips it
+    // automatically; if the slot list is full the lowest-level equipped
+    // skill of the same kind is swapped out.
+    const list = idx >= 0 ? this.save.equippedActive : this.save.equippedPassive;
+    const max = idx >= 0 ? MAX_EQUIP_ACTIVE : MAX_EQUIP_PASSIVE;
+    if (!list.includes(id)) {
+      if (list.length >= max) {
+        let low = 0;
+        list.forEach((e, i) => {
+          if ((this.save.skillLevels[e] ?? 0) <= (this.save.skillLevels[list[low]] ?? 0)) low = i;
+        });
+        list.splice(low, 1);
+      }
+      list.push(id);
     }
     sfx.coin(); this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
   }
@@ -3042,21 +3054,16 @@ class GameScene extends Phaser.Scene {
           <span class="treeRank">${selLv}/${MAX_SKILL_LEVEL}</span>
         </span>
         <div class="skillDetailMain">
-          <b>${sel.name}</b> <small>${sel.meta}${sel.capstone ? ' · 전직 캡스톤' : ''}</small>
-          <div class="beforeAfter"><span>${effectText(sel, selLv)}</span><i>▼</i><span class="after">${selLv >= MAX_SKILL_LEVEL ? '최대 레벨' : effectText(sel, selLv + 1)}</span></div>
-          <p class="skillReq">${lockReason || (selPre ? `선행 ${selPre.name} ✓` : '뿌리 스킬')} · 투자 SP 1</p>
-        </div>
-        <div class="skillDetailBtns">
-          <button class="bigBtn" data-invest="${sel.id}" ${selState === 'locked' || selState === 'maxed' || pts.available <= 0 ? 'disabled' : ''}>${selState === 'maxed' ? '최대' : selLv > 0 ? '레벨 업' : '배우기'}</button>
-          <button class="bigBtn" ${sel.kind === 'active' ? `data-eqskill="${sel.id}"` : `data-eqpassive="${sel.id}"`} ${selLv < 1 ? 'disabled' : ''}>${selEquipped ? '해제' : '장착'}</button>
-        </div></div>`;
+          <div class="beforeAfter"><span>${sel.name} · ${effectText(sel, selLv)}</span><i>▼</i><span class="after">${selLv >= MAX_SKILL_LEVEL ? '최대 레벨' : effectText(sel, selLv + 1)}</span></div>
+        </div></div>${lockReason ? `<p class="skillLockReason">🔒 ${lockReason}</p>` : ''}`;
       body = `<p class="skillTop"><span class="skillTopText"><b>스킬트리 ▲</b> · SP <b>${pts.available}</b>/${pts.total} · 액티브 ${this.save.equippedActive.length}/${MAX_EQUIP_ACTIVE} · 패시브 ${this.save.equippedPassive.length}/${MAX_EQUIP_PASSIVE}</span>
         <button class="equipBtn" id="skillPresetEntry">빌드 프리셋</button></p>
         ${detail}
         <div class="skillTreeScroll" id="skillTreeScroll"><div class="skillTreeCanvas">
           <svg class="treeLines" viewBox="0 0 100 100" preserveAspectRatio="none">${links}</svg>
           ${nodes.map(nodeHtml).join('')}
-        </div></div>`;
+        </div></div>
+        <div class="skillActionBar"><button class="skillActionBtn" data-invest="${sel.id}" ${selState === 'locked' || selState === 'maxed' || pts.available <= 0 ? 'disabled' : ''}>${selState === 'locked' ? '아직 배울 수 없어' : selState === 'maxed' ? `${sel.name} 최대 레벨` : selLv > 0 ? `${sel.name} 레벨 업` : `${sel.name} 배우기`}<span class="skillActionCost">SP ${pts.available}</span></button></div>`;
     }
     this.showModal(`토미 · ${this.className()}`, this.battleNoticeHtml() + tabs + body);
     this.bindTabs(id => { this.heroTab = id as typeof this.heroTab; this.classDetail = null; this.showHeroPanel(); });
@@ -3145,12 +3152,6 @@ class GameScene extends Phaser.Scene {
         }
         this.investSkill(btn.dataset.invest!);
       };
-    });
-    document.querySelectorAll('[data-eqskill]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.toggleEquipSkill((b as HTMLElement).dataset.eqskill!, false);
-    });
-    document.querySelectorAll('[data-eqpassive]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.toggleEquipSkill((b as HTMLElement).dataset.eqpassive!, true);
     });
     const idleBtn = document.getElementById('idleClaim2');
     if (idleBtn) idleBtn.onclick = () => {
