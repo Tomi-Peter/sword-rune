@@ -1424,116 +1424,145 @@ class GameScene extends Phaser.Scene {
     };
     return `<svg viewBox="0 0 24 24">${paths[id] ?? '<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>'}</svg>`;
   }
-  // QA-033 (Phase 7.1-B): defId-specific item art. Same slot items differ by
-  // silhouette, material palette and motif so they are identifiable by shape,
-  // not colour alone. Reused by equipped summary, bag grid and detail sheet.
+  // r99 icon/weapon redesign. Reference rules (mobile RPG item icons):
+  // silhouette first, one bold motif, weapons on the canvas diagonal,
+  // thick dark outline + rim highlight so icons read at 28-44px, material
+  // colour says tier while a soft aura behind the item says rarity grade.
   itemIconSvg(slot: string, defId = ''): string {
-    // [blade/body, shade, accent, motif] per defId
     const A: Record<string, [string, string, string, string]> = {
-      sword1: ['#cfd8c8', '#7d8b74', '#5d9c4a', 'leaf'], sword2: ['#dfe9f5', '#7d93ad', '#57b6e8', 'rune'],
-      staff1: ['#a9743f', '#6e4520', '#7ac74f', 'sprout'], bow1: ['#b07f45', '#6e4520', '#a8dcff', 'wind'],
-      armor1: ['#a9743f', '#6e4520', '#d9b380', 'stitch'], armor2: ['#8fb0d4', '#4d6b8f', '#ffd97a', 'lighthouse'],
-      helm1: ['#a9743f', '#6e4520', '#d9b380', 'cap'], helm2: ['#c8d9ec', '#6d87a5', '#ffd97a', 'plume'],
-      boots1: ['#9a6a38', '#5f3d1c', '#c9a24d', 'strap'], boots2: ['#7d93ad', '#43586e', '#ffd97a', 'wing'],
-      ring1: ['#c9d6c0', '#7d8b74', '#9fe8ff', 'drop'], ring2: ['#e8c15a', '#9a7414', '#57b6e8', 'rune'],
-      neck1: ['#e8c15a', '#9a7414', '#ff9fb8', 'flower'], neck2: ['#e8c15a', '#9a7414', '#ffd97a', 'lighthouse'],
-      forestSword: ['#b9d9a8', '#4d7a3a', '#7ac74f', 'vine'], forestArmor: ['#5d8a4a', '#2e4d26', '#a8dc8a', 'moss'],
-      forestHelm: ['#6d9a52', '#33512a', '#ffd97a', 'crownLeaf'], forestBoots: ['#5d7a42', '#2e4222', '#a8dc8a', 'vine'],
-      desertSword: ['#f2d492', '#b9853d', '#ff9a3d', 'sun'], desertArmor: ['#e8c15a', '#9a7414', '#fff0c0', 'sun'],
-      desertHelm: ['#f2d492', '#b9853d', '#ff9a3d', 'sunCrown'], desertBoots: ['#d9a85c', '#8a5f24', '#fff0c0', 'wing'],
-      snowSword: ['#cfeeff', '#6da8cc', '#ffffff', 'ice'], snowArmor: ['#b8d4e8', '#5d84a5', '#ffffff', 'snow'],
-      snowHelm: ['#dceef8', '#7da8c4', '#ffffff', 'iceCrown'], snowBoots: ['#a8c8de', '#4d6b84', '#ffffff', 'fur'],
-      abyssSword: ['#554a78', '#171226', '#b678e8', 'abyssRune'], abyssArmor: ['#5a4e7d', '#1d1830', '#b678e8', 'abyssRune'],
-      abyssHelm: ['#4d426e', '#141020', '#c99aff', 'darkCrown'], abyssBoots: ['#453a63', '#120e1e', '#b678e8', 'void'],
-      abyssRing: ['#6a5896', '#1d1830', '#c99aff', 'abyssRune'], abyssNeck: ['#e8c15a', '#8a5f24', '#ffe9a8', 'lighthouse'],
-      canyonSword: ['#e08a5a', '#6e2f1a', '#ffd9a8', 'abyssRune'], canyonArmor: ['#c96a42', '#5c2812', '#ffd9a8', 'abyssRune'],
-      canyonHelm: ['#d97a4e', '#5c2812', '#ffe9a8', 'darkCrown'], canyonBoots: ['#b85c38', '#4d2110', '#ffd9a8', 'void'],
-      canyonRing: ['#e8a33d', '#6e2f1a', '#ffd9a8', 'abyssRune'], canyonNeck: ['#e8c15a', '#6e2f1a', '#ffe9a8', 'lighthouse'],
-      ruinsSword: ['#8d7bb8', '#2e2440', '#e8d9ff', 'abyssRune'], ruinsArmor: ['#7d6aa8', '#241c33', '#e8d9ff', 'abyssRune'],
-      ruinsHelm: ['#9a86c9', '#241c33', '#ffe9a8', 'darkCrown'], ruinsBoots: ['#6b5578', '#1d1628', '#e8d9ff', 'void'],
-      ruinsRing: ['#b79ad9', '#2e2440', '#e8d9ff', 'abyssRune'], ruinsNeck: ['#e8c15a', '#2e2440', '#ffe9a8', 'lighthouse'],
+      sword1: ['#e6efdc', '#7d8b74', '#5d9c4a', 'leaf'], sword2: ['#eaf3ff', '#7d93ad', '#57b6e8', 'rune'],
+      staff1: ['#c98d52', '#6e4520', '#7ac74f', 'sprout'], bow1: ['#c98d52', '#6e4520', '#a8dcff', 'wind'],
+      armor1: ['#c98d52', '#6e4520', '#d9b380', 'stitch'], armor2: ['#a9c6e4', '#4d6b8f', '#ffd97a', 'lighthouse'],
+      helm1: ['#c98d52', '#6e4520', '#d9b380', 'cap'], helm2: ['#dbe9f7', '#6d87a5', '#ffd97a', 'plume'],
+      boots1: ['#b9834a', '#5f3d1c', '#c9a24d', 'strap'], boots2: ['#93a9c2', '#43586e', '#ffd97a', 'wing'],
+      ring1: ['#e2ecd8', '#7d8b74', '#9fe8ff', 'drop'], ring2: ['#f4d67c', '#9a7414', '#57b6e8', 'rune'],
+      neck1: ['#f4d67c', '#9a7414', '#ff9fb8', 'flower'], neck2: ['#f4d67c', '#9a7414', '#ffd97a', 'lighthouse'],
+      forestSword: ['#cdeabb', '#4d7a3a', '#7ac74f', 'vine'], forestArmor: ['#74a85e', '#2e4d26', '#a8dc8a', 'moss'],
+      forestHelm: ['#84b56a', '#33512a', '#ffd97a', 'crownLeaf'], forestBoots: ['#74985c', '#2e4222', '#a8dc8a', 'vine'],
+      desertSword: ['#ffe3a3', '#b9853d', '#ff9a3d', 'sun'], desertArmor: ['#f4d67c', '#9a7414', '#fff0c0', 'sun'],
+      desertHelm: ['#ffe3a3', '#b9853d', '#ff9a3d', 'sunCrown'], desertBoots: ['#eab96e', '#8a5f24', '#fff0c0', 'wing'],
+      snowSword: ['#e6f7ff', '#6da8cc', '#ffffff', 'ice'], snowArmor: ['#cfe6f5', '#5d84a5', '#ffffff', 'snow'],
+      snowHelm: ['#eef8ff', '#7da8c4', '#ffffff', 'iceCrown'], snowBoots: ['#bfdcf0', '#4d6b84', '#ffffff', 'fur'],
+      abyssSword: ['#7a6aa8', '#241a3d', '#c99aff', 'abyssRune'], abyssArmor: ['#77689e', '#241a3d', '#c99aff', 'abyssRune'],
+      abyssHelm: ['#6a5c94', '#1d1533', '#c99aff', 'darkCrown'], abyssBoots: ['#60538a', '#1d1533', '#c99aff', 'void'],
+      abyssRing: ['#8a76b8', '#241a3d', '#c99aff', 'abyssRune'], abyssNeck: ['#f4d67c', '#8a5f24', '#ffe9a8', 'lighthouse'],
+      canyonSword: ['#f5a878', '#7d3418', '#ffd9a8', 'canyon'], canyonArmor: ['#e07f52', '#6e2f1a', '#ffd9a8', 'canyon'],
+      canyonHelm: ['#eda06e', '#6e2f1a', '#ffe9a8', 'darkCrown'], canyonBoots: ['#d1734a', '#5c2812', '#ffd9a8', 'void'],
+      canyonRing: ['#f4bc55', '#7d3418', '#ffd9a8', 'canyon'], canyonNeck: ['#f4d67c', '#7d3418', '#ffe9a8', 'lighthouse'],
+      ruinsSword: ['#b3a0d9', '#372a52', '#e8d9ff', 'ruins'], ruinsArmor: ['#9a86c4', '#2e2440', '#e8d9ff', 'ruins'],
+      ruinsHelm: ['#bba8e0', '#2e2440', '#ffe9a8', 'darkCrown'], ruinsBoots: ['#8a76ab', '#2a1f3d', '#e8d9ff', 'void'],
+      ruinsRing: ['#cdb4ea', '#372a52', '#e8d9ff', 'ruins'], ruinsNeck: ['#f4d67c', '#372a52', '#ffe9a8', 'lighthouse'],
     };
-    const [c, d, a, motif] = A[defId] ?? ['#cfd8e4', '#6d7d90', '#ffd97a', 'rune'];
+    const [c, d, a, motif] = A[defId] ?? ['#e2eaf2', '#6d7d90', '#ffd97a', 'rune'];
     const kind = slot === 'weapon'
       ? (/staff|wand/i.test(defId) ? 'staff' : /bow/i.test(defId) ? 'bow' : 'sword')
       : slot;
+    const gid = 'ig' + (defId || slot).replace(/[^a-z0-9]/gi, '');
+    const O = '#1d1408'; // shared dark outline
+    const grade = ITEMS[defId]?.grade ?? '';
+    const aura = grade === '신화' ? '#e85a84' : grade === '전설' ? '#e8a33d'
+      : grade === '영웅' ? '#a86fd6' : grade === '희귀' ? '#4fa8e8' : '';
     const gem = (x: number, y: number, r: number, fill = a) =>
-      `<path d="M${x} ${y - r} L${x + r * 0.8} ${y} L${x} ${y + r} L${x - r * 0.8} ${y} Z" fill="${fill}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>`;
+      `<path d="M${x} ${y - r} L${x + r * 0.82} ${y} L${x} ${y + r} L${x - r * 0.82} ${y} Z" fill="${fill}" stroke="${O}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x} ${y - r} L${x + r * 0.82} ${y} L${x} ${y} Z" fill="#fff" opacity=".45"/>`;
     const emblem = (x: number, y: number) => {
       switch (motif) {
-        case 'sun': case 'sunCrown': return `<circle cx="${x}" cy="${y}" r="4.6" fill="${a}"/><path d="M${x} ${y - 8}v3M${x} ${y + 5}v3M${x - 8} ${y}h3M${x + 5} ${y}h3M${x - 6} ${y - 6}l2 2M${x + 4} ${y + 4}l2 2M${x + 6} ${y - 6}l-2 2M${x - 4} ${y + 4}l-2 2" stroke="${a}" stroke-width="1.8" stroke-linecap="round"/>`;
-        case 'snow': case 'ice': case 'iceCrown': return `<path d="M${x} ${y - 7}v14M${x - 6} ${y - 3.5}l12 7M${x + 6} ${y - 3.5}l-12 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="1.8" fill="#dff3ff"/>`;
+        case 'sun': case 'sunCrown': case 'canyon':
+          return `<circle cx="${x}" cy="${y}" r="5" fill="${a}" stroke="${O}" stroke-width="1.3"/><path d="M${x} ${y - 9}v3.4M${x} ${y + 5.6}v3.4M${x - 9} ${y}h3.4M${x + 5.6} ${y}h3.4M${x - 6.4} ${y - 6.4}l2.4 2.4M${x + 4} ${y + 4}l2.4 2.4M${x + 6.4} ${y - 6.4}l-2.4 2.4M${x - 4} ${y + 4}l-2.4 2.4" stroke="${a}" stroke-width="2.2" stroke-linecap="round"/>`;
+        case 'snow': case 'ice': case 'iceCrown':
+          return `<path d="M${x} ${y - 8}v16M${x - 7} ${y - 4}l14 8M${x + 7} ${y - 4}l-14 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="2.4" fill="#dff3ff" stroke="${O}" stroke-width="1"/>`;
         case 'leaf': case 'vine': case 'moss': case 'crownLeaf': case 'sprout':
-          return `<path d="M${x} ${y + 6} C ${x - 7} ${y} ${x - 4} ${y - 7} ${x + 5} ${y - 7} C ${x + 6} ${y + 2} ${x + 4} ${y + 6} ${x} ${y + 6} Z" fill="${a}"/><path d="M${x} ${y + 6} C ${x} ${y} ${x + 2} ${y - 3} ${x + 5} ${y - 7}" fill="none" stroke="${d}" stroke-width="1.4"/>`;
-        case 'lighthouse': return `<path d="M${x - 3} ${y + 7} L${x - 1.6} ${y - 3} h3.2 L${x + 3} ${y + 7} Z" fill="#f4ead2" stroke="${d}"/><path d="M${x - 2.4} ${y + 2} h4.8" stroke="#c0392b" stroke-width="2.4"/><circle cx="${x}" cy="${y - 5.4}" r="2.6" fill="${a}"/><path d="M${x - 8} ${y - 7} L${x - 3} ${y - 5.4} M${x + 8} ${y - 7} L${x + 3} ${y - 5.4}" stroke="${a}" stroke-width="1.6" stroke-linecap="round"/>`;
-        case 'abyssRune': case 'darkCrown': case 'void':
-          return `<path d="M${x} ${y - 7} L${x + 5} ${y} L${x} ${y + 7} L${x - 5} ${y} Z" fill="none" stroke="${a}" stroke-width="1.9"/><path d="M${x} ${y - 7}v14M${x - 5} ${y}h10" stroke="${a}" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="1.7" fill="${a}"/>`;
-        case 'flower': return `<circle cx="${x}" cy="${y - 4}" r="3" fill="${a}"/><circle cx="${x - 4}" cy="${y}" r="3" fill="${a}"/><circle cx="${x + 4}" cy="${y}" r="3" fill="${a}"/><circle cx="${x}" cy="${y + 4}" r="3" fill="${a}"/><circle cx="${x}" cy="${y}" r="2.2" fill="#ffe9a8"/>`;
-        default: return gem(x, y, 5);
+          return `<path d="M${x} ${y + 7} C ${x - 8} ${y} ${x - 5} ${y - 8} ${x + 6} ${y - 8} C ${x + 7} ${y + 2} ${x + 5} ${y + 7} ${x} ${y + 7} Z" fill="${a}" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/><path d="M${x} ${y + 7} C ${x} ${y} ${x + 2} ${y - 4} ${x + 6} ${y - 8}" fill="none" stroke="${d}" stroke-width="1.6"/>`;
+        case 'lighthouse':
+          return `<path d="M${x - 3.6} ${y + 8} L${x - 2} ${y - 3} h4 L${x + 3.6} ${y + 8} Z" fill="#f7efdb" stroke="${O}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x - 2.9} ${y + 2.4} h5.8" stroke="#c0392b" stroke-width="2.8"/><circle cx="${x}" cy="${y - 6}" r="3.1" fill="${a}" stroke="${O}" stroke-width="1.2"/><path d="M${x - 9} ${y - 8} L${x - 3.4} ${y - 6} M${x + 9} ${y - 8} L${x + 3.4} ${y - 6}" stroke="${a}" stroke-width="2" stroke-linecap="round"/>`;
+        case 'abyssRune': case 'darkCrown': case 'void': case 'ruins':
+          return `<path d="M${x} ${y - 8} L${x + 6} ${y} L${x} ${y + 8} L${x - 6} ${y} Z" fill="rgba(20,12,40,.55)" stroke="${a}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${x} ${y - 8}v16M${x - 6} ${y}h12" stroke="${a}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="2.1" fill="${a}"/>`;
+        case 'flower':
+          return `<circle cx="${x}" cy="${y - 4.6}" r="3.6" fill="${a}" stroke="${O}" stroke-width="1.2"/><circle cx="${x - 4.6}" cy="${y}" r="3.6" fill="${a}" stroke="${O}" stroke-width="1.2"/><circle cx="${x + 4.6}" cy="${y}" r="3.6" fill="${a}" stroke="${O}" stroke-width="1.2"/><circle cx="${x}" cy="${y + 4.6}" r="3.6" fill="${a}" stroke="${O}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="2.6" fill="#ffe9a8" stroke="${O}" stroke-width="1.1"/>`;
+        default: return gem(x, y, 6);
       }
     };
     let body = '';
     if (kind === 'sword') {
-      const curved = motif === 'vine' || motif === 'leaf';
-      const crystal = motif === 'ice';
-      const dark = motif === 'abyssRune';
-      body = curved
-        ? `<path d="M14 34 C 24 26 34 15 40 4 C 41 16 34 30 22 38 Z" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M18 33 C 26 26 33 17 38 8" fill="none" stroke="${a}" stroke-width="1.6"/>`
-        : crystal
-          ? `<path d="M17 33 L38 5 L41 12 L24 37 Z" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M38 5 L27 26 L24 37 M27 26 L41 12" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M31 15 l3 5 M26 22 l4 3" stroke="#fff" stroke-width="1.4"/>`
-          : dark
-            ? `<path d="M16 34 L36 6 L42 4 L40 12 L24 36 Z" fill="${c}" stroke="${a}" stroke-width="1.5"/><path d="M24 30 l4-2 M28 24 l4-2 M32 18 l4-2" stroke="${a}" stroke-width="1.8"/>`
-            : `<path d="M16 34 L37 7 L42 4 L40 13 L23 36 Z" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M21 32 L37 11" stroke="${d}" stroke-width="1.4" opacity=".65"/>`;
-      body += `<path d="M12 30 L20 38" stroke="${a}" stroke-width="4" stroke-linecap="round"/>
-        <path d="M13 37 L7 43" stroke="#5f3d1c" stroke-width="4.4" stroke-linecap="round"/>
-        <path d="M11 35 l3 3 M9 38 l3 3" stroke="#d9b380" stroke-width="1.5"/>${gem(6, 44, 3.4)}`;
-      if (motif === 'sun') body += emblem(33, 15);
-      if (motif === 'rune') body += `<path d="M29 20 l3-4 M30 23 l4-1" stroke="${a}" stroke-width="1.8"/>`;
+      // Distinct blade silhouette per tier family, all on the diagonal.
+      const blade =
+        motif === 'leaf' || motif === 'vine'
+          ? `<path d="M15 35 C 25 27 36 15 43 3 C 44 17 36 32 23 40 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 34 C 27 26 35 16 40 7" fill="none" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/><path d="M25 29 q3 1 5-1 M30 22 q3 1 5-1" stroke="${a}" stroke-width="2" fill="none" stroke-linecap="round"/>`
+        : motif === 'sun'
+          ? `<path d="M14 32 L34 6 L44 3 L42 14 L22 38 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 33 L37 10" stroke="#fff" stroke-width="2.2" opacity=".6" stroke-linecap="round"/>${emblem(33, 16)}`
+        : motif === 'ice'
+          ? `<path d="M16 35 L39 3 L44 11 L25 39 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M39 3 L28 26 L25 39 M28 26 L44 11 M33 15 l4 6 M27 24 l5 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>`
+        : motif === 'abyssRune'
+          ? `<path d="M15 36 L35 7 l3 4 4-6 1 9 L24 39 Z" fill="url(#${gid})" stroke="${a}" stroke-width="2" stroke-linejoin="round"/><path d="M23 31 l5-2 M27 24 l5-2 M31 17 l5-2" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`
+        : motif === 'canyon'
+          ? `<path d="M13 30 L30 5 L45 6 L40 20 L22 39 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 32 L34 12" stroke="#fff" stroke-width="2.2" opacity=".5" stroke-linecap="round"/><path d="M28 24 l6-3 M33 16 l6-3" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`
+        : motif === 'ruins'
+          ? `<path d="M15 36 L36 6 L39 12 L43 5 L42 15 L24 39 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 33 L36 13" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>${gem(31, 20, 4.4)}`
+          : `<path d="M15 35 L38 6 L44 3 L42 13 L23 38 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 34 L38 11" stroke="#fff" stroke-width="2.2" opacity=".6" stroke-linecap="round"/><path d="M29 21 l4-5 M30 25 l5-2" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`;
+      body = blade +
+        `<path d="M10 29 L21 40" stroke="${a}" stroke-width="5.4" stroke-linecap="round"/><path d="M10 29 L21 40" stroke="${O}" stroke-width="5.4" stroke-linecap="round" opacity="0"/>
+         <circle cx="10" cy="29" r="2.6" fill="${a}" stroke="${O}" stroke-width="1.4"/><circle cx="21" cy="40" r="2.6" fill="${a}" stroke="${O}" stroke-width="1.4"/>
+         <path d="M14 38 L7 45" stroke="#4a2f16" stroke-width="5.6" stroke-linecap="round"/>
+         <path d="M12 36 l3.4 3.4 M9.6 39.4 l3.4 3.4" stroke="#e8c98a" stroke-width="1.8" stroke-linecap="round"/>${gem(5.6, 45.4, 3.6)}`;
     } else if (kind === 'staff') {
-      body = `<path d="M14 44 L30 16" stroke="${c}" stroke-width="4.6" stroke-linecap="round"/>
-        <path d="M18 36 l4 2 M22 28 l4 2" stroke="${d}" stroke-width="1.8"/>
-        <circle cx="34" cy="11" r="7.5" fill="${a}" stroke="#eaffea" stroke-width="1.6"/>
-        <path d="M34 4 C 31 8 31 12 34 15 C 37 12 37 8 34 4 Z" fill="#2e6b34"/>
-        <path d="M27 8 C 24 5 20 5 18 8 C 21 11 25 11 27 8 Z" fill="#5d9c4a"/>`;
+      body = `<path d="M12 46 L30 17" stroke="${d}" stroke-width="7" stroke-linecap="round"/>
+        <path d="M12 46 L30 17" stroke="url(#${gid})" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M17 37 l5 2.4 M21.5 29 l5 2.4" stroke="${O}" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 20 C 22 14 23 7 28 3 M40 20 C 44 14 43 7 38 3" fill="none" stroke="${d}" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="33" cy="12" r="9" fill="${a}" stroke="${O}" stroke-width="2.2"/>
+        <circle cx="30" cy="9" r="3" fill="#fff" opacity=".65"/>
+        <path d="M33 5 C 30 9 30 14 33 18 C 36 14 36 9 33 5 Z" fill="#2e6b34"/>
+        <path d="M24 13 C 19 9 13 9 10 13 C 14 17 20 17 24 13 Z" fill="#5d9c4a" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>`;
     } else if (kind === 'bow') {
-      body = `<path d="M15 4 C 6 16 6 32 15 44" fill="none" stroke="${c}" stroke-width="4.4" stroke-linecap="round"/>
-        <path d="M15 4 L15 44" stroke="#f2ead8" stroke-width="1.4"/>
-        <path d="M13 24 H40 M34 19 L41 24 L34 29" fill="none" stroke="#e8eef5" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M16 20 l-5-4 M16 28 l-5 4" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`;
+      body = `<path d="M17 3 C 5 15 5 33 17 45" fill="none" stroke="${O}" stroke-width="8" stroke-linecap="round"/>
+        <path d="M17 3 C 5 15 5 33 17 45" fill="none" stroke="url(#${gid})" stroke-width="5" stroke-linecap="round"/>
+        <path d="M17 3 L17 45" stroke="#f7efdb" stroke-width="1.8"/>
+        <path d="M14 24 H42" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M14 24 H42" stroke="#eef4fa" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M36 17 L45 24 L36 31 Z" fill="${a}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M17 19 l-7-5 M17 29 l-7 5" stroke="${a}" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="11" cy="24" r="3.4" fill="${d}" stroke="${O}" stroke-width="1.6"/>`;
     } else if (kind === 'helmet') {
-      if (motif === 'cap') body = `<path d="M10 30 a14 12 0 0128 0 Z" fill="${c}" stroke="${d}" stroke-width="1.8"/><path d="M6 31 h36" stroke="${d}" stroke-width="4.4" stroke-linecap="round"/><path d="M24 18 v11 M15 21 l3 9 M33 21 l-3 9" stroke="${d}" stroke-width="1.5"/>`;
+      if (motif === 'cap') body = `<path d="M7 31 a17 15 0 0134 0 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M3 33 h42" stroke="${d}" stroke-width="6" stroke-linecap="round"/><path d="M24 16 v14 M14 20 l4 11 M34 20 l-4 11" stroke="${d}" stroke-width="2"/><path d="M13 24 a13 11 0 016-6" fill="none" stroke="#fff" stroke-width="2.4" opacity=".5" stroke-linecap="round"/>${gem(24, 33, 3.6)}`;
       else if (motif.includes('Crown') || motif === 'darkCrown') {
-        const spikes = motif === 'iceCrown' ? 'M9 36 L11 14 L18 26 L24 8 L30 26 L37 14 L39 36 Z'
-          : motif === 'darkCrown' ? 'M8 37 L10 12 L17 24 L21 16 L24 6 L27 16 L31 24 L38 12 L40 37 Z'
-          : motif === 'sunCrown' ? 'M8 37 L12 16 L18 27 L24 10 L30 27 L36 16 L40 37 Z'
-          : 'M8 37 L11 18 L18 28 L24 14 L30 28 L37 18 L40 37 Z';
-        body = `<path d="${spikes}" fill="${c}" stroke="${d}" stroke-width="1.8"/><rect x="8" y="35" width="32" height="6" rx="2" fill="${d}"/>${gem(24, 30, 4)}${gem(14, 32, 2.6)}${gem(34, 32, 2.6)}`;
-      } else body = `<path d="M9 36 a15 15 0 0130 0 v4 H9 Z" fill="${c}" stroke="${d}" stroke-width="1.8"/>
-        <path d="M24 21 C 24 12 30 7 38 6 C 34 12 30 17 24 21 Z" fill="${a}"/>
-        <path d="M17 40 V29 M24 40 V27 M31 40 V29" stroke="${d}" stroke-width="2.4"/><rect x="8" y="38" width="32" height="4" rx="2" fill="${d}"/>`;
+        const spikes = motif === 'iceCrown' ? 'M6 38 L9 10 L17 25 L24 4 L31 25 L39 10 L42 38 Z'
+          : motif === 'darkCrown' ? 'M5 39 L8 8 L16 23 L20 13 L24 3 L28 13 L32 23 L40 8 L43 39 Z'
+          : motif === 'sunCrown' ? 'M5 39 L10 12 L17 26 L24 6 L31 26 L38 12 L43 39 Z'
+          : 'M5 39 L9 14 L17 27 L24 10 L31 27 L39 14 L43 39 Z';
+        body = `<path d="${spikes}" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><rect x="5" y="37" width="38" height="7" rx="2.6" fill="${d}" stroke="${O}" stroke-width="1.8"/>${gem(24, 31, 5)}${gem(13, 34, 3.2)}${gem(35, 34, 3.2)}`;
+      } else body = `<path d="M6 38 a18 18 0 0136 0 v5 H6 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M24 20 C 24 9 32 3 42 2 C 38 10 32 16 24 20 Z" fill="${a}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M15 43 V30 M24 43 V27 M33 43 V30" stroke="${d}" stroke-width="3.2" stroke-linecap="round"/><rect x="5" y="41" width="38" height="5" rx="2.4" fill="${d}" stroke="${O}" stroke-width="1.6"/>
+        <path d="M12 30 a14 14 0 015-8" fill="none" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round"/>`;
     } else if (kind === 'armor') {
-      body = `<path d="M16 7 L8 12 L12 21 V41 H36 V21 L40 12 L32 7 A8 6 0 0124 12 A8 6 0 0116 7 Z" fill="${c}" stroke="${d}" stroke-width="1.9"/>
-        <path d="M12 21 L24 27 L36 21 M24 27 V41" fill="none" stroke="${d}" stroke-width="1.5" opacity=".7"/>
-        <path d="M14 36 h20" stroke="${d}" stroke-width="2.6"/>${emblem(24, 24)}`;
-      if (motif === 'stitch') body += `<path d="M15 14 l4 4 M33 14 l-4 4 M15 33 l4-3 M33 33 l-4-3" stroke="${a}" stroke-width="1.6"/>`;
-      if (motif === 'moss') body += `<circle cx="15" cy="16" r="3.4" fill="${a}" opacity=".8"/><circle cx="34" cy="33" r="3" fill="${a}" opacity=".8"/>`;
+      body = `<path d="M15 4 L5 10 L10 21 V44 H38 V21 L43 10 L33 4 A9 7 0 0124 11 A9 7 0 0115 4 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M10 21 L24 28 L38 21 M24 28 V44" fill="none" stroke="${d}" stroke-width="2" opacity=".8"/>
+        <path d="M12 38 h24" stroke="${d}" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M13 13 L11 34" stroke="#fff" stroke-width="2.6" opacity=".4" stroke-linecap="round"/>${emblem(24, 25)}`;
+      if (motif === 'stitch') body += `<path d="M13 13 l5 5 M35 13 l-5 5" stroke="${a}" stroke-width="2.2" stroke-linecap="round"/>`;
+      if (motif === 'moss') body += `<circle cx="13" cy="15" r="4" fill="${a}" stroke="${O}" stroke-width="1.3"/><circle cx="36" cy="35" r="3.6" fill="${a}" stroke="${O}" stroke-width="1.3"/>`;
     } else if (kind === 'boots') {
-      body = `<path d="M15 5 h13 v20 l13 6 v9 H8 v-8 l7-6 Z" fill="${c}" stroke="${d}" stroke-width="1.9"/>
-        <rect x="13" y="4" width="17" height="7" rx="2.5" fill="${motif === 'fur' ? '#f4fbff' : d}"/>
-        <path d="M8 40 h33" stroke="${d}" stroke-width="3.4"/><path d="M15 17 h13 M15 23 h13" stroke="${a}" stroke-width="2"/>`;
-      if (motif === 'wing') body += `<path d="M14 20 C 7 16 4 10 5 5 C 10 8 14 13 15 18 Z" fill="${a}"/>`;
-      if (motif === 'vine') body += `<path d="M16 30 C 22 26 28 28 34 33" fill="none" stroke="${a}" stroke-width="2"/><circle cx="25" cy="27" r="2.6" fill="${a}"/>`;
-      if (motif === 'void') body += emblem(24, 31);
+      body = `<path d="M14 4 h15 v21 l14 7 v11 H6 v-10 l8-7 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="12" y="3" width="19" height="8" rx="3" fill="${motif === 'fur' ? '#f4fbff' : d}" stroke="${O}" stroke-width="1.8"/>
+        <path d="M6 43 h37" stroke="${O}" stroke-width="4.6" stroke-linecap="round"/>
+        <path d="M14 17 h15 M14 24 h15" stroke="${a}" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M17 13 v16" stroke="#fff" stroke-width="2.4" opacity=".4" stroke-linecap="round"/>`;
+      if (motif === 'wing') body += `<path d="M13 21 C 5 17 2 10 3 3 C 9 7 13 13 14 19 Z" fill="${a}" stroke="${O}" stroke-width="1.7" stroke-linejoin="round"/>`;
+      if (motif === 'vine') body += `<path d="M14 33 C 21 28 29 30 36 36" fill="none" stroke="${a}" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="29" r="3.2" fill="${a}" stroke="${O}" stroke-width="1.3"/>`;
+      if (motif === 'void') body += emblem(25, 33);
     } else if (kind === 'ring') {
-      body = `<circle cx="24" cy="30" r="12" fill="none" stroke="${c}" stroke-width="5"/>
-        <path d="M15 23 a12 12 0 019-5" fill="none" stroke="#fff6d8" stroke-width="2" opacity=".8"/>${emblem(24, 13)}`;
+      body = `<circle cx="24" cy="31" r="13.5" fill="none" stroke="${O}" stroke-width="8.6"/>
+        <circle cx="24" cy="31" r="13.5" fill="none" stroke="url(#${gid})" stroke-width="5.6"/>
+        <path d="M14 23 a13.5 13.5 0 0110-5.6" fill="none" stroke="#fff6d8" stroke-width="2.4" opacity=".85" stroke-linecap="round"/>${emblem(24, 12)}`;
     } else { // necklace
-      body = `<path d="M9 6 A17 17 0 0039 6" fill="none" stroke="${c}" stroke-width="2.6"/>
-        <circle cx="13" cy="14" r="1.8" fill="${c}"/><circle cx="35" cy="14" r="1.8" fill="${c}"/>${emblem(24, 30)}`;
+      body = `<path d="M7 4 A19 19 0 0041 4" fill="none" stroke="${O}" stroke-width="5"/>
+        <path d="M7 4 A19 19 0 0041 4" fill="none" stroke="url(#${gid})" stroke-width="2.8"/>
+        <circle cx="11" cy="14" r="2.4" fill="${c}" stroke="${O}" stroke-width="1.2"/><circle cx="37" cy="14" r="2.4" fill="${c}" stroke="${O}" stroke-width="1.2"/>
+        <circle cx="24" cy="31" r="11" fill="rgba(20,14,6,.28)" stroke="${a}" stroke-width="1.6"/>${emblem(24, 31)}`;
     }
-    return `<svg viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
+    const defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>`;
+    const glow = aura ? `<circle cx="24" cy="24" r="21" fill="${aura}" opacity=".22"/><circle cx="24" cy="24" r="21" fill="none" stroke="${aura}" stroke-width="1.4" opacity=".5"/>` : '';
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">${defs}${glow}${body}</svg>`;
   }
-
   bindUi(): void {
     const title = document.getElementById('titleScreen');
     if (title) {
