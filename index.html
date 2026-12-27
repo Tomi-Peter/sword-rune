@@ -7364,3 +7364,20 @@ button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
 .potionBuy{background:linear-gradient(#ffd97a,#e8a83e)}
 .skillBtn.potionBtn{border-color:#ffb3b3}
 </style>
+<style>
+/* r92: all menu windows vertically centered in the area above the bottom nav */
+#modal,#modal.mapModal,#dialogue,#itemSheet{
+  top:calc((100dvh - 62px - env(safe-area-inset-bottom)) / 2);
+  bottom:auto;transform:translateY(-50%);
+  max-height:calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+#modal.modal-dialog{top:calc((100dvh - 62px - env(safe-area-inset-bottom)) / 2);
+  transform:translate(-50%,-50%)}
+#dialogue,#itemSheet{overflow-y:auto}
+@media (orientation:landscape) and (max-height:500px){
+  #modal,#modal.mapModal,#dialogue,#itemSheet,#modal.modal-dialog{
+    top:calc((100dvh - 51px - env(safe-area-inset-bottom)) / 2);
+    max-height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+}
+</style>
