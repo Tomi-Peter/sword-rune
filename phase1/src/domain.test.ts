@@ -340,3 +340,51 @@ describe('meadow pacing (boss quest around Lv.9)', () => {
     expect(r.level).toBeGreaterThanOrEqual(10); // forest entry, no dead zone
   });
 });
+
+import { regionLevelCap, scaledMonsterLevel, scaledMonsterStats } from './domain';
+describe('monster level scaling with region cap (r95)', () => {
+  const slime = { level: 1, hp: 55, atk: 11, def: 2, exp: 95, gold: 14 };
+  it('caps are the region range ends', () => {
+    expect(regionLevelCap(1)).toBe(10);
+    expect(regionLevelCap(10)).toBe(20);
+    expect(regionLevelCap(60)).toBe(70);
+  });
+  it('scales up to hero level but never past the cap or below base', () => {
+    expect(scaledMonsterLevel(1, 5, 10)).toBe(5);
+    expect(scaledMonsterLevel(1, 30, 10)).toBe(10);
+    expect(scaledMonsterLevel(10, 3, 20)).toBe(10);
+    const at5 = scaledMonsterStats(slime, 5, 10);
+    expect(at5.level).toBe(5);
+    expect(at5.hp).toBe(Math.round(55 * (1 + 0.16 * 4)));
+    expect(at5.atk).toBe(Math.round(11 * (1 + 0.10 * 4)));
+    const capped = scaledMonsterStats(slime, 99, 10);
+    expect(capped.level).toBe(10);
+    expect(capped.hp).toBe(Math.round(55 * (1 + 0.16 * 9)));
+    expect(scaledMonsterStats(slime, 1, 10)).toBe(slime);
+  });
+  it('bosses scale at half rate', () => {
+    const boss = { level: 9, hp: 1150, atk: 38, def: 12, exp: 850, gold: 420, boss: true };
+    const s = scaledMonsterStats(boss, 10, 10);
+    expect(s.level).toBe(10);
+    expect(s.hp).toBe(Math.round(1150 * (1 + 0.16 * 0.5)));
+  });
+});
+
+import { QUESTS as ALL_QUESTS, REGIONS as ALL_REGIONS, expeditionGapExp } from './data';
+describe('expedition chain pacing (r95)', () => {
+  it('every region after meadow has a 4-step chain covering 65% of the gap', () => {
+    for (const region of ALL_REGIONS.slice(1)) {
+      const chain = ALL_QUESTS.filter(q => q.id.startsWith(`exp_${region.id}_`));
+      expect(chain.length).toBe(4);
+      const total = chain.reduce((a, q) => a + q.exp, 0);
+      expect(Math.abs(total - expeditionGapExp(region.recommendedLevel) * 0.65)).toBeLessThan(4);
+      expect(chain.map(q => q.counter)).toEqual([
+        `kills_${region.id}`, `elite_${region.id}`, `explore_${region.id}`, `kills_${region.id}`]);
+    }
+  });
+  it('gap exp matches the level curve', () => {
+    let expected = 0;
+    for (let l = 13; l < 20; l++) expected += expForLevel(l);
+    expect(expeditionGapExp(10)).toBe(expected);
+  });
+});

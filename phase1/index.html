@@ -554,7 +554,26 @@
 <div id="game"></div>
 <div id="vignette"></div>
 <div id="regionBanner"><div class="rbName"></div><div class="rbSub"></div></div>
-<div id="titleScreen"><div id="titleLogo"><div class="over">SWORD &amp; RUNE</div><h1>검과 룬</h1><div class="sub">— 새벽의 등대 —</div></div><button class="bigBtn" id="titleStart">모험 시작</button><div id="titleHint">안개에 잠긴 하늘섬 아우렐리아에서<br>꺼진 룬 등대를 다시 밝혀라</div></div>
+<div id="titleScreen" aria-label="검과 룬 — 새벽의 등대">
+  <img id="titleBg" alt="" />
+  <div class="titleShade"></div>
+  <div class="titleGlow"></div>
+  <div class="titleRunes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <img id="titleLighthouse" alt="" />
+  <img id="titleHero" alt="" />
+  <img id="titleSomi" alt="" />
+  <div id="titleLogo">
+    <div class="over">SWORD &amp; RUNE</div>
+    <h1>검과 룬</h1>
+    <div class="titleDivider"><i></i><b>◆</b><i></i></div>
+    <div class="sub">새벽의 등대</div>
+  </div>
+  <div id="titleFeatures" aria-label="게임 소개">
+    <span>필드 탐험</span><span>자동 전투</span><span>동료 성장</span><span>등대 재점화</span>
+  </div>
+  <button class="bigBtn" id="titleStart">모험 시작</button>
+  <div id="titleHint">안개에 잠긴 하늘섬 아우렐리아에서<br>꺼진 룬 등대를 다시 밝혀라</div>
+</div>
 
 <div id="loading"><div>검과 룬 — 새벽의 등대</div><div class="sub">아우렐리아로 이동 중…</div></div>
 
@@ -829,5 +848,115 @@ body.battle #fpsMeter{bottom:calc(242px + env(safe-area-inset-bottom))}
   #modal:not(.modal-dialog){height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
   #itemSheet{height:min(300px,calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
   #dialogue{height:min(220px,calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+}
+</style>
+<style>
+/* r95 title / game-intro screen: layered key art from existing original
+   assets (field, rune lighthouse, hero, Somi), logo first, feature chips,
+   one clear start CTA. Reference pattern: mobile RPG title screens put
+   key art + logo + single CTA; no menu clutter, nothing overlaps text. */
+#titleScreen{overflow:hidden;padding:0 20px calc(26px + env(safe-area-inset-bottom));
+  background:linear-gradient(#9fd4e8 0%,#cfe8c9 34%,#3d6b45 72%,#12241a 100%)}
+#titleBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 62%;filter:saturate(1.08) brightness(1.04)}
+.titleShade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(rgba(16,38,52,.34),transparent 30%,transparent 52%,rgba(8,22,16,.38) 76%,rgba(6,16,12,.86)),
+  radial-gradient(90% 55% at 50% 30%,rgba(255,240,190,.28),transparent 70%)}
+.titleGlow{position:absolute;right:2%;top:30%;width:46vw;height:46vw;max-width:300px;max-height:300px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(120,240,225,.42),rgba(120,240,225,.12) 45%,transparent 70%)}
+#titleLighthouse{position:absolute;right:3%;bottom:21%;height:min(38dvh,340px);
+  filter:drop-shadow(0 14px 16px rgba(0,0,0,.45));pointer-events:none}
+#titleHero{position:absolute;left:4%;bottom:19.5%;height:min(40dvh,360px);
+  filter:drop-shadow(0 16px 14px rgba(0,0,0,.5));pointer-events:none;
+  animation:titleFloat 3.6s ease-in-out infinite}
+#titleSomi{position:absolute;left:34%;bottom:18.5%;height:min(15dvh,128px);
+  filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));pointer-events:none;
+  animation:titleFloat 3.6s ease-in-out .7s infinite}
+@keyframes titleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){#titleHero,#titleSomi,.titleRunes span{animation:none}}
+.titleRunes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.titleRunes span{position:absolute;width:7px;height:7px;transform:rotate(45deg);
+  background:#aef3e6;box-shadow:0 0 12px #5fe8d2,0 0 3px #fff;opacity:.85;
+  animation:titleRise 6s linear infinite}
+.titleRunes span:nth-child(1){left:12%;bottom:24%;animation-delay:0s}
+.titleRunes span:nth-child(2){left:24%;bottom:18%;animation-delay:1.4s;width:5px;height:5px}
+.titleRunes span:nth-child(3){left:46%;bottom:26%;animation-delay:2.6s}
+.titleRunes span:nth-child(4){left:60%;bottom:20%;animation-delay:.8s;width:5px;height:5px}
+.titleRunes span:nth-child(5){left:74%;bottom:30%;animation-delay:3.4s}
+.titleRunes span:nth-child(6){left:86%;bottom:22%;animation-delay:1.9s;width:5px;height:5px}
+.titleRunes span:nth-child(7){left:36%;bottom:34%;animation-delay:4.4s;width:4px;height:4px}
+.titleRunes span:nth-child(8){left:66%;bottom:38%;animation-delay:5s;width:4px;height:4px}
+@keyframes titleRise{0%{transform:translateY(0) rotate(45deg);opacity:0}
+  18%{opacity:.9}100%{transform:translateY(-34dvh) rotate(225deg);opacity:0}}
+#titleLogo{position:relative;z-index:2;margin-bottom:auto;
+  padding-top:calc(34px + env(safe-area-inset-top))}
+#titleLogo .over{font-size:12px;letter-spacing:6px;color:#ffe9b0}
+#titleLogo h1{font-size:clamp(48px,15vw,72px);letter-spacing:6px;margin-top:4px;
+  background:linear-gradient(#fffbe9 18%,#ffe9a8 52%,#e8a33d 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(122,77,13,.9)) drop-shadow(0 10px 22px rgba(0,0,0,.65))}
+.titleDivider{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.titleDivider i{display:block;width:64px;height:2px;
+  background:linear-gradient(90deg,transparent,#ffd97a)}
+.titleDivider i:last-child{background:linear-gradient(90deg,#ffd97a,transparent)}
+.titleDivider b{color:#8ff0dd;font-size:11px;text-shadow:0 0 10px #5fe8d2}
+#titleLogo .sub{font-size:19px;letter-spacing:7px;margin-top:7px;color:#eaffef;
+  text-shadow:0 2px 10px rgba(0,0,0,.8)}
+#titleFeatures{position:relative;z-index:2;display:flex;gap:6px;justify-content:center;
+  flex-wrap:wrap;margin-bottom:14px;max-width:96vw}
+#titleFeatures span{font-size:12px;font-weight:900;color:#fff7dd;letter-spacing:.5px;
+  background:rgba(14,34,28,.62);border:1.5px solid rgba(255,217,122,.75);
+  border-radius:999px;padding:5px 11px;backdrop-filter:blur(3px);
+  box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#titleStart{position:relative;z-index:2;width:min(320px,86vw);height:58px;min-height:58px;
+  font-size:21px;letter-spacing:3px;border-radius:29px;
+  background:linear-gradient(#ffc95e,#e8890c 58%,#c96a08);
+  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.55),
+  0 0 0 2px rgba(122,77,13,.65),0 0 26px rgba(255,190,70,.35)}
+#titleHint{position:relative;z-index:2;margin-top:12px;font-size:13.5px;line-height:1.5;
+  color:#f2f8ec}
+@media (max-height:700px){
+  #titleLogo{padding-top:calc(16px + env(safe-area-inset-top))}
+  #titleLogo h1{font-size:clamp(40px,12vw,54px)}
+  #titleLogo .sub{font-size:16px}
+  #titleHero{height:34dvh;bottom:22%}
+  #titleLighthouse{height:32dvh;bottom:23%}
+  #titleSomi{height:12dvh;bottom:21%}
+  #titleFeatures{margin-bottom:10px}
+  #titleStart{height:52px;min-height:52px;font-size:19px}
+  #titleHint{font-size:12.5px;margin-top:9px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #titleScreen{padding:0 24px calc(14px + env(safe-area-inset-bottom))}
+  #titleLogo{padding-top:calc(10px + env(safe-area-inset-top))}
+  #titleLogo .over{font-size:10px}
+  #titleLogo h1{font-size:42px}
+  #titleLogo .sub{font-size:14px;margin-top:4px}
+  .titleDivider{margin-top:4px}
+  #titleHero{left:16%;height:52dvh;bottom:20%}
+  #titleLighthouse{right:14%;height:50dvh;bottom:21%}
+  #titleSomi{left:38%;height:20dvh;bottom:19%}
+  .titleGlow{right:12%;top:22%}
+  #titleFeatures{margin-bottom:8px}
+  #titleFeatures span{font-size:11px;padding:4px 9px}
+  #titleStart{height:48px;min-height:48px;font-size:18px;width:min(280px,60vw)}
+  #titleHint{display:none}
+}
+</style>
+<style>
+/* r95 menu window height = 80% of screen (not full), still fixed so it
+   never jumps by tab/state; short dialogs stay content-fit. Centered in
+   the area above the bottom nav (r92 rule). */
+#modal:not(.modal-dialog){height:80dvh;max-height:80dvh}
+@media (orientation:landscape) and (max-height:500px){
+  #modal:not(.modal-dialog){height:80dvh;max-height:80dvh}
+}
+@media (max-width:340px){
+  #titleFeatures{gap:4px}
+  #titleFeatures span{font-size:11px;padding:4px 8px}
+  #titleHero{bottom:25%}
+  #titleLighthouse{bottom:26%}
+  #titleSomi{bottom:24%}
 }
 </style>

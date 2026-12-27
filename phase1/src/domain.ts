@@ -339,3 +339,33 @@ export function bossReady(heroLevel: number, heroAtk: number, heroSpd: number, h
   if (Math.max(1, boss.atk) > heroMaxHp * 0.4) return false;
   return true;
 }
+
+// ---------- monster level scaling (r95) ----------
+// Mobs grow with the hero level, capped at the region's level-range end
+// (meadow 1-10 cap 10, forest 10-20 cap 20, ..., ruins 60-70 cap 70).
+// A mob never scales below its base level. Per scaled level: HP +16%,
+// ATK +10%, DEF +8%, EXP/gold +12% (linear on base). Bosses scale at
+// half rate so a late boss attempt stays fair. EXP level-gap correction
+// uses the scaled level, so in-range farming keeps paying while a hero
+// far above the cap still falls off via expRateForLevelGap.
+export function regionLevelCap(recommendedLevel: number): number {
+  return recommendedLevel <= 1 ? 10 : Math.floor(recommendedLevel) + 10;
+}
+export function scaledMonsterLevel(baseLevel: number, heroLevel: number, capLevel: number): number {
+  return Math.max(Math.floor(baseLevel),
+    Math.min(Math.floor(heroLevel), Math.max(Math.floor(baseLevel), Math.floor(capLevel))));
+}
+export interface ScalableMonster {
+  level: number; hp: number; atk: number; def: number; exp: number; gold: number; boss?: boolean;
+}
+export function scaledMonsterStats<T extends ScalableMonster>(base: T, heroLevel: number, capLevel: number): T {
+  const level = scaledMonsterLevel(base.level, heroLevel, capLevel);
+  const d = (level - base.level) * (base.boss ? 0.5 : 1);
+  if (d <= 0) return base;
+  return { ...base, level,
+    hp: Math.round(base.hp * (1 + 0.16 * d)),
+    atk: Math.round(base.atk * (1 + 0.10 * d)),
+    def: Math.round(base.def * (1 + 0.08 * d)),
+    exp: Math.round(base.exp * (1 + 0.12 * d)),
+    gold: Math.round(base.gold * (1 + 0.12 * d)) };
+}

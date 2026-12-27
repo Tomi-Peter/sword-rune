@@ -3,7 +3,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, scaledMonsterStats } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
@@ -1133,6 +1133,7 @@ class GameScene extends Phaser.Scene {
     if (npc) { const joined = this.save.companions.ria.recruited; npc.sprite.setVisible(!joined); npc.label.setVisible(!joined); }
   }
   checkIdleSettlement(): void {
+    if (document.body.classList.contains('title-on')) return; // r95: not over the title
     if (this.battleLocked('방치 보상 수령')) return;
     const reward = idleReward(this.save.level, Date.now() - this.save.idleSince, this.save.lighthouseLit, 36, this.clearedRegionCount(), this.idleContentLevel());
     if (reward.minutes < 5) return;
@@ -1522,12 +1523,23 @@ class GameScene extends Phaser.Scene {
   bindUi(): void {
     const title = document.getElementById('titleScreen');
     if (title) {
+      // r95 title key art reuses the inlined original assets
+      const art: Record<string, string> = {
+        titleBg: bgField, titleHero: heroKnight,
+        titleLighthouse: objLighthouse, titleSomi: compSomi,
+      };
+      for (const [id, url] of Object.entries(art)) {
+        const img = document.getElementById(id) as HTMLImageElement | null;
+        if (img) img.src = url;
+      }
       if (new URLSearchParams(location.search).get('qa') === '1') { title.style.display = 'none'; document.body.classList.remove('title-on'); }
       const start = document.getElementById('titleStart');
       if (start) start.onclick = () => {
         sfx.ensure(); sfx.startBgm(); sfx.quest();
         title.classList.add('hide'); document.body.classList.remove('title-on');
         window.setTimeout(() => { title.style.display = 'none'; }, 600);
+        // idle settlement waits behind the title; show it after starting
+        window.setTimeout(() => this.checkIdleSettlement(), 650);
       };
     }
     const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); }; }
@@ -1636,7 +1648,9 @@ class GameScene extends Phaser.Scene {
     const st = this.stats();
     // companions add roughly 40% party damage when deployed
     const partyAtk = st.atk * (1 + 0.4 * COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed).length / 3);
-    return bossReady(this.save.level, partyAtk, st.spd, st.maxHp, def);
+    const region = regionById(poi.regionId ?? def.regionId ?? this.currentRegion().id);
+    const scaled = scaledMonsterStats(def, this.save.level, regionLevelCap(region.recommendedLevel));
+    return bossReady(this.save.level, partyAtk, st.spd, st.maxHp, scaled);
   }
   nearestMonsterPoi(): Poi | null {
     return this.pois.filter(p => p.kind === 'monster' && p.alive && p.regionId === this.currentRegion().id)
@@ -1663,8 +1677,12 @@ class GameScene extends Phaser.Scene {
         ? `${boss.name}이(가) 강하다 · 주변 몬스터 사냥해 성장하자`
         : `${next.name}: ${boss.name} 처치`;
     }
-    return regionEntryAllowed(this.save.level, next.recommendedLevel)
-      ? `${next.name}(으)로 이동해 ${boss.name} 처치`
+    if (regionEntryAllowed(this.save.level, next.recommendedLevel)) return `${next.name}(으)로 이동해 ${boss.name} 처치`;
+    // r95 pacing: point at the expedition chain instead of plain grinding.
+    const exp = QUESTS.find(q => q.id.startsWith('exp_') && !this.save.claimedQuests.includes(q.id)
+      && q.regionId && this.unlocked().includes(q.regionId) && this.save.level >= q.unlockLevel);
+    return exp
+      ? `${exp.title} ${Math.min(this.questProgress(exp.counter), exp.goal)}/${exp.goal} · ${next.name} Lv.${next.recommendedLevel}`
       : `${next.name} 입장 Lv.${next.recommendedLevel} 필요`;
   }
   showRegionBanner(name: string, sub: string): void {
@@ -3023,6 +3041,7 @@ class GameScene extends Phaser.Scene {
         this.save.foundEvents.push(poi.id!);
         this.save.counters.eventsFound = this.save.foundEvents.length;
       }
+      this.addCounter(`explore_${poi.regionId ?? 'meadow'}`);
       const region = regionById(poi.regionId ?? 'meadow');
       const gold = first ? 120 + region.recommendedLevel * 35 : 25;
       const essence = first ? 8 + region.recommendedLevel : 2;
@@ -3038,7 +3057,7 @@ class GameScene extends Phaser.Scene {
       const gold = 18 + region.recommendedLevel * 6;
       const essence = 3 + Math.floor(region.recommendedLevel / 2);
       this.save.gold += gold; this.save.essence += essence;
-      this.addCounter('gathered'); this.addCounter('dailyGathered');
+      this.addCounter('gathered'); this.addCounter('dailyGathered'); this.addCounter(`explore_${region.id}`);
       poi.alive = false; poi.sprite.setAlpha(0.35); poi.label.setText('채집 완료');
       poi.respawnAt = this.time.now + 20000;
       sfx.coin(); this.sparkle(poi.x, poi.y - 45, 0x8dff9a);
@@ -3049,6 +3068,7 @@ class GameScene extends Phaser.Scene {
       const chestId = poi.id ?? 'meadow';
       if (!this.save.openedChests.includes(chestId)) this.save.openedChests.push(chestId);
       this.save.counters.chestsOpened = this.save.openedChests.length;
+      this.addCounter(`explore_${poi.regionId ?? 'meadow'}`);
       if (chestId === 'meadow') this.save.chestOpened = true;
       const region = regionById(poi.regionId ?? 'meadow');
       const gold = 120 + region.recommendedLevel * 45;
@@ -3099,7 +3119,11 @@ class GameScene extends Phaser.Scene {
     if (poi.kind !== 'dungeon') this.dungeonWave = -1;
     const wave = this.dungeonWave >= 0 ? DUNGEON_WAVES[this.dungeonWave % DUNGEON_WAVES.length] : null;
     const baseDef = MONSTERS[wave?.monsterId ?? poi.monsterId!];
-    let def: MonsterDef = (wave?.elite || poi.elite) ? eliteStats(baseDef) : baseDef;
+    // r95: mobs scale with hero level, capped at the region range end
+    const scaleRegion = regionById(poi.regionId ?? baseDef.regionId ?? this.currentRegion().id);
+    const scaledDef = scaledMonsterStats(baseDef, this.save.level,
+      regionLevelCap(scaleRegion.recommendedLevel));
+    let def: MonsterDef = (wave?.elite || poi.elite) ? eliteStats(scaledDef) : scaledDef;
     if (wave) { const m = dungeonDifficultyMult(this.dungeonDiff) * (this.dungeonEndless ? endlessFloorMult(this.dungeonWave + 1) : 1 + this.dungeonWave * 0.12);
       def = { ...def, hp: Math.round(def.hp * m), atk: Math.round(def.atk * (1 + (m - 1) * 0.6)), exp: Math.round(def.exp * m), gold: Math.round(def.gold * m) }; }
     this.inBattle = true; this.battlePoi = poi; this.battleId++;
@@ -3147,7 +3171,7 @@ class GameScene extends Phaser.Scene {
       const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999);
       shadow.setData('foeShadow', true);
       const labelDy = n > 1 ? (i % 2) * 20 : 0;
-      const name = this.addLabel(fx, fy + 6 + labelDy, `${poi.elite || wave?.elite ? '★ 정예 ' : ''}${def.name}`, '#ffb3a3', 13).setDepth(5600);
+      const name = this.addLabel(fx, fy + 6 + labelDy, `${poi.elite || wave?.elite ? '★ 정예 ' : ''}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
       const bar = this.add.graphics().setDepth(5600);
       const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false, labelDy };
       (foe as unknown as { shadow: Phaser.GameObjects.Ellipse }).shadow = shadow;
@@ -3618,7 +3642,8 @@ class GameScene extends Phaser.Scene {
     }
     // quest counters
     this.addCounter('kills', defs.length); this.addCounter('dailyKills', defs.length);
-    if (poi.elite || (waveIndex >= 0 && DUNGEON_WAVES[waveIndex % DUNGEON_WAVES.length].elite)) this.addCounter('eliteKills', defs.length);
+    this.addCounter(`kills_${regionId}`, defs.length); // r95 expedition chain
+    if (poi.elite || (waveIndex >= 0 && DUNGEON_WAVES[waveIndex % DUNGEON_WAVES.length].elite)) { this.addCounter('eliteKills', defs.length); this.addCounter(`elite_${regionId}`, defs.length); }
     if (waveIndex < 0) {
       poi.alive = false; poi.sprite.setVisible(false); poi.label.setVisible(false);
       poi.respawnAt = poi.kind === 'boss' ? Infinity : this.time.now + 12000; // r86 fast respawn

@@ -297,6 +297,33 @@ export const QUESTS: QuestDef[] = [
   { id: 'daily_dungeon', kind: 'daily', title: '오늘의 던전', desc: '던전 1회 클리어', counter: 'dailyDungeon', goal: 1, gold: 700, exp: 700, essence: 30, unlockLevel: 40 },
 ];
 
+// ---------- r95 expedition chain (post-boss pacing) ----------
+// User feedback: after a region boss, grinding normal mobs until the next
+// region entry level is boring. Each region gets a 4-step expedition chain
+// (hunt / elite / explore / hunt II) whose EXP covers 65% of the boss->next
+// entry gap; kills made during the chain cover most of the rest, so the
+// pure-grind remainder drops to near zero (see BALANCE_TABLES.md pacing sim).
+const expNeedAt = (level: number): number => Math.round(60 * Math.pow(level, 1.45));
+export const expeditionGapExp = (recommendedLevel: number): number => {
+  let total = 0;
+  for (let l = recommendedLevel + 3; l < recommendedLevel + 10; l++) total += expNeedAt(l);
+  return total;
+};
+for (const region of REGIONS.slice(1)) {
+  const chainExp = Math.round(expeditionGapExp(region.recommendedLevel) * 0.65);
+  const share = (pct: number) => Math.round(chainExp * pct);
+  const gold = (pct: number) => Math.round(chainExp * pct * 0.5);
+  const ess = (pct: number) => Math.max(10, Math.round(chainExp * pct / 90));
+  const next = REGIONS[REGIONS.indexOf(region) + 1];
+  const goalText = next ? `${next.name} 입장 Lv.${next.recommendedLevel}까지` : '최종 성장 구간';
+  QUESTS.push(
+    { id: `exp_${region.id}_1`, kind: 'sub', title: `${region.name} 원정 I · 토벌`, desc: `${region.name} 몬스터 12마리 처치 (${goalText})`, counter: `kills_${region.id}`, goal: 12, gold: gold(0.2), exp: share(0.2), essence: ess(0.2), unlockLevel: region.recommendedLevel, regionId: region.id },
+    { id: `exp_${region.id}_2`, kind: 'sub', title: `${region.name} 원정 II · 정예 토벌`, desc: `${region.name} 정예 몬스터 2마리 처치 (★ 표시)`, counter: `elite_${region.id}`, goal: 2, gold: gold(0.2), exp: share(0.2), essence: ess(0.2), unlockLevel: region.recommendedLevel, regionId: region.id },
+    { id: `exp_${region.id}_3`, kind: 'sub', title: `${region.name} 원정 III · 탐험`, desc: `${region.name} 탐험 이벤트·채집·보물상자 합계 3회`, counter: `explore_${region.id}`, goal: 3, gold: gold(0.2), exp: share(0.2), essence: ess(0.2), unlockLevel: region.recommendedLevel, regionId: region.id },
+    { id: `exp_${region.id}_4`, kind: 'sub', title: `${region.name} 원정 IV · 마무리 토벌`, desc: `${region.name} 몬스터 누적 30마리 처치 (${goalText})`, counter: `kills_${region.id}`, goal: 30, gold: gold(0.4), exp: share(0.4), essence: ess(0.4), unlockLevel: region.recommendedLevel, regionId: region.id },
+  );
+}
+
 export interface DungeonWave { monsterId: string; count: number; elite?: boolean; label: string; }
 export const DUNGEON_FLOORS: DungeonWave[] = [
   { monsterId: 'dungeonSkeleton', count: 2, label: '심연 1층 · 해골기사' },
