@@ -525,6 +525,7 @@ interface SrPlayer {
 export class SupabaseAdapter implements NetworkAdapter {
   readonly kind = 'supabase' as const;
   private me: SrPlayer | null = null;
+  private passHash = '';
   constructor(private baseUrl: string = SUPABASE_URL, private apiKey: string = SUPABASE_PUBLISHABLE_KEY) {}
   private async rest<T>(path: string, init: RequestInit = {}): Promise<T> {
     const res = await fetch(`${this.baseUrl}/rest/v1/${path}`, {
@@ -551,7 +552,7 @@ export class SupabaseAdapter implements NetworkAdapter {
     };
   }
   private async players(): Promise<SrPlayer[]> {
-    return this.rest<SrPlayer[]>('sr_players?select=*&order=updated_at.desc&limit=50');
+    return this.rest<SrPlayer[]>('sr_players?select=id,name,friend_code,character,character_version,friends,party_code,level,class_id,x,y,updated_at&order=updated_at.desc&limit=50');
   }
   private async snapshot(): Promise<ServerSnapshot> {
     const rows = await this.players();
@@ -572,10 +573,20 @@ export class SupabaseAdapter implements NetworkAdapter {
     };
   }
   private async patch(fields: Partial<SrPlayer>): Promise<SrPlayer> {
-    const rows = await this.rest<SrPlayer[]>(`sr_players?id=eq.${encodeURIComponent(this.me!.id)}`, {
-      method: 'PATCH', body: JSON.stringify({ ...fields, updated_at: new Date().toISOString() }),
-    });
-    this.me = rows[0] ?? { ...this.me!, ...fields };
+    // NET-001: writes go through sr_player_patch (pass_hash verified in
+    // Postgres); direct PATCH only as pre-migration fallback.
+    try {
+      const row = await this.rest<SrPlayer>('rpc/sr_player_patch', {
+        method: 'POST',
+        body: JSON.stringify({ p_id: this.me!.id, p_pass_hash: this.passHash, p_fields: fields }),
+      });
+      this.me = { ...this.me!, ...row };
+    } catch {
+      const rows = await this.rest<SrPlayer[]>(`sr_players?id=eq.${encodeURIComponent(this.me!.id)}`, {
+        method: 'PATCH', body: JSON.stringify({ ...fields, updated_at: new Date().toISOString() }),
+      });
+      this.me = rows[0] ?? { ...this.me!, ...fields };
+    }
     return this.me;
   }
   async send(cmd: Command): Promise<CommandResult> {
@@ -584,26 +595,32 @@ export class SupabaseAdapter implements NetworkAdapter {
         case 'register': case 'guest': case 'login': {
           const name = cmd.name.trim();
           if (name.length < 2 || name.length > 12) return { ok: false, error: '이름은 2~12자여야 합니다' };
-          const rows = await this.rest<SrPlayer[]>(`sr_players?name=eq.${encodeURIComponent(name)}&select=*`);
+          const rows = await this.rest<SrPlayer[]>(`sr_players?name=eq.${encodeURIComponent(name)}&select=id,name,friend_code,character,character_version,friends,party_code,level,class_id,x,y,updated_at`);
           const passHash = cmd.type === 'guest' ? '' : await this.hash(cmd.password);
           if (cmd.type === 'login') {
             if (!rows.length) return { ok: false, error: '등록되지 않은 이름입니다' };
-            if (rows[0].pass_hash && rows[0].pass_hash !== passHash) return { ok: false, error: '비밀번호가 다릅니다' };
+            try { const auth = await this.rest<SrPlayer | null>('rpc/sr_authenticate', { method: 'POST', body: JSON.stringify({ p_name: name, p_pass_hash: passHash }) }); if (!auth) return { ok: false, error: '등록되지 않은 이름입니다' }; rows[0] = auth; } catch (e) { if (String(e).includes('invalid credentials')) return { ok: false, error: '비밀번호가 다릅니다' }; }
             this.me = rows[0];
           } else if (rows.length) {
             if (cmd.type === 'register') return { ok: false, error: '이미 사용 중인 이름입니다' };
             this.me = rows[0]; // guest re-entry with same name
           } else {
             const id = `sr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-            const created = await this.rest<SrPlayer[]>('sr_players', {
-              method: 'POST',
-              body: JSON.stringify({
-                id, name, pass_hash: passHash,
-                friend_code: `SR-${10000 + Math.floor(Math.random() * 89999)}`,
-              }),
-            });
-            this.me = created[0];
+            const friendCode = `SR-${10000 + Math.floor(Math.random() * 89999)}`;
+            try {
+              this.me = await this.rest<SrPlayer>('rpc/sr_register_player', {
+                method: 'POST',
+                body: JSON.stringify({ p_id: id, p_name: name, p_pass_hash: passHash, p_friend_code: friendCode }),
+              });
+            } catch {
+              const created = await this.rest<SrPlayer[]>('sr_players', {
+                method: 'POST',
+                body: JSON.stringify({ id, name, pass_hash: passHash, friend_code: friendCode }),
+              });
+              this.me = created[0];
+            }
           }
+          this.passHash = passHash;
           await this.patch({});
           return {
             ok: true, accountId: this.me.id, name: this.me.name, friendCode: this.me.friend_code,
@@ -630,7 +647,7 @@ export class SupabaseAdapter implements NetworkAdapter {
           return { ok: true, character: this.me.character, characterVersion: this.me.character_version, snapshot: await this.snapshot() };
         case 'addFriend': {
           if (!this.me) return { ok: false, error: '먼저 로그인해 주세요' };
-          const rows = await this.rest<SrPlayer[]>(`sr_players?friend_code=eq.${encodeURIComponent(cmd.friendCode.trim())}&select=*`);
+          const rows = await this.rest<SrPlayer[]>(`sr_players?friend_code=eq.${encodeURIComponent(cmd.friendCode.trim())}&select=id,name,friend_code,character,character_version,friends,party_code,level,class_id,x,y,updated_at`);
           if (!rows.length) return { ok: false, error: '친구 코드를 찾을 수 없습니다' };
           const friends = [...new Set([...(this.me.friends ?? []), rows[0].id])];
           await this.patch({ friends });
@@ -656,9 +673,15 @@ export class SupabaseAdapter implements NetworkAdapter {
           if (!this.me) return { ok: false, error: '먼저 로그인해 주세요' };
           const code = this.me.party_code ?? `PT-${10000 + Math.floor(Math.random() * 89999)}`;
           if (!this.me.party_code) await this.patch({ party_code: code });
-          await this.rest(`sr_players?id=eq.${encodeURIComponent(cmd.accountId)}`, {
-            method: 'PATCH', body: JSON.stringify({ party_code: code, updated_at: new Date().toISOString() }),
-          });
+          try {
+            await this.rest('rpc/sr_invite_player', {
+              method: 'POST', body: JSON.stringify({ p_target_id: cmd.accountId, p_party_code: code }),
+            });
+          } catch {
+            await this.rest(`sr_players?id=eq.${encodeURIComponent(cmd.accountId)}`, {
+              method: 'PATCH', body: JSON.stringify({ party_code: code, updated_at: new Date().toISOString() }),
+            });
+          }
           const snap = await this.snapshot();
           return { ok: true, party: snap.party, snapshot: snap };
         }

@@ -250,3 +250,27 @@ describe('hotfix: save protection', () => {
     expect(sql.match(/least\(200/g)?.length).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe('r126 NET-001 / art uniqueness', () => {
+  it('every monster has a unique sprite (96종 고유 외형)', () => {
+    const sprites = Object.values(MONSTERS).map(m => m.sprite);
+    expect(new Set(sprites).size).toBe(sprites.length);
+    expect(Object.values(MONSTERS).every(m => !m.tint)).toBe(true);
+  });
+  it('NET-001 migration revokes public player writes and hides pass_hash', () => {
+    const sql = readFileSync(new URL('../../supabase/migrations/20261228001000_net001_player_authority.sql', import.meta.url), 'utf8');
+    expect(sql).toContain('revoke insert, update on public.sr_players');
+    expect(sql).toContain('sr_player_patch');
+    expect(sql).toContain("to_jsonb(r) - 'pass_hash'");
+    const client = readFileSync(new URL('./online.ts', import.meta.url), 'utf8');
+    expect(client).toContain('rpc/sr_player_patch');
+    expect(client).not.toContain('select=*');
+  });
+  it('Lv.200 regions use dedicated background plates, not tint', () => {
+    const main = readFileSync(new URL('./main.ts', import.meta.url), 'utf8');
+    for (const bg of ['bg-citadel', 'bg-trench', 'bg-forge', 'bg-storm', 'bg-temple']) {
+      expect(main).toContain(bg);
+    }
+    expect(main).not.toContain("citadel: ['bg-plateau'");
+  });
+});

@@ -153,6 +153,21 @@ import objStump from '../../assets/obj-stump.webp?url';
 import propChest from '../../assets/prop-chest.webp?url';
 import propStatue from '../../assets/prop-statue.webp?url';
 import propPortal from '../../assets/prop-portal.webp?url';
+import bgCitadel from '../../assets/bg-citadel.webp?url';
+import bgTrench from '../../assets/bg-trench.webp?url';
+import bgForge from '../../assets/bg-forge.webp?url';
+import bgStorm from '../../assets/bg-storm.webp?url';
+import bgTemple from '../../assets/bg-temple.webp?url';
+import foeForestWolf from '../../assets/foe-forest-wolf.webp?url';
+import foeForestShroom from '../../assets/foe-forest-shroom.webp?url';
+import bossForestEnt from '../../assets/boss-forest-ent.webp?url';
+import foeForestPlant from '../../assets/foe-forest-plant.webp?url';
+import objMoonCrystal from '../../assets/obj-moon-crystal.webp?url';
+import objCoralPearl from '../../assets/obj-coral-pearl.webp?url';
+import objAnvil from '../../assets/obj-anvil.webp?url';
+import objStormRod from '../../assets/obj-storm-rod.webp?url';
+import objTemplePillar from '../../assets/obj-temple-pillar.webp?url';
+import propChestMoon from '../../assets/prop-chest-moon.webp?url';
 
 // r98: assign title art immediately at module load (before Phaser preload)
 // so the title picture does not appear late.
@@ -620,6 +635,9 @@ class GameScene extends Phaser.Scene {
       'obj-signpost': objSignpost, 'obj-pine': objPine, 'obj-tree': objTree, 'obj-bush': objBush,
       'obj-rock': objRock, 'obj-flowers': objFlowers, 'obj-mushroom': objMushroom,
       'obj-stump': objStump, 'prop-chest': propChest, 'prop-statue': propStatue, 'prop-portal': propPortal,
+      'bg-citadel': bgCitadel, 'bg-trench': bgTrench, 'bg-forge': bgForge, 'bg-storm': bgStorm, 'bg-temple': bgTemple,
+      'foe-forest-wolf': foeForestWolf, 'foe-forest-shroom': foeForestShroom, 'boss-forest-ent': bossForestEnt, 'foe-forest-plant': foeForestPlant,
+      'obj-moon-crystal': objMoonCrystal, 'obj-coral-pearl': objCoralPearl, 'obj-anvil': objAnvil, 'obj-storm-rod': objStormRod, 'obj-temple-pillar': objTemplePillar, 'prop-chest-moon': propChestMoon,
     };
     for (const [k, url] of Object.entries(imgs)) this.load.image(k, url);
   }
@@ -1015,11 +1033,11 @@ class GameScene extends Phaser.Scene {
     const bg = this.add.image(0, 0, 'bg-field').setOrigin(0, 0).setDepth(-1000);
     bg.setDisplaySize(WORLD_W, 2340);
     // Phase 3 region terrain: one proportional crop per region (no mirrored seam)
-    // Lv.200 regions reuse tinted plates until dedicated art lands (no crash).
+    // r126: dedicated plates for Lv.200 regions (tint fallback retired).
     const regionBg: Record<string, [string, number?]> = { forest: ['bg-forest'], desert: ['bg-desert'], snow: ['bg-snow'],
       dungeon: ['bg-dungeon'], canyon: ['bg-canyon'], ruins: ['bg-ruins'], plateau: ['bg-plateau'],
-      citadel: ['bg-plateau', 0xb9c4ff], trench: ['bg-dungeon', 0x5fe0d0], forge: ['bg-canyon', 0xff9a3a],
-      storm: ['bg-ruins', 0xd8d0ff], temple: ['bg-dungeon', 0xffe9a8] };
+      citadel: ['bg-citadel'], trench: ['bg-trench'], forge: ['bg-forge'],
+      storm: ['bg-storm'], temple: ['bg-temple'] };
     for (const region of REGIONS.slice(1)) {
       const [tex, tint] = regionBg[region.id] ?? ['bg-field'];
       const img = this.add.image(0, region.y0, tex).setOrigin(0, 0).setDepth(-1000);
@@ -1050,6 +1068,15 @@ class GameScene extends Phaser.Scene {
       ['obj-stump', 900, 1000, 70, 26], ['obj-bush', 1250, 1250, 75, 0],
     ];
     for (const [k, x, y, h, r] of nature) this.addObj(k, x, y, h, r);
+    // r126: dedicated region props (non-colliding dressing, entrance sightlines kept clear)
+    const regionProps: Array<[string, number, number, number]> = [
+      ['obj-moon-crystal', 320, 10820, 120], ['obj-moon-crystal', 1260, 11380, 100],
+      ['obj-coral-pearl', 330, 11990, 110], ['obj-coral-pearl', 1250, 12560, 95],
+      ['obj-anvil', 330, 13160, 105], ['obj-anvil', 1260, 13730, 95],
+      ['obj-storm-rod', 330, 14330, 140], ['obj-storm-rod', 1260, 14900, 120],
+      ['obj-temple-pillar', 330, 15500, 150], ['obj-temple-pillar', 1260, 16070, 135],
+    ];
+    for (const [k, x, y, h] of regionProps) this.addObj(k, x, y, h, 0);
     // r86: meadow pond removed (user) — portal path must stay open.
     // Non-colliding dressing where the pond used to be.
     this.addObj('obj-flowers', 950, 2050, 90, 0); this.addObj('obj-bush', 1150, 2150, 85, 0);
@@ -1084,11 +1111,11 @@ class GameScene extends Phaser.Scene {
     tinted('obj-pine', 240, 3320, 185, 38, 0x7fd69a); tinted('obj-rock', 1260, 3340, 110, 50, 0x8fb8a0);
     tinted('obj-flowers', 620, 3180, 90, 0, 0xb8ffd0);
     this.addPoi('npc', 560, 2580, 'npc-girl', 78, '숲지기 노아', undefined, 1, { id: 'noa', npcName: '숲지기 노아', tint: 0xb8ffc4 });
-    this.addPoi('monster', 420, 2820, 'foe-plant-b', 78, '숲 식인꽃', 'forestPlant', 2);
+    this.addPoi('monster', 420, 2820, 'foe-forest-plant', 78, '숲 식인꽃', 'forestPlant', 2);
     this.addPoi('monster', 1050, 2920, 'foe-goblin-b', 76, '숲 고블린', 'forestGoblin', 2);
-    this.addPoi('monster', 650, 3180, 'foe-wolf-b', 82, '그림자 늑대', 'forestWolf', 2);
+    this.addPoi('monster', 650, 3180, 'foe-forest-wolf', 82, '그림자 늑대', 'forestWolf', 2);
     this.addPoi('monster', 1240, 2720, 'foe-goblin-b', 88, '★ 정예 숲 고블린', 'forestGoblin', 1, { elite: true });
-    this.addPoi('boss', 780, 3280, 'boss-ent-b', 190, '숲의 고대 엔트', 'forestBoss', 1);
+    this.addPoi('boss', 780, 3280, 'boss-forest-ent', 190, '숲의 고대 엔트', 'forestBoss', 1);
     this.addPoi('chest', 250, 3420, 'prop-chest', 72, '숲 보물상자', undefined, 1, { id: 'forest' });
     this.addPoi('event', 1220, 3180, 'obj-tree', 105, '빛나는 고목', undefined, 1, { id: 'forest_tree', tint: 0x9fffe0 });
     this.addPoi('gather', 330, 3060, 'obj-mushroom', 72, '룬 버섯 채집', undefined, 1, { id: 'forest_gather', tint: 0x9fffe0 });
@@ -1217,7 +1244,7 @@ class GameScene extends Phaser.Scene {
     // r86: denser field monsters (2 extra spawns per region)
     const extraSpawns: Array<[number, number, string, string, string]> = [
       [560, 1750, 'foe-slime-b', '이끼 슬라임', 'slime'], [1180, 1900, 'foe-wolf-b', '초원 늑대', 'wolf'],
-      [520, 3050, 'foe-plant-b', '숲 식인꽃', 'forestPlant'], [1150, 2650, 'foe-goblin-b', '숲 고블린', 'forestGoblin'],
+      [520, 3050, 'foe-forest-plant', '숲 식인꽃', 'forestPlant'], [1150, 2650, 'foe-goblin-b', '숲 고블린', 'forestGoblin'],
       [540, 4250, 'foe-goblin-b', '모래 고블린', 'desertGoblin'], [1120, 3850, 'foe-skeleton-b', '유적 해골병', 'desertSkeleton'],
       [540, 5400, 'foe-wolf-b', '설원 늑대', 'snowWolf'], [1120, 5020, 'foe-shroom-b', '서리 버섯 요정', 'snowShroom'],
       [540, 6570, 'foe-skeleton-b', '심연 해골기사', 'dungeonSkeleton'], [1120, 6190, 'foe-goblin-b', '룬 고블린', 'dungeonGoblin'],
@@ -1228,7 +1255,7 @@ class GameScene extends Phaser.Scene {
     for (const [x, y, tex, name, mid] of extraSpawns) this.addPoi('monster', x, y, tex, 76, name, mid, 2);
     // Later regions: more monster types (forest 4, desert/snow 5, dungeon/canyon 6, ruins 7)
     const typeSpawns: Array<[number, number, string, string, string]> = [
-      [900, 3300, 'foe-shroom-b', '안개 버섯 요정', 'forestShroom'],
+      [900, 3300, 'foe-forest-shroom', '안개 버섯 요정', 'forestShroom'],
       [900, 4500, 'foe-wolf-b', '사막 늑대', 'desertWolf'], [300, 4150, 'foe-shroom-b', '모래 버섯 요정', 'desertShroom'],
       [900, 5670, 'foe-goblin-b', '설원 약탈자', 'snowGoblin'], [300, 5320, 'foe-plant-b', '빙결 식인꽃', 'snowPlant'],
       [900, 6840, 'foe-wolf-b', '심연 늑대', 'dungeonWolf'], [300, 6490, 'foe-shroom-b', '룬 버섯 요정', 'dungeonShroom'], [1150, 6680, 'foe-slime-b', '심연 슬라임', 'dungeonSlime'],
