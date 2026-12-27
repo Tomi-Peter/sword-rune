@@ -72,6 +72,49 @@ import FoeStarPriest from '../../assets/foe-star-priest.webp?url';
 import BossPrimeRuneLord from '../../assets/boss-prime-rune-lord.webp?url';
 import BossAstelShadow from '../../assets/boss-astel-shadow.webp?url';
 import BossChaosEcho from '../../assets/boss-chaos-echo.webp?url';
+import FoeDesertBandit from '../../assets/foe-desert-bandit.webp?url';
+import FoeDesertSandSpirit from '../../assets/foe-desert-sand-spirit.webp?url';
+import FoeDesertMummy from '../../assets/foe-desert-mummy.webp?url';
+import FoeDesertScorpion from '../../assets/foe-desert-scorpion.webp?url';
+import FoeDesertScarab from '../../assets/foe-desert-scarab.webp?url';
+import BossDuneLich from '../../assets/boss-dune-lich.webp?url';
+import FoeFrostFox from '../../assets/foe-frost-fox.webp?url';
+import FoeBlizzardWisp from '../../assets/foe-blizzard-wisp.webp?url';
+import FoeSnowYeti from '../../assets/foe-snow-yeti.webp?url';
+import FoeGlacierBat from '../../assets/foe-glacier-bat.webp?url';
+import FoeIcicleGolem from '../../assets/foe-icicle-golem.webp?url';
+import BossFrostGiant from '../../assets/boss-frost-giant.webp?url';
+import FoeChainKnight from '../../assets/foe-chain-knight.webp?url';
+import FoeBatSwarm from '../../assets/foe-bat-swarm.webp?url';
+import FoeAbyssGargoyle from '../../assets/foe-abyss-gargoyle.webp?url';
+import FoeShadowMage from '../../assets/foe-shadow-mage.webp?url';
+import FoeAbyssLeech from '../../assets/foe-abyss-leech.webp?url';
+import FoeGazeHorror from '../../assets/foe-gaze-horror.webp?url';
+import BossAbyssLord from '../../assets/boss-abyss-lord.webp?url';
+import FoeCanyonLizard from '../../assets/foe-canyon-lizard.webp?url';
+import FoeStoneGolem from '../../assets/foe-stone-golem.webp?url';
+import FoeRockHarpy from '../../assets/foe-rock-harpy.webp?url';
+import FoeCanyonHawk from '../../assets/foe-canyon-hawk.webp?url';
+import FoeCanyonIbex from '../../assets/foe-canyon-ibex.webp?url';
+import FoeMagmaBeetle from '../../assets/foe-magma-beetle.webp?url';
+import BossCanyonTitan from '../../assets/boss-canyon-titan.webp?url';
+import FoeArmorWraith from '../../assets/foe-armor-wraith.webp?url';
+import FoeGhostButler from '../../assets/foe-ghost-butler.webp?url';
+import FoeRavenKnight from '../../assets/foe-raven-knight.webp?url';
+import FoePhantomHound from '../../assets/foe-phantom-hound.webp?url';
+import FoeCandleWisp from '../../assets/foe-candle-wisp.webp?url';
+import FoeBrokenBell from '../../assets/foe-broken-bell.webp?url';
+import FoeDuskIdol from '../../assets/foe-dusk-idol.webp?url';
+import BossRuinsLord from '../../assets/boss-ruins-lord.webp?url';
+import FoeZodiacLion from '../../assets/foe-zodiac-lion.webp?url';
+import FoeStarWisp from '../../assets/foe-star-wisp.webp?url';
+import FoeSkyGriffin from '../../assets/foe-sky-griffin.webp?url';
+import FoeMeteorElemental from '../../assets/foe-meteor-elemental.webp?url';
+import FoeSkyWhale from '../../assets/foe-sky-whale.webp?url';
+import FoeCrystalWyvern from '../../assets/foe-crystal-wyvern.webp?url';
+import FoeConstellationKeeper from '../../assets/foe-constellation-keeper.webp?url';
+import FoeCrystalGolem from '../../assets/foe-crystal-golem.webp?url';
+import BossStarWarden from '../../assets/boss-star-warden.webp?url';
 import objCottage from '../../assets/obj-cottage.webp?url';
 import objLighthouse from '../../assets/obj-lighthouse.webp?url';
 import objWell from '../../assets/obj-well.webp?url';
@@ -436,7 +479,11 @@ const ANIM_RATE: Record<AnimState, number> = {
 };
 const CHAR_KEYS = new Set(['foe-slime','foe-shroom','foe-wolf','foe-goblin','foe-plant','foe-skeleton','boss-ent','boss-golem','boss-abyss','boss-ice-golem','boss-sand-lich', 'hero-knight', 'hero-mage', 'hero-guardian', 'hero-archer', 'comp-ria', 'comp-kai',
   'npc-girl', 'comp-somi', 'foe-slime-b', 'foe-shroom-b', 'foe-wolf-b', 'foe-goblin-b', 'foe-plant-b', 'foe-skeleton-b',
-  'boss-ent-b', 'boss-golem-b', 'boss-lich', 'boss-abyss-b', 'boss-ice-golem-b', 'boss-sand-lich-b', 'foe-ember-spirit', 'foe-spark-imp', 'foe-molten-golem', 'foe-anvil-guardian', 'foe-forge-foreman', 'boss-forge-colossus', 'foe-lightning-spirit', 'foe-lightning-rod-statue', 'foe-storm-falcon', 'foe-gale-titan', 'foe-thunder-drummer', 'boss-eye-of-storm', 'foe-judgement-eye', 'foe-prime-hound', 'foe-rune-statue', 'foe-oath-knight', 'foe-star-priest', 'boss-prime-rune-lord', 'boss-astel-shadow', 'boss-chaos-echo']);
+  'boss-ent-b', 'boss-golem-b', 'boss-lich', 'boss-abyss-b', 'boss-ice-golem-b', 'boss-sand-lich-b', 'foe-ember-spirit', 'foe-spark-imp', 'foe-molten-golem', 'foe-anvil-guardian', 'foe-forge-foreman', 'boss-forge-colossus', 'foe-lightning-spirit', 'foe-lightning-rod-statue', 'foe-storm-falcon', 'foe-gale-titan', 'foe-thunder-drummer', 'boss-eye-of-storm', 'foe-judgement-eye', 'foe-prime-hound', 'foe-rune-statue', 'foe-oath-knight', 'foe-star-priest', 'boss-prime-rune-lord', 'boss-astel-shadow', 'boss-chaos-echo', 'foe-desert-bandit', 'foe-desert-sand-spirit', 'foe-desert-mummy', 'foe-desert-scorpion', 'foe-desert-scarab', 'boss-dune-lich', 'foe-frost-fox', 'foe-blizzard-wisp', 'foe-snow-yeti', 'foe-glacier-bat', 'foe-icicle-golem', 'boss-frost-giant', 'foe-chain-knight', 'foe-bat-swarm', 'foe-abyss-gargoyle', 'foe-shadow-mage', 'foe-abyss-leech', 'foe-gaze-horror', 'boss-abyss-lord', 'foe-canyon-lizard', 'foe-stone-golem', 'foe-rock-harpy', 'foe-canyon-hawk', 'foe-canyon-ibex', 'foe-magma-beetle', 'boss-canyon-titan', 'foe-armor-wraith', 'foe-ghost-butler', 'foe-raven-knight', 'foe-phantom-hound', 'foe-candle-wisp', 'foe-broken-bell', 'foe-dusk-idol', 'boss-ruins-lord', 'foe-zodiac-lion', 'foe-star-wisp', 'foe-sky-griffin', 'foe-meteor-elemental', 'foe-sky-whale', 'foe-crystal-wyvern', 'foe-constellation-keeper', 'foe-crystal-golem', 'boss-star-warden']);
+
+// Monster roster Batch3/4 fallback (spec appendix A): missing new texture
+// falls back to the legacy -b sprite so the screen never breaks.
+const SPRITE_FALLBACK: Record<string, string> = { 'foe-desert-bandit': 'foe-goblin-b', 'foe-desert-sand-spirit': 'foe-shroom-b', 'foe-desert-mummy': 'foe-skeleton-b', 'foe-desert-scorpion': 'foe-wolf-b', 'foe-desert-scarab': 'foe-plant-b', 'boss-dune-lich': 'boss-sand-lich-b', 'foe-frost-fox': 'foe-wolf-b', 'foe-blizzard-wisp': 'foe-goblin-b', 'foe-snow-yeti': 'foe-skeleton-b', 'foe-glacier-bat': 'foe-shroom-b', 'foe-icicle-golem': 'foe-plant-b', 'boss-frost-giant': 'boss-ice-golem-b', 'foe-chain-knight': 'foe-skeleton-b', 'foe-bat-swarm': 'foe-shroom-b', 'foe-abyss-gargoyle': 'foe-goblin-b', 'foe-shadow-mage': 'foe-wolf-b', 'foe-abyss-leech': 'foe-slime-b', 'foe-gaze-horror': 'foe-plant-b', 'boss-abyss-lord': 'boss-abyss-b', 'foe-canyon-lizard': 'foe-goblin-b', 'foe-stone-golem': 'foe-shroom-b', 'foe-rock-harpy': 'foe-skeleton-b', 'foe-canyon-hawk': 'foe-wolf-b', 'foe-canyon-ibex': 'foe-slime-b', 'foe-magma-beetle': 'foe-plant-b', 'boss-canyon-titan': 'boss-golem-b', 'foe-armor-wraith': 'foe-skeleton-b', 'foe-ghost-butler': 'foe-shroom-b', 'foe-raven-knight': 'foe-goblin-b', 'foe-phantom-hound': 'foe-wolf-b', 'foe-candle-wisp': 'foe-slime-b', 'foe-broken-bell': 'foe-plant-b', 'foe-dusk-idol': 'boss-ent-b', 'boss-ruins-lord': 'boss-lich', 'foe-zodiac-lion': 'foe-skeleton-b', 'foe-star-wisp': 'foe-shroom-b', 'foe-sky-griffin': 'foe-goblin-b', 'foe-meteor-elemental': 'foe-wolf-b', 'foe-sky-whale': 'foe-slime-b', 'foe-crystal-wyvern': 'foe-plant-b', 'foe-constellation-keeper': 'boss-ent-b', 'foe-crystal-golem': 'boss-golem-b', 'boss-star-warden': 'boss-abyss-b' };
 
 class GameScene extends Phaser.Scene {
   save!: SaveState;
@@ -544,7 +591,7 @@ class GameScene extends Phaser.Scene {
       'hero-archer': heroArcher, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
       'foe-slime': foeSlime, 'foe-slime-b': foeSlimeB, 'foe-shroom': foeShroom, 'foe-shroom-b': foeShroomB, 'foe-wolf': foeWolf, 'foe-wolf-b': foeWolfB, 'boss-ent': bossEnt, 'boss-ent-b': bossEntB,
       'foe-goblin': foeGoblin, 'foe-goblin-b': foeGoblinB, 'foe-plant': foePlant, 'foe-plant-b': foePlantB, 'foe-skeleton': foeSkeleton, 'foe-skeleton-b': foeSkeletonB,
-      'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich': bossSandLich, 'boss-sand-lich-b': bossSandLichB, 'foe-ember-spirit': FoeEmberSpirit, 'foe-spark-imp': FoeSparkImp, 'foe-molten-golem': FoeMoltenGolem, 'foe-anvil-guardian': FoeAnvilGuardian, 'foe-forge-foreman': FoeForgeForeman, 'boss-forge-colossus': BossForgeColossus, 'foe-lightning-spirit': FoeLightningSpirit, 'foe-lightning-rod-statue': FoeLightningRodStatue, 'foe-storm-falcon': FoeStormFalcon, 'foe-gale-titan': FoeGaleTitan, 'foe-thunder-drummer': FoeThunderDrummer, 'boss-eye-of-storm': BossEyeOfStorm, 'foe-judgement-eye': FoeJudgementEye, 'foe-prime-hound': FoePrimeHound, 'foe-rune-statue': FoeRuneStatue, 'foe-oath-knight': FoeOathKnight, 'foe-star-priest': FoeStarPriest, 'boss-prime-rune-lord': BossPrimeRuneLord, 'boss-astel-shadow': BossAstelShadow, 'boss-chaos-echo': BossChaosEcho,
+      'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich': bossSandLich, 'boss-sand-lich-b': bossSandLichB, 'foe-ember-spirit': FoeEmberSpirit, 'foe-spark-imp': FoeSparkImp, 'foe-molten-golem': FoeMoltenGolem, 'foe-anvil-guardian': FoeAnvilGuardian, 'foe-forge-foreman': FoeForgeForeman, 'boss-forge-colossus': BossForgeColossus, 'foe-lightning-spirit': FoeLightningSpirit, 'foe-lightning-rod-statue': FoeLightningRodStatue, 'foe-storm-falcon': FoeStormFalcon, 'foe-gale-titan': FoeGaleTitan, 'foe-thunder-drummer': FoeThunderDrummer, 'boss-eye-of-storm': BossEyeOfStorm, 'foe-judgement-eye': FoeJudgementEye, 'foe-prime-hound': FoePrimeHound, 'foe-rune-statue': FoeRuneStatue, 'foe-oath-knight': FoeOathKnight, 'foe-star-priest': FoeStarPriest, 'boss-prime-rune-lord': BossPrimeRuneLord, 'boss-astel-shadow': BossAstelShadow, 'boss-chaos-echo': BossChaosEcho, 'foe-desert-bandit': FoeDesertBandit, 'foe-desert-sand-spirit': FoeDesertSandSpirit, 'foe-desert-mummy': FoeDesertMummy, 'foe-desert-scorpion': FoeDesertScorpion, 'foe-desert-scarab': FoeDesertScarab, 'boss-dune-lich': BossDuneLich, 'foe-frost-fox': FoeFrostFox, 'foe-blizzard-wisp': FoeBlizzardWisp, 'foe-snow-yeti': FoeSnowYeti, 'foe-glacier-bat': FoeGlacierBat, 'foe-icicle-golem': FoeIcicleGolem, 'boss-frost-giant': BossFrostGiant, 'foe-chain-knight': FoeChainKnight, 'foe-bat-swarm': FoeBatSwarm, 'foe-abyss-gargoyle': FoeAbyssGargoyle, 'foe-shadow-mage': FoeShadowMage, 'foe-abyss-leech': FoeAbyssLeech, 'foe-gaze-horror': FoeGazeHorror, 'boss-abyss-lord': BossAbyssLord, 'foe-canyon-lizard': FoeCanyonLizard, 'foe-stone-golem': FoeStoneGolem, 'foe-rock-harpy': FoeRockHarpy, 'foe-canyon-hawk': FoeCanyonHawk, 'foe-canyon-ibex': FoeCanyonIbex, 'foe-magma-beetle': FoeMagmaBeetle, 'boss-canyon-titan': BossCanyonTitan, 'foe-armor-wraith': FoeArmorWraith, 'foe-ghost-butler': FoeGhostButler, 'foe-raven-knight': FoeRavenKnight, 'foe-phantom-hound': FoePhantomHound, 'foe-candle-wisp': FoeCandleWisp, 'foe-broken-bell': FoeBrokenBell, 'foe-dusk-idol': FoeDuskIdol, 'boss-ruins-lord': BossRuinsLord, 'foe-zodiac-lion': FoeZodiacLion, 'foe-star-wisp': FoeStarWisp, 'foe-sky-griffin': FoeSkyGriffin, 'foe-meteor-elemental': FoeMeteorElemental, 'foe-sky-whale': FoeSkyWhale, 'foe-crystal-wyvern': FoeCrystalWyvern, 'foe-constellation-keeper': FoeConstellationKeeper, 'foe-crystal-golem': FoeCrystalGolem, 'boss-star-warden': BossStarWarden,
       'obj-cottage': objCottage, 'obj-lighthouse': objLighthouse, 'obj-well': objWell,
       'obj-signpost': objSignpost, 'obj-pine': objPine, 'obj-tree': objTree, 'obj-bush': objBush,
       'obj-rock': objRock, 'obj-flowers': objFlowers, 'obj-mushroom': objMushroom,
@@ -820,6 +867,7 @@ class GameScene extends Phaser.Scene {
     sprite.setScale(targetH / (sprite.height * frac));
   }
   resolveSpriteKey(key: string): string {
+    if (!this.textures.exists(key) && SPRITE_FALLBACK[key]) return SPRITE_FALLBACK[key];
     // Batch1 fallback: a missing -b texture falls back to the legacy sprite.
     if (key.endsWith('-b') && !this.textures.exists(key)) return key.slice(0, -2);
     return key;
@@ -903,6 +951,7 @@ class GameScene extends Phaser.Scene {
   addPoi(kind: Poi['kind'], x: number, y: number, spriteKey: string, h: number,
          label: string, monsterId?: string, count = 1,
          opts: { id?: string; elite?: boolean; npcName?: string; tint?: number; affixes?: AffixId[] } = {}): Poi {
+    if (monsterId && MONSTERS[monsterId]) spriteKey = MONSTERS[monsterId].sprite;
     if (CHAR_KEYS.has(spriteKey)) {
       this.add.ellipse(x, y - 2, h * 0.52, h * 0.16, 0x000000, 0.28).setDepth(y - 1);
     }
@@ -4328,7 +4377,7 @@ class GameScene extends Phaser.Scene {
     this.foes.forEach((f, i) => {
       mkUnit(`atb-foe-${i}`, ({ 'foe-slime': foeSlime, 'foe-slime-b': foeSlimeB, 'foe-shroom': foeShroom, 'foe-shroom-b': foeShroomB, 'foe-wolf': foeWolf, 'foe-wolf-b': foeWolfB, 'boss-ent': bossEnt, 'boss-ent-b': bossEntB,
         'foe-goblin': foeGoblin, 'foe-goblin-b': foeGoblinB, 'foe-plant': foePlant, 'foe-plant-b': foePlantB, 'foe-skeleton': foeSkeleton, 'foe-skeleton-b': foeSkeletonB,
-        'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich-b': bossSandLichB, 'foe-ember-spirit': FoeEmberSpirit, 'foe-spark-imp': FoeSparkImp, 'foe-molten-golem': FoeMoltenGolem, 'foe-anvil-guardian': FoeAnvilGuardian, 'foe-forge-foreman': FoeForgeForeman, 'boss-forge-colossus': BossForgeColossus, 'foe-lightning-spirit': FoeLightningSpirit, 'foe-lightning-rod-statue': FoeLightningRodStatue, 'foe-storm-falcon': FoeStormFalcon, 'foe-gale-titan': FoeGaleTitan, 'foe-thunder-drummer': FoeThunderDrummer, 'boss-eye-of-storm': BossEyeOfStorm, 'foe-judgement-eye': FoeJudgementEye, 'foe-prime-hound': FoePrimeHound, 'foe-rune-statue': FoeRuneStatue, 'foe-oath-knight': FoeOathKnight, 'foe-star-priest': FoeStarPriest, 'boss-prime-rune-lord': BossPrimeRuneLord, 'boss-astel-shadow': BossAstelShadow, 'boss-chaos-echo': BossChaosEcho } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
+        'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich-b': bossSandLichB, 'foe-ember-spirit': FoeEmberSpirit, 'foe-spark-imp': FoeSparkImp, 'foe-molten-golem': FoeMoltenGolem, 'foe-anvil-guardian': FoeAnvilGuardian, 'foe-forge-foreman': FoeForgeForeman, 'boss-forge-colossus': BossForgeColossus, 'foe-lightning-spirit': FoeLightningSpirit, 'foe-lightning-rod-statue': FoeLightningRodStatue, 'foe-storm-falcon': FoeStormFalcon, 'foe-gale-titan': FoeGaleTitan, 'foe-thunder-drummer': FoeThunderDrummer, 'boss-eye-of-storm': BossEyeOfStorm, 'foe-judgement-eye': FoeJudgementEye, 'foe-prime-hound': FoePrimeHound, 'foe-rune-statue': FoeRuneStatue, 'foe-oath-knight': FoeOathKnight, 'foe-star-priest': FoeStarPriest, 'boss-prime-rune-lord': BossPrimeRuneLord, 'boss-astel-shadow': BossAstelShadow, 'boss-chaos-echo': BossChaosEcho, 'foe-desert-bandit': FoeDesertBandit, 'foe-desert-sand-spirit': FoeDesertSandSpirit, 'foe-desert-mummy': FoeDesertMummy, 'foe-desert-scorpion': FoeDesertScorpion, 'foe-desert-scarab': FoeDesertScarab, 'boss-dune-lich': BossDuneLich, 'foe-frost-fox': FoeFrostFox, 'foe-blizzard-wisp': FoeBlizzardWisp, 'foe-snow-yeti': FoeSnowYeti, 'foe-glacier-bat': FoeGlacierBat, 'foe-icicle-golem': FoeIcicleGolem, 'boss-frost-giant': BossFrostGiant, 'foe-chain-knight': FoeChainKnight, 'foe-bat-swarm': FoeBatSwarm, 'foe-abyss-gargoyle': FoeAbyssGargoyle, 'foe-shadow-mage': FoeShadowMage, 'foe-abyss-leech': FoeAbyssLeech, 'foe-gaze-horror': FoeGazeHorror, 'boss-abyss-lord': BossAbyssLord, 'foe-canyon-lizard': FoeCanyonLizard, 'foe-stone-golem': FoeStoneGolem, 'foe-rock-harpy': FoeRockHarpy, 'foe-canyon-hawk': FoeCanyonHawk, 'foe-canyon-ibex': FoeCanyonIbex, 'foe-magma-beetle': FoeMagmaBeetle, 'boss-canyon-titan': BossCanyonTitan, 'foe-armor-wraith': FoeArmorWraith, 'foe-ghost-butler': FoeGhostButler, 'foe-raven-knight': FoeRavenKnight, 'foe-phantom-hound': FoePhantomHound, 'foe-candle-wisp': FoeCandleWisp, 'foe-broken-bell': FoeBrokenBell, 'foe-dusk-idol': FoeDuskIdol, 'boss-ruins-lord': BossRuinsLord, 'foe-zodiac-lion': FoeZodiacLion, 'foe-star-wisp': FoeStarWisp, 'foe-sky-griffin': FoeSkyGriffin, 'foe-meteor-elemental': FoeMeteorElemental, 'foe-sky-whale': FoeSkyWhale, 'foe-crystal-wyvern': FoeCrystalWyvern, 'foe-constellation-keeper': FoeConstellationKeeper, 'foe-crystal-golem': FoeCrystalGolem, 'boss-star-warden': BossStarWarden } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
     });
     $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '공격 순서';
   }

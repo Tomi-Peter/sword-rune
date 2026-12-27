@@ -1679,3 +1679,36 @@ button:focus-visible,[tabindex]:focus-visible{
 #toast{background:rgba(30,42,74,.94);border:1.5px solid var(--b-gold);
   color:#fff8e6;border-radius:14px}
 </style>
+
+<style>
+/* r122 B안 3단계 화면별 적용: 캐릭터→가방→스킬→동료→퀘스트→설정→지도.
+   cream/navy/gold 공통 언어만 적용, 기하·확정 측정값·로직·세이브 무변경.
+   스킬 25노드/12행/37직선·타일/간격 유지, 지도 종횡비/스크롤 유지. */
+.itemRow,.questCard,.compCard{background:linear-gradient(180deg,rgba(255,250,240,.92),rgba(251,243,223,.78));border-color:rgba(138,109,47,.55);color:var(--b-ink);box-shadow:0 2px 7px rgba(58,44,20,.13)}
+.questCard{border-left-color:var(--b-gold)}
+.equipBtn{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));color:#fff8e6;border-color:rgba(233,185,73,.65)}
+.equipBtn.active{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));color:var(--b-ink);border-color:#fff3cf}
+.sortBtn{background:rgba(255,250,240,.85);color:var(--b-ink);border-color:rgba(138,109,47,.55)}
+.sortBtn.on{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));color:#fff8e6;border-color:var(--b-gold)}
+.bagControls select,.onlineInput{background:rgba(255,250,240,.92);color:var(--b-ink);border-color:rgba(138,109,47,.65)}
+.setLine{background:rgba(255,250,240,.55);border-color:rgba(138,109,47,.45);color:var(--b-ink)}
+.setLine button{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));color:var(--b-ink);border-color:var(--b-gold-dark)}
+.charStage{border-color:var(--b-gold-dark);box-shadow:inset 0 0 0 2px rgba(255,247,221,.5),0 4px 14px rgba(58,44,20,.25)}
+.charStage .stageName{background:rgba(30,42,74,.88);color:#fff8e6;border-color:var(--b-gold)}
+.classPick{background:linear-gradient(180deg,rgba(255,250,240,.95),rgba(251,243,223,.75));border-color:rgba(138,109,47,.55);color:var(--b-ink)}
+.classPick.selected{border-color:var(--b-navy);box-shadow:0 0 0 2px rgba(233,185,73,.75)}
+.classPick.current{background:linear-gradient(180deg,#fff3cf,#f7e3ae)}
+.growthNode,.classPreview{background:rgba(255,250,240,.65);border-color:rgba(138,109,47,.5);color:var(--b-ink)}
+.statGrid{color:var(--b-ink)}
+.equipMini{background:rgba(255,250,240,.6);border-color:rgba(138,109,47,.45);color:var(--b-ink)}
+.invCell{border-color:rgba(233,185,73,.55);box-shadow:inset 0 1px 0 rgba(255,248,230,.25)}
+.invCell.selected{outline-color:var(--b-gold)}
+.invCell.isEquipped{box-shadow:inset 0 0 0 2px rgba(233,185,73,.65)}
+#itemSheet{background:linear-gradient(180deg,var(--b-cream),var(--b-cream2));border:2px solid var(--b-gold-dark);color:var(--b-ink)}
+.skillDetail2{background:linear-gradient(180deg,rgba(255,250,240,.95),rgba(251,243,223,.85));border-color:rgba(138,109,47,.6)}
+.skillBadgeTab{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));color:#fff8e6;border-color:var(--b-gold)}
+.skillTreeScroll{border-color:rgba(138,109,47,.65);box-shadow:inset 0 0 0 2px rgba(255,247,221,.35)}
+.mapDetail{background:linear-gradient(180deg,#fff7dd,#f3e3b8);border-color:rgba(138,109,47,.55);color:var(--b-ink)}
+.mapMoveBtn{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));color:var(--b-ink);border-color:#fff3cf}
+#dialogue{background:linear-gradient(180deg,var(--b-cream),var(--b-cream2));border:2px solid var(--b-gold-dark);color:var(--b-ink)}
+</style>
