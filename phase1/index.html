@@ -366,6 +366,146 @@
     border:2px solid var(--brass2);background:linear-gradient(#e8a33d,#c97a1e);color:#fff;font-size:17px;font-weight:900;cursor:pointer}
   #itemSheet .row{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
   #itemSheet .row .equipBtn{flex:1}
+  /* ===== QA-033 재수정 (Phase 7.1-B): icon-first bag, defId art =====
+     Reference patterns only (Knighthood grid+detail, Diablo Immortal
+     improvement arrow, Genshin status clarity); original styling.
+     Dark neutral slots so item silhouettes carry identification,
+     thin grade borders, no glow shadows, no repeated delta text. */
+  .bagSectionLabel{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#7a6234;margin:7px 2px 4px}
+  .bagTop{padding-bottom:2px}
+  .equipSummary{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .equipMini{min-width:0;min-height:58px;border-width:1.5px;border-radius:11px;box-shadow:none;
+    background:linear-gradient(165deg,#2e3d3a,#1c2826);color:#e9dfc8;padding:4px 1px 3px}
+  .equipMini .itemIc{width:36px;height:36px;background:none}
+  .equipMini .itemIc svg{width:36px;height:36px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
+  .equipMini.empty{background:rgba(58,44,20,.08);color:#8a7a55;border-color:rgba(138,109,47,.55)}
+  .emptySlotMark{font-size:22px;line-height:36px;color:#b3a077}
+  .setLine{border-width:1px;background:rgba(255,255,255,.35)}
+  .bagControls select{border-width:1.5px;border-radius:10px;background:rgba(255,255,255,.65)}
+  .bagControls .autoBtn{border-width:1.5px;border-color:#8a5f24;box-shadow:none}
+  .invGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:0}
+  .invCell{min-width:0;min-height:0;aspect-ratio:1/1.12;border-width:1.5px;border-radius:11px;box-shadow:none;
+    background:radial-gradient(120% 100% at 50% 0%,#35473f 0%,#22312d 55%,#182320 100%);
+    color:#efe6cf;padding:5px 2px 4px;overflow:hidden}
+  .invCell .itemIc{width:44px;height:44px;max-width:100%;background:none}
+  .invCell .itemIc svg{width:44px;height:44px;max-width:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+  .invCell .nm{font-size:10px;font-weight:700;color:#e9dfc8;letter-spacing:-.7px}
+  .invCell.isEquipped{background:radial-gradient(120% 100% at 50% 0%,#3d5240 0%,#26382a 60%,#1a281e 100%)}
+  .invCell.selected{outline:2.5px solid #ffd97a;outline-offset:-2.5px}
+  .invCell .eqBadge{left:4px;top:4px;width:16px;height:16px;font-size:10px;background:#2e8a4a}
+  .invCell .upBadge{position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;
+    background:#ffd97a;color:#5f3d1c;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:2}
+  .invCell .plusBadge{right:4px;top:auto;bottom:19px;background:rgba(10,16,14,.78);color:#ffd97a;
+    border:1px solid rgba(255,217,122,.55);padding:0 4px;font-size:10px;line-height:15px}
+  .grade-일반{border-color:#8d99a6;box-shadow:none}.grade-희귀{border-color:#4fa8e8;box-shadow:none}
+  .grade-영웅{border-color:#a86fd6;box-shadow:none}.grade-전설{border-color:#e8a33d;box-shadow:none}
+  .grade-신화{border-color:#e85a84;box-shadow:none}
+  .emptyBag{grid-column:1/-1;text-align:center;padding:26px 10px;font-size:13px;line-height:1.6;color:#6d5a34}
+  /* detail sheet with the same defId art */
+  #itemSheet{border-width:2px;border-radius:16px}
+  .detailHead{display:flex;gap:11px;align-items:center;margin-right:40px}
+  .detailArt{flex:none;width:62px;height:62px;border:1.5px solid;border-radius:13px;display:flex;
+    align-items:center;justify-content:center;
+    background:radial-gradient(120% 100% at 50% 0%,#35473f 0%,#22312d 60%,#182320 100%)}
+  .detailArt svg{width:54px;height:54px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+  .detailTitle{min-width:0}.detailTitle h3{margin:0 0 3px}
+  .gradeChip{font-style:normal;font-weight:900;font-size:11px;border:1px solid;border-radius:6px;padding:0 5px;line-height:17px;display:inline-block}
+  .gradeChip-일반{color:#5d6b78;border-color:#8d99a6}.gradeChip-희귀{color:#1d6fb8;border-color:#4fa8e8}
+  .gradeChip-영웅{color:#7d3fb8;border-color:#a86fd6}.gradeChip-전설{color:#a86a10;border-color:#e8a33d}
+  .gradeChip-신화{color:#c22a54;border-color:#e85a84}
+  @media (max-width:340px){.invGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media (orientation:landscape) and (max-height:500px){
+    .invGrid{grid-template-columns:repeat(10,minmax(0,1fr))}
+    .invCell .itemIc,.invCell .itemIc svg{width:34px;height:34px}
+    .equipMini{min-height:46px}.equipMini .itemIc,.equipMini .itemIc svg{width:28px;height:28px}
+    .bagSectionLabel{margin:4px 2px 3px}
+  }
+  @media (max-height:700px){
+    .invCell .itemIc,.invCell .itemIc svg{width:38px;height:38px}
+    .equipMini{min-height:50px}.equipMini .itemIc,.equipMini .itemIc svg{width:30px;height:30px}
+  }
+  @media (max-height:760px){
+    .bagSectionLabel{margin:4px 2px 3px;font-size:10px}
+    .equipMini{min-height:50px}.equipMini .itemIc,.equipMini .itemIc svg{width:30px;height:30px}
+    .setLine{margin-top:4px;padding:2px 8px}.setLine button{min-height:32px}
+    .bagControls{margin-top:5px}
+    .invGrid{gap:6px}.invCell{aspect-ratio:1/1;padding:2px}
+    .invCell .itemIc,.invCell .itemIc svg{width:37px;height:37px}
+    .invCell .plusBadge{bottom:15px}
+    #modalBody{padding-top:6px;padding-bottom:8px}
+    .bagTop{font-size:12.5px}
+  }
+  /* ===== QA-028 지도 (Phase 7.1-C) ===== */
+  .mapTabs{margin-bottom:6px}
+  .mapTabs .tabBtn{min-height:44px;font-size:13.5px}
+  .mapObjective{font-size:12.5px;line-height:1.35;margin:0 2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mapWrap{position:relative;margin:0 auto;border:2px solid #8a6d2f;border-radius:14px;overflow:hidden;
+    background:#3d7a80;box-shadow:0 4px 14px rgba(58,44,20,.35)}
+  .mapWrap.world{aspect-ratio:3/4;width:min(100%,calc((100dvh - 330px) * 0.75));}
+  .mapWrap.region{width:min(100%,calc((100dvh - 330px) * 1.333))}
+  .mapWrap canvas{display:block;width:100%;height:100%}
+  .mapNode{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;
+    background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0;z-index:3}
+  .mapNodePin{width:34px;height:34px;border-radius:50%;background:linear-gradient(#f9efd6,#e3cf9e);
+    border:2px solid #8a6d2f;color:#5f3d1c;font-size:15px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+  .mapNode.selected .mapNodePin{background:linear-gradient(#ffd97a,#e8a33d);border-color:#fff7dd;
+    box-shadow:0 0 0 3px rgba(255,217,122,.75),0 3px 8px rgba(0,0,0,.45)}
+  .mapNode.locked .mapNodePin{filter:grayscale(.7);opacity:.85}
+  .mapNodeLabel{background:rgba(20,32,26,.82);color:#fff7dd;border:1px solid rgba(255,233,176,.65);
+    border-radius:8px;padding:2px 7px;font-size:12.5px;font-weight:900;line-height:1.2;white-space:nowrap;
+    display:flex;flex-direction:column;align-items:center}
+  .mapNodeLabel small{font-size:10px;font-weight:700;color:#ffe9a8}
+  .mapPoi{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;background:none;border:none;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;padding:0}
+  .mapPoi span{width:26px;height:26px;border-radius:50%;background:#b8860b;color:#fff;font-size:13px;font-weight:900;
+    border:2px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .mapPoi.poi-boss span{background:#c0392b;width:30px;height:30px;font-size:14px}
+  .mapPoi.poi-portal span,.mapPoi.poi-dungeon span{background:#2470a8}
+  .mapPoi.poi-chest span,.mapPoi.poi-event span,.mapPoi.poi-gather span,.mapPoi.poi-statue span{
+    background:rgba(58,44,20,.78);width:22px;height:22px;font-size:11px}
+  .mapPoi.isTarget span{background:#e8a33d;width:32px;height:32px;font-size:17px;
+    box-shadow:0 0 0 4px rgba(255,217,122,.65),0 2px 8px rgba(0,0,0,.5)}
+  .mapPlayer{position:absolute;transform:translate(-50%,-50%);z-index:4;pointer-events:none;
+    width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+  .mapPlayer span{display:block;color:#fff;font-size:24px;line-height:1;
+    text-shadow:0 0 3px #274b8f,0 2px 4px rgba(0,0,0,.7)}
+  .mapLegend{font-size:11.5px;text-align:center;margin:6px 0 0;color:#6d5a34;font-weight:700}
+  .mapDetail{display:flex;gap:8px;align-items:center;margin-top:7px;background:rgba(255,255,255,.5);
+    border:1.5px solid rgba(138,109,47,.55);border-radius:12px;padding:7px 9px}
+  .mapDetailText{flex:1;min-width:0;font-size:12.5px;line-height:1.45;word-break:keep-all}
+  .mapMoveBtn{flex:none;min-height:48px;font-size:14px;padding:8px 16px}
+  @media (orientation:landscape) and (max-height:500px){
+    .mapWrap.world{width:min(46%,calc((100dvh - 190px) * 0.75))}
+    .mapWrap.region{width:min(62%,calc((100dvh - 190px) * 1.333))}
+    .mapObjective{display:none}.mapLegend{display:none}
+    .mapNodeLabel{font-size:11px;padding:1px 5px}
+  }
+  @media (max-width:340px){.mapNodeLabel{font-size:11px}}
+  @media (orientation:landscape) and (max-height:500px){
+    .equipSummary{gap:4px}.bagSectionLabel{display:none}
+    .invCell{aspect-ratio:auto;min-height:56px}
+    .invCell .itemIc,.invCell .itemIc svg{width:32px;height:32px}
+    .setLine{display:none}
+  }
+  .mapWrap.world,.mapWrap.region{width:min(100%,calc((100dvh - 360px) * var(--ar,0.75)))}
+  @media (max-height:700px){
+    .mapObjective,.mapLegend{display:none}
+    .mapWrap.world,.mapWrap.region{width:min(100%,calc((100dvh - 290px) * var(--ar,0.75)))}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    .mapLayout{display:flex;gap:10px;align-items:flex-start}
+    .mapCol{flex:none}
+    .mapWrap.world,.mapWrap.region{width:min(52vw,calc((100dvh - 175px) * var(--ar,0.75)))}
+    .mapDetail{flex:1;flex-direction:column;align-items:stretch;margin-top:0}
+    .mapMoveBtn{width:100%}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    #modal.mapModal{top:4px;bottom:4px}
+    .mapWrap.world,.mapWrap.region{width:min(52vw,calc((100dvh - 150px) * var(--ar,0.75)))}
+    .mapNodePin{width:27px;height:27px;font-size:12px}
+    .mapNodeLabel{font-size:10.5px}
+  }
 </style>
 </head>
 <body class="title-on">
@@ -447,4 +587,52 @@
 body.battle #toast{top:calc(198px + env(safe-area-inset-top))}
 @media (orientation:landscape) and (max-height:500px){body.battle #toast{top:calc(152px + env(safe-area-inset-top))}}
 button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
+
+/* Progressive reveal + compact buttons (visual shrink, 44px touch via ::after) */
+.lockedHint{font-size:12px;color:#7a6234;font-weight:700;margin:8px 2px 0}
+.doneCard{padding:5px 9px;opacity:.75;font-size:12.5px}
+.questCard{border-left-width:4px}
+.prog{height:6px;margin:3px 0}
+.equipBtn,.tabBtn,#modal .bigBtn,.sortBtn,.setLine button,.mapMoveBtn,#modalClose,#itemSheetClose{position:relative}
+.equipBtn::after,.tabBtn::after,#modal .bigBtn::after,.sortBtn::after,.setLine button::after,.mapMoveBtn::after{content:"";position:absolute;inset:-5px -2px}
+#modalClose::after,#itemSheetClose::after{content:"";position:absolute;inset:-5px}
+.equipBtn{min-height:34px;min-width:44px;padding:2px 10px;font-size:12.5px;border-radius:9px;border-width:1.5px}
+.diffGrid .equipBtn{min-height:36px;font-size:12.5px}
+.tabBtn{min-height:34px;font-size:12.5px;border-radius:9px;border-width:1.5px}
+.mapTabs .tabBtn{min-height:36px;font-size:13px}
+#modal .bigBtn{min-height:38px;font-size:13.5px;padding:5px 12px;border-radius:11px;border-width:2px}
+.bigBtn{min-height:44px;height:44px;padding:0 20px;font-size:15px;border-radius:22px;border-width:2px}
+.sheet .row .bigBtn{flex:1 1 120px}
+#modalClose,#itemSheetClose{width:34px;height:34px;font-size:15px;border-width:1.5px}
+.navBtn{height:44px;font-size:11px;border-radius:12px 12px 9px 9px;border-width:1.5px}
+.navBtn svg{width:16px;height:16px}
+.skillBtn{width:46px;height:46px;border-width:2px}
+.skillBtn .ic svg{width:19px;height:19px}
+.smallBtn{min-width:48px;height:38px;padding:0 8px;font-size:12px;border-radius:10px;position:relative}
+.smallBtn::after{content:"";position:absolute;inset:-3px -1px}
+.sortBtn{min-height:28px;padding:2px 9px;font-size:11.5px}
+.setLine button{min-height:28px;padding:0 9px;font-size:11.5px}
+.bagControls select{height:38px;font-size:12.5px}
+.bagControls .autoBtn{min-height:38px;font-size:13px;position:relative}
+.bagControls .autoBtn::after{content:"";position:absolute;inset:-3px 0}
+.mapMoveBtn{min-height:38px;font-size:13px;padding:5px 14px}
+.itemRow{padding:6px 8px;margin-top:5px;font-size:12.5px;line-height:1.35;border-radius:10px}
+#modalBody{font-size:13px;padding:7px 9px 10px}
+#modalHead{padding:5px 9px 4px}#modalTitle{font-size:15px}
+.tabs{gap:4px;margin-bottom:6px;padding:6px 0 5px}
+.classPick{min-height:70px;padding:4px 2px 3px}
+.classPick img{height:32px}.classPick b{font-size:12px}
+.equipMini{min-height:48px}.equipMini .itemIc,.equipMini .itemIc svg{width:28px;height:28px}
+.charStage{min-height:118px}.charStage img.heroFull{height:108px}
+@media (max-height:700px){.charStage{min-height:92px}.charStage img.heroFull{height:84px}.classPick{min-height:64px}.classPick img{height:26px}}
+.compCard{grid-template-columns:44px 1fr;gap:7px}
+.compCard img{width:42px;height:50px}
+.skillNode .itemRow{padding:5px 7px;margin-top:4px}
+.skillTree p{margin:6px 0 2px}
+.classPick img{height:28px}
+.equipMini{min-height:44px;padding:2px 1px}
+@media (orientation:landscape) and (max-height:500px){
+  .navBtn{height:40px}.skillBtn{width:44px;height:44px}
+  .equipBtn{min-height:32px}.tabBtn{min-height:32px}#modal .bigBtn{min-height:36px}
+}
 </style>

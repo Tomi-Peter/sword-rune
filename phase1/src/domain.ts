@@ -277,3 +277,23 @@ export function estimateTtk(atk: number, def: number, foeHp: number, spd: number
 export function presetSpendPreview(available: number, slots: number): number {
   return Math.max(0, Math.min(available, slots));
 }
+
+// GP-007 companion unlock gates: recruited companions stay (legacy saves), others need level.
+export function companionUnlocked(level: number, unlockLevel: number, recruited: boolean): boolean {
+  return recruited || level >= unlockLevel;
+}
+
+// Progressive list reveal: future entries stay hidden until unlocked one by
+// one; only the next locked entry may show as a teaser (regions/companions).
+export function questVisible(unlockLevel: number, level: number, claimed: boolean,
+                             progress: number, regionUnlocked: boolean): boolean {
+  return claimed || progress > 0 || (level >= unlockLevel && regionUnlocked);
+}
+export function visibleWithNextLocked<T>(items: T[], isUnlocked: (item: T) => boolean): T[] {
+  const out: T[] = []; let teaserShown = false;
+  for (const item of items) {
+    if (isUnlocked(item)) out.push(item);
+    else if (!teaserShown) { out.push(item); teaserShown = true; }
+  }
+  return out;
+}

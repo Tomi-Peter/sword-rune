@@ -200,15 +200,15 @@ export const REGION_DROPS: Record<string, { normal: string[]; boss: string[] }> 
 export type RoleId = 'tank' | 'dps' | 'healer' | 'support';
 export interface CompanionDef {
   id: string; name: string; role: RoleId; roleName: string; sprite: string;
-  desc: string; cost: number; hpMult: number; atkMult: number; defMult: number; spd: number;
+  desc: string; cost: number; unlockLevel: number; unlockHint: string; hpMult: number; atkMult: number; defMult: number; spd: number;
 }
 export const COMPANIONS: CompanionDef[] = [
   { id: 'ria', name: '리아', role: 'healer', roleName: '힐러', sprite: 'comp-ria',
-    desc: '마을의 치유사. 아군 체력이 낮으면 회복한다', cost: 0, hpMult: 0.8, atkMult: 0.55, defMult: 0.8, spd: 58 },
+    desc: '마을의 치유사. 아군 체력이 낮으면 회복한다', cost: 0, unlockLevel: 10, unlockHint: '안개숲 진입 · 등대 재점화 후 합류', hpMult: 0.8, atkMult: 0.55, defMult: 0.8, spd: 58 },
   { id: 'kai', name: '카이', role: 'dps', roleName: '딜러', sprite: 'comp-kai',
-    desc: '떠돌이 소서러. 광역 마법으로 적을 쓸어버린다', cost: 200, hpMult: 0.85, atkMult: 0.95, defMult: 0.75, spd: 64 },
+    desc: '떠돌이 소서러. 광역 마법으로 적을 쓸어버린다', cost: 200, unlockLevel: 30, unlockHint: '서리 설원에서 조난한 카이 구조', hpMult: 0.85, atkMult: 0.95, defMult: 0.75, spd: 64 },
   { id: 'somi', name: '솜이', role: 'support', roleName: '서포터', sprite: 'comp-somi',
-    desc: '룬을 읽는 비숑 프리제. 아군 공격을 강화한다', cost: 100, hpMult: 0.7, atkMult: 0.45, defMult: 0.9, spd: 78 },
+    desc: '룬을 읽는 비숑 프리제. 아군 공격을 강화한다', cost: 100, unlockLevel: 20, unlockHint: '태양 유적 사막에서 룬에 갇힌 솜이 구출', hpMult: 0.7, atkMult: 0.45, defMult: 0.9, spd: 78 },
 ];
 export const MAX_PARTY = 4; // hero + up to 3 companions
 
@@ -255,25 +255,25 @@ export const regionAtY = (y: number): RegionDef => REGIONS.find(r => y >= r.y0 &
 export type QuestKind = 'main' | 'sub' | 'explore' | 'daily';
 export interface QuestDef {
   id: string; kind: QuestKind; title: string; desc: string; counter: string; goal: number;
-  gold: number; exp: number; essence: number;
+  gold: number; exp: number; essence: number; unlockLevel: number; regionId?: RegionId;
 }
 export const QUESTS: QuestDef[] = [
-  { id: 'main_forest', kind: 'main', title: '안개숲의 등대길', desc: '숲의 고대 엔트 처치', counter: 'boss_forest', goal: 1, gold: 968, exp: 1129, essence: 49 },
-  { id: 'main_desert', kind: 'main', title: '태양 유적의 봉인', desc: '모래무덤 리치 처치', counter: 'boss_desert', goal: 1, gold: 2098, exp: 2517, essence: 94 },
-  { id: 'main_snow', kind: 'main', title: '서리 설원의 심장', desc: '빙결 골렘 처치', counter: 'boss_snow', goal: 1, gold: 3557, exp: 4268, essence: 154 },
-  { id: 'main_dungeon', kind: 'main', title: '심연의 룬 군주', desc: '심연의 룬 군주 처치', counter: 'boss_dungeon', goal: 1, gold: 6350, exp: 7619, essence: 254 },
-  { id: 'main_canyon', kind: 'main', title: '붉은 협곡의 거신', desc: '협곡의 룬 거신 처치', counter: 'boss_canyon', goal: 1, gold: 9288, exp: 11610, essence: 371 },
-  { id: 'main_ruins', kind: 'main', title: '황혼 폐허의 군주', desc: '황혼의 폐허 군주 처치', counter: 'boss_ruins', goal: 1, gold: 15547, exp: 19434, essence: 506 },
-  { id: 'sub_hunt20', kind: 'sub', title: '초원의 수호자', desc: '몬스터 20마리 처치', counter: 'kills', goal: 20, gold: 500, exp: 500, essence: 20 },
-  { id: 'sub_elite3', kind: 'sub', title: '정예 사냥꾼', desc: '정예 몬스터 3마리 처치', counter: 'eliteKills', goal: 3, gold: 900, exp: 900, essence: 35 },
-  { id: 'sub_gather8', kind: 'sub', title: '룬 약초 수집', desc: '채집 오브젝트 8회 수집', counter: 'gathered', goal: 8, gold: 450, exp: 450, essence: 25 },
-  { id: 'sub_dungeon2', kind: 'sub', title: '심연 탐사대', desc: '룬 심연 던전 2회 클리어', counter: 'dungeonClears', goal: 2, gold: 1800, exp: 1800, essence: 80 },
-  { id: 'explore_regions', kind: 'explore', title: '아우렐리아 탐험가', desc: '지역 7곳 모두 방문', counter: 'regionsVisited', goal: 7, gold: 1200, exp: 1200, essence: 50 },
-  { id: 'explore_events6', kind: 'explore', title: '숨겨진 이야기', desc: '탐험 이벤트 6회 발견', counter: 'eventsFound', goal: 6, gold: 700, exp: 700, essence: 30 },
-  { id: 'explore_chests5', kind: 'explore', title: '보물 사냥꾼', desc: '지역 보물상자 5개 열기', counter: 'chestsOpened', goal: 5, gold: 800, exp: 800, essence: 35 },
-  { id: 'daily_kills', kind: 'daily', title: '오늘의 사냥', desc: '몬스터 10마리 처치', counter: 'dailyKills', goal: 10, gold: 350, exp: 350, essence: 15 },
-  { id: 'daily_gather', kind: 'daily', title: '오늘의 채집', desc: '채집 3회', counter: 'dailyGathered', goal: 3, gold: 250, exp: 250, essence: 12 },
-  { id: 'daily_dungeon', kind: 'daily', title: '오늘의 던전', desc: '던전 1회 클리어', counter: 'dailyDungeon', goal: 1, gold: 700, exp: 700, essence: 30 },
+  { id: 'main_forest', kind: 'main', title: '안개숲의 등대길', desc: '숲의 고대 엔트 처치', counter: 'boss_forest', goal: 1, gold: 968, exp: 1129, essence: 49, unlockLevel: 10, regionId: 'forest' },
+  { id: 'main_desert', kind: 'main', title: '태양 유적의 봉인', desc: '모래무덤 리치 처치', counter: 'boss_desert', goal: 1, gold: 2098, exp: 2517, essence: 94, unlockLevel: 20, regionId: 'desert' },
+  { id: 'main_snow', kind: 'main', title: '서리 설원의 심장', desc: '빙결 골렘 처치', counter: 'boss_snow', goal: 1, gold: 3557, exp: 4268, essence: 154, unlockLevel: 30, regionId: 'snow' },
+  { id: 'main_dungeon', kind: 'main', title: '심연의 룬 군주', desc: '심연의 룬 군주 처치', counter: 'boss_dungeon', goal: 1, gold: 6350, exp: 7619, essence: 254, unlockLevel: 40, regionId: 'dungeon' },
+  { id: 'main_canyon', kind: 'main', title: '붉은 협곡의 거신', desc: '협곡의 룬 거신 처치', counter: 'boss_canyon', goal: 1, gold: 9288, exp: 11610, essence: 371, unlockLevel: 50, regionId: 'canyon' },
+  { id: 'main_ruins', kind: 'main', title: '황혼 폐허의 군주', desc: '황혼의 폐허 군주 처치', counter: 'boss_ruins', goal: 1, gold: 15547, exp: 19434, essence: 506, unlockLevel: 60, regionId: 'ruins' },
+  { id: 'sub_hunt20', kind: 'sub', title: '초원의 수호자', desc: '몬스터 20마리 처치', counter: 'kills', goal: 20, gold: 500, exp: 500, essence: 20, unlockLevel: 1 },
+  { id: 'sub_elite3', kind: 'sub', title: '정예 사냥꾼', desc: '정예 몬스터 3마리 처치', counter: 'eliteKills', goal: 3, gold: 900, exp: 900, essence: 35, unlockLevel: 20 },
+  { id: 'sub_gather8', kind: 'sub', title: '룬 약초 수집', desc: '채집 오브젝트 8회 수집', counter: 'gathered', goal: 8, gold: 450, exp: 450, essence: 25, unlockLevel: 5 },
+  { id: 'sub_dungeon2', kind: 'sub', title: '심연 탐사대', desc: '룬 심연 던전 2회 클리어', counter: 'dungeonClears', goal: 2, gold: 1800, exp: 1800, essence: 80, unlockLevel: 40 },
+  { id: 'explore_regions', kind: 'explore', title: '아우렐리아 탐험가', desc: '지역 7곳 모두 방문', counter: 'regionsVisited', goal: 7, gold: 1200, exp: 1200, essence: 50, unlockLevel: 50 },
+  { id: 'explore_events6', kind: 'explore', title: '숨겨진 이야기', desc: '탐험 이벤트 6회 발견', counter: 'eventsFound', goal: 6, gold: 700, exp: 700, essence: 30, unlockLevel: 20 },
+  { id: 'explore_chests5', kind: 'explore', title: '보물 사냥꾼', desc: '지역 보물상자 5개 열기', counter: 'chestsOpened', goal: 5, gold: 800, exp: 800, essence: 35, unlockLevel: 10 },
+  { id: 'daily_kills', kind: 'daily', title: '오늘의 사냥', desc: '몬스터 10마리 처치', counter: 'dailyKills', goal: 10, gold: 350, exp: 350, essence: 15, unlockLevel: 1 },
+  { id: 'daily_gather', kind: 'daily', title: '오늘의 채집', desc: '채집 3회', counter: 'dailyGathered', goal: 3, gold: 250, exp: 250, essence: 12, unlockLevel: 5 },
+  { id: 'daily_dungeon', kind: 'daily', title: '오늘의 던전', desc: '던전 1회 클리어', counter: 'dailyDungeon', goal: 1, gold: 700, exp: 700, essence: 30, unlockLevel: 40 },
 ];
 
 export interface DungeonWave { monsterId: string; count: number; elite?: boolean; label: string; }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { heroStats, expForLevel, gainExp, makeRng, calcDamage, atbAdvance, atbReady, combatPower, rollDrop } from './domain';
+import { heroStats, expForLevel, gainExp, makeRng, calcDamage, atbAdvance, atbReady, combatPower, rollDrop, companionUnlocked, questVisible, visibleWithNextLocked } from './domain';
 
 describe('stats', () => {
   it('scales with level and equipment', () => {
@@ -256,5 +256,33 @@ describe('END-001 phase8 ruins region', () => {
     expect(QUESTS.some(q => q.counter === 'boss_ruins')).toBe(true);
     const b = setBonusFor({ ruins: 4 });
     expect(b.atkPct).toBeCloseTo(0.44); expect(b.hpPct).toBeCloseTo(0.60);
+  });
+});
+
+describe('GP-007 companion unlock', () => {
+  it('gates ria 10 / somi 20 / kai 30, legacy recruited stays', () => {
+    expect(companionUnlocked(9,10,false)).toBe(false);
+    expect(companionUnlocked(10,10,false)).toBe(true);
+    expect(companionUnlocked(19,20,false)).toBe(false);
+    expect(companionUnlocked(20,20,false)).toBe(true);
+    expect(companionUnlocked(29,30,false)).toBe(false);
+    expect(companionUnlocked(30,30,false)).toBe(true);
+    expect(companionUnlocked(1,30,true)).toBe(true);
+  });
+});
+
+describe('progressive list reveal', () => {
+  it('hides future quests until level/region unlock, keeps claimed/progress', () => {
+    expect(questVisible(20, 10, false, 0, true)).toBe(false);
+    expect(questVisible(20, 20, false, 0, true)).toBe(true);
+    expect(questVisible(1, 60, false, 0, false)).toBe(false); // main: region locked
+    expect(questVisible(1, 5, false, 0, true)).toBe(true);
+    expect(questVisible(60, 1, true, 0, false)).toBe(true);
+    expect(questVisible(60, 1, false, 1, false)).toBe(true);
+  });
+  it('shows unlocked plus only the next locked entry', () => {
+    expect(visibleWithNextLocked([1,2,3,4], n => n <= 2)).toEqual([1,2,3]);
+    expect(visibleWithNextLocked([1,2,3], () => false)).toEqual([1]);
+    expect(visibleWithNextLocked([1,2], () => true)).toEqual([1,2]);
   });
 });
