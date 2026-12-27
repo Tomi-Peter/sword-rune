@@ -233,3 +233,4 @@
 - 검증: 단위 40/40 PASS(신규 END-001 폐허 2건), Playwright qa_phase8b.py 390×844 — 잠금 시 이동 차단, 해금 후 폐허 진입·POI 11종·목표 표시, 월드맵 7노드 가로 overflow 0, 폐허 전투 승리, 저장/새로고침 유지, 콘솔 에러 0. qa_sweep 3라운드 이슈 0. 스크린샷 phase1/qa/phase8-ruins-*.png(로컬), 결과 JSON develop 포함.
 - 미확인/잔여: ChatGPT 독립 QA·Tomi 실기기 확인, 신규 Lv1→Lv60 성장 페이싱 실측(허들 상향 후 도달 시간), 각성 본구현(8-D), 다음 지역(별빛 고원 Lv70대 제안)은 폐허 검증 후 착수, NET-001 2클라이언트/Auth RLS. 릴리스 BLOCKED 유지.
 - 배포: gh-pages 49354ce9, develop c303989e. ?r=78 라이브 해시 확인은 Pages 반영 후 d76dd548… 일치 여부로 기록.
+- 라이브 확인: https://tomi-peter.github.io/sword-rune/?r=78 HTTP 200, 라이브/로컬 SHA-256 d76dd548… 일치. main 문서 커밋 8c9fb811.
