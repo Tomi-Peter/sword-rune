@@ -1360,7 +1360,7 @@ class GameScene extends Phaser.Scene {
     const b = document.getElementById('potionBtn') as HTMLButtonElement | null; if (!b) return;
     const id = this.bestHpPotionId(); const def = consumableById(id)!;
     const cd = Math.max(0, Math.ceil((this.potionCooldownUntil - Date.now()) / 1000));
-    b.innerHTML = `<span class="ic"><svg viewBox="0 0 48 48"><path d="M20 6h8v6l4 6v20a4 4 0 01-4 4h-8a4 4 0 01-4-4V18l4-6z" fill="${def.color}" stroke="#ffe9b0" stroke-width="2"/></svg></span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : this.potionCount(id) + '개'}</span>`;
+    b.innerHTML = `<span class="ic potionQuickIc">${this.potionIconSvg(id)}</span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : this.potionCount(id) + '개'}</span>`;
     b.disabled = this.potionCount(id) <= 0;
     b.setAttribute('aria-label', `${def.name} ${this.potionCount(id)}개 보유, 눌러서 사용`);
   }
@@ -1696,9 +1696,43 @@ class GameScene extends Phaser.Scene {
         <circle cx="11" cy="14" r="2.4" fill="${c}" stroke="${O}" stroke-width="1.2"/><circle cx="37" cy="14" r="2.4" fill="${c}" stroke="${O}" stroke-width="1.2"/>
         <circle cx="24" cy="31" r="11" fill="rgba(20,14,6,.28)" stroke="${a}" stroke-width="1.6"/>${emblem(24, 31)}`;
     }
-    const defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>`;
-    const glow = aura ? `<circle cx="24" cy="24" r="21" fill="${aura}" opacity=".22"/><circle cx="24" cy="24" r="21" fill="none" stroke="${aura}" stroke-width="1.4" opacity=".5"/>` : '';
-    return `<svg viewBox="0 0 48 48" aria-hidden="true">${defs}${glow}${body}</svg>`;
+    const defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.28" stop-color="${c}"/><stop offset="0.72" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient><radialGradient id="${gid}g" cx="0.5" cy="0.42" r="0.55"><stop offset="0" stop-color="${aura || a}" stop-opacity=".38"/><stop offset="0.7" stop-color="${aura || a}" stop-opacity=".14"/><stop offset="1" stop-color="${aura || a}" stop-opacity="0"/></radialGradient></defs>`;
+    const glow = `<circle cx="24" cy="23" r="22" fill="url(#${gid}g)"/>` + (aura ? `<circle cx="24" cy="23" r="21.5" fill="none" stroke="${aura}" stroke-width="1.3" opacity=".45"/>` : '');
+    const shadow = `<ellipse cx="24" cy="45" rx="15" ry="3" fill="rgba(0,0,0,.35)"/>`;
+    const sparkle = (grade === '전설' || grade === '신화' || grade === '영웅')
+      ? `<path d="M40 6 l1.4 3.6 3.6 1.4 -3.6 1.4 L40 16 l-1.4-3.6 -3.6-1.4 3.6-1.4 Z" fill="#fff3c4" opacity=".95"/><path d="M8 12 l1 2.6 2.6 1 -2.6 1 L8 19.2 7 16.6 4.4 15.6 7 14.6 Z" fill="#fff" opacity=".8"/>` : '';
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">${defs}${glow}${shadow}${body}${sparkle}</svg>`;
+  }
+  // Potion bottle icons: distinct silhouettes per kind (round belly / tall
+  // flask / ornate large bottle), glass highlight, liquid gradient, bubbles.
+  potionIconSvg(id: string): string {
+    const O = '#2a1608';
+    if (id === 'mpPotion') return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pmp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+      <ellipse cx="24" cy="45" rx="11" ry="2.6" fill="rgba(0,0,0,.35)"/>
+      <rect x="20" y="3" width="8" height="7" rx="2" fill="#b98a52" stroke="${O}" stroke-width="1.8"/>
+      <path d="M20.5 10 h7 v6 l6.5 12 a9 9 0 0 1 -8 13.4 h-4 a9 9 0 0 1 -8-13.4 L20.5 16 Z" fill="rgba(190,225,255,.35)" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M16.4 27 l3.4-6.4 h8.4 l3.4 6.4 a7.4 7.4 0 0 1 -6.6 11 h-2 a7.4 7.4 0 0 1 -6.6-11 Z" fill="url(#pmp)"/>
+      <path d="M24 25 l1.7 3.6 3.8.5 -2.8 2.6.7 3.8 -3.4-1.9 -3.4 1.9.7-3.8 -2.8-2.6 3.8-.5 Z" fill="#eaf7ff" stroke="${O}" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M18.6 18 C 17 24 17.4 30 19.6 35" fill="none" stroke="#fff" stroke-width="2.6" opacity=".75" stroke-linecap="round"/>
+      <circle cx="29" cy="34" r="1.7" fill="#cfeaff" opacity=".9"/><circle cx="20" cy="38" r="1.3" fill="#cfeaff" opacity=".8"/></svg>`;
+    if (id === 'hpPotionL') return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="phpl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8a"/><stop offset="1" stop-color="#c81e3a"/></linearGradient></defs>
+      <ellipse cx="24" cy="45.5" rx="14" ry="2.8" fill="rgba(0,0,0,.35)"/>
+      <path d="M24 1.5 l2.6 3.4 -2.6 3.4 -2.6-3.4 Z" fill="#ffd97a" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>
+      <rect x="19" y="8" width="10" height="6" rx="2" fill="#8a5a24" stroke="${O}" stroke-width="1.8"/>
+      <path d="M19.5 14 h9 l3.5 6 a15.5 13.5 0 1 1 -16 0 Z" fill="rgba(255,215,200,.35)" stroke="${O}" stroke-width="2.1" stroke-linejoin="round"/>
+      <path d="M13.4 26 a12.6 10.8 0 1 0 21.2 0 Z" fill="url(#phpl)"/>
+      <path d="M10.6 24.5 h26.8" stroke="#ffd97a" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M22.2 29 h3.6 v3.4 h3.4 v3.6 h-3.4 v3.4 h-3.6 V36 h-3.4 v-3.6 h3.4 Z" fill="#fff" stroke="${O}" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M14.5 21 C 12.6 27 13.4 33.5 16.4 38" fill="none" stroke="#fff" stroke-width="2.8" opacity=".8" stroke-linecap="round"/>
+      <circle cx="31" cy="33" r="1.8" fill="#ffd9d2" opacity=".9"/><circle cx="18" cy="39.5" r="1.4" fill="#ffd9d2" opacity=".85"/></svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="php" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#d92c3a"/></linearGradient></defs>
+      <ellipse cx="24" cy="45" rx="12.5" ry="2.7" fill="rgba(0,0,0,.35)"/>
+      <rect x="20" y="4" width="8" height="7" rx="2" fill="#b98a52" stroke="${O}" stroke-width="1.8"/>
+      <path d="M20.5 11 h7 l2.6 5.4 a14 13 0 1 1 -12.2 0 Z" fill="rgba(255,220,205,.35)" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M14.6 25.5 a11.2 10.2 0 1 0 18.8 0 Z" fill="url(#php)"/>
+      <path d="M24 36.6 c-4.6-3.4-7-5.9-7-8.6 a3.9 3.9 0 0 1 7-2.4 a3.9 3.9 0 0 1 7 2.4 c0 2.7-2.4 5.2-7 8.6 Z" fill="#fff" stroke="${O}" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M15.8 20 C 14.4 26 15.2 32 17.8 36.4" fill="none" stroke="#fff" stroke-width="2.7" opacity=".8" stroke-linecap="round"/>
+      <circle cx="30.5" cy="32" r="1.7" fill="#ffd9d2" opacity=".9"/><circle cx="19" cy="38.6" r="1.3" fill="#ffd9d2" opacity=".85"/></svg>`;
   }
   bindUi(): void {
     const title = document.getElementById('titleScreen');
@@ -2884,7 +2918,7 @@ class GameScene extends Phaser.Scene {
       </div>
       <div class="bagSectionLabel">소모품 · 물약</div><div class="potionRow">${CONSUMABLES.filter(c => this.save.level >= c.unlockLevel || this.potionCount(c.id) > 0).map(c => `
         <div class="potionCell">
-          <span class="potionIc" style="background:${c.color}"></span>
+          <span class="potionIc">${this.potionIconSvg(c.id)}</span>
           <span class="potionNm">${c.name}<small>${c.desc} · ${this.potionCount(c.id)}개</small></span>
           <button class="potionUse" data-potion-use="${c.id}" ${this.potionCount(c.id) > 0 ? '' : 'disabled'}>사용</button>
           <button class="potionBuy" data-potion-buy="${c.id}">${c.price}G 구매</button>
