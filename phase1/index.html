@@ -562,6 +562,25 @@
 .skillTreeCanvas .treeLine.off{stroke:rgba(233,223,200,.55);stroke-width:2;stroke-dasharray:1 7}
 .skillTreeCanvas .treeLineHi{stroke:rgba(255,246,214,.85);stroke-width:1;stroke-dasharray:10 20;opacity:.7}
 </style>
+<style>
+/* r113 reference rule: small square boxes, straight thin connectors,
+   dashed locked lines, MAX ribbon, detail on top. No curves/thick lines. */
+.skillTreeCanvas{height:950px}
+.skillTreeCanvas .treeNode2{width:50px;min-height:50px;padding:3px 1px 2px;border-radius:8px;border-width:2px}
+.skillTreeCanvas .treeNode2.capstone{width:56px;min-height:56px}
+.skillTreeCanvas .treeNode2.capstone .treeIc2{width:28px;height:28px}
+.skillTreeCanvas .treeIc2{width:25px;height:25px}
+.skillTreeCanvas .treeIc2 svg{width:21px;height:21px}
+.skillTreeCanvas .treeRank{font-size:10.5px}
+.skillTreeCanvas .treeNode2 b{font-size:9px}
+.treeNode2.detailNode{width:50px;min-height:56px}
+.skillTreeCanvas .treeLine{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.skillTreeCanvas .treeLine.on.active{stroke:#c97a2e;stroke-width:2.5;filter:none}
+.skillTreeCanvas .treeLine.on.next{stroke:#e8d9b0;stroke-width:2;stroke-dasharray:5 4;filter:none}
+.skillTreeCanvas .treeLine.off{stroke:rgba(233,223,200,.5);stroke-width:1.6;stroke-dasharray:4 4}
+@media (max-height:760px){.skillTreeCanvas{height:900px}}
+@media (max-width:360px){.skillTreeCanvas .treeNode2{width:48px}.skillTreeCanvas .treeNode2.capstone{width:54px}}
+</style>
 </head>
 <body class="title-on">
 <div id="game"></div>

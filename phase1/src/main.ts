@@ -1709,6 +1709,46 @@ class GameScene extends Phaser.Scene {
       p_deadeye: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".5"/>',
       p_tailwind: '<path d="M3 8h11a3 3 0 10-3-3M2 13h15a3 3 0 11-3 3M4 18h10"/>',
       p_moonarrow: '<path d="M19 4a8 8 0 10 1 12A9 9 0 0119 4zM5 19L17 7M14 4l6 6"/>',
+      chargeblade: '<path d="M4 12h13M13 6l6 6-6 6M4 7l5 5-5 5"/>',
+      swordwave: '<path d="M3 8c4-3 8 3 12 0M3 13c4-3 8 3 12 0M3 18c4-3 8 3 12 0M18 5l3 7-3 7"/>',
+      bloodoath: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10zM12 7v7M8.5 10.5h7"/>',
+      heavensword: '<path d="M12 3v13M8 8l4-5 4 5M7 16h10M9 21l3-3 3 3"/>',
+      chainlightning: '<path d="M13 3L6 13h5l-2 8 8-11h-5z"/>',
+      icespear: '<path d="M5 19L17 7M17 7l-6 1M17 7l-1 6M8 8l3 3M5 13l3 3"/>',
+      manaspring: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3"/>',
+      meteorshower: '<circle cx="17" cy="17" r="3.5"/><circle cx="9" cy="18" r="2.5"/><path d="M14 14L5 5M17 13L11 4M7 15L3 9"/>',
+      earthslam: '<path d="M4 18h16M7 18l3-6 2 4 3-7 2 9M12 3v4"/>',
+      wallcharge: '<path d="M5 21V8l4 3V8l4 3V8l4 3v10zM3 13h6M6 10l3 3-3 3"/>',
+      dawnprayer: '<path d="M6 20a6 6 0 0112 0M4 20h16M12 8V4M12 4l-2 2M12 4l2 2"/>',
+      lighthousejudge: '<path d="M9 21l1.5-11h3L15 21M8 21h8M5 7l4 1M19 7l-4 1M12 3l1.5 3h-3z"/>',
+      rapidshot: '<path d="M3 18L16 5M13 4h5v5M3 12L12 3M9 3h4v4M9 21L20 10M16 10h4v4"/>',
+      poisonarrow: '<path d="M4 20L18 6M14 5h5v5M9 15c2 0 4 2 4 4M6 12c3 0 5 2 6 5"/>',
+      snaretrap: '<path d="M4 18a8 6 0 0116 0M4 18h16M8 14l2 4M16 14l-2 4M12 12v6"/>',
+      starsnipe: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="12" cy="11" r="1.5"/>',
+      p_bladedance: '<path d="M20 12a8 8 0 11-2.3-5.6M20 3v5h-5M12 9v6M9 12h6"/>',
+      p_stonebody: '<path d="M6 20l2-12h8l2 12zM6 20h12M10 12h4"/>',
+      p_parry: '<path d="M5 5l10 10M19 5L9 15M15 19l4-4M5 19l4-4"/>',
+      p_berserk: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10zM7 4l3 4M17 4l-3 4"/>',
+      p_windstep2: '<path d="M3 9h11M2 14h15M5 19h8M17 6l4 4-4 4"/>',
+      p_dawnchampion: '<circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M18 6l-2 2"/>',
+      p_flameheart: '<path d="M12 21a5 5 0 005-5c0-3-2-5-5-8-3 3-5 5-5 8a5 5 0 005 5zM12 14s-2-1.3-2-2.8A1.4 1.4 0 0112 10a1.4 1.4 0 012 1.2C14 12.7 12 14 12 14z"/>',
+      p_frostbody: '<path d="M12 3v18M6 6l12 12M18 6L6 18M12 7l-2-2M12 7l2-2"/>',
+      p_runicshield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM12 8l3 4-3 4-3-4z"/>',
+      p_stormmind: '<path d="M13 3L6 13h5l-2 8 8-11h-5zM4 5l2 2M20 5l-2 2"/>',
+      p_swiftchant: '<path d="M4 8h10M3 13h14M5 18h8M18 5l3 3-3 3"/>',
+      p_dawnsage: '<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM12 8l1 2.5L15.5 11 13 12l-1 2.5L11 12 8.5 11 11 10.5z"/>',
+      p_ironwall: '<path d="M4 21V9h4V6h4v3h4V6h4v15zM4 15h16M8 9v6M16 9v6"/>',
+      p_giantheart: '<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>',
+      p_thorns: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM8 8l-2-2M16 8l2-2M12 7V4"/>',
+      p_sacredward: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM12 8v7M8.5 11.5h7"/>',
+      p_heavystep: '<path d="M7 20V10a3 3 0 016 0v10M7 20h10M17 20v-6"/>',
+      p_lighthousekeeper: '<path d="M9 21l1.5-12h3L15 21M8 21h8M12 4a2 2 0 102 2M6 6l3 1M18 6l-3 1"/>',
+      p_windarrow: '<path d="M4 20C10 14 15 9 20 4M20 4h-6M20 4v6M3 9h8M3 14h6"/>',
+      p_foreststep: '<path d="M12 21v-8M12 13c-4 0-7-3-7-8 5 0 7 3 7 8zM12 11c0-4 2-7 7-7 0 5-3 7-7 7z"/>',
+      p_leatherward: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM8 10h8M8 14h8"/>',
+      p_hawkeye2: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r=".6"/>',
+      p_wildvital: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10zM5 21c2-1 4-1 7 0 3-1 5-1 7 0"/>',
+      p_dawnranger: '<path d="M6 20a6 6 0 0112 0M4 20h16M5 19L17 7M14 4l6 6-3 1-4-4z"/>',
       basic: '<path d="M5 19L17 7M14 4l6 6-3 1-4-4zM5 15l4 4"/>',
     };
     return `<svg viewBox="0 0 24 24">${paths[id] ?? '<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>'}</svg>`;
@@ -2898,12 +2938,18 @@ class GameScene extends Phaser.Scene {
       const passives = PASSIVES.filter(k => k.classId === this.save.classId);
       type Node = { id: string; name: string; desc: string; kind: 'active' | 'passive';
         index: number; branch: number; capstone: boolean; meta: string; x: number; y: number };
+      // r113 reference structure: small square boxes in 3 columns,
+      // straight connectors, bottom root -> capstone at the very top.
       const pos: Record<string, [number, number]> = {
-        'active-1': [50, 93], 'active-0': [26, 80], 'active-2': [74, 80],
-        'passive-0': [16, 67], 'passive-2': [50, 67], 'passive-1': [84, 67],
-        'passive-3': [16, 54], 'passive-5': [50, 54], 'passive-4': [84, 54],
-        'passive-6': [16, 41], 'passive-7': [50, 41], 'passive-8': [84, 41],
-        'passive-9': [32, 28], 'passive-10': [68, 28], 'active-3': [50, 13],
+        'active-1': [50, 95], 'active-0': [26, 85.2], 'active-2': [74, 85.2],
+        'passive-0': [18, 75.4], 'passive-2': [50, 75.4], 'passive-1': [82, 75.4],
+        'passive-3': [18, 65.6], 'passive-5': [50, 65.6], 'passive-4': [82, 65.6],
+        'passive-6': [18, 55.8], 'passive-7': [50, 55.8], 'passive-8': [82, 55.8],
+        'passive-9': [18, 46], 'active-4': [50, 46], 'passive-10': [82, 46],
+        'passive-11': [18, 36.2], 'active-5': [50, 36.2], 'passive-12': [82, 36.2],
+        'active-6': [18, 26.4], 'passive-13': [50, 26.4], 'passive-14': [82, 26.4],
+        'passive-15': [18, 16.6], 'active-7': [50, 16.6], 'passive-16': [82, 16.6],
+        'active-3': [50, 6.8],
       };
       const nodes: Node[] = [
         ...actives.map((k, i): Node => ({ id: k.id, name: k.name, desc: k.desc,
@@ -2956,8 +3002,6 @@ class GameScene extends Phaser.Scene {
       const nodeHtml = (n: Node) => {
         const lv = this.save.skillLevels[n.id] ?? 0;
         const st = stateOf(n);
-        const equipped = (n.kind === 'active' ? this.save.equippedActive
-          : this.save.equippedPassive).includes(n.id);
         return `<button class="treeNode2 branch${n.branch} ${st} ${n.capstone ? 'capstone' : ''} ${sel.id === n.id ? 'selected' : ''}"
           style="left:${n.x}%;top:${n.y}%" data-skill-node="${n.id}" data-tier="${skillTreeTier(n.kind, n.index)}"
           aria-label="${n.name} ${lv}/${MAX_SKILL_LEVEL}">
@@ -2965,8 +3009,6 @@ class GameScene extends Phaser.Scene {
           ${st === 'locked' ? '<span class="lockBadge">🔒</span>' : ''}
           <span class="treeIc2">${this.skillIconSvg(n.id)}</span>
           <span class="treeRank">${lv}/${MAX_SKILL_LEVEL}</span>
-          <b>${n.name}</b>
-          ${equipped ? '<span class="eqBadge">장착</span>' : ''}
         </button>`;
       };
       const links = nodes.map(n => {
@@ -2975,17 +3017,12 @@ class GameScene extends Phaser.Scene {
         const st = stateOf(n);
         const learned = (this.save.skillLevels[n.id] ?? 0) >= 1;
         const cls = st === 'locked' ? 'off' : learned ? 'on active' : 'on next';
-        // Smooth S-curve like the reference tree: leave the parent
-        // vertically, bend once in the middle, enter the child vertically.
-        // Endpoints stop at the node box edges (parent top edge ->
-        // child bottom edge) so lines never cross over the boxes.
-        const y1 = pre.y - (pre.capstone ? 5.4 : 5.0);
-        const y2 = n.y + (n.capstone ? 5.4 : 5.0);
-        const midY = (y1 + y2) / 2;
-        const d = `M ${pre.x} ${y1} C ${pre.x} ${midY}, ${n.x} ${midY}, ${n.x} ${y2}`;
-        return `<path d="${d}" class="treeLineShadow ${cls}"/>`
-          + `<path d="${d}" class="treeLine ${cls}"/>`
-          + (cls === 'on active' ? `<path d="${d}" class="treeLineHi"/>` : '');
+        // Reference rule: straight connectors only (no curves, no thick
+        // lines), ending at the box edges so they never cross the boxes.
+        const y1 = pre.y - (pre.capstone ? 3.4 : 3.0);
+        const y2 = n.y + (n.capstone ? 3.4 : 3.0);
+        const d = `M ${pre.x} ${y1} L ${n.x} ${y2}`;
+        return `<path d="${d}" class="treeLine ${cls}"/>`;
       }).join('');
       const selLv = this.save.skillLevels[sel.id] ?? 0;
       const selPre = prereqOf(sel);

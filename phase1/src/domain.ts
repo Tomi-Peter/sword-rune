@@ -248,7 +248,8 @@ export function dungeonReward(clears: number): { gold: number; exp: number; esse
 export function buildPresetOrder(preset: string, skillIds: string[]): string[] {
   // skillIds are class actives in data order: [aoe-ish, single, sustain, advanced] for every class
   const order = preset === 'single' ? [1, 3, 0, 2] : preset === 'survival' ? [2, 0, 1, 3] : [0, 3, 1, 2];
-  return order.map(i => skillIds[i]).filter(Boolean);
+  const rest = skillIds.map((_, i) => i).filter(i => !order.includes(i));
+  return [...order, ...rest].map(i => skillIds[i]).filter(Boolean);
 }
 
 // ---------- Phase 6.9 gameplay polish ----------
@@ -467,27 +468,43 @@ export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
 // already learned a node keep levelling it. New passive[2..4] start
 // unlearned; save skillLevels/SP/presets stay compatible.
 export type SkillNodeKind = 'active' | 'passive';
-// r112: 15 nodes/class (4 active + 11 passive), 7 tiers bottom->top.
-//   tier6:                active[3] capstone (needs advancement)
-//   tier5:        passive[9]        passive[10]
-//   tier4:   passive[6]  passive[7]  passive[8]
-//   tier3:   passive[3]  passive[5]  passive[4]
-//   tier2:   passive[0]  passive[2]  passive[1]
+// r113: 25 nodes/class (8 active + 17 passive), 10 tiers bottom->top.
+// Reference structure only: small square boxes, straight connectors,
+// dashed locked lines, MAX ribbon, detail panel on top.
+//   tier9:                active[3] capstone (needs advancement)
+//   tier8:   passive[15]  active[7]   passive[16]
+//   tier7:   active[6]    passive[13] passive[14]
+//   tier6:   passive[11]  active[5]   passive[12]
+//   tier5:   passive[9]   active[4]   passive[10]
+//   tier4:   passive[6]   passive[7]  passive[8]
+//   tier3:   passive[3]   passive[5]  passive[4]
+//   tier2:   passive[0]   passive[2]  passive[1]
 //   tier1:        active[0]        active[2]
 //   tier0:                active[1] root
+// Prereqs gate first learning only, so existing saves keep levelling
+// nodes they already learned (incl. the capstone).
 export function skillTreeBranch(kind: SkillNodeKind, index: number): number {
-  if (kind === 'active') return index === 0 ? 0 : index === 2 ? 2 : 1;
-  return [0, 3, 6, 9].includes(index) ? 0 : [1, 4, 8, 10].includes(index) ? 2 : 1;
+  if (kind === 'active') return index === 0 || index === 6 ? 0 : index === 2 ? 2 : 1;
+  return [0, 3, 6, 9, 11, 15].includes(index) ? 0
+    : [1, 4, 8, 10, 12, 14, 16].includes(index) ? 2 : 1;
 }
 export function skillTreeTier(kind: SkillNodeKind, index: number): number {
-  if (kind === 'active') return index === 1 ? 0 : index === 3 ? 6 : 1;
-  return index <= 2 ? 2 : index <= 5 ? 3 : index <= 8 ? 4 : 5;
+  if (kind === 'active') {
+    return index === 1 ? 0 : index === 3 ? 9 : index === 4 ? 5
+      : index === 5 ? 6 : index === 6 ? 7 : index === 7 ? 8 : 1;
+  }
+  return index <= 2 ? 2 : index <= 5 ? 3 : index <= 8 ? 4
+    : index <= 10 ? 5 : index <= 12 ? 6 : index <= 14 ? 7 : 8;
 }
 export function skillTreePrereq(kind: SkillNodeKind, index: number):
   { kind: SkillNodeKind; index: number } | null {
   if (kind === 'active') {
     if (index === 0 || index === 2) return { kind: 'active', index: 1 };
-    if (index === 3) return { kind: 'passive', index: 7 };
+    if (index === 3) return { kind: 'active', index: 7 };
+    if (index === 4) return { kind: 'passive', index: 7 };
+    if (index === 5) return { kind: 'active', index: 4 };
+    if (index === 6) return { kind: 'passive', index: 11 };
+    if (index === 7) return { kind: 'passive', index: 13 };
     return null;
   }
   const pre: Record<number, { kind: SkillNodeKind; index: number }> = {
@@ -496,7 +513,10 @@ export function skillTreePrereq(kind: SkillNodeKind, index: number):
     4: { kind: 'passive', index: 1 }, 5: { kind: 'passive', index: 2 },
     6: { kind: 'passive', index: 3 }, 7: { kind: 'passive', index: 5 },
     8: { kind: 'passive', index: 4 }, 9: { kind: 'passive', index: 6 },
-    10: { kind: 'passive', index: 8 },
+    10: { kind: 'passive', index: 8 }, 11: { kind: 'passive', index: 9 },
+    12: { kind: 'passive', index: 10 }, 13: { kind: 'active', index: 5 },
+    14: { kind: 'passive', index: 12 }, 15: { kind: 'active', index: 6 },
+    16: { kind: 'passive', index: 14 },
   };
   return pre[index] ?? null;
 }
