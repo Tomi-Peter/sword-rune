@@ -818,3 +818,7 @@ export function bountyTarget(kind: 'daily' | 'weekly', key: string, unlockedRegi
 - 기존 지역 수치·기존 EXP 공식(Lv≤100)·기존 스킬트리·기존 아이템·스킬 25노드·전직 조건 변경 없음.
 - 실제 플레이·TTK 실측·실기기 검증 없음(모두 모델·계산값).
 - `server/`·루트 `src/main.ts`(구 사본)·`gh-pages` 변경 없음.
+
+
+## 개정 기록 — 2026-12-27 Tomi 몬스터 총수 96종 목표
+- 현재 83종(13지역, 보스 15 포함)에서 추가 13 고유 ID를 목표로 한다. 기존 Lv.100~200 31종 및 이전 52종은 보존. 세부 지역 배분/난이도/EXP/드롭은 [MONSTER_ROSTER_OVERHAUL 최신 목표](MONSTER_ROSTER_OVERHAUL_20261227.md)에서 계획하고 END-001 기존 범위 승인 후 구현. 개정 전/기존 스펙의 수치·ID를 임의 덮어쓰지 않는다. 실제 추가 구현 NOT_TESTED.

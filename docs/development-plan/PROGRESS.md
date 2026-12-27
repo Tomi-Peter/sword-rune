@@ -631,3 +631,8 @@
 - Tomi 결정: 길 중심 시안은 탐험/현장 전투/지역지도 기준에서 제외, 기존 자유 이동/각 방위 조우·동일 필드 전투·복귀·사용자 목적지 우선 유지. [공통 디자인 제0.1절](DESIGN_SYSTEM.md)에 7개 원본 등록: 자유 이동·전투, 13지역 2보드, 지도, 월드 오브젝트, 방향별 전투, 메뉴. 기존 B안 색/재질 및 역사적 기록 보존.
 - develop 00688d1d(r121) 직접 확인: REGIONS 13, MONSTERS 83, Poi.kind 10, obj/prop 14 문자열 키. [월드 오브젝트 분류/목록](WORLD_OBJECT_REFERENCE_20261227.md), [배경](BACKGROUND_ART_REFERENCE_20261227.md), [지도](MAP_DESIGN_REFERENCE_20261227.md), [몬스터 로스터](MONSTER_ROSTER_OVERHAUL_20261227.md) 연결. 카탈로그는 대표 아트이며 실제 개별 에셋 83종/모든 지역 변형 제작 완료 아님; 13 NPC·stump 등 개별 제작/현행 검수 후 적용. r120/121 구현분/기존 Batch 상태·선행 승인 유지.
 - 코드·이미지 런타임 에셋·배포·사용자 저장·QA/BACKLOG 상태 변경 없음. 시안/디자인 기준 업데이트, 실기기 NOT_TESTED. Muse는 기존 2.17과 현재 작업에서 개방형 기준을 읽고 단계별 영향/누락/범위 승인 후 진행. 전체 그래픽 교체·엔진/좌표/스탯/기믹 변경 승인 아님.
+
+
+### 2026-12-27 — Tomi / ChatGPT: 몬스터 96종 목표 개정
+- develop c7694a94 실제 MONSTERS 83 정의(비보스 68·보스 15), REGIONS 13 확인. Tomi 목표 96종(+13). 기본 배분안 각 지역 신규 일반/특수 몬스터 1종은 제안일 뿐; 상세 스펙/분포/밸런스는 Muse 설계 및 Tomi 승인 후 진행.
+- 기존 MONSTER_ROSTER_OVERHAUL 최신 목표, DESIGN_SYSTEM/MASTER/오브젝트/LEVEL_200/ROADMAP 기존 END-001 및 2.17에 연결. 기존 83 ID·수치·세이브·아트 배치/Phase/QA 상태 보존. 문서만 갱신, 신규 ID/코드/배포/검증 NOT_TESTED.
