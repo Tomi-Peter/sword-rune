@@ -1685,6 +1685,30 @@ class GameScene extends Phaser.Scene {
       p_hunter: '<path d="M4 20C10 14 15 9 20 4M20 4h-6M20 4v6M6 13l5 5"/>',
       p_windcloak: '<path d="M5 20c0-8 4-14 14-16-1 10-6 15-14 16zM5 20c3-5 7-9 11-12"/>',
       p_forestlife: '<circle cx="12" cy="10" r="3"/><path d="M12 13v8M7 21c1-3 3-4 5-4s4 1 5 4M6 7c2 0 3 1 4 3M18 7c-2 0-3 1-4 3"/>',
+      p_dawnedge: '<path d="M5 19L17 7M14 4l6 6-3 1-4-4zM4 21h16M7 21a5 5 0 0110 0"/>',
+      p_ironwill: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM12 8v8"/>',
+      p_warriorheart: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10zM5 5l14 14"/>',
+      p_critblade: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 18l3 3"/>',
+      p_swiftblade: '<path d="M3 8h10M2 13h14M4 18h8M15 5l6 6-6 6"/>',
+      p_lighthouserune: '<path d="M9 21l1.5-11h3L15 21M8 21h8M12 3l2 4h-4zM5 7l4 1M19 7l-4 1"/>',
+      p_ember: '<path d="M12 21a5 5 0 005-5c0-3-2-5-5-8-3 3-5 5-5 8a5 5 0 005 5zM12 3v3"/>',
+      p_frostward: '<path d="M12 3v18M5 7l14 10M19 7L5 17M12 3l-2 3M12 3l2 3"/>',
+      p_manaheart: '<circle cx="12" cy="12" r="8"/><path d="M12 17s-4-2.6-4-5.5A2.3 2.3 0 0112 10a2.3 2.3 0 014 1.5C16 14.4 12 17 12 17z"/>',
+      p_arcaneeye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+      p_galecast: '<path d="M3 8h11a3 3 0 10-3-3M2 13h15a3 3 0 11-3 3M4 18h7M17 4l3 3-3 3"/>',
+      p_starrune: '<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/><circle cx="12" cy="12" r="2"/>',
+      p_oath: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 12l2 2 4-4"/>',
+      p_bulwark: '<path d="M4 21V9h4V6h4v3h4V6h4v15zM4 21h16M10 21v-6h4v6"/>',
+      p_shieldedge: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM7 17L17 7"/>',
+      p_aegis: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 8l4 2.2v4.6L12 17l-4-2.2v-4.6z"/>',
+      p_steadfast: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10zM8 21h8"/>',
+      p_dawnwall: '<path d="M4 21V12h16v9M4 21h16M8 12a4 4 0 018 0M12 4V2"/>',
+      p_sharpshot: '<circle cx="12" cy="12" r="8"/><path d="M12 12L20 4M15 4h5v5"/>',
+      p_camouflage: '<path d="M5 20c0-8 4-14 14-16-1 10-6 15-14 16zM5 20c3-5 7-9 11-12M8 14h.1M14 8h.1"/>',
+      p_wildheart: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10zM7 6c1-2 3-3 5-3"/>',
+      p_deadeye: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".5"/>',
+      p_tailwind: '<path d="M3 8h11a3 3 0 10-3-3M2 13h15a3 3 0 11-3 3M4 18h10"/>',
+      p_moonarrow: '<path d="M19 4a8 8 0 10 1 12A9 9 0 0119 4zM5 19L17 7M14 4l6 6"/>',
       basic: '<path d="M5 19L17 7M14 4l6 6-3 1-4-4zM5 15l4 4"/>',
     };
     return `<svg viewBox="0 0 24 24">${paths[id] ?? '<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>'}</svg>`;
@@ -2875,9 +2899,11 @@ class GameScene extends Phaser.Scene {
       type Node = { id: string; name: string; desc: string; kind: 'active' | 'passive';
         index: number; branch: number; capstone: boolean; meta: string; x: number; y: number };
       const pos: Record<string, [number, number]> = {
-        'active-1': [50, 92], 'active-0': [24, 74], 'active-2': [76, 74],
-        'passive-0': [16, 55], 'passive-2': [50, 55], 'passive-1': [84, 55],
-        'passive-3': [28, 36], 'passive-4': [72, 36], 'active-3': [50, 15],
+        'active-1': [50, 93], 'active-0': [26, 80], 'active-2': [74, 80],
+        'passive-0': [16, 67], 'passive-2': [50, 67], 'passive-1': [84, 67],
+        'passive-3': [16, 54], 'passive-5': [50, 54], 'passive-4': [84, 54],
+        'passive-6': [16, 41], 'passive-7': [50, 41], 'passive-8': [84, 41],
+        'passive-9': [32, 28], 'passive-10': [68, 28], 'active-3': [50, 13],
       };
       const nodes: Node[] = [
         ...actives.map((k, i): Node => ({ id: k.id, name: k.name, desc: k.desc,
@@ -2953,8 +2979,8 @@ class GameScene extends Phaser.Scene {
         // vertically, bend once in the middle, enter the child vertically.
         // Endpoints stop at the node box edges (parent top edge ->
         // child bottom edge) so lines never cross over the boxes.
-        const y1 = pre.y - (pre.capstone ? 8.6 : 7.8);
-        const y2 = n.y + (n.capstone ? 8.6 : 7.8);
+        const y1 = pre.y - (pre.capstone ? 5.4 : 5.0);
+        const y2 = n.y + (n.capstone ? 5.4 : 5.0);
         const midY = (y1 + y2) / 2;
         const d = `M ${pre.x} ${y1} C ${pre.x} ${midY}, ${n.x} ${midY}, ${n.x} ${y2}`;
         return `<path d="${d}" class="treeLineShadow ${cls}"/>`

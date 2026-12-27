@@ -467,25 +467,36 @@ export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
 // already learned a node keep levelling it. New passive[2..4] start
 // unlearned; save skillLevels/SP/presets stay compatible.
 export type SkillNodeKind = 'active' | 'passive';
+// r112: 15 nodes/class (4 active + 11 passive), 7 tiers bottom->top.
+//   tier6:                active[3] capstone (needs advancement)
+//   tier5:        passive[9]        passive[10]
+//   tier4:   passive[6]  passive[7]  passive[8]
+//   tier3:   passive[3]  passive[5]  passive[4]
+//   tier2:   passive[0]  passive[2]  passive[1]
+//   tier1:        active[0]        active[2]
+//   tier0:                active[1] root
 export function skillTreeBranch(kind: SkillNodeKind, index: number): number {
   if (kind === 'active') return index === 0 ? 0 : index === 2 ? 2 : 1;
-  return index === 0 || index === 3 ? 0 : index === 1 || index === 4 ? 2 : 1;
+  return [0, 3, 6, 9].includes(index) ? 0 : [1, 4, 8, 10].includes(index) ? 2 : 1;
 }
 export function skillTreeTier(kind: SkillNodeKind, index: number): number {
-  if (kind === 'active') return index === 1 ? 0 : index === 3 ? 4 : 1;
-  return index <= 2 ? 2 : 3;
+  if (kind === 'active') return index === 1 ? 0 : index === 3 ? 6 : 1;
+  return index <= 2 ? 2 : index <= 5 ? 3 : index <= 8 ? 4 : 5;
 }
 export function skillTreePrereq(kind: SkillNodeKind, index: number):
   { kind: SkillNodeKind; index: number } | null {
   if (kind === 'active') {
     if (index === 0 || index === 2) return { kind: 'active', index: 1 };
-    if (index === 3) return { kind: 'passive', index: 2 };
+    if (index === 3) return { kind: 'passive', index: 7 };
     return null;
   }
-  if (index === 0) return { kind: 'active', index: 0 };
-  if (index === 1) return { kind: 'active', index: 2 };
-  if (index === 2) return { kind: 'active', index: 1 };
-  if (index === 3) return { kind: 'passive', index: 0 };
-  if (index === 4) return { kind: 'passive', index: 1 };
-  return null;
+  const pre: Record<number, { kind: SkillNodeKind; index: number }> = {
+    0: { kind: 'active', index: 0 }, 1: { kind: 'active', index: 2 },
+    2: { kind: 'active', index: 1 }, 3: { kind: 'passive', index: 0 },
+    4: { kind: 'passive', index: 1 }, 5: { kind: 'passive', index: 2 },
+    6: { kind: 'passive', index: 3 }, 7: { kind: 'passive', index: 5 },
+    8: { kind: 'passive', index: 4 }, 9: { kind: 'passive', index: 6 },
+    10: { kind: 'passive', index: 8 },
+  };
+  return pre[index] ?? null;
 }
