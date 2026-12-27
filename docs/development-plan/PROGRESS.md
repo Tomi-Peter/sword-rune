@@ -312,3 +312,11 @@
 - 검증: 단위 48/48 PASS(물약/부활/보스 준비 신규), Playwright qa_potion.py PASS(시작 3개·사용/쿨다운/구매·부활 전량·보스 미준비 시 주변 몹 타깃, 콘솔 에러 0), 스크린샷 phase1/qa/potion-bag.png.
 - 배포 https://tomi-peter.github.io/sword-rune/?r=91 라이브 해시 일치. 커밋 gh-pages a7acb842, develop 3ed15699, 플랜 main f65546db.
 - 미확인/잔여: ChatGPT 독립 QA·실기기 확인, NET-001. 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — Muse / 모든 메뉴 창 위아래 중앙 정렬 r92 (IMPLEMENTED, ChatGPT/Tomi VERIFIED 대기)
+- 사용자 지시: 모든 창이 아래로 정렬되어 있으니 위아래 중앙 정렬로 변경.
+- 원인: 콘텐츠 높이 맞춤 패널 규칙(#modal{top:auto})으로 메뉴 창이 하단 내비 위에 붙어 있었음.
+- 수정: #modal(캐릭터/가방/동료/퀘스트/온라인/설정)·지도 모달·대화창·장비 상세 시트·짧은 다이얼로그 전부 하단 내비를 제외한 가용 영역의 세로 정중앙에 배치(top:calc((100dvh-62px)/2)+translateY(-50%), 가로 모드 내비 51px 기준). 최대 높이는 가용 영역 안으로 제한해 내비와 겹치지 않음, 내부 스크롤 유지.
+- 검증: 단위 48/48 PASS, Playwright qa_modal_center.py — 390x844/390x720/844x390 전 메뉴 7종+대화창 중심 오차 2px 이내, 상단/하단 내비 침범 0, 가로 overflow 0, 콘솔 에러 0. 스크린샷 phase1/qa/modal-center-quest.png.
+- 배포 https://tomi-peter.github.io/sword-rune/?r=92 HTTP 200, 라이브/로컬 SHA-256 8bb134fa 일치. 커밋 gh-pages 52509cdd, develop 2dd6fe26.
+- 미확인/잔여: ChatGPT 독립 QA·실기기 확인, NET-001. 릴리스 BLOCKED 유지.
