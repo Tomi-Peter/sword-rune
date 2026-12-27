@@ -74,6 +74,18 @@ const $ = (id: string) => document.getElementById(id)!;
 
 export interface ItemInst { uid: string; defId: string; plus: number; optAtk: number; optDef: number; optHp: number; }
 interface CompanionState { recruited: boolean; deployed: boolean; plus: number; hp: number; }
+// QA-042 (ISS-01): an unclaimed offline-hunt settlement is snapshotted into
+// the save so closing the dialog (X/Escape/nav), autosave refreshing
+// lastSeen, or reloading can never erase the reward. Claiming clears the
+// snapshot in the same save mutation that grants it (idempotent, once).
+interface PendingOfflineHunt {
+  token: number; elapsedMs: number; regionId: RegionId; regionName: string;
+  levelBefore: number; itemIds: string[];
+  reward: { minutes: number; huntedMinutes: number; kills: number; eliteKills: number;
+    exp: number; gold: number; essence: number; itemDrops: number;
+    potionDrops: number; potionsUsed: number; stoppedEarly: boolean;
+    levelAfter: number; expAfter: number };
+}
 interface SaveState {
   v: number; level: number; exp: number; gold: number; essence: number; hp: number; mp: number;
   quest: QuestStage; hunt: number; x: number; y: number;
@@ -85,6 +97,7 @@ interface SaveState {
   chestOpened: boolean; lighthouseLit: boolean; sound: boolean;
   quality: 'auto' | 'high' | 'low'; shakeFx: boolean; showFps: boolean;
   idleSince: number; lastSeen: number; autoHunt: boolean; autoBattle?: boolean;
+  pendingOfflineHunt?: PendingOfflineHunt | null;
   // Phase 3
   clearedBosses: Record<string, boolean>; visitedRegions: string[];
   counters: Record<string, number>; claimedQuests: string[]; dailyDate: string;
@@ -125,7 +138,7 @@ const freshSave = (): SaveState => ({
     somi: { recruited: false, deployed: false, plus: 0, hp: 9999 },
   },
   chestOpened: false, lighthouseLit: false, sound: true, quality: 'auto', shakeFx: true, showFps: false,
-  idleSince: Date.now(), lastSeen: Date.now(), autoHunt: false, autoBattle: true,
+  idleSince: Date.now(), lastSeen: Date.now(), autoHunt: false, autoBattle: true, pendingOfflineHunt: null,
   clearedBosses: {}, visitedRegions: ['meadow'], counters: {}, claimedQuests: [],
   dailyDate: dailyKey(), openedChests: [], foundEvents: [], dungeonClears: 0,
   dungeonBestFloor: 0, dungeonUnlockedDiff: 0, endlessBest: 0, companionMode: 'balanced',
@@ -177,6 +190,12 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   s.counters.chestsOpened = s.openedChests.length;
   s.counters.eventsFound = s.foundEvents.length;
   s.counters.dungeonClears = s.dungeonClears;
+  // QA-042: keep a valid unclaimed offline settlement across save versions;
+  // drop malformed snapshots instead of breaking the load.
+  const po = raw.pendingOfflineHunt;
+  s.pendingOfflineHunt = (po && Number.isFinite(po.token) && po.reward
+    && Number.isFinite(po.reward.gold) && Array.isArray(po.itemIds))
+    ? { ...po, itemIds: po.itemIds.filter(id => ITEMS[id]) } : null;
   s.idleSince = raw.idleSince ?? Date.now();
   s.onlineName = raw.onlineName ?? ''; s.onlineFriendCode = raw.onlineFriendCode ?? '';
   s.serverUrl = raw.serverUrl ?? '';
@@ -441,12 +460,26 @@ class GameScene extends Phaser.Scene {
   // r101 offline auto-hunt: elapsed time captured at load / tab return,
   // before any persist() refreshes lastSeen and would erase it.
   offlinePendingMs = 0; offlineToken = 0; hiddenAt = 0;
+  // QA-042: a second offline period that ends while an earlier settlement
+  // is still unclaimed queues behind it instead of overwriting it.
+  deferredOfflineMs = 0; deferredOfflineToken = 0;
+  offlineSettlementOpen = false;
 
   constructor() { super('game'); }
 
   init(data: { save: SaveState }): void {
     this.save = data.save;
-    if (this.save.autoHunt && this.save.lastSeen > 0) {
+    const pending = this.save.pendingOfflineHunt;
+    if (pending) {
+      // QA-042: re-present the exact unclaimed settlement after reload.
+      this.offlinePendingMs = pending.elapsedMs;
+      this.offlineToken = pending.token;
+      // Time since the snapshot was stored is a separate later period.
+      if (this.save.autoHunt && this.save.lastSeen > pending.token) {
+        const later = Math.max(0, Date.now() - this.save.lastSeen);
+        if (later >= 5 * 60000) { this.deferredOfflineMs = later; this.deferredOfflineToken = this.save.lastSeen; }
+      }
+    } else if (this.save.autoHunt && this.save.lastSeen > 0) {
       this.offlinePendingMs = Math.max(0, Date.now() - this.save.lastSeen);
       this.offlineToken = this.save.lastSeen;
     }
@@ -643,7 +676,11 @@ class GameScene extends Phaser.Scene {
       return;
     }
     this.save.x = Math.round(this.hero.x); this.save.y = Math.round(this.hero.y);
-    this.save.lastSeen = Date.now();
+    // QA-042 guard: never advance lastSeen past an offline period that has
+    // not been snapshotted yet (title screen / battle / unopened dialog),
+    // or the pending settlement would silently shrink to zero.
+    const unsnapshotted = this.offlinePendingMs >= 5 * 60000 && !this.save.pendingOfflineHunt;
+    if (!unsnapshotted) this.save.lastSeen = Date.now();
     this.save.revision = Math.max(this.save.revision, stored?.revision ?? 0) + 1;
     this.save.savedAt = Date.now();
     this.save.writerId = TAB_ID;
@@ -653,6 +690,14 @@ class GameScene extends Phaser.Scene {
   adoptSave(next: SaveState): void {
     if ((next.epoch ?? 0) > (this.save.epoch ?? 0)) { this.inBattle = false; this.dungeonWave = -1; this.questMove = false; this.interactWait = false; }
     this.save = next;
+    // QA-042: follow the other tab's pending-settlement state so a claim
+    // there cannot be presented again here.
+    if (next.pendingOfflineHunt) {
+      this.offlinePendingMs = next.pendingOfflineHunt.elapsedMs;
+      this.offlineToken = next.pendingOfflineHunt.token;
+    } else if (this.offlineToken && this.save.lastSeen > this.offlineToken) {
+      this.offlinePendingMs = 0; this.offlineToken = 0;
+    }
     if (this.hero) this.hero.setPosition(next.x, next.y);
     this.moveTarget = null;
     this.refreshHud(); this.refreshClassVisual(); this.refreshFollowers(); this.rebuildSkillButtons();
@@ -1101,7 +1146,12 @@ class GameScene extends Phaser.Scene {
       if (this.hiddenAt > 0 && this.save.autoHunt) {
         const elapsed = Date.now() - this.hiddenAt;
         if (elapsed >= 5 * 60000) {
-          this.offlinePendingMs = elapsed; this.offlineToken = this.hiddenAt;
+          if (this.save.pendingOfflineHunt) {
+            // QA-042: queue behind the unclaimed settlement, never overwrite.
+            this.deferredOfflineMs = elapsed; this.deferredOfflineToken = this.hiddenAt;
+          } else {
+            this.offlinePendingMs = elapsed; this.offlineToken = this.hiddenAt;
+          }
           window.setTimeout(() => this.checkIdleSettlement(), 400);
         }
       }
@@ -1190,7 +1240,7 @@ class GameScene extends Phaser.Scene {
     if (this.battleLocked('방치 보상 수령')) return;
     // r101: auto-hunt ON at exit -> offline hunt settlement replaces the
     // idle reward for the same period (no double payment).
-    if (this.save.autoHunt && this.offlinePendingMs >= 5 * 60000) {
+    if ((this.save.pendingOfflineHunt || this.save.autoHunt) && this.offlinePendingMs >= 5 * 60000) {
       this.showOfflineHuntSettlement();
       return;
     }
@@ -1221,61 +1271,86 @@ class GameScene extends Phaser.Scene {
 // r101 offline auto-hunt settlement (ROADMAP 2.8): the hero kept hunting
   // the current region's normal monsters while the game was closed.
   showOfflineHuntSettlement(): void {
-    const region = regionAtY(this.save.y);
-    const foes = Object.values(MONSTERS)
-      .filter(m => !m.boss && (m.regionId ?? 'meadow') === region.id)
-      .map(m => scaledMonsterStats(m, this.save.level, regionLevelCap(region.recommendedLevel)));
-    if (!foes.length) { this.offlinePendingMs = 0; return; }
-    const avg = (f: (m: MonsterDef) => number) => foes.reduce((a, m) => a + f(m), 0) / foes.length;
-    const st = this.stats();
-    const partyAtk = st.atk + COMPANIONS
-      .filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed)
-      .reduce((a, c) => a + companionStats(this.save.level, c.hpMult, c.atkMult, c.defMult, c.spd,
-        this.save.companions[c.id].plus).atk * 0.7, 0);
-    const hpPotions = this.potionCount('hpPotion') + this.potionCount('hpPotionL');
-    const healPct = hpPotions > 0
-      ? (this.potionCount('hpPotion') * 0.35 + this.potionCount('hpPotionL') * 0.6) / hpPotions : 0.35;
-    const reward = offlineHuntReward({
-      level: this.save.level, exp: this.save.exp, elapsedMs: this.offlinePendingMs,
-      heroAtk: partyAtk, heroDef: st.def, heroSpd: st.spd,
-      heroHp: this.save.hp, heroMaxHp: st.maxHp,
-      potions: hpPotions, potionHealPct: healPct,
-      foe: { level: Math.round(avg(m => m.level)), hp: avg(m => m.hp), atk: avg(m => m.atk),
-        def: avg(m => m.def), spd: avg(m => m.spd), exp: avg(m => m.exp), gold: avg(m => m.gold) },
-      recommendedLevel: region.recommendedLevel,
-    });
-    if (reward.kills <= 0) {
-      // Too hurt to hunt safely: fall back to the idle reward path.
-      this.offlinePendingMs = 0;
-      this.toast('체력이 낮아 오프라인 자동사냥을 하지 못했다');
-      this.checkIdleSettlement();
-      return;
+    // QA-042: reuse the stored snapshot verbatim when one exists so the
+    // reward shown after X-close + reload is identical, never re-rolled.
+    let pending = this.save.pendingOfflineHunt ?? null;
+    if (!pending) {
+      const region = regionAtY(this.save.y);
+      const foes = Object.values(MONSTERS)
+        .filter(m => !m.boss && (m.regionId ?? 'meadow') === region.id)
+        .map(m => scaledMonsterStats(m, this.save.level, regionLevelCap(region.recommendedLevel)));
+      if (!foes.length) { this.offlinePendingMs = 0; return; }
+      const avg = (f: (m: MonsterDef) => number) => foes.reduce((a, m) => a + f(m), 0) / foes.length;
+      const st = this.stats();
+      const partyAtk = st.atk + COMPANIONS
+        .filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed)
+        .reduce((a, c) => a + companionStats(this.save.level, c.hpMult, c.atkMult, c.defMult, c.spd,
+          this.save.companions[c.id].plus).atk * 0.7, 0);
+      const hpPotions = this.potionCount('hpPotion') + this.potionCount('hpPotionL');
+      const healPct = hpPotions > 0
+        ? (this.potionCount('hpPotion') * 0.35 + this.potionCount('hpPotionL') * 0.6) / hpPotions : 0.35;
+      const reward = offlineHuntReward({
+        level: this.save.level, exp: this.save.exp, elapsedMs: this.offlinePendingMs,
+        heroAtk: partyAtk, heroDef: st.def, heroSpd: st.spd,
+        heroHp: this.save.hp, heroMaxHp: st.maxHp,
+        potions: hpPotions, potionHealPct: healPct,
+        foe: { level: Math.round(avg(m => m.level)), hp: avg(m => m.hp), atk: avg(m => m.atk),
+          def: avg(m => m.def), spd: avg(m => m.spd), exp: avg(m => m.exp), gold: avg(m => m.gold) },
+        recommendedLevel: region.recommendedLevel,
+      });
+      if (reward.kills <= 0) {
+        // Too hurt to hunt safely: fall back to the idle reward path.
+        this.offlinePendingMs = 0;
+        this.toast('체력이 낮아 오프라인 자동사냥을 하지 못했다');
+        this.checkIdleSettlement();
+        return;
+      }
+      const pool = REGION_DROPS[region.id].normal;
+      pending = {
+        token: this.offlineToken, elapsedMs: this.offlinePendingMs,
+        regionId: region.id, regionName: region.name, levelBefore: this.save.level,
+        itemIds: Array.from({ length: reward.itemDrops },
+          () => pool[Math.floor(this.rng() * pool.length)]),
+        reward,
+      };
+      // Snapshot BEFORE showing: from here lastSeen may advance freely,
+      // the unclaimed reward lives in the save itself (QA-042).
+      this.save.pendingOfflineHunt = pending;
+      this.persist();
     }
-    const hours = Math.floor(reward.minutes / 60), mins = reward.minutes % 60;
-    const pool = REGION_DROPS[region.id].normal;
-    const itemIds = Array.from({ length: reward.itemDrops },
-      () => pool[Math.floor(this.rng() * pool.length)]);
+    const reward = pending.reward;
+    const itemIds = pending.itemIds;
     const itemNames = itemIds.map(id => ITEMS[id].name);
+    const hours = Math.floor(reward.minutes / 60), mins = reward.minutes % 60;
     this.showModal('오프라인 자동사냥 정산', `
-      <p>게임을 끈 동안 <b>${region.name}</b>에서 자동사냥을 이어갔다.<br>
+      <p>게임을 끈 동안 <b>${pending.regionName}</b>에서 자동사냥을 이어갔다.<br>
       누적 시간 <b>${hours}시간 ${mins}분</b> (최대 12시간 · 효율 60%${reward.stoppedEarly ? ' · 물약/체력 부족으로 조기 종료' : ''})</p>
       <div class="statGrid">
         <span>처치 <b>${reward.kills}마리</b></span><span>경험치 <b>+${reward.exp.toLocaleString()}</b></span>
         <span>골드 <b>+${reward.gold.toLocaleString()}</b></span><span>룬 정수 <b>+${reward.essence}</b></span>
-        <span>레벨 <b>${this.save.level} → ${reward.levelAfter}</b></span><span>정예 처치 <b>${reward.eliteKills}마리</b></span>
+        <span>레벨 <b>${pending.levelBefore} → ${reward.levelAfter}</b></span><span>정예 처치 <b>${reward.eliteKills}마리</b></span>
       </div>
-      <p class="rewardNotes">${itemNames.length ? `장비 획득: <b>${itemNames.join(', ')}</b><br>` : ''}물약 드롭 +${reward.potionDrops}개 · 사냥 중 물약 사용 -${reward.potionsUsed}개</p>
+      <p class="rewardNotes">${itemNames.length ? `장비 획득: <b>${itemNames.join(', ')}</b><br>` : ''}물약 드롭 +${reward.potionDrops}개 · 사냥 중 물약 사용 -${reward.potionsUsed}개<br>✕로 닫아도 보상은 보관되며 다음 접속 때 다시 표시된다.</p>
       <div class="row"><button class="bigBtn" id="offlineClaim">정산 받기</button></div>`, 'dialog');
-    const claimToken = this.offlineToken;
+    this.offlineSettlementOpen = true;
+    const claimToken = pending.token;
     $('offlineClaim').onclick = () => {
-      if (this.offlineToken !== claimToken || this.offlinePendingMs <= 0) {
+      const cur = this.save.pendingOfflineHunt;
+      if (!cur || cur.token !== claimToken) {
+        this.offlineSettlementOpen = false;
         this.hideModal(); this.toast('이미 정산된 보상이다'); return;
       }
+      // Clear + grant in one save mutation, then persist once (QA-042).
+      this.save.pendingOfflineHunt = null;
       this.offlinePendingMs = 0; this.offlineToken = 0;
+      this.offlineSettlementOpen = false;
       this.save.idleSince = Date.now(); // idle reward does not double-pay
       this.save.gold += reward.gold; this.save.essence += reward.essence;
-      this.save.level = reward.levelAfter; this.save.exp = reward.expAfter;
-      if (reward.levelAfter > st.level) { const ns = this.stats(); this.save.hp = ns.maxHp; this.save.mp = ns.maxMp; sfx.levelUp(); }
+      const levelBeforeClaim = this.save.level;
+      this.save.level = Math.max(this.save.level, reward.levelAfter);
+      if (reward.levelAfter > levelBeforeClaim) this.save.exp = reward.expAfter;
+      else { const lv = gainExp(this.save.level, this.save.exp, reward.exp); this.save.level = lv.level; this.save.exp = lv.exp; }
+      if (this.save.level > levelBeforeClaim) { const ns = this.stats(); this.save.hp = ns.maxHp; this.save.mp = ns.maxMp; sfx.levelUp(); }
       for (const id of itemIds) this.save.items.push(makeItem(id, this.rng));
       // potions: consume basic first, then large; drops are basic potions
       let toUse = reward.potionsUsed;
@@ -1284,17 +1359,23 @@ class GameScene extends Phaser.Scene {
       if (toUse > 0) this.save.consumables.hpPotionL = Math.max(0, this.potionCount('hpPotionL') - toUse);
       this.save.consumables.hpPotion = this.potionCount('hpPotion') + reward.potionDrops;
       this.addCounter('kills', reward.kills); this.addCounter('dailyKills', reward.kills);
-      this.addCounter(`kills_${region.id}`, reward.kills);
+      this.addCounter(`kills_${pending.regionId}`, reward.kills);
       if (reward.eliteKills > 0) {
         this.addCounter('eliteKills', reward.eliteKills);
-        this.addCounter(`elite_${region.id}`, reward.eliteKills);
+        this.addCounter(`elite_${pending.regionId}`, reward.eliteKills);
       }
-      if (this.save.quest === 'hunt' && region.id === 'meadow') {
+      if (this.save.quest === 'hunt' && pending.regionId === 'meadow') {
         this.save.hunt += reward.kills;
         if (this.save.hunt >= HUNT_GOAL) this.save.quest = 'boss';
       }
       sfx.coin(); this.persist(); this.refreshHud(); this.refreshPotionBtn(); this.hideModal();
       this.toast(`오프라인 자동사냥 정산! ${reward.kills}처치 · 골드 +${reward.gold.toLocaleString()}`);
+      // A queued later period settles next, in order (QA-042).
+      if (this.deferredOfflineMs >= 5 * 60000) {
+        this.offlinePendingMs = this.deferredOfflineMs; this.offlineToken = this.deferredOfflineToken;
+        this.deferredOfflineMs = 0; this.deferredOfflineToken = 0;
+        window.setTimeout(() => this.checkIdleSettlement(), 400);
+      }
     };
   }
   resetFog(region: { y0: number; y1: number }): void {
@@ -1474,6 +1555,7 @@ class GameScene extends Phaser.Scene {
   // QA-032: 'panel' = full-height management menu, 'dialog' = short
   // content-height result/confirm popup (never full screen).
   showModal(title: string, html: string, kind: 'panel' | 'dialog' = 'panel'): void {
+    this.offlineSettlementOpen = false; // QA-042: only the settlement dialog sets this
     // preserve scroll position when re-rendering the same panel
     // (e.g. repeated companion enhance clicks must not jump to top)
     const body = $('modalBody');
@@ -1489,6 +1571,12 @@ class GameScene extends Phaser.Scene {
     if (prevScroll > 0) requestAnimationFrame(() => { body.scrollTop = prevScroll; });
   }
   hideModal(): void {
+    // QA-042: closing the settlement dialog defers it; the snapshot stays
+    // in the save and is re-presented on next entry, reward intact.
+    if (this.offlineSettlementOpen && this.save.pendingOfflineHunt) {
+      this.offlineSettlementOpen = false;
+      this.toast('오프라인 정산 보상은 보관됐다. 다음 접속 때 다시 표시된다');
+    }
     this.openNav = null;
     $('modal').style.display = 'none';
     this.hideItemSheet();
@@ -2412,9 +2500,8 @@ class GameScene extends Phaser.Scene {
            ? '<button class="equipBtn" id="mapDungeonBtn">던전 메뉴</button>' : ''}
          <button class="bigBtn mapMoveBtn" id="mapMoveBtn" ${!selUnlocked || isCurrent || !selLevelOk ? 'disabled' : ''}>
            ${isCurrent ? '현재 지역' : !selUnlocked ? '잠김' : !selLevelOk ? `Lv.${sel.recommendedLevel} 필요` : `${sel.name}(으)로 이동`}</button>`
-      : `<div class="mapDetailText" id="mapPoiDetail"><b>${region.name}</b> · 권장 ${regionLevelRange(region.recommendedLevel)}<br>
-          ▲현재 ★목표 ⚔보스 ◆포털 ⬟던전 ⌂입구 · 금색 점선=실제 자동 이동 경로</div>
-         <button class="bigBtn mapMoveBtn" id="mapToWorldBtn">월드맵에서 이동</button>`;
+      : `<div class="mapDetailText" id="mapPoiDetail"><b>${region.name}</b> · 권장 ${regionLevelRange(region.recommendedLevel)} ·
+          ▲현재 ★목표 ⚔보스 ◆포털 ⬟던전 ⌂입구 · 금색 점선=실제 자동 이동 경로</div>`;
     this.showModal('지도', `
       ${this.battleNoticeHtml()}
       <div class="tabs mapTabs">
@@ -2444,8 +2531,6 @@ class GameScene extends Phaser.Scene {
     if (moveBtn) moveBtn.onclick = () => this.travelTo(sel.id);
     const dunBtn = document.getElementById('mapDungeonBtn');
     if (dunBtn) dunBtn.onclick = () => this.showMapPanel();
-    const toWorld = document.getElementById('mapToWorldBtn');
-    if (toWorld) toWorld.onclick = () => { this.mapTab = 'world'; this.showFullMap(); };
     document.querySelectorAll('[data-map-poi]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
         const key = (b as HTMLElement).dataset.mapPoi!;
@@ -2457,7 +2542,7 @@ class GameScene extends Phaser.Scene {
           gather: '채집', statue: '여신상' };
         el.innerHTML = `<b>${poi.label.text}</b> · ${kindName[poi.kind] ?? poi.kind}` +
           (poi.kind === 'portal' ? '<br>지역 이동은 월드맵에서 지역을 선택한 뒤 이동 버튼을 눌러라.'
-            : poi.kind === 'dungeon' ? '<br>던전 난이도 선택은 월드맵의 심연 지역에서 던전 메뉴로.'
+            : poi.kind === 'dungeon' ? '<br>던전 난이도 선택은 월드맵에서 룬 심연을 선택해 던전 메뉴로.'
             : target === poi ? '<br>현재 퀘스트 목표다.' : '');
       };
     });
@@ -3091,7 +3176,7 @@ class GameScene extends Phaser.Scene {
         <select id="bagSortSel" aria-label="장비 정렬">${sortOptions}</select>
         <button class="autoBtn" id="autoEquipBtn">자동 장착</button>
       </div>
-      <div class="invGrid">${cells}${potionCells}</div>`);
+      <div class="invGrid">${potionCells}${cells}</div>`);
     document.querySelectorAll('[data-potion-cell]').forEach(b => { (b as HTMLButtonElement).onclick = () => this.showPotionDetail((b as HTMLElement).dataset.potionCell!); });
     ($('bagFilterSel') as HTMLSelectElement).onchange = (e) => { this.bagFilter = (e.target as HTMLSelectElement).value; this.hideItemSheet(); this.selectedItemUid = null; this.showBagPanel(); }; // QA: 필터 밖 상세 잔류 방지
     ($('bagSortSel') as HTMLSelectElement).onchange = (e) => { this.bagSort = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
@@ -3392,7 +3477,7 @@ class GameScene extends Phaser.Scene {
       초기화 전에 백업 파일을 내려받을 수 있다.</p>
       <div class="row"><button class="bigBtn" id="resetBackupBtn">백업 다운로드</button></div>
       <div class="row">
-        <button class="bigBtn" id="resetConfirmBtn">초기화 확인</button>
+        <button class="bigBtn dangerBtn" id="resetConfirmBtn">초기화 확인</button>
         <button class="bigBtn" id="resetCancelBtn">취소</button>
       </div>`, 'dialog');
     $('resetBackupBtn').onclick = () => {

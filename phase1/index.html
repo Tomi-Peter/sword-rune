@@ -1250,3 +1250,28 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
   .treeBranch{padding-bottom:2px}
 }
 </style>
+<style>
+/* r109 QA-042 + ISS-04 + map bottom simplification: shrink residual
+   390x720 menu scroll without touching the 844 layout or 70dvh height.
+   Region map width must use its real aspect (--ar); a fixed 1.333 made
+   the tall meadow map overflow and clipped the detail/buttons below. */
+@media (max-height:760px){
+  .charStage{height:144px;min-height:144px;max-height:144px}
+  .split .slot{min-height:30px;padding:2px 5px}
+  .split .statGrid{gap:2px 8px;font-size:11px;margin:1px 0 3px}
+  .split .slotGrid{gap:3px}
+  .split .row .bigBtn{height:32px;min-height:32px}
+  .classPick{min-height:52px}
+  .growthPath{margin:3px 0}
+  .skillDetail{padding:5px 8px}
+  .skillDetail .bigBtn{height:32px;min-height:32px}
+  .treeNode{padding:1px}
+  .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 252px) * var(--ar,.75)))}
+  .mapObjective{font-size:11.5px}
+  .mapDetail{flex-wrap:wrap;padding:6px 8px}
+  .mapDetailText{flex:1 1 100%;font-size:12px;line-height:1.35}
+  .mapDetail .bigBtn,.mapDetail .equipBtn{flex:1;min-height:38px}
+  .mapNodeLabel{font-size:10px;padding:1px 5px;max-width:118px}
+  .mapNodeLabel small{font-size:9px}
+}
+</style>
