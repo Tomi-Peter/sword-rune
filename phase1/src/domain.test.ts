@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { heroStats, expForLevel, gainExp, makeRng, calcDamage, atbAdvance, atbReady, combatPower, rollDrop, companionUnlocked, questVisible, visibleWithNextLocked } from './domain';
+import { heroStats, expForLevel, gainExp, makeRng, calcDamage, atbAdvance, atbReady, combatPower, rollDrop, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked } from './domain';
 
 describe('stats', () => {
   it('scales with level and equipment', () => {
@@ -268,6 +268,10 @@ describe('GP-007 companion unlock', () => {
     expect(companionUnlocked(29,30,false)).toBe(false);
     expect(companionUnlocked(30,30,false)).toBe(true);
     expect(companionUnlocked(1,30,true)).toBe(true);
+    expect(regionEntryAllowed(19,40)).toBe(false);
+    expect(regionEntryAllowed(39,40)).toBe(false);
+    expect(regionEntryAllowed(40,40)).toBe(true);
+    expect(regionEntryAllowed(1,1)).toBe(true);
   });
 });
 

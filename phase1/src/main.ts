@@ -3,7 +3,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, questVisible, visibleWithNextLocked } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL,
@@ -35,6 +35,8 @@ import foePlant from '../../assets/foe-plant.webp?url';
 import foeSkeleton from '../../assets/foe-skeleton.webp?url';
 import bossGolem from '../../assets/boss-golem.webp?url';
 import bossLich from '../../assets/boss-lich.webp?url';
+import bossIceGolem from '../../assets/boss-ice-golem.webp?url';
+import bossSandLich from '../../assets/boss-sand-lich.webp?url';
 import bossAbyss from '../../assets/boss-abyss.webp?url';
 import objCottage from '../../assets/obj-cottage.webp?url';
 import objLighthouse from '../../assets/obj-lighthouse.webp?url';
@@ -346,7 +348,7 @@ const ANIM_RATE: Record<AnimState, number> = {
 };
 const CHAR_KEYS = new Set(['hero-knight', 'hero-mage', 'hero-guardian', 'hero-archer', 'comp-ria', 'comp-kai',
   'npc-girl', 'comp-somi', 'foe-slime', 'foe-shroom', 'foe-wolf', 'foe-goblin', 'foe-plant', 'foe-skeleton',
-  'boss-ent', 'boss-golem', 'boss-lich', 'boss-abyss']);
+  'boss-ent', 'boss-golem', 'boss-lich', 'boss-abyss', 'boss-ice-golem', 'boss-sand-lich']);
 
 class GameScene extends Phaser.Scene {
   save!: SaveState;
@@ -426,7 +428,7 @@ class GameScene extends Phaser.Scene {
       'hero-archer': heroArcher, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
       'foe-slime': foeSlime, 'foe-shroom': foeShroom, 'foe-wolf': foeWolf, 'boss-ent': bossEnt,
       'foe-goblin': foeGoblin, 'foe-plant': foePlant, 'foe-skeleton': foeSkeleton,
-      'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss,
+      'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-ice-golem': bossIceGolem, 'boss-sand-lich': bossSandLich,
       'obj-cottage': objCottage, 'obj-lighthouse': objLighthouse, 'obj-well': objWell,
       'obj-signpost': objSignpost, 'obj-pine': objPine, 'obj-tree': objTree, 'obj-bush': objBush,
       'obj-rock': objRock, 'obj-flowers': objFlowers, 'obj-mushroom': objMushroom,
@@ -535,6 +537,9 @@ class GameScene extends Phaser.Scene {
   }
   className(): string { return this.stageNameOf(this.save.classId); }
   unlocked(): string[] { return unlockedRegions(this.save.lighthouseLit, this.save.clearedBosses); }
+  levelGateText(region: { name: string; recommendedLevel: number }): string {
+    return `${region.name}은(는) Lv.${region.recommendedLevel}부터 입장할 수 있다 (현재 Lv.${this.save.level}, ${region.recommendedLevel - this.save.level}레벨 부족)`;
+  }
   currentRegion() { return regionAtY(this.hero?.y ?? this.save.y); }
   addCounter(key: string, amount = 1): void {
     this.save.counters[key] = (this.save.counters[key] ?? 0) + amount;
@@ -852,7 +857,7 @@ class GameScene extends Phaser.Scene {
     this.addPoi('monster', 1240, 2720, 'foe-goblin', 88, '★ 정예 숲 고블린', 'forestGoblin', 1, { elite: true });
     this.addPoi('boss', 780, 3280, 'boss-ent', 190, '숲의 고대 엔트', 'forestBoss', 1);
     this.addPoi('chest', 250, 3420, 'prop-chest', 72, '숲 보물상자', undefined, 1, { id: 'forest' });
-    this.addPoi('event', 1220, 3180, 'prop-statue', 105, '빛나는 고목', undefined, 1, { id: 'forest_tree', tint: 0x9fffe0 });
+    this.addPoi('event', 1220, 3180, 'obj-tree', 105, '빛나는 고목', undefined, 1, { id: 'forest_tree', tint: 0x9fffe0 });
     this.addPoi('gather', 330, 3060, 'obj-mushroom', 72, '룬 버섯 채집', undefined, 1, { id: 'forest_gather', tint: 0x9fffe0 });
     this.addPoi('statue', 980, 2580, 'prop-statue', 105, '숲 여신상', undefined, 1, { tint: 0xb8ffc4 });
     // desert (3510-4680)
@@ -864,9 +869,9 @@ class GameScene extends Phaser.Scene {
     this.addPoi('monster', 1080, 4100, 'foe-skeleton', 82, '유적 해골병', 'desertSkeleton', 2);
     this.addPoi('monster', 650, 4380, 'foe-plant', 86, '선인장 식인꽃', 'desertPlant', 2);
     this.addPoi('monster', 1280, 3920, 'foe-skeleton', 94, '★ 정예 유적 해골병', 'desertSkeleton', 1, { elite: true });
-    this.addPoi('boss', 780, 4450, 'boss-lich', 185, '모래무덤 리치', 'desertBoss', 1);
+    this.addPoi('boss', 780, 4450, 'boss-sand-lich', 185, '모래무덤 리치', 'desertBoss', 1);
     this.addPoi('chest', 250, 4580, 'prop-chest', 72, '유적 보물상자', undefined, 1, { id: 'desert' });
-    this.addPoi('event', 1240, 4380, 'prop-statue', 105, '태양 비석', undefined, 1, { id: 'desert_stone', tint: 0xffd28a });
+    this.addPoi('event', 1240, 4380, 'obj-rock', 105, '태양 비석', undefined, 1, { id: 'desert_stone', tint: 0xffd28a });
     this.addPoi('gather', 330, 4240, 'obj-flowers', 72, '사막 꽃 채집', undefined, 1, { id: 'desert_gather', tint: 0xffc46b });
     this.addPoi('statue', 1000, 3760, 'prop-statue', 105, '사막 여신상', undefined, 1, { tint: 0xffd9a0 });
     // snow (4680-5850)
@@ -878,9 +883,9 @@ class GameScene extends Phaser.Scene {
     this.addPoi('monster', 1080, 5280, 'foe-skeleton', 84, '얼어붙은 해골병', 'snowSkeleton', 2);
     this.addPoi('monster', 650, 5540, 'foe-shroom', 80, '서리 버섯 요정', 'snowShroom', 2);
     this.addPoi('monster', 1280, 5100, 'foe-wolf', 96, '★ 정예 설원 늑대', 'snowWolf', 1, { elite: true });
-    this.addPoi('boss', 780, 5620, 'boss-golem', 200, '빙결 골렘', 'snowBoss', 1);
+    this.addPoi('boss', 780, 5620, 'boss-ice-golem', 200, '빙결 골렘', 'snowBoss', 1);
     this.addPoi('chest', 250, 5760, 'prop-chest', 72, '설원 보물상자', undefined, 1, { id: 'snow' });
-    this.addPoi('event', 1240, 5560, 'prop-statue', 105, '얼음 거울', undefined, 1, { id: 'snow_mirror', tint: 0xbfe9ff });
+    this.addPoi('event', 1240, 5560, 'obj-rock', 105, '얼음 거울', undefined, 1, { id: 'snow_mirror', tint: 0xbfe9ff });
     this.addPoi('gather', 330, 5420, 'obj-mushroom', 72, '서리 약초 채집', undefined, 1, { id: 'snow_gather', tint: 0xc9f7ff });
     this.addPoi('statue', 1000, 4940, 'prop-statue', 105, '설원 여신상', undefined, 1, { tint: 0xd9f3ff });
     // dungeon (5850-7020)
@@ -894,8 +899,8 @@ class GameScene extends Phaser.Scene {
     this.addPoi('monster', 1280, 6280, 'foe-skeleton', 100, '★ 정예 심연 해골기사', 'dungeonSkeleton', 1, { elite: true });
     this.addPoi('boss', 780, 6790, 'boss-abyss', 205, '심연의 룬 군주', 'dungeonBoss', 1);
     this.addPoi('chest', 250, 6920, 'prop-chest', 72, '심연 보물상자', undefined, 1, { id: 'dungeon' });
-    this.addPoi('event', 1240, 6720, 'prop-statue', 110, '심연 룬석', undefined, 1, { id: 'dungeon_rune', tint: 0xc9a7ff });
-    this.addPoi('gather', 330, 6580, 'obj-mushroom', 72, '심연 수정 채집', undefined, 1, { id: 'dungeon_gather', tint: 0xc9a7ff });
+    this.addPoi('event', 1240, 6720, 'obj-rock', 110, '심연 룬석', undefined, 1, { id: 'dungeon_rune', tint: 0xc9a7ff });
+    this.addPoi('gather', 330, 6580, 'obj-rock', 72, '심연 수정 채집', undefined, 1, { id: 'dungeon_gather', tint: 0xc9a7ff });
     this.addPoi('statue', 1000, 6120, 'prop-statue', 110, '심연 여신상', undefined, 1, { tint: 0xc9a7ff });
     this.addPoi('dungeon', 1240, 6220, 'prop-portal', 110, '룬 심연 던전 입장', undefined, 1, { id: 'abyss_dungeon' });
     // canyon (7020-8190) — Phase 8 END-001 first region, recommended Lv.20
@@ -909,8 +914,8 @@ class GameScene extends Phaser.Scene {
     this.addPoi('monster', 1280, 7460, 'foe-skeleton', 102, '★ 정예 협곡 룬 기사', 'canyonSkeleton', 1, { elite: true });
     this.addPoi('boss', 780, 7970, 'boss-golem', 215, '협곡의 룬 거신', 'canyonBoss', 1);
     this.addPoi('chest', 250, 8100, 'prop-chest', 72, '협곡 보물상자', undefined, 1, { id: 'canyon' });
-    this.addPoi('event', 1240, 7900, 'prop-statue', 110, '협곡 룬 비석', undefined, 1, { id: 'canyon_stone', tint: 0xffb37a });
-    this.addPoi('gather', 330, 7760, 'obj-mushroom', 72, '협곡 룬 수정 채집', undefined, 1, { id: 'canyon_gather', tint: 0xffb37a });
+    this.addPoi('event', 1240, 7900, 'obj-rock', 110, '협곡 룬 비석', undefined, 1, { id: 'canyon_stone', tint: 0xffb37a });
+    this.addPoi('gather', 330, 7760, 'obj-rock', 72, '협곡 룬 수정 채집', undefined, 1, { id: 'canyon_gather', tint: 0xffb37a });
     this.addPoi('statue', 1000, 7300, 'prop-statue', 110, '협곡 여신상', undefined, 1, { tint: 0xffc9a3 });
     // ruins (8190-9360) — Phase 8 END-001 second region, recommended Lv.30
     tinted('obj-rock', 190, 8470, 170, 72, 0x7d6aa8); tinted('obj-rock', 1360, 8510, 180, 76, 0x6b5578);
@@ -923,11 +928,11 @@ class GameScene extends Phaser.Scene {
     this.addPoi('monster', 1280, 8630, 'foe-skeleton', 104, '★ 정예 황혼 기사 망령', 'ruinsSkeleton', 1, { elite: true });
     this.addPoi('boss', 780, 9140, 'boss-lich', 220, '황혼의 폐허 군주', 'ruinsBoss', 1);
     this.addPoi('chest', 250, 9270, 'prop-chest', 72, '폐허 보물상자', undefined, 1, { id: 'ruins' });
-    this.addPoi('event', 1240, 9070, 'prop-statue', 110, '황혼 룬 비석', undefined, 1, { id: 'ruins_stone', tint: 0xd8b8ff });
-    this.addPoi('gather', 330, 8930, 'obj-mushroom', 72, '황혼 룬 수정 채집', undefined, 1, { id: 'ruins_gather', tint: 0xd8b8ff });
+    this.addPoi('event', 1240, 9070, 'obj-rock', 110, '황혼 룬 비석', undefined, 1, { id: 'ruins_stone', tint: 0xd8b8ff });
+    this.addPoi('gather', 330, 8930, 'obj-rock', 72, '황혼 룬 수정 채집', undefined, 1, { id: 'ruins_gather', tint: 0xd8b8ff });
     this.addPoi('statue', 1000, 8470, 'prop-statue', 110, '폐허 여신상', undefined, 1, { tint: 0xd8b8ff });
     // meadow event/gather + region portals (travel is the region gate)
-    this.addPoi('event', 1240, 1320, 'prop-statue', 100, '바람의 돌', undefined, 1, { id: 'meadow_wind' });
+    this.addPoi('event', 1240, 1320, 'obj-rock', 100, '바람의 돌', undefined, 1, { id: 'meadow_wind' });
     this.addPoi('gather', 300, 1260, 'obj-flowers', 72, '초원 약초 채집', undefined, 1, { id: 'meadow_gather' });
     for (const region of REGIONS) {
       this.addPoi('portal', region.portal.x, region.portal.y, 'prop-portal', 100,
@@ -1543,6 +1548,9 @@ class GameScene extends Phaser.Scene {
     if (q !== 'done') return this.questTarget();
     const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
     if (!next) return null; // all regions cleared: plain auto-hunt
+    if (this.currentRegion().id !== next.id && !regionEntryAllowed(this.save.level, next.recommendedLevel)) {
+      return null; // level-gated: hunt current region until recommended level
+    }
     return this.questTarget();
   }
   currentObjectiveHtml(): string {
@@ -1555,9 +1563,10 @@ class GameScene extends Phaser.Scene {
     const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
     if (!next) return '황혼 폐허를 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자';
     const boss = MONSTERS[next.bossId];
-    return this.currentRegion().id === next.id
-      ? `${next.name}: ${boss.name} 처치`
-      : `${next.name}(으)로 이동해 ${boss.name} 처치`;
+    if (this.currentRegion().id === next.id) return `${next.name}: ${boss.name} 처치`;
+    return regionEntryAllowed(this.save.level, next.recommendedLevel)
+      ? `${next.name}(으)로 이동해 ${boss.name} 처치`
+      : `${next.name} 입장 Lv.${next.recommendedLevel} 필요 (현재 Lv.${this.save.level}) · 레벨업 후 이동`;
   }
   showRegionBanner(name: string, sub: string): void {
     const el = document.getElementById('regionBanner'); if (!el) return;
@@ -1573,6 +1582,10 @@ class GameScene extends Phaser.Scene {
     if (!region) { this.toast('알 수 없는 지역이다'); return; }
     if (!this.unlocked().includes(id)) {
       this.toast(`잠김: ${region.unlockText} 후 개방`);
+      return;
+    }
+    if (id !== this.currentRegion().id && !regionEntryAllowed(this.save.level, region.recommendedLevel)) {
+      this.toast(`입장 불가: ${this.levelGateText(region)}`);
       return;
     }
     this.hero.setPosition(region.entrance.x, region.entrance.y);
@@ -1843,6 +1856,7 @@ class GameScene extends Phaser.Scene {
     if (!visibleRegions.some(r => r.id === this.mapSelRegion)) this.mapSelRegion = region.id;
     const sel = regionById(this.mapSelRegion);
     const selUnlocked = this.unlocked().includes(sel.id);
+    const selLevelOk = regionEntryAllowed(this.save.level, sel.recommendedLevel);
     const selCleared = sel.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[sel.id];
     const isCurrent = sel.id === region.id;
     let mapHtml = '';
@@ -1882,11 +1896,11 @@ class GameScene extends Phaser.Scene {
     const detail = tab === 'world'
       ? `<div class="mapDetailText"><b>${sel.name}</b> · 권장 Lv.${sel.recommendedLevel}
           ${isCurrent ? '· 현재 지역' : selCleared ? '· 클리어' : ''}<br>
-          ${selUnlocked ? `보스 ${MONSTERS[sel.bossId].name}` : `잠김: ${sel.unlockText}`}</div>
+          ${selUnlocked ? (selLevelOk || isCurrent ? `보스 ${MONSTERS[sel.bossId].name}` : `입장 불가: ${this.levelGateText(sel)}`) : `잠김: ${sel.unlockText}`}</div>
          ${sel.id === 'dungeon' && selUnlocked
            ? '<button class="equipBtn" id="mapDungeonBtn">던전 메뉴</button>' : ''}
-         <button class="bigBtn mapMoveBtn" id="mapMoveBtn" ${!selUnlocked || isCurrent || this.inBattle ? 'disabled' : ''}>
-           ${isCurrent ? '현재 지역' : selUnlocked ? `${sel.name}(으)로 이동` : '잠김'}</button>`
+         <button class="bigBtn mapMoveBtn" id="mapMoveBtn" ${!selUnlocked || isCurrent || this.inBattle || !selLevelOk ? 'disabled' : ''}>
+           ${isCurrent ? '현재 지역' : !selUnlocked ? '잠김' : !selLevelOk ? `Lv.${sel.recommendedLevel} 필요` : `${sel.name}(으)로 이동`}</button>`
       : `<div class="mapDetailText" id="mapPoiDetail"><b>${region.name}</b> · 권장 Lv.${region.recommendedLevel}<br>
           마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로.</div>
          <button class="bigBtn mapMoveBtn" id="mapToWorldBtn">월드맵에서 이동</button>`;
@@ -1946,8 +1960,10 @@ class GameScene extends Phaser.Scene {
       body = visibleWithNextLocked(REGIONS, r => this.unlocked().includes(r.id)).map(r => {
         const unlocked = this.unlocked().includes(r.id);
         const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
-        return `<div class="itemRow questCard"><span><b>${r.name}</b> · 권장 Lv.${r.recommendedLevel} ${cleared ? '· 클리어' : ''}<br>${unlocked ? `보스 ${MONSTERS[r.bossId].name}` : `잠김: ${r.unlockText}`}</span>
-          <button class="equipBtn" data-travel="${r.id}" ${unlocked ? '' : 'disabled'}>${unlocked ? '이동' : '잠김'}</button></div>`;
+        const levelOk = regionEntryAllowed(this.save.level, r.recommendedLevel);
+        const isCur = r.id === this.currentRegion().id;
+        return `<div class="itemRow questCard"><span><b>${r.name}</b> · 권장 Lv.${r.recommendedLevel} ${cleared ? '· 클리어' : ''}<br>${!unlocked ? `잠김: ${r.unlockText}` : !levelOk && !isCur ? `입장 불가: ${this.levelGateText(r)}` : `보스 ${MONSTERS[r.bossId].name}`}</span>
+          <button class="equipBtn" data-travel="${r.id}" ${unlocked && (levelOk || isCur) ? '' : 'disabled'}>${!unlocked ? '잠김' : !levelOk && !isCur ? `Lv.${r.recommendedLevel} 필요` : '이동'}</button></div>`;
       }).join('') + (this.unlocked().includes('dungeon') ? `<div class="itemRow questCard"><span><b>룬 심연 던전</b> 5층 · 최고 ${this.save.dungeonBestFloor}층 · 클리어 ${this.save.dungeonClears}회<br>무한 심연 최고 ${this.save.endlessBest}층</span></div>
         <div class="diffGrid">${DUNGEON_DIFF_NAMES.filter((n, i) => i <= this.save.dungeonUnlockedDiff + 1).map((n, i) => `<button class="equipBtn" data-dungeon-diff="${i}" ${this.unlocked().includes('dungeon') && i <= this.save.dungeonUnlockedDiff ? '' : 'disabled'}>${n}${i > this.save.dungeonUnlockedDiff ? ' (잠김)' : ''}</button>`).join('')}
         ${this.save.dungeonClears > 0 ? '<button class="equipBtn" id="endlessBtn">무한 심연</button>' : ''}</div>` : '');
@@ -1992,6 +2008,9 @@ class GameScene extends Phaser.Scene {
     if (this.battleLocked('던전 입장')) return;
     this.invalidatePendingResult();
     if (!this.unlocked().includes('dungeon')) { this.toast('빙결 골렘을 처치하면 던전이 열린다'); return; }
+    if (!regionEntryAllowed(this.save.level, regionById('dungeon').recommendedLevel)) {
+      this.toast(`입장 불가: ${this.levelGateText(regionById('dungeon'))}`); return;
+    }
     this.hideModal();
     this.hero.setPosition(780, 6520); this.moveTarget = null;
     this.pet.setPosition(732, 6530);
@@ -3080,7 +3099,7 @@ class GameScene extends Phaser.Scene {
     this.foes.forEach((f, i) => {
       mkUnit(`atb-foe-${i}`, ({ 'foe-slime': foeSlime, 'foe-shroom': foeShroom, 'foe-wolf': foeWolf, 'boss-ent': bossEnt,
         'foe-goblin': foeGoblin, 'foe-plant': foePlant, 'foe-skeleton': foeSkeleton,
-        'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
+        'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-ice-golem': bossIceGolem, 'boss-sand-lich': bossSandLich } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
     });
     $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '공격 순서';
   }

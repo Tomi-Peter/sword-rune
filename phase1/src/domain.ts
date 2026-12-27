@@ -278,6 +278,13 @@ export function presetSpendPreview(available: number, slots: number): number {
   return Math.max(0, Math.min(available, slots));
 }
 
+// Region entry gate: recommended level is a hard entry requirement
+// (Lv.19 cannot enter a Lv.40 region). Already-inside legacy saves are
+// not kicked out; only new entry/travel is blocked.
+export function regionEntryAllowed(level: number, recommendedLevel: number): boolean {
+  return level >= recommendedLevel;
+}
+
 // GP-007 companion unlock gates: recruited companions stay (legacy saves), others need level.
 export function companionUnlocked(level: number, unlockLevel: number, recruited: boolean): boolean {
   return recruited || level >= unlockLevel;
