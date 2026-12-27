@@ -969,8 +969,7 @@ class GameScene extends Phaser.Scene {
     }).setOrigin(0.5, 0);
     this.heroBar = this.add.graphics();
     this.hero = this.add.container(this.save.x, this.save.y, [shadow, this.heroSprite, name, this.heroBar]);
-    this.autoBattle = this.save.autoBattle !== false;
-    const ab = document.getElementById('autoBtn'); if (ab) ab.textContent = this.autoBattle ? '오토 ON' : '오토 OFF';
+    this.autoBattle = this.save.autoHunt; this.save.autoBattle = this.save.autoHunt;
     this.hero.setDepth(this.hero.y);
     this.pet = this.makeChar('comp-somi', this.save.x - 46, this.save.y + 8, 34,
       ['idle', 'walk', 'run', 'attack', 'cast', 'hit', 'victory']);
@@ -1271,16 +1270,16 @@ class GameScene extends Phaser.Scene {
   // battle and apply immediately (stats are computed live); party/class/
   // economy changes stay blocked. Returns true if blocked.
   syncAutoHuntHud(): void {
+    this.autoBattle = this.save.autoHunt; this.save.autoBattle = this.save.autoHunt;
     const b = document.getElementById('autoHuntHud');
     if (b) { b.textContent = `자동사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}`;
       b.classList.toggle('on', this.save.autoHunt); b.setAttribute('aria-pressed', String(this.save.autoHunt)); }
   }
   toggleAutoHunt(): void {
+    // unified auto: one button toggles auto-hunt + battle auto-skills together
     this.save.autoHunt = !this.save.autoHunt;
-    if (this.save.autoHunt) { this.autoBattle = true; this.save.autoBattle = true;
-      const ab = document.getElementById('autoBtn'); if (ab) ab.textContent = '오토 ON'; }
     this.persist(); this.syncAutoHuntHud();
-    this.toast(this.save.autoHunt ? '자동 사냥 시작 (전투 오토 ON)' : '자동 사냥 중지');
+    this.toast(this.save.autoHunt ? '자동사냥 + 전투 오토 ON' : '자동사냥 + 전투 오토 OFF · 수동 전투');
   }
   battleLocked(action: string): boolean {
     if (!this.inBattle) return false;
@@ -1289,7 +1288,7 @@ class GameScene extends Phaser.Scene {
   }
   battleNoticeHtml(): string {
     return this.inBattle
-      ? '<div class="battleNotice">전투 중 — 파티·장비·직업·스킬 변경은 전투 종료 후 적용할 수 있다. (읽기만 가능)</div>'
+      ? '<div class="battleNotice">전투 중 · 장비·스킬 변경 가능 · 직업·파티는 종료 후</div>'
       : '';
   }
   // QA-035: schedule a battle-end result; stale tokens are dropped and the
@@ -1499,11 +1498,6 @@ class GameScene extends Phaser.Scene {
       this.battleSpeed = this.battleSpeed === 1 ? 2 : this.battleSpeed === 2 ? 3 : 1;
       (e.target as HTMLButtonElement).textContent = `배속 x${this.battleSpeed}`;
     };
-    ($('autoBtn') as HTMLButtonElement).onclick = (e) => {
-      this.autoBattle = !this.autoBattle; this.save.autoBattle = this.autoBattle; this.persist();
-      (e.target as HTMLButtonElement).textContent = this.autoBattle ? '오토 ON' : '오토 OFF';
-      this.toast(this.autoBattle ? '자동 전투 켜짐' : '수동 전투: 스킬을 눌러 공격');
-    };
     ($('fleeBtn') as HTMLButtonElement).onclick = () => this.tryFlee();
     this.rebuildSkillButtons();
   }
@@ -1512,13 +1506,13 @@ class GameScene extends Phaser.Scene {
     wrap.innerHTML = '';
     const basic = document.createElement('button');
     basic.className = 'skillBtn'; basic.id = 'skill-basic';
-    basic.innerHTML = `<span class="ic">${this.skillIconSvg('basic')}</span><span class="nm">기본 공격</span>`;
+    basic.innerHTML = `<span class="ic">${this.skillIconSvg('basic')}</span><span class="nm">기본공격</span>`;
     basic.onclick = () => this.queueSkill('basic');
     wrap.appendChild(basic);
     for (const sk of this.equippedSkills()) {
       const b = document.createElement('button');
       b.className = 'skillBtn'; b.id = `skill-${sk.id}`;
-      b.innerHTML = `<span class="ic">${this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
+      b.innerHTML = `<span class="ic">${this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name.replace(/\s/g, '')}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
       b.onclick = () => this.queueSkill(sk.id);
       wrap.appendChild(b);
     }
@@ -2111,10 +2105,10 @@ class GameScene extends Phaser.Scene {
             <span>전투력 <b>${combatPower(s).toLocaleString()}</b></span><span>룬 정수 <b>${this.save.essence}</b></span>
           </div>
           <p><b>장착 장비</b></p><div class="slotGrid">${slots}</div>
-          <p style="margin-top:12px"><b>방치 성장</b> · 누적 ${idle.minutes}분, 골드 +${idle.gold} / 경험치 +${idle.exp} / 정수 +${idle.essence} 대기 중</p>
+          <p style="margin-top:8px"><b>방치 보상</b> ${idle.minutes}분 · 골드 +${idle.gold} · EXP +${idle.exp} · 정수 +${idle.essence}</p>
           <div class="row">
             <button class="bigBtn" id="idleClaim2">방치 보상 받기</button>
-            <button class="bigBtn" id="autoHuntBtn">자동 사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}</button>
+            <button class="bigBtn" id="autoHuntBtn">자동사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}</button>
           </div>
         </div></div>`;
     } else if (this.heroTab === 'class' && this.classDetail) {
@@ -2132,8 +2126,7 @@ class GameScene extends Phaser.Scene {
             장착 액티브: ${plan.equippedActive.map(skillName).join(', ') || '없음'} · 패시브: ${plan.equippedPassive.map(skillName).join(', ') || '없음'}</span>
             <button class="equipBtn" data-preset-apply="${id}">적용</button></div>`;
         }).join('');
-        body = `<p><b>빌드 프리셋</b> · ${this.classDef().name} 기준 · 남은 SP ${pts.available}<br>
-          적용 전 실제 SP 소비와 투자·장착 결과를 그대로 표시한다. 기존 투자는 초기화되지 않는다.</p>${rows}
+        body = `<p><b>빌드 프리셋</b> · SP ${pts.available}</p>${rows}
           <div class="row"><button class="bigBtn" id="detailBack">직업·전직으로</button></div>`;
       } else {
         const locked = this.save.level < SPECIALIZE_LEVEL;
@@ -2146,7 +2139,7 @@ class GameScene extends Phaser.Scene {
             전투력 ${combatPower(s).toLocaleString()} → ${combatPower(after).toLocaleString()}</span>
             <button class="equipBtn" data-spec-pick="${id}" ${locked || cur || this.inBattle ? 'disabled' : ''}>${cur ? '선택됨' : locked ? '잠김' : '선택'}</button></div>`;
         }).join('');
-        body = `<p><b>특화</b> · Lv.${SPECIALIZE_LEVEL}부터 선택 (현재 Lv.${this.save.level}${locked ? `, ${SPECIALIZE_LEVEL - this.save.level}레벨 부족` : ''}) · 비용 없음, 언제든 변경 가능</p>${rows}
+        body = `<p><b>특화</b> · Lv.${SPECIALIZE_LEVEL}부터${locked ? ` (${SPECIALIZE_LEVEL - this.save.level}레벨 부족)` : ''} · 무료 변경</p>${rows}
           <div class="row"><button class="bigBtn" id="detailBack">직업·전직으로</button></div>`;
       }
     } else if (this.heroTab === 'class') {
@@ -2160,7 +2153,7 @@ class GameScene extends Phaser.Scene {
         <button class="classPick ${selId === c.id ? 'selected' : ''} ${this.save.classId === c.id ? 'current' : ''}"
           data-pick-class="${c.id}" aria-pressed="${selId === c.id}">
           <img src="${portraits[c.id]}" alt="">
-          <b>${c.name}</b><span>${c.role}</span>
+          <b>${c.name}</b>
           <span class="classBadge">${this.save.classId === c.id ? '현재 · ' : ''}${this.stageLabelOf(c.id)}</span>
         </button>`).join('');
       const cond = (lv: number, gold: number, extra = '') => {
@@ -2173,20 +2166,20 @@ class GameScene extends Phaser.Scene {
         `<div class="growthNode ${cls}"><b>${name}</b><span class="growthState">${state}</span><span>${detail}</span></div>`;
       const advSkill = SKILLS.filter(k => k.classId === selId)[3];
       const path = `<div class="growthPath">
-        ${node(sel.name, adv1 ? '완료 ✓' : '현재 단계', adv1 ? 'done' : 'now', sel.role)}
+        ${node(sel.name, adv1 ? '완료 ✓' : '현재', adv1 ? 'done' : 'now', sel.role)}
         <span class="growthArrow">›</span>
         ${node(sel.advancedName, adv1 ? (adv2 ? '완료 ✓' : '현재 단계') : (this.save.level >= ADVANCE_LEVEL && this.save.gold >= ADVANCE_GOLD ? '전직 가능' : '잠금'),
-          adv1 ? (adv2 ? 'done' : 'now') : '', cond(ADVANCE_LEVEL, ADVANCE_GOLD) + `<br>해금: ${advSkill.name} 학습 가능`)}
+          adv1 ? (adv2 ? 'done' : 'now') : '', cond(ADVANCE_LEVEL, ADVANCE_GOLD) + `<br>+ ${advSkill.name}`)}
         <span class="growthArrow">›</span>
         ${node(sel.secondName, adv2 ? '현재 단계' : (adv1 && this.save.level >= SECOND_ADVANCE_LEVEL && this.save.gold >= SECOND_ADVANCE_GOLD ? '전직 가능' : '잠금'),
-          adv2 ? 'now' : '', cond(SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, adv1 ? '' : '<br>선행: 1차 전직 필요'))}
+          adv2 ? 'now' : '', cond(SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, adv1 ? '' : '<br>1차 전직 필요'))}
       </div>`;
       let preview = '', cta = '';
       if (!isCurrent) {
         const plan = this.switchPlan(selId);
-        preview = `<p class="classPreview"><b>${sel.name}</b> 미리보기 · 전투력 ${combatPower(s).toLocaleString()} → <b>${combatPower(plan.after).toLocaleString()}</b>
-          · 공격 ${s.atk}→${plan.after.atk} · 방어 ${s.def}→${plan.after.def} · 체력 ${s.maxHp}→${plan.after.maxHp}<br>
-          장착 스킬: ${plan.actives.map(k => k.name).join(', ') || '기본 공격만'}${plan.autoLearn ? ` · 첫 스킬 자동 학습 SP 1 사용` : ''} · 장비·전직 이력 유지</p>`;
+        preview = `<p class="classPreview">전투력 ${combatPower(s).toLocaleString()}→<b>${combatPower(plan.after).toLocaleString()}</b>
+          · 공 ${s.atk}→${plan.after.atk} · 방 ${s.def}→${plan.after.def} · 체 ${s.maxHp}→${plan.after.maxHp}<br>
+          스킬: ${plan.actives.map(k => k.name).join(', ') || '기본공격'}${plan.autoLearn ? ' · SP 1 사용' : ''}</p>`;
         cta = `<button class="bigBtn" id="classCta" ${this.inBattle ? 'disabled' : ''}>${sel.name}(으)로 전환</button>`;
       } else if (!adv1 || !adv2) {
         const second = adv1;
@@ -2194,19 +2187,18 @@ class GameScene extends Phaser.Scene {
         const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
         const ready = this.save.level >= lv && this.save.gold >= gold;
         const after = this.statsFor(selId, true, second, this.save.equippedPassive);
-        preview = `<p class="classPreview">다음 전직 <b>${second ? sel.secondName : sel.advancedName}</b> · 전투력 ${combatPower(s).toLocaleString()} → <b>${combatPower(after).toLocaleString()}</b>
-          · 공격 ${s.atk}→${after.atk} · 방어 ${s.def}→${after.def} · 체력 ${s.maxHp}→${after.maxHp}
-          ${second ? '' : `<br>해금 스킬: ${advSkill.name} (SP로 학습)`} · HP/MP 전회복</p>`;
+        preview = `<p class="classPreview">전투력 ${combatPower(s).toLocaleString()}→<b>${combatPower(after).toLocaleString()}</b>
+          · 공 ${s.atk}→${after.atk} · 방 ${s.def}→${after.def} · 체 ${s.maxHp}→${after.maxHp}
+          ${second ? '' : `<br>+ ${advSkill.name}`} · HP/MP 회복</p>`;
         cta = `<button class="bigBtn" id="classCta" ${ready && !this.inBattle ? '' : 'disabled'}>${second ? '2차 ' : ''}전직하기 · 골드 ${gold.toLocaleString()}${ready ? '' : ' (조건 부족)'}</button>`;
       } else {
-        preview = `<p class="classPreview"><b>${sel.name} · ${sel.secondName}</b> 전직 완료 · 예상 처치 시간 약 ${estimateTtk(s.atk, 8, 220, s.spd)}초 · 수동 집중 피해 +15%</p>`;
+        preview = `<p class="classPreview">전직 완료 · 각성 Lv.${AWAKEN_LEVEL} → 진 각성 Lv.${TRUE_AWAKEN_LEVEL} (예정)</p>`;
         cta = `<button class="bigBtn" id="classCta" disabled>전직 완료</button>`;
       }
-      body = `<p class="classTop">현재 <b>${this.classDef().name} · ${this.className()}</b> Lv.${this.save.level} · 골드 ${this.save.gold.toLocaleString()} · 남은 SP ${pts.available}</p>
+      body = `<p class="classTop">Lv.${this.save.level} · 골드 ${this.save.gold.toLocaleString()} · SP ${pts.available}</p>
         <div class="classPickGrid">${cards}</div>
-        <p class="classSel"><b>${sel.name}</b> · ${sel.role} — ${sel.desc}</p>
+        <p class="classSel"><b>${sel.name}</b> · ${sel.role}</p>
         ${path}
-        <p class="classPreview">각성 예고 · <b>Lv.${AWAKEN_LEVEL} 1차 각성</b> → <b>Lv.${TRUE_AWAKEN_LEVEL} 진 각성</b> (해당 레벨대 지역·각성 시험과 함께 개방 예정, 현재 Lv.${this.save.level})</p>
         ${preview}
         <div class="row">${cta}</div>
         <div class="row classEntries">
@@ -2230,7 +2222,7 @@ class GameScene extends Phaser.Scene {
           <span><button class="equipBtn" data-invest="${k.id}">투자</button>
           <button class="equipBtn" data-eqpassive="${k.id}">${this.save.equippedPassive.includes(k.id) ? '해제' : '장착'}</button></span></div></div>`;
       }).join('');
-      body = `<p><b>스킬 트리</b> · 포인트 ${pts.available}/${pts.total} (액티브 ${this.save.equippedActive.length}/${MAX_EQUIP_ACTIVE}, 패시브 ${this.save.equippedPassive.length}/${MAX_EQUIP_PASSIVE} 장착)</p>
+      body = `<p><b>스킬</b> · SP ${pts.available}/${pts.total} · 액티브 ${this.save.equippedActive.length}/${MAX_EQUIP_ACTIVE} · 패시브 ${this.save.equippedPassive.length}/${MAX_EQUIP_PASSIVE}</p>
         <div class="skillTree">${actives}</div>
         <p style="margin-top:14px"><b>패시브</b></p><div class="skillTree">${passives}</div>`;
     }
@@ -2510,8 +2502,7 @@ class GameScene extends Phaser.Scene {
     }).join('');
     this.showModal('동료 · 파티', `
       ${this.battleNoticeHtml()}
-      <p>파티 <b>${1 + deployedCount}/4</b> · 힐러 회복 / 딜러 광역 / 솜이 공격 강화<br>
-      AI 모드: ${[['balanced','균형'],['attack','공격'],['support','지원']].map(([id,n]) => `<button class="equipBtn" data-aimode="${id}" ${this.inBattle ? 'disabled' : ''}>${this.save.companionMode===id?'● ':''}${n}</button>`).join(' ')}</p>${rows}`);
+      <p>파티 <b>${1 + deployedCount}/4</b> · AI ${[['balanced','균형'],['attack','공격'],['support','지원']].map(([id,n]) => `<button class="equipBtn" data-aimode="${id}" ${this.inBattle ? 'disabled' : ''}>${this.save.companionMode===id?'● ':''}${n}</button>`).join(' ')}</p>${rows}`);
     document.querySelectorAll('[data-aimode]').forEach(b => { (b as HTMLButtonElement).onclick = () => { if (this.battleLocked('AI 모드')) return; this.save.companionMode = (b as HTMLElement).dataset.aimode!; this.persist(); this.showPartyPanel(); }; });
     document.querySelectorAll('[data-recruit]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
@@ -2610,7 +2601,7 @@ class GameScene extends Phaser.Scene {
     this.showModal('온라인 · 협동', `
       ${this.battleNoticeHtml()}<p>연결: <b>${this.online.modeLabel}</b><br>
       ${me ? `계정 <b>${esc(me.name)}</b> · 친구 코드 <b>${esc(this.online.account?.friendCode || this.save.onlineFriendCode || '-')}</b> · 서버 캐릭터 버전 ${snap?.characterVersion ?? 0}`
-           : '로그인하면 서버 저장·친구·파티·협동 던전을 쓸 수 있다.'}</p>
+           : '로그인하면 서버 저장·파티·협동 가능.'}</p>
       ${me ? '' : `
       <div class="row"><input id="onlineName" class="onlineInput" placeholder="이름 (2~12자)" value="${esc(this.save.onlineName)}" maxlength="12">
       <input id="onlinePass" class="onlineInput" type="password" placeholder="비밀번호 (가입/로그인)"></div>
@@ -2625,11 +2616,11 @@ class GameScene extends Phaser.Scene {
         <button class="bigBtn" id="onlineLoad">서버에서 불러오기</button>
         <button class="bigBtn" id="onlineLogout">로그아웃</button>
       </div>
-      <p style="margin-top:12px"><b>친구</b></p>
+      <p style="margin-top:8px"><b>친구</b></p>
       <div class="row"><input id="friendCode" class="onlineInput" placeholder="친구 코드 (SR-12345)">
       <button class="bigBtn" id="addFriendBtn">친구 추가</button></div>
       ${friendRows}
-      <p style="margin-top:12px"><b>파티</b>${party ? ` · 초대 코드 <b>${party.code}</b> · ${party.members.length}/4인` : ''}</p>
+      <p style="margin-top:8px"><b>파티</b>${party ? ` · 초대 코드 <b>${party.code}</b> · ${party.members.length}/4인` : ''}</p>
       ${partyRows}
       <div class="row">
         ${party ? '<button class="bigBtn" id="leavePartyBtn">파티 나가기</button>'
@@ -2637,13 +2628,13 @@ class GameScene extends Phaser.Scene {
         <input id="partyCode" class="onlineInput" placeholder="파티 코드 (PT-12345)">
         <button class="bigBtn" id="joinPartyBtn">코드로 합류</button>
       </div>
-      <p style="margin-top:12px"><b>협동 던전</b> · 파티 2인 이상 필요, 3웨이브, 보상은 서버가 정산한다.${this.online.adapter.kind === 'local-sim' ? '<br>로컬 시뮬레이션 테스트 모드: 보상은 실제 캐릭터에 반영되지 않는다.' : ''}</p>
+      <p style="margin-top:8px"><b>협동 던전</b> · 2인 이상 · 3웨이브${this.online.adapter.kind === 'local-sim' ? ' · 시뮬레이션(보상 미반영)' : ''}</p>
       <div class="row"><button class="bigBtn" id="coopBtn" ${party && party.members.length >= 2 ? '' : 'disabled'}>협동 던전 시작${party && party.members.length >= 2 ? '' : ' (파티 2인 이상 필요)'}</button></div>
-      <p style="margin-top:12px"><b>공유 월드</b> · 같은 월드를 탐험 중인 플레이어</p>
+      <p style="margin-top:8px"><b>공유 월드</b></p>
       ${worldRows}` : `
       <p style="margin-top:12px"><b>공유 월드</b> · 같은 월드를 탐험 중인 플레이어</p>
       ${worldRows}`}
-      <p style="margin-top:12px"><b>실서버</b> · Supabase 무료 프로젝트 (Seoul)</p>
+      <p style="margin-top:8px"><b>실서버</b> · Supabase (Seoul)</p>
       <div class="row"><button class="bigBtn" id="supabaseBtn">Supabase 실서버로 연결</button></div>
       <p style="margin-top:12px">실서버 주소 (비우면 로컬 시뮬레이션)</p>
       <div class="row"><input id="serverUrl" class="onlineInput" placeholder="https://your-server.example.com" value="${esc(this.save.serverUrl)}">
@@ -2809,21 +2800,19 @@ class GameScene extends Phaser.Scene {
     location.reload();
   }
   showSettingsPanel(): void {
+    const row = (label: string, id: string, val: string) =>
+      `<div class="setRow"><span>${label}</span><button class="equipBtn setBtn" id="${id}">${val}</button></div>`;
     this.showModal('설정', `
       ${this.battleNoticeHtml()}
-      <p><b>게임</b> · 이동: 화면 터치 / WASD · 전투 자동 + 스킬 직접 발동<br>
-      퀘스트 칩 = 목표로 자동 이동 · 방치 보상은 캐릭터 화면 (최대 36시간)</p>
-      <p style="margin-top:8px"><b>그래픽·사운드</b> · 품질 <b>${this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음'}</b> · 가로 화면 지원</p>
-      <div class="row">
-        <button class="equipBtn" id="soundToggle">소리 ${this.save.sound ? 'ON' : 'OFF'}</button>
-        <button class="equipBtn" id="autoHuntToggle">자동 사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}</button>
-        <button class="equipBtn" id="qualityToggle">품질 ${this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음'}</button>
+      <div class="setGrid">
+        ${row('소리', 'soundToggle', this.save.sound ? 'ON' : 'OFF')}
+        ${row('자동사냥', 'autoHuntToggle', this.save.autoHunt ? 'ON' : 'OFF')}
+        ${row('품질', 'qualityToggle', this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음')}
+        ${row('화면 흔들림', 'shakeToggle', this.save.shakeFx ? 'ON' : 'OFF')}
+        ${row('FPS 표시', 'fpsToggle', this.save.showFps ? 'ON' : 'OFF')}
       </div>
-      <div class="row">
-        <button class="equipBtn" id="shakeToggle">화면 흔들림 ${this.save.shakeFx ? 'ON' : 'OFF'}</button>
-        <button class="equipBtn" id="fpsToggle">FPS 표시 ${this.save.showFps ? 'ON' : 'OFF'}</button>
-        <button class="equipBtn dangerBtn" id="saveReset">⚠ 처음부터 초기화 (위험)</button>
-      </div>`);
+      <p class="setHelp">이동 터치/WASD · 퀘스트 칩 자동 이동 · 방치 보상 최대 36시간</p>
+      <div class="row"><button class="equipBtn dangerBtn setReset" id="saveReset">처음부터 초기화</button></div>`, 'dialog');
     $('soundToggle').onclick = () => {
       this.save.sound = !this.save.sound; sfx.enabled = this.save.sound;
       this.persist(); this.showSettingsPanel();

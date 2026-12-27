@@ -1,0 +1,750 @@
+{
+ "390x844": {
+  "inBattle": true,
+  "auto": {
+   "before": {
+    "hunt": false,
+    "battle": false,
+    "text": "자동사냥 OFF"
+   },
+   "on": {
+    "hunt": true,
+    "battle": true,
+    "saveAuto": true,
+    "text": "자동사냥 ON"
+   },
+   "off": {
+    "hunt": false,
+    "battle": false,
+    "saveAuto": false,
+    "text": "자동사냥 OFF"
+   },
+   "final": {
+    "hunt": true,
+    "battle": true
+   }
+  },
+  "measure": {
+   "atb": {
+    "x": 8,
+    "y": 100,
+    "r": 176,
+    "b": 171,
+    "w": 168,
+    "h": 71,
+    "vis": true
+   },
+   "toast": {
+    "x": 121,
+    "y": 749,
+    "r": 269,
+    "b": 774,
+    "w": 149,
+    "h": 25,
+    "vis": true
+   },
+   "nav": {
+    "x": 0,
+    "y": 782,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 62,
+    "vis": true
+   },
+   "battleLeft": {
+    "x": 8,
+    "y": 677,
+    "r": 67,
+    "b": 760,
+    "w": 59,
+    "h": 83,
+    "vis": true
+   },
+   "battleBtns": {
+    "x": 326,
+    "y": 515,
+    "r": 382,
+    "b": 760,
+    "w": 56,
+    "h": 245,
+    "vis": true
+   },
+   "autoBtnExists": false,
+   "atbBg": "rgba(0, 0, 0, 0.36)",
+   "toastText": "자동사냥 + 전투 오토 ON",
+   "skills": [
+    {
+     "id": "skill-basic",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "기본공격",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-whirl",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "회전베기",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 8",
+       "w": 20,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-heavy",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "룬강타",
+       "w": 23,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 6",
+       "w": 20,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-heal",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "새벽의빛",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 12",
+       "w": 24,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    }
+   ]
+  },
+  "errors": []
+ },
+ "390x720": {
+  "inBattle": true,
+  "auto": {
+   "before": {
+    "hunt": false,
+    "battle": false,
+    "text": "자동사냥 OFF"
+   },
+   "on": {
+    "hunt": true,
+    "battle": true,
+    "saveAuto": true,
+    "text": "자동사냥 ON"
+   },
+   "off": {
+    "hunt": false,
+    "battle": false,
+    "saveAuto": false,
+    "text": "자동사냥 OFF"
+   },
+   "final": {
+    "hunt": true,
+    "battle": true
+   }
+  },
+  "measure": {
+   "atb": {
+    "x": 8,
+    "y": 100,
+    "r": 176,
+    "b": 171,
+    "w": 168,
+    "h": 71,
+    "vis": true
+   },
+   "toast": {
+    "x": 121,
+    "y": 625,
+    "r": 269,
+    "b": 650,
+    "w": 149,
+    "h": 25,
+    "vis": true
+   },
+   "nav": {
+    "x": 0,
+    "y": 658,
+    "r": 390,
+    "b": 720,
+    "w": 390,
+    "h": 62,
+    "vis": true
+   },
+   "battleLeft": {
+    "x": 8,
+    "y": 553,
+    "r": 67,
+    "b": 636,
+    "w": 59,
+    "h": 83,
+    "vis": true
+   },
+   "battleBtns": {
+    "x": 326,
+    "y": 391,
+    "r": 382,
+    "b": 636,
+    "w": 56,
+    "h": 245,
+    "vis": true
+   },
+   "autoBtnExists": false,
+   "atbBg": "rgba(0, 0, 0, 0.36)",
+   "toastText": "자동사냥 + 전투 오토 ON",
+   "skills": [
+    {
+     "id": "skill-basic",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "기본공격",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-whirl",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "회전베기",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 8",
+       "w": 20,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-heavy",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "룬강타",
+       "w": 23,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 6",
+       "w": 20,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-heal",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "새벽의빛",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 12",
+       "w": 24,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    }
+   ]
+  },
+  "errors": []
+ },
+ "360x640": {
+  "inBattle": true,
+  "auto": {
+   "before": {
+    "hunt": false,
+    "battle": false,
+    "text": "자동사냥 OFF"
+   },
+   "on": {
+    "hunt": true,
+    "battle": true,
+    "saveAuto": true,
+    "text": "자동사냥 ON"
+   },
+   "off": {
+    "hunt": false,
+    "battle": false,
+    "saveAuto": false,
+    "text": "자동사냥 OFF"
+   },
+   "final": {
+    "hunt": true,
+    "battle": true
+   }
+  },
+  "measure": {
+   "atb": {
+    "x": 8,
+    "y": 100,
+    "r": 166,
+    "b": 171,
+    "w": 158,
+    "h": 71,
+    "vis": true
+   },
+   "toast": {
+    "x": 106,
+    "y": 545,
+    "r": 254,
+    "b": 570,
+    "w": 149,
+    "h": 25,
+    "vis": true
+   },
+   "nav": {
+    "x": 0,
+    "y": 578,
+    "r": 360,
+    "b": 640,
+    "w": 360,
+    "h": 62,
+    "vis": true
+   },
+   "battleLeft": {
+    "x": 8,
+    "y": 473,
+    "r": 67,
+    "b": 556,
+    "w": 59,
+    "h": 83,
+    "vis": true
+   },
+   "battleBtns": {
+    "x": 296,
+    "y": 311,
+    "r": 352,
+    "b": 556,
+    "w": 56,
+    "h": 245,
+    "vis": true
+   },
+   "autoBtnExists": false,
+   "atbBg": "rgba(0, 0, 0, 0.36)",
+   "toastText": "자동사냥 + 전투 오토 ON",
+   "skills": [
+    {
+     "id": "skill-basic",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "기본공격",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-whirl",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "회전베기",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 8",
+       "w": 20,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-heavy",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "룬강타",
+       "w": 23,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 6",
+       "w": 20,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-heal",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "새벽의빛",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 12",
+       "w": 24,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    }
+   ]
+  },
+  "errors": []
+ },
+ "320x568": {
+  "inBattle": true,
+  "auto": {
+   "before": {
+    "hunt": false,
+    "battle": false,
+    "text": "자동사냥 OFF"
+   },
+   "on": {
+    "hunt": true,
+    "battle": true,
+    "saveAuto": true,
+    "text": "자동사냥 ON"
+   },
+   "off": {
+    "hunt": false,
+    "battle": false,
+    "saveAuto": false,
+    "text": "자동사냥 OFF"
+   },
+   "final": {
+    "hunt": true,
+    "battle": true
+   }
+  },
+  "measure": {
+   "atb": {
+    "x": 8,
+    "y": 100,
+    "r": 149,
+    "b": 171,
+    "w": 141,
+    "h": 71,
+    "vis": true
+   },
+   "toast": {
+    "x": 86,
+    "y": 473,
+    "r": 234,
+    "b": 498,
+    "w": 149,
+    "h": 25,
+    "vis": true
+   },
+   "nav": {
+    "x": 0,
+    "y": 506,
+    "r": 320,
+    "b": 568,
+    "w": 320,
+    "h": 62,
+    "vis": true
+   },
+   "battleLeft": {
+    "x": 8,
+    "y": 401,
+    "r": 67,
+    "b": 484,
+    "w": 59,
+    "h": 83,
+    "vis": true
+   },
+   "battleBtns": {
+    "x": 256,
+    "y": 239,
+    "r": 312,
+    "b": 484,
+    "w": 56,
+    "h": 245,
+    "vis": true
+   },
+   "autoBtnExists": false,
+   "atbBg": "rgba(0, 0, 0, 0.36)",
+   "toastText": "자동사냥 + 전투 오토 ON",
+   "skills": [
+    {
+     "id": "skill-basic",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "기본공격",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-whirl",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "회전베기",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 8",
+       "w": 20,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-heavy",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "룬강타",
+       "w": 23,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 6",
+       "w": 20,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-heal",
+     "w": 56,
+     "h": 56,
+     "parts": [
+      {
+       "text": "새벽의빛",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 12",
+       "w": 24,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    }
+   ]
+  },
+  "errors": []
+ },
+ "844x390": {
+  "inBattle": true,
+  "auto": {
+   "before": {
+    "hunt": false,
+    "battle": false,
+    "text": "자동사냥 OFF"
+   },
+   "on": {
+    "hunt": true,
+    "battle": true,
+    "saveAuto": true,
+    "text": "자동사냥 ON"
+   },
+   "off": {
+    "hunt": false,
+    "battle": false,
+    "saveAuto": false,
+    "text": "자동사냥 OFF"
+   },
+   "final": {
+    "hunt": true,
+    "battle": true
+   }
+  },
+  "measure": {
+   "atb": {
+    "x": 8,
+    "y": 72,
+    "r": 218,
+    "b": 143,
+    "w": 210,
+    "h": 71,
+    "vis": true
+   },
+   "toast": {
+    "x": 348,
+    "y": 307,
+    "r": 496,
+    "b": 332,
+    "w": 149,
+    "h": 25,
+    "vis": true
+   },
+   "nav": {
+    "x": 0,
+    "y": 339,
+    "r": 844,
+    "b": 390,
+    "w": 844,
+    "h": 51,
+    "vis": true
+   },
+   "battleLeft": {
+    "x": 8,
+    "y": 288,
+    "r": 122,
+    "b": 326,
+    "w": 114,
+    "h": 38,
+    "vis": true
+   },
+   "battleBtns": {
+    "x": 607,
+    "y": 274,
+    "r": 836,
+    "b": 326,
+    "w": 229,
+    "h": 52,
+    "vis": true
+   },
+   "autoBtnExists": false,
+   "atbBg": "rgba(0, 0, 0, 0.36)",
+   "toastText": "자동사냥 + 전투 오토 ON",
+   "skills": [
+    {
+     "id": "skill-basic",
+     "w": 52,
+     "h": 52,
+     "parts": [
+      {
+       "text": "기본공격",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-whirl",
+     "w": 52,
+     "h": 52,
+     "parts": [
+      {
+       "text": "회전베기",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 8",
+       "w": 20,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-heavy",
+     "w": 52,
+     "h": 52,
+     "parts": [
+      {
+       "text": "룬강타",
+       "w": 23,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 6",
+       "w": 20,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    },
+    {
+     "id": "skill-heal",
+     "w": 52,
+     "h": 52,
+     "parts": [
+      {
+       "text": "새벽의빛",
+       "w": 31,
+       "inside": true,
+       "clipped": false
+      },
+      {
+       "text": "MP 12",
+       "w": 24,
+       "inside": true,
+       "clipped": false
+      }
+     ]
+    }
+   ]
+  },
+  "errors": []
+ },
+ "summary": {
+  "bad": []
+ }
+}
