@@ -330,3 +330,11 @@
 - 검증: 단위 49/49 PASS(페이싱 시뮬레이션 신규), Playwright qa_landscape.py PASS(가로 3종+세로 390x844, 탐색/보스전 HUD 겹침 0, 닫기 오른쪽 위, 내비 6개·온라인 없음, 콘솔 에러 0). 스크린샷 phase1/qa/landscape-battle-844x390.png, landscape-battle-390x844.png.
 - 배포 https://tomi-peter.github.io/sword-rune/?r=93 HTTP 200, 라이브/로컬 SHA-256 0839e8b4 일치. 커밋 gh-pages 0c967461, develop bd4636c6.
 - 미확인/잔여: ChatGPT 독립 QA·실기기 확인, NET-001. 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — Muse / 전투 중 전 메뉴 해제·전직 Lv50/100·창 높이 고정 r94 (IMPLEMENTED, ChatGPT/Tomi VERIFIED 대기)
+- 전투 중 메뉴 차단 전부 해제: battleLocked 항상 false, 직업 전환/특화/파티 배치·강화·영입/AI 모드/보상 수령/던전 입장/지도 이동/초기화 등 전부 전투 중 가능. 지도 이동 시 전투 정리 후 이동. (Lv.9 듀얼리스트 전직 불가 원인: 전투 중 전직 버튼 비활성)
+- 전직 조건 변경: 1차 Lv.50, 2차 Lv.100 (골드 300/1500 유지). 기존 전직 세이브는 그대로 유지(박탈 없음). 기존 각성 티어(Lv.50/100 미리보기, 미구현)는 전직으로 통합해 별도 각성 티어 없음.
+- 전 메뉴 창 높이 고정: 메뉴 모달 세로 min(660px, 가용 높이)/가로 가용 높이 고정, 장비 상세 340px·대화창 240px 고정. 탭/상태/보상 수령에 따라 높이 변동 없음. 설정 창도 일반 메뉴 창으로 통일. 짧은 확인 다이얼로그만 콘텐츠 맞춤 유지.
+- 검증: 단위 49/49 PASS, Playwright qa_landscape.py PASS(전투 중 Lv.50 전직 확정·골드 차감, 파티/직업 전환 버튼 활성, 전 메뉴·퀘스트/직업 탭 높이 동일, 콘솔 에러 0).
+- 배포 https://tomi-peter.github.io/sword-rune/?r=94 HTTP 200, 라이브/로컬 SHA-256 bd0c6b28 일치. 커밋 gh-pages 735cb758, develop 85d4d8ca.
+- 미확인/잔여: ChatGPT 독립 QA·실기기 확인, NET-001. 릴리스 BLOCKED 유지.
