@@ -1436,10 +1436,6 @@ class GameScene extends Phaser.Scene {
         ctx.closePath(); ctx.fill();
       }
     }
-    if (region.id === 'meadow') {
-      ctx.fillStyle = '#6db8d8'; ctx.beginPath();
-      ctx.ellipse(sx(1060), sy(2070), sx(210), (210 / (region.y1 - region.y0)) * H, 0, 0, 7); ctx.fill();
-    }
     const target = this.questTarget();
     const badge = (x: number, y: number, fill: string, glyph: string, r = 13) => {
       ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
@@ -1451,7 +1447,8 @@ class GameScene extends Phaser.Scene {
       if (!poi.alive || poi.regionId !== region.id) continue;
       if (poi === target) continue;
       if (poi.kind === 'boss') badge(sx(poi.x), sy(poi.y), '#c0392b', '⚔', 14);
-      else if (poi.kind === 'portal' || poi.kind === 'dungeon') badge(sx(poi.x), sy(poi.y), '#2470a8', '◆', 12);
+      else if (poi.kind === 'portal') badge(sx(poi.x), sy(poi.y), '#2470a8', '◆', 12);
+      else if (poi.kind === 'dungeon') badge(sx(poi.x), sy(poi.y), '#5b3a8a', '⬟', 12);
       else if (poi.kind === 'npc') badge(sx(poi.x), sy(poi.y), '#b8860b', '!', 11);
     }
     if (target && target.regionId === region.id) {
@@ -2007,10 +2004,9 @@ class GameScene extends Phaser.Scene {
     window.setTimeout(() => el.classList.remove('show'), 2100);
   }
   travelTo(id: RegionId): void {
-    if (this.inBattle) { this.dungeonWave = -1; this.endBattleCleanup(); }
-    this.invalidatePendingResult();
     const region = regionById(id);
     if (!region) { this.toast('알 수 없는 지역이다'); return; }
+    // r108: validate first; a blocked travel must not end the battle.
     if (!this.unlocked().includes(id)) {
       this.toast(`잠김: ${region.unlockText} 후 개방`);
       return;
@@ -2019,6 +2015,8 @@ class GameScene extends Phaser.Scene {
       this.toast(`입장 불가: ${this.levelGateText(region)}`);
       return;
     }
+    if (this.inBattle) { this.dungeonWave = -1; this.endBattleCleanup(); }
+    this.invalidatePendingResult();
     this.hero.setPosition(region.entrance.x, region.entrance.y);
     this.moveTarget = null;
     this.pet.setPosition(region.entrance.x - 48, region.entrance.y + 10);
@@ -2060,10 +2058,10 @@ class GameScene extends Phaser.Scene {
       meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.42, 0.07] },
       forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.62, 0.19] },
       desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.38, 0.31] },
-      snow: { ground: '#dceef8', ground2: '#9fc6de', accent: '#ffffff', node: [0.60, 0.43] },
+      snow: { ground: '#cfe6f4', ground2: '#7fa8c4', accent: '#ffffff', node: [0.60, 0.43] },
       dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.44, 0.55] },
       canyon: { ground: '#c96a42', ground2: '#7d3a22', accent: '#ffd9a8', node: [0.58, 0.67] },
-      ruins: { ground: '#6b5578', ground2: '#332741', accent: '#e8d9ff', node: [0.44, 0.78] },
+      ruins: { ground: '#7a5f74', ground2: '#3a2c3e', accent: '#f0d9a8', node: [0.44, 0.78] },
       plateau: { ground: '#2e4a7a', ground2: '#101f38', accent: '#a8d8ff', node: [0.58, 0.90] },
     };
     return art[id] ?? art.meadow;
@@ -2123,6 +2121,53 @@ class GameScene extends Phaser.Scene {
       ctx.moveTo(-18, 14); ctx.lineTo(-10, -8); ctx.lineTo(4, -15); ctx.lineTo(18, 2); ctx.lineTo(15, 14); ctx.closePath(); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath();
       ctx.moveTo(-10, -8); ctx.lineTo(4, -15); ctx.lineTo(8, -2); ctx.lineTo(-4, 0); ctx.closePath(); ctx.fill();
+    } else if (kind === 'bigtree') {
+      ctx.strokeStyle = '#4a3018'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, 22); ctx.quadraticCurveTo(-3, 2, -14, -12);
+      ctx.moveTo(0, 22); ctx.quadraticCurveTo(4, 0, 15, -14);
+      ctx.moveTo(0, 10); ctx.lineTo(0, -18); ctx.stroke();
+      ctx.fillStyle = '#2e6b45';
+      for (const [cx, cy, r] of [[-16, -18, 15], [16, -20, 16], [0, -30, 18]] as Array<[number, number, number]>) {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(230,245,240,.35)';
+      ctx.beginPath(); ctx.ellipse(0, 14, 30, 7, 0, 0, 7); ctx.fill();
+    } else if (kind === 'arch') {
+      ctx.fillStyle = '#c9a86a';
+      ctx.fillRect(-24, -6, 9, 28); ctx.fillRect(15, -2, 9, 24);
+      ctx.beginPath(); ctx.arc(0, -4, 24, Math.PI * 1.02, Math.PI * 1.72); ctx.lineTo(6, -14); ctx.lineTo(-12, -22); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, -24, 5, 0, 7); ctx.fill();
+    } else if (kind === 'icewall') {
+      ctx.fillStyle = '#bcdcf2';
+      ctx.beginPath(); ctx.moveTo(-30, 20); ctx.lineTo(-22, -18); ctx.lineTo(-8, -6); ctx.lineTo(2, -26); ctx.lineTo(14, -8); ctx.lineTo(24, -16); ctx.lineTo(30, 20); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(70,110,150,.8)'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(-8, -6); ctx.lineTo(-4, 14); ctx.moveTo(14, -8); ctx.lineTo(10, 16); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.moveTo(-4, -16); ctx.lineTo(2, -26); ctx.lineTo(8, -15); ctx.lineTo(2, -18); ctx.closePath(); ctx.fill();
+    } else if (kind === 'ring') {
+      ctx.strokeStyle = '#9a8fb8'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.arc(0, -2, 21, Math.PI * 0.15, Math.PI * 1.55); ctx.stroke();
+      ctx.strokeStyle = '#6e6390'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.arc(0, -2, 21, Math.PI * 1.7, Math.PI * 2.05); ctx.stroke();
+      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, -2, 5.5, 0, 7); ctx.fill();
+    } else if (kind === 'cliff') {
+      const bands: Array<[string, number]> = [['#c96a42', -22], ['#a84e2c', -10], ['#7d3a22', 3], ['#5c2a18', 15]];
+      for (const [col, yy] of bands) {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.moveTo(-30, yy + 12); ctx.lineTo(-18, yy); ctx.lineTo(10, yy + 3); ctx.lineTo(30, yy - 2); ctx.lineTo(30, yy + 12); ctx.closePath(); ctx.fill();
+      }
+    } else if (kind === 'gate') {
+      ctx.save(); ctx.rotate(-0.07);
+      ctx.fillStyle = '#b8a888'; ctx.fillRect(-24, -16, 9, 38); ctx.fillRect(15, -10, 9, 32);
+      ctx.fillRect(-28, -24, 56, 8);
+      ctx.fillStyle = '#8a7a5c'; ctx.fillRect(-24, -16, 9, 6); ctx.fillRect(15, -10, 9, 6);
+      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, -20, 4.5, 0, 7); ctx.fill();
+      ctx.restore();
+    } else if (kind === 'pillar') {
+      ctx.fillStyle = '#a8c4de'; ctx.fillRect(-5, -8, 10, 30);
+      ctx.fillStyle = '#7fa0c0'; ctx.fillRect(-9, -14, 18, 7); ctx.fillRect(-9, 20, 18, 5);
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(3.4, -20); ctx.lineTo(12, -19); ctx.lineTo(5, -14); ctx.lineTo(7, -5); ctx.lineTo(0, -10); ctx.lineTo(-7, -5); ctx.lineTo(-5, -14); ctx.lineTo(-12, -19); ctx.lineTo(-3.4, -20); ctx.closePath(); ctx.fill();
     } else if (kind === 'dune') {
       ctx.strokeStyle = 'rgba(154,116,20,.55)'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(-30, 8); ctx.quadraticCurveTo(-8, -10, 16, 2); ctx.quadraticCurveTo(26, 7, 34, 4); ctx.stroke();
@@ -2171,14 +2216,14 @@ class GameScene extends Phaser.Scene {
     });
     // terrain texture + landmarks per zone
     const marks: Record<string, string[]> = {
-      meadow: ['tree', 'tree', 'house', 'house', 'lighthouse', 'tree'],
-      forest: ['pine', 'pine', 'pine', 'tree', 'pine', 'pine'],
-      desert: ['dune', 'ruin', 'dune', 'rock', 'dune', 'ruin'],
-      snow: ['peak', 'pine', 'peak', 'rock', 'pine', 'peak'],
-      dungeon: ['crystal', 'rock', 'portal', 'crystal', 'rock', 'crystal'],
-      canyon: ['rock', 'crystal', 'rock', 'ruin', 'rock', 'crystal'],
-      ruins: ['ruin', 'crystal', 'ruin', 'rock', 'portal', 'ruin'],
-      plateau: ['crystal', 'pine', 'crystal', 'rock', 'portal', 'crystal'],
+      meadow: ['tree', 'house', 'lighthouse', 'house', 'tree', 'tree'],
+      forest: ['pine', 'bigtree', 'pine', 'pine', 'bigtree', 'pine'],
+      desert: ['dune', 'arch', 'dune', 'rock', 'arch', 'dune'],
+      snow: ['peak', 'icewall', 'pine', 'peak', 'icewall', 'pine'],
+      dungeon: ['crystal', 'ring', 'portal', 'crystal', 'ring', 'crystal'],
+      canyon: ['cliff', 'rock', 'cliff', 'crystal', 'rock', 'cliff'],
+      ruins: ['gate', 'ruin', 'crystal', 'gate', 'rock', 'ruin'],
+      plateau: ['pillar', 'crystal', 'pine', 'pillar', 'portal', 'crystal'],
     };
     REGIONS.forEach((r, i) => {
       const art = this.mapArt(r.id);
@@ -2281,19 +2326,25 @@ class GameScene extends Phaser.Scene {
       this.drawMapLandmark(ctx, kind, sx(d.x), sy(d.y), s,
         region.id === 'dungeon' ? '#c99aff' : '#ffe9a8');
     }
-    // route line: entrance -> boss/portal (same POI data as markers)
+    // r108: route lines are the real BFS auto-move path (computePath, same
+    // obstacle grid as quest/portal auto-move), not decorative curves.
+    const drawPath = (pts: Array<{ x: number; y: number }>, from: { x: number; y: number }) => {
+      ctx.beginPath(); ctx.moveTo(sx(from.x), sy(from.y));
+      for (const pt of pts) ctx.lineTo(sx(pt.x), sy(pt.y));
+      ctx.stroke();
+    };
     const routePois = this.pois.filter(pp => pp.regionId === region.id && pp.alive
       && (pp.kind === 'boss' || pp.kind === 'portal' || pp.kind === 'dungeon' || pp.kind === 'lighthouse'));
-    if (routePois.length) {
-      ctx.strokeStyle = 'rgba(255,240,200,.85)'; ctx.lineWidth = 4;
-      ctx.setLineDash([1, 11]); ctx.lineCap = 'round';
-      for (const pp of routePois) {
-        ctx.beginPath();
-        ctx.moveTo(sx(region.entrance.x), sy(region.entrance.y));
-        ctx.quadraticCurveTo(sx((region.entrance.x + pp.x) / 2 + 60),
-          sy((region.entrance.y + pp.y) / 2), sx(pp.x), sy(pp.y));
-        ctx.stroke();
-      }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(255,240,200,.8)'; ctx.lineWidth = 4;
+    ctx.setLineDash([1, 11]);
+    for (const pp of routePois) drawPath(this.computePath(pp.x, pp.y, region.entrance), region.entrance);
+    ctx.setLineDash([]);
+    const target = this.questTarget();
+    if (target && target.regionId === region.id) {
+      ctx.strokeStyle = 'rgba(255,190,60,.95)'; ctx.lineWidth = 5;
+      ctx.setLineDash([10, 7]);
+      drawPath(this.computePath(target.x, target.y), { x: this.hero.x, y: this.hero.y });
       ctx.setLineDash([]);
     }
     const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.42, W / 2, H / 2, Math.max(W, H) * 0.72);
@@ -2323,10 +2374,11 @@ class GameScene extends Phaser.Scene {
         const [nx, ny] = this.mapArt(r.id).node;
         const unlocked = this.unlocked().includes(r.id);
         const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
-        return `<button class="mapNode ${nx < 0.5 ? 'label-right' : 'label-left'} ${r.id === sel.id ? 'selected' : ''} ${unlocked ? '' : 'locked'}"
+        const levelLocked = unlocked && r.id !== region.id && !regionEntryAllowed(this.save.level, r.recommendedLevel);
+        return `<button class="mapNode ${nx < 0.5 ? 'label-right' : 'label-left'} ${r.id === sel.id ? 'selected' : ''} ${unlocked ? '' : 'locked'} ${r.id === region.id ? 'is-current' : ''} ${levelLocked ? 'level-locked' : ''}"
           data-map-region="${r.id}" style="left:${nx * 100}%;top:${ny * 100}%"
-          aria-label="${r.name} 권장 레벨 구간 ${regionLevelRange(r.recommendedLevel)}${unlocked ? '' : ' 잠김'}${r.id === region.id ? ' 현재 위치' : ''}">
-          <span class="mapNodePin">${unlocked ? (cleared ? '✓' : '◆') : '🔒'}</span>
+          aria-label="${r.name} 권장 레벨 구간 ${regionLevelRange(r.recommendedLevel)}${unlocked ? (cleared ? ' 클리어' : '') : ' 잠김'}${levelLocked ? ` Lv.${r.recommendedLevel} 필요` : ''}${r.id === region.id ? ' 현재 위치' : ''}">
+          <span class="mapNodePin">${unlocked ? (levelLocked ? '!' : cleared ? '✓' : '◆') : '🔒'}</span>
           <span class="mapNodeLabel">${r.name}<small>${regionLevelRange(r.recommendedLevel)}${r.id === region.id ? ' · 현재' : ''}</small></span>
         </button>`;
       }).join('');
@@ -2348,19 +2400,20 @@ class GameScene extends Phaser.Scene {
       const deg = (this.heroAngle * 180) / Math.PI + 90;
       mapHtml = `<div class="mapWrap region" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
         <canvas id="regionMap" width="1560" height="${Math.round(1560 * rh / WORLD_W)}"></canvas>${markers}
+        <span class="mapEntrance" style="left:${(region.entrance.x / WORLD_W) * 100}%;top:${((region.entrance.y - region.y0) / rh) * 100}%" aria-label="지역 입구">⌂</span>
         <span class="mapPlayer" style="left:${px}%;top:${py}%" aria-label="현재 위치">
           <span style="transform:rotate(${deg}deg)">▲</span></span></div>`;
     }
     const detail = tab === 'world'
       ? `<div class="mapDetailText"><b>${sel.name}</b> · 권장 ${regionLevelRange(sel.recommendedLevel)}
           ${isCurrent ? '· 현재 지역' : selCleared ? '· 클리어' : ''}<br>
-          ${selUnlocked ? (selLevelOk || isCurrent ? `보스 ${MONSTERS[sel.bossId].name}` : `입장 불가: ${this.levelGateText(sel)}`) : `잠김: ${sel.unlockText}`}</div>
+          ${selUnlocked ? (selLevelOk || isCurrent ? `보스 ${MONSTERS[sel.bossId].name}` : `입장 불가: ${this.levelGateText(sel)}`) : `잠김: ${sel.unlockText}`}<br><small class="mapNote">연결선은 진행 순서이며 실제 길이 아니다.</small></div>
          ${sel.id === 'dungeon' && selUnlocked
            ? '<button class="equipBtn" id="mapDungeonBtn">던전 메뉴</button>' : ''}
          <button class="bigBtn mapMoveBtn" id="mapMoveBtn" ${!selUnlocked || isCurrent || !selLevelOk ? 'disabled' : ''}>
            ${isCurrent ? '현재 지역' : !selUnlocked ? '잠김' : !selLevelOk ? `Lv.${sel.recommendedLevel} 필요` : `${sel.name}(으)로 이동`}</button>`
       : `<div class="mapDetailText" id="mapPoiDetail"><b>${region.name}</b> · 권장 ${regionLevelRange(region.recommendedLevel)}<br>
-          마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로.</div>
+          ▲현재 ★목표 ⚔보스 ◆포털 ⬟던전 ⌂입구 · 금색 점선=실제 자동 이동 경로</div>
          <button class="bigBtn mapMoveBtn" id="mapToWorldBtn">월드맵에서 이동</button>`;
     this.showModal('지도', `
       ${this.battleNoticeHtml()}
@@ -4266,8 +4319,8 @@ class GameScene extends Phaser.Scene {
   // ---------- main loop ----------
 
   // r86: grid BFS path around obstacles for auto-move (portal/quest/hunt).
-  computePath(tx: number, ty: number): Array<{ x: number; y: number }> {
-    const region = regionAtY(this.hero.y);
+  computePath(tx: number, ty: number, from?: { x: number; y: number }): Array<{ x: number; y: number }> {
+    const region = regionAtY(from?.y ?? this.hero.y);
     const step = 60, x0 = 60, y0 = region.y0 + 60;
     const cols = Math.floor((WORLD_W - 120) / step) + 1;
     const rows = Math.floor((region.y1 - region.y0 - 120) / step) + 1;
@@ -4277,7 +4330,7 @@ class GameScene extends Phaser.Scene {
       c: Math.max(0, Math.min(cols - 1, Math.round((x - x0) / step))),
       r: Math.max(0, Math.min(rows - 1, Math.round((y - y0) / step))),
     });
-    const start = cell(this.hero.x, this.hero.y), goal = cell(tx, ty);
+    const start = cell(from?.x ?? this.hero.x, from?.y ?? this.hero.y), goal = cell(tx, ty);
     const key = (c: number, r: number) => r * cols + c;
     const prev = new Map<number, number>(); const seen = new Set([key(start.c, start.r)]);
     const queue = [start];

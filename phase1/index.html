@@ -1182,3 +1182,71 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
   .charStage{height:160px;min-height:160px;max-height:160px}
 }
 </style>
+<style>
+/* r108 map design: state by shape+text, not color alone */
+.mapNode.is-current .mapNodePin{box-shadow:0 0 0 3px #fff7dd,0 0 0 6px rgba(46,160,90,.85),0 3px 8px rgba(0,0,0,.45)}
+.mapNode.level-locked .mapNodePin{background:linear-gradient(#ffe1a8,#e8a33d);color:#7a3c00}
+.mapNote{color:#7a6234;font-weight:700}
+.mapEntrance{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:none;
+  width:24px;height:24px;border-radius:50%;background:#f4ead2;border:2px solid #8a6d2f;
+  color:#5f3d1c;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.mapPoi.poi-boss{z-index:5}.mapPoi.isTarget{z-index:6}
+</style>
+<style>
+/* r108 skill tree design: dark rune panel, branch-colored medallion nodes,
+   glowing bottom-up connectors. States by shape+text, not color alone. */
+.skillTreeGrid{gap:7px;padding:9px 7px 7px;border-radius:16px;border:1.5px solid rgba(138,109,47,.6);
+  background:
+    radial-gradient(120px 90px at 18% 8%,rgba(232,163,61,.20),transparent 70%),
+    radial-gradient(120px 90px at 50% 8%,rgba(63,138,156,.22),transparent 70%),
+    radial-gradient(120px 90px at 82% 8%,rgba(90,160,80,.20),transparent 70%),
+    radial-gradient(rgba(255,233,176,.14) 1px,transparent 1.4px),
+    linear-gradient(180deg,#24382f,#182620 70%,#121e18);
+  background-size:auto,auto,auto,18px 18px,auto}
+.treeBranch{background:transparent;border:none;padding:2px 1px 4px}
+.branch0{--bc:#e8a33d}.branch1{--bc:#4fa8c8}.branch2{--bc:#6fbf5a}
+.treeBranchName{margin-top:7px;padding:2px 14px;border-radius:999px;font-size:12px;letter-spacing:3px;
+  color:#fff7dd;background:rgba(10,18,14,.55);border:1.5px solid var(--bc)}
+.branch0 .treeBranchName,.branch1 .treeBranchName,.branch2 .treeBranchName{color:#fff7dd}
+.treeNode{position:relative;border-radius:16px;padding:7px 2px 6px;color:#efe6cf;
+  border:2px solid rgba(233,223,200,.28);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 8px rgba(0,0,0,.35)}
+.treeNode b{color:#fff7dd;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.treeNode small{color:#cbbd97}
+.treeIc{border-color:var(--bc);background:radial-gradient(circle at 35% 28%,#3d6a7a,#16262c 72%);
+  box-shadow:0 0 0 2px rgba(10,18,14,.7),0 0 10px color-mix(in srgb,var(--bc) 55%,transparent)}
+.treeNode.learned{border-color:var(--bc);background:linear-gradient(180deg,rgba(255,243,207,.20),rgba(255,243,207,.06))}
+.treeNode.maxed{border-color:#ffd93d;background:linear-gradient(180deg,rgba(255,217,61,.30),rgba(255,190,70,.10))}
+.treeNode.available{border-style:dashed;border-color:color-mix(in srgb,var(--bc) 75%,#fff)}
+.treeNode.locked{opacity:.62;filter:grayscale(.6)}
+.treeNode.selected{outline:3px solid #ffd97a;outline-offset:1px}
+.treeNode.capstone{border-width:2.5px}
+.treeNode.capstone::before{content:"◆";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:#ffd93d;text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:2}
+.treeLink{width:5px;height:16px;border-radius:3px;
+  background:repeating-linear-gradient(180deg,rgba(233,223,200,.4) 0 4px,transparent 4px 8px)}
+.treeLink.on{background:linear-gradient(180deg,#ffd97a,#e8a33d);
+  box-shadow:0 0 8px rgba(255,190,70,.85)}
+.treeArrow{color:#ffe9b0;font-size:10px;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.rankDots i{background:rgba(255,255,255,.18);border-color:rgba(255,233,176,.55)}
+.rankDots i.on{background:#ffd93d;border-color:#b3541e;box-shadow:0 0 5px rgba(255,217,61,.8)}
+@media (max-height:760px){.skillTreeGrid{padding:7px 6px 5px}.treeLink{height:11px}}
+</style>
+<style>
+/* r108b skill tree fit: keep the new look inside the 70dvh window */
+.skillTreeGrid{padding:6px 6px 5px}
+.treeNode{padding:4px 2px 4px}
+.treeLink{height:10px}
+.treeBranchName{margin-top:5px;padding:1px 12px}
+@media (max-height:840px){.treeIc{width:33px;height:33px}.treeNode.capstone .treeIc{width:38px;height:38px}}
+</style>
+<style>
+@media (max-height:840px){
+  .skillDetail{margin-top:5px;padding:5px 8px}
+  .skillDetail .row{margin-top:5px}
+  .skillReq{margin-top:4px}
+  .treeBranch{padding-bottom:2px}
+}
+</style>
