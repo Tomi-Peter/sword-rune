@@ -38,6 +38,22 @@ export const MONSTERS: Record<string, MonsterDef> = {
   ruinsSkeleton: { id: 'ruinsSkeleton', name: '황혼 기사 망령', sprite: 'foe-skeleton', hp: 6219, atk: 365, def: 171, spd: 74, exp: 4470, gold: 1788, scale: 0.86, level: 59, regionId: 'ruins', tint: 0xd8b8ff },
   ruinsGoblin: { id: 'ruinsGoblin', name: '폐허 약탈자', sprite: 'foe-goblin', hp: 6899, atk: 389, def: 160, spd: 96, exp: 5053, gold: 2041, scale: 0.8, level: 61, regionId: 'ruins', tint: 0xc9a2e8 },
   ruinsPlant: { id: 'ruinsPlant', name: '황혼 룬 식인꽃', sprite: 'foe-plant', hp: 7676, atk: 412, def: 167, spd: 62, exp: 5733, gold: 2293, scale: 0.88, level: 62, regionId: 'ruins', tint: 0xe8a2c9 },
+  // Later regions carry more monster types (meadow 3 -> ruins 7 normal types).
+  forestShroom: { id: 'forestShroom', name: '안개 버섯 요정', sprite: 'foe-shroom', hp: 370, atk: 47, def: 12, spd: 56, exp: 185, gold: 76, scale: 0.7, level: 11, regionId: 'forest', tint: 0xa8e6c9 },
+  desertWolf: { id: 'desertWolf', name: '사막 늑대', sprite: 'foe-wolf', hp: 860, atk: 96, def: 31, spd: 84, exp: 485, gold: 215, scale: 0.76, level: 21, regionId: 'desert', tint: 0xffcf8a },
+  desertShroom: { id: 'desertShroom', name: '모래 버섯 요정', sprite: 'foe-shroom', hp: 820, atk: 93, def: 30, spd: 60, exp: 462, gold: 205, scale: 0.72, level: 20, regionId: 'desert', tint: 0xf2d492 },
+  snowGoblin: { id: 'snowGoblin', name: '설원 약탈자', sprite: 'foe-goblin', hp: 1600, atk: 162, def: 56, spd: 80, exp: 990, gold: 415, scale: 0.76, level: 31, regionId: 'snow', tint: 0xcfe8ff },
+  snowPlant: { id: 'snowPlant', name: '빙결 식인꽃', sprite: 'foe-plant', hp: 1750, atk: 170, def: 60, spd: 54, exp: 1080, gold: 455, scale: 0.8, level: 32, regionId: 'snow', tint: 0xbfe3ff },
+  dungeonWolf: { id: 'dungeonWolf', name: '심연 늑대', sprite: 'foe-wolf', hp: 2350, atk: 238, def: 80, spd: 92, exp: 1720, gold: 740, scale: 0.8, level: 41, regionId: 'dungeon', tint: 0xb99aff },
+  dungeonShroom: { id: 'dungeonShroom', name: '룬 버섯 요정', sprite: 'foe-shroom', hp: 2250, atk: 232, def: 78, spd: 64, exp: 1650, gold: 710, scale: 0.76, level: 40, regionId: 'dungeon', tint: 0xd0b3ff },
+  dungeonSlime: { id: 'dungeonSlime', name: '심연 슬라임', sprite: 'foe-slime', hp: 2550, atk: 220, def: 95, spd: 48, exp: 1680, gold: 720, scale: 0.8, level: 41, regionId: 'dungeon', tint: 0x9a7aff },
+  canyonWolf: { id: 'canyonWolf', name: '협곡 늑대', sprite: 'foe-wolf', hp: 4050, atk: 298, def: 128, spd: 96, exp: 2900, gold: 1180, scale: 0.82, level: 51, regionId: 'canyon', tint: 0xffb37a },
+  canyonShroom: { id: 'canyonShroom', name: '붉은 버섯 요정', sprite: 'foe-shroom', hp: 3900, atk: 292, def: 124, spd: 66, exp: 2780, gold: 1130, scale: 0.78, level: 50, regionId: 'canyon', tint: 0xff9d7a },
+  canyonSlime: { id: 'canyonSlime', name: '용암 슬라임', sprite: 'foe-slime', hp: 4400, atk: 282, def: 142, spd: 50, exp: 2850, gold: 1160, scale: 0.82, level: 51, regionId: 'canyon', tint: 0xff8a5c },
+  ruinsWolf: { id: 'ruinsWolf', name: '황혼 늑대', sprite: 'foe-wolf', hp: 6600, atk: 385, def: 168, spd: 98, exp: 4900, gold: 1980, scale: 0.84, level: 61, regionId: 'ruins', tint: 0xd8b8ff },
+  ruinsShroom: { id: 'ruinsShroom', name: '폐허 버섯 요정', sprite: 'foe-shroom', hp: 6350, atk: 378, def: 162, spd: 68, exp: 4700, gold: 1900, scale: 0.8, level: 60, regionId: 'ruins', tint: 0xc9a2e8 },
+  ruinsSlime: { id: 'ruinsSlime', name: '황혼 슬라임', sprite: 'foe-slime', hp: 7150, atk: 366, def: 186, spd: 52, exp: 4820, gold: 1950, scale: 0.84, level: 61, regionId: 'ruins', tint: 0xb79ad9 },
+  ruinsEnt: { id: 'ruinsEnt', name: '황혼 고목 정령', sprite: 'boss-ent', hp: 8200, atk: 398, def: 196, spd: 46, exp: 5450, gold: 2180, scale: 0.95, level: 62, regionId: 'ruins', tint: 0xa88ac9 },
   ruinsBoss: { id: 'ruinsBoss', name: '황혼의 폐허 군주', sprite: 'boss-lich', hp: 41783, atk: 509, def: 221, spd: 60, exp: 20406, gold: 15936, scale: 1.9, level: 64, boss: true, regionId: 'ruins', tint: 0xd8b8ff, pattern: '황혼 붕괴' },
 };
 
@@ -317,3 +333,6 @@ export const CONSUMABLES: ConsumableDef[] = [
 export const consumableById = (id: string): ConsumableDef | undefined => CONSUMABLES.find(c => c.id === id);
 export const POTION_COOLDOWN_MS = 8000;
 export const AUTO_POTION_HP_RATIO = 0.35;
+// Recommended level shown as a band (1-10, 10-20, ... 60-70), not a single level.
+export const regionLevelRange = (recommendedLevel: number): string =>
+  recommendedLevel <= 1 ? '1-10' : `${recommendedLevel}-${recommendedLevel + 10}`;

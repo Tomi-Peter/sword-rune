@@ -8,7 +8,7 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL,
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, SPECIALIZATIONS, regionById, regionAtY,
-  QuestStage, MonsterDef, ClassId, SlotId, RegionId, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS } from './data';
+  QuestStage, MonsterDef, ClassId, SlotId, RegionId, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
@@ -949,6 +949,16 @@ class GameScene extends Phaser.Scene {
       [540, 8910, 'foe-skeleton', '황혼 기사 망령', 'ruinsSkeleton'], [1120, 8530, 'foe-goblin', '폐허 약탈자', 'ruinsGoblin'],
     ];
     for (const [x, y, tex, name, mid] of extraSpawns) this.addPoi('monster', x, y, tex, 76, name, mid, 2);
+    // Later regions: more monster types (forest 4, desert/snow 5, dungeon/canyon 6, ruins 7)
+    const typeSpawns: Array<[number, number, string, string, string]> = [
+      [900, 3300, 'foe-shroom', '안개 버섯 요정', 'forestShroom'],
+      [900, 4500, 'foe-wolf', '사막 늑대', 'desertWolf'], [300, 4150, 'foe-shroom', '모래 버섯 요정', 'desertShroom'],
+      [900, 5670, 'foe-goblin', '설원 약탈자', 'snowGoblin'], [300, 5320, 'foe-plant', '빙결 식인꽃', 'snowPlant'],
+      [900, 6840, 'foe-wolf', '심연 늑대', 'dungeonWolf'], [300, 6490, 'foe-shroom', '룬 버섯 요정', 'dungeonShroom'], [1150, 6680, 'foe-slime', '심연 슬라임', 'dungeonSlime'],
+      [900, 8010, 'foe-wolf', '협곡 늑대', 'canyonWolf'], [300, 7660, 'foe-shroom', '붉은 버섯 요정', 'canyonShroom'], [1150, 7850, 'foe-slime', '용암 슬라임', 'canyonSlime'],
+      [900, 9180, 'foe-wolf', '황혼 늑대', 'ruinsWolf'], [300, 8830, 'foe-shroom', '폐허 버섯 요정', 'ruinsShroom'], [1150, 9020, 'foe-slime', '황혼 슬라임', 'ruinsSlime'], [520, 9250, 'boss-ent', '황혼 고목 정령', 'ruinsEnt'],
+    ];
+    for (const [x, y, tex, name, mid] of typeSpawns) this.addPoi('monster', x, y, tex, 78, name, mid, 2);
     // meadow event/gather + region portals (travel is the region gate)
     this.addPoi('event', 1240, 1320, 'obj-rock', 100, '바람의 돌', undefined, 1, { id: 'meadow_wind' });
     this.addPoi('gather', 300, 1260, 'obj-flowers', 72, '초원 약초 채집', undefined, 1, { id: 'meadow_gather' });
@@ -1289,7 +1299,7 @@ class GameScene extends Phaser.Scene {
     const localName = region.id === 'meadow'
       ? (this.hero.x > 1020 && this.hero.y < 1120 ? '등대 유적' : this.hero.y < 1080 ? '새벽 마을' : '새벽 초원')
       : region.name;
-    $('regionLabel').textContent = `${localName} · 권장 Lv.${region.recommendedLevel}`;
+    $('regionLabel').textContent = `${localName} · 권장 ${regionLevelRange(region.recommendedLevel)}`;
   }
   // QA-032: 'panel' = full-height management menu, 'dialog' = short
   // content-height result/confirm popup (never full screen).
@@ -1683,7 +1693,7 @@ class GameScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, region.y0, WORLD_W, region.y1 - region.y0);
     this.cameras.main.centerOn(region.entrance.x, region.entrance.y);
     sfx.quest(); this.hideModal(); this.persist(); this.refreshHud();
-    this.showRegionBanner(region.name, `권장 Lv.${region.recommendedLevel}`);
+    this.showRegionBanner(region.name, `권장 ${regionLevelRange(region.recommendedLevel)}`);
   }
   questProgress(counter: string): number {
     if (counter.startsWith('boss_')) return this.save.clearedBosses[counter.slice(5)] ? 1 : 0;
@@ -1926,7 +1936,7 @@ class GameScene extends Phaser.Scene {
     const tab = this.mapTab;
     const region = this.currentRegion();
     const target = this.questTarget();
-    const visibleRegions = visibleWithNextLocked(REGIONS, r => this.unlocked().includes(r.id));
+    const visibleRegions = REGIONS; // world map shows every region node; progressive reveal applies to lists only
     if (!visibleRegions.some(r => r.id === this.mapSelRegion)) this.mapSelRegion = region.id;
     const sel = regionById(this.mapSelRegion);
     const selUnlocked = this.unlocked().includes(sel.id);
@@ -1941,9 +1951,9 @@ class GameScene extends Phaser.Scene {
         const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
         return `<button class="mapNode ${r.id === sel.id ? 'selected' : ''} ${unlocked ? '' : 'locked'}"
           data-map-region="${r.id}" style="left:${nx * 100}%;top:${ny * 100}%"
-          aria-label="${r.name} 권장 레벨 ${r.recommendedLevel}${unlocked ? '' : ' 잠김'}${r.id === region.id ? ' 현재 위치' : ''}">
+          aria-label="${r.name} 권장 레벨 구간 ${regionLevelRange(r.recommendedLevel)}${unlocked ? '' : ' 잠김'}${r.id === region.id ? ' 현재 위치' : ''}">
           <span class="mapNodePin">${unlocked ? (cleared ? '✓' : '◆') : '🔒'}</span>
-          <span class="mapNodeLabel">${r.name}<small>Lv.${r.recommendedLevel}${r.id === region.id ? ' · 현재' : ''}</small></span>
+          <span class="mapNodeLabel">${r.name}<small>${regionLevelRange(r.recommendedLevel)}${r.id === region.id ? ' · 현재' : ''}</small></span>
         </button>`;
       }).join('');
       mapHtml = `<div class="mapWrap world" style="--ar:0.75"><canvas id="worldMap" width="1080" height="1440"></canvas>${nodes}</div>`;
@@ -1968,14 +1978,14 @@ class GameScene extends Phaser.Scene {
           <span style="transform:rotate(${deg}deg)">▲</span></span></div>`;
     }
     const detail = tab === 'world'
-      ? `<div class="mapDetailText"><b>${sel.name}</b> · 권장 Lv.${sel.recommendedLevel}
+      ? `<div class="mapDetailText"><b>${sel.name}</b> · 권장 ${regionLevelRange(sel.recommendedLevel)}
           ${isCurrent ? '· 현재 지역' : selCleared ? '· 클리어' : ''}<br>
           ${selUnlocked ? (selLevelOk || isCurrent ? `보스 ${MONSTERS[sel.bossId].name}` : `입장 불가: ${this.levelGateText(sel)}`) : `잠김: ${sel.unlockText}`}</div>
          ${sel.id === 'dungeon' && selUnlocked
            ? '<button class="equipBtn" id="mapDungeonBtn">던전 메뉴</button>' : ''}
          <button class="bigBtn mapMoveBtn" id="mapMoveBtn" ${!selUnlocked || isCurrent || this.inBattle || !selLevelOk ? 'disabled' : ''}>
            ${isCurrent ? '현재 지역' : !selUnlocked ? '잠김' : !selLevelOk ? `Lv.${sel.recommendedLevel} 필요` : `${sel.name}(으)로 이동`}</button>`
-      : `<div class="mapDetailText" id="mapPoiDetail"><b>${region.name}</b> · 권장 Lv.${region.recommendedLevel}<br>
+      : `<div class="mapDetailText" id="mapPoiDetail"><b>${region.name}</b> · 권장 ${regionLevelRange(region.recommendedLevel)}<br>
           마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로.</div>
          <button class="bigBtn mapMoveBtn" id="mapToWorldBtn">월드맵에서 이동</button>`;
     this.showModal('지도', `
@@ -2036,7 +2046,7 @@ class GameScene extends Phaser.Scene {
         const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
         const levelOk = regionEntryAllowed(this.save.level, r.recommendedLevel);
         const isCur = r.id === this.currentRegion().id;
-        return `<div class="itemRow questCard"><span><b>${r.name}</b> · 권장 Lv.${r.recommendedLevel} ${cleared ? '· 클리어' : ''}<br>${!unlocked ? `잠김: ${r.unlockText}` : !levelOk && !isCur ? `입장 불가: ${this.levelGateText(r)}` : `보스 ${MONSTERS[r.bossId].name}`}</span>
+        return `<div class="itemRow questCard"><span><b>${r.name}</b> · 권장 ${regionLevelRange(r.recommendedLevel)} ${cleared ? '· 클리어' : ''}<br>${!unlocked ? `잠김: ${r.unlockText}` : !levelOk && !isCur ? `입장 불가: ${this.levelGateText(r)}` : `보스 ${MONSTERS[r.bossId].name}`}</span>
           <button class="equipBtn" data-travel="${r.id}" ${unlocked && (levelOk || isCur) ? '' : 'disabled'}>${!unlocked ? '잠김' : !levelOk && !isCur ? `Lv.${r.recommendedLevel} 필요` : '이동'}</button></div>`;
       }).join('') + (this.unlocked().includes('dungeon') ? `<div class="itemRow questCard"><span><b>룬 심연 던전</b> 5층 · 최고 ${this.save.dungeonBestFloor}층 · 클리어 ${this.save.dungeonClears}회<br>무한 심연 최고 ${this.save.endlessBest}층</span></div>
         <div class="diffGrid">${DUNGEON_DIFF_NAMES.filter((n, i) => i <= this.save.dungeonUnlockedDiff + 1).map((n, i) => `<button class="equipBtn" data-dungeon-diff="${i}" ${this.unlocked().includes('dungeon') && i <= this.save.dungeonUnlockedDiff ? '' : 'disabled'}>${n}${i > this.save.dungeonUnlockedDiff ? ' (잠김)' : ''}</button>`).join('')}
@@ -2993,7 +3003,7 @@ class GameScene extends Phaser.Scene {
       const region = regionById(poi.regionId ?? 'meadow');
       const boss = MONSTERS[region.bossId];
       this.dialogue([
-        [poi.npcName ?? '안내자', `${region.name}에 온 걸 환영해. 권장 레벨은 ${region.recommendedLevel}이야.`],
+        [poi.npcName ?? '안내자', `${region.name}에 온 걸 환영해. 권장 레벨 구간은 ${regionLevelRange(region.recommendedLevel)}이야.`],
         [poi.npcName ?? '안내자', this.save.clearedBosses[region.id]
           ? '이 지역의 보스는 이미 물리쳤어. 퀘스트 화면에서 다음 지역으로 이동할 수 있어.'
           : `지역 보스 ${boss.name}을(를) 처치하면 다음 지역이 열려. 정예 몬스터와 탐험 이벤트도 찾아봐.`],
