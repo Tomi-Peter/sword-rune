@@ -258,3 +258,8 @@
 - 검증: 단위 43/43 PASS, qa_battle_popup.py·qa_menus_compact.py 결과 JSON develop 포함, 콘솔 에러 0.
 - 배포: gh-pages 17f7dda9, develop 7b60ce65, ?r=81. 로컬 SHA-256 e43c9e91…, gh-pages 원본 해시 일치, Pages 라이브 반영 확인 중.
 - 미확인/잔여: ChatGPT 독립 QA·Tomi 실기기 확인, NET-001. 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — Muse / 자동사냥 퀘스트 우선 r82 (IMPLEMENTED, ChatGPT/Tomi VERIFIED 대기)
+- 사용자 지시: 퀘스트가 우선인데 자동사냥 ON 시 근처 다른 몹을 잡느라 퀘스트를 시작하지 않음. 자동사냥 중 퀘스트 목표가 있으면 퀘스트 목표를 먼저 추적/이동하고, 퀘스트가 없을 때만 근처 몬스터를 사냥하도록 수정(questPriorityTarget).
+- 배포: gh-pages 6802d883, develop fa2b11fc. 라이브 https://tomi-peter.github.io/sword-rune/?r=82 HTTP 200 확인, 라이브 SHA-256 7c2ed1ef….
+- 미확인/잔여: ChatGPT 독립 QA·Tomi 실기기 확인, NET-001. 릴리스 BLOCKED 유지.
