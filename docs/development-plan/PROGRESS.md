@@ -582,3 +582,8 @@
 - DESIGN_SYSTEM: 기존 :root 토큰(parch/ink/teal/brass)에 의미 별칭(surface/text/accent/semantic) 연결, 포커스 링·탭/하단내비 선택·위험 버튼·토스트·가방 선택 상태를 공통 토큰으로 통일. 7개 분야(하단메뉴/배경/오브젝트/캐릭터/아이템/스킬/지도) 대표 스크린샷 대조, 별도 Phase 없음.
 - 검증: 단위 62/62 PASS, 빌드 성공, qa_r117.py FAIL 0 (390x844/390x720/360x640, 노드 25, 직선 37, 가로 오버플로 0, 콘솔 에러 0). 스크린샷 skilltree-r117-*, design-r117-{field,character,bag,map}.png.
 - 커밋: develop 74d9bb2. gh-pages 배포는 스크린샷 보고 후 지시 대기. ChatGPT 독립 QA·실기기 전 VERIFIED 아님, 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — Muse / r117 gh-pages 배포 (사용자 승인)
+- r116+r117 내용 배포: 스킬트리 스펙 DAG(행88/열71/타일50, 3단 고정, 4상태, 선2종, 잠금 이모지 제거, 골드 이중 글로우), 메뉴 높이 80dvh, 월드맵 전폭, 스킬트리 가시성(상세 스킬명+종류), DESIGN_SYSTEM 토큰 통합. 서비스워커 캐시 v117.
+- 검증: 단위 테스트 62/62 PASS, 빌드 성공. 라이브 https://tomi-peter.github.io/sword-rune/?r=117 HTTP 200, 라이브/로컬 SHA-256 279eca44… 일치, 라이브 sw.js CACHE sword-rune-v117 확인.
+- 커밋: gh-pages 847262e5, develop 5011475b(캐시 v117). 새 브랜치 없음. ChatGPT 독립 QA·실기기 전 VERIFIED 아님, 릴리스 BLOCKED 유지.
