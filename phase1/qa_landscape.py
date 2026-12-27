@@ -80,8 +80,40 @@ async def main():
                 mcGap:modal&&mc?modal.r-mc.r:null, scGap:sheet&&sc?sheet.r-sc.r:null,
                 mcTop:modal&&mc?mc.y-modal.y:null, scTop:sheet&&sc?sc.y-sheet.y:null}}""")
             await page.screenshot(path=f'{OUT}/landscape-close-{tag}.png')
+            adv=None
+            if tag=='844x390':
+                adv=await page.evaluate("""async()=>{const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+                  const s=window.__game.scene;
+                  s.save.level=50;s.save.gold=1000;s.save.advanced={};s.heroTab='class';s.classPreview=null;
+                  const inBattle=s.inBattle; s.showHeroPanel(); await sleep(200);
+                  const cta=document.getElementById('classCta');
+                  const ctaText=cta?.textContent, ctaDisabled=cta?.disabled;
+                  cta?.click(); await sleep(200);
+                  document.getElementById('confirmYes')?.click(); await sleep(300);
+                  const stillBattle=s.inBattle;
+                  s.showPartyPanel(); await sleep(200);
+                  const partyDisabled=[...document.querySelectorAll('[data-deploy],[data-cenhance],[data-aimode]')]
+                    .filter(b=>b.disabled).length
+                    +[...document.querySelectorAll('[data-recruit]')]
+                    .filter(b=>b.disabled&&!b.textContent.includes('해금')).length;
+                  s.heroTab='class'; s.classPreview='mage'; s.showHeroPanel(); await sleep(200);
+                  const switchDisabled=document.getElementById('classCta')?.disabled;
+                  return {inBattle,ctaText,ctaDisabled,advanced:!!s.save.advanced[s.save.classId],
+                          gold:s.save.gold,className:s.className(),stillBattle,partyDisabled,switchDisabled,
+                          locked:s.battleLocked('파티')}}""")
+            heights=await page.evaluate("""async()=>{const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+              const s=window.__game.scene,out={};
+              const h=()=>Math.round(document.getElementById('modal').getBoundingClientRect().height);
+              for(const [k,fn] of [['hero','showHeroPanel'],['bag','showBagPanel'],['party','showPartyPanel'],
+                                   ['quest','showQuestPanel'],['settings','showSettingsPanel']]){
+                s[fn](); await sleep(150); out[k]=h();}
+              for(const t of ['main','sub','explore','daily','travel']){
+                s.questTab=t; s.showQuestPanel(); await sleep(120); out['quest_'+t]=h();}
+              for(const t of ['stats','class','skill']){
+                s.heroTab=t; s.showHeroPanel(); await sleep(120); out['hero_'+t]=h();}
+              return out}""")
             navbtns=await page.evaluate("[...document.querySelectorAll('.navBtn')].map(b=>b.dataset.nav)")
-            checks[tag]={'started':started,'explore':explore,'battle':battle,'close':close,'navbtns':navbtns,
+            checks[tag]={'started':started,'explore':explore,'battle':battle,'close':close,'navbtns':navbtns,'adv':adv,'heights':heights,
                          'exploreBad':overlaps(explore),'battleBad':overlaps(battle),'errors':errs}
             await ctx.close()
         await b.close()
@@ -98,6 +130,16 @@ async def main():
             bad.append(f"{t} itemSheetClose not top-right {cl}")
         if 'online' in c['navbtns'] or len(c['navbtns'])!=6:
             bad.append(f"{t} nav buttons {c['navbtns']}")
+        if c.get('adv') and not (c['adv']['inBattle'] and not c['adv']['ctaDisabled']
+                                 and c['adv']['advanced'] and c['adv']['gold']==700
+                                 and c['adv']['stillBattle'] and c['adv']['partyDisabled']==0
+                                 and not c['adv']['switchDisabled'] and not c['adv']['locked']):
+            bad.append(f"{t} advance in battle failed {c['adv']}")
+        hs=set(c['heights'].values())
+        if len(hs)!=1:
+            bad.append(f"{t} menu heights not fixed {c['heights']}")
+        if False:
+            bad.append(f"{t} advance in battle failed {c['adv']}")
     print('BAD:',json.dumps(bad,ensure_ascii=False,indent=1) if bad else 'none')
     assert not bad
     print('PASS')

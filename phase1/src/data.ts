@@ -74,17 +74,18 @@ export const CLASSES: Record<ClassId, ClassDef> = {
   archer: { id: 'archer', name: '궁수', advancedName: '레인저', secondName: '바람의 명사수', sprite: 'hero-archer', role: '원거리 치명타 딜러',
     desc: '원거리 공격, 치명타와 속도에 특화', hpMult: 0.92, mpMult: 1.1, atkMult: 1.05, defMult: 0.9, spdAdd: 12, critAdd: 0.12 },
 };
-export const ADVANCE_LEVEL = 5;
+export const ADVANCE_LEVEL = 50;
 export const ADVANCE_GOLD = 300;
-export const SECOND_ADVANCE_LEVEL = 10;
+export const SECOND_ADVANCE_LEVEL = 100;
 export const SECOND_ADVANCE_GOLD = 1500;
 export const SPECIALIZE_LEVEL = 8;
-// Advancement pacing (END-001/QA-041): 1st Lv.5 (meadow boss band), 2nd
-// Lv.10 (= forest recommended Lv.10 entry), awakening Lv.50 (= canyon
-// recommended Lv.50, trial = canyon boss Lv.54), true awakening Lv.100
-// (future Lv.100+ region). Region hurdles are 10/20/30/40/50/60.
-export const AWAKEN_LEVEL = 50;
-export const TRUE_AWAKEN_LEVEL = 100;
+// Advancement pacing (user directive 2026-12-27, supersedes QA-041 split):
+// 1st advancement Lv.50 (= canyon recommended Lv.50), 2nd Lv.100 (future
+// Lv.100+ region). The former awakening tiers (Lv.50/100 preview only, never
+// implemented) are merged into advancement — no separate awakening tier.
+// Existing saves that already advanced keep their advancement (no revoke).
+export const AWAKEN_LEVEL = ADVANCE_LEVEL;
+export const TRUE_AWAKEN_LEVEL = SECOND_ADVANCE_LEVEL;
 
 // ---------- skills ----------
 export interface SkillDef {

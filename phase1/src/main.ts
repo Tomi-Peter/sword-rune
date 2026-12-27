@@ -1349,14 +1349,14 @@ class GameScene extends Phaser.Scene {
     this.persist(); this.syncAutoHuntHud();
     this.toast(this.save.autoHunt ? '자동사냥 + 전투 오토 ON' : '자동사냥 + 전투 오토 OFF · 수동 전투');
   }
-  battleLocked(action: string): boolean {
-    if (!this.inBattle) return false;
-    this.toast(`전투 중에는 ${action} 변경 불가 · 전투 종료 후 적용 가능`);
-    return true;
+  battleLocked(_action: string): boolean {
+    // All menus/actions are usable during battle (user directive r93):
+    // equipment, skills, advancement, class switch, party, rewards, map.
+    return false;
   }
   battleNoticeHtml(): string {
     return this.inBattle
-      ? '<div class="battleNotice">전투 중 · 장비·스킬 변경 가능 · 직업·파티는 종료 후</div>'
+      ? '<div class="battleNotice">전투 중 · 모든 메뉴 사용 가능</div>'
       : '';
   }
   // QA-035: schedule a battle-end result; stale tokens are dropped and the
@@ -1675,7 +1675,7 @@ class GameScene extends Phaser.Scene {
     window.setTimeout(() => el.classList.remove('show'), 2100);
   }
   travelTo(id: RegionId): void {
-    if (this.inBattle) { this.toast('전투 중에는 이동할 수 없다'); return; }
+    if (this.inBattle) { this.dungeonWave = -1; this.endBattleCleanup(); }
     this.invalidatePendingResult();
     const region = regionById(id);
     if (!region) { this.toast('알 수 없는 지역이다'); return; }
@@ -1988,7 +1988,7 @@ class GameScene extends Phaser.Scene {
           ${selUnlocked ? (selLevelOk || isCurrent ? `보스 ${MONSTERS[sel.bossId].name}` : `입장 불가: ${this.levelGateText(sel)}`) : `잠김: ${sel.unlockText}`}</div>
          ${sel.id === 'dungeon' && selUnlocked
            ? '<button class="equipBtn" id="mapDungeonBtn">던전 메뉴</button>' : ''}
-         <button class="bigBtn mapMoveBtn" id="mapMoveBtn" ${!selUnlocked || isCurrent || this.inBattle || !selLevelOk ? 'disabled' : ''}>
+         <button class="bigBtn mapMoveBtn" id="mapMoveBtn" ${!selUnlocked || isCurrent || !selLevelOk ? 'disabled' : ''}>
            ${isCurrent ? '현재 지역' : !selUnlocked ? '잠김' : !selLevelOk ? `Lv.${sel.recommendedLevel} 필요` : `${sel.name}(으)로 이동`}</button>`
       : `<div class="mapDetailText" id="mapPoiDetail"><b>${region.name}</b> · 권장 ${regionLevelRange(region.recommendedLevel)}<br>
           마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로.</div>
@@ -2130,7 +2130,7 @@ class GameScene extends Phaser.Scene {
     this.toast(`${SPECIALIZATIONS[id].name} 선택!`);
   }
   secondAdvance(): void {
-    if (this.battleLocked('전직')) return;
+    // advancement allowed during battle, like equipment/skill changes
     if (this.save.advanced2[this.save.classId]) return;
     if (!this.save.advanced[this.save.classId]) { this.toast('먼저 1차 전직을 해야 한다'); return; }
     if (this.save.level < SECOND_ADVANCE_LEVEL) { this.toast(`2차 전직은 Lv.${SECOND_ADVANCE_LEVEL}부터`); return; }
@@ -2192,7 +2192,7 @@ class GameScene extends Phaser.Scene {
     this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
   }
   advanceClass(): void {
-    if (this.battleLocked('전직')) return;
+    // advancement allowed during battle, like equipment/skill changes
     if (this.save.advanced[this.save.classId]) return;
     if (this.save.level < ADVANCE_LEVEL) { this.toast(`전직은 Lv.${ADVANCE_LEVEL}부터`); return; }
     if (this.save.gold < ADVANCE_GOLD) { this.toast(`전직 비용 골드 ${ADVANCE_GOLD} 필요`); return; }
@@ -2262,7 +2262,7 @@ class GameScene extends Phaser.Scene {
             !!this.save.advanced2[this.save.classId], specializationBonus(id));
           return `<div class="itemRow"><span><b>${SPECIALIZATIONS[id].name}</b>${cur ? ' · 현재' : ''}<br>${SPECIALIZATIONS[id].desc}<br>
             전투력 ${combatPower(s).toLocaleString()} → ${combatPower(after).toLocaleString()}</span>
-            <button class="equipBtn" data-spec-pick="${id}" ${locked || cur || this.inBattle ? 'disabled' : ''}>${cur ? '선택됨' : locked ? '잠김' : '선택'}</button></div>`;
+            <button class="equipBtn" data-spec-pick="${id}" ${locked || cur ? 'disabled' : ''}>${cur ? '선택됨' : locked ? '잠김' : '선택'}</button></div>`;
         }).join('');
         body = `<p><b>특화</b> · Lv.${SPECIALIZE_LEVEL}부터${locked ? ` (${SPECIALIZE_LEVEL - this.save.level}레벨 부족)` : ''} · 무료 변경</p>${rows}
           <div class="row"><button class="bigBtn" id="detailBack">직업·전직으로</button></div>`;
@@ -2305,7 +2305,7 @@ class GameScene extends Phaser.Scene {
         preview = `<p class="classPreview">전투력 ${combatPower(s).toLocaleString()}→<b>${combatPower(plan.after).toLocaleString()}</b>
           · 공 ${s.atk}→${plan.after.atk} · 방 ${s.def}→${plan.after.def} · 체 ${s.maxHp}→${plan.after.maxHp}<br>
           스킬: ${plan.actives.map(k => k.name).join(', ') || '기본공격'}${plan.autoLearn ? ' · SP 1 사용' : ''}</p>`;
-        cta = `<button class="bigBtn" id="classCta" ${this.inBattle ? 'disabled' : ''}>${sel.name}(으)로 전환</button>`;
+        cta = `<button class="bigBtn" id="classCta">${sel.name}(으)로 전환</button>`;
       } else if (!adv1 || !adv2) {
         const second = adv1;
         const lv = second ? SECOND_ADVANCE_LEVEL : ADVANCE_LEVEL;
@@ -2315,9 +2315,9 @@ class GameScene extends Phaser.Scene {
         preview = `<p class="classPreview">전투력 ${combatPower(s).toLocaleString()}→<b>${combatPower(after).toLocaleString()}</b>
           · 공 ${s.atk}→${after.atk} · 방 ${s.def}→${after.def} · 체 ${s.maxHp}→${after.maxHp}
           ${second ? '' : `<br>+ ${advSkill.name}`} · HP/MP 회복</p>`;
-        cta = `<button class="bigBtn" id="classCta" ${ready && !this.inBattle ? '' : 'disabled'}>${second ? '2차 ' : ''}전직하기 · 골드 ${gold.toLocaleString()}${ready ? '' : ' (조건 부족)'}</button>`;
+        cta = `<button class="bigBtn" id="classCta" ${ready ? '' : 'disabled'}>${second ? '2차 ' : ''}전직하기 · 골드 ${gold.toLocaleString()}${ready ? '' : ' (조건 부족)'}</button>`;
       } else {
-        preview = `<p class="classPreview">전직 완료 · 각성 Lv.${AWAKEN_LEVEL} → 진 각성 Lv.${TRUE_AWAKEN_LEVEL} (예정)</p>`;
+        preview = `<p class="classPreview">전직 완료 · 1차 Lv.${AWAKEN_LEVEL} · 2차 Lv.${TRUE_AWAKEN_LEVEL}</p>`;
         cta = `<button class="bigBtn" id="classCta" disabled>전직 완료</button>`;
       }
       body = `<p class="classTop">Lv.${this.save.level} · 골드 ${this.save.gold.toLocaleString()} · SP ${pts.available}</p>
@@ -2352,8 +2352,6 @@ class GameScene extends Phaser.Scene {
         <p style="margin-top:14px"><b>패시브</b></p><div class="skillTree">${passives}</div>`;
     }
     this.showModal(`토미 · ${this.className()}`, this.battleNoticeHtml() + tabs + body);
-    if (this.inBattle) document.querySelectorAll('[data-spec-pick],#specEntry')
-      .forEach(b => { (b as HTMLButtonElement).disabled = true; });
     this.bindTabs(id => { this.heroTab = id as typeof this.heroTab; this.classDetail = null; this.showHeroPanel(); });
     document.querySelectorAll('[data-pick-class]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
@@ -2630,13 +2628,13 @@ class GameScene extends Phaser.Scene {
         <span><b>${unlocked ? def.name : '???'}</b> · ${def.roleName}${st.plus ? ` +${st.plus}` : ''}${st.recruited && st.deployed ? ' · 파티 중' : ''}<br>${unlocked ? def.desc : `Lv.${def.unlockLevel} 해금 · ${def.unlockHint}`}<br>
         ${st.recruited ? `체력 ${Math.ceil(hp)}/${cs.maxHp} · 공격 ${cs.atk} · 방어 ${cs.def}` : unlocked ? `영입 비용 골드 ${def.cost}` : `현재 Lv.${this.save.level} · ${def.unlockLevel - this.save.level}레벨 부족`}<br>
         ${st.recruited
-          ? `<button class="equipBtn" data-deploy="${def.id}" ${this.inBattle ? 'disabled' : ''}>${st.deployed ? '배치 해제' : '파티 배치'}</button>
-             <button class="equipBtn" data-cenhance="${def.id}" ${this.inBattle ? 'disabled' : ''}>강화 ${cost}</button>`
-          : `<button class="equipBtn" data-recruit="${def.id}" ${this.inBattle || !unlocked ? 'disabled' : ''}>${unlocked ? '영입' : `Lv.${def.unlockLevel} 해금`}</button>`}</span></div>`;
+          ? `<button class="equipBtn" data-deploy="${def.id}">${st.deployed ? '배치 해제' : '파티 배치'}</button>
+             <button class="equipBtn" data-cenhance="${def.id}">강화 ${cost}</button>`
+          : `<button class="equipBtn" data-recruit="${def.id}" ${!unlocked ? 'disabled' : ''}>${unlocked ? '영입' : `Lv.${def.unlockLevel} 해금`}</button>`}</span></div>`;
     }).join('');
     this.showModal('동료 · 파티', `
       ${this.battleNoticeHtml()}
-      <p>파티 <b>${1 + deployedCount}/4</b> · AI ${[['balanced','균형'],['attack','공격'],['support','지원']].map(([id,n]) => `<button class="equipBtn" data-aimode="${id}" ${this.inBattle ? 'disabled' : ''}>${this.save.companionMode===id?'● ':''}${n}</button>`).join(' ')}</p>${rows}`);
+      <p>파티 <b>${1 + deployedCount}/4</b> · AI ${[['balanced','균형'],['attack','공격'],['support','지원']].map(([id,n]) => `<button class="equipBtn" data-aimode="${id}">${this.save.companionMode===id?'● ':''}${n}</button>`).join(' ')}</p>${rows}`);
     document.querySelectorAll('[data-aimode]').forEach(b => { (b as HTMLButtonElement).onclick = () => { if (this.battleLocked('AI 모드')) return; this.save.companionMode = (b as HTMLElement).dataset.aimode!; this.persist(); this.showPartyPanel(); }; });
     document.querySelectorAll('[data-recruit]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
@@ -2946,7 +2944,7 @@ class GameScene extends Phaser.Scene {
         ${row('FPS 표시', 'fpsToggle', this.save.showFps ? 'ON' : 'OFF')}
       </div>
       <p class="setHelp">이동 터치/WASD · 퀘스트 칩 자동 이동 · 방치 보상 최대 36시간</p>
-      <div class="row"><button class="equipBtn dangerBtn setReset" id="saveReset">처음부터 초기화</button></div>`, 'dialog');
+      <div class="row"><button class="equipBtn dangerBtn setReset" id="saveReset">처음부터 초기화</button></div>`);
     $('soundToggle').onclick = () => {
       this.save.sound = !this.save.sound; sfx.enabled = this.save.sound;
       this.persist(); this.showSettingsPanel();

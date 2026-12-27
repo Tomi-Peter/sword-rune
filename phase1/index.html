@@ -819,3 +819,15 @@ body.battle #fpsMeter{bottom:calc(242px + env(safe-area-inset-bottom))}
 #modalClose{margin-left:auto;flex:none}
 #itemSheetClose{position:absolute;right:8px;top:8px;left:auto;margin:0;z-index:2}
 </style>
+<style>
+/* r94 fixed menu window height: no jumping by tab/state (quest claim,
+   tab switch, empty/full lists). Short confirm dialogs stay content-fit. */
+#modal:not(.modal-dialog){height:min(660px,calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+#itemSheet{height:min(340px,calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+#dialogue{height:min(240px,calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+@media (orientation:landscape) and (max-height:500px){
+  #modal:not(.modal-dialog){height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  #itemSheet{height:min(300px,calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+  #dialogue{height:min(220px,calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+}
+</style>
