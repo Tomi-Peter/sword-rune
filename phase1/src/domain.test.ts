@@ -388,3 +388,22 @@ describe('expedition chain pacing (r95)', () => {
     expect(expeditionGapExp(10)).toBe(expected);
   });
 });
+
+import { skillTreeBranch, skillTreeTier, skillTreePrereq } from './domain';
+describe('r97 skill tree branches', () => {
+  it('three branches, capstone tier, branch prerequisites', () => {
+    expect(skillTreeBranch('active', 0)).toBe(0);
+    expect(skillTreeBranch('active', 3)).toBe(0);
+    expect(skillTreeBranch('active', 1)).toBe(1);
+    expect(skillTreeBranch('passive', 0)).toBe(1);
+    expect(skillTreeBranch('active', 2)).toBe(2);
+    expect(skillTreeBranch('passive', 1)).toBe(2);
+    expect(skillTreeTier('active', 3)).toBe(1);
+    expect(skillTreeTier('active', 0)).toBe(0);
+    expect(skillTreePrereq('active', 3)).toEqual({ kind: 'active', index: 0 });
+    expect(skillTreePrereq('passive', 0)).toEqual({ kind: 'active', index: 1 });
+    expect(skillTreePrereq('passive', 1)).toEqual({ kind: 'active', index: 2 });
+    expect(skillTreePrereq('active', 1)).toBeNull();
+    expect(skillTreePrereq('active', 2)).toBeNull();
+  });
+});

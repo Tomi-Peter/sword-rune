@@ -960,3 +960,66 @@ body.battle #fpsMeter{bottom:calc(242px + env(safe-area-inset-bottom))}
   #titleSomi{bottom:24%}
 }
 </style>
+<style>
+/* r96 dialogue = short content-fit dialog (was fixed 240px tall with empty
+   space); toast above dialogue/modal; quest chip never under dialogue/nav. */
+#dialogue{left:50%;right:auto;width:min(340px,calc(100vw - 32px));
+  height:auto;min-height:0;max-height:calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  transform:translate(-50%,-50%);overflow-y:auto;padding:14px 16px 12px;border-radius:16px}
+#dlgName{font-size:16px;line-height:1.25;margin:0 0 5px}
+#dlgText{font-size:14px;line-height:1.45;min-height:0;word-break:keep-all;overflow-wrap:anywhere}
+#dialogue .row{margin-top:11px;justify-content:flex-end}
+#dlgNext{flex:none;min-width:96px;height:40px;padding:0 22px;font-size:15px;border-radius:20px}
+#toast{z-index:80;pointer-events:none}
+#questChip{z-index:15;bottom:calc(76px + env(safe-area-inset-bottom))}
+body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !important}
+@media (orientation:landscape) and (max-height:500px){
+  #dialogue{width:min(420px,calc(100vw - 48px));padding:11px 14px 10px}
+  #dlgText{font-size:13.5px;line-height:1.4}
+  #dialogue .row{margin-top:8px}
+  #dlgNext{height:36px;min-width:88px;font-size:14px}
+  #questChip{bottom:calc(60px + env(safe-area-inset-bottom))}
+}
+</style>
+<style>
+/* r97 skill tree: 3 branches, connectors, node states, rank dots,
+   capstone bigger, detail panel below. Mobile portrait first. */
+.skillTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.skillTop .equipBtn{margin-left:auto}
+.skillTreeGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.treeBranch{display:flex;flex-direction:column;align-items:center;gap:0;
+  background:rgba(255,255,255,.35);border:1.5px solid rgba(138,109,47,.4);
+  border-radius:14px;padding:8px 4px 10px}
+.treeBranchName{font-size:12px;font-weight:900;letter-spacing:2px;margin-bottom:8px;color:#5a3d12}
+.branch0 .treeBranchName{color:#b3541e}.branch1 .treeBranchName{color:#27616f}.branch2 .treeBranchName{color:#3d7a3a}
+.treeLink{width:4px;height:22px;border-radius:2px;background:rgba(138,109,47,.35)}
+.treeLink.on{background:linear-gradient(#ffd97a,#e8a33d);box-shadow:0 0 6px rgba(255,190,70,.8)}
+.treeNode{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;
+  min-height:44px;padding:7px 2px 6px;border-radius:14px;cursor:pointer;color:var(--ink);
+  border:2px solid rgba(138,109,47,.55);background:rgba(255,255,255,.55);font:inherit}
+.treeNode b{font-size:12px;line-height:1.2;word-break:keep-all;text-align:center}
+.treeNode small{font-size:10.5px;font-weight:800;color:#7a6234}
+.treeIc{display:flex;align-items:center;justify-content:center;width:46px;height:46px;
+  border-radius:50%;border:2.5px solid var(--brass2);
+  background:radial-gradient(circle at 35% 28%,#5b93a8,#1d4049 72%);color:#ffe9b0}
+.treeIc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.treeNode.capstone .treeIc{width:56px;height:56px;border-color:#e8a33d}
+.treeNode.capstone .treeIc svg{width:30px;height:30px}
+.treeNode.learned{border-color:#e8a33d;background:rgba(255,243,207,.9)}
+.treeNode.learned .treeIc{box-shadow:0 0 12px rgba(255,190,70,.75)}
+.treeNode.maxed{border-color:#ffd93d;background:linear-gradient(rgba(255,243,207,.95),rgba(255,224,150,.9))}
+.treeNode.available{border-style:dashed}
+.treeNode.locked{opacity:.55;filter:grayscale(.55)}
+.treeNode.selected{outline:3px solid #3f8a9c;outline-offset:1px}
+.rankDots{display:flex;gap:4px}
+.rankDots i{width:8px;height:8px;border-radius:50%;background:rgba(138,109,47,.3);border:1px solid rgba(138,109,47,.6)}
+.rankDots i.on{background:#e8a33d;border-color:#b3541e}
+.skillDetail{margin-top:10px;background:rgba(255,255,255,.55);
+  border:1.5px solid rgba(138,109,47,.5);border-radius:14px;padding:10px 12px}
+.skillDetailHead{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.4}
+.treeIc.big{width:52px;height:52px;flex:none}
+.skillReq{font-size:12px;font-weight:700;color:#7a6234;margin-top:7px}
+.skillDetail .row{display:flex;gap:8px;margin-top:9px}
+.skillDetail .bigBtn{flex:1;height:42px;font-size:14px;border-radius:21px;padding:0 10px}
+@media (max-width:340px){.treeNode b{font-size:11px}.treeIc{width:40px;height:40px}}
+</style>

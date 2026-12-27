@@ -369,3 +369,28 @@ export function scaledMonsterStats<T extends ScalableMonster>(base: T, heroLevel
     exp: Math.round(base.exp * (1 + 0.12 * d)),
     gold: Math.round(base.gold * (1 + 0.12 * d)) };
 }
+
+// ---------- skill tree (r97) ----------
+// Three branches per class (reference: trident skill trees — offense /
+// single-target / survival pillars, capstone at the branch end, node
+// states locked/available/learned/maxed, rank dots, detail panel).
+// Existing skills/SP/presets/save (skillLevels) are unchanged; only the
+// prerequisite graph becomes branch-based instead of one linear chain:
+//   branch 0 광역: active[0] -> active[3] (capstone, also needs advancement)
+//   branch 1 단일: active[1] -> passive[0]
+//   branch 2 생존: active[2] -> passive[1]
+export type SkillNodeKind = 'active' | 'passive';
+export function skillTreeBranch(kind: SkillNodeKind, index: number): number {
+  if (kind === 'active') return index === 0 || index === 3 ? 0 : index === 1 ? 1 : 2;
+  return index === 0 ? 1 : 2;
+}
+export function skillTreeTier(kind: SkillNodeKind, index: number): number {
+  return (kind === 'active' && index === 3) || kind === 'passive' ? 1 : 0;
+}
+export function skillTreePrereq(kind: SkillNodeKind, index: number):
+  { kind: SkillNodeKind; index: number } | null {
+  if (kind === 'active' && index === 3) return { kind: 'active', index: 0 };
+  if (kind === 'passive' && index === 0) return { kind: 'active', index: 1 };
+  if (kind === 'passive' && index === 1) return { kind: 'active', index: 2 };
+  return null;
+}
