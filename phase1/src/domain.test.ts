@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { heroStats, expForLevel, gainExp, makeRng, calcDamage, atbAdvance, atbReady, combatPower, rollDrop, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked } from './domain';
+import { heroStats, expForLevel, gainExp, makeRng, calcDamage, atbAdvance, atbReady, combatPower, rollDrop, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady } from './domain';
 
 describe('stats', () => {
   it('scales with level and equipment', () => {
@@ -288,5 +288,35 @@ describe('progressive list reveal', () => {
     expect(visibleWithNextLocked([1,2,3,4], n => n <= 2)).toEqual([1,2,3]);
     expect(visibleWithNextLocked([1,2,3], () => false)).toEqual([1]);
     expect(visibleWithNextLocked([1,2], () => true)).toEqual([1,2]);
+  });
+});
+
+describe('potions and revive (ROADMAP 2.6)', () => {
+  it('restores percent of max and respects cooldown/count/full', () => {
+    expect(potionRestore(1000, 0.35)).toBe(350);
+    expect(potionUsable(1, 0, 100, 500, 1000)).toBe(true);
+    expect(potionUsable(0, 0, 100, 500, 1000)).toBe(false);
+    expect(potionUsable(1, 200, 100, 500, 1000)).toBe(false);
+    expect(potionUsable(1, 0, 100, 1000, 1000)).toBe(false);
+  });
+  it('drops potions, boss guaranteed best tier', () => {
+    expect(rollPotionDrop(() => 0.1, false, 1)).toBe('hpPotion');
+    expect(rollPotionDrop(() => 0.9, false, 1)).toBeNull();
+    expect(rollPotionDrop(() => 0.9, true, 25)).toBe('hpPotionL');
+    expect(rollPotionDrop(() => 0.9, true, 10)).toBe('hpPotion');
+  });
+  it('auto potion only under threshold with stock and no cooldown', () => {
+    expect(autoPotionShouldUse(true, 0.3, 1, 0, 100)).toBe(true);
+    expect(autoPotionShouldUse(true, 0.5, 1, 0, 100)).toBe(false);
+    expect(autoPotionShouldUse(false, 0.3, 1, 0, 100)).toBe(false);
+    expect(autoPotionShouldUse(true, 0.3, 0, 0, 100)).toBe(false);
+  });
+  it('revives at full HP/MP', () => {
+    expect(reviveStats(1234, 200)).toEqual({ hp: 1234, mp: 200 });
+  });
+  it('boss readiness gates auto-hunt farming', () => {
+    const boss = { level: 13, hp: 2500, atk: 79, def: 25 };
+    expect(bossReady(5, 40, 70, 300, boss)).toBe(false);
+    expect(bossReady(13, 200, 90, 900, boss)).toBe(true);
   });
 });

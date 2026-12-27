@@ -299,3 +299,21 @@ export const SPECIALIZATIONS: Record<SpecializationId, { name: string; desc: str
   guard: { name: '수호 특화', desc: '체력 +15%, 방어 +12%' },
   swift: { name: '신속 특화', desc: '속도 +12, 치명타 +6%' },
 };
+
+// ---------- consumables (potions) ----------
+// Stackable consumables are separate from equipment instances (items):
+// no uid/plus/options, just a count in the save. Reference: mobile RPG
+// quick-slot potions with cooldown + auto-use threshold; tiers unlock
+// progressively like companions/regions.
+export interface ConsumableDef {
+  id: string; name: string; desc: string; hpPct: number; mpPct: number;
+  price: number; unlockLevel: number; color: string;
+}
+export const CONSUMABLES: ConsumableDef[] = [
+  { id: 'hpPotion', name: '체력 물약', desc: '체력 35% 회복', hpPct: 0.35, mpPct: 0, price: 60, unlockLevel: 1, color: '#e5484d' },
+  { id: 'mpPotion', name: '마나 물약', desc: '마나 50% 회복', hpPct: 0, mpPct: 0.5, price: 50, unlockLevel: 5, color: '#3e8ef7' },
+  { id: 'hpPotionL', name: '상급 체력 물약', desc: '체력 60% 회복', hpPct: 0.6, mpPct: 0, price: 220, unlockLevel: 20, color: '#ff7a45' },
+];
+export const consumableById = (id: string): ConsumableDef | undefined => CONSUMABLES.find(c => c.id === id);
+export const POTION_COOLDOWN_MS = 8000;
+export const AUTO_POTION_HP_RATIO = 0.35;

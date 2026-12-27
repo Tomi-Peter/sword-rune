@@ -304,3 +304,38 @@ export function visibleWithNextLocked<T>(items: T[], isUnlocked: (item: T) => bo
   }
   return out;
 }
+
+// ---------- potions / revive (ROADMAP 2.6, GP-007/GP-002) ----------
+export function potionRestore(max: number, pct: number): number {
+  return Math.max(0, Math.round(max * pct));
+}
+export function potionUsable(count: number, cooldownUntil: number, now: number,
+                             current: number, max: number): boolean {
+  return count > 0 && now >= cooldownUntil && current < max;
+}
+// Drop table: normal kills sometimes drop a basic potion, bosses always
+// drop the best unlocked tier. Returns consumable id or null.
+export function rollPotionDrop(rng: () => number, boss: boolean, level: number): string | null {
+  if (boss) return level >= 20 ? 'hpPotionL' : 'hpPotion';
+  const r = rng();
+  if (r < 0.18) return 'hpPotion';
+  if (r < 0.26 && level >= 5) return 'mpPotion';
+  return null;
+}
+export function autoPotionShouldUse(autoHunt: boolean, hpRatio: number, count: number,
+                                    cooldownUntil: number, now: number): boolean {
+  return autoHunt && hpRatio < 0.35 && count > 0 && now >= cooldownUntil;
+}
+// Revive policy: defeat revives at full HP/MP (gold loss kept elsewhere).
+export function reviveStats(maxHp: number, maxMp: number): { hp: number; mp: number } {
+  return { hp: maxHp, mp: maxMp };
+}
+// Boss readiness for auto-hunt: if the party cannot realistically kill the
+// boss yet, auto-hunt farms nearby monsters to grow instead of wiping.
+export function bossReady(heroLevel: number, heroAtk: number, heroSpd: number, heroMaxHp: number,
+                          boss: { level: number; hp: number; atk: number; def: number }): boolean {
+  if (heroLevel < boss.level - 2) return false;
+  if (estimateTtk(heroAtk, boss.def, boss.hp, heroSpd) > 75) return false;
+  if (Math.max(1, boss.atk) > heroMaxHp * 0.4) return false;
+  return true;
+}

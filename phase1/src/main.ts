@@ -3,12 +3,12 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL,
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, SPECIALIZATIONS, regionById, regionAtY,
-  QuestStage, MonsterDef, ClassId, SlotId, RegionId, BuildPresetId, SpecializationId } from './data';
+  QuestStage, MonsterDef, ClassId, SlotId, RegionId, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS } from './data';
 import { isNewerSave, pickNewestSave } from './save';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
@@ -64,6 +64,7 @@ interface SaveState {
   classId: ClassId; advanced: Record<string, boolean>;
   skillLevels: Record<string, number>; equippedActive: string[]; equippedPassive: string[];
   items: ItemInst[]; equipped: Record<string, string | null>;
+  consumables: Record<string, number>;
   companions: Record<string, CompanionState>;
   chestOpened: boolean; lighthouseLit: boolean; sound: boolean;
   quality: 'auto' | 'high' | 'low'; shakeFx: boolean; showFps: boolean;
@@ -101,6 +102,7 @@ const freshSave = (): SaveState => ({
   skillLevels: { whirl: 1, heavy: 1, heal: 1 },
   equippedActive: ['whirl', 'heavy', 'heal'], equippedPassive: [],
   items: [], equipped: { weapon: null, helmet: null, armor: null, boots: null, ring: null, necklace: null },
+  consumables: { hpPotion: 3 },
   companions: {
     ria: { recruited: false, deployed: false, plus: 0, hp: 9999 },
     kai: { recruited: false, deployed: false, plus: 0, hp: 9999 },
@@ -125,6 +127,8 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   s.equippedPassive = raw.equippedPassive ?? [];
   s.companions = { ...base.companions, ...(raw.companions ?? {}) };
   s.equipped = { ...base.equipped, ...(raw.equipped ?? {}) };
+  s.consumables = { ...(raw.consumables ?? { hpPotion: 3 }) };
+  for (const k of Object.keys(s.consumables)) s.consumables[k] = Math.max(0, Math.floor(s.consumables[k] ?? 0));
   if (!raw.items) {
     // v1 -> v2: bag ids become instances, weapon/armor become equipped instances
     s.items = [];
@@ -410,7 +414,7 @@ class GameScene extends Phaser.Scene {
   classPreview: ClassId | null = null;
   classDetail: 'preset' | 'spec' | null = null;
   panelScroll = 0;
-  bagSetOpen = false;
+  bagSetOpen = false; potionCooldownUntil = 0;
   mapTab: 'region' | 'world' = 'region'; mapSelRegion: RegionId | null = null;
   heroAngle = -Math.PI / 2; decorPts: Array<{ key: string; x: number; y: number }> = [];
   // QA-035: delayed battle-result callbacks are tokenised; a newer battle,
@@ -1176,6 +1180,41 @@ class GameScene extends Phaser.Scene {
     window.clearTimeout(this.toastTimer);
     this.toastTimer = window.setTimeout(() => { el.style.display = 'none'; this.lastToast = ''; }, 2600);
   }
+  potionCount(id: string): number { return this.save.consumables?.[id] ?? 0; }
+  bestHpPotionId(): string { return this.potionCount('hpPotionL') > 0 && this.save.level >= 20 ? 'hpPotionL' : 'hpPotion'; }
+  usePotion(id: string, silent = false): boolean {
+    const def = consumableById(id); if (!def) return false;
+    const st = this.stats(); const now = Date.now();
+    const cur = def.hpPct > 0 ? this.save.hp : this.save.mp;
+    const max = def.hpPct > 0 ? st.maxHp : st.maxMp;
+    if (!potionUsable(this.potionCount(id), this.potionCooldownUntil, now, cur, max)) {
+      if (!silent) this.toast(this.potionCount(id) <= 0 ? `${def.name}이(가) 없다 · 가방에서 구매` : now < this.potionCooldownUntil ? '물약 쿨다운 중' : '이미 가득 찼다');
+      return false;
+    }
+    this.save.consumables[id] = this.potionCount(id) - 1;
+    this.potionCooldownUntil = now + POTION_COOLDOWN_MS;
+    if (def.hpPct > 0) this.save.hp = Math.min(st.maxHp, this.save.hp + potionRestore(st.maxHp, def.hpPct));
+    if (def.mpPct > 0) this.save.mp = Math.min(st.maxMp, this.save.mp + potionRestore(st.maxMp, def.mpPct));
+    this.toast(`${def.name} 사용 · ${def.desc} (남은 ${this.potionCount(id)}개)`);
+    this.persist(); this.refreshHud(); this.refreshPotionBtn();
+    return true;
+  }
+  buyPotion(id: string): void {
+    const def = consumableById(id); if (!def) return;
+    if (this.save.level < def.unlockLevel) { this.toast(`Lv.${def.unlockLevel}부터 구매할 수 있다`); return; }
+    if (this.save.gold < def.price) { this.toast(`골드가 부족하다 (${def.price}G 필요)`); return; }
+    this.save.gold -= def.price;
+    this.save.consumables[id] = this.potionCount(id) + 1;
+    sfx.coin(); this.persist(); this.refreshHud(); this.refreshPotionBtn(); this.showBagPanel();
+  }
+  refreshPotionBtn(): void {
+    const b = document.getElementById('potionBtn') as HTMLButtonElement | null; if (!b) return;
+    const id = this.bestHpPotionId(); const def = consumableById(id)!;
+    const cd = Math.max(0, Math.ceil((this.potionCooldownUntil - Date.now()) / 1000));
+    b.innerHTML = `<span class="ic"><svg viewBox="0 0 48 48"><path d="M20 6h8v6l4 6v20a4 4 0 01-4 4h-8a4 4 0 01-4-4V18l4-6z" fill="${def.color}" stroke="#ffe9b0" stroke-width="2"/></svg></span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : this.potionCount(id) + '개'}</span>`;
+    b.disabled = this.potionCount(id) <= 0;
+    b.setAttribute('aria-label', `${def.name} ${this.potionCount(id)}개 보유, 눌러서 사용`);
+  }
   refreshHud(): void {
     const s = this.stats();
     $('lvBadge').textContent = `Lv.${this.save.level}`;
@@ -1535,6 +1574,11 @@ class GameScene extends Phaser.Scene {
       b.onclick = () => this.queueSkill(sk.id);
       wrap.appendChild(b);
     }
+    const pot = document.createElement('button');
+    pot.className = 'skillBtn potionBtn'; pot.id = 'potionBtn';
+    pot.onclick = () => this.usePotion(this.bestHpPotionId());
+    wrap.appendChild(pot);
+    this.refreshPotionBtn();
   }
   questTarget(): Poi | null {
     const q = this.save.quest;
@@ -1559,13 +1603,34 @@ class GameScene extends Phaser.Scene {
         .sort((a, b) => Math.hypot(a.x - this.hero.x, a.y - this.hero.y) - Math.hypot(b.x - this.hero.x, b.y - this.hero.y));
       return monsters[0] ?? null;
     }
+    if (q === 'boss') {
+      const bossPoi = this.questTarget();
+      if (bossPoi && !this.bossReadyFor(bossPoi)) return this.nearestMonsterPoi() ?? bossPoi;
+      return bossPoi;
+    }
     if (q !== 'done') return this.questTarget();
     const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
     if (!next) return null; // all regions cleared: plain auto-hunt
     if (this.currentRegion().id !== next.id && !regionEntryAllowed(this.save.level, next.recommendedLevel)) {
       return null; // level-gated: hunt current region until recommended level
     }
-    return this.questTarget();
+    const target = this.questTarget();
+    if (target?.kind === 'boss' && !this.bossReadyFor(target)) {
+      return this.nearestMonsterPoi() ?? target; // grow on nearby monsters first
+    }
+    return target;
+  }
+  bossReadyFor(poi: Poi): boolean {
+    const def = poi.monsterId ? MONSTERS[poi.monsterId] : null;
+    if (!def) return true;
+    const st = this.stats();
+    // companions add roughly 40% party damage when deployed
+    const partyAtk = st.atk * (1 + 0.4 * COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed).length / 3);
+    return bossReady(this.save.level, partyAtk, st.spd, st.maxHp, def);
+  }
+  nearestMonsterPoi(): Poi | null {
+    return this.pois.filter(p => p.kind === 'monster' && p.alive && p.regionId === this.currentRegion().id)
+      .sort((a, b) => Math.hypot(a.x - this.hero.x, a.y - this.hero.y) - Math.hypot(b.x - this.hero.x, b.y - this.hero.y))[0] ?? null;
   }
   currentObjectiveHtml(): string {
     const q = this.save.quest;
@@ -1577,7 +1642,12 @@ class GameScene extends Phaser.Scene {
     const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
     if (!next) return '황혼 폐허를 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자';
     const boss = MONSTERS[next.bossId];
-    if (this.currentRegion().id === next.id) return `${next.name}: ${boss.name} 처치`;
+    if (this.currentRegion().id === next.id) {
+      const bossPoi = this.pois.find(p => p.kind === 'boss' && p.regionId === next.id);
+      return bossPoi && !this.bossReadyFor(bossPoi)
+        ? `${boss.name}이(가) 강하다 · 주변 몬스터 사냥해 성장하자`
+        : `${next.name}: ${boss.name} 처치`;
+    }
     return regionEntryAllowed(this.save.level, next.recommendedLevel)
       ? `${next.name}(으)로 이동해 ${boss.name} 처치`
       : `${next.name} 입장 Lv.${next.recommendedLevel} 필요 (현재 Lv.${this.save.level}) · 레벨업 후 이동`;
@@ -2502,7 +2572,16 @@ class GameScene extends Phaser.Scene {
         <select id="bagSortSel" aria-label="장비 정렬">${sortOptions}</select>
         <button class="autoBtn" id="autoEquipBtn">자동 장착</button>
       </div>
+      <div class="bagSectionLabel">소모품 · 물약</div><div class="potionRow">${CONSUMABLES.filter(c => this.save.level >= c.unlockLevel || this.potionCount(c.id) > 0).map(c => `
+        <div class="potionCell">
+          <span class="potionIc" style="background:${c.color}"></span>
+          <span class="potionNm">${c.name}<small>${c.desc} · ${this.potionCount(c.id)}개</small></span>
+          <button class="potionUse" data-potion-use="${c.id}" ${this.potionCount(c.id) > 0 ? '' : 'disabled'}>사용</button>
+          <button class="potionBuy" data-potion-buy="${c.id}">${c.price}G 구매</button>
+        </div>`).join('')}${this.save.level < 20 ? '<p class="lockedHint">🔒 상급 체력 물약은 Lv.20 해금</p>' : ''}</div>
       <div class="bagSectionLabel">보유 장비</div><div class="invGrid">${cells}</div>`);
+    document.querySelectorAll('[data-potion-use]').forEach(b => { (b as HTMLButtonElement).onclick = () => { if (this.usePotion((b as HTMLElement).dataset.potionUse!)) this.showBagPanel(); }; });
+    document.querySelectorAll('[data-potion-buy]').forEach(b => { (b as HTMLButtonElement).onclick = () => this.buyPotion((b as HTMLElement).dataset.potionBuy!); });
     ($('bagFilterSel') as HTMLSelectElement).onchange = (e) => { this.bagFilter = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
     ($('bagSortSel') as HTMLSelectElement).onchange = (e) => { this.bagSort = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
     $('autoEquipBtn').onclick = () => this.autoEquipBest();
@@ -3517,6 +3596,11 @@ class GameScene extends Phaser.Scene {
     const essenceGain = poi.kind === 'boss' || waveIndex >= 0 ? 12 + regionById(regionId).recommendedLevel : 2 + Math.floor(regionById(regionId).recommendedLevel / 3);
     this.save.essence += essenceGain;
     itemText += `<br>룬 정수 +${essenceGain}`;
+    const potionDrop = rollPotionDrop(this.rng, poi.kind === 'boss', this.save.level);
+    if (potionDrop) {
+      this.save.consumables[potionDrop] = this.potionCount(potionDrop) + 1;
+      itemText += `<br>물약 획득: <b>${consumableById(potionDrop)!.name}</b> (보유 ${this.potionCount(potionDrop)}개)`;
+    }
     // quest counters
     this.addCounter('kills', defs.length); this.addCounter('dailyKills', defs.length);
     if (poi.elite || (waveIndex >= 0 && DUNGEON_WAVES[waveIndex % DUNGEON_WAVES.length].elite)) this.addCounter('eliteKills', defs.length);
@@ -3609,6 +3693,10 @@ class GameScene extends Phaser.Scene {
       return;
     }
     this.huntSession.kills += defs.length; this.huntSession.gold += drop.gold; this.huntSession.exp += drop.exp;
+    if (autoPotionShouldUse(this.save.autoHunt, this.save.hp / this.stats().maxHp,
+        this.potionCount(this.bestHpPotionId()), this.potionCooldownUntil, Date.now())) {
+      this.usePotion(this.bestHpPotionId(), true);
+    }
     if (this.save.autoHunt && autoHuntShouldStop(this.save.hp / this.stats().maxHp)) {
       this.save.autoHunt = false; this.persist(); this.syncAutoHuntHud();
       this.toast(`체력이 낮아 자동 사냥 중지 · 누적 처치 ${this.huntSession.kills} 골드 +${this.huntSession.gold}`);
@@ -3632,7 +3720,7 @@ class GameScene extends Phaser.Scene {
     poi.cooldownUntil = this.time.now + 6000;
     this.endBattleCleanup();
     const s = this.stats();
-    this.save.hp = Math.ceil(s.maxHp * 0.5); this.save.mp = s.maxMp;
+    const revived = reviveStats(s.maxHp, s.maxMp); this.save.hp = revived.hp; this.save.mp = revived.mp; // 부활 시 HP/MP 전량 회복
     const lost = Math.floor(this.save.gold * 0.1);
     this.save.gold -= lost;
     this.hero.setPosition(wasDungeon ? regionById('dungeon').entrance.x : 430, wasDungeon ? regionById('dungeon').entrance.y : 1010); this.moveTarget = null;
@@ -3643,7 +3731,7 @@ class GameScene extends Phaser.Scene {
     this.heroAnimState = ''; this.heroAnim('defeat');
     { const bid = this.battleId; window.setTimeout(() => { if (!this.inBattle && bid === this.battleId) { this.heroAnimState = ''; this.heroAnim('idle'); } }, 1600); }
     this.scheduleResult(750, () => this.showModal('쓰러졌다…',
-      `<p class="rewardNotes">마을로 돌아왔다. 골드 ${lost}을 잃었다.<br>리아에게 말을 걸면 체력이 회복된다. 장비를 장착하고 다시 도전하자.</p>
+      `<p class="rewardNotes">마을로 돌아왔다. 체력·마나가 전량 회복됐다. 골드 ${lost}을 잃었다.<br>장비를 장착하고 다시 도전하자.</p>
        <div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog'));
   }
   tryFlee(): void {
