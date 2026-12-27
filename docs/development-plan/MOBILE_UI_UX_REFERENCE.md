@@ -3,6 +3,10 @@
 구현/검증 상태: 최신 BACKLOG.md·QA.md·PROGRESS.md 참조(이 문서는 설계 규격이며 독립 상태를 관리하지 않음). QA-032~035/T55~61 및 기존 QA-022~031과 함께 읽는다. [실기기/회귀 QA](./qa/reports/QA_MOBILE_REGRESSION_20261227.md), [모바일 실플레이 QA](./qa/reports/QA_MOBILE_PLAYTEST_20261227.md).
 목표: PC 웹 관리 화면이 아니라 모바일 RPG처럼 게임 화면과 내비게이션을 우선한다. 기존 6장비 슬롯/아이템 UID/장착/강화/분해/세트·경제·세이브·온라인 정책 유지. UI 계층 및 입력 동선만 개선. 참고 게임의 UI 외형, 이미지, 캐릭터, 이름, 레이아웃을 그대로 복제하지 않는다.
 
+> **최신 2026-12-27 Tomi 결정:** [공통 디자인 제0.1절](DESIGN_SYSTEM.md) 개방형 B안 우선. 옛 일방향 길/상단 몬스터 고정 시안은 필드·전투 구조 참고에서 제외. 기존 기능/최신 수치/작업 승인 게이트 유지.
+
+[자유 이동·현장 전투](references/visual-concepts/20261227-b-open-field.png), [방향별 전투](references/visual-concepts/20261227-b-open-combat-directions.png), [전 화면 메뉴](references/visual-concepts/20261227-b-open-menus.png), [13개 지역/지도](references/visual-concepts/20261227-b-open-map.png). 기존 모바일 수치 적용. 상하좌우/대각선으로 자유 이동, 조우 방향에 맞는 시각 대형, 동일 필드 복귀, 타깃·캐릭터·HP·텍스트 가림 0, 지도/퀘스트 동선 분리, 수동 이동·목적지 도착 후 정지/조작 및 자동사냥 충돌 회귀를 실제 사람 터치로 검증. QA 기존 ID/T번호와 연결. 시안 수치/기능은 예시.
+
 공통 토큰·화풍·에셋·컴포넌트의 단일 시각 기준은 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). 이 문서의 화면별 규격·QA 및 [REFERENCE_MEASUREMENTS.md](REFERENCE_MEASUREMENTS.md) 확정값은 그대로 보존한다.
 
 ## 레퍼런스 분야별 읽기 (사용자 요청, 2026-12-27 KST)

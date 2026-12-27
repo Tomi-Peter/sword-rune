@@ -625,3 +625,9 @@
 - 검증: 단위 89/89 PASS, qa_r121 FAIL 0(390x844/390x720/360x640, 텍스처 20, 6탭, 가로 오버플로 0, 콘솔 0), 스크린샷 monsters-batch2-contact/battle, bstage2-r121-*.
 - 배포: 라이브 ?r=121 HTTP 200, SHA-256 7cfa5ba2… 일치, SW v121, 청크 7개. 커밋 develop 00688d1d, gh-pages 6b69a3d3.
 - 잔여: 성채/해구(Batch1 스펙분), Batch3(사막/설원/심연), Batch4(협곡/폐허/고원) 스프라이트 교체, B안 3단계 화면별 적용은 스크린샷 승인 후. ChatGPT 독립 QA·실기기 전 VERIFIED 아님, 릴리스 BLOCKED 유지.
+
+
+### 2026-12-27 — Tomi / ChatGPT: B안 개방형 필드 시안 7종 확정 및 등록
+- Tomi 결정: 길 중심 시안은 탐험/현장 전투/지역지도 기준에서 제외, 기존 자유 이동/각 방위 조우·동일 필드 전투·복귀·사용자 목적지 우선 유지. [공통 디자인 제0.1절](DESIGN_SYSTEM.md)에 7개 원본 등록: 자유 이동·전투, 13지역 2보드, 지도, 월드 오브젝트, 방향별 전투, 메뉴. 기존 B안 색/재질 및 역사적 기록 보존.
+- develop 00688d1d(r121) 직접 확인: REGIONS 13, MONSTERS 83, Poi.kind 10, obj/prop 14 문자열 키. [월드 오브젝트 분류/목록](WORLD_OBJECT_REFERENCE_20261227.md), [배경](BACKGROUND_ART_REFERENCE_20261227.md), [지도](MAP_DESIGN_REFERENCE_20261227.md), [몬스터 로스터](MONSTER_ROSTER_OVERHAUL_20261227.md) 연결. 카탈로그는 대표 아트이며 실제 개별 에셋 83종/모든 지역 변형 제작 완료 아님; 13 NPC·stump 등 개별 제작/현행 검수 후 적용. r120/121 구현분/기존 Batch 상태·선행 승인 유지.
+- 코드·이미지 런타임 에셋·배포·사용자 저장·QA/BACKLOG 상태 변경 없음. 시안/디자인 기준 업데이트, 실기기 NOT_TESTED. Muse는 기존 2.17과 현재 작업에서 개방형 기준을 읽고 단계별 영향/누락/범위 승인 후 진행. 전체 그래픽 교체·엔진/좌표/스탯/기믹 변경 승인 아님.
