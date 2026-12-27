@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { heroStats, expForLevel, gainExp, makeRng, calcDamage, atbAdvance, atbReady, combatPower, rollDrop, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady } from './domain';
+import { heroStats, expForLevel, gainExp, makeRng, calcDamage, atbAdvance, atbReady, combatPower, rollDrop, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, awakenedSkillMult } from './domain';
 
 describe('stats', () => {
   it('scales with level and equipment', () => {
@@ -247,7 +247,7 @@ describe('END-001 phase8 ruins region', () => {
     expect(unlockedRegions(true, { ...before, canyon: true })).toContain('ruins');
   });
   it('region data complete, Lv.60 band', () => {
-    const ruins = REGIONS[REGIONS.length - 1];
+    const ruins = REGIONS.find(r => r.id === 'ruins')!;
     expect(ruins.id).toBe('ruins');
     expect(ruins.recommendedLevel).toBe(60);
     expect(regionAtY(ruins.entrance.y).id).toBe('ruins');
@@ -405,5 +405,32 @@ describe('r97 skill tree branches', () => {
     expect(skillTreePrereq('passive', 1)).toEqual({ kind: 'active', index: 2 });
     expect(skillTreePrereq('active', 1)).toBeNull();
     expect(skillTreePrereq('active', 2)).toBeNull();
+  });
+});
+
+describe('END-001 phase8 plateau region + awakening', () => {
+  it('unlocks only after ruins boss, legacy saves auto-access', () => {
+    const before = { forest: true, desert: true, snow: true, dungeon: true, canyon: true };
+    expect(unlockedRegions(true, before)).not.toContain('plateau');
+    expect(unlockedRegions(true, { ...before, ruins: true })).toContain('plateau');
+  });
+  it('region data complete, Lv.70 band, 8 monster types', () => {
+    const plateau = REGIONS[REGIONS.length - 1];
+    expect(plateau.id).toBe('plateau');
+    expect(plateau.recommendedLevel).toBe(70);
+    expect(regionAtY(plateau.entrance.y).id).toBe('plateau');
+    expect(MONSTERS[plateau.bossId].level).toBe(74);
+    const types = Object.values(MONSTERS).filter(m => m.regionId === 'plateau' && !m.boss);
+    expect(types.length).toBe(8);
+    for (const id of REGION_DROPS.plateau.boss) expect(ITEMS[id].grade).toBe('신화');
+    expect(QUESTS.some(q => q.counter === 'boss_plateau')).toBe(true);
+    expect(QUESTS.some(q => q.id === 'exp_plateau_1')).toBe(true);
+    const b = setBonusFor({ plateau: 4 });
+    expect(b.atkPct).toBeCloseTo(0.52); expect(b.hpPct).toBeCloseTo(0.70);
+  });
+  it('awakening capstone mult +30% / +60%', () => {
+    expect(awakenedSkillMult(2, 1, false, false)).toBeCloseTo(2);
+    expect(awakenedSkillMult(2, 1, true, false)).toBeCloseTo(2.6);
+    expect(awakenedSkillMult(2, 1, true, true)).toBeCloseTo(3.2);
   });
 });

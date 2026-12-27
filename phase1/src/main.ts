@@ -3,7 +3,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, scaledMonsterStats, skillTreeBranch, skillTreePrereq } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, scaledMonsterStats, skillTreeBranch, skillTreePrereq, awakenedSkillMult } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
@@ -20,6 +20,7 @@ import bgSnow from '../../assets/bg-snow-crop-hd.webp?url';
 import bgDungeon from '../../assets/bg-dungeon-crop-hd.webp?url';
 import bgCanyon from '../../assets/bg-canyon.webp?url';
 import bgRuins from '../../assets/bg-ruins.webp?url';
+import bgPlateau from '../../assets/bg-plateau.webp?url';
 import heroKnight from '../../assets/hero-knight.webp?url';
 import heroMage from '../../assets/hero-mage.webp?url';
 import heroGuardian from '../../assets/hero-guardian.webp?url';
@@ -68,7 +69,7 @@ import propPortal from '../../assets/prop-portal.webp?url';
   }
 }
 
-const WORLD_W = 1560, WORLD_H = 9360;
+const WORLD_W = 1560, WORLD_H = 10530;
 const $ = (id: string) => document.getElementById(id)!;
 
 export interface ItemInst { uid: string; defId: string; plus: number; optAtk: number; optDef: number; optHp: number; }
@@ -444,7 +445,7 @@ class GameScene extends Phaser.Scene {
 
   preload(): void {
     const imgs: Record<string, string> = {
-      'bg-field': bgField, 'bg-forest': bgForest, 'bg-desert': bgDesert, 'bg-snow': bgSnow, 'bg-dungeon': bgDungeon, 'bg-canyon': bgCanyon, 'bg-ruins': bgRuins, 'hero-knight': heroKnight, 'hero-mage': heroMage, 'hero-guardian': heroGuardian,
+      'bg-field': bgField, 'bg-forest': bgForest, 'bg-desert': bgDesert, 'bg-snow': bgSnow, 'bg-dungeon': bgDungeon, 'bg-canyon': bgCanyon, 'bg-ruins': bgRuins, 'bg-plateau': bgPlateau, 'hero-knight': heroKnight, 'hero-mage': heroMage, 'hero-guardian': heroGuardian,
       'hero-archer': heroArcher, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
       'foe-slime': foeSlime, 'foe-shroom': foeShroom, 'foe-wolf': foeWolf, 'boss-ent': bossEnt,
       'foe-goblin': foeGoblin, 'foe-plant': foePlant, 'foe-skeleton': foeSkeleton,
@@ -810,7 +811,7 @@ class GameScene extends Phaser.Scene {
     const bg = this.add.image(0, 0, 'bg-field').setOrigin(0, 0).setDepth(-1000);
     bg.setDisplaySize(WORLD_W, 2340);
     // Phase 3 region terrain: one proportional crop per region (no mirrored seam)
-    const regionBg: Record<string, string> = { forest: 'bg-forest', desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-canyon', ruins: 'bg-ruins' };
+    const regionBg: Record<string, string> = { forest: 'bg-forest', desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-canyon', ruins: 'bg-ruins', plateau: 'bg-plateau' };
     for (const region of REGIONS.slice(1)) {
       const img = this.add.image(0, region.y0, regionBg[region.id]).setOrigin(0, 0).setDepth(-1000);
       img.setDisplaySize(WORLD_W, region.y1 - region.y0);
@@ -866,6 +867,7 @@ class GameScene extends Phaser.Scene {
     tinted('obj-mushroom', 470, 6370, 90, 0, 0xc9a7ff); tinted('obj-rock', 1080, 6390, 120, 54, 0x8d7bb8);
     tinted('obj-rock', 480, 7540, 130, 58, 0xe08a5a); tinted('obj-mushroom', 1090, 7560, 90, 0, 0xffb37a);
     tinted('obj-rock', 480, 8710, 130, 58, 0x9a86c9); tinted('obj-mushroom', 1090, 8730, 90, 0, 0xd8b8ff);
+    tinted('obj-rock', 480, 9880, 130, 58, 0x5a7ab8); tinted('obj-mushroom', 1090, 9900, 90, 0, 0xa8d8ff);
     // forest (2340-3510)
     tinted('obj-pine', 180, 2580, 190, 38, 0x7fd69a); tinted('obj-tree', 1320, 2620, 180, 40, 0x69c98a);
     tinted('obj-mushroom', 360, 2920, 95, 0, 0x9fffe0); tinted('obj-bush', 1180, 3020, 95, 0, 0x5fbf7d);
@@ -952,6 +954,20 @@ class GameScene extends Phaser.Scene {
     this.addPoi('event', 1240, 9070, 'obj-rock', 110, '황혼 룬 비석', undefined, 1, { id: 'ruins_stone', tint: 0xd8b8ff });
     this.addPoi('gather', 330, 8930, 'obj-rock', 72, '황혼 룬 수정 채집', undefined, 1, { id: 'ruins_gather', tint: 0xd8b8ff });
     this.addPoi('statue', 1000, 8470, 'prop-statue', 110, '폐허 여신상', undefined, 1, { tint: 0xd8b8ff });
+    // plateau (9360-10530) — Phase 8 END-001 third region, recommended Lv.70
+    tinted('obj-rock', 190, 9640, 170, 72, 0x4a6a9a); tinted('obj-pine', 1360, 9680, 185, 38, 0x8fc9ff);
+    tinted('obj-rock', 260, 10200, 150, 64, 0x5a7ab8); tinted('obj-pine', 1280, 10240, 180, 38, 0xa8d8ff);
+    tinted('obj-bush', 620, 9920, 85, 0, 0x3d5a8a); tinted('obj-flowers', 960, 10320, 80, 0, 0xa8d8ff);
+    this.addPoi('npc', 560, 9640, 'npc-girl', 78, '별빛 관측자 루나', undefined, 1, { id: 'luna', npcName: '별빛 관측자 루나', tint: 0xa8d8ff });
+    this.addPoi('monster', 430, 9900, 'foe-skeleton', 92, '별빛 기사 망령', 'plateauSkeleton', 2);
+    this.addPoi('monster', 1080, 9980, 'foe-goblin', 88, '고원 약탈자', 'plateauGoblin', 2);
+    this.addPoi('monster', 650, 10240, 'foe-plant', 98, '별꽃 식인꽃', 'plateauPlant', 2);
+    this.addPoi('monster', 1280, 9800, 'foe-skeleton', 106, '★ 정예 별빛 기사 망령', 'plateauSkeleton', 1, { elite: true });
+    this.addPoi('boss', 780, 10310, 'boss-abyss', 225, '별의 파수꾼', 'plateauBoss', 1);
+    this.addPoi('chest', 250, 10440, 'prop-chest', 72, '고원 보물상자', undefined, 1, { id: 'plateau' });
+    this.addPoi('event', 1240, 10240, 'obj-rock', 110, '별빛 관측 비석', undefined, 1, { id: 'plateau_stone', tint: 0xa8d8ff });
+    this.addPoi('gather', 330, 10100, 'obj-rock', 72, '별결정 채집', undefined, 1, { id: 'plateau_gather', tint: 0xa8d8ff });
+    this.addPoi('statue', 1000, 9640, 'prop-statue', 110, '고원 여신상', undefined, 1, { tint: 0xa8d8ff });
     // r86: denser field monsters (2 extra spawns per region)
     const extraSpawns: Array<[number, number, string, string, string]> = [
       [560, 1750, 'foe-slime', '이끼 슬라임', 'slime'], [1180, 1900, 'foe-wolf', '초원 늑대', 'wolf'],
@@ -961,6 +977,7 @@ class GameScene extends Phaser.Scene {
       [540, 6570, 'foe-skeleton', '심연 해골기사', 'dungeonSkeleton'], [1120, 6190, 'foe-goblin', '룬 고블린', 'dungeonGoblin'],
       [540, 7740, 'foe-goblin', '협곡 약탈자', 'canyonGoblin'], [1120, 7360, 'foe-skeleton', '협곡 룬 기사', 'canyonSkeleton'],
       [540, 8910, 'foe-skeleton', '황혼 기사 망령', 'ruinsSkeleton'], [1120, 8530, 'foe-goblin', '폐허 약탈자', 'ruinsGoblin'],
+      [540, 10080, 'foe-skeleton', '별빛 기사 망령', 'plateauSkeleton'], [1120, 9700, 'foe-goblin', '고원 약탈자', 'plateauGoblin'],
     ];
     for (const [x, y, tex, name, mid] of extraSpawns) this.addPoi('monster', x, y, tex, 76, name, mid, 2);
     // Later regions: more monster types (forest 4, desert/snow 5, dungeon/canyon 6, ruins 7)
@@ -971,6 +988,7 @@ class GameScene extends Phaser.Scene {
       [900, 6840, 'foe-wolf', '심연 늑대', 'dungeonWolf'], [300, 6490, 'foe-shroom', '룬 버섯 요정', 'dungeonShroom'], [1150, 6680, 'foe-slime', '심연 슬라임', 'dungeonSlime'],
       [900, 8010, 'foe-wolf', '협곡 늑대', 'canyonWolf'], [300, 7660, 'foe-shroom', '붉은 버섯 요정', 'canyonShroom'], [1150, 7850, 'foe-slime', '용암 슬라임', 'canyonSlime'],
       [900, 9180, 'foe-wolf', '황혼 늑대', 'ruinsWolf'], [300, 8830, 'foe-shroom', '폐허 버섯 요정', 'ruinsShroom'], [1150, 9020, 'foe-slime', '황혼 슬라임', 'ruinsSlime'], [520, 9250, 'boss-ent', '황혼 고목 정령', 'ruinsEnt'],
+      [900, 10350, 'foe-wolf', '별빛 늑대', 'plateauWolf'], [300, 10000, 'foe-shroom', '별가루 버섯 요정', 'plateauShroom'], [1150, 10190, 'foe-slime', '별빛 슬라임', 'plateauSlime'], [520, 10420, 'boss-ent', '별빛 고목 정령', 'plateauEnt'], [1180, 10400, 'boss-golem', '별결정 골렘', 'plateauGolem'],
     ];
     for (const [x, y, tex, name, mid] of typeSpawns) this.addPoi('monster', x, y, tex, 78, name, mid, 2);
     // meadow event/gather + region portals (travel is the region gate)
@@ -981,8 +999,8 @@ class GameScene extends Phaser.Scene {
         region.id === REGIONS[REGIONS.length - 1].id ? '지역 이동 포털' : '다음 지역 포털', undefined, 1, { id: region.id });
     }
     // boundaries are crossed through portals, not by walking into a locked region
-    const boundaryTints = [0x7fd69a, 0xffd28a, 0xd9f3ff, 0x9a86c9, 0xe08a5a, 0xb79ad9];
-    [2340, 3510, 4680, 5850, 7020, 8190].forEach((y, bi) => {
+    const boundaryTints = [0x7fd69a, 0xffd28a, 0xd9f3ff, 0x9a86c9, 0xe08a5a, 0xb79ad9, 0x8fc9ff];
+    [2340, 3510, 4680, 5850, 7020, 8190, 9360].forEach((y, bi) => {
       for (let x = 40; x < WORLD_W; x += 80) this.obstacles.push({ x, y, r: 52 });
       for (let x = 90, i = 0; x < WORLD_W; x += 155, i++) {
         const img = this.addObj(i % 2 ? 'obj-rock' : 'obj-pine', x, y + 42, i % 2 ? 105 : 145, 0);
@@ -1452,6 +1470,9 @@ class GameScene extends Phaser.Scene {
       ruinsSword: ['#b3a0d9', '#372a52', '#e8d9ff', 'ruins'], ruinsArmor: ['#9a86c4', '#2e2440', '#e8d9ff', 'ruins'],
       ruinsHelm: ['#bba8e0', '#2e2440', '#ffe9a8', 'darkCrown'], ruinsBoots: ['#8a76ab', '#2a1f3d', '#e8d9ff', 'void'],
       ruinsRing: ['#cdb4ea', '#372a52', '#e8d9ff', 'ruins'], ruinsNeck: ['#f4d67c', '#372a52', '#ffe9a8', 'lighthouse'],
+      plateauSword: ['#b8e0ff', '#1d3355', '#e8f6ff', 'star'], plateauArmor: ['#8fc9f5', '#16283f', '#e8f6ff', 'star'],
+      plateauHelm: ['#c9e8ff', '#16283f', '#ffe9a8', 'starCrown'], plateauBoots: ['#7ab8e8', '#122238', '#e8f6ff', 'star'],
+      plateauRing: ['#d6f0ff', '#1d3355', '#e8f6ff', 'star'], plateauNeck: ['#f4d67c', '#1d3355', '#ffe9a8', 'lighthouse'],
     };
     const [c, d, a, motif] = A[defId] ?? ['#e2eaf2', '#6d7d90', '#ffd97a', 'rune'];
     const kind = slot === 'weapon'
@@ -1474,6 +1495,8 @@ class GameScene extends Phaser.Scene {
           return `<path d="M${x} ${y + 7} C ${x - 8} ${y} ${x - 5} ${y - 8} ${x + 6} ${y - 8} C ${x + 7} ${y + 2} ${x + 5} ${y + 7} ${x} ${y + 7} Z" fill="${a}" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/><path d="M${x} ${y + 7} C ${x} ${y} ${x + 2} ${y - 4} ${x + 6} ${y - 8}" fill="none" stroke="${d}" stroke-width="1.6"/>`;
         case 'lighthouse':
           return `<path d="M${x - 3.6} ${y + 8} L${x - 2} ${y - 3} h4 L${x + 3.6} ${y + 8} Z" fill="#f7efdb" stroke="${O}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x - 2.9} ${y + 2.4} h5.8" stroke="#c0392b" stroke-width="2.8"/><circle cx="${x}" cy="${y - 6}" r="3.1" fill="${a}" stroke="${O}" stroke-width="1.2"/><path d="M${x - 9} ${y - 8} L${x - 3.4} ${y - 6} M${x + 9} ${y - 8} L${x + 3.4} ${y - 6}" stroke="${a}" stroke-width="2" stroke-linecap="round"/>`;
+        case 'star': case 'starCrown':
+          return `<path d="M${x} ${y - 9} L${x + 2.6} ${y - 2.6} L${x + 9} ${y} L${x + 2.6} ${y + 2.6} L${x} ${y + 9} L${x - 2.6} ${y + 2.6} L${x - 9} ${y} L${x - 2.6} ${y - 2.6} Z" fill="${a}" stroke="${O}" stroke-width="1.3" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`;
         case 'abyssRune': case 'darkCrown': case 'void': case 'ruins':
           return `<path d="M${x} ${y - 8} L${x + 6} ${y} L${x} ${y + 8} L${x - 6} ${y} Z" fill="rgba(20,12,40,.55)" stroke="${a}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${x} ${y - 8}v16M${x - 6} ${y}h12" stroke="${a}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="2.1" fill="${a}"/>`;
         case 'flower':
@@ -1495,6 +1518,8 @@ class GameScene extends Phaser.Scene {
           ? `<path d="M15 36 L35 7 l3 4 4-6 1 9 L24 39 Z" fill="url(#${gid})" stroke="${a}" stroke-width="2" stroke-linejoin="round"/><path d="M23 31 l5-2 M27 24 l5-2 M31 17 l5-2" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`
         : motif === 'canyon'
           ? `<path d="M13 30 L30 5 L45 6 L40 20 L22 39 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 32 L34 12" stroke="#fff" stroke-width="2.2" opacity=".5" stroke-linecap="round"/><path d="M28 24 l6-3 M33 16 l6-3" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`
+        : motif === 'star'
+          ? `<path d="M15 36 L38 5 L44 4 L42 14 L24 39 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 33 L38 12" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>${emblem(32, 18)}`
         : motif === 'ruins'
           ? `<path d="M15 36 L36 6 L39 12 L43 5 L42 15 L24 39 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 33 L36 13" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>${gem(31, 20, 4.4)}`
           : `<path d="M15 35 L38 6 L44 3 L42 13 L23 38 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 34 L38 11" stroke="#fff" stroke-width="2.2" opacity=".6" stroke-linecap="round"/><path d="M29 21 l4-5 M30 25 l5-2" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`;
@@ -1778,13 +1803,14 @@ class GameScene extends Phaser.Scene {
   // (1080x1440, 3:4); region map/minimap use real world coordinates.
   mapArt(id: string): { ground: string; ground2: string; accent: string; node: [number, number] } {
     const art: Record<string, { ground: string; ground2: string; accent: string; node: [number, number] }> = {
-      meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.42, 0.08] },
-      forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.62, 0.21] },
-      desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.38, 0.34] },
-      snow: { ground: '#dceef8', ground2: '#9fc6de', accent: '#ffffff', node: [0.60, 0.47] },
-      dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.44, 0.60] },
-      canyon: { ground: '#c96a42', ground2: '#7d3a22', accent: '#ffd9a8', node: [0.58, 0.73] },
-      ruins: { ground: '#6b5578', ground2: '#332741', accent: '#e8d9ff', node: [0.44, 0.86] },
+      meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.42, 0.07] },
+      forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.62, 0.19] },
+      desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.38, 0.31] },
+      snow: { ground: '#dceef8', ground2: '#9fc6de', accent: '#ffffff', node: [0.60, 0.43] },
+      dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.44, 0.55] },
+      canyon: { ground: '#c96a42', ground2: '#7d3a22', accent: '#ffd9a8', node: [0.58, 0.67] },
+      ruins: { ground: '#6b5578', ground2: '#332741', accent: '#e8d9ff', node: [0.44, 0.78] },
+      plateau: { ground: '#2e4a7a', ground2: '#101f38', accent: '#a8d8ff', node: [0.58, 0.90] },
     };
     return art[id] ?? art.meadow;
   }
@@ -1892,6 +1918,7 @@ class GameScene extends Phaser.Scene {
       dungeon: ['crystal', 'rock', 'portal', 'crystal', 'rock', 'crystal'],
       canyon: ['rock', 'crystal', 'rock', 'ruin', 'rock', 'crystal'],
       ruins: ['ruin', 'crystal', 'ruin', 'rock', 'portal', 'ruin'],
+      plateau: ['crystal', 'pine', 'crystal', 'rock', 'portal', 'crystal'],
     };
     REGIONS.forEach((r, i) => {
       const art = this.mapArt(r.id);
@@ -2350,10 +2377,10 @@ class GameScene extends Phaser.Scene {
         ${node(sel.name, adv1 ? '완료 ✓' : '현재', adv1 ? 'done' : 'now', sel.role)}
         <span class="growthArrow">›</span>
         ${node(sel.advancedName, adv1 ? (adv2 ? '완료 ✓' : '현재 단계') : (this.save.level >= ADVANCE_LEVEL && this.save.gold >= ADVANCE_GOLD ? '전직 가능' : '잠금'),
-          adv1 ? (adv2 ? 'done' : 'now') : '', cond(ADVANCE_LEVEL, ADVANCE_GOLD) + `<br>+ ${advSkill.name}`)}
+          adv1 ? (adv2 ? 'done' : 'now') : '', cond(ADVANCE_LEVEL, ADVANCE_GOLD) + `<br>+ ${advSkill.name} 각성 +30%`)}
         <span class="growthArrow">›</span>
         ${node(sel.secondName, adv2 ? '현재 단계' : (adv1 && this.save.level >= SECOND_ADVANCE_LEVEL && this.save.gold >= SECOND_ADVANCE_GOLD ? '전직 가능' : '잠금'),
-          adv2 ? 'now' : '', cond(SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, adv1 ? '' : '<br>1차 전직 필요'))}
+          adv2 ? 'now' : '', cond(SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, (adv1 ? '' : '<br>1차 전직 필요') + `<br>${advSkill.name} 각성 +60%`))}
       </div>`;
       let preview = '', cta = '';
       if (!isCurrent) {
@@ -3507,7 +3534,7 @@ class GameScene extends Phaser.Scene {
       if (id !== this.battleId) return;
       if (sk) { this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown; sfx.skill(); } else sfx.hit();
       for (const foe of targets) {
-        const mult = sk ? skillMultAtLevel(sk.mult, this.save.skillLevels[sk.id] ?? 1) : 1;
+        const mult = sk ? awakenedSkillMult(sk.mult, this.save.skillLevels[sk.id] ?? 1, !!this.save.advanced[this.save.classId] && SKILLS.filter(x => x.classId === this.save.classId)[3]?.id === sk.id, !!this.save.advanced2[this.save.classId] && SKILLS.filter(x => x.classId === this.save.classId)[3]?.id === sk.id) : 1;
         const hit = calcDamage(s.atk * (1 + this.partyAtkBuff) * (foe === focus && !this.autoBattle ? FOCUS_BONUS : 1), foe.def.def, mult, s.critRate, s.critDmg, this.rng);
         foe.hp -= hit.damage;
         this.slashFx(foe.sprite.x, foe.sprite.y - 45, sk?.aoe ? 0x7ae8ff : 0xffe9b0, hit.crit || !!sk?.aoe);

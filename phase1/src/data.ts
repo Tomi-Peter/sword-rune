@@ -55,6 +55,17 @@ export const MONSTERS: Record<string, MonsterDef> = {
   ruinsSlime: { id: 'ruinsSlime', name: '황혼 슬라임', sprite: 'foe-slime', hp: 7150, atk: 366, def: 186, spd: 52, exp: 4820, gold: 1950, scale: 0.84, level: 61, regionId: 'ruins', tint: 0xb79ad9 },
   ruinsEnt: { id: 'ruinsEnt', name: '황혼 고목 정령', sprite: 'boss-ent', hp: 8200, atk: 398, def: 196, spd: 46, exp: 5450, gold: 2180, scale: 0.95, level: 62, regionId: 'ruins', tint: 0xa88ac9 },
   ruinsBoss: { id: 'ruinsBoss', name: '황혼의 폐허 군주', sprite: 'boss-lich', hp: 41783, atk: 509, def: 221, spd: 60, exp: 20406, gold: 15936, scale: 1.9, level: 64, boss: true, regionId: 'ruins', tint: 0xd8b8ff, pattern: '황혼 붕괴' },
+  // Phase 8 (END-001) third region: 별빛 고원, recommended Lv.70 (70-80 band).
+  // Extrapolates the ruins tier; 8 normal types (later regions carry more).
+  plateauSkeleton: { id: 'plateauSkeleton', name: '별빛 기사 망령', sprite: 'foe-skeleton', hp: 10200, atk: 468, def: 218, spd: 76, exp: 7100, gold: 2820, scale: 0.88, level: 69, regionId: 'plateau', tint: 0xa8d8ff },
+  plateauGoblin: { id: 'plateauGoblin', name: '고원 약탈자', sprite: 'foe-goblin', hp: 11200, atk: 498, def: 205, spd: 98, exp: 7900, gold: 3180, scale: 0.82, level: 71, regionId: 'plateau', tint: 0x8fc9ff },
+  plateauPlant: { id: 'plateauPlant', name: '별꽃 식인꽃', sprite: 'foe-plant', hp: 12400, atk: 525, def: 214, spd: 64, exp: 8800, gold: 3560, scale: 0.9, level: 72, regionId: 'plateau', tint: 0xb8e6ff },
+  plateauWolf: { id: 'plateauWolf', name: '별빛 늑대', sprite: 'foe-wolf', hp: 10700, atk: 492, def: 212, spd: 100, exp: 7600, gold: 3060, scale: 0.86, level: 71, regionId: 'plateau', tint: 0xa8d8ff },
+  plateauShroom: { id: 'plateauShroom', name: '별가루 버섯 요정', sprite: 'foe-shroom', hp: 10300, atk: 482, def: 208, spd: 70, exp: 7300, gold: 2940, scale: 0.82, level: 70, regionId: 'plateau', tint: 0x9fd0ff },
+  plateauSlime: { id: 'plateauSlime', name: '별빛 슬라임', sprite: 'foe-slime', hp: 11600, atk: 470, def: 238, spd: 54, exp: 7450, gold: 3000, scale: 0.86, level: 71, regionId: 'plateau', tint: 0x7ab8ff },
+  plateauEnt: { id: 'plateauEnt', name: '별빛 고목 정령', sprite: 'boss-ent', hp: 13300, atk: 508, def: 250, spd: 48, exp: 8400, gold: 3380, scale: 0.97, level: 72, regionId: 'plateau', tint: 0x8fc9e8 },
+  plateauGolem: { id: 'plateauGolem', name: '별결정 골렘', sprite: 'boss-golem', hp: 14200, atk: 518, def: 262, spd: 50, exp: 8700, gold: 3500, scale: 0.98, level: 72, regionId: 'plateau', tint: 0xa8d8ff },
+  plateauBoss: { id: 'plateauBoss', name: '별의 파수꾼', sprite: 'boss-abyss', hp: 68000, atk: 648, def: 282, spd: 62, exp: 32500, gold: 24800, scale: 1.95, level: 74, boss: true, regionId: 'plateau', tint: 0xa8d8ff, pattern: '별빛 낙하' },
 };
 
 // ---------- classes ----------
@@ -190,6 +201,12 @@ Object.assign(ITEMS, {
   ruinsBoots: { id: 'ruinsBoots', name: '황혼 질주 장화', slot: 'boots', atk: 31, def: 103, hp: 428, grade: '신화', setId: 'ruins' },
   ruinsRing: { id: 'ruinsRing', name: '황혼 룬 반지', slot: 'ring', atk: 64, def: 16, hp: 214, grade: '신화', setId: 'ruins' },
   ruinsNeck: { id: 'ruinsNeck', name: '새벽 황혼 목걸이', slot: 'necklace', atk: 37, def: 30, hp: 641, grade: '신화', setId: 'ruins' },
+  plateauSword: { id: 'plateauSword', name: '별빛 룬검', slot: 'weapon', atk: 278, def: 18, hp: 190, grade: '신화', setId: 'plateau' },
+  plateauArmor: { id: 'plateauArmor', name: '별빛 기사 갑옷', slot: 'armor', atk: 16, def: 235, hp: 952, grade: '신화', setId: 'plateau' },
+  plateauHelm: { id: 'plateauHelm', name: '파수꾼 왕관', slot: 'helmet', atk: 61, def: 158, hp: 614, grade: '신화', setId: 'plateau' },
+  plateauBoots: { id: 'plateauBoots', name: '별빛 질주 장화', slot: 'boots', atk: 36, def: 119, hp: 492, grade: '신화', setId: 'plateau' },
+  plateauRing: { id: 'plateauRing', name: '별빛 룬 반지', slot: 'ring', atk: 74, def: 18, hp: 246, grade: '신화', setId: 'plateau' },
+  plateauNeck: { id: 'plateauNeck', name: '새벽 별빛 목걸이', slot: 'necklace', atk: 43, def: 35, hp: 738, grade: '신화', setId: 'plateau' },
 } as Record<string, ItemDef>);
 export const SETS: Record<string, { name: string; two: string; four: string }> = {
   meadow: { name: '초원 세트', two: '공격 +5%', four: '체력 +10%' },
@@ -200,6 +217,7 @@ export const SETS: Record<string, { name: string; two: string; four: string }> =
   abyss: { name: '심연 룬 세트', two: '공격 +28%', four: '체력 +40%, 방어 +28%' },
   canyon: { name: '붉은 협곡 세트', two: '공격 +36%', four: '체력 +50%, 방어 +36%' },
   ruins: { name: '황혼 폐허 세트', two: '공격 +44%', four: '체력 +60%, 방어 +44%' },
+  plateau: { name: '별빛 고원 세트', two: '공격 +52%', four: '체력 +70%, 방어 +52%' },
 };
 export const DROP_POOL_NORMAL = ['sword1', 'staff1', 'bow1', 'armor1', 'helm1', 'boots1', 'ring1', 'neck1'];
 export const DROP_POOL_BOSS = ['sword2', 'armor2', 'helm2', 'boots2', 'ring2', 'neck2'];
@@ -211,6 +229,7 @@ export const REGION_DROPS: Record<string, { normal: string[]; boss: string[] }> 
   dungeon: { normal: ['abyssSword', 'abyssArmor', 'abyssHelm', 'abyssBoots', 'abyssRing', 'abyssNeck'], boss: ['abyssSword', 'abyssArmor', 'abyssHelm', 'abyssBoots', 'abyssRing', 'abyssNeck'] },
   canyon: { normal: ['canyonSword', 'canyonArmor', 'canyonHelm', 'canyonBoots', 'canyonRing', 'canyonNeck'], boss: ['canyonSword', 'canyonArmor', 'canyonHelm', 'canyonBoots', 'canyonRing', 'canyonNeck'] },
   ruins: { normal: ['ruinsSword', 'ruinsArmor', 'ruinsHelm', 'ruinsBoots', 'ruinsRing', 'ruinsNeck'], boss: ['ruinsSword', 'ruinsArmor', 'ruinsHelm', 'ruinsBoots', 'ruinsRing', 'ruinsNeck'] },
+  plateau: { normal: ['plateauSword', 'plateauArmor', 'plateauHelm', 'plateauBoots', 'plateauRing', 'plateauNeck'], boss: ['plateauSword', 'plateauArmor', 'plateauHelm', 'plateauBoots', 'plateauRing', 'plateauNeck'] },
 };
 
 // ---------- companions ----------
@@ -248,7 +267,7 @@ export const LIGHTHOUSE_EXP = 1300;
 
 
 // ---------- Phase 3: regions / quests / dungeon / builds ----------
-export type RegionId = 'meadow' | 'forest' | 'desert' | 'snow' | 'dungeon' | 'canyon' | 'ruins';
+export type RegionId = 'meadow' | 'forest' | 'desert' | 'snow' | 'dungeon' | 'canyon' | 'ruins' | 'plateau';
 export interface RegionDef {
   id: RegionId; name: string; y0: number; y1: number; entrance: { x: number; y: number };
   recommendedLevel: number; bossId: string; unlockText: string;
@@ -269,6 +288,8 @@ export const REGIONS: RegionDef[] = [
     bossId: 'canyonBoss', unlockText: '심연의 룬 군주 처치', minimap: '#b85c38', minimapAccent: '#7d3a22', portal: { x: 1240, y: 8090 } },
   { id: 'ruins', name: '황혼 폐허', y0: 8190, y1: 9360, entrance: { x: 780, y: 8620 }, recommendedLevel: 60,
     bossId: 'ruinsBoss', unlockText: '협곡의 룬 거신 처치', minimap: '#6b5578', minimapAccent: '#3d2f4a', portal: { x: 1240, y: 9260 } },
+  { id: 'plateau', name: '별빛 고원', y0: 9360, y1: 10530, entrance: { x: 780, y: 9790 }, recommendedLevel: 70,
+    bossId: 'plateauBoss', unlockText: '황혼의 폐허 군주 처치', minimap: '#2e4a7a', minimapAccent: '#16283f', portal: { x: 1240, y: 10430 } },
 ];
 export const regionById = (id: RegionId): RegionDef => REGIONS.find(r => r.id === id)!;
 export const regionAtY = (y: number): RegionDef => REGIONS.find(r => y >= r.y0 && y < r.y1) ?? REGIONS[REGIONS.length - 1];
@@ -285,11 +306,12 @@ export const QUESTS: QuestDef[] = [
   { id: 'main_dungeon', kind: 'main', title: '심연의 룬 군주', desc: '심연의 룬 군주 처치', counter: 'boss_dungeon', goal: 1, gold: 6350, exp: 7619, essence: 254, unlockLevel: 40, regionId: 'dungeon' },
   { id: 'main_canyon', kind: 'main', title: '붉은 협곡의 거신', desc: '협곡의 룬 거신 처치', counter: 'boss_canyon', goal: 1, gold: 9288, exp: 11610, essence: 371, unlockLevel: 50, regionId: 'canyon' },
   { id: 'main_ruins', kind: 'main', title: '황혼 폐허의 군주', desc: '황혼의 폐허 군주 처치', counter: 'boss_ruins', goal: 1, gold: 15547, exp: 19434, essence: 506, unlockLevel: 60, regionId: 'ruins' },
+  { id: 'main_plateau', kind: 'main', title: '별빛 고원의 파수꾼', desc: '별의 파수꾼 처치', counter: 'boss_plateau', goal: 1, gold: 24800, exp: 31000, essence: 680, unlockLevel: 70, regionId: 'plateau' },
   { id: 'sub_hunt20', kind: 'sub', title: '초원의 수호자', desc: '몬스터 20마리 처치', counter: 'kills', goal: 20, gold: 500, exp: 500, essence: 20, unlockLevel: 1 },
   { id: 'sub_elite3', kind: 'sub', title: '정예 사냥꾼', desc: '정예 몬스터 3마리 처치', counter: 'eliteKills', goal: 3, gold: 900, exp: 900, essence: 35, unlockLevel: 20 },
   { id: 'sub_gather8', kind: 'sub', title: '룬 약초 수집', desc: '채집 오브젝트 8회 수집', counter: 'gathered', goal: 8, gold: 450, exp: 450, essence: 25, unlockLevel: 5 },
   { id: 'sub_dungeon2', kind: 'sub', title: '심연 탐사대', desc: '룬 심연 던전 2회 클리어', counter: 'dungeonClears', goal: 2, gold: 1800, exp: 1800, essence: 80, unlockLevel: 40 },
-  { id: 'explore_regions', kind: 'explore', title: '아우렐리아 탐험가', desc: '지역 7곳 모두 방문', counter: 'regionsVisited', goal: 7, gold: 1200, exp: 1200, essence: 50, unlockLevel: 50 },
+  { id: 'explore_regions', kind: 'explore', title: '아우렐리아 탐험가', desc: '지역 8곳 모두 방문', counter: 'regionsVisited', goal: 8, gold: 1200, exp: 1200, essence: 50, unlockLevel: 50 },
   { id: 'explore_events6', kind: 'explore', title: '숨겨진 이야기', desc: '탐험 이벤트 6회 발견', counter: 'eventsFound', goal: 6, gold: 700, exp: 700, essence: 30, unlockLevel: 20 },
   { id: 'explore_chests5', kind: 'explore', title: '보물 사냥꾼', desc: '지역 보물상자 5개 열기', counter: 'chestsOpened', goal: 5, gold: 800, exp: 800, essence: 35, unlockLevel: 10 },
   { id: 'daily_kills', kind: 'daily', title: '오늘의 사냥', desc: '몬스터 10마리 처치', counter: 'dailyKills', goal: 10, gold: 350, exp: 350, essence: 15, unlockLevel: 1 },

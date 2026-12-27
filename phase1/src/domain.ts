@@ -133,6 +133,12 @@ export function skillPointsForLevel(level: number): number { return 4 + Math.max
 export function skillMultAtLevel(baseMult: number, skillLevel: number): number {
   return baseMult * (1 + 0.18 * Math.max(0, skillLevel - 1));
 }
+// Awakening (각성, merged into advancement Lv.50/100 in r94): the advancement
+// capstone skill awakens — +30% damage after 1st advancement, +60% after 2nd.
+export function awakenedSkillMult(baseMult: number, skillLevel: number, advanced: boolean, secondAdvanced: boolean): number {
+  const awaken = secondAdvanced ? 1.6 : advanced ? 1.3 : 1;
+  return skillMultAtLevel(baseMult, skillLevel) * awaken;
+}
 
 // Equipment instance math
 export function enhancedStat(base: number, plus: number): number {
@@ -156,7 +162,7 @@ export function setBonusFor(counts: Record<string, number>): { atkPct: number; h
   if ((counts.dawn ?? 0) >= 4) { hpPct += 0.18; defPct += 0.10; }
   const tiers: Array<[string, number, number, number]> = [
     ['forest', 0.12, 0.20, 0.12], ['desert', 0.16, 0.24, 0.15],
-    ['snow', 0.20, 0.30, 0.20], ['abyss', 0.28, 0.40, 0.28], ['canyon', 0.36, 0.50, 0.36], ['ruins', 0.44, 0.60, 0.44],
+    ['snow', 0.20, 0.30, 0.20], ['abyss', 0.28, 0.40, 0.28], ['canyon', 0.36, 0.50, 0.36], ['ruins', 0.44, 0.60, 0.44], ['plateau', 0.52, 0.70, 0.52],
   ];
   for (const [id, atk2, hp4, def4] of tiers) {
     if ((counts[id] ?? 0) >= 2) atkPct += atk2;
@@ -199,7 +205,7 @@ export function idleReward(level: number, elapsedMs: number, lighthouseLit: bool
 
 
 // ---------- Phase 3: regions / quests / dungeon ----------
-export const REGION_ORDER = ['meadow', 'forest', 'desert', 'snow', 'dungeon', 'canyon', 'ruins'] as const;
+export const REGION_ORDER = ['meadow', 'forest', 'desert', 'snow', 'dungeon', 'canyon', 'ruins', 'plateau'] as const;
 export function unlockedRegions(lighthouseLit: boolean, clearedBosses: Record<string, boolean>): string[] {
   const out = ['meadow'];
   if (!lighthouseLit) return out;
@@ -214,6 +220,8 @@ export function unlockedRegions(lighthouseLit: boolean, clearedBosses: Record<st
   out.push('canyon');
   if (!clearedBosses.canyon) return out;
   out.push('ruins');
+  if (!clearedBosses.ruins) return out;
+  out.push('plateau');
   return out;
 }
 export function questReady(progress: number, goal: number, claimed: boolean): boolean {
