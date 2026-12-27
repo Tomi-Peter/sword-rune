@@ -586,7 +586,7 @@
 
 <div class="hud" id="topRight">
   <div id="goldPill"></div>
-  <canvas id="minimap" width="188" height="188"></canvas>
+  <canvas id="minimap" width="376" height="376"></canvas>
   <div id="regionLabel">새벽 마을</div>
   <button id="autoHuntHud" aria-pressed="false">자동사냥 OFF</button>
 </div>
@@ -956,12 +956,12 @@ body.battle #fpsMeter{bottom:calc(242px + env(safe-area-inset-bottom))}
 }
 </style>
 <style>
-/* r95 menu window height = 80% of screen (not full), still fixed so it
+/* r95 menu window height = 80% of screen; r102 reduced to 70% at user request, still fixed so it
    never jumps by tab/state; short dialogs stay content-fit. Centered in
    the area above the bottom nav (r92 rule). */
-#modal:not(.modal-dialog){height:80dvh;max-height:80dvh}
+#modal:not(.modal-dialog){height:70dvh;max-height:70dvh}
 @media (orientation:landscape) and (max-height:500px){
-  #modal:not(.modal-dialog){height:80dvh;max-height:80dvh}
+  #modal:not(.modal-dialog){height:70dvh;max-height:70dvh}
 }
 @media (max-width:340px){
   #titleFeatures{gap:4px}

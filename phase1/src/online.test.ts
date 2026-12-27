@@ -75,22 +75,20 @@ describe('Phase 5 online core', () => {
     expect(soloWeak.victory).toBe(false); // growth/party required
   });
 
-  it('world simulation moves bots and party bots follow leader', async () => {
+  it('r102: simulated bots stay fixed at home and never follow the leader', async () => {
     const server = new LocalAuthoritativeServer(memoryStore());
     const client = new OnlineClient(new LocalAdapter(server, 0));
     await client.send({ type: 'guest', name: '토미' });
     await client.send({ type: 'saveCharacter', character: char() });
     const before = client.tickLocal(0.1)!.worldPlayers.map(p => `${p.x},${p.y}`);
-    await new Promise(r => setTimeout(r, 30));
-    for (let i = 0; i < 10; i++) client.tickLocal(0.5);
-    const after = client.snapshot!.worldPlayers.map(p => `${p.x},${p.y}`);
-    expect(after).not.toEqual(before);
     const botId = client.snapshot!.worldPlayers[0].accountId;
     await client.send({ type: 'inviteToParty', accountId: botId });
     await client.send({ type: 'move', x: 900, y: 900 });
     for (let i = 0; i < 30; i++) client.tickLocal(0.2);
-    const follower = client.snapshot!.party!.members.find(m => m.accountId === botId)!;
-    expect(Math.hypot(follower.x - 900, follower.y - 900)).toBeLessThan(220);
+    const after = client.snapshot!.worldPlayers.map(p => `${p.x},${p.y}`);
+    expect(after).toEqual(before); // fixed at home, no wandering/following
+    const member = client.snapshot!.party!.members.find(m => m.accountId === botId)!;
+    expect(Math.hypot(member.x - 900, member.y - 900)).toBeGreaterThan(220);
   });
 
   it('session persists across server instances (reconnect)', async () => {

@@ -257,23 +257,14 @@ export class LocalAuthoritativeServer {
       characterVersion: me?.characterVersion ?? 0,
     };
   }
-  /** Advance simulated world: bots wander around their home; party bots follow the leader. */
-  tick(dtSec: number): ServerSnapshot {
+  /** r102: simulated bots (새벽지기 등) are fixed at home and never follow
+   * the leader or wander the field. They exist only as online-panel/coop
+   * simulation entries; the field renderer does not draw them at all. */
+  tick(_dtSec: number): ServerSnapshot {
     this.tickCount++;
-    const me = this.sessionAccountId ? this.db.accounts[this.sessionAccountId] : null;
-    const party = me ? this.partyOf(me.accountId) : null;
-    const t = this.now() / 1000;
     for (const a of Object.values(this.db.accounts)) {
       if (!a.isBot) continue;
-      if (party && me && party.memberIds.includes(a.accountId)) {
-        const idx = party.memberIds.indexOf(a.accountId);
-        const tx = me.x - 70 - idx * 46, ty = me.y + 16 + idx * 8;
-        a.x += (tx - a.x) * Math.min(1, dtSec * 2.4);
-        a.y += (ty - a.y) * Math.min(1, dtSec * 2.4);
-      } else {
-        a.x = a.homeX + Math.sin(t * 0.24 + a.phase) * 130;
-        a.y = a.homeY + Math.cos(t * 0.19 + a.phase) * 70;
-      }
+      a.x = a.homeX; a.y = a.homeY;
     }
     return this.snapshot();
   }

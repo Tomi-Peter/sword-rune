@@ -1378,7 +1378,11 @@ class GameScene extends Phaser.Scene {
   }
   drawMinimap(): void {
     const cv = $('minimap') as HTMLCanvasElement;
-    const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height;
+    const ctx = cv.getContext('2d')!;
+    // r102: 376px backing store, 188 logical coords (retina-sharp minimap)
+    const W = 188, H = 188;
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     const region = this.currentRegion();
     const art = this.mapArt(region.id);
     const sx = (x: number) => (x / WORLD_W) * W;
@@ -1423,6 +1427,8 @@ class GameScene extends Phaser.Scene {
       else if (poi.kind === 'npc') badge(sx(poi.x), sy(poi.y), '#b8860b', '!', 11);
     }
     if (target && target.regionId === region.id) {
+      ctx.strokeStyle = 'rgba(255,217,122,.85)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sx(target.x), sy(target.y), 20, 0, 7); ctx.stroke();
       badge(sx(target.x), sy(target.y), '#e8a33d', '★', 15);
     }
     // player direction arrow at real position
@@ -1926,6 +1932,8 @@ class GameScene extends Phaser.Scene {
   }
   drawMapLandmark(ctx: CanvasRenderingContext2D, kind: string, x: number, y: number, s: number, accent: string): void {
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = 'rgba(10,20,14,.28)';
+    ctx.beginPath(); ctx.ellipse(3, 20, 20, 6, 0, 0, 7); ctx.fill(); // r102 ground shadow
     ctx.lineJoin = 'round';
     if (kind === 'tree' || kind === 'pine') {
       ctx.fillStyle = '#5f3d1c'; ctx.fillRect(-2.5, 6, 5, 10);
@@ -1981,7 +1989,11 @@ class GameScene extends Phaser.Scene {
     ctx.restore();
   }
   paintWorldMap(cv: HTMLCanvasElement): void {
-    const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height;
+    const ctx = cv.getContext('2d')!;
+    // r102: 2160x2880 backing store, 1080x1440 logical coords
+    const W = 1080, H = 1440;
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     const sea = ctx.createLinearGradient(0, 0, 0, H);
     sea.addColorStop(0, '#7fb3b0'); sea.addColorStop(1, '#3d7a80');
     ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
@@ -2050,6 +2062,13 @@ class GameScene extends Phaser.Scene {
         const y = cy + ((k % 3) - 1) * H * 0.052 + (k % 2) * 14;
         this.drawMapLandmark(ctx, m, x, y, m === 'lighthouse' || m === 'ruin' ? 1.9 : 1.55, art.accent);
       });
+      // contour rings for terrain relief
+      ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2;
+      for (const rr of [0.30, 0.40, 0.50]) {
+        ctx.beginPath();
+        ctx.ellipse(W * (i % 2 ? 0.56 : 0.44), cy, W * rr, H * rr * 0.27, (i % 2 ? -1 : 1) * 0.10, 0, 7);
+        ctx.stroke();
+      }
       if (!this.unlocked().includes(r.id)) {
         ctx.fillStyle = 'rgba(10,18,26,.30)';
         ctx.beginPath(); ctx.ellipse(W * 0.5, cy, W * 0.55, H * 0.135, 0, 0, 7); ctx.fill();
@@ -2081,7 +2100,11 @@ class GameScene extends Phaser.Scene {
     ctx.restore();
   }
   paintRegionMap(cv: HTMLCanvasElement, region: (typeof REGIONS)[number]): void {
-    const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height;
+    const ctx = cv.getContext('2d')!;
+    // r102: 1560px backing store, 780 logical coords
+    const W = 780, H = Math.round(780 * (region.y1 - region.y0) / WORLD_W);
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     const art = this.mapArt(region.id);
     const sx = (x: number) => (x / WORLD_W) * W;
     const sy = (y: number) => ((y - region.y0) / (region.y1 - region.y0)) * H;
@@ -2116,6 +2139,24 @@ class GameScene extends Phaser.Scene {
       this.drawMapLandmark(ctx, kind, sx(d.x), sy(d.y), s,
         region.id === 'dungeon' ? '#c99aff' : '#ffe9a8');
     }
+    // route line: entrance -> boss/portal (same POI data as markers)
+    const routePois = this.pois.filter(pp => pp.regionId === region.id && pp.alive
+      && (pp.kind === 'boss' || pp.kind === 'portal' || pp.kind === 'dungeon' || pp.kind === 'lighthouse'));
+    if (routePois.length) {
+      ctx.strokeStyle = 'rgba(255,240,200,.85)'; ctx.lineWidth = 4;
+      ctx.setLineDash([1, 11]); ctx.lineCap = 'round';
+      for (const pp of routePois) {
+        ctx.beginPath();
+        ctx.moveTo(sx(region.entrance.x), sy(region.entrance.y));
+        ctx.quadraticCurveTo(sx((region.entrance.x + pp.x) / 2 + 60),
+          sy((region.entrance.y + pp.y) / 2), sx(pp.x), sy(pp.y));
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+    const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.42, W / 2, H / 2, Math.max(W, H) * 0.72);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,18,14,.28)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = 'rgba(232,217,174,.9)'; ctx.lineWidth = 5; ctx.strokeRect(2.5, 2.5, W - 5, H - 5);
   }
   mapPoiIcon(kind: string): string {
@@ -2147,7 +2188,7 @@ class GameScene extends Phaser.Scene {
           <span class="mapNodeLabel">${r.name}<small>${regionLevelRange(r.recommendedLevel)}${r.id === region.id ? ' · 현재' : ''}</small></span>
         </button>`;
       }).join('');
-      mapHtml = `<div class="mapWrap world" style="--ar:0.75"><canvas id="worldMap" width="1080" height="1440"></canvas>${nodes}</div>`;
+      mapHtml = `<div class="mapWrap world" style="--ar:0.75"><canvas id="worldMap" width="2160" height="2880"></canvas>${nodes}</div>`;
     } else {
       const rh = region.y1 - region.y0;
       const markers = this.pois
@@ -2164,7 +2205,7 @@ class GameScene extends Phaser.Scene {
       const px = (this.hero.x / WORLD_W) * 100, py = ((this.hero.y - region.y0) / rh) * 100;
       const deg = (this.heroAngle * 180) / Math.PI + 90;
       mapHtml = `<div class="mapWrap region" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
-        <canvas id="regionMap" width="780" height="${Math.round(780 * rh / WORLD_W)}"></canvas>${markers}
+        <canvas id="regionMap" width="1560" height="${Math.round(1560 * rh / WORLD_W)}"></canvas>${markers}
         <span class="mapPlayer" style="left:${px}%;top:${py}%" aria-label="현재 위치">
           <span style="transform:rotate(${deg}deg)">▲</span></span></div>`;
     }
@@ -3103,9 +3144,12 @@ class GameScene extends Phaser.Scene {
     if (!snap) return;
     const partyIds = new Set((snap.party?.members ?? []).map(m => m.accountId));
     const seen = new Set<string>();
-    // r98: simulated bots (새벽지기 등) are not field NPCs; online menu is removed,
-    // so do not render/follow them in the field. Real server players still show.
-    for (const w of snap.worldPlayers.filter(p => !p.isBot)) {
+    // r98+r102: simulated bots (새벽지기/룬탐험가/바람궁수) are completely
+    // removed from the field — double-block by flag, bot id, and name so a
+    // stale snapshot/cache can never resurrect them. Real players still show.
+    const BOT_NAMES = new Set(['새벽지기', '룬탐험가', '바람궁수']);
+    for (const w of snap.worldPlayers.filter(p => !p.isBot
+      && !p.accountId.startsWith('bot-') && !BOT_NAMES.has(p.name))) {
       seen.add(w.accountId);
       let rec = this.remoteSprites.get(w.accountId);
       if (!rec) {
@@ -3383,9 +3427,9 @@ class GameScene extends Phaser.Scene {
     this.moveTarget = null; this.heroGauge = 30; this.queuedSkill = null;
     this.heroShield = 0; this.partyAtkBuff = 0;
     for (const f of this.followers) f.img.setVisible(false);
-    const somiDeployed = this.save.companions.somi.recruited && this.save.companions.somi.deployed;
-    this.pet.setVisible(somiDeployed); // GP-007: pet hidden before rescue/recruit
-    if (somiDeployed) this.pet.setPosition(this.hero.x - 56, this.hero.y + 26);
+    // r102: 솜이 appears exactly once — in battle the deployed companion
+    // ally is 솜이, so the field pet sprite stays hidden (no duplicate).
+    this.pet.setVisible(false);
     this.cooldowns = {}; this.acting = false;
     this.heroStatsCache = this.stats();
     $('battleUi').style.display = 'block';
@@ -4199,7 +4243,7 @@ class GameScene extends Phaser.Scene {
     }
     this.hero.setDepth(this.hero.y);
     // pet follows
-    const petTx = this.hero.x - this.facing * 48, petTy = this.hero.y + 10;
+    const petTx = this.hero.x + this.facing * 48, petTy = this.hero.y + 12; // r102: opposite side from companions
     const petDx = (petTx - this.pet.x) * Math.min(1, dt * 4);
     this.pet.x += petDx;
     this.pet.y += (petTy - this.pet.y) * Math.min(1, dt * 4) - (moving ? Math.abs(Math.sin(this.walkPhase * 1.4)) * 0.6 : 0);
