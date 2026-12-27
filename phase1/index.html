@@ -1645,3 +1645,37 @@ button:focus-visible,[tabindex]:focus-visible{
   #modalBody:has(.mapWrap.world) .mapDetail{flex:1 1 240px}
 }
 </style>
+<style>
+/* r121 B안 2단계 공통 기반 시범: cream/navy/gold 토큰(대비 실측
+   ink/cream 14.24, ivory/navy 13.35, ink/gold 8.62, white/danger 7.14),
+   6탭 하단 내비·헤더/닫기·탭·주/보조/위험 버튼·모달/토스트만 통일.
+   기하/측정값/로직/세이브 무변경. */
+:root{--b-cream:#fbf3df;--b-cream2:#f3e3b8;--b-navy:#1e2a4a;--b-navy2:#2c3d66;
+  --b-gold:#e9b949;--b-gold-dark:#8a6d2f;--b-ink:#2b2118;--b-danger:#9b352e}
+#nav{background:linear-gradient(180deg,rgba(30,42,74,.92),rgba(22,32,58,.96));
+  border-top:2px solid var(--b-gold-dark);border-radius:18px 18px 0 0;
+  box-shadow:0 -4px 18px rgba(10,16,34,.45)}
+.navBtn{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));
+  color:#fff8e6;border-color:rgba(233,185,73,.55)}
+.navBtn svg{stroke:#ffe9b0}
+.navBtn.active{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));
+  color:var(--b-ink);border-color:#fff3cf}
+.navBtn.active svg{stroke:var(--b-ink)}
+#modal{background:linear-gradient(180deg,var(--b-cream),var(--b-cream2));
+  border:2px solid var(--b-gold-dark);color:var(--b-ink)}
+#modalHead{background:linear-gradient(180deg,#fffaf0,rgba(255,250,240,.25));
+  border-bottom:2px solid rgba(138,109,47,.5)}
+#modalTitle{color:var(--b-navy)}
+#modalClose{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));
+  color:var(--b-ink);border-color:var(--b-gold-dark)}
+.tabBtn{background:rgba(255,250,240,.75);color:var(--b-ink);
+  border-color:rgba(138,109,47,.65)}
+.tabBtn.active{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));
+  color:#fff8e6;border-color:var(--b-gold)}
+.bigBtn{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));
+  color:var(--b-ink);border-color:#fff3cf;text-shadow:none}
+.dangerBtn{background:linear-gradient(180deg,#b84a3e,var(--b-danger))!important;
+  color:#fff!important;border-color:#e8a49c!important}
+#toast{background:rgba(30,42,74,.94);border:1.5px solid var(--b-gold);
+  color:#fff8e6;border-radius:14px}
+</style>
