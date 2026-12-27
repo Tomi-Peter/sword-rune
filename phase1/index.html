@@ -549,6 +549,19 @@
   #modal.mapModal{top:4px;bottom:4px;max-height:none}
 }
 </style>
+<style>
+/* r111 skill-tree connectors: thick smooth curves, clear states */
+.treeLines{overflow:visible;z-index:0}
+.skillTreeCanvas .treeNode2{z-index:1;background:linear-gradient(180deg,#33493a,#1d2f24)}
+.treeLine,.treeLineShadow,.skillTreeCanvas .treeLineHi{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.treeLineShadow{stroke:rgba(8,14,10,.72)}
+.skillTreeCanvas .treeLineShadow.on{stroke-width:10}
+.skillTreeCanvas .treeLineShadow.off{stroke-width:7;stroke-dasharray:1 9}
+.skillTreeCanvas .treeLine.on.active{stroke:#f0a83e;stroke-width:6.5;filter:drop-shadow(0 0 4px rgba(255,180,70,.65))}
+.skillTreeCanvas .treeLine.on.next{stroke:#ffe1a0;stroke-width:5;stroke-dasharray:10 5;filter:drop-shadow(0 0 3px rgba(255,225,160,.55))}
+.skillTreeCanvas .treeLine.off{stroke:rgba(233,223,200,.55);stroke-width:4;stroke-dasharray:1 9}
+.skillTreeCanvas .treeLineHi{stroke:rgba(255,246,214,.9);stroke-width:1.8;stroke-dasharray:14 26;opacity:.75}
+</style>
 </head>
 <body class="title-on">
 <div id="game"></div>

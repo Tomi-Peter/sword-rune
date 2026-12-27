@@ -2946,8 +2946,20 @@ class GameScene extends Phaser.Scene {
       const links = nodes.map(n => {
         const pre = prereqOf(n);
         if (!pre) return '';
-        const on = (this.save.skillLevels[pre.id] ?? 0) >= 1 && stateOf(n) !== 'locked';
-        return `<line x1="${pre.x}" y1="${pre.y}" x2="${n.x}" y2="${n.y}" class="treeLine ${on ? 'on' : 'off'}"/>`;
+        const st = stateOf(n);
+        const learned = (this.save.skillLevels[n.id] ?? 0) >= 1;
+        const cls = st === 'locked' ? 'off' : learned ? 'on active' : 'on next';
+        // Smooth S-curve like the reference tree: leave the parent
+        // vertically, bend once in the middle, enter the child vertically.
+        // Endpoints stop at the node box edges (parent top edge ->
+        // child bottom edge) so lines never cross over the boxes.
+        const y1 = pre.y - (pre.capstone ? 8.6 : 7.8);
+        const y2 = n.y + (n.capstone ? 8.6 : 7.8);
+        const midY = (y1 + y2) / 2;
+        const d = `M ${pre.x} ${y1} C ${pre.x} ${midY}, ${n.x} ${midY}, ${n.x} ${y2}`;
+        return `<path d="${d}" class="treeLineShadow ${cls}"/>`
+          + `<path d="${d}" class="treeLine ${cls}"/>`
+          + (cls === 'on active' ? `<path d="${d}" class="treeLineHi"/>` : '');
       }).join('');
       const selLv = this.save.skillLevels[sel.id] ?? 0;
       const selPre = prereqOf(sel);
