@@ -320,3 +320,13 @@
 - 검증: 단위 48/48 PASS, Playwright qa_modal_center.py — 390x844/390x720/844x390 전 메뉴 7종+대화창 중심 오차 2px 이내, 상단/하단 내비 침범 0, 가로 overflow 0, 콘솔 에러 0. 스크린샷 phase1/qa/modal-center-quest.png.
 - 배포 https://tomi-peter.github.io/sword-rune/?r=92 HTTP 200, 라이브/로컬 SHA-256 8bb134fa 일치. 커밋 gh-pages 52509cdd, develop 2dd6fe26.
 - 미확인/잔여: ChatGPT 독립 QA·실기기 확인, NET-001. 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — Muse / 가로 HUD 겹침·버튼 축소·닫기 통일·초원 보스 페이싱·온라인 내비 제거 r93 (IMPLEMENTED, ChatGPT/Tomi VERIFIED 대기)
+- 가로화면(844x390/915x412/740x360) 전투 HUD 전수 QA: 공격 순서 패널이 프로필/전투력과 겹치던 문제 수정(프로필 축소, 공격 순서 top 72->94px·폭 210->190px·높이 71->57px). 토스트/FPS/퀘스트 칩/미니맵/좌우 버튼 겹침 0.
+- 레퍼런스 기준(모바일 RPG HUD, 터치 타깃 44px 이상·간격 8px 가이드): 오른쪽 원형 스킬/물약 버튼 54->46px(세로)/44px(가로), 왼쪽 자동사냥/배속/도망도 같은 크기로 균형, 하단 행 정렬.
+- 닫기 버튼 전부 오른쪽 위 통일: 장비 상세 시트 닫기가 compact-button 규칙(position:relative)에 덮여 왼쪽에 뜨던 것 수정(absolute right/top), 모달 닫기 margin-left:auto.
+- 초원 보스 페이싱: 사냥 퀘스트 3->30마리, 초원 몬스터 EXP 상향(95/125/165, 레벨 1/3/5), 등대 수호자 엔트 Lv.5->9(HP1150/공격38/방어12, EXP850), 등대 재점화 EXP1300. 시뮬레이션: 사냥 완료 Lv.8, 서브/일일 후 보스 처치 Lv.9, 등대 후 Lv.10으로 안개숲 입장까지 빈 구간 없음. 보스 미준비 시 목표 칩 성장 안내.
+- 온라인 메뉴 하단 내비에서 제거(내비 6개), 온라인 코드/패널은 보존.
+- 검증: 단위 49/49 PASS(페이싱 시뮬레이션 신규), Playwright qa_landscape.py PASS(가로 3종+세로 390x844, 탐색/보스전 HUD 겹침 0, 닫기 오른쪽 위, 내비 6개·온라인 없음, 콘솔 에러 0). 스크린샷 phase1/qa/landscape-battle-844x390.png, landscape-battle-390x844.png.
+- 배포 https://tomi-peter.github.io/sword-rune/?r=93 HTTP 200, 라이브/로컬 SHA-256 0839e8b4 일치. 커밋 gh-pages 0c967461, develop bd4636c6.
+- 미확인/잔여: ChatGPT 독립 QA·실기기 확인, NET-001. 릴리스 BLOCKED 유지.
