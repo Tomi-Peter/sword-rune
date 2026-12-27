@@ -203,10 +203,10 @@ describe('GP-007/QA-041 exp balance', () => {
   it('dungeon first/repeat fixed, no cumulative growth, penalty by floor/diff', () => {
     expect(dungeonReward(0).exp).toBeGreaterThan(dungeonReward(1).exp);
     expect(dungeonReward(50)).toEqual(dungeonReward(1));
-    expect(dungeonRecommendedLevel(5, 0)).toBe(18);
-    expect(dungeonRecommendedLevel(5, 3)).toBe(33);
-    expect(dungeonFinalReward(0, 1, 40).exp).toBeLessThan(dungeonFinalReward(0, 1, 18).exp);
-    expect(dungeonFloorReward(1, 0, 40).exp).toBeLessThan(dungeonFloorReward(1, 0, 14).exp);
+    expect(dungeonRecommendedLevel(5, 0)).toBe(44);
+    expect(dungeonRecommendedLevel(5, 3)).toBe(68);
+    expect(dungeonFinalReward(0, 1, 60).exp).toBeLessThan(dungeonFinalReward(0, 1, 44).exp);
+    expect(dungeonFloorReward(1, 0, 60).exp).toBeLessThan(dungeonFloorReward(1, 0, 40).exp);
   });
   it('idle exp anchored to content level, not hero level', () => {
     const atContent = idleReward(14, 3600_000, false, 36, 4, 14);
@@ -225,11 +225,11 @@ describe('END-001 phase8 canyon region', () => {
     expect(unlockedRegions(false, {})).toEqual(['meadow']);
   });
   it('region data is complete and ordered', () => {
-    const canyon = REGIONS[REGIONS.length - 1];
+    const canyon = REGIONS.find(r => r.id === 'canyon')!;
     expect(canyon.id).toBe('canyon');
-    expect(canyon.recommendedLevel).toBe(20);
+    expect(canyon.recommendedLevel).toBe(50);
     expect(regionAtY(canyon.entrance.y).id).toBe('canyon');
-    expect(MONSTERS[canyon.bossId].level).toBe(24);
+    expect(MONSTERS[canyon.bossId].level).toBe(54);
     for (const id of REGION_DROPS.canyon.boss) expect(ITEMS[id].grade).toBe('신화');
     expect(QUESTS.some(q => q.counter === 'boss_canyon')).toBe(true);
   });
@@ -237,5 +237,24 @@ describe('END-001 phase8 canyon region', () => {
     const b = setBonusFor({ canyon: 4 });
     expect(b.atkPct).toBeCloseTo(0.36); expect(b.hpPct).toBeCloseTo(0.50);
     expect(decomposeYield('신화', 0)).toBeGreaterThan(decomposeYield('전설', 0));
+  });
+});
+
+describe('END-001 phase8 ruins region', () => {
+  it('unlocks only after canyon boss', () => {
+    const before = { forest: true, desert: true, snow: true, dungeon: true };
+    expect(unlockedRegions(true, before)).not.toContain('ruins');
+    expect(unlockedRegions(true, { ...before, canyon: true })).toContain('ruins');
+  });
+  it('region data complete, Lv.60 band', () => {
+    const ruins = REGIONS[REGIONS.length - 1];
+    expect(ruins.id).toBe('ruins');
+    expect(ruins.recommendedLevel).toBe(60);
+    expect(regionAtY(ruins.entrance.y).id).toBe('ruins');
+    expect(MONSTERS[ruins.bossId].level).toBe(64);
+    for (const id of REGION_DROPS.ruins.boss) expect(ITEMS[id].grade).toBe('신화');
+    expect(QUESTS.some(q => q.counter === 'boss_ruins')).toBe(true);
+    const b = setBonusFor({ ruins: 4 });
+    expect(b.atkPct).toBeCloseTo(0.44); expect(b.hpPct).toBeCloseTo(0.60);
   });
 });

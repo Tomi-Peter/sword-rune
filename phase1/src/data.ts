@@ -10,29 +10,35 @@ export const MONSTERS: Record<string, MonsterDef> = {
   shroom: { id: 'shroom', name: '버섯 요정', sprite: 'foe-shroom', hp: 70, atk: 14, def: 3, spd: 50, exp: 46, gold: 18, scale: 0.66, level: 2 },
   wolf: { id: 'wolf', name: '초원 늑대', sprite: 'foe-wolf', hp: 88, atk: 17, def: 4, spd: 68, exp: 62, gold: 24, scale: 0.72, level: 3 },
   boss: { id: 'boss', name: '등대 수호자 엔트', sprite: 'boss-ent', hp: 820, atk: 31, def: 8, spd: 46, exp: 320, gold: 220, scale: 1.55, level: 5, boss: true, regionId: 'meadow', pattern: '대지 강타' },
-  forestPlant: { id: 'forestPlant', name: '숲 식인꽃', sprite: 'foe-plant', hp: 215, atk: 27, def: 8, spd: 52, exp: 105, gold: 42, scale: 0.72, level: 5, regionId: 'forest', tint: 0xb8ffc4 },
-  forestGoblin: { id: 'forestGoblin', name: '숲 고블린', sprite: 'foe-goblin', hp: 240, atk: 31, def: 9, spd: 72, exp: 125, gold: 55, scale: 0.7, level: 6, regionId: 'forest' },
-  forestWolf: { id: 'forestWolf', name: '그림자 늑대', sprite: 'foe-wolf', hp: 275, atk: 36, def: 10, spd: 82, exp: 150, gold: 62, scale: 0.76, level: 7, regionId: 'forest', tint: 0x9fb8ff },
-  forestBoss: { id: 'forestBoss', name: '숲의 고대 엔트', sprite: 'boss-ent', hp: 1550, atk: 49, def: 15, spd: 48, exp: 720, gold: 520, scale: 1.65, level: 8, boss: true, regionId: 'forest', tint: 0x8fe6a0, pattern: '뿌리 강타' },
-  desertGoblin: { id: 'desertGoblin', name: '모래 고블린', sprite: 'foe-goblin', hp: 370, atk: 43, def: 14, spd: 76, exp: 210, gold: 95, scale: 0.72, level: 8, regionId: 'desert', tint: 0xffd28a },
-  desertSkeleton: { id: 'desertSkeleton', name: '유적 해골병', sprite: 'foe-skeleton', hp: 435, atk: 48, def: 17, spd: 58, exp: 250, gold: 110, scale: 0.74, level: 9, regionId: 'desert', tint: 0xffe4ae },
-  desertPlant: { id: 'desertPlant', name: '선인장 식인꽃', sprite: 'foe-plant', hp: 480, atk: 52, def: 16, spd: 50, exp: 285, gold: 125, scale: 0.78, level: 10, regionId: 'desert', tint: 0xffc46b },
-  desertBoss: { id: 'desertBoss', name: '모래무덤 리치', sprite: 'boss-lich', hp: 2650, atk: 70, def: 22, spd: 55, exp: 1250, gold: 950, scale: 1.6, level: 11, boss: true, regionId: 'desert', tint: 0xffd9a0, pattern: '모래 폭풍' },
-  snowWolf: { id: 'snowWolf', name: '설원 늑대', sprite: 'foe-wolf', hp: 630, atk: 63, def: 22, spd: 88, exp: 380, gold: 160, scale: 0.8, level: 11, regionId: 'snow', tint: 0xd9f3ff },
-  snowSkeleton: { id: 'snowSkeleton', name: '얼어붙은 해골병', sprite: 'foe-skeleton', hp: 715, atk: 67, def: 26, spd: 60, exp: 440, gold: 185, scale: 0.78, level: 12, regionId: 'snow', tint: 0xbfe9ff },
-  snowShroom: { id: 'snowShroom', name: '서리 버섯 요정', sprite: 'foe-shroom', hp: 660, atk: 71, def: 23, spd: 68, exp: 470, gold: 200, scale: 0.74, level: 13, regionId: 'snow', tint: 0xc9f7ff },
-  snowBoss: { id: 'snowBoss', name: '빙결 골렘', sprite: 'boss-golem', hp: 4050, atk: 96, def: 32, spd: 50, exp: 1900, gold: 1450, scale: 1.7, level: 14, boss: true, regionId: 'snow', tint: 0xbfe9ff, pattern: '빙하 강타' },
-  dungeonSkeleton: { id: 'dungeonSkeleton', name: '심연 해골기사', sprite: 'foe-skeleton', hp: 960, atk: 89, def: 34, spd: 68, exp: 650, gold: 270, scale: 0.82, level: 14, regionId: 'dungeon', tint: 0xc9a7ff },
-  dungeonGoblin: { id: 'dungeonGoblin', name: '룬 고블린', sprite: 'foe-goblin', hp: 885, atk: 95, def: 30, spd: 90, exp: 700, gold: 320, scale: 0.76, level: 15, regionId: 'dungeon', tint: 0xb99aff },
-  dungeonPlant: { id: 'dungeonPlant', name: '심연 식인꽃', sprite: 'foe-plant', hp: 1050, atk: 99, def: 36, spd: 58, exp: 760, gold: 340, scale: 0.84, level: 16, regionId: 'dungeon', tint: 0xd0a2ff },
-  dungeonBoss: { id: 'dungeonBoss', name: '심연의 룬 군주', sprite: 'boss-abyss', hp: 6500, atk: 133, def: 44, spd: 62, exp: 3000, gold: 2400, scale: 1.8, level: 18, boss: true, regionId: 'dungeon', pattern: '심연 폭발' },
-  // Phase 8 (END-001) first region: 룬 협곡, recommended Lv.20.
+  forestPlant: { id: 'forestPlant', name: '숲 식인꽃', sprite: 'foe-plant', hp: 347, atk: 44, def: 13, spd: 52, exp: 169, gold: 67, scale: 0.72, level: 10, regionId: 'forest', tint: 0xb8ffc4 },
+  forestGoblin: { id: 'forestGoblin', name: '숲 고블린', sprite: 'foe-goblin', hp: 387, atk: 50, def: 14, spd: 72, exp: 201, gold: 89, scale: 0.7, level: 11, regionId: 'forest' },
+  forestWolf: { id: 'forestWolf', name: '그림자 늑대', sprite: 'foe-wolf', hp: 444, atk: 58, def: 15, spd: 82, exp: 243, gold: 101, scale: 0.76, level: 12, regionId: 'forest', tint: 0x9fb8ff },
+  forestBoss: { id: 'forestBoss', name: '숲의 고대 엔트', sprite: 'boss-ent', hp: 2500, atk: 79, def: 25, spd: 48, exp: 1161, gold: 838, scale: 1.65, level: 13, boss: true, regionId: 'forest', tint: 0x8fe6a0, pattern: '뿌리 강타' },
+  desertGoblin: { id: 'desertGoblin', name: '모래 고블린', sprite: 'foe-goblin', hp: 777, atk: 90, def: 29, spd: 76, exp: 441, gold: 199, scale: 0.72, level: 20, regionId: 'desert', tint: 0xffd28a },
+  desertSkeleton: { id: 'desertSkeleton', name: '유적 해골병', sprite: 'foe-skeleton', hp: 912, atk: 100, def: 35, spd: 58, exp: 524, gold: 231, scale: 0.74, level: 21, regionId: 'desert', tint: 0xffe4ae },
+  desertPlant: { id: 'desertPlant', name: '선인장 식인꽃', sprite: 'foe-plant', hp: 1006, atk: 109, def: 33, spd: 50, exp: 597, gold: 261, scale: 0.78, level: 22, regionId: 'desert', tint: 0xffc46b },
+  desertBoss: { id: 'desertBoss', name: '모래무덤 리치', sprite: 'boss-lich', hp: 5559, atk: 147, def: 46, spd: 55, exp: 2622, gold: 1993, scale: 1.6, level: 23, boss: true, regionId: 'desert', tint: 0xffd9a0, pattern: '모래 폭풍' },
+  snowWolf: { id: 'snowWolf', name: '설원 늑대', sprite: 'foe-wolf', hp: 1494, atk: 150, def: 51, spd: 88, exp: 902, gold: 379, scale: 0.8, level: 30, regionId: 'snow', tint: 0xd9f3ff },
+  snowSkeleton: { id: 'snowSkeleton', name: '얼어붙은 해골병', sprite: 'foe-skeleton', hp: 1696, atk: 159, def: 62, spd: 60, exp: 1044, gold: 438, scale: 0.78, level: 31, regionId: 'snow', tint: 0xbfe9ff },
+  snowShroom: { id: 'snowShroom', name: '서리 버섯 요정', sprite: 'foe-shroom', hp: 1565, atk: 168, def: 55, spd: 68, exp: 1114, gold: 474, scale: 0.74, level: 32, regionId: 'snow', tint: 0xc9f7ff },
+  snowBoss: { id: 'snowBoss', name: '빙결 골렘', sprite: 'boss-golem', hp: 9603, atk: 228, def: 76, spd: 50, exp: 4505, gold: 3438, scale: 1.7, level: 33, boss: true, regionId: 'snow', tint: 0xbfe9ff, pattern: '빙하 강타' },
+  dungeonSkeleton: { id: 'dungeonSkeleton', name: '심연 해골기사', sprite: 'foe-skeleton', hp: 2439, atk: 226, def: 86, spd: 68, exp: 1651, gold: 685, scale: 0.82, level: 40, regionId: 'dungeon', tint: 0xc9a7ff },
+  dungeonGoblin: { id: 'dungeonGoblin', name: '룬 고블린', sprite: 'foe-goblin', hp: 2248, atk: 242, def: 76, spd: 90, exp: 1778, gold: 812, scale: 0.76, level: 41, regionId: 'dungeon', tint: 0xb99aff },
+  dungeonPlant: { id: 'dungeonPlant', name: '심연 식인꽃', sprite: 'foe-plant', hp: 2667, atk: 251, def: 92, spd: 58, exp: 1931, gold: 863, scale: 0.84, level: 42, regionId: 'dungeon', tint: 0xd0a2ff },
+  dungeonBoss: { id: 'dungeonBoss', name: '심연의 룬 군주', sprite: 'boss-abyss', hp: 16509, atk: 338, def: 112, spd: 62, exp: 7619, gold: 6096, scale: 1.8, level: 44, boss: true, regionId: 'dungeon', pattern: '심연 폭발' },
+  // Phase 8 (END-001) first region: 룬 협곡, recommended Lv.50 (user-set 10-level hurdles).
   // Stats extrapolate the dungeon tier (normal HP 885~1050 / boss 6500) so a
   // Lv.20 party with abyss gear fights ~10s normals and a ~45s boss.
-  canyonGoblin: { id: 'canyonGoblin', name: '협곡 약탈자', sprite: 'foe-goblin', hp: 1650, atk: 122, def: 52, spd: 92, exp: 1150, gold: 470, scale: 0.78, level: 19, regionId: 'canyon', tint: 0xffb37a },
-  canyonSkeleton: { id: 'canyonSkeleton', name: '협곡 룬 기사', sprite: 'foe-skeleton', hp: 1850, atk: 130, def: 60, spd: 70, exp: 1300, gold: 540, scale: 0.84, level: 21, regionId: 'canyon', tint: 0xffc9a3 },
-  canyonPlant: { id: 'canyonPlant', name: '붉은 룬 식인꽃', sprite: 'foe-plant', hp: 2050, atk: 138, def: 56, spd: 60, exp: 1450, gold: 600, scale: 0.86, level: 22, regionId: 'canyon', tint: 0xff9d7a },
-  canyonBoss: { id: 'canyonBoss', name: '협곡의 룬 거신', sprite: 'boss-golem', hp: 11200, atk: 176, def: 72, spd: 56, exp: 5200, gold: 4200, scale: 1.85, level: 24, boss: true, regionId: 'canyon', tint: 0xffa36b, pattern: '협곡 붕괴' },
+  canyonGoblin: { id: 'canyonGoblin', name: '협곡 약탈자', sprite: 'foe-goblin', hp: 3831, atk: 284, def: 120, spd: 92, exp: 2670, gold: 1091, scale: 0.78, level: 49, regionId: 'canyon', tint: 0xffb37a },
+  canyonSkeleton: { id: 'canyonSkeleton', name: '협곡 룬 기사', sprite: 'foe-skeleton', hp: 4296, atk: 302, def: 139, spd: 70, exp: 3019, gold: 1254, scale: 0.84, level: 51, regionId: 'canyon', tint: 0xffc9a3 },
+  canyonPlant: { id: 'canyonPlant', name: '붉은 룬 식인꽃', sprite: 'foe-plant', hp: 4760, atk: 320, def: 130, spd: 60, exp: 3367, gold: 1393, scale: 0.86, level: 52, regionId: 'canyon', tint: 0xff9d7a },
+  canyonBoss: { id: 'canyonBoss', name: '협곡의 룬 거신', sprite: 'boss-golem', hp: 26006, atk: 409, def: 167, spd: 56, exp: 12074, gold: 9752, scale: 1.85, level: 54, boss: true, regionId: 'canyon', tint: 0xffa36b, pattern: '협곡 붕괴' },
+  // Phase 8 (END-001) second region: 황혼 폐허, recommended Lv.60 (user-set 10-level hurdles).
+  // Extrapolates the canyon tier (~x1.9 HP / x1.5 atk per +10 levels).
+  ruinsSkeleton: { id: 'ruinsSkeleton', name: '황혼 기사 망령', sprite: 'foe-skeleton', hp: 6219, atk: 365, def: 171, spd: 74, exp: 4470, gold: 1788, scale: 0.86, level: 59, regionId: 'ruins', tint: 0xd8b8ff },
+  ruinsGoblin: { id: 'ruinsGoblin', name: '폐허 약탈자', sprite: 'foe-goblin', hp: 6899, atk: 389, def: 160, spd: 96, exp: 5053, gold: 2041, scale: 0.8, level: 61, regionId: 'ruins', tint: 0xc9a2e8 },
+  ruinsPlant: { id: 'ruinsPlant', name: '황혼 룬 식인꽃', sprite: 'foe-plant', hp: 7676, atk: 412, def: 167, spd: 62, exp: 5733, gold: 2293, scale: 0.88, level: 62, regionId: 'ruins', tint: 0xe8a2c9 },
+  ruinsBoss: { id: 'ruinsBoss', name: '황혼의 폐허 군주', sprite: 'boss-lich', hp: 41783, atk: 509, def: 221, spd: 60, exp: 20406, gold: 15936, scale: 1.9, level: 64, boss: true, regionId: 'ruins', tint: 0xd8b8ff, pattern: '황혼 붕괴' },
 };
 
 // ---------- classes ----------
@@ -57,10 +63,10 @@ export const ADVANCE_GOLD = 300;
 export const SECOND_ADVANCE_LEVEL = 10;
 export const SECOND_ADVANCE_GOLD = 1500;
 export const SPECIALIZE_LEVEL = 8;
-// Phase 8 advancement review (END-001/QA-041): early Lv.5/10 advancement is
-// kept for class identity (MapleStory-style early milestones); the user-set
-// Lv.50/100 milestones become separate awakening tiers unlocked with their
-// content band, gated by a trial (region boss) rather than level+gold alone.
+// Advancement pacing (END-001/QA-041): 1st Lv.5 (meadow boss band), 2nd
+// Lv.10 (= forest recommended Lv.10 entry), awakening Lv.50 (= canyon
+// recommended Lv.50, trial = canyon boss Lv.54), true awakening Lv.100
+// (future Lv.100+ region). Region hurdles are 10/20/30/40/50/60.
 export const AWAKEN_LEVEL = 50;
 export const TRUE_AWAKEN_LEVEL = 100;
 
@@ -137,30 +143,36 @@ export const ITEMS: Record<string, ItemDef> = {
   neck2: { id: 'neck2', name: '등대 목걸이', slot: 'necklace', atk: 3, def: 2, hp: 45, grade: '희귀' },
 };
 Object.assign(ITEMS, {
-  forestSword: { id: 'forestSword', name: '숲지기 검', slot: 'weapon', atk: 22, def: 0, hp: 15, grade: '희귀', setId: 'forest' },
-  forestArmor: { id: 'forestArmor', name: '이끼 갑옷', slot: 'armor', atk: 0, def: 19, hp: 70, grade: '희귀', setId: 'forest' },
-  forestHelm: { id: 'forestHelm', name: '숲의 왕관', slot: 'helmet', atk: 4, def: 12, hp: 45, grade: '희귀', setId: 'forest' },
-  forestBoots: { id: 'forestBoots', name: '덩굴 장화', slot: 'boots', atk: 2, def: 9, hp: 38, grade: '희귀', setId: 'forest' },
-  desertSword: { id: 'desertSword', name: '태양 유적 검', slot: 'weapon', atk: 34, def: 2, hp: 20, grade: '영웅', setId: 'desert' },
-  desertArmor: { id: 'desertArmor', name: '황금 유적 갑옷', slot: 'armor', atk: 0, def: 29, hp: 105, grade: '영웅', setId: 'desert' },
-  desertHelm: { id: 'desertHelm', name: '태양 투구', slot: 'helmet', atk: 7, def: 19, hp: 70, grade: '영웅', setId: 'desert' },
-  desertBoots: { id: 'desertBoots', name: '모래바람 장화', slot: 'boots', atk: 4, def: 14, hp: 58, grade: '영웅', setId: 'desert' },
-  snowSword: { id: 'snowSword', name: '빙결 룬검', slot: 'weapon', atk: 48, def: 3, hp: 30, grade: '영웅', setId: 'snow' },
-  snowArmor: { id: 'snowArmor', name: '설원 수호 갑옷', slot: 'armor', atk: 0, def: 41, hp: 155, grade: '영웅', setId: 'snow' },
-  snowHelm: { id: 'snowHelm', name: '서리 왕관', slot: 'helmet', atk: 10, def: 27, hp: 100, grade: '영웅', setId: 'snow' },
-  snowBoots: { id: 'snowBoots', name: '눈보라 장화', slot: 'boots', atk: 6, def: 20, hp: 82, grade: '영웅', setId: 'snow' },
+  forestSword: { id: 'forestSword', name: '숲지기 검', slot: 'weapon', atk: 36, def: 0, hp: 25, grade: '희귀', setId: 'forest' },
+  forestArmor: { id: 'forestArmor', name: '이끼 갑옷', slot: 'armor', atk: 0, def: 31, hp: 114, grade: '희귀', setId: 'forest' },
+  forestHelm: { id: 'forestHelm', name: '숲의 왕관', slot: 'helmet', atk: 6, def: 19, hp: 72, grade: '희귀', setId: 'forest' },
+  forestBoots: { id: 'forestBoots', name: '덩굴 장화', slot: 'boots', atk: 3, def: 14, hp: 62, grade: '희귀', setId: 'forest' },
+  desertSword: { id: 'desertSword', name: '태양 유적 검', slot: 'weapon', atk: 71, def: 5, hp: 43, grade: '영웅', setId: 'desert' },
+  desertArmor: { id: 'desertArmor', name: '황금 유적 갑옷', slot: 'armor', atk: 0, def: 61, hp: 220, grade: '영웅', setId: 'desert' },
+  desertHelm: { id: 'desertHelm', name: '태양 투구', slot: 'helmet', atk: 15, def: 40, hp: 147, grade: '영웅', setId: 'desert' },
+  desertBoots: { id: 'desertBoots', name: '모래바람 장화', slot: 'boots', atk: 9, def: 29, hp: 122, grade: '영웅', setId: 'desert' },
+  snowSword: { id: 'snowSword', name: '빙결 룬검', slot: 'weapon', atk: 114, def: 8, hp: 72, grade: '영웅', setId: 'snow' },
+  snowArmor: { id: 'snowArmor', name: '설원 수호 갑옷', slot: 'armor', atk: 0, def: 97, hp: 368, grade: '영웅', setId: 'snow' },
+  snowHelm: { id: 'snowHelm', name: '서리 왕관', slot: 'helmet', atk: 23, def: 64, hp: 237, grade: '영웅', setId: 'snow' },
+  snowBoots: { id: 'snowBoots', name: '눈보라 장화', slot: 'boots', atk: 14, def: 47, hp: 195, grade: '영웅', setId: 'snow' },
   abyssSword: { id: 'abyssSword', name: '심연 룬검', slot: 'weapon', atk: 68, def: 5, hp: 45, grade: '전설', setId: 'abyss' },
   abyssArmor: { id: 'abyssArmor', name: '심연 군주 갑옷', slot: 'armor', atk: 4, def: 58, hp: 230, grade: '전설', setId: 'abyss' },
   abyssHelm: { id: 'abyssHelm', name: '심연 왕관', slot: 'helmet', atk: 15, def: 39, hp: 150, grade: '전설', setId: 'abyss' },
   abyssBoots: { id: 'abyssBoots', name: '공허 장화', slot: 'boots', atk: 9, def: 29, hp: 120, grade: '전설', setId: 'abyss' },
   abyssRing: { id: 'abyssRing', name: '심연 룬 반지', slot: 'ring', atk: 18, def: 4, hp: 60, grade: '전설', setId: 'abyss' },
   abyssNeck: { id: 'abyssNeck', name: '새벽 등대 목걸이', slot: 'necklace', atk: 10, def: 8, hp: 180, grade: '전설', setId: 'abyss' },
-  canyonSword: { id: 'canyonSword', name: '협곡 룬검', slot: 'weapon', atk: 92, def: 6, hp: 60, grade: '신화', setId: 'canyon' },
-  canyonArmor: { id: 'canyonArmor', name: '붉은 협곡 갑옷', slot: 'armor', atk: 5, def: 78, hp: 310, grade: '신화', setId: 'canyon' },
-  canyonHelm: { id: 'canyonHelm', name: '거신 왕관', slot: 'helmet', atk: 20, def: 52, hp: 200, grade: '신화', setId: 'canyon' },
-  canyonBoots: { id: 'canyonBoots', name: '협곡 질주 장화', slot: 'boots', atk: 12, def: 39, hp: 160, grade: '신화', setId: 'canyon' },
-  canyonRing: { id: 'canyonRing', name: '협곡 룬 반지', slot: 'ring', atk: 24, def: 6, hp: 80, grade: '신화', setId: 'canyon' },
-  canyonNeck: { id: 'canyonNeck', name: '새벽 협곡 목걸이', slot: 'necklace', atk: 14, def: 11, hp: 240, grade: '신화', setId: 'canyon' },
+  canyonSword: { id: 'canyonSword', name: '협곡 룬검', slot: 'weapon', atk: 213, def: 14, hp: 139, grade: '신화', setId: 'canyon' },
+  canyonArmor: { id: 'canyonArmor', name: '붉은 협곡 갑옷', slot: 'armor', atk: 12, def: 181, hp: 720, grade: '신화', setId: 'canyon' },
+  canyonHelm: { id: 'canyonHelm', name: '거신 왕관', slot: 'helmet', atk: 46, def: 120, hp: 464, grade: '신화', setId: 'canyon' },
+  canyonBoots: { id: 'canyonBoots', name: '협곡 질주 장화', slot: 'boots', atk: 28, def: 90, hp: 371, grade: '신화', setId: 'canyon' },
+  canyonRing: { id: 'canyonRing', name: '협곡 룬 반지', slot: 'ring', atk: 55, def: 14, hp: 186, grade: '신화', setId: 'canyon' },
+  canyonNeck: { id: 'canyonNeck', name: '새벽 협곡 목걸이', slot: 'necklace', atk: 32, def: 26, hp: 558, grade: '신화', setId: 'canyon' },
+  ruinsSword: { id: 'ruinsSword', name: '황혼 룬검', slot: 'weapon', atk: 241, def: 16, hp: 165, grade: '신화', setId: 'ruins' },
+  ruinsArmor: { id: 'ruinsArmor', name: '황혼 기사 갑옷', slot: 'armor', atk: 14, def: 204, hp: 827, grade: '신화', setId: 'ruins' },
+  ruinsHelm: { id: 'ruinsHelm', name: '폐허 군주 왕관', slot: 'helmet', atk: 53, def: 137, hp: 534, grade: '신화', setId: 'ruins' },
+  ruinsBoots: { id: 'ruinsBoots', name: '황혼 질주 장화', slot: 'boots', atk: 31, def: 103, hp: 428, grade: '신화', setId: 'ruins' },
+  ruinsRing: { id: 'ruinsRing', name: '황혼 룬 반지', slot: 'ring', atk: 64, def: 16, hp: 214, grade: '신화', setId: 'ruins' },
+  ruinsNeck: { id: 'ruinsNeck', name: '새벽 황혼 목걸이', slot: 'necklace', atk: 37, def: 30, hp: 641, grade: '신화', setId: 'ruins' },
 } as Record<string, ItemDef>);
 export const SETS: Record<string, { name: string; two: string; four: string }> = {
   meadow: { name: '초원 세트', two: '공격 +5%', four: '체력 +10%' },
@@ -170,6 +182,7 @@ export const SETS: Record<string, { name: string; two: string; four: string }> =
   snow: { name: '설원 수호 세트', two: '공격 +20%', four: '체력 +30%, 방어 +20%' },
   abyss: { name: '심연 룬 세트', two: '공격 +28%', four: '체력 +40%, 방어 +28%' },
   canyon: { name: '붉은 협곡 세트', two: '공격 +36%', four: '체력 +50%, 방어 +36%' },
+  ruins: { name: '황혼 폐허 세트', two: '공격 +44%', four: '체력 +60%, 방어 +44%' },
 };
 export const DROP_POOL_NORMAL = ['sword1', 'staff1', 'bow1', 'armor1', 'helm1', 'boots1', 'ring1', 'neck1'];
 export const DROP_POOL_BOSS = ['sword2', 'armor2', 'helm2', 'boots2', 'ring2', 'neck2'];
@@ -180,6 +193,7 @@ export const REGION_DROPS: Record<string, { normal: string[]; boss: string[] }> 
   snow: { normal: ['snowSword', 'snowArmor', 'snowHelm', 'snowBoots', 'ring2', 'neck2'], boss: ['snowSword', 'snowArmor', 'snowHelm', 'snowBoots'] },
   dungeon: { normal: ['abyssSword', 'abyssArmor', 'abyssHelm', 'abyssBoots', 'abyssRing', 'abyssNeck'], boss: ['abyssSword', 'abyssArmor', 'abyssHelm', 'abyssBoots', 'abyssRing', 'abyssNeck'] },
   canyon: { normal: ['canyonSword', 'canyonArmor', 'canyonHelm', 'canyonBoots', 'canyonRing', 'canyonNeck'], boss: ['canyonSword', 'canyonArmor', 'canyonHelm', 'canyonBoots', 'canyonRing', 'canyonNeck'] },
+  ruins: { normal: ['ruinsSword', 'ruinsArmor', 'ruinsHelm', 'ruinsBoots', 'ruinsRing', 'ruinsNeck'], boss: ['ruinsSword', 'ruinsArmor', 'ruinsHelm', 'ruinsBoots', 'ruinsRing', 'ruinsNeck'] },
 };
 
 // ---------- companions ----------
@@ -213,7 +227,7 @@ export const HUNT_GOAL = 3;
 
 
 // ---------- Phase 3: regions / quests / dungeon / builds ----------
-export type RegionId = 'meadow' | 'forest' | 'desert' | 'snow' | 'dungeon' | 'canyon';
+export type RegionId = 'meadow' | 'forest' | 'desert' | 'snow' | 'dungeon' | 'canyon' | 'ruins';
 export interface RegionDef {
   id: RegionId; name: string; y0: number; y1: number; entrance: { x: number; y: number };
   recommendedLevel: number; bossId: string; unlockText: string;
@@ -222,16 +236,18 @@ export interface RegionDef {
 export const REGIONS: RegionDef[] = [
   { id: 'meadow', name: '새벽 초원', y0: 0, y1: 2340, entrance: { x: 430, y: 1010 }, recommendedLevel: 1,
     bossId: 'boss', unlockText: '처음부터 개방', minimap: '#5d9c4a', minimapAccent: '#3f7d38', portal: { x: 1240, y: 2240 } },
-  { id: 'forest', name: '안개숲', y0: 2340, y1: 3510, entrance: { x: 780, y: 2770 }, recommendedLevel: 5,
+  { id: 'forest', name: '안개숲', y0: 2340, y1: 3510, entrance: { x: 780, y: 2770 }, recommendedLevel: 10,
     bossId: 'forestBoss', unlockText: '새벽 초원 등대 재점화', minimap: '#245c38', minimapAccent: '#123d27', portal: { x: 1240, y: 3410 } },
-  { id: 'desert', name: '태양 유적 사막', y0: 3510, y1: 4680, entrance: { x: 780, y: 3940 }, recommendedLevel: 8,
+  { id: 'desert', name: '태양 유적 사막', y0: 3510, y1: 4680, entrance: { x: 780, y: 3940 }, recommendedLevel: 20,
     bossId: 'desertBoss', unlockText: '숲의 고대 엔트 처치', minimap: '#dfb765', minimapAccent: '#b9853d', portal: { x: 1240, y: 4580 } },
-  { id: 'snow', name: '서리 설원', y0: 4680, y1: 5850, entrance: { x: 780, y: 5110 }, recommendedLevel: 11,
+  { id: 'snow', name: '서리 설원', y0: 4680, y1: 5850, entrance: { x: 780, y: 5110 }, recommendedLevel: 30,
     bossId: 'snowBoss', unlockText: '모래무덤 리치 처치', minimap: '#dceef8', minimapAccent: '#8fc3dd', portal: { x: 1240, y: 5750 } },
-  { id: 'dungeon', name: '룬 심연 던전', y0: 5850, y1: 7020, entrance: { x: 780, y: 6280 }, recommendedLevel: 14,
+  { id: 'dungeon', name: '룬 심연 던전', y0: 5850, y1: 7020, entrance: { x: 780, y: 6280 }, recommendedLevel: 40,
     bossId: 'dungeonBoss', unlockText: '빙결 골렘 처치', minimap: '#343a4a', minimapAccent: '#6b4fa1', portal: { x: 1240, y: 6920 } },
-  { id: 'canyon', name: '룬 협곡', y0: 7020, y1: 8190, entrance: { x: 780, y: 7450 }, recommendedLevel: 20,
+  { id: 'canyon', name: '룬 협곡', y0: 7020, y1: 8190, entrance: { x: 780, y: 7450 }, recommendedLevel: 50,
     bossId: 'canyonBoss', unlockText: '심연의 룬 군주 처치', minimap: '#b85c38', minimapAccent: '#7d3a22', portal: { x: 1240, y: 8090 } },
+  { id: 'ruins', name: '황혼 폐허', y0: 8190, y1: 9360, entrance: { x: 780, y: 8620 }, recommendedLevel: 60,
+    bossId: 'ruinsBoss', unlockText: '협곡의 룬 거신 처치', minimap: '#6b5578', minimapAccent: '#3d2f4a', portal: { x: 1240, y: 9260 } },
 ];
 export const regionById = (id: RegionId): RegionDef => REGIONS.find(r => r.id === id)!;
 export const regionAtY = (y: number): RegionDef => REGIONS.find(r => y >= r.y0 && y < r.y1) ?? REGIONS[REGIONS.length - 1];
@@ -242,16 +258,17 @@ export interface QuestDef {
   gold: number; exp: number; essence: number;
 }
 export const QUESTS: QuestDef[] = [
-  { id: 'main_forest', kind: 'main', title: '안개숲의 등대길', desc: '숲의 고대 엔트 처치', counter: 'boss_forest', goal: 1, gold: 600, exp: 700, essence: 30 },
-  { id: 'main_desert', kind: 'main', title: '태양 유적의 봉인', desc: '모래무덤 리치 처치', counter: 'boss_desert', goal: 1, gold: 1000, exp: 1200, essence: 45 },
-  { id: 'main_snow', kind: 'main', title: '서리 설원의 심장', desc: '빙결 골렘 처치', counter: 'boss_snow', goal: 1, gold: 1500, exp: 1800, essence: 65 },
-  { id: 'main_dungeon', kind: 'main', title: '심연의 룬 군주', desc: '심연의 룬 군주 처치', counter: 'boss_dungeon', goal: 1, gold: 2500, exp: 3000, essence: 100 },
-  { id: 'main_canyon', kind: 'main', title: '붉은 협곡의 거신', desc: '협곡의 룬 거신 처치', counter: 'boss_canyon', goal: 1, gold: 4000, exp: 5000, essence: 160 },
+  { id: 'main_forest', kind: 'main', title: '안개숲의 등대길', desc: '숲의 고대 엔트 처치', counter: 'boss_forest', goal: 1, gold: 968, exp: 1129, essence: 49 },
+  { id: 'main_desert', kind: 'main', title: '태양 유적의 봉인', desc: '모래무덤 리치 처치', counter: 'boss_desert', goal: 1, gold: 2098, exp: 2517, essence: 94 },
+  { id: 'main_snow', kind: 'main', title: '서리 설원의 심장', desc: '빙결 골렘 처치', counter: 'boss_snow', goal: 1, gold: 3557, exp: 4268, essence: 154 },
+  { id: 'main_dungeon', kind: 'main', title: '심연의 룬 군주', desc: '심연의 룬 군주 처치', counter: 'boss_dungeon', goal: 1, gold: 6350, exp: 7619, essence: 254 },
+  { id: 'main_canyon', kind: 'main', title: '붉은 협곡의 거신', desc: '협곡의 룬 거신 처치', counter: 'boss_canyon', goal: 1, gold: 9288, exp: 11610, essence: 371 },
+  { id: 'main_ruins', kind: 'main', title: '황혼 폐허의 군주', desc: '황혼의 폐허 군주 처치', counter: 'boss_ruins', goal: 1, gold: 15547, exp: 19434, essence: 506 },
   { id: 'sub_hunt20', kind: 'sub', title: '초원의 수호자', desc: '몬스터 20마리 처치', counter: 'kills', goal: 20, gold: 500, exp: 500, essence: 20 },
   { id: 'sub_elite3', kind: 'sub', title: '정예 사냥꾼', desc: '정예 몬스터 3마리 처치', counter: 'eliteKills', goal: 3, gold: 900, exp: 900, essence: 35 },
   { id: 'sub_gather8', kind: 'sub', title: '룬 약초 수집', desc: '채집 오브젝트 8회 수집', counter: 'gathered', goal: 8, gold: 450, exp: 450, essence: 25 },
   { id: 'sub_dungeon2', kind: 'sub', title: '심연 탐사대', desc: '룬 심연 던전 2회 클리어', counter: 'dungeonClears', goal: 2, gold: 1800, exp: 1800, essence: 80 },
-  { id: 'explore_regions', kind: 'explore', title: '아우렐리아 탐험가', desc: '지역 5곳 모두 방문', counter: 'regionsVisited', goal: 5, gold: 1200, exp: 1200, essence: 50 },
+  { id: 'explore_regions', kind: 'explore', title: '아우렐리아 탐험가', desc: '지역 7곳 모두 방문', counter: 'regionsVisited', goal: 7, gold: 1200, exp: 1200, essence: 50 },
   { id: 'explore_events6', kind: 'explore', title: '숨겨진 이야기', desc: '탐험 이벤트 6회 발견', counter: 'eventsFound', goal: 6, gold: 700, exp: 700, essence: 30 },
   { id: 'explore_chests5', kind: 'explore', title: '보물 사냥꾼', desc: '지역 보물상자 5개 열기', counter: 'chestsOpened', goal: 5, gold: 800, exp: 800, essence: 35 },
   { id: 'daily_kills', kind: 'daily', title: '오늘의 사냥', desc: '몬스터 10마리 처치', counter: 'dailyKills', goal: 10, gold: 350, exp: 350, essence: 15 },

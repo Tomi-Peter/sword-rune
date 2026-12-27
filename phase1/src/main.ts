@@ -51,7 +51,7 @@ import propChest from '../../assets/prop-chest.webp?url';
 import propStatue from '../../assets/prop-statue.webp?url';
 import propPortal from '../../assets/prop-portal.webp?url';
 
-const WORLD_W = 1560, WORLD_H = 8190;
+const WORLD_W = 1560, WORLD_H = 9360;
 const $ = (id: string) => document.getElementById(id)!;
 
 export interface ItemInst { uid: string; defId: string; plus: number; optAtk: number; optDef: number; optHp: number; }
@@ -782,13 +782,15 @@ class GameScene extends Phaser.Scene {
     const bg = this.add.image(0, 0, 'bg-field').setOrigin(0, 0).setDepth(-1000);
     bg.setDisplaySize(WORLD_W, 2340);
     // Phase 3 region terrain: one proportional crop per region (no mirrored seam)
-    const regionBg: Record<string, string> = { forest: 'bg-forest', desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-desert' };
+    const regionBg: Record<string, string> = { forest: 'bg-forest', desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-desert', ruins: 'bg-dungeon' };
     for (const region of REGIONS.slice(1)) {
       const img = this.add.image(0, region.y0, regionBg[region.id]).setOrigin(0, 0).setDepth(-1000);
       img.setDisplaySize(WORLD_W, region.y1 - region.y0);
       // Phase 8 canyon: red-rock tint over the arid base so the region reads
       // as a distinct sunset canyon, not a second desert.
       if (region.id === 'canyon') img.setTint(0xe2a87e);
+      // Phase 8 ruins: twilight violet tint over the dark base.
+      if (region.id === 'ruins') img.setTint(0xb79ad9);
     }
     const startRegion = regionAtY(this.save.y);
     this.cameras.main.setBounds(0, startRegion.y0, WORLD_W, startRegion.y1 - startRegion.y0);
@@ -837,6 +839,7 @@ class GameScene extends Phaser.Scene {
     tinted('obj-pine', 470, 5200, 165, 34, 0xd9f3ff); tinted('obj-rock', 1100, 5220, 110, 50, 0xe8f7ff);
     tinted('obj-mushroom', 470, 6370, 90, 0, 0xc9a7ff); tinted('obj-rock', 1080, 6390, 120, 54, 0x8d7bb8);
     tinted('obj-rock', 480, 7540, 130, 58, 0xe08a5a); tinted('obj-mushroom', 1090, 7560, 90, 0, 0xffb37a);
+    tinted('obj-rock', 480, 8710, 130, 58, 0x9a86c9); tinted('obj-mushroom', 1090, 8730, 90, 0, 0xd8b8ff);
     // forest (2340-3510)
     tinted('obj-pine', 180, 2580, 190, 38, 0x7fd69a); tinted('obj-tree', 1320, 2620, 180, 40, 0x69c98a);
     tinted('obj-mushroom', 360, 2920, 95, 0, 0x9fffe0); tinted('obj-bush', 1180, 3020, 95, 0, 0x5fbf7d);
@@ -909,6 +912,20 @@ class GameScene extends Phaser.Scene {
     this.addPoi('event', 1240, 7900, 'prop-statue', 110, '협곡 룬 비석', undefined, 1, { id: 'canyon_stone', tint: 0xffb37a });
     this.addPoi('gather', 330, 7760, 'obj-mushroom', 72, '협곡 룬 수정 채집', undefined, 1, { id: 'canyon_gather', tint: 0xffb37a });
     this.addPoi('statue', 1000, 7300, 'prop-statue', 110, '협곡 여신상', undefined, 1, { tint: 0xffc9a3 });
+    // ruins (8190-9360) — Phase 8 END-001 second region, recommended Lv.30
+    tinted('obj-rock', 190, 8470, 170, 72, 0x7d6aa8); tinted('obj-rock', 1360, 8510, 180, 76, 0x6b5578);
+    tinted('obj-stump', 260, 9030, 110, 38, 0x8d7bb8); tinted('obj-rock', 1280, 9070, 150, 64, 0x7d6aa8);
+    tinted('obj-bush', 620, 8750, 85, 0, 0x6b5578); tinted('obj-flowers', 960, 9150, 80, 0, 0xd8b8ff);
+    this.addPoi('npc', 560, 8470, 'npc-girl', 78, '폐허 기록자 세인', undefined, 1, { id: 'sein', npcName: '폐허 기록자 세인', tint: 0xd8b8ff });
+    this.addPoi('monster', 430, 8730, 'foe-skeleton', 90, '황혼 기사 망령', 'ruinsSkeleton', 2);
+    this.addPoi('monster', 1080, 8810, 'foe-goblin', 86, '폐허 약탈자', 'ruinsGoblin', 2);
+    this.addPoi('monster', 650, 9070, 'foe-plant', 96, '황혼 룬 식인꽃', 'ruinsPlant', 2);
+    this.addPoi('monster', 1280, 8630, 'foe-skeleton', 104, '★ 정예 황혼 기사 망령', 'ruinsSkeleton', 1, { elite: true });
+    this.addPoi('boss', 780, 9140, 'boss-lich', 220, '황혼의 폐허 군주', 'ruinsBoss', 1);
+    this.addPoi('chest', 250, 9270, 'prop-chest', 72, '폐허 보물상자', undefined, 1, { id: 'ruins' });
+    this.addPoi('event', 1240, 9070, 'prop-statue', 110, '황혼 룬 비석', undefined, 1, { id: 'ruins_stone', tint: 0xd8b8ff });
+    this.addPoi('gather', 330, 8930, 'obj-mushroom', 72, '황혼 룬 수정 채집', undefined, 1, { id: 'ruins_gather', tint: 0xd8b8ff });
+    this.addPoi('statue', 1000, 8470, 'prop-statue', 110, '폐허 여신상', undefined, 1, { tint: 0xd8b8ff });
     // meadow event/gather + region portals (travel is the region gate)
     this.addPoi('event', 1240, 1320, 'prop-statue', 100, '바람의 돌', undefined, 1, { id: 'meadow_wind' });
     this.addPoi('gather', 300, 1260, 'obj-flowers', 72, '초원 약초 채집', undefined, 1, { id: 'meadow_gather' });
@@ -917,8 +934,8 @@ class GameScene extends Phaser.Scene {
         region.id === REGIONS[REGIONS.length - 1].id ? '지역 이동 포털' : '다음 지역 포털', undefined, 1, { id: region.id });
     }
     // boundaries are crossed through portals, not by walking into a locked region
-    const boundaryTints = [0x7fd69a, 0xffd28a, 0xd9f3ff, 0x9a86c9, 0xe08a5a];
-    [2340, 3510, 4680, 5850, 7020].forEach((y, bi) => {
+    const boundaryTints = [0x7fd69a, 0xffd28a, 0xd9f3ff, 0x9a86c9, 0xe08a5a, 0xb79ad9];
+    [2340, 3510, 4680, 5850, 7020, 8190].forEach((y, bi) => {
       for (let x = 40; x < WORLD_W; x += 80) this.obstacles.push({ x, y, r: 52 });
       for (let x = 90, i = 0; x < WORLD_W; x += 155, i++) {
         const img = this.addObj(i % 2 ? 'obj-rock' : 'obj-pine', x, y + 42, i % 2 ? 105 : 145, 0);
@@ -1334,6 +1351,9 @@ class GameScene extends Phaser.Scene {
       canyonSword: ['#e08a5a', '#6e2f1a', '#ffd9a8', 'abyssRune'], canyonArmor: ['#c96a42', '#5c2812', '#ffd9a8', 'abyssRune'],
       canyonHelm: ['#d97a4e', '#5c2812', '#ffe9a8', 'darkCrown'], canyonBoots: ['#b85c38', '#4d2110', '#ffd9a8', 'void'],
       canyonRing: ['#e8a33d', '#6e2f1a', '#ffd9a8', 'abyssRune'], canyonNeck: ['#e8c15a', '#6e2f1a', '#ffe9a8', 'lighthouse'],
+      ruinsSword: ['#8d7bb8', '#2e2440', '#e8d9ff', 'abyssRune'], ruinsArmor: ['#7d6aa8', '#241c33', '#e8d9ff', 'abyssRune'],
+      ruinsHelm: ['#9a86c9', '#241c33', '#ffe9a8', 'darkCrown'], ruinsBoots: ['#6b5578', '#1d1628', '#e8d9ff', 'void'],
+      ruinsRing: ['#b79ad9', '#2e2440', '#e8d9ff', 'abyssRune'], ruinsNeck: ['#e8c15a', '#2e2440', '#ffe9a8', 'lighthouse'],
     };
     const [c, d, a, motif] = A[defId] ?? ['#cfd8e4', '#6d7d90', '#ffd97a', 'rune'];
     const kind = slot === 'weapon'
@@ -1505,7 +1525,7 @@ class GameScene extends Phaser.Scene {
   }
   mainObjectiveText(): string {
     const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
-    if (!next) return '협곡을 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자';
+    if (!next) return '황혼 폐허를 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자';
     const boss = MONSTERS[next.bossId];
     return this.currentRegion().id === next.id
       ? `${next.name}: ${boss.name} 처치`
@@ -1565,12 +1585,13 @@ class GameScene extends Phaser.Scene {
   // (1080x1440, 3:4); region map/minimap use real world coordinates.
   mapArt(id: string): { ground: string; ground2: string; accent: string; node: [number, number] } {
     const art: Record<string, { ground: string; ground2: string; accent: string; node: [number, number] }> = {
-      meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.42, 0.10] },
-      forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.62, 0.26] },
-      desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.38, 0.42] },
-      snow: { ground: '#dceef8', ground2: '#9fc6de', accent: '#ffffff', node: [0.60, 0.58] },
-      dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.44, 0.74] },
-      canyon: { ground: '#c96a42', ground2: '#7d3a22', accent: '#ffd9a8', node: [0.58, 0.90] },
+      meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.42, 0.08] },
+      forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.62, 0.21] },
+      desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.38, 0.34] },
+      snow: { ground: '#dceef8', ground2: '#9fc6de', accent: '#ffffff', node: [0.60, 0.47] },
+      dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.44, 0.60] },
+      canyon: { ground: '#c96a42', ground2: '#7d3a22', accent: '#ffd9a8', node: [0.58, 0.73] },
+      ruins: { ground: '#6b5578', ground2: '#332741', accent: '#e8d9ff', node: [0.44, 0.86] },
     };
     return art[id] ?? art.meadow;
   }
@@ -1677,6 +1698,7 @@ class GameScene extends Phaser.Scene {
       snow: ['peak', 'pine', 'peak', 'rock', 'pine', 'peak'],
       dungeon: ['crystal', 'rock', 'portal', 'crystal', 'rock', 'crystal'],
       canyon: ['rock', 'crystal', 'rock', 'ruin', 'rock', 'crystal'],
+      ruins: ['ruin', 'crystal', 'ruin', 'rock', 'portal', 'ruin'],
     };
     REGIONS.forEach((r, i) => {
       const art = this.mapArt(r.id);

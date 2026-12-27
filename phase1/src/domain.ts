@@ -44,7 +44,7 @@ export function adjustedExp(baseExp: number, heroLevel: number, contentLevel: nu
 // Normal floor 5 = Lv.18 boss content; each difficulty tier adds 5 levels so
 // higher tiers stay relevant longer. Endless floors keep rising past 5.
 export function dungeonRecommendedLevel(floor: number, diff: number): number {
-  return 13 + Math.max(1, Math.floor(floor)) + Math.max(0, Math.floor(diff)) * 5;
+  return 39 + Math.max(1, Math.floor(floor)) + Math.max(0, Math.floor(diff)) * 8; // dungeon rec Lv.40, floor5 boss Lv.44
 }
 
 export interface LevelResult { level: number; exp: number; levelsGained: number; }
@@ -156,7 +156,7 @@ export function setBonusFor(counts: Record<string, number>): { atkPct: number; h
   if ((counts.dawn ?? 0) >= 4) { hpPct += 0.18; defPct += 0.10; }
   const tiers: Array<[string, number, number, number]> = [
     ['forest', 0.12, 0.20, 0.12], ['desert', 0.16, 0.24, 0.15],
-    ['snow', 0.20, 0.30, 0.20], ['abyss', 0.28, 0.40, 0.28], ['canyon', 0.36, 0.50, 0.36],
+    ['snow', 0.20, 0.30, 0.20], ['abyss', 0.28, 0.40, 0.28], ['canyon', 0.36, 0.50, 0.36], ['ruins', 0.44, 0.60, 0.44],
   ];
   for (const [id, atk2, hp4, def4] of tiers) {
     if ((counts[id] ?? 0) >= 2) atkPct += atk2;
@@ -199,7 +199,7 @@ export function idleReward(level: number, elapsedMs: number, lighthouseLit: bool
 
 
 // ---------- Phase 3: regions / quests / dungeon ----------
-export const REGION_ORDER = ['meadow', 'forest', 'desert', 'snow', 'dungeon', 'canyon'] as const;
+export const REGION_ORDER = ['meadow', 'forest', 'desert', 'snow', 'dungeon', 'canyon', 'ruins'] as const;
 export function unlockedRegions(lighthouseLit: boolean, clearedBosses: Record<string, boolean>): string[] {
   const out = ['meadow'];
   if (!lighthouseLit) return out;
@@ -212,6 +212,8 @@ export function unlockedRegions(lighthouseLit: boolean, clearedBosses: Record<st
   out.push('dungeon');
   if (!clearedBosses.dungeon) return out;
   out.push('canyon');
+  if (!clearedBosses.canyon) return out;
+  out.push('ruins');
   return out;
 }
 export function questReady(progress: number, goal: number, claimed: boolean): boolean {
