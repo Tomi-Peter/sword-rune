@@ -18,8 +18,14 @@ export function heroStats(level: number, equipAtk = 0, equipDef = 0): Stats {
   };
 }
 
+export const MAX_LEVEL = 200;
 export function expForLevel(level: number): number {
-  return Math.round(60 * Math.pow(level, 1.45));
+  const l = Math.max(1, Math.floor(level));
+  if (l >= MAX_LEVEL) return Infinity;
+  const base = 60 * Math.pow(l, 1.45);
+  if (l <= 100) return Math.round(base);
+  const f = 14 + 21 * Math.pow((l - 100) / 100, 1.1);
+  return Math.round(base * f);
 }
 
 // GP-007/QA-041 experience balance: content far below the hero level pays
@@ -47,11 +53,13 @@ export function dungeonRecommendedLevel(floor: number, diff: number): number {
   return 39 + Math.max(1, Math.floor(floor)) + Math.max(0, Math.floor(diff)) * 8; // dungeon rec Lv.40, floor5 boss Lv.44
 }
 
-export interface LevelResult { level: number; exp: number; levelsGained: number; }
+export interface LevelResult { level: number; exp: number; levelsGained: number; overflowExp: number; overflowGold: number; }
 export function gainExp(level: number, exp: number, amount: number): LevelResult {
-  let lv = level, e = exp + amount, gained = 0;
-  while (e >= expForLevel(lv)) { e -= expForLevel(lv); lv++; gained++; }
-  return { level: lv, exp: e, levelsGained: gained };
+  let lv = Math.min(MAX_LEVEL, Math.max(1, Math.floor(level))), e = Math.max(0, exp + amount), gained = 0;
+  while (lv < MAX_LEVEL && e >= expForLevel(lv)) { e -= expForLevel(lv); lv++; gained++; }
+  const overflowExp = lv >= MAX_LEVEL ? e : 0;
+  return { level: lv, exp: lv >= MAX_LEVEL ? 0 : e, levelsGained: gained,
+    overflowExp, overflowGold: Math.floor(overflowExp * 0.2) };
 }
 
 // Seeded RNG (mulberry32) so battles are reproducible.
@@ -81,8 +89,9 @@ export function calcDamage(
 }
 
 // ATB gauge: fills at spd per second, action at 100.
+export function atbRate(spd: number): number { return spd <= 300 ? spd : 300 + (spd - 300) * 0.5; }
 export function atbAdvance(gauge: number, spd: number, dtSec: number): number {
-  return Math.min(100, gauge + spd * 0.55 * dtSec);
+  return Math.min(100, gauge + atbRate(spd) * 0.55 * dtSec);
 }
 export function atbReady(gauge: number): boolean { return gauge >= 100; }
 
@@ -112,18 +121,19 @@ export function specializationBonus(id: string | null): BuildBonus {
   return NO_BUILD;
 }
 export function classStats(level: number, cls: ClassMult, equip: EquipBonus, passive: PassiveBonus, advanced: boolean,
-                           setBonus: { atkPct: number; hpPct: number; defPct: number },
+                           setBonus: { atkPct: number; hpPct: number; defPct: number; critAdd?: number; bossDmg?: number },
                            secondAdvanced = false, build: BuildBonus = NO_BUILD): Stats {
   const base = heroStats(level, 0, 0);
   const adv = (advanced ? 1.15 : 1) * (secondAdvanced ? 1.18 : 1);
-  const maxHp = Math.round((base.maxHp * cls.hpMult + equip.hp) * (1 + passive.hpPct + setBonus.hpPct + build.hpPct) * adv);
+  const capPct = (v: number) => Math.min(2.5, v);
+  const maxHp = Math.round((base.maxHp * cls.hpMult + equip.hp) * (1 + capPct(passive.hpPct + setBonus.hpPct + build.hpPct)) * adv);
   const maxMp = Math.round(base.maxMp * cls.mpMult * adv);
   return {
     level: base.level, hp: maxHp, maxHp, mp: maxMp, maxMp,
-    atk: Math.round((base.atk * cls.atkMult + equip.atk) * (1 + passive.atkPct + setBonus.atkPct + build.atkPct) * adv),
-    def: Math.round((base.def * cls.defMult + equip.def) * (1 + passive.defPct + setBonus.defPct + build.defPct) * adv),
+    atk: Math.round((base.atk * cls.atkMult + equip.atk) * (1 + capPct(passive.atkPct + setBonus.atkPct + build.atkPct)) * adv),
+    def: Math.round((base.def * cls.defMult + equip.def) * (1 + capPct(passive.defPct + setBonus.defPct + build.defPct)) * adv),
     spd: base.spd + cls.spdAdd + passive.spdAdd + build.spdAdd + (advanced ? 5 : 0) + (secondAdvanced ? 6 : 0),
-    critRate: Math.min(0.75, base.critRate + cls.critAdd + passive.critAdd + build.critAdd + (advanced ? 0.05 : 0) + (secondAdvanced ? 0.04 : 0)),
+    critRate: Math.min(0.75, base.critRate + cls.critAdd + passive.critAdd + build.critAdd + (setBonus.critAdd ?? 0) + (advanced ? 0.05 : 0) + (secondAdvanced ? 0.04 : 0)),
     critDmg: base.critDmg,
   };
 }
@@ -135,8 +145,9 @@ export function skillMultAtLevel(baseMult: number, skillLevel: number): number {
 }
 // Awakening (각성, merged into advancement Lv.50/100 in r94): the advancement
 // capstone skill awakens — +30% damage after 1st advancement, +60% after 2nd.
-export function awakenedSkillMult(baseMult: number, skillLevel: number, advanced: boolean, secondAdvanced: boolean): number {
-  const awaken = secondAdvanced ? 1.6 : advanced ? 1.3 : 1;
+export function awakenedSkillMult(baseMult: number, skillLevel: number, advanced: boolean, secondAdvanced: boolean, awakenTier = 0): number {
+  const tierMult = [0, 1.75, 1.9, 2.05, 2.2, 2.35][Math.max(0, Math.min(5, Math.floor(awakenTier)))] ?? 0;
+  const awaken = tierMult || (secondAdvanced ? 1.6 : advanced ? 1.3 : 1);
   return skillMultAtLevel(baseMult, skillLevel) * awaken;
 }
 
@@ -144,18 +155,21 @@ export function awakenedSkillMult(baseMult: number, skillLevel: number, advanced
 export function enhancedStat(base: number, plus: number): number {
   return Math.round(base * (1 + 0.12 * plus));
 }
-export function enhanceCost(plus: number): { gold: number; essence: number } {
-  return { gold: 40 + plus * 35, essence: 2 + plus * 2 };
+export const ENHANCE_TIER_MULT: Array<[number, number]> = [[1,1],[150,8],[350,15],[800,30],[1800,55],[4000,100],[9000,200]];
+export function enhanceCost(plus: number, tier = 0): { gold: number; essence: number } {
+  const [gm, em] = ENHANCE_TIER_MULT[Math.max(0, Math.min(6, Math.floor(tier)))];
+  return { gold: (40 + plus * 35) * gm, essence: (2 + plus * 2) * em };
 }
+export function maxEnhancePlus(grade: string): number { return grade === '초월' ? 15 : 10; }
 export function decomposeYield(grade: string, plus: number): number {
-  const base = grade === '신화' ? 60 : grade === '전설' ? 42 : grade === '영웅' ? 26 : grade === '희귀' ? 14 : 6;
-  return base + plus * 3;
+  const base = grade === '초월' ? 120 : grade === '신화' ? 60 : grade === '전설' ? 42 : grade === '영웅' ? 26 : grade === '희귀' ? 14 : 6;
+  return base + plus * (grade === '초월' ? 6 : 3);
 }
 export function itemScore(atk: number, def: number, hp: number): number {
   return atk * 12 + def * 9 + hp * 1.6;
 }
-export function setBonusFor(counts: Record<string, number>): { atkPct: number; hpPct: number; defPct: number } {
-  let atkPct = 0, hpPct = 0, defPct = 0;
+export function setBonusFor(counts: Record<string, number>): { atkPct: number; hpPct: number; defPct: number; critAdd: number; bossDmg: number } {
+  let atkPct = 0, hpPct = 0, defPct = 0, critAdd = 0, bossDmg = 0;
   if ((counts.meadow ?? 0) >= 2) atkPct += 0.05;
   if ((counts.meadow ?? 0) >= 4) hpPct += 0.10;
   if ((counts.dawn ?? 0) >= 2) atkPct += 0.10;
@@ -163,12 +177,17 @@ export function setBonusFor(counts: Record<string, number>): { atkPct: number; h
   const tiers: Array<[string, number, number, number]> = [
     ['forest', 0.12, 0.20, 0.12], ['desert', 0.16, 0.24, 0.15],
     ['snow', 0.20, 0.30, 0.20], ['abyss', 0.28, 0.40, 0.28], ['canyon', 0.36, 0.50, 0.36], ['ruins', 0.44, 0.60, 0.44], ['plateau', 0.52, 0.70, 0.52],
+    ['citadel', 0.60, 0.80, 0.60], ['trench', 0.68, 0.90, 0.68], ['forge', 0.76, 1.00, 0.76],
+    ['storm', 0.84, 1.10, 0.84], ['temple', 0.92, 1.20, 0.92], ['transcendent', 1.00, 1.30, 1.00],
   ];
   for (const [id, atk2, hp4, def4] of tiers) {
     if ((counts[id] ?? 0) >= 2) atkPct += atk2;
     if ((counts[id] ?? 0) >= 4) { hpPct += hp4; defPct += def4; }
   }
-  return { atkPct, hpPct, defPct };
+  if ((counts.storm ?? 0) >= 4) critAdd += 0.03;
+  if ((counts.temple ?? 0) >= 4) critAdd += 0.05;
+  if ((counts.transcendent ?? 0) >= 4) { critAdd += 0.06; bossDmg += 0.08; }
+  return { atkPct, hpPct, defPct, critAdd, bossDmg };
 }
 
 // Companion stats scale with hero level and their own enhancement.
@@ -205,7 +224,7 @@ export function idleReward(level: number, elapsedMs: number, lighthouseLit: bool
 
 
 // ---------- Phase 3: regions / quests / dungeon ----------
-export const REGION_ORDER = ['meadow', 'forest', 'desert', 'snow', 'dungeon', 'canyon', 'ruins', 'plateau'] as const;
+export const REGION_ORDER = ['meadow', 'forest', 'desert', 'snow', 'dungeon', 'canyon', 'ruins', 'plateau', 'citadel', 'trench', 'forge', 'storm', 'temple'] as const;
 export function unlockedRegions(lighthouseLit: boolean, clearedBosses: Record<string, boolean>): string[] {
   const out = ['meadow'];
   if (!lighthouseLit) return out;
@@ -222,6 +241,16 @@ export function unlockedRegions(lighthouseLit: boolean, clearedBosses: Record<st
   out.push('ruins');
   if (!clearedBosses.ruins) return out;
   out.push('plateau');
+  if (!clearedBosses.plateau) return out;
+  out.push('citadel');
+  if (!clearedBosses.citadel) return out;
+  out.push('trench');
+  if (!clearedBosses.trench) return out;
+  out.push('forge');
+  if (!clearedBosses.forge) return out;
+  out.push('storm');
+  if (!clearedBosses.storm) return out;
+  out.push('temple');
   return out;
 }
 export function questReady(progress: number, goal: number, claimed: boolean): boolean {
@@ -270,11 +299,11 @@ export function dungeonFinalReward(diff: number, clears: number, heroLevel?: num
     exp: heroLevel == null ? rawExp : adjustedExp(rawExp, heroLevel, dungeonRecommendedLevel(DUNGEON_FLOOR_COUNT, diff)),
     essence: Math.round(base.essence * m) };
 }
-export function endlessFloorMult(floor: number): number { return 1 + Math.max(0, floor - 1) * 0.18; }
+export function endlessFloorMult(floor: number): number { return Math.min(4.0, 1 + 0.015 * Math.max(0, Math.floor(floor) - 5)); }
 // GP-002 manual focus: attacking the player-selected target deals bonus.
 export const FOCUS_BONUS = 1.15;
 // GP-003 auto hunt safety stop.
-export function autoHuntShouldStop(hpRatio: number): boolean { return hpRatio < 0.3; }
+export function autoHuntShouldStop(hpRatio: number, recommendedLevel = 0): boolean { return hpRatio < (recommendedLevel >= 100 ? 0.35 : 0.3); }
 // GP-010 balance helper: estimated seconds to kill.
 export function estimateTtk(atk: number, def: number, foeHp: number, spd: number): number {
   const perHit = Math.max(1, atk - def * 0.6);
@@ -367,16 +396,22 @@ export function scaledMonsterLevel(baseLevel: number, heroLevel: number, capLeve
 export interface ScalableMonster {
   level: number; hp: number; atk: number; def: number; exp: number; gold: number; boss?: boolean;
 }
-export function scaledMonsterStats<T extends ScalableMonster>(base: T, heroLevel: number, capLevel: number): T {
+export interface ScaleRates { hp: number; atk: number; def: number; exp: number; gold: number; }
+export const LEGACY_RATES: ScaleRates = { hp: 0.16, atk: 0.10, def: 0.08, exp: 0.12, gold: 0.12 };
+export const ENDGAME_RATES: ScaleRates = { hp: 0.07, atk: 0.035, def: 0.04, exp: 0.025, gold: 0.025 };
+export function regionLevelCapOf(region: { recommendedLevel: number; levelCap?: number }): number {
+  return region.levelCap ?? regionLevelCap(region.recommendedLevel);
+}
+export function scaledMonsterStats<T extends ScalableMonster>(base: T, heroLevel: number, capLevel: number, rates: ScaleRates = LEGACY_RATES): T {
   const level = scaledMonsterLevel(base.level, heroLevel, capLevel);
   const d = (level - base.level) * (base.boss ? 0.5 : 1);
   if (d <= 0) return base;
   return { ...base, level,
-    hp: Math.round(base.hp * (1 + 0.16 * d)),
-    atk: Math.round(base.atk * (1 + 0.10 * d)),
-    def: Math.round(base.def * (1 + 0.08 * d)),
-    exp: Math.round(base.exp * (1 + 0.12 * d)),
-    gold: Math.round(base.gold * (1 + 0.12 * d)) };
+    hp: Math.round(base.hp * (1 + rates.hp * d)),
+    atk: Math.round(base.atk * (1 + rates.atk * d)),
+    def: Math.round(base.def * (1 + rates.def * d)),
+    exp: Math.round(base.exp * (1 + rates.exp * d)),
+    gold: Math.round(base.gold * (1 + rates.gold * d)) };
 }
 
 // ---------- offline auto-hunt (r101, ROADMAP 2.8) ----------
@@ -406,6 +441,11 @@ export interface OfflineHuntReward {
   itemDrops: number; potionDrops: number; potionsUsed: number;
   stoppedEarly: boolean; levelAfter: number; expAfter: number;
 }
+export function offlineKillsPerMinute(ttk: number, recommendedLevel = 0): number {
+  return recommendedLevel >= 100
+    ? Math.min(12, Math.max(0.3, (60 / (ttk + 1.5)) * OFFLINE_HUNT_EFFICIENCY))
+    : Math.min(3, Math.max(0.3, (60 / (ttk + 10)) * OFFLINE_HUNT_EFFICIENCY));
+}
 export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
   const cappedMs = Math.min(Math.max(0, inp.elapsedMs), OFFLINE_HUNT_CAP_HOURS * 3600 * 1000);
   const minutes = Math.floor(cappedMs / 60000);
@@ -413,14 +453,14 @@ export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
     exp: 0, gold: 0, essence: 0, itemDrops: 0, potionDrops: 0, potionsUsed: 0,
     stoppedEarly: false, levelAfter: inp.level, expAfter: inp.exp };
   if (minutes < 5) return zero;
-  if (inp.heroMaxHp <= 0 || inp.heroHp / inp.heroMaxHp < 0.3) return { ...zero, stoppedEarly: true };
+  if (inp.heroMaxHp <= 0 || autoHuntShouldStop(inp.heroHp / inp.heroMaxHp, inp.recommendedLevel)) return { ...zero, stoppedEarly: true };
   const ttk = estimateTtk(inp.heroAtk, inp.foe.def, inp.foe.hp, inp.heroSpd);
-  const killsPerMinute = Math.min(3, Math.max(0.3, (60 / (ttk + 10)) * OFFLINE_HUNT_EFFICIENCY));
+  const killsPerMinute = offlineKillsPerMinute(ttk, inp.recommendedLevel);
   const plannedKills = Math.floor(minutes * killsPerMinute);
   // Expected damage taken per kill (companions/skills mitigate half).
   const foeHits = ttk * (inp.foe.spd * 0.55) / 100;
   const dmgPerKill = Math.max(0, inp.foe.atk - inp.heroDef * 0.6) * foeHits * 0.5;
-  const hpPool = Math.max(0, inp.heroHp - inp.heroMaxHp * 0.3);
+  const hpPool = Math.max(0, inp.heroHp - inp.heroMaxHp * (inp.recommendedLevel >= 100 ? 0.35 : 0.3));
   const healPerPotion = Math.max(1, inp.heroMaxHp * inp.potionHealPct);
   const survivalPool = hpPool + Math.max(0, inp.potions) * healPerPotion;
   const killsBySurvival = dmgPerKill > 0 ? Math.floor(survivalPool / dmgPerKill) : plannedKills;
@@ -523,4 +563,104 @@ export function skillTreePrereqs(kind: SkillNodeKind, index: number):
 export function skillTreePrereq(kind: SkillNodeKind, index: number):
   { kind: SkillNodeKind; index: number } | null {
   return skillTreePrereqs(kind, index)[0] ?? null;
+}
+
+// ---------- Lv.200 endgame (LEVEL_200_ENDGAME_SPEC_20261227) ----------
+export type AffixId = 'ironhide'|'frenzy'|'vampiric'|'glacial'|'volatile'|'regen'|'summoner'|'warded';
+export const AFFIX_ORDER: AffixId[] = ['ironhide','frenzy','vampiric','glacial','volatile','regen','summoner','warded'];
+export interface AffixDef { id: AffixId; name: string; defMult?: number; dmgTakenMult?: number; dotExempt?: boolean;
+  enrageAt?: { hpPct: number; atkMult: number; spdMult: number }; lifestealPct?: number;
+  onHitGaugeDrain?: { pct: number; amount: number }; deathBlast?: { delayMs: number; pct: number };
+  regenPerActPct?: number; summon?: { hpPct: number; atkPct: number; max: number; everyNth: number };
+  wardAll?: { pct: number; everyNth: number }; }
+export const AFFIXES: Record<AffixId, AffixDef> = {
+  ironhide: { id:'ironhide', name:'강철피부', defMult:1.6, dmgTakenMult:0.8, dotExempt:true },
+  frenzy: { id:'frenzy', name:'광분', enrageAt:{hpPct:0.35,atkMult:1.45,spdMult:1.25} },
+  vampiric: { id:'vampiric', name:'흡혈', lifestealPct:0.30 },
+  glacial: { id:'glacial', name:'빙결', onHitGaugeDrain:{pct:0.25,amount:20} },
+  volatile: { id:'volatile', name:'폭발', deathBlast:{delayMs:1200,pct:0.18} },
+  regen: { id:'regen', name:'재생', regenPerActPct:0.03 },
+  summoner: { id:'summoner', name:'소환사', summon:{hpPct:0.25,atkPct:0.6,max:2,everyNth:3} },
+  warded: { id:'warded', name:'수호', wardAll:{pct:0.12,everyNth:2} },
+};
+export function applyAffixes<T extends {def:number}>(def:T, ids:AffixId[]): T & {dmgTakenMult:number} {
+  let d = def.def, mult = 1;
+  for (const id of ids) { const a=AFFIXES[id]; if(a?.defMult) d=Math.round(d*a.defMult); if(a?.dmgTakenMult) mult*=a.dmgTakenMult; }
+  return { ...def, def:d, dmgTakenMult:mult };
+}
+export function affixHooks(ids:AffixId[]): AffixDef[] { return ids.map(id=>AFFIXES[id]).filter(Boolean); }
+export interface BossPhaseLike { atHpPct:number; name:string; shieldPct?:number; dmgTakenMult?:number; atkMult?:number; spdMult?:number; aoeBig?:boolean; summon?:{id:string;count:number}; enrage?:boolean; }
+export function nextPhase(phases:BossPhaseLike[]|undefined, hpRatio:number, triggered:number): number {
+  if (!phases?.length) return -1;
+  for (let i=triggered+1;i<phases.length;i++) if (hpRatio < phases[i].atHpPct) return i;
+  return -1;
+}
+export function dotTick(stacks:number, maxHp:number): number { return Math.round(Math.max(0,stacks)*0.025*maxHp); }
+export function thornDamage(dealt:number, attackerMaxHp:number): number { return Math.min(Math.round(dealt*0.10), Math.round(attackerMaxHp*0.04)); }
+export function infiniteContentLevel(floor:number): number { return Math.min(200, 45+Math.max(1,Math.floor(floor))); }
+export function endlessAtkMult(floor:number): number { return 1+0.6*(endlessFloorMult(floor)-1); }
+export function endlessMilestoneReward(floor:number): {gold:number;essence:number;gear:boolean} {
+  const content=infiniteContentLevel(floor);
+  return { gold: Math.round(40000*(1+content/20)), essence: Math.round(150*(1+content/20)), gear: floor%25===0 };
+}
+export function towerRecLevel(floor:number): number { return Math.round(80+(Math.max(1,Math.min(50,floor))-1)*120/49); }
+export function weekKeyKst(nowMs:number): string {
+  // Monday 05:00 KST boundary. Shift to KST, subtract 5h, then ISO week of that date.
+  const kst = new Date(nowMs + 9*3600*1000 - 5*3600*1000);
+  const d = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate()));
+  const day = (d.getUTCDay()+6)%7; d.setUTCDate(d.getUTCDate()-day+3);
+  const first = new Date(Date.UTC(d.getUTCFullYear(),0,4));
+  const fday=(first.getUTCDay()+6)%7; first.setUTCDate(first.getUTCDate()-fday+3);
+  const week = 1+Math.round((d.getTime()-first.getTime())/(7*86400000));
+  return `${d.getUTCFullYear()}-W${String(week).padStart(2,'0')}`;
+}
+function hashKey(s:string): number { let h=2166136261; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);} return h>>>0; }
+export function bountyTarget(kind:'daily'|'weekly', key:string, unlocked:string[], pool:Record<string,string[]>):
+  {monsterId:string; affixes:AffixId[]} {
+  const regions = unlocked.filter(r=>pool[r]?.length);
+  const h = hashKey(kind+':'+key);
+  const region = regions[h % Math.max(1,regions.length)] ?? 'meadow';
+  const list = pool[region] ?? [];
+  const monsterId = list[(h>>>8) % Math.max(1,list.length)] ?? 'slime';
+  const a1=AFFIX_ORDER[(h>>>16)%8], a2=AFFIX_ORDER[((h>>>16)%8+3)%8];
+  return { monsterId, affixes: kind==='weekly' ? [a1,a2] : [a1] };
+}
+export const ITEM_OPTION_RANGES: Record<string,[number,number]> = {
+  atkPct:[1.5,4.0], hpPct:[2.0,5.0], defPct:[1.5,4.0], crit:[1.0,2.5], spd:[3,8], bossDmg:[3.0,6.0], pen:[2.0,5.0],
+};
+export function rollItemOptions(tier:number, rng:()=>number): Record<string,number> {
+  if (tier < 1) return {};
+  const keys=Object.keys(ITEM_OPTION_RANGES); const out:Record<string,number>={}; let budget=0;
+  for (let n=0;n<2;n++) {
+    const avail=keys.filter(k=>!(k in out)); const k=avail[Math.floor(rng()*avail.length)];
+    const [lo,hi]=ITEM_OPTION_RANGES[k]; const floor = tier>=4 ? lo+(hi-lo)*0.7 : lo;
+    let v=floor+rng()*(hi-floor); v=Math.round(v*10)/10;
+    const cost=v/hi; if (budget+cost>1.6) v=Math.round(Math.max(lo,(1.6-budget)*hi)*10)/10;
+    out[k]=v; budget+=v/hi;
+  }
+  return out;
+}
+export function refineCost(tier:number): {gold:number;essence:number} {
+  const t=Math.max(4,Math.min(6,Math.floor(tier))); return { gold:500000*t, essence:500*t };
+}
+export function recommendedCpForRegion(recLv:number): number {
+  const table:Record<number,number>={100:111000,120:149000,140:199000,160:263000,180:347000,200:457000};
+  return table[recLv] ?? 0;
+}
+// Starlight awakening (SP sink): 5 nodes x5 ranks, ids awn_* in skillLevels.
+export const AWAKEN_NODES = [
+  { id:'awn_hp', name:'각성 생명', unlockLevel:100, maxRank:5, spPerRank:2, hpPct:0.02, atkPct:0, defPct:0, critAdd:0 },
+  { id:'awn_atk', name:'각성 공격', unlockLevel:120, maxRank:5, spPerRank:2, hpPct:0, atkPct:0.015, defPct:0, critAdd:0 },
+  { id:'awn_def', name:'각성 방어', unlockLevel:140, maxRank:5, spPerRank:2, hpPct:0, atkPct:0, defPct:0.02, critAdd:0 },
+  { id:'awn_crit', name:'각성 치명', unlockLevel:160, maxRank:5, spPerRank:3, hpPct:0, atkPct:0, defPct:0, critAdd:0.01 },
+  { id:'awn_reso', name:'초월 공명', unlockLevel:180, maxRank:5, spPerRank:4, hpPct:0.02, atkPct:0.02, defPct:0, critAdd:0 },
+] as const;
+export function awakenBonus(skillLevels:Record<string,number>): PassiveBonus {
+  const out={...NO_PASSIVE};
+  for (const n of AWAKEN_NODES){ const r=Math.min(n.maxRank,Math.max(0,skillLevels[n.id]??0));
+    out.hpPct+=n.hpPct*r; out.atkPct+=n.atkPct*r; out.defPct+=n.defPct*r; out.critAdd+=n.critAdd*r; }
+  return out;
+}
+export function awakenSpSpent(skillLevels:Record<string,number>): number {
+  return AWAKEN_NODES.reduce((a,n)=>a+Math.min(n.maxRank,Math.max(0,skillLevels[n.id]??0))*n.spPerRank,0);
 }

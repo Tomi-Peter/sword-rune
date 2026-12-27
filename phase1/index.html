@@ -181,10 +181,12 @@
   .gradeBg-영웅{background:radial-gradient(circle at 35% 30%,#b678e8,#4b2470)!important}
   .gradeBg-전설{background:radial-gradient(circle at 35% 30%,#f2b64f,#8a5510)!important}
   .gradeBg-신화{background:radial-gradient(circle at 35% 30%,#f2688f,#7d1736)!important}
+  .gradeBg-초월{background:radial-gradient(circle at 35% 30%,#ffe9a8,#b8860b)!important}
   .invCard b{display:block;font-size:13px;line-height:1.25}.invCard .deltaUp{color:#1d7a3a;font-weight:900}.invCard .deltaDown{color:#c0392b;font-weight:900}
   .grade-일반{border-color:#a8a29a}.grade-희귀{border-color:#3d9be9;box-shadow:0 0 8px rgba(61,155,233,.35)}
   .grade-영웅{border-color:#9b59d0;box-shadow:0 0 10px rgba(155,89,208,.45)}.grade-전설{border-color:#e8a33d;box-shadow:0 0 12px rgba(232,163,61,.55)}
   .grade-신화{border-color:#e23b6e;box-shadow:0 0 14px rgba(226,59,110,.6)}
+  .grade-초월{border-color:#ffd76a;box-shadow:0 0 16px rgba(255,215,106,.8)}
   .skillTree{display:flex;flex-direction:column;gap:0;align-items:stretch}
   .skillNode{position:relative;margin-left:26px}
   .skillNode:before{content:"";position:absolute;left:-19px;top:-14px;width:3px;height:26px;background:var(--brass2);border-radius:2px}
@@ -419,6 +421,7 @@
   .gradeChip-일반{color:#5d6b78;border-color:#8d99a6}.gradeChip-희귀{color:#1d6fb8;border-color:#4fa8e8}
   .gradeChip-영웅{color:#7d3fb8;border-color:#a86fd6}.gradeChip-전설{color:#a86a10;border-color:#e8a33d}
   .gradeChip-신화{color:#c22a54;border-color:#e85a84}
+  .gradeChip-초월{color:#8a6a00;border-color:#ffd76a}
   @media (max-width:340px){.invGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
   @media (orientation:landscape) and (max-height:500px){
     .invGrid{grid-template-columns:repeat(10,minmax(0,1fr))}
@@ -1614,3 +1617,16 @@ button:focus-visible,[tabindex]:focus-visible{
 <style>@media (max-width:380px){.skillTreeCanvas{width:316px}}</style>
 <style>.skillTreeScroll{overflow-x:hidden}</style>
 <style>@media (max-width:380px){.treeLines{width:100%}}</style>
+<style>
+/* r118 world map scroll (user: 지도는 스크롤 생겨야겠다): 13 regions
+   (Lv.200) get a tall inner canvas inside a vertically scrolling wrap;
+   detail panel stays fixed below, node spacing ~74px so labels breathe. */
+#modalBody:has(.mapWrap.world) .mapWrap.world{overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin}
+.worldMapInner{position:relative;width:100%;height:980px;min-height:100%}
+.worldMapInner canvas{position:absolute;inset:0;width:100%;height:100%}
+@media (orientation:landscape) and (max-height:500px){
+  .worldMapInner{height:900px}
+}
+</style>
+<style>.mapWrap.world .mapNodeLabel{max-width:152px}</style>

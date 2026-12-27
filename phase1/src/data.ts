@@ -1,9 +1,14 @@
 // Data layer: definitions separated from logic (data-driven design).
+import { expForLevel, ENDGAME_RATES, type AffixId, type BossPhaseLike, type ScaleRates } from './domain';
+export type { AffixId };
 
+export type ArchetypeId = 'bruiser'|'warden'|'caster'|'assassin'|'commander'|'standard';
 export interface MonsterDef {
   id: string; name: string; sprite: string; hp: number; atk: number; def: number;
   spd: number; exp: number; gold: number; scale: number; level: number; boss?: boolean;
   regionId?: RegionId; tint?: number; pattern?: string;
+  archetype?: ArchetypeId; affixes?: AffixId[]; patternId?: string;
+  phases?: BossPhaseLike[]; summonId?: string;
 }
 export const MONSTERS: Record<string, MonsterDef> = {
   slime: { id: 'slime', name: '이끼 슬라임', sprite: 'foe-slime', hp: 55, atk: 11, def: 2, spd: 42, exp: 95, gold: 14, scale: 0.62, level: 1 },
@@ -66,6 +71,38 @@ export const MONSTERS: Record<string, MonsterDef> = {
   plateauEnt: { id: 'plateauEnt', name: '별빛 고목 정령', sprite: 'boss-ent', hp: 13300, atk: 508, def: 250, spd: 48, exp: 8400, gold: 3380, scale: 0.97, level: 72, regionId: 'plateau', tint: 0x8fc9e8 },
   plateauGolem: { id: 'plateauGolem', name: '별결정 골렘', sprite: 'boss-golem', hp: 14200, atk: 518, def: 262, spd: 50, exp: 8700, gold: 3500, scale: 0.98, level: 72, regionId: 'plateau', tint: 0xa8d8ff },
   plateauBoss: { id: 'plateauBoss', name: '별의 파수꾼', sprite: 'boss-abyss', hp: 68000, atk: 648, def: 282, spd: 62, exp: 32500, gold: 24800, scale: 1.95, level: 74, boss: true, regionId: 'plateau', tint: 0xa8d8ff, pattern: '별빛 낙하' },
+  // Lv.200 endgame roster (spec section 5): archetypes + affix elites + phased bosses.
+  citadelHound: { id: 'citadelHound', name: '달그림자 사냥개', sprite: 'foe-wolf', hp: 37440, atk: 3625, def: 738, spd: 108, exp: 9800, gold: 8000, scale: 0.82, level: 100, regionId: 'citadel', tint: 0x8f9cff, archetype: 'assassin' },
+  citadelKnight: { id: 'citadelKnight', name: '성채 망령 기사', sprite: 'foe-skeleton', hp: 57600, atk: 2320, def: 1215, spd: 46, exp: 10290, gold: 8400, scale: 0.86, level: 101, regionId: 'citadel', tint: 0xb9c4ff, archetype: 'warden' },
+  citadelStatue: { id: 'citadelStatue', name: '은빛 석상병', sprite: 'boss-golem', hp: 55200, atk: 3190, def: 1035, spd: 56, exp: 10290, gold: 8400, scale: 0.62, level: 102, regionId: 'citadel', tint: 0xc9c9e8, archetype: 'bruiser' },
+  citadelWeaver: { id: 'citadelWeaver', name: '달거미 직조자', sprite: 'foe-plant', hp: 40800, atk: 2610, def: 765, spd: 76, exp: 9310, gold: 7600, scale: 0.86, level: 102, regionId: 'citadel', tint: 0x9d8cff, archetype: 'caster' },
+  trenchCoral: { id: 'trenchCoral', name: '산호 괴수', sprite: 'foe-plant', hp: 80500, atk: 4400, def: 1495, spd: 56, exp: 15750, gold: 14700, scale: 0.92, level: 120, regionId: 'trench', tint: 0xff6fb0, archetype: 'bruiser' },
+  trenchJelly: { id: 'trenchJelly', name: '성해 해파리', sprite: 'foe-slime', hp: 59500, atk: 3600, def: 1105, spd: 76, exp: 14250, gold: 13300, scale: 0.84, level: 121, regionId: 'trench', tint: 0x5fe0d0, archetype: 'caster' },
+  trenchCrab: { id: 'trenchCrab', name: '심해 갑각기사', sprite: 'foe-goblin', hp: 84000, atk: 3200, def: 1755, spd: 46, exp: 15750, gold: 14700, scale: 0.86, level: 122, regionId: 'trench', tint: 0x3fc9c0, archetype: 'warden' },
+  trenchHunter: { id: 'trenchHunter', name: '별바다 추적자', sprite: 'foe-wolf', hp: 54600, atk: 5000, def: 1066, spd: 108, exp: 15000, gold: 14000, scale: 0.86, level: 121, regionId: 'trench', tint: 0x3f8fff, archetype: 'assassin' },
+  trenchGuide: { id: 'trenchGuide', name: '해구 인도자', sprite: 'foe-skeleton', hp: 77000, atk: 3200, def: 1300, spd: 64, exp: 15750, gold: 14700, scale: 0.8, level: 123, regionId: 'trench', tint: 0x7fd8ff, archetype: 'commander', summonId: 'trenchJelly' },
+  forgeEmber: { id: 'forgeEmber', name: '화염 정령', sprite: 'foe-slime', hp: 89250, atk: 4860, def: 1572, spd: 76, exp: 20900, gold: 22800, scale: 0.8, level: 140, regionId: 'forge', tint: 0xff9a2a, archetype: 'caster' },
+  forgeGolem: { id: 'forgeGolem', name: '쇳물 골렘', sprite: 'boss-golem', hp: 120750, atk: 5940, def: 2128, spd: 56, exp: 23100, gold: 25200, scale: 0.74, level: 141, regionId: 'forge', tint: 0xff7a3a, archetype: 'bruiser' },
+  forgeAnvil: { id: 'forgeAnvil', name: '모루 수호기', sprite: 'foe-goblin', hp: 126000, atk: 4320, def: 2498, spd: 46, exp: 23100, gold: 25200, scale: 0.86, level: 142, regionId: 'forge', tint: 0xffc070, archetype: 'warden' },
+  forgeImp: { id: 'forgeImp', name: '불똥 도둑', sprite: 'foe-goblin', hp: 81900, atk: 6750, def: 1517, spd: 108, exp: 22000, gold: 24000, scale: 0.74, level: 141, regionId: 'forge', tint: 0xff5a5a, archetype: 'assassin' },
+  forgeOverseer: { id: 'forgeOverseer', name: '대장간 감독관', sprite: 'foe-skeleton', hp: 115500, atk: 4320, def: 1850, spd: 64, exp: 23100, gold: 25200, scale: 0.88, level: 143, regionId: 'forge', tint: 0xffb347, archetype: 'commander', summonId: 'forgeEmber' },
+  stormSpark: { id: 'stormSpark', name: '번개 정령', sprite: 'foe-shroom', hp: 127500, atk: 6480, def: 2210, spd: 76, exp: 30875, gold: 38000, scale: 0.82, level: 160, regionId: 'storm', tint: 0xffe86b, archetype: 'caster' },
+  stormStatue: { id: 'stormStatue', name: '피뢰 석상', sprite: 'foe-skeleton', hp: 180000, atk: 5760, def: 3510, spd: 46, exp: 34125, gold: 42000, scale: 0.88, level: 161, regionId: 'storm', tint: 0xd8d0ff, archetype: 'warden' },
+  stormFalcon: { id: 'stormFalcon', name: '폭풍 매', sprite: 'foe-wolf', hp: 117000, atk: 9000, def: 2132, spd: 108, exp: 32500, gold: 40000, scale: 0.84, level: 162, regionId: 'storm', tint: 0xfff3a8, archetype: 'assassin' },
+  stormGiant: { id: 'stormGiant', name: '풍압 거상', sprite: 'boss-golem', hp: 172500, atk: 7920, def: 2990, spd: 56, exp: 34125, gold: 42000, scale: 0.72, level: 162, regionId: 'storm', tint: 0xbfd0ff, archetype: 'bruiser' },
+  stormDrummer: { id: 'stormDrummer', name: '천둥 북장이', sprite: 'foe-goblin', hp: 165000, atk: 5760, def: 2600, spd: 64, exp: 34125, gold: 42000, scale: 0.86, level: 163, regionId: 'storm', tint: 0x9a8cff, archetype: 'commander', summonId: 'stormSpark' },
+  templeEye: { id: 'templeEye', name: '심판의 눈', sprite: 'foe-plant', hp: 170000, atk: 8550, def: 3060, spd: 76, exp: 45600, gold: 61750, scale: 0.88, level: 180, regionId: 'temple', tint: 0xd8c9ff, archetype: 'caster' },
+  templeHound: { id: 'templeHound', name: '태초의 사냥개', sprite: 'foe-wolf', hp: 156000, atk: 11875, def: 2952, spd: 108, exp: 48000, gold: 65000, scale: 0.86, level: 181, regionId: 'temple', tint: 0xfff7e0, archetype: 'assassin' },
+  templeStatue: { id: 'templeStatue', name: '룬 수호 석상', sprite: 'boss-golem', hp: 240000, atk: 7600, def: 4860, spd: 46, exp: 50400, gold: 68250, scale: 0.76, level: 182, regionId: 'temple', tint: 0xffe9a8, archetype: 'warden' },
+  templeKnight: { id: 'templeKnight', name: '태초의 맹세 기사', sprite: 'foe-skeleton', hp: 230000, atk: 10450, def: 4140, spd: 56, exp: 50400, gold: 68250, scale: 0.88, level: 182, regionId: 'temple', tint: 0xbfe6ff, archetype: 'bruiser' },
+  templePriest: { id: 'templePriest', name: '별의 사제', sprite: 'foe-goblin', hp: 220000, atk: 7600, def: 3600, spd: 64, exp: 50400, gold: 68250, scale: 0.84, level: 183, regionId: 'temple', tint: 0xfff0c9, archetype: 'commander', summonId: 'templeEye' },
+  citadelBoss: { id: 'citadelBoss', name: '월영 성주 셀린', sprite: 'boss-lich', hp: 384000, atk: 5000, def: 1530, spd: 60, exp: 78400, gold: 80000, scale: 1.95, level: 104, boss: true, regionId: 'citadel', tint: 0xb9c4ff, pattern: '월식의 심판', patternId: 'citadelBoss', phases: [{atHpPct:0.7,name:'월광 소환',summon:{id:'citadelKnight',count:2}},{atHpPct:0.5,name:'월식',shieldPct:0.12,dmgTakenMult:0.85,aoeBig:true}] },
+  trenchBoss: { id: 'trenchBoss', name: '별바다 포식자 나하르', sprite: 'boss-abyss', hp: 560000, atk: 6800, def: 2210, spd: 60, exp: 120000, gold: 140000, scale: 1.95, level: 124, boss: true, regionId: 'trench', tint: 0x5fe0d0, pattern: '대심해 우림', patternId: 'trenchBoss', phases: [{atHpPct:0.65,name:'해류 역전',dmgTakenMult:0.85,summon:{id:'trenchJelly',count:2}},{atHpPct:0.35,name:'심해의 아가리',atkMult:1.25,aoeBig:true}] },
+  forgeBoss: { id: 'forgeBoss', name: '대장장이 거신 포르곤', sprite: 'boss-golem', hp: 840000, atk: 9100, def: 3145, spd: 60, exp: 176000, gold: 240000, scale: 1.95, level: 144, boss: true, regionId: 'forge', tint: 0xff9a3a, pattern: '화산 단조', patternId: 'forgeBoss', phases: [{atHpPct:0.6,name:'과열',atkMult:1.15,aoeBig:true},{atHpPct:0.3,name:'용광로 폭발',atkMult:1.3,aoeBig:true,enrage:true}] },
+  stormBoss: { id: 'stormBoss', name: '폭풍의 눈 조른', sprite: 'boss-abyss', hp: 1200000, atk: 12100, def: 4420, spd: 62, exp: 260000, gold: 400000, scale: 1.95, level: 164, boss: true, regionId: 'storm', tint: 0xd8d0ff, pattern: '뇌명의 심판', patternId: 'stormBoss', phases: [{atHpPct:0.66,name:'눈의 고요',shieldPct:0.25,dmgTakenMult:0.7},{atHpPct:0.33,name:'천둥 폭풍',atkMult:1.2,aoeBig:true}] },
+  templeBoss: { id: 'templeBoss', name: '태초의 룬 군주 아우렐', sprite: 'boss-lich', hp: 1600000, atk: 16000, def: 6120, spd: 64, exp: 384000, gold: 650000, scale: 1.95, level: 184, boss: true, regionId: 'temple', tint: 0xffe9a8, pattern: '태초의 룬 심판', patternId: 'templeBoss', phases: [{atHpPct:0.7,name:'룬 기둥',summon:{id:'templeStatue',count:2}},{atHpPct:0.6,name:'봉인 해제',dmgTakenMult:0.85},{atHpPct:0.3,name:'태초의 분노',atkMult:1.3,aoeBig:true,enrage:true}] },
+  raidAstel: { id: 'raidAstel', name: '태초신의 그림자 아스텔', sprite: 'boss-abyss', hp: 9000000, atk: 24000, def: 7500, spd: 78, exp: 8000000, gold: 3000000, scale: 1.95, level: 200, boss: true, regionId: 'temple', tint: 0xffd76a, pattern: '태초 심판', patternId: 'raidAstel', phases: [{atHpPct:0.75,name:'별의 감옥',dmgTakenMult:0.75,summon:{id:'templeEye',count:2}},{atHpPct:0.45,name:'종말의 룬',atkMult:1.3,spdMult:1.15,aoeBig:true,enrage:true}] },
+  towerMirror: { id: 'towerMirror', name: '혼돈의 잔영', sprite: 'boss-lich', hp: 6500000, atk: 21000, def: 6500, spd: 85, exp: 5000000, gold: 2000000, scale: 1.95, level: 200, boss: true, regionId: 'temple', tint: 0xc9a7ff, pattern: '혼돈의 심판', patternId: 'towerMirror', phases: [{atHpPct:0.7,name:'잔영 보호막',shieldPct:0.18,summon:{id:'templeHound',count:1}},{atHpPct:0.35,name:'혼돈 광폭',atkMult:1.25,aoeBig:true}] },
 };
 
 // ---------- classes ----------
@@ -233,7 +270,7 @@ export const SLOT_NAMES: Record<SlotId, string> = {
 };
 export interface ItemDef {
   id: string; name: string; slot: SlotId; atk: number; def: number; hp: number;
-  grade: string; setId?: string;
+  grade: string; setId?: string; tier?: number;
 }
 export const ITEMS: Record<string, ItemDef> = {
   sword1: { id: 'sword1', name: '초원의 검', slot: 'weapon', atk: 6, def: 0, hp: 0, grade: '일반', setId: 'meadow' },
@@ -288,6 +325,42 @@ Object.assign(ITEMS, {
   plateauBoots: { id: 'plateauBoots', name: '별빛 질주 장화', slot: 'boots', atk: 36, def: 119, hp: 492, grade: '신화', setId: 'plateau' },
   plateauRing: { id: 'plateauRing', name: '별빛 룬 반지', slot: 'ring', atk: 74, def: 18, hp: 246, grade: '신화', setId: 'plateau' },
   plateauNeck: { id: 'plateauNeck', name: '새벽 별빛 목걸이', slot: 'necklace', atk: 43, def: 35, hp: 738, grade: '신화', setId: 'plateau' },
+  citadelSword: { id: 'citadelSword', name: '월광 검', slot: 'weapon', atk: 361, def: 23, hp: 247, grade: '신화', setId: 'citadel', tier: 1 },
+  citadelHelm: { id: 'citadelHelm', name: '월광 투구', slot: 'helmet', atk: 79, def: 205, hp: 798, grade: '신화', setId: 'citadel', tier: 1 },
+  citadelArmor: { id: 'citadelArmor', name: '월광 갑옷', slot: 'armor', atk: 21, def: 306, hp: 1238, grade: '신화', setId: 'citadel', tier: 1 },
+  citadelBoots: { id: 'citadelBoots', name: '월광 장화', slot: 'boots', atk: 47, def: 155, hp: 640, grade: '신화', setId: 'citadel', tier: 1 },
+  citadelRing: { id: 'citadelRing', name: '월광 반지', slot: 'ring', atk: 96, def: 23, hp: 320, grade: '신화', setId: 'citadel', tier: 1 },
+  citadelNeck: { id: 'citadelNeck', name: '월광 목걸이', slot: 'necklace', atk: 56, def: 46, hp: 959, grade: '신화', setId: 'citadel', tier: 1 },
+  trenchSword: { id: 'trenchSword', name: '성해 검', slot: 'weapon', atk: 473, def: 31, hp: 323, grade: '신화', setId: 'trench', tier: 2 },
+  trenchHelm: { id: 'trenchHelm', name: '성해 투구', slot: 'helmet', atk: 104, def: 269, hp: 1044, grade: '신화', setId: 'trench', tier: 2 },
+  trenchArmor: { id: 'trenchArmor', name: '성해 갑옷', slot: 'armor', atk: 27, def: 400, hp: 1618, grade: '신화', setId: 'trench', tier: 2 },
+  trenchBoots: { id: 'trenchBoots', name: '성해 장화', slot: 'boots', atk: 61, def: 202, hp: 836, grade: '신화', setId: 'trench', tier: 2 },
+  trenchRing: { id: 'trenchRing', name: '성해 반지', slot: 'ring', atk: 126, def: 31, hp: 418, grade: '신화', setId: 'trench', tier: 2 },
+  trenchNeck: { id: 'trenchNeck', name: '성해 목걸이', slot: 'necklace', atk: 73, def: 60, hp: 1255, grade: '신화', setId: 'trench', tier: 2 },
+  forgeSword: { id: 'forgeSword', name: '용금 검', slot: 'weapon', atk: 612, def: 40, hp: 418, grade: '신화', setId: 'forge', tier: 3 },
+  forgeHelm: { id: 'forgeHelm', name: '용금 투구', slot: 'helmet', atk: 134, def: 348, hp: 1351, grade: '신화', setId: 'forge', tier: 3 },
+  forgeArmor: { id: 'forgeArmor', name: '용금 갑옷', slot: 'armor', atk: 35, def: 517, hp: 2094, grade: '신화', setId: 'forge', tier: 3 },
+  forgeBoots: { id: 'forgeBoots', name: '용금 장화', slot: 'boots', atk: 79, def: 262, hp: 1082, grade: '신화', setId: 'forge', tier: 3 },
+  forgeRing: { id: 'forgeRing', name: '용금 반지', slot: 'ring', atk: 163, def: 40, hp: 541, grade: '신화', setId: 'forge', tier: 3 },
+  forgeNeck: { id: 'forgeNeck', name: '용금 목걸이', slot: 'necklace', atk: 95, def: 77, hp: 1624, grade: '신화', setId: 'forge', tier: 3 },
+  stormSword: { id: 'stormSword', name: '폭풍 검', slot: 'weapon', atk: 792, def: 51, hp: 542, grade: '초월', setId: 'storm', tier: 4 },
+  stormHelm: { id: 'stormHelm', name: '폭풍 투구', slot: 'helmet', atk: 174, def: 450, hp: 1750, grade: '초월', setId: 'storm', tier: 4 },
+  stormArmor: { id: 'stormArmor', name: '폭풍 갑옷', slot: 'armor', atk: 46, def: 670, hp: 2713, grade: '초월', setId: 'storm', tier: 4 },
+  stormBoots: { id: 'stormBoots', name: '폭풍 장화', slot: 'boots', atk: 103, def: 339, hp: 1402, grade: '초월', setId: 'storm', tier: 4 },
+  stormRing: { id: 'stormRing', name: '폭풍 반지', slot: 'ring', atk: 211, def: 51, hp: 701, grade: '초월', setId: 'storm', tier: 4 },
+  stormNeck: { id: 'stormNeck', name: '폭풍 목걸이', slot: 'necklace', atk: 123, def: 100, hp: 2103, grade: '초월', setId: 'storm', tier: 4 },
+  templeSword: { id: 'templeSword', name: '태초 검', slot: 'weapon', atk: 1029, def: 67, hp: 703, grade: '초월', setId: 'temple', tier: 5 },
+  templeHelm: { id: 'templeHelm', name: '태초 투구', slot: 'helmet', atk: 226, def: 585, hp: 2272, grade: '초월', setId: 'temple', tier: 5 },
+  templeArmor: { id: 'templeArmor', name: '태초 갑옷', slot: 'armor', atk: 59, def: 870, hp: 3522, grade: '초월', setId: 'temple', tier: 5 },
+  templeBoots: { id: 'templeBoots', name: '태초 장화', slot: 'boots', atk: 133, def: 440, hp: 1820, grade: '초월', setId: 'temple', tier: 5 },
+  templeRing: { id: 'templeRing', name: '태초 반지', slot: 'ring', atk: 274, def: 67, hp: 910, grade: '초월', setId: 'temple', tier: 5 },
+  templeNeck: { id: 'templeNeck', name: '태초 목걸이', slot: 'necklace', atk: 159, def: 130, hp: 2731, grade: '초월', setId: 'temple', tier: 5 },
+  transcendentSword: { id: 'transcendentSword', name: '초월신 검', slot: 'weapon', atk: 1279, def: 83, hp: 874, grade: '초월', setId: 'transcendent', tier: 6 },
+  transcendentHelm: { id: 'transcendentHelm', name: '초월신 투구', slot: 'helmet', atk: 281, def: 727, hp: 2824, grade: '초월', setId: 'transcendent', tier: 6 },
+  transcendentArmor: { id: 'transcendentArmor', name: '초월신 갑옷', slot: 'armor', atk: 74, def: 1081, hp: 4379, grade: '초월', setId: 'transcendent', tier: 6 },
+  transcendentBoots: { id: 'transcendentBoots', name: '초월신 장화', slot: 'boots', atk: 166, def: 547, hp: 2263, grade: '초월', setId: 'transcendent', tier: 6 },
+  transcendentRing: { id: 'transcendentRing', name: '초월신 반지', slot: 'ring', atk: 340, def: 83, hp: 1132, grade: '초월', setId: 'transcendent', tier: 6 },
+  transcendentNeck: { id: 'transcendentNeck', name: '초월신 목걸이', slot: 'necklace', atk: 198, def: 161, hp: 3395, grade: '초월', setId: 'transcendent', tier: 6 },
 } as Record<string, ItemDef>);
 export const SETS: Record<string, { name: string; two: string; four: string }> = {
   meadow: { name: '초원 세트', two: '공격 +5%', four: '체력 +10%' },
@@ -299,6 +372,12 @@ export const SETS: Record<string, { name: string; two: string; four: string }> =
   canyon: { name: '붉은 협곡 세트', two: '공격 +36%', four: '체력 +50%, 방어 +36%' },
   ruins: { name: '황혼 폐허 세트', two: '공격 +44%', four: '체력 +60%, 방어 +44%' },
   plateau: { name: '별빛 고원 세트', two: '공격 +52%', four: '체력 +70%, 방어 +52%' },
+  citadel: { name: '월광 세트', two: '공격 +60%', four: '체력 +80%, 방어 +60%' },
+  trench: { name: '성해 세트', two: '공격 +68%', four: '체력 +90%, 방어 +68%' },
+  forge: { name: '용금 세트', two: '공격 +76%', four: '체력 +100%, 방어 +76%' },
+  storm: { name: '폭풍 세트', two: '공격 +84%', four: '체력 +110%, 방어 +84%, 치명 +3%' },
+  temple: { name: '태초 세트', two: '공격 +92%', four: '체력 +120%, 방어 +92%, 치명 +5%' },
+  transcendent: { name: '초월신 세트', two: '공격 +100%', four: '체력 +130%, 방어 +100%, 치명 +6%, 보스 피해 +8%' },
 };
 export const DROP_POOL_NORMAL = ['sword1', 'staff1', 'bow1', 'armor1', 'helm1', 'boots1', 'ring1', 'neck1'];
 export const DROP_POOL_BOSS = ['sword2', 'armor2', 'helm2', 'boots2', 'ring2', 'neck2'];
@@ -310,7 +389,12 @@ export const REGION_DROPS: Record<string, { normal: string[]; boss: string[] }> 
   dungeon: { normal: ['abyssSword', 'abyssArmor', 'abyssHelm', 'abyssBoots', 'abyssRing', 'abyssNeck'], boss: ['abyssSword', 'abyssArmor', 'abyssHelm', 'abyssBoots', 'abyssRing', 'abyssNeck'] },
   canyon: { normal: ['canyonSword', 'canyonArmor', 'canyonHelm', 'canyonBoots', 'canyonRing', 'canyonNeck'], boss: ['canyonSword', 'canyonArmor', 'canyonHelm', 'canyonBoots', 'canyonRing', 'canyonNeck'] },
   ruins: { normal: ['ruinsSword', 'ruinsArmor', 'ruinsHelm', 'ruinsBoots', 'ruinsRing', 'ruinsNeck'], boss: ['ruinsSword', 'ruinsArmor', 'ruinsHelm', 'ruinsBoots', 'ruinsRing', 'ruinsNeck'] },
-  plateau: { normal: ['plateauSword', 'plateauArmor', 'plateauHelm', 'plateauBoots', 'plateauRing', 'plateauNeck'], boss: ['plateauSword', 'plateauArmor', 'plateauHelm', 'plateauBoots', 'plateauRing', 'plateauNeck'] },
+  plateau: { normal: ['plateauSword', 'plateauHelm', 'plateauArmor', 'plateauBoots', 'plateauRing', 'plateauNeck'], boss: ['plateauSword', 'plateauHelm', 'plateauArmor', 'plateauBoots', 'plateauRing', 'plateauNeck'] },
+  citadel: { normal: ['citadelSword', 'citadelHelm', 'citadelArmor', 'citadelBoots', 'citadelRing', 'citadelNeck'], boss: ['citadelSword', 'citadelHelm', 'citadelArmor', 'citadelBoots', 'citadelRing', 'citadelNeck'] },
+  trench: { normal: ['trenchSword', 'trenchHelm', 'trenchArmor', 'trenchBoots', 'trenchRing', 'trenchNeck'], boss: ['trenchSword', 'trenchHelm', 'trenchArmor', 'trenchBoots', 'trenchRing', 'trenchNeck'] },
+  forge: { normal: ['forgeSword', 'forgeHelm', 'forgeArmor', 'forgeBoots', 'forgeRing', 'forgeNeck'], boss: ['forgeSword', 'forgeHelm', 'forgeArmor', 'forgeBoots', 'forgeRing', 'forgeNeck'] },
+  storm: { normal: ['stormSword', 'stormHelm', 'stormArmor', 'stormBoots', 'stormRing', 'stormNeck'], boss: ['stormSword', 'stormHelm', 'stormArmor', 'stormBoots', 'stormRing', 'stormNeck'] },
+  temple: { normal: ['templeSword', 'templeHelm', 'templeArmor', 'templeBoots', 'templeRing', 'templeNeck'], boss: ['templeSword', 'templeHelm', 'templeArmor', 'templeBoots', 'templeRing', 'templeNeck'] },
 };
 
 // ---------- companions ----------
@@ -348,11 +432,12 @@ export const LIGHTHOUSE_EXP = 1300;
 
 
 // ---------- Phase 3: regions / quests / dungeon / builds ----------
-export type RegionId = 'meadow' | 'forest' | 'desert' | 'snow' | 'dungeon' | 'canyon' | 'ruins' | 'plateau';
+export type RegionId = 'meadow' | 'forest' | 'desert' | 'snow' | 'dungeon' | 'canyon' | 'ruins' | 'plateau' | 'citadel' | 'trench' | 'forge' | 'storm' | 'temple';
 export interface RegionDef {
   id: RegionId; name: string; y0: number; y1: number; entrance: { x: number; y: number };
   recommendedLevel: number; bossId: string; unlockText: string;
   minimap: string; minimapAccent: string; portal: { x: number; y: number };
+  levelCap?: number; scale?: ScaleRates; chainRate?: number; rangeLabel?: string; npcName?: string;
 }
 export const REGIONS: RegionDef[] = [
   { id: 'meadow', name: '새벽 초원', y0: 0, y1: 2340, entrance: { x: 430, y: 1010 }, recommendedLevel: 1,
@@ -371,6 +456,21 @@ export const REGIONS: RegionDef[] = [
     bossId: 'ruinsBoss', unlockText: '협곡의 룬 거신 처치', minimap: '#6b5578', minimapAccent: '#3d2f4a', portal: { x: 1240, y: 9260 } },
   { id: 'plateau', name: '별빛 고원', y0: 9360, y1: 10530, entrance: { x: 780, y: 9790 }, recommendedLevel: 70,
     bossId: 'plateauBoss', unlockText: '황혼의 폐허 군주 처치', minimap: '#2e4a7a', minimapAccent: '#16283f', portal: { x: 1240, y: 10430 } },
+  { id: 'citadel', name: '달빛 성채', y0: 10530, y1: 11700, entrance: { x: 780, y: 10960 }, recommendedLevel: 100,
+    bossId: 'citadelBoss', unlockText: '별의 파수꾼 처치', minimap: '#3d3f6e', minimapAccent: '#c9d4ff', portal: { x: 1240, y: 11600 },
+    levelCap: 120, scale: ENDGAME_RATES, chainRate: 0.25, rangeLabel: '100-120', npcName: '달빛 파수자 셀라' },
+  { id: 'trench', name: '별바다 해구', y0: 11700, y1: 12870, entrance: { x: 780, y: 12130 }, recommendedLevel: 120,
+    bossId: 'trenchBoss', unlockText: '월영 성주 셀린 처치', minimap: '#1d5c6e', minimapAccent: '#7af0e0', portal: { x: 1240, y: 12770 },
+    levelCap: 140, scale: ENDGAME_RATES, chainRate: 0.25, rangeLabel: '120-140', npcName: '해구 탐색가 하린' },
+  { id: 'forge', name: '용암 대장간', y0: 12870, y1: 14040, entrance: { x: 780, y: 13300 }, recommendedLevel: 140,
+    bossId: 'forgeBoss', unlockText: '별바다 포식자 나하르 처치', minimap: '#7a2a1a', minimapAccent: '#ffb347', portal: { x: 1240, y: 13940 },
+    levelCap: 160, scale: ENDGAME_RATES, chainRate: 0.25, rangeLabel: '140-160', npcName: '대장간 기공 토른' },
+  { id: 'storm', name: '폭풍 유적', y0: 14040, y1: 15210, entrance: { x: 780, y: 14470 }, recommendedLevel: 160,
+    bossId: 'stormBoss', unlockText: '대장장이 거신 포르곤 처치', minimap: '#3a3f7a', minimapAccent: '#fff3a8', portal: { x: 1240, y: 15110 },
+    levelCap: 180, scale: ENDGAME_RATES, chainRate: 0.25, rangeLabel: '160-180', npcName: '폭풍 관측자 벨' },
+  { id: 'temple', name: '태초의 신전', y0: 15210, y1: 16380, entrance: { x: 780, y: 15640 }, recommendedLevel: 180,
+    bossId: 'templeBoss', unlockText: '폭풍의 눈 조른 처치', minimap: '#8a8f9e', minimapAccent: '#ffe9a8', portal: { x: 1240, y: 16280 },
+    levelCap: 200, scale: ENDGAME_RATES, chainRate: 0.25, rangeLabel: '180-200', npcName: '신전 수호 사제 아린' },
 ];
 export const regionById = (id: RegionId): RegionDef => REGIONS.find(r => r.id === id)!;
 export const regionAtY = (y: number): RegionDef => REGIONS.find(r => y >= r.y0 && y < r.y1) ?? REGIONS[REGIONS.length - 1];
@@ -388,11 +488,16 @@ export const QUESTS: QuestDef[] = [
   { id: 'main_canyon', kind: 'main', title: '붉은 협곡의 거신', desc: '협곡의 룬 거신 처치', counter: 'boss_canyon', goal: 1, gold: 9288, exp: 11610, essence: 371, unlockLevel: 50, regionId: 'canyon' },
   { id: 'main_ruins', kind: 'main', title: '황혼 폐허의 군주', desc: '황혼의 폐허 군주 처치', counter: 'boss_ruins', goal: 1, gold: 15547, exp: 19434, essence: 506, unlockLevel: 60, regionId: 'ruins' },
   { id: 'main_plateau', kind: 'main', title: '별빛 고원의 파수꾼', desc: '별의 파수꾼 처치', counter: 'boss_plateau', goal: 1, gold: 24800, exp: 31000, essence: 680, unlockLevel: 70, regionId: 'plateau' },
+  { id: 'main_citadel', kind: 'main', title: '달빛 성채의 월영 성주', desc: '월영 성주 셀린 처치', counter: 'boss_citadel', goal: 1, gold: 120000, exp: 156800, essence: 100, unlockLevel: 100, regionId: 'citadel' },
+  { id: 'main_trench', kind: 'main', title: '별바다 해구의 포식자', desc: '별바다 포식자 나하르 처치', counter: 'boss_trench', goal: 1, gold: 210000, exp: 240000, essence: 200, unlockLevel: 120, regionId: 'trench' },
+  { id: 'main_forge', kind: 'main', title: '용암 대장간의 거신', desc: '대장장이 거신 포르곤 처치', counter: 'boss_forge', goal: 1, gold: 360000, exp: 352000, essence: 300, unlockLevel: 140, regionId: 'forge' },
+  { id: 'main_storm', kind: 'main', title: '폭풍 유적의 눈', desc: '폭풍의 눈 조른 처치', counter: 'boss_storm', goal: 1, gold: 600000, exp: 520000, essence: 400, unlockLevel: 160, regionId: 'storm' },
+  { id: 'main_temple', kind: 'main', title: '태초의 신전의 룬 군주', desc: '태초의 룬 군주 아우렐 처치', counter: 'boss_temple', goal: 1, gold: 975000, exp: 768000, essence: 500, unlockLevel: 180, regionId: 'temple' },
   { id: 'sub_hunt20', kind: 'sub', title: '초원의 수호자', desc: '몬스터 20마리 처치', counter: 'kills', goal: 20, gold: 500, exp: 500, essence: 20, unlockLevel: 1 },
   { id: 'sub_elite3', kind: 'sub', title: '정예 사냥꾼', desc: '정예 몬스터 3마리 처치', counter: 'eliteKills', goal: 3, gold: 900, exp: 900, essence: 35, unlockLevel: 20 },
   { id: 'sub_gather8', kind: 'sub', title: '룬 약초 수집', desc: '채집 오브젝트 8회 수집', counter: 'gathered', goal: 8, gold: 450, exp: 450, essence: 25, unlockLevel: 5 },
   { id: 'sub_dungeon2', kind: 'sub', title: '심연 탐사대', desc: '룬 심연 던전 2회 클리어', counter: 'dungeonClears', goal: 2, gold: 1800, exp: 1800, essence: 80, unlockLevel: 40 },
-  { id: 'explore_regions', kind: 'explore', title: '아우렐리아 탐험가', desc: '지역 8곳 모두 방문', counter: 'regionsVisited', goal: 8, gold: 1200, exp: 1200, essence: 50, unlockLevel: 50 },
+  { id: 'explore_regions', kind: 'explore', title: '아우렐리아 탐험가', desc: '지역 13곳 모두 방문', counter: 'regionsVisited', goal: 13, gold: 1200, exp: 1200, essence: 50, unlockLevel: 50 },
   { id: 'explore_events6', kind: 'explore', title: '숨겨진 이야기', desc: '탐험 이벤트 6회 발견', counter: 'eventsFound', goal: 6, gold: 700, exp: 700, essence: 30, unlockLevel: 20 },
   { id: 'explore_chests5', kind: 'explore', title: '보물 사냥꾼', desc: '지역 보물상자 5개 열기', counter: 'chestsOpened', goal: 5, gold: 800, exp: 800, essence: 35, unlockLevel: 10 },
   { id: 'daily_kills', kind: 'daily', title: '오늘의 사냥', desc: '몬스터 10마리 처치', counter: 'dailyKills', goal: 10, gold: 350, exp: 350, essence: 15, unlockLevel: 1 },
@@ -406,14 +511,14 @@ export const QUESTS: QuestDef[] = [
 // (hunt / elite / explore / hunt II) whose EXP covers 65% of the boss->next
 // entry gap; kills made during the chain cover most of the rest, so the
 // pure-grind remainder drops to near zero (see BALANCE_TABLES.md pacing sim).
-const expNeedAt = (level: number): number => Math.round(60 * Math.pow(level, 1.45));
+const expNeedAt = expForLevel;
 export const expeditionGapExp = (recommendedLevel: number): number => {
   let total = 0;
   for (let l = recommendedLevel + 3; l < recommendedLevel + 10; l++) total += expNeedAt(l);
   return total;
 };
 for (const region of REGIONS.slice(1)) {
-  const chainExp = Math.round(expeditionGapExp(region.recommendedLevel) * 0.65);
+  const chainExp = Math.round(expeditionGapExp(region.recommendedLevel) * (region.chainRate ?? 0.65));
   const share = (pct: number) => Math.round(chainExp * pct);
   const gold = (pct: number) => Math.round(chainExp * pct * 0.5);
   const ess = (pct: number) => Math.max(10, Math.round(chainExp * pct / 90));
@@ -458,16 +563,17 @@ export const SPECIALIZATIONS: Record<SpecializationId, { name: string; desc: str
 // progressively like companions/regions.
 export interface ConsumableDef {
   id: string; name: string; desc: string; hpPct: number; mpPct: number;
-  price: number; unlockLevel: number; color: string;
+  price: number; unlockLevel: number; color: string; cleanse?: boolean; essencePrice?: number;
 }
 export const CONSUMABLES: ConsumableDef[] = [
   { id: 'hpPotion', name: '체력 물약', desc: '체력 35% 회복', hpPct: 0.35, mpPct: 0, price: 60, unlockLevel: 1, color: '#e5484d' },
   { id: 'mpPotion', name: '마나 물약', desc: '마나 50% 회복', hpPct: 0, mpPct: 0.5, price: 50, unlockLevel: 5, color: '#3e8ef7' },
   { id: 'hpPotionL', name: '상급 체력 물약', desc: '체력 60% 회복', hpPct: 0.6, mpPct: 0, price: 220, unlockLevel: 20, color: '#ff7a45' },
+  { id: 'cleansePotion', name: '정화의 물약', desc: '아군 전체 디버프·도트 해제', hpPct: 0, mpPct: 0, price: 1500, essencePrice: 300, unlockLevel: 120, color: '#7af0c9', cleanse: true },
 ];
 export const consumableById = (id: string): ConsumableDef | undefined => CONSUMABLES.find(c => c.id === id);
 export const POTION_COOLDOWN_MS = 8000;
 export const AUTO_POTION_HP_RATIO = 0.35;
 // Recommended level shown as a band (1-10, 10-20, ... 60-70), not a single level.
-export const regionLevelRange = (recommendedLevel: number): string =>
-  recommendedLevel <= 1 ? '1-10' : `${recommendedLevel}-${recommendedLevel + 10}`;
+export const regionLevelRange = (recommendedLevel: number, rangeLabel?: string): string =>
+  rangeLabel ?? (recommendedLevel <= 1 ? '1-10' : `${recommendedLevel}-${recommendedLevel + 10}`);

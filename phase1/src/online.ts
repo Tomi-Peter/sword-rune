@@ -82,7 +82,7 @@ export function validateCharacter(raw: unknown): { ok: boolean; error?: string; 
   if (!(essence >= 0 && essence <= 1_000_000)) return { ok: false, error: '정수 값이 올바르지 않습니다' };
   if (!CLASSES.includes(String(c.classId))) return { ok: false, error: '직업 값이 올바르지 않습니다' };
   const x = Math.min(1560, Math.max(0, num('x') || 430));
-  const y = Math.min(7020, Math.max(0, num('y') || 1010));
+  const y = Math.min(16380, Math.max(0, num('y') || 1010));
   return {
     ok: true,
     character: {
@@ -395,7 +395,7 @@ export class LocalAuthoritativeServer {
       }
       case 'move': {
         const me = this.requireAuth(); if (!me) return { ok: false, error: '먼저 로그인해 주세요' };
-        me.x = Math.min(1560, Math.max(0, cmd.x)); me.y = Math.min(7020, Math.max(0, cmd.y));
+        me.x = Math.min(1560, Math.max(0, cmd.x)); me.y = Math.min(16380, Math.max(0, cmd.y));
         return { ok: true, snapshot: this.snapshot() };
       }
       case 'startCoopDungeon': {
@@ -668,7 +668,7 @@ export class SupabaseAdapter implements NetworkAdapter {
           return { ok: true, party: null, snapshot: await this.snapshot() };
         case 'move':
           if (!this.me) return { ok: false, error: '먼저 로그인해 주세요' };
-          await this.patch({ x: Math.min(1560, Math.max(0, cmd.x)), y: Math.min(7020, Math.max(0, cmd.y)) });
+          await this.patch({ x: Math.min(1560, Math.max(0, cmd.x)), y: Math.min(16380, Math.max(0, cmd.y)) });
           return { ok: true, snapshot: await this.snapshot() };
         case 'startCoopDungeon': {
           if (!this.me) return { ok: false, error: '먼저 로그인해 주세요' };

@@ -372,12 +372,12 @@ describe('monster level scaling with region cap (r95)', () => {
 
 import { QUESTS as ALL_QUESTS, REGIONS as ALL_REGIONS, expeditionGapExp } from './data';
 describe('expedition chain pacing (r95)', () => {
-  it('every region after meadow has a 4-step chain covering 65% of the gap', () => {
+  it('every region after meadow has a 4-step chain covering its chainRate of the gap', () => {
     for (const region of ALL_REGIONS.slice(1)) {
       const chain = ALL_QUESTS.filter(q => q.id.startsWith(`exp_${region.id}_`));
       expect(chain.length).toBe(4);
       const total = chain.reduce((a, q) => a + q.exp, 0);
-      expect(Math.abs(total - expeditionGapExp(region.recommendedLevel) * 0.65)).toBeLessThan(4);
+      expect(Math.abs(total - expeditionGapExp(region.recommendedLevel) * (region.chainRate ?? 0.65))).toBeLessThan(4);
       expect(chain.map(q => q.counter)).toEqual([
         `kills_${region.id}`, `elite_${region.id}`, `explore_${region.id}`, `kills_${region.id}`]);
     }
@@ -431,8 +431,7 @@ describe('END-001 phase8 plateau region + awakening', () => {
     expect(unlockedRegions(true, { ...before, ruins: true })).toContain('plateau');
   });
   it('region data complete, Lv.70 band, 8 monster types', () => {
-    const plateau = REGIONS[REGIONS.length - 1];
-    expect(plateau.id).toBe('plateau');
+    const plateau = REGIONS.find(r => r.id === 'plateau')!;
     expect(plateau.recommendedLevel).toBe(70);
     expect(regionAtY(plateau.entrance.y).id).toBe('plateau');
     expect(MONSTERS[plateau.bossId].level).toBe(74);
