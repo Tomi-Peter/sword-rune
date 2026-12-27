@@ -55,6 +55,19 @@ import propChest from '../../assets/prop-chest.webp?url';
 import propStatue from '../../assets/prop-statue.webp?url';
 import propPortal from '../../assets/prop-portal.webp?url';
 
+// r98: assign title art immediately at module load (before Phaser preload)
+// so the title picture does not appear late.
+{
+  const art: Record<string, string> = {
+    titleBg: bgField, titleHero: heroKnight,
+    titleLighthouse: objLighthouse, titleSomi: compSomi,
+  };
+  for (const [id, url] of Object.entries(art)) {
+    const img = document.getElementById(id) as HTMLImageElement | null;
+    if (img && !img.src) { img.decoding = 'async'; img.src = url; }
+  }
+}
+
 const WORLD_W = 1560, WORLD_H = 9360;
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -1524,15 +1537,7 @@ class GameScene extends Phaser.Scene {
   bindUi(): void {
     const title = document.getElementById('titleScreen');
     if (title) {
-      // r95 title key art reuses the inlined original assets
-      const art: Record<string, string> = {
-        titleBg: bgField, titleHero: heroKnight,
-        titleLighthouse: objLighthouse, titleSomi: compSomi,
-      };
-      for (const [id, url] of Object.entries(art)) {
-        const img = document.getElementById(id) as HTMLImageElement | null;
-        if (img) img.src = url;
-      }
+      // title art assigned at module load (r98)
       if (new URLSearchParams(location.search).get('qa') === '1') { title.style.display = 'none'; document.body.classList.remove('title-on'); }
       const start = document.getElementById('titleStart');
       if (start) start.onclick = () => {
@@ -2681,7 +2686,7 @@ class GameScene extends Phaser.Scene {
       <div class="bagSectionLabel">보유 장비</div><div class="invGrid">${cells}</div>`);
     document.querySelectorAll('[data-potion-use]').forEach(b => { (b as HTMLButtonElement).onclick = () => { if (this.usePotion((b as HTMLElement).dataset.potionUse!)) this.showBagPanel(); }; });
     document.querySelectorAll('[data-potion-buy]').forEach(b => { (b as HTMLButtonElement).onclick = () => this.buyPotion((b as HTMLElement).dataset.potionBuy!); });
-    ($('bagFilterSel') as HTMLSelectElement).onchange = (e) => { this.bagFilter = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
+    ($('bagFilterSel') as HTMLSelectElement).onchange = (e) => { this.bagFilter = (e.target as HTMLSelectElement).value; this.hideItemSheet(); this.selectedItemUid = null; this.showBagPanel(); }; // QA: 필터 밖 상세 잔류 방지
     ($('bagSortSel') as HTMLSelectElement).onchange = (e) => { this.bagSort = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
     $('autoEquipBtn').onclick = () => this.autoEquipBest();
     $('setToggle').onclick = () => { this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
@@ -2933,7 +2938,9 @@ class GameScene extends Phaser.Scene {
     if (!snap) return;
     const partyIds = new Set((snap.party?.members ?? []).map(m => m.accountId));
     const seen = new Set<string>();
-    for (const w of snap.worldPlayers) {
+    // r98: simulated bots (새벽지기 등) are not field NPCs; online menu is removed,
+    // so do not render/follow them in the field. Real server players still show.
+    for (const w of snap.worldPlayers.filter(p => !p.isBot)) {
       seen.add(w.accountId);
       let rec = this.remoteSprites.get(w.accountId);
       if (!rec) {
@@ -3700,7 +3707,7 @@ class GameScene extends Phaser.Scene {
     if (drop.itemId) {
       const inst = makeItem(drop.itemId, this.rng);
       this.save.items.push(inst);
-      itemText = `<br>장비 획득: <b>${ITEMS[drop.itemId].name}</b> [${ITEMS[drop.itemId].grade}] (가방에서 비교·장착)`;
+      itemText += `<br>장비 획득: <b>${ITEMS[drop.itemId].name}</b> [${ITEMS[drop.itemId].grade}] (가방에서 비교·장착)`;
     }
     const essenceGain = poi.kind === 'boss' || waveIndex >= 0 ? 12 + regionById(regionId).recommendedLevel : 2 + Math.floor(regionById(regionId).recommendedLevel / 3);
     this.save.essence += essenceGain;
@@ -3841,7 +3848,7 @@ class GameScene extends Phaser.Scene {
     this.heroAnimState = ''; this.heroAnim('defeat');
     { const bid = this.battleId; window.setTimeout(() => { if (!this.inBattle && bid === this.battleId) { this.heroAnimState = ''; this.heroAnim('idle'); } }, 1600); }
     this.scheduleResult(750, () => this.showModal('쓰러졌다…',
-      `<p class="rewardNotes">마을로 돌아왔다. 체력·마나가 전량 회복됐다. 골드 ${lost}을 잃었다.<br>장비를 장착하고 다시 도전하자.</p>
+      `<p class="rewardNotes">마을로 돌아왔다. 체력·마나가 전량 회복됐다.<br>패배로 보유 골드의 10%인 <b>${lost}골드</b>를 잃었다.<br>권장 레벨보다 높은 지역에서는 물약을 챙기고, 위험하면 전투 중 <b>도망</b> 버튼으로 퇴각하자.</p>
        <div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog'));
   }
   tryFlee(): void {
