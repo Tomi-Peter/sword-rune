@@ -320,3 +320,23 @@ describe('potions and revive (ROADMAP 2.6)', () => {
     expect(bossReady(13, 200, 90, 900, boss)).toBe(true);
   });
 });
+
+describe('meadow pacing (boss quest around Lv.9)', () => {
+  it('hunt goal + rewards reach boss at Lv.8-9 and forest gate Lv.10', async () => {
+    const { MONSTERS, HUNT_GOAL, LIGHTHOUSE_EXP } = await import('./data');
+    const { adjustedExp } = await import('./domain');
+    let lv = 1, e = 0;
+    const mobs = [MONSTERS.slime, MONSTERS.shroom, MONSTERS.wolf];
+    for (let i = 0; i < HUNT_GOAL; i++) {
+      const m = mobs[i % mobs.length];
+      const r = gainExp(lv, e, adjustedExp(m.exp, lv, m.level)); lv = r.level; e = r.exp;
+    }
+    expect(lv).toBeGreaterThanOrEqual(8); // boss quest stage
+    expect(MONSTERS.boss.level).toBe(9);
+    let r = gainExp(lv, e, 500 + 350); lv = r.level; e = r.exp; // sub + daily
+    r = gainExp(lv, e, MONSTERS.boss.exp); lv = r.level; e = r.exp;
+    expect(lv).toBe(9); // boss kill
+    r = gainExp(lv, e, LIGHTHOUSE_EXP);
+    expect(r.level).toBeGreaterThanOrEqual(10); // forest entry, no dead zone
+  });
+});

@@ -6,10 +6,10 @@ export interface MonsterDef {
   regionId?: RegionId; tint?: number; pattern?: string;
 }
 export const MONSTERS: Record<string, MonsterDef> = {
-  slime: { id: 'slime', name: '이끼 슬라임', sprite: 'foe-slime', hp: 55, atk: 11, def: 2, spd: 42, exp: 34, gold: 14, scale: 0.62, level: 1 },
-  shroom: { id: 'shroom', name: '버섯 요정', sprite: 'foe-shroom', hp: 70, atk: 14, def: 3, spd: 50, exp: 46, gold: 18, scale: 0.66, level: 2 },
-  wolf: { id: 'wolf', name: '초원 늑대', sprite: 'foe-wolf', hp: 88, atk: 17, def: 4, spd: 68, exp: 62, gold: 24, scale: 0.72, level: 3 },
-  boss: { id: 'boss', name: '등대 수호자 엔트', sprite: 'boss-ent', hp: 820, atk: 31, def: 8, spd: 46, exp: 320, gold: 220, scale: 1.55, level: 5, boss: true, regionId: 'meadow', pattern: '대지 강타' },
+  slime: { id: 'slime', name: '이끼 슬라임', sprite: 'foe-slime', hp: 55, atk: 11, def: 2, spd: 42, exp: 95, gold: 14, scale: 0.62, level: 1 },
+  shroom: { id: 'shroom', name: '버섯 요정', sprite: 'foe-shroom', hp: 70, atk: 14, def: 3, spd: 50, exp: 125, gold: 18, scale: 0.66, level: 3 },
+  wolf: { id: 'wolf', name: '초원 늑대', sprite: 'foe-wolf', hp: 88, atk: 17, def: 4, spd: 68, exp: 165, gold: 24, scale: 0.72, level: 5 },
+  boss: { id: 'boss', name: '등대 수호자 엔트', sprite: 'boss-ent', hp: 1150, atk: 38, def: 12, spd: 46, exp: 850, gold: 420, scale: 1.55, level: 9, boss: true, regionId: 'meadow', pattern: '대지 강타' },
   forestPlant: { id: 'forestPlant', name: '숲 식인꽃', sprite: 'foe-plant', hp: 347, atk: 44, def: 13, spd: 52, exp: 169, gold: 67, scale: 0.72, level: 10, regionId: 'forest', tint: 0xb8ffc4 },
   forestGoblin: { id: 'forestGoblin', name: '숲 고블린', sprite: 'foe-goblin', hp: 387, atk: 50, def: 14, spd: 72, exp: 201, gold: 89, scale: 0.7, level: 11, regionId: 'forest' },
   forestWolf: { id: 'forestWolf', name: '그림자 늑대', sprite: 'foe-wolf', hp: 444, atk: 58, def: 15, spd: 82, exp: 243, gold: 101, scale: 0.76, level: 12, regionId: 'forest', tint: 0x9fb8ff },
@@ -239,7 +239,11 @@ export const QUEST_TEXT: Record<QuestStage, string> = {
   light: '룬 등대에 불 켜기',
   done: '새벽 초원에 빛이 돌아왔다!',
 };
-export const HUNT_GOAL = 3;
+// Meadow pacing: 30 hunt kills (multi-mob battles) + raised meadow EXP puts
+// the boss quest at about Lv.8-9; boss + lighthouse rewards reach Lv.10 so
+// the forest gate opens with no dead zone.
+export const HUNT_GOAL = 30;
+export const LIGHTHOUSE_EXP = 1300;
 
 
 // ---------- Phase 3: regions / quests / dungeon / builds ----------

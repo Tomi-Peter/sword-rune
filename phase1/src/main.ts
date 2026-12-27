@@ -6,7 +6,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
-  SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL,
+  SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, SPECIALIZATIONS, regionById, regionAtY,
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
@@ -1644,9 +1644,14 @@ class GameScene extends Phaser.Scene {
   }
   currentObjectiveHtml(): string {
     const q = this.save.quest;
-    return q === 'hunt'
-      ? `${QUEST_TEXT[q]} <b>${Math.min(this.save.hunt, HUNT_GOAL)}/${HUNT_GOAL}</b>`
-      : q === 'done' ? this.mainObjectiveText() : QUEST_TEXT[q];
+    if (q === 'hunt') return `${QUEST_TEXT[q]} <b>${Math.min(this.save.hunt, HUNT_GOAL)}/${HUNT_GOAL}</b>`;
+    if (q === 'boss') {
+      const bossPoi = this.pois.find(p => p.kind === 'boss' && p.regionId === 'meadow');
+      return bossPoi && !this.bossReadyFor(bossPoi)
+        ? `등대 수호자 엔트 Lv.9 · 주변 몬스터 사냥해 성장하자`
+        : QUEST_TEXT[q];
+    }
+    return q === 'done' ? this.mainObjectiveText() : QUEST_TEXT[q];
   }
   mainObjectiveText(): string {
     const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
@@ -2990,7 +2995,7 @@ class GameScene extends Phaser.Scene {
           ['리아', '그다음 유적의 등대 수호자를 물리치고, 룬 등대에 불을 켜줘!'],
         ], () => {
           this.save.quest = 'hunt'; sfx.quest(); this.persist(); this.refreshHud();
-          this.toast('퀘스트: 초원 몬스터 처치 0/3');
+          this.toast(`퀘스트: 초원 몬스터 처치 0/${HUNT_GOAL}`);
         });
       } else if (this.save.quest === 'done') {
         this.dialogue([['리아', '등대에 불이 켜졌어! 마을이 다시 밝아졌어. 고마워, 토미!']]);
@@ -3063,6 +3068,8 @@ class GameScene extends Phaser.Scene {
     } else if (poi.kind === 'lighthouse') {
       if (this.save.quest === 'light') {
         this.save.quest = 'done'; this.save.lighthouseLit = true;
+        const lv = gainExp(this.save.level, this.save.exp, LIGHTHOUSE_EXP);
+        this.save.level = lv.level; this.save.exp = lv.exp;
         sfx.levelUp(); this.persist(); this.refreshHud();
         this.fog.clear(); this.fog.fill(0x0d1f2b, 0.1);
         this.sparkle(845, 420, 0x7ae8ff); this.sparkle(845, 520, 0xffe9b0);

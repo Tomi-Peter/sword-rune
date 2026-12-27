@@ -601,7 +601,7 @@
   <button class="navBtn" data-nav="bag"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0v11a2 2 0 01-2 2H8a2 2 0 01-2-2zM9 8V6a3 3 0 016 0v2M9 13h6"/></svg>가방</button>
   <button class="navBtn" data-nav="party"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.7-5 5.5-5s4.9 1.6 5.5 5M16 5.4a3.2 3.2 0 010 5.9M17.5 15.3c1.7.7 2.7 2.2 3 4.7"/></svg>동료</button>
   <button class="navBtn" data-nav="quest"><svg viewBox="0 0 24 24"><path d="M7 3h11a1 1 0 011 1v16l-3-2.4L13 20l-3-2.4L7 20zM10 8h6M10 12h6"/></svg>퀘스트</button>
-  <button class="navBtn" data-nav="online"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>온라인</button>
+  <!-- online nav removed for now (r93); online code/panel preserved -->
   <button class="navBtn" data-nav="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>설정</button>
 </nav>
 
@@ -763,4 +763,59 @@ button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
     max-height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   }
 }
+</style>
+<style>
+/* r93 landscape HUD + button size optimization.
+   Reference basis: mobile RPG/action HUDs keep round skill buttons compact
+   with >=44px touch targets and >=8px gaps (Apple HIG 44pt / Material 48dp
+   guidance; visual size may shrink while touch area stays >=44px).
+   Right skill/potion buttons 54->46px portrait, 44px landscape;
+   left auto/speed/flee balanced to the same size. */
+.skillBtn{width:46px;height:46px}
+.skillBtn .ic svg{width:14px;height:14px}
+.skillBtn .nm{font-size:8.5px}
+.skillBtn .mp{font-size:8px}
+#battleBtns{gap:6px}
+#battleLeft{gap:6px}
+#battleLeft .smallBtn{width:46px;height:46px;min-width:46px;min-height:46px;font-size:10.5px}
+#autoHuntHud{width:46px;height:46px;min-width:46px;min-height:46px;font-size:10.5px;
+  bottom:calc(188px + env(safe-area-inset-bottom))}
+body.battle #fpsMeter{bottom:calc(242px + env(safe-area-inset-bottom))}
+@media (orientation:landscape) and (max-height:500px){
+  /* profile compact so attack-order panel sits below it without overlap */
+  #profile{top:calc(6px + env(safe-area-inset-top));padding:4px 12px 5px 5px}
+  #portraitWrap{width:38px;height:38px}
+  #heroName{font-size:12px;line-height:1.15}
+  .bar{width:84px;height:8px;margin-top:2px}
+  #power{font-size:10.5px;margin-top:2px;padding:0 7px;line-height:16px}
+  #topRight{top:calc(6px + env(safe-area-inset-top));gap:4px}
+  #goldPill{font-size:11.5px;padding:1px 9px}
+  #minimap{width:54px;height:54px}
+  #regionLabel{font-size:10.5px;padding:1px 7px}
+  /* attack order below profile (profile bottom ~88px), narrower + shorter */
+  #atbWrap{top:calc(94px + env(safe-area-inset-top));width:min(190px,28vw);padding:3px 7px 2px}
+  #atbLabel{font-size:9.5px;line-height:1.2}
+  #atbTrack{height:18px;margin-top:8px}
+  .atbUnit,.atbUnit .atbIcon{width:18px;height:18px}
+  #atbNext{font-size:9.5px;margin-top:1px;line-height:1.2}
+  /* left/right round buttons balanced 44px, aligned bottom row */
+  .skillBtn{width:44px;height:44px}
+  #battleBtns{bottom:calc(60px + env(safe-area-inset-bottom));gap:6px;
+    right:calc(8px + env(safe-area-inset-right))}
+  #battleLeft{bottom:calc(60px + env(safe-area-inset-bottom));gap:6px;flex-direction:row;
+    left:calc(8px + env(safe-area-inset-left))}
+  #battleLeft .smallBtn{width:44px;height:44px;min-width:44px;min-height:44px;font-size:10px}
+  #autoHuntHud{width:44px;height:44px;min-width:44px;min-height:44px;font-size:10px;
+    bottom:calc(110px + env(safe-area-inset-bottom))}
+  body.battle #toast{bottom:calc(112px + env(safe-area-inset-bottom));max-width:38vw}
+  body.battle #fpsMeter{bottom:calc(162px + env(safe-area-inset-bottom))}
+  #questChip{bottom:calc(60px + env(safe-area-inset-bottom));max-width:200px;padding:5px 10px}
+}
+</style>
+<style>
+/* r93 close buttons: all top-right (item sheet close was overridden to
+   position:relative by the compact-button block and flowed to the left) */
+#modalTitle{flex:1;min-width:0}
+#modalClose{margin-left:auto;flex:none}
+#itemSheetClose{position:absolute;right:8px;top:8px;left:auto;margin:0;z-index:2}
 </style>
