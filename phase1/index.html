@@ -1035,4 +1035,63 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 .skillDetail .row{display:flex;gap:8px;margin-top:9px}
 .skillDetail .bigBtn{flex:1;height:42px;font-size:14px;border-radius:21px;padding:0 10px}
 @media (max-width:340px){.treeNode b{font-size:11px}.treeIc{width:40px;height:40px}}
+
+  /* r105 bag: equipment first, compact potion strip, bigger icons */
+  .invGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px}
+  .invCell{aspect-ratio:auto;padding:3px 1px 2px;border-radius:10px}
+  .invCell .itemIc,.invCell .itemIc svg{width:42px;height:42px}
+  .invCell .nm{font-size:9px}
+  .equipMini{min-height:52px}.equipMini .itemIc,.equipMini .itemIc svg{width:34px;height:34px}
+  .bagControls{margin-top:5px}.bagControls select{height:38px}.bagControls .autoBtn{min-height:38px}
+  .setLine{margin-top:4px;padding:2px 8px}.setLine button{min-height:30px}
+  .potionStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}
+  .potionMini{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.5);border:1.5px solid rgba(138,109,47,.45);border-radius:10px;padding:3px 5px;min-width:0}
+  .potionMini .potionIc svg{width:26px;height:26px;display:block}
+  .potionMini .potionNm{font-size:10.5px;font-weight:900;line-height:1.15;display:flex;flex-direction:column;min-width:0}
+  .potionMini .potionNm small{font-size:9.5px;font-weight:700;color:#6d5a34}
+  .potionBtns{display:flex;flex-direction:column;gap:2px;margin-left:auto}
+  .potionBtns button{min-height:22px;padding:0 6px;font-size:10px;font-weight:900;border-radius:7px;border:1.5px solid var(--brass2);background:rgba(255,255,255,.75);color:var(--ink);cursor:pointer}
+  .potionBtns button:disabled{opacity:.45}
+  @media (max-width:340px){.invGrid{grid-template-columns:repeat(5,minmax(0,1fr))}.invCell .itemIc,.invCell .itemIc svg{width:36px;height:36px}}
+
+  /* r106 all menus fit 70dvh: compress scroll */
+  #modalBody{padding:6px 9px 8px}
+  .tabs{margin-bottom:4px;padding:4px 0 4px}
+  .tabBtn{min-height:32px}
+  .itemRow{padding:5px 8px;margin-top:4px;line-height:1.3}
+  .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 235px) * var(--ar,0.75)))}
+  .mapObjective{margin-bottom:4px}
+  .treeNode{padding:3px 2px}
+  .skillTree p{margin:3px 0 1px;font-size:11.5px}
+  @media (max-height:760px){
+    .split .slot{min-height:38px;padding:3px 5px}
+    .split .row .bigBtn{height:36px;min-height:36px;font-size:13px}
+    .split .statGrid{font-size:11.5px;gap:3px 7px}
+    .classPick{min-height:58px}.classPick img{height:24px}
+    .growthNode{padding:3px 5px;font-size:10.5px}
+    .invCell .itemIc,.invCell .itemIc svg{width:36px;height:36px}
+    .equipMini{min-height:44px}.equipMini .itemIc,.equipMini .itemIc svg{width:28px;height:28px}
+    .compCard img{width:36px;height:42px}
+    .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 215px) * var(--ar,0.75)))}
+  }
+
+  .treeIc{width:40px;height:40px}.treeNode.capstone .treeIc{width:46px;height:46px}
+  .treeConnector{height:12px}
+  @media (max-height:760px){.treeIc{width:34px;height:34px}.treeNode.capstone .treeIc{width:40px;height:40px}.treeConnector{height:8px}.treeNode b{font-size:11px}}
+
+  .treeLink{height:12px}.treeBranch{padding:5px 3px 6px}.treeBranchName{margin-top:4px}
+  .skillDetail{margin-top:6px;padding:7px 9px}.skillDetail .row{margin-top:6px}.skillDetail .bigBtn{height:36px}
+  .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 265px) * var(--ar,0.75)))}
+  @media (max-height:760px){
+    .treeLink{height:8px}.skillTop{font-size:12px}
+    .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 245px) * var(--ar,0.75)))}
+    .split{gap:6px}.split .slotGrid{gap:4px;margin-top:3px}
+    .classEntries .equipBtn{min-height:30px}
+  }
+
+  @media (max-height:760px){
+    .invCell .itemIc,.invCell .itemIc svg{width:32px;height:32px}
+    .treeNode{padding:2px 1px}.rankDots i{width:6px;height:6px}
+    .split .row{gap:4px}.split .row .bigBtn{height:32px;min-height:32px}
+  }
 </style>

@@ -1737,12 +1737,15 @@ class GameScene extends Phaser.Scene {
       body = `<path d="M15 4 L5 10 L10 21 V44 H38 V21 L43 10 L33 4 A9 7 0 0124 11 A9 7 0 0115 4 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
         <path d="M10 21 L24 28 L38 21 M24 28 V44" fill="none" stroke="${d}" stroke-width="2" opacity=".8"/>
         <path d="M12 38 h24" stroke="${d}" stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M13 13 L11 34" stroke="#fff" stroke-width="2.6" opacity=".4" stroke-linecap="round"/>${emblem(24, 25)}`;
+        <path d="M13 13 L11 34" stroke="#fff" stroke-width="2.6" opacity=".4" stroke-linecap="round"/>
+        <path d="M4 12 a7 6 0 0 1 11-4 l-1 9 a7 6 0 0 1-10-5 Z" fill="${d}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M44 12 a7 6 0 0 0-11-4 l1 9 a7 6 0 0 0 10-5 Z" fill="${d}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>${emblem(24, 25)}`;
       if (motif === 'stitch') body += `<path d="M13 13 l5 5 M35 13 l-5 5" stroke="${a}" stroke-width="2.2" stroke-linecap="round"/>`;
       if (motif === 'moss') body += `<circle cx="13" cy="15" r="4" fill="${a}" stroke="${O}" stroke-width="1.3"/><circle cx="36" cy="35" r="3.6" fill="${a}" stroke="${O}" stroke-width="1.3"/>`;
     } else if (kind === 'boots') {
-      body = `<path d="M14 4 h15 v21 l14 7 v11 H6 v-10 l8-7 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
-        <rect x="12" y="3" width="19" height="8" rx="3" fill="${motif === 'fur' ? '#f4fbff' : d}" stroke="${O}" stroke-width="1.8"/>
+      body = `<path d="M6 8 h11 v17 l10 6 v10 H1 v-9 l5-6 Z" fill="${d}" stroke="${O}" stroke-width="2" stroke-linejoin="round" opacity=".75"/>
+        <path d="M17 4 h15 v21 l14 7 v11 H9 v-10 l8-7 Z" fill="url(#${gid})" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="15" y="3" width="19" height="8" rx="3" fill="${motif === 'fur' ? '#f4fbff' : d}" stroke="${O}" stroke-width="1.8"/>
         <path d="M6 43 h37" stroke="${O}" stroke-width="4.6" stroke-linecap="round"/>
         <path d="M14 17 h15 M14 24 h15" stroke="${a}" stroke-width="2.6" stroke-linecap="round"/>
         <path d="M17 13 v16" stroke="#fff" stroke-width="2.4" opacity=".4" stroke-linecap="round"/>`;
@@ -1778,7 +1781,7 @@ class GameScene extends Phaser.Scene {
       : grade === '신화' ? `<path d="M6 37.8 L7.5 40.5 L10.4 42 L7.5 43.5 L6 46.2 L4.5 43.5 L1.6 42 L4.5 40.5 Z" fill="${aura}" stroke="${O}" stroke-width="1.2" stroke-linejoin="round"/>` : '';
     const sparkle = (grade === '전설' || grade === '신화' || grade === '영웅')
       ? `<path d="M40 6 l1.4 3.6 3.6 1.4 -3.6 1.4 L40 16 l-1.4-3.6 -3.6-1.4 3.6-1.4 Z" fill="#fff3c4" opacity=".95"/><path d="M8 12 l1 2.6 2.6 1 -2.6 1 L8 19.2 7 16.6 4.4 15.6 7 14.6 Z" fill="#fff" opacity=".8"/>` : '';
-    return `<svg viewBox="0 0 48 48" aria-hidden="true">${defs}${glow}${shadow}${body}${sparkle}${gradeMark}</svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">${defs}${glow}<rect x="1.6" y="1.6" width="44.8" height="44.8" rx="9" fill="none" stroke="${aura || 'rgba(255,255,255,.28)'}" stroke-width="1.6" opacity=".8"/><ellipse cx="17" cy="9" rx="13" ry="6" fill="#fff" opacity=".14"/>${shadow}<g transform="translate(-2.4,-2.6) scale(1.1)">${body}</g>${sparkle}${gradeMark}</svg>`;
   }
   // Potion bottle icons: distinct silhouettes per kind (round belly / tall
   // flask / ornate large bottle), glass highlight, liquid gradient, bubbles.
@@ -2984,7 +2987,6 @@ class GameScene extends Phaser.Scene {
     this.showModal('가방 · 장비', `
       ${this.battleNoticeHtml()}
       <div class="bagTop"><span>골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence}</span><span>보유 ${this.save.items.length}개${this.bagFilter !== 'all' ? ` · 표시 ${items.length}개` : ''}</span></div>
-      <div class="bagSectionLabel">장착 중</div>
       <div class="equipSummary">${slots}</div>
       <div class="setLine"><span>세트: ${setSummary}</span><button id="setToggle">${this.bagSetOpen ? '접기' : '자세히'}</button></div>
       ${this.bagSetOpen && setDetail ? `<div class="setDetail">${setDetail}</div>` : ''}
@@ -2993,14 +2995,13 @@ class GameScene extends Phaser.Scene {
         <select id="bagSortSel" aria-label="장비 정렬">${sortOptions}</select>
         <button class="autoBtn" id="autoEquipBtn">자동 장착</button>
       </div>
-      <div class="bagSectionLabel">소모품 · 물약</div><div class="potionRow">${CONSUMABLES.filter(c => this.save.level >= c.unlockLevel || this.potionCount(c.id) > 0).map(c => `
-        <div class="potionCell">
+      <div class="invGrid">${cells}</div>
+      <div class="potionStrip">${CONSUMABLES.filter(c => this.save.level >= c.unlockLevel || this.potionCount(c.id) > 0).map(c => `
+        <div class="potionMini">
           <span class="potionIc">${this.potionIconSvg(c.id)}</span>
-          <span class="potionNm">${c.name}<small>${c.desc} · ${this.potionCount(c.id)}개</small></span>
-          <button class="potionUse" data-potion-use="${c.id}" ${this.potionCount(c.id) > 0 ? '' : 'disabled'}>사용</button>
-          <button class="potionBuy" data-potion-buy="${c.id}">${c.price}G 구매</button>
-        </div>`).join('')}${this.save.level < 20 ? '<p class="lockedHint">🔒 상급 체력 물약은 Lv.20 해금</p>' : ''}</div>
-      <div class="bagSectionLabel">보유 장비</div><div class="invGrid">${cells}</div>`);
+          <span class="potionNm">${c.name.replace(' 물약','')}<small>${this.potionCount(c.id)}개</small></span>
+          <span class="potionBtns"><button class="potionUse" data-potion-use="${c.id}" ${this.potionCount(c.id) > 0 ? '' : 'disabled'}>사용</button><button class="potionBuy" data-potion-buy="${c.id}">${c.price}G</button></span>
+        </div>`).join('')}${this.save.level < 20 ? '<p class="lockedHint">🔒 상급 체력 물약 Lv.20 해금</p>' : ''}</div>`);
     document.querySelectorAll('[data-potion-use]').forEach(b => { (b as HTMLButtonElement).onclick = () => { if (this.usePotion((b as HTMLElement).dataset.potionUse!)) this.showBagPanel(); }; });
     document.querySelectorAll('[data-potion-buy]').forEach(b => { (b as HTMLButtonElement).onclick = () => this.buyPotion((b as HTMLElement).dataset.potionBuy!); });
     ($('bagFilterSel') as HTMLSelectElement).onchange = (e) => { this.bagFilter = (e.target as HTMLSelectElement).value; this.hideItemSheet(); this.selectedItemUid = null; this.showBagPanel(); }; // QA: 필터 밖 상세 잔류 방지
