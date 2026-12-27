@@ -1618,15 +1618,30 @@ button:focus-visible,[tabindex]:focus-visible{
 <style>.skillTreeScroll{overflow-x:hidden}</style>
 <style>@media (max-width:380px){.treeLines{width:100%}}</style>
 <style>
-/* r118 world map scroll (user: 지도는 스크롤 생겨야겠다): 13 regions
-   (Lv.200) get a tall inner canvas inside a vertically scrolling wrap;
-   detail panel stays fixed below, node spacing ~74px so labels breathe. */
+/* r119 world map aspect fix (user: 그냥 늘린거잖아): r118 forced the
+   3:4 artwork into a fixed 980px-tall box, stretching it ~2.1x vertically.
+   The inner canvas now owns the ratio: width 100% + aspect-ratio 5/14
+   (1080x3024 logical), height derived from width at every viewport, so
+   x/y scales stay equal while the wrap scrolls. No fixed pixel height. */
 #modalBody:has(.mapWrap.world) .mapWrap.world{overflow-y:auto;overflow-x:hidden;
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin}
-.worldMapInner{position:relative;width:100%;height:980px;min-height:100%}
+.worldMapInner{position:relative;width:100%;aspect-ratio:5/14}
 .worldMapInner canvas{position:absolute;inset:0;width:100%;height:100%}
-@media (orientation:landscape) and (max-height:500px){
-  .worldMapInner{height:900px}
-}
 </style>
 <style>.mapWrap.world .mapNodeLabel{max-width:152px}</style>
+<style>
+/* r119 stage-1 B pilot (Miniature Adventure): ivory panel + navy/gold map
+   chrome; landscape keeps the scroll map at portrait-like width so
+   landmarks stay miniature instead of ballooning across the row layout. */
+#modal.mapModal{border-color:var(--accent-brass,#c9a24d)}
+.mapWrap.world,.mapWrap.region{border-color:#8a6d2f;
+  box-shadow:inset 0 0 0 2px rgba(255,247,221,.55),0 4px 14px rgba(58,44,20,.28)}
+.mapDetail{background:linear-gradient(180deg,#fff7dd,#f3e3b8)}
+@media (orientation:landscape) and (max-height:500px){
+  #modalBody:has(.mapWrap.world) .mapLayout{min-height:0}
+  #modalBody:has(.mapWrap.world) .mapCol{flex:0 1 340px;margin:0 auto;
+    height:100%;min-height:0}
+  #modalBody:has(.mapWrap.world) .mapWrap.world{width:100%;flex:1;min-height:0}
+  #modalBody:has(.mapWrap.world) .mapDetail{flex:1 1 240px}
+}
+</style>

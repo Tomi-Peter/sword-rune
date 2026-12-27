@@ -30,17 +30,28 @@ import compKai from '../../assets/hero-sorcerer.webp?url';
 import npcGirl from '../../assets/npc-girl.webp?url';
 import compSomi from '../../assets/comp-somi-bichon.webp?url';
 import foeSlime from '../../assets/foe-slime.webp?url';
+import foeSlimeB from '../../assets/foe-slime-b.webp?url';
 import foeShroom from '../../assets/foe-shroom.webp?url';
+import foeShroomB from '../../assets/foe-shroom-b.webp?url';
 import foeWolf from '../../assets/foe-wolf.webp?url';
+import foeWolfB from '../../assets/foe-wolf-b.webp?url';
 import bossEnt from '../../assets/boss-ent.webp?url';
+import bossEntB from '../../assets/boss-ent-b.webp?url';
 import foeGoblin from '../../assets/foe-goblin.webp?url';
+import foeGoblinB from '../../assets/foe-goblin-b.webp?url';
 import foePlant from '../../assets/foe-plant.webp?url';
+import foePlantB from '../../assets/foe-plant-b.webp?url';
 import foeSkeleton from '../../assets/foe-skeleton.webp?url';
+import foeSkeletonB from '../../assets/foe-skeleton-b.webp?url';
 import bossGolem from '../../assets/boss-golem.webp?url';
+import bossGolemB from '../../assets/boss-golem-b.webp?url';
 import bossLich from '../../assets/boss-lich.webp?url';
 import bossIceGolem from '../../assets/boss-ice-golem.webp?url';
+import bossIceGolemB from '../../assets/boss-ice-golem-b.webp?url';
 import bossSandLich from '../../assets/boss-sand-lich.webp?url';
+import bossSandLichB from '../../assets/boss-sand-lich-b.webp?url';
 import bossAbyss from '../../assets/boss-abyss.webp?url';
+import bossAbyssB from '../../assets/boss-abyss-b.webp?url';
 import objCottage from '../../assets/obj-cottage.webp?url';
 import objLighthouse from '../../assets/obj-lighthouse.webp?url';
 import objWell from '../../assets/obj-well.webp?url';
@@ -403,9 +414,9 @@ const ANIM_FRAMES: Record<AnimState, AnimFrame[]> = {
 const ANIM_RATE: Record<AnimState, number> = {
   idle: 6, walk: 10, run: 14, attack: 12, cast: 10, skill: 12, hit: 12, dodge: 14, victory: 8, defeat: 6,
 };
-const CHAR_KEYS = new Set(['hero-knight', 'hero-mage', 'hero-guardian', 'hero-archer', 'comp-ria', 'comp-kai',
-  'npc-girl', 'comp-somi', 'foe-slime', 'foe-shroom', 'foe-wolf', 'foe-goblin', 'foe-plant', 'foe-skeleton',
-  'boss-ent', 'boss-golem', 'boss-lich', 'boss-abyss', 'boss-ice-golem', 'boss-sand-lich']);
+const CHAR_KEYS = new Set(['foe-slime','foe-shroom','foe-wolf','foe-goblin','foe-plant','foe-skeleton','boss-ent','boss-golem','boss-abyss','boss-ice-golem','boss-sand-lich', 'hero-knight', 'hero-mage', 'hero-guardian', 'hero-archer', 'comp-ria', 'comp-kai',
+  'npc-girl', 'comp-somi', 'foe-slime-b', 'foe-shroom-b', 'foe-wolf-b', 'foe-goblin-b', 'foe-plant-b', 'foe-skeleton-b',
+  'boss-ent-b', 'boss-golem-b', 'boss-lich', 'boss-abyss-b', 'boss-ice-golem-b', 'boss-sand-lich-b']);
 
 class GameScene extends Phaser.Scene {
   save!: SaveState;
@@ -511,9 +522,9 @@ class GameScene extends Phaser.Scene {
     const imgs: Record<string, string> = {
       'bg-field': bgField, 'bg-forest': bgForest, 'bg-desert': bgDesert, 'bg-snow': bgSnow, 'bg-dungeon': bgDungeon, 'bg-canyon': bgCanyon, 'bg-ruins': bgRuins, 'bg-plateau': bgPlateau, 'hero-knight': heroKnight, 'hero-mage': heroMage, 'hero-guardian': heroGuardian,
       'hero-archer': heroArcher, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
-      'foe-slime': foeSlime, 'foe-shroom': foeShroom, 'foe-wolf': foeWolf, 'boss-ent': bossEnt,
-      'foe-goblin': foeGoblin, 'foe-plant': foePlant, 'foe-skeleton': foeSkeleton,
-      'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-ice-golem': bossIceGolem, 'boss-sand-lich': bossSandLich,
+      'foe-slime': foeSlime, 'foe-slime-b': foeSlimeB, 'foe-shroom': foeShroom, 'foe-shroom-b': foeShroomB, 'foe-wolf': foeWolf, 'foe-wolf-b': foeWolfB, 'boss-ent': bossEnt, 'boss-ent-b': bossEntB,
+      'foe-goblin': foeGoblin, 'foe-goblin-b': foeGoblinB, 'foe-plant': foePlant, 'foe-plant-b': foePlantB, 'foe-skeleton': foeSkeleton, 'foe-skeleton-b': foeSkeletonB,
+      'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich': bossSandLich, 'boss-sand-lich-b': bossSandLichB,
       'obj-cottage': objCottage, 'obj-lighthouse': objLighthouse, 'obj-well': objWell,
       'obj-signpost': objSignpost, 'obj-pine': objPine, 'obj-tree': objTree, 'obj-bush': objBush,
       'obj-rock': objRock, 'obj-flowers': objFlowers, 'obj-mushroom': objMushroom,
@@ -788,8 +799,14 @@ class GameScene extends Phaser.Scene {
     sprite.setData('targetH', targetH);
     sprite.setScale(targetH / (sprite.height * frac));
   }
-  makeChar(key: string, x: number, y: number, targetH: number,
+  resolveSpriteKey(key: string): string {
+    // Batch1 fallback: a missing -b texture falls back to the legacy sprite.
+    if (key.endsWith('-b') && !this.textures.exists(key)) return key.slice(0, -2);
+    return key;
+  }
+  makeChar(rawKey: string, x: number, y: number, targetH: number,
            states: AnimState[] = ['idle', 'walk', 'run', 'attack', 'cast', 'skill', 'hit', 'dodge', 'victory', 'defeat']): Phaser.GameObjects.Sprite {
+    const key = this.resolveSpriteKey(rawKey);
     this.ensureAnims(key, states);
     const sprite = this.add.sprite(x, y, `${key}-idle-f0`).setOrigin(0.5, 1);
     sprite.setData('charKey', key);
@@ -948,11 +965,11 @@ class GameScene extends Phaser.Scene {
     // ---- POIs ----
     this.addPoi('npc', 455, 965, 'npc-girl', 78, '리아');
     this.addPoi('lighthouse', 845, 655, 'prop-portal', 1, '룬 등대').sprite.setVisible(false);
-    this.addPoi('monster', 720, 1280, 'foe-slime', 62, '이끼 슬라임', 'slime', 2);
-    this.addPoi('monster', 430, 1520, 'foe-shroom', 70, '버섯 요정', 'shroom', 2);
-    this.addPoi('monster', 980, 1620, 'foe-wolf', 76, '초원 늑대', 'wolf', 2);
-    this.addPoi('monster', 330, 1880, 'foe-slime', 62, '이끼 슬라임', 'slime', 3);
-    this.addPoi('boss', 1075, 815, 'boss-ent', 175, '등대 수호자', 'boss', 1);
+    this.addPoi('monster', 720, 1280, 'foe-slime-b', 62, '이끼 슬라임', 'slime', 2);
+    this.addPoi('monster', 430, 1520, 'foe-shroom-b', 70, '버섯 요정', 'shroom', 2);
+    this.addPoi('monster', 980, 1620, 'foe-wolf-b', 76, '초원 늑대', 'wolf', 2);
+    this.addPoi('monster', 330, 1880, 'foe-slime-b', 62, '이끼 슬라임', 'slime', 3);
+    this.addPoi('boss', 1075, 815, 'boss-ent-b', 175, '등대 수호자', 'boss', 1);
     this.addPoi('chest', 240, 1980, 'prop-chest', 72, '보물상자', undefined, 1, { id: 'meadow' });
     this.addPoi('statue', 700, 1960, 'prop-statue', 110, '여신상');
     // ---- Phase 3 regions: environment, monsters, bosses, events ----
@@ -973,11 +990,11 @@ class GameScene extends Phaser.Scene {
     tinted('obj-pine', 240, 3320, 185, 38, 0x7fd69a); tinted('obj-rock', 1260, 3340, 110, 50, 0x8fb8a0);
     tinted('obj-flowers', 620, 3180, 90, 0, 0xb8ffd0);
     this.addPoi('npc', 560, 2580, 'npc-girl', 78, '숲지기 노아', undefined, 1, { id: 'noa', npcName: '숲지기 노아', tint: 0xb8ffc4 });
-    this.addPoi('monster', 420, 2820, 'foe-plant', 78, '숲 식인꽃', 'forestPlant', 2);
-    this.addPoi('monster', 1050, 2920, 'foe-goblin', 76, '숲 고블린', 'forestGoblin', 2);
-    this.addPoi('monster', 650, 3180, 'foe-wolf', 82, '그림자 늑대', 'forestWolf', 2);
-    this.addPoi('monster', 1240, 2720, 'foe-goblin', 88, '★ 정예 숲 고블린', 'forestGoblin', 1, { elite: true });
-    this.addPoi('boss', 780, 3280, 'boss-ent', 190, '숲의 고대 엔트', 'forestBoss', 1);
+    this.addPoi('monster', 420, 2820, 'foe-plant-b', 78, '숲 식인꽃', 'forestPlant', 2);
+    this.addPoi('monster', 1050, 2920, 'foe-goblin-b', 76, '숲 고블린', 'forestGoblin', 2);
+    this.addPoi('monster', 650, 3180, 'foe-wolf-b', 82, '그림자 늑대', 'forestWolf', 2);
+    this.addPoi('monster', 1240, 2720, 'foe-goblin-b', 88, '★ 정예 숲 고블린', 'forestGoblin', 1, { elite: true });
+    this.addPoi('boss', 780, 3280, 'boss-ent-b', 190, '숲의 고대 엔트', 'forestBoss', 1);
     this.addPoi('chest', 250, 3420, 'prop-chest', 72, '숲 보물상자', undefined, 1, { id: 'forest' });
     this.addPoi('event', 1220, 3180, 'obj-tree', 105, '빛나는 고목', undefined, 1, { id: 'forest_tree', tint: 0x9fffe0 });
     this.addPoi('gather', 330, 3060, 'obj-mushroom', 72, '룬 버섯 채집', undefined, 1, { id: 'forest_gather', tint: 0x9fffe0 });
@@ -987,11 +1004,11 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 1180, 4220, 145, 64, 0xffcf87); tinted('obj-bush', 300, 4380, 85, 0, 0xd9a95c);
     tinted('obj-signpost', 620, 4020, 100, 14, 0xffe0a3); tinted('obj-flowers', 900, 4420, 80, 0, 0xffd28a);
     this.addPoi('npc', 560, 3760, 'npc-girl', 78, '유적학자 세라', undefined, 1, { id: 'sera', npcName: '유적학자 세라', tint: 0xffd9a0 });
-    this.addPoi('monster', 430, 4020, 'foe-goblin', 78, '모래 고블린', 'desertGoblin', 2);
-    this.addPoi('monster', 1080, 4100, 'foe-skeleton', 82, '유적 해골병', 'desertSkeleton', 2);
-    this.addPoi('monster', 650, 4380, 'foe-plant', 86, '선인장 식인꽃', 'desertPlant', 2);
-    this.addPoi('monster', 1280, 3920, 'foe-skeleton', 94, '★ 정예 유적 해골병', 'desertSkeleton', 1, { elite: true });
-    this.addPoi('boss', 780, 4450, 'boss-sand-lich', 185, '모래무덤 리치', 'desertBoss', 1);
+    this.addPoi('monster', 430, 4020, 'foe-goblin-b', 78, '모래 고블린', 'desertGoblin', 2);
+    this.addPoi('monster', 1080, 4100, 'foe-skeleton-b', 82, '유적 해골병', 'desertSkeleton', 2);
+    this.addPoi('monster', 650, 4380, 'foe-plant-b', 86, '선인장 식인꽃', 'desertPlant', 2);
+    this.addPoi('monster', 1280, 3920, 'foe-skeleton-b', 94, '★ 정예 유적 해골병', 'desertSkeleton', 1, { elite: true });
+    this.addPoi('boss', 780, 4450, 'boss-sand-lich-b', 185, '모래무덤 리치', 'desertBoss', 1);
     this.addPoi('chest', 250, 4580, 'prop-chest', 72, '유적 보물상자', undefined, 1, { id: 'desert' });
     this.addPoi('event', 1240, 4380, 'obj-rock', 105, '태양 비석', undefined, 1, { id: 'desert_stone', tint: 0xffd28a });
     this.addPoi('gather', 330, 4240, 'obj-flowers', 72, '사막 꽃 채집', undefined, 1, { id: 'desert_gather', tint: 0xffc46b });
@@ -1001,11 +1018,11 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 300, 5380, 125, 56, 0xe8f7ff); tinted('obj-tree', 1240, 5420, 170, 40, 0xd9f3ff);
     tinted('obj-bush', 620, 5220, 85, 0, 0xeaf9ff); tinted('obj-flowers', 980, 5560, 80, 0, 0xbfe9ff);
     this.addPoi('npc', 560, 4940, 'npc-girl', 78, '설원 안내자 루미', undefined, 1, { id: 'rumi', npcName: '설원 안내자 루미', tint: 0xd9f3ff });
-    this.addPoi('monster', 430, 5200, 'foe-wolf', 84, '설원 늑대', 'snowWolf', 2);
-    this.addPoi('monster', 1080, 5280, 'foe-skeleton', 84, '얼어붙은 해골병', 'snowSkeleton', 2);
-    this.addPoi('monster', 650, 5540, 'foe-shroom', 80, '서리 버섯 요정', 'snowShroom', 2);
-    this.addPoi('monster', 1280, 5100, 'foe-wolf', 96, '★ 정예 설원 늑대', 'snowWolf', 1, { elite: true });
-    this.addPoi('boss', 780, 5620, 'boss-ice-golem', 200, '빙결 골렘', 'snowBoss', 1);
+    this.addPoi('monster', 430, 5200, 'foe-wolf-b', 84, '설원 늑대', 'snowWolf', 2);
+    this.addPoi('monster', 1080, 5280, 'foe-skeleton-b', 84, '얼어붙은 해골병', 'snowSkeleton', 2);
+    this.addPoi('monster', 650, 5540, 'foe-shroom-b', 80, '서리 버섯 요정', 'snowShroom', 2);
+    this.addPoi('monster', 1280, 5100, 'foe-wolf-b', 96, '★ 정예 설원 늑대', 'snowWolf', 1, { elite: true });
+    this.addPoi('boss', 780, 5620, 'boss-ice-golem-b', 200, '빙결 골렘', 'snowBoss', 1);
     this.addPoi('chest', 250, 5760, 'prop-chest', 72, '설원 보물상자', undefined, 1, { id: 'snow' });
     this.addPoi('event', 1240, 5560, 'obj-rock', 105, '얼음 거울', undefined, 1, { id: 'snow_mirror', tint: 0xbfe9ff });
     this.addPoi('gather', 330, 5420, 'obj-mushroom', 72, '서리 약초 채집', undefined, 1, { id: 'snow_gather', tint: 0xc9f7ff });
@@ -1015,11 +1032,11 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 1220, 6600, 150, 66, 0x7d6aa8); tinted('obj-stump', 300, 6760, 95, 34, 0x9a86c9);
     tinted('obj-bush', 620, 6400, 85, 0, 0x6b4fa1);
     this.addPoi('npc', 560, 6120, 'npc-girl', 78, '심연 기록자 이브', undefined, 1, { id: 'eve', npcName: '심연 기록자 이브', tint: 0xc9a7ff });
-    this.addPoi('monster', 430, 6380, 'foe-skeleton', 88, '심연 해골기사', 'dungeonSkeleton', 2);
-    this.addPoi('monster', 1080, 6460, 'foe-goblin', 82, '룬 고블린', 'dungeonGoblin', 2);
-    this.addPoi('monster', 650, 6720, 'foe-plant', 92, '심연 식인꽃', 'dungeonPlant', 2);
-    this.addPoi('monster', 1280, 6280, 'foe-skeleton', 100, '★ 정예 심연 해골기사', 'dungeonSkeleton', 1, { elite: true });
-    this.addPoi('boss', 780, 6790, 'boss-abyss', 205, '심연의 룬 군주', 'dungeonBoss', 1);
+    this.addPoi('monster', 430, 6380, 'foe-skeleton-b', 88, '심연 해골기사', 'dungeonSkeleton', 2);
+    this.addPoi('monster', 1080, 6460, 'foe-goblin-b', 82, '룬 고블린', 'dungeonGoblin', 2);
+    this.addPoi('monster', 650, 6720, 'foe-plant-b', 92, '심연 식인꽃', 'dungeonPlant', 2);
+    this.addPoi('monster', 1280, 6280, 'foe-skeleton-b', 100, '★ 정예 심연 해골기사', 'dungeonSkeleton', 1, { elite: true });
+    this.addPoi('boss', 780, 6790, 'boss-abyss-b', 205, '심연의 룬 군주', 'dungeonBoss', 1);
     this.addPoi('chest', 250, 6920, 'prop-chest', 72, '심연 보물상자', undefined, 1, { id: 'dungeon' });
     this.addPoi('event', 1240, 6720, 'obj-rock', 110, '심연 룬석', undefined, 1, { id: 'dungeon_rune', tint: 0xc9a7ff });
     this.addPoi('gather', 330, 6580, 'obj-rock', 72, '심연 수정 채집', undefined, 1, { id: 'dungeon_gather', tint: 0xc9a7ff });
@@ -1030,11 +1047,11 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 260, 7860, 150, 64, 0xd97a4e); tinted('obj-stump', 1280, 7900, 95, 34, 0xa85a38);
     tinted('obj-bush', 620, 7580, 85, 0, 0xc9854d); tinted('obj-flowers', 960, 7980, 80, 0, 0xffb37a);
     this.addPoi('npc', 560, 7300, 'npc-girl', 78, '협곡 탐사자 렌', undefined, 1, { id: 'ren', npcName: '협곡 탐사자 렌', tint: 0xffc9a3 });
-    this.addPoi('monster', 430, 7560, 'foe-goblin', 84, '협곡 약탈자', 'canyonGoblin', 2);
-    this.addPoi('monster', 1080, 7640, 'foe-skeleton', 90, '협곡 룬 기사', 'canyonSkeleton', 2);
-    this.addPoi('monster', 650, 7900, 'foe-plant', 94, '붉은 룬 식인꽃', 'canyonPlant', 2);
-    this.addPoi('monster', 1280, 7460, 'foe-skeleton', 102, '★ 정예 협곡 룬 기사', 'canyonSkeleton', 1, { elite: true });
-    this.addPoi('boss', 780, 7970, 'boss-golem', 215, '협곡의 룬 거신', 'canyonBoss', 1);
+    this.addPoi('monster', 430, 7560, 'foe-goblin-b', 84, '협곡 약탈자', 'canyonGoblin', 2);
+    this.addPoi('monster', 1080, 7640, 'foe-skeleton-b', 90, '협곡 룬 기사', 'canyonSkeleton', 2);
+    this.addPoi('monster', 650, 7900, 'foe-plant-b', 94, '붉은 룬 식인꽃', 'canyonPlant', 2);
+    this.addPoi('monster', 1280, 7460, 'foe-skeleton-b', 102, '★ 정예 협곡 룬 기사', 'canyonSkeleton', 1, { elite: true });
+    this.addPoi('boss', 780, 7970, 'boss-golem-b', 215, '협곡의 룬 거신', 'canyonBoss', 1);
     this.addPoi('chest', 250, 8100, 'prop-chest', 72, '협곡 보물상자', undefined, 1, { id: 'canyon' });
     this.addPoi('event', 1240, 7900, 'obj-rock', 110, '협곡 룬 비석', undefined, 1, { id: 'canyon_stone', tint: 0xffb37a });
     this.addPoi('gather', 330, 7760, 'obj-rock', 72, '협곡 룬 수정 채집', undefined, 1, { id: 'canyon_gather', tint: 0xffb37a });
@@ -1044,10 +1061,10 @@ class GameScene extends Phaser.Scene {
     tinted('obj-stump', 260, 9030, 110, 38, 0x8d7bb8); tinted('obj-rock', 1280, 9070, 150, 64, 0x7d6aa8);
     tinted('obj-bush', 620, 8750, 85, 0, 0x6b5578); tinted('obj-flowers', 960, 9150, 80, 0, 0xd8b8ff);
     this.addPoi('npc', 560, 8470, 'npc-girl', 78, '폐허 기록자 세인', undefined, 1, { id: 'sein', npcName: '폐허 기록자 세인', tint: 0xd8b8ff });
-    this.addPoi('monster', 430, 8730, 'foe-skeleton', 90, '황혼 기사 망령', 'ruinsSkeleton', 2);
-    this.addPoi('monster', 1080, 8810, 'foe-goblin', 86, '폐허 약탈자', 'ruinsGoblin', 2);
-    this.addPoi('monster', 650, 9070, 'foe-plant', 96, '황혼 룬 식인꽃', 'ruinsPlant', 2);
-    this.addPoi('monster', 1280, 8630, 'foe-skeleton', 104, '★ 정예 황혼 기사 망령', 'ruinsSkeleton', 1, { elite: true });
+    this.addPoi('monster', 430, 8730, 'foe-skeleton-b', 90, '황혼 기사 망령', 'ruinsSkeleton', 2);
+    this.addPoi('monster', 1080, 8810, 'foe-goblin-b', 86, '폐허 약탈자', 'ruinsGoblin', 2);
+    this.addPoi('monster', 650, 9070, 'foe-plant-b', 96, '황혼 룬 식인꽃', 'ruinsPlant', 2);
+    this.addPoi('monster', 1280, 8630, 'foe-skeleton-b', 104, '★ 정예 황혼 기사 망령', 'ruinsSkeleton', 1, { elite: true });
     this.addPoi('boss', 780, 9140, 'boss-lich', 220, '황혼의 폐허 군주', 'ruinsBoss', 1);
     this.addPoi('chest', 250, 9270, 'prop-chest', 72, '폐허 보물상자', undefined, 1, { id: 'ruins' });
     this.addPoi('event', 1240, 9070, 'obj-rock', 110, '황혼 룬 비석', undefined, 1, { id: 'ruins_stone', tint: 0xd8b8ff });
@@ -1058,11 +1075,11 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 260, 10200, 150, 64, 0x5a7ab8); tinted('obj-pine', 1280, 10240, 180, 38, 0xa8d8ff);
     tinted('obj-bush', 620, 9920, 85, 0, 0x3d5a8a); tinted('obj-flowers', 960, 10320, 80, 0, 0xa8d8ff);
     this.addPoi('npc', 560, 9640, 'npc-girl', 78, '별빛 관측자 루나', undefined, 1, { id: 'luna', npcName: '별빛 관측자 루나', tint: 0xa8d8ff });
-    this.addPoi('monster', 430, 9900, 'foe-skeleton', 92, '별빛 기사 망령', 'plateauSkeleton', 2);
-    this.addPoi('monster', 1080, 9980, 'foe-goblin', 88, '고원 약탈자', 'plateauGoblin', 2);
-    this.addPoi('monster', 650, 10240, 'foe-plant', 98, '별꽃 식인꽃', 'plateauPlant', 2);
-    this.addPoi('monster', 1280, 9800, 'foe-skeleton', 106, '★ 정예 별빛 기사 망령', 'plateauSkeleton', 1, { elite: true });
-    this.addPoi('boss', 780, 10310, 'boss-abyss', 225, '별의 파수꾼', 'plateauBoss', 1);
+    this.addPoi('monster', 430, 9900, 'foe-skeleton-b', 92, '별빛 기사 망령', 'plateauSkeleton', 2);
+    this.addPoi('monster', 1080, 9980, 'foe-goblin-b', 88, '고원 약탈자', 'plateauGoblin', 2);
+    this.addPoi('monster', 650, 10240, 'foe-plant-b', 98, '별꽃 식인꽃', 'plateauPlant', 2);
+    this.addPoi('monster', 1280, 9800, 'foe-skeleton-b', 106, '★ 정예 별빛 기사 망령', 'plateauSkeleton', 1, { elite: true });
+    this.addPoi('boss', 780, 10310, 'boss-abyss-b', 225, '별의 파수꾼', 'plateauBoss', 1);
     this.addPoi('chest', 250, 10440, 'prop-chest', 72, '고원 보물상자', undefined, 1, { id: 'plateau' });
     this.addPoi('event', 1240, 10240, 'obj-rock', 110, '별빛 관측 비석', undefined, 1, { id: 'plateau_stone', tint: 0xa8d8ff });
     this.addPoi('gather', 330, 10100, 'obj-rock', 72, '별결정 채집', undefined, 1, { id: 'plateau_gather', tint: 0xa8d8ff });
@@ -1105,25 +1122,25 @@ class GameScene extends Phaser.Scene {
     }
     // r86: denser field monsters (2 extra spawns per region)
     const extraSpawns: Array<[number, number, string, string, string]> = [
-      [560, 1750, 'foe-slime', '이끼 슬라임', 'slime'], [1180, 1900, 'foe-wolf', '초원 늑대', 'wolf'],
-      [520, 3050, 'foe-plant', '숲 식인꽃', 'forestPlant'], [1150, 2650, 'foe-goblin', '숲 고블린', 'forestGoblin'],
-      [540, 4250, 'foe-goblin', '모래 고블린', 'desertGoblin'], [1120, 3850, 'foe-skeleton', '유적 해골병', 'desertSkeleton'],
-      [540, 5400, 'foe-wolf', '설원 늑대', 'snowWolf'], [1120, 5020, 'foe-shroom', '서리 버섯 요정', 'snowShroom'],
-      [540, 6570, 'foe-skeleton', '심연 해골기사', 'dungeonSkeleton'], [1120, 6190, 'foe-goblin', '룬 고블린', 'dungeonGoblin'],
-      [540, 7740, 'foe-goblin', '협곡 약탈자', 'canyonGoblin'], [1120, 7360, 'foe-skeleton', '협곡 룬 기사', 'canyonSkeleton'],
-      [540, 8910, 'foe-skeleton', '황혼 기사 망령', 'ruinsSkeleton'], [1120, 8530, 'foe-goblin', '폐허 약탈자', 'ruinsGoblin'],
-      [540, 10080, 'foe-skeleton', '별빛 기사 망령', 'plateauSkeleton'], [1120, 9700, 'foe-goblin', '고원 약탈자', 'plateauGoblin'],
+      [560, 1750, 'foe-slime-b', '이끼 슬라임', 'slime'], [1180, 1900, 'foe-wolf-b', '초원 늑대', 'wolf'],
+      [520, 3050, 'foe-plant-b', '숲 식인꽃', 'forestPlant'], [1150, 2650, 'foe-goblin-b', '숲 고블린', 'forestGoblin'],
+      [540, 4250, 'foe-goblin-b', '모래 고블린', 'desertGoblin'], [1120, 3850, 'foe-skeleton-b', '유적 해골병', 'desertSkeleton'],
+      [540, 5400, 'foe-wolf-b', '설원 늑대', 'snowWolf'], [1120, 5020, 'foe-shroom-b', '서리 버섯 요정', 'snowShroom'],
+      [540, 6570, 'foe-skeleton-b', '심연 해골기사', 'dungeonSkeleton'], [1120, 6190, 'foe-goblin-b', '룬 고블린', 'dungeonGoblin'],
+      [540, 7740, 'foe-goblin-b', '협곡 약탈자', 'canyonGoblin'], [1120, 7360, 'foe-skeleton-b', '협곡 룬 기사', 'canyonSkeleton'],
+      [540, 8910, 'foe-skeleton-b', '황혼 기사 망령', 'ruinsSkeleton'], [1120, 8530, 'foe-goblin-b', '폐허 약탈자', 'ruinsGoblin'],
+      [540, 10080, 'foe-skeleton-b', '별빛 기사 망령', 'plateauSkeleton'], [1120, 9700, 'foe-goblin-b', '고원 약탈자', 'plateauGoblin'],
     ];
     for (const [x, y, tex, name, mid] of extraSpawns) this.addPoi('monster', x, y, tex, 76, name, mid, 2);
     // Later regions: more monster types (forest 4, desert/snow 5, dungeon/canyon 6, ruins 7)
     const typeSpawns: Array<[number, number, string, string, string]> = [
-      [900, 3300, 'foe-shroom', '안개 버섯 요정', 'forestShroom'],
-      [900, 4500, 'foe-wolf', '사막 늑대', 'desertWolf'], [300, 4150, 'foe-shroom', '모래 버섯 요정', 'desertShroom'],
-      [900, 5670, 'foe-goblin', '설원 약탈자', 'snowGoblin'], [300, 5320, 'foe-plant', '빙결 식인꽃', 'snowPlant'],
-      [900, 6840, 'foe-wolf', '심연 늑대', 'dungeonWolf'], [300, 6490, 'foe-shroom', '룬 버섯 요정', 'dungeonShroom'], [1150, 6680, 'foe-slime', '심연 슬라임', 'dungeonSlime'],
-      [900, 8010, 'foe-wolf', '협곡 늑대', 'canyonWolf'], [300, 7660, 'foe-shroom', '붉은 버섯 요정', 'canyonShroom'], [1150, 7850, 'foe-slime', '용암 슬라임', 'canyonSlime'],
-      [900, 9180, 'foe-wolf', '황혼 늑대', 'ruinsWolf'], [300, 8830, 'foe-shroom', '폐허 버섯 요정', 'ruinsShroom'], [1150, 9020, 'foe-slime', '황혼 슬라임', 'ruinsSlime'], [520, 9250, 'boss-ent', '황혼 고목 정령', 'ruinsEnt'],
-      [900, 10350, 'foe-wolf', '별빛 늑대', 'plateauWolf'], [300, 10000, 'foe-shroom', '별가루 버섯 요정', 'plateauShroom'], [1150, 10190, 'foe-slime', '별빛 슬라임', 'plateauSlime'], [520, 10420, 'boss-ent', '별빛 고목 정령', 'plateauEnt'], [1180, 10400, 'boss-golem', '별결정 골렘', 'plateauGolem'],
+      [900, 3300, 'foe-shroom-b', '안개 버섯 요정', 'forestShroom'],
+      [900, 4500, 'foe-wolf-b', '사막 늑대', 'desertWolf'], [300, 4150, 'foe-shroom-b', '모래 버섯 요정', 'desertShroom'],
+      [900, 5670, 'foe-goblin-b', '설원 약탈자', 'snowGoblin'], [300, 5320, 'foe-plant-b', '빙결 식인꽃', 'snowPlant'],
+      [900, 6840, 'foe-wolf-b', '심연 늑대', 'dungeonWolf'], [300, 6490, 'foe-shroom-b', '룬 버섯 요정', 'dungeonShroom'], [1150, 6680, 'foe-slime-b', '심연 슬라임', 'dungeonSlime'],
+      [900, 8010, 'foe-wolf-b', '협곡 늑대', 'canyonWolf'], [300, 7660, 'foe-shroom-b', '붉은 버섯 요정', 'canyonShroom'], [1150, 7850, 'foe-slime-b', '용암 슬라임', 'canyonSlime'],
+      [900, 9180, 'foe-wolf-b', '황혼 늑대', 'ruinsWolf'], [300, 8830, 'foe-shroom-b', '폐허 버섯 요정', 'ruinsShroom'], [1150, 9020, 'foe-slime-b', '황혼 슬라임', 'ruinsSlime'], [520, 9250, 'boss-ent-b', '황혼 고목 정령', 'ruinsEnt'],
+      [900, 10350, 'foe-wolf-b', '별빛 늑대', 'plateauWolf'], [300, 10000, 'foe-shroom-b', '별가루 버섯 요정', 'plateauShroom'], [1150, 10190, 'foe-slime-b', '별빛 슬라임', 'plateauSlime'], [520, 10420, 'boss-ent-b', '별빛 고목 정령', 'plateauEnt'], [1180, 10400, 'boss-golem-b', '별결정 골렘', 'plateauGolem'],
     ];
     for (const [x, y, tex, name, mid] of typeSpawns) this.addPoi('monster', x, y, tex, 78, name, mid, 2);
     // meadow event/gather + region portals (travel is the region gate)
@@ -2449,8 +2466,11 @@ class GameScene extends Phaser.Scene {
   }
   paintWorldMap(cv: HTMLCanvasElement): void {
     const ctx = cv.getContext('2d')!;
-    // r102: 2160x2880 backing store, 1080x1440 logical coords
-    const W = 1080, H = 1440;
+    // r119: the scroll canvas is authored at its displayed aspect ratio.
+    // 1080x3024 logical coords (5:14) match the ~350x980 CSS box, so the
+    // x/y display scales are identical and landmarks cannot stretch.
+    const W = 1080, H = 3024;
+    const zonePitch = H * 0.885 / Math.max(1, REGIONS.length - 1);
     ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     const sea = ctx.createLinearGradient(0, 0, 0, H);
@@ -2475,15 +2495,15 @@ class GameScene extends Phaser.Scene {
     // terrain zones as overlapping organic blobs in progression order
     REGIONS.forEach((r, i) => {
       const art = this.mapArt(r.id);
-      const cy = H * (0.09 + i * (0.82 / Math.max(1, REGIONS.length - 1)));
+      const cy = H * (0.055 + i * (0.885 / Math.max(1, REGIONS.length - 1)));
       const g = ctx.createRadialGradient(W * 0.5, cy, 60, W * 0.5, cy, W * 0.62);
       g.addColorStop(0, art.ground); g.addColorStop(1, art.ground2);
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.ellipse(W * (i % 2 ? 0.56 : 0.44), cy, W * 0.46, H * 0.125, (i % 2 ? -1 : 1) * 0.10, 0, 7);
+      ctx.ellipse(W * (i % 2 ? 0.56 : 0.44), cy, W * 0.46, zonePitch * 0.66, (i % 2 ? -1 : 1) * 0.10, 0, 7);
       ctx.fill();
       ctx.beginPath();
-      ctx.ellipse(W * (i % 2 ? 0.34 : 0.66), cy + H * 0.045, W * 0.30, H * 0.085, 0.2, 0, 7);
+      ctx.ellipse(W * (i % 2 ? 0.34 : 0.66), cy + zonePitch * 0.24, W * 0.30, zonePitch * 0.45, 0.2, 0, 7);
       ctx.fill();
     });
     // terrain texture + landmarks per zone
@@ -2504,12 +2524,12 @@ class GameScene extends Phaser.Scene {
     };
     REGIONS.forEach((r, i) => {
       const art = this.mapArt(r.id);
-      const cy = H * (0.09 + i * (0.82 / Math.max(1, REGIONS.length - 1)));
+      const cy = H * (0.055 + i * (0.885 / Math.max(1, REGIONS.length - 1)));
       const zr = this.seeded(1000 + i * 77);
       for (let k = 0; k < 46; k++) {
         ctx.fillStyle = k % 3 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.10)';
         ctx.beginPath();
-        ctx.ellipse(W * (0.16 + zr() * 0.68), cy + (zr() - 0.5) * H * 0.19,
+        ctx.ellipse(W * (0.16 + zr() * 0.68), cy + (zr() - 0.5) * zonePitch * 0.92,
           8 + zr() * 30, 4 + zr() * 10, zr() * 3, 0, 7);
         ctx.fill();
       }
@@ -2517,25 +2537,25 @@ class GameScene extends Phaser.Scene {
         ctx.fillStyle = 'rgba(230,245,240,.30)';
         for (let k = 0; k < 7; k++) {
           ctx.beginPath();
-          ctx.ellipse(W * (0.24 + zr() * 0.52), cy + (zr() - 0.5) * H * 0.16, 90 + zr() * 90, 15 + zr() * 12, 0, 0, 7);
+          ctx.ellipse(W * (0.24 + zr() * 0.52), cy + (zr() - 0.5) * zonePitch * 0.78, 90 + zr() * 90, 15 + zr() * 12, 0, 0, 7);
           ctx.fill();
         }
       }
       (marks[r.id] ?? ['rock', 'tree']).forEach((m, k) => {
         const x = W * (0.20 + ((k * 37 + i * 13) % 60) / 100);
-        const y = cy + ((k % 3) - 1) * H * 0.052 + (k % 2) * 14;
+        const y = cy + ((k % 3) - 1) * zonePitch * 0.27 + (k % 2) * 14;
         this.drawMapLandmark(ctx, m, x, y, m === 'lighthouse' || m === 'ruin' ? 1.9 : 1.55, art.accent);
       });
       // contour rings for terrain relief
       ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2;
       for (const rr of [0.30, 0.40, 0.50]) {
         ctx.beginPath();
-        ctx.ellipse(W * (i % 2 ? 0.56 : 0.44), cy, W * rr, H * rr * 0.27, (i % 2 ? -1 : 1) * 0.10, 0, 7);
+        ctx.ellipse(W * (i % 2 ? 0.56 : 0.44), cy, W * rr, W * rr * 0.36, (i % 2 ? -1 : 1) * 0.10, 0, 7);
         ctx.stroke();
       }
       if (!this.unlocked().includes(r.id)) {
         ctx.fillStyle = 'rgba(10,18,26,.30)';
-        ctx.beginPath(); ctx.ellipse(W * 0.5, cy, W * 0.55, H * 0.135, 0, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(W * 0.5, cy, W * 0.55, zonePitch * 0.66, 0, 0, 7); ctx.fill();
       }
     });
     // progression path through nodes (schematic, not walkability)
@@ -2554,13 +2574,13 @@ class GameScene extends Phaser.Scene {
     ctx.strokeStyle = '#e8d9ae'; ctx.lineWidth = 10; ctx.stroke(island);
     ctx.strokeStyle = 'rgba(90,64,32,.85)'; ctx.lineWidth = 3.5; ctx.stroke(island);
     // compass rose
-    ctx.save(); ctx.translate(W * 0.90, H * 0.055);
+    ctx.save(); ctx.translate(W * 0.90, H * 0.034);
     ctx.fillStyle = '#fff7dd'; ctx.strokeStyle = '#8a6d2f'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(0, 0, 34, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 48, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#b03a2e'; ctx.beginPath();
-    ctx.moveTo(0, -28); ctx.lineTo(8, 0); ctx.lineTo(-8, 0); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#3a2c14'; ctx.font = 'bold 24px Malgun Gothic, sans-serif';
-    ctx.textAlign = 'center'; ctx.fillText('N', 0, 24);
+    ctx.moveTo(0, -39); ctx.lineTo(11, 0); ctx.lineTo(-11, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3a2c14'; ctx.font = 'bold 32px Malgun Gothic, sans-serif';
+    ctx.textAlign = 'center'; ctx.fillText('N', 0, 34);
     ctx.restore();
   }
   paintRegionMap(cv: HTMLCanvasElement, region: (typeof REGIONS)[number]): void {
@@ -2659,7 +2679,7 @@ class GameScene extends Phaser.Scene {
           <span class="mapNodeLabel">${r.name}<small>${regionLevelRange(r.recommendedLevel, r.rangeLabel)}${r.id === region.id ? ' · 현재' : ''}</small></span>
         </button>`;
       }).join('');
-      mapHtml = `<div class="mapWrap world" style="--ar:0.75" aria-label="월드맵 (세로 스크롤)"><div class="worldMapInner"><canvas id="worldMap" width="2160" height="2880"></canvas>${nodes}</div></div>`;
+      mapHtml = `<div class="mapWrap world" style="--ar:0.357" aria-label="월드맵 (세로 스크롤)"><div class="worldMapInner"><canvas id="worldMap" width="1800" height="5040"></canvas>${nodes}</div></div>`;
     } else {
       const rh = region.y1 - region.y0;
       const markers = this.pois
@@ -4286,9 +4306,9 @@ class GameScene extends Phaser.Scene {
       (unit.querySelector('.atbIcon') as HTMLElement).style.borderColor = '#7ac7ff';
     });
     this.foes.forEach((f, i) => {
-      mkUnit(`atb-foe-${i}`, ({ 'foe-slime': foeSlime, 'foe-shroom': foeShroom, 'foe-wolf': foeWolf, 'boss-ent': bossEnt,
-        'foe-goblin': foeGoblin, 'foe-plant': foePlant, 'foe-skeleton': foeSkeleton,
-        'boss-golem': bossGolem, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-ice-golem': bossIceGolem, 'boss-sand-lich': bossSandLich } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
+      mkUnit(`atb-foe-${i}`, ({ 'foe-slime': foeSlime, 'foe-slime-b': foeSlimeB, 'foe-shroom': foeShroom, 'foe-shroom-b': foeShroomB, 'foe-wolf': foeWolf, 'foe-wolf-b': foeWolfB, 'boss-ent': bossEnt, 'boss-ent-b': bossEntB,
+        'foe-goblin': foeGoblin, 'foe-goblin-b': foeGoblinB, 'foe-plant': foePlant, 'foe-plant-b': foePlantB, 'foe-skeleton': foeSkeleton, 'foe-skeleton-b': foeSkeletonB,
+        'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich-b': bossSandLich } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
     });
     $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '공격 순서';
   }
