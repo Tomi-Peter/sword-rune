@@ -71,6 +71,17 @@ async def main():
               const spAfter=Object.values(s.save.skillLevels).reduce((a,b)=>a+b,0);
               s.inBattle=false; s.hideModal();
               return {atkBefore,atkAfter,investDisabled,spBefore,spAfter}}""")
+            checks[tag+'_autohunt_hud']=await page.evaluate("""async()=>{const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+              const b=document.getElementById('autoHuntHud'); const r=b.getBoundingClientRect();
+              const before={text:b.textContent,pressed:b.getAttribute('aria-pressed'),x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)};
+              b.click(); await sleep(250);
+              const on={text:b.textContent,save:window.__game.scene.save.autoHunt,autoBattle:window.__game.scene.autoBattle};
+              b.click(); await sleep(250);
+              return {before,on,off:{text:b.textContent,save:window.__game.scene.save.autoHunt}}}""")
+            if w==390 and h==844:
+                await page.evaluate("()=>document.getElementById('autoHuntHud').click()"); await page.wait_for_timeout(400)
+                await page.screenshot(path=f'{OUT}/progressive-autohunt-hud.png')
+                await page.evaluate("()=>document.getElementById('autoHuntHud').click()")
             checks[tag+'_errors']=errs
             await ctx.close()
         await b.close()

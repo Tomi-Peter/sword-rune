@@ -1270,6 +1270,18 @@ class GameScene extends Phaser.Scene {
   // QA-034 (정책 변경 2026-12-27): equipment/skill changes are allowed in
   // battle and apply immediately (stats are computed live); party/class/
   // economy changes stay blocked. Returns true if blocked.
+  syncAutoHuntHud(): void {
+    const b = document.getElementById('autoHuntHud');
+    if (b) { b.textContent = `자동사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}`;
+      b.classList.toggle('on', this.save.autoHunt); b.setAttribute('aria-pressed', String(this.save.autoHunt)); }
+  }
+  toggleAutoHunt(): void {
+    this.save.autoHunt = !this.save.autoHunt;
+    if (this.save.autoHunt) { this.autoBattle = true; this.save.autoBattle = true;
+      const ab = document.getElementById('autoBtn'); if (ab) ab.textContent = '오토 ON'; }
+    this.persist(); this.syncAutoHuntHud();
+    this.toast(this.save.autoHunt ? '자동 사냥 시작 (전투 오토 ON)' : '자동 사냥 중지');
+  }
   battleLocked(action: string): boolean {
     if (!this.inBattle) return false;
     this.toast(`전투 중에는 ${action} 변경 불가 · 전투 종료 후 적용 가능`);
@@ -1452,6 +1464,8 @@ class GameScene extends Phaser.Scene {
       };
     }
     const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); }; }
+    const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => { sfx.ensure(); this.toggleAutoHunt(); };
+    this.syncAutoHuntHud();
     $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.hideModal(); };
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -2296,15 +2310,7 @@ class GameScene extends Phaser.Scene {
       this.checkIdleSettlement();
     };
     const huntBtn = document.getElementById('autoHuntBtn');
-    if (huntBtn) huntBtn.onclick = () => {
-      if (this.battleLocked('자동 사냥 설정')) return;
-      this.save.autoHunt = !this.save.autoHunt;
-      if (this.save.autoHunt) { this.autoBattle = true; this.save.autoBattle = true;
-        const ab = document.getElementById('autoBtn'); if (ab) ab.textContent = '오토 ON'; }
-      this.persist();
-      this.toast(this.save.autoHunt ? '자동 사냥 시작 (전투 오토 ON)' : '자동 사냥 중지');
-      this.showHeroPanel();
-    };
+    if (huntBtn) huntBtn.onclick = () => { this.toggleAutoHunt(); this.showHeroPanel(); };
   }
   bestItemForSlot(slot: SlotId): ItemInst | null {
     const candidates = this.save.items.filter(i => ITEMS[i.defId].slot === slot);
@@ -2822,13 +2828,7 @@ class GameScene extends Phaser.Scene {
       this.save.sound = !this.save.sound; sfx.enabled = this.save.sound;
       this.persist(); this.showSettingsPanel();
     };
-    $('autoHuntToggle').onclick = () => {
-      if (this.battleLocked('자동 사냥 설정')) return;
-      this.save.autoHunt = !this.save.autoHunt;
-      if (this.save.autoHunt) { this.autoBattle = true; this.save.autoBattle = true;
-        const ab = document.getElementById('autoBtn'); if (ab) ab.textContent = '오토 ON'; }
-      this.persist(); this.showSettingsPanel();
-    };
+    $('autoHuntToggle').onclick = () => { this.toggleAutoHunt(); this.showSettingsPanel(); };
     $('qualityToggle').onclick = () => {
       this.save.quality = this.save.quality === 'auto' ? 'high' : this.save.quality === 'high' ? 'low' : 'auto';
       this.applyQuality(); this.persist(); this.showSettingsPanel();
@@ -3581,7 +3581,7 @@ class GameScene extends Phaser.Scene {
     }
     this.huntSession.kills += defs.length; this.huntSession.gold += drop.gold; this.huntSession.exp += drop.exp;
     if (this.save.autoHunt && autoHuntShouldStop(this.save.hp / this.stats().maxHp)) {
-      this.save.autoHunt = false; this.persist();
+      this.save.autoHunt = false; this.persist(); this.syncAutoHuntHud();
       this.toast(`체력이 낮아 자동 사냥 중지 · 누적 처치 ${this.huntSession.kills} 골드 +${this.huntSession.gold}`);
       return;
     }
