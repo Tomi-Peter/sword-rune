@@ -45,3 +45,10 @@ Bronze Sword 그림은 갈색의 곧고 끝이 좁은 칼날, 회색 가드와 �
 - [ ] 기존 ID/드롭/강화/세트/저장/온라인 계약 유지. 신규 효과·경제 변경은 승인 후 소유 이슈로 분리. 구현자 PASS와 독립 VERIFIED를 구분하고 실제 결과만 PROGRESS에 누적.
 ## 동시 작업 확인 — r103
 커밋 직전 main 2b1f882의 [PROGRESS](PROGRESS.md)는 r103 아이템·물약 아이콘 재디자인을 계획 후 구현 진행 중이라고 기록한다. 장비 SVG의 입체감과 물약 병 모양 3종(가방/퀵슬롯 공용)은 Muse의 해당 작업 범위다. 이 문서는 참고 자료만 제공하며 완료 상태를 변경하거나 진행 중 자산을 덮어쓰지 않는다. 변경된 구현과 최신 develop SHA는 적용 전에 다시 확인한다.
+
+## 추가 — 가방 전체 UI 레퍼런스 (사용자 요청, 2026-12-27 KST)
+이 항목은 앞의 defId별 아이템 아트 방향을 유지하면서 가방의 화면 구성과 직접 연결한다. 별도 Phase 없음, 최신 실제 구현/r103 이후 검증은 PROGRESS와 BACKLOG를 참조.
+- **Knighthood Backpack**: [실제 화면 페이지](https://interfaceingame.com/screenshots/knighthood-backpack/) / [실제 원본 화면](https://interfaceingame.com/wp-content/uploads/knighthood/knighthood-backpack-1920x1080.png) 직접 열람. 세로 게임 영역에 4열×여러 행 정사각형 아이콘, 작은 레벨/체크/업그레이드 기호, 상단 보유량·정렬. 이름·스탯이 슬롯마다 길게 나오지 않고 그림이 가장 넓다. 바깥 검은 여백은 게임 UI가 아니다. 이 화면의 색/고유 슬롯/수치·유료 확장 복제 금지.
+- **Knighthood 장착·상세** [스크린샷](https://gamingonphone.com/guides/knighthood-beginners-guide/), [Backpack 설명](https://knighthood.wiki.gg/wiki/Backpack): 선택 품목과 상세를 분리하고 레벨·타입 정렬. **Legend of Mushroom** [실제 모바일 가방/메뉴](https://mobi.gg/de/tipps/legend-of-mushroom-anfanger-guide/): 장비 아이콘이 중심, 등급과 레벨을 모서리로 정리. 다만 광고/상점/재화·이벤트의 높은 밀도는 제외.
+- **적용**: 기존 6장착 요약 + 한 줄 활성 세트 + 짧은 필터·정렬·자동 장착, 아래 균등한 5열(좁은 폭 4열/유동) 아이콘 격자. 상세는 터치한 한 품목만(전체 이름, 공/방/HP 및 실제 장착 대비 차이, 세트, 장착/강화/분해), 기존 데이터·안전 정책 유지. +N/장착/추천 기호는 각기 다른 모서리에 소형; 무의미한 마이너스 점수 반복 제거. 모든 defId 실제 이미지 구분, 같은 defId·다른 UID는 상세 옵션 구분. 배경보다 실루엣에 시선 집중: 무기/갑옷/투구/신발/반지/목걸이별 형태·재질·지역 테마, 색상 단독 식별 금지.
+- **공통 측정값 재사용**: 가로 잘림 0, 320~412px 실제 가용폭, ≥44×44 터치. 390×844 22개 첫 화면 목표(기존 규격), 55/100/300개 목록 내부 세로 스크롤/명시적 페이지, 전체 UID 접근 가능. 닫기/필터/정렬 접근 유지; 단순 overflow:hidden으로 마지막 열 잘라 숨기는 방식 FAIL. 실제 QA-033/T56에 기록. 외부 화면은 링크만, 자체 아이콘/디자인 에셋 사용.

@@ -17,6 +17,8 @@
 6. [QA.md](QA.md) — 현재 이슈 인덱스 및 QA 상세 보고서/테스트 링크. 과거 근거는 [qa/reports/](qa/reports/)에서 확인.
 7. [MOBILE_UI_UX_REFERENCE.md](MOBILE_UI_UX_REFERENCE.md) — UI/UX 작업 및 모바일 검증의 공통 디자인·측정 규격. 작업 관련 상세 QA 보고서도 반드시 읽는다.
 
+8. [모바일 UI/UX 분야별 레퍼런스 인덱스](MOBILE_UI_UX_REFERENCE.md) 및 [REFERENCE_MEASUREMENTS.md](REFERENCE_MEASUREMENTS.md) — 해당 작업 전 6개 분야별 문서 중 소유 범위의 문서를 읽고, 사용자 확정 측정값을 유지. 기존 지도 레퍼런스도 그대로 사용.
+
 ## 단일 기준 문서 운영 (SSOT)
 - MASTER_PROMPT: 전체 기획·아키텍처·공통 개발 원칙과 실행 절차.
 - ROADMAP: Phase별 범위·소유권·작업 순서·의존성. Phase 7.1 실행 지침도 이곳에 통합.

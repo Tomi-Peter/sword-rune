@@ -3,6 +3,18 @@
 구현/검증 상태: 최신 BACKLOG.md·QA.md·PROGRESS.md 참조(이 문서는 설계 규격이며 독립 상태를 관리하지 않음). QA-032~035/T55~61 및 기존 QA-022~031과 함께 읽는다. [실기기/회귀 QA](./qa/reports/QA_MOBILE_REGRESSION_20261227.md), [모바일 실플레이 QA](./qa/reports/QA_MOBILE_PLAYTEST_20261227.md).
 목표: PC 웹 관리 화면이 아니라 모바일 RPG처럼 게임 화면과 내비게이션을 우선한다. 기존 6장비 슬롯/아이템 UID/장착/강화/분해/세트·경제·세이브·온라인 정책 유지. UI 계층 및 입력 동선만 개선. 참고 게임의 UI 외형, 이미지, 캐릭터, 이름, 레이아웃을 그대로 복제하지 않는다.
 
+## 레퍼런스 분야별 읽기 (사용자 요청, 2026-12-27 KST)
+| 분야 | 별도 레퍼런스 문서 | 대표 참고 게임 |
+|---|---|---|
+| 1. 하단 메뉴 NPC/HUD와 분리 | [BOTTOM_NAV_REFERENCE_20261227.md](BOTTOM_NAV_REFERENCE_20261227.md) | Legend of Mushroom, Postknight 2 |
+| 2. 배경 타일/그림 | [BACKGROUND_ART_REFERENCE_20261227.md](BACKGROUND_ART_REFERENCE_20261227.md) | AFK Journey, Guardian Tales |
+| 3. 월드 오브젝트 | [WORLD_OBJECT_REFERENCE_20261227.md](WORLD_OBJECT_REFERENCE_20261227.md) | Guardian Tales, AFK Journey |
+| 4. 캐릭터 창 | [CHARACTER_SCREEN_REFERENCE_20261227.md](CHARACTER_SCREEN_REFERENCE_20261227.md) | Postknight 2, Knighthood |
+| 5. 가방·아이템 | [ITEM_DESIGN_REFERENCE_20261227.md](ITEM_DESIGN_REFERENCE_20261227.md) | Knighthood, Legend of Mushroom |
+| 6. 스킬트리 | [SKILL_TREE_REFERENCE_20261227.md](SKILL_TREE_REFERENCE_20261227.md) | Tap Titans 2 + 사용자 확정 트리 |
+
+이 6개 보조 문서의 외부 화면/원본 링크와 자체 적용 제안을 각 기능 작업 전에 읽는다. 기존 [REFERENCE_MEASUREMENTS](REFERENCE_MEASUREMENTS.md)의 확정값·공통 규격·최신 PROGRESS가 우선하며 새 제안 자체가 기능 변경 또는 배포 승인은 아니다. 스킬트리 사용자 제공 이미지 상세 스펙: [SKILL_TREE_CHIIKAWA_SPEC_20261227.md](SKILL_TREE_CHIIKAWA_SPEC_20261227.md)(기존 확정 측정값과 충돌 시 확인). 지도는 기존 [MAP_DESIGN_REFERENCE](MAP_DESIGN_REFERENCE_20261227.md) 유지. 외부 고유 디자인 복제 금지.
+
 ## 1. 조사한 레퍼런스 (2026-12-27 공개 문서/스크린샷 목록 기준)
 | 게임 | 검토 근거 및 장점 | Sword & Rune에 적용할 패턴 | 제외 |
 |---|---|---|---|

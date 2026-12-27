@@ -558,3 +558,8 @@
 - 커밋: gh-pages `8b9bf27a`, develop sw 캐시 `b174f333` (새 브랜치 없음).
 - 세이브 검증: 단위 테스트 62/62. qa_r109.py FAIL 0 — QA-042 정산 ✕ 닫기→자동저장→재접속 같은 보상 재제시(+11,400G), 1회 수령, 중복 지급 0. 구 세이브(신규 필드 없음) 로드 시 진행도 보존·기본값 채움 확인. 자동저장(4초 주기 persist) localStorage 기록·재로드 유지 확인(헤드리스에서는 게임 시간 느려 실측 약 12초).
 - 상태: IMPLEMENTED/배포 완료. ChatGPT 독립 QA·실기기 확인 전 VERIFIED 아님, 릴리스 BLOCKED 유지(NET-001).
+
+### 2026-12-27 — Tomi / ChatGPT: 분야별 모바일 RPG 디자인 레퍼런스 6종 조사·문서화
+- 요청: 하단 메뉴, 배경 타일/그림, 월드 오브젝트, 캐릭터 창, 가방/아이템, 스킬트리 각각 별도 MD. [인덱스](MOBILE_UI_UX_REFERENCE.md)에 모음. 신규 BOTTOM_NAV/BACKGROUND_ART/WORLD_OBJECT/CHARACTER_SCREEN 문서 4개, 기존 ITEM_DESIGN/SKILL_TREE 보강 2개. MAP_DESIGN 유지.
+- 실제 공개 화면을 조사(예: Legend of Mushroom 하단 6아이콘, AFK Journey 동화책풍 지형, Guardian Tales 환경 오브젝트, Postknight 2 전신 상태 화면, Knighthood 4열 가방, Tap Titans 2 과거 스킬 경로). 출처 링크·관찰·독자적 적용·제외·모바일 검수 규칙 명시. 기존 r114/115 스킬트리 규격·6슬롯·7탭 등 보존. 외부 원본 자산 저장하지 않음.
+- 참고 문서만 갱신. 실제 코드·플레이·새 에셋 제작·배포/검증/Phase/백로그 상태 변경 없음. 실제 최신 빌드/실기기 및 구현 여부는 NOT_TESTED; Muse는 현재 담당 범위와 승인된 레퍼런스를 확인한 뒤 적용.
