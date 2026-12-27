@@ -215,3 +215,27 @@ describe('GP-007/QA-041 exp balance', () => {
     expect(overleveled.gold).toBe(atContent.gold);
   });
 });
+
+import { REGIONS, MONSTERS, ITEMS, REGION_DROPS, QUESTS, regionAtY } from './data';
+describe('END-001 phase8 canyon region', () => {
+  it('unlocks only after dungeon boss, old saves keep prior regions', () => {
+    const before = { forest: true, desert: true, snow: true };
+    expect(unlockedRegions(true, before)).not.toContain('canyon');
+    expect(unlockedRegions(true, { ...before, dungeon: true })).toContain('canyon');
+    expect(unlockedRegions(false, {})).toEqual(['meadow']);
+  });
+  it('region data is complete and ordered', () => {
+    const canyon = REGIONS[REGIONS.length - 1];
+    expect(canyon.id).toBe('canyon');
+    expect(canyon.recommendedLevel).toBe(20);
+    expect(regionAtY(canyon.entrance.y).id).toBe('canyon');
+    expect(MONSTERS[canyon.bossId].level).toBe(24);
+    for (const id of REGION_DROPS.canyon.boss) expect(ITEMS[id].grade).toBe('신화');
+    expect(QUESTS.some(q => q.counter === 'boss_canyon')).toBe(true);
+  });
+  it('canyon set bonus and mythic decompose', () => {
+    const b = setBonusFor({ canyon: 4 });
+    expect(b.atkPct).toBeCloseTo(0.36); expect(b.hpPct).toBeCloseTo(0.50);
+    expect(decomposeYield('신화', 0)).toBeGreaterThan(decomposeYield('전설', 0));
+  });
+});

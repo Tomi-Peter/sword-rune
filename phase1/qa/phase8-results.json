@@ -1,0 +1,68 @@
+{
+ "locked_travel": {
+  "region": "meadow",
+  "unlocked": [
+   "meadow",
+   "forest",
+   "desert",
+   "snow",
+   "dungeon"
+  ]
+ },
+ "unlocked_travel": {
+  "region": "canyon",
+  "x": 780,
+  "y": 7450,
+  "pois": [
+   "npc:ren",
+   "monster:canyonGoblin",
+   "monster:canyonSkeleton",
+   "monster:canyonPlant",
+   "monster:canyonSkeleton",
+   "boss:canyonBoss",
+   "chest:canyon",
+   "event:canyon_stone",
+   "gather:canyon_gather",
+   "statue:",
+   "portal:canyon"
+  ],
+  "objective": "룬 협곡: 협곡의 룬 거신 처치"
+ },
+ "world_map": {
+  "nodes": [
+   "meadow",
+   "forest",
+   "desert",
+   "snow",
+   "dungeon",
+   "canyon"
+  ],
+  "overflowX": 0
+ },
+ "battle": {
+  "poi": [
+   430,
+   7560
+  ]
+ },
+ "in_battle": true,
+ "after_battle": {
+  "inBattle": false,
+  "level": 26,
+  "gold": 100959,
+  "items": 1,
+  "region": "canyon"
+ },
+ "reloaded": {
+  "region": "canyon",
+  "unlocked": [
+   "meadow",
+   "forest",
+   "desert",
+   "snow",
+   "dungeon",
+   "canyon"
+  ]
+ },
+ "console_errors": []
+}

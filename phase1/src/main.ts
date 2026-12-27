@@ -5,7 +5,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
   buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
-  REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD,
+  REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL,
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, SPECIALIZATIONS, regionById, regionAtY,
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, BuildPresetId, SpecializationId } from './data';
@@ -51,7 +51,7 @@ import propChest from '../../assets/prop-chest.webp?url';
 import propStatue from '../../assets/prop-statue.webp?url';
 import propPortal from '../../assets/prop-portal.webp?url';
 
-const WORLD_W = 1560, WORLD_H = 7020;
+const WORLD_W = 1560, WORLD_H = 8190;
 const $ = (id: string) => document.getElementById(id)!;
 
 export interface ItemInst { uid: string; defId: string; plus: number; optAtk: number; optDef: number; optHp: number; }
@@ -782,10 +782,13 @@ class GameScene extends Phaser.Scene {
     const bg = this.add.image(0, 0, 'bg-field').setOrigin(0, 0).setDepth(-1000);
     bg.setDisplaySize(WORLD_W, 2340);
     // Phase 3 region terrain: one proportional crop per region (no mirrored seam)
-    const regionBg: Record<string, string> = { forest: 'bg-forest', desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon' };
+    const regionBg: Record<string, string> = { forest: 'bg-forest', desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-desert' };
     for (const region of REGIONS.slice(1)) {
       const img = this.add.image(0, region.y0, regionBg[region.id]).setOrigin(0, 0).setDepth(-1000);
       img.setDisplaySize(WORLD_W, region.y1 - region.y0);
+      // Phase 8 canyon: red-rock tint over the arid base so the region reads
+      // as a distinct sunset canyon, not a second desert.
+      if (region.id === 'canyon') img.setTint(0xe2a87e);
     }
     const startRegion = regionAtY(this.save.y);
     this.cameras.main.setBounds(0, startRegion.y0, WORLD_W, startRegion.y1 - startRegion.y0);
@@ -833,6 +836,7 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 480, 4030, 105, 48, 0xffd28a); tinted('obj-bush', 1100, 4050, 85, 0, 0xd9a95c);
     tinted('obj-pine', 470, 5200, 165, 34, 0xd9f3ff); tinted('obj-rock', 1100, 5220, 110, 50, 0xe8f7ff);
     tinted('obj-mushroom', 470, 6370, 90, 0, 0xc9a7ff); tinted('obj-rock', 1080, 6390, 120, 54, 0x8d7bb8);
+    tinted('obj-rock', 480, 7540, 130, 58, 0xe08a5a); tinted('obj-mushroom', 1090, 7560, 90, 0, 0xffb37a);
     // forest (2340-3510)
     tinted('obj-pine', 180, 2580, 190, 38, 0x7fd69a); tinted('obj-tree', 1320, 2620, 180, 40, 0x69c98a);
     tinted('obj-mushroom', 360, 2920, 95, 0, 0x9fffe0); tinted('obj-bush', 1180, 3020, 95, 0, 0x5fbf7d);
@@ -891,16 +895,30 @@ class GameScene extends Phaser.Scene {
     this.addPoi('gather', 330, 6580, 'obj-mushroom', 72, '심연 수정 채집', undefined, 1, { id: 'dungeon_gather', tint: 0xc9a7ff });
     this.addPoi('statue', 1000, 6120, 'prop-statue', 110, '심연 여신상', undefined, 1, { tint: 0xc9a7ff });
     this.addPoi('dungeon', 1240, 6220, 'prop-portal', 110, '룬 심연 던전 입장', undefined, 1, { id: 'abyss_dungeon' });
+    // canyon (7020-8190) — Phase 8 END-001 first region, recommended Lv.20
+    tinted('obj-rock', 190, 7300, 170, 72, 0xc96a42); tinted('obj-rock', 1360, 7340, 180, 76, 0xb85c38);
+    tinted('obj-rock', 260, 7860, 150, 64, 0xd97a4e); tinted('obj-stump', 1280, 7900, 95, 34, 0xa85a38);
+    tinted('obj-bush', 620, 7580, 85, 0, 0xc9854d); tinted('obj-flowers', 960, 7980, 80, 0, 0xffb37a);
+    this.addPoi('npc', 560, 7300, 'npc-girl', 78, '협곡 탐사자 렌', undefined, 1, { id: 'ren', npcName: '협곡 탐사자 렌', tint: 0xffc9a3 });
+    this.addPoi('monster', 430, 7560, 'foe-goblin', 84, '협곡 약탈자', 'canyonGoblin', 2);
+    this.addPoi('monster', 1080, 7640, 'foe-skeleton', 90, '협곡 룬 기사', 'canyonSkeleton', 2);
+    this.addPoi('monster', 650, 7900, 'foe-plant', 94, '붉은 룬 식인꽃', 'canyonPlant', 2);
+    this.addPoi('monster', 1280, 7460, 'foe-skeleton', 102, '★ 정예 협곡 룬 기사', 'canyonSkeleton', 1, { elite: true });
+    this.addPoi('boss', 780, 7970, 'boss-golem', 215, '협곡의 룬 거신', 'canyonBoss', 1);
+    this.addPoi('chest', 250, 8100, 'prop-chest', 72, '협곡 보물상자', undefined, 1, { id: 'canyon' });
+    this.addPoi('event', 1240, 7900, 'prop-statue', 110, '협곡 룬 비석', undefined, 1, { id: 'canyon_stone', tint: 0xffb37a });
+    this.addPoi('gather', 330, 7760, 'obj-mushroom', 72, '협곡 룬 수정 채집', undefined, 1, { id: 'canyon_gather', tint: 0xffb37a });
+    this.addPoi('statue', 1000, 7300, 'prop-statue', 110, '협곡 여신상', undefined, 1, { tint: 0xffc9a3 });
     // meadow event/gather + region portals (travel is the region gate)
     this.addPoi('event', 1240, 1320, 'prop-statue', 100, '바람의 돌', undefined, 1, { id: 'meadow_wind' });
     this.addPoi('gather', 300, 1260, 'obj-flowers', 72, '초원 약초 채집', undefined, 1, { id: 'meadow_gather' });
     for (const region of REGIONS) {
       this.addPoi('portal', region.portal.x, region.portal.y, 'prop-portal', 100,
-        region.id === 'dungeon' ? '지역 이동 포털' : '다음 지역 포털', undefined, 1, { id: region.id });
+        region.id === REGIONS[REGIONS.length - 1].id ? '지역 이동 포털' : '다음 지역 포털', undefined, 1, { id: region.id });
     }
     // boundaries are crossed through portals, not by walking into a locked region
-    const boundaryTints = [0x7fd69a, 0xffd28a, 0xd9f3ff, 0x9a86c9];
-    [2340, 3510, 4680, 5850].forEach((y, bi) => {
+    const boundaryTints = [0x7fd69a, 0xffd28a, 0xd9f3ff, 0x9a86c9, 0xe08a5a];
+    [2340, 3510, 4680, 5850, 7020].forEach((y, bi) => {
       for (let x = 40; x < WORLD_W; x += 80) this.obstacles.push({ x, y, r: 52 });
       for (let x = 90, i = 0; x < WORLD_W; x += 155, i++) {
         const img = this.addObj(i % 2 ? 'obj-rock' : 'obj-pine', x, y + 42, i % 2 ? 105 : 145, 0);
@@ -1313,6 +1331,9 @@ class GameScene extends Phaser.Scene {
       abyssSword: ['#554a78', '#171226', '#b678e8', 'abyssRune'], abyssArmor: ['#5a4e7d', '#1d1830', '#b678e8', 'abyssRune'],
       abyssHelm: ['#4d426e', '#141020', '#c99aff', 'darkCrown'], abyssBoots: ['#453a63', '#120e1e', '#b678e8', 'void'],
       abyssRing: ['#6a5896', '#1d1830', '#c99aff', 'abyssRune'], abyssNeck: ['#e8c15a', '#8a5f24', '#ffe9a8', 'lighthouse'],
+      canyonSword: ['#e08a5a', '#6e2f1a', '#ffd9a8', 'abyssRune'], canyonArmor: ['#c96a42', '#5c2812', '#ffd9a8', 'abyssRune'],
+      canyonHelm: ['#d97a4e', '#5c2812', '#ffe9a8', 'darkCrown'], canyonBoots: ['#b85c38', '#4d2110', '#ffd9a8', 'void'],
+      canyonRing: ['#e8a33d', '#6e2f1a', '#ffd9a8', 'abyssRune'], canyonNeck: ['#e8c15a', '#6e2f1a', '#ffe9a8', 'lighthouse'],
     };
     const [c, d, a, motif] = A[defId] ?? ['#cfd8e4', '#6d7d90', '#ffd97a', 'rune'];
     const kind = slot === 'weapon'
@@ -1484,7 +1505,7 @@ class GameScene extends Phaser.Scene {
   }
   mainObjectiveText(): string {
     const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
-    if (!next) return '심연 던전을 반복 탐사하자';
+    if (!next) return '협곡을 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자';
     const boss = MONSTERS[next.bossId];
     return this.currentRegion().id === next.id
       ? `${next.name}: ${boss.name} 처치`
@@ -1544,11 +1565,12 @@ class GameScene extends Phaser.Scene {
   // (1080x1440, 3:4); region map/minimap use real world coordinates.
   mapArt(id: string): { ground: string; ground2: string; accent: string; node: [number, number] } {
     const art: Record<string, { ground: string; ground2: string; accent: string; node: [number, number] }> = {
-      meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.42, 0.16] },
-      forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.62, 0.36] },
-      desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.38, 0.55] },
-      snow: { ground: '#dceef8', ground2: '#9fc6de', accent: '#ffffff', node: [0.60, 0.73] },
-      dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.46, 0.90] },
+      meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.42, 0.10] },
+      forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.62, 0.26] },
+      desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.38, 0.42] },
+      snow: { ground: '#dceef8', ground2: '#9fc6de', accent: '#ffffff', node: [0.60, 0.58] },
+      dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.44, 0.74] },
+      canyon: { ground: '#c96a42', ground2: '#7d3a22', accent: '#ffd9a8', node: [0.58, 0.90] },
     };
     return art[id] ?? art.meadow;
   }
@@ -1636,7 +1658,7 @@ class GameScene extends Phaser.Scene {
     // terrain zones as overlapping organic blobs in progression order
     REGIONS.forEach((r, i) => {
       const art = this.mapArt(r.id);
-      const cy = H * (0.10 + i * 0.20);
+      const cy = H * (0.09 + i * (0.82 / Math.max(1, REGIONS.length - 1)));
       const g = ctx.createRadialGradient(W * 0.5, cy, 60, W * 0.5, cy, W * 0.62);
       g.addColorStop(0, art.ground); g.addColorStop(1, art.ground2);
       ctx.fillStyle = g;
@@ -1654,10 +1676,11 @@ class GameScene extends Phaser.Scene {
       desert: ['dune', 'ruin', 'dune', 'rock', 'dune', 'ruin'],
       snow: ['peak', 'pine', 'peak', 'rock', 'pine', 'peak'],
       dungeon: ['crystal', 'rock', 'portal', 'crystal', 'rock', 'crystal'],
+      canyon: ['rock', 'crystal', 'rock', 'ruin', 'rock', 'crystal'],
     };
     REGIONS.forEach((r, i) => {
       const art = this.mapArt(r.id);
-      const cy = H * (0.10 + i * 0.20);
+      const cy = H * (0.09 + i * (0.82 / Math.max(1, REGIONS.length - 1)));
       const zr = this.seeded(1000 + i * 77);
       for (let k = 0; k < 46; k++) {
         ctx.fillStyle = k % 3 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.10)';
@@ -1679,7 +1702,7 @@ class GameScene extends Phaser.Scene {
         ctx.ellipse(W * 0.70, cy + H * 0.055, 62, 30, -0.3, 0, 7); ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 3; ctx.stroke();
       }
-      marks[r.id].forEach((m, k) => {
+      (marks[r.id] ?? ['rock', 'tree']).forEach((m, k) => {
         const x = W * (0.20 + ((k * 37 + i * 13) % 60) / 100);
         const y = cy + ((k % 3) - 1) * H * 0.052 + (k % 2) * 14;
         this.drawMapLandmark(ctx, m, x, y, m === 'lighthouse' || m === 'ruin' ? 1.9 : 1.55, art.accent);
@@ -2128,13 +2151,15 @@ class GameScene extends Phaser.Scene {
           ${second ? '' : `<br>해금 스킬: ${advSkill.name} (SP로 학습)`} · HP/MP 전회복</p>`;
         cta = `<button class="bigBtn" id="classCta" ${ready && !this.inBattle ? '' : 'disabled'}>${second ? '2차 ' : ''}전직하기 · 골드 ${gold.toLocaleString()}${ready ? '' : ' (조건 부족)'}</button>`;
       } else {
-        preview = `<p class="classPreview"><b>${sel.name} · ${sel.secondName}</b> 최종 전직 완료 · 예상 처치 시간 약 ${estimateTtk(s.atk, 8, 220, s.spd)}초 · 수동 집중 피해 +15%</p>`;
-        cta = `<button class="bigBtn" id="classCta" disabled>최종 전직 완료</button>`;
+        preview = `<p class="classPreview"><b>${sel.name} · ${sel.secondName}</b> 전직 완료 · 예상 처치 시간 약 ${estimateTtk(s.atk, 8, 220, s.spd)}초 · 수동 집중 피해 +15%</p>`;
+        cta = `<button class="bigBtn" id="classCta" disabled>전직 완료</button>`;
       }
       body = `<p class="classTop">현재 <b>${this.classDef().name} · ${this.className()}</b> Lv.${this.save.level} · 골드 ${this.save.gold.toLocaleString()} · 남은 SP ${pts.available}</p>
         <div class="classPickGrid">${cards}</div>
         <p class="classSel"><b>${sel.name}</b> · ${sel.role} — ${sel.desc}</p>
-        ${path}${preview}
+        ${path}
+        <p class="classPreview">각성 예고 · <b>Lv.${AWAKEN_LEVEL} 1차 각성</b> → <b>Lv.${TRUE_AWAKEN_LEVEL} 진 각성</b> (해당 레벨대 지역·각성 시험과 함께 개방 예정, 현재 Lv.${this.save.level})</p>
+        ${preview}
         <div class="row">${cta}</div>
         <div class="row classEntries">
           <button class="equipBtn" id="presetEntry">빌드 프리셋${this.save.buildPreset ? ` · ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</button>

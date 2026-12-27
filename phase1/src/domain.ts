@@ -142,7 +142,7 @@ export function enhanceCost(plus: number): { gold: number; essence: number } {
   return { gold: 40 + plus * 35, essence: 2 + plus * 2 };
 }
 export function decomposeYield(grade: string, plus: number): number {
-  const base = grade === '전설' ? 42 : grade === '영웅' ? 26 : grade === '희귀' ? 14 : 6;
+  const base = grade === '신화' ? 60 : grade === '전설' ? 42 : grade === '영웅' ? 26 : grade === '희귀' ? 14 : 6;
   return base + plus * 3;
 }
 export function itemScore(atk: number, def: number, hp: number): number {
@@ -156,7 +156,7 @@ export function setBonusFor(counts: Record<string, number>): { atkPct: number; h
   if ((counts.dawn ?? 0) >= 4) { hpPct += 0.18; defPct += 0.10; }
   const tiers: Array<[string, number, number, number]> = [
     ['forest', 0.12, 0.20, 0.12], ['desert', 0.16, 0.24, 0.15],
-    ['snow', 0.20, 0.30, 0.20], ['abyss', 0.28, 0.40, 0.28],
+    ['snow', 0.20, 0.30, 0.20], ['abyss', 0.28, 0.40, 0.28], ['canyon', 0.36, 0.50, 0.36],
   ];
   for (const [id, atk2, hp4, def4] of tiers) {
     if ((counts[id] ?? 0) >= 2) atkPct += atk2;
@@ -199,7 +199,7 @@ export function idleReward(level: number, elapsedMs: number, lighthouseLit: bool
 
 
 // ---------- Phase 3: regions / quests / dungeon ----------
-export const REGION_ORDER = ['meadow', 'forest', 'desert', 'snow', 'dungeon'] as const;
+export const REGION_ORDER = ['meadow', 'forest', 'desert', 'snow', 'dungeon', 'canyon'] as const;
 export function unlockedRegions(lighthouseLit: boolean, clearedBosses: Record<string, boolean>): string[] {
   const out = ['meadow'];
   if (!lighthouseLit) return out;
@@ -210,6 +210,8 @@ export function unlockedRegions(lighthouseLit: boolean, clearedBosses: Record<st
   out.push('snow');
   if (!clearedBosses.snow) return out;
   out.push('dungeon');
+  if (!clearedBosses.dungeon) return out;
+  out.push('canyon');
   return out;
 }
 export function questReady(progress: number, goal: number, claimed: boolean): boolean {

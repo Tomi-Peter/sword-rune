@@ -26,6 +26,13 @@ export const MONSTERS: Record<string, MonsterDef> = {
   dungeonGoblin: { id: 'dungeonGoblin', name: '룬 고블린', sprite: 'foe-goblin', hp: 885, atk: 95, def: 30, spd: 90, exp: 700, gold: 320, scale: 0.76, level: 15, regionId: 'dungeon', tint: 0xb99aff },
   dungeonPlant: { id: 'dungeonPlant', name: '심연 식인꽃', sprite: 'foe-plant', hp: 1050, atk: 99, def: 36, spd: 58, exp: 760, gold: 340, scale: 0.84, level: 16, regionId: 'dungeon', tint: 0xd0a2ff },
   dungeonBoss: { id: 'dungeonBoss', name: '심연의 룬 군주', sprite: 'boss-abyss', hp: 6500, atk: 133, def: 44, spd: 62, exp: 3000, gold: 2400, scale: 1.8, level: 18, boss: true, regionId: 'dungeon', pattern: '심연 폭발' },
+  // Phase 8 (END-001) first region: 룬 협곡, recommended Lv.20.
+  // Stats extrapolate the dungeon tier (normal HP 885~1050 / boss 6500) so a
+  // Lv.20 party with abyss gear fights ~10s normals and a ~45s boss.
+  canyonGoblin: { id: 'canyonGoblin', name: '협곡 약탈자', sprite: 'foe-goblin', hp: 1650, atk: 122, def: 52, spd: 92, exp: 1150, gold: 470, scale: 0.78, level: 19, regionId: 'canyon', tint: 0xffb37a },
+  canyonSkeleton: { id: 'canyonSkeleton', name: '협곡 룬 기사', sprite: 'foe-skeleton', hp: 1850, atk: 130, def: 60, spd: 70, exp: 1300, gold: 540, scale: 0.84, level: 21, regionId: 'canyon', tint: 0xffc9a3 },
+  canyonPlant: { id: 'canyonPlant', name: '붉은 룬 식인꽃', sprite: 'foe-plant', hp: 2050, atk: 138, def: 56, spd: 60, exp: 1450, gold: 600, scale: 0.86, level: 22, regionId: 'canyon', tint: 0xff9d7a },
+  canyonBoss: { id: 'canyonBoss', name: '협곡의 룬 거신', sprite: 'boss-golem', hp: 11200, atk: 176, def: 72, spd: 56, exp: 5200, gold: 4200, scale: 1.85, level: 24, boss: true, regionId: 'canyon', tint: 0xffa36b, pattern: '협곡 붕괴' },
 };
 
 // ---------- classes ----------
@@ -50,6 +57,12 @@ export const ADVANCE_GOLD = 300;
 export const SECOND_ADVANCE_LEVEL = 10;
 export const SECOND_ADVANCE_GOLD = 1500;
 export const SPECIALIZE_LEVEL = 8;
+// Phase 8 advancement review (END-001/QA-041): early Lv.5/10 advancement is
+// kept for class identity (MapleStory-style early milestones); the user-set
+// Lv.50/100 milestones become separate awakening tiers unlocked with their
+// content band, gated by a trial (region boss) rather than level+gold alone.
+export const AWAKEN_LEVEL = 50;
+export const TRUE_AWAKEN_LEVEL = 100;
 
 // ---------- skills ----------
 export interface SkillDef {
@@ -142,6 +155,12 @@ Object.assign(ITEMS, {
   abyssBoots: { id: 'abyssBoots', name: '공허 장화', slot: 'boots', atk: 9, def: 29, hp: 120, grade: '전설', setId: 'abyss' },
   abyssRing: { id: 'abyssRing', name: '심연 룬 반지', slot: 'ring', atk: 18, def: 4, hp: 60, grade: '전설', setId: 'abyss' },
   abyssNeck: { id: 'abyssNeck', name: '새벽 등대 목걸이', slot: 'necklace', atk: 10, def: 8, hp: 180, grade: '전설', setId: 'abyss' },
+  canyonSword: { id: 'canyonSword', name: '협곡 룬검', slot: 'weapon', atk: 92, def: 6, hp: 60, grade: '신화', setId: 'canyon' },
+  canyonArmor: { id: 'canyonArmor', name: '붉은 협곡 갑옷', slot: 'armor', atk: 5, def: 78, hp: 310, grade: '신화', setId: 'canyon' },
+  canyonHelm: { id: 'canyonHelm', name: '거신 왕관', slot: 'helmet', atk: 20, def: 52, hp: 200, grade: '신화', setId: 'canyon' },
+  canyonBoots: { id: 'canyonBoots', name: '협곡 질주 장화', slot: 'boots', atk: 12, def: 39, hp: 160, grade: '신화', setId: 'canyon' },
+  canyonRing: { id: 'canyonRing', name: '협곡 룬 반지', slot: 'ring', atk: 24, def: 6, hp: 80, grade: '신화', setId: 'canyon' },
+  canyonNeck: { id: 'canyonNeck', name: '새벽 협곡 목걸이', slot: 'necklace', atk: 14, def: 11, hp: 240, grade: '신화', setId: 'canyon' },
 } as Record<string, ItemDef>);
 export const SETS: Record<string, { name: string; two: string; four: string }> = {
   meadow: { name: '초원 세트', two: '공격 +5%', four: '체력 +10%' },
@@ -150,6 +169,7 @@ export const SETS: Record<string, { name: string; two: string; four: string }> =
   desert: { name: '태양 유적 세트', two: '공격 +16%', four: '체력 +24%, 방어 +15%' },
   snow: { name: '설원 수호 세트', two: '공격 +20%', four: '체력 +30%, 방어 +20%' },
   abyss: { name: '심연 룬 세트', two: '공격 +28%', four: '체력 +40%, 방어 +28%' },
+  canyon: { name: '붉은 협곡 세트', two: '공격 +36%', four: '체력 +50%, 방어 +36%' },
 };
 export const DROP_POOL_NORMAL = ['sword1', 'staff1', 'bow1', 'armor1', 'helm1', 'boots1', 'ring1', 'neck1'];
 export const DROP_POOL_BOSS = ['sword2', 'armor2', 'helm2', 'boots2', 'ring2', 'neck2'];
@@ -159,6 +179,7 @@ export const REGION_DROPS: Record<string, { normal: string[]; boss: string[] }> 
   desert: { normal: ['desertSword', 'desertArmor', 'desertHelm', 'desertBoots', 'ring2', 'neck2'], boss: ['desertSword', 'desertArmor', 'desertHelm', 'desertBoots'] },
   snow: { normal: ['snowSword', 'snowArmor', 'snowHelm', 'snowBoots', 'ring2', 'neck2'], boss: ['snowSword', 'snowArmor', 'snowHelm', 'snowBoots'] },
   dungeon: { normal: ['abyssSword', 'abyssArmor', 'abyssHelm', 'abyssBoots', 'abyssRing', 'abyssNeck'], boss: ['abyssSword', 'abyssArmor', 'abyssHelm', 'abyssBoots', 'abyssRing', 'abyssNeck'] },
+  canyon: { normal: ['canyonSword', 'canyonArmor', 'canyonHelm', 'canyonBoots', 'canyonRing', 'canyonNeck'], boss: ['canyonSword', 'canyonArmor', 'canyonHelm', 'canyonBoots', 'canyonRing', 'canyonNeck'] },
 };
 
 // ---------- companions ----------
@@ -192,7 +213,7 @@ export const HUNT_GOAL = 3;
 
 
 // ---------- Phase 3: regions / quests / dungeon / builds ----------
-export type RegionId = 'meadow' | 'forest' | 'desert' | 'snow' | 'dungeon';
+export type RegionId = 'meadow' | 'forest' | 'desert' | 'snow' | 'dungeon' | 'canyon';
 export interface RegionDef {
   id: RegionId; name: string; y0: number; y1: number; entrance: { x: number; y: number };
   recommendedLevel: number; bossId: string; unlockText: string;
@@ -209,6 +230,8 @@ export const REGIONS: RegionDef[] = [
     bossId: 'snowBoss', unlockText: '모래무덤 리치 처치', minimap: '#dceef8', minimapAccent: '#8fc3dd', portal: { x: 1240, y: 5750 } },
   { id: 'dungeon', name: '룬 심연 던전', y0: 5850, y1: 7020, entrance: { x: 780, y: 6280 }, recommendedLevel: 14,
     bossId: 'dungeonBoss', unlockText: '빙결 골렘 처치', minimap: '#343a4a', minimapAccent: '#6b4fa1', portal: { x: 1240, y: 6920 } },
+  { id: 'canyon', name: '룬 협곡', y0: 7020, y1: 8190, entrance: { x: 780, y: 7450 }, recommendedLevel: 20,
+    bossId: 'canyonBoss', unlockText: '심연의 룬 군주 처치', minimap: '#b85c38', minimapAccent: '#7d3a22', portal: { x: 1240, y: 8090 } },
 ];
 export const regionById = (id: RegionId): RegionDef => REGIONS.find(r => r.id === id)!;
 export const regionAtY = (y: number): RegionDef => REGIONS.find(r => y >= r.y0 && y < r.y1) ?? REGIONS[REGIONS.length - 1];
@@ -223,6 +246,7 @@ export const QUESTS: QuestDef[] = [
   { id: 'main_desert', kind: 'main', title: '태양 유적의 봉인', desc: '모래무덤 리치 처치', counter: 'boss_desert', goal: 1, gold: 1000, exp: 1200, essence: 45 },
   { id: 'main_snow', kind: 'main', title: '서리 설원의 심장', desc: '빙결 골렘 처치', counter: 'boss_snow', goal: 1, gold: 1500, exp: 1800, essence: 65 },
   { id: 'main_dungeon', kind: 'main', title: '심연의 룬 군주', desc: '심연의 룬 군주 처치', counter: 'boss_dungeon', goal: 1, gold: 2500, exp: 3000, essence: 100 },
+  { id: 'main_canyon', kind: 'main', title: '붉은 협곡의 거신', desc: '협곡의 룬 거신 처치', counter: 'boss_canyon', goal: 1, gold: 4000, exp: 5000, essence: 160 },
   { id: 'sub_hunt20', kind: 'sub', title: '초원의 수호자', desc: '몬스터 20마리 처치', counter: 'kills', goal: 20, gold: 500, exp: 500, essence: 20 },
   { id: 'sub_elite3', kind: 'sub', title: '정예 사냥꾼', desc: '정예 몬스터 3마리 처치', counter: 'eliteKills', goal: 3, gold: 900, exp: 900, essence: 35 },
   { id: 'sub_gather8', kind: 'sub', title: '룬 약초 수집', desc: '채집 오브젝트 8회 수집', counter: 'gathered', goal: 8, gold: 450, exp: 450, essence: 25 },
