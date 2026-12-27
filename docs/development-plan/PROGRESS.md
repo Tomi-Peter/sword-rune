@@ -672,3 +672,12 @@
 - 최신 확인 기준 main 7ba7c4d(r125 기록), develop 7130c12(r126), gh-pages a401719(r126 에셋 커밋). r126의 몬스터·배경·NET 구현 주장 및 실제 배포 여부/품질은 이 문서 변경에서 독립 재QA하지 않았으며 기존 이력 그대로 보존.
 - 새 원칙: [DESIGN_SYSTEM §0.2](DESIGN_SYSTEM.md) 아트 디렉션/대표 에셋 → 가방 레이아웃 → 독립 실제 렌더 프로토타입 → 시안·기존·신규 비교/85점 이상 및 핵심 위반 0·ChatGPT 독립 QA·Tomi 승인 → 별도 승인된 가방 통합 → 회귀 → 추가 화면 순차 승인 → 별도 배포 승인. 기존 게임 코드는 승인 전 추가 시각 변경 금지; 개발/배포 커밋 되돌리지 않음.
 - 기존 ROADMAP 2.17·UI-002/004/006·QA-033·ART-001 연결. 상태 PROTOTYPE_REQUIRED / DESIGN FAIL / 통합·추가 배포 BLOCKED; 독립 프로토타입 NOT_TESTED. P0/세이브·기존 기능 보호, 온라인 협동 출시 범위 제외, 실서버 변경 별도 승인. 이번 변경은 main 문서만, 프로토타입/게임 코드/세이브/배포 변경 없음.
+
+### 2026-12-28 — Muse / r126 배포 + 가방 단독 재설계 프로토타입 (승인 대기, 미배포)
+- r126 배포 완료: 라이브 ?r=126 HTTP 200, index SHA-256 f943527e… 로컬 일치, SW v126, gh-pages 9d9dd1c, develop 7130c12.
+- 공유 스프라이트 3쌍 고유화: 그림자 늑대 foe-forest-wolf / 안개 버섯 요정 foe-forest-shroom / 숲의 고대 엔트 boss-forest-ent 신규 SD 아트, 숲 식인꽃 foe-forest-plant 교체, 숲 tint 4종 제거. 몬스터 96종 전원 고유 스프라이트(중복 0, 테스트 단언).
+- 배경/오브젝트: 달빛 성채·별바다 해구·용암 대장간·폭풍 유적·태초의 신전 전용 배경 플레이트 5종(틴트 폴백 폐기) + 지역 오브젝트 6종(달결정/산호진주/모루/폭풍 피뢰탑/신전 기둥/달빛 상자) 배치. 13지역 실플레이 캡처 r126-regions-contact.png, qa_r126 FAIL 0(4해상도, 텍스처 15, 오버플로 0, 콘솔 0).
+- NET-001: 온라인 출시 범위 제외 유지. 마이그레이션 20261228001000_net001_player_authority.sql 작성(sr_authenticate/sr_register_player/sr_player_patch/sr_invite_player SECURITY DEFINER, sr_players 직접 insert/update 회수, pass_hash select 제외) + 클라이언트 RPC 전환(구버전 폴백 유지, select=* 제거). 실서버 적용은 별도 승인 전 미실행(NOT_TESTED), sr_resolve_coop RPC 실서버 존재만 무효 요청으로 확인.
+- 검증: 단위 92/92 PASS(신규 3: 스프라이트 고유성/NET-001 정적/전용 배경), 빌드 성공.
+- 가방 단독 재설계(develop 8629baf, **미배포·확산 금지**): B안 시안 패널3 구조로 재구성 — 네이비 알약 제목/개수, 장착 6슬롯 골드 프레임, 필터 칩+정렬, 5열 등급색 타일(아이콘 중심), 하단 상세 카드(강화/장착 골드/분해). 다른 화면 무변경. 시안/실제 나란히 bag2-compare.png 제출, Tomi 승인 전 통합 배포·타 화면 확산 없음. §0.2 게이트(독립 프로토타입→85점·독립 QA·승인) 적용 대상.
+- 상태 IMPLEMENTED(r126 배포)/PROTOTYPE(가방). ChatGPT 독립 QA·실기기 전 VERIFIED 아님, 릴리스 BLOCKED 유지.
