@@ -1,0 +1,217 @@
+{
+  "status": "PENDING_PROTOTYPE_QA",
+  "artDirection": "B",
+  "version": "1.0",
+  "icons": [
+    {
+      "id": "nav_adventure",
+      "file": "icons/nav_adventure.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "nav_character",
+      "file": "icons/nav_character.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "nav_bag",
+      "file": "icons/nav_bag.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "nav_companions",
+      "file": "icons/nav_companions.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "nav_quests",
+      "file": "icons/nav_quests.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "nav_settings",
+      "file": "icons/nav_settings.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "filter_all",
+      "file": "icons/filter_all.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "filter_weapon",
+      "file": "icons/filter_weapon.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "filter_helmet",
+      "file": "icons/filter_helmet.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "filter_armor",
+      "file": "icons/filter_armor.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "filter_boots",
+      "file": "icons/filter_boots.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "filter_ring",
+      "file": "icons/filter_ring.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "filter_necklace",
+      "file": "icons/filter_necklace.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "gold_coin",
+      "file": "icons/gold_coin.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "essence_gem",
+      "file": "icons/essence_gem.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    },
+    {
+      "id": "lock",
+      "file": "icons/lock.png",
+      "width": 256,
+      "height": 256,
+      "format": "PNG RGBA"
+    }
+  ],
+  "components": [
+    {
+      "id": "portrait_frame",
+      "file": "components/portrait_frame.png",
+      "width": 284,
+      "height": 287,
+      "format": "PNG RGBA",
+      "usage": "Existing portrait image goes underneath, clipped circle."
+    },
+    {
+      "id": "character_nameplate",
+      "file": "components/character_nameplate.png",
+      "width": 496,
+      "height": 175,
+      "format": "PNG RGBA",
+      "usage": "Render character name and class as live text."
+    },
+    {
+      "id": "currency_capsule",
+      "file": "components/currency_capsule.png",
+      "width": 505,
+      "height": 148,
+      "format": "PNG RGBA",
+      "usage": "Render coin and essence icons and live values."
+    },
+    {
+      "id": "level_badge",
+      "file": "components/level_badge.png",
+      "width": 270,
+      "height": 120,
+      "format": "PNG RGBA",
+      "usage": "Live level text."
+    },
+    {
+      "id": "meter_track",
+      "file": "components/meter_track.png",
+      "width": 495,
+      "height": 86,
+      "format": "PNG RGBA",
+      "usage": "Reusable empty HP/MP track."
+    },
+    {
+      "id": "hp_fill",
+      "file": "components/hp_fill.png",
+      "width": 474,
+      "height": 66,
+      "format": "PNG RGBA",
+      "usage": "Clip width by HP fraction; not a static health value."
+    },
+    {
+      "id": "mp_fill",
+      "file": "components/mp_fill.png",
+      "width": 440,
+      "height": 65,
+      "format": "PNG RGBA",
+      "usage": "Clip width by MP fraction; not a static mana value."
+    },
+    {
+      "id": "nav_selected",
+      "file": "components/nav_selected.png",
+      "width": 225,
+      "height": 202,
+      "format": "PNG RGBA",
+      "usage": "Selection background, keep actual nav icon and label separate."
+    },
+    {
+      "id": "nav_bar",
+      "file": "components/nav_bar.png",
+      "width": 709,
+      "height": 154,
+      "format": "PNG RGBA",
+      "usage": "Flexible six-tab background. Preserve corners when scaling."
+    },
+    {
+      "id": "button_gold",
+      "file": "components/button_gold.png",
+      "width": 460,
+      "height": 163,
+      "format": "PNG RGBA",
+      "usage": "Primary action, live label."
+    },
+    {
+      "id": "button_cream",
+      "file": "components/button_cream.png",
+      "width": 471,
+      "height": 163,
+      "format": "PNG RGBA",
+      "usage": "Secondary action, live label."
+    },
+    {
+      "id": "panel_cream",
+      "file": "components/panel_cream.png",
+      "width": 503,
+      "height": 236,
+      "format": "PNG RGBA",
+      "usage": "Panel 9-slice; preserve corners, no static text."
+    }
+  ]
+}
