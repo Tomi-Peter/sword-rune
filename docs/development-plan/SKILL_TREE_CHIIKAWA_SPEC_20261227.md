@@ -1,5 +1,8 @@
 # 검과 룬 — 스킬트리 레이아웃 스펙: 「다이아/병목형 DAG」 (참고 이미지 3장 번역)
 
+> **공통 디자인 기준:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)의 색·폰트·컴포넌트·아트/자산·검수 계약을 따른다. 이 화면의 구조/기능과 확정 [REFERENCE_MEASUREMENTS.md](REFERENCE_MEASUREMENTS.md)는 보존하고 충돌은 Tomi 확인 후 변경한다. 외부 레퍼런스는 원리만 적용한다.
+
+
 기준 2026-12-27 KST. 작성자: Pickle 보조 에이전트(참고 이미지 계측·구조 정리), 대상: Muse(구현). 상태: **스펙 제안(구현·검증 아님)**.
 관련: [SKILL_TREE_REFERENCE_20261227.md](SKILL_TREE_REFERENCE_20261227.md) · [ROADMAP.md](ROADMAP.md) 2.16 · [AGENTS.md](../../AGENTS.md) · [MOBILE_UI_UX_REFERENCE.md](MOBILE_UI_UX_REFERENCE.md) · [QA.md](QA.md) · [BACKLOG.md](BACKLOG.md) · [PROGRESS.md](PROGRESS.md).
 

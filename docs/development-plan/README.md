@@ -19,9 +19,12 @@
 
 8. [모바일 UI/UX 분야별 레퍼런스 인덱스](MOBILE_UI_UX_REFERENCE.md) 및 [REFERENCE_MEASUREMENTS.md](REFERENCE_MEASUREMENTS.md) — 해당 작업 전 6개 분야별 문서 중 소유 범위의 문서를 읽고, 사용자 확정 측정값을 유지. 기존 지도 레퍼런스도 그대로 사용.
 
+9. [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) — 공통 시각·아트·UI 토큰 및 화면별 레퍼런스 통일 기준. 디자인 작업은 먼저 이 문서와 고정 측정값을 확인한다.
+
 ## 단일 기준 문서 운영 (SSOT)
 - MASTER_PROMPT: 전체 기획·아키텍처·공통 개발 원칙과 실행 절차.
 - ROADMAP: Phase별 범위·소유권·작업 순서·의존성. Phase 7.1 실행 지침도 이곳에 통합.
+- DESIGN_SYSTEM: 공통 디자인 정체성·토큰·컴포넌트·에셋 제작/검수 기준. 사용자가 확정한 개별 화면 규격은 REFERENCE_MEASUREMENTS에서 유지.
 - MOBILE_UI_UX_REFERENCE: 화면별 설계 및 모바일 디자인·수치·측정 규격.
 - BACKLOG: 기존 작업 ID별 구현·우선순위·담당·상태.
 - QA: 기존 QA ID/테스트/통합 완료 기준 및 상세 보고서 링크. 세부 재현·행동별 수용 계약/근거는 qa/reports/의 해당 보고서.

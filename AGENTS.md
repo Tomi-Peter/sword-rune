@@ -8,6 +8,8 @@
    - 다른 게임의 이미지·고유 디자인을 복제하는 것이 아니라, 레퍼런스의 구조·규칙을 검과 룬의 독창적인 아트에 적용한다.
    - 레퍼런스의 고정 측정값은 [REFERENCE_MEASUREMENTS.md](./docs/development-plan/REFERENCE_MEASUREMENTS.md)에 저장해 매번 새로 재지 않는다. 새 레퍼런스가 오면 그 문서에 추가·갱신한다.
 
+2. **공통 디자인 통일:** UI/아트 작업 전 [DESIGN_SYSTEM.md](./docs/development-plan/DESIGN_SYSTEM.md)와 해당 분야 레퍼런스·REFERENCE_MEASUREMENTS를 반드시 읽는다. 공통 토큰/화풍/자산/컴포넌트를 재사용하고 사용자 확정 규격을 임의 변경하지 않는다. 기존 Phase/기능/소유권 유지. 외부 게임의 고유 디자인 복제 금지.
+
 ## 필수 시작 절차
 1. 최신 main의 docs/development-plan/README.md, MASTER_PROMPT.md, ROADMAP.md, PROGRESS.md, BACKLOG.md, QA.md, MOBILE_UI_UX_REFERENCE.md 및 QA에 연결된 작업 관련 상세 보고서를 읽는다.
 2. 현재 실제 개발 원본 경로와 브랜치, 진행 페이즈를 확인한다. 배포 브랜치 gh-pages의 번들만으로 원본 구조를 단정하지 않는다.
