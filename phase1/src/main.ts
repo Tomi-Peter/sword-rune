@@ -3,7 +3,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, scaledMonsterStats, skillTreeBranch, skillTreePrereq, awakenedSkillMult } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, scaledMonsterStats, skillTreeBranch, skillTreePrereq, skillTreeTier, awakenedSkillMult, offlineHuntReward } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
@@ -438,10 +438,19 @@ class GameScene extends Phaser.Scene {
   // open menu or a running battle (it waits as pendingResult instead).
   resultToken = 0;
   pendingResult: { token: number; show: () => void } | null = null;
+  // r101 offline auto-hunt: elapsed time captured at load / tab return,
+  // before any persist() refreshes lastSeen and would erase it.
+  offlinePendingMs = 0; offlineToken = 0; hiddenAt = 0;
 
   constructor() { super('game'); }
 
-  init(data: { save: SaveState }): void { this.save = data.save; }
+  init(data: { save: SaveState }): void {
+    this.save = data.save;
+    if (this.save.autoHunt && this.save.lastSeen > 0) {
+      this.offlinePendingMs = Math.max(0, Date.now() - this.save.lastSeen);
+      this.offlineToken = this.save.lastSeen;
+    }
+  }
 
   preload(): void {
     const imgs: Record<string, string> = {
@@ -1086,7 +1095,18 @@ class GameScene extends Phaser.Scene {
     this.bindUi();
     this.applyQuality();
     this.scale.on('resize', () => this.cameras.main.setViewport(0, 0, this.scale.width, this.scale.height));
-    document.addEventListener('visibilitychange', () => { if (document.hidden) this.persist(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { this.hiddenAt = Date.now(); this.persist(); return; }
+      // r101: returning from background with auto-hunt ON settles the hunt.
+      if (this.hiddenAt > 0 && this.save.autoHunt) {
+        const elapsed = Date.now() - this.hiddenAt;
+        if (elapsed >= 5 * 60000) {
+          this.offlinePendingMs = elapsed; this.offlineToken = this.hiddenAt;
+          window.setTimeout(() => this.checkIdleSettlement(), 400);
+        }
+      }
+      this.hiddenAt = 0;
+    });
     window.addEventListener('pagehide', () => this.persist());
     this.acquireSaveLeadership();
     window.addEventListener('storage', (e) => {
@@ -1114,6 +1134,7 @@ class GameScene extends Phaser.Scene {
       reset: () => { void this.resetGame(); },
       grant: (g: Partial<SaveState>) => { Object.assign(this.save, g); this.persist(); this.refreshHud(); this.refreshFollowers(); },
       setIdleHours: (h: number) => { this.save.idleSince = Date.now() - h * 3600_000; this.persist(); this.checkIdleSettlement(); },
+      setOfflineHuntHours: (h: number) => { this.offlinePendingMs = h * 3600_000; this.offlineToken = Date.now() - h * 3600_000; this.checkIdleSettlement(); },
       travel: (id: RegionId) => this.travelTo(id),
       startDungeon: () => this.startDungeon(),
       region: () => this.currentRegion().id,
@@ -1167,6 +1188,12 @@ class GameScene extends Phaser.Scene {
   checkIdleSettlement(): void {
     if (document.body.classList.contains('title-on')) return; // r95: not over the title
     if (this.battleLocked('방치 보상 수령')) return;
+    // r101: auto-hunt ON at exit -> offline hunt settlement replaces the
+    // idle reward for the same period (no double payment).
+    if (this.save.autoHunt && this.offlinePendingMs >= 5 * 60000) {
+      this.showOfflineHuntSettlement();
+      return;
+    }
     const reward = idleReward(this.save.level, Date.now() - this.save.idleSince, this.save.lighthouseLit, 36, this.clearedRegionCount(), this.idleContentLevel());
     if (reward.minutes < 5) return;
     const hours = Math.floor(reward.minutes / 60), mins = reward.minutes % 60;
@@ -1189,6 +1216,85 @@ class GameScene extends Phaser.Scene {
       if (lv.levelsGained > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; sfx.levelUp(); }
       sfx.coin(); this.persist(); this.refreshHud(); this.hideModal();
       this.toast(`방치 보상 수령! 골드 +${reward.gold}`);
+    };
+  }
+// r101 offline auto-hunt settlement (ROADMAP 2.8): the hero kept hunting
+  // the current region's normal monsters while the game was closed.
+  showOfflineHuntSettlement(): void {
+    const region = regionAtY(this.save.y);
+    const foes = Object.values(MONSTERS)
+      .filter(m => !m.boss && (m.regionId ?? 'meadow') === region.id)
+      .map(m => scaledMonsterStats(m, this.save.level, regionLevelCap(region.recommendedLevel)));
+    if (!foes.length) { this.offlinePendingMs = 0; return; }
+    const avg = (f: (m: MonsterDef) => number) => foes.reduce((a, m) => a + f(m), 0) / foes.length;
+    const st = this.stats();
+    const partyAtk = st.atk + COMPANIONS
+      .filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed)
+      .reduce((a, c) => a + companionStats(this.save.level, c.hpMult, c.atkMult, c.defMult, c.spd,
+        this.save.companions[c.id].plus).atk * 0.7, 0);
+    const hpPotions = this.potionCount('hpPotion') + this.potionCount('hpPotionL');
+    const healPct = hpPotions > 0
+      ? (this.potionCount('hpPotion') * 0.35 + this.potionCount('hpPotionL') * 0.6) / hpPotions : 0.35;
+    const reward = offlineHuntReward({
+      level: this.save.level, exp: this.save.exp, elapsedMs: this.offlinePendingMs,
+      heroAtk: partyAtk, heroDef: st.def, heroSpd: st.spd,
+      heroHp: this.save.hp, heroMaxHp: st.maxHp,
+      potions: hpPotions, potionHealPct: healPct,
+      foe: { level: Math.round(avg(m => m.level)), hp: avg(m => m.hp), atk: avg(m => m.atk),
+        def: avg(m => m.def), spd: avg(m => m.spd), exp: avg(m => m.exp), gold: avg(m => m.gold) },
+      recommendedLevel: region.recommendedLevel,
+    });
+    if (reward.kills <= 0) {
+      // Too hurt to hunt safely: fall back to the idle reward path.
+      this.offlinePendingMs = 0;
+      this.toast('체력이 낮아 오프라인 자동사냥을 하지 못했다');
+      this.checkIdleSettlement();
+      return;
+    }
+    const hours = Math.floor(reward.minutes / 60), mins = reward.minutes % 60;
+    const pool = REGION_DROPS[region.id].normal;
+    const itemIds = Array.from({ length: reward.itemDrops },
+      () => pool[Math.floor(this.rng() * pool.length)]);
+    const itemNames = itemIds.map(id => ITEMS[id].name);
+    this.showModal('오프라인 자동사냥 정산', `
+      <p>게임을 끈 동안 <b>${region.name}</b>에서 자동사냥을 이어갔다.<br>
+      누적 시간 <b>${hours}시간 ${mins}분</b> (최대 12시간 · 효율 60%${reward.stoppedEarly ? ' · 물약/체력 부족으로 조기 종료' : ''})</p>
+      <div class="statGrid">
+        <span>처치 <b>${reward.kills}마리</b></span><span>경험치 <b>+${reward.exp.toLocaleString()}</b></span>
+        <span>골드 <b>+${reward.gold.toLocaleString()}</b></span><span>룬 정수 <b>+${reward.essence}</b></span>
+        <span>레벨 <b>${this.save.level} → ${reward.levelAfter}</b></span><span>정예 처치 <b>${reward.eliteKills}마리</b></span>
+      </div>
+      <p class="rewardNotes">${itemNames.length ? `장비 획득: <b>${itemNames.join(', ')}</b><br>` : ''}물약 드롭 +${reward.potionDrops}개 · 사냥 중 물약 사용 -${reward.potionsUsed}개</p>
+      <div class="row"><button class="bigBtn" id="offlineClaim">정산 받기</button></div>`, 'dialog');
+    const claimToken = this.offlineToken;
+    $('offlineClaim').onclick = () => {
+      if (this.offlineToken !== claimToken || this.offlinePendingMs <= 0) {
+        this.hideModal(); this.toast('이미 정산된 보상이다'); return;
+      }
+      this.offlinePendingMs = 0; this.offlineToken = 0;
+      this.save.idleSince = Date.now(); // idle reward does not double-pay
+      this.save.gold += reward.gold; this.save.essence += reward.essence;
+      this.save.level = reward.levelAfter; this.save.exp = reward.expAfter;
+      if (reward.levelAfter > st.level) { const ns = this.stats(); this.save.hp = ns.maxHp; this.save.mp = ns.maxMp; sfx.levelUp(); }
+      for (const id of itemIds) this.save.items.push(makeItem(id, this.rng));
+      // potions: consume basic first, then large; drops are basic potions
+      let toUse = reward.potionsUsed;
+      const useBasic = Math.min(toUse, this.potionCount('hpPotion'));
+      this.save.consumables.hpPotion = this.potionCount('hpPotion') - useBasic; toUse -= useBasic;
+      if (toUse > 0) this.save.consumables.hpPotionL = Math.max(0, this.potionCount('hpPotionL') - toUse);
+      this.save.consumables.hpPotion = this.potionCount('hpPotion') + reward.potionDrops;
+      this.addCounter('kills', reward.kills); this.addCounter('dailyKills', reward.kills);
+      this.addCounter(`kills_${region.id}`, reward.kills);
+      if (reward.eliteKills > 0) {
+        this.addCounter('eliteKills', reward.eliteKills);
+        this.addCounter(`elite_${region.id}`, reward.eliteKills);
+      }
+      if (this.save.quest === 'hunt' && region.id === 'meadow') {
+        this.save.hunt += reward.kills;
+        if (this.save.hunt >= HUNT_GOAL) this.save.quest = 'boss';
+      }
+      sfx.coin(); this.persist(); this.refreshHud(); this.refreshPotionBtn(); this.hideModal();
+      this.toast(`오프라인 자동사냥 정산! ${reward.kills}처치 · 골드 +${reward.gold.toLocaleString()}`);
     };
   }
   resetFog(region: { y0: number; y1: number }): void {
@@ -1380,7 +1486,7 @@ class GameScene extends Phaser.Scene {
     // unified auto: one button toggles auto-hunt + battle auto-skills together
     this.save.autoHunt = !this.save.autoHunt;
     this.persist(); this.syncAutoHuntHud();
-    this.toast(this.save.autoHunt ? '자동사냥 + 전투 오토 ON' : '자동사냥 + 전투 오토 OFF · 수동 전투');
+    this.toast(this.save.autoHunt ? '자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥' : '자동사냥 + 전투 오토 OFF · 수동 전투');
   }
   battleLocked(_action: string): boolean {
     // All menus/actions are usable during battle (user directive r93):
@@ -2454,19 +2560,22 @@ class GameScene extends Phaser.Scene {
         const dots = Array.from({ length: MAX_SKILL_LEVEL },
           (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('');
         return `<button class="treeNode ${st} ${n.capstone ? 'capstone' : ''} ${sel.id === n.id ? 'selected' : ''}"
-          data-skill-node="${n.id}" aria-label="${n.name} Lv.${lv}/${MAX_SKILL_LEVEL}">
+          data-skill-node="${n.id}" data-tier="${skillTreeTier(n.kind, n.index)}" aria-label="${n.name} Lv.${lv}/${MAX_SKILL_LEVEL}">
           <span class="treeIc">${this.skillIconSvg(n.id)}</span>
           <b>${n.name}</b>
           <span class="rankDots">${dots}</span>
           <small>${st === 'locked' ? '🔒 잠김' : st === 'maxed' ? 'MAX' : `Lv.${lv}/${MAX_SKILL_LEVEL}`}${equipped ? ' · 장착중' : ''}</small>
         </button>`;
       };
+      // r101 (ROADMAP 2.9): bottom-up tree — root/base skill at the bottom,
+      // passive/capstone at the top, branch label under the root. Reference:
+      // progression begins at the bottom and climbs tier by tier.
       const branches = [0, 1, 2].map(b => {
         const col = nodes.filter(n => n.branch === b)
-          .sort((a, c) => (a.capstone || a.kind === 'passive' ? 1 : 0)
-            - (c.capstone || c.kind === 'passive' ? 1 : 0));
-        return `<div class="treeBranch branch${b}"><div class="treeBranchName">${branchNames[b]}</div>
-          ${col.map((n, i) => `${i > 0 ? `<div class="treeLink ${stateOf(n) !== 'locked' ? 'on' : ''}"></div>` : ''}${nodeHtml(n)}`).join('')}
+          .sort((a, c) => skillTreeTier(c.kind, c.index) - skillTreeTier(a.kind, a.index));
+        return `<div class="treeBranch branch${b}">
+          ${col.map((n, i) => `${i > 0 ? `<div class="treeLink ${stateOf(col[i - 1]) !== 'locked' ? 'on' : ''}"><span class="treeArrow">▲</span></div>` : ''}${nodeHtml(n)}`).join('')}
+          <div class="treeBranchName">${branchNames[b]}</div>
         </div>`;
       }).join('');
       const selLv = this.save.skillLevels[sel.id] ?? 0;
@@ -2483,7 +2592,7 @@ class GameScene extends Phaser.Scene {
           <button class="bigBtn" data-invest="${sel.id}" ${selState === 'locked' || selState === 'maxed' || pts.available <= 0 ? 'disabled' : ''}>${selState === 'maxed' ? '최대 레벨' : selLv > 0 ? '레벨 업 (SP 1)' : '배우기 (SP 1)'}</button>
           <button class="bigBtn" ${sel.kind === 'active' ? `data-eqskill="${sel.id}"` : `data-eqpassive="${sel.id}"`} ${selLv < 1 ? 'disabled' : ''}>${selEquipped ? '해제' : '장착'}</button>
         </div></div>`;
-      body = `<p class="skillTop"><b>스킬트리</b> · SP <b>${pts.available}</b>/${pts.total} · 액티브 ${this.save.equippedActive.length}/${MAX_EQUIP_ACTIVE} · 패시브 ${this.save.equippedPassive.length}/${MAX_EQUIP_PASSIVE}
+      body = `<p class="skillTop"><b>스킬트리</b> · 아래에서 위로 해금 ▲ · SP <b>${pts.available}</b>/${pts.total} · 액티브 ${this.save.equippedActive.length}/${MAX_EQUIP_ACTIVE} · 패시브 ${this.save.equippedPassive.length}/${MAX_EQUIP_PASSIVE}
         <button class="equipBtn" id="skillPresetEntry">빌드 프리셋</button></p>
         <div class="skillTreeGrid">${branches}</div>
         ${detail}`;
@@ -3092,7 +3201,7 @@ class GameScene extends Phaser.Scene {
         ${row('화면 흔들림', 'shakeToggle', this.save.shakeFx ? 'ON' : 'OFF')}
         ${row('FPS 표시', 'fpsToggle', this.save.showFps ? 'ON' : 'OFF')}
       </div>
-      <p class="setHelp">이동 터치/WASD · 퀘스트 칩 자동 이동 · 방치 보상 최대 36시간</p>
+      <p class="setHelp">이동 터치/WASD · 퀘스트 칩 자동 이동 · 자동사냥 ON이면 종료 후에도 최대 12시간 오프라인 사냥 정산 · 방치 보상 최대 36시간</p>
       <div class="row"><button class="equipBtn dangerBtn setReset" id="saveReset">처음부터 초기화</button></div>`);
     $('soundToggle').onclick = () => {
       this.save.sound = !this.save.sound; sfx.enabled = this.save.sound;

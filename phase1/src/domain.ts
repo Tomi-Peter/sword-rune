@@ -378,6 +378,82 @@ export function scaledMonsterStats<T extends ScalableMonster>(base: T, heroLevel
     gold: Math.round(base.gold * (1 + 0.12 * d)) };
 }
 
+// ---------- offline auto-hunt (r101, ROADMAP 2.8) ----------
+// Leaving the game with auto-hunt ON keeps hunting: on return the elapsed
+// time is settled as simulated field hunting in the region the hero stood
+// in. Efficiency is 60% of online auto-hunt, capped at 12 hours, minimum
+// 5 minutes. Kill speed comes from the same TTK estimate as online play;
+// EXP takes the level-gap penalty (recomputed as levels are gained during
+// the simulation) and mobs use the scaled stats, so offline hunting can
+// never outpace actually playing the current content. Survival: expected
+// incoming damage is paid from the HP pool above the 30% safety stop plus
+// owned HP potions — without potions the hunt stops early instead of
+// wiping. Below 30% HP at exit no offline hunt happens (idle reward path).
+export const OFFLINE_HUNT_CAP_HOURS = 12;
+export const OFFLINE_HUNT_EFFICIENCY = 0.6;
+export interface OfflineHuntInput {
+  level: number; exp: number; elapsedMs: number;
+  heroAtk: number; heroDef: number; heroSpd: number;
+  heroHp: number; heroMaxHp: number;
+  potions: number; potionHealPct: number;
+  foe: { level: number; hp: number; atk: number; def: number; spd: number; exp: number; gold: number };
+  recommendedLevel: number;
+}
+export interface OfflineHuntReward {
+  minutes: number; huntedMinutes: number; kills: number; eliteKills: number;
+  exp: number; gold: number; essence: number;
+  itemDrops: number; potionDrops: number; potionsUsed: number;
+  stoppedEarly: boolean; levelAfter: number; expAfter: number;
+}
+export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
+  const cappedMs = Math.min(Math.max(0, inp.elapsedMs), OFFLINE_HUNT_CAP_HOURS * 3600 * 1000);
+  const minutes = Math.floor(cappedMs / 60000);
+  const zero: OfflineHuntReward = { minutes, huntedMinutes: 0, kills: 0, eliteKills: 0,
+    exp: 0, gold: 0, essence: 0, itemDrops: 0, potionDrops: 0, potionsUsed: 0,
+    stoppedEarly: false, levelAfter: inp.level, expAfter: inp.exp };
+  if (minutes < 5) return zero;
+  if (inp.heroMaxHp <= 0 || inp.heroHp / inp.heroMaxHp < 0.3) return { ...zero, stoppedEarly: true };
+  const ttk = estimateTtk(inp.heroAtk, inp.foe.def, inp.foe.hp, inp.heroSpd);
+  const killsPerMinute = Math.min(3, Math.max(0.3, (60 / (ttk + 10)) * OFFLINE_HUNT_EFFICIENCY));
+  const plannedKills = Math.floor(minutes * killsPerMinute);
+  // Expected damage taken per kill (companions/skills mitigate half).
+  const foeHits = ttk * (inp.foe.spd * 0.55) / 100;
+  const dmgPerKill = Math.max(0, inp.foe.atk - inp.heroDef * 0.6) * foeHits * 0.5;
+  const hpPool = Math.max(0, inp.heroHp - inp.heroMaxHp * 0.3);
+  const healPerPotion = Math.max(1, inp.heroMaxHp * inp.potionHealPct);
+  const survivalPool = hpPool + Math.max(0, inp.potions) * healPerPotion;
+  const killsBySurvival = dmgPerKill > 0 ? Math.floor(survivalPool / dmgPerKill) : plannedKills;
+  const kills = Math.max(0, Math.min(plannedKills, killsBySurvival));
+  if (kills <= 0) return { ...zero, stoppedEarly: true };
+  const healNeeded = Math.max(0, kills * dmgPerKill - hpPool);
+  const potionsUsed = Math.min(Math.max(0, inp.potions), Math.ceil(healNeeded / healPerPotion));
+  // EXP simulated in chunks so the level-gap penalty tightens as the hero
+  // levels up during the offline hunt.
+  let level = inp.level, exp = inp.exp, totalExp = 0, remaining = kills;
+  while (remaining > 0) {
+    const chunk = Math.min(10, remaining);
+    const gained = adjustedExp(inp.foe.exp * chunk, level, inp.foe.level);
+    totalExp += gained;
+    const lv = gainExp(level, exp, gained);
+    level = lv.level; exp = lv.exp; remaining -= chunk;
+  }
+  return {
+    minutes,
+    huntedMinutes: Math.floor(kills / killsPerMinute),
+    kills,
+    eliteKills: Math.floor(kills * 0.05),
+    exp: totalExp,
+    gold: Math.floor(kills * inp.foe.gold * 0.95),
+    essence: Math.floor(kills * (2 + Math.floor(inp.recommendedLevel / 3)) / 4),
+    itemDrops: Math.min(10, Math.floor(kills * 0.15)),
+    potionDrops: Math.min(20, Math.floor(kills * 0.09)),
+    potionsUsed,
+    stoppedEarly: kills < plannedKills,
+    levelAfter: level,
+    expAfter: exp,
+  };
+}
+
 // ---------- skill tree (r97) ----------
 // Three branches per class (reference: trident skill trees — offense /
 // single-target / survival pillars, capstone at the branch end, node

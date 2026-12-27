@@ -434,3 +434,46 @@ describe('END-001 phase8 plateau region + awakening', () => {
     expect(awakenedSkillMult(2, 1, true, true)).toBeCloseTo(3.2);
   });
 });
+
+import { offlineHuntReward, OFFLINE_HUNT_CAP_HOURS } from './domain';
+describe('r101 offline auto-hunt settlement', () => {
+  const base = {
+    level: 10, exp: 0, elapsedMs: 3600_000,
+    heroAtk: 120, heroDef: 40, heroSpd: 80, heroHp: 400, heroMaxHp: 400,
+    potions: 5, potionHealPct: 0.35,
+    foe: { level: 11, hp: 370, atk: 47, def: 12, spd: 56, exp: 185, gold: 76 },
+    recommendedLevel: 10,
+  };
+  it('settles kills/exp/gold for elapsed time, capped at 12h', () => {
+    const oneHour = offlineHuntReward(base);
+    expect(oneHour.kills).toBeGreaterThan(0);
+    expect(oneHour.exp).toBeGreaterThan(0);
+    expect(oneHour.gold).toBeGreaterThan(0);
+    const capped = offlineHuntReward({ ...base, elapsedMs: 100 * 3600_000, potions: 999 });
+    expect(capped.minutes).toBe(OFFLINE_HUNT_CAP_HOURS * 60);
+    expect(capped.itemDrops).toBeLessThanOrEqual(10);
+    expect(capped.potionDrops).toBeLessThanOrEqual(20);
+  });
+  it('under 5 minutes or low HP at exit: no hunt', () => {
+    expect(offlineHuntReward({ ...base, elapsedMs: 4 * 60000 }).kills).toBe(0);
+    const low = offlineHuntReward({ ...base, heroHp: 100 });
+    expect(low.kills).toBe(0);
+    expect(low.stoppedEarly).toBe(true);
+  });
+  it('survival limit: no potions vs hard-hitting foe stops early, potions extend', () => {
+    const hard = { ...base, foe: { ...base.foe, atk: 300, hp: 2000 }, elapsedMs: 12 * 3600_000 };
+    const noPotion = offlineHuntReward({ ...hard, potions: 0 });
+    const withPotion = offlineHuntReward({ ...hard, potions: 50 });
+    expect(noPotion.stoppedEarly).toBe(true);
+    expect(withPotion.kills).toBeGreaterThan(noPotion.kills);
+    expect(withPotion.potionsUsed).toBeGreaterThan(0);
+    expect(withPotion.potionsUsed).toBeLessThanOrEqual(50);
+  });
+  it('level-gap penalty applies and levels gained are simulated', () => {
+    const over = offlineHuntReward({ ...base, level: 40, heroAtk: 900, heroHp: 2000, heroMaxHp: 2000 });
+    const proper = offlineHuntReward({ ...base, heroAtk: 900, heroHp: 2000, heroMaxHp: 2000 });
+    expect(over.exp).toBeLessThan(proper.exp);
+    const long = offlineHuntReward({ ...base, elapsedMs: 12 * 3600_000, potions: 999, heroAtk: 900, heroHp: 2000, heroMaxHp: 2000 });
+    expect(long.levelAfter).toBeGreaterThan(base.level);
+  });
+});
