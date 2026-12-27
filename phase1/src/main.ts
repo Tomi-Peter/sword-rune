@@ -1531,6 +1531,20 @@ class GameScene extends Phaser.Scene {
     return this.pois.find(p => p.kind === 'boss' && p.regionId === next.id && p.alive) ?? null;
   }
 
+  // Auto-hunt quest priority: while a quest objective exists, auto mode
+  // goes to the quest target first instead of nearby monsters.
+  questPriorityTarget(): Poi | null {
+    const q = this.save.quest;
+    if (q === 'hunt') {
+      const monsters = this.pois.filter(p => p.kind === 'monster' && p.alive && p.regionId === this.currentRegion().id)
+        .sort((a, b) => Math.hypot(a.x - this.hero.x, a.y - this.hero.y) - Math.hypot(b.x - this.hero.x, b.y - this.hero.y));
+      return monsters[0] ?? null;
+    }
+    if (q !== 'done') return this.questTarget();
+    const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
+    if (!next) return null; // all regions cleared: plain auto-hunt
+    return this.questTarget();
+  }
   currentObjectiveHtml(): string {
     const q = this.save.quest;
     return q === 'hunt'
@@ -3761,11 +3775,30 @@ class GameScene extends Phaser.Scene {
       if (Math.abs(fdx) > 0.35) f.img.setFlipX(fdx < 0);
       this.playChar(f.img, moving ? (running ? 'run' : 'walk') : 'idle');
     });
-    // auto hunt: head to nearest alive monster (not boss)
-    if (this.save.autoHunt && !this.moveTarget && !this.questMove && !this.interactWait && !this.dialogueOpen && !this.modalOpen()) {
-      const targets = this.pois.filter(pp => pp.kind === 'monster' && pp.alive && pp.regionId === this.currentRegion().id && time > pp.cooldownUntil)
-        .sort((a, b) => Math.hypot(a.x - this.hero.x, a.y - this.hero.y) - Math.hypot(b.x - this.hero.x, b.y - this.hero.y));
-      if (targets.length) this.moveTarget = { x: targets[0].x, y: targets[0].y + 40 };
+    // auto hunt: quest objective first; only hunt nearby monsters when
+    // no quest target remains
+    if (this.save.autoHunt && !this.dialogueOpen && !this.modalOpen()) {
+      const qt = this.questPriorityTarget();
+      if (qt && this.interactWait) {
+        this.interactWait = false;
+        if (qt.kind === 'portal') {
+          const next = REGIONS.slice(1).find(r => !this.save.clearedBosses[r.id]);
+          if (next) this.travelTo(next.id);
+        } else if (qt.kind === 'npc' || qt.kind === 'lighthouse') {
+          this.interact(qt);
+        }
+      } else if (qt && !this.moveTarget && !this.questMove) {
+        if (qt.kind === 'monster' || qt.kind === 'boss') {
+          this.moveTarget = { x: qt.x, y: qt.y + 40 };
+        } else {
+          this.questMove = true;
+          this.moveTarget = { x: qt.x, y: qt.y + 70 };
+        }
+      } else if (!qt && !this.moveTarget && !this.questMove && !this.interactWait) {
+        const targets = this.pois.filter(pp => pp.kind === 'monster' && pp.alive && pp.regionId === this.currentRegion().id && time > pp.cooldownUntil)
+          .sort((a, b) => Math.hypot(a.x - this.hero.x, a.y - this.hero.y) - Math.hypot(b.x - this.hero.x, b.y - this.hero.y));
+        if (targets.length) this.moveTarget = { x: targets[0].x, y: targets[0].y + 40 };
+      }
     }
 
     this.eraseFog(this.hero.x, this.hero.y);
@@ -3775,7 +3808,9 @@ class GameScene extends Phaser.Scene {
     for (const p of this.pois) {
       if (!p.alive) continue;
       const d = Math.hypot(p.x - this.hero.x, p.y - this.hero.y);
+      const autoQuest = this.save.autoHunt ? this.questPriorityTarget() : null;
       if ((p.kind === 'monster' || p.kind === 'boss') && d < 98 && time > p.cooldownUntil && !this.dialogueOpen && !this.modalOpen()
+        && !(autoQuest && p !== autoQuest)
         && !((this.questMove || this.interactWait) && this.save.quest !== 'hunt' && this.save.quest !== 'boss')) {
         if (p.kind === 'boss' && p.regionId === 'meadow' && this.save.quest !== 'boss') {
           if (this.save.quest !== 'light' && this.save.quest !== 'done') {
