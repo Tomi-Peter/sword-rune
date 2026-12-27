@@ -2229,14 +2229,14 @@ class GameScene extends Phaser.Scene {
   // (1080x1440, 3:4); region map/minimap use real world coordinates.
   mapArt(id: string): { ground: string; ground2: string; accent: string; node: [number, number] } {
     const art: Record<string, { ground: string; ground2: string; accent: string; node: [number, number] }> = {
-      meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.42, 0.07] },
-      forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.62, 0.19] },
-      desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.38, 0.31] },
-      snow: { ground: '#cfe6f4', ground2: '#7fa8c4', accent: '#ffffff', node: [0.60, 0.43] },
-      dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.44, 0.55] },
-      canyon: { ground: '#c96a42', ground2: '#7d3a22', accent: '#ffd9a8', node: [0.58, 0.67] },
-      ruins: { ground: '#7a5f74', ground2: '#3a2c3e', accent: '#f0d9a8', node: [0.44, 0.78] },
-      plateau: { ground: '#2e4a7a', ground2: '#101f38', accent: '#a8d8ff', node: [0.58, 0.90] },
+      meadow: { ground: '#79b657', ground2: '#4d8a3d', accent: '#ffe9a8', node: [0.30, 0.07] },
+      forest: { ground: '#2e6b45', ground2: '#173d28', accent: '#9fffe0', node: [0.70, 0.19] },
+      desert: { ground: '#e3bc72', ground2: '#b9853d', accent: '#fff0c0', node: [0.28, 0.31] },
+      snow: { ground: '#cfe6f4', ground2: '#7fa8c4', accent: '#ffffff', node: [0.72, 0.43] },
+      dungeon: { ground: '#453a63', ground2: '#211a38', accent: '#c99aff', node: [0.30, 0.55] },
+      canyon: { ground: '#c96a42', ground2: '#7d3a22', accent: '#ffd9a8', node: [0.70, 0.67] },
+      ruins: { ground: '#7a5f74', ground2: '#3a2c3e', accent: '#f0d9a8', node: [0.30, 0.78] },
+      plateau: { ground: '#2e4a7a', ground2: '#101f38', accent: '#a8d8ff', node: [0.68, 0.90] },
     };
     return art[id] ?? art.meadow;
   }
@@ -2366,13 +2366,13 @@ class GameScene extends Phaser.Scene {
     }
     // island silhouette (organic, not stacked rectangles)
     const island = new Path2D();
-    island.moveTo(W * 0.30, H * 0.035);
-    island.bezierCurveTo(W * 0.62, H * 0.01, W * 0.86, H * 0.10, W * 0.84, H * 0.26);
-    island.bezierCurveTo(W * 0.82, H * 0.42, W * 0.90, H * 0.55, W * 0.80, H * 0.70);
-    island.bezierCurveTo(W * 0.72, H * 0.84, W * 0.82, H * 0.94, W * 0.60, H * 0.975);
-    island.bezierCurveTo(W * 0.38, H * 1.0, W * 0.16, H * 0.94, W * 0.18, H * 0.80);
-    island.bezierCurveTo(W * 0.20, H * 0.66, W * 0.10, H * 0.55, W * 0.16, H * 0.40);
-    island.bezierCurveTo(W * 0.21, H * 0.27, W * 0.12, H * 0.10, W * 0.30, H * 0.035);
+    island.moveTo(W * 0.18, H * 0.035);
+    island.bezierCurveTo(W * 0.62, H * 0.01, W * 0.95, H * 0.10, W * 0.93, H * 0.26);
+    island.bezierCurveTo(W * 0.91, H * 0.42, W * 0.97, H * 0.55, W * 0.90, H * 0.70);
+    island.bezierCurveTo(W * 0.82, H * 0.84, W * 0.90, H * 0.94, W * 0.62, H * 0.975);
+    island.bezierCurveTo(W * 0.36, H * 1.0, W * 0.07, H * 0.94, W * 0.09, H * 0.80);
+    island.bezierCurveTo(W * 0.11, H * 0.66, W * 0.03, H * 0.55, W * 0.08, H * 0.40);
+    island.bezierCurveTo(W * 0.11, H * 0.27, W * 0.05, H * 0.10, W * 0.18, H * 0.035);
     ctx.save(); ctx.clip(island);
     // terrain zones as overlapping organic blobs in progression order
     REGIONS.forEach((r, i) => {
