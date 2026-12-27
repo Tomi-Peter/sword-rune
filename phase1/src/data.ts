@@ -140,6 +140,19 @@ export const PASSIVES: PassiveDef[] = [
   { id: 'p_fort', classId: 'guardian', name: '요새', icon: '🏰', desc: '체력 +10%/Lv', hpPct: 0.10 },
   { id: 'p_eagle', classId: 'archer', name: '매의 눈', icon: '🦅', desc: '치명타 +5%/Lv', critAdd: 0.05 },
   { id: 'p_swift', classId: 'archer', name: '신속', icon: '💨', desc: '속도 +6/Lv', spdAdd: 6 },
+  // r110 B hybrid 9-node tree: 3 extra passives per class (index 2/3/4).
+  { id: 'p_runeedge', classId: 'swordsman', name: '룬 각인', icon: '◆', desc: '공격 +4%/Lv', atkPct: 0.04 },
+  { id: 'p_guardstance', classId: 'swordsman', name: '수호 자세', icon: '⬟', desc: '방어 +6%/Lv', defPct: 0.06 },
+  { id: 'p_dawnwill', classId: 'swordsman', name: '새벽 의지', icon: '☀', desc: '체력 +6%/Lv', hpPct: 0.06 },
+  { id: 'p_starlight', classId: 'mage', name: '별빛 공명', icon: '✦', desc: '공격 +5%/Lv', atkPct: 0.05 },
+  { id: 'p_manaward', classId: 'mage', name: '마나 장벽', icon: '⬡', desc: '방어 +6%/Lv', defPct: 0.06 },
+  { id: 'p_lifecircle', classId: 'mage', name: '생명 순환', icon: '◎', desc: '체력 +6%/Lv', hpPct: 0.06 },
+  { id: 'p_counter', classId: 'guardian', name: '반격 태세', icon: '⚔', desc: '공격 +4%/Lv', atkPct: 0.04 },
+  { id: 'p_lighthousewall', classId: 'guardian', name: '등대 방벽', icon: '♜', desc: '방어 +7%/Lv', defPct: 0.07 },
+  { id: 'p_unyielding', classId: 'guardian', name: '불굴', icon: '♥', desc: '체력 +7%/Lv', hpPct: 0.07 },
+  { id: 'p_hunter', classId: 'archer', name: '사냥꾼 본능', icon: '➶', desc: '공격 +5%/Lv', atkPct: 0.05 },
+  { id: 'p_windcloak', classId: 'archer', name: '바람 망토', icon: '≋', desc: '방어 +5%/Lv', defPct: 0.05 },
+  { id: 'p_forestlife', classId: 'archer', name: '숲의 생명', icon: '❀', desc: '체력 +6%/Lv', hpPct: 0.06 },
 ];
 export const MAX_SKILL_LEVEL = 3;
 export const MAX_EQUIP_ACTIVE = 3;

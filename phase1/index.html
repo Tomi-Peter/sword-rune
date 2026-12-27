@@ -1275,3 +1275,69 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
   .mapNodeLabel small{font-size:9px}
 }
 </style>
+<style>
+/* r110 B hybrid 9-node skill tree: square nodes, dashed locked / solid
+   unlocked connectors, orange selected border, MAX ribbon, detail on top
+   with before->after, scrollable bottom-up tree. Own fantasy palette. */
+.skillDetail2{display:flex;gap:9px;align-items:stretch;margin-top:7px;padding:8px 9px;
+  background:linear-gradient(180deg,#fff8e6,#f3e5c3);border:2px solid rgba(138,109,47,.55);
+  border-radius:14px;color:#3d2c10}
+.skillDetailMain{flex:1;min-width:0;font-size:13px}
+.skillDetailMain small{color:#7a6234;font-weight:700}
+.beforeAfter{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.beforeAfter span{background:rgba(255,255,255,.75);border:1.5px solid rgba(138,109,47,.4);
+  border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.beforeAfter span.after{border-color:#e8762d;color:#c2540e;background:#fff1e2}
+.beforeAfter i{align-self:center;font-size:9px;color:#b3541e;line-height:1}
+.skillDetail2 .skillReq{margin:4px 0 0;font-size:11.5px}
+.skillDetailBtns{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.skillDetailBtns .bigBtn{min-height:36px;height:36px;padding:0 14px;font-size:13px;border-radius:18px}
+.skillTreeScroll{margin-top:8px;overflow-y:auto;overflow-x:hidden;border-radius:16px;
+  border:1.5px solid rgba(138,109,47,.6);height:min(35dvh,318px);
+  background:radial-gradient(rgba(138,109,47,.13) 1px,transparent 1.4px),
+    linear-gradient(180deg,#2a4034,#1a2b21 70%,#14221a);background-size:18px 18px,auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.skillTreeCanvas{position:relative;height:540px;min-width:300px}
+.treeLines{position:absolute;inset:0;width:100%;height:100%}
+.treeLine{stroke-width:.9;vector-effect:non-scaling-stroke}
+.treeLine.on{stroke:#e8a33d;stroke-width:3;filter:drop-shadow(0 0 3px rgba(255,190,70,.8))}
+.treeLine.off{stroke:rgba(233,223,200,.45);stroke-width:2;stroke-dasharray:5 5}
+.treeNode2{position:absolute;transform:translate(-50%,-50%);width:74px;min-height:82px;
+  display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 4px;
+  border-radius:10px;border:2.5px solid rgba(233,223,200,.5);cursor:pointer;font:inherit;
+  color:#efe6cf;background:linear-gradient(180deg,rgba(255,248,230,.16),rgba(255,248,230,.05));
+  box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.treeNode2.branch0{--bc:#e8a33d}.treeNode2.branch1{--bc:#4fa8c8}.treeNode2.branch2{--bc:#6fbf5a}
+.treeNode2 b{font-size:10.5px;line-height:1.15;color:#fff7dd;text-shadow:0 1px 2px rgba(0,0,0,.7);
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.treeIc2{display:flex;align-items:center;justify-content:center;width:38px;height:38px;color:#ffe9b0}
+.treeIc2 svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.treeRank{font-size:13px;font-weight:900;color:#fff7dd;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.treeNode2.learned{border-color:var(--bc);background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 38%,transparent),rgba(255,243,207,.10))}
+.treeNode2.maxed{border-color:#ffd93d;background:linear-gradient(180deg,rgba(255,217,61,.42),rgba(255,190,70,.14))}
+.treeNode2.available{border-style:dashed;border-color:color-mix(in srgb,var(--bc) 80%,#fff)}
+.treeNode2.locked{opacity:.55;filter:grayscale(.65);border-style:dashed}
+.treeNode2.selected{border-color:#f07818;box-shadow:0 0 0 2.5px #ffb066,0 0 14px rgba(240,120,24,.75)}
+.treeNode2.capstone{width:84px;min-height:90px;border-width:3px}
+.treeNode2.capstone .treeIc2{width:44px;height:44px}
+.maxRibbon{position:absolute;top:-8px;right:-7px;z-index:2;background:linear-gradient(180deg,#ffb62e,#e8762d);
+  color:#fff;font-size:10px;font-weight:900;letter-spacing:.5px;padding:2px 7px;border-radius:3px 8px 8px 3px;
+  box-shadow:0 2px 4px rgba(0,0,0,.45);text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.lockBadge{position:absolute;top:-8px;left:-6px;z-index:2;font-size:12px;
+  background:rgba(20,26,22,.85);border-radius:50%;padding:2px 3px;line-height:1}
+.eqBadge{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);z-index:2;
+  background:#3d7a3a;color:#fff;font-size:9.5px;font-weight:900;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.treeNode2.detailNode{position:relative;transform:none;flex:none;width:70px;min-height:76px;cursor:default;background:linear-gradient(180deg,#2a4034,#182620)}
+@media (max-height:760px){.skillTreeScroll{height:min(31dvh,260px)}.skillTreeCanvas{height:500px}}
+@media (max-width:360px){.treeNode2{width:66px}.treeNode2.capstone{width:76px}}
+</style>
+<style>
+/* r110 ISS-07/08/09 + D-05: label clamp, CTA 44px, next-invest glow */
+.mapNodeLabel{max-width:98px;overflow:hidden;text-overflow:ellipsis}
+.skillDetailBtns .bigBtn{min-height:44px;height:44px}
+.treeNode2.available{animation:nextInvest 1.6s ease-in-out infinite}
+@keyframes nextInvest{0%,100%{box-shadow:0 3px 8px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 3px rgba(255,217,122,.55),0 3px 8px rgba(0,0,0,.4)}}
+.treeNode2.available.selected{animation:none}
+</style>

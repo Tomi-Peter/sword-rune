@@ -454,27 +454,38 @@ export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
   };
 }
 
-// ---------- skill tree (r97) ----------
-// Three branches per class (reference: trident skill trees — offense /
-// single-target / survival pillars, capstone at the branch end, node
-// states locked/available/learned/maxed, rank dots, detail panel).
-// Existing skills/SP/presets/save (skillLevels) are unchanged; only the
-// prerequisite graph becomes branch-based instead of one linear chain:
-//   branch 0 광역: active[0] -> active[3] (capstone, also needs advancement)
-//   branch 1 단일: active[1] -> passive[0]
-//   branch 2 생존: active[2] -> passive[1]
+// ---------- skill tree (r110 B hybrid 9-node) ----------
+// User decision 2026-12-27: B hybrid, 9 nodes per class, tree that starts
+// at the bottom root, branches apart and merges again on the way up
+// (reference image structure only — no other game's design copied).
+//   tier4:                active[3] capstone (needs advancement)
+//   tier3:        passive[3]        passive[4]
+//   tier2:   passive[0]  passive[2]  passive[1]
+//   tier1:        active[0]        active[2]
+//   tier0:                active[1] root
+// Prereqs gate first learning only (callers), so existing saves that
+// already learned a node keep levelling it. New passive[2..4] start
+// unlearned; save skillLevels/SP/presets stay compatible.
 export type SkillNodeKind = 'active' | 'passive';
 export function skillTreeBranch(kind: SkillNodeKind, index: number): number {
-  if (kind === 'active') return index === 0 || index === 3 ? 0 : index === 1 ? 1 : 2;
-  return index === 0 ? 1 : 2;
+  if (kind === 'active') return index === 0 ? 0 : index === 2 ? 2 : 1;
+  return index === 0 || index === 3 ? 0 : index === 1 || index === 4 ? 2 : 1;
 }
 export function skillTreeTier(kind: SkillNodeKind, index: number): number {
-  return (kind === 'active' && index === 3) || kind === 'passive' ? 1 : 0;
+  if (kind === 'active') return index === 1 ? 0 : index === 3 ? 4 : 1;
+  return index <= 2 ? 2 : 3;
 }
 export function skillTreePrereq(kind: SkillNodeKind, index: number):
   { kind: SkillNodeKind; index: number } | null {
-  if (kind === 'active' && index === 3) return { kind: 'active', index: 0 };
-  if (kind === 'passive' && index === 0) return { kind: 'active', index: 1 };
-  if (kind === 'passive' && index === 1) return { kind: 'active', index: 2 };
+  if (kind === 'active') {
+    if (index === 0 || index === 2) return { kind: 'active', index: 1 };
+    if (index === 3) return { kind: 'passive', index: 2 };
+    return null;
+  }
+  if (index === 0) return { kind: 'active', index: 0 };
+  if (index === 1) return { kind: 'active', index: 2 };
+  if (index === 2) return { kind: 'active', index: 1 };
+  if (index === 3) return { kind: 'passive', index: 0 };
+  if (index === 4) return { kind: 'passive', index: 1 };
   return null;
 }

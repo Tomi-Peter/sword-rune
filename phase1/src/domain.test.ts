@@ -390,21 +390,29 @@ describe('expedition chain pacing (r95)', () => {
 });
 
 import { skillTreeBranch, skillTreeTier, skillTreePrereq } from './domain';
-describe('r97 skill tree branches', () => {
-  it('three branches, capstone tier, branch prerequisites', () => {
-    expect(skillTreeBranch('active', 0)).toBe(0);
-    expect(skillTreeBranch('active', 3)).toBe(0);
-    expect(skillTreeBranch('active', 1)).toBe(1);
-    expect(skillTreeBranch('passive', 0)).toBe(1);
-    expect(skillTreeBranch('active', 2)).toBe(2);
-    expect(skillTreeBranch('passive', 1)).toBe(2);
-    expect(skillTreeTier('active', 3)).toBe(1);
-    expect(skillTreeTier('active', 0)).toBe(0);
-    expect(skillTreePrereq('active', 3)).toEqual({ kind: 'active', index: 0 });
-    expect(skillTreePrereq('passive', 0)).toEqual({ kind: 'active', index: 1 });
-    expect(skillTreePrereq('passive', 1)).toEqual({ kind: 'active', index: 2 });
+describe('r110 skill tree B hybrid 9-node', () => {
+  it('bottom root, branches apart and merges to capstone', () => {
+    expect(skillTreeTier('active', 1)).toBe(0);
+    expect(skillTreeTier('active', 0)).toBe(1);
+    expect(skillTreeTier('active', 2)).toBe(1);
+    expect(skillTreeTier('passive', 0)).toBe(2);
+    expect(skillTreeTier('passive', 2)).toBe(2);
+    expect(skillTreeTier('passive', 1)).toBe(2);
+    expect(skillTreeTier('passive', 3)).toBe(3);
+    expect(skillTreeTier('passive', 4)).toBe(3);
+    expect(skillTreeTier('active', 3)).toBe(4);
     expect(skillTreePrereq('active', 1)).toBeNull();
-    expect(skillTreePrereq('active', 2)).toBeNull();
+    expect(skillTreePrereq('active', 0)).toEqual({ kind: 'active', index: 1 });
+    expect(skillTreePrereq('active', 2)).toEqual({ kind: 'active', index: 1 });
+    expect(skillTreePrereq('passive', 0)).toEqual({ kind: 'active', index: 0 });
+    expect(skillTreePrereq('passive', 2)).toEqual({ kind: 'active', index: 1 });
+    expect(skillTreePrereq('passive', 1)).toEqual({ kind: 'active', index: 2 });
+    expect(skillTreePrereq('passive', 3)).toEqual({ kind: 'passive', index: 0 });
+    expect(skillTreePrereq('passive', 4)).toEqual({ kind: 'passive', index: 1 });
+    expect(skillTreePrereq('active', 3)).toEqual({ kind: 'passive', index: 2 });
+    expect(skillTreeBranch('passive', 3)).toBe(0);
+    expect(skillTreeBranch('passive', 4)).toBe(2);
+    expect(skillTreeBranch('active', 3)).toBe(1);
   });
 });
 
