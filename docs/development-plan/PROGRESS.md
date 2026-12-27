@@ -611,3 +611,17 @@
 - 지도 왜곡 원인: r118 `.worldMapInner{height:980px}` 고정 높이에 2160x2880(3:4) 캔버스를 100%x100%로 강제해 약 350x980 상자에서 세로 스케일이 가로의 약 2.1배가 됨. 교정 원칙은 논리 캔버스 종횡비와 CSS `aspect-ratio`를 일치시키고 높이를 너비에서 파생하는 것. 로컬 후보(1080x3024 논리, 5:14)는 세로 화면 x/y 스케일 동일과 스크롤을 확인했으나 가로 모드 wrap 높이 제한이 추가로 필요해 **배포하지 않음**. 라이브는 ?r=118 유지.
 - 영향 범위: 주로 phase1/index.html, phase1/src/main.ts, phase1/public/sw.js, QA 스크립트/스크린샷. domain/data/save/online·세이브·밸런스·온라인 내부 구조 무변경 원칙. 위험은 누적 CSS override, 확정 측정값 회귀, 랜드마크 판독성, 가로/200% 글자, 자산 용량/FPS.
 - 상태: PLAN_ONLY / 승인 대기. 전체 구현·gh-pages 배포 없음. ChatGPT 독립 QA·실기기 전 VERIFIED 아님, 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — Muse / r120 B안 1단계+몬스터 Batch1 배포 (사용자 승인)
+- B안 1단계: 월드맵 논리 캔버스 1080x3024, CSS aspect-ratio 5/14로 x/y 스케일 동일(왜곡 제거), 13지역 세로 스크롤, 현재 지역 중심 자동 스크롤, 하단 상세 고정, 가로 모드 폭 제한. 아이보리 패널+네이비/골드 지도 시범.
+- 몬스터 Batch1(구현분): 이끼 슬라임/버섯 요정/초원 늑대/숲 고블린/식인꽃/해골병/고대 엔트/룬 골렘/심연의 룬 군주/빙결 골렘/모래무덤 리치 11종 `-b` 신규 스프라이트, id/스탯/세이브 무변경, sprite 키만 교체, fallback 유지. 주의: MONSTER_ROSTER 스펙의 Batch1(달빛 성채·별바다 해구 11종)과는 다른 초기 지역 11종이 먼저 적용됨 — 성채/해구는 아직 임시 tint 재사용, 후속 배치에서 교체 필요.
+- 배포 용량: 단일 index.html 5.55MB가 커넥터 HTTP 413으로 거부되어, WebP data URI를 assets-N.js 청크(~700KB)로 분리해 별도 커밋으로 푸시하는 방식으로 전환(make_deploy.py). index 2.18MB.
+- 검증: 단위 89/89 PASS, qa_r119/qa_r120 FAIL 0. 라이브 ?r=120 HTTP 200, SHA-256 4215062a… 일치, SW v120.
+- 커밋: develop d705922c+f8b1e805, gh-pages 37b18c7a(+청크 6). 상태 IMPLEMENTED, VERIFIED 아님, 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — Muse / r121 B안 2단계+몬스터 Batch2 배포
+- B안 2단계 공통 기반 시범: cream/navy/gold 토큰(대비 실측 ink/cream 14.24, ivory/navy 13.35, ink/gold 8.62, white/danger 7.14), 6탭 하단 내비(네이비 바+골드 활성), 모달 아이보리/헤더/닫기, 탭, 주(골드)/위험 버튼, 토스트 네이비 통일. 기하/측정값/로직/세이브 무변경.
+- 몬스터 Batch2 20종(스펙 §3.11~3.13): 용암 대장간 6, 폭풍 유적 6, 태초의 신전 6, 엔드게임 보스 아스텔/혼돈의 잔영. 스펙 영문 프롬프트로 SD 미니어처 스프라이트 신규 제작(420px 투명 WebP), sprite 키 교체+임시 tint 제거, id/스탯/세이브 무변경.
+- 검증: 단위 89/89 PASS, qa_r121 FAIL 0(390x844/390x720/360x640, 텍스처 20, 6탭, 가로 오버플로 0, 콘솔 0), 스크린샷 monsters-batch2-contact/battle, bstage2-r121-*.
+- 배포: 라이브 ?r=121 HTTP 200, SHA-256 7cfa5ba2… 일치, SW v121, 청크 7개. 커밋 develop 00688d1d, gh-pages 6b69a3d3.
+- 잔여: 성채/해구(Batch1 스펙분), Batch3(사막/설원/심연), Batch4(협곡/폐허/고원) 스프라이트 교체, B안 3단계 화면별 적용은 스크린샷 승인 후. ChatGPT 독립 QA·실기기 전 VERIFIED 아님, 릴리스 BLOCKED 유지.
