@@ -263,3 +263,15 @@
 - 사용자 지시: 퀘스트가 우선인데 자동사냥 ON 시 근처 다른 몹을 잡느라 퀘스트를 시작하지 않음. 자동사냥 중 퀘스트 목표가 있으면 퀘스트 목표를 먼저 추적/이동하고, 퀘스트가 없을 때만 근처 몬스터를 사냥하도록 수정(questPriorityTarget).
 - 배포: gh-pages 6802d883, develop fa2b11fc. 라이브 https://tomi-peter.github.io/sword-rune/?r=82 HTTP 200 확인, 라이브 SHA-256 7c2ed1ef….
 - 미확인/잔여: ChatGPT 독립 QA·Tomi 실기기 확인, NET-001. 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — Muse / 보스 외형 속성 불일치 전수 점검·자동사냥 버튼 좌측 이동 r83 (IMPLEMENTED, ChatGPT/Tomi VERIFIED 대기)
+- 사용자 지적: 빙결 골렘이 화염(용암) 모양. 원인: 설원 보스 snowBoss가 용암 골렘 스프라이트 boss-golem을 공유하고 옅은 파랑 tint만 적용돼 용암 균열이 그대로 보임.
+- 전수 점검(몬스터 28종/보스 7종/오브젝트·POI 전체): ① 빙결 골렘=용암 골렘(불일치) → 신규 boss-ice-golem(얼음 균열·고드름·눈) 제작. ② 모래무덤 리치=파란 얼음 리치 boss-lich(불일치) → 신규 boss-sand-lich(모래·황금·태양 보석) 제작. ③ 이벤트 오브젝트가 여신상(prop-statue)으로 표시되던 불일치 수정: 빛나는 고목=obj-tree, 태양 비석/얼음 거울/심연 룬석/협곡·황혼 룬 비석/바람의 돌=obj-rock(지역 tint). ④ 수정 채집이 버섯으로 표시되던 것 obj-rock으로 수정. 협곡 룬 거신(용암 골렘)·황혼 폐허 군주(보라 tint 리치)·엔트·심연 군주·일반 몬스터 지역 tint 변형은 속성 일치로 유지. NPC 전원 동일 스프라이트(npc-girl, tint 구분)는 잔여로 기록.
+- 자동사냥/오토 통합 버튼을 우상단에서 왼쪽 사이드(프로필·공격 순서 아래, x8/y196)로 이동. 가로 화면은 y152.
+- 검증: 단위 43/43 PASS, Playwright qa_boss_sprite.py 390×844 — 자동 버튼 x8/y196·100×36, 설원 보스 텍스처 boss-ice-golem, 사막 보스 boss-sand-lich, 콘솔 에러 0, 스크린샷 boss-sprite-*.png 눈 검수(빙결 골렘 얼음 외형·버튼 좌측 확인).
+- 미확인/잔여: ChatGPT 독립 QA·Tomi 실기기 확인, NPC 개별 외형, NET-001. 릴리스 BLOCKED 유지.
+
+### 2026-12-27 — Muse / 지역 권장레벨 입장 게이트 r84 (IMPLEMENTED, ChatGPT/Tomi VERIFIED 대기)
+- 사용자 지시: 권장 Lv.40 지역에 Lv.19가 입장 가능하면 안 됨. 권장레벨을 하드 입장 조건으로 적용(regionEntryAllowed): travelTo(지도/퀘스트 지역 이동/포털 패널 공통)와 던전 입장(startDungeon)에서 미달 시 차단하고 "입장 불가: {지역}은(는) Lv.{권장}부터 입장할 수 있다 (현재 Lv.{현재}, {부족}레벨 부족)" 안내 표시. 월드맵 상세/이동 버튼과 퀘스트 지역 이동 목록에도 입장 불가 안내+버튼 비활성(Lv.{권장} 필요). 현재 목표 문구도 레벨업 안내로 전환. 자동사냥 퀘스트 우선은 레벨 게이트 지역을 추적하지 않고 현재 지역 사냥으로 전환(포털 반복 이동 방지). 이미 고레벨 지역에 있는 기존 세이브는 강제 퇴장 없음(신규 입장만 차단).
+- 검증: 단위 43/43 PASS(regionEntryAllowed 경계), Playwright qa_level_gate.py — Lv.19로 던전(Lv.40) travelTo/startDungeon 모두 차단·안내 문구·위치 불변, Lv.40 도달 시 입장 성공, 콘솔 에러 0. qa_boss_sprite.py 회귀 PASS.
+- 미확인/잔여: ChatGPT 독립 QA·Tomi 실기기 확인, NET-001. 릴리스 BLOCKED 유지.
