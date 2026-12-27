@@ -1,0 +1,35 @@
+{
+  "status": "PENDING_USER_APPROVAL",
+  "size": [
+    256,
+    256
+  ],
+  "format": "PNG RGBA",
+  "frames": [
+    {
+      "id": "gold",
+      "file": "frames/gold.png"
+    },
+    {
+      "id": "slate",
+      "file": "frames/slate.png"
+    },
+    {
+      "id": "green",
+      "file": "frames/green.png"
+    },
+    {
+      "id": "blue",
+      "file": "frames/blue.png"
+    },
+    {
+      "id": "purple",
+      "file": "frames/purple.png"
+    },
+    {
+      "id": "selected_gold",
+      "file": "frames/selected_gold.png"
+    }
+  ],
+  "note": "Visual IDs only; rarity and item mapping are not assigned."
+}

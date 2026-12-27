@@ -1,0 +1,188 @@
+{
+  "project": "Sword & Rune",
+  "artDirection": "B",
+  "version": "1.0-draft",
+  "status": "PENDING_USER_APPROVAL",
+  "sourceAtlas": "equipment_atlas.png",
+  "width": 256,
+  "height": 256,
+  "format": "PNG RGBA",
+  "count": 25,
+  "items": [
+    {
+      "id": "weapon_gold_sword",
+      "file": "icons/weapon_gold_sword.png",
+      "category": "weapon",
+      "atlasRow": 1,
+      "atlasColumn": 1
+    },
+    {
+      "id": "weapon_ruby_sword",
+      "file": "icons/weapon_ruby_sword.png",
+      "category": "weapon",
+      "atlasRow": 1,
+      "atlasColumn": 2
+    },
+    {
+      "id": "weapon_ice_sword",
+      "file": "icons/weapon_ice_sword.png",
+      "category": "weapon",
+      "atlasRow": 1,
+      "atlasColumn": 3
+    },
+    {
+      "id": "weapon_arcane_spear",
+      "file": "icons/weapon_arcane_spear.png",
+      "category": "weapon",
+      "atlasRow": 1,
+      "atlasColumn": 4
+    },
+    {
+      "id": "weapon_violet_sword",
+      "file": "icons/weapon_violet_sword.png",
+      "category": "weapon",
+      "atlasRow": 1,
+      "atlasColumn": 5
+    },
+    {
+      "id": "helmet_gold_winged",
+      "file": "icons/helmet_gold_winged.png",
+      "category": "helmet",
+      "atlasRow": 2,
+      "atlasColumn": 1
+    },
+    {
+      "id": "helmet_steel_round",
+      "file": "icons/helmet_steel_round.png",
+      "category": "helmet",
+      "atlasRow": 2,
+      "atlasColumn": 2
+    },
+    {
+      "id": "helmet_silver_winged",
+      "file": "icons/helmet_silver_winged.png",
+      "category": "helmet",
+      "atlasRow": 2,
+      "atlasColumn": 3
+    },
+    {
+      "id": "helmet_blue_hood",
+      "file": "icons/helmet_blue_hood.png",
+      "category": "helmet",
+      "atlasRow": 2,
+      "atlasColumn": 4
+    },
+    {
+      "id": "helmet_violet_closed",
+      "file": "icons/helmet_violet_closed.png",
+      "category": "helmet",
+      "atlasRow": 2,
+      "atlasColumn": 5
+    },
+    {
+      "id": "armor_gold_plate",
+      "file": "icons/armor_gold_plate.png",
+      "category": "armor",
+      "atlasRow": 3,
+      "atlasColumn": 1
+    },
+    {
+      "id": "armor_silver_blue",
+      "file": "icons/armor_silver_blue.png",
+      "category": "armor",
+      "atlasRow": 3,
+      "atlasColumn": 2
+    },
+    {
+      "id": "armor_red_leather",
+      "file": "icons/armor_red_leather.png",
+      "category": "armor",
+      "atlasRow": 3,
+      "atlasColumn": 3
+    },
+    {
+      "id": "armor_cobalt_plate",
+      "file": "icons/armor_cobalt_plate.png",
+      "category": "armor",
+      "atlasRow": 3,
+      "atlasColumn": 4
+    },
+    {
+      "id": "armor_azure_heavy",
+      "file": "icons/armor_azure_heavy.png",
+      "category": "armor",
+      "atlasRow": 3,
+      "atlasColumn": 5
+    },
+    {
+      "id": "boots_tan_leather",
+      "file": "icons/boots_tan_leather.png",
+      "category": "boots",
+      "atlasRow": 4,
+      "atlasColumn": 1
+    },
+    {
+      "id": "boots_bronze",
+      "file": "icons/boots_bronze.png",
+      "category": "boots",
+      "atlasRow": 4,
+      "atlasColumn": 2
+    },
+    {
+      "id": "boots_dark_leather",
+      "file": "icons/boots_dark_leather.png",
+      "category": "boots",
+      "atlasRow": 4,
+      "atlasColumn": 3
+    },
+    {
+      "id": "boots_forest",
+      "file": "icons/boots_forest.png",
+      "category": "boots",
+      "atlasRow": 4,
+      "atlasColumn": 4
+    },
+    {
+      "id": "boots_cobalt",
+      "file": "icons/boots_cobalt.png",
+      "category": "boots",
+      "atlasRow": 4,
+      "atlasColumn": 5
+    },
+    {
+      "id": "ring_ruby",
+      "file": "icons/ring_ruby.png",
+      "category": "ring",
+      "atlasRow": 5,
+      "atlasColumn": 1
+    },
+    {
+      "id": "ring_sapphire",
+      "file": "icons/ring_sapphire.png",
+      "category": "ring",
+      "atlasRow": 5,
+      "atlasColumn": 2
+    },
+    {
+      "id": "pendant_cyan",
+      "file": "icons/pendant_cyan.png",
+      "category": "pendant",
+      "atlasRow": 5,
+      "atlasColumn": 3
+    },
+    {
+      "id": "pendant_violet",
+      "file": "icons/pendant_violet.png",
+      "category": "pendant",
+      "atlasRow": 5,
+      "atlasColumn": 4
+    },
+    {
+      "id": "tome_green",
+      "file": "icons/tome_green.png",
+      "category": "tome",
+      "atlasRow": 5,
+      "atlasColumn": 5
+    }
+  ]
+}
