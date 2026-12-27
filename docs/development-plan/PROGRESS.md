@@ -394,3 +394,9 @@
 - 검증: 단위 58/58 PASS(고원 해금/데이터/각성 3종 신규), Playwright qa_phase8c.py PASS(390x844, 잠금 이동 차단→해금 입장, POI 18종, 월드맵 8노드 overflow 0, Lv.72 폐허 세트+동료 전투 승리, 저장/새로고침 유지, 콘솔 에러 0). 스크린샷 phase1/qa/phase8-plateau-390x844.png, phase8-plateau-worldmap-390x844.png 육안 검수. 서비스워커 캐시 sword-rune-v100.
 - 배포 https://tomi-peter.github.io/sword-rune/?r=100 라이브 확인, gh-pages index SHA 로컬 일치. 커밋 gh-pages 65b2f3f8, develop 13a42afa, main 플랜 e0347ab3.
 - 미확인/잔여: ChatGPT 독립 QA·실기기 확인, 보스 실측 TTK, NET-001. 릴리스 BLOCKED 유지, VERIFIED 아님. 다음 지역은 고원 검증 후 순차(고대 왕성 Lv.80대 제안).
+
+### 2026-12-27 — Muse / r101 플랜 (오프라인 자동사냥 정산)
+- 시작 기준: main eab493ca, develop 13a42afa, gh-pages 65b2f3f8 (r100 배포).
+- 사용자 지시: 게임에서 나와도 자동 오토 사냥 가능하게. 오프라인 자동사냥 정산 구현, 플랜 GitHub 기록, 테스트/배포.
+- 플랜: ROADMAP 큐 2.8 등록. 자동사냥 ON 종료 시 복귀 정산(현재 지역 일반 몬스터, 효율 60%, 최대 12시간, 최소 5분), TTK 기반 처치 속도, 레벨차 EXP 보정·몬스터 스케일링 동일 적용, 장비/물약 드롭 상한, 물약 소모·생존 제한, 퀘스트/원정 카운터 반영. 자동 ON이면 방치 보상 대체(이중 지급 방지), OFF면 기존 방치 보상 유지.
+- 상태: 플랜 기록 후 구현 진행 중. IMPLEMENTED/VERIFIED 아님, 릴리스 BLOCKED 유지.
