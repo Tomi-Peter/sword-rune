@@ -3606,7 +3606,7 @@ class GameScene extends Phaser.Scene {
       this.toast(`강화 비용 부족 (골드 ${cost.gold}, 정수 ${cost.essence})`); return;
     }
     this.save.gold -= cost.gold; this.save.essence -= cost.essence; inst.plus++;
-    sfx.levelUp(); this.persist(); this.refreshHud(); this.showBagPanel(); this.showItemDetail(uid);
+    sfx.levelUp(); this.persist(); this.refreshHud(); this.selectedItemUid = uid; this.showBagPanel();
     this.toast(`${ITEMS[inst.defId].name} +${inst.plus} 강화 성공!`);
   }
   refineItem(uid: string): void {
@@ -3636,7 +3636,7 @@ class GameScene extends Phaser.Scene {
   equipItem(uid: string): void {
     const inst = this.itemByUid(uid); if (!inst) return;
     this.save.equipped[ITEMS[inst.defId].slot] = inst.uid;
-    sfx.coin(); this.persist(); this.refreshHud(); this.showBagPanel(); this.showItemDetail(uid);
+    sfx.coin(); this.persist(); this.refreshHud(); this.selectedItemUid = uid; this.showBagPanel();
     this.toast(`${ITEMS[inst.defId].name} 장착!`);
   }
   // QA-033: selected item detail as a bottom sheet; list state is preserved.
@@ -3746,20 +3746,41 @@ class GameScene extends Phaser.Scene {
       .map(([id, label]) => `<option value="${id}" ${this.bagFilter === id ? 'selected' : ''}>${label}</option>`).join('');
     const sortOptions = [['score', '전투력순'], ['grade', '등급순'], ['plus', '강화순'], ['name', '이름순']]
       .map(([id, label]) => `<option value="${id}" ${this.bagSort === id ? 'selected' : ''}>${label}</option>`).join('');
+    const selInst = this.itemByUid(this.selectedItemUid);
+    const selDetail = selInst ? (() => {
+      const it = ITEMS[selInst.defId]; const st = this.instStats(selInst);
+      const equipped = this.save.equipped[it.slot] === selInst.uid;
+      const cost = enhanceCost(selInst.plus, it.tier ?? 0);
+      const main = st.atk ? `공격력 +${st.atk.toLocaleString()}` : st.def ? `방어력 +${st.def.toLocaleString()}` : `체력 +${st.hp.toLocaleString()}`;
+      return `<div class="bag2Detail">
+        <div class="bag2DetailHead"><span class="bag2DetailArt">${this.itemIconSvg(it.slot, it.id)}</span>
+        <span><h3>${it.name}${selInst.plus ? ` +${selInst.plus}` : ''}<span class="bag2Grade">${it.grade}</span></h3>
+        <div class="bag2Stat">⚔ ${main} · ${SLOT_NAMES[it.slot]}${equipped ? ' · 장착 중 ✓' : ''}</div></span></div>
+        <div class="bag2Btns">
+          <button id="bag2Enhance" ${selInst.plus >= maxEnhancePlus(it.grade) ? 'disabled' : ''}>강화</button>
+          <button id="bag2Equip" class="gold" ${equipped ? 'disabled' : ''}>${equipped ? '장착 중' : '장착'}</button>
+          <button id="bag2Decompose" ${equipped ? 'disabled' : ''}>분해</button>
+        </div>
+        <div class="bag2Stat" style="text-align:center;margin-top:6px">강화 골드 ${cost.gold.toLocaleString()}·정수 ${cost.essence} · 분해 정수 +${decomposeYield(it.grade, selInst.plus)}</div>
+      </div>`;
+    })() : '';
+    const chips = [['all', '전체'], ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string]), ['consumable', '물약'] as [string, string]]
+      .map(([id, label]) => `<button class="bag2Chip ${this.bagFilter === id ? 'on' : ''}" data-bag-chip="${id}">${label}</button>`).join('');
     this.showModal('가방 · 장비', `
       ${this.battleNoticeHtml()}
-      <div class="bagTop"><span>골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence}</span><span>장비 ${this.save.items.length}개 · 물약 ${CONSUMABLES.reduce((a, c) => a + this.potionCount(c.id), 0)}개</span></div>
-      <div class="equipSummary">${slots}</div>
-      <div class="setLine"><span>세트: ${setSummary}</span><button id="setToggle">${this.bagSetOpen ? '접기' : '자세히'}</button></div>
+      <div class="bag2">
+      <div class="bag2Head"><span class="bag2Title">가방</span>
+        <span class="bag2Count">장비 <b>${this.save.items.length}</b> · 물약 <b>${CONSUMABLES.reduce((a, c) => a + this.potionCount(c.id), 0)}</b></span></div>
+      <div class="bag2Equip">${slots}</div>
+      <div class="bag2Chips">${chips}<select class="bag2Sort" id="bagSortSel" aria-label="장비 정렬">${sortOptions}</select></div>
+      <div class="invGrid">${potionCells}${cells}${'<div class="invCell invEmpty" aria-hidden="true"><span class="emptySlotMark">·</span></div>'.repeat(Math.max(0, 25 - items.length - (potionCells ? (potionCells.match(/data-potion-cell/g) || []).length : 0)))}</div>
+      ${selDetail}
+      <button class="bag2Auto" id="autoEquipBtn">자동 장착</button>
+      <div class="bag2Set"><span>세트: ${setSummary} · 골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence}</span><button id="setToggle">${this.bagSetOpen ? '접기' : '자세히'}</button></div>
       ${this.bagSetOpen && setDetail ? `<div class="setDetail">${setDetail}</div>` : ''}
-      <div class="bagControls">
-        <select id="bagFilterSel" aria-label="장비 종류 필터">${filterOptions}</select>
-        <select id="bagSortSel" aria-label="장비 정렬">${sortOptions}</select>
-        <button class="autoBtn" id="autoEquipBtn">자동 장착</button>
-      </div>
-      <div class="invGrid">${potionCells}${cells}${'<div class="invCell invEmpty" aria-hidden="true"><span class="emptySlotMark">·</span></div>'.repeat(Math.max(0, 30 - items.length - (potionCells ? (potionCells.match(/data-potion-cell/g) || []).length : 0)))}</div>`);
+      </div>`);
     document.querySelectorAll('[data-potion-cell]').forEach(b => { (b as HTMLButtonElement).onclick = () => this.showPotionDetail((b as HTMLElement).dataset.potionCell!); });
-    ($('bagFilterSel') as HTMLSelectElement).onchange = (e) => { this.bagFilter = (e.target as HTMLSelectElement).value; this.hideItemSheet(); this.selectedItemUid = null; this.showBagPanel(); }; // QA: 필터 밖 상세 잔류 방지
+    document.querySelectorAll('[data-bag-chip]').forEach(b => { (b as HTMLButtonElement).onclick = () => { this.bagFilter = (b as HTMLElement).dataset.bagChip!; this.hideItemSheet(); this.selectedItemUid = null; this.showBagPanel(); }; });
     ($('bagSortSel') as HTMLSelectElement).onchange = (e) => { this.bagSort = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
     $('autoEquipBtn').onclick = () => this.autoEquipBest();
     $('setToggle').onclick = () => { this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
@@ -3773,8 +3794,11 @@ class GameScene extends Phaser.Scene {
       };
     });
     document.querySelectorAll('[data-item]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.showItemDetail((b as HTMLElement).dataset.item!);
+      (b as HTMLButtonElement).onclick = () => { this.selectedItemUid = (b as HTMLElement).dataset.item!; this.hideItemSheet(); this.showBagPanel(); };
     });
+    const b2e = document.getElementById('bag2Equip'); if (b2e && selInst) b2e.onclick = () => this.equipItem(selInst.uid);
+    const b2h = document.getElementById('bag2Enhance'); if (b2h && selInst) b2h.onclick = () => this.enhanceItem(selInst.uid);
+    const b2d = document.getElementById('bag2Decompose'); if (b2d && selInst) b2d.onclick = () => this.decomposeItem(selInst.uid);
   }
   showPartyPanel(): void {
     const deployedCount = COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed).length;

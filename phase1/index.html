@@ -1827,3 +1827,48 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 #modalBody{background:radial-gradient(120% 55% at 50% 0%,rgba(255,255,255,.65),transparent 60%),linear-gradient(180deg,transparent 72%,rgba(156,203,122,.28))}
 .setLine,.itemRow{margin-bottom:8px}
 </style>
+<style>
+/* r127 bag-only redesign to B concept panel 3 (no other screen touched) */
+.bag2{display:flex;flex-direction:column;gap:9px}
+.bag2Head{display:flex;align-items:center;gap:8px}
+.bag2Title{display:inline-flex;align-items:center;gap:7px;padding:7px 16px 7px 12px;border-radius:999px;background:linear-gradient(180deg,#2c3d66,#1e2a4a);border:2px solid #e9b949;color:#fff8e6;font-size:16px;font-weight:900;box-shadow:0 3px 0 #a87b1e}
+.bag2Title svg{width:20px;height:20px}
+.bag2Count{margin-left:auto;padding:7px 14px;border-radius:999px;background:linear-gradient(180deg,#2c3d66,#1e2a4a);border:2px solid #e9b949;color:#fff8e6;font-size:14px;font-weight:900}
+.bag2Count b{color:#f4cd6b}
+.bag2Equip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:9px;border-radius:20px;background:linear-gradient(180deg,#fffdf4,#fdf3d8);border:2px solid #e3cf9e;box-shadow:inset 0 2px 0 #fff,0 4px 10px rgba(90,64,20,.14)}
+.bag2Equip .equipMini{min-height:56px;border-radius:14px;border:2.5px solid #d9a83c;background:linear-gradient(180deg,#fff8e0,#f7e3ac);box-shadow:inset 0 2px 0 #fff,0 3px 0 #b98a2e}
+.bag2Equip .equipMini .itemIc{width:42px;height:42px}.bag2Equip .equipMini .itemIc svg{width:40px;height:40px}
+.bag2Equip .equipMini span:last-child{font-size:10px;font-weight:900;color:#6b4d12}
+.bag2Chips{display:flex;gap:5px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
+.bag2Chips::-webkit-scrollbar{display:none}
+.bag2Chip{flex:0 0 auto;min-height:38px;padding:6px 13px;border-radius:999px;border:2px solid #d8c493;background:linear-gradient(180deg,#fffdf4,#f6ead0);color:#5a4310;font-size:13px;font-weight:900;box-shadow:0 2px 0 #c9ae6d}
+.bag2Chip.on{background:linear-gradient(180deg,#2c3d66,#1e2a4a);border-color:#e9b949;color:#fff8e6;box-shadow:0 2px 0 #a87b1e}
+.bag2Sort{margin-left:auto;flex:0 0 auto;height:38px;border-radius:999px;border:2px solid #d8c493;background:linear-gradient(180deg,#fffdf4,#f6ead0);color:#5a4310;font-size:13px;font-weight:900;padding:0 10px}
+.bag2 .invGrid{grid-template-columns:repeat(5,1fr);gap:7px;margin-top:0}
+.bag2 .invCell{min-height:64px;border-radius:16px;border-width:2.5px;padding:5px 2px 4px;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 3px 0 rgba(90,64,20,.35)}
+.bag2 .invCell .itemIc{width:52px;height:52px}.bag2 .invCell .itemIc svg{width:50px;height:50px}
+.bag2 .invCell .nm{display:none}
+.bag2 .invCell.grade-일반{background:linear-gradient(180deg,#f4f1e8,#ddd6c4)}
+.bag2 .invCell.grade-희귀{background:linear-gradient(180deg,#bfe2ff,#6db6f2)}
+.bag2 .invCell.grade-영웅{background:linear-gradient(180deg,#e3c2ff,#a86fd6)}
+.bag2 .invCell.grade-전설{background:linear-gradient(180deg,#ffe3a1,#f2b63c)}
+.bag2 .invCell.grade-신화{background:linear-gradient(180deg,#ffc2d4,#e85a84)}
+.bag2 .invCell.grade-초월{background:linear-gradient(180deg,#fff6c9,#ffd76a)}
+.bag2 .invCell.selected{outline:3.5px solid #e9b949;outline-offset:1px;box-shadow:0 0 0 5px rgba(233,185,73,.35),0 3px 0 rgba(90,64,20,.35)}
+.bag2 .invEmpty{background:linear-gradient(180deg,#fffdf4,#f6ead0);border:2px dashed #d8c493;box-shadow:none}
+.bag2Detail{position:sticky;bottom:6px;margin-top:2px;padding:11px 12px;border-radius:20px;background:linear-gradient(180deg,#fffdf4,#fdf3d8);border:2.5px solid #e3cf9e;box-shadow:0 -6px 18px rgba(90,64,20,.18)}
+.bag2DetailHead{display:flex;gap:11px;align-items:center}
+.bag2DetailArt{flex:0 0 auto;width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;border:2.5px solid #d9a83c;background:linear-gradient(180deg,#ffe3a1,#f2b63c);box-shadow:inset 0 2px 0 #fff}
+.bag2DetailArt svg{width:48px;height:48px}
+.bag2DetailHead h3{margin:0;font-size:17px;color:#33270a}
+.bag2Grade{display:inline-block;padding:1px 9px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#f2b63c);color:#4a2c05;font-size:11px;font-weight:900;vertical-align:2px;margin-left:5px}
+.bag2Stat{font-size:13.5px;font-weight:800;color:#5a4310;margin-top:2px}
+.bag2Btns{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:7px;margin-top:10px}
+.bag2Btns button{min-height:46px;border-radius:999px;border:2px solid #d8c493;background:linear-gradient(180deg,#fffdf4,#f6ead0);color:#5a4310;font-size:15px;font-weight:900;box-shadow:0 3px 0 #c9ae6d}
+.bag2Btns button:disabled{opacity:.45}
+.bag2Btns .gold{background:linear-gradient(180deg,#ffd76a,#f2b63c);border-color:#a87b1e;color:#4a2c05;box-shadow:0 3px 0 #a87b1e}
+.bag2Set{font-size:12px;font-weight:800;color:#6b4d12;display:flex;gap:8px;align-items:center}
+.bag2Set button{margin-left:auto;min-height:32px;padding:3px 12px;border-radius:999px;border:2px solid #d8c493;background:#fffdf4;font-weight:900;color:#5a4310}
+.bag2Auto{width:100%;min-height:44px;border-radius:999px;border:2px solid #a87b1e;background:linear-gradient(180deg,#ffd76a,#f2b63c);color:#4a2c05;font-size:15px;font-weight:900;box-shadow:0 3px 0 #a87b1e}
+@media (max-width:360px){.bag2 .invCell{min-height:56px}.bag2 .invCell .itemIc{width:36px;height:36px}.bag2 .invCell .itemIc svg{width:32px;height:32px}}
+</style>
