@@ -2938,7 +2938,9 @@ class GameScene extends Phaser.Scene {
       const passives = PASSIVES.filter(k => k.classId === this.save.classId);
       type Node = { id: string; name: string; desc: string; kind: 'active' | 'passive';
         index: number; branch: number; capstone: boolean; meta: string; x: number; y: number };
-      // r113 reference structure: small square boxes in 3 columns,
+      // r114 reference tier spacing: canvas 1020px, tier centres 100px apart
+      // so the clear gap between 50px boxes equals one box height and
+      // diagonals run long like the reference. r113 small square boxes,
       // straight connectors, bottom root -> capstone at the very top.
       const pos: Record<string, [number, number]> = {
         'active-1': [50, 95], 'active-0': [26, 85.2], 'active-2': [74, 85.2],
@@ -3019,8 +3021,8 @@ class GameScene extends Phaser.Scene {
         const cls = st === 'locked' ? 'off' : learned ? 'on active' : 'on next';
         // Reference rule: straight connectors only (no curves, no thick
         // lines), ending at the box edges so they never cross the boxes.
-        const y1 = pre.y - (pre.capstone ? 3.4 : 3.0);
-        const y2 = n.y + (n.capstone ? 3.4 : 3.0);
+        const y1 = pre.y - (pre.capstone ? 2.75 : 2.45);
+        const y2 = n.y + (n.capstone ? 2.75 : 2.45);
         const d = `M ${pre.x} ${y1} L ${n.x} ${y2}`;
         return `<path d="${d}" class="treeLine ${cls}"/>`;
       }).join('');

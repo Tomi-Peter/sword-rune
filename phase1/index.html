@@ -1373,3 +1373,11 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 @keyframes nextInvest{0%,100%{box-shadow:0 3px 8px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 3px rgba(255,217,122,.55),0 3px 8px rgba(0,0,0,.4)}}
 .treeNode2.available.selected{animation:none}
 </style>
+<style>
+/* r114 reference tier spacing (user reference image): tier centres
+   100px apart on a 1020px canvas; 50px boxes leave a 50px clear gap
+   (one box height), long straight diagonals, scroll to climb. This
+   block is last so it wins over the earlier 700/660px canvas rules. */
+.skillTreeCanvas{height:1020px}
+@media (max-height:760px){.skillTreeCanvas{height:1020px}}
+</style>
