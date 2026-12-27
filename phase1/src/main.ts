@@ -1348,13 +1348,41 @@ class GameScene extends Phaser.Scene {
     this.persist(); this.refreshHud(); this.refreshPotionBtn();
     return true;
   }
-  buyPotion(id: string): void {
-    const def = consumableById(id); if (!def) return;
-    if (this.save.level < def.unlockLevel) { this.toast(`Lv.${def.unlockLevel}부터 구매할 수 있다`); return; }
-    if (this.save.gold < def.price) { this.toast(`골드가 부족하다 (${def.price}G 필요)`); return; }
+  buyPotion(id: string): boolean {
+    const def = consumableById(id); if (!def) return false;
+    if (this.save.level < def.unlockLevel) { this.toast(`Lv.${def.unlockLevel}부터 구매할 수 있다`); return false; }
+    if (this.save.gold < def.price) { this.toast(`골드가 부족하다 (${def.price}G 필요)`); return false; }
     this.save.gold -= def.price;
     this.save.consumables[id] = this.potionCount(id) + 1;
-    sfx.coin(); this.persist(); this.refreshHud(); this.refreshPotionBtn(); this.showBagPanel();
+    sfx.coin(); this.persist(); this.refreshHud(); this.refreshPotionBtn();
+    this.toast(`${def.name} 구매 · 보유 ${this.potionCount(id)}개`);
+    return true;
+  }
+  // r107: potions live in the inventory grid like equipment; tapping a
+  // potion cell opens this use/buy popup (same sheet as equipment detail).
+  showPotionDetail(id: string): void {
+    const def = consumableById(id); if (!def) { this.hideItemSheet(); return; }
+    const count = this.potionCount(id);
+    const locked = this.save.level < def.unlockLevel;
+    const sheet = $('itemSheet');
+    sheet.innerHTML = `
+      <button id="itemSheetClose" aria-label="상세 닫기">✕</button>
+      <div class="detailHead">
+        <span class="detailArt" style="border-color:${def.color}">${this.potionIconSvg(def.id)}</span>
+        <span class="detailTitle"><h3>${def.name}</h3>
+        <span class="sub"><i class="gradeChip" style="color:${def.color};border-color:${def.color}">물약</i> ${def.desc}<br>
+        보유 <b>${count}개</b> · 가격 ${def.price}G${locked ? ` · Lv.${def.unlockLevel} 해금` : ''}</span></span>
+      </div>
+      <div class="row">
+        <button class="equipBtn" id="potionDetailUse" ${count > 0 && !locked ? '' : 'disabled'}>사용</button>
+        <button class="equipBtn" id="potionDetailBuy" ${locked ? 'disabled' : ''}>구매 (${def.price}G)</button>
+      </div>`;
+    sheet.classList.add('open');
+    $('itemSheetClose').onclick = () => this.hideItemSheet();
+    const use = document.getElementById('potionDetailUse');
+    if (use) use.onclick = () => { if (this.usePotion(id)) { this.showBagPanel(); this.showPotionDetail(id); } };
+    const buy = document.getElementById('potionDetailBuy');
+    if (buy) buy.onclick = () => { if (this.buyPotion(id)) { this.showBagPanel(); this.showPotionDetail(id); } };
   }
   refreshPotionBtn(): void {
     const b = document.getElementById('potionBtn') as HTMLButtonElement | null; if (!b) return;
@@ -2295,7 +2323,7 @@ class GameScene extends Phaser.Scene {
         const [nx, ny] = this.mapArt(r.id).node;
         const unlocked = this.unlocked().includes(r.id);
         const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
-        return `<button class="mapNode ${r.id === sel.id ? 'selected' : ''} ${unlocked ? '' : 'locked'}"
+        return `<button class="mapNode ${nx < 0.5 ? 'label-right' : 'label-left'} ${r.id === sel.id ? 'selected' : ''} ${unlocked ? '' : 'locked'}"
           data-map-region="${r.id}" style="left:${nx * 100}%;top:${ny * 100}%"
           aria-label="${r.name} 권장 레벨 구간 ${regionLevelRange(r.recommendedLevel)}${unlocked ? '' : ' 잠김'}${r.id === region.id ? ' 현재 위치' : ''}">
           <span class="mapNodePin">${unlocked ? (cleared ? '✓' : '◆') : '🔒'}</span>
@@ -2747,7 +2775,7 @@ class GameScene extends Phaser.Scene {
           <button class="bigBtn" data-invest="${sel.id}" ${selState === 'locked' || selState === 'maxed' || pts.available <= 0 ? 'disabled' : ''}>${selState === 'maxed' ? '최대 레벨' : selLv > 0 ? '레벨 업 (SP 1)' : '배우기 (SP 1)'}</button>
           <button class="bigBtn" ${sel.kind === 'active' ? `data-eqskill="${sel.id}"` : `data-eqpassive="${sel.id}"`} ${selLv < 1 ? 'disabled' : ''}>${selEquipped ? '해제' : '장착'}</button>
         </div></div>`;
-      body = `<p class="skillTop"><b>스킬트리</b> · 아래에서 위로 해금 ▲ · SP <b>${pts.available}</b>/${pts.total} · 액티브 ${this.save.equippedActive.length}/${MAX_EQUIP_ACTIVE} · 패시브 ${this.save.equippedPassive.length}/${MAX_EQUIP_PASSIVE}
+      body = `<p class="skillTop"><span class="skillTopText"><b>스킬트리 ▲</b> · SP <b>${pts.available}</b>/${pts.total} · 액티브 ${this.save.equippedActive.length}/${MAX_EQUIP_ACTIVE} · 패시브 ${this.save.equippedPassive.length}/${MAX_EQUIP_PASSIVE}</span>
         <button class="equipBtn" id="skillPresetEntry">빌드 프리셋</button></p>
         <div class="skillTreeGrid">${branches}</div>
         ${detail}`;
@@ -2965,6 +2993,21 @@ class GameScene extends Phaser.Scene {
         const sa = this.instStats(a), sb = this.instStats(b);
         return itemScore(sb.atk, sb.def, sb.hp) - itemScore(sa.atk, sa.def, sa.hp);
       });
+    const potionCells = (this.bagFilter === 'all' || this.bagFilter === 'consumable')
+      ? CONSUMABLES.filter((c, i) => this.save.level >= c.unlockLevel || this.potionCount(c.id) > 0
+          || i === CONSUMABLES.findIndex(x => this.save.level < x.unlockLevel && this.potionCount(x.id) <= 0))
+        .map(c => {
+          const locked = this.save.level < c.unlockLevel;
+          const count = this.potionCount(c.id);
+          return `<button class="invCell potionInv ${locked ? 'isLocked' : ''}" data-potion-cell="${c.id}"
+            style="--pc:${c.color}" aria-label="${c.name} ${count}개 보유${locked ? `, Lv.${c.unlockLevel} 해금` : ', 눌러서 사용·구매'}">
+            ${locked ? '<span class="eqBadge lockBadge" aria-hidden="true">🔒</span>' : ''}
+            <span class="itemIc">${this.potionIconSvg(c.id)}</span>
+            <i class="plusBadge countBadge">${locked ? `Lv.${c.unlockLevel}` : `×${count}`}</i>
+            <span class="nm">${c.name.replace(' 물약', '')}</span>
+          </button>`;
+        }).join('')
+      : '';
     const cells = items.length ? items.map(inst => {
       const it = ITEMS[inst.defId];
       const st = this.instStats(inst);
@@ -2979,14 +3022,14 @@ class GameScene extends Phaser.Scene {
         ${inst.plus ? `<i class="plusBadge">+${inst.plus}</i>` : ''}
         <span class="nm">${it.name}</span>
       </button>`;
-    }).join('') : '<p class="emptyBag">해당 종류의 장비가 없다.<br>몬스터를 처치하면 장비를 얻을 수 있다.</p>';
-    const filterOptions = [['all', '전체'], ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string])]
+    }).join('') : (potionCells ? '' : '<p class="emptyBag">해당 종류의 장비가 없다.<br>몬스터를 처치하면 장비를 얻을 수 있다.</p>');
+    const filterOptions = [['all', '전체'], ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string]), ['consumable', '물약'] as [string, string]]
       .map(([id, label]) => `<option value="${id}" ${this.bagFilter === id ? 'selected' : ''}>${label}</option>`).join('');
     const sortOptions = [['score', '전투력순'], ['grade', '등급순'], ['plus', '강화순'], ['name', '이름순']]
       .map(([id, label]) => `<option value="${id}" ${this.bagSort === id ? 'selected' : ''}>${label}</option>`).join('');
     this.showModal('가방 · 장비', `
       ${this.battleNoticeHtml()}
-      <div class="bagTop"><span>골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence}</span><span>보유 ${this.save.items.length}개${this.bagFilter !== 'all' ? ` · 표시 ${items.length}개` : ''}</span></div>
+      <div class="bagTop"><span>골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence}</span><span>장비 ${this.save.items.length}개 · 물약 ${CONSUMABLES.reduce((a, c) => a + this.potionCount(c.id), 0)}개</span></div>
       <div class="equipSummary">${slots}</div>
       <div class="setLine"><span>세트: ${setSummary}</span><button id="setToggle">${this.bagSetOpen ? '접기' : '자세히'}</button></div>
       ${this.bagSetOpen && setDetail ? `<div class="setDetail">${setDetail}</div>` : ''}
@@ -2995,15 +3038,8 @@ class GameScene extends Phaser.Scene {
         <select id="bagSortSel" aria-label="장비 정렬">${sortOptions}</select>
         <button class="autoBtn" id="autoEquipBtn">자동 장착</button>
       </div>
-      <div class="invGrid">${cells}</div>
-      <div class="potionStrip">${CONSUMABLES.filter(c => this.save.level >= c.unlockLevel || this.potionCount(c.id) > 0).map(c => `
-        <div class="potionMini">
-          <span class="potionIc">${this.potionIconSvg(c.id)}</span>
-          <span class="potionNm">${c.name.replace(' 물약','')}<small>${this.potionCount(c.id)}개</small></span>
-          <span class="potionBtns"><button class="potionUse" data-potion-use="${c.id}" ${this.potionCount(c.id) > 0 ? '' : 'disabled'}>사용</button><button class="potionBuy" data-potion-buy="${c.id}">${c.price}G</button></span>
-        </div>`).join('')}${this.save.level < 20 ? '<p class="lockedHint">🔒 상급 체력 물약 Lv.20 해금</p>' : ''}</div>`);
-    document.querySelectorAll('[data-potion-use]').forEach(b => { (b as HTMLButtonElement).onclick = () => { if (this.usePotion((b as HTMLElement).dataset.potionUse!)) this.showBagPanel(); }; });
-    document.querySelectorAll('[data-potion-buy]').forEach(b => { (b as HTMLButtonElement).onclick = () => this.buyPotion((b as HTMLElement).dataset.potionBuy!); });
+      <div class="invGrid">${cells}${potionCells}</div>`);
+    document.querySelectorAll('[data-potion-cell]').forEach(b => { (b as HTMLButtonElement).onclick = () => this.showPotionDetail((b as HTMLElement).dataset.potionCell!); });
     ($('bagFilterSel') as HTMLSelectElement).onchange = (e) => { this.bagFilter = (e.target as HTMLSelectElement).value; this.hideItemSheet(); this.selectedItemUid = null; this.showBagPanel(); }; // QA: 필터 밖 상세 잔류 방지
     ($('bagSortSel') as HTMLSelectElement).onchange = (e) => { this.bagSort = (e.target as HTMLSelectElement).value; this.showBagPanel(); };
     $('autoEquipBtn').onclick = () => this.autoEquipBest();
