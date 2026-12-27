@@ -1650,7 +1650,7 @@ class GameScene extends Phaser.Scene {
     }
     return regionEntryAllowed(this.save.level, next.recommendedLevel)
       ? `${next.name}(으)로 이동해 ${boss.name} 처치`
-      : `${next.name} 입장 Lv.${next.recommendedLevel} 필요 (현재 Lv.${this.save.level}) · 레벨업 후 이동`;
+      : `${next.name} 입장 Lv.${next.recommendedLevel} 필요`;
   }
   showRegionBanner(name: string, sub: string): void {
     const el = document.getElementById('regionBanner'); if (!el) return;
