@@ -2,6 +2,19 @@
 
 기준: 2026-12-27 KST · 사용자 지시: 6개 분야 및 지도(7개 분야)를 한 게임처럼 통일. 소유: Muse(구현), Tomi(승인), ChatGPT(독립 QA). 이 문서는 **공통 시각 언어·토큰·자산·재사용 컴포넌트·화면 검수의 최상위 공통 기준**이다. 새 개발 Phase나 기능 변경 승인이 아니며 실제 코드/아트/배포는 기존 ROADMAP/BACKLOG 소유 범위에서 수행한다. 기준 조사 main `e71b0213`, develop `b174f333` r115. 최신 커밋을 작업 시작 전에 재확인한다. 문서 수립 상태는 DESIGN_SPEC; 적용/실기기 검증은 미실행.
 
+## 0. 최신 사용자 결정 — B: Miniature Adventure RPG (2026-12-27 KST)
+**확정 범위: 시각 콘셉트 B 및 싱글 플레이 6탭.** Tomi가 A/B/C/D 비교에서 B를 선택했다. 아래 시안은 원본 AI 생성 컨셉 이미지로 B만 채택하며, 다른 3안은 선택 기록이다. 전체 월드·캐릭터·장비 아트의 전면 교체와 대규모 그래픽 업데이트는 승인하지 않았다. 개발·배포 상태가 아니라 DESIGN_DIRECTION_APPROVED / NOT_TESTED.
+
+- [4가지 콘셉트 비교 — 두 번째 B만 확정](references/visual-concepts/20261227-concepts-abcd.png)
+- [B안 탐험·캐릭터·가방·월드맵 확장 시안](references/visual-concepts/20261227-b-miniature-ui.png) — 상세 화면 배치/아트는 추가 검토용, 일괄 구현 승인 아님.
+- **정체성:** 아기자기한 SD 미니어처 디오라마, 부드러운 2.5D 조감 표현, 미니 피규어 같은 재질·둥근 면·절제한 베벨, 밝은 아이보리 패널 + 네이비/로열블루 HUD + 따뜻한 금색 주 행동. 과도한 고풍스러운 양피지/청록 프레임과 동일 모양 아이콘 반복 대신 작고 선명한 원본 아이콘. 실제 3D 엔진으로 변경하지 않으며 기존 스프라이트/렌더 구조 우선.
+- **후보 토큰(확정 HEX 아님):** surface.cream #FFF3DF, text.ink #24314D, surface.navy #233B69, surface.navyRaised #395A92, accent.gold #F4B544, border.goldDark #A87828, onNavy #FFFFFF. 기존 r117 의미 별칭과 상태색·희귀도 ID를 재사용하고 실제 대비/폰 실측 후 Tomi의 대표 화면 승인으로 확정한다. 아래 제3절은 기존 r117 기준/마이그레이션 출발값이다. 신규 시안 방향과 충돌하는 기존 고풍 양피지/청록 톤은 최종 목표가 아니다.
+- **하단 6탭 고정:** 모험 / 캐릭터 / 가방 / 동료 / 퀘스트 / 설정. 온라인 메뉴와 독립 온라인 접근 노출은 제외, 기존 네트워크·서버·저장 호환·후일 협동 내부 구조는 삭제하지 않는다. 이 결정은 7탭을 정한 이전 UI 요구보다 우선; 기존 Phase 5 이력/관련 기술 검증은 보존한다.
+- **구조 보존:** r117 기준 스킬은 직업당 25노드, 12행 DAG, 직선 37개 및 최신 타일·행 간격·상단 상세/트리만 스크롤/하단 단일 CTA 유지. B 시안의 7개 예시 노드·하단 상세 위치·육각형 외형은 지시 아님. 시안의 캐릭터 초상/의상, 레벨·전투력·지역 명칭/권장 레벨, 아이템명/가방 용량/잠금 버튼, 조이스틱·공격 버튼·평면 지도 경로 등은 **표현 예시일 뿐이며 실제 도메인/입력/데이터를 그대로 유지**. 토미·리아·카이·솜이의 기존 정체성/크기/충돌·앵커를 유지한다.
+- **지도:** 미니어처 지형 랜드마크로 실제 기존 지역(새벽 초원/안개숲/태양 유적 사막/서리 설원/룬 심연 던전)을 구별. 기존 월드/지역/미니맵 전환 및 이동 정책, 잠금/권장 레벨/POI의 실제 데이터 표시. 시안처럼 지역 선택 후 하단 상세와 이동 CTA를 유지하되 위치·연결선은 실제 지도 데이터와 정합. 새로운 지역이나 진행 순서를 만들지 않는다.
+- **도입 순서(제안·구현 전 범위 승인):** ① 현재 P0/P1·r117 회귀/릴리스 게이트 우선, 영향/파일/누락 에셋/예상 작업량 목록 ② 6탭+공통 토큰·버튼/헤더/슬롯/간단 팝업의 대표 UI 시범(기존 Phase 7.1/7.2 소유) ③ 기존 기능 그대로 캐릭터/가방/스킬/동료/퀘스트/설정/지도 UI를 한 화면씩 시범 검수 ④ 기존 월드 아트/캐릭터/오브젝트 전면 변경은 규모·성능·일정이 큰 별도 범위이므로 후속 Tomi 승인 전 보류(신규 Phase 번호 미부여, 현재 Phase 8 콘텐츠 일정과 충돌 금지). UI 시범 승인 후 변경 범위를 쪼개 커밋·전후 캡처·실폰 QA, 전체 동시 재작성/전면 재배포 금지.
+- 이 문서에 확정한 방향을 다른 분야 문서에서 공통 참조. 기존 개발 상태/QA/백로그/배포 승인 변경 없음. 실제 이미지 원본은 기획 참조만, 런타임 게임에 포함하지 않는다.
+
 ## 1. 기준 문서와 충돌 방지
 - [MASTER_PROMPT](MASTER_PROMPT.md) 전체 목표·기능, [ROADMAP](ROADMAP.md) 단계·실행 순서, [BACKLOG](BACKLOG.md) 구현 상태, [QA](QA.md) 독립 테스트, [PROGRESS](PROGRESS.md) 실행 결과의 소유권 유지.
 - [디자인 시스템](DESIGN_SYSTEM.md) 공통 정체성·색/타입/간격/상태·자산 일관성. [MOBILE_UI_UX_REFERENCE](MOBILE_UI_UX_REFERENCE.md)는 기존 화면별 가용 뷰포트·수치·조작 및 QA 상세. [REFERENCE_MEASUREMENTS](REFERENCE_MEASUREMENTS.md)의 Tomi 확정 화면별 수치가 일반 토큰보다 우선. 기존 [Art Style Guide](https://github.com/Tomi-Peter/sword-rune/blob/b174f3332555f6bc919be0ccd55956b3a5535b9b/docs/ArtStyleGuide.md) 지역 팔레트·애니메이션·자산 파이프라인의 기술/화풍 기반을 보존.
@@ -9,11 +22,11 @@
 - [SKILL_TREE_CHIIKAWA_SPEC](SKILL_TREE_CHIIKAWA_SPEC_20261227.md)는 사용자 이미지 기반 레이아웃 제안, [REFERENCE_MEASUREMENTS](REFERENCE_MEASUREMENTS.md) 및 r115 실제 투자 CTA 규칙과 불일치가 있으면 확인 후 변경. 이 문서는 색/테두리/명암 등 Sword & Rune 고유 스타일에만 적용하고 기존 승인 구조 변경 금지.
 
 ## 2. 정체성 — 새벽의 등대
-- **Hand-painted storybook fantasy / stylized 2.5D quarter-view / anime-inspired SD**. 3/4 시점(기존 가이드 약 45~55° 내려다봄), 2.5~3등신, 따뜻한 동화풍 세계에 정돈된 청록·황동·양피지의 고풍스러운 UI. 귀여운 캐릭터와 웅장한 보스는 같은 세계에 존재해야 한다.
+- **Hand-painted storybook fantasy / stylized 2.5D quarter-view / anime-inspired SD**. 3/4 시점(기존 가이드 약 45~55° 내려다봄), 2.5~3등신, 따뜻한 동화풍 세계에 정돈된 아이보리·네이비/로열블루·골드 미니어처 UI(최신 제0절 방향). 귀여운 캐릭터와 웅장한 보스는 같은 세계에 존재해야 한다.
 - 한 줄 컨셉: **따뜻한 빛이 어두운 룬 세계를 탐험하는 휴대용 판타지 RPG.** UI는 게임의 일부처럼 보이고 웹 관리자 카드/두꺼운 프레임/이모지·단순 도형으로 대체된 에셋·혼합 화풍은 금지. 가방·기능 아이콘에 직접 제작한 벡터 사용은 기존 구현·ArtStyleGuide의 용도에 맞춰 허용하되 월드 그림/캐릭터 대체용 평면 벡터 금지.
-- 세계는 손그림·소프트한 셀/페인터리 혼합, UI는 공예풍으로 간결. 외곽선은 얇은 암갈색, 일관된 좌상단 광원, 기본색+그림자+하이라이트. 채도·글로우·금색은 상호작용/전직/희귀·대상 강조에만 집중. 모든 작은 항목에 큰 카드/그림자/황금 테두리 반복 금지.
+- 세계는 미니어처 디오라마풍(기존 손그림 에셋은 당장 보존), UI는 부드러운 베벨과 촉감이 느껴지는 컴팩트한 모듈로 간결. 외곽선은 얇은 암갈색, 일관된 좌상단 광원, 기본색+그림자+하이라이트. 채도·글로우·금색은 상호작용/전직/희귀·대상 강조에만 집중. 모든 작은 항목에 큰 카드/그림자/황금 테두리 반복 금지.
 
-## 3. 시각 토큰
+## 3. 기존 r117 시각 토큰 (마이그레이션 출발점; 최종 후보는 제0절)
 기존 develop `phase1/index.html` L129의 실제 CSS 기본 변수, ArtStyleGuide Phase 6 색상을 재사용한다. 이름은 새로 제안한 의미 토큰이며 구현 단계에서 기존 변수에 별칭을 연결한다. 기본 팔레트는 기존 확정 값, 상태 보조/컴포넌트 매핑 및 예시 색은 제안이며 실제 화면의 최저 대비를 검증한다.
 
 | 의미 | 토큰 / 색상 | 사용 |
@@ -43,7 +56,7 @@
 | 간격 | 4/8/12/16px, 외곽 8~12px, 아이템 격자 6~8px 예외, 히트 영역 충돌 금지. |
 | 경계·모서리 | 1~2px 기본, 선택 최대 3px 필요 시. 카드 8~12px, 모달 12~16px, 개별 큰 외곽선 반복 금지. 원형 전투/좌측 퀵슬롯은 기능별 기존 54px 등 확정 규격 우선. |
 | 공통 버튼 | 터치 ≥44×44px, 44~48px 높이, 아이콘 20~24px; 전투 핵심 48~56px 및 기존 전투 규격. |
-| 헤더 및 바 | 헤더 48~52px/닫기 44px, 하단 내비 52~60px+safe-area 7균등 탭, 가로 스크롤 0. |
+| 헤더 및 바 | 헤더 48~52px/닫기 44px, 하단 내비 52~60px+safe-area 6균등 탭, 가로 스크롤 0. |
 | 모바일 | 320×568/360×640/390×720/390×844/412×915와 가로, 주소창 및 안전영역 반영. 기본 폰트와 200% 글자 확대. |
 - **컴포넌트 카탈로그**: Header/Close, Primary/Secondary/Destructive/Disabled, Tabs/NavItem, IconButton, QuestChip, StatusBadge, ItemSlot/EquippedSlot, SkillNode/Link/Detail, StatRow, HP/MP/XP bar, Panel/BottomSheet, MapMarker, Toast/Reward, Empty/Loading/Error/Confirm을 의미·상태별 재사용. 기존 DOM/CSS/렌더 구조를 조사하고 불필요한 신규 프레임워크나 전체 소스 재작성 금지. CSS :root의 기존 이름 또는 의미 별칭에서 한 번 토큰 정의, 화면별 하드코딩/override 난립·브레이크포인트의 고정값 덮어쓰기 금지.
 - 버튼은 기본/누름/선택/포커스/비활성/로딩/위험 구별. 동일 기능 위치 예측 가능. 한 결정 화면 한 주 CTA, destructive는 명시 확인(기존 정책). 글로우/애니메이션으로 실제 잠금/진행 상태 오인 금지.
@@ -54,18 +67,18 @@
 - **배경/타일**: 기존 가이드 표시 타일 기준 64px; 현재 배경 이미지/좌표/이동 시스템을 확인하여 아트를 일관되게 보강. 반복 타일의 변주·경계 연결, 장식/중경/전경/후경 분리·Y정렬·동일 광원. 길 단순·캐릭터 선명. 기존 지역 팔레트 초원 녹 #7EC850, 숲 #2E5D3A, 사막 #E3B96B, 설원 #A8C8E8, 던전 #3A3F4A를 아트 가이드 기반 재사용. 신규 지역은 승인된 기존 테마·화풍에 맞춘다(화산 등 미승인 지역 추가 의미 아님).
 - **오브젝트**: NPC, 문/포털, 등대, 상자, 채집, 몹, 장식별 형태 언어. 발/바닥 앵커·그림자·원근·빛 동일, 인터랙션 가능/잠김/완료/소진은 기호·시각 상태로 명확. 배경 본체·POI·지도 마커·이름·터치 좌표 일치. 목적지 도착 후 대기 및 실제 사람 입력 존중. 전투 시작/종료 전경 fade 복귀·중복 스프라이트 0.
 - **아이콘/장비**: UI 기능 아이콘 선 굵기/시각 영역과 의미 일관, 스킬/장비 아이콘은 큰 실루엣/재질 2~3명암. 기존 고유 item defId와 6슬롯 매핑, 장착/상세/가방/퀵슬롯 동일 아트. 동일 defId의 서로 다른 UID와 +N/옵션은 UI 상태로 구분. 일반 부위 공용 이모지로 회귀 금지. 새 원본 64~128px/고유 벡터(원본 가이드 준수), UI 실제 44~56px 가시 판독 테스트. 전신에 무기 이중 표시되지 않게 기존 외형 기능 검증.
-- **스킬 아이콘**: 동일 룬·광원·실루엣 문법, 액티브/패시브/캡스톤·랭크/잠금 차이를 사용자 승인 사각 노드 안에서 시각적으로 구별. 기존 50×50, 캡스톤56, 간격100/50, 1020 캔버스, 직선, 뿌리 진입, 현재→다음과 트리 아래 한 CTA(r115), 장착 버튼 없음. 세부는 확정 측정값/최신 사용자 스펙, 모순은 확인.
+- **스킬 아이콘**: 동일 룬·광원·실루엣 문법, 액티브/패시브/캡스톤·랭크/잠금 차이를 사용자 승인 사각 노드 안에서 시각적으로 구별. 최신 r117 25노드/12행/37 직선, 타일 50/48px·행 88/84px·열 71px, 상단 상세 94/84px·트리만 스크롤·하단 CTA 52px, 뿌리 진입·현재→다음, 장착 버튼 없음. 세부는 확정 측정값/최신 사용자 스펙, 모순은 확인.
 - **애니메이션/전투 효과**: 기존 Idle/Walk/Run/Attack/Cast/Skill/Hit/Dodge/Victory/Defeat와 좌우 반전, 보스 예고·파티클/히트스톱 유지. 색·광원·이펙트 강도 일관, 대상/수치 가림 방지, 성능 모드 보존. 움직이는 애니메이션으로 터치 영역을 이동시키지 않음.
 - **지도**: 기존 아이콘 문법을 재사용, 월드↔지역↔미니맵 좌표·포털/퀘스트/보스 상태 일치, 색만으로 상태 구별하지 않는다. 실제 통행 좌표/경로를 무관한 아트로 변경 금지.
 - 제작 단위: 기존 코드/asset manifest/atlas/원본 위치 먼저 검사 → 유형별 대표 샘플 → 실제 표시 검수 → 누락된 자산만 제작·매핑. 외부 이미지 원본은 레퍼런스 링크, 필요한 자산은 독창적으로 제작. 경로/ID/크기/앵커/프레임/투명도/권리·출처(직접 제작)·파일 해시/버전을 기존 manifest 규칙으로 기록. 유료 생성/엔진 이전은 승인 필요. 로딩/FPS/캐시 이전 호환 회귀(신규 비용·장시간 몰입 저하 금지).
 
 ### 공통 자산 생성 프롬프트 (독창적인 에셋에만)
 ```text
-Original Sword & Rune fantasy RPG asset, hand-painted storybook fantasy,
+Original Sword & Rune miniature adventure RPG asset, cute sculpted diorama look,
 stylized 2.5D quarter-view, anime-inspired chibi when character,
 soft upper-left ambient lighting, warm balanced palette, clean thin dark-brown outlines,
 readable distinctive silhouette, base color + soft shadow + restrained highlight,
-teal, aged brass and parchment accents only where appropriate, no borrowed characters,
+navy, warm ivory and honey gold accents only where appropriate, no borrowed characters,
 no copied game assets or interface, no text, no logo, no watermark.
 For a sprite/prop/icon: isolated transparent background, consistent anchor and scale;
 for an environment: clear walkable paths, layered depth, quiet readable foreground,
@@ -75,7 +88,7 @@ no UI overlay, no baked text.
 ## 6. 분야별 적용 문서
 | 분야 | 문서 | 참고 원리 및 단일 스타일 |
 |---|---|---|
-| 하단 메뉴 | [BOTTOM_NAV_REFERENCE_20261227](BOTTOM_NAV_REFERENCE_20261227.md) | 7탭 의미/상태/공통 청록 바 |
+| 하단 메뉴 | [BOTTOM_NAV_REFERENCE_20261227](BOTTOM_NAV_REFERENCE_20261227.md) | 6탭 의미/상태/공통 네이비 바 |
 | 배경·타일 | [BACKGROUND_ART_REFERENCE_20261227](BACKGROUND_ART_REFERENCE_20261227.md) | 손그림 월드/타일 변주/지역 색과 광원 |
 | 오브젝트 | [WORLD_OBJECT_REFERENCE_20261227](WORLD_OBJECT_REFERENCE_20261227.md) | 유형별 실루엣/앵커/상호작용 |
 | 캐릭터 창 | [CHARACTER_SCREEN_REFERENCE_20261227](CHARACTER_SCREEN_REFERENCE_20261227.md) | 전신·6슬롯·핵심 수치·공통 헤더·탭 |
@@ -94,7 +107,7 @@ no UI overlay, no baked text.
 
 ## 8. 통일성 수용 게이트 (실측 전 NOT_TESTED)
 - [ ] 전 화면에서 동일 의미 토큰·글꼴·아이콘 라인/광원·버튼 상태·등급·HP/MP·헤더/닫기 일치(예외에는 이유/기존 확정치 기록). 디자인 토큰 중복/override 감사.
-- [ ] 320~412 CSS px + 390×720/844 + 가로/200% 확대·safe area. 문서/모달/가방 가로 overflow=0, 실제 rect 잘림/겹침=0, 히트≥44px, 필요한 버튼 처음부터 접근. 하단 7탭 각 기능 실제 입력. 대비 실측. 대표 22/55/100/300개 가방 기존 검증.
+- [ ] 320~412 CSS px + 390×720/844 + 가로/200% 확대·safe area. 문서/모달/가방 가로 overflow=0, 실제 rect 잘림/겹침=0, 히트≥44px, 필요한 버튼 처음부터 접근. 하단 6탭 각 기능 실제 입력. 대비 실측. 대표 22/55/100/300개 가방 기존 검증.
 - [ ] 동일 캐릭터/무기/펫의 전신·필드·전투·캐릭터 창/가방 연결, 위치/방향/중복0. 배경과 오브젝트 실루엣 판독 및 지형/POI 좌표 일치. 적·아군/상태가 색만이 아닌 형태/문구로 구별.
 - [ ] 사용자 확정 스킬트리 노드·직선·간격/CTA/스크롤 규격 확인, 실제 SP·잠금·투자/자동 적용 회귀. 실제 전투·이동/상호작용·전직/장비/저장·온라인·보상 반복 정합(본세이브 변경 금지).
 - [ ] 최신 태그/SHA/브라우저/실제 viewport/DPR/폰트·FPS/로드 전후·장시간 성능, 각 화면 비교 캡처/측정 근거·미실행 목록 첨부. 실제 기기 및 독립 확인 이전에는 IMPLEMENTED 이상 판정 금지. 기존 미해결 P0/P1 유지.

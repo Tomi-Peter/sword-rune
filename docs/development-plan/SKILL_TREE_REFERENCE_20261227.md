@@ -1,5 +1,7 @@
 # 검과 룬 — 스킬·스킬트리 레퍼런스 및 모바일 바텀업 설계 기준 (초안)
 
+> **최신 2026-12-27 Tomi 확정 B 콘셉트:** [공통 디자인 제0절 및 원본 시안](DESIGN_SYSTEM.md) 우선. B안의 작고 입체적인 원본 스킬 아이콘/네이비 보드/아이보리 패널/골드 CTA가 목표. 시안의 7개 예시, 하단 상세, 육각 노드로 r117의 25노드·37 직선·3단 구조·고정 치수/투자 자동 적용을 변경하지 않는다. 구체 적용은 범위 승인 및 실제 모바일 검수 후 진행.
+
 > **공통 디자인 기준:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)의 색·폰트·컴포넌트·아트/자산·검수 계약을 따른다. 이 화면의 구조/기능과 확정 [REFERENCE_MEASUREMENTS.md](REFERENCE_MEASUREMENTS.md)는 보존하고 충돌은 Tomi 확인 후 변경한다. 외부 레퍼런스는 원리만 적용한다.
 
 기준 2026-12-27 KST. 문서 초안이며 구현·검증·승인 아님. Muse 제작, Tomi 범위 결정. 관련 기준: [모바일 UI](MOBILE_UI_UX_REFERENCE.md), [아이템 디자인 레퍼런스](ITEM_DESIGN_REFERENCE_20261227.md), [ROADMAP](ROADMAP.md), [BACKLOG](BACKLOG.md), [QA](QA.md), [PROGRESS](PROGRESS.md).

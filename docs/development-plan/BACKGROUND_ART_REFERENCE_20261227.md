@@ -1,5 +1,7 @@
 # 검과 룬 — 배경·타일 및 환경 미술 레퍼런스
 
+> **최신 2026-12-27 Tomi 확정 B 콘셉트:** [공통 디자인 제0절 및 원본 시안](DESIGN_SYSTEM.md) 우선. B안의 2.5D 미니어처 디오라마 목표(부드러운 볼륨, 명료한 길/층리, 단일 광원). 실제 아트 전체 재제작은 대규모 범위이므로 별도 승인 전 기존 배경 유지. 신규 엔진·이동 좌표 변경 금지. 구체 적용은 범위 승인 및 실제 모바일 검수 후 진행.
+
 > **공통 디자인 기준:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)의 색·폰트·컴포넌트·아트/자산·검수 계약을 따른다. 이 화면의 구조/기능과 확정 [REFERENCE_MEASUREMENTS.md](REFERENCE_MEASUREMENTS.md)는 보존하고 충돌은 Tomi 확인 후 변경한다. 외부 레퍼런스는 원리만 적용한다.
 
 기준: 2026-12-27 KST. 사용자 요청에 따른 독립 레퍼런스 조사 문서. 구현·검증 완료가 아닌 디자인 제안, 실제 작업/우선순위는 [ROADMAP](ROADMAP.md)·[BACKLOG](BACKLOG.md), 공통 규격은 [MOBILE_UI_UX_REFERENCE](MOBILE_UI_UX_REFERENCE.md)·[REFERENCE_MEASUREMENTS](REFERENCE_MEASUREMENTS.md). 관련: ART/UI-005, T36/42/50 및 Phase 4·7.1/8 지역 아트 기존 범위. 참고작의 원본 에셋·고유 UI·캐릭터·배치를 복제하지 않으며 외부 이미지는 출처 링크로만 참조한다. 사용자 제공 확정 요구사항과 최신 구현이 우선한다.

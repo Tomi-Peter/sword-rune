@@ -1,5 +1,7 @@
 # 검과 룬 — 아이템 디자인 레퍼런스 및 Muse 제작 제안
 
+> **최신 2026-12-27 Tomi 확정 B 콘셉트:** [공통 디자인 제0절 및 원본 시안](DESIGN_SYSTEM.md) 우선. B안의 입체 미니어처 장비 아이콘을 UI용 고유 아트 목표로 삼는다. 첫 화면 장착요약+필터+균등 슬롯+선택 상세, 기존 55개/100개/300개·가로 0·물약 우선·UID·분해 보호 유지. 시안의 용량 124/150, 자물쇠 등은 예시이며 신규 기능 추가 금지. 기존 아이콘 일괄 폐기 금지. 구체 적용은 범위 승인 및 실제 모바일 검수 후 진행.
+
 > **공통 디자인 기준:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)의 색·폰트·컴포넌트·아트/자산·검수 계약을 따른다. 이 화면의 구조/기능과 확정 [REFERENCE_MEASUREMENTS.md](REFERENCE_MEASUREMENTS.md)는 보존하고 충돌은 Tomi 확인 후 변경한다. 외부 레퍼런스는 원리만 적용한다.
 
 기준 2026-12-27. 문서 초안이며 구현·검증·승인 아님. Muse 제작, Tomi 범위 결정. 관련 기준: [모바일 UI](MOBILE_UI_UX_REFERENCE.md), [QA-033/T56](qa/reports/QA_MOBILE_REGRESSION_20261227.md), [BACKLOG](BACKLOG.md), [ROADMAP](ROADMAP.md).
