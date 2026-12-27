@@ -218,3 +218,11 @@
 - 검증: 단위 테스트 35/35 PASS(신규 GP-007 3건: 보정표·Lv50 vs Lv27 5% 시뮬레이션 일치·던전 첫/반복 고정·방치 콘텐츠 기준), 서버 테스트 3/3 PASS, 빌드 성공, qa_sweep 3라운드(390×844/360×740/가로) 이슈 0.
 - 배포: gh-pages 42b186f4, https://tomi-peter.github.io/sword-rune/?r=76 HTTP 200 라이브/로컬 SHA-256 2b747df9… 일치, develop c7b31e32.
 - 미확인/잔여: ChatGPT 독립 QA·Tomi 실기기 확인, Supabase 마이그레이션 실서버 적용, 실제 신규 Lv1→전직 도달 시간·성장 페이싱 실측(QA-041 TODO 유지), NET-001 2클라이언트 실온라인/Auth RLS. 릴리스 BLOCKED·Phase 8 승인 게이트 유지.
+
+### 2026-12-27 — Muse / Phase 8 착수·첫 지역 룬 협곡 r77 (END-001 IMPLEMENTED, ChatGPT/Tomi VERIFIED 대기)
+- Tomi 승인으로 ROADMAP 큐 7 Phase 8 착수. P0 NET-001(Auth RLS·2브라우저 실플레이)은 외부 환경 BLOCKED 유지, 충돌 없는 END-001 첫 지역부터 순차 구현.
+- 룬 협곡(권장 Lv.20, y7020~8190): 심연의 룬 군주 처치 시 해금(기존 고레벨 세이브 clearedBosses.dungeon으로 자동 접근), NPC 협곡 탐사자 렌, 일반 3종(Lv19~22)·정예·보스 협곡의 룬 거신(Lv24, 패턴 협곡 붕괴), 보물상자/탐험 이벤트/채집/여신상/포털, 메인 퀘스트 붉은 협곡의 거신, 신화 등급 붉은 협곡 세트 6종(2세트 공격+36%/4세트 체력+50%·방어+36%)·고유 아이콘, 월드맵 6노드·지역지도·미니맵 연동. 수치 근거: 심연 일반 HP885~1050/보스6500에서 외삽, 일반 HP1650~2050·보스11200.
+- 전직 레퍼런스 검토(QA-041): 메이플스토리 전직 10/30/60/100(초기 마일스톤으로 직업 정체성 조기 부여), 던전앤파이터 직업 선택 조기+각성 50/75/100, 라그나로크 잡레벨+전직 시험 퀘스트. 결론: 기존 1차 Lv5/2차 Lv10 전직은 유지(지금 Lv50/100으로 올리면 신규 유저 직업 정체성·전직 스킬이 Lv50까지 막히고 기존 전직자와 형평 문제), 사용자 지정 Lv50/100은 별도 각성 티어(1차 각성 Lv50/진 각성 Lv100)로 분리해 해당 레벨대 지역·각성 시험(지역 보스)과 함께 8-D에서 개방. r77 적용: AWAKEN_LEVEL/TRUE_AWAKEN_LEVEL 상수, 직업 화면 각성 예고 표시. 참고: https://namu.wiki/w/메이플스토리/전직 , https://namu.wiki/w/던전앤파이터/각성 , https://ko.wikipedia.org/wiki/라그나로크_온라인
+- 검증: 단위 38/38 PASS(신규 END-001 3건: 해금 조건·지역 데이터·세트/신화 분해), Playwright qa_phase8.py 390×844 — 잠금 시 이동 차단, 해금 후 협곡 진입·POI 11종·목표 표시, 월드맵 6노드 가로 overflow 0, 협곡 전투 승리·장비 드롭, 저장/새로고침 후 협곡 위치·해금 유지, 콘솔 에러 0. qa_sweep 3라운드 이슈 0. 스크린샷 phase1/qa/phase8-*.png(로컬), 결과 JSON develop 포함.
+- 배포: gh-pages 1d068f6d, https://tomi-peter.github.io/sword-rune/?r=77 HTTP 200 라이브/로컬 SHA-256 6250ae7e… 일치, develop e7fa9fb5.
+- 미확인/잔여: ChatGPT 독립 QA·Tomi 실기기 확인, 협곡 보스 실전 TTK·Lv20 적정 파티 밸런스 실측, 각성 시스템 본구현(8-D, Lv50대 지역과 함께), 다음 지역(황혼 폐허 Lv30대 제안)은 협곡 검증 후 착수, NET-001 2클라이언트/Auth RLS. 릴리스 BLOCKED 유지.
