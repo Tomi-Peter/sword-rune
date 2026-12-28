@@ -740,3 +740,14 @@
 - Tomi의 기본 규격 승인(기존 B안 11종, 인간형 420px, 정면 사선+좌우 flip, 솜이 기존 좌향, 기존 43프레임 베이크 유지, 전직 외형 및 상하 별도 방향 이미지 제외, Vite 방식, 성별 선택 기능 별도 영향 분석/승인) 범위에서 제작. 마을 리아만 리아 신규 원본 재사용 제안, 공용 안내자 NPC는 유지.
 - GitHub 아트 브랜치 `art/b-character-assets-v1`, 커밋 `36c11f9f3a360a4f4ac2588634fefc1703b782a2`, [art/characters-b-v1](https://github.com/Tomi-Peter/sword-rune/tree/36c11f9f3a360a4f4ac2588634fefc1703b782a2/art/characters-b-v1). 생성 투명 시트 3, 개별 PNG 마스터 11, 게임용 WebP 11, 비교 미리보기 2, README/manifest/정적 QA 기록 3(총 30 파일). WebP 447,266 bytes, 11/11 RGBA, 인간형 10/10 높이 420px, 솜이 420×383 좌향, alpha bbox 하단 3px, 최대 개별 53,176 bytes. 바이너리 27/27 로컬 Git blob 해시와 원격 일치. 기술적 크롭/저알파 잔상 정리/비율 보존 크기 변환만 배포용 export에 수행, 생성 원본은 보존.
 - 결과: Gate 2 외형 승인 후보. [정적 QA](https://github.com/Tomi-Peter/sword-rune/blob/36c11f9f3a360a4f4ac2588634fefc1703b782a2/art/characters-b-v1/QA_STATIC.md). 새 중립 자세/원본 콘셉트 대비 작은 디테일 차이, 실제 flip/몸통 중심·발 피벗/43프레임/필드·전투·메뉴/세이브/성능·실기기는 프로토타입에서 확인 및 NOT_TESTED. Tomi Gate 2 승인 전 실제 코드 적용 금지. 사용자 외형 선택 UI와 세이브 optional 필드 포함 범위 별도 승인 필요. 전투 쿨다운 수정/QA는 Muse 별도 작업 유지. 이번 작업은 art 브랜치 에셋 등록 + main 기록만 수행, develop/gh-pages 변경·배포 없음. BACKLOG/QA 구현 상태 무변경.
+
+### 2026-12-28 — Muse: 스킬 버튼 쿨다운 수정 + 캐릭터 규격 확정 (배포 없음)
+- 전투 QA: 운영 배포 보류, 스킬 버튼 쿨다운 비활성화 수정 승인 반영. disabled=MP부족 OR 쿨다운,
+  .noMp/.onCooldown 시각 구분, 남은 초 표시 유지, queueSkill 가드 유지.
+  32액티브 매트릭스 203/203 PASS, 반복 전투 30회·자동사냥 1x/3x 완료, 기존 검증 FAIL 5 해소,
+  단위 97/97. 회귀 전체 뷰포트는 R07 storm/temple 팩 로딩 지연 2건 FAIL(직전 13지역 PASS),
+  재실행 타임아웃 NOT_TESTED. 재승인 요청, 배포 금지 유지.
+- 캐릭터 Phase A Gate1 확정 규격 승인: 11종·420px·origin(0.5,1)·43프레임·flipX·전직 외형 제외·
+  솜이 왼쪽 유지·마을 리아 재사용·PNG 원본+투명 WebP·Vite 로딩 유지. CHARACTER_ASSET_SPEC.md 10장 기록.
+- 남녀 외형 선택은 APPEARANCE_SELECTION_PLAN.md로 별도 계획 제출 (optional 세이브 필드,
+  기존 외형 강제 변경 없음). Phase B 에셋 제작은 ChatGPT 담당, 완료까지 통합 보류.
