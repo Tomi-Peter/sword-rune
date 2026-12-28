@@ -1,0 +1,453 @@
+[
+  {
+    "kind": "active",
+    "index": 0,
+    "id": "whirl",
+    "name": "회전 베기",
+    "glyph": "🌀",
+    "desc": "모든 적에게 광역 피해",
+    "mp": 8,
+    "cooldown": 6,
+    "row": 1,
+    "col": -0.5,
+    "prereqs": [
+      "heavy"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 1,
+    "id": "heavy",
+    "name": "룬 강타",
+    "glyph": "⚔️",
+    "desc": "한 적에게 큰 피해",
+    "mp": 6,
+    "cooldown": 5,
+    "row": 0,
+    "col": 0,
+    "prereqs": []
+  },
+  {
+    "kind": "active",
+    "index": 2,
+    "id": "heal",
+    "name": "새벽의 빛",
+    "glyph": "✨",
+    "desc": "체력 35% 회복",
+    "mp": 12,
+    "cooldown": 10,
+    "row": 1,
+    "col": 0.5,
+    "prereqs": [
+      "heavy"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 3,
+    "id": "dawnblade",
+    "name": "여명 검무",
+    "glyph": "🌅",
+    "desc": "전직 스킬: 광역 강타",
+    "mp": 14,
+    "cooldown": 12,
+    "row": 11,
+    "col": 0,
+    "prereqs": [
+      "p_windstep2",
+      "heavensword",
+      "p_dawnchampion"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 4,
+    "id": "chargeblade",
+    "name": "돌진 베기",
+    "glyph": "➤",
+    "desc": "돌진하며 한 적을 벤다",
+    "mp": 7,
+    "cooldown": 6,
+    "row": 6,
+    "col": 0,
+    "prereqs": [
+      "p_ironwill",
+      "p_critblade"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 5,
+    "id": "swordwave",
+    "name": "검기 파동",
+    "glyph": "≋",
+    "desc": "검기를 날려 광역 피해",
+    "mp": 10,
+    "cooldown": 8,
+    "row": 7,
+    "col": 0,
+    "prereqs": [
+      "p_swiftblade",
+      "chargeblade",
+      "p_lighthouserune"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 6,
+    "id": "bloodoath",
+    "name": "피의 맹세",
+    "glyph": "♥",
+    "desc": "체력 28% 회복",
+    "mp": 10,
+    "cooldown": 11,
+    "row": 9,
+    "col": -0.5,
+    "prereqs": [
+      "p_bladedance",
+      "p_parry"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 7,
+    "id": "heavensword",
+    "name": "천검 낙하",
+    "glyph": "⚔",
+    "desc": "하늘에서 검을 떨어뜨린다",
+    "mp": 15,
+    "cooldown": 13,
+    "row": 10,
+    "col": 0,
+    "prereqs": [
+      "bloodoath",
+      "p_berserk"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 0,
+    "id": "p_blade",
+    "name": "검의 숙련",
+    "glyph": "🗡️",
+    "desc": "공격 +6%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 2,
+    "col": -1,
+    "prereqs": [
+      "whirl"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 1,
+    "id": "p_vital",
+    "name": "강인한 체력",
+    "glyph": "❤️",
+    "desc": "체력 +8%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 2,
+    "col": 1,
+    "prereqs": [
+      "heal"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 2,
+    "id": "p_runeedge",
+    "name": "룬 각인",
+    "glyph": "◆",
+    "desc": "공격 +4%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 2,
+    "col": 0,
+    "prereqs": [
+      "whirl",
+      "heal"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 3,
+    "id": "p_guardstance",
+    "name": "수호 자세",
+    "glyph": "⬟",
+    "desc": "방어 +6%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 4,
+    "col": -1,
+    "prereqs": [
+      "p_dawnedge"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 4,
+    "id": "p_dawnwill",
+    "name": "새벽 의지",
+    "glyph": "☀",
+    "desc": "체력 +6%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 4,
+    "col": 1,
+    "prereqs": [
+      "p_dawnedge"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 5,
+    "id": "p_dawnedge",
+    "name": "여명 검세",
+    "glyph": "☀",
+    "desc": "공격 +4%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 3,
+    "col": 0,
+    "prereqs": [
+      "p_blade",
+      "p_runeedge",
+      "p_vital"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 6,
+    "id": "p_ironwill",
+    "name": "철의 의지",
+    "glyph": "⬟",
+    "desc": "방어 +5%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 5,
+    "col": -0.5,
+    "prereqs": [
+      "p_guardstance",
+      "p_warriorheart"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 7,
+    "id": "p_warriorheart",
+    "name": "전사의 심장",
+    "glyph": "♥",
+    "desc": "체력 +5%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 4,
+    "col": 0,
+    "prereqs": [
+      "p_dawnedge"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 8,
+    "id": "p_critblade",
+    "name": "예리한 검끝",
+    "glyph": "✦",
+    "desc": "치명타 +3%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 5,
+    "col": 0.5,
+    "prereqs": [
+      "p_warriorheart",
+      "p_dawnwill"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 9,
+    "id": "p_swiftblade",
+    "name": "질풍 검보",
+    "glyph": "≋",
+    "desc": "속도 +4/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 6,
+    "col": -1,
+    "prereqs": [
+      "p_ironwill"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 10,
+    "id": "p_lighthouserune",
+    "name": "등대 룬",
+    "glyph": "♜",
+    "desc": "공격 +3% · 체력 +3%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 6,
+    "col": 1,
+    "prereqs": [
+      "p_critblade"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 11,
+    "id": "p_bladedance",
+    "name": "검무 숙련",
+    "glyph": "🌀",
+    "desc": "공격 +4%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 8,
+    "col": -1,
+    "prereqs": [
+      "swordwave"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 12,
+    "id": "p_stonebody",
+    "name": "돌몸",
+    "glyph": "⬟",
+    "desc": "체력 +5%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 8,
+    "col": 1,
+    "prereqs": [
+      "swordwave"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 13,
+    "id": "p_parry",
+    "name": "받아치기",
+    "glyph": "⚔",
+    "desc": "방어 +5%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 8,
+    "col": 0,
+    "prereqs": [
+      "swordwave"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 14,
+    "id": "p_berserk",
+    "name": "광전사",
+    "glyph": "♥",
+    "desc": "공격 +3% · 치명타 +2%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 9,
+    "col": 0.5,
+    "prereqs": [
+      "p_parry",
+      "p_stonebody"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 15,
+    "id": "p_windstep2",
+    "name": "바람 보법",
+    "glyph": "≋",
+    "desc": "속도 +5/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 10,
+    "col": -1,
+    "prereqs": [
+      "bloodoath"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 16,
+    "id": "p_dawnchampion",
+    "name": "여명 투사",
+    "glyph": "☀",
+    "desc": "공격 +4% · 체력 +4%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 10,
+    "col": 1,
+    "prereqs": [
+      "p_berserk"
+    ]
+  },
+  {
+    "kind": "awaken",
+    "index": 0,
+    "id": "awn_hp",
+    "name": "각성 생명",
+    "unlockLevel": 100,
+    "max": 8,
+    "cost": 2,
+    "row": 12,
+    "col": -1,
+    "glyph": "♥",
+    "prereqs": []
+  },
+  {
+    "kind": "awaken",
+    "index": 1,
+    "id": "awn_atk",
+    "name": "각성 공격",
+    "unlockLevel": 120,
+    "max": 8,
+    "cost": 2,
+    "row": 12,
+    "col": 0,
+    "glyph": "⚔",
+    "prereqs": []
+  },
+  {
+    "kind": "awaken",
+    "index": 2,
+    "id": "awn_def",
+    "name": "각성 방어",
+    "unlockLevel": 140,
+    "max": 8,
+    "cost": 2,
+    "row": 12,
+    "col": 1,
+    "glyph": "⛨",
+    "prereqs": []
+  },
+  {
+    "kind": "awaken",
+    "index": 3,
+    "id": "awn_crit",
+    "name": "각성 치명",
+    "unlockLevel": 160,
+    "max": 8,
+    "cost": 3,
+    "row": 13,
+    "col": -0.5,
+    "glyph": "✦",
+    "prereqs": []
+  },
+  {
+    "kind": "awaken",
+    "index": 4,
+    "id": "awn_reso",
+    "name": "초월 공명",
+    "unlockLevel": 180,
+    "max": 8,
+    "cost": 4,
+    "row": 13,
+    "col": 0.5,
+    "glyph": "◆",
+    "prereqs": []
+  }
+]
