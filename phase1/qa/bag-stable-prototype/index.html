@@ -92,8 +92,9 @@ display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;align-items:stretch
 .dthumb .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .dthumb .ic{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain}
 .dmain{flex:1 1 auto;min-width:0}
-.compare{display:grid;grid-template-columns:1fr auto auto;gap:1px 10px;font-size:11px;font-weight:700;color:#5a4310;font-variant-numeric:tabular-nums;margin-top:2px}
-.compare .lab{color:#7a5c1e}.compare .pos{color:#2e7d4f}.compare .neg{color:#b03a2e}
+.compare{display:grid;grid-template-columns:max-content auto minmax(0,1fr);gap:1px 10px;font-size:11px;font-weight:700;color:#5a4310;font-variant-numeric:tabular-nums;margin-top:2px}
+.compare>span{white-space:nowrap;word-break:keep-all}
+.compare .lab{color:#7a5c1e;white-space:nowrap;word-break:keep-all}.compare .pos{color:#2e7d4f}.compare .neg{color:#b03a2e}
 .dbtns{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:5px;margin-top:0}
 .dbtns button,.autoRow button{min-width:44px;min-height:46px;height:100%;border:0;background:url(../bag-prototype-b-v1/hud/components/button_cream.png) center/100% 38px no-repeat;font-size:12.5px;line-height:1.2;font-weight:700;color:#5a4310;cursor:pointer;font-family:inherit;word-break:keep-all;padding:4px 6px}
 .dbtns button.gold,.autoRow button.gold{background-image:url(../bag-prototype-b-v1/hud/components/button_gold.png);color:#4a2c05}
@@ -132,7 +133,7 @@ button:active{filter:brightness(.94)}button:focus-visible{outline:3px solid var(
 .detail{grid-column:2;grid-row:2/4;border-top:0;border-left:2.5px solid var(--line);align-content:start;padding:5px 4px;row-gap:4px}
 .detail .dname{font-size:13.5px}.detail .dsub{font-size:11px;line-height:1.25}.detail .dstat{font-size:11.5px}
 .fmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(520px,calc(100vw - 24px));max-height:96px}
-.detail .compare{grid-template-columns:58px 48px 1fr;font-size:10px;gap:0 6px;line-height:1.35}.dthumb{flex-basis:32px;width:32px;height:32px}.detail .setRow{font-size:10.5px;flex-wrap:nowrap}.detail .setRow button{padding:0 8px}
+.detail .compare{grid-template-columns:max-content auto minmax(0,1fr);font-size:10px;gap:0 6px;line-height:1.35}.dthumb{flex-basis:32px;width:32px;height:32px}.detail .setRow{font-size:10.5px;flex-wrap:nowrap}.detail .setRow button{padding:0 8px}
 
 .setRow{flex-wrap:wrap}}
 </style></head><body>
@@ -309,7 +310,7 @@ function renderDetail(){
       <div class="dsub">${CAT_LABEL[x.cat]} · ${x.set}${eq?' · ✓ 장착 중':''}</div>
       <div class="compare"><span class="lab">전투력</span><span>${fmt(power(x))}</span><span class="${cls(dp)}">${eq?'장착 중':'장착품 대비 '+sign(dp)}</span>
       <span class="lab">강화 비용</span><span>${x.plus>=10?'최대 강화':fmt(cost.gold)+'G · 정수 '+cost.essence}</span><span></span>
-      <span class="lab">잠재 점수</span><span>${fmt(potential(x))}</span><span class="${cls(dpot)}">${eq?'—':'장착품 대비 '+sign(dpot)}</span></div></span>
+      <span class="lab">잠재(강화 제외)</span><span>${fmt(potential(x))}</span><span class="${cls(dpot)}">${eq?'—':'장착품 대비 '+sign(dpot)}</span></div></span>
       <button class="dx" data-act="closeDetail" aria-label="상세 닫기"><span>✕</span></button></div>`;
     btns=`<div class="dbtns"><button data-act="enhance" ${x.plus>=10||lack?'disabled':''}>${x.plus>=10?'최대 강화':lack?'강화 · 부족':'강화'}</button>
       <button class="gold" data-act="equip" ${eq?'disabled':''}>${eq?'장착 중':'장착'}</button>
