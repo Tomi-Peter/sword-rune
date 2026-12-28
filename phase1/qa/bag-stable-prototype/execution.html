@@ -1,0 +1,172 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>가방 안정화 HTML 프로토타입</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--navy:#1e2a4a;--navy2:#2c3d66;--gold:#e9b949;--gold2:#c9932b;--ink:#3a2c14;--parch:#fbf3df;--line:rgba(138,109,47,.55)}
+html,body{overflow-x:hidden}
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:linear-gradient(180deg,#7fb6d9,#a8d08d 55%,#6fa855);height:100dvh;display:flex;flex-direction:column;align-items:center;padding:8px 8px calc(90px + env(safe-area-inset-bottom));color:var(--ink)}
+.hud{flex:0 0 auto;width:100%;max-width:430px;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px}
+.hud .who{display:flex;flex-direction:column;gap:3px}.hud .bars{display:flex;gap:4px}.hud .bar{width:74px;height:8px;border-radius:99px;background:#101a30;border:1px solid var(--gold);overflow:hidden}.hud .bar i{display:block;height:100%}.hud .bar.hp i{width:82%;background:linear-gradient(90deg,#e5484d,#ff8a7a)}.hud .bar.mp i{width:64%;background:linear-gradient(90deg,#3e7bfa,#7cc4ff)}
+.hud .who,.hud .cur{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff8e6;border:2px solid var(--gold);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.modal{flex:1 1 auto;min-height:0;width:100%;max-width:430px;display:flex;flex-direction:column;background:linear-gradient(180deg,#fffaf0,var(--parch));border:3px solid var(--navy);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(20,30,60,.35)}
+.mhead{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff8e6;padding:8px 14px}
+.mhead h1{font-size:19px;display:flex;align-items:center;gap:8px}
+.mhead h1 img{width:30px;height:30px;object-fit:contain}
+.mhead .cnt{font-size:12px;font-weight:900;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.xbtn{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--gold2);background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 60%,var(--gold2));color:#5a3d08;font-size:17px;font-weight:900;cursor:pointer}
+.fixed{flex:0 0 auto;padding:9px 12px 0}
+.equip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.slot,.cell{position:relative;aspect-ratio:1/1;min-width:0}
+.slot .frame,.cell .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.slot .ic,.cell .ic{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;pointer-events:none}
+.slot .plus,.cell .plus{position:absolute;top:2px;right:3px;z-index:2;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:999px;font-size:9.5px;font-weight:900;padding:0 5px;line-height:15px;font-variant-numeric:tabular-nums}
+.chips{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr)) auto;gap:4px;margin:9px 0 8px;align-items:center}
+.chip{height:34px;display:flex;align-items:center;justify-content:center;gap:2px;padding:0 8px;white-space:nowrap;border-radius:999px;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb);font-size:12.5px;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit}
+.chip.on{background:linear-gradient(180deg,#31497c,#16233f);color:#fff8e6;border-color:var(--gold)}
+.chip.ic{width:100%;max-width:36px;aspect-ratio:1/1;height:auto;justify-self:center;padding:0;border-radius:50%}
+.chip.ic img{width:88%;height:88%;object-fit:contain}
+.chip.ic.sel{background:linear-gradient(180deg,#ffe89a,#f5b93e);border-color:#8a5f10}
+.chip img.all{width:22px;height:22px;object-fit:contain}
+select.chip{appearance:none;-webkit-appearance:none;padding-right:18px;background-image:linear-gradient(45deg,transparent 50%,#5a4310 50%),linear-gradient(135deg,#5a4310 50%,transparent 50%);background-position:calc(100% - 12px) 14px,calc(100% - 8px) 14px;background-size:4px 4px;background-repeat:no-repeat}
+.gridwrap{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 12px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cell{cursor:pointer;background:none;border:0;font:inherit}
+.cell .eqcheck{position:absolute;top:2px;left:2px;z-index:3;background:linear-gradient(180deg,#ffe89a,#f5b93e);color:#5a3d08;border:1.5px solid #8a5f10;border-radius:999px;font-size:9.5px;font-weight:900;padding:0 5px;line-height:15px}
+.cell .cntbadge{position:absolute;top:2px;right:3px;z-index:2;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:999px;font-size:9.5px;font-weight:900;padding:0 5px;line-height:15px}
+.cell .nm{position:absolute;left:1px;right:1px;bottom:1px;z-index:2;font-size:9.5px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #0009;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.detail{flex:0 0 auto;border-top:2.5px solid var(--line);background:linear-gradient(180deg,#fff6df,#f7ead0);padding:8px 12px calc(9px + env(safe-area-inset-bottom))}
+.dtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dname{font-size:15px;font-weight:900;word-break:keep-all}
+.dname em{font-style:normal;color:var(--gold2)}
+.dstat{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dbtns{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:7px;margin-top:7px}
+.dbtns button{min-height:46px;border-radius:999px;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit;word-break:keep-all}
+.btnCream{border:2.5px solid var(--gold2);background:linear-gradient(180deg,#fffaf0,#f3e3ba);color:var(--ink);box-shadow:0 3px 0 rgba(138,109,47,.4)}
+.btnGold{border:2.5px solid var(--gold2);background:linear-gradient(180deg,#ffe9a8,var(--gold) 60%,#d99e2e);color:#5a3d08;box-shadow:0 3px 0 rgba(138,109,47,.5)}
+.autoRow{display:grid;grid-template-columns:1fr;gap:7px;margin-top:7px}
+.autoRow button{min-height:44px;border-radius:999px;font-size:14.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:linear-gradient(180deg,#31497c,#16233f);color:#fff8e6;border:2px solid var(--gold);border-radius:999px;padding:8px 18px;font-weight:900;font-size:14px;opacity:0;transition:.25s;z-index:9;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:min(418px,calc(100% - 12px));height:76px;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/nav_bar.png) center/100% 100% no-repeat;padding:7px 10px 5px;z-index:5;filter:drop-shadow(0 8px 12px rgba(10,20,45,.4))}
+.nav div{position:relative;min-width:0;cursor:pointer;text-align:center;color:#fff;font-size:12.5px;font-weight:900;padding:2px 0 3px;min-height:58px;text-shadow:0 1px 2px #0008}
+.nav div .selbg{position:absolute;inset:-3px 1px 0;width:calc(100% - 2px);height:62px;object-fit:fill;z-index:0}
+.nav div>*{position:relative;z-index:1}
+.nav img.ic{width:min(38px,90%);height:38px;object-fit:contain;display:block;margin:0 auto}
+.nav .nav-label{position:relative;z-index:2;display:block;line-height:1.15}
+.nav div.on{color:#fff;transform:translateY(-2px)}
+@media (max-width:340px){.hud .who,.hud .cur{font-size:11px;padding:5px 8px}.chip{font-size:11.5px;padding:0 5px}.dbtns button{font-size:12.5px}.dname{font-size:13.5px}}
+@media (max-height:480px){.modal{max-width:640px}.hud{display:none}.equip{max-width:420px;margin:0 auto;width:100%}}
+</style></head><body>
+<div class="hud"><div class="who"><span>토미 · 룬 블레이드마스터 Lv.127</span><span class="bars"><span class="bar hp" aria-label="HP 82%"><i></i></span><span class="bar mp" aria-label="MP 64%"><i></i></span></span></div><div class="cur">🪙 6,361,474&nbsp;&nbsp;◆ 39,366</div></div>
+<section class="modal" aria-label="가방 안정화 프로토타입">
+  <div class="mhead"><h1><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_bag.png" alt="">가방<span class="cnt" id="cnt">68 / 150</span></h1><button class="xbtn" aria-label="닫기">✕</button></div>
+  <div class="fixed">
+    <div class="equip" id="equip" aria-label="장착 슬롯 6종 고정"></div>
+    <div class="chips" id="chips" aria-label="필터 정렬 고정"></div>
+  </div>
+  <div class="gridwrap" id="gridwrap" aria-label="아이템 목록 스크롤 영역"><div class="grid" id="grid"></div></div>
+  <div class="detail" id="detail"></div>
+</section>
+<div class="toast" id="toast"></div>
+<nav class="nav" aria-label="하단 메뉴">
+<div data-nav="adventure"><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_adventure.png" alt=""><span class="nav-label">모험</span></div>
+<div data-nav="character"><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_character.png" alt=""><span class="nav-label">캐릭터</span></div>
+<div class="on" data-nav="bag" aria-current="page"><img class="selbg" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/nav_selected.png" alt=""><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_bag.png" alt=""><span class="nav-label">가방</span></div>
+<div data-nav="companions"><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_companions.png" alt=""><span class="nav-label">동료</span></div>
+<div data-nav="quests"><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_quests.png" alt=""><span class="nav-label">퀘스트</span></div>
+<div data-nav="settings"><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_settings.png" alt=""><span class="nav-label">설정</span></div>
+</nav>
+<script>
+// 실제 HTML 프로토타입 — 등록 B안 원본 에셋 사용, 목업 데이터 64개. 게임 코드/세이브 무변경.
+const A='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/bag-b-v1/';const H='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/';const P='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/potions-b-v1/';
+const BASE=[
+ ['weapon','weapon_gold_sword','성휘의 검'],['weapon','weapon_ice_sword','서리 검'],['weapon','weapon_ruby_sword','루비 검'],['weapon','weapon_violet_sword','보라 검'],['weapon','weapon_arcane_spear','비전 창'],
+ ['helmet','helmet_gold_winged','황금 날개 투구'],['helmet','helmet_silver_winged','은빛 날개 투구'],['helmet','helmet_blue_hood','푸른 후드'],['helmet','helmet_steel_round','강철 투구'],['helmet','helmet_violet_closed','보라 투구'],
+ ['armor','armor_gold_plate','황금 갑옷'],['armor','armor_silver_blue','은청 갑옷'],['armor','armor_cobalt_plate','코발트 갑옷'],['armor','armor_azure_heavy','하늘 중갑'],['armor','armor_red_leather','붉은 가죽갑옷'],
+ ['boots','boots_bronze','청동 장화'],['boots','boots_cobalt','코발트 장화'],['boots','boots_dark_leather','검은 가죽장화'],['boots','boots_forest','숲 장화'],['boots','boots_tan_leather','황갈 장화'],
+ ['ring','ring_ruby','루비 반지'],['ring','ring_sapphire','사파이어 반지'],
+ ['necklace','pendant_cyan','청록 목걸이'],['necklace','pendant_violet','보라 목걸이'],['necklace','tome_green','룬 서적'],
+];
+const GRADES=[['gold','전설',5],['purple','영웅',4],['blue','희귀',3],['green','고급',2],['slate','일반',1]];
+const ITEMS=Array.from({length:64},(_,i)=>{
+  const [cat,icon,name]=BASE[i%BASE.length];
+  const [frame,grade,rank]=GRADES[i%GRADES.length];
+  return {uid:i,cat,icon,name,frame,grade,rank,plus:(i*7)%13,power:900+((i*137)%4200)};
+});
+const POTIONS=[['hpPotion','체력 물약',12,'HP 35% 회복'],['mpPotion','마나 물약',8,'MP 50% 회복'],['hpPotionL','상급 체력 물약',5,'HP 60% 회복'],['cleansePotion','정화의 물약',3,'디버프 해제']];
+POTIONS.forEach(([icon,name,count,desc],i)=>ITEMS.push({uid:100+i,cat:'potion',icon,name,frame:'blue',grade:'물약',rank:0,plus:0,power:0,count,desc,potion:true}));
+const EQUIP=['weapon_gold_sword','helmet_gold_winged','armor_gold_plate','boots_bronze','ring_ruby','pendant_cyan'];
+const EQUIPPED_UIDS=new Set([0,5,10,15,20,22]); // 장착 중 체크 표시 대상 (목업)
+let filter='all',sort='grade',selected=0;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ko-KR');
+function layer(icon,frame,potion){const src=potion?`${P}icons/${icon}.png`:`${A}icons/${icon}.png`;return `<img class="frame" src="${A}frames/${frame}.png" alt=""><img class="ic" src="${src}" alt="">`}
+$('equip').innerHTML=EQUIP.map(id=>`<div class="slot">${layer(id,'gold')}<span class="plus">+10</span></div>`).join('');
+const FILTERS=[['all','전체'],['weapon','무기'],['helmet','투구'],['armor','갑옷'],['boots','신발'],['ring','반지'],['necklace','목걸이'],['potion','물약']];
+const FICON={weapon:'filter_weapon',helmet:'filter_helmet',armor:'filter_armor',boots:'filter_boots',ring:'filter_ring',necklace:'filter_necklace'};
+function renderChips(){
+  $('chips').innerHTML=FILTERS.map(([f,l])=>f==='all'
+    ?`<button class="chip ${filter==='all'?'on':''}" data-f="all"><img class="all" src="${H}icons/filter_all.png" alt="">전체</button>`
+    :`<button class="chip ic ${filter===f?'sel':''}" data-f="${f}" title="${l}" aria-label="${l} 필터"><img src="${f==='potion'?'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/potions-b-v1/icons/hpPotion.png':`${H}icons/${FICON[f]}.png`}" alt=""></button>`).join('')
+    +`<select class="chip" id="sortSel" aria-label="정렬"><option value="grade" ${sort==='grade'?'selected':''}>등급순</option><option value="power" ${sort==='power'?'selected':''}>전투력순</option><option value="plus" ${sort==='plus'?'selected':''}>강화순</option></select>`;
+  document.querySelectorAll('.chip[data-f]').forEach(ch=>ch.onclick=()=>{filter=ch.dataset.f;$('gridwrap').scrollTop=0;renderChips();renderGrid();});
+  $('sortSel').onchange=e=>{sort=e.target.value;renderGrid();};
+}
+function visible(){
+  let cur=ITEMS.filter(x=>filter==='all'||x.cat===filter);
+  if(sort==='grade')cur=[...cur].sort((a,b)=>b.rank-a.rank||b.power-a.power);
+  if(sort==='power')cur=[...cur].sort((a,b)=>b.power-a.power);
+  if(sort==='plus')cur=[...cur].sort((a,b)=>b.plus-a.plus||b.power-a.power);
+  return cur;
+}
+function renderGrid(){
+  const keep=$('gridwrap').scrollTop;
+  const cur=visible();
+  $('cnt').textContent=`${cur.length} / 150`;
+  $('grid').innerHTML=cur.map(x=>`<button class="cell" data-uid="${x.uid}" aria-label="${x.name}${x.potion?' ×'+x.count:' +'+x.plus}${EQUIPPED_UIDS.has(x.uid)?' 장착 중':''}">${layer(x.icon,x.uid===selected?'selected_gold':x.frame,x.potion)}${EQUIPPED_UIDS.has(x.uid)?'<span class="eqcheck" title="장착 중">✓</span>':''}${x.potion?`<span class="cntbadge">×${x.count}</span>`:`<span class="plus">+${x.plus}</span>`}<span class="nm">${x.name}</span></button>`).join('');
+  document.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{selected=+c.dataset.uid;renderGrid();renderDetail();});
+  $('gridwrap').scrollTop=keep;
+}
+let toastT;
+function showToast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),1600)}
+function renderDetail(){
+  const x=ITEMS.find(i=>i.uid===selected)||ITEMS[0];
+  $('detail').innerHTML=`
+   <div class="dtop"><span class="dname">${x.name}${x.potion?` <em>×${x.count}</em>`:` <em>+${x.plus}</em>`} · ${x.grade}${EQUIPPED_UIDS.has(x.uid)?' · ✓ 장착 중':''}</span><span class="dstat">${x.potion?x.desc:'전투력 '+fmt(x.power)}</span></div>
+   <div class="dbtns">${x.potion?'<button class="btnCream" data-act="buy">구매</button><button class="btnGold" data-act="use">사용</button><button class="btnCream" data-act="decompose">분해</button>':'<button class="btnCream" data-act="enhance">강화</button><button class="btnGold" data-act="equip">장착</button><button class="btnCream" data-act="decompose">분해</button>'}</div>
+   <div class="autoRow"><button class="btnGold" data-act="auto">자동 장착</button></div>`;
+  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>showToast({enhance:`${x.name} 강화`,equip:`${x.name} 장착 완료`,decompose:`${x.name} 분해`,auto:'자동 장착 완료',use:`${x.name} 사용`,buy:`${x.name} 구매`}[b.dataset.act]));
+}
+renderChips();renderGrid();renderDetail();
+// ?qa=1 자체 검증: 고정 영역/스크롤/필터/정렬/선택 유지
+if(new URLSearchParams(location.search).has('qa')){
+  const gw=$('gridwrap'),out={};
+  out.cells=document.querySelectorAll('.cell').length;
+  out.scrollable=gw.scrollHeight>gw.clientHeight;
+  const fixedTop=document.querySelector('.fixed').getBoundingClientRect().top;
+  const detailTop=$('detail').getBoundingClientRect().top;
+  gw.scrollTop=400;
+  out.fixedStay=document.querySelector('.fixed').getBoundingClientRect().top===fixedTop;
+  out.detailStay=$('detail').getBoundingClientRect().top===detailTop;
+  const before=gw.scrollTop;
+  document.querySelectorAll('.cell')[30].click();
+  out.scrollPreservedOnSelect=gw.scrollTop===before;
+  document.querySelector('[data-f="weapon"]').click();
+  out.weaponCells=document.querySelectorAll('.cell').length;
+  document.querySelector('[data-f="all"]').click();
+  $('sortSel').value='power';$('sortSel').dispatchEvent(new Event('change'));
+  out.sortPowerFirst=+document.querySelector('.cell').dataset.uid===ITEMS.reduce((a,b)=>b.power>a.power?b:a).uid;
+  out.overflowX=document.documentElement.scrollWidth-innerWidth;
+  out.navSelected=document.querySelector('.nav .on .nav-label').textContent;
+  out.autoVisible=!!document.querySelector('[data-act="auto"]');
+  out.hudVisible=!!document.querySelector('.hud .who')&&!!document.querySelector('.hud .bar.hp')&&!!document.querySelector('.hud .bar.mp');
+  document.querySelector('[data-f="potion"]').click();
+  out.potionCells=document.querySelectorAll('.cell').length;
+  document.querySelector('.cell').click();
+  out.potionDetail=document.querySelector('#detail').textContent.includes('사용');
+  document.querySelector('[data-f="all"]').click();
+  out.equipChecks=document.querySelectorAll('.eqcheck').length;
+  const pre=document.createElement('pre');pre.id='qa-result';pre.textContent=JSON.stringify(out);document.body.appendChild(pre);
+}
+</script></body></html>
