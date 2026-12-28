@@ -109,6 +109,9 @@ MEASURE = r"""() => {
   const overlap=(a,b)=>!!a&&!!b&&Math.min(a.right,b.right)-Math.max(a.x,b.x)>eps&&Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)>eps;
   const grid=box('.gridwrap'),detail=box('.detail'),fixed=box('.fixed'),nav=box('.nav');
   const cells=all('.cell'),last=cells.at(-1);
+  const equippedMarked=cells.filter(e=>e.querySelector('.eqcheck')).map(e=>e.getAttribute('data-uid'));
+  const equippedLabels=cells.filter(e=>(e.getAttribute('aria-label')||'').includes('장착 중')).map(e=>e.getAttribute('data-uid'));
+  const equippedBadgesAgree=equippedMarked.every(uid=>!!uid)&&new Set(equippedMarked).size===equippedMarked.length&&JSON.stringify([...equippedMarked].sort())===JSON.stringify([...equippedLabels].sort());
   const bindings=[
     ['.avatar .pframe','src','art/hud-b-v1/components/portrait_frame.png'],
     ['.nameplate>img','src','art/hud-b-v1/components/character_nameplate.png'],
@@ -130,7 +133,8 @@ MEASURE = r"""() => {
   return {viewport:[innerWidth,innerHeight],widthOverflow:document.documentElement.scrollWidth-innerWidth,
     pageScroll:scrollY,boxes:{grid,detail,fixed,nav},filter:{rows:rows.length,box:box('.chips'),controls:filterHits},
     columns:g?getComputedStyle(g).gridTemplateColumns.trim().split(/\s+/).length:0,
-    equipped:all('.slot').length,cells:cells.length,controls,last:last?rect(last):null,
+    equipped:all('.slot').length,equippedRowPresent:!!q('.equip,#equip'),equippedMarked,equippedLabels,equippedBadgesAgree,
+    cells:cells.length,controls,last:last?rect(last):null,firstCell:cells.length?hit(cells[0]):null,
     overlap:overlap(grid,detail)||overlap(grid,fixed)||overlap(detail,nav),
     badImages:all('img').filter(e=>!e.complete||!e.naturalWidth).map(e=>e.getAttribute('src')),
     unpinnedImages:all('img').filter(e=>!e.currentSrc.startsWith('https://raw.githubusercontent.com/Tomi-Peter/sword-rune/')).map(e=>e.getAttribute('src')),
@@ -217,7 +221,9 @@ def run(args, lock, source):
                     if m["controls"].get("detailClose"):
                         req += ["detailClose", "enhance", "equip", "decompose"]
                     checks["viewport_exact"] = m["viewport"] == [width, height]
-                    checks["five_columns_six_slots"] = m["columns"] == 5 and m["equipped"] == 6
+                    checks["five_columns_no_duplicate_slots"] = (m["columns"] == lock["layout"]["grid_columns"] and m["equipped"] == lock["layout"]["equipped_slots"] and not m["equippedRowPresent"])
+                    checks["equipped_badges_preserved"] = m["equippedBadgesAgree"] and len(m["equippedMarked"]) == lock["layout"]["fixture_equipped_badges"]
+                    checks["initial_unselected"] = "detailClose" not in m["controls"]
                     checks["filter_one_row"] = m["filter"]["rows"] == 1
                     checks["filter_no_horizontal_overflow"] = bool(chip and chip["scrollWidth"] <= chip["clientWidth"] + EPS)
                     checks["filter_touch_and_hit"] = bool(m["filter"]["controls"]) and all(c["pass"] and c.get("minTouch") for c in m["filter"]["controls"])
@@ -245,16 +251,38 @@ def run(args, lock, source):
                         page.screenshot(path=str(outdir/f"{width}x{height}-bottom.png"))
                     else:
                         checks["fixed_before_after_scroll"] = checks["scroll_reached_end"] = checks["controls_remain_hit_after_scroll"] = False
-                    # Only hit-tested controls are eligible for a real pointer click.
-                    # If the physical footer is clipped, no forced click can turn it into a pass.
-                    if m["controls"].get("detailClose", {}).get("pass"):
-                        page.locator(".dx").click(timeout=2000)
-                        closed=page.evaluate(MEASURE)
-                        record["after_detail_close"]=closed
-                        checks["detail_close_removes_selection"] = "detailClose" not in closed["controls"]
-                        checks["closed_primary_controls_hit"] = all(closed["controls"].get(k,{}).get("pass",False) for k in ["auto","bulk","set"])
+                    # The approved initial state is unselected. Return to the top and
+                    # actually select a visible item, then close it and verify list restoration.
+                    # No forced DOM click or mutation of candidate state.
+                    if grid and grid["w"] > 0 and grid["h"] > 0:
+                        page.mouse.move(grid["x"] + grid["w"]/2, grid["y"] + grid["h"]/2)
+                        page.mouse.wheel(0, -100000)
+                        page.wait_for_timeout(180)
+                    top = page.evaluate(MEASURE)
+                    record["before_detail_selection"] = top
+                    checks["detail_select_hit"] = bool(top.get("firstCell") and top["firstCell"].get("pass"))
+                    if checks["detail_select_hit"]:
+                        page.locator(".grid .cell").first.click(timeout=2000)
+                        selected = page.evaluate(MEASURE)
+                        record["after_detail_selection"] = selected
+                        selected_req = ["close", "auto", "bulk", "set", "detailClose", "enhance", "equip", "decompose"]
+                        checks["selected_primary_controls_hit"] = all(selected["controls"].get(k,{}).get("pass",False) and selected["controls"][k].get("minTouch",False) for k in selected_req)
+                        sd = selected["boxes"]["detail"]
+                        checks["selected_detail_no_second_scroll"] = bool(sd and sd["scroll"] <= sd["client"] + EPS)
+                        checks["selected_no_overlap"] = not selected["overlap"] and selected["widthOverflow"] <= EPS
+                        if selected["controls"].get("detailClose", {}).get("pass"):
+                            page.locator(".dx").click(timeout=2000)
+                            closed=page.evaluate(MEASURE)
+                            record["after_detail_close"]=closed
+                            checks["detail_close_removes_selection"] = "detailClose" not in closed["controls"]
+                            checks["closed_primary_controls_hit"] = all(closed["controls"].get(k,{}).get("pass",False) and closed["controls"][k].get("minTouch",False) for k in ["auto","bulk","set"])
+                            cg = closed["boxes"]["grid"]
+                            checks["detail_close_restores_grid"] = bool(grid and cg and abs(cg["h"]-grid["h"])<=EPS)
+                        else:
+                            checks["detail_close_removes_selection"] = checks["closed_primary_controls_hit"] = checks["detail_close_restores_grid"] = False
                     else:
-                        checks["detail_close_removes_selection"] = checks["closed_primary_controls_hit"] = False
+                        checks["selected_primary_controls_hit"] = checks["selected_detail_no_second_scroll"] = checks["selected_no_overlap"] = False
+                        checks["detail_close_removes_selection"] = checks["closed_primary_controls_hit"] = checks["detail_close_restores_grid"] = False
                     checks["no_console_or_resource_errors"] = not errors and len(blocked)==before_block
                 except Exception as exc:
                     record["exception"] = str(exc)
@@ -286,7 +314,7 @@ def main():
     source=args.candidate.read_bytes()
     scope=check_scope(args,lock,source)
     report=run(args,lock,source)
-    report.update({"candidate_sha256":sha(source),"scope":scope,
+    report.update({"candidate_sha256":sha(source),"scope":scope,"lock_version":lock["version"],
                    "visual_baseline_comparison":"NOT_TESTED - approved same-fixture screenshots required",
                    "actual_device_and_game_regression":"NOT_TESTED",
                    "integration_or_deployment_approval":"NOT_GRANTED"})

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "scope": "bag G1 isolated visual prototype only; not deployment approval",
   "baseline": {
     "release": "r128",
@@ -42,7 +42,9 @@
       ]
     ],
     "grid_columns": 5,
-    "equipped_slots": 6,
+    "equipped_slots": 0,
+    "character_equipped_slots": 6,
+    "fixture_equipped_badges": 6,
     "min_touch_css_px": 44,
     "filter_rows": 1,
     "required_action_labels": [
