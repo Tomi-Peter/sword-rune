@@ -763,3 +763,10 @@
 ### 2026-12-28 — Tomi / ChatGPT: B안 궁수 VFX 8종 콘셉트 및 플레이어 32종 콘셉트 완료 (P1 디자인 / ART-001)
 - develop `e1d9f0a2a306c9effd333996695a583460cc5e03`의 궁수 8액티브(multishot/pierce/windstep/arrowrain/rapidshot/poisonarrow/snaretrap/starsnipe) 기존 ID·효과와 대응하는 정적 4×2 VFX 보드 제작. 검사·마법사·수호자 원본 보존, 플레이어 32/32 정적 콘셉트 등록. [VFX 명세·원본·승인 게이트](VFX_REFERENCE_20261228.md) 갱신. 바람 걸음·덫 설치는 기존 회복이며 새 독 DoT/덫·이동·피해 로직 추가 금지.
 - 상태: 정적 콘셉트 제작 완료·외형 승인 후보. 실제 투명 VFX/프레임/게임 적용·실사용QA NOT_TESTED. 동료·공통 전투·적군 효과는 후속 조사 및 제작. main 원본과 문서만 변경, develop/gh-pages 무변경. 기존 BACKLOG/QA 검증 상태 유지.
+
+### 2026-12-28 — Muse: 캐릭터 G3 독립 프로토타입 구현 (통합/배포 없음, G3 승인 요청)
+- 기준: main `435303e023776737591f8f401eb6880b79c09d9f`(G3 인계) / develop `e1d9f0a2a306c9effd333996695a583460cc5e03` / 승인 아트 `36c11f9f3a360a4f4ac2588634fefc1703b782a2`. 전투 QA 작업과 격리, 새 브랜치 없음, gh-pages 무변경.
+- 프로토타입: develop `6075999e57e3cc7fccad327fdcc42cf976a08be7`, `phase1/qa/character-prototype-g3/`(index.html/README/qa_character_g3.py/qa-results.json). 실행 `python3 -m http.server 8000` 후 index.html. 운영 게임 코드·세이브·정식 외형 선택 기능 무변경.
+- 원본 무변경: 핀 고정 커밋 WebP 11종 SHA-256/bytes 로컬·브라우저 11/11 일치, 재제작·틴트·크롭·대체 없음. 기존 43프레임 베이크(10상태, scale 0.75, origin(0.5,1), 솜이 좌향 flip 예외) 재현, 주인공 70/동료 전투 62/솜이 전투 40px.
+- 자동 QA 51/51 PASS FAIL 0: 8종 fixture·동료 0~3·사방향/대각 이동·flip·경계/카메라·전투 진입/종료·공격/마법/스킬/피격/회피/승리/패배·1×/3×·13지역 테마·메뉴/프로필/HUD/ATB·320/360/390/412/430+가로 오버플로/콘솔 에러 0. 증거 PNG/WebM은 바이너리라 로컬 evidence/ 보관. 상세 [CHARACTER_PROTOTYPE_QA.md](CHARACTER_PROTOTYPE_QA.md).
+- NOT_TESTED: 실기기, 13지역 실제 배경 위 렌더, 적/물약/도망/30회 반복/장시간(전투 QA 범위), 세이브 호환, Visual QA 점수. 상태 IMPLEMENTED, 자체 합격 선언 아님 — Tomi G3 명시 승인 전 G4 통합/G5 배포 금지.
