@@ -1,0 +1,228 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sword & Rune · 가방 디자인 시안</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--navy:#1e2a4a;--navy2:#2c3d66;--gold:#e9b949;--gold2:#c9932b;--ink:#3a2c14;--line:rgba(138,109,47,.55)}
+html,body{overflow-x:hidden}
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;height:100dvh;display:flex;flex-direction:column;align-items:center;padding:6px 8px calc(88px + env(safe-area-inset-bottom));color:var(--ink);
+background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/be0e54449643a9ae356df59f9ccd3e391e76d302/art/world-b-v1/backgrounds/meadow.webp) center 30%/cover no-repeat #8fc7e8}
+.fieldChar{position:fixed;left:2px;bottom:84px;height:150px;z-index:0;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(30,50,20,.35))}
+/* ---- 기존 B안 HUD 원본 컴포넌트 ---- */
+.hud{position:relative;z-index:2;flex:0 0 auto;width:100%;max-width:430px;display:flex;align-items:center;gap:4px}
+.avatar{position:relative;width:52px;height:52px;flex:0 0 52px;z-index:2}
+.avatar .portrait{position:absolute;inset:6px;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 8%}
+.avatar .pframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.nameplate{position:relative;margin-left:-9px;flex:1 1 auto;min-width:0;height:56px;color:#fff}
+.nameplate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.nameplate .inner{position:relative;padding:8px 8px 3px 18px}
+.nameplate .nm{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;text-shadow:0 1px 2px #0009}
+.nameplate .job{font-size:10.5px;font-weight:800;color:#ffe9a8;white-space:nowrap;line-height:1.2}
+.meters{display:flex;align-items:center;gap:4px;margin-top:2px}
+.lv{position:relative;width:38px;height:16px;flex:0 0 38px}
+.lv img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.lv span{position:relative;display:block;text-align:center;font-size:9.5px;font-weight:900;line-height:16px;color:#fff8e6;text-shadow:0 1px 1px #000}
+.bars{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bar{position:relative;height:8px}
+.bar .track,.bar .fillwrap{position:absolute;inset:0}
+.bar img{width:100%;height:100%;object-fit:fill;display:block}
+.curCol{display:flex;flex-direction:column;gap:3px;flex:0 0 auto}
+.pill{position:relative;height:25px;min-width:104px;color:#fff8e6}
+.pill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.pill .inner{position:relative;display:flex;align-items:center;gap:4px;padding:2px 10px 0 7px;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill .cur{width:18px;height:18px;object-fit:contain}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:min(418px,calc(100% - 12px));height:76px;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/nav_bar.png) center/100% 100% no-repeat;padding:7px 10px 5px;z-index:10;filter:drop-shadow(0 8px 12px rgba(10,20,45,.4))}
+.nav div{position:relative;min-width:0;cursor:pointer;text-align:center;color:#fff;font-size:12.5px;font-weight:900;padding:2px 0 3px;min-height:58px;text-shadow:0 1px 2px #0008;background:none;border:0;font-family:inherit}
+.nav div .selbg{position:absolute;inset:-3px 1px 0;width:calc(100% - 2px);height:62px;object-fit:fill;z-index:0}
+.nav div>*{position:relative;z-index:1}
+.nav img.ic{width:min(38px,90%);height:38px;object-fit:contain;display:block;margin:0 auto}
+.nav .nav-label{position:relative;z-index:2;display:block;line-height:1.15}
+.nav div.on{color:#fff;transform:translateY(-2px)}
+
+/* 승인 전 시안 전용: 기존 B안 에셋 유지. 게임 코드/세이브 없음. */
+body{padding:6px 7px calc(87px + env(safe-area-inset-bottom));gap:4px}
+.modal{position:relative;z-index:1;flex:1 1 auto;min-height:0;width:100%;max-width:430px;
+ display:flex;flex-direction:column;border:8px solid transparent;
+ border-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/panel_cream.png) 62 fill/8px/0 stretch;
+ padding:2px 5px 2px;overflow:hidden;filter:drop-shadow(0 6px 10px #18243a55)}
+.modal[hidden],.reopen[hidden],.choices[hidden],.selected-detail[hidden],.message[hidden]{display:none}
+.mhead{display:flex;flex:none;align-items:center;justify-content:space-between;min-height:44px;background:linear-gradient(180deg,var(--navy2),var(--navy));border-radius:9px;padding:0 2px 0 10px;color:#fff9e8}
+.mhead h1{display:flex;min-width:0;align-items:center;gap:6px;font-size:15px;line-height:1.1;font-weight:800}
+.mhead h1 img{width:23px;height:23px;object-fit:contain}
+.mhead .cnt{font-size:11px;font-weight:700;color:#f2d28a;white-space:nowrap;margin-left:8px;font-variant-numeric:tabular-nums}
+.close{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:0;background:none;cursor:pointer;color:#54380b;font-family:inherit}
+.close span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e9b949 65%,#c9932b);border:1.5px solid #ae7c22;font-size:17px;font-weight:800;line-height:1}
+.controls{flex:none;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 106px;gap:6px;padding:0;margin:1px 0 2px}
+.filter,.sort{position:relative;height:44px;width:100%;min-width:44px;display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:none;color:#5a4310;cursor:pointer;font:700 12px/1.2 inherit;font-family:inherit;font-size:12px;font-weight:700}
+.filter::before,.sort::before{content:'';position:absolute;inset:5px 0;border:1.5px solid #b98a2e;border-radius:9px;background:linear-gradient(#fffdf4,#f3e3b8);z-index:-1}
+.filter{justify-content:flex-start;padding:0 10px}
+.controls{isolation:isolate}
+.filter img,.choices img{width:19px;height:19px;object-fit:contain}
+.filter .chevron{margin-left:auto}
+.choices{position:absolute;z-index:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;left:0;right:0;top:44px;padding:4px;background:#fbf3df;border:1.5px solid #a87b2a;border-radius:10px;box-shadow:0 6px 16px #18243a55;max-height:min(220px,32dvh);overflow:auto}
+.choices button{height:44px;display:flex;align-items:center;gap:8px;text-align:left;padding:0 8px;border:0;border-radius:6px;background:none;font:700 12px 'Noto Sans CJK KR',sans-serif;color:#49350f;cursor:pointer}
+.choices button.active{background:#26395d;color:#fff8e6}
+.gridwrap{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 3px;scrollbar-width:thin}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px 3px;align-content:start}
+.cell{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:44px;gap:2px;padding:0;background:none;border:0;color:#4a3510;cursor:pointer;font-family:inherit}
+.thumb{display:block;position:relative;width:100%;aspect-ratio:1}
+.cell .thumb{width:calc(100% - 4px);max-width:67px}
+.thumb img{position:absolute;object-fit:contain;pointer-events:none}
+.thumb .frame{inset:0;width:100%;height:100%}
+.thumb .ic{inset:7%;width:86%;height:86%}
+.cell[aria-pressed="true"] .thumb::after{content:'';position:absolute;inset:0;border:2px solid #fff8dd;box-shadow:0 0 0 2px #956d19; border-radius:10px;pointer-events:none}
+.cell .nm{font-size:10.5px;line-height:1.2;font-weight:700;min-height:25px;display:flex;align-items:flex-start;justify-content:center;width:100%;text-align:center;word-break:keep-all;overflow-wrap:anywhere;}
+.itembadge{position:absolute;top:1px;right:0px;color:#ffe9a8;background:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:1px 4px;line-height:11px;font-size:9px;font-weight:800;z-index:2}
+.itembadge.eq{right:auto;left:0;background:#f6d379;color:#52400c;border-color:#8a5f10;padding:1px 3px}
+.itembadge.up{right:auto;left:0;background:#337753;color:#fff;border-color:#d6f2df;padding:1px 3px}
+.itembadge.potion{color:white}
+.selected-detail{flex:none;border-top:1px solid #bcab81;padding:5px 1px 2px;display:grid;gap:3px}
+.dhead{display:grid;grid-template-columns:42px minmax(0,1fr) 44px;gap:7px;align-items:center}
+.dart{width:42px;height:42px}
+.dtitle{font-size:13.5px;font-weight:800;line-height:1.3;word-break:keep-all}
+.dtitle .plusTxt{color:#b38020}
+.dmeta{display:flex;align-items:center;gap:5px;font-size:10.5px;line-height:1.3;color:#79602c;font-weight:600;margin-top:2px;flex-wrap:wrap}
+.rarity{font-size:10px;font-weight:800;padding:1px 4px;border-radius:4px;color:#fff8e6;background:#765c28}
+.rarity.purple{background:#65448d}.rarity.blue{background:#345e9a}.rarity.green{background:#356f4e}.rarity.slate{background:#565c6a}
+.dcompare{display:grid;grid-template-columns:1.2fr .85fr .95fr;gap:4px;padding:5px 6px;border-radius:5px;background:#f4e6ce;line-height:1.25;font-variant-numeric:tabular-nums}
+.dcompare div{min-width:0}.dcompare div+div{border-left:1px solid #d9c5a1;padding-left:5px}
+.dcompare small{display:block;font-size:10px;color:#836836;font-weight:600}
+.dcompare strong{display:block;font-size:12px;color:#47340f;font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
+.dcompare .pos{color:#38794c}.dcompare .neg{color:#9c4738}
+.dnote{display:flex;justify-content:space-between;gap:6px;font-size:10px;line-height:1.3;font-weight:600;color:#755b2b;padding:0 2px;flex-wrap:wrap}
+.actions,.common{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:start}
+.action{position:relative;isolation:isolate;z-index:0;display:grid;place-items:center;min-width:44px;height:44px;padding:4px 3px;border:0;background:none;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.1;word-break:keep-all;color:#4a3510;cursor:pointer}
+.action::before{content:'';position:absolute;inset:4px 0;z-index:-1;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_cream.png) center/100% 100% no-repeat}
+.action.gold::before{background-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_gold.png)}
+.action:disabled{opacity:.5;cursor:default}
+.common{flex:none;grid-template-columns:1fr 1.2fr .95fr;border-top:1px solid #bcab81;padding-top:1px;margin-top:1px}
+.common .action{font-size:11px}
+.message{position:fixed;z-index:20;bottom:89px;left:50%;transform:translateX(-50%);background:#27395b;color:#fff4da;border:1px solid #cdaa5e;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.reopen{margin:auto;padding:12px 25px;font:800 15px 'Noto Sans CJK KR',sans-serif;color:#4a3510;background:#efc750;border:2px solid #a77c25;border-radius:12px}
+@media(max-width:340px){.pill{min-width:92px}.pill .inner{font-size:11px}.nameplate .nm{font-size:11px}.modal{padding:1px 3px; border-width:7px}.cell .nm{font-size:10px}.dtitle{font-size:12px}.action,.common .action{font-size:10.5px}.mhead .cnt{margin-left:3px;font-size:10px}}
+@media(max-height:640px){.avatar{width:46px;height:46px;flex-basis:46px}.avatar .portrait{inset:5px;width:36px;height:36px}.nameplate{height:50px}.nameplate .inner{padding-top:6px}.dnote{font-size:9.5px}.grid{gap:3px 3px}}
+</style></head><body>
+<img class="fieldChar" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/36c11f9f3a360a4f4ac2588634fefc1703b782a2/art/characters-b-v1/sprites/hero-knight-f.webp" alt="">
+<div class="hud">
+  <div class="avatar"><img class="portrait" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/36c11f9f3a360a4f4ac2588634fefc1703b782a2/art/characters-b-v1/sprites/hero-knight-f.webp" alt="캐릭터 초상화"><img class="pframe" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/portrait_frame.png" alt=""></div>
+  <div class="nameplate"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/character_nameplate.png" alt=""><div class="inner">
+    <div class="nm">토미 · 룬 블레이드마스터</div>
+    <div class="meters"><span class="lv"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/level_badge.png" alt=""><span>Lv.127</span></span>
+    <span class="bars">
+      <span class="bar" role="meter" aria-label="HP 82%"><span class="track"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/meter_track.png" alt=""></span><span class="fillwrap" id="hpFill" style="clip-path:inset(0 18% 0 0)"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/hp_fill.png" alt=""></span></span>
+      <span class="bar" role="meter" aria-label="MP 64%"><span class="track"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/meter_track.png" alt=""></span><span class="fillwrap" id="mpFill" style="clip-path:inset(0 36% 0 0)"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/mp_fill.png" alt=""></span></span>
+    </span></div>
+  </div></div>
+  <div class="curCol">
+    <div class="pill"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/currency_capsule.png" alt=""><div class="inner"><img class="cur" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/gold_coin.png" alt="골드"><span id="goldVal">6,361,474</span></div></div>
+    <div class="pill"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/currency_capsule.png" alt=""><div class="inner"><img class="cur" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/essence_gem.png" alt="룬 정수"><span id="essVal">39,366</span></div></div>
+  </div>
+</div>
+<button class="reopen" id="reopen" hidden>가방 열기</button>
+<section class="modal" id="modal" aria-label="가방 디자인 검토 시안">
+  <header class="mhead"><h1><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_bag.png" alt="">가방 <span class="cnt" id="cnt">장비 64 · 물약 28</span></h1><button class="close" id="closeBag" aria-label="가방 닫기"><span>×</span></button></header>
+  <div class="controls" id="controls"></div>
+  <div class="gridwrap" id="gridwrap"><div class="grid" id="grid"></div></div>
+  <section class="selected-detail" id="detail" hidden></section>
+  <div class="common"><button class="action gold" data-preview="자동 장착">자동 장착</button><button class="action" data-preview="잉여 일괄 분해">잉여 일괄 분해</button><button class="action" data-preview="세트 자세히">세트 자세히</button></div>
+</section><div class="message" id="message" hidden role="status"></div>
+<nav class="nav" aria-label="하단 메뉴">
+<div data-nav="adventure"><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_adventure.png" alt=""><span class="nav-label">모험</span></div>
+<div data-nav="character"><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_character.png" alt=""><span class="nav-label">캐릭터</span></div>
+<div class="on" data-nav="bag" aria-current="page"><img class="selbg" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/nav_selected.png" alt=""><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_bag.png" alt=""><span class="nav-label">가방</span></div>
+<div data-nav="companions"><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_companions.png" alt=""><span class="nav-label">동료</span></div>
+<div data-nav="quests"><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_quests.png" alt=""><span class="nav-label">퀘스트</span></div>
+<div data-nav="settings"><img class="ic" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_settings.png" alt=""><span class="nav-label">설정</span></div>
+</nav>
+<script>
+const A='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/bag-b-v1/',H='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/',P='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/potions-b-v1/';
+const BASE=[
+ ['weapon','weapon_gold_sword','성휘의 검'],['weapon','weapon_ice_sword','서리 검'],['weapon','weapon_ruby_sword','루비 검'],['weapon','weapon_violet_sword','보라 검'],['weapon','weapon_arcane_spear','비전 창'],
+ ['helmet','helmet_gold_winged','황금 날개 투구'],['helmet','helmet_silver_winged','은빛 날개 투구'],['helmet','helmet_blue_hood','푸른 후드'],['helmet','helmet_steel_round','강철 투구'],['helmet','helmet_violet_closed','보라 투구'],
+ ['armor','armor_gold_plate','황금 갑옷'],['armor','armor_silver_blue','은청 갑옷'],['armor','armor_cobalt_plate','코발트 갑옷'],['armor','armor_azure_heavy','하늘 중갑'],['armor','armor_red_leather','붉은 가죽갑옷'],
+ ['boots','boots_bronze','청동 장화'],['boots','boots_cobalt','코발트 장화'],['boots','boots_dark_leather','검은 가죽장화'],['boots','boots_forest','숲 장화'],['boots','boots_tan_leather','황갈 장화'],
+ ['ring','ring_ruby','루비 반지'],['ring','ring_sapphire','사파이어 반지'],
+ ['necklace','pendant_cyan','청록 목걸이'],['necklace','pendant_violet','보라 목걸이'],['necklace','tome_green','룬 서적'],
+];
+const GRADES=[['gold','전설',5],['purple','영웅',4],['blue','희귀',3],['green','고급',2],['slate','일반',1]];
+const CATS=['weapon','helmet','armor','boots','ring','necklace'];
+const CAT_LABEL={weapon:'무기',helmet:'투구',armor:'갑옷',boots:'신발',ring:'반지',necklace:'목걸이',potion:'물약'};
+// 단일 상태: 목록 장착 체크·상세는 모두 equipped[cat]=uid 에서 파생 렌더링 (G1-06: 가방 상단 장착 슬롯 제거, 캐릭터 메뉴 6슬롯은 별도 화면 보존)
+const S={
+  gold:6361474, essence:39366, hpPct:82, mpPct:64,
+  items:Array.from({length:64},(_,i)=>{
+    const [cat,icon,name]=BASE[i%BASE.length];
+    const [frame,grade,rank]=GRADES[i%GRADES.length];
+    const plus=(i*7)%13>10?10:(i*7)%13;
+    const base=700+rank*650+((i*137)%900);
+    return {uid:i,cat,icon,name,frame,grade,rank,plus,base,set:'여명 세트'};
+  }),
+  potions:[
+    {uid:100,cat:'potion',icon:'hpPotion',name:'체력 물약',frame:'green',count:12,price:60,desc:'HP 35% 회복',hp:35},
+    {uid:101,cat:'potion',icon:'mpPotion',name:'마나 물약',frame:'blue',count:8,price:50,desc:'MP 50% 회복',mp:50},
+    {uid:102,cat:'potion',icon:'hpPotionL',name:'상급 체력 물약',frame:'gold',count:5,price:220,desc:'HP 60% 회복',hp:60},
+    {uid:103,cat:'potion',icon:'cleansePotion',name:'정화의 물약',frame:'purple',count:3,price:1500,desc:'디버프 해제'},
+  ],
+  equipped:{weapon:0,helmet:5,armor:10,boots:15,ring:20,necklace:22},
+  filter:'all',sort:'grade',selected:null,setOpen:false,
+};
+// 장착품 강화값 fixture (체크/상세 동일 UID에서 표시)
+[[0,10],[5,9],[10,10],[15,8],[20,7],[22,10]].forEach(([u,p])=>S.items[u].plus=p);
+
+// 고정 샘플 데이터. 필터/정렬/선택/닫기만 작동. 장착/강화/분해/게임 상태에 연결하지 않는다.
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ko-KR');
+const power=x=>Math.round(x.base*(1+0.12*x.plus));
+const potential=x=>Math.round(power(x)*2.2/(1+0.12*x.plus));
+const eq=x=>S.equipped[x.cat]===x.uid;
+const byUid=id=>[...S.items,...S.potions].find(x=>x.uid===id);
+const delta=n=>(n>0?'+':'')+fmt(n);
+const filters=[['all','전체'],['weapon','무기'],['helmet','투구'],['armor','갑옷'],['boots','신발'],['ring','반지'],['necklace','목걸이'],['potion','물약']];
+const sort=[['grade','등급순'],['power','전투력순'],['plus','강화순']];
+const ficon=k=>k==='potion'?P+'icons/hpPotion.png':H+'icons/filter_'+k+'.png';
+const icon=x=>x.cat==='potion'?P+'icons/'+x.icon+'.png':A+'icons/'+x.icon+'.png';
+const art=x=>'<img class="frame" src="'+A+'frames/'+x.frame+'.png" alt=""><img class="ic" src="'+icon(x)+'" alt="">';
+let open=false,timer;
+function controls(){
+  $('controls').innerHTML='<button class="filter" id="filter" aria-expanded="'+open+'" aria-label="분류 선택"><img src="'+ficon(S.filter)+'" alt="">'+filters.find(a=>a[0]===S.filter)[1]+'<span class="chevron">▾</span></button><button class="sort" id="sort" aria-label="정렬 변경">'+sort.find(a=>a[0]===S.sort)[1]+' <span>⇅</span></button><div class="choices" '+(open?'':'hidden')+'>'+filters.map(([k,l])=>'<button data-filter="'+k+'" class="'+(k===S.filter?'active':'')+'"><img src="'+ficon(k)+'" alt="">'+l+'</button>').join('')+'</div>';
+  $('filter').onclick=()=>{open=!open;controls()};
+  $('sort').onclick=()=>{S.sort=sort[(sort.findIndex(a=>a[0]===S.sort)+1)%sort.length][0];S.selected=null;open=false;controls();detail();grid(true)};
+  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{S.filter=b.dataset.filter;S.selected=null;open=false;controls();detail();grid(true)});
+}
+function listed(){
+ let a=[...S.items,...S.potions].filter(x=>S.filter==='all'||x.cat===S.filter);
+ const score=x=>x.cat==='potion'?0:power(x);
+ return a.sort((a,b)=>S.sort==='grade'?(b.rank||0)-(a.rank||0)||score(b)-score(a):S.sort==='power'?score(b)-score(a):(b.plus||0)-(a.plus||0));
+}
+function grid(reset=false){
+  const y=reset?0:$('gridwrap').scrollTop;
+  $('grid').innerHTML=listed().map(x=>'<button class="cell" aria-label="'+x.name+'" aria-pressed="'+(S.selected===x.uid)+'" data-id="'+x.uid+'"><span class="thumb">'+art(x)+(x.cat==='potion'?'<span class="itembadge potion">×'+x.count+'</span>':(x.plus?'<span class="itembadge">+'+x.plus+'</span>':'')+(eq(x)?'<span class="itembadge eq">✓</span>':potential(x)>potential(byUid(S.equipped[x.cat]))?'<span class="itembadge up">↑</span>':''))+'</span><span class="nm">'+x.name+'</span></button>').join('');
+  $('gridwrap').scrollTop=y;
+  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{S.selected=Number(b.dataset.id);detail();grid();let active=document.querySelector('[data-id="'+S.selected+'"]');if(active){let g=$('gridwrap').getBoundingClientRect(),a=active.getBoundingClientRect();if(a.bottom>g.bottom)$('gridwrap').scrollTop+=a.bottom-g.bottom+3;}});
+}
+function detail(){
+ const x=S.selected===null?null:byUid(S.selected);
+ $('detail').hidden=!x;
+ if(!x){$('detail').innerHTML='';return}
+ const close='<button class="close" id="closeDetail" aria-label="아이템 상세 닫기"><span>×</span></button>';
+ const head='<div class="dhead"><span class="thumb dart">'+art(x)+'</span><div><div class="dtitle">'+x.name+(x.cat==='potion'?' <span class="plusTxt">×'+x.count+'</span>':' <span class="plusTxt">+'+x.plus+'</span>')+'</div><div class="dmeta">'+(x.cat==='potion'?'물약 · 보유 '+x.count+'개':'<span class="rarity '+x.frame+'">'+x.grade+'</span>'+CAT_LABEL[x.cat]+' · '+x.set+(eq(x)?' · ✓ 장착 중':''))+'</div></div>'+close+'</div>';
+ let info, actions;
+ if(x.cat==='potion'){
+  info='<div class="dcompare"><div><small>효과</small><strong>'+x.desc+'</strong></div><div><small>보유</small><strong>'+x.count+'개</strong></div><div><small>구매가</small><strong>'+fmt(x.price)+' G</strong></div></div>';
+  actions='<div class="actions"><button class="action" data-preview="구매">구매</button><button class="action gold" data-preview="사용" '+(!x.count?'disabled':'')+'>사용</button><span></span></div>';
+ }else{
+  const current=byUid(S.equipped[x.cat]),difference=power(x)-power(current),cost={gold:40+35*x.plus,ess:2+2*x.plus};
+  const y=({전설:42,영웅:26,희귀:14,고급:10,일반:6}[x.grade]||6)+x.plus*3;
+  info='<div class="dcompare"><div><small>현재 장착</small><strong>'+current.name+' +'+current.plus+'</strong></div><div><small>아이템 전투력</small><strong>'+fmt(power(x))+'</strong></div><div><small>장착품 대비</small><strong class="'+(difference>0?'pos':difference<0?'neg':'')+'">'+delta(difference)+'</strong></div></div><div class="dnote"><span>잠재 점수 '+fmt(potential(x))+'</span><span>'+(x.plus>=10?'최대 강화':'강화 '+fmt(cost.gold)+'G · 정수 '+cost.ess)+'</span></div>';
+  actions='<div class="actions"><button class="action" data-preview="강화" '+(x.plus>=10?'disabled':'')+'>'+(x.plus>=10?'최대 강화':'강화')+'</button><button class="action gold" data-preview="장착" '+(eq(x)?'disabled':'')+'>'+(eq(x)?'장착 중':'장착')+'</button><button class="action" data-preview="분해" '+(eq(x)?'disabled':'')+'>분해 (+'+y+')</button></div>';
+ }
+ $('detail').innerHTML=head+info+actions;
+ $('closeDetail').onclick=()=>{S.selected=null;detail();grid()};
+}
+function show(t){$('message').textContent=t+' · 디자인 시안, 기능 미연결';$('message').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('message').hidden=true,2000)}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-preview]');if(b&&!b.disabled)show(b.dataset.preview);if(open&&!e.target.closest('#controls')){open=false;controls()}});
+$('closeBag').onclick=()=>{$('modal').hidden=true;$('reopen').hidden=false;S.selected=null;detail()};
+$('reopen').onclick=()=>{$('modal').hidden=false;$('reopen').hidden=true};
+document.querySelector('[data-nav="bag"]').onclick=()=>{$('modal').hidden=false;$('reopen').hidden=true};
+controls();grid();detail();
+
+</script></body></html>
