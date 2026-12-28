@@ -22,7 +22,7 @@ MEASURE="""()=>{const hud=document.getElementById('hud'),modal=document.getEleme
   smallBtns:btns.filter(b=>b.w<44||b.h<44),btnCount:btns.length,
   nav:[...document.querySelectorAll('.nav .nav-label')].map(e=>e.textContent),
   navOn:document.querySelector('.nav .on .nav-label')?.textContent,
-  bodyText:document.getElementById('body').innerText.slice(0,400),bodyScrollH:document.getElementById('body').scrollHeight,bodyClientH:document.getElementById('body').clientHeight}}"""
+  bodyText:document.getElementById('body').innerText.slice(0,400),bodyScrollH:document.getElementById('body').scrollHeight,bodyClientH:document.getElementById('body').clientHeight,overflow:Math.max(0,document.getElementById('body').scrollHeight-document.getElementById('body').clientHeight),tree:document.getElementById('treeWrap')?{scrollHeight:document.getElementById('treeWrap').scrollHeight,clientHeight:document.getElementById('treeWrap').clientHeight,overflow:Math.max(0,document.getElementById('treeWrap').scrollHeight-document.getElementById('treeWrap').clientHeight)}:null}}"""
 SKILL="""()=>{const name=document.getElementById('skillName').getBoundingClientRect();
  const badge=document.getElementById('spBadge').getBoundingClientRect();
  const ix=Math.max(0,Math.min(name.right,badge.right)-Math.max(name.left,badge.left));
@@ -39,7 +39,7 @@ SKILL="""()=>{const name=document.getElementById('skillName').getBoundingClientR
    linesOutside:lines.filter(l=>l.x1<0||l.x2<0||l.y1<0||l.y2<0||l.x1>cv.offsetWidth||l.x2>cv.offsetWidth||l.y1>cv.offsetHeight||l.y2>cv.offsetHeight).length},
   r03:{nodes:nodes.length,gradients:nodes.filter(n=>getComputedStyle(n).backgroundImage.includes('gradient')).length,
    maxRibbons:document.querySelectorAll('.maxRibbon').length,ranks:document.querySelectorAll('.node .rank').length,
-   lockEmoji:document.getElementById('body').innerText.includes('🔒'),pngIcons:document.querySelectorAll('.node .ic3 img[src*="skills-b-v1/icons/skill-"]').length,nodeSvg:document.querySelectorAll('.node svg').length,rankOverlap:(()=>{let n=0;document.querySelectorAll('.node').forEach(e=>{const a=e.querySelector('.ic3').getBoundingClientRect(),b=e.querySelector('.rank').getBoundingClientRect();if(Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top))n++});return n})(),lockedOpaque:[...document.querySelectorAll('.node.locked')].every(e=>getComputedStyle(e).opacity==='1'),tierRail:document.querySelectorAll('.tierRail span').length,
+   lockEmoji:document.getElementById('body').innerText.includes('🔒'),pngIcons:document.querySelectorAll('.node .ic3 img[src*="skills-b-v1/icons/skill-"]').length,pngComplete:[...document.querySelectorAll('.node .ic3 img')].filter(i=>i.complete&&i.naturalWidth>0).length,pngNatural:[...document.querySelectorAll('.node .ic3 img')].map(i=>i.naturalWidth),nodeSvg:document.querySelectorAll('.node svg').length,rankOverlap:(()=>{let n=0;document.querySelectorAll('.node').forEach(e=>{const a=e.querySelector('.ic3').getBoundingClientRect(),b=e.querySelector('.rank').getBoundingClientRect();if(Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top))n++});return n})(),lockedOpaque:[...document.querySelectorAll('.node.locked')].every(e=>getComputedStyle(e).opacity==='1'),tierRail:document.querySelectorAll('.tierRail span').length,
    selRing:getComputedStyle(document.querySelector('.node.sel')).boxShadow},
   r04:{headH:head.height,presetH:preset.height,presetW:preset.width,ctaH:cta.height,ctaW:cta.width,
    ctaBottomGap:document.querySelector('.nav').getBoundingClientRect().top-cta.bottom}}}"""
@@ -76,7 +76,7 @@ with sync_playwright() as p:
   record_video_dir=str(OUT),record_video_size={'width':390,'height':844})
  pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
  pg.route('**/*',route_assets);pg.goto(URL);pg.wait_for_timeout(1600)
- st=lambda:pg.evaluate("()=>({gold:__G2.S.gold,essence:__G2.S.essence,sp:__G2.S.sp,awakening:__G2.S.awakening,idle:__G2.S.idleGold,auto:__G2.S.autoHunt,gearPlus:__G2.S.gear[3].plus,cls:__G2.S.cls,advSel:__G2.S.advSel,skillLv:__G2.nodes[__G2.S.skillSel].lv,tab:__G2.S.tab})")
+ st=lambda:pg.evaluate("()=>({gold:__G2.S.gold,essence:__G2.S.essence,sp:__G2.S.sp,awakening:__G2.S.awakening,idle:__G2.S.idleGold,auto:__G2.S.autoHunt,gearPlus:__G2.S.gear[3].plus,gear:{...__G2.S.gear[3]},cls:__G2.S.cls,advSel:__G2.S.advSel,skillLv:__G2.nodes[__G2.S.skillSel].lv,tab:__G2.S.tab})")
  before=st()
  pg.tap('[data-gear="3"]');pg.wait_for_timeout(350)
  popup=pg.evaluate("()=>({open:!document.getElementById('popdim').hidden,name:document.querySelector('.pname').textContent,cardW:document.getElementById('popcard').getBoundingClientRect().width})")
@@ -111,14 +111,14 @@ for key in [f'{w}x{h}' for w,h in VP]:
   'broken0':all(r['tabs'][t]['broken']==0 for t in r['tabs']),
   'console0':len(r['errors'])==0,
   'hudNoOverlap':all((not r['tabs'][t]['hudVisible']) or r['tabs'][t]['overlap']<=0 for t in r['tabs']),
-  'statsNoScroll390':(key!='390x844' or r['tabs']['stats']['bodyScrollH']<=r['tabs']['stats']['bodyClientH']+1),'navCharacter':all(r['tabs'][t]['navOn']=='캐릭터' and len(r['tabs'][t]['nav'])==6 for t in r['tabs']),
+  'noScroll390':(key!='390x844' or all(r['tabs'][t]['overflow']==0 for t in r['tabs'])),'treeNoScroll390':(key!='390x844' or r['tabs']['skill']['tree']['overflow']==0),'png25Complete':r['tabs']['skill']['skill']['r03']['pngComplete']==25,'navCharacter':all(r['tabs'][t]['navOn']=='캐릭터' and len(r['tabs'][t]['nav'])==6 for t in r['tabs']),
   'r01':r['tabs']['skill']['skill']['r01']['intersect']==0,
   'r02':r['tabs']['skill']['skill']['r02']['padTop']>=16 and r['tabs']['skill']['skill']['r02']['padBottom']>=16 and r['tabs']['skill']['skill']['r02']['linesOutside']==0,
   'r03':r['tabs']['skill']['skill']['r03']['pngIcons']==25 and r['tabs']['skill']['skill']['r03']['nodeSvg']==0 and r['tabs']['skill']['skill']['r03']['rankOverlap']==0 and r['tabs']['skill']['skill']['r03']['lockedOpaque'] and r['tabs']['skill']['skill']['r03']['tierRail']==5 and r['tabs']['skill']['skill']['r03']['maxRibbons']>0 and not r['tabs']['skill']['skill']['r03']['lockEmoji'],
   'r04':r['tabs']['skill']['skill']['r04']['presetH']>=44 and r['tabs']['skill']['skill']['r04']['ctaH']>=44}
 t=res['transitions']
 checks['transitions']={
- 'gearEnhance':t['afterEnhance']['gearPlus']==t['before']['gearPlus']+1 and t['afterEnhance']['gold']<t['before']['gold'],
+ 'gearEnhance':t['afterEnhance']['gearPlus']==t['before']['gearPlus']+1 and t['afterEnhance']['gold']<t['before']['gold'] and all(t['afterEnhance']['gear'][k]>t['before']['gear'][k] for k in ['atk','def','hp','power']),
  'awaken':t['afterAwaken']['awakening']==t['before']['awakening']+1 and t['afterAwaken']['sp']==t['before']['sp']-2,
  'exchange':t['afterExchange']['essence']==t['afterAwaken']['essence']-100 and t['afterExchange']['sp']==t['afterAwaken']['sp']+1,
  'idle':t['afterIdle']['idle']==0 and t['afterIdle']['gold']>t['afterExchange']['gold'],
