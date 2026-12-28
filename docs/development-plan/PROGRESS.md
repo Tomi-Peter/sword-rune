@@ -730,3 +730,8 @@
 ### 2026-12-28 — Tomi / ChatGPT: B안 마법사 스킬 VFX 8종 콘셉트 등록 (P1 디자인 / ART-001)
 - 기존 develop `b23adfc057e7232a4a90055a8e75cd5266928030`의 8액티브(firering/frostbolt/manashield/meteor/chainlightning/icespear/manaspring/meteorshower)와 대응하는 4×2 정적 디자인 보드 제작. 검사 원본 유지, 총 16/32종 콘셉트 등록. [VFX 디자인 기준·원본·ID 매핑·승인 게이트](VFX_REFERENCE_20261228.md) 갱신. 마나 샘과 마나 보호막은 실제 보호막 동작 보존, MP/HP 회복으로 변경 금지. 서리 화살/얼음 창 및 별똥별/유성우는 시각 표현 구분.
 - 상태: 외형 승인 후보, 투명 VFX·전체 애니메이션·실제 게임 QA NOT_TESTED. 검사·마법사 기존 효과/수치·타깃·기능 변경 및 통합/배포 금지. main 원본·문서만 변경, develop 및 gh-pages 무변경. 다음 수호자 8종과 궁수 8종 콘셉트.
+
+### 2026-12-28 — Muse: QA_FIELD_BATTLE_RENDERING 수정 후보 + 캐릭터 Phase A 산출물 등록 (배포 없음)
+- QA 수정 후보 develop `d31e62393f95b1d0f4409686bd3da269d0c01454`: main.ts/index.html 렌더링 수정, qa_field_battle_r130.py, qa_skill_button_verify_r130.py, 결과 JSON 3종. 전체 뷰포트 PASS 90/FAIL 0, 13지역 배경 균일 스케일 PASS, 단위 97/97. 전후 스크린샷·전투 영상(webm 10초)은 바이너리라 커넥터 푸시 제외, 로컬 phase1/qa/field-battle-r130/ 보관.
+- 스킬 버튼 검증: MP 조건은 정확하나 쿨다운 중+MP 충분 시 disabled=false (21건 중 FAIL 5). 원인 refreshBattleUi disabled 조건에 쿨다운 누락, .cd 오버레이는 정확, 클릭 시 토스트로 거부. 수정 여부는 전투 QA 승인과 별도 결정 필요.
+- 캐릭터 Phase A: CHARACTER_ASSET_INVENTORY.md, CHARACTER_ASSET_SPEC.md 등록. 대상 11종 vs 현재 7종, 기본안 11장, Gate1 결정 8항목. Phase B 착수·통합·배포 금지 유지, 라이브 r130 무변경.
