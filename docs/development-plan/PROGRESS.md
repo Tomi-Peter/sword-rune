@@ -751,3 +751,7 @@
   솜이 왼쪽 유지·마을 리아 재사용·PNG 원본+투명 WebP·Vite 로딩 유지. CHARACTER_ASSET_SPEC.md 10장 기록.
 - 남녀 외형 선택은 APPEARANCE_SELECTION_PLAN.md로 별도 계획 제출 (optional 세이브 필드,
   기존 외형 강제 변경 없음). Phase B 에셋 제작은 ChatGPT 담당, 완료까지 통합 보류.
+
+### 2026-12-28 — Tomi / ChatGPT: G2 캐릭터 외형 승인 및 G3 독립 프로토타입 인계 / r131 전투 QA 검토
+- Tomi가 캐릭터 11종 외형을 승인. 승인 원본 고정: `36c11f9f3a360a4f4ac2588634fefc1703b782a2`, `art/b-character-assets-v1/art/characters-b-v1/sprites/` 11종, 447,266 bytes. [G3 구현 인계 및 완료 기준](CHARACTER_PROTOTYPE_GATE3.md). 정식 남녀 외형 선택 기능 계획은 별도 승인 대기, 기존 게임 통합/운영 배포 금지 유지. 실제 렌더링·43프레임/피벗/세이브/실기기 QA NOT_TESTED.
+- 별도 전투 QA 후보 `a27e2f6bc13a65e4c9ddac0bb5476dd984215037` / 문서 `2c183b19a872934fe3b029f04567968c4c218078`: 쿨다운 203/203 및 기존 21+6 PASS(구현자), R07 storm/temple 2 FAIL. 30회(HP=1/Gauge=100, 10.6초) 스모크 및 배속 각 1회 약화 전투와 장시간 정상 플레이 검증을 구분. 독립 [QA 검토](qa/reports/QA_FIELD_BATTLE_RESULT_20261228.md)에 배경 재현, 실제 반복/장시간·MP 색 구분·실기기 보완 조건 기록. 운영 배포 보류. 이번 커밋 main 문서만 변경, develop/gh-pages/BACKLOG 검증 상태 무변경.
