@@ -1,0 +1,266 @@
+{
+ "360x674": {
+  "adventure-hud": {
+   "overflowX": 0,
+   "els": 19
+  },
+  "character-stats": {
+   "overflowX": 0,
+   "els": 104
+  },
+  "character-class": {
+   "overflowX": 0,
+   "els": 66
+  },
+  "character-skill-active": {
+   "overflowX": 0,
+   "els": 87
+  },
+  "character-skill-passive": {
+   "overflowX": 0,
+   "els": 132
+  },
+  "character-skill-awaken": {
+   "overflowX": 0,
+   "els": 70
+  },
+  "bag": {
+   "overflowX": 0,
+   "els": 380
+  },
+  "party": {
+   "overflowX": 0,
+   "els": 42
+  },
+  "quest-main": {
+   "overflowX": 0,
+   "els": 32
+  },
+  "quest-daily": {
+   "overflowX": 0,
+   "els": 43
+  },
+  "settings": {
+   "overflowX": 0,
+   "els": 33
+  },
+  "quest-travel": {
+   "overflowX": 0,
+   "els": 57
+  },
+  "map-full": {
+   "overflowX": 0,
+   "els": 44
+  },
+  "bag-filter-open": {
+   "overflowX": 0,
+   "els": 397
+  },
+  "bag-set-open": {
+   "overflowX": 0,
+   "els": 398
+  },
+  "bag-bulk-confirm": {
+   "overflowX": 0,
+   "els": 403
+  },
+  "bag-potion-shop": {
+   "overflowX": 0,
+   "els": 412
+  },
+  "toast": {
+   "overflowX": 0,
+   "els": 25
+  },
+  "confirm-dialog": {
+   "overflowX": 0,
+   "els": 30
+  },
+  "bag-popup": {
+   "overflowX": 0,
+   "els": 409
+  },
+  "map": {
+   "overflowX": 0,
+   "els": 57
+  },
+  "errors404": 0,
+  "errFailedAbortedPacks": 11
+ },
+ "360x730": {
+  "adventure-hud": {
+   "overflowX": 0,
+   "els": 19
+  },
+  "character-stats": {
+   "overflowX": 0,
+   "els": 104
+  },
+  "character-class": {
+   "overflowX": 0,
+   "els": 66
+  },
+  "character-skill-active": {
+   "overflowX": 0,
+   "els": 87
+  },
+  "character-skill-passive": {
+   "overflowX": 0,
+   "els": 132
+  },
+  "character-skill-awaken": {
+   "overflowX": 0,
+   "els": 70
+  },
+  "bag": {
+   "overflowX": 0,
+   "els": 380
+  },
+  "party": {
+   "overflowX": 0,
+   "els": 42
+  },
+  "quest-main": {
+   "overflowX": 0,
+   "els": 32
+  },
+  "quest-daily": {
+   "overflowX": 0,
+   "els": 43
+  },
+  "settings": {
+   "overflowX": 0,
+   "els": 33
+  },
+  "quest-travel": {
+   "overflowX": 0,
+   "els": 57
+  },
+  "map-full": {
+   "overflowX": 0,
+   "els": 46
+  },
+  "bag-filter-open": {
+   "overflowX": 0,
+   "els": 397
+  },
+  "bag-set-open": {
+   "overflowX": 0,
+   "els": 398
+  },
+  "bag-bulk-confirm": {
+   "overflowX": 0,
+   "els": 403
+  },
+  "bag-potion-shop": {
+   "overflowX": 0,
+   "els": 412
+  },
+  "toast": {
+   "overflowX": 0,
+   "els": 25
+  },
+  "confirm-dialog": {
+   "overflowX": 0,
+   "els": 30
+  },
+  "bag-popup": {
+   "overflowX": 0,
+   "els": 409
+  },
+  "map": {
+   "overflowX": 0,
+   "els": 57
+  },
+  "errors404": 0,
+  "errFailedAbortedPacks": 11
+ },
+ "390x844": {
+  "adventure-hud": {
+   "overflowX": 0,
+   "els": 19
+  },
+  "character-stats": {
+   "overflowX": 0,
+   "els": 104
+  },
+  "character-class": {
+   "overflowX": 0,
+   "els": 66
+  },
+  "character-skill-active": {
+   "overflowX": 0,
+   "els": 87
+  },
+  "character-skill-passive": {
+   "overflowX": 0,
+   "els": 132
+  },
+  "character-skill-awaken": {
+   "overflowX": 0,
+   "els": 70
+  },
+  "bag": {
+   "overflowX": 0,
+   "els": 380
+  },
+  "party": {
+   "overflowX": 0,
+   "els": 42
+  },
+  "quest-main": {
+   "overflowX": 0,
+   "els": 32
+  },
+  "quest-daily": {
+   "overflowX": 0,
+   "els": 43
+  },
+  "settings": {
+   "overflowX": 0,
+   "els": 33
+  },
+  "quest-travel": {
+   "overflowX": 0,
+   "els": 57
+  },
+  "map-full": {
+   "overflowX": 0,
+   "els": 46
+  },
+  "bag-filter-open": {
+   "overflowX": 0,
+   "els": 397
+  },
+  "bag-set-open": {
+   "overflowX": 0,
+   "els": 398
+  },
+  "bag-bulk-confirm": {
+   "overflowX": 0,
+   "els": 403
+  },
+  "bag-potion-shop": {
+   "overflowX": 0,
+   "els": 412
+  },
+  "toast": {
+   "overflowX": 0,
+   "els": 25
+  },
+  "confirm-dialog": {
+   "overflowX": 0,
+   "els": 30
+  },
+  "bag-popup": {
+   "overflowX": 0,
+   "els": 409
+  },
+  "map": {
+   "overflowX": 0,
+   "els": 57
+  },
+  "errors404": 0,
+  "errFailedAbortedPacks": 11
+ }
+}
