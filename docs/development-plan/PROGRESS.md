@@ -759,3 +759,7 @@
 ### 2026-12-28 — Tomi / ChatGPT: B안 수호자 스킬 VFX 8종 콘셉트 등록 (P1 디자인 / ART-001)
 - develop `e1d9f0a2a306c9effd333996695a583460cc5e03`의 실제 8액티브(shieldbash/tauntwall/holylight/judgement/earthslam/wallcharge/dawnprayer/lighthousejudge)와 대응하는 정적 VFX 보드 제작. 검사·마법사 원본 보존, 총 24/32종 콘셉트 등록. [VFX 명세·원본·승인 게이트](VFX_REFERENCE_20261228.md) 갱신. 수호의 벽 보호막·회복 2종은 피해 효과와 구별, 기존 전투 효과·ID·수치 변경 금지.
 - 상태: 외형 승인 후보. 투명 VFX·프레임·게임 적용·실제 QA NOT_TESTED. 별도 규격·외형 승인 후 제작, 구현·배포 별도 승인 전 금지. main 원본·문서만 변경, develop/gh-pages 무변경. 다음 궁수 8종.
+
+### 2026-12-28 — Tomi / ChatGPT: B안 궁수 VFX 8종 콘셉트 및 플레이어 32종 콘셉트 완료 (P1 디자인 / ART-001)
+- develop `e1d9f0a2a306c9effd333996695a583460cc5e03`의 궁수 8액티브(multishot/pierce/windstep/arrowrain/rapidshot/poisonarrow/snaretrap/starsnipe) 기존 ID·효과와 대응하는 정적 4×2 VFX 보드 제작. 검사·마법사·수호자 원본 보존, 플레이어 32/32 정적 콘셉트 등록. [VFX 명세·원본·승인 게이트](VFX_REFERENCE_20261228.md) 갱신. 바람 걸음·덫 설치는 기존 회복이며 새 독 DoT/덫·이동·피해 로직 추가 금지.
+- 상태: 정적 콘셉트 제작 완료·외형 승인 후보. 실제 투명 VFX/프레임/게임 적용·실사용QA NOT_TESTED. 동료·공통 전투·적군 효과는 후속 조사 및 제작. main 원본과 문서만 변경, develop/gh-pages 무변경. 기존 BACKLOG/QA 검증 상태 유지.
