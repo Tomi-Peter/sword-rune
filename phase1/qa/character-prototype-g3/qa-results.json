@@ -1,0 +1,269 @@
+{
+ "total": 51,
+ "pass": 51,
+ "fail": 0,
+ "not_tested": [
+  "real device touch/FPS/sound",
+  "13-region real backgrounds (theme colors only in prototype)",
+  "general/elite/boss foes, potion/flee, 30x repeat, long auto-hunt (combat QA scope, excluded)",
+  "save compatibility (no save touched)",
+  "visual approval by Tomi (G3 gate)"
+ ],
+ "results": [
+  {
+   "name": "local sprite SHA-256 11/11",
+   "result": "PASS",
+   "detail": "11/11"
+  },
+  {
+   "name": "browser SHA-256 11/11",
+   "result": "PASS",
+   "detail": "[['hero-knight-f', True, 34978], ['hero-knight-m', True, 33720], ['hero-mage-f', True, 43078], ['hero-mage-m', True, 38386], ['hero-guardian-f', True, 40884], ['hero-guardian-m', True, 39452], ['hero-archer-f', True, 37606], ['hero-archer-m', True, 38056], ['comp-ria', True, 53176], ['comp-kai', True, 43378], ['comp-somi', True, 44552]]"
+  },
+  {
+   "name": "43 frames per character",
+   "result": "PASS",
+   "detail": "[43, 43, 43, 43, 43, 43, 43, 43, 43, 43, 43]"
+  },
+  {
+   "name": "10 states",
+   "result": "PASS",
+   "detail": "['idle', 'walk', 'run', 'attack', 'cast', 'skill', 'hit', 'dodge', 'victory', 'defeat']"
+  },
+  {
+   "name": "hero fixture hero-knight-f",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "hero fixture hero-knight-m",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "hero fixture hero-mage-f",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "hero fixture hero-mage-m",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "hero fixture hero-guardian-f",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "hero fixture hero-guardian-m",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "hero fixture hero-archer-f",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "hero fixture hero-archer-m",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "move right + no flip",
+   "result": "PASS",
+   "detail": "{'ready': True, 'heroKey': 'hero-knight-f', 'x': 932, 'y': 600, 'facing': 1, 'heroFlip': False, 'heroState': 'idle', 'inBattle': False, 'speed': 1, 'camX': 732, 'camY': 320, 'fps': 60, 'errors': [], 'party': {'hero': {'key': 'hero-knight-f', 'x': 932, 'y': 600, 'h': 70, 'flip': False, 'state': 'idle', 'screen': {'x': 200.1427032459237, 'y': 280.0000000000002, 'dispW': 69.1111111111111, 'dispH': 95.33333333333333, 'frame': 1}}, 'comp-ria': {'key': 'comp-ria', 'x': 842, 'y': 616, 'h': 56, 'flip': False, 'state': 'idle', 'screen': {'x': 110.2641153757877, 'y': 296.0000000000002, 'dispW': 70.04444444444444, 'dispH': 76.26666666666667, 'frame': 1}}, 'comp-kai': {'key': 'comp-kai', 'x': 784, 'y': 634, 'h': 56, 'flip': False, 'state': 'idle', 'screen': {'x': 52.264115375787696, 'y': 314.0000000000002, 'dispW': 70.4, 'dispH': 76.26666666666667, 'frame': 1}}, 'comp-somi': {'key': 'comp-somi', 'x': 953, 'y': 613, 'h': 34, 'flip': True, 'state': 'idle', 'screen': {'x': 220.84357921291723, 'y': 292.5948758544125, 'dispW': 62.66898954703833, 'dispH': 46.20209059233449, 'frame': 1}}}}"
+  },
+  {
+   "name": "somi flip exception (right)",
+   "result": "PASS",
+   "detail": "{'key': 'comp-somi', 'x': 953, 'y': 613, 'h': 34, 'flip': True, 'state': 'idle', 'screen': {'x': 220.84357921291723, 'y': 292.5948758544125, 'dispW': 62.66898954703833, 'dispH': 46.20209059233449, 'frame': 1}}"
+  },
+  {
+   "name": "move left + flip",
+   "result": "PASS",
+   "detail": "{'ready': True, 'heroKey': 'hero-knight-f', 'x': 780, 'y': 600, 'facing': -1, 'heroFlip': True, 'heroState': 'idle', 'inBattle': False, 'speed': 1, 'camX': 590, 'camY': 320, 'fps': 60, 'errors': [], 'party': {'hero': {'key': 'hero-knight-f', 'x': 780, 'y': 600, 'h': 70, 'flip': True, 'state': 'idle', 'screen': {'x': 190.0053596323237, 'y': 280.0000000000002, 'dispW': 69.1111111111111, 'dispH': 95.33333333333333, 'frame': 1}}, 'comp-ria': {'key': 'comp-ria', 'x': 862, 'y': 616, 'h': 56, 'flip': True, 'state': 'idle', 'screen': {'x': 272.18802339519493, 'y': 296.0000000000002, 'dispW': 70.04444444444444, 'dispH': 76.26666666666667, 'frame': 1}}, 'comp-kai': {'key': 'comp-kai', 'x': 918, 'y': 634, 'h': 56, 'flip': True, 'state': 'idle', 'screen': {'x': 328.3401853896056, 'y': 314.0000000000002, 'dispW': 70.4, 'dispH': 76.26666666666667, 'frame': 1}}, 'comp-somi': {'key': 'comp-somi', 'x': 752, 'y': 612, 'h': 34, 'flip': False, 'state': 'idle', 'screen': {'x': 161.76549295168752, 'y': 292.0094761570034, 'dispW': 62.66898954703833, 'dispH': 46.20209059233449, 'frame': 1}}}}"
+  },
+  {
+   "name": "somi unflip (left)",
+   "result": "PASS",
+   "detail": "{'key': 'comp-somi', 'x': 752, 'y': 612, 'h': 34, 'flip': False, 'state': 'idle', 'screen': {'x': 161.76549295168752, 'y': 292.0094761570034, 'dispW': 62.66898954703833, 'dispH': 46.20209059233449, 'frame': 1}}"
+  },
+  {
+   "name": "move up",
+   "result": "PASS",
+   "detail": "{'ready': True, 'heroKey': 'hero-knight-f', 'x': 780, 'y': 467, 'facing': -1, 'heroFlip': True, 'heroState': 'idle', 'inBattle': False, 'speed': 1, 'camX': 585, 'camY': 191, 'fps': 60, 'errors': [], 'party': {'hero': {'key': 'hero-knight-f', 'x': 780, 'y': 467, 'h': 70, 'flip': True, 'state': 'idle', 'screen': {'x': 194.99558377500784, 'y': 275.6125387288415, 'dispW': 69.1111111111111, 'dispH': 95.33333333333333, 'frame': 1}}, 'comp-ria': {'key': 'comp-ria', 'x': 846, 'y': 500, 'h': 56, 'flip': True, 'state': 'idle', 'screen': {'x': 261.3596632138584, 'y': 308.70061344752577, 'dispW': 70.04444444444444, 'dispH': 76.26666666666667, 'frame': 1}}, 'comp-kai': {'key': 'comp-kai', 'x': 904, 'y': 518, 'h': 56, 'flip': True, 'state': 'idle', 'screen': {'x': 319.3180903409359, 'y': 326.70061344752577, 'dispW': 70.4, 'dispH': 76.26666666666667, 'frame': 1}}, 'comp-somi': {'key': 'comp-somi', 'x': 732, 'y': 496, 'h': 34, 'flip': False, 'state': 'idle', 'screen': {'x': 147.4401495372298, 'y': 304.7008266432007, 'dispW': 62.66898954703833, 'dispH': 46.20209059233449, 'frame': 1}}}}"
+  },
+  {
+   "name": "move down",
+   "result": "PASS",
+   "detail": "{'ready': True, 'heroKey': 'hero-knight-f', 'x': 780, 'y': 600, 'facing': -1, 'heroFlip': True, 'heroState': 'idle', 'inBattle': False, 'speed': 1, 'camX': 585, 'camY': 315, 'fps': 60, 'errors': [], 'party': {'hero': {'key': 'hero-knight-f', 'x': 780, 'y': 600, 'h': 70, 'flip': True, 'state': 'idle', 'screen': {'x': 194.99999556273372, 'y': 284.9800993527752, 'dispW': 69.1111111111111, 'dispH': 95.33333333333333, 'frame': 1}}, 'comp-ria': {'key': 'comp-ria', 'x': 846, 'y': 598, 'h': 56, 'flip': True, 'state': 'idle', 'screen': {'x': 261.0087692294618, 'y': 283.08832572994123, 'dispW': 70.04444444444444, 'dispH': 76.26666666666667, 'frame': 1}}, 'comp-kai': {'key': 'comp-kai', 'x': 904, 'y': 616, 'h': 56, 'flip': True, 'state': 'idle', 'screen': {'x': 319.00776739718845, 'y': 301.08832572994123, 'dispW': 70.4, 'dispH': 76.26666666666667, 'frame': 1}}, 'comp-somi': {'key': 'comp-somi', 'x': 732, 'y': 594, 'h': 34, 'flip': False, 'state': 'idle', 'screen': {'x': 147.01070880665873, 'y': 279.08833086757755, 'dispW': 62.66898954703833, 'dispH': 46.20209059233449, 'frame': 1}}}}"
+  },
+  {
+   "name": "diagonal move",
+   "result": "PASS",
+   "detail": "idle"
+  },
+  {
+   "name": "world bounds clamp",
+   "result": "PASS",
+   "detail": "(40, 90)"
+  },
+  {
+   "name": "camera clamped >=0",
+   "result": "PASS",
+   "detail": "(0, 0)"
+  },
+  {
+   "name": "world bounds clamp SE",
+   "result": "PASS",
+   "detail": "(1520, 1170)"
+  },
+  {
+   "name": "camera follows",
+   "result": "PASS",
+   "detail": "(1170, 640)"
+  },
+  {
+   "name": "companions 0",
+   "result": "PASS",
+   "detail": "['hero']"
+  },
+  {
+   "name": "companions 1",
+   "result": "PASS",
+   "detail": "['hero', 'comp-ria']"
+  },
+  {
+   "name": "companions 2",
+   "result": "PASS",
+   "detail": "['hero', 'comp-ria', 'comp-kai']"
+  },
+  {
+   "name": "companions 3",
+   "result": "PASS",
+   "detail": "['hero', 'comp-ria', 'comp-kai', 'comp-somi']"
+  },
+  {
+   "name": "battle enter",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "battle sizes hero70/comp62/somi40",
+   "result": "PASS",
+   "detail": "{'hero': 70, 'comp-ria': 62, 'comp-kai': 62, 'comp-somi': 40}"
+  },
+  {
+   "name": "action attack",
+   "result": "PASS",
+   "detail": "attack"
+  },
+  {
+   "name": "action cast",
+   "result": "PASS",
+   "detail": "cast"
+  },
+  {
+   "name": "action skill",
+   "result": "PASS",
+   "detail": "skill"
+  },
+  {
+   "name": "action hit",
+   "result": "PASS",
+   "detail": "hit"
+  },
+  {
+   "name": "action dodge",
+   "result": "PASS",
+   "detail": "dodge"
+  },
+  {
+   "name": "action victory",
+   "result": "PASS",
+   "detail": "victory"
+  },
+  {
+   "name": "action defeat",
+   "result": "PASS",
+   "detail": "defeat"
+  },
+  {
+   "name": "battle exit to idle/explore",
+   "result": "PASS",
+   "detail": "idle"
+  },
+  {
+   "name": "3x sequence ends out of battle",
+   "result": "PASS",
+   "detail": "{'ready': True, 'heroKey': 'hero-knight-f', 'x': 780, 'y': 600, 'facing': 1, 'heroFlip': False, 'heroState': 'idle', 'inBattle': False, 'speed': 3, 'camX': 585, 'camY': 320, 'fps': 36, 'errors': [], 'party': {'hero': {'key': 'hero-knight-f', 'x': 780, 'y': 600, 'h': 70, 'flip': False, 'state': 'idle', 'screen': {'x': 194.99999999999955, 'y': 279.9999999999998, 'dispW': 69.1111111111111, 'dispH': 95.33333333333333, 'frame': 1}}, 'comp-ria': {'key': 'comp-ria', 'x': 714, 'y': 616, 'h': 56, 'flip': False, 'state': 'idle', 'screen': {'x': 128.99996704019168, 'y': 295.999862667467, 'dispW': 70.04444444444444, 'dispH': 76.26666666666667, 'frame': 1}}, 'comp-kai': {'key': 'comp-kai', 'x': 656, 'y': 634, 'h': 56, 'flip': True, 'state': 'idle', 'screen': {'x': 71.00004669306065, 'y': 313.9999642935413, 'dispW': 70.4, 'dispH': 76.26666666666667, 'frame': 1}}, 'comp-somi': {'key': 'comp-somi', 'x': 828, 'y': 612, 'h': 34, 'flip': True, 'state': 'idle', 'screen': {'x': 242.99981048110453, 'y': 292.00012085262847, 'dispW': 62.66898954703833, 'dispH': 46.20209059233449, 'frame': 1}}}}"
+  },
+  {
+   "name": "13 regions cycled",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "feet anchor origin(0.5,1)",
+   "result": "PASS",
+   "detail": "{'x': 194.99999999999955, 'y': 279.9999999999998, 'dispW': 69.1111111111111, 'dispH': 95.33333333333333, 'frame': 2}"
+  },
+  {
+   "name": "fps measured (headless)",
+   "result": "PASS",
+   "detail": "37"
+  },
+  {
+   "name": "console/page errors 0",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "name": "failed requests 0",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "name": "no horizontal overflow 390",
+   "result": "PASS",
+   "detail": "0"
+  },
+  {
+   "name": "movement/battle video recorded",
+   "result": "PASS",
+   "detail": "1454842"
+  },
+  {
+   "name": "viewport 320x640 no overflow/errors",
+   "result": "PASS",
+   "detail": "overflow=0 errs=[]"
+  },
+  {
+   "name": "viewport 360x740 no overflow/errors",
+   "result": "PASS",
+   "detail": "overflow=0 errs=[]"
+  },
+  {
+   "name": "viewport 390x844 no overflow/errors",
+   "result": "PASS",
+   "detail": "overflow=0 errs=[]"
+  },
+  {
+   "name": "viewport 412x915 no overflow/errors",
+   "result": "PASS",
+   "detail": "overflow=0 errs=[]"
+  },
+  {
+   "name": "viewport 430x932 no overflow/errors",
+   "result": "PASS",
+   "detail": "overflow=0 errs=[]"
+  },
+  {
+   "name": "viewport 844x390 no overflow/errors",
+   "result": "PASS",
+   "detail": "overflow=0 errs=[]"
+  }
+ ]
+}
