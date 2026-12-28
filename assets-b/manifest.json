@@ -1,15 +1,17 @@
 {
- "version": "r128",
+ "version": "r129",
  "encoding": "exact original PNG bytes as base64 data URIs in text JS chunks",
  "sourceCommits": {
   "bag": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
   "hud": "c83c8440e1a597a66747befc836925c12dd1268a",
-  "enemies": "0bd1159e1a0a73d212dd2307a487a4b5322e319b"
+  "enemies": "0bd1159e1a0a73d212dd2307a487a4b5322e319b",
+  "world": "be0e54449643a9ae356df59f9ccd3e391e76d302"
  },
  "counts": {
   "core": 59,
   "enemies": 96,
-  "total": 155
+  "world": 127,
+  "total": 282
  },
  "packs": {
   "core": [
@@ -134,6 +136,82 @@
    "enemies-trench-4.js",
    "enemies-trench-5.js",
    "enemies-trench-6.js"
+  ],
+  "world-canyon": [
+   "world-canyon-1.js",
+   "world-canyon-2.js",
+   "world-canyon-3.js",
+   "world-canyon-4.js"
+  ],
+  "world-citadel": [
+   "world-citadel-1.js",
+   "world-citadel-2.js",
+   "world-citadel-3.js"
+  ],
+  "world-desert": [
+   "world-desert-1.js",
+   "world-desert-2.js",
+   "world-desert-3.js"
+  ],
+  "world-dungeon": [
+   "world-dungeon-1.js",
+   "world-dungeon-2.js",
+   "world-dungeon-3.js",
+   "world-dungeon-4.js"
+  ],
+  "world-forest": [
+   "world-forest-1.js",
+   "world-forest-2.js",
+   "world-forest-3.js",
+   "world-forest-4.js"
+  ],
+  "world-forge": [
+   "world-forge-1.js",
+   "world-forge-2.js",
+   "world-forge-3.js"
+  ],
+  "world-meadow": [
+   "world-meadow-1.js",
+   "world-meadow-2.js",
+   "world-meadow-3.js",
+   "world-meadow-4.js",
+   "world-meadow-5.js"
+  ],
+  "world-plateau": [
+   "world-plateau-1.js",
+   "world-plateau-2.js",
+   "world-plateau-3.js"
+  ],
+  "world-ruins": [
+   "world-ruins-1.js",
+   "world-ruins-2.js",
+   "world-ruins-3.js",
+   "world-ruins-4.js"
+  ],
+  "world-shared": [
+   "world-shared-1.js",
+   "world-shared-2.js"
+  ],
+  "world-snow": [
+   "world-snow-1.js",
+   "world-snow-2.js",
+   "world-snow-3.js"
+  ],
+  "world-storm": [
+   "world-storm-1.js",
+   "world-storm-2.js",
+   "world-storm-3.js"
+  ],
+  "world-temple": [
+   "world-temple-1.js",
+   "world-temple-2.js",
+   "world-temple-3.js",
+   "world-temple-4.js"
+  ],
+  "world-trench": [
+   "world-trench-1.js",
+   "world-trench-2.js",
+   "world-trench-3.js"
   ]
  },
  "assets": {
@@ -1066,6 +1144,768 @@
    "sha256": "97d92dc1418da8b20483d578206880f07758198737e1110069f8cf7d21f45221",
    "bytes": 264869,
    "pack": "enemies-trench-6.js"
+  },
+  "world-bg:canyon": {
+   "source": "art/world-b-v1/backgrounds/canyon.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "a10d5dfc90babe89355c67164b7e051212955588fe8763d429a4eeebbf290d0f",
+   "bytes": 230538,
+   "pack": "world-canyon-1.js"
+  },
+  "world:world-b-canyon-bush": {
+   "source": "art/world-b-v1/objects/canyon/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "a9e6afa619a6b00a19d3c6cccd065be52b0e3c9955ccab5629a19e6efb3ad021",
+   "bytes": 129712,
+   "pack": "world-canyon-1.js"
+  },
+  "world:world-b-canyon-event": {
+   "source": "art/world-b-v1/objects/canyon/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "13a847f60f49d47912a9ca2c4eb2fdc6bc890cec9d1b6046e6bd37fd2a5d280e",
+   "bytes": 143869,
+   "pack": "world-canyon-2.js"
+  },
+  "world:world-b-canyon-flowers": {
+   "source": "art/world-b-v1/objects/canyon/flowers.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "956671064f4b108c05e54fcfead884b5726cf3bab0d2e4d520d03495d3a11ad2",
+   "bytes": 79495,
+   "pack": "world-canyon-2.js"
+  },
+  "world:world-b-canyon-gather": {
+   "source": "art/world-b-v1/objects/canyon/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "c149e4c1595951e88d2332ea8badd6203c3801eccc5870e5b06da0bbfd4029ef",
+   "bytes": 105317,
+   "pack": "world-canyon-2.js"
+  },
+  "world:world-b-canyon-mushroom": {
+   "source": "art/world-b-v1/objects/canyon/mushroom.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "3962c0a91ae82551ee4967026f4288ec837632ab41bf786afb9df05708cdf07d",
+   "bytes": 95234,
+   "pack": "world-canyon-2.js"
+  },
+  "world:world-b-canyon-pine": {
+   "source": "art/world-b-v1/objects/canyon/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "790b31a127de7e7d2fb2c041e6ce611e2d80efea99f875a58bb2d731b3947535",
+   "bytes": 143369,
+   "pack": "world-canyon-3.js"
+  },
+  "world:world-b-canyon-rock": {
+   "source": "art/world-b-v1/objects/canyon/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "54943995333734ecb3e91e75627bbcf79e8498f5b24bba4e07ecfaf2e38b3a2e",
+   "bytes": 114962,
+   "pack": "world-canyon-3.js"
+  },
+  "world:world-b-canyon-statue": {
+   "source": "art/world-b-v1/objects/canyon/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "cc3cbeffab4c6e66950666874240adb9b97e8a2ee79e551e6263985ec8d0c920",
+   "bytes": 168771,
+   "pack": "world-canyon-3.js"
+  },
+  "world:world-b-canyon-stump": {
+   "source": "art/world-b-v1/objects/canyon/stump.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "35fe7afae8d0a40341f4ae3d1f8d65a9755dbdd0ef962a33a85271d86b0d36cc",
+   "bytes": 98480,
+   "pack": "world-canyon-4.js"
+  },
+  "world-bg:citadel": {
+   "source": "art/world-b-v1/backgrounds/citadel.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "f67c166e87f5dedc9b5c2215425cc67b0ea5ad17852adcdf287e626ea7ef27c1",
+   "bytes": 226024,
+   "pack": "world-citadel-1.js"
+  },
+  "world:world-b-citadel-bush": {
+   "source": "art/world-b-v1/objects/citadel/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "74f582bdf5448799f73eee4e8b2423ae544495f4bca180a74fc471753f1b2760",
+   "bytes": 115132,
+   "pack": "world-citadel-1.js"
+  },
+  "world:world-b-citadel-event": {
+   "source": "art/world-b-v1/objects/citadel/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "8437606f6eeb733f538e7686907c3d0f32a85cfd21b931a42ac3bedce1292044",
+   "bytes": 131035,
+   "pack": "world-citadel-1.js"
+  },
+  "world:world-b-citadel-gather": {
+   "source": "art/world-b-v1/objects/citadel/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "e12730319e1a369d72625faa74efb56370f346042eb5318b01c2c24bd0c2e25d",
+   "bytes": 88438,
+   "pack": "world-citadel-2.js"
+  },
+  "world:world-b-citadel-pine": {
+   "source": "art/world-b-v1/objects/citadel/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "71d68df196104a3a7a49f4ecd2e10b868b650b3caae9ee743477b8aa19a552dd",
+   "bytes": 105022,
+   "pack": "world-citadel-2.js"
+  },
+  "world:world-b-citadel-rock": {
+   "source": "art/world-b-v1/objects/citadel/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "9ab52f81dfe0b3b99918cb17822a2f0fa882c80ef439650267d6db4e47625651",
+   "bytes": 91056,
+   "pack": "world-citadel-2.js"
+  },
+  "world:world-b-citadel-signature": {
+   "source": "art/world-b-v1/objects/citadel/signature.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "036fded9748cba6ef66dc35a3663ebca2e849411fac654013d54f5eb42a4ae12",
+   "bytes": 154338,
+   "pack": "world-citadel-2.js"
+  },
+  "world:world-b-citadel-statue": {
+   "source": "art/world-b-v1/objects/citadel/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "754be934a6dc7a7050222eb7fa0214ddc24f93c84fae937640cf8c407076c078",
+   "bytes": 172388,
+   "pack": "world-citadel-3.js"
+  },
+  "world-bg:desert": {
+   "source": "art/world-b-v1/backgrounds/desert.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "d74a1c5ebb084ed83435a2038dad8c0ba5ebf4ecf37ef03c93593986c8bab692",
+   "bytes": 170744,
+   "pack": "world-desert-1.js"
+  },
+  "world:world-b-desert-bush": {
+   "source": "art/world-b-v1/objects/desert/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "e5523158ec1a5dfccbb5889875526a927aa0be0e997d626601304426d0c0e70c",
+   "bytes": 124461,
+   "pack": "world-desert-1.js"
+  },
+  "world:world-b-desert-event": {
+   "source": "art/world-b-v1/objects/desert/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "e49aa82cd1b45a875def1dd7c5e0768798ca34f4cd04daddc3ae58256ad8863b",
+   "bytes": 139705,
+   "pack": "world-desert-1.js"
+  },
+  "world:world-b-desert-flowers": {
+   "source": "art/world-b-v1/objects/desert/flowers.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "d8330704d6d6bd99af9e425bcb757ceae9833653e7dd311529112442ef149c39",
+   "bytes": 70520,
+   "pack": "world-desert-2.js"
+  },
+  "world:world-b-desert-gather": {
+   "source": "art/world-b-v1/objects/desert/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "6350cfad24c539fa39fbb850a50443a8bac9cf47d0ef04e7c16cb5d56f1bf11f",
+   "bytes": 108069,
+   "pack": "world-desert-2.js"
+  },
+  "world:world-b-desert-pine": {
+   "source": "art/world-b-v1/objects/desert/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "f6c2e1026bad7284aefcabb725931a50156d3071e276a82037b35fa6e01cabca",
+   "bytes": 136453,
+   "pack": "world-desert-2.js"
+  },
+  "world:world-b-desert-rock": {
+   "source": "art/world-b-v1/objects/desert/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "c686add31336e170ab9630d17f61d15a6ba1c057f57bba8671672e046fc9c305",
+   "bytes": 107429,
+   "pack": "world-desert-2.js"
+  },
+  "world:world-b-desert-signpost": {
+   "source": "art/world-b-v1/objects/desert/signpost.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "5485d6d129bc2e93594c73651f36fab4cd7aa3b962880e056645a5303f633253",
+   "bytes": 102669,
+   "pack": "world-desert-3.js"
+  },
+  "world:world-b-desert-statue": {
+   "source": "art/world-b-v1/objects/desert/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "a8b75fd91ae51b9f354761efa9dd22bb266be37faaf6b171f579b16baaac65a6",
+   "bytes": 138804,
+   "pack": "world-desert-3.js"
+  },
+  "world:world-b-desert-stump": {
+   "source": "art/world-b-v1/objects/desert/stump.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "b8ff0e53925da1e13a5c1b741ea005658aa6f25b9da200e7052641e30d5757c3",
+   "bytes": 100885,
+   "pack": "world-desert-3.js"
+  },
+  "world-bg:dungeon": {
+   "source": "art/world-b-v1/backgrounds/dungeon.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "6f9ddc279ad7ac578da937d5b0e0fadbfe1451a4e95f9b038d846959ebc794f3",
+   "bytes": 223344,
+   "pack": "world-dungeon-1.js"
+  },
+  "world:world-b-dungeon-bush": {
+   "source": "art/world-b-v1/objects/dungeon/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "da010086e12cf07952b379072e72c5a586dfdf35f96138bb590140e6515adc10",
+   "bytes": 101560,
+   "pack": "world-dungeon-1.js"
+  },
+  "world:world-b-dungeon-event": {
+   "source": "art/world-b-v1/objects/dungeon/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "3a1fa93a98db031d6e6c97c12fd8f160d9110db8805d18e1f04ac0f847d76cae",
+   "bytes": 106738,
+   "pack": "world-dungeon-1.js"
+  },
+  "world:world-b-dungeon-gather": {
+   "source": "art/world-b-v1/objects/dungeon/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "b87061d53d1bb42d9cc2906f57401b8601e16bed8b13bf12370507716a0c1e03",
+   "bytes": 99290,
+   "pack": "world-dungeon-2.js"
+  },
+  "world:world-b-dungeon-mushroom": {
+   "source": "art/world-b-v1/objects/dungeon/mushroom.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "b8e049c3a73ae4e9eba290203059bb5c7e9a76e9963eb0d371f63bb26396406c",
+   "bytes": 103005,
+   "pack": "world-dungeon-2.js"
+  },
+  "world:world-b-dungeon-pine": {
+   "source": "art/world-b-v1/objects/dungeon/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "de80f7e6d8c5c8361ac8731344e320216f247d1128088b58fba137389ff2a824",
+   "bytes": 139198,
+   "pack": "world-dungeon-2.js"
+  },
+  "world:world-b-dungeon-portal": {
+   "source": "art/world-b-v1/objects/dungeon/portal.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "79d6b30599fea7591f01c090af3cc457cd1099dafa210807a0146314d0648473",
+   "bytes": 167633,
+   "pack": "world-dungeon-3.js"
+  },
+  "world:world-b-dungeon-rock": {
+   "source": "art/world-b-v1/objects/dungeon/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "49c436ee9b048732103805bad792a3a13083455a743266391b8db9cdef337a3d",
+   "bytes": 90119,
+   "pack": "world-dungeon-3.js"
+  },
+  "world:world-b-dungeon-statue": {
+   "source": "art/world-b-v1/objects/dungeon/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "d56f65ec1b79afdd63df2d2596a6fb374dfdeb5ba1aad40fa3e9cc71cdf13b95",
+   "bytes": 125856,
+   "pack": "world-dungeon-3.js"
+  },
+  "world:world-b-dungeon-stump": {
+   "source": "art/world-b-v1/objects/dungeon/stump.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "59d3cb94d6f044421013de1fa03961ed024e228deebc16ae2af7a8559f367928",
+   "bytes": 104237,
+   "pack": "world-dungeon-4.js"
+  },
+  "world-bg:forest": {
+   "source": "art/world-b-v1/backgrounds/forest.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "a12724f23f066b005e602d49635173e598494fea2beb5ede3777d9d754c6b8f2",
+   "bytes": 254212,
+   "pack": "world-forest-1.js"
+  },
+  "world:world-b-forest-bush": {
+   "source": "art/world-b-v1/objects/forest/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "d99d0cd73c7ae113a713df4372165c4e8f14ff3433e0f55967a7a83045ce6786",
+   "bytes": 135333,
+   "pack": "world-forest-1.js"
+  },
+  "world:world-b-forest-event": {
+   "source": "art/world-b-v1/objects/forest/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "1f6832c58f00cea16a4eebc0b111d814ccc7ce7a9aa7844291186f94b5f649a1",
+   "bytes": 250500,
+   "pack": "world-forest-2.js"
+  },
+  "world:world-b-forest-flowers": {
+   "source": "art/world-b-v1/objects/forest/flowers.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "b52b853b08f424f82cd7efee2ea7db723e89067210f1fa57d3150d7204d24555",
+   "bytes": 99751,
+   "pack": "world-forest-2.js"
+  },
+  "world:world-b-forest-gather": {
+   "source": "art/world-b-v1/objects/forest/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "39353857f370857f41a871785b2c1991f122297ad9f675abb6c8b3f18b3a4543",
+   "bytes": 105436,
+   "pack": "world-forest-2.js"
+  },
+  "world:world-b-forest-mushroom": {
+   "source": "art/world-b-v1/objects/forest/mushroom.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "56de4cbd5f5a28382623417c44f3812833263d97827371f0cd6b6c529ea2fcdc",
+   "bytes": 120402,
+   "pack": "world-forest-3.js"
+  },
+  "world:world-b-forest-pine": {
+   "source": "art/world-b-v1/objects/forest/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "f9348fe8a52f35a16373e2a3f860e76bd754fd84d642188ebb5c6e326075ae9a",
+   "bytes": 138128,
+   "pack": "world-forest-3.js"
+  },
+  "world:world-b-forest-rock": {
+   "source": "art/world-b-v1/objects/forest/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "514f0cd9b46534a2467fa6f01a353b4d46cc4d3df6fbf2e1dfd56bbf90b3f7c7",
+   "bytes": 123668,
+   "pack": "world-forest-3.js"
+  },
+  "world:world-b-forest-statue": {
+   "source": "art/world-b-v1/objects/forest/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "3554bee785992ae3b10756d28c4f16ea508c077e2db224df5916db47d30cb241",
+   "bytes": 167699,
+   "pack": "world-forest-4.js"
+  },
+  "world:world-b-forest-tree": {
+   "source": "art/world-b-v1/objects/forest/tree.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "1142273b78cf9db9b367e35c5d52019494469270278711aed36361be3f2679ca",
+   "bytes": 175605,
+   "pack": "world-forest-4.js"
+  },
+  "world-bg:forge": {
+   "source": "art/world-b-v1/backgrounds/forge.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "3331a0a3c204c7e1c17bbac3858bde008e3257b01f98119e1457362bc8aa7238",
+   "bytes": 218374,
+   "pack": "world-forge-1.js"
+  },
+  "world:world-b-forge-bush": {
+   "source": "art/world-b-v1/objects/forge/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "91397b99d33f8bfb85cb6aff335af983795f3969b892fd7847b3d7020521973c",
+   "bytes": 87667,
+   "pack": "world-forge-1.js"
+  },
+  "world:world-b-forge-event": {
+   "source": "art/world-b-v1/objects/forge/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "4383e17a68a94bf14e1a38a2c72a53dc14687dfa1e60bab87c0d5a9268dad78a",
+   "bytes": 134906,
+   "pack": "world-forge-1.js"
+  },
+  "world:world-b-forge-gather": {
+   "source": "art/world-b-v1/objects/forge/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "fd2046e33daa610f5b351cffe0888046ff52c540e3bd309238635c967e0586dc",
+   "bytes": 84696,
+   "pack": "world-forge-2.js"
+  },
+  "world:world-b-forge-pine": {
+   "source": "art/world-b-v1/objects/forge/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "a4c346ae57bee729f88b125266c56bc7177f8acdf693d32e2b9dc6247fdc8f30",
+   "bytes": 128018,
+   "pack": "world-forge-2.js"
+  },
+  "world:world-b-forge-rock": {
+   "source": "art/world-b-v1/objects/forge/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "72c362b6c570b8cf25ad218c5eb0c00b945a0506a866b580a94e28e00d10bfd6",
+   "bytes": 103954,
+   "pack": "world-forge-2.js"
+  },
+  "world:world-b-forge-signature": {
+   "source": "art/world-b-v1/objects/forge/signature.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "c79811f6af85752c4b5b515faaeddc7a034de6530256e6a5062328130b1c0c5b",
+   "bytes": 127725,
+   "pack": "world-forge-2.js"
+  },
+  "world:world-b-forge-statue": {
+   "source": "art/world-b-v1/objects/forge/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "f83973c6bd75f0b009de078f42d4141f6b67cb7855eddb5029ccfe6670cae298",
+   "bytes": 157481,
+   "pack": "world-forge-3.js"
+  },
+  "world-bg:meadow": {
+   "source": "art/world-b-v1/backgrounds/meadow.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+   "bytes": 340126,
+   "pack": "world-meadow-1.js"
+  },
+  "world:world-b-meadow-bush": {
+   "source": "art/world-b-v1/objects/meadow/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "0733ec3d0ad128a09d832141f4c0e65d5ee2bf7014761eff4c984f8d91e94149",
+   "bytes": 107035,
+   "pack": "world-meadow-1.js"
+  },
+  "world:world-b-meadow-cottage": {
+   "source": "art/world-b-v1/objects/meadow/cottage.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "aa07fa12b04ee882e6210d1422e2de29e0474a45053c155057fade3ba2f8c159",
+   "bytes": 192171,
+   "pack": "world-meadow-2.js"
+  },
+  "world:world-b-meadow-event": {
+   "source": "art/world-b-v1/objects/meadow/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "fac6cb08c46d58a212e6254846e6526de0c70b71e11b234071821879c4ba5fad",
+   "bytes": 145229,
+   "pack": "world-meadow-2.js"
+  },
+  "world:world-b-meadow-flowers": {
+   "source": "art/world-b-v1/objects/meadow/flowers.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "d994bc56c34bf1bf5e94eaa31b959bc1c7c64e618aec4dd578b9d4549b0b7705",
+   "bytes": 98238,
+   "pack": "world-meadow-2.js"
+  },
+  "world:world-b-meadow-gather": {
+   "source": "art/world-b-v1/objects/meadow/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "2923cdd2925ae2e070ce6c41868b96d6a3910f39229d9058e3c26cde4d119215",
+   "bytes": 92938,
+   "pack": "world-meadow-3.js"
+  },
+  "world:world-b-meadow-lighthouse": {
+   "source": "art/world-b-v1/objects/meadow/lighthouse.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "9375e1ddca5ad92062c2e789715d2779805d478fa6e4122444c2e2755a2e99bc",
+   "bytes": 125431,
+   "pack": "world-meadow-3.js"
+  },
+  "world:world-b-meadow-mushroom": {
+   "source": "art/world-b-v1/objects/meadow/mushroom.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "6641e6d1256b65741c7bad93103a1dbb0a50331529b74e0f053b242a782cf2c2",
+   "bytes": 87919,
+   "pack": "world-meadow-3.js"
+  },
+  "world:world-b-meadow-pine": {
+   "source": "art/world-b-v1/objects/meadow/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "e786076a0ffb00fa6102dc7214482829904d252e98fe5439a09e934fa7a623f4",
+   "bytes": 133214,
+   "pack": "world-meadow-3.js"
+  },
+  "world:world-b-meadow-rock": {
+   "source": "art/world-b-v1/objects/meadow/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "65eea3e9790059b77c4fd2f60bc879ebbc46b824d10883b3d5585acc3bbc65df",
+   "bytes": 105572,
+   "pack": "world-meadow-4.js"
+  },
+  "world:world-b-meadow-signpost": {
+   "source": "art/world-b-v1/objects/meadow/signpost.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "8711e90cfe627f2c523d0aab3ca7818ff1f0a5319a0738ca66ef698760e9abce",
+   "bytes": 87951,
+   "pack": "world-meadow-4.js"
+  },
+  "world:world-b-meadow-stump": {
+   "source": "art/world-b-v1/objects/meadow/stump.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "d56d2bdc5a2f80a0b8bd4a16c84e7286aeb7702973251432bee7d7b6db25b317",
+   "bytes": 104962,
+   "pack": "world-meadow-4.js"
+  },
+  "world:world-b-meadow-tree": {
+   "source": "art/world-b-v1/objects/meadow/tree.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "08a371e673bcc67947b9d6f593761db887cc9396307d646acac3a2e10c0200ba",
+   "bytes": 151852,
+   "pack": "world-meadow-4.js"
+  },
+  "world:world-b-meadow-well": {
+   "source": "art/world-b-v1/objects/meadow/well.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "60fa533194c4477f5f59fae280b1c77220c5a68d970f9e62a2a3820e60f7efca",
+   "bytes": 153349,
+   "pack": "world-meadow-5.js"
+  },
+  "world-bg:plateau": {
+   "source": "art/world-b-v1/backgrounds/plateau.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "7698d4b847c4f9dec16692d818e3a8c008970a245be6b373dee69eace8b7387e",
+   "bytes": 262596,
+   "pack": "world-plateau-1.js"
+  },
+  "world:world-b-plateau-bush": {
+   "source": "art/world-b-v1/objects/plateau/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "96eca3cb7b5724cb8492582558b78846632873931aecbcb5858ee7eaa6b0f796",
+   "bytes": 130324,
+   "pack": "world-plateau-1.js"
+  },
+  "world:world-b-plateau-event": {
+   "source": "art/world-b-v1/objects/plateau/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "b08c36c280b69dad0c3e41f588253bc3f12129cb442a3f49f4ed0dca676434fe",
+   "bytes": 118693,
+   "pack": "world-plateau-2.js"
+  },
+  "world:world-b-plateau-flowers": {
+   "source": "art/world-b-v1/objects/plateau/flowers.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "c1fe2842b2f9b38a1cca67905072d0adb15a168cadb33b3399a426fcb2ef4473",
+   "bytes": 77931,
+   "pack": "world-plateau-2.js"
+  },
+  "world:world-b-plateau-gather": {
+   "source": "art/world-b-v1/objects/plateau/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "bdf94612f5ec73181cf51b71c6f5129c9a6927e7523a083f8de2b7c96e1ffcf6",
+   "bytes": 74476,
+   "pack": "world-plateau-2.js"
+  },
+  "world:world-b-plateau-mushroom": {
+   "source": "art/world-b-v1/objects/plateau/mushroom.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "6c546a717ff36ec80817ef8376ac26f7744457e6337badc78a6f12bd4f133088",
+   "bytes": 90097,
+   "pack": "world-plateau-2.js"
+  },
+  "world:world-b-plateau-pine": {
+   "source": "art/world-b-v1/objects/plateau/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "26f8da536bb63e3f6cc55ac81a79cba5feb060c1cbcb7ff08f775db80a70c606",
+   "bytes": 127160,
+   "pack": "world-plateau-3.js"
+  },
+  "world:world-b-plateau-rock": {
+   "source": "art/world-b-v1/objects/plateau/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "978270dea41bf7af2022faffff6eb38488c81bddd04f90b65cc15a9cd2f9b9dd",
+   "bytes": 95841,
+   "pack": "world-plateau-3.js"
+  },
+  "world:world-b-plateau-statue": {
+   "source": "art/world-b-v1/objects/plateau/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "a14c6e5125a41c611a2e11fba8418562dbbf9dd7005f5187ae50fe8cff50e54d",
+   "bytes": 171080,
+   "pack": "world-plateau-3.js"
+  },
+  "world-bg:ruins": {
+   "source": "art/world-b-v1/backgrounds/ruins.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "37cf254e6ee07e1e6da199ec24fd3dc252115a27b82aa7f722fae5d2f9a3fa6c",
+   "bytes": 210772,
+   "pack": "world-ruins-1.js"
+  },
+  "world:world-b-ruins-bush": {
+   "source": "art/world-b-v1/objects/ruins/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "329c261e30419096043c7d1412ee8670e2db8921a06438c32dc6fa1be28b5422",
+   "bytes": 130669,
+   "pack": "world-ruins-1.js"
+  },
+  "world:world-b-ruins-event": {
+   "source": "art/world-b-v1/objects/ruins/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "51039a1c37075b7f1262a81e89d5e63f2d67b2b4838965b770446b5f6027fd06",
+   "bytes": 116125,
+   "pack": "world-ruins-1.js"
+  },
+  "world:world-b-ruins-flowers": {
+   "source": "art/world-b-v1/objects/ruins/flowers.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "ead730ee1520aee114afe17d45a4c6a9d2e657707456053017e11a09795cdd62",
+   "bytes": 87978,
+   "pack": "world-ruins-2.js"
+  },
+  "world:world-b-ruins-gather": {
+   "source": "art/world-b-v1/objects/ruins/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "d69d77e515bdacab2da6f2b5402b1cef17a75425802ee10088419a56e7ea686f",
+   "bytes": 74848,
+   "pack": "world-ruins-2.js"
+  },
+  "world:world-b-ruins-mushroom": {
+   "source": "art/world-b-v1/objects/ruins/mushroom.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "ba5680cb036e71ff9690851410d47498df61f42f833cb51295ee8ee4daa19243",
+   "bytes": 111093,
+   "pack": "world-ruins-2.js"
+  },
+  "world:world-b-ruins-pine": {
+   "source": "art/world-b-v1/objects/ruins/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "15300649a2fa48dc6dc6f750050f77c65c8a8de84e2ff194df6d9c44afc9b993",
+   "bytes": 223519,
+   "pack": "world-ruins-3.js"
+  },
+  "world:world-b-ruins-rock": {
+   "source": "art/world-b-v1/objects/ruins/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "bd9b8e2cd13102c0ad1b6873ce7f557432eb77b4e35c91f352b0e2dd6470e724",
+   "bytes": 105858,
+   "pack": "world-ruins-3.js"
+  },
+  "world:world-b-ruins-statue": {
+   "source": "art/world-b-v1/objects/ruins/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "1b698c0db7110ceca50577aabf00ad0d468f6aac9e06ead158be582b9cf29b77",
+   "bytes": 160783,
+   "pack": "world-ruins-4.js"
+  },
+  "world:world-b-ruins-stump": {
+   "source": "art/world-b-v1/objects/ruins/stump.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "753b2ab54b2c02f4dd61be815e32e208d2f0d347d7b039bb4a07460855f1b3a8",
+   "bytes": 122954,
+   "pack": "world-ruins-4.js"
+  },
+  "world:world-b-shared-chest": {
+   "source": "art/world-b-v1/objects/shared/chest.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "c36a076c1c574f6a12952d8ef4f6ef02401be006a8f84a7c56c003148503b3ec",
+   "bytes": 130900,
+   "pack": "world-shared-1.js"
+  },
+  "world:world-b-shared-chest-moon": {
+   "source": "art/world-b-v1/objects/shared/chest-moon.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "0ff82ecf23b802312be5ab5664ab31b61867a252002070e5845304cb36b55f14",
+   "bytes": 140685,
+   "pack": "world-shared-1.js"
+  },
+  "world:world-b-shared-portal": {
+   "source": "art/world-b-v1/objects/shared/portal.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "3fd06eed40ca224205bdf3316eabf0e18390ff5c0ed5cbd8109cd18af6b04dc3",
+   "bytes": 186507,
+   "pack": "world-shared-1.js"
+  },
+  "world:world-b-shared-statue": {
+   "source": "art/world-b-v1/objects/shared/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "55f68a26bbb8c62cfc5b2b893c7b6ad3ebd093288e1e43632d21211a93f2beac",
+   "bytes": 138704,
+   "pack": "world-shared-2.js"
+  },
+  "world-bg:snow": {
+   "source": "art/world-b-v1/backgrounds/snow.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "bdd3d6a5ce1dc49cd5ce1abaa472eb57bfddade2ef9caf3dc772a925b18d0b1f",
+   "bytes": 172452,
+   "pack": "world-snow-1.js"
+  },
+  "world:world-b-snow-bush": {
+   "source": "art/world-b-v1/objects/snow/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "f761dd9320954e18ce74cb98a65d71bcbd7a766bd97afc0d587ba6e52b6ec11a",
+   "bytes": 134268,
+   "pack": "world-snow-1.js"
+  },
+  "world:world-b-snow-event": {
+   "source": "art/world-b-v1/objects/snow/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "37e3cd981db020294a2be9183e6fb10e8b3768129b38305258a5dd0ad3763c57",
+   "bytes": 140063,
+   "pack": "world-snow-1.js"
+  },
+  "world:world-b-snow-flowers": {
+   "source": "art/world-b-v1/objects/snow/flowers.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "cb91f595be819ea984f70ec0648bc9c6563b923414d23d5ed31c5730f108a5e7",
+   "bytes": 110021,
+   "pack": "world-snow-2.js"
+  },
+  "world:world-b-snow-gather": {
+   "source": "art/world-b-v1/objects/snow/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "4740690d68be9b14a147bceb9130323beca56fbe9cb04aa2881235e1c62c49fa",
+   "bytes": 89295,
+   "pack": "world-snow-2.js"
+  },
+  "world:world-b-snow-pine": {
+   "source": "art/world-b-v1/objects/snow/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "55120f3f40bf9c8098f2d7a1e8bfaad157e830afd74ebbd9f065a58cd7b0e4bd",
+   "bytes": 131623,
+   "pack": "world-snow-2.js"
+  },
+  "world:world-b-snow-rock": {
+   "source": "art/world-b-v1/objects/snow/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "67e501a4a00bc4248e9fea978490c9ed36b2b52efa175d7b9a748fdecd17c0ca",
+   "bytes": 119190,
+   "pack": "world-snow-2.js"
+  },
+  "world:world-b-snow-statue": {
+   "source": "art/world-b-v1/objects/snow/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "fce90293227ab8c51880f6bf2f78222629058d9632f7d4c5e865ab1873458c05",
+   "bytes": 136117,
+   "pack": "world-snow-3.js"
+  },
+  "world:world-b-snow-tree": {
+   "source": "art/world-b-v1/objects/snow/tree.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "164bd702c2a22c7582ec4669fc031bcc0e1a9bf768c946007585d578f4c1bd53",
+   "bytes": 164393,
+   "pack": "world-snow-3.js"
+  },
+  "world-bg:storm": {
+   "source": "art/world-b-v1/backgrounds/storm.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "72b5895a73ff59d8623d39d6b7dc659a74a91e5965eddd7ce33139128c7fc571",
+   "bytes": 244082,
+   "pack": "world-storm-1.js"
+  },
+  "world:world-b-storm-bush": {
+   "source": "art/world-b-v1/objects/storm/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "887621ceb5850e17b028bd33db1aa40e12db95672456673ce49099a2e5626efa",
+   "bytes": 124018,
+   "pack": "world-storm-1.js"
+  },
+  "world:world-b-storm-event": {
+   "source": "art/world-b-v1/objects/storm/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "c8f1cb3fa9e3d4434f7b790e1811af6ff4f2d4b6b85b2c7b8afb2d860ecce87f",
+   "bytes": 113099,
+   "pack": "world-storm-1.js"
+  },
+  "world:world-b-storm-gather": {
+   "source": "art/world-b-v1/objects/storm/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "c0d38d0dc5df85aaecaa15177d53095aed61bd7985cb7c415b2428877f8a726c",
+   "bytes": 61885,
+   "pack": "world-storm-2.js"
+  },
+  "world:world-b-storm-pine": {
+   "source": "art/world-b-v1/objects/storm/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "814ba2f3e087c752d2a75720b67032b3e67d02399fe93ee3aea00f1a630bb579",
+   "bytes": 143568,
+   "pack": "world-storm-2.js"
+  },
+  "world:world-b-storm-rock": {
+   "source": "art/world-b-v1/objects/storm/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "4ebdddfdf6989583d6b519cba3ba6379788085444e7f862cb38130afdefeb168",
+   "bytes": 103681,
+   "pack": "world-storm-2.js"
+  },
+  "world:world-b-storm-signature": {
+   "source": "art/world-b-v1/objects/storm/signature.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "37315b23374c3b7ceb53bb95d7e201d4a7a3722ce5227ad4586cda13242c7e82",
+   "bytes": 101487,
+   "pack": "world-storm-2.js"
+  },
+  "world:world-b-storm-statue": {
+   "source": "art/world-b-v1/objects/storm/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "0804c4545f7e3a1cd4e4df6fa40e59a1d1e1298deefc03ac0a59e5c72b526299",
+   "bytes": 144619,
+   "pack": "world-storm-3.js"
+  },
+  "world-bg:temple": {
+   "source": "art/world-b-v1/backgrounds/temple.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "588381ab5e4b18f2c20ba69b5d3f1ea48ef5bbcb5a7ea543b1eaebe363be76c0",
+   "bytes": 261114,
+   "pack": "world-temple-1.js"
+  },
+  "world:world-b-temple-altar": {
+   "source": "art/world-b-v1/objects/temple/altar.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "ae6914e15f43d5dca38a0a63b5a8e1d9ba6ebbc57ba9183427c606761f194d34",
+   "bytes": 192578,
+   "pack": "world-temple-1.js"
+  },
+  "world:world-b-temple-bush": {
+   "source": "art/world-b-v1/objects/temple/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "21d5b7acef2a72729526f77fe73f864a1afd3714558f9a6522bfa20825e1c21b",
+   "bytes": 121769,
+   "pack": "world-temple-2.js"
+  },
+  "world:world-b-temple-event": {
+   "source": "art/world-b-v1/objects/temple/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "666e6c6271b0fafffbb2cd13ed89c29e58a055586c63df71023f9aa17cc4e89f",
+   "bytes": 237261,
+   "pack": "world-temple-2.js"
+  },
+  "world:world-b-temple-gather": {
+   "source": "art/world-b-v1/objects/temple/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "1c74725e5165c43bd18833c9a582d7512ee16207cf22939f56b987fd92e4b73e",
+   "bytes": 161620,
+   "pack": "world-temple-3.js"
+  },
+  "world:world-b-temple-pine": {
+   "source": "art/world-b-v1/objects/temple/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "3948601fbfef4e396bef203ceb19c2ffbff4dea29561fedaab1aadc13714bab1",
+   "bytes": 117452,
+   "pack": "world-temple-3.js"
+  },
+  "world:world-b-temple-rock": {
+   "source": "art/world-b-v1/objects/temple/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "4582643ff563208bd98de4af61dfe0c12bf313734cdf332a5e7d924ac318e9c4",
+   "bytes": 111515,
+   "pack": "world-temple-3.js"
+  },
+  "world:world-b-temple-signature": {
+   "source": "art/world-b-v1/objects/temple/signature.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "f53db3bab29e249ec9d818cf4d3a4a25cfc9259b0c2561f011af6141452fe63d",
+   "bytes": 108320,
+   "pack": "world-temple-4.js"
+  },
+  "world:world-b-temple-statue": {
+   "source": "art/world-b-v1/objects/temple/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "81e58a3bf80b48d5e7f67024beb237d7a57ea2be99c6fdfe79febc3f7f4175f9",
+   "bytes": 165950,
+   "pack": "world-temple-4.js"
+  },
+  "world-bg:trench": {
+   "source": "art/world-b-v1/backgrounds/trench.webp@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "0961353431eda36ba387d1eb2de6b3930bcfd87e33e567ebfeaedca6128111f3",
+   "bytes": 202176,
+   "pack": "world-trench-1.js"
+  },
+  "world:world-b-trench-bush": {
+   "source": "art/world-b-v1/objects/trench/bush.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "a28ffcc5384e2f7d70650612a330d50b3d03041717dd28c5dc57c89add6084d0",
+   "bytes": 141067,
+   "pack": "world-trench-1.js"
+  },
+  "world:world-b-trench-event": {
+   "source": "art/world-b-v1/objects/trench/event.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "a9f3474c8cda3c469873eff3bf416624f959efc6edd4535deceb4a0638811faa",
+   "bytes": 161957,
+   "pack": "world-trench-2.js"
+  },
+  "world:world-b-trench-gather": {
+   "source": "art/world-b-v1/objects/trench/gather.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "28363e9e7560bb43502cdc403e1577ecb3535a84b0d0c5999594919b69c2db14",
+   "bytes": 108810,
+   "pack": "world-trench-2.js"
+  },
+  "world:world-b-trench-pine": {
+   "source": "art/world-b-v1/objects/trench/pine.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "222dff5c87a3a1711237e63019f991d2a31c912328ea33428e102e21bfbe3293",
+   "bytes": 212869,
+   "pack": "world-trench-2.js"
+  },
+  "world:world-b-trench-rock": {
+   "source": "art/world-b-v1/objects/trench/rock.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "0b38d338fb54f5fb38b16328f864388ceb2d3404d5eab209ebb09411c6f85646",
+   "bytes": 131816,
+   "pack": "world-trench-3.js"
+  },
+  "world:world-b-trench-signature": {
+   "source": "art/world-b-v1/objects/trench/signature.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "8bb343ad4180f0ac5a6766121c2eccff6cd60d78ab386040bcc3858ca5a6b493",
+   "bytes": 169634,
+   "pack": "world-trench-3.js"
+  },
+  "world:world-b-trench-statue": {
+   "source": "art/world-b-v1/objects/trench/statue.png@be0e54449643a9ae356df59f9ccd3e391e76d302",
+   "sha256": "290f37a945bdbf7ce44c4a69ee5d7cc6e9d7c0e3b8d28bc026223d5e6052f86d",
+   "bytes": 173713,
+   "pack": "world-trench-3.js"
   }
  }
 }
