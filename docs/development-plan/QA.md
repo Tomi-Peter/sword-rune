@@ -12,7 +12,7 @@
 | [QA_GAMEPLAY_BALANCE_20261227.md](./qa/reports/QA_GAMEPLAY_BALANCE_20261227.md) | QA-041: Lv.40 전직 이후 한 방 처치, 성장·난이도 QA(T30/T31 확장) |
 | [QA_FULL_AUDIT_20261227_R105.md](./qa/reports/QA_FULL_AUDIT_20261227_R105.md) | r104→r107 독립 전체 감사: ISS-01(QA-042)·ISS-03~05, A/B/D/E표 |
 | [QA_FIELD_BATTLE_RENDERING_20261228.md](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) | 2026-12-28 별바다 해구 필드·전투·HUD 사용자 캡처 관찰, 기존 QA-023/002/008/009/019~021/029/032~035 연결, R01~R11·5단계 구현·완료 수용 기준·실행 매트릭스; 최신 런타임 재현 NOT_TESTED |
-| [QA034_R137_CHARACTER_MOBILE_STABILIZATION_20261229.md](./qa/QA034_R137_CHARACTER_MOBILE_STABILIZATION_20261229.md) | 2026-12-29 r137 실기기 캡처 후속: 캐릭터 메뉴 모바일 안정화 C-01~09, 선행 조건 UX 및 148개 이동 회귀; 구현·검증 전 TODO / NOT_TESTED |
+| [QA034_R137_CHARACTER_MOBILE_STABILIZATION_20261229.md](./qa/QA034_R137_CHARACTER_MOBILE_STABILIZATION_20261229.md) | 2026-12-29 r137 실기기 캡처 후속: 캐릭터 메뉴 모바일 안정화 C-01~09, 선행 조건 UX 및 148개 이동 회귀; 사용자 실제 viewport 360×674 / 360×730 우선 필수, 390×844 회귀; 구현·검증 전 TODO / NOT_TESTED |
 | [SKILL_TREE_REFERENCE_20261227.md](./SKILL_TREE_REFERENCE_20261227.md) | 스킬·스킬트리 진단 D-01~D-16, 아이콘/프레임, 대안 5종·결정 항목 |
 | [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md) | 모바일 디자인 규격·수치 기준·전체 화면 수용 조건 |
 | [ROADMAP.md](./ROADMAP.md) | Phase별 실행 순서·소유권·출시 단계 |
