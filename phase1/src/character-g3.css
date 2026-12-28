@@ -318,3 +318,16 @@
  .heroG3 .g3Body:has(.conceptBottom)>.conceptTree{grid-column:2;grid-row:1/5;margin-top:0}
  .heroG3 .g3Body:has(.conceptBottom)>.conceptBottom{grid-column:1;grid-row:4;align-self:end}
 }
+.heroG3 .skillOneLine{flex:0 0 28px;height:28px;margin-top:3px;padding:0 9px;display:flex;align-items:center;gap:7px;background:rgba(255,250,235,.92);border:1.5px solid rgba(138,109,47,.45);border-radius:999px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heroG3 .skillOneLine b{flex:0 0 auto;font-size:12.5px}
+.heroG3 .skillOneLine span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.heroG3 .skillOneLine .prereqNeed{color:#9a3412;font-weight:900}
+@media (max-height:500px) and (min-width:600px){.heroG3 .g3Body:has(.conceptBottom){grid-template-rows:36px 36px 30px minmax(0,1fr)}}
+.heroG3 .conceptBottom{flex-basis:44px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:44px}
+@media (max-height:500px){.heroG3 .conceptBottom{flex-basis:40px;grid-template-rows:40px}}
+.heroG3 .skillOneLine{flex-basis:44px;height:44px;white-space:normal;line-height:1.25;border-radius:12px}
+.heroG3 .skillOneLine span{overflow:visible;text-overflow:clip}
+.heroG3 .prereqChip{display:inline-flex;align-items:center;min-height:28px;margin:1px 0;padding:2px 8px;border:1.5px solid #b98a2e;border-radius:999px;background:#fff3d6;color:#7c2d12;font:inherit;font-size:11px;font-weight:900;cursor:pointer}
+.heroG3 .skillOneLine{flex-basis:52px;height:52px}
+#modal .heroG3 button.prereqChip{background:#fff3d6!important;border:1.5px solid #b98a2e!important;border-radius:999px!important;box-shadow:none!important;color:#7c2d12!important;padding:2px 8px!important}
+.heroG3 .skillOneLine{flex:0 0 auto;height:auto;min-height:52px;position:relative;z-index:3}
