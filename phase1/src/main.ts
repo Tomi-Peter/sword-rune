@@ -3973,10 +3973,10 @@ class GameScene extends Phaser.Scene {
       }).join('');
       const nodeHtml = ordered.map(n => {
         const p = pos.get(n.id)!;
-        return `<button class="snode conceptNode ${n.kind} ${n.locked && n.lv < 1 ? 'locked' : ''} ${sel.id === n.id ? 'sel' : ''} ${n.lv >= n.max ? 'maxed' : n.lv > 0 ? 'learned' : ''}"
-          style="left:${p.x}%;top:${p.y}%" data-skill-node="${n.id}" aria-label="${n.name} ${n.lv}/${n.max}">
+        return `<button class="snode conceptNode ${n.kind} ${n.locked && n.lv < 1 ? 'locked' : n.lv >= n.max ? 'maxed' : n.lv > 0 ? 'learned' : 'available'} ${sel.id === n.id ? 'sel' : ''}"
+          style="left:${p.x}%;top:${p.y}%" data-skill-node="${n.id}" data-kind="${n.kind}" aria-label="${n.name} ${n.lv}/${n.max}">
           <span class="iconBox">${n.lv >= n.max ? '<span class="maxRibbon">MAX</span>' : ''}
-            <img src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">
+            ${({heavy:'burst',whirl:'rush',p_blade:'strike',p_guardstance:'guard',p_runeedge:'rune',p_vital:'fort',p_warriorheart:'origin',awn_atk:'blade',awn_def:'warden',awn_reso:'arcane'} as Record<string,string>)[n.id] ? `<span class="srArt" data-atlas="${({heavy:'burst',whirl:'rush',p_blade:'strike',p_guardstance:'guard',p_runeedge:'rune',p_vital:'fort',p_warriorheart:'origin',awn_atk:'blade',awn_def:'warden',awn_reso:'arcane'} as Record<string,string>)[n.id]}" role="img" aria-label="${n.name} 아이콘"></span>` : `<img src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">`}
             <span class="rank">${n.lv}/${n.max}</span></span>
           <span class="nodeName">${n.name}</span></button>`;
       }).join('');
@@ -3988,11 +3988,18 @@ class GameScene extends Phaser.Scene {
       const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
         : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
         : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
+      const prereqRows = sel.prereqs.length
+        ? sel.prereqs.map(pre => `<button class="prereqRow ${pre.lv >= 1 ? 'met' : 'unmet'}" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}"><span class="prereqMark">${pre.lv >= 1 ? '✓' : '🔒'}</span><span class="prereqName">${pre.kind === 'active' ? '액티브' : '패시브'} · ${pre.name}</span><span class="prereqLv">${pre.lv}/1</span></button>`).join('')
+        : sel.prereqText ? `<div class="prereqRow static ${sel.locked && sel.lv < 1 ? 'unmet' : 'met'}"><span class="prereqMark">${sel.locked && sel.lv < 1 ? '🔒' : '✓'}</span><span class="prereqName">${sel.prereqText}</span></div>` : '';
       body = `<div class="skillSubtabs" role="tablist" aria-label="스킬 분류">${subtabs}</div>
-        <div class="skillOneLine skillInfo"><div class="skillInfoTop"><b>${sel.name} ${sel.lv}/${sel.max}</b><span class="skillEffect">현재 ${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'} → 다음 ${sel.lv < sel.max ? sel.effect(sel.lv + 1) : '최대 강화'}</span></div>${sel.prereqs.length ? `<div class="skillPrereqList"><div class="skillPrereqHead">선행 스킬${sel.prereqs.length > 1 ? ' · 모두 필요 (AND)' : ''}</div>${sel.prereqs.map(pre => `<button class="prereqRow ${pre.lv >= 1 ? 'met' : 'unmet'}" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}"><span class="prereqState">${pre.lv >= 1 ? '✓' : '🔒'}</span><span class="prereqName">${pre.kind === 'active' ? '액티브' : '패시브'} · ${pre.name}</span><span class="prereqLv">${pre.lv}/1</span></button>`).join('')}</div>` : sel.prereqText ? `<div class="skillPrereqList"><div class="skillPrereqHead">선행 조건</div><div class="prereqRow unmet"><span class="prereqState">🔒</span><span class="prereqName">${sel.prereqText}</span></div></div>` : ''}</div>
-        <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap"><span class="spChip treeSpChip">SP ${pts.available} / ${pts.total}</span><div class="treeCanvas">${tierRail}
+        <div class="skillDetailV2"><div class="sdHead"><b>${sel.name}</b><span>${sel.lv}/${sel.max} · ${sel.meta}</span></div>
+          <div class="sdEffect"><span><em>현재</em>${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}</span><span class="sdArrow">→</span><span><em>다음</em>${sel.lv < sel.max ? sel.effect(sel.lv + 1) : '최대 강화'}</span></div>
+          ${prereqRows ? `<div class="sdPrereqs"><div class="sdPrereqTitle">선행 조건${sel.prereqs.length > 1 ? ' (모두 필요)' : ''}</div>${prereqRows}</div>` : ''}
+        </div>
+        <div class="treeWrap conceptTree growthTree ${this.skillKind}" id="treeWrap"><span class="spChip treeSpChip">SP ${pts.available} / ${pts.total}</span><div class="treeCanvas">${tierRail}
           <svg class="treeEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
-          ${nodeHtml}</div></div>
+          ${nodeHtml}</div>
+          <div class="treeLegend"><span><i class="lg active"></i>액티브</span><span><i class="lg passive"></i>패시브</span><span><i class="lg awaken"></i>각성</span><span><i class="dot learned"></i>습득</span><span><i class="dot avail"></i>가능</span><span><i class="dot locked"></i>잠김</span></div></div>
         <div class="skillBottom conceptBottom">
           <button class="g3Btn" id="skillPresetEntry">자동빌드</button>
           <button class="g3Btn" id="skillReset">초기화</button>

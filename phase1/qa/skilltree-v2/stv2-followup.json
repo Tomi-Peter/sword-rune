@@ -1,0 +1,5350 @@
+{
+  "base": "dc508e1+stv2-hold-css",
+  "design": "design/skill-tree-awakening-v2 a943fe1",
+  "viewports": {
+    "360x674": {
+      "stats": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          674
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": {
+          "disabled": true,
+          "text": "Lv.100 필요"
+        },
+        "tree": null,
+        "info": null,
+        "nodes": [],
+        "detail": null,
+        "spChip": null,
+        "buttons": [],
+        "brokenImages": 0
+      },
+      "class": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          674
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": null,
+        "info": null,
+        "nodes": [],
+        "detail": null,
+        "spChip": null,
+        "buttons": [],
+        "brokenImages": 0
+      },
+      "skill-active": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          674
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 245,
+          "bottom": 537,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 292,
+          "text": "SP 57 / 68기본T1T2T3\n          \n          \n          \n            \n            0/3\n          룬 강타\n          MAX\n          ",
+          "scrollHeight": 339,
+          "clientHeight": 290,
+          "scrollRange": 49
+        },
+        "info": "룬 강타0/3 · 액티브 · MP 6 · 쿨 5초\n          현재미습득→다음단일 ×2.10",
+        "nodes": [
+          {
+            "id": "heavy",
+            "kind": "active",
+            "top": 443,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "룬 강타",
+            "nameClip": 0
+          },
+          {
+            "id": "whirl",
+            "kind": "active",
+            "top": 371,
+            "left": 90,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "회전 베기",
+            "nameClip": 0
+          },
+          {
+            "id": "heal",
+            "kind": "active",
+            "top": 371,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "새벽의 빛",
+            "nameClip": 0
+          },
+          {
+            "id": "chargeblade",
+            "kind": "active",
+            "top": 298,
+            "left": 68,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "돌진 베기",
+            "nameClip": 0
+          },
+          {
+            "id": "swordwave",
+            "kind": "active",
+            "top": 298,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "검기 파동",
+            "nameClip": 0
+          },
+          {
+            "id": "bloodoath",
+            "kind": "active",
+            "top": 226,
+            "left": 90,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "피의 맹세",
+            "nameClip": 0
+          },
+          {
+            "id": "heavensword",
+            "kind": "active",
+            "top": 226,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "천검 낙하",
+            "nameClip": 0
+          },
+          {
+            "id": "dawnblade",
+            "kind": "active",
+            "top": 298,
+            "left": 228,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "여명 검무",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 51,
+          "prereqRows": []
+        },
+        "spChip": {
+          "top": 203,
+          "bottom": 223
+        },
+        "buttons": [
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "강화하기 · SP 1",
+            "disabled": false
+          }
+        ],
+        "brokenImages": 0
+      },
+      "skill-passive": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          674
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 313,
+          "bottom": 537,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 224,
+          "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
+          "scrollHeight": 549,
+          "clientHeight": 222,
+          "scrollRange": 327
+        },
+        "info": "강인한 체력2/3 · 패시브 · 상시 적용\n          현재체력 +16%→다음체력 +24%\n          선행 조건✓액티브 · 새벽의 빛3/1",
+        "nodes": [
+          {
+            "id": "p_blade",
+            "kind": "passive",
+            "top": 418,
+            "left": 52,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검의 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_runeedge",
+            "kind": "passive",
+            "top": 418,
+            "left": 116,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "룬 각인",
+            "nameClip": 0
+          },
+          {
+            "id": "p_vital",
+            "kind": "passive",
+            "top": 412,
+            "left": 180,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "강인한 체력",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnedge",
+            "kind": "passive",
+            "top": 418,
+            "left": 244,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 검세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_guardstance",
+            "kind": "passive",
+            "top": 293,
+            "left": 33,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "수호 자세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_warriorheart",
+            "kind": "passive",
+            "top": 287,
+            "left": 90,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "전사의 심장",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnwill",
+            "kind": "passive",
+            "top": 293,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "새벽 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_ironwill",
+            "kind": "passive",
+            "top": 293,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "철의 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_critblade",
+            "kind": "passive",
+            "top": 287,
+            "left": 263,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "예리한 검끝",
+            "nameClip": 0
+          },
+          {
+            "id": "p_swiftblade",
+            "kind": "passive",
+            "top": 168,
+            "left": 33,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "질풍 검보",
+            "nameClip": 0
+          },
+          {
+            "id": "p_lighthouserune",
+            "kind": "passive",
+            "top": 168,
+            "left": 90,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "등대 룬",
+            "nameClip": 0
+          },
+          {
+            "id": "p_bladedance",
+            "kind": "passive",
+            "top": 168,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검무 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_parry",
+            "kind": "passive",
+            "top": 168,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "받아치기",
+            "nameClip": 0
+          },
+          {
+            "id": "p_stonebody",
+            "kind": "passive",
+            "top": 168,
+            "left": 263,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "돌몸",
+            "nameClip": 0
+          },
+          {
+            "id": "p_berserk",
+            "kind": "passive",
+            "top": 43,
+            "left": 68,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "광전사",
+            "nameClip": 0
+          },
+          {
+            "id": "p_windstep2",
+            "kind": "passive",
+            "top": 43,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "바람 보법",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnchampion",
+            "kind": "passive",
+            "top": 43,
+            "left": 228,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 투사",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 119,
+          "prereqRows": [
+            44
+          ]
+        },
+        "spChip": {
+          "top": -7,
+          "bottom": 13
+        },
+        "buttons": [
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "강화하기 · SP 1",
+            "disabled": false
+          }
+        ],
+        "brokenImages": 0
+      },
+      "skill-awaken": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          674
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 313,
+          "bottom": 537,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 224,
+          "text": "SP 57 / 68입문상위최종\n          \n          \n          \n            \n            0/8\n          각성 생명\n          \n            \n ",
+          "scrollHeight": 289,
+          "clientHeight": 222,
+          "scrollRange": 67
+        },
+        "info": "각성 생명0/8 · 각성 · Lv.100+ 해금\n          현재미습득→다음체력 +2%\n          선행 조건🔒캐릭터 Lv.100 필요 (현재 Lv.32)",
+        "nodes": [
+          {
+            "id": "awn_hp",
+            "kind": "awaken",
+            "top": 437,
+            "left": 90,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 생명",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_def",
+            "kind": "awaken",
+            "top": 437,
+            "left": 206,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 방어",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_atk",
+            "kind": "awaken",
+            "top": 353,
+            "left": 90,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 공격",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_crit",
+            "kind": "awaken",
+            "top": 353,
+            "left": 206,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 치명",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_reso",
+            "kind": "awaken",
+            "top": 269,
+            "left": 148,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "초월 공명",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 119,
+          "prereqRows": [
+            44
+          ]
+        },
+        "spChip": {
+          "top": 253,
+          "bottom": 273
+        },
+        "buttons": [
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "Lv.100 해금",
+            "disabled": true
+          }
+        ],
+        "brokenImages": 0
+      },
+      "windstep": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          674
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 313,
+          "bottom": 537,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 224,
+          "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
+          "scrollHeight": 549,
+          "clientHeight": 222,
+          "scrollRange": 327
+        },
+        "info": "바람 보법0/3 · 패시브 · 상시 적용\n          현재미습득→다음속도 +5\n          선행 조건🔒액티브 · 피의 맹세0/1",
+        "nodes": [
+          {
+            "id": "p_blade",
+            "kind": "passive",
+            "top": 745,
+            "left": 52,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검의 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_runeedge",
+            "kind": "passive",
+            "top": 745,
+            "left": 116,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "룬 각인",
+            "nameClip": 0
+          },
+          {
+            "id": "p_vital",
+            "kind": "passive",
+            "top": 739,
+            "left": 180,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "강인한 체력",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnedge",
+            "kind": "passive",
+            "top": 745,
+            "left": 244,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 검세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_guardstance",
+            "kind": "passive",
+            "top": 620,
+            "left": 33,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "수호 자세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_warriorheart",
+            "kind": "passive",
+            "top": 614,
+            "left": 90,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "전사의 심장",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnwill",
+            "kind": "passive",
+            "top": 620,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "새벽 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_ironwill",
+            "kind": "passive",
+            "top": 620,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "철의 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_critblade",
+            "kind": "passive",
+            "top": 614,
+            "left": 263,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "예리한 검끝",
+            "nameClip": 0
+          },
+          {
+            "id": "p_swiftblade",
+            "kind": "passive",
+            "top": 495,
+            "left": 33,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "질풍 검보",
+            "nameClip": 0
+          },
+          {
+            "id": "p_lighthouserune",
+            "kind": "passive",
+            "top": 495,
+            "left": 90,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "등대 룬",
+            "nameClip": 0
+          },
+          {
+            "id": "p_bladedance",
+            "kind": "passive",
+            "top": 495,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검무 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_parry",
+            "kind": "passive",
+            "top": 495,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "받아치기",
+            "nameClip": 0
+          },
+          {
+            "id": "p_stonebody",
+            "kind": "passive",
+            "top": 495,
+            "left": 263,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "돌몸",
+            "nameClip": 0
+          },
+          {
+            "id": "p_berserk",
+            "kind": "passive",
+            "top": 370,
+            "left": 68,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "광전사",
+            "nameClip": 0
+          },
+          {
+            "id": "p_windstep2",
+            "kind": "passive",
+            "top": 370,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "바람 보법",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnchampion",
+            "kind": "passive",
+            "top": 370,
+            "left": 228,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 투사",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 119,
+          "prereqRows": [
+            44
+          ]
+        },
+        "spChip": {
+          "top": 320,
+          "bottom": 340
+        },
+        "buttons": [
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 543,
+            "bottom": 579,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "선행 스킬 필요",
+            "disabled": true
+          }
+        ],
+        "brokenImages": 0
+      },
+      "windstepChipCount": 1,
+      "afterChip": {
+        "kind": "active",
+        "sel": "bloodoath",
+        "node": "bloodoath"
+      },
+      "invest": {
+        "sp": 57,
+        "lv": 0
+      },
+      "investAfter": {
+        "sp": 57,
+        "lv": 0
+      },
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+    },
+    "360x730": {
+      "stats": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": {
+          "disabled": true,
+          "text": "Lv.100 필요"
+        },
+        "tree": null,
+        "info": null,
+        "nodes": [],
+        "detail": null,
+        "spChip": null,
+        "buttons": [],
+        "brokenImages": 0
+      },
+      "class": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": null,
+        "info": null,
+        "nodes": [],
+        "detail": null,
+        "spChip": null,
+        "buttons": [],
+        "brokenImages": 0
+      },
+      "skill-active": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 245,
+          "bottom": 593,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 348,
+          "text": "SP 57 / 68기본T1T2T3\n          \n          \n          \n            \n            0/3\n          룬 강타\n          MAX\n          ",
+          "scrollHeight": 395,
+          "clientHeight": 346,
+          "scrollRange": 49
+        },
+        "info": "룬 강타0/3 · 액티브 · MP 6 · 쿨 5초\n          현재미습득→다음단일 ×2.10",
+        "nodes": [
+          {
+            "id": "heavy",
+            "kind": "active",
+            "top": 493,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "룬 강타",
+            "nameClip": 0
+          },
+          {
+            "id": "whirl",
+            "kind": "active",
+            "top": 406,
+            "left": 90,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "회전 베기",
+            "nameClip": 0
+          },
+          {
+            "id": "heal",
+            "kind": "active",
+            "top": 406,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "새벽의 빛",
+            "nameClip": 0
+          },
+          {
+            "id": "chargeblade",
+            "kind": "active",
+            "top": 320,
+            "left": 68,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "돌진 베기",
+            "nameClip": 0
+          },
+          {
+            "id": "swordwave",
+            "kind": "active",
+            "top": 320,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "검기 파동",
+            "nameClip": 0
+          },
+          {
+            "id": "bloodoath",
+            "kind": "active",
+            "top": 233,
+            "left": 90,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "피의 맹세",
+            "nameClip": 0
+          },
+          {
+            "id": "heavensword",
+            "kind": "active",
+            "top": 233,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "천검 낙하",
+            "nameClip": 0
+          },
+          {
+            "id": "dawnblade",
+            "kind": "active",
+            "top": 320,
+            "left": 228,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "여명 검무",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 51,
+          "prereqRows": []
+        },
+        "spChip": {
+          "top": 203,
+          "bottom": 223
+        },
+        "buttons": [
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "강화하기 · SP 1",
+            "disabled": false
+          }
+        ],
+        "brokenImages": 0
+      },
+      "skill-passive": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 313,
+          "bottom": 593,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 280,
+          "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
+          "scrollHeight": 549,
+          "clientHeight": 278,
+          "scrollRange": 271
+        },
+        "info": "강인한 체력2/3 · 패시브 · 상시 적용\n          현재체력 +16%→다음체력 +24%\n          선행 조건✓액티브 · 새벽의 빛3/1",
+        "nodes": [
+          {
+            "id": "p_blade",
+            "kind": "passive",
+            "top": 474,
+            "left": 52,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검의 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_runeedge",
+            "kind": "passive",
+            "top": 474,
+            "left": 116,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "룬 각인",
+            "nameClip": 0
+          },
+          {
+            "id": "p_vital",
+            "kind": "passive",
+            "top": 468,
+            "left": 180,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "강인한 체력",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnedge",
+            "kind": "passive",
+            "top": 474,
+            "left": 244,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 검세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_guardstance",
+            "kind": "passive",
+            "top": 349,
+            "left": 33,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "수호 자세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_warriorheart",
+            "kind": "passive",
+            "top": 343,
+            "left": 90,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "전사의 심장",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnwill",
+            "kind": "passive",
+            "top": 349,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "새벽 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_ironwill",
+            "kind": "passive",
+            "top": 349,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "철의 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_critblade",
+            "kind": "passive",
+            "top": 343,
+            "left": 263,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "예리한 검끝",
+            "nameClip": 0
+          },
+          {
+            "id": "p_swiftblade",
+            "kind": "passive",
+            "top": 224,
+            "left": 33,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "질풍 검보",
+            "nameClip": 0
+          },
+          {
+            "id": "p_lighthouserune",
+            "kind": "passive",
+            "top": 224,
+            "left": 90,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "등대 룬",
+            "nameClip": 0
+          },
+          {
+            "id": "p_bladedance",
+            "kind": "passive",
+            "top": 224,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검무 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_parry",
+            "kind": "passive",
+            "top": 224,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "받아치기",
+            "nameClip": 0
+          },
+          {
+            "id": "p_stonebody",
+            "kind": "passive",
+            "top": 224,
+            "left": 263,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "돌몸",
+            "nameClip": 0
+          },
+          {
+            "id": "p_berserk",
+            "kind": "passive",
+            "top": 99,
+            "left": 68,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "광전사",
+            "nameClip": 0
+          },
+          {
+            "id": "p_windstep2",
+            "kind": "passive",
+            "top": 99,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "바람 보법",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnchampion",
+            "kind": "passive",
+            "top": 99,
+            "left": 228,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 투사",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 119,
+          "prereqRows": [
+            44
+          ]
+        },
+        "spChip": {
+          "top": 49,
+          "bottom": 69
+        },
+        "buttons": [
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "강화하기 · SP 1",
+            "disabled": false
+          }
+        ],
+        "brokenImages": 0
+      },
+      "skill-awaken": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 313,
+          "bottom": 593,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 280,
+          "text": "SP 57 / 68입문상위최종\n          \n          \n          \n            \n            0/8\n          각성 생명\n          \n            \n ",
+          "scrollHeight": 327,
+          "clientHeight": 278,
+          "scrollRange": 49
+        },
+        "info": "각성 생명0/8 · 각성 · Lv.100+ 해금\n          현재미습득→다음체력 +2%\n          선행 조건🔒캐릭터 Lv.100 필요 (현재 Lv.32)",
+        "nodes": [
+          {
+            "id": "awn_hp",
+            "kind": "awaken",
+            "top": 487,
+            "left": 90,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 생명",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_def",
+            "kind": "awaken",
+            "top": 487,
+            "left": 206,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 방어",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_atk",
+            "kind": "awaken",
+            "top": 390,
+            "left": 90,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 공격",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_crit",
+            "kind": "awaken",
+            "top": 390,
+            "left": 206,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 치명",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_reso",
+            "kind": "awaken",
+            "top": 293,
+            "left": 148,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "초월 공명",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 119,
+          "prereqRows": [
+            44
+          ]
+        },
+        "spChip": {
+          "top": 271,
+          "bottom": 291
+        },
+        "buttons": [
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "Lv.100 해금",
+            "disabled": true
+          }
+        ],
+        "brokenImages": 0
+      },
+      "windstep": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 313,
+          "bottom": 593,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 280,
+          "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
+          "scrollHeight": 549,
+          "clientHeight": 278,
+          "scrollRange": 271
+        },
+        "info": "바람 보법0/3 · 패시브 · 상시 적용\n          현재미습득→다음속도 +5\n          선행 조건🔒액티브 · 피의 맹세0/1",
+        "nodes": [
+          {
+            "id": "p_blade",
+            "kind": "passive",
+            "top": 745,
+            "left": 52,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검의 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_runeedge",
+            "kind": "passive",
+            "top": 745,
+            "left": 116,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "룬 각인",
+            "nameClip": 0
+          },
+          {
+            "id": "p_vital",
+            "kind": "passive",
+            "top": 739,
+            "left": 180,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "강인한 체력",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnedge",
+            "kind": "passive",
+            "top": 745,
+            "left": 244,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 검세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_guardstance",
+            "kind": "passive",
+            "top": 620,
+            "left": 33,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "수호 자세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_warriorheart",
+            "kind": "passive",
+            "top": 614,
+            "left": 90,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "전사의 심장",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnwill",
+            "kind": "passive",
+            "top": 620,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "새벽 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_ironwill",
+            "kind": "passive",
+            "top": 620,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "철의 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_critblade",
+            "kind": "passive",
+            "top": 614,
+            "left": 263,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "예리한 검끝",
+            "nameClip": 0
+          },
+          {
+            "id": "p_swiftblade",
+            "kind": "passive",
+            "top": 495,
+            "left": 33,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "질풍 검보",
+            "nameClip": 0
+          },
+          {
+            "id": "p_lighthouserune",
+            "kind": "passive",
+            "top": 495,
+            "left": 90,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "등대 룬",
+            "nameClip": 0
+          },
+          {
+            "id": "p_bladedance",
+            "kind": "passive",
+            "top": 495,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검무 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_parry",
+            "kind": "passive",
+            "top": 495,
+            "left": 206,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "받아치기",
+            "nameClip": 0
+          },
+          {
+            "id": "p_stonebody",
+            "kind": "passive",
+            "top": 495,
+            "left": 263,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "돌몸",
+            "nameClip": 0
+          },
+          {
+            "id": "p_berserk",
+            "kind": "passive",
+            "top": 370,
+            "left": 68,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "광전사",
+            "nameClip": 0
+          },
+          {
+            "id": "p_windstep2",
+            "kind": "passive",
+            "top": 370,
+            "left": 148,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "바람 보법",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnchampion",
+            "kind": "passive",
+            "top": 370,
+            "left": 228,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 투사",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 119,
+          "prereqRows": [
+            44
+          ]
+        },
+        "spChip": {
+          "top": 320,
+          "bottom": 340
+        },
+        "buttons": [
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "선행 스킬 필요",
+            "disabled": true
+          }
+        ],
+        "brokenImages": 0
+      },
+      "windstepChipCount": 1,
+      "afterChip": {
+        "kind": "active",
+        "sel": "bloodoath",
+        "node": "bloodoath"
+      },
+      "invest": {
+        "sp": 57,
+        "lv": 0
+      },
+      "investAfter": {
+        "sp": 57,
+        "lv": 0
+      },
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+    },
+    "390x844": {
+      "stats": {
+        "overflowX": 0,
+        "inner": [
+          390,
+          844
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": {
+          "disabled": true,
+          "text": "Lv.100 필요"
+        },
+        "tree": null,
+        "info": null,
+        "nodes": [],
+        "detail": null,
+        "spChip": null,
+        "buttons": [],
+        "brokenImages": 0
+      },
+      "class": {
+        "overflowX": 0,
+        "inner": [
+          390,
+          844
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": null,
+        "info": null,
+        "nodes": [],
+        "detail": null,
+        "spChip": null,
+        "buttons": [],
+        "brokenImages": 0
+      },
+      "skill-active": {
+        "overflowX": 0,
+        "inner": [
+          390,
+          844
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 245,
+          "bottom": 707,
+          "left": 19,
+          "right": 371,
+          "width": 352,
+          "height": 462,
+          "text": "SP 57 / 68기본T1T2T3\n          \n          \n          \n            \n            0/3\n          룬 강타\n          MAX\n          ",
+          "scrollHeight": 509,
+          "clientHeight": 460,
+          "scrollRange": 49
+        },
+        "info": "룬 강타0/3 · 액티브 · MP 6 · 쿨 5초\n          현재미습득→다음단일 ×2.10",
+        "nodes": [
+          {
+            "id": "heavy",
+            "kind": "active",
+            "top": 593,
+            "left": 163,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "룬 강타",
+            "nameClip": 0
+          },
+          {
+            "id": "whirl",
+            "kind": "active",
+            "top": 478,
+            "left": 100,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "회전 베기",
+            "nameClip": 0
+          },
+          {
+            "id": "heal",
+            "kind": "active",
+            "top": 478,
+            "left": 226,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "새벽의 빛",
+            "nameClip": 0
+          },
+          {
+            "id": "chargeblade",
+            "kind": "active",
+            "top": 363,
+            "left": 76,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "돌진 베기",
+            "nameClip": 0
+          },
+          {
+            "id": "swordwave",
+            "kind": "active",
+            "top": 363,
+            "left": 163,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "검기 파동",
+            "nameClip": 0
+          },
+          {
+            "id": "bloodoath",
+            "kind": "active",
+            "top": 248,
+            "left": 100,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "피의 맹세",
+            "nameClip": 0
+          },
+          {
+            "id": "heavensword",
+            "kind": "active",
+            "top": 248,
+            "left": 226,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "천검 낙하",
+            "nameClip": 0
+          },
+          {
+            "id": "dawnblade",
+            "kind": "active",
+            "top": 363,
+            "left": 251,
+            "w": 64,
+            "h": 70,
+            "radius": "11px",
+            "iconW": 48,
+            "name": "여명 검무",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 51,
+          "prereqRows": []
+        },
+        "spChip": {
+          "top": 203,
+          "bottom": 223
+        },
+        "buttons": [
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 19,
+            "right": 120,
+            "width": 101,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 126,
+            "right": 228,
+            "width": 102,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 234,
+            "right": 371,
+            "width": 137,
+            "height": 36,
+            "text": "강화하기 · SP 1",
+            "disabled": false
+          }
+        ],
+        "brokenImages": 0
+      },
+      "skill-passive": {
+        "overflowX": 0,
+        "inner": [
+          390,
+          844
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 313,
+          "bottom": 707,
+          "left": 19,
+          "right": 371,
+          "width": 352,
+          "height": 394,
+          "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
+          "scrollHeight": 549,
+          "clientHeight": 392,
+          "scrollRange": 157
+        },
+        "info": "강인한 체력2/3 · 패시브 · 상시 적용\n          현재체력 +16%→다음체력 +24%\n          선행 조건✓액티브 · 새벽의 빛3/1",
+        "nodes": [
+          {
+            "id": "p_blade",
+            "kind": "passive",
+            "top": 588,
+            "left": 58,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검의 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_runeedge",
+            "kind": "passive",
+            "top": 588,
+            "left": 128,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "룬 각인",
+            "nameClip": 0
+          },
+          {
+            "id": "p_vital",
+            "kind": "passive",
+            "top": 582,
+            "left": 198,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "강인한 체력",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnedge",
+            "kind": "passive",
+            "top": 588,
+            "left": 268,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 검세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_guardstance",
+            "kind": "passive",
+            "top": 463,
+            "left": 37,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "수호 자세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_warriorheart",
+            "kind": "passive",
+            "top": 457,
+            "left": 100,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "전사의 심장",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnwill",
+            "kind": "passive",
+            "top": 463,
+            "left": 163,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "새벽 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_ironwill",
+            "kind": "passive",
+            "top": 463,
+            "left": 226,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "철의 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_critblade",
+            "kind": "passive",
+            "top": 457,
+            "left": 289,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "예리한 검끝",
+            "nameClip": 0
+          },
+          {
+            "id": "p_swiftblade",
+            "kind": "passive",
+            "top": 338,
+            "left": 37,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "질풍 검보",
+            "nameClip": 0
+          },
+          {
+            "id": "p_lighthouserune",
+            "kind": "passive",
+            "top": 338,
+            "left": 100,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "등대 룬",
+            "nameClip": 0
+          },
+          {
+            "id": "p_bladedance",
+            "kind": "passive",
+            "top": 338,
+            "left": 163,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검무 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_parry",
+            "kind": "passive",
+            "top": 338,
+            "left": 226,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "받아치기",
+            "nameClip": 0
+          },
+          {
+            "id": "p_stonebody",
+            "kind": "passive",
+            "top": 338,
+            "left": 289,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "돌몸",
+            "nameClip": 0
+          },
+          {
+            "id": "p_berserk",
+            "kind": "passive",
+            "top": 213,
+            "left": 76,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "광전사",
+            "nameClip": 0
+          },
+          {
+            "id": "p_windstep2",
+            "kind": "passive",
+            "top": 213,
+            "left": 163,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "바람 보법",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnchampion",
+            "kind": "passive",
+            "top": 213,
+            "left": 251,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 투사",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 119,
+          "prereqRows": [
+            44
+          ]
+        },
+        "spChip": {
+          "top": 163,
+          "bottom": 183
+        },
+        "buttons": [
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 19,
+            "right": 120,
+            "width": 101,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 126,
+            "right": 228,
+            "width": 102,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 234,
+            "right": 371,
+            "width": 137,
+            "height": 36,
+            "text": "강화하기 · SP 1",
+            "disabled": false
+          }
+        ],
+        "brokenImages": 0
+      },
+      "skill-awaken": {
+        "overflowX": 0,
+        "inner": [
+          390,
+          844
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 313,
+          "bottom": 707,
+          "left": 19,
+          "right": 371,
+          "width": 352,
+          "height": 394,
+          "text": "SP 57 / 68입문상위최종\n          \n          \n          \n            \n            0/8\n          각성 생명\n          \n            \n ",
+          "scrollHeight": 441,
+          "clientHeight": 392,
+          "scrollRange": 49
+        },
+        "info": "각성 생명0/8 · 각성 · Lv.100+ 해금\n          현재미습득→다음체력 +2%\n          선행 조건🔒캐릭터 Lv.100 필요 (현재 Lv.32)",
+        "nodes": [
+          {
+            "id": "awn_hp",
+            "kind": "awaken",
+            "top": 584,
+            "left": 100,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 생명",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_def",
+            "kind": "awaken",
+            "top": 584,
+            "left": 226,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 방어",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_atk",
+            "kind": "awaken",
+            "top": 447,
+            "left": 100,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 공격",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_crit",
+            "kind": "awaken",
+            "top": 447,
+            "left": 226,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "각성 치명",
+            "nameClip": 0
+          },
+          {
+            "id": "awn_reso",
+            "kind": "awaken",
+            "top": 310,
+            "left": 163,
+            "w": 64,
+            "h": 80,
+            "radius": "16px",
+            "iconW": 58,
+            "name": "초월 공명",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 119,
+          "prereqRows": [
+            44
+          ]
+        },
+        "spChip": {
+          "top": 271,
+          "bottom": 291
+        },
+        "buttons": [
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 19,
+            "right": 120,
+            "width": 101,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 126,
+            "right": 228,
+            "width": 102,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 234,
+            "right": 371,
+            "width": 137,
+            "height": 36,
+            "text": "Lv.100 해금",
+            "disabled": true
+          }
+        ],
+        "brokenImages": 0
+      },
+      "windstep": {
+        "overflowX": 0,
+        "inner": [
+          390,
+          844
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 313,
+          "bottom": 707,
+          "left": 19,
+          "right": 371,
+          "width": 352,
+          "height": 394,
+          "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
+          "scrollHeight": 549,
+          "clientHeight": 392,
+          "scrollRange": 157
+        },
+        "info": "바람 보법0/3 · 패시브 · 상시 적용\n          현재미습득→다음속도 +5\n          선행 조건🔒액티브 · 피의 맹세0/1",
+        "nodes": [
+          {
+            "id": "p_blade",
+            "kind": "passive",
+            "top": 745,
+            "left": 58,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검의 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_runeedge",
+            "kind": "passive",
+            "top": 745,
+            "left": 128,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "룬 각인",
+            "nameClip": 0
+          },
+          {
+            "id": "p_vital",
+            "kind": "passive",
+            "top": 739,
+            "left": 198,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "강인한 체력",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnedge",
+            "kind": "passive",
+            "top": 745,
+            "left": 268,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 검세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_guardstance",
+            "kind": "passive",
+            "top": 620,
+            "left": 37,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "수호 자세",
+            "nameClip": 0
+          },
+          {
+            "id": "p_warriorheart",
+            "kind": "passive",
+            "top": 614,
+            "left": 100,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "전사의 심장",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnwill",
+            "kind": "passive",
+            "top": 620,
+            "left": 163,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "새벽 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_ironwill",
+            "kind": "passive",
+            "top": 620,
+            "left": 226,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "철의 의지",
+            "nameClip": 0
+          },
+          {
+            "id": "p_critblade",
+            "kind": "passive",
+            "top": 614,
+            "left": 289,
+            "w": 64,
+            "h": 82,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "예리한 검끝",
+            "nameClip": 0
+          },
+          {
+            "id": "p_swiftblade",
+            "kind": "passive",
+            "top": 495,
+            "left": 37,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "질풍 검보",
+            "nameClip": 0
+          },
+          {
+            "id": "p_lighthouserune",
+            "kind": "passive",
+            "top": 495,
+            "left": 100,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "등대 룬",
+            "nameClip": 0
+          },
+          {
+            "id": "p_bladedance",
+            "kind": "passive",
+            "top": 495,
+            "left": 163,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "검무 숙련",
+            "nameClip": 0
+          },
+          {
+            "id": "p_parry",
+            "kind": "passive",
+            "top": 495,
+            "left": 226,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "받아치기",
+            "nameClip": 0
+          },
+          {
+            "id": "p_stonebody",
+            "kind": "passive",
+            "top": 495,
+            "left": 289,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "돌몸",
+            "nameClip": 0
+          },
+          {
+            "id": "p_berserk",
+            "kind": "passive",
+            "top": 370,
+            "left": 76,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "광전사",
+            "nameClip": 0
+          },
+          {
+            "id": "p_windstep2",
+            "kind": "passive",
+            "top": 370,
+            "left": 163,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "바람 보법",
+            "nameClip": 0
+          },
+          {
+            "id": "p_dawnchampion",
+            "kind": "passive",
+            "top": 370,
+            "left": 251,
+            "w": 64,
+            "h": 70,
+            "radius": "50%",
+            "iconW": 48,
+            "name": "여명 투사",
+            "nameClip": 0
+          }
+        ],
+        "detail": {
+          "h": 119,
+          "prereqRows": [
+            44
+          ]
+        },
+        "spChip": {
+          "top": 320,
+          "bottom": 340
+        },
+        "buttons": [
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 19,
+            "right": 120,
+            "width": 101,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 126,
+            "right": 228,
+            "width": 102,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 713,
+            "bottom": 749,
+            "left": 234,
+            "right": 371,
+            "width": 137,
+            "height": 36,
+            "text": "선행 스킬 필요",
+            "disabled": true
+          }
+        ],
+        "brokenImages": 0
+      },
+      "windstepChipCount": 1,
+      "afterChip": {
+        "kind": "active",
+        "sel": "bloodoath",
+        "node": "bloodoath"
+      },
+      "invest": {
+        "sp": 57,
+        "lv": 0
+      },
+      "investAfter": {
+        "sp": 57,
+        "lv": 0
+      },
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+      ]
+    }
+  },
+  "prereq": [
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "whirl",
+      "kind": "active",
+      "id": "heavy",
+      "text": "🔒액티브 · 룬 강타0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "heavy",
+        "node": "heavy",
+        "treeScroll": 49
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "heal",
+      "kind": "active",
+      "id": "heavy",
+      "text": "🔒액티브 · 룬 강타0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "heavy",
+        "node": "heavy",
+        "treeScroll": 49
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "chargeblade",
+      "kind": "passive",
+      "id": "p_ironwill",
+      "text": "🔒패시브 · 철의 의지0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_ironwill",
+        "node": "p_ironwill",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "chargeblade",
+      "kind": "passive",
+      "id": "p_critblade",
+      "text": "🔒패시브 · 예리한 검끝0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_critblade",
+        "node": "p_critblade",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "swordwave",
+      "kind": "passive",
+      "id": "p_swiftblade",
+      "text": "🔒패시브 · 질풍 검보0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_swiftblade",
+        "node": "p_swiftblade",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "swordwave",
+      "kind": "active",
+      "id": "chargeblade",
+      "text": "🔒액티브 · 돌진 베기0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "chargeblade",
+        "node": "chargeblade",
+        "treeScroll": 7
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "swordwave",
+      "kind": "passive",
+      "id": "p_lighthouserune",
+      "text": "🔒패시브 · 등대 룬0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_lighthouserune",
+        "node": "p_lighthouserune",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "bloodoath",
+      "kind": "passive",
+      "id": "p_bladedance",
+      "text": "🔒패시브 · 검무 숙련0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_bladedance",
+        "node": "p_bladedance",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "bloodoath",
+      "kind": "passive",
+      "id": "p_parry",
+      "text": "🔒패시브 · 받아치기0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_parry",
+        "node": "p_parry",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "heavensword",
+      "kind": "active",
+      "id": "bloodoath",
+      "text": "🔒액티브 · 피의 맹세0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "bloodoath",
+        "node": "bloodoath",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "heavensword",
+      "kind": "passive",
+      "id": "p_berserk",
+      "text": "🔒패시브 · 광전사0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_berserk",
+        "node": "p_berserk",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "dawnblade",
+      "kind": "passive",
+      "id": "p_windstep2",
+      "text": "🔒패시브 · 바람 보법0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_windstep2",
+        "node": "p_windstep2",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "dawnblade",
+      "kind": "active",
+      "id": "heavensword",
+      "text": "🔒액티브 · 천검 낙하0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "heavensword",
+        "node": "heavensword",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "active",
+      "from": "dawnblade",
+      "kind": "passive",
+      "id": "p_dawnchampion",
+      "text": "🔒패시브 · 여명 투사0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_dawnchampion",
+        "node": "p_dawnchampion",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_blade",
+      "kind": "active",
+      "id": "whirl",
+      "text": "🔒액티브 · 회전 베기0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "whirl",
+        "node": "whirl",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_runeedge",
+      "kind": "active",
+      "id": "whirl",
+      "text": "🔒액티브 · 회전 베기0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "whirl",
+        "node": "whirl",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_runeedge",
+      "kind": "active",
+      "id": "heal",
+      "text": "🔒액티브 · 새벽의 빛0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "heal",
+        "node": "heal",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_vital",
+      "kind": "active",
+      "id": "heal",
+      "text": "🔒액티브 · 새벽의 빛0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "heal",
+        "node": "heal",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_dawnedge",
+      "kind": "passive",
+      "id": "p_blade",
+      "text": "🔒패시브 · 검의 숙련0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_blade",
+        "node": "p_blade",
+        "treeScroll": 327
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_dawnedge",
+      "kind": "passive",
+      "id": "p_runeedge",
+      "text": "🔒패시브 · 룬 각인0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_runeedge",
+        "node": "p_runeedge",
+        "treeScroll": 351
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_dawnedge",
+      "kind": "passive",
+      "id": "p_vital",
+      "text": "🔒패시브 · 강인한 체력0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_vital",
+        "node": "p_vital",
+        "treeScroll": 327
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_guardstance",
+      "kind": "passive",
+      "id": "p_dawnedge",
+      "text": "🔒패시브 · 여명 검세0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_dawnedge",
+        "node": "p_dawnedge",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_warriorheart",
+      "kind": "passive",
+      "id": "p_dawnedge",
+      "text": "🔒패시브 · 여명 검세0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_dawnedge",
+        "node": "p_dawnedge",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_dawnwill",
+      "kind": "passive",
+      "id": "p_dawnedge",
+      "text": "🔒패시브 · 여명 검세0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_dawnedge",
+        "node": "p_dawnedge",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_ironwill",
+      "kind": "passive",
+      "id": "p_guardstance",
+      "text": "🔒패시브 · 수호 자세0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_guardstance",
+        "node": "p_guardstance",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_ironwill",
+      "kind": "passive",
+      "id": "p_warriorheart",
+      "text": "🔒패시브 · 전사의 심장0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_warriorheart",
+        "node": "p_warriorheart",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_critblade",
+      "kind": "passive",
+      "id": "p_warriorheart",
+      "text": "🔒패시브 · 전사의 심장0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_warriorheart",
+        "node": "p_warriorheart",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_critblade",
+      "kind": "passive",
+      "id": "p_dawnwill",
+      "text": "🔒패시브 · 새벽 의지0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_dawnwill",
+        "node": "p_dawnwill",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_swiftblade",
+      "kind": "passive",
+      "id": "p_ironwill",
+      "text": "🔒패시브 · 철의 의지0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_ironwill",
+        "node": "p_ironwill",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_lighthouserune",
+      "kind": "passive",
+      "id": "p_critblade",
+      "text": "🔒패시브 · 예리한 검끝0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_critblade",
+        "node": "p_critblade",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_bladedance",
+      "kind": "active",
+      "id": "swordwave",
+      "text": "🔒액티브 · 검기 파동0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "swordwave",
+        "node": "swordwave",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_parry",
+      "kind": "active",
+      "id": "swordwave",
+      "text": "🔒액티브 · 검기 파동0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "swordwave",
+        "node": "swordwave",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_stonebody",
+      "kind": "active",
+      "id": "swordwave",
+      "text": "🔒액티브 · 검기 파동0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "swordwave",
+        "node": "swordwave",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_berserk",
+      "kind": "passive",
+      "id": "p_parry",
+      "text": "🔒패시브 · 받아치기0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_parry",
+        "node": "p_parry",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_berserk",
+      "kind": "passive",
+      "id": "p_stonebody",
+      "text": "🔒패시브 · 돌몸0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_stonebody",
+        "node": "p_stonebody",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_windstep2",
+      "kind": "active",
+      "id": "bloodoath",
+      "text": "🔒액티브 · 피의 맹세0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "bloodoath",
+        "node": "bloodoath",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "swordsman",
+      "fromKind": "passive",
+      "from": "p_dawnchampion",
+      "kind": "passive",
+      "id": "p_berserk",
+      "text": "🔒패시브 · 광전사0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_berserk",
+        "node": "p_berserk",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "firering",
+      "kind": "active",
+      "id": "frostbolt",
+      "text": "🔒액티브 · 서리 화살0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "frostbolt",
+        "node": "frostbolt",
+        "treeScroll": 49
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "manashield",
+      "kind": "active",
+      "id": "frostbolt",
+      "text": "🔒액티브 · 서리 화살0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "frostbolt",
+        "node": "frostbolt",
+        "treeScroll": 49
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "chainlightning",
+      "kind": "passive",
+      "id": "p_frostward",
+      "text": "🔒패시브 · 서리 장막0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_frostward",
+        "node": "p_frostward",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "chainlightning",
+      "kind": "passive",
+      "id": "p_arcaneeye",
+      "text": "🔒패시브 · 비전의 눈0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_arcaneeye",
+        "node": "p_arcaneeye",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "icespear",
+      "kind": "passive",
+      "id": "p_galecast",
+      "text": "🔒패시브 · 질풍 영창0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_galecast",
+        "node": "p_galecast",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "icespear",
+      "kind": "active",
+      "id": "chainlightning",
+      "text": "🔒액티브 · 번개 사슬0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "chainlightning",
+        "node": "chainlightning",
+        "treeScroll": 7
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "icespear",
+      "kind": "passive",
+      "id": "p_starrune",
+      "text": "🔒패시브 · 별 룬0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_starrune",
+        "node": "p_starrune",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "manaspring",
+      "kind": "passive",
+      "id": "p_flameheart",
+      "text": "🔒패시브 · 화염 심장0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_flameheart",
+        "node": "p_flameheart",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "manaspring",
+      "kind": "passive",
+      "id": "p_runicshield",
+      "text": "🔒패시브 · 룬 보호막0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_runicshield",
+        "node": "p_runicshield",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "meteorshower",
+      "kind": "active",
+      "id": "manaspring",
+      "text": "🔒액티브 · 마나 샘0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "manaspring",
+        "node": "manaspring",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "meteorshower",
+      "kind": "passive",
+      "id": "p_stormmind",
+      "text": "🔒패시브 · 폭풍 정신0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_stormmind",
+        "node": "p_stormmind",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "meteor",
+      "kind": "passive",
+      "id": "p_swiftchant",
+      "text": "🔒패시브 · 속영창0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_swiftchant",
+        "node": "p_swiftchant",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "meteor",
+      "kind": "active",
+      "id": "meteorshower",
+      "text": "🔒액티브 · 유성우0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "meteorshower",
+        "node": "meteorshower",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "active",
+      "from": "meteor",
+      "kind": "passive",
+      "id": "p_dawnsage",
+      "text": "🔒패시브 · 여명 현자0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_dawnsage",
+        "node": "p_dawnsage",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_arcane",
+      "kind": "active",
+      "id": "firering",
+      "text": "🔒액티브 · 화염 고리0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "firering",
+        "node": "firering",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_starlight",
+      "kind": "active",
+      "id": "firering",
+      "text": "🔒액티브 · 화염 고리0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "firering",
+        "node": "firering",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_starlight",
+      "kind": "active",
+      "id": "manashield",
+      "text": "🔒액티브 · 마나 보호막0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "manashield",
+        "node": "manashield",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_focus",
+      "kind": "active",
+      "id": "manashield",
+      "text": "🔒액티브 · 마나 보호막0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "manashield",
+        "node": "manashield",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_ember",
+      "kind": "passive",
+      "id": "p_arcane",
+      "text": "🔒패시브 · 비전 숙련0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_arcane",
+        "node": "p_arcane",
+        "treeScroll": 327
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_ember",
+      "kind": "passive",
+      "id": "p_starlight",
+      "text": "🔒패시브 · 별빛 공명0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_starlight",
+        "node": "p_starlight",
+        "treeScroll": 351
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_ember",
+      "kind": "passive",
+      "id": "p_focus",
+      "text": "🔒패시브 · 집중0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_focus",
+        "node": "p_focus",
+        "treeScroll": 327
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_manaward",
+      "kind": "passive",
+      "id": "p_ember",
+      "text": "🔒패시브 · 잔불 마력0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_ember",
+        "node": "p_ember",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_manaheart",
+      "kind": "passive",
+      "id": "p_ember",
+      "text": "🔒패시브 · 잔불 마력0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_ember",
+        "node": "p_ember",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_lifecircle",
+      "kind": "passive",
+      "id": "p_ember",
+      "text": "🔒패시브 · 잔불 마력0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_ember",
+        "node": "p_ember",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_frostward",
+      "kind": "passive",
+      "id": "p_manaward",
+      "text": "🔒패시브 · 마나 장벽0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_manaward",
+        "node": "p_manaward",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_frostward",
+      "kind": "passive",
+      "id": "p_manaheart",
+      "text": "🔒패시브 · 마나 심장0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_manaheart",
+        "node": "p_manaheart",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_arcaneeye",
+      "kind": "passive",
+      "id": "p_manaheart",
+      "text": "🔒패시브 · 마나 심장0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_manaheart",
+        "node": "p_manaheart",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_arcaneeye",
+      "kind": "passive",
+      "id": "p_lifecircle",
+      "text": "🔒패시브 · 생명 순환0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_lifecircle",
+        "node": "p_lifecircle",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_galecast",
+      "kind": "passive",
+      "id": "p_frostward",
+      "text": "🔒패시브 · 서리 장막0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_frostward",
+        "node": "p_frostward",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_starrune",
+      "kind": "passive",
+      "id": "p_arcaneeye",
+      "text": "🔒패시브 · 비전의 눈0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_arcaneeye",
+        "node": "p_arcaneeye",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_flameheart",
+      "kind": "active",
+      "id": "icespear",
+      "text": "🔒액티브 · 얼음 창0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "icespear",
+        "node": "icespear",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_runicshield",
+      "kind": "active",
+      "id": "icespear",
+      "text": "🔒액티브 · 얼음 창0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "icespear",
+        "node": "icespear",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_frostbody",
+      "kind": "active",
+      "id": "icespear",
+      "text": "🔒액티브 · 얼음 창0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "icespear",
+        "node": "icespear",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_stormmind",
+      "kind": "passive",
+      "id": "p_runicshield",
+      "text": "🔒패시브 · 룬 보호막0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_runicshield",
+        "node": "p_runicshield",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_stormmind",
+      "kind": "passive",
+      "id": "p_frostbody",
+      "text": "🔒패시브 · 서리 몸0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_frostbody",
+        "node": "p_frostbody",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_swiftchant",
+      "kind": "active",
+      "id": "manaspring",
+      "text": "🔒액티브 · 마나 샘0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "manaspring",
+        "node": "manaspring",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "mage",
+      "fromKind": "passive",
+      "from": "p_dawnsage",
+      "kind": "passive",
+      "id": "p_stormmind",
+      "text": "🔒패시브 · 폭풍 정신0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_stormmind",
+        "node": "p_stormmind",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "shieldbash",
+      "kind": "active",
+      "id": "tauntwall",
+      "text": "🔒액티브 · 수호의 벽0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "tauntwall",
+        "node": "tauntwall",
+        "treeScroll": 49
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "holylight",
+      "kind": "active",
+      "id": "tauntwall",
+      "text": "🔒액티브 · 수호의 벽0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "tauntwall",
+        "node": "tauntwall",
+        "treeScroll": 49
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "earthslam",
+      "kind": "passive",
+      "id": "p_bulwark",
+      "text": "🔒패시브 · 성벽 체력0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_bulwark",
+        "node": "p_bulwark",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "earthslam",
+      "kind": "passive",
+      "id": "p_aegis",
+      "text": "🔒패시브 · 아이기스0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_aegis",
+        "node": "p_aegis",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "wallcharge",
+      "kind": "passive",
+      "id": "p_steadfast",
+      "text": "🔒패시브 · 굳건함0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_steadfast",
+        "node": "p_steadfast",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "wallcharge",
+      "kind": "active",
+      "id": "earthslam",
+      "text": "🔒액티브 · 대지 강타0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "earthslam",
+        "node": "earthslam",
+        "treeScroll": 7
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "wallcharge",
+      "kind": "passive",
+      "id": "p_dawnwall",
+      "text": "🔒패시브 · 여명 방벽0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_dawnwall",
+        "node": "p_dawnwall",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "dawnprayer",
+      "kind": "passive",
+      "id": "p_ironwall",
+      "text": "🔒패시브 · 철벽0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_ironwall",
+        "node": "p_ironwall",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "dawnprayer",
+      "kind": "passive",
+      "id": "p_thorns",
+      "text": "🔒패시브 · 가시 갑옷0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_thorns",
+        "node": "p_thorns",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "lighthousejudge",
+      "kind": "active",
+      "id": "dawnprayer",
+      "text": "🔒액티브 · 여명 기도0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "dawnprayer",
+        "node": "dawnprayer",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "lighthousejudge",
+      "kind": "passive",
+      "id": "p_sacredward",
+      "text": "🔒패시브 · 성스러운 수호0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_sacredward",
+        "node": "p_sacredward",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "judgement",
+      "kind": "passive",
+      "id": "p_heavystep",
+      "text": "🔒패시브 · 묵직한 발걸음0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_heavystep",
+        "node": "p_heavystep",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "judgement",
+      "kind": "active",
+      "id": "lighthousejudge",
+      "text": "🔒액티브 · 등대 심판0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "lighthousejudge",
+        "node": "lighthousejudge",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "active",
+      "from": "judgement",
+      "kind": "passive",
+      "id": "p_lighthousekeeper",
+      "text": "🔒패시브 · 등대지기0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_lighthousekeeper",
+        "node": "p_lighthousekeeper",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_iron",
+      "kind": "active",
+      "id": "shieldbash",
+      "text": "🔒액티브 · 방패 강타0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "shieldbash",
+        "node": "shieldbash",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_counter",
+      "kind": "active",
+      "id": "shieldbash",
+      "text": "🔒액티브 · 방패 강타0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "shieldbash",
+        "node": "shieldbash",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_counter",
+      "kind": "active",
+      "id": "holylight",
+      "text": "🔒액티브 · 성스러운 빛0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "holylight",
+        "node": "holylight",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_fort",
+      "kind": "active",
+      "id": "holylight",
+      "text": "🔒액티브 · 성스러운 빛0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "holylight",
+        "node": "holylight",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_oath",
+      "kind": "passive",
+      "id": "p_iron",
+      "text": "🔒패시브 · 강철 피부0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_iron",
+        "node": "p_iron",
+        "treeScroll": 327
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_oath",
+      "kind": "passive",
+      "id": "p_counter",
+      "text": "🔒패시브 · 반격 태세0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_counter",
+        "node": "p_counter",
+        "treeScroll": 351
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_oath",
+      "kind": "passive",
+      "id": "p_fort",
+      "text": "🔒패시브 · 요새0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_fort",
+        "node": "p_fort",
+        "treeScroll": 327
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_lighthousewall",
+      "kind": "passive",
+      "id": "p_oath",
+      "text": "🔒패시브 · 수호 서약0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_oath",
+        "node": "p_oath",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_shieldedge",
+      "kind": "passive",
+      "id": "p_oath",
+      "text": "🔒패시브 · 수호 서약0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_oath",
+        "node": "p_oath",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_unyielding",
+      "kind": "passive",
+      "id": "p_oath",
+      "text": "🔒패시브 · 수호 서약0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_oath",
+        "node": "p_oath",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_bulwark",
+      "kind": "passive",
+      "id": "p_lighthousewall",
+      "text": "🔒패시브 · 등대 방벽0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_lighthousewall",
+        "node": "p_lighthousewall",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_bulwark",
+      "kind": "passive",
+      "id": "p_shieldedge",
+      "text": "🔒패시브 · 방패 날0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_shieldedge",
+        "node": "p_shieldedge",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_aegis",
+      "kind": "passive",
+      "id": "p_shieldedge",
+      "text": "🔒패시브 · 방패 날0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_shieldedge",
+        "node": "p_shieldedge",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_aegis",
+      "kind": "passive",
+      "id": "p_unyielding",
+      "text": "🔒패시브 · 불굴0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_unyielding",
+        "node": "p_unyielding",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_steadfast",
+      "kind": "passive",
+      "id": "p_bulwark",
+      "text": "🔒패시브 · 성벽 체력0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_bulwark",
+        "node": "p_bulwark",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_dawnwall",
+      "kind": "passive",
+      "id": "p_aegis",
+      "text": "🔒패시브 · 아이기스0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_aegis",
+        "node": "p_aegis",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_ironwall",
+      "kind": "active",
+      "id": "wallcharge",
+      "text": "🔒액티브 · 성벽 돌진0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "wallcharge",
+        "node": "wallcharge",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_thorns",
+      "kind": "active",
+      "id": "wallcharge",
+      "text": "🔒액티브 · 성벽 돌진0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "wallcharge",
+        "node": "wallcharge",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_giantheart",
+      "kind": "active",
+      "id": "wallcharge",
+      "text": "🔒액티브 · 성벽 돌진0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "wallcharge",
+        "node": "wallcharge",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_sacredward",
+      "kind": "passive",
+      "id": "p_thorns",
+      "text": "🔒패시브 · 가시 갑옷0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_thorns",
+        "node": "p_thorns",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_sacredward",
+      "kind": "passive",
+      "id": "p_giantheart",
+      "text": "🔒패시브 · 거인 심장0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_giantheart",
+        "node": "p_giantheart",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_heavystep",
+      "kind": "active",
+      "id": "dawnprayer",
+      "text": "🔒액티브 · 여명 기도0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "dawnprayer",
+        "node": "dawnprayer",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "guardian",
+      "fromKind": "passive",
+      "from": "p_lighthousekeeper",
+      "kind": "passive",
+      "id": "p_sacredward",
+      "text": "🔒패시브 · 성스러운 수호0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_sacredward",
+        "node": "p_sacredward",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "multishot",
+      "kind": "active",
+      "id": "pierce",
+      "text": "🔒액티브 · 관통 화살0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "pierce",
+        "node": "pierce",
+        "treeScroll": 49
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "windstep",
+      "kind": "active",
+      "id": "pierce",
+      "text": "🔒액티브 · 관통 화살0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "pierce",
+        "node": "pierce",
+        "treeScroll": 49
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "rapidshot",
+      "kind": "passive",
+      "id": "p_camouflage",
+      "text": "🔒패시브 · 위장0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_camouflage",
+        "node": "p_camouflage",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "rapidshot",
+      "kind": "passive",
+      "id": "p_deadeye",
+      "text": "🔒패시브 · 급소 조준0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_deadeye",
+        "node": "p_deadeye",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "poisonarrow",
+      "kind": "passive",
+      "id": "p_tailwind",
+      "text": "🔒패시브 · 순풍0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_tailwind",
+        "node": "p_tailwind",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "poisonarrow",
+      "kind": "active",
+      "id": "rapidshot",
+      "text": "🔒액티브 · 속사0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "rapidshot",
+        "node": "rapidshot",
+        "treeScroll": 7
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "poisonarrow",
+      "kind": "passive",
+      "id": "p_moonarrow",
+      "text": "🔒패시브 · 달빛 화살0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_moonarrow",
+        "node": "p_moonarrow",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "snaretrap",
+      "kind": "passive",
+      "id": "p_windarrow",
+      "text": "🔒패시브 · 바람 화살0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_windarrow",
+        "node": "p_windarrow",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "snaretrap",
+      "kind": "passive",
+      "id": "p_leatherward",
+      "text": "🔒패시브 · 가죽 수호0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_leatherward",
+        "node": "p_leatherward",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "starsnipe",
+      "kind": "active",
+      "id": "snaretrap",
+      "text": "🔒액티브 · 덫 설치0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "snaretrap",
+        "node": "snaretrap",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "starsnipe",
+      "kind": "passive",
+      "id": "p_hawkeye2",
+      "text": "🔒패시브 · 매눈0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_hawkeye2",
+        "node": "p_hawkeye2",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "arrowrain",
+      "kind": "passive",
+      "id": "p_wildvital",
+      "text": "🔒패시브 · 야생 활력0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_wildvital",
+        "node": "p_wildvital",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "arrowrain",
+      "kind": "active",
+      "id": "starsnipe",
+      "text": "🔒액티브 · 별빛 저격0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "starsnipe",
+        "node": "starsnipe",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "active",
+      "from": "arrowrain",
+      "kind": "passive",
+      "id": "p_dawnranger",
+      "text": "🔒패시브 · 여명 레인저0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_dawnranger",
+        "node": "p_dawnranger",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_eagle",
+      "kind": "active",
+      "id": "multishot",
+      "text": "🔒액티브 · 다중 사격0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "multishot",
+        "node": "multishot",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_hunter",
+      "kind": "active",
+      "id": "multishot",
+      "text": "🔒액티브 · 다중 사격0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "multishot",
+        "node": "multishot",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_hunter",
+      "kind": "active",
+      "id": "windstep",
+      "text": "🔒액티브 · 바람 걸음0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "windstep",
+        "node": "windstep",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_swift",
+      "kind": "active",
+      "id": "windstep",
+      "text": "🔒액티브 · 바람 걸음0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "windstep",
+        "node": "windstep",
+        "treeScroll": 48
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_sharpshot",
+      "kind": "passive",
+      "id": "p_eagle",
+      "text": "🔒패시브 · 매의 눈0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_eagle",
+        "node": "p_eagle",
+        "treeScroll": 327
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_sharpshot",
+      "kind": "passive",
+      "id": "p_hunter",
+      "text": "🔒패시브 · 사냥꾼 본능0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_hunter",
+        "node": "p_hunter",
+        "treeScroll": 351
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_sharpshot",
+      "kind": "passive",
+      "id": "p_swift",
+      "text": "🔒패시브 · 신속0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_swift",
+        "node": "p_swift",
+        "treeScroll": 327
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_windcloak",
+      "kind": "passive",
+      "id": "p_sharpshot",
+      "text": "🔒패시브 · 명사수0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_sharpshot",
+        "node": "p_sharpshot",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_wildheart",
+      "kind": "passive",
+      "id": "p_sharpshot",
+      "text": "🔒패시브 · 명사수0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_sharpshot",
+        "node": "p_sharpshot",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_forestlife",
+      "kind": "passive",
+      "id": "p_sharpshot",
+      "text": "🔒패시브 · 명사수0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_sharpshot",
+        "node": "p_sharpshot",
+        "treeScroll": 373
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_camouflage",
+      "kind": "passive",
+      "id": "p_windcloak",
+      "text": "🔒패시브 · 바람 망토0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_windcloak",
+        "node": "p_windcloak",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_camouflage",
+      "kind": "passive",
+      "id": "p_wildheart",
+      "text": "🔒패시브 · 야생 심장0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_wildheart",
+        "node": "p_wildheart",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_deadeye",
+      "kind": "passive",
+      "id": "p_wildheart",
+      "text": "🔒패시브 · 야생 심장0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_wildheart",
+        "node": "p_wildheart",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_deadeye",
+      "kind": "passive",
+      "id": "p_forestlife",
+      "text": "🔒패시브 · 숲의 생명0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_forestlife",
+        "node": "p_forestlife",
+        "treeScroll": 204
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_tailwind",
+      "kind": "passive",
+      "id": "p_camouflage",
+      "text": "🔒패시브 · 위장0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_camouflage",
+        "node": "p_camouflage",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_moonarrow",
+      "kind": "passive",
+      "id": "p_deadeye",
+      "text": "🔒패시브 · 급소 조준0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_deadeye",
+        "node": "p_deadeye",
+        "treeScroll": 226
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_windarrow",
+      "kind": "active",
+      "id": "poisonarrow",
+      "text": "🔒액티브 · 독화살0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "poisonarrow",
+        "node": "poisonarrow",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_leatherward",
+      "kind": "active",
+      "id": "poisonarrow",
+      "text": "🔒액티브 · 독화살0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "poisonarrow",
+        "node": "poisonarrow",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_foreststep",
+      "kind": "active",
+      "id": "poisonarrow",
+      "text": "🔒액티브 · 독화살0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "poisonarrow",
+        "node": "poisonarrow",
+        "treeScroll": 29
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_hawkeye2",
+      "kind": "passive",
+      "id": "p_leatherward",
+      "text": "🔒패시브 · 가죽 수호0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_leatherward",
+        "node": "p_leatherward",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_hawkeye2",
+      "kind": "passive",
+      "id": "p_foreststep",
+      "text": "🔒패시브 · 숲 발걸음0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_foreststep",
+        "node": "p_foreststep",
+        "treeScroll": 79
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_wildvital",
+      "kind": "active",
+      "id": "snaretrap",
+      "text": "🔒액티브 · 덫 설치0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "active",
+        "sel": "snaretrap",
+        "node": "snaretrap",
+        "treeScroll": 0
+      },
+      "ok": true
+    },
+    {
+      "classId": "archer",
+      "fromKind": "passive",
+      "from": "p_dawnranger",
+      "kind": "passive",
+      "id": "p_hawkeye2",
+      "text": "🔒패시브 · 매눈0/1",
+      "chipCount": 1,
+      "got": {
+        "kind": "passive",
+        "sel": "p_hawkeye2",
+        "node": "p_hawkeye2",
+        "treeScroll": 0
+      },
+      "ok": true
+    }
+  ],
+  "prereqSummary": {
+    "total": 148,
+    "pass": 148,
+    "fail": 0,
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    ]
+  },
+  "investCheck": {
+    "before": {
+      "sp": 57,
+      "lv": 0
+    },
+    "after": {
+      "sp": 56,
+      "lv": 1,
+      "equipped": [
+        "whirl",
+        "heal",
+        "heavy"
+      ]
+    },
+    "ok": true
+  }
+}

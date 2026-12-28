@@ -356,6 +356,7 @@
 #modal .heroG3 button.prereqChip.met{background:#dff2e2!important;border-color:#2e7d4f!important;color:#1d5c38!important}
 #modal .heroG3 button.prereqChip.unmet{background:#ffe4d6!important;border-color:#c2410c!important;color:#7c2d12!important}
 
+
 /* QA-034 approval-hold fix (2026-12-29): box/spacing only, no font shrink.
    Growth title ellipsis: button min-width 84+padding starved text column
    (measured title clientW 38 vs scrollW 76 at 360px). Narrow button box,
@@ -398,3 +399,78 @@
 /* Growth button box: beat #modal padding rule so text column widens. */
 #modal .heroG3 .growthGrid .g3Btn{min-width:72px;padding:0 6px}
 .heroG3 .conceptTree .tierLabel{left:2px}
+
+/* Skill-tree awakening v2 (approved design/skill-tree-awakening-v2 a943fe1):
+   upward growth, dark fantasy, active=square passive=circle awaken=large gold.
+   Sizes follow common metrics proposal where not screen-specific: body 12,
+   secondary 11, touch >=44. Proposal NOT approved for runtime globally;
+   applied only inside this candidate skill panel. */
+.heroG3 .skillDetailV2{flex:0 0 auto;margin-top:4px;padding:6px 9px;background:linear-gradient(135deg,#222b29,#1b2222);border:1px solid #62604b;border-radius:10px;color:#e5dfd0;font-size:12px;line-height:17px}
+.heroG3 .sdHead{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.heroG3 .sdHead b{font-size:14px;color:#e9e3d5;white-space:nowrap}
+.heroG3 .sdHead span{font-size:11px;color:#b8aa87;text-align:right}
+.heroG3 .sdEffect{display:flex;gap:6px;align-items:center;margin-top:2px;color:#c8dbad;font-weight:700;flex-wrap:wrap}
+.heroG3 .sdEffect em{font-style:normal;font-size:10px;color:#97a09c;margin-right:4px}
+.heroG3 .sdArrow{color:#b69b69}
+.heroG3 .sdPrereqs{margin-top:3px;border-top:1px solid #3a413f;padding-top:3px}
+.heroG3 .sdPrereqTitle{font-size:10px;font-weight:900;color:#97a09c}
+#modal .heroG3 button.prereqRow,.heroG3 .prereqRow{display:flex;width:100%;align-items:center;gap:6px;min-height:44px;padding:2px 2px;background:none!important;border:0!important;box-shadow:none!important;color:#d2cfbf!important;font:inherit;font-size:11.5px;font-weight:700;text-align:left;position:relative;cursor:pointer}
+.heroG3 button.prereqRow::after{content:"";position:absolute;inset:-6px 0}
+.heroG3 .prereqRow.static{cursor:default}
+.heroG3 .prereqMark{flex:0 0 16px;text-align:center;font-size:11px}
+.heroG3 .prereqRow.met .prereqMark{color:#7fc98a}
+.heroG3 .prereqRow.unmet{color:#a4aca4!important}
+.heroG3 .prereqName{flex:1;min-width:0;word-break:keep-all}
+.heroG3 .prereqLv{margin-left:auto;font-variant-numeric:tabular-nums;color:#b8aa87}
+.heroG3 .growthTree{background:radial-gradient(ellipse at 50% 40%,rgba(38,52,52,.55),transparent 58%),radial-gradient(circle at 15% 80%,rgba(36,61,58,.3),transparent 42%),#111719;border:1px solid #47483e;border-radius:14px}
+.heroG3 .growthTree .tierLabel{color:#b69b69;font-size:10.5px;left:6px}
+.heroG3 .growthTree .treeEdges{opacity:1}
+.heroG3 .growthTree .treeEdges line{stroke:#3e4b48;stroke-width:2}
+.heroG3 .growthTree .treeEdges line.solid{stroke:#e0be77}
+.heroG3 .growthTree .treeEdges line.dash{stroke:#5a6b62;stroke-dasharray:3 3}
+.heroG3 .growthTree .treeSpChip{position:sticky;top:6px;z-index:6;background:#29291f;border:1px solid #63543c;color:#e9cf91}
+.heroG3 .growthTree .conceptNode{color:#737e79}
+.heroG3 .growthTree .conceptNode .iconBox{width:48px;height:48px;flex-basis:48px;border:1px solid #4b5853;background:radial-gradient(circle,#283432,#1a2222);box-shadow:inset 0 0 0 3px #101719}
+.heroG3 .growthTree .conceptNode.active .iconBox{border-radius:11px}
+.heroG3 .growthTree .conceptNode.passive .iconBox{border-radius:50%}
+.heroG3 .growthTree .conceptNode.awaken .iconBox{width:58px;height:58px;flex-basis:58px;border-radius:16px;border:2px solid #8e7951;background:radial-gradient(circle,#3a3b2e,#242823);box-shadow:inset 0 0 0 3px #151c1a,0 0 9px rgba(183,155,97,.35)}
+.heroG3 .growthTree .conceptNode img{width:40px;height:40px}
+.heroG3 .growthTree .conceptNode.awaken img{width:48px;height:48px}
+.heroG3 .growthTree .conceptNode.learned .iconBox,.heroG3 .growthTree .conceptNode.maxed .iconBox{border-color:#c2a36a;background:radial-gradient(circle,#6b5633,#322b20);box-shadow:0 0 14px rgba(207,164,90,.35),inset 0 0 0 3px #1c211b}
+.heroG3 .growthTree .conceptNode.available .iconBox{border-color:#a49b77;background:radial-gradient(circle,#43584f,#26312b)}
+.heroG3 .growthTree .conceptNode.locked .iconBox{border-color:#4b5853;background:radial-gradient(circle,#232b2a,#171e1e)}
+.heroG3 .growthTree .conceptNode.locked img{filter:grayscale(1) brightness(.7);opacity:.75}
+.heroG3 .growthTree .conceptNode .nodeName{background:rgba(17,23,25,.88);color:#c9c2ae;border-radius:3px;padding:0 4px;max-width:72px}
+.heroG3 .growthTree .conceptNode.learned .nodeName,.heroG3 .growthTree .conceptNode.maxed .nodeName{color:#e1c88d}
+.heroG3 .growthTree .conceptNode .rank{background:#323d39;color:#b8c3bc;border:1px solid #526059}
+.heroG3 .growthTree .conceptNode.learned .rank,.heroG3 .growthTree .conceptNode.maxed .rank{background:#4e412d;color:#f6d995;border-color:#867048}
+#modal .heroG3 .growthTree button.conceptNode.sel .iconBox{box-shadow:0 0 0 3px #e6ca85}
+.heroG3 .treeLegend{position:sticky;bottom:0;z-index:5;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:4px 6px;background:rgba(17,23,25,.92);color:#a4aca4;font-size:10.5px}
+.heroG3 .treeLegend span{display:flex;align-items:center;gap:4px}
+.heroG3 .treeLegend .lg{width:11px;height:11px;border:1px solid #aab5a5;background:#35423b;display:inline-block}
+.heroG3 .treeLegend .lg.active{border-radius:3px}
+.heroG3 .treeLegend .lg.passive{border-radius:50%}
+.heroG3 .treeLegend .lg.awaken{border:2px solid #c4a76b;border-radius:4px;background:#4a4030}
+.heroG3 .treeLegend .dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#43514b;border:1px solid #5a6b62}
+.heroG3 .treeLegend .dot.learned{background:#d5b46d}
+.heroG3 .treeLegend .dot.avail{background:#9db4a3}
+/* Atlas 5x2 (design 083b3f0, blob 9cd76ed): semantic matches only, rest preserved. */
+.heroG3 .growthTree .srArt{display:block;width:40px;height:40px;border-radius:inherit;background-image:url("https://raw.githubusercontent.com/Tomi-Peter/sword-rune/083b3f0d704e13c3028e586cbd903a1bcd359567/phase1/design/skill-tree-awakening-v2/skill-icons-atlas.png");background-repeat:no-repeat;background-size:500% 200%;background-color:#101817}
+.heroG3 .growthTree .conceptNode.awaken .srArt{width:48px;height:48px}
+.heroG3 .growthTree .conceptNode.locked .srArt{filter:grayscale(1) brightness(.7);opacity:.75}
+.heroG3 .srArt[data-atlas="origin"]{background-position:0% 0%}
+.heroG3 .srArt[data-atlas="strike"]{background-position:25% 0%}
+.heroG3 .srArt[data-atlas="guard"]{background-position:50% 0%}
+.heroG3 .srArt[data-atlas="rune"]{background-position:75% 0%}
+.heroG3 .srArt[data-atlas="rush"]{background-position:100% 0%}
+.heroG3 .srArt[data-atlas="fort"]{background-position:0% 100%}
+.heroG3 .srArt[data-atlas="burst"]{background-position:25% 100%}
+.heroG3 .srArt[data-atlas="blade"]{background-position:50% 100%}
+.heroG3 .srArt[data-atlas="warden"]{background-position:75% 100%}
+.heroG3 .srArt[data-atlas="arcane"]{background-position:100% 100%}
+/* v2 overlap fixes: SP/legend in flow, no overlay on nodes. */
+.heroG3 .growthTree .treeSpChip{position:relative;top:auto;left:auto;display:inline-block;margin:6px 0 0 6px}
+.heroG3 .growthTree .treeCanvas{margin-top:0}
+.heroG3 .treeLegend{position:relative;bottom:auto}
+.heroG3 .growthTree .conceptNode .nodeName{max-width:56px}
+.heroG3 .growthTree .tierLabel{left:4px}
