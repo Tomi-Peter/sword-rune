@@ -11,6 +11,11 @@
 - 기존 사용자 승인 화면, B안 에셋의 실제 바이트·ID, HUD/6탭·기능·세이브/밸런스는 유지한다. 크기·배치·여백·색·텍스트·스크롤·버튼·아이콘 매핑·공통 CSS를 임의로 바꾸거나, 직전 미승인 후보를 승인 원본으로 사용하거나, 완료된 화면을 다시 디자인하지 않는다.
 - 외부 게임 레퍼런스는 일반 UX 구조와 원칙만 참고하고 고유 화면/아트/음악을 복제하지 않는다. 승인 Design Freeze·검증기·원본·승인 기록의 임의 편집/삭제, 테스트 우회·약화, 자동 PASS를 디자인 승인으로 간주하는 행동은 금지한다.
 
+### 필수 사용자 실측 모바일 뷰포트 (Tomi 지시, 2026-12-29)
+- 모든 모바일 웹 UI 후보의 **우선 필수 검증 크기는 360×674(주소창 표시)와 360×730(주소창 숨김) CSS px**이다. 사용자 Android Chrome 실측 window size 360×780과 가용 viewport를 혼동하지 않는다. 근거 및 고정값: [REFERENCE_MEASUREMENTS.md](./docs/development-plan/REFERENCE_MEASUREMENTS.md), [MOBILE_UI_UX_REFERENCE.md §8.1](./docs/development-plan/MOBILE_UI_UX_REFERENCE.md#81-기준-뷰포트).
+- 두 크기에서 동일 fixture/동일 상태의 실제 렌더링과 터치 검증을 먼저 수행하고, HUD/헤더/하단 6메뉴 및 고정 조작 버튼 잘림·겹침·가로 오버플로 0, 지정된 내부 스크롤 및 마지막 항목 접근, 동적 viewport 높이 변화 대응을 확인한다. window size나 물리 픽셀을 가용 높이 대신 사용하거나 화면 전체를 강제로 축소하지 않는다.
+- 다른 기존 해상도·독립 QA·기능·세이브·승인 기준은 각 작업의 기존 범위대로 유지한다. 이 두 실측 해상도는 390×844 등 다른 해상도 결과로 대체할 수 없다. 에뮬레이션과 실제 기기 주소창 표시/숨김 전환을 구분해 기록하고 미수행은 NOT_TESTED로 명시한다.
+
 ### 작업 시작 전 필수 제출 (PRE-FLIGHT, 누락 시 BLOCKED)
 Muse는 작업 시작마다 최신 main의 AGENTS.md와 해당 작업의 [DESIGN_SYSTEM.md](./docs/development-plan/DESIGN_SYSTEM.md), [REFERENCE_MEASUREMENTS.md](./docs/development-plan/REFERENCE_MEASUREMENTS.md), 화면별 승인 Design Freeze/QA 이슈 및 실제 소스 기준을 읽고 다음을 사용자에게 보고한다.
 1. 읽은 main 커밋 SHA, 작업 브랜치 및 코드 기준 SHA, 대상 이슈/게이트와 현재 라이브 버전.
