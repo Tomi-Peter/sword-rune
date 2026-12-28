@@ -591,7 +591,9 @@
 // has no assets/ directory (the old jsDelivr URLs 404'd). pack0 (title /
 // critical) loads first in parallel with the main JS; the remaining packs
 // load in the background and placeholder image requests wait for them.
-const SR_BASE = 'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/1261439d13ad72953a2f5f85465356ce0886db81/phase1/qa/integrated/';
+const SR_BASE = 'https://cdn.jsdelivr.net/gh/Tomi-Peter/sword-rune@1261439d13ad72953a2f5f85465356ce0886db81/phase1/qa/integrated/';
+// jsDelivr serves gzip + immutable cache; raw.githubusercontent served
+// ~2.9MB uncompressed with no progress, so LTE sat at 0% (real-device P0).
 const SR_PH = 'https://sr-asset.invalid/';
 const SR_PACKS = 14;
 const srAssets = new Map();
@@ -673,10 +675,39 @@ XMLHttpRequest.prototype.send = function (body) {
   if (this.__srPending) { this.__srPending.body = body; return; }
   return srXhrSend.call(this, body);
 };
+let srLoadedBytes = 0;
+const SR_CRITICAL_BYTES = 2939505; // pack0 + main parts, decoded
+function srProgress(bytes) {
+  srLoadedBytes += bytes;
+  const pct = Math.min(99, Math.floor(srLoadedBytes / SR_CRITICAL_BYTES * 100));
+  const btn = document.getElementById('titleStart');
+  if (btn && btn.disabled) {
+    btn.textContent = '로딩 중… ' + pct + '%';
+    btn.style.setProperty('--load-pct', pct + '%');
+  }
+}
+async function srFetchText(url, track) {
+  const res = await srFetch(url);
+  if (!res.ok) throw new Error(url + ' HTTP ' + res.status);
+  if (!res.body || !res.body.getReader) {
+    const text = await res.text();
+    if (track) srProgress(text.length);
+    return text;
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (track) srProgress(value.byteLength);
+    text += decoder.decode(value, { stream: true });
+  }
+  return text + decoder.decode();
+}
 async function srLoadPack(index) {
-  const res = await srFetch(SR_BASE + 'asset-packs/pack' + index + '.txt');
-  if (!res.ok) throw new Error('asset pack ' + index + ' HTTP ' + res.status);
-  const obj = await res.json();
+  const obj = JSON.parse(await srFetchText(
+    SR_BASE + 'asset-packs/pack' + index + '.txt', index === 0));
   for (const [name, b64] of Object.entries(obj)) {
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);
@@ -706,23 +737,19 @@ function srSetTitleArt() {
   }
 }
 async function srLoadText(name, count) {
-  let text = '';
-  for (let i = 1; i <= count; i++) {
-    const res = await srFetch(SR_BASE + 'opt-parts/' + name + i + '.txt');
-    if (!res.ok) throw new Error(name + i + ' HTTP ' + res.status);
-    text += await res.text();
-  }
-  return text;
+  const parts = await Promise.all(Array.from({ length: count }, (_, i) =>
+    srFetchText(SR_BASE + 'opt-parts/' + name + (i + 1) + '.txt', name === 'main')));
+  return parts.join('');
 }
 // Skill icons stay lazy: fetched only when the game imports them.
 window.__srSkillIcons = URL.createObjectURL(new Blob([
   'const base = ' + JSON.stringify(SR_BASE) + ';\n' +
-  'let s = "";\n' +
-  'for (let i = 1; i <= 4; i++) {\n' +
+  'const ps = await Promise.all([1,2,3,4].map(async (i) => {\n' +
   '  const r = await fetch(base + "opt-parts/skill" + i + ".txt");\n' +
   '  if (!r.ok) throw new Error("skill" + i + " HTTP " + r.status);\n' +
-  '  s += await r.text();\n' +
-  '}\n' +
+  '  return r.text();\n' +
+  '}));\n' +
+  'const s = ps.join("");\n' +
   'const m = await import(URL.createObjectURL(new Blob([s], { type: "text/javascript" })));\n' +
   'export const SKILL_ICON_DATA = m.SKILL_ICON_DATA;\n',
 ], { type: 'text/javascript' }));

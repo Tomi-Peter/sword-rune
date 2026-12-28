@@ -16,7 +16,7 @@ from playwright.async_api import async_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 B_ASSETS = os.path.expanduser('~/workspace/sword-rune/phase1/dist/assets-b')
-RAW_PREFIX = ('https://raw.githubusercontent.com/Tomi-Peter/sword-rune/'
+RAW_PREFIX = ('https://cdn.jsdelivr.net/gh/Tomi-Peter/sword-rune@'
               '1261439d13ad72953a2f5f85465356ce0886db81/phase1/qa/integrated/')
 GH_PREFIX = 'https://tomi-peter.github.io/sword-rune/'
 
