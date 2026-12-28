@@ -203,7 +203,7 @@ with sync_playwright() as pw:
     ctx.close()
 
     # ---- other viewports: summary only ----
-    for w, h in [(390, 720), (390, 844), (360, 640), (320, 568), (844, 390)]:
+    for w, h in [(360, 674), (360, 730), (390, 720), (390, 844), (360, 640), (320, 568), (844, 390)]:
         ctx, pg, errs = open_page(browser, w, h)
         pg.evaluate("()=>{const s=window.__game.scene;s.heroTab='skill';s.skillKind='active';s.showHeroPanel()}")
         pg.wait_for_timeout(700)
