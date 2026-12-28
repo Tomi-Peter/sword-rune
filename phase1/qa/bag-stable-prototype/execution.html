@@ -105,9 +105,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .setRow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:0;font-size:11px;font-weight:600;color:#5a4310}
 .setRow button{min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb);font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit}
 .setDetail{margin-top:0;font-size:11px;font-weight:700;color:#6b5016;line-height:1.5}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:linear-gradient(180deg,#31497c,#16233f);color:#fff8e6;border:2px solid var(--gold);border-radius:999px;padding:8px 18px;font-weight:900;font-size:13.5px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;z-index:60;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:linear-gradient(180deg,#31497c,#16233f);color:#fff8e6;border:2px solid var(--gold);border-radius:999px;padding:8px 18px;font-weight:900;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1;transform:translateX(-50%)}
-.confirm{position:fixed;inset:0;z-index:15;background:rgba(16,24,48,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.confirm{position:fixed;inset:0;z-index:50;background:rgba(16,24,48,.55);display:flex;align-items:center;justify-content:center;padding:18px}
 .confirm[hidden]{display:none}
 .confirm .box{width:100%;max-width:360px;border:18px solid transparent;border-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/panel_cream.png) 62 fill/18px/0 stretch;padding:2px 4px 4px}
 .confirm h2{font-size:16px;margin-bottom:6px}
@@ -129,15 +129,42 @@ button:active{filter:brightness(.94)}button:focus-visible{outline:3px solid var(
 .gridwrap{min-height:0}.detail{padding-top:5px}.dsub{font-size:10.5px}
 .dbtns button,.autoRow button{min-height:44px}.setRow{margin-top:3px}.avatar{width:46px;height:46px;flex-basis:46px}
 .avatar .portrait{inset:5px;width:36px;height:36px}.nameplate{height:50px}.nameplate .inner{padding-top:6px}}
-@media (max-height:480px){.modal{max-width:640px;display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto auto minmax(0,1fr);column-gap:8px}
+@media (max-height:480px){.modal{max-width:640px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:8px}
 .hud{display:none}.fieldChar{display:none}
 .mhead{grid-column:1/-1}.fixed{grid-column:1;grid-row:2}.gridwrap{grid-column:1;grid-row:3;min-height:0}
-.detail{grid-column:2;grid-row:2/4;border-top:0;border-left:2.5px solid var(--line);align-content:start;padding:5px 4px;row-gap:4px}
+.detail{grid-column:1;grid-row:4;border-top:2.5px solid var(--line);align-content:start;padding:5px 4px 2px;row-gap:4px}
 .detail .dname{font-size:13.5px}.detail .dsub{font-size:11px;line-height:1.25}.detail .dstat{font-size:11.5px}
 .fmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(520px,calc(100vw - 24px));max-height:96px}
 .detail .compare{grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:9px;gap:0 6px;line-height:1.3}.detail .setline{font-size:8.5px}.detail .dsub{font-size:9.5px;line-height:1.15}.dthumb{flex-basis:32px;width:32px;height:32px}.detail .setRow{font-size:10.5px;flex-wrap:nowrap}.detail .setRow button{padding:0 8px}
 
 .setRow{flex-wrap:wrap}}
+
+/* 팝업 모달형 상세 (사용자 확정, 레퍼런스 bag-popup-mockup-20261228) */
+.popdim{position:fixed;inset:0;z-index:40;background:rgba(16,22,40,.58);display:flex;align-items:center;justify-content:center;padding:16px}
+.popdim[hidden]{display:none!important}
+.popcard{position:relative;width:100%;max-width:316px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+border:12px solid transparent;border-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/panel_cream.png) 62 fill/16px/0 stretch;
+filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:flex;flex-direction:column;gap:5px;color:var(--ink)}
+.phead{display:flex;align-items:center;gap:8px;border-bottom:1.5px solid rgba(138,109,47,.35);padding-bottom:5px}
+.pthumb{position:relative;flex:0 0 46px;width:46px;height:46px}
+.pthumb .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pthumb .ic{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain}
+.pmeta{flex:1 1 auto;min-width:0}
+.pname{font-size:16px;font-weight:900;line-height:1.25;word-break:keep-all}
+.pname em{font-style:normal;color:var(--gold2)}
+.psub{font-size:11.5px;font-weight:700;color:#7a5c1e;margin-top:2px;line-height:1.3;word-break:keep-all}
+.pbadge{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(180deg,#31497c,#16233f);border:1px solid var(--gold);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pstats{background:rgba(255,250,235,.72);border:1.5px solid rgba(138,109,47,.35);border-radius:10px;padding:6px 9px;display:grid;grid-template-columns:max-content 1fr auto;gap:3px 10px;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;align-items:center}
+.pstats .lab{color:#7a5c1e;white-space:nowrap;word-break:keep-all}
+.pstats .val{text-align:right;white-space:nowrap}
+.pstats .dif{text-align:right;min-width:48px;white-space:nowrap;font-weight:900}
+.pstats .pos{color:#2e7d4f}.pstats .neg{color:#b03a2e}.pstats .neu{color:#8a7244}
+.pstats .sep{grid-column:1/-1;height:1px;background:rgba(138,109,47,.25);margin:1px 0}
+.pnote{background:rgba(30,42,74,.06);border:1px dashed rgba(138,109,47,.45);border-radius:8px;padding:4px 8px;font-size:10.5px;font-weight:700;color:#5a4310;line-height:1.4;word-break:keep-all}
+.pbtns{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:6px;margin-top:2px}
+.pbtns button{min-width:44px;min-height:44px;border:0;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_cream.png) center/100% 36px no-repeat;font-size:12px;font-weight:800;color:#5a4310;cursor:pointer;font-family:inherit;white-space:nowrap;word-break:keep-all;padding:4px 2px}
+.pbtns button.gold{background-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_gold.png);color:#4a2c05}
+@media (max-height:480px){.popcard{max-width:380px}.pthumb{flex-basis:40px;width:40px;height:40px}.pstats{gap:2px 10px;font-size:11px;padding:5px 8px}.popcard{gap:4px}.grid{grid-template-columns:repeat(5,minmax(0,84px));justify-content:center}}
 </style></head><body>
 <img class="fieldChar" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/36c11f9f3a360a4f4ac2588634fefc1703b782a2/art/characters-b-v1/sprites/hero-knight-f.webp" alt="">
 <div class="hud">
@@ -164,6 +191,7 @@ button:active{filter:brightness(.94)}button:focus-visible{outline:3px solid var(
   <div class="gridwrap" id="gridwrap" aria-label="아이템 목록 스크롤 영역"><div class="grid" id="grid"></div></div>
   <div class="detail" id="detail"></div>
 </section>
+<div class="popdim" id="popdim" hidden><div class="popcard" id="popcard" role="dialog" aria-modal="true" aria-label="아이템 상세"></div></div>
 <div class="confirm" id="confirm" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
   <h2 id="cfTitle"></h2><div class="rows" id="cfRows"></div>
   <div class="btns"><button id="cfNo">취소</button><button class="gold" id="cfYes">적용</button></div>
@@ -287,10 +315,7 @@ function renderGrid(){
       <span class="thumb">${layer(x)}${eq?'<span class="eqcheck" title="장착 중">✓</span>':up?'<span class="upbadge" title="잠재 점수 우세">↑</span>':''}${x.cat==='potion'?`<span class="cntbadge">×${x.count}</span>`:`<span class="plus">+${x.plus}</span>`}</span>
       <span class="nm">${x.name}</span></button>`;
   }).join(''):'<div class="empty">해당 종류의 아이템이 없습니다.</div>';
-  document.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{S.selected=+c.dataset.uid;renderGrid();renderDetail();
-    const sel=document.querySelector('.cell.sel'),gw=document.querySelector('.gridwrap');
-    if(sel&&gw){const r=sel.getBoundingClientRect(),g=gw.getBoundingClientRect();
-      if(r.top<g.top||r.bottom>g.bottom)sel.scrollIntoView({block:'nearest'});}});
+  document.querySelectorAll('.cell').forEach(c=>{c.addEventListener('pointerdown',e=>e.preventDefault());c.onclick=()=>{S.selected=+c.dataset.uid;renderGrid();renderDetail();};});
   $('gridwrap').scrollTop=keep;
 }
 let toastT;
@@ -300,38 +325,67 @@ function setSummary(){
   return {n,text:n>=2?`여명 세트 ${n}개 보너스 적용 중`:'활성 세트 없음 (같은 세트 2개부터)'};
 }
 function renderDetail(){
-  const x=S.selected==null?null:byUid(S.selected);
   const set=setSummary();
-  let head,btns;
-  if(!x){head='';btns='';}
-  else if(x.cat==='potion'){
-    head=`<div class="dtop"><span class="dthumb">${layer(x)}</span><span class="dmain"><span class="dname">${x.name} <em>×${x.count}</em></span><div class="dsub">${x.desc} · 구매 ${fmt(x.price)}G</div></span>
-      <span class="dstat">보유 ${x.count}개</span><button class="dx" data-act="closeDetail" aria-label="상세 닫기"><span>✕</span></button></div>`;
-    btns=`<div class="dbtns" style="grid-template-columns:1fr 1.1fr"><button data-act="buy" ${S.gold<x.price?'disabled':''}>구매 (${fmt(x.price)}G)</button>
-      <button class="gold" data-act="use" ${x.count<=0?'disabled':''}>사용</button></div>`;
-  }else{
-    const eq=isEquipped(x),cost=enhanceCost(x.plus),cur=byUid(S.equipped[x.cat]);
-    const lack=S.gold<cost.gold||S.essence<cost.essence;
-    const dp=power(x)-power(cur),dpot=potential(x)-potential(cur),st=stats(x),cs=stats(cur);
-    const sign=v=>(v>0?'+':'')+fmt(v),cls=v=>v>0?'pos':v<0?'neg':'';
-    head=`<div class="dtop"><span class="dthumb">${layer(x)}</span><span class="dmain"><span class="dname">${x.name} <em>+${x.plus}</em> · ${x.grade}</span>
-      <div class="dsub">${CAT_LABEL[x.cat]} · ${x.set}${eq?' · ✓ 장착 중':' · 비교 '+cur.name+' +'+cur.plus}</div></span>
-      <button class="dx" data-act="closeDetail" aria-label="상세 닫기"><span>✕</span></button></div>
-      <div class="compare"><span class="citem"><span class="lab">공격력</span><span>${fmt(st.atk)}</span><span class="${cls(st.atk-cs.atk)}">${eq?'장착 중':sign(st.atk-cs.atk)}</span></span><span class="citem"><span class="lab">방어력</span><span>${fmt(st.def)}</span><span class="${cls(st.def-cs.def)}">${eq?'':sign(st.def-cs.def)}</span></span>
-      <span class="citem"><span class="lab">HP</span><span>${fmt(st.hp)}</span><span class="${cls(st.hp-cs.hp)}">${eq?'':sign(st.hp-cs.hp)}</span></span><span class="citem"><span class="lab">전투력</span><span>${fmt(power(x))}</span><span class="${cls(dp)}">${eq?'':sign(dp)}</span></span>
-      <span class="citem"><span class="lab">잠재(강화 제외)</span><span>${fmt(potential(x))}</span><span class="${cls(dpot)}">${eq?'—':sign(dpot)}</span></span><span class="citem"><span class="lab">강화 비용</span><span>${x.plus>=10?'최대 강화':fmt(cost.gold)+'G·정수'+cost.essence}</span></span></div>
-      <div class="dsub setline">부가 없음 · 여명 ${set.n}/6 · 2셋 공+10% 4셋 체+18% 방+10%</div>`;
-    btns=`<div class="dbtns"><button data-act="enhance" ${x.plus>=10||lack?'disabled':''}>${x.plus>=10?'최대 강화':lack?'강화 · 부족':'강화'}</button>
-      <button class="gold" data-act="equip" ${eq?'disabled':''}>${eq?'장착 중':'장착'}</button>
-      <button data-act="decompose" ${eq?'disabled':''}>${eq?'분해 불가':'분해 (+'+decomposeYield(x)+')'}</button></div>`;
-  }
-  $('detail').innerHTML=head+btns+`
+  // 기본 화면: 하단 고정 1줄만 (상세는 팝업 모달)
+  $('detail').innerHTML=`
     <div class="autoRow"><button class="gold" data-act="auto" aria-label="자동 장착 (잠재 점수 기준)">자동 장착</button>
     <button data-act="bulk">잉여 일괄 분해</button>
     <button data-act="setToggle" aria-label="세트 ${set.text}">${S.setOpen?'세트 접기':'세트 자세히'}</button></div>
     ${S.setOpen?`<div class="setDetail">세트: ${set.text}<br>여명 세트 ${set.n}개 — 2개: 공격 +10% · 4개: 체력 +18%, 방어 +10% (장착 ${set.n}개 기준)</div>`:''}`;
+  renderPopup(set);
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act));
 }
+function closePopup(){S.selected=null;renderGrid();renderDetail();}
+function renderPopup(set){
+  const x=S.selected==null?null:byUid(S.selected);
+  const dim=$('popdim'),card=$('popcard');
+  if(!x){dim.hidden=true;card.innerHTML='';return;}
+  if(x.cat==='potion'){
+    card.innerHTML=`
+      <div class="phead"><span class="pthumb">${layer(x)}</span>
+        <div class="pmeta"><div class="pname">${x.name} <em>×${x.count}</em></div>
+        <div class="psub">물약 · 보유 ${x.count}개</div></div>
+        <button class="dx" data-act="closeDetail" aria-label="상세 닫기"><span>✕</span></button></div>
+      <div class="pnote">${x.desc}<br>구매 비용: ${fmt(x.price)}G</div>
+      <div class="pbtns" style="grid-template-columns:1fr 1.2fr">
+        <button data-act="buy" ${S.gold<x.price?'disabled':''}>구매 (${fmt(x.price)}G)</button>
+        <button class="gold" data-act="use" ${x.count<=0?'disabled':''}>사용</button></div>`;
+  }else{
+    const eq=isEquipped(x),cost=enhanceCost(x.plus),cur=byUid(S.equipped[x.cat]);
+    const lack=S.gold<cost.gold||S.essence<cost.essence;
+    const dp=power(x)-power(cur),dpot=potential(x)-potential(cur),st=stats(x),cs=stats(cur);
+    const sign=v=>(v>0?'+':'')+fmt(v),cls=v=>v>0?'pos':v<0?'neg':'neu';
+    const dif=(v)=>eq?'—':sign(v);
+    card.innerHTML=`
+      <div class="phead"><span class="pthumb">${layer(x)}</span>
+        <div class="pmeta"><div class="pname">${x.name} <em>+${x.plus}</em> · ${x.grade}</div>
+        <div class="psub">${CAT_LABEL[x.cat]} · ${x.set}</div>
+        <span class="pbadge">${eq?'✓ 현재 장착 중':'비교 '+cur.name+' +'+cur.plus}</span></div>
+        <button class="dx" data-act="closeDetail" aria-label="상세 닫기"><span>✕</span></button></div>
+      <div class="pstats">
+        <span class="lab">공격력</span><span class="val">${fmt(st.atk)}</span><span class="dif ${cls(st.atk-cs.atk)}">${dif(st.atk-cs.atk)}</span>
+        <span class="lab">방어력</span><span class="val">${fmt(st.def)}</span><span class="dif ${cls(st.def-cs.def)}">${dif(st.def-cs.def)}</span>
+        <span class="lab">HP</span><span class="val">${fmt(st.hp)}</span><span class="dif ${cls(st.hp-cs.hp)}">${dif(st.hp-cs.hp)}</span>
+        <span class="sep"></span>
+        <span class="lab">전투력</span><span class="val">${fmt(power(x))}</span><span class="dif ${cls(dp)}">${dif(dp)}</span>
+        <span class="lab">잠재(강화 제외)</span><span class="val">${fmt(potential(x))}</span><span class="dif ${cls(dpot)}">${dif(dpot)}</span>
+        <span class="lab">강화 비용</span><span class="val" style="grid-column:2/4">${x.plus>=10?'최대 강화':fmt(cost.gold)+'G · 정수 '+cost.essence}</span>
+      </div>
+      <div class="pnote">부가 옵션 없음 · <b>여명 ${set.n}/6</b><br>2세트: 공+10% · 4세트: 체+18% 방+10%</div>
+      <div class="pbtns">
+        <button data-act="enhance" ${x.plus>=10||lack?'disabled':''}>${x.plus>=10?'최대 강화':lack?'강화 · 부족':'강화'}</button>
+        <button class="gold" data-act="equip" ${eq?'disabled':''}>${eq?'장착 중':'장착'}</button>
+        <button data-act="decompose" ${eq?'disabled':''}>${eq?'분해 불가':'분해 (+'+decomposeYield(x)+')'}</button>
+      </div>`;
+  }
+  dim.hidden=false;
+}
+$('popdim').addEventListener('click',e=>{if(e.target===$('popdim'))closePopup();});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!$('confirm').hidden){$('confirm').hidden=true;pendingConfirm=null;return;}
+  if(!$('popdim').hidden)closePopup();
+});
 let pendingConfirm=null;
 function askConfirm(title,rows,onYes){
   $('cfTitle').textContent=title;$('cfRows').innerHTML=rows;
@@ -421,15 +475,15 @@ if(new URLSearchParams(location.search).has('qa')){
   out.fixedStay=document.querySelector('.fixed').getBoundingClientRect().top===fixedTop;
   const keep=gw.scrollTop;
   document.querySelectorAll('.cell')[30].click();
-  out.scrollPreservedOnSelect=gw.scrollTop===keep;
+  out.scrollPreservedOnSelect=gw.scrollTop===keep;out.popupOpenOnSelect=!$('popdim').hidden;
   // G1-02 필터 전환 시 상세 갱신 (드롭다운 실제 조작 경로)
   const pickFilter=f=>{document.getElementById('filterBtn').click();document.querySelector(`[data-f="${f}"]`).click();};
-  out.filterBefore={filter:S.filter,selected:S.selected,detail:document.querySelector('.dname').textContent};
+  out.filterBefore={filter:S.filter,selected:S.selected,detail:document.querySelector('.pname')?.textContent||null};
   pickFilter('potion');
-  out.filterAfter={filter:S.filter,selected:S.selected,detail:document.querySelector('.dname')?.textContent||null,
+  out.filterAfter={filter:S.filter,selected:S.selected,detail:document.querySelector('.pname')?.textContent||null,
     staleDetail:S.selected!==null,cells:document.querySelectorAll('.cell').length};
   document.querySelector('[data-uid="100"]').click();
-  out.potionDetailName=document.querySelector('.dname').textContent;
+  out.potionDetailName=document.querySelector('.pname').textContent;
   out.potionNoDecompose=!document.querySelector('[data-act="decompose"]');
   // 물약 사용/구매 상태 전이
   const hp0=S.potions[0].count,g0=S.gold;
@@ -439,7 +493,7 @@ if(new URLSearchParams(location.search).has('qa')){
   out.potionBuy={count:S.potions[0].count,goldSpent:g0-S.gold};
   // 상세 닫기
   document.querySelector('[data-act="closeDetail"]').click();
-  out.detailClosed=S.selected===null&&!document.querySelector('.dname');
+  out.detailClosed=S.selected===null&&$('popdim').hidden;
   // 강화 상태 전이
   pickFilter('weapon');
   const target=S.items.find(i=>i.cat==='weapon'&&!isEquipped(i)&&i.plus<10);
