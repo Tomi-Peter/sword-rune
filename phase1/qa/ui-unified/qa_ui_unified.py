@@ -38,6 +38,45 @@ MEAS="""()=>{const R=e=>{if(!e)return null;const r=e.getBoundingClientRect(),c=g
   bigBtns:[...document.querySelectorAll('#modalBody .bigBtn')].slice(0,3).map(R),
   cards:[...document.querySelectorAll('#modalBody .card')].slice(0,2).map(R),
   nav:[...document.querySelectorAll('.navBtn')].map(R),bag}}"""
+# UI-NOTICE-01: synchronous render probe; simulated inBattle flag only, not real combat.
+NOTICE="""()=>{const s=window.__game.scene, prior=s.inBattle;
+ const cases=[], gaps={};
+ const check=(name,rootId,open,battle)=>{
+  try {
+   open();
+   const root=document.getElementById(rootId);
+   const visible=root&&root.getClientRects().length>0&&(rootId!=='itemSheet'||root.classList.contains('open'));
+   if(!visible){cases.push({name,battle,status:'NOT_TESTED',reason:'panel not open'});return;}
+   const text=root.textContent.replace(/\\s+/g,' ');
+   const message=/전투\\s*중\\s*[—–-]?\\s*장비\\s*변경은\\s*즉시\\s*전투\\s*수치에\\s*반영된다/.test(text);
+   const boxes=[...root.querySelectorAll('.battleNotice')].map(e=>({text:e.textContent.trim(),height:e.getBoundingClientRect().height,display:getComputedStyle(e).display,marginTop:getComputedStyle(e).marginTop,marginBottom:getComputedStyle(e).marginBottom}));
+   const reserved=boxes.some(b=>b.display!=='none'&&(b.height>0||parseFloat(b.marginTop)>0||parseFloat(b.marginBottom)>0));
+   let gap=null,gapDelta=null;
+   if(rootId==='itemSheet'){
+    const note=root.querySelector('.pnote'), actions=root.querySelector('.pbtns');
+    if(note&&actions)gap=actions.getBoundingClientRect().top-note.getBoundingClientRect().bottom;
+    if(!battle)gaps[name]=gap;else if(gap!==null&&gaps[name]!=null)gapDelta=gap-gaps[name];
+   }
+   const geometryMissing=rootId==='itemSheet'&&(gap===null||(battle&&gapDelta===null));
+   cases.push({name,battle,message,boxes,reserved,gap,gapDelta,status:message||reserved||(gapDelta!==null&&Math.abs(gapDelta)>1)?'FAIL':geometryMissing?'NOT_TESTED':'PASS'});
+  }catch(e){cases.push({name,battle,status:'NOT_TESTED',reason:String(e)});}
+ };
+ const run=(name,open,battle)=>check(name,'modalBody',open,battle);
+ try{
+  for(const battle of [false,true]){
+   s.inBattle=battle;
+   for(const tab of ['stats','class','skill'])run('character/'+tab,()=>{s.heroTab=tab;s.showHeroPanel();},battle);
+   run('bag',()=>s.showBagPanel(),battle);
+   check('bag/item-detail','itemSheet',()=>{s.showBagPanel();s.showItemDetail(s.save.items[0].uid);},battle);
+   s.hideItemSheet();
+   run('party',()=>s.showPartyPanel(),battle);
+   for(const tab of ['main','sub','explore','daily','travel'])run('quest/'+tab,()=>{s.questTab=tab;s.showQuestPanel();},battle);
+   for(const tab of ['region','world'])run('map/'+tab,()=>{s.mapTab=tab;s.showFullMap();},battle);
+   run('settings',()=>s.showSettingsPanel(),battle);
+  }
+ }finally{s.inBattle=prior;s.hideItemSheet();}
+ return cases;
+}"""
 out={'prefix':PREFIX,'viewports':{}}
 with sync_playwright() as pw:
  b=pw.chromium.launch()
@@ -62,6 +101,7 @@ with sync_playwright() as pw:
    pg.screenshot(path=str(QA/f'{PREFIX}-bag-popup-{w}x{h}.png'))
    pg.keyboard.press('Escape');pg.wait_for_timeout(300)
    v['popupClosed']=pg.evaluate("()=>!document.getElementById('itemSheet').classList.contains('open')")
+  v['combatNotice']=pg.evaluate(NOTICE)
   v['errors']=errs;out['viewports'][f'{w}x{h}']=v;ctx.close()
  b.close()
 (QA/f'ui-unified-{PREFIX}.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
@@ -70,3 +110,9 @@ for k,v in out['viewports'].items():
  for m in ['character','bag','party','quest','settings']:
   d=v[m];print(' ',m,'overflowX',d['overflowX'],'head',None if not d['head'] else (d['head']['height'],d['head']['bg'][:30]),'title',None if not d['title'] else d['title']['fontSize'],'close',None if not d['close'] else (d['close']['width'],d['close']['height']))
  bg=v['bag']['bag'];print('  bagGeom',json.dumps({x:bg[x] for x in ['cellW','cellH','colGapActual','rowGapActual','slotToNextSlot','rowPitch','emptyNameH']},ensure_ascii=False),'names',bg['names'][:5],'wrapScroll',bg['wrap']['scrollRange'],'cells',v['bagCells'],'popup',v.get('popupOpen'),v.get('popupClosed'))
+
+# Do not report a notice PASS unless every simulated render case passed.
+notice_cases=[c for v in out['viewports'].values() for c in v['combatNotice']]
+print('UI-NOTICE-01 simulated render', {status:sum(c['status']==status for c in notice_cases) for status in ('PASS','FAIL','NOT_TESTED')})
+if not notice_cases or any(c['status']!='PASS' for c in notice_cases):
+ sys.exit(1)
