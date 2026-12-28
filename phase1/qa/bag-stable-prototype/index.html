@@ -92,7 +92,7 @@ display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;align-items:stretch
 .dthumb .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .dthumb .ic{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain}
 .dmain{flex:1 1 auto;min-width:0}
-.compare{display:grid;grid-template-columns:max-content auto minmax(0,1fr);gap:1px 10px;font-size:11px;font-weight:700;color:#5a4310;font-variant-numeric:tabular-nums;margin-top:2px}
+.compare{display:grid;grid-template-columns:max-content auto auto;justify-content:start;gap:1px 12px;font-size:11px;font-weight:700;color:#5a4310;font-variant-numeric:tabular-nums;margin-top:2px}
 .compare>span{white-space:nowrap;word-break:keep-all}
 .compare .lab{color:#7a5c1e;white-space:nowrap;word-break:keep-all}.compare .pos{color:#2e7d4f}.compare .neg{color:#b03a2e}
 .dbtns{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:5px;margin-top:0}
@@ -133,7 +133,7 @@ button:active{filter:brightness(.94)}button:focus-visible{outline:3px solid var(
 .detail{grid-column:2;grid-row:2/4;border-top:0;border-left:2.5px solid var(--line);align-content:start;padding:5px 4px;row-gap:4px}
 .detail .dname{font-size:13.5px}.detail .dsub{font-size:11px;line-height:1.25}.detail .dstat{font-size:11.5px}
 .fmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(520px,calc(100vw - 24px));max-height:96px}
-.detail .compare{grid-template-columns:max-content auto minmax(0,1fr);font-size:10px;gap:0 6px;line-height:1.35}.dthumb{flex-basis:32px;width:32px;height:32px}.detail .setRow{font-size:10.5px;flex-wrap:nowrap}.detail .setRow button{padding:0 8px}
+.detail .compare{grid-template-columns:max-content auto auto;justify-content:start;font-size:9.5px;gap:0 5px;line-height:1.15}.detail .dsub{font-size:9.5px;line-height:1.15}.dthumb{flex-basis:32px;width:32px;height:32px}.detail .setRow{font-size:10.5px;flex-wrap:nowrap}.detail .setRow button{padding:0 8px}
 
 .setRow{flex-wrap:wrap}}
 </style></head><body>
@@ -216,6 +216,9 @@ const fmt=n=>n.toLocaleString('ko-KR');
 const byUid=u=>S.items.find(i=>i.uid===u)||S.potions.find(i=>i.uid===u);
 const power=x=>Math.round(x.base*(1+0.12*x.plus));
 const potential=x=>Math.round(power(x)*2.2/(1+0.12*x.plus)); // domain potentialScore 비율
+// 실제 스키마(data.ts atk/def/hp, domain itemScore=atk*12+def*9+hp*1.6) 비율로 fixture base에서 파생
+const STAT_RATIO={weapon:[361,23,247],helmet:[79,205,798],armor:[21,306,1238],boots:[47,155,640],ring:[96,23,320],necklace:[56,46,959]};
+const stats=x=>{const r=STAT_RATIO[x.cat],k=power(x)/(r[0]*12+r[1]*9+r[2]*1.6);return{atk:Math.round(r[0]*k),def:Math.round(r[1]*k),hp:Math.round(r[2]*k)}};
 const enhanceCost=plus=>({gold:40+plus*35,essence:2+plus*2});
 const decomposeYield=x=>({전설:42,영웅:26,희귀:14,고급:10,일반:6}[x.grade]||6)+x.plus*3;
 const isEquipped=x=>S.equipped[x.cat]===x.uid;
@@ -304,13 +307,17 @@ function renderDetail(){
   }else{
     const eq=isEquipped(x),cost=enhanceCost(x.plus),cur=byUid(S.equipped[x.cat]);
     const lack=S.gold<cost.gold||S.essence<cost.essence;
-    const dp=power(x)-power(cur),dpot=potential(x)-potential(cur);
+    const dp=power(x)-power(cur),dpot=potential(x)-potential(cur),st=stats(x),cs=stats(cur);
     const sign=v=>(v>0?'+':'')+fmt(v),cls=v=>v>0?'pos':v<0?'neg':'';
     head=`<div class="dtop"><span class="dthumb">${layer(x)}</span><span class="dmain"><span class="dname">${x.name} <em>+${x.plus}</em> · ${x.grade}</span>
-      <div class="dsub">${CAT_LABEL[x.cat]} · ${x.set}${eq?' · ✓ 장착 중':''}</div>
-      <div class="compare"><span class="lab">전투력</span><span>${fmt(power(x))}</span><span class="${cls(dp)}">${eq?'장착 중':'장착품 대비 '+sign(dp)}</span>
-      <span class="lab">강화 비용</span><span>${x.plus>=10?'최대 강화':fmt(cost.gold)+'G · 정수 '+cost.essence}</span><span></span>
-      <span class="lab">잠재(강화 제외)</span><span>${fmt(potential(x))}</span><span class="${cls(dpot)}">${eq?'—':'장착품 대비 '+sign(dpot)}</span></div></span>
+      <div class="dsub">${CAT_LABEL[x.cat]} · ${x.set}${eq?' · ✓ 장착 중':' · 비교 '+cur.name+' +'+cur.plus}</div>
+      <div class="compare"><span class="lab">공격력</span><span>${fmt(st.atk)}</span><span class="${cls(st.atk-cs.atk)}">${eq?'장착 중':sign(st.atk-cs.atk)}</span>
+      <span class="lab">방어력</span><span>${fmt(st.def)}</span><span class="${cls(st.def-cs.def)}">${eq?'':sign(st.def-cs.def)}</span>
+      <span class="lab">HP</span><span>${fmt(st.hp)}</span><span class="${cls(st.hp-cs.hp)}">${eq?'':sign(st.hp-cs.hp)}</span>
+      <span class="lab">전투력</span><span>${fmt(power(x))}</span><span class="${cls(dp)}">${eq?'':sign(dp)}</span>
+      <span class="lab">잠재(강화 제외)</span><span>${fmt(potential(x))}</span><span class="${cls(dpot)}">${eq?'—':sign(dpot)}</span>
+      <span class="lab">강화 비용</span><span>${x.plus>=10?'최대 강화':fmt(cost.gold)+'G · 정수 '+cost.essence}</span><span></span></div>
+      <div class="dsub">부가 옵션 없음 · 여명 ${set.n}/6 (2세트 공+10%·4세트 체+18% 방+10%)</div></span>
       <button class="dx" data-act="closeDetail" aria-label="상세 닫기"><span>✕</span></button></div>`;
     btns=`<div class="dbtns"><button data-act="enhance" ${x.plus>=10||lack?'disabled':''}>${x.plus>=10?'최대 강화':lack?'강화 · 부족':'강화'}</button>
       <button class="gold" data-act="equip" ${eq?'disabled':''}>${eq?'장착 중':'장착'}</button>

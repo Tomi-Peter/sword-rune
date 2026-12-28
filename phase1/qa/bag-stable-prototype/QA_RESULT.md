@@ -120,3 +120,9 @@
 - 잠재 감사: `potential=round(power*2.2/(1+0.12*plus))`, `power=round(base*(1+0.12*plus))`라 강화 배율 상쇄, 잠재≈base×2.2. `-385`는 uid50 base 4,500 잠재 9,900 vs uid25 base 4,675 잠재 10,285로 base 차이, 버그 아님. 계산 무변경, 표기만 `잠재 점수`→`잠재(강화 제외)`.
 - 검증 `qa_bag_label_fix.py`: 해상도 7종 황갈 장화·성휘의 검 상세 라벨 한 줄, 비교 표 뷰포트 내, 버튼 44px hit, 오버플로·깨진 이미지·콘솔 오류 0, 상태 전이(물약 사용/구매, 강화, 장착) 수치 일치. 결과 `label-fix-qa-result.json`.
 - Design Freeze 독립 검증기·실기기 재확인·실게임/세이브 연동: NOT_TESTED.
+
+## 상세 정보 보강 후보 (88d2b13 실기기 PASS 후)
+- 실제 스키마: data.ts 장비 atk/def/hp·setId·tier, domain.ts itemScore(atk*12+def*9+hp*1.6)·setBonusFor(여명 2세트 공격+10%, 4세트 체력+18%·방어+10%)·rollItemOptions(tier>=1만 옵션 2개). 여명 fixture는 tier 없음 → 부가 옵션 없음 명시, 가짜 옵션 생성 안 함.
+- 상세: 공격력/방어력/HP/전투력/잠재(강화 제외)/강화 비용 + 비교 대상 장비명·강화 단계 + 세트 장착 개수·효과 요약. 스탯은 카테고리별 실제 장비 비율을 itemScore로 정규화해 fixture 전투력과 일치시킴.
+- .compare 열 간격: max-content auto auto + justify start로 숫자-대비 간 과도한 빈 공간 제거, 라벨 한 줄 유지.
+- 검증: qa_bag_detail.py 해상도 7종 실제 터치 전 항목 PASS (detail-qa-result.json), 상태 전이 수치 일치. 독립 검증기·실기기 재확인·실게임 연동 NOT_TESTED.
