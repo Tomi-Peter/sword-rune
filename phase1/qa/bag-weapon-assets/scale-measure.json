@@ -1,0 +1,50 @@
+[
+  {
+    "label": "기존 검1",
+    "icon": "weapon_ice_sword",
+    "scale": 1,
+    "artwork_w_pct_slot": 71.5,
+    "artwork_h_pct_slot": 69.7,
+    "inside_slot": true
+  },
+  {
+    "label": "기존 검2",
+    "icon": "weapon_violet_sword",
+    "scale": 1,
+    "artwork_w_pct_slot": 68.3,
+    "artwork_h_pct_slot": 72.2,
+    "inside_slot": true
+  },
+  {
+    "label": "Staff 전",
+    "icon": "weapon_sprout_staff",
+    "scale": 1,
+    "artwork_w_pct_slot": 68.8,
+    "artwork_h_pct_slot": 81.4,
+    "inside_slot": true
+  },
+  {
+    "label": "Staff 후 x1.15",
+    "icon": "weapon_sprout_staff",
+    "scale": 1.15,
+    "artwork_w_pct_slot": 79.1,
+    "artwork_h_pct_slot": 93.7,
+    "inside_slot": true
+  },
+  {
+    "label": "Bow 전",
+    "icon": "weapon_wind_bow",
+    "scale": 1,
+    "artwork_w_pct_slot": 72.3,
+    "artwork_h_pct_slot": 90.5,
+    "inside_slot": true
+  },
+  {
+    "label": "Bow 후 x1.08",
+    "icon": "weapon_wind_bow",
+    "scale": 1.08,
+    "artwork_w_pct_slot": 78.0,
+    "artwork_h_pct_slot": 97.7,
+    "inside_slot": true
+  }
+]

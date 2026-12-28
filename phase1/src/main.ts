@@ -2141,8 +2141,13 @@ class GameScene extends Phaser.Scene {
     if (!def) return this.bEmptyArt();
     const frame = frameOverride ?? GRADE_B_FRAME[def.grade] ?? 'slate';
     const icon = ITEM_B_ICON[defId];
+    // Staff/Bow originals carry wider transparent margins and thinner
+    // silhouettes than the registered swords; scale only their rendering
+    // (original PNG and slot size unchanged, artwork stays inside slot).
+    const iconScale = defId === 'staff1' ? ' bAssetIcon--staff'
+      : defId === 'bow1' ? ' bAssetIcon--bow' : '';
     const inner = icon
-      ? `<img class="bAssetIcon" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
+      ? `<img class="bAssetIcon${iconScale}" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
       : `<span class="bAssetIcon bAssetSvg">${this.itemIconSvg(def.slot, def.id)}</span>`;
     return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl(frame)}" alt="" draggable="false">${inner}</span>`;
   }
