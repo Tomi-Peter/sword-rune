@@ -2047,5 +2047,11 @@ body.battle #toast{left:50%;right:auto;transform:translateX(-50%);
 .skillBtn:disabled .mp{color:#7a1f14;font-weight:900}
 .skillBtn:disabled .ic svg{stroke:#4a3a20}
 .skillBtn.noMp .mp{background:rgba(255,250,235,.75);border-radius:6px;padding:0 4px}
+/* Cooldown vs MP-short distinction: cooldown = dark overlay + remaining
+   seconds (above the disabled grayscale), MP-short = red MP chip.
+   Both can show together when MP is short during cooldown. */
+.skillBtn.onCooldown .cd{background:rgba(16,24,48,.72);color:#ffe9b0;text-shadow:0 1px 3px #000}
+.skillBtn.noMp:not(.onCooldown){border-color:#b0413e}
+.skillBtn.noMp .mp{color:#a01c10}
 .skillBtn.potionBtn:disabled{opacity:.94;filter:grayscale(.4) brightness(1.05)}
 </style>

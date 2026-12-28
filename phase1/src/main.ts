@@ -4835,8 +4835,14 @@ class GameScene extends Phaser.Scene {
       const cdEl = btn.querySelector('.cd') as HTMLElement;
       cdEl.style.display = cd > 0 ? 'flex' : 'none';
       cdEl.textContent = cd > 0 ? String(Math.ceil(cd)) : '';
-      btn.disabled = this.save.mp < sk.mp;
+      // Disabled iff MP short OR cooldown running (matches queueSkill
+      // guards, which stay as the logic layer). Visual states differ:
+      // .noMp flags the MP cost, .onCooldown keeps the dark .cd overlay
+      // with remaining seconds; both classes can apply at once.
+      btn.disabled = this.save.mp < sk.mp || cd > 0;
       btn.classList.toggle('noMp', this.save.mp < sk.mp);
+      btn.classList.toggle('onCooldown', cd > 0);
+      btn.setAttribute('aria-disabled', String(btn.disabled));
       btn.classList.toggle('queued', this.queuedSkill === sk.id);
     }
     const basic = document.getElementById('skill-basic');

@@ -1,9 +1,9 @@
 {
  "task": "전투 스킬 버튼 활성/비활성 vs 실제 MP·쿨다운 조건 검증 (r130 dist)",
- "generatedAt": "2026-12-28T11:27:51.342712+09:00",
+ "generatedAt": "2026-12-28T11:38:12.926469+09:00",
  "dist": "/home/hatch/workspace/sword-rune/phase1/dist",
  "viewport": "390x844",
- "url": "http://127.0.0.1:43489/index.html?qa=1&skillbtn=verify",
+ "url": "http://127.0.0.1:41829/index.html?qa=1&skillbtn=verify",
  "criterion": {
   "usable": "mp >= mpCost AND cooldownRemaining <= 0",
   "expectedDisabled": "NOT usable (MP 부족 OR 쿨다운 중이면 disabled)",
@@ -268,15 +268,15 @@
    "mpCost": 8,
    "cooldownDef": 6,
    "cooldownRemaining": 3.2,
-   "actualDisabled": false,
+   "actualDisabled": true,
    "noMp": false,
    "queuedClass": false,
-   "classes": "skillBtn",
+   "classes": "skillBtn onCooldown",
    "cdDisplay": "flex",
    "cdText": "4",
-   "opacity": "1",
-   "filter": "none",
-   "cursor": "pointer",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
    "text": "회전베기 / MP 8 / 4",
    "mpSufficient": true,
    "cooldownReady": false,
@@ -286,11 +286,11 @@
     "text": "4"
    },
    "subchecks": {
-    "disabledMatchesMpAndCooldown": false,
+    "disabledMatchesMpAndCooldown": true,
     "cdOverlayMatches": true,
     "noMpMatches": true
    },
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   {
    "id": "C-heavy",
@@ -301,15 +301,15 @@
    "mpCost": 6,
    "cooldownDef": 5,
    "cooldownRemaining": 3.2,
-   "actualDisabled": false,
+   "actualDisabled": true,
    "noMp": false,
    "queuedClass": false,
-   "classes": "skillBtn",
+   "classes": "skillBtn onCooldown",
    "cdDisplay": "flex",
    "cdText": "4",
-   "opacity": "1",
-   "filter": "none",
-   "cursor": "pointer",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
    "text": "룬강타 / MP 6 / 4",
    "mpSufficient": true,
    "cooldownReady": false,
@@ -319,11 +319,11 @@
     "text": "4"
    },
    "subchecks": {
-    "disabledMatchesMpAndCooldown": false,
+    "disabledMatchesMpAndCooldown": true,
     "cdOverlayMatches": true,
     "noMpMatches": true
    },
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   {
    "id": "C-heal",
@@ -334,15 +334,15 @@
    "mpCost": 12,
    "cooldownDef": 10,
    "cooldownRemaining": 3.2,
-   "actualDisabled": false,
+   "actualDisabled": true,
    "noMp": false,
    "queuedClass": false,
-   "classes": "skillBtn",
+   "classes": "skillBtn onCooldown",
    "cdDisplay": "flex",
    "cdText": "4",
-   "opacity": "1",
-   "filter": "none",
-   "cursor": "pointer",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
    "text": "새벽의빛 / MP 12 / 4",
    "mpSufficient": true,
    "cooldownReady": false,
@@ -352,11 +352,11 @@
     "text": "4"
    },
    "subchecks": {
-    "disabledMatchesMpAndCooldown": false,
+    "disabledMatchesMpAndCooldown": true,
     "cdOverlayMatches": true,
     "noMpMatches": true
    },
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   {
    "id": "D-whirl",
@@ -370,7 +370,7 @@
    "actualDisabled": true,
    "noMp": true,
    "queuedClass": false,
-   "classes": "skillBtn noMp",
+   "classes": "skillBtn onCooldown noMp",
    "cdDisplay": "flex",
    "cdText": "4",
    "opacity": "0.94",
@@ -403,7 +403,7 @@
    "actualDisabled": true,
    "noMp": true,
    "queuedClass": false,
-   "classes": "skillBtn noMp",
+   "classes": "skillBtn onCooldown noMp",
    "cdDisplay": "flex",
    "cdText": "4",
    "opacity": "0.94",
@@ -436,7 +436,7 @@
    "actualDisabled": true,
    "noMp": true,
    "queuedClass": false,
-   "classes": "skillBtn noMp",
+   "classes": "skillBtn onCooldown noMp",
    "cdDisplay": "flex",
    "cdText": "4",
    "opacity": "0.94",
@@ -664,15 +664,15 @@
    "mpCost": 8,
    "cooldownDef": 6,
    "cooldownRemaining": 0.25,
-   "actualDisabled": false,
+   "actualDisabled": true,
    "noMp": false,
    "queuedClass": false,
-   "classes": "skillBtn",
+   "classes": "skillBtn onCooldown",
    "cdDisplay": "flex",
    "cdText": "1",
-   "opacity": "1",
-   "filter": "none",
-   "cursor": "pointer",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
    "text": "회전베기 / MP 8 / 1",
    "mpSufficient": true,
    "cooldownReady": false,
@@ -682,11 +682,11 @@
     "text": "1"
    },
    "subchecks": {
-    "disabledMatchesMpAndCooldown": false,
+    "disabledMatchesMpAndCooldown": true,
     "cdOverlayMatches": true,
     "noMpMatches": true
    },
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   {
    "id": "F-expiry-after-whirl",
@@ -734,15 +734,15 @@
    "mpCost": 12,
    "cooldownDef": 10,
    "cooldownRemaining": 9.799999999999997,
-   "actualDisabled": false,
+   "actualDisabled": true,
    "noMp": false,
    "queuedClass": false,
-   "classes": "skillBtn",
+   "classes": "skillBtn onCooldown",
    "cdDisplay": "flex",
    "cdText": "10",
-   "opacity": "1",
-   "filter": "none",
-   "cursor": "pointer",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
    "text": "새벽의빛 / MP 12 / 10",
    "queuedSkill": null,
    "inBattle": true,
@@ -756,11 +756,11 @@
     "text": "10"
    },
    "subchecks": {
-    "disabledMatchesMpAndCooldown": false,
+    "disabledMatchesMpAndCooldown": true,
     "cdOverlayMatches": true,
     "noMpMatches": true
    },
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "naturalCast": {
     "mpBeforeCast": 100,
     "queuedBeforeCast": null,
@@ -782,11 +782,11 @@
    "id": "CLICK-cooldown",
    "condition": "MP충분+쿨다운중 실제클릭시도→큐등록거부",
    "verdict": "PASS",
-   "actualDisabled": false,
-   "realClickDelivered": true,
-   "clickError": null,
+   "actualDisabled": true,
+   "realClickDelivered": false,
+   "clickError": "playwright click timed out (button not enabled/actionable)",
    "queuedSkill": null,
-   "toast": "회전 베기 재사용 대기 중"
+   "toast": ""
   },
   {
    "id": "CLICK-noMp",
@@ -796,7 +796,7 @@
    "realClickDelivered": false,
    "clickError": "playwright click timed out (button not enabled/actionable)",
    "queuedSkill": null,
-   "toast": ""
+   "toast": "품질을 낮췄다 (설정에서 변경 가능)"
   },
   {
    "id": "GUARD-cooldown",
@@ -823,8 +823,8 @@
  "summary": {
   "stateCases": {
    "total": 21,
-   "pass": 16,
-   "fail": 5
+   "pass": 21,
+   "fail": 0
   },
   "clickCases": {
    "total": 6,
@@ -844,8 +844,8 @@
    },
    "MP충분+쿨다운중(3.2s)": {
     "total": 3,
-    "pass": 0,
-    "fail": 3
+    "pass": 3,
+    "fail": 0
    },
    "MP부족(mp=0)+쿨다운중(3.2s)": {
     "total": 3,
@@ -884,8 +884,8 @@
    },
    "MP충분+쿨다운종료직전(0.25s)": {
     "total": 1,
-    "pass": 0,
-    "fail": 1
+    "pass": 1,
+    "fail": 0
    },
    "MP충분+쿨다운실제종료후": {
     "total": 1,
@@ -894,14 +894,14 @@
    },
    "실제시전직후 MP충분+쿨다운중(자연발생)": {
     "total": 1,
-    "pass": 0,
-    "fail": 1
+    "pass": 1,
+    "fail": 0
    }
   },
   "subchecks": {
    "disabledMatchesMpAndCooldown": {
-    "pass": 16,
-    "fail": 5
+    "pass": 21,
+    "fail": 0
    },
    "cdOverlayMatches": {
     "pass": 21,
@@ -914,7 +914,7 @@
   },
   "consoleErrors": [],
   "requestFailures": [],
-  "overall": "FAIL"
+  "overall": "PASS"
  },
  "screenshots": [
   "skill-button-mp0-disabled-390x844.png",
