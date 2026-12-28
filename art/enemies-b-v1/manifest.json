@@ -1,0 +1,2763 @@
+{
+  "version": "1.0-draft",
+  "status": "PENDING_VISUAL_AND_IN_GAME_APPROVAL",
+  "basedOnR126DeploymentCommit": "9d9dd1c19ed6473be48c3e5c4c322a82e1924c1f",
+  "count": 96,
+  "normalCount": 81,
+  "bossCount": 15,
+  "sourceSheets": [
+    {
+      "batch": 0,
+      "sha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "width": 1448,
+      "height": 1086,
+      "sourceNote": "Generated atlas; final individual PNGs are stored in sprites/."
+    },
+    {
+      "batch": 1,
+      "sha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "width": 1448,
+      "height": 1086,
+      "sourceNote": "Generated atlas; final individual PNGs are stored in sprites/."
+    },
+    {
+      "batch": 2,
+      "sha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "width": 1448,
+      "height": 1086,
+      "sourceNote": "Generated atlas; final individual PNGs are stored in sprites/."
+    },
+    {
+      "batch": 3,
+      "sha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "width": 1448,
+      "height": 1086,
+      "sourceNote": "Generated atlas; final individual PNGs are stored in sprites/."
+    },
+    {
+      "batch": 4,
+      "sha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "width": 1448,
+      "height": 1086,
+      "sourceNote": "Generated atlas; final individual PNGs are stored in sprites/."
+    },
+    {
+      "batch": 5,
+      "sha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "width": 1448,
+      "height": 1086,
+      "sourceNote": "Generated atlas; final individual PNGs are stored in sprites/."
+    },
+    {
+      "batch": 6,
+      "sha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "width": 1448,
+      "height": 1086,
+      "sourceNote": "Generated atlas; final individual PNGs are stored in sprites/."
+    },
+    {
+      "batch": 7,
+      "sha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "width": 1448,
+      "height": 1086,
+      "sourceNote": "Generated atlas; final individual PNGs are stored in sprites/."
+    },
+    {
+      "batch": 8,
+      "sha256": "9563a637568bcfacb0527112c009c40b77c6ada459be249211f7bcdeeb054151",
+      "width": 1536,
+      "height": 1024,
+      "sourceNote": "Generated atlas; final individual PNGs are stored in sprites/."
+    }
+  ],
+  "sprites": [
+    {
+      "id": "slime",
+      "name": "이끼 슬라임",
+      "region": "meadow",
+      "level": 1,
+      "boss": false,
+      "existingSpriteKey": "foe-slime-b",
+      "originalR126Sha256": "87d1ddf8ecda9a0fd6338b512760850c037408128e324cc8c8f73107600ed0c9",
+      "replacement": "sprites/slime.png",
+      "width": 420,
+      "height": 378,
+      "format": "PNG RGBA",
+      "sha256": "a65cdbef36f16fbd4a63534b907198d0cabd359c639fd8280d1515ef82889d44",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 29,
+        "y": 64,
+        "width": 318,
+        "height": 285
+      },
+      "primaryOpaqueBounds": {
+        "x": 39,
+        "y": 74,
+        "width": 298,
+        "height": 265
+      }
+    },
+    {
+      "id": "shroom",
+      "name": "버섯 요정",
+      "region": "meadow",
+      "level": 3,
+      "boss": false,
+      "existingSpriteKey": "foe-shroom-b",
+      "originalR126Sha256": "33a36e2ea189da2a10e6c34565f8d350eb65adba7fecd4565ba976e960d5a1d6",
+      "replacement": "sprites/shroom.png",
+      "width": 420,
+      "height": 399,
+      "format": "PNG RGBA",
+      "sha256": "8ff5cb0964ee3f3b7b3f08a7c593f567914868abfe7accb7ff5abd6171ce3b84",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 362,
+        "y": 37,
+        "width": 331,
+        "height": 314
+      },
+      "primaryOpaqueBounds": {
+        "x": 372,
+        "y": 47,
+        "width": 311,
+        "height": 294
+      }
+    },
+    {
+      "id": "wolf",
+      "name": "초원 늑대",
+      "region": "meadow",
+      "level": 5,
+      "boss": false,
+      "existingSpriteKey": "foe-wolf-b",
+      "originalR126Sha256": "74d02d8156a78e9dd4fab8d7899928ec38207fd5cbb650d82e312a73badb40aa",
+      "replacement": "sprites/wolf.png",
+      "width": 420,
+      "height": 353,
+      "format": "PNG RGBA",
+      "sha256": "071b73fe3137f3bb549c5629af72ef4c3f9626cc66997da2a4df3b74b53acb62",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 693,
+        "y": 66,
+        "width": 341,
+        "height": 285
+      },
+      "primaryOpaqueBounds": {
+        "x": 703,
+        "y": 76,
+        "width": 321,
+        "height": 265
+      }
+    },
+    {
+      "id": "boss",
+      "name": "등대 수호자 엔트",
+      "region": "meadow",
+      "level": 9,
+      "boss": true,
+      "existingSpriteKey": "boss-ent-b",
+      "originalR126Sha256": "6d4a5c0aed56db5a3f7979588eabdeb6133867891e3b7586a651d4c85f24449a",
+      "replacement": "sprites/boss.png",
+      "width": 420,
+      "height": 376,
+      "format": "PNG RGBA",
+      "sha256": "e8508262d041f75883b20c23a92bd06f1623c905a31b84288fe4f03edb53daed",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 1059,
+        "y": 6,
+        "width": 389,
+        "height": 347
+      },
+      "primaryOpaqueBounds": {
+        "x": 1069,
+        "y": 16,
+        "width": 370,
+        "height": 327
+      }
+    },
+    {
+      "id": "forestPlant",
+      "name": "숲 식인꽃",
+      "region": "forest",
+      "level": 10,
+      "boss": false,
+      "existingSpriteKey": "foe-forest-plant",
+      "originalR126Sha256": "a8ff2180f942df28226d0604492ae15d7b226c4867bc76b4536d9fd38c5362b6",
+      "replacement": "sprites/forestPlant.png",
+      "width": 420,
+      "height": 399,
+      "format": "PNG RGBA",
+      "sha256": "6b9ffc8b7527a444d7b195a095d2619aa39750aeb7a9d8c57056878a7744ce80",
+      "sourceAtlasBatch": 1,
+      "sourceAtlasSha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "sourceCrop": {
+        "x": 391,
+        "y": 33,
+        "width": 324,
+        "height": 307
+      },
+      "primaryOpaqueBounds": {
+        "x": 401,
+        "y": 43,
+        "width": 304,
+        "height": 287
+      }
+    },
+    {
+      "id": "forestGoblin",
+      "name": "숲 고블린",
+      "region": "forest",
+      "level": 11,
+      "boss": false,
+      "existingSpriteKey": "foe-goblin-b",
+      "originalR126Sha256": "75c565c6e0789a572d7d3acd12656ddda2984fef57cd869c41cb1021cd880bdf",
+      "replacement": "sprites/forestGoblin.png",
+      "width": 420,
+      "height": 387,
+      "format": "PNG RGBA",
+      "sha256": "17200bdc61715a710419fb25f7c143075cadf48445ef9180fa2b0a620ddcd77e",
+      "sourceAtlasBatch": 1,
+      "sourceAtlasSha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "sourceCrop": {
+        "x": 742,
+        "y": 55,
+        "width": 309,
+        "height": 284
+      },
+      "primaryOpaqueBounds": {
+        "x": 752,
+        "y": 65,
+        "width": 289,
+        "height": 264
+      }
+    },
+    {
+      "id": "forestWolf",
+      "name": "그림자 늑대",
+      "region": "forest",
+      "level": 12,
+      "boss": false,
+      "existingSpriteKey": "foe-forest-wolf",
+      "originalR126Sha256": "03b2bad0ba45e980496fe24ad727c9603d5b9d3f00cd705e374e9b444393746a",
+      "replacement": "sprites/forestWolf.png",
+      "width": 420,
+      "height": 366,
+      "format": "PNG RGBA",
+      "sha256": "f6fc33cbce6e44bc72878c72cd427edde11d6108dac45705aa366f58958407e1",
+      "sourceAtlasBatch": 1,
+      "sourceAtlasSha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "sourceCrop": {
+        "x": 373,
+        "y": 398,
+        "width": 339,
+        "height": 294
+      },
+      "primaryOpaqueBounds": {
+        "x": 383,
+        "y": 408,
+        "width": 319,
+        "height": 274
+      }
+    },
+    {
+      "id": "forestBoss",
+      "name": "숲의 고대 엔트",
+      "region": "forest",
+      "level": 13,
+      "boss": true,
+      "existingSpriteKey": "boss-forest-ent",
+      "originalR126Sha256": "4938d4f6dd5f56c482c2b11d7c14a04ef34392490d32ea56a355682cdc13c470",
+      "replacement": "sprites/forestBoss.png",
+      "width": 420,
+      "height": 383,
+      "format": "PNG RGBA",
+      "sha256": "4e13ead96d2d8c6df207b609a1922008626e89a1d894ee858ee0d4c0104e63d8",
+      "sourceAtlasBatch": 1,
+      "sourceAtlasSha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "sourceCrop": {
+        "x": 729,
+        "y": 380,
+        "width": 356,
+        "height": 324
+      },
+      "primaryOpaqueBounds": {
+        "x": 739,
+        "y": 390,
+        "width": 336,
+        "height": 304
+      }
+    },
+    {
+      "id": "desertGoblin",
+      "name": "모래 고블린",
+      "region": "desert",
+      "level": 20,
+      "boss": false,
+      "existingSpriteKey": "foe-desert-bandit",
+      "originalR126Sha256": "80ddbf2bddaf3ac04a58a5877aedd9593ea4cfa67f014b3966774b86c0d62faf",
+      "replacement": "sprites/desertGoblin.png",
+      "width": 420,
+      "height": 362,
+      "format": "PNG RGBA",
+      "sha256": "2f9df6047e3f424f9c16c14a96513a39cc403c1518ed4a0de60ae36035a05143",
+      "sourceAtlasBatch": 1,
+      "sourceAtlasSha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "sourceCrop": {
+        "x": 1088,
+        "y": 402,
+        "width": 340,
+        "height": 292
+      },
+      "primaryOpaqueBounds": {
+        "x": 1098,
+        "y": 412,
+        "width": 320,
+        "height": 272
+      }
+    },
+    {
+      "id": "desertSkeleton",
+      "name": "유적 해골병",
+      "region": "desert",
+      "level": 21,
+      "boss": false,
+      "existingSpriteKey": "foe-desert-mummy",
+      "originalR126Sha256": "0f311e6baa60b9b64c832b1983667c9f12db4da431cd5972bb3482a490204043",
+      "replacement": "sprites/desertSkeleton.png",
+      "width": 420,
+      "height": 416,
+      "format": "PNG RGBA",
+      "sha256": "acc0510bde7fbaaef1e8c504e75b810957196deae4b8fe800e76673c04432434",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 356,
+        "y": 372,
+        "width": 333,
+        "height": 330
+      },
+      "primaryOpaqueBounds": {
+        "x": 366,
+        "y": 382,
+        "width": 313,
+        "height": 310
+      }
+    },
+    {
+      "id": "desertPlant",
+      "name": "선인장 식인꽃",
+      "region": "desert",
+      "level": 22,
+      "boss": false,
+      "existingSpriteKey": "foe-desert-scarab",
+      "originalR126Sha256": "80f44fe69e343d19c906f041b58d89fbd9690fb6a37366687666005d5b200d60",
+      "replacement": "sprites/desertPlant.png",
+      "width": 420,
+      "height": 395,
+      "format": "PNG RGBA",
+      "sha256": "61d10a8beae60204dc1a9a1dd49cea8238fb30c813d252473459d3c350d6ccb5",
+      "sourceAtlasBatch": 1,
+      "sourceAtlasSha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "sourceCrop": {
+        "x": 739,
+        "y": 743,
+        "width": 328,
+        "height": 308
+      },
+      "primaryOpaqueBounds": {
+        "x": 749,
+        "y": 753,
+        "width": 308,
+        "height": 288
+      }
+    },
+    {
+      "id": "desertBoss",
+      "name": "모래무덤 리치",
+      "region": "desert",
+      "level": 23,
+      "boss": true,
+      "existingSpriteKey": "boss-dune-lich",
+      "originalR126Sha256": "efa6f1e7f2db1acc0b95c69a076623d81405792878abba580f1267b07f9f7445",
+      "replacement": "sprites/desertBoss.png",
+      "width": 420,
+      "height": 405,
+      "format": "PNG RGBA",
+      "sha256": "093938e58300d4b7c18331b5a65e74c44dae83182c3131cbdeeba0d7e97dd50c",
+      "sourceAtlasBatch": 1,
+      "sourceAtlasSha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "sourceCrop": {
+        "x": 1086,
+        "y": 729,
+        "width": 352,
+        "height": 339
+      },
+      "primaryOpaqueBounds": {
+        "x": 1096,
+        "y": 739,
+        "width": 332,
+        "height": 319
+      }
+    },
+    {
+      "id": "snowWolf",
+      "name": "설원 늑대",
+      "region": "snow",
+      "level": 30,
+      "boss": false,
+      "existingSpriteKey": "foe-frost-fox",
+      "originalR126Sha256": "69630ead70b25240988d10424df2e4a28e5390c03c45ae4d9e3aba31c77dcec4",
+      "replacement": "sprites/snowWolf.png",
+      "width": 420,
+      "height": 385,
+      "format": "PNG RGBA",
+      "sha256": "7704b640c9104334644af703db589380782dc01d4a7b4d65e0a0095f5a6b38e9",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 42,
+        "y": 54,
+        "width": 304,
+        "height": 278
+      },
+      "primaryOpaqueBounds": {
+        "x": 52,
+        "y": 64,
+        "width": 284,
+        "height": 258
+      }
+    },
+    {
+      "id": "snowSkeleton",
+      "name": "얼어붙은 해골병",
+      "region": "snow",
+      "level": 31,
+      "boss": false,
+      "existingSpriteKey": "foe-snow-yeti",
+      "originalR126Sha256": "9d5c6e8835c7d2a63299440dd39b1aef56b7aabe20aa490dd8261ec2e629d2e9",
+      "replacement": "sprites/snowSkeleton.png",
+      "width": 411,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "84b79bb1d0a625f1f483d7aad0f1f5d334c95b6a19c4c8a46bf56e874789a680",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 1077,
+        "y": 355,
+        "width": 341,
+        "height": 349
+      },
+      "primaryOpaqueBounds": {
+        "x": 1087,
+        "y": 365,
+        "width": 321,
+        "height": 329
+      }
+    },
+    {
+      "id": "snowShroom",
+      "name": "서리 버섯 요정",
+      "region": "snow",
+      "level": 32,
+      "boss": false,
+      "existingSpriteKey": "foe-glacier-bat",
+      "originalR126Sha256": "6c523db9b0f1cc9676bccf92084710dbc292bb0cbb15c402b78d5bbf86bec402",
+      "replacement": "sprites/snowShroom.png",
+      "width": 412,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "3e90b0e669e092721713605502a2c6d167baa62822150d2d1ec1654947a10c3f",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 706,
+        "y": 365,
+        "width": 332,
+        "height": 339
+      },
+      "primaryOpaqueBounds": {
+        "x": 716,
+        "y": 375,
+        "width": 312,
+        "height": 319
+      }
+    },
+    {
+      "id": "snowBoss",
+      "name": "빙결 골렘",
+      "region": "snow",
+      "level": 33,
+      "boss": true,
+      "existingSpriteKey": "boss-frost-giant",
+      "originalR126Sha256": "ae1aa408a544411caeef785be02dcc0990014df496b49eb9dbc2f393165ddd40",
+      "replacement": "sprites/snowBoss.png",
+      "width": 420,
+      "height": 395,
+      "format": "PNG RGBA",
+      "sha256": "bbc63edd5171e0d0ecce6a18df7a64999674c0f537abb51b227ce12f94478e1d",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 31,
+        "y": 381,
+        "width": 342,
+        "height": 321
+      },
+      "primaryOpaqueBounds": {
+        "x": 41,
+        "y": 391,
+        "width": 322,
+        "height": 301
+      }
+    },
+    {
+      "id": "dungeonSkeleton",
+      "name": "심연 해골기사",
+      "region": "dungeon",
+      "level": 40,
+      "boss": false,
+      "existingSpriteKey": "foe-chain-knight",
+      "originalR126Sha256": "c3d930157b693054e88c3f3118c53cb869bae05d5cab202c6898ddd0c20b5971",
+      "replacement": "sprites/dungeonSkeleton.png",
+      "width": 420,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "fac463082268b1a7892f8122ca6be0e7aabfc1dd6c9b389dc591a76276dfca80",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 391,
+        "y": 388,
+        "width": 314,
+        "height": 314
+      },
+      "primaryOpaqueBounds": {
+        "x": 401,
+        "y": 398,
+        "width": 294,
+        "height": 294
+      }
+    },
+    {
+      "id": "dungeonGoblin",
+      "name": "룬 고블린",
+      "region": "dungeon",
+      "level": 41,
+      "boss": false,
+      "existingSpriteKey": "foe-abyss-gargoyle",
+      "originalR126Sha256": "b62e4a31a99931f72f2bb2c4d30374cc6bef0ac18f0cd30baf9ad802e886eefb",
+      "replacement": "sprites/dungeonGoblin.png",
+      "width": 420,
+      "height": 359,
+      "format": "PNG RGBA",
+      "sha256": "e3859cb4c681f4a5644e91b1a60d0c48aac8c0ea0cf14a7777de2c77d7f7e4a5",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 1090,
+        "y": 417,
+        "width": 328,
+        "height": 279
+      },
+      "primaryOpaqueBounds": {
+        "x": 1100,
+        "y": 427,
+        "width": 308,
+        "height": 259
+      }
+    },
+    {
+      "id": "dungeonPlant",
+      "name": "심연 식인꽃",
+      "region": "dungeon",
+      "level": 42,
+      "boss": false,
+      "existingSpriteKey": "foe-gaze-horror",
+      "originalR126Sha256": "8ff2e92ebae3880e71ab2607d9db1b249408d3d329fbc9f71f1c5abcd08d5267",
+      "replacement": "sprites/dungeonPlant.png",
+      "width": 420,
+      "height": 408,
+      "format": "PNG RGBA",
+      "sha256": "e1c02364e2efed96be4da242ade3d456b348fb0346f9e0ed5b138e726699c8ef",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 6,
+        "y": 734,
+        "width": 344,
+        "height": 334
+      },
+      "primaryOpaqueBounds": {
+        "x": 16,
+        "y": 744,
+        "width": 324,
+        "height": 314
+      }
+    },
+    {
+      "id": "dungeonBoss",
+      "name": "심연의 룬 군주",
+      "region": "dungeon",
+      "level": 44,
+      "boss": true,
+      "existingSpriteKey": "boss-abyss-lord",
+      "originalR126Sha256": "3bb3156ed7130a8158a695b139dcabceeef689a632e36e5252c3915281837d89",
+      "replacement": "sprites/dungeonBoss.png",
+      "width": 420,
+      "height": 370,
+      "format": "PNG RGBA",
+      "sha256": "6bf37f88b2f5a99a0c97421a02a8e2409876d2bc3c31b69faf670941ea12e1e3",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 1059,
+        "y": 732,
+        "width": 369,
+        "height": 324
+      },
+      "primaryOpaqueBounds": {
+        "x": 1069,
+        "y": 742,
+        "width": 349,
+        "height": 304
+      }
+    },
+    {
+      "id": "canyonGoblin",
+      "name": "협곡 약탈자",
+      "region": "canyon",
+      "level": 49,
+      "boss": false,
+      "existingSpriteKey": "foe-canyon-lizard",
+      "originalR126Sha256": "eb81bdf52a83172cc7f4b703661f2c256e160a1012f6071a1ee0b2295a2a1c16",
+      "replacement": "sprites/canyonGoblin.png",
+      "width": 420,
+      "height": 371,
+      "format": "PNG RGBA",
+      "sha256": "314da4a6b3cb11391c615c605e935fa3350ef95569ef36e155dc644188775158",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 39,
+        "y": 52,
+        "width": 330,
+        "height": 290
+      },
+      "primaryOpaqueBounds": {
+        "x": 49,
+        "y": 62,
+        "width": 310,
+        "height": 270
+      }
+    },
+    {
+      "id": "canyonSkeleton",
+      "name": "협곡 룬 기사",
+      "region": "canyon",
+      "level": 51,
+      "boss": false,
+      "existingSpriteKey": "foe-rock-harpy",
+      "originalR126Sha256": "fe3a584dd4ee52b9d3f482b2be090b9c5f743d5ea5489f78233df8f31c4a1d7c",
+      "replacement": "sprites/canyonSkeleton.png",
+      "width": 420,
+      "height": 413,
+      "format": "PNG RGBA",
+      "sha256": "7eef0ab8ed35e8684d5e25223cda4880e0f647768e1bbe3159626b94cbbe74b5",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 392,
+        "y": 40,
+        "width": 311,
+        "height": 306
+      },
+      "primaryOpaqueBounds": {
+        "x": 402,
+        "y": 50,
+        "width": 291,
+        "height": 286
+      }
+    },
+    {
+      "id": "canyonPlant",
+      "name": "붉은 룬 식인꽃",
+      "region": "canyon",
+      "level": 52,
+      "boss": false,
+      "existingSpriteKey": "foe-magma-beetle",
+      "originalR126Sha256": "6ec279f0a95b8839b7dbe5ab2591669127cdf6ec707475c0445ccfe8f4c13b61",
+      "replacement": "sprites/canyonPlant.png",
+      "width": 420,
+      "height": 395,
+      "format": "PNG RGBA",
+      "sha256": "7f085a8b429edc9f37d41a0cb7401c08c72018ce43abd9cab3c6181145dab952",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 387,
+        "y": 387,
+        "width": 320,
+        "height": 300
+      },
+      "primaryOpaqueBounds": {
+        "x": 397,
+        "y": 397,
+        "width": 300,
+        "height": 280
+      }
+    },
+    {
+      "id": "canyonBoss",
+      "name": "협곡의 룬 거신",
+      "region": "canyon",
+      "level": 54,
+      "boss": true,
+      "existingSpriteKey": "boss-canyon-titan",
+      "originalR126Sha256": "937e574232fd0aa0ad72b7ee33b036685d33158b2b16cac706d90f1d32775c84",
+      "replacement": "sprites/canyonBoss.png",
+      "width": 420,
+      "height": 383,
+      "format": "PNG RGBA",
+      "sha256": "aa91778cd05fc61c9877a54a7a572a76bcac3551dd2d2067014d19c54d2cac07",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 720,
+        "y": 371,
+        "width": 360,
+        "height": 327
+      },
+      "primaryOpaqueBounds": {
+        "x": 730,
+        "y": 381,
+        "width": 340,
+        "height": 307
+      }
+    },
+    {
+      "id": "ruinsSkeleton",
+      "name": "황혼 기사 망령",
+      "region": "ruins",
+      "level": 59,
+      "boss": false,
+      "existingSpriteKey": "foe-armor-wraith",
+      "originalR126Sha256": "c398dc1b6b837a50512dc5a94b2a39fd5097034d3cf228d08f88c6a9f66a8f37",
+      "replacement": "sprites/ruinsSkeleton.png",
+      "width": 420,
+      "height": 364,
+      "format": "PNG RGBA",
+      "sha256": "704694c3bca775fb3d63a61f5970b9bec16bde3446788cfe221c7cfd2e924678",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 1092,
+        "y": 393,
+        "width": 340,
+        "height": 293
+      },
+      "primaryOpaqueBounds": {
+        "x": 1102,
+        "y": 403,
+        "width": 320,
+        "height": 273
+      }
+    },
+    {
+      "id": "ruinsGoblin",
+      "name": "폐허 약탈자",
+      "region": "ruins",
+      "level": 61,
+      "boss": false,
+      "existingSpriteKey": "foe-raven-knight",
+      "originalR126Sha256": "6b682a5967e773ca2070ae1b480ac182f79a222734576a1176f3d2b5076468b5",
+      "replacement": "sprites/ruinsGoblin.png",
+      "width": 420,
+      "height": 369,
+      "format": "PNG RGBA",
+      "sha256": "fc9d8f6a4841a66f27649245bd87ff80cf7a820d4b4f6a2100d4470bb2556b83",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 385,
+        "y": 761,
+        "width": 326,
+        "height": 285
+      },
+      "primaryOpaqueBounds": {
+        "x": 395,
+        "y": 771,
+        "width": 306,
+        "height": 265
+      }
+    },
+    {
+      "id": "ruinsPlant",
+      "name": "황혼 룬 식인꽃",
+      "region": "ruins",
+      "level": 62,
+      "boss": false,
+      "existingSpriteKey": "foe-broken-bell",
+      "originalR126Sha256": "ba9ebd68b02b02b9f06803c4a0fd477c67cb6b05fbb0c509099b74879ba1451a",
+      "replacement": "sprites/ruinsPlant.png",
+      "width": 420,
+      "height": 386,
+      "format": "PNG RGBA",
+      "sha256": "0f1713b2c96bc45e0c334ffd100532a116ad433747421a619416bc3032c66551",
+      "sourceAtlasBatch": 4,
+      "sourceAtlasSha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "sourceCrop": {
+        "x": 385,
+        "y": 58,
+        "width": 310,
+        "height": 284
+      },
+      "primaryOpaqueBounds": {
+        "x": 395,
+        "y": 68,
+        "width": 290,
+        "height": 264
+      }
+    },
+    {
+      "id": "forestShroom",
+      "name": "안개 버섯 요정",
+      "region": "forest",
+      "level": 11,
+      "boss": false,
+      "existingSpriteKey": "foe-forest-shroom",
+      "originalR126Sha256": "c0b82e6fc1a2888c6970144c30217b3221cb7727bf020183b846b5c6a5c744f1",
+      "replacement": "sprites/forestShroom.png",
+      "width": 420,
+      "height": 387,
+      "format": "PNG RGBA",
+      "sha256": "8651989ea065b3ad96e74891278a09771230da36d95148555ae1e445b4ecb5f3",
+      "sourceAtlasBatch": 1,
+      "sourceAtlasSha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "sourceCrop": {
+        "x": 1088,
+        "y": 34,
+        "width": 335,
+        "height": 308
+      },
+      "primaryOpaqueBounds": {
+        "x": 1098,
+        "y": 44,
+        "width": 315,
+        "height": 288
+      }
+    },
+    {
+      "id": "desertWolf",
+      "name": "사막 늑대",
+      "region": "desert",
+      "level": 21,
+      "boss": false,
+      "existingSpriteKey": "foe-desert-scorpion",
+      "originalR126Sha256": "c1507836071fdb9848c6440d5394cae9f36da245460ed2c6be9ee5a2fdc1bd48",
+      "replacement": "sprites/desertWolf.png",
+      "width": 420,
+      "height": 350,
+      "format": "PNG RGBA",
+      "sha256": "58be796d5436146e10766ecf533ff4554363b6b807758dd0d04bf4922f9c19b1",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 2,
+        "y": 415,
+        "width": 342,
+        "height": 283
+      },
+      "primaryOpaqueBounds": {
+        "x": 12,
+        "y": 425,
+        "width": 322,
+        "height": 263
+      }
+    },
+    {
+      "id": "desertShroom",
+      "name": "모래 버섯 요정",
+      "region": "desert",
+      "level": 20,
+      "boss": false,
+      "existingSpriteKey": "foe-desert-sand-spirit",
+      "originalR126Sha256": "f4e9918365fb539cce3899c67aa0f9a4ce2b284ed7b708aa4d7702925a03a8a2",
+      "replacement": "sprites/desertShroom.png",
+      "width": 420,
+      "height": 401,
+      "format": "PNG RGBA",
+      "sha256": "e2435f27441fd06ee784d7efa16ac8d22852fb152784b18a5b0ce97673ac4716",
+      "sourceAtlasBatch": 1,
+      "sourceAtlasSha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "sourceCrop": {
+        "x": 31,
+        "y": 747,
+        "width": 316,
+        "height": 301
+      },
+      "primaryOpaqueBounds": {
+        "x": 41,
+        "y": 757,
+        "width": 296,
+        "height": 281
+      }
+    },
+    {
+      "id": "snowGoblin",
+      "name": "설원 약탈자",
+      "region": "snow",
+      "level": 31,
+      "boss": false,
+      "existingSpriteKey": "foe-blizzard-wisp",
+      "originalR126Sha256": "62837d9359b03582977526eea794bf081f1243d5db2f244ca5d53a5fac3de9df",
+      "replacement": "sprites/snowGoblin.png",
+      "width": 420,
+      "height": 382,
+      "format": "PNG RGBA",
+      "sha256": "012ae7ba5a636f317f17ecb832539d5f63939173f331e3bf388ac6aac9a9520f",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 390,
+        "y": 56,
+        "width": 315,
+        "height": 286
+      },
+      "primaryOpaqueBounds": {
+        "x": 400,
+        "y": 66,
+        "width": 295,
+        "height": 266
+      }
+    },
+    {
+      "id": "snowPlant",
+      "name": "빙결 식인꽃",
+      "region": "snow",
+      "level": 32,
+      "boss": false,
+      "existingSpriteKey": "foe-icicle-golem",
+      "originalR126Sha256": "44fc22bdc513cb307e0d8c6a4dead029c880c6ce1e9d485b32ea2736e5ce9eaa",
+      "replacement": "sprites/snowPlant.png",
+      "width": 420,
+      "height": 396,
+      "format": "PNG RGBA",
+      "sha256": "7dffeceddd111424432dc34a1735f75767202b5674ef45d389b838567e592564",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 1089,
+        "y": 44,
+        "width": 319,
+        "height": 300
+      },
+      "primaryOpaqueBounds": {
+        "x": 1099,
+        "y": 54,
+        "width": 299,
+        "height": 280
+      }
+    },
+    {
+      "id": "dungeonWolf",
+      "name": "심연 늑대",
+      "region": "dungeon",
+      "level": 41,
+      "boss": false,
+      "existingSpriteKey": "foe-shadow-mage",
+      "originalR126Sha256": "f73cec6ee046a989a4c5a83c6767ece5d47656831e323aeba3c7897888bd9a02",
+      "replacement": "sprites/dungeonWolf.png",
+      "width": 420,
+      "height": 361,
+      "format": "PNG RGBA",
+      "sha256": "eab73575e77d5c405ecfde4fbf101812c703da11692e6d94d3906b8d4e52e87b",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 28,
+        "y": 762,
+        "width": 325,
+        "height": 278
+      },
+      "primaryOpaqueBounds": {
+        "x": 38,
+        "y": 772,
+        "width": 305,
+        "height": 258
+      }
+    },
+    {
+      "id": "dungeonShroom",
+      "name": "룬 버섯 요정",
+      "region": "dungeon",
+      "level": 40,
+      "boss": false,
+      "existingSpriteKey": "foe-bat-swarm",
+      "originalR126Sha256": "844b27e9b95b3bae2ae6c36f1edc642b628f9d2d15a72f4c4c0dcd5d29ac3a80",
+      "replacement": "sprites/dungeonShroom.png",
+      "width": 420,
+      "height": 383,
+      "format": "PNG RGBA",
+      "sha256": "88bc38778076226069cc3ab81cf37847a807e9e3dd3313e220c90d16e2342d24",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 748,
+        "y": 411,
+        "width": 316,
+        "height": 287
+      },
+      "primaryOpaqueBounds": {
+        "x": 758,
+        "y": 421,
+        "width": 296,
+        "height": 267
+      }
+    },
+    {
+      "id": "dungeonSlime",
+      "name": "심연 슬라임",
+      "region": "dungeon",
+      "level": 41,
+      "boss": false,
+      "existingSpriteKey": "foe-abyss-leech",
+      "originalR126Sha256": "44b18ad3d227e5066ddcc68652fa19811c5a5e5e56aa5aaccb9fafd428ac9b27",
+      "replacement": "sprites/dungeonSlime.png",
+      "width": 420,
+      "height": 379,
+      "format": "PNG RGBA",
+      "sha256": "7f6a0dffce334af4e7a6e849673b5c4714a9699cbcf14c9d6080d72fb3f77459",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 385,
+        "y": 763,
+        "width": 301,
+        "height": 271
+      },
+      "primaryOpaqueBounds": {
+        "x": 395,
+        "y": 773,
+        "width": 281,
+        "height": 251
+      }
+    },
+    {
+      "id": "canyonWolf",
+      "name": "협곡 늑대",
+      "region": "canyon",
+      "level": 51,
+      "boss": false,
+      "existingSpriteKey": "foe-canyon-hawk",
+      "originalR126Sha256": "47ff9f79ca87e059690238d16398d143dd224fcd36b3abc03cbca20cc835afc1",
+      "replacement": "sprites/canyonWolf.png",
+      "width": 420,
+      "height": 355,
+      "format": "PNG RGBA",
+      "sha256": "7a5829069c5d228861a9709bdfe23028c779df0a67ca59f1123a6824fbe3b090",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 740,
+        "y": 69,
+        "width": 319,
+        "height": 268
+      },
+      "primaryOpaqueBounds": {
+        "x": 750,
+        "y": 79,
+        "width": 299,
+        "height": 248
+      }
+    },
+    {
+      "id": "canyonShroom",
+      "name": "붉은 버섯 요정",
+      "region": "canyon",
+      "level": 50,
+      "boss": false,
+      "existingSpriteKey": "foe-stone-golem",
+      "originalR126Sha256": "2a3f851dacc6a7abc0a256d5ed0a5abd6c8045dcf1f583bc395ad70666d9075f",
+      "replacement": "sprites/canyonShroom.png",
+      "width": 399,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "6db3b69af275743573d3c147115fff0b6070215a63969933a29dd68d66a8cf2a",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 356,
+        "y": 734,
+        "width": 310,
+        "height": 327
+      },
+      "primaryOpaqueBounds": {
+        "x": 366,
+        "y": 744,
+        "width": 296,
+        "height": 307
+      }
+    },
+    {
+      "id": "canyonSlime",
+      "name": "용암 슬라임",
+      "region": "canyon",
+      "level": 51,
+      "boss": false,
+      "existingSpriteKey": "foe-canyon-ibex",
+      "originalR126Sha256": "3969e96d5d4df98a4886a068fe70e7878fa589db687fe3948ef4050c235c4d40",
+      "replacement": "sprites/canyonSlime.png",
+      "width": 420,
+      "height": 372,
+      "format": "PNG RGBA",
+      "sha256": "e387dce73e911e3d67430d0e3a80a0895052bef0f98fd1854d85601c0d049552",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 1104,
+        "y": 67,
+        "width": 303,
+        "height": 267
+      },
+      "primaryOpaqueBounds": {
+        "x": 1114,
+        "y": 77,
+        "width": 283,
+        "height": 247
+      }
+    },
+    {
+      "id": "ruinsWolf",
+      "name": "황혼 늑대",
+      "region": "ruins",
+      "level": 61,
+      "boss": false,
+      "existingSpriteKey": "foe-phantom-hound",
+      "originalR126Sha256": "e3dafca8ae5a587f92c3f6b1be13e798d15d1f49fdfff9dbd77391dfb5c09897",
+      "replacement": "sprites/ruinsWolf.png",
+      "width": 420,
+      "height": 371,
+      "format": "PNG RGBA",
+      "sha256": "b62f5202ca39cebacfdf79e12152c68cb64edb9f55004157031aeab7ddafd3a4",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 730,
+        "y": 753,
+        "width": 333,
+        "height": 293
+      },
+      "primaryOpaqueBounds": {
+        "x": 740,
+        "y": 763,
+        "width": 313,
+        "height": 273
+      }
+    },
+    {
+      "id": "ruinsShroom",
+      "name": "폐허 버섯 요정",
+      "region": "ruins",
+      "level": 60,
+      "boss": false,
+      "existingSpriteKey": "foe-ghost-butler",
+      "originalR126Sha256": "5f1463dcb2a3ae3ebabcacff214bfb8edbf344dcde29d5640e22798f0479cb5f",
+      "replacement": "sprites/ruinsShroom.png",
+      "width": 420,
+      "height": 419,
+      "format": "PNG RGBA",
+      "sha256": "086baafb8e4daa99f4e60891d773309be946ab734773e4946dac5b7e61cdda5c",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 38,
+        "y": 740,
+        "width": 313,
+        "height": 312
+      },
+      "primaryOpaqueBounds": {
+        "x": 48,
+        "y": 750,
+        "width": 293,
+        "height": 292
+      }
+    },
+    {
+      "id": "ruinsSlime",
+      "name": "황혼 슬라임",
+      "region": "ruins",
+      "level": 61,
+      "boss": false,
+      "existingSpriteKey": "foe-candle-wisp",
+      "originalR126Sha256": "9e921b7ce8809c10e04460294520baabe014ca452605a5e2b45d0915e8c4227a",
+      "replacement": "sprites/ruinsSlime.png",
+      "width": 420,
+      "height": 395,
+      "format": "PNG RGBA",
+      "sha256": "460adf44e2d111d64138c68a1f7c2d8254a4f34aba3bfea241fad1dc5c416869",
+      "sourceAtlasBatch": 3,
+      "sourceAtlasSha256": "6616995c6a7ea213a840a7fe468b459b8da7c7462e3a006049aa7e81749e2135",
+      "sourceCrop": {
+        "x": 1097,
+        "y": 745,
+        "width": 315,
+        "height": 296
+      },
+      "primaryOpaqueBounds": {
+        "x": 1107,
+        "y": 755,
+        "width": 295,
+        "height": 276
+      }
+    },
+    {
+      "id": "ruinsEnt",
+      "name": "황혼 고목 정령",
+      "region": "ruins",
+      "level": 62,
+      "boss": false,
+      "existingSpriteKey": "foe-dusk-idol",
+      "originalR126Sha256": "8f4f1f782a32583ceab799e7c6ba86b1b7d45d4d01fd18e0b598f1c695d4cbb9",
+      "replacement": "sprites/ruinsEnt.png",
+      "width": 420,
+      "height": 408,
+      "format": "PNG RGBA",
+      "sha256": "5a407aaaae07afae72575d5a7b8006a0de79d05810ca63d6beeb25331eb8e524",
+      "sourceAtlasBatch": 4,
+      "sourceAtlasSha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "sourceCrop": {
+        "x": 736,
+        "y": 23,
+        "width": 328,
+        "height": 318
+      },
+      "primaryOpaqueBounds": {
+        "x": 746,
+        "y": 33,
+        "width": 308,
+        "height": 298
+      }
+    },
+    {
+      "id": "ruinsBoss",
+      "name": "황혼의 폐허 군주",
+      "region": "ruins",
+      "level": 64,
+      "boss": true,
+      "existingSpriteKey": "boss-ruins-lord",
+      "originalR126Sha256": "bfee296d8c453b73e6b58e75d2245344894bd97bc09358f73ad5a3a7bb225a66",
+      "replacement": "sprites/ruinsBoss.png",
+      "width": 420,
+      "height": 409,
+      "format": "PNG RGBA",
+      "sha256": "130dcedca873089cf340a60c04e37e8a7663a047461575bc5ca6435346c0c831",
+      "sourceAtlasBatch": 4,
+      "sourceAtlasSha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "sourceCrop": {
+        "x": 1092,
+        "y": 19,
+        "width": 340,
+        "height": 331
+      },
+      "primaryOpaqueBounds": {
+        "x": 1102,
+        "y": 29,
+        "width": 320,
+        "height": 311
+      }
+    },
+    {
+      "id": "plateauSkeleton",
+      "name": "별빛 기사 망령",
+      "region": "plateau",
+      "level": 69,
+      "boss": false,
+      "existingSpriteKey": "foe-zodiac-lion",
+      "originalR126Sha256": "e46a90ca0d4b5128d3a3af206a3256da0c6420800dc69d8509f8d7f4f9e2525b",
+      "replacement": "sprites/plateauSkeleton.png",
+      "width": 420,
+      "height": 381,
+      "format": "PNG RGBA",
+      "sha256": "d9940762ea068cdcf0ee6eebb5066f98f1c69ef149f2b0003b3771b275d27bd5",
+      "sourceAtlasBatch": 4,
+      "sourceAtlasSha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "sourceCrop": {
+        "x": 15,
+        "y": 383,
+        "width": 343,
+        "height": 310
+      },
+      "primaryOpaqueBounds": {
+        "x": 25,
+        "y": 393,
+        "width": 323,
+        "height": 290
+      }
+    },
+    {
+      "id": "plateauGoblin",
+      "name": "고원 약탈자",
+      "region": "plateau",
+      "level": 71,
+      "boss": false,
+      "existingSpriteKey": "foe-sky-griffin",
+      "originalR126Sha256": "81e4c544741856e628731a6380054ff7a8c7020bdb0498ada12fcf0ec26c1069",
+      "replacement": "sprites/plateauGoblin.png",
+      "width": 420,
+      "height": 360,
+      "format": "PNG RGBA",
+      "sha256": "100a704421ccedfc49984316ccd1cbd1c4ba51c1401c201c1dcc7ed2866ed472",
+      "sourceAtlasBatch": 4,
+      "sourceAtlasSha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "sourceCrop": {
+        "x": 732,
+        "y": 396,
+        "width": 342,
+        "height": 292
+      },
+      "primaryOpaqueBounds": {
+        "x": 742,
+        "y": 406,
+        "width": 322,
+        "height": 272
+      }
+    },
+    {
+      "id": "plateauPlant",
+      "name": "별꽃 식인꽃",
+      "region": "plateau",
+      "level": 72,
+      "boss": false,
+      "existingSpriteKey": "foe-crystal-wyvern",
+      "originalR126Sha256": "68871bab228908c9bfe9a761e0d448d6c7e502d6a5204873813b226de9a8bb54",
+      "replacement": "sprites/plateauPlant.png",
+      "width": 420,
+      "height": 407,
+      "format": "PNG RGBA",
+      "sha256": "699b7e7b21152b6ec04805b6768ef2b411c20f06a1da5ef237d09a3ede8918c8",
+      "sourceAtlasBatch": 4,
+      "sourceAtlasSha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "sourceCrop": {
+        "x": 381,
+        "y": 739,
+        "width": 326,
+        "height": 316
+      },
+      "primaryOpaqueBounds": {
+        "x": 391,
+        "y": 749,
+        "width": 306,
+        "height": 296
+      }
+    },
+    {
+      "id": "plateauWolf",
+      "name": "별빛 늑대",
+      "region": "plateau",
+      "level": 71,
+      "boss": false,
+      "existingSpriteKey": "foe-meteor-elemental",
+      "originalR126Sha256": "73f3bfcace14111092c47ee3c12690fe180811e6ff6bd0d7e8fc4ba8b5c2e080",
+      "replacement": "sprites/plateauWolf.png",
+      "width": 420,
+      "height": 350,
+      "format": "PNG RGBA",
+      "sha256": "eaa7ff7618812f33d98e95a08f78e3c9f7edc97ca02ecc1cf335957f699b5be5",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 666,
+        "y": 744,
+        "width": 371,
+        "height": 307
+      },
+      "primaryOpaqueBounds": {
+        "x": 670,
+        "y": 754,
+        "width": 361,
+        "height": 287
+      }
+    },
+    {
+      "id": "plateauShroom",
+      "name": "별가루 버섯 요정",
+      "region": "plateau",
+      "level": 70,
+      "boss": false,
+      "existingSpriteKey": "foe-star-wisp",
+      "originalR126Sha256": "46acdc6747cbea35b55000fb55ca375ca69c9cdb5ee64cb4f2fa95524f13cd74",
+      "replacement": "sprites/plateauShroom.png",
+      "width": 420,
+      "height": 375,
+      "format": "PNG RGBA",
+      "sha256": "caec2afd52715da2ff196d0db2dbbe7104229f4fc28d3a0051df06fdd1b25a59",
+      "sourceAtlasBatch": 4,
+      "sourceAtlasSha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "sourceCrop": {
+        "x": 384,
+        "y": 397,
+        "width": 323,
+        "height": 287
+      },
+      "primaryOpaqueBounds": {
+        "x": 394,
+        "y": 407,
+        "width": 303,
+        "height": 267
+      }
+    },
+    {
+      "id": "plateauSlime",
+      "name": "별빛 슬라임",
+      "region": "plateau",
+      "level": 71,
+      "boss": false,
+      "existingSpriteKey": "foe-sky-whale",
+      "originalR126Sha256": "d600e4d0047ff43f6c03c598e42261c82164f860aaee67f2fc9f3a0806341269",
+      "replacement": "sprites/plateauSlime.png",
+      "width": 420,
+      "height": 335,
+      "format": "PNG RGBA",
+      "sha256": "2a207e18092e03dab73180925b5476fc3f9bd8a0e923182f1ef8e43b42d98157",
+      "sourceAtlasBatch": 4,
+      "sourceAtlasSha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "sourceCrop": {
+        "x": 1098,
+        "y": 401,
+        "width": 330,
+        "height": 261
+      },
+      "primaryOpaqueBounds": {
+        "x": 1108,
+        "y": 411,
+        "width": 310,
+        "height": 241
+      }
+    },
+    {
+      "id": "plateauEnt",
+      "name": "별빛 고목 정령",
+      "region": "plateau",
+      "level": 72,
+      "boss": false,
+      "existingSpriteKey": "foe-constellation-keeper",
+      "originalR126Sha256": "ecb36a4b3b12aa2bd3d2c38daaa23df0e8dcca3a1bf04272a28f82b177013cf9",
+      "replacement": "sprites/plateauEnt.png",
+      "width": 420,
+      "height": 411,
+      "format": "PNG RGBA",
+      "sha256": "9e16d62d71788ac6a4f5e9f2a69be7dbb7fa2d13a7f34a779e2d84ab1eda8dad",
+      "sourceAtlasBatch": 4,
+      "sourceAtlasSha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "sourceCrop": {
+        "x": 733,
+        "y": 727,
+        "width": 334,
+        "height": 327
+      },
+      "primaryOpaqueBounds": {
+        "x": 743,
+        "y": 737,
+        "width": 314,
+        "height": 307
+      }
+    },
+    {
+      "id": "plateauGolem",
+      "name": "별결정 골렘",
+      "region": "plateau",
+      "level": 72,
+      "boss": false,
+      "existingSpriteKey": "foe-crystal-golem",
+      "originalR126Sha256": "5a73d42d62945e54d82e78163670da585e9030b1cd73889171c814f64915f52f",
+      "replacement": "sprites/plateauGolem.png",
+      "width": 420,
+      "height": 391,
+      "format": "PNG RGBA",
+      "sha256": "2916fa0061f48414fd5210591428bf13e9ca580f5db854547d29984377f6d5f2",
+      "sourceAtlasBatch": 4,
+      "sourceAtlasSha256": "2f98c3344f69dcf7e725ce90a03f5739c8725bfe4a7f66c5ce97cb38474e09f9",
+      "sourceCrop": {
+        "x": 1092,
+        "y": 729,
+        "width": 347,
+        "height": 322
+      },
+      "primaryOpaqueBounds": {
+        "x": 1102,
+        "y": 739,
+        "width": 327,
+        "height": 302
+      }
+    },
+    {
+      "id": "plateauBoss",
+      "name": "별의 파수꾼",
+      "region": "plateau",
+      "level": 74,
+      "boss": true,
+      "existingSpriteKey": "boss-star-warden",
+      "originalR126Sha256": "e8beb8a2aa62d0cae34db186e0db23c10f232023956dfd4ee7252191babab6c0",
+      "replacement": "sprites/plateauBoss.png",
+      "width": 420,
+      "height": 405,
+      "format": "PNG RGBA",
+      "sha256": "35b2da9e79ab14ed278519e47c7176570c631288db1c01770476e1024e01a31c",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 2,
+        "y": 5,
+        "width": 359,
+        "height": 346
+      },
+      "primaryOpaqueBounds": {
+        "x": 12,
+        "y": 15,
+        "width": 339,
+        "height": 326
+      }
+    },
+    {
+      "id": "citadelHound",
+      "name": "달그림자 사냥개",
+      "region": "citadel",
+      "level": 100,
+      "boss": false,
+      "existingSpriteKey": "foe-moon-hound",
+      "originalR126Sha256": "a85849901be99ac708bb245f2014a5b5a3f534584efb3bc61433186e8ba3796e",
+      "replacement": "sprites/citadelHound.png",
+      "width": 420,
+      "height": 346,
+      "format": "PNG RGBA",
+      "sha256": "516dcff6b767a34448eb034432afe4f1f0b20d48280bf9c3159b531ca55f0a87",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 388,
+        "y": 84,
+        "width": 313,
+        "height": 256
+      },
+      "primaryOpaqueBounds": {
+        "x": 398,
+        "y": 94,
+        "width": 293,
+        "height": 236
+      }
+    },
+    {
+      "id": "citadelKnight",
+      "name": "성채 망령 기사",
+      "region": "citadel",
+      "level": 101,
+      "boss": false,
+      "existingSpriteKey": "foe-citadel-knight",
+      "originalR126Sha256": "aeebc7e763d5a41dda150497ec607477d117a631809f53951d755391e556600c",
+      "replacement": "sprites/citadelKnight.png",
+      "width": 420,
+      "height": 398,
+      "format": "PNG RGBA",
+      "sha256": "e2fbdf11f20c9ba2b34b7406ae5920e90f5096444f1ba8d52de4efabaa9832ae",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 727,
+        "y": 17,
+        "width": 353,
+        "height": 334
+      },
+      "primaryOpaqueBounds": {
+        "x": 737,
+        "y": 27,
+        "width": 333,
+        "height": 314
+      }
+    },
+    {
+      "id": "citadelStatue",
+      "name": "은빛 석상병",
+      "region": "citadel",
+      "level": 102,
+      "boss": false,
+      "existingSpriteKey": "foe-silver-statue",
+      "originalR126Sha256": "1fdc86b643aa91f408cb8491ede9f85bfa3440dbe858ab15e28d23cde1475ffb",
+      "replacement": "sprites/citadelStatue.png",
+      "width": 420,
+      "height": 367,
+      "format": "PNG RGBA",
+      "sha256": "198af45b29c75f83193267792fa594ccb31221c39b70c1ecb405fd514d897a3b",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 1112,
+        "y": 55,
+        "width": 330,
+        "height": 287
+      },
+      "primaryOpaqueBounds": {
+        "x": 1122,
+        "y": 65,
+        "width": 310,
+        "height": 267
+      }
+    },
+    {
+      "id": "citadelWeaver",
+      "name": "달거미 직조자",
+      "region": "citadel",
+      "level": 102,
+      "boss": false,
+      "existingSpriteKey": "foe-moon-weaver",
+      "originalR126Sha256": "b61486360954fc2cb6b3bdd4b2cd3ea897ac8fc977761e2274b6d1c4576c3c49",
+      "replacement": "sprites/citadelWeaver.png",
+      "width": 420,
+      "height": 372,
+      "format": "PNG RGBA",
+      "sha256": "91751595df828ee83772df6c7f8540dca6832ded7645670c3853ccc6ddb1c408",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 6,
+        "y": 400,
+        "width": 343,
+        "height": 303
+      },
+      "primaryOpaqueBounds": {
+        "x": 16,
+        "y": 410,
+        "width": 323,
+        "height": 283
+      }
+    },
+    {
+      "id": "trenchCoral",
+      "name": "산호 괴수",
+      "region": "trench",
+      "level": 120,
+      "boss": false,
+      "existingSpriteKey": "foe-coral-beast",
+      "originalR126Sha256": "98d7e3640e0a93fd365ca4767cbd2e52bcbf03bd953b51b54fb067a409430ac9",
+      "replacement": "sprites/trenchCoral.png",
+      "width": 420,
+      "height": 387,
+      "format": "PNG RGBA",
+      "sha256": "d97fe75ed97032c1eee6c22bbfcb5b82b20efc13af6304bd3e75590cde4ceb5e",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 1095,
+        "y": 381,
+        "width": 344,
+        "height": 316
+      },
+      "primaryOpaqueBounds": {
+        "x": 1105,
+        "y": 391,
+        "width": 324,
+        "height": 296
+      }
+    },
+    {
+      "id": "trenchJelly",
+      "name": "성해 해파리",
+      "region": "trench",
+      "level": 121,
+      "boss": false,
+      "existingSpriteKey": "foe-star-jelly",
+      "originalR126Sha256": "affa5e6d38f83f40a3f5bfc81c36520c02050f443c3b63d95d7573a0d7e2d1e2",
+      "replacement": "sprites/trenchJelly.png",
+      "width": 420,
+      "height": 399,
+      "format": "PNG RGBA",
+      "sha256": "a91e0eb1ccc7fac420d60b8ddf601fc70d7c541a82f95448946faf1965493d22",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 3,
+        "y": 740,
+        "width": 337,
+        "height": 320
+      },
+      "primaryOpaqueBounds": {
+        "x": 13,
+        "y": 750,
+        "width": 317,
+        "height": 300
+      }
+    },
+    {
+      "id": "trenchCrab",
+      "name": "심해 갑각기사",
+      "region": "trench",
+      "level": 122,
+      "boss": false,
+      "existingSpriteKey": "foe-trench-crab",
+      "originalR126Sha256": "9f3fa81998d5d4b6259abe0fa69ed7917f328130e4432bf478c20e040e53258f",
+      "replacement": "sprites/trenchCrab.png",
+      "width": 420,
+      "height": 327,
+      "format": "PNG RGBA",
+      "sha256": "93eca9cfcb530fd267d314b005bf47b69a545c4e61e5ccae6342ba72b1dedee8",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 727,
+        "y": 764,
+        "width": 354,
+        "height": 273
+      },
+      "primaryOpaqueBounds": {
+        "x": 737,
+        "y": 774,
+        "width": 334,
+        "height": 253
+      }
+    },
+    {
+      "id": "trenchHunter",
+      "name": "별바다 추적자",
+      "region": "trench",
+      "level": 121,
+      "boss": false,
+      "existingSpriteKey": "foe-star-shark",
+      "originalR126Sha256": "a7d17eb4957232800dcd3ffb44230f6775c1a67c9f303519aadb75e4ecb135ed",
+      "replacement": "sprites/trenchHunter.png",
+      "width": 420,
+      "height": 345,
+      "format": "PNG RGBA",
+      "sha256": "9f6dddf0cfbb12d39f5a0523ee3e2744d8e797f6628a59e213bd1e9a03078c85",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 367,
+        "y": 753,
+        "width": 350,
+        "height": 286
+      },
+      "primaryOpaqueBounds": {
+        "x": 377,
+        "y": 763,
+        "width": 330,
+        "height": 266
+      }
+    },
+    {
+      "id": "trenchGuide",
+      "name": "해구 인도자",
+      "region": "trench",
+      "level": 123,
+      "boss": false,
+      "existingSpriteKey": "foe-trench-guide",
+      "originalR126Sha256": "b9ba754caddd214ebf517902ba3801d8488e31351f7126ec57ad0398b944cb85",
+      "replacement": "sprites/trenchGuide.png",
+      "width": 420,
+      "height": 398,
+      "format": "PNG RGBA",
+      "sha256": "0118813cb9fa97f3fe1e63fafefe597f3a53a10e675875c0d7d1ea5adf4897bd",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 26,
+        "y": 37,
+        "width": 329,
+        "height": 311
+      },
+      "primaryOpaqueBounds": {
+        "x": 36,
+        "y": 47,
+        "width": 309,
+        "height": 291
+      }
+    },
+    {
+      "id": "forgeEmber",
+      "name": "화염 정령",
+      "region": "forge",
+      "level": 140,
+      "boss": false,
+      "existingSpriteKey": "foe-ember-spirit",
+      "originalR126Sha256": "e46c4fc620ce638f033f1094d8573bd255ed37aeca782083578770ff87ad9361",
+      "replacement": "sprites/forgeEmber.png",
+      "width": 420,
+      "height": 399,
+      "format": "PNG RGBA",
+      "sha256": "3da7f53dfd1aa007f28732a3fa5e45b52cc21f983e3c48a7b59fed3645b78f6d",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 747,
+        "y": 53,
+        "width": 317,
+        "height": 301
+      },
+      "primaryOpaqueBounds": {
+        "x": 757,
+        "y": 63,
+        "width": 297,
+        "height": 281
+      }
+    },
+    {
+      "id": "forgeGolem",
+      "name": "쇳물 골렘",
+      "region": "forge",
+      "level": 141,
+      "boss": false,
+      "existingSpriteKey": "foe-molten-golem",
+      "originalR126Sha256": "07cfa2daecddb0537e564a13e555fb668e77e3c04b61c5b203b226e73237f593",
+      "replacement": "sprites/forgeGolem.png",
+      "width": 420,
+      "height": 374,
+      "format": "PNG RGBA",
+      "sha256": "bcb77d79dd22b7205d72d3754aae09d4d805fe4a4cc3d23383c9c78dd927bb33",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 1084,
+        "y": 37,
+        "width": 348,
+        "height": 309
+      },
+      "primaryOpaqueBounds": {
+        "x": 1094,
+        "y": 47,
+        "width": 328,
+        "height": 289
+      }
+    },
+    {
+      "id": "forgeAnvil",
+      "name": "모루 수호기",
+      "region": "forge",
+      "level": 142,
+      "boss": false,
+      "existingSpriteKey": "foe-anvil-guardian",
+      "originalR126Sha256": "20733aad481c354a32a8a64051528f669cdc377d427f31dc1fb79f0937455f38",
+      "replacement": "sprites/forgeAnvil.png",
+      "width": 420,
+      "height": 333,
+      "format": "PNG RGBA",
+      "sha256": "c75086bed9dc67993e4817236a9d870e962d001fa1db3c1e5b4f7ce17e3436e8",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 371,
+        "y": 407,
+        "width": 349,
+        "height": 275
+      },
+      "primaryOpaqueBounds": {
+        "x": 381,
+        "y": 417,
+        "width": 329,
+        "height": 255
+      }
+    },
+    {
+      "id": "forgeImp",
+      "name": "불똥 도둑",
+      "region": "forge",
+      "level": 141,
+      "boss": false,
+      "existingSpriteKey": "foe-spark-imp",
+      "originalR126Sha256": "24e879ee60982220febd5e464b0dc519f6ec2a2fd61acaa0666ac95f6b3bc155",
+      "replacement": "sprites/forgeImp.png",
+      "width": 420,
+      "height": 404,
+      "format": "PNG RGBA",
+      "sha256": "ebe15369a6f58f71599c7c39758068d866d2e7bc1191f7982ea32740ccfe0fee",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 37,
+        "y": 384,
+        "width": 313,
+        "height": 301
+      },
+      "primaryOpaqueBounds": {
+        "x": 47,
+        "y": 394,
+        "width": 293,
+        "height": 281
+      }
+    },
+    {
+      "id": "forgeOverseer",
+      "name": "대장간 감독관",
+      "region": "forge",
+      "level": 143,
+      "boss": false,
+      "existingSpriteKey": "foe-forge-foreman",
+      "originalR126Sha256": "b017e45906f6cc93389016e21522e193d7ef768bbcd2b632641dddea5830dc28",
+      "replacement": "sprites/forgeOverseer.png",
+      "width": 420,
+      "height": 367,
+      "format": "PNG RGBA",
+      "sha256": "aeb1ab39e12e60b41c8e8d7d9a52a9abc2c4fd66e2d0b12ce639056eeaa8a833",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 1083,
+        "y": 379,
+        "width": 357,
+        "height": 311
+      },
+      "primaryOpaqueBounds": {
+        "x": 1093,
+        "y": 389,
+        "width": 337,
+        "height": 291
+      }
+    },
+    {
+      "id": "stormSpark",
+      "name": "번개 정령",
+      "region": "storm",
+      "level": 160,
+      "boss": false,
+      "existingSpriteKey": "foe-lightning-spirit",
+      "originalR126Sha256": "b54363017e86add9d2596d9e697d48d5f6505b7397b5437b5b2d03eb3a039f3d",
+      "replacement": "sprites/stormSpark.png",
+      "width": 412,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "52568993285e6c9613cd8defab602297009680c3555dce82e32afa5a4e9f811b",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 390,
+        "y": 734,
+        "width": 317,
+        "height": 323
+      },
+      "primaryOpaqueBounds": {
+        "x": 400,
+        "y": 744,
+        "width": 297,
+        "height": 303
+      }
+    },
+    {
+      "id": "stormStatue",
+      "name": "피뢰 석상",
+      "region": "storm",
+      "level": 161,
+      "boss": false,
+      "existingSpriteKey": "foe-lightning-rod-statue",
+      "originalR126Sha256": "4629e6796bdfc695f121c5832e894847ef569467f9f7e44247c782e03d81dae1",
+      "replacement": "sprites/stormStatue.png",
+      "width": 383,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "eb8e219709678db74cc014930544d2e7644993f414c3b1858ab666446d00a04a",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 744,
+        "y": 711,
+        "width": 315,
+        "height": 346
+      },
+      "primaryOpaqueBounds": {
+        "x": 754,
+        "y": 721,
+        "width": 295,
+        "height": 326
+      }
+    },
+    {
+      "id": "stormFalcon",
+      "name": "폭풍 매",
+      "region": "storm",
+      "level": 162,
+      "boss": false,
+      "existingSpriteKey": "foe-storm-falcon",
+      "originalR126Sha256": "f11ebff7513723931c3a457be66edc4fc60aec429afbda41e76e923b21f97b80",
+      "replacement": "sprites/stormFalcon.png",
+      "width": 420,
+      "height": 393,
+      "format": "PNG RGBA",
+      "sha256": "d483d3c175ee927b78e5420ed631677f18421962cc3cc194c998a53deaa189c3",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 1083,
+        "y": 726,
+        "width": 354,
+        "height": 331
+      },
+      "primaryOpaqueBounds": {
+        "x": 1093,
+        "y": 736,
+        "width": 334,
+        "height": 311
+      }
+    },
+    {
+      "id": "stormGiant",
+      "name": "풍압 거상",
+      "region": "storm",
+      "level": 162,
+      "boss": false,
+      "existingSpriteKey": "foe-gale-titan",
+      "originalR126Sha256": "9bb394ea432c9bff75b9b0ae9d5700fb4922580c2e4204d0ef0b7a680c84a6e7",
+      "replacement": "sprites/stormGiant.png",
+      "width": 420,
+      "height": 404,
+      "format": "PNG RGBA",
+      "sha256": "dde4591232bbfa1030cb4f745c34edd0779994c25eeb83d5f17afcb03700d7ca",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 22,
+        "y": 28,
+        "width": 331,
+        "height": 318
+      },
+      "primaryOpaqueBounds": {
+        "x": 32,
+        "y": 38,
+        "width": 311,
+        "height": 298
+      }
+    },
+    {
+      "id": "stormDrummer",
+      "name": "천둥 북장이",
+      "region": "storm",
+      "level": 163,
+      "boss": false,
+      "existingSpriteKey": "foe-thunder-drummer",
+      "originalR126Sha256": "a567195a840b597bcb59885946c5a5109e8f8b2aaef5a5c631bd90882bcc95a5",
+      "replacement": "sprites/stormDrummer.png",
+      "width": 420,
+      "height": 387,
+      "format": "PNG RGBA",
+      "sha256": "c58f0cbd1348c4a1c641f92935a1bcebfc02dde81878d186fcccffcf3cd0e4e5",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 737,
+        "y": 34,
+        "width": 336,
+        "height": 309
+      },
+      "primaryOpaqueBounds": {
+        "x": 747,
+        "y": 44,
+        "width": 316,
+        "height": 289
+      }
+    },
+    {
+      "id": "templeEye",
+      "name": "심판의 눈",
+      "region": "temple",
+      "level": 180,
+      "boss": false,
+      "existingSpriteKey": "foe-judgement-eye",
+      "originalR126Sha256": "99129fb123be83ca0cc961942449ae3202981b2a5d26766bc0f3112b02761ad1",
+      "replacement": "sprites/templeEye.png",
+      "width": 420,
+      "height": 394,
+      "format": "PNG RGBA",
+      "sha256": "0ff1d2e901a914feb2b6251b388dd25e8dcda7fe3a273b7988bda14c1c27246d",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 11,
+        "y": 378,
+        "width": 341,
+        "height": 319
+      },
+      "primaryOpaqueBounds": {
+        "x": 21,
+        "y": 388,
+        "width": 321,
+        "height": 299
+      }
+    },
+    {
+      "id": "templeHound",
+      "name": "태초의 사냥개",
+      "region": "temple",
+      "level": 181,
+      "boss": false,
+      "existingSpriteKey": "foe-prime-hound",
+      "originalR126Sha256": "4b3856016de7497d148e19434622903136c976d73222d4e47aa105bbd4155d04",
+      "replacement": "sprites/templeHound.png",
+      "width": 420,
+      "height": 319,
+      "format": "PNG RGBA",
+      "sha256": "13df0fa35aafdb04485b78b1c1df698ffb71e78d37109fce427c25efcddea015",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 369,
+        "y": 422,
+        "width": 347,
+        "height": 261
+      },
+      "primaryOpaqueBounds": {
+        "x": 379,
+        "y": 432,
+        "width": 327,
+        "height": 241
+      }
+    },
+    {
+      "id": "templeStatue",
+      "name": "룬 수호 석상",
+      "region": "temple",
+      "level": 182,
+      "boss": false,
+      "existingSpriteKey": "foe-rune-statue",
+      "originalR126Sha256": "d0bbc8a9de99ab5ded87e2504a9bdfe3c2c8842f323131989babe29c4a55f13f",
+      "replacement": "sprites/templeStatue.png",
+      "width": 420,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "bd7d6a773fdcddedfe3356f7ccdcc2a23e67ed51b1f1dce460a9ce5d09af3901",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 738,
+        "y": 367,
+        "width": 329,
+        "height": 329
+      },
+      "primaryOpaqueBounds": {
+        "x": 748,
+        "y": 377,
+        "width": 309,
+        "height": 309
+      }
+    },
+    {
+      "id": "templeKnight",
+      "name": "태초의 맹세 기사",
+      "region": "temple",
+      "level": 182,
+      "boss": false,
+      "existingSpriteKey": "foe-oath-knight",
+      "originalR126Sha256": "192d35dca599ccfaf3755d70ea95c0c82fd1ed6c6c31c418e9ed8711629c9922",
+      "replacement": "sprites/templeKnight.png",
+      "width": 420,
+      "height": 400,
+      "format": "PNG RGBA",
+      "sha256": "89fed93b4fa7c4103f8f4f6eeb44f7ff1267efe9a1b23fd3489115a18be4c63b",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 1086,
+        "y": 371,
+        "width": 353,
+        "height": 336
+      },
+      "primaryOpaqueBounds": {
+        "x": 1096,
+        "y": 381,
+        "width": 333,
+        "height": 316
+      }
+    },
+    {
+      "id": "templePriest",
+      "name": "별의 사제",
+      "region": "temple",
+      "level": 183,
+      "boss": false,
+      "existingSpriteKey": "foe-star-priest",
+      "originalR126Sha256": "4c4dcabba5a46af097b5bd01d20a9f1164573a7b8468e4eb243973c0e37dda5a",
+      "replacement": "sprites/templePriest.png",
+      "width": 412,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "939a97c2e53443121559a2cd54fc0ce08a7255ad6855c7651c4eeaf92e0119c8",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 20,
+        "y": 723,
+        "width": 336,
+        "height": 343
+      },
+      "primaryOpaqueBounds": {
+        "x": 30,
+        "y": 733,
+        "width": 316,
+        "height": 323
+      }
+    },
+    {
+      "id": "citadelBoss",
+      "name": "월영 성주 셀린",
+      "region": "citadel",
+      "level": 104,
+      "boss": true,
+      "existingSpriteKey": "boss-lunar-sovereign",
+      "originalR126Sha256": "839687549aa8de587bbb83b56438fb58876690af3bf4d77e19e26d82ce2cfe1a",
+      "replacement": "sprites/citadelBoss.png",
+      "width": 420,
+      "height": 401,
+      "format": "PNG RGBA",
+      "sha256": "b0e6425ab5185e5e2490b40d0fc659846cb145171cf7eee56400cd60518cfc53",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 722,
+        "y": 369,
+        "width": 362,
+        "height": 345
+      },
+      "primaryOpaqueBounds": {
+        "x": 732,
+        "y": 379,
+        "width": 342,
+        "height": 325
+      }
+    },
+    {
+      "id": "trenchBoss",
+      "name": "별바다 포식자 나하르",
+      "region": "trench",
+      "level": 124,
+      "boss": true,
+      "existingSpriteKey": "boss-trench-nahar",
+      "originalR126Sha256": "f0ad17eb73574e4ca5bfa51944b697701183e73525a9d16ab7a90b6b9fe3728a",
+      "replacement": "sprites/trenchBoss.png",
+      "width": 420,
+      "height": 395,
+      "format": "PNG RGBA",
+      "sha256": "e8d125e3af81e357969da5044d731af19f0eccf448c8ddb0529b04e112c065bb",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 369,
+        "y": 25,
+        "width": 352,
+        "height": 330
+      },
+      "primaryOpaqueBounds": {
+        "x": 379,
+        "y": 35,
+        "width": 332,
+        "height": 310
+      }
+    },
+    {
+      "id": "forgeBoss",
+      "name": "대장장이 거신 포르곤",
+      "region": "forge",
+      "level": 144,
+      "boss": true,
+      "existingSpriteKey": "boss-forge-colossus",
+      "originalR126Sha256": "132a687052eb6834a8e42a0b3e6c9eea98d337551af24d78a6693f951d17f3b2",
+      "replacement": "sprites/forgeBoss.png",
+      "width": 420,
+      "height": 402,
+      "format": "PNG RGBA",
+      "sha256": "17e076c2876c84ddcab5138994b9bfeb94034c4e2600578a4d10a969aab3e41e",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 7,
+        "y": 725,
+        "width": 353,
+        "height": 337
+      },
+      "primaryOpaqueBounds": {
+        "x": 17,
+        "y": 735,
+        "width": 333,
+        "height": 317
+      }
+    },
+    {
+      "id": "stormBoss",
+      "name": "폭풍의 눈 조른",
+      "region": "storm",
+      "level": 164,
+      "boss": true,
+      "existingSpriteKey": "boss-eye-of-storm",
+      "originalR126Sha256": "742e253b9e24aa09873e6076565e48577ed2e2e3a9e8a60811954892969a4905",
+      "replacement": "sprites/stormBoss.png",
+      "width": 420,
+      "height": 410,
+      "format": "PNG RGBA",
+      "sha256": "96dd801bfeae0ab1d4bbdb72fb507b04f33c9817f1d8fb45f1a5da811467eeb2",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 1097,
+        "y": 21,
+        "width": 332,
+        "height": 324
+      },
+      "primaryOpaqueBounds": {
+        "x": 1107,
+        "y": 31,
+        "width": 311,
+        "height": 304
+      }
+    },
+    {
+      "id": "templeBoss",
+      "name": "태초의 룬 군주 아우렐",
+      "region": "temple",
+      "level": 184,
+      "boss": true,
+      "existingSpriteKey": "boss-prime-rune-lord",
+      "originalR126Sha256": "ee3e412da4ba38312dd226bd26c1985a88f6af1c020178dfb715c0c4091b3cc2",
+      "replacement": "sprites/templeBoss.png",
+      "width": 420,
+      "height": 378,
+      "format": "PNG RGBA",
+      "sha256": "e05c2659f2e7c29651d067fab518ae2131d91658cc655c8eac7765f49e2ff4c8",
+      "sourceAtlasBatch": 0,
+      "sourceAtlasSha256": "1ead81940921291c9f5dd4210ffd73e497843a4b09c7651d6cd7dc25bdafddfa",
+      "sourceCrop": {
+        "x": 1037,
+        "y": 706,
+        "width": 405,
+        "height": 363
+      },
+      "primaryOpaqueBounds": {
+        "x": 1044,
+        "y": 716,
+        "width": 388,
+        "height": 343
+      }
+    },
+    {
+      "id": "raidAstel",
+      "name": "태초신의 그림자 아스텔",
+      "region": "temple",
+      "level": 200,
+      "boss": true,
+      "existingSpriteKey": "boss-astel-shadow",
+      "originalR126Sha256": "85bf303fed27026f638f9f39d2bf668cb20e672f8fb863829b1dd95e9e57239c",
+      "replacement": "sprites/raidAstel.png",
+      "width": 420,
+      "height": 413,
+      "format": "PNG RGBA",
+      "sha256": "3efcd58fb84d375c1ca693afcbc73fe81c159f8348910cc61c63282729d4dc0c",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 725,
+        "y": 723,
+        "width": 348,
+        "height": 342
+      },
+      "primaryOpaqueBounds": {
+        "x": 735,
+        "y": 733,
+        "width": 328,
+        "height": 322
+      }
+    },
+    {
+      "id": "towerMirror",
+      "name": "혼돈의 잔영",
+      "region": "temple",
+      "level": 200,
+      "boss": true,
+      "existingSpriteKey": "boss-chaos-echo",
+      "originalR126Sha256": "57165bd874f8759a279f55bd58714c6ebdc15964127a0d1ef21c786eb02602f5",
+      "replacement": "sprites/towerMirror.png",
+      "width": 410,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "4f943d6ade5d3e8abc9a926192aa190f500126b67994275051f68e5e12165e6d",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 1104,
+        "y": 737,
+        "width": 320,
+        "height": 328
+      },
+      "primaryOpaqueBounds": {
+        "x": 1146,
+        "y": 747,
+        "width": 268,
+        "height": 308
+      }
+    },
+    {
+      "id": "meadowFox",
+      "name": "새벽 여우",
+      "region": "meadow",
+      "level": 4,
+      "boss": false,
+      "existingSpriteKey": "foe-meadow-fox",
+      "originalR126Sha256": "2c72d49038e0b524165201365247299b4a50d43641cebd17de0fb702e8c26291",
+      "replacement": "sprites/meadowFox.png",
+      "width": 420,
+      "height": 349,
+      "format": "PNG RGBA",
+      "sha256": "455003445d80b1d932353e6e73ceb84c7c764e445853e8b07e09121642c01609",
+      "sourceAtlasBatch": 8,
+      "sourceAtlasSha256": "9563a637568bcfacb0527112c009c40b77c6ada459be249211f7bcdeeb054151",
+      "sourceCrop": {
+        "x": 21,
+        "y": 81,
+        "width": 462,
+        "height": 382
+      },
+      "primaryOpaqueBounds": {
+        "x": 31,
+        "y": 91,
+        "width": 442,
+        "height": 362
+      }
+    },
+    {
+      "id": "forestOwl",
+      "name": "안개 올빼미",
+      "region": "forest",
+      "level": 11,
+      "boss": false,
+      "existingSpriteKey": "foe-fog-owl",
+      "originalR126Sha256": "18fe3b83e8bf4823d70658d271625337322b5a03c4b27d6da2720e2db24b4a0d",
+      "replacement": "sprites/forestOwl.png",
+      "width": 420,
+      "height": 402,
+      "format": "PNG RGBA",
+      "sha256": "c145705b7d859383a17445f698418d72af5bc4297fc0ee8b6f2af4d08563727c",
+      "sourceAtlasBatch": 1,
+      "sourceAtlasSha256": "a86f37fb94e6036972160742d1668555567ed61574a8fadd10c3eb69f8542627",
+      "sourceCrop": {
+        "x": 31,
+        "y": 381,
+        "width": 323,
+        "height": 309
+      },
+      "primaryOpaqueBounds": {
+        "x": 41,
+        "y": 391,
+        "width": 303,
+        "height": 289
+      }
+    },
+    {
+      "id": "desertJackal",
+      "name": "모래 자칼",
+      "region": "desert",
+      "level": 21,
+      "boss": false,
+      "existingSpriteKey": "foe-dune-jackal",
+      "originalR126Sha256": "67bb30258c8f987ea18d8e27f67924157fe651ef6c9a87ffddff81fa9e11212b",
+      "replacement": "sprites/desertJackal.png",
+      "width": 420,
+      "height": 378,
+      "format": "PNG RGBA",
+      "sha256": "26c3b864f25251be3e0028b8dba60059a127158729371cb49021d3d4b127b1ea",
+      "sourceAtlasBatch": 8,
+      "sourceAtlasSha256": "9563a637568bcfacb0527112c009c40b77c6ada459be249211f7bcdeeb054151",
+      "sourceCrop": {
+        "x": 556,
+        "y": 72,
+        "width": 437,
+        "height": 392
+      },
+      "primaryOpaqueBounds": {
+        "x": 566,
+        "y": 82,
+        "width": 417,
+        "height": 372
+      }
+    },
+    {
+      "id": "snowHare",
+      "name": "눈토끼 기사",
+      "region": "snow",
+      "level": 31,
+      "boss": false,
+      "existingSpriteKey": "foe-snow-hare",
+      "originalR126Sha256": "82110a657a798fcc5a0a2b7a2d9a04e55289bb646ad02e7e4616971ad4399b88",
+      "replacement": "sprites/snowHare.png",
+      "width": 420,
+      "height": 373,
+      "format": "PNG RGBA",
+      "sha256": "61b032efcf5accddb07a0ad745c887ddcad46627df110eb7ec736998e97e4787",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 738,
+        "y": 49,
+        "width": 332,
+        "height": 294
+      },
+      "primaryOpaqueBounds": {
+        "x": 748,
+        "y": 59,
+        "width": 312,
+        "height": 274
+      }
+    },
+    {
+      "id": "dungeonMoth",
+      "name": "심연 나방",
+      "region": "dungeon",
+      "level": 41,
+      "boss": false,
+      "existingSpriteKey": "foe-abyss-moth",
+      "originalR126Sha256": "bd63f4ea3a7aab3806b99c70165b334ef1729244b55a66057296fc2a5fda8402",
+      "replacement": "sprites/dungeonMoth.png",
+      "width": 420,
+      "height": 366,
+      "format": "PNG RGBA",
+      "sha256": "a26d5713d8ad1f05566f2bae29684eae0575f2ecb881299551e8a276edcddf1f",
+      "sourceAtlasBatch": 2,
+      "sourceAtlasSha256": "7c2d5adad6998023dc7c185fe815337bfe31b3100fab50d0e0e713ced0f660cd",
+      "sourceCrop": {
+        "x": 718,
+        "y": 751,
+        "width": 340,
+        "height": 295
+      },
+      "primaryOpaqueBounds": {
+        "x": 728,
+        "y": 761,
+        "width": 320,
+        "height": 275
+      }
+    },
+    {
+      "id": "canyonGoat",
+      "name": "협곡 산양",
+      "region": "canyon",
+      "level": 51,
+      "boss": false,
+      "existingSpriteKey": "foe-canyon-goat",
+      "originalR126Sha256": "48e80eefc8466c82aa706afb589388bac9e82c87de79934a607e2dac27f2d1f1",
+      "replacement": "sprites/canyonGoat.png",
+      "width": 420,
+      "height": 406,
+      "format": "PNG RGBA",
+      "sha256": "997f869c6c7d2208dd3dcfa613a999eba7eff28e3c1097c671b6456e72494384",
+      "sourceAtlasBatch": 8,
+      "sourceAtlasSha256": "9563a637568bcfacb0527112c009c40b77c6ada459be249211f7bcdeeb054151",
+      "sourceCrop": {
+        "x": 1065,
+        "y": 42,
+        "width": 449,
+        "height": 434
+      },
+      "primaryOpaqueBounds": {
+        "x": 1075,
+        "y": 52,
+        "width": 429,
+        "height": 414
+      }
+    },
+    {
+      "id": "ruinsCat",
+      "name": "폐허 고양이 망령",
+      "region": "ruins",
+      "level": 61,
+      "boss": false,
+      "existingSpriteKey": "foe-ruins-cat",
+      "originalR126Sha256": "7e6c950aaee9b4be774741bc7e440f99c515a35581d56359e5488cfbe553e73c",
+      "replacement": "sprites/ruinsCat.png",
+      "width": 402,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "955ce8c7c622b7d40b8c644785aa4a991642661f8e9a416771196e65442e5081",
+      "sourceAtlasBatch": 8,
+      "sourceAtlasSha256": "9563a637568bcfacb0527112c009c40b77c6ada459be249211f7bcdeeb054151",
+      "sourceCrop": {
+        "x": 34,
+        "y": 535,
+        "width": 439,
+        "height": 459
+      },
+      "primaryOpaqueBounds": {
+        "x": 44,
+        "y": 545,
+        "width": 419,
+        "height": 439
+      }
+    },
+    {
+      "id": "plateauDeer",
+      "name": "별빛 사슴",
+      "region": "plateau",
+      "level": 71,
+      "boss": false,
+      "existingSpriteKey": "foe-plateau-deer",
+      "originalR126Sha256": "b99e34e378c93e849fd9b675ef95441d1b28cecdfb461a7976eebb3c4fc7aa7c",
+      "replacement": "sprites/plateauDeer.png",
+      "width": 420,
+      "height": 392,
+      "format": "PNG RGBA",
+      "sha256": "9e8ea56fe202b5fe5106a7c4bed5651afc97071e994acbe6b15565cb0fb54b96",
+      "sourceAtlasBatch": 8,
+      "sourceAtlasSha256": "9563a637568bcfacb0527112c009c40b77c6ada459be249211f7bcdeeb054151",
+      "sourceCrop": {
+        "x": 535,
+        "y": 548,
+        "width": 473,
+        "height": 441
+      },
+      "primaryOpaqueBounds": {
+        "x": 545,
+        "y": 558,
+        "width": 453,
+        "height": 421
+      }
+    },
+    {
+      "id": "citadelMoonMoth",
+      "name": "월광 나방",
+      "region": "citadel",
+      "level": 103,
+      "boss": false,
+      "existingSpriteKey": "foe-moon-moth",
+      "originalR126Sha256": "589aa468db807773882c7dac5f2106aa0574604c7ad8719bcaa6afc901b43683",
+      "replacement": "sprites/citadelMoonMoth.png",
+      "width": 420,
+      "height": 362,
+      "format": "PNG RGBA",
+      "sha256": "a7150326f9b36b973f6e008f5271b49333f7af9378a407d5a7b6ddbf625cf4f3",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 363,
+        "y": 395,
+        "width": 349,
+        "height": 299
+      },
+      "primaryOpaqueBounds": {
+        "x": 373,
+        "y": 405,
+        "width": 329,
+        "height": 279
+      }
+    },
+    {
+      "id": "trenchOctopus",
+      "name": "성해 문어",
+      "region": "trench",
+      "level": 122,
+      "boss": false,
+      "existingSpriteKey": "foe-trench-octopus",
+      "originalR126Sha256": "a28999495b1aaff15025c7703f6cad09d27f8caeff46b1d13c908a1c857cb10d",
+      "replacement": "sprites/trenchOctopus.png",
+      "width": 420,
+      "height": 385,
+      "format": "PNG RGBA",
+      "sha256": "97d92dc1418da8b20483d578206880f07758198737e1110069f8cf7d21f45221",
+      "sourceAtlasBatch": 5,
+      "sourceAtlasSha256": "1eeec0601d78a4c42d74256442c56b8c6a89274b6c4414a4efc0e52e363d9c24",
+      "sourceCrop": {
+        "x": 1091,
+        "y": 740,
+        "width": 351,
+        "height": 321
+      },
+      "primaryOpaqueBounds": {
+        "x": 1101,
+        "y": 750,
+        "width": 331,
+        "height": 301
+      }
+    },
+    {
+      "id": "forgeSalamander",
+      "name": "용암 도롱뇽",
+      "region": "forge",
+      "level": 142,
+      "boss": false,
+      "existingSpriteKey": "foe-forge-salamander",
+      "originalR126Sha256": "272e2ae8055621769fcb81418646547f6eec5953c6acdea04c79582e737a3297",
+      "replacement": "sprites/forgeSalamander.png",
+      "width": 420,
+      "height": 361,
+      "format": "PNG RGBA",
+      "sha256": "3829fd913c9737639a28f275f2fefb32902a94f3ba92759298ed75bac88cf713",
+      "sourceAtlasBatch": 6,
+      "sourceAtlasSha256": "381362b504e4f857909976c182be9c00b14fbefdd0a9cf65018f89109e1d70fc",
+      "sourceCrop": {
+        "x": 735,
+        "y": 399,
+        "width": 332,
+        "height": 284
+      },
+      "primaryOpaqueBounds": {
+        "x": 745,
+        "y": 409,
+        "width": 312,
+        "height": 264
+      }
+    },
+    {
+      "id": "stormRabbit",
+      "name": "번개 토끼",
+      "region": "storm",
+      "level": 162,
+      "boss": false,
+      "existingSpriteKey": "foe-storm-rabbit",
+      "originalR126Sha256": "d8dce742222237c39a080bf302f4b5739ff5ac1de3969454eba57a1b47c62817",
+      "replacement": "sprites/stormRabbit.png",
+      "width": 381,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "734d2265d10eb2f252bee6704a5d975964ff89c8123e26a21937007b5ff4e54e",
+      "sourceAtlasBatch": 8,
+      "sourceAtlasSha256": "9563a637568bcfacb0527112c009c40b77c6ada459be249211f7bcdeeb054151",
+      "sourceCrop": {
+        "x": 1080,
+        "y": 552,
+        "width": 384,
+        "height": 425
+      },
+      "primaryOpaqueBounds": {
+        "x": 1090,
+        "y": 562,
+        "width": 364,
+        "height": 405
+      }
+    },
+    {
+      "id": "templeSerpent",
+      "name": "태초 뱀",
+      "region": "temple",
+      "level": 183,
+      "boss": false,
+      "existingSpriteKey": "foe-temple-serpent",
+      "originalR126Sha256": "97703e721237c0d2653f32210b4848f11a5cf6a0cc240673f338819b4be9d3dc",
+      "replacement": "sprites/templeSerpent.png",
+      "width": 392,
+      "height": 420,
+      "format": "PNG RGBA",
+      "sha256": "986a01d3da7691b8ec03edd9eee84f5b0fa074d7bd3fd12c089826091a9845f0",
+      "sourceAtlasBatch": 7,
+      "sourceAtlasSha256": "4cbbd3a3462c649d711c92726b99e8efc3fbf94725fcee8ae6f050edb5bda624",
+      "sourceCrop": {
+        "x": 383,
+        "y": 729,
+        "width": 311,
+        "height": 334
+      },
+      "primaryOpaqueBounds": {
+        "x": 393,
+        "y": 739,
+        "width": 291,
+        "height": 314
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+﻿id,name,region,level,boss,existingSpriteKey,replacement,sha256
+slime,이끼 슬라임,새벽 초원,1,false,foe-slime-b,sprites/slime.png,a65cdbef36f16fbd4a63534b907198d0cabd359c639fd8280d1515ef82889d44
+shroom,버섯 요정,새벽 초원,3,false,foe-shroom-b,sprites/shroom.png,8ff5cb0964ee3f3b7b3f08a7c593f567914868abfe7accb7ff5abd6171ce3b84
+meadowFox,새벽 여우,새벽 초원,4,false,foe-meadow-fox,sprites/meadowFox.png,455003445d80b1d932353e6e73ceb84c7c764e445853e8b07e09121642c01609
+wolf,초원 늑대,새벽 초원,5,false,foe-wolf-b,sprites/wolf.png,071b73fe3137f3bb549c5629af72ef4c3f9626cc66997da2a4df3b74b53acb62
+boss,등대 수호자 엔트,새벽 초원,9,true,boss-ent-b,sprites/boss.png,e8508262d041f75883b20c23a92bd06f1623c905a31b84288fe4f03edb53daed
+forestPlant,숲 식인꽃,안개숲,10,false,foe-forest-plant,sprites/forestPlant.png,6b9ffc8b7527a444d7b195a095d2619aa39750aeb7a9d8c57056878a7744ce80
+forestGoblin,숲 고블린,안개숲,11,false,foe-goblin-b,sprites/forestGoblin.png,17200bdc61715a710419fb25f7c143075cadf48445ef9180fa2b0a620ddcd77e
+forestShroom,안개 버섯 요정,안개숲,11,false,foe-forest-shroom,sprites/forestShroom.png,8651989ea065b3ad96e74891278a09771230da36d95148555ae1e445b4ecb5f3
+forestOwl,안개 올빼미,안개숲,11,false,foe-fog-owl,sprites/forestOwl.png,c145705b7d859383a17445f698418d72af5bc4297fc0ee8b6f2af4d08563727c
+forestWolf,그림자 늑대,안개숲,12,false,foe-forest-wolf,sprites/forestWolf.png,f6fc33cbce6e44bc72878c72cd427edde11d6108dac45705aa366f58958407e1
+forestBoss,숲의 고대 엔트,안개숲,13,true,boss-forest-ent,sprites/forestBoss.png,4e13ead96d2d8c6df207b609a1922008626e89a1d894ee858ee0d4c0104e63d8
+desertGoblin,모래 고블린,태양 유적 사막,20,false,foe-desert-bandit,sprites/desertGoblin.png,2f9df6047e3f424f9c16c14a96513a39cc403c1518ed4a0de60ae36035a05143
+desertShroom,모래 버섯 요정,태양 유적 사막,20,false,foe-desert-sand-spirit,sprites/desertShroom.png,e2435f27441fd06ee784d7efa16ac8d22852fb152784b18a5b0ce97673ac4716
+desertSkeleton,유적 해골병,태양 유적 사막,21,false,foe-desert-mummy,sprites/desertSkeleton.png,acc0510bde7fbaaef1e8c504e75b810957196deae4b8fe800e76673c04432434
+desertWolf,사막 늑대,태양 유적 사막,21,false,foe-desert-scorpion,sprites/desertWolf.png,58be796d5436146e10766ecf533ff4554363b6b807758dd0d04bf4922f9c19b1
+desertJackal,모래 자칼,태양 유적 사막,21,false,foe-dune-jackal,sprites/desertJackal.png,26c3b864f25251be3e0028b8dba60059a127158729371cb49021d3d4b127b1ea
+desertPlant,선인장 식인꽃,태양 유적 사막,22,false,foe-desert-scarab,sprites/desertPlant.png,61d10a8beae60204dc1a9a1dd49cea8238fb30c813d252473459d3c350d6ccb5
+desertBoss,모래무덤 리치,태양 유적 사막,23,true,boss-dune-lich,sprites/desertBoss.png,093938e58300d4b7c18331b5a65e74c44dae83182c3131cbdeeba0d7e97dd50c
+snowWolf,설원 늑대,서리 설원,30,false,foe-frost-fox,sprites/snowWolf.png,7704b640c9104334644af703db589380782dc01d4a7b4d65e0a0095f5a6b38e9
+snowSkeleton,얼어붙은 해골병,서리 설원,31,false,foe-snow-yeti,sprites/snowSkeleton.png,84b79bb1d0a625f1f483d7aad0f1f5d334c95b6a19c4c8a46bf56e874789a680
+snowGoblin,설원 약탈자,서리 설원,31,false,foe-blizzard-wisp,sprites/snowGoblin.png,012ae7ba5a636f317f17ecb832539d5f63939173f331e3bf388ac6aac9a9520f
+snowHare,눈토끼 기사,서리 설원,31,false,foe-snow-hare,sprites/snowHare.png,61b032efcf5accddb07a0ad745c887ddcad46627df110eb7ec736998e97e4787
+snowShroom,서리 버섯 요정,서리 설원,32,false,foe-glacier-bat,sprites/snowShroom.png,3e90b0e669e092721713605502a2c6d167baa62822150d2d1ec1654947a10c3f
+snowPlant,빙결 식인꽃,서리 설원,32,false,foe-icicle-golem,sprites/snowPlant.png,7dffeceddd111424432dc34a1735f75767202b5674ef45d389b838567e592564
+snowBoss,빙결 골렘,서리 설원,33,true,boss-frost-giant,sprites/snowBoss.png,bbc63edd5171e0d0ecce6a18df7a64999674c0f537abb51b227ce12f94478e1d
+dungeonSkeleton,심연 해골기사,룬 심연 던전,40,false,foe-chain-knight,sprites/dungeonSkeleton.png,fac463082268b1a7892f8122ca6be0e7aabfc1dd6c9b389dc591a76276dfca80
+dungeonShroom,룬 버섯 요정,룬 심연 던전,40,false,foe-bat-swarm,sprites/dungeonShroom.png,88bc38778076226069cc3ab81cf37847a807e9e3dd3313e220c90d16e2342d24
+dungeonGoblin,룬 고블린,룬 심연 던전,41,false,foe-abyss-gargoyle,sprites/dungeonGoblin.png,e3859cb4c681f4a5644e91b1a60d0c48aac8c0ea0cf14a7777de2c77d7f7e4a5
+dungeonWolf,심연 늑대,룬 심연 던전,41,false,foe-shadow-mage,sprites/dungeonWolf.png,eab73575e77d5c405ecfde4fbf101812c703da11692e6d94d3906b8d4e52e87b
+dungeonSlime,심연 슬라임,룬 심연 던전,41,false,foe-abyss-leech,sprites/dungeonSlime.png,7f6a0dffce334af4e7a6e849673b5c4714a9699cbcf14c9d6080d72fb3f77459
+dungeonMoth,심연 나방,룬 심연 던전,41,false,foe-abyss-moth,sprites/dungeonMoth.png,a26d5713d8ad1f05566f2bae29684eae0575f2ecb881299551e8a276edcddf1f
+dungeonPlant,심연 식인꽃,룬 심연 던전,42,false,foe-gaze-horror,sprites/dungeonPlant.png,e1c02364e2efed96be4da242ade3d456b348fb0346f9e0ed5b138e726699c8ef
+dungeonBoss,심연의 룬 군주,룬 심연 던전,44,true,boss-abyss-lord,sprites/dungeonBoss.png,6bf37f88b2f5a99a0c97421a02a8e2409876d2bc3c31b69faf670941ea12e1e3
+canyonGoblin,협곡 약탈자,룬 협곡,49,false,foe-canyon-lizard,sprites/canyonGoblin.png,314da4a6b3cb11391c615c605e935fa3350ef95569ef36e155dc644188775158
+canyonShroom,붉은 버섯 요정,룬 협곡,50,false,foe-stone-golem,sprites/canyonShroom.png,6db3b69af275743573d3c147115fff0b6070215a63969933a29dd68d66a8cf2a
+canyonSkeleton,협곡 룬 기사,룬 협곡,51,false,foe-rock-harpy,sprites/canyonSkeleton.png,7eef0ab8ed35e8684d5e25223cda4880e0f647768e1bbe3159626b94cbbe74b5
+canyonWolf,협곡 늑대,룬 협곡,51,false,foe-canyon-hawk,sprites/canyonWolf.png,7a5829069c5d228861a9709bdfe23028c779df0a67ca59f1123a6824fbe3b090
+canyonSlime,용암 슬라임,룬 협곡,51,false,foe-canyon-ibex,sprites/canyonSlime.png,e387dce73e911e3d67430d0e3a80a0895052bef0f98fd1854d85601c0d049552
+canyonGoat,협곡 산양,룬 협곡,51,false,foe-canyon-goat,sprites/canyonGoat.png,997f869c6c7d2208dd3dcfa613a999eba7eff28e3c1097c671b6456e72494384
+canyonPlant,붉은 룬 식인꽃,룬 협곡,52,false,foe-magma-beetle,sprites/canyonPlant.png,7f085a8b429edc9f37d41a0cb7401c08c72018ce43abd9cab3c6181145dab952
+canyonBoss,협곡의 룬 거신,룬 협곡,54,true,boss-canyon-titan,sprites/canyonBoss.png,aa91778cd05fc61c9877a54a7a572a76bcac3551dd2d2067014d19c54d2cac07
+ruinsSkeleton,황혼 기사 망령,황혼 폐허,59,false,foe-armor-wraith,sprites/ruinsSkeleton.png,704694c3bca775fb3d63a61f5970b9bec16bde3446788cfe221c7cfd2e924678
+ruinsShroom,폐허 버섯 요정,황혼 폐허,60,false,foe-ghost-butler,sprites/ruinsShroom.png,086baafb8e4daa99f4e60891d773309be946ab734773e4946dac5b7e61cdda5c
+ruinsGoblin,폐허 약탈자,황혼 폐허,61,false,foe-raven-knight,sprites/ruinsGoblin.png,fc9d8f6a4841a66f27649245bd87ff80cf7a820d4b4f6a2100d4470bb2556b83
+ruinsWolf,황혼 늑대,황혼 폐허,61,false,foe-phantom-hound,sprites/ruinsWolf.png,b62f5202ca39cebacfdf79e12152c68cb64edb9f55004157031aeab7ddafd3a4
+ruinsSlime,황혼 슬라임,황혼 폐허,61,false,foe-candle-wisp,sprites/ruinsSlime.png,460adf44e2d111d64138c68a1f7c2d8254a4f34aba3bfea241fad1dc5c416869
+ruinsCat,폐허 고양이 망령,황혼 폐허,61,false,foe-ruins-cat,sprites/ruinsCat.png,955ce8c7c622b7d40b8c644785aa4a991642661f8e9a416771196e65442e5081
+ruinsPlant,황혼 룬 식인꽃,황혼 폐허,62,false,foe-broken-bell,sprites/ruinsPlant.png,0f1713b2c96bc45e0c334ffd100532a116ad433747421a619416bc3032c66551
+ruinsEnt,황혼 고목 정령,황혼 폐허,62,false,foe-dusk-idol,sprites/ruinsEnt.png,5a407aaaae07afae72575d5a7b8006a0de79d05810ca63d6beeb25331eb8e524
+ruinsBoss,황혼의 폐허 군주,황혼 폐허,64,true,boss-ruins-lord,sprites/ruinsBoss.png,130dcedca873089cf340a60c04e37e8a7663a047461575bc5ca6435346c0c831
+plateauSkeleton,별빛 기사 망령,별빛 고원,69,false,foe-zodiac-lion,sprites/plateauSkeleton.png,d9940762ea068cdcf0ee6eebb5066f98f1c69ef149f2b0003b3771b275d27bd5
+plateauShroom,별가루 버섯 요정,별빛 고원,70,false,foe-star-wisp,sprites/plateauShroom.png,caec2afd52715da2ff196d0db2dbbe7104229f4fc28d3a0051df06fdd1b25a59
+plateauGoblin,고원 약탈자,별빛 고원,71,false,foe-sky-griffin,sprites/plateauGoblin.png,100a704421ccedfc49984316ccd1cbd1c4ba51c1401c201c1dcc7ed2866ed472
+plateauWolf,별빛 늑대,별빛 고원,71,false,foe-meteor-elemental,sprites/plateauWolf.png,eaa7ff7618812f33d98e95a08f78e3c9f7edc97ca02ecc1cf335957f699b5be5
+plateauSlime,별빛 슬라임,별빛 고원,71,false,foe-sky-whale,sprites/plateauSlime.png,2a207e18092e03dab73180925b5476fc3f9bd8a0e923182f1ef8e43b42d98157
+plateauDeer,별빛 사슴,별빛 고원,71,false,foe-plateau-deer,sprites/plateauDeer.png,9e8ea56fe202b5fe5106a7c4bed5651afc97071e994acbe6b15565cb0fb54b96
+plateauPlant,별꽃 식인꽃,별빛 고원,72,false,foe-crystal-wyvern,sprites/plateauPlant.png,699b7e7b21152b6ec04805b6768ef2b411c20f06a1da5ef237d09a3ede8918c8
+plateauEnt,별빛 고목 정령,별빛 고원,72,false,foe-constellation-keeper,sprites/plateauEnt.png,9e16d62d71788ac6a4f5e9f2a69be7dbb7fa2d13a7f34a779e2d84ab1eda8dad
+plateauGolem,별결정 골렘,별빛 고원,72,false,foe-crystal-golem,sprites/plateauGolem.png,2916fa0061f48414fd5210591428bf13e9ca580f5db854547d29984377f6d5f2
+plateauBoss,별의 파수꾼,별빛 고원,74,true,boss-star-warden,sprites/plateauBoss.png,35b2da9e79ab14ed278519e47c7176570c631288db1c01770476e1024e01a31c
+citadelHound,달그림자 사냥개,달빛 성채,100,false,foe-moon-hound,sprites/citadelHound.png,516dcff6b767a34448eb034432afe4f1f0b20d48280bf9c3159b531ca55f0a87
+citadelKnight,성채 망령 기사,달빛 성채,101,false,foe-citadel-knight,sprites/citadelKnight.png,e2fbdf11f20c9ba2b34b7406ae5920e90f5096444f1ba8d52de4efabaa9832ae
+citadelStatue,은빛 석상병,달빛 성채,102,false,foe-silver-statue,sprites/citadelStatue.png,198af45b29c75f83193267792fa594ccb31221c39b70c1ecb405fd514d897a3b
+citadelWeaver,달거미 직조자,달빛 성채,102,false,foe-moon-weaver,sprites/citadelWeaver.png,91751595df828ee83772df6c7f8540dca6832ded7645670c3853ccc6ddb1c408
+citadelMoonMoth,월광 나방,달빛 성채,103,false,foe-moon-moth,sprites/citadelMoonMoth.png,a7150326f9b36b973f6e008f5271b49333f7af9378a407d5a7b6ddbf625cf4f3
+citadelBoss,월영 성주 셀린,달빛 성채,104,true,boss-lunar-sovereign,sprites/citadelBoss.png,b0e6425ab5185e5e2490b40d0fc659846cb145171cf7eee56400cd60518cfc53
+trenchCoral,산호 괴수,별바다 해구,120,false,foe-coral-beast,sprites/trenchCoral.png,d97fe75ed97032c1eee6c22bbfcb5b82b20efc13af6304bd3e75590cde4ceb5e
+trenchJelly,성해 해파리,별바다 해구,121,false,foe-star-jelly,sprites/trenchJelly.png,a91e0eb1ccc7fac420d60b8ddf601fc70d7c541a82f95448946faf1965493d22
+trenchHunter,별바다 추적자,별바다 해구,121,false,foe-star-shark,sprites/trenchHunter.png,9f6dddf0cfbb12d39f5a0523ee3e2744d8e797f6628a59e213bd1e9a03078c85
+trenchCrab,심해 갑각기사,별바다 해구,122,false,foe-trench-crab,sprites/trenchCrab.png,93eca9cfcb530fd267d314b005bf47b69a545c4e61e5ccae6342ba72b1dedee8
+trenchOctopus,성해 문어,별바다 해구,122,false,foe-trench-octopus,sprites/trenchOctopus.png,97d92dc1418da8b20483d578206880f07758198737e1110069f8cf7d21f45221
+trenchGuide,해구 인도자,별바다 해구,123,false,foe-trench-guide,sprites/trenchGuide.png,0118813cb9fa97f3fe1e63fafefe597f3a53a10e675875c0d7d1ea5adf4897bd
+trenchBoss,별바다 포식자 나하르,별바다 해구,124,true,boss-trench-nahar,sprites/trenchBoss.png,e8d125e3af81e357969da5044d731af19f0eccf448c8ddb0529b04e112c065bb
+forgeEmber,화염 정령,용암 대장간,140,false,foe-ember-spirit,sprites/forgeEmber.png,3da7f53dfd1aa007f28732a3fa5e45b52cc21f983e3c48a7b59fed3645b78f6d
+forgeGolem,쇳물 골렘,용암 대장간,141,false,foe-molten-golem,sprites/forgeGolem.png,bcb77d79dd22b7205d72d3754aae09d4d805fe4a4cc3d23383c9c78dd927bb33
+forgeImp,불똥 도둑,용암 대장간,141,false,foe-spark-imp,sprites/forgeImp.png,ebe15369a6f58f71599c7c39758068d866d2e7bc1191f7982ea32740ccfe0fee
+forgeAnvil,모루 수호기,용암 대장간,142,false,foe-anvil-guardian,sprites/forgeAnvil.png,c75086bed9dc67993e4817236a9d870e962d001fa1db3c1e5b4f7ce17e3436e8
+forgeSalamander,용암 도롱뇽,용암 대장간,142,false,foe-forge-salamander,sprites/forgeSalamander.png,3829fd913c9737639a28f275f2fefb32902a94f3ba92759298ed75bac88cf713
+forgeOverseer,대장간 감독관,용암 대장간,143,false,foe-forge-foreman,sprites/forgeOverseer.png,aeb1ab39e12e60b41c8e8d7d9a52a9abc2c4fd66e2d0b12ce639056eeaa8a833
+forgeBoss,대장장이 거신 포르곤,용암 대장간,144,true,boss-forge-colossus,sprites/forgeBoss.png,17e076c2876c84ddcab5138994b9bfeb94034c4e2600578a4d10a969aab3e41e
+stormSpark,번개 정령,폭풍 유적,160,false,foe-lightning-spirit,sprites/stormSpark.png,52568993285e6c9613cd8defab602297009680c3555dce82e32afa5a4e9f811b
+stormStatue,피뢰 석상,폭풍 유적,161,false,foe-lightning-rod-statue,sprites/stormStatue.png,eb8e219709678db74cc014930544d2e7644993f414c3b1858ab666446d00a04a
+stormFalcon,폭풍 매,폭풍 유적,162,false,foe-storm-falcon,sprites/stormFalcon.png,d483d3c175ee927b78e5420ed631677f18421962cc3cc194c998a53deaa189c3
+stormGiant,풍압 거상,폭풍 유적,162,false,foe-gale-titan,sprites/stormGiant.png,dde4591232bbfa1030cb4f745c34edd0779994c25eeb83d5f17afcb03700d7ca
+stormRabbit,번개 토끼,폭풍 유적,162,false,foe-storm-rabbit,sprites/stormRabbit.png,734d2265d10eb2f252bee6704a5d975964ff89c8123e26a21937007b5ff4e54e
+stormDrummer,천둥 북장이,폭풍 유적,163,false,foe-thunder-drummer,sprites/stormDrummer.png,c58f0cbd1348c4a1c641f92935a1bcebfc02dde81878d186fcccffcf3cd0e4e5
+stormBoss,폭풍의 눈 조른,폭풍 유적,164,true,boss-eye-of-storm,sprites/stormBoss.png,96dd801bfeae0ab1d4bbdb72fb507b04f33c9817f1d8fb45f1a5da811467eeb2
+templeEye,심판의 눈,태초의 신전,180,false,foe-judgement-eye,sprites/templeEye.png,0ff1d2e901a914feb2b6251b388dd25e8dcda7fe3a273b7988bda14c1c27246d
+templeHound,태초의 사냥개,태초의 신전,181,false,foe-prime-hound,sprites/templeHound.png,13df0fa35aafdb04485b78b1c1df698ffb71e78d37109fce427c25efcddea015
+templeStatue,룬 수호 석상,태초의 신전,182,false,foe-rune-statue,sprites/templeStatue.png,bd7d6a773fdcddedfe3356f7ccdcc2a23e67ed51b1f1dce460a9ce5d09af3901
+templeKnight,태초의 맹세 기사,태초의 신전,182,false,foe-oath-knight,sprites/templeKnight.png,89fed93b4fa7c4103f8f4f6eeb44f7ff1267efe9a1b23fd3489115a18be4c63b
+templePriest,별의 사제,태초의 신전,183,false,foe-star-priest,sprites/templePriest.png,939a97c2e53443121559a2cd54fc0ce08a7255ad6855c7651c4eeaf92e0119c8
+templeSerpent,태초 뱀,태초의 신전,183,false,foe-temple-serpent,sprites/templeSerpent.png,986a01d3da7691b8ec03edd9eee84f5b0fa074d7bd3fd12c089826091a9845f0
+templeBoss,태초의 룬 군주 아우렐,태초의 신전,184,true,boss-prime-rune-lord,sprites/templeBoss.png,e05c2659f2e7c29651d067fab518ae2131d91658cc655c8eac7765f49e2ff4c8
+raidAstel,태초신의 그림자 아스텔,태초의 신전,200,true,boss-astel-shadow,sprites/raidAstel.png,3efcd58fb84d375c1ca693afcbc73fe81c159f8348910cc61c63282729d4dc0c
+towerMirror,혼돈의 잔영,태초의 신전,200,true,boss-chaos-echo,sprites/towerMirror.png,4f943d6ade5d3e8abc9a926192aa190f500126b67994275051f68e5e12165e6d
