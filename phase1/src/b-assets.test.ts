@@ -18,12 +18,12 @@ describe('B안 original asset integration mapping', () => {
 
   it('maps every existing equipment definition without changing item data', () => {
     expect(Object.keys(ITEM_B_ICON).sort()).toEqual(Object.keys(ITEMS).sort());
-    // No registered staff/bow illustration exists; those two keep their
-    // truthful staff/bow SVG instead of being shown as a sword or tome.
-    expect(ITEM_B_ICON.staff1).toBeNull();
-    expect(ITEM_B_ICON.bow1).toBeNull();
-    const used = new Set(Object.values(ITEM_B_ICON).filter(Boolean));
-    expect(used.size).toBeGreaterThanOrEqual(22);
+    expect(Object.keys(ITEMS)).toHaveLength(86);
+    expect(Object.values(ITEM_B_ICON).every(Boolean)).toBe(true);
+    expect(ITEM_B_ICON.staff1).toBe('weapon_sprout_staff');
+    expect(ITEM_B_ICON.bow1).toBe('weapon_wind_bow');
+    const used = new Set(Object.values(ITEM_B_ICON));
+    expect(used.size).toBe(24);
     for (const grade of new Set(Object.values(ITEMS).map((item) => item.grade))) {
       expect(GRADE_B_FRAME[grade]).toBeTruthy();
     }

@@ -1,0 +1,33 @@
+{
+  "project": "Sword & Rune",
+  "artDirection": "B",
+  "version": "1.0",
+  "status": "PENDING_RUNTIME_INTEGRATION",
+  "count": 2,
+  "items": [
+    {
+      "id": "weapon_sprout_staff",
+      "itemId": "staff1",
+      "name": "새싹 지팡이",
+      "file": "icons/weapon_sprout_staff.png",
+      "category": "weapon",
+      "format": "PNG RGBA",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 418698,
+      "sha256": "371f2971694f5432fb822d12344c2e546615ea8b3634c196c5d69a05ab1c7e86"
+    },
+    {
+      "id": "weapon_wind_bow",
+      "itemId": "bow1",
+      "name": "바람 활",
+      "file": "icons/weapon_wind_bow.png",
+      "category": "weapon",
+      "format": "PNG RGBA",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 580572,
+      "sha256": "72846f80beae3cfef18d14b41876699576df9d881f9abe7ceffd2f129ff1bf47"
+    }
+  ]
+}

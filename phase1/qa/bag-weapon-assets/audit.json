@@ -1,0 +1,41 @@
+{
+  "equipment": 86,
+  "mapped": 86,
+  "null": [],
+  "unmapped": [],
+  "extra": [],
+  "unique_icons": 24,
+  "staff1": "weapon_sprout_staff",
+  "bow1": "weapon_wind_bow",
+  "new_assets": [
+    {
+      "itemId": "staff1",
+      "icon": "weapon_sprout_staff",
+      "sha256_ok": true,
+      "bytes_ok": true,
+      "png": true
+    },
+    {
+      "itemId": "bow1",
+      "icon": "weapon_wind_bow",
+      "sha256_ok": true,
+      "bytes_ok": true,
+      "png": true
+    }
+  ],
+  "core_packs": [
+    "core-1.js",
+    "core-2.js",
+    "core-3.js",
+    "core-4.js",
+    "core-5.js",
+    "core-6.js",
+    "core-7.js",
+    "core-8.js",
+    "core-9.js",
+    "core-10.js",
+    "core-11.js",
+    "core-12.js"
+  ],
+  "pass": true
+}
