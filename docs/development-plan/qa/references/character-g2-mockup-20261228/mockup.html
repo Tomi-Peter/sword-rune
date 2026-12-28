@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>캐릭터 G2 3탭 목업</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+img{-webkit-user-drag:none;user-select:none}
+:root{
+  --navy:#1e2a4a;--navy2:#2e4473;--navy-deep:#121b33;
+  --gold:#f0be4a;--gold2:#c99023;--gold-soft:#fff2c6;
+  --ink:#362712;--muted:#7a5c1e;
+  --cream-card:linear-gradient(180deg,#fffdf4,#f8edd0);
+  --line:rgba(138,109,47,.38);
+}
+html,body{overflow-x:hidden}
+body{
+  font-family:-apple-system,'Malgun Gothic','Noto Sans KR',sans-serif;
+  height:100dvh;display:flex;flex-direction:column;align-items:center;
+  padding:6px 8px calc(82px + env(safe-area-inset-bottom));
+  color:var(--ink);word-break:keep-all;
+  background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/be0e54449643a9ae356df59f9ccd3e391e76d302/art/world-b-v1/backgrounds/meadow.webp) center 30%/cover no-repeat #8fc7e8;
+}
+
+/* HUD */
+.hud{position:relative;z-index:2;flex:0 0 auto;width:100%;max-width:430px;display:flex;align-items:center;gap:4px}
+.avatar{position:relative;width:50px;height:50px;flex:0 0 50px;z-index:2}
+.avatar .portrait{position:absolute;inset:6px;width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 8%}
+.avatar .pframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.nameplate{position:relative;margin-left:-9px;flex:1 1 auto;min-width:0;height:52px;color:#fff}
+.nameplate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.nameplate .inner{position:relative;padding:7px 8px 3px 18px}
+.nameplate .nm{font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;text-shadow:0 1px 2px #000a}
+.meters{display:flex;align-items:center;gap:4px;margin-top:2px}
+.lv{position:relative;width:38px;height:15px;flex:0 0 38px}
+.lv img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.lv span{position:relative;display:block;text-align:center;font-size:9px;font-weight:900;line-height:15px;color:#fff8e6;text-shadow:0 1px 1px #000}
+.bars{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bar{position:relative;height:7px}
+.bar .track,.bar .fillwrap{position:absolute;inset:0}
+.bar img{width:100%;height:100%;object-fit:fill;display:block}
+.curCol{display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
+.pill{position:relative;height:23px;min-width:100px;color:#fff8e6}
+.pill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.pill .inner{position:relative;display:flex;align-items:center;gap:4px;padding:1px 9px 0 6px;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill .cur{width:16px;height:16px;object-fit:contain}
+
+/* Modal frame (identical to approved Bag G1 B-style) */
+.modal{
+  position:relative;z-index:1;flex:1 1 auto;min-height:0;width:100%;max-width:430px;margin-top:6px;
+  display:flex;flex-direction:column;
+  border:12px solid transparent;border-width:10px 12px 8px;
+  border-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/panel_cream.png) 62 fill/14px/0 stretch;
+  filter:drop-shadow(0 10px 20px rgba(18,28,58,.38));
+  overflow:hidden;
+}
+.mhead{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:linear-gradient(180deg,var(--navy2),var(--navy) 70%,var(--navy-deep));
+  color:#fff8e6;border-radius:12px;padding:2px 4px 2px 10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(18,28,58,.25);
+}
+.mhead h1{font-size:15.5px;font-weight:900;display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
+.mhead h1 img{width:22px;height:22px;object-fit:contain}
+.mhead .cnt{font-size:10.5px;font-weight:800;color:var(--gold);background:rgba(240,190,74,.14);border:1px solid rgba(240,190,74,.65);border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xbtn{position:relative;flex:0 0 auto;width:40px;height:40px;border:0;background:none;color:#523707;font-size:14px;font-weight:900;cursor:pointer}
+.xbtn::before{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--gold2);background:radial-gradient(circle at 35% 30%,#fff0b8,var(--gold) 62%,var(--gold2));box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.xbtn span{position:relative;z-index:1}
+
+/* Tabs */
+.tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:7px 2px 4px}
+.tabBtn{position:relative;min-height:38px;border:0;background:none;font-size:12.5px;font-weight:900;color:#624715;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tabBtn::before{content:"";position:absolute;inset:0;border-radius:999px;border:1.5px solid #c2953c;background:linear-gradient(180deg,#fffef8,#f3e0ae);box-shadow:inset 0 1px 0 #fff,0 2px 3px rgba(90,67,16,.12)}
+.tabBtn span{position:relative;z-index:1}
+.tabBtn.sel{color:#fff8e6}
+.tabBtn.sel::before{background:linear-gradient(180deg,#354f88,#182747);border-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 6px rgba(18,28,58,.28)}
+
+.body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 2px 6px;display:flex;flex-direction:column;gap:7px}
+.body.skillBody{overflow:hidden;gap:6px}
+
+.secH{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0}
+.secH .t{font-size:12.5px;font-weight:900;color:#4f370d;display:flex;align-items:center;gap:5px}
+.secH .t::before{content:"";width:4px;height:12px;border-radius:2px;background:linear-gradient(180deg,var(--gold),var(--gold2))}
+.secH .sub{font-size:10.5px;font-weight:800;color:var(--muted)}
+
+/* TAB 1: STATS — fits Profile + 6 Stats + ALL 6 Equipped Gear on ONE 390x844 screen! */
+.profile{
+  display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;
+  background:var(--cream-card);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;
+  box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(90,67,16,.08);
+}
+.heroBox{
+  position:relative;height:112px;border-radius:12px;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#e8f7ff,#b7e0f7 68%,#9dd08c 100%);
+  border:2px solid #cfa246;box-shadow:inset 0 0 12px rgba(255,255,255,.55);
+}
+.heroBox img{position:absolute;left:50%;bottom:0;height:108px;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 3px 3px rgba(30,42,74,.25))}
+.pinfo{min-width:0;display:flex;flex-direction:column;gap:4px}
+.pnameRow{display:flex;align-items:center;gap:6px}
+.pname2{font-size:17px;font-weight:900;color:#2b1e0a;line-height:1.1}
+.plvPill{background:linear-gradient(180deg,#334d84,#172442);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 8px;font-size:10px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pjob{font-size:12px;font-weight:800;color:#7a591a;line-height:1.2}
+.cpBox{
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(90deg,#24345c,#32497e);color:#fff8e6;
+  border:1.5px solid var(--gold);border-radius:9px;padding:4px 9px;margin-top:2px;
+}
+.cpBox .l{font-size:10px;font-weight:800;color:#e7cf93}
+.cpBox .v{font-size:16px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.expWrap{margin-top:2px}
+.expbar{position:relative;height:12px;border-radius:999px;background:#dfd2b4;border:1.5px solid rgba(138,109,47,.48);overflow:hidden}
+.expbar i{position:absolute;inset:0;width:62%;background:linear-gradient(90deg,#e9a72b,#ffd666)}
+.expTxt{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+
+.statGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.stat{
+  position:relative;background:var(--cream-card);border:1.5px solid var(--line);border-radius:10px;
+  padding:5px 7px 6px 10px;overflow:hidden;box-shadow:0 1px 2px rgba(90,67,16,.07);
+}
+.stat::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:3.5px;border-radius:0 3px 3px 0;background:var(--acc,#d69f34)}
+.stat .lab{font-size:9.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.stat .val{font-size:14px;font-weight:900;color:#2e200b;font-variant-numeric:tabular-nums;margin-top:1px;letter-spacing:-.2px}
+
+.gearPanel{
+  background:rgba(255,251,238,.65);border:1.5px solid var(--line);border-radius:13px;padding:7px 7px 6px;
+}
+.gearGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 6px}
+.gear{
+  background:linear-gradient(180deg,#fffef9,#f8ecd0);border:1.5px solid rgba(185,142,58,.4);
+  border-radius:11px;padding:5px 3px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;
+  box-shadow:0 1px 3px rgba(90,67,16,.08);
+}
+.thumb{position:relative;width:54px;height:54px}
+.thumb .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.thumb .ic{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain}
+.plus{position:absolute;top:-1px;right:-2px;z-index:2;background:linear-gradient(180deg,#30477b,#172442);color:var(--gold);border:1px solid var(--gold);border-radius:999px;font-size:9px;font-weight:900;padding:0 5px;line-height:14px;font-variant-numeric:tabular-nums}
+.gear .slot{font-size:9px;font-weight:800;color:#8c6a24;line-height:1.1}
+.gear .nm{font-size:10.5px;font-weight:900;color:#3d2b0d;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+.growthStrip{
+  display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:1px;
+}
+.gmini{
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+  background:linear-gradient(180deg,#fffef9,#f5e6bf);border:1.5px solid var(--line);
+  border-radius:10px;padding:6px 8px;
+}
+.gmini .l{font-size:10.5px;font-weight:900;color:#3a280b;line-height:1.15}
+.gmini .s{font-size:9px;font-weight:800;color:var(--muted)}
+.pillBtn{
+  background:linear-gradient(180deg,#ffe596,#e5ad36);border:1.5px solid #9f7017;color:#4a2f05;
+  border-radius:999px;font-size:10px;font-weight:900;padding:4px 9px;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+}
+.pillBtn.navy{background:linear-gradient(180deg,#344f88,#1b2b4e);border-color:var(--gold);color:var(--gold)}
+
+/* TAB 2: CLASS — NO letter boxes, NO duplicate 현재, NO overflowing specs! */
+.chipRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.chip{
+  position:relative;height:36px;display:flex;align-items:center;justify-content:center;
+  border-radius:999px;border:1.5px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f5e2b2);
+  font-size:11.5px;font-weight:900;color:#5a4112;white-space:nowrap;
+}
+.chip.sel{background:linear-gradient(180deg,#334d84,#172442);border-color:var(--gold);color:#fff8e6;box-shadow:0 2px 5px rgba(18,28,58,.24)}
+
+.advTrack{
+  display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr;align-items:stretch;gap:2px;
+}
+.arrow{display:flex;align-items:center;justify-content:center;color:#c99023;font-size:15px;font-weight:900}
+.advCard{
+  background:var(--cream-card);border:1.5px solid var(--line);border-radius:12px;
+  padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+  box-shadow:0 1px 3px rgba(90,67,16,.08);
+}
+.advCard.active{
+  background:linear-gradient(180deg,#fffef5,#fcecb6);border:2px solid var(--gold2);
+  box-shadow:0 0 0 2px rgba(240,190,74,.35),0 4px 10px rgba(90,67,16,.16);
+}
+.crest{
+  position:relative;width:54px;height:54px;border-radius:12px;overflow:hidden;
+  border:2px solid #cfa246;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 35%,#e7f5ff,#b4d9f4);
+}
+.advCard.active .crest{border-color:#d99a1e;background:radial-gradient(circle at 50% 30%,#fff6c9,#f4cf6a 70%,#c99023)}
+.crest img.hero{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.crest img.wp{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(20,30,60,.3))}
+.advCard .nm{font-size:11px;font-weight:900;color:#2f2009;line-height:1.2;min-height:26px;display:flex;align-items:center;justify-content:center}
+.badge{display:inline-block;border-radius:999px;padding:1.5px 8px;font-size:9.5px;font-weight:900;white-space:nowrap}
+.badge.done{background:#e2f3e4;color:#266d42;border:1px solid #3d8e5c}
+.badge.cur{background:linear-gradient(180deg,#334d84,#172442);color:var(--gold);border:1px solid var(--gold)}
+.advCard .cond{font-size:9.5px;font-weight:800;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.bonusBox{
+  background:linear-gradient(180deg,#fffdf3,#f7ebd0);border:1.5px solid var(--line);border-radius:12px;padding:7px 9px;
+}
+.bonusTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.bonusTitle b{font-size:12px;color:#2f2009}
+.bonusTitle span{font-size:10px;font-weight:800;color:#8a5e10;background:#fff1c7;border:1px solid #d5ab4e;border-radius:999px;padding:1px 7px}
+.statPills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.spItem{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fffef8;border:1px solid rgba(138,109,47,.32);border-radius:8px;padding:4px 8px;
+  font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.spItem .k{color:var(--muted)}
+.spItem .v{color:#2f2009;font-weight:900}
+.spItem .v em{font-style:normal;color:#227a46}
+
+/* Horizontal Spec Cards — ZERO overflow! */
+.specList{display:flex;flex-direction:column;gap:5px}
+.specRow{
+  display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:9px;align-items:center;
+  background:var(--cream-card);border:1.5px solid var(--line);border-radius:12px;padding:7px 10px;
+}
+.specRow.sel{
+  background:linear-gradient(180deg,#fffdf0,#fcebb5);border:2px solid var(--gold2);
+  box-shadow:0 2px 6px rgba(90,67,16,.14);
+}
+.specIc{
+  width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#fff3cd,#e9b949);border:1.5px solid #b98a2e;
+}
+.specIc img{width:28px;height:28px;object-fit:contain}
+.specMid .st{font-size:12.5px;font-weight:900;color:#2d1f0a}
+.specMid .sd{font-size:11px;font-weight:700;color:#6e521b;margin-top:1px}
+.advBtnRow{display:grid;grid-template-columns:1fr 1.2fr;gap:7px;margin-top:auto;padding-top:2px}
+.ctaSmall{
+  height:42px;border-radius:999px;font-size:12.5px;font-weight:900;font-family:inherit;white-space:nowrap;
+  border:2px solid #b98a2e;background:linear-gradient(180deg,#fffdf6,#f3dfb0);color:#4f370d;
+  box-shadow:0 2px 5px rgba(90,67,16,.14);
+}
+.ctaSmall.gold{background:linear-gradient(180deg,#ffe594,#e5ad36);border-color:#9e6d12;color:#422703}
+.ctaSmall.dis{background:#e7dcc2;border-color:#b7a57e;color:#624d23}
+
+/* TAB 3: SKILL — Chiikawa DAG + Clean Icons + Rank Pill SEPARATED + Selected Node Centered! */
+.skillHead{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:1px 2px 2px}
+.skillHead .ttl{font-size:13.5px;font-weight:900;color:#2e200b}
+.spChip{font-size:10.5px;font-weight:900;color:var(--gold);background:linear-gradient(180deg,#334d84,#172442);border:1.5px solid var(--gold);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.skillHead .spacer{flex:1}
+.miniPreset{height:34px;border-radius:999px;border:1.5px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f4e2b4);color:#4f370d;font-size:11px;font-weight:900;padding:0 11px;white-space:nowrap}
+
+.selCard{
+  flex:0 0 auto;display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center;
+  background:linear-gradient(180deg,#fffef8,#faecc8);border:2px solid #cfa042;border-radius:13px;
+  padding:7px 9px;box-shadow:0 2px 6px rgba(90,67,16,.12);
+}
+.selTile{
+  position:relative;width:54px;height:54px;border-radius:11px;overflow:hidden;
+  background:linear-gradient(145deg,#3f63a8,#1e315c);border:2px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0 0;
+  box-shadow:0 2px 6px rgba(20,30,60,.25);
+}
+.selTile img{width:30px;height:30px;object-fit:contain}
+.selTile .rbar{width:100%;background:rgba(12,18,36,.78);color:var(--gold);font-size:9.5px;font-weight:900;text-align:center;line-height:14px;font-variant-numeric:tabular-nums}
+.selInfo{min-width:0;display:flex;flex-direction:column;gap:5px}
+.selTop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.selName{font-size:14.5px;font-weight:900;color:#2c1e09;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selCost{font-size:10px;font-weight:900;color:var(--gold);background:linear-gradient(180deg,#334d84,#172442);border:1px solid var(--gold);border-radius:999px;padding:2px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.selCmp{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.cpill{background:#fffef8;border:1.5px solid rgba(138,109,47,.42);border-radius:999px;padding:2px 9px;white-space:nowrap;color:#4e3610}
+.cpill.next{background:#fff1dc;border-color:#de7b26;color:#b24f0c}
+.arrDown{color:#de7b26;font-size:11px;font-weight:900}
+
+.treeBox{
+  flex:1 1 auto;min-height:0;position:relative;overflow:hidden;border-radius:14px;
+  border:2px solid #c9a45a;
+  background:
+    radial-gradient(circle at 50% 42%,rgba(255,248,220,.85),rgba(236,220,180,.92) 70%,#e0cc9f),
+    repeating-linear-gradient(0deg,rgba(138,109,47,.06) 0 1px,transparent 1px 28px),
+    repeating-linear-gradient(90deg,rgba(138,109,47,.06) 0 1px,transparent 1px 28px);
+  box-shadow:inset 0 2px 10px rgba(90,67,16,.15);
+}
+.treeCanvas{position:relative;width:100%;height:100%}
+.treeCanvas svg.links{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+
+/* CLEAN Skill Node: icon zone (top) + rank strip (bottom) NEVER overlap! */
+.snode{
+  position:absolute;z-index:1;width:58px;height:62px;border-radius:11px;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:5px 0 0;border:2px solid #b58a30;
+  box-shadow:0 4px 8px rgba(40,30,10,.22),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.snode img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.snode .rnk{
+  width:100%;border-radius:0 0 9px 9px;background:rgba(16,24,44,.82);
+  color:#fff8e6;font-size:10px;font-weight:900;text-align:center;line-height:16px;font-variant-numeric:tabular-nums;
+}
+.snode.max .rnk{color:#ffe28a}
+.snode .mrib{
+  position:absolute;top:-7px;right:-7px;z-index:3;
+  background:linear-gradient(180deg,#fff0a3,#eba828);color:#4f3103;
+  border:1.5px solid #8a5a0d;border-radius:5px;font-size:8.5px;font-weight:900;
+  padding:0.5px 4px;line-height:1.15;box-shadow:0 2px 3px rgba(0,0,0,.22);
+}
+.snode.locked{filter:grayscale(.9);opacity:.55;border-color:#9b9078}
+.snode.sel{
+  z-index:4;border-color:#ffe894;
+  box-shadow:0 0 0 3px #fff8df,0 0 0 6px #f0be4a,0 0 18px rgba(240,190,74,.75);
+}
+
+.ctaBar{flex:0 0 auto;display:flex;justify-content:center;padding:2px 0 0}
+.bigCta{
+  min-width:190px;height:46px;border-radius:999px;border:2px solid #9b6b11;
+  background:linear-gradient(180deg,#ffeb9e,#ebb036 62%,#cf8f1c);
+  color:#3f2402;font-size:14px;font-weight:900;letter-spacing:-.2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 10px rgba(90,60,10,.26);
+}
+.bigCta span.cost{background:rgba(30,42,74,.88);color:var(--gold);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900}
+
+/* Bottom nav */
+.nav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:8px;
+  width:min(418px,calc(100% - 12px));height:74px;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
+  background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/nav_bar.png) center/100% 100% no-repeat;
+  padding:7px 10px 5px;z-index:10;filter:drop-shadow(0 8px 12px rgba(10,20,45,.4));
+}
+.nav div{position:relative;min-width:0;text-align:center;color:#fff;font-size:12px;font-weight:900;padding:2px 0 3px;min-height:56px;text-shadow:0 1px 2px #0009}
+.nav div .selbg{position:absolute;inset:-3px 1px 0;width:calc(100% - 2px);height:60px;object-fit:fill;z-index:0}
+.nav div>*{position:relative;z-index:1}
+.nav img.ic{width:min(36px,90%);height:36px;object-fit:contain;display:block;margin:0 auto}
+.nav .nav-label{display:block;line-height:1.1}
+.nav div.on{transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<div class="hud">
+  <div class="avatar">
+    <img class="portrait" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/36c11f9f3a360a4f4ac2588634fefc1703b782a2/art/characters-b-v1/sprites/hero-knight-f.webp" alt="">
+    <img class="pframe" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/portrait_frame.png" alt="">
+  </div>
+  <div class="nameplate">
+    <img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/character_nameplate.png" alt="">
+    <div class="inner">
+      <div class="nm">토미 · 룬 블레이드마스터</div>
+      <div class="meters">
+        <span class="lv"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/level_badge.png" alt=""><span>Lv.127</span></span>
+        <span class="bars">
+          <span class="bar"><span class="track"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/meter_track.png" alt=""></span><span class="fillwrap" style="clip-path:inset(0 18% 0 0)"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/hp_fill.png" alt=""></span></span>
+          <span class="bar"><span class="track"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/meter_track.png" alt=""></span><span class="fillwrap" style="clip-path:inset(0 36% 0 0)"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/mp_fill.png" alt=""></span></span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="curCol">
+    <div class="pill"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/currency_capsule.png" alt=""><div class="inner"><img class="cur" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/gold_coin.png" alt=""><span>6,361,474</span></div></div>
+    <div class="pill"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/currency_capsule.png" alt=""><div class="inner"><img class="cur" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/essence_gem.png" alt=""><span>39,366</span></div></div>
+  </div>
+</div>
+
+<section class="modal">
+  <div class="mhead">
+    <h1><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_character.png" alt="">캐릭터<span class="cnt">Lv.127 · 룬 블레이드마스터</span></h1>
+    <button class="xbtn"><span>✕</span></button>
+  </div>
+  <div class="tabs">
+    <button class="tabBtn" id="tab-stats"><span>능력치</span></button>
+    <button class="tabBtn" id="tab-class"><span>직업·전직</span></button>
+    <button class="tabBtn" id="tab-skill"><span>스킬</span></button>
+  </div>
+  <div class="body" id="body"></div>
+</section>
+
+<nav class="nav" id="nav"></nav>
+
+<script>
+const A='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/bag-b-v1/';
+const H='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/';
+const HERO='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/36c11f9f3a360a4f4ac2588634fefc1703b782a2/art/characters-b-v1/sprites/hero-knight-f.webp';
+
+document.getElementById('nav').innerHTML=[
+  ['adventure','모험'],['character','캐릭터'],['bag','가방'],['companions','동료'],['quests','퀘스트'],['settings','설정']
+].map(([id,l])=>`<div class="${id==='character'?'on':''}">${id==='character'?`<img class="selbg" src="${H}components/nav_selected.png">`:''}<img class="ic" src="${H}icons/nav_${id}.png"><span class="nav-label">${l}</span></div>`).join('');
+
+function renderStats(){
+  document.getElementById('body').className='body';
+  document.getElementById('body').innerHTML=`
+    <div class="profile">
+      <div class="heroBox"><img src="${HERO}"></div>
+      <div class="pinfo">
+        <div class="pnameRow"><span class="pname2">토미</span><span class="plvPill">Lv.127</span></div>
+        <div class="pjob">룬 블레이드마스터 · 근접 딜러</div>
+        <div class="cpBox"><span class="l">전투력</span><span class="v">48,920</span></div>
+        <div class="expWrap">
+          <div class="expbar"><i></i></div>
+          <div class="expTxt"><span>EXP 1,224,374 / 1,974,800</span><span>62%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="secH"><span class="t">능력치</span><span class="sub">장비·특화 합산</span></div>
+    <div class="statGrid">
+      <div class="stat" style="--acc:#e05252"><div class="lab">HP</div><div class="val">12,480</div></div>
+      <div class="stat" style="--acc:#3987df"><div class="lab">MP</div><div class="val">3,260</div></div>
+      <div class="stat" style="--acc:#e89b2d"><div class="lab">공격</div><div class="val">1,248</div></div>
+      <div class="stat" style="--acc:#53a05d"><div class="lab">방어</div><div class="val">986</div></div>
+      <div class="stat" style="--acc:#8a63d2"><div class="lab">속도</div><div class="val">142</div></div>
+      <div class="stat" style="--acc:#e26d27"><div class="lab">치명타</div><div class="val">38.5%</div></div>
+    </div>
+
+    <div class="secH"><span class="t">장착 장비</span><span class="sub">탭하여 비교 · 강화</span></div>
+    <div class="gearPanel">
+      <div class="gearGrid">
+        ${[
+          ['weapon_gold_sword','gold',10,'무기','성휘의 검'],
+          ['helmet_gold_winged','gold',9,'투구','황금 날개 투구'],
+          ['armor_gold_plate','gold',10,'갑옷','황금 갑옷'],
+          ['boots_bronze','gold',8,'신발','청동 장화'],
+          ['ring_ruby','gold',7,'반지','루비 반지'],
+          ['pendant_cyan','blue',10,'목걸이','청록 목걸이'],
+        ].map(([ic,fr,pl,sl,nm])=>`
+          <div class="gear">
+            <div class="thumb">
+              <img class="frame" src="${A}frames/${fr}.png">
+              <img class="ic" src="${A}icons/${ic}.png">
+              <span class="plus">+${pl}</span>
+            </div>
+            <div class="slot">${sl}</div>
+            <div class="nm">${nm}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="secH"><span class="t">성장 · 자동사냥</span></div>
+    <div class="growthStrip">
+      <div class="gmini"><div><div class="l">별빛 각성 Lv.3</div><div class="s">공격 +9% · SP 2</div></div><span class="pillBtn">각성</span></div>
+      <div class="gmini"><div><div class="l">SP 교환</div><div class="s">정수 100 → SP 1</div></div><span class="pillBtn navy">교환</span></div>
+    </div>
+  `;
+}
+
+function renderClass(){
+  document.getElementById('body').className='body';
+  document.getElementById('body').innerHTML=`
+    <div class="chipRow">
+      <div class="chip sel">검사</div>
+      <div class="chip">마법사</div>
+      <div class="chip">수호자</div>
+      <div class="chip">궁수</div>
+    </div>
+
+    <div class="secH"><span class="t">전직 단계</span><span class="sub">검사 계열</span></div>
+    <div class="advTrack">
+      <div class="advCard">
+        <div class="crest"><img class="hero" src="${HERO}"></div>
+        <div class="nm">검사</div>
+        <span class="badge done">완료</span>
+        <div class="cond">기본 직업</div>
+      </div>
+      <div class="arrow">›</div>
+      <div class="advCard">
+        <div class="crest"><img class="wp" src="${A}icons/weapon_gold_sword.png"></div>
+        <div class="nm">듀얼리스트</div>
+        <span class="badge done">완료</span>
+        <div class="cond">Lv.50 · 300G</div>
+      </div>
+      <div class="arrow">›</div>
+      <div class="advCard active">
+        <div class="crest"><img class="wp" src="${A}icons/helmet_gold_winged.png"></div>
+        <div class="nm">룬 블레이드<br>마스터</div>
+        <span class="badge cur">현재</span>
+        <div class="cond">Lv.100 · 1,500G</div>
+      </div>
+    </div>
+
+    <div class="bonusBox">
+      <div class="bonusTitle"><b>룬 블레이드마스터 · 근접 딜러</b><span>2차 전직</span></div>
+      <div class="statPills">
+        <div class="spItem"><span class="k">전투력</span><span class="v">2,498 → <em>2,852</em></span></div>
+        <div class="spItem"><span class="k">공격력</span><span class="v">87 → <em>100</em></span></div>
+        <div class="spItem"><span class="k">방어력</span><span class="v">43 → <em>49</em></span></div>
+        <div class="spItem"><span class="k">최대 HP</span><span class="v">452 → <em>520</em></span></div>
+      </div>
+    </div>
+
+    <div class="secH"><span class="t">특화 선택</span><span class="sub">언제든 무료 변경</span></div>
+    <div class="specList">
+      <div class="specRow sel">
+        <div class="specIc"><img src="${A}icons/weapon_gold_sword.png"></div>
+        <div class="specMid"><div class="st">돌격 특화</div><div class="sd">공격력 +12% · 단일 보스전 유리</div></div>
+        <span class="badge cur">장착 중</span>
+      </div>
+      <div class="specRow">
+        <div class="specIc"><img src="${A}icons/armor_gold_plate.png"></div>
+        <div class="specMid"><div class="st">수호 특화</div><div class="sd">체력 +15% · 방어력 +12%</div></div>
+        <span class="badge done">선택</span>
+      </div>
+      <div class="specRow">
+        <div class="specIc"><img src="${A}icons/boots_bronze.png"></div>
+        <div class="specMid"><div class="st">신속 특화</div><div class="sd">속도 +12 · 치명타 확률 +6%</div></div>
+        <span class="badge done">선택</span>
+      </div>
+    </div>
+
+    <div class="advBtnRow">
+      <button class="ctaSmall">빌드 프리셋</button>
+      <button class="ctaSmall dis">최종 전직 완료</button>
+    </div>
+  `;
+}
+
+function renderSkill(){
+  document.getElementById('body').className='body skillBody';
+  document.getElementById('body').innerHTML=`
+    <div class="skillHead">
+      <span class="ttl">스킬트리 ▲</span>
+      <span class="spChip">SP 15/28</span>
+      <span class="spacer"></span>
+      <button class="miniPreset">빌드 프리셋</button>
+    </div>
+
+    <div class="selCard">
+      <div class="selTile">
+        <img src="${A}icons/ring_ruby.png">
+        <div class="rbar">1/3</div>
+      </div>
+      <div class="selInfo">
+        <div class="selTop">
+          <span class="selName">새벽 의지</span>
+          <span class="selCost">SP 1 · 보유 15</span>
+        </div>
+        <div class="selCmp">
+          <span class="cpill">피해 ×1.25</span>
+          <span class="arrDown">▶</span>
+          <span class="cpill next">피해 ×1.50</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="treeBox">
+      <div class="treeCanvas" id="tc">
+        <svg class="links" viewBox="0 0 340 400" preserveAspectRatio="none">
+          <!-- locked dashed upper links -->
+          <line x1="170" y1="40" x2="100" y2="116" stroke="#9e8e70" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="170" y1="40" x2="240" y2="116" stroke="#9e8e70" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="100" y1="116" x2="170" y2="192" stroke="#9e8e70" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="240" y1="116" x2="170" y2="192" stroke="#9e8e70" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <!-- active gold solid links -->
+          <line x1="170" y1="192" x2="72" y2="270" stroke="#c99023" stroke-width="4" stroke-linecap="round"/>
+          <line x1="170" y1="192" x2="170" y2="270" stroke="#c99023" stroke-width="4" stroke-linecap="round"/>
+          <line x1="170" y1="192" x2="268" y2="270" stroke="#c99023" stroke-width="4" stroke-linecap="round"/>
+          <line x1="72" y1="270" x2="170" y2="346" stroke="#c99023" stroke-width="4" stroke-linecap="round"/>
+          <line x1="170" y1="270" x2="170" y2="346" stroke="#c99023" stroke-width="4" stroke-linecap="round"/>
+          <line x1="268" y1="270" x2="170" y2="346" stroke="#c99023" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Row 4 (Top bottleneck, locked) -->
+        <div class="snode locked" style="left:calc(50% - 29px);top:12px;background:linear-gradient(145deg,#78849b,#444e61)">
+          <img src="${A}icons/pendant_cyan.png"><div class="rnk">0/1</div>
+        </div>
+
+        <!-- Row 3 (2 locked nodes) -->
+        <div class="snode locked" style="left:calc(29% - 29px);top:88px;background:linear-gradient(145deg,#7d6e9d,#4a3f63)">
+          <img src="${A}icons/helmet_gold_winged.png"><div class="rnk">0/3</div>
+        </div>
+        <div class="snode locked" style="left:calc(71% - 29px);top:88px;background:linear-gradient(145deg,#7d6e9d,#4a3f63)">
+          <img src="${A}icons/armor_gold_plate.png"><div class="rnk">0/3</div>
+        </div>
+
+        <!-- Row 2 (CENTER SELECTED NODE!) -->
+        <div class="snode sel" style="left:calc(50% - 29px);top:164px;background:linear-gradient(145deg,#4d73be,#203668)">
+          <img src="${A}icons/ring_ruby.png"><div class="rnk">1/3</div>
+        </div>
+
+        <!-- Row 1 (3 unlocked active nodes) -->
+        <div class="snode max" style="left:calc(21% - 29px);top:242px;background:linear-gradient(145deg,#e39b2e,#9c5810)">
+          <span class="mrib">MAX</span><img src="${A}icons/boots_bronze.png"><div class="rnk">3/3</div>
+        </div>
+        <div class="snode max" style="left:calc(50% - 29px);top:242px;background:linear-gradient(145deg,#3599d6,#1a558c)">
+          <span class="mrib">MAX</span><img src="${A}icons/weapon_gold_sword.png"><div class="rnk">3/3</div>
+        </div>
+        <div class="snode" style="left:calc(79% - 29px);top:242px;background:linear-gradient(145deg,#44ad76,#1d6341)">
+          <img src="${A}icons/pendant_cyan.png"><div class="rnk">2/3</div>
+        </div>
+
+        <!-- Row 0 (Root MAX node) -->
+        <div class="snode max" style="left:calc(50% - 29px);top:318px;background:linear-gradient(145deg,#f0b338,#b36a0d)">
+          <span class="mrib">MAX</span><img src="${A}icons/weapon_gold_sword.png"><div class="rnk">3/3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ctaBar">
+      <button class="bigCta">강화하기 <span class="cost">SP 1</span></button>
+    </div>
+  `;
+}
+
+const mode=new URLSearchParams(location.search).get('tab')||'stats';
+document.getElementById('tab-'+mode).classList.add('sel');
+if(mode==='stats') renderStats();
+else if(mode==='class') renderClass();
+else renderSkill();
+</script>
+</body>
+</html>
