@@ -198,10 +198,13 @@
  .heroG3 .conceptBottom{flex-basis:44px}.heroG3 .conceptBottom .g3Btn{height:44px}
 }
 
-.heroG3 .conceptTree.passive .conceptNode{width:62px}
-.heroG3 .conceptTree.passive .iconBox{width:48px;height:48px}
-.heroG3 .conceptTree.passive .conceptNode img{width:44px;height:44px}
-.heroG3 .conceptTree.passive .nodeName{font-size:10px;max-width:64px}
+.heroG3 .treeCanvas{position:relative;height:100%}
+.heroG3 .conceptTree.passive{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.heroG3 .conceptTree.passive .treeCanvas{height:600px;min-height:100%}
+.heroG3 .conceptTree.passive .conceptNode{width:72px}
+.heroG3 .conceptTree.passive .iconBox{width:56px;height:56px}
+.heroG3 .conceptTree.passive .conceptNode img{width:50px;height:50px}
+.heroG3 .conceptTree.passive .nodeName{font-size:10.5px;max-width:62px;padding:0 3px}
 .heroG3 .conceptTree .tierLabel{left:6px;font-size:10.5px}
 
 @media (max-height:700px){
@@ -210,5 +213,5 @@
  .heroG3 .skillDetailCard{flex-basis:52px}
 }
 .heroG3 .conceptNode .iconBox{flex:0 0 56px}
-.heroG3 .conceptTree.passive .iconBox{flex-basis:48px}
+.heroG3 .conceptTree.passive .iconBox{flex-basis:56px}
 .heroG3 .conceptNode .nodeName{background:rgba(255,250,235,.92);border-radius:999px;padding:0 5px}

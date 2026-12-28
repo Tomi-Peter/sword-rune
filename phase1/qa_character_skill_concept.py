@@ -149,10 +149,30 @@ with sync_playwright() as pw:
             print('SKILL', kind, w, h, json.dumps(st)[:600], flush=True)
             check(f'{w}x{h} skill {kind} nodes/icons', st['nodes'] == expect and st['iconsOk'] == expect, st)
             if (w,h) == (390,844):
-                check(f'390 skill {kind} concept tree no-scroll icon>=44',
-                      st['tree']['height'] >= 330 and st['tree']['scroll'] <= 0
-                      and st['bodyScroll'] <= 0 and st['iconMin'] >= 44, st)
-                pg.screenshot(path=str(QA/f'concept-skill-{kind}-390x844.png'))
+                if kind == 'passive':
+                    check('390 passive roomy internal-scroll icon>=50 nodes17',
+                          st['tree']['height'] >= 330 and st['tree']['scroll'] >= 150
+                          and st['bodyScroll'] <= 0 and st['iconMin'] >= 50
+                          and st['nodes'] == 17, st)
+                    pg.evaluate("()=>{document.getElementById('treeWrap').scrollTop=1e6}")
+                    pg.wait_for_timeout(400)
+                    pg.screenshot(path=str(QA/'concept-skill-passive-390x844.png'))
+                    pg.evaluate("()=>{document.getElementById('treeWrap').scrollTop=0}")
+                    pg.wait_for_timeout(400)
+                    pg.screenshot(path=str(QA/'concept-skill-passive-top-390x844.png'))
+                    # passive invest transition (p_vital 2->3)
+                    tap(pg, '[data-skill-node="p_vital"]')
+                    before = pg.evaluate("()=>{const s=window.__game.scene;return{lv:s.save.skillLevels.p_vital,sp:s.skillPoints().available}}")
+                    tap(pg, '[data-invest="p_vital"]'); tap(pg, '[data-invest="p_vital"]')
+                    after = pg.evaluate("()=>{const s=window.__game.scene;return{lv:s.save.skillLevels.p_vital,sp:s.skillPoints().available}}")
+                    check('passive invest p_vital +1 -1SP',
+                          after['lv'] == before['lv']+1 and after['sp'] == before['sp']-1,
+                          (before,after))
+                else:
+                    check(f'390 skill {kind} concept tree no-scroll icon>=44',
+                          st['tree']['height'] >= 330 and st['tree']['scroll'] <= 0
+                          and st['bodyScroll'] <= 0 and st['iconMin'] >= 44, st)
+                    pg.screenshot(path=str(QA/f'concept-skill-{kind}-390x844.png'))
         if (w,h) == (390,844):
             tap(pg, '#skillDetailBtn')
             detail = pg.evaluate("()=>document.getElementById('modalTitle').textContent")

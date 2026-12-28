@@ -3943,7 +3943,7 @@ class GameScene extends Phaser.Scene {
         row.forEach((n, i) => pos.set(n.id, {
           x: row.length === 1 ? 50 : row.length === 2 ? [32, 68][i]
             : row.length === 3 ? [25, 50, 75][i]
-            : row.length === 4 ? [20, 40, 60, 80][i] : [16, 33, 50, 67, 84][i],
+            : row.length === 4 ? [20, 40, 60, 80][i] : [14, 32, 50, 68, 86][i],
           y: bandLabels.length === 3 ? [84, 50, 16][band] : [87, 62, 37, 13][band],
         }));
       });
@@ -3990,9 +3990,9 @@ class GameScene extends Phaser.Scene {
             <span class="comparePills"><span class="pill2">${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}</span>
             ${sel.lv < sel.max ? `<span aria-hidden="true">▸</span><span class="pill2 next">${sel.effect(sel.lv + 1)}</span>` : ''}</span></span>
         </div>
-        <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap">${tierRail}
+        <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap"><div class="treeCanvas">${tierRail}
           <svg class="treeEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
-          ${nodeHtml}</div>
+          ${nodeHtml}</div></div>
         <div class="skillBottom conceptBottom">
           <button class="g3Btn skillDetailBtn" id="skillDetailBtn">상세 보기</button>
           <button class="g3Btn gold skillCta" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>
@@ -4031,6 +4031,12 @@ class GameScene extends Phaser.Scene {
         this.showHeroPanel();
       };
     });
+    if (this.skillKind === 'passive') {
+      const tree = document.getElementById('treeWrap');
+      const selNode = document.querySelector<HTMLElement>('.conceptNode.sel');
+      if (tree && selNode) tree.scrollTop = Math.max(0,
+        selNode.offsetTop - tree.clientHeight / 2);
+    }
     const skillReset = document.getElementById('skillReset');
     if (skillReset) skillReset.onclick = () => this.resetSkills();
     const skillDetail = document.getElementById('skillDetailBtn');
