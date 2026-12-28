@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sword &amp; Rune — 통합 스킬트리 v3</title><style>
+/* Sword & Rune layout v3: design-only, opt-in unified graph. */
+.sr-v3 {
+  --v3-pad:8px; --v3-gap:4px; --v3-header:44px; --v3-tab:44px;
+  --v3-toolbar:22px; --v3-action:44px; --v3-detail-min:64px;
+  --v3-node:48px; --v3-awaken:58px; --v3-row:82px; --v3-awaken-row:94px;
+  --v3-label:11px; --v3-rank:10px; --v3-gold:#e9c878; --v3-muted:#9ba9a3;
+  --v3-navy:#1e2a4a; --v3-cream:#fffaf0; --v3-brass:#b98a2e;
+  color:#4a3510; font-family:system-ui,sans-serif;
+}
+.sr-v3,.sr-v3 *,.sr-v3 *::before,.sr-v3 *::after{box-sizing:border-box}
+.sr-v3 .v3-shell{position:relative;display:flex;flex-direction:column;gap:var(--v3-gap);min-height:0;min-width:0;padding:var(--v3-pad);border:2px solid var(--v3-navy);border-radius:22px;background:linear-gradient(180deg,var(--v3-cream),#f3e3b8);box-shadow:inset 0 0 0 2px #fff8e6,inset 0 0 0 4px #e9b94977;overflow:hidden}
+.sr-v3 .v3-header{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-height:var(--v3-header);padding:0 8px;border-radius:12px;background:linear-gradient(180deg,#2c3d66,var(--v3-navy));color:#fff8e6}
+.sr-v3 .v3-title{flex:1;min-width:0;font-size:15px;font-weight:800;line-height:1.2}
+.sr-v3 .v3-sp{flex:none;font-size:11px;line-height:1.2;color:#f6d995;border:1px solid #e9b949;border-radius:999px;padding:3px 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sr-v3 .v3-close{position:relative;flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;color:#5a3d08;background:transparent;border:0;padding:0;font:inherit;font-size:22px;font-weight:800;cursor:pointer}
+.sr-v3 .v3-close::before{content:"";position:absolute;width:32px;height:32px;border:2px solid #c9932b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e9b949 62%,#c9932b)}
+.sr-v3 .v3-close span{position:relative;z-index:1}
+.sr-v3 .v3-tabs,.sr-v3 .v3-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:0 0 auto;gap:4px;min-height:44px}
+.sr-v3 .v3-actions{grid-template-columns:1fr 1fr 1.35fr}
+.sr-v3 .v3-button{display:flex;justify-content:center;align-items:center;min-width:0;min-height:44px;padding:3px 5px;border:1.5px solid var(--v3-brass);border-radius:999px;background:linear-gradient(180deg,#fffef7,#f7e7bb);color:#4a3510;font:800 12px/1.2 system-ui,sans-serif;text-align:center;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer}
+.sr-v3 .v3-button[aria-current="page"]{background:linear-gradient(180deg,#31497c,#16233f);color:#fff8e6;border-color:#e9b949}
+.sr-v3 .v3-button.primary{background:linear-gradient(180deg,#ffe89a,#e9b949);color:#4a2c05}
+.sr-v3 .v3-button:disabled{background:#e9dfc8;color:#665a42;border-color:#b8a67e;cursor:not-allowed}
+.sr-v3 .v3-toolbar{display:flex;flex:0 0 auto;align-items:center;justify-content:center;gap:12px;min-height:var(--v3-toolbar);font-size:10.5px;color:#4a3510;font-weight:700}
+.sr-v3 .v3-legend{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.sr-v3 .v3-shape{display:inline-block;width:11px;height:11px;border:1px solid #7b7560;background:#35423b}
+.sr-v3 .v3-shape.active{border-radius:3px}.sr-v3 .v3-shape.passive{border-radius:50%}.sr-v3 .v3-shape.awaken{border:2px solid #b79a58;border-radius:4px}
+.sr-v3 .v3-tree{
+  flex:1 1 auto;min-height:0;min-width:0;position:relative;overflow-y:auto;overflow-x:hidden;
+  border:1px solid #47483e;border-radius:12px;overscroll-behavior:contain;scrollbar-width:thin;
+  background:radial-gradient(ellipse at 50% 35%,#253532,#111719 75%);color:#e5dfd0;
+}
+.sr-v3 .v3-canvas{position:relative;width:100%;min-width:0;overflow:hidden}
+.sr-v3 .v3-edges,.sr-v3 .v3-nodes{position:absolute;inset:0;pointer-events:none}
+.sr-v3 .v3-edge{position:absolute;height:1.5px;transform-origin:left center;background:#51605a}
+.sr-v3 .v3-edge.met{background:#c2a36a}
+.sr-v3 .v3-edge.highlight{height:2px;background:#e9c878;box-shadow:0 0 4px #e9c87860}
+.sr-v3 .v3-node{
+  position:absolute;transform:translateX(-50%);width:82px;min-width:44px;min-height:44px;
+  padding:0;margin:0;border:0;background:transparent;box-shadow:none;
+  color:#c9c2ae;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font:inherit;cursor:pointer;pointer-events:auto;
+}
+.sr-v3 .v3-icon-box{display:grid;place-items:center;position:relative;width:var(--v3-node);height:var(--v3-node);flex:none;border:1px solid #4b5853;border-radius:10px;background:radial-gradient(circle,#283432,#1a2222);box-shadow:inset 0 0 0 2px #101719}
+.sr-v3 .v3-node.passive .v3-icon-box{border-radius:50%}
+.sr-v3 .v3-node.awaken .v3-icon-box{width:var(--v3-awaken);height:var(--v3-awaken);border-radius:14px;border:2px solid #a78c52;background:radial-gradient(circle,#433f2e,#242823)}
+.sr-v3 .v3-node.learned .v3-icon-box{border-color:#c2a36a;background:radial-gradient(circle,#6b5633,#322b20)}
+.sr-v3 .v3-node.available .v3-icon-box{border-color:#b5c5a7;background:radial-gradient(circle,#43584f,#26312b)}
+.sr-v3 .v3-node.locked .v3-art{filter:saturate(.45) brightness(.67)}
+.sr-v3 .v3-node[aria-pressed="true"] .v3-icon-box{outline:2px solid #e9c878;outline-offset:2px}
+.sr-v3 .v3-art{display:grid;place-items:center;width:40px;height:40px;border-radius:inherit;font-size:24px;color:#d7c18c;background-repeat:no-repeat;background-size:500% 200%}
+.sr-v3 .v3-node.awaken .v3-art{width:48px;height:48px}
+.sr-v3 .v3-rank{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);background:#18221e;color:#e1ded1;border:1px solid #65736b;border-radius:999px;padding:0 4px;line-height:12px;font-size:var(--v3-rank);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sr-v3 .v3-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%;max-height:26px;overflow:hidden;font-size:var(--v3-label);font-weight:750;line-height:13px;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;padding:0 1px;color:inherit}
+.sr-v3 .v3-zone{position:absolute;left:4%;width:92%;text-align:center;font-size:11px;font-weight:700;color:#b69b69;letter-spacing:.03em;pointer-events:none}
+.sr-v3 .v3-zone::before,.sr-v3 .v3-zone::after{content:"";display:inline-block;width:13%;height:1px;background:#806e4d66;vertical-align:middle;margin:0 5px}
+.sr-v3 .v3-detail{flex:0 0 auto;min-height:var(--v3-detail-min);padding:4px 7px 6px;border:1px solid #62604b;border-radius:9px;background:linear-gradient(135deg,#222b29,#1b2222);color:#e5dfd0}
+.sr-v3 .v3-detail-head{display:flex;gap:6px;align-items:center;min-width:0}
+.sr-v3 .v3-detail-main{flex:1;min-width:0}
+.sr-v3 .v3-detail-name{font-size:14px;font-weight:800;line-height:17px;overflow-wrap:anywhere}
+.sr-v3 .v3-meta{font-size:11px;line-height:14px;color:#c5b89a;overflow-wrap:anywhere}
+.sr-v3 .v3-prereq-trigger{display:inline-flex;align-items:center;justify-content:center;min-height:44px;flex:0 0 auto;padding:0;border:0;color:#e6cf95;background:transparent;font:700 11px/1.2 system-ui,sans-serif;cursor:pointer}
+.sr-v3 .v3-prereq-trigger span{display:inline-block;border:1px solid #8b7955;border-radius:999px;padding:4px 7px;white-space:nowrap}
+.sr-v3 .v3-effect{font-size:11px;line-height:14px;color:#c8dbad;overflow-wrap:anywhere}
+.sr-v3 .v3-overlay{position:absolute;inset:0;background:#08100dd0;display:flex;align-items:flex-end;padding:8px;z-index:20}
+.sr-v3 .v3-overlay[hidden]{display:none}
+.sr-v3 .v3-pop{width:100%;max-height:72%;display:flex;flex-direction:column;gap:5px;padding:8px;border:1px solid #8b7955;border-radius:12px;background:#202b27;color:#e5dfd0;box-shadow:0 6px 18px #0007}
+.sr-v3 .v3-pop-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;font-weight:800}
+.sr-v3 .v3-pop-list{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.sr-v3 .v3-pre-row{display:flex;align-items:center;gap:6px;text-align:left;min-height:44px;width:100%;padding:3px 4px;border:0;border-bottom:1px solid #53635c70;background:transparent;color:#e5dfd0;font:700 12px/1.3 system-ui,sans-serif;cursor:pointer}
+.sr-v3 .v3-pre-row span:first-child{color:#bdb79c;flex:1;overflow-wrap:anywhere}.sr-v3 .v3-pre-row span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.sr-v3 button:focus-visible{outline:2px solid #e9c878;outline-offset:2px}
+@media(max-width:340px){.sr-v3{--v3-pad:6px}.sr-v3 .v3-toolbar{gap:9px}.sr-v3 .v3-node{width:76px}.sr-v3 .v3-prereq-trigger span{padding-inline:4px}}
+@media(orientation:landscape) and (max-height:480px){.sr-v3{--v3-pad:4px;--v3-gap:3px}}
+
+html{background:#223329}body{margin:0;padding:8px;display:flex;justify-content:center}
+#sr-v3{width:100%;max-width:420px}.v3-shell{height:calc(100dvh - 130px)}
+.preview-note{color:#d6dccd;margin:6px 2px;font-size:11px;line-height:1.4}
+@media(orientation:landscape) and (max-height:480px){body{padding:3px}#sr-v3{max-width:600px}.v3-shell{height:calc(100dvh - 6px)}.preview-note{display:none}}
+</style></head><body>
+<div class="sr-v3" id="sr-v3">
+<section class="v3-shell" aria-label="통합 스킬트리">
+<header class="v3-header"><div class="v3-title">토미 · 검사</div><span class="v3-sp">SP 8/8</span><span class="v3-close" aria-hidden="true"><span>×</span></span></header>
+<div class="v3-tabs"><span class="v3-button">능력치</span><span class="v3-button">직업 · 전직</span><span class="v3-button" aria-current="page">스킬</span></div>
+<div class="v3-toolbar"><span class="v3-legend"><i class="v3-shape active"></i>액티브</span><span class="v3-legend"><i class="v3-shape passive"></i>패시브</span><span class="v3-legend"><i class="v3-shape awaken"></i>각성</span><span>30개</span></div>
+<div class="v3-tree" aria-label="아래에서 위로 성장하는 통합 스킬트리"><div class="v3-canvas"><div class="v3-zone v3-awaken-zone">별빛 각성 · 레벨 해금</div><div class="v3-zone v3-normal-zone">일반 스킬</div><div class="v3-edges" aria-hidden="true"></div><div class="v3-nodes"></div></div></div>
+<div class="v3-detail" aria-live="polite"><div class="v3-detail-head"><div class="v3-detail-main"><div class="v3-detail-name"></div><div class="v3-meta"></div></div><button class="v3-prereq-trigger" type="button" aria-expanded="false"><span>조건 보기</span></button></div><div class="v3-effect"></div></div>
+<div class="v3-actions"><span class="v3-button">자동빌드</span><button class="v3-button v3-reset" type="button">초기화</button><button class="v3-button primary v3-invest" type="button">강화</button></div>
+<div class="v3-overlay" hidden><div class="v3-pop" role="dialog" aria-modal="true" aria-label="선행 조건"><div class="v3-pop-head"><span class="v3-pop-title">선행 조건</span><button class="v3-close v3-pop-close" aria-label="닫기"><span>×</span></button></div><div class="v3-pop-list"></div></div></div>
+</section><p class="preview-note">PR #16의 검사 스킬 30개와 실제 37개 선행 연결 기반 레이아웃 시안. 레벨/SP 및 버튼 동작은 시연용이며 실제 게임 동작은 유지해야 합니다. 미매핑 아이콘은 기존 정의의 문자 대체 표시입니다.</p></div>
+<script type="application/json" id="v3-data">[
+  {
+    "kind": "active",
+    "index": 0,
+    "id": "whirl",
+    "name": "회전 베기",
+    "glyph": "🌀",
+    "desc": "모든 적에게 광역 피해",
+    "mp": 8,
+    "cooldown": 6,
+    "row": 1,
+    "col": -0.5,
+    "prereqs": [
+      "heavy"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 1,
+    "id": "heavy",
+    "name": "룬 강타",
+    "glyph": "⚔️",
+    "desc": "한 적에게 큰 피해",
+    "mp": 6,
+    "cooldown": 5,
+    "row": 0,
+    "col": 0,
+    "prereqs": []
+  },
+  {
+    "kind": "active",
+    "index": 2,
+    "id": "heal",
+    "name": "새벽의 빛",
+    "glyph": "✨",
+    "desc": "체력 35% 회복",
+    "mp": 12,
+    "cooldown": 10,
+    "row": 1,
+    "col": 0.5,
+    "prereqs": [
+      "heavy"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 3,
+    "id": "dawnblade",
+    "name": "여명 검무",
+    "glyph": "🌅",
+    "desc": "전직 스킬: 광역 강타",
+    "mp": 14,
+    "cooldown": 12,
+    "row": 11,
+    "col": 0,
+    "prereqs": [
+      "p_windstep2",
+      "heavensword",
+      "p_dawnchampion"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 4,
+    "id": "chargeblade",
+    "name": "돌진 베기",
+    "glyph": "➤",
+    "desc": "돌진하며 한 적을 벤다",
+    "mp": 7,
+    "cooldown": 6,
+    "row": 6,
+    "col": 0,
+    "prereqs": [
+      "p_ironwill",
+      "p_critblade"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 5,
+    "id": "swordwave",
+    "name": "검기 파동",
+    "glyph": "≋",
+    "desc": "검기를 날려 광역 피해",
+    "mp": 10,
+    "cooldown": 8,
+    "row": 7,
+    "col": 0,
+    "prereqs": [
+      "p_swiftblade",
+      "chargeblade",
+      "p_lighthouserune"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 6,
+    "id": "bloodoath",
+    "name": "피의 맹세",
+    "glyph": "♥",
+    "desc": "체력 28% 회복",
+    "mp": 10,
+    "cooldown": 11,
+    "row": 9,
+    "col": -0.5,
+    "prereqs": [
+      "p_bladedance",
+      "p_parry"
+    ]
+  },
+  {
+    "kind": "active",
+    "index": 7,
+    "id": "heavensword",
+    "name": "천검 낙하",
+    "glyph": "⚔",
+    "desc": "하늘에서 검을 떨어뜨린다",
+    "mp": 15,
+    "cooldown": 13,
+    "row": 10,
+    "col": 0,
+    "prereqs": [
+      "bloodoath",
+      "p_berserk"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 0,
+    "id": "p_blade",
+    "name": "검의 숙련",
+    "glyph": "🗡️",
+    "desc": "공격 +6%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 2,
+    "col": -1,
+    "prereqs": [
+      "whirl"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 1,
+    "id": "p_vital",
+    "name": "강인한 체력",
+    "glyph": "❤️",
+    "desc": "체력 +8%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 2,
+    "col": 1,
+    "prereqs": [
+      "heal"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 2,
+    "id": "p_runeedge",
+    "name": "룬 각인",
+    "glyph": "◆",
+    "desc": "공격 +4%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 2,
+    "col": 0,
+    "prereqs": [
+      "whirl",
+      "heal"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 3,
+    "id": "p_guardstance",
+    "name": "수호 자세",
+    "glyph": "⬟",
+    "desc": "방어 +6%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 4,
+    "col": -1,
+    "prereqs": [
+      "p_dawnedge"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 4,
+    "id": "p_dawnwill",
+    "name": "새벽 의지",
+    "glyph": "☀",
+    "desc": "체력 +6%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 4,
+    "col": 1,
+    "prereqs": [
+      "p_dawnedge"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 5,
+    "id": "p_dawnedge",
+    "name": "여명 검세",
+    "glyph": "☀",
+    "desc": "공격 +4%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 3,
+    "col": 0,
+    "prereqs": [
+      "p_blade",
+      "p_runeedge",
+      "p_vital"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 6,
+    "id": "p_ironwill",
+    "name": "철의 의지",
+    "glyph": "⬟",
+    "desc": "방어 +5%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 5,
+    "col": -0.5,
+    "prereqs": [
+      "p_guardstance",
+      "p_warriorheart"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 7,
+    "id": "p_warriorheart",
+    "name": "전사의 심장",
+    "glyph": "♥",
+    "desc": "체력 +5%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 4,
+    "col": 0,
+    "prereqs": [
+      "p_dawnedge"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 8,
+    "id": "p_critblade",
+    "name": "예리한 검끝",
+    "glyph": "✦",
+    "desc": "치명타 +3%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 5,
+    "col": 0.5,
+    "prereqs": [
+      "p_warriorheart",
+      "p_dawnwill"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 9,
+    "id": "p_swiftblade",
+    "name": "질풍 검보",
+    "glyph": "≋",
+    "desc": "속도 +4/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 6,
+    "col": -1,
+    "prereqs": [
+      "p_ironwill"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 10,
+    "id": "p_lighthouserune",
+    "name": "등대 룬",
+    "glyph": "♜",
+    "desc": "공격 +3% · 체력 +3%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 6,
+    "col": 1,
+    "prereqs": [
+      "p_critblade"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 11,
+    "id": "p_bladedance",
+    "name": "검무 숙련",
+    "glyph": "🌀",
+    "desc": "공격 +4%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 8,
+    "col": -1,
+    "prereqs": [
+      "swordwave"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 12,
+    "id": "p_stonebody",
+    "name": "돌몸",
+    "glyph": "⬟",
+    "desc": "체력 +5%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 8,
+    "col": 1,
+    "prereqs": [
+      "swordwave"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 13,
+    "id": "p_parry",
+    "name": "받아치기",
+    "glyph": "⚔",
+    "desc": "방어 +5%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 8,
+    "col": 0,
+    "prereqs": [
+      "swordwave"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 14,
+    "id": "p_berserk",
+    "name": "광전사",
+    "glyph": "♥",
+    "desc": "공격 +3% · 치명타 +2%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 9,
+    "col": 0.5,
+    "prereqs": [
+      "p_parry",
+      "p_stonebody"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 15,
+    "id": "p_windstep2",
+    "name": "바람 보법",
+    "glyph": "≋",
+    "desc": "속도 +5/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 10,
+    "col": -1,
+    "prereqs": [
+      "bloodoath"
+    ]
+  },
+  {
+    "kind": "passive",
+    "index": 16,
+    "id": "p_dawnchampion",
+    "name": "여명 투사",
+    "glyph": "☀",
+    "desc": "공격 +4% · 체력 +4%/Lv",
+    "mp": 0,
+    "cooldown": 0,
+    "row": 10,
+    "col": 1,
+    "prereqs": [
+      "p_berserk"
+    ]
+  },
+  {
+    "kind": "awaken",
+    "index": 0,
+    "id": "awn_hp",
+    "name": "각성 생명",
+    "unlockLevel": 100,
+    "max": 8,
+    "cost": 2,
+    "row": 12,
+    "col": -1,
+    "glyph": "♥",
+    "prereqs": []
+  },
+  {
+    "kind": "awaken",
+    "index": 1,
+    "id": "awn_atk",
+    "name": "각성 공격",
+    "unlockLevel": 120,
+    "max": 8,
+    "cost": 2,
+    "row": 12,
+    "col": 0,
+    "glyph": "⚔",
+    "prereqs": []
+  },
+  {
+    "kind": "awaken",
+    "index": 2,
+    "id": "awn_def",
+    "name": "각성 방어",
+    "unlockLevel": 140,
+    "max": 8,
+    "cost": 2,
+    "row": 12,
+    "col": 1,
+    "glyph": "⛨",
+    "prereqs": []
+  },
+  {
+    "kind": "awaken",
+    "index": 3,
+    "id": "awn_crit",
+    "name": "각성 치명",
+    "unlockLevel": 160,
+    "max": 8,
+    "cost": 3,
+    "row": 13,
+    "col": -0.5,
+    "glyph": "✦",
+    "prereqs": []
+  },
+  {
+    "kind": "awaken",
+    "index": 4,
+    "id": "awn_reso",
+    "name": "초월 공명",
+    "unlockLevel": 180,
+    "max": 8,
+    "cost": 4,
+    "row": 13,
+    "col": 0.5,
+    "glyph": "◆",
+    "prereqs": []
+  }
+]
+</script><script>
+(() => {
+ const root=document.getElementById("sr-v3"),tree=root.querySelector(".v3-tree"),canvas=root.querySelector(".v3-canvas"),edges=root.querySelector(".v3-edges"),nodesEl=root.querySelector(".v3-nodes");
+ const nodes=JSON.parse(document.getElementById("v3-data").textContent),byId=new Map(nodes.map(n=>[n.id,n]));
+ const atlas={heavy:"burst",whirl:"rush",p_blade:"strike",p_guardstance:"guard",p_runeedge:"rune",p_vital:"fort",p_warriorheart:"origin",awn_atk:"blade",awn_def:"warden",awn_reso:"arcane"};
+ const positions={origin:[0,0],strike:[25,0],guard:[50,0],rune:[75,0],rush:[100,0],fort:[0,100],burst:[25,100],blade:[50,100],warden:[75,100],arcane:[100,100]};
+ const url="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/083b3f0d704e13c3028e586cbd903a1bcd359567/phase1/design/skill-tree-awakening-v2/skill-icons-atlas.png";
+ const levels={heavy:1,whirl:1,heal:1};let selected="heavy",sp=8,atlasLoaded=false;
+ const $=s=>root.querySelector(s);const rank=n=>levels[n.id]??0,max=n=>n.max??3;
+ const missing=n=>n.kind==="awaken"||n.id==="dawnblade"||n.prereqs.some(id=>!levels[id]);
+ const kind=n=>n.kind==="active"?"액티브":n.kind==="passive"?"패시브":"각성";
+ let pmap=new Map();
+ function renderNodes(){
+   nodesEl.replaceChildren();
+   for(const n of nodes){
+     const b=document.createElement("button");b.type="button";b.className="v3-node "+n.kind;b.dataset.id=n.id;
+     const box=document.createElement("span");box.className="v3-icon-box";
+     const art=document.createElement("span");art.className="v3-art";art.textContent=n.glyph;
+     if(atlasLoaded&&atlas[n.id]){const p=positions[atlas[n.id]];art.textContent="";art.style.backgroundImage='url("'+url+'")';art.style.backgroundPosition=p[0]+"% "+p[1]+"%";}
+     const badge=document.createElement("span");badge.className="v3-rank";box.append(art,badge);
+     const label=document.createElement("span");label.className="v3-name";label.textContent=n.name;b.append(box,label);
+     b.addEventListener("click",()=>{selected=n.id;update();ensureVisible(n.id)});nodesEl.append(b);
+   }
+ }
+ function layout(){
+   const w=canvas.clientWidth,normalPitch=82,awakenPitch=94;
+   const total=12*normalPitch+2*awakenPitch+58;
+   canvas.style.height=total+"px";
+   const columnPitch=Math.min(105,Math.max(64,(w-96)/2));
+   pmap=new Map();
+   for(const n of nodes){
+     const y=n.row<12 ? total-18-(n.row+1)*normalPitch : (13-n.row)*awakenPitch+22;
+     pmap.set(n.id,{x:w/2+n.col*columnPitch,y:y,center:y+(n.kind==="awaken"?29:24)});
+   }
+   for(const b of nodesEl.children){const p=pmap.get(b.dataset.id);b.style.left=p.x+"px";b.style.top=p.y+"px";}
+   $(".v3-awaken-zone").style.top="3px";
+   $(".v3-normal-zone").style.top=(pmap.get("dawnblade").y-20)+"px";
+   drawEdges();
+ }
+ function drawEdges(){
+   edges.replaceChildren();
+   for(const n of nodes) for(const id of n.prereqs){
+     const a=pmap.get(id),b=pmap.get(n.id);if(!a||!b)continue;
+     const d=document.createElement("span");d.className="v3-edge"+(levels[id]?" met":"")+(selected===n.id?" highlight":"");
+     d.style.left=a.x+"px";d.style.top=a.center+"px";d.style.width=Math.hypot(b.x-a.x,b.center-a.center)+"px";d.style.transform="rotate("+Math.atan2(b.center-a.center,b.x-a.x)+"rad)";edges.append(d);
+   }
+ }
+ function update(){
+   for(const b of nodesEl.children){
+      const n=byId.get(b.dataset.id);b.classList.remove("learned","locked","available");b.classList.add(rank(n)>0?"learned":missing(n)?"locked":"available");
+      b.setAttribute("aria-pressed",String(n.id===selected));b.setAttribute("aria-label",n.name+", "+kind(n)+", "+rank(n)+"/"+max(n));
+      b.querySelector(".v3-rank").textContent=rank(n)+"/"+max(n);
+   }
+   const n=byId.get(selected);$(".v3-sp").textContent="SP "+sp+"/8";$(".v3-detail-name").textContent=n.name;
+   $(".v3-meta").textContent=kind(n)+" · "+rank(n)+"/"+max(n)+(n.kind==="active"?" · MP "+n.mp+" · 쿨 "+n.cooldown+"초":n.kind==="awaken"?" · Lv."+n.unlockLevel+" 해금":" · 상시 적용");
+   $(".v3-effect").textContent=(n.kind==="awaken"?"캐릭터 Lv."+n.unlockLevel+"부터 각성 가능":n.desc);
+   const met=n.prereqs.filter(id=>levels[id]>0).length,total=n.prereqs.length;
+   $(".v3-prereq-trigger span").textContent=n.kind==="awaken"?"해금 조건 ▴":total?"조건 "+met+"/"+total+" ▴":"선행 없음";
+   $(".v3-prereq-trigger").disabled=!total&&n.kind!=="awaken";
+   $(".v3-invest").disabled=(missing(n)&&!rank(n))||rank(n)>=max(n)||sp<(n.cost??1);
+   $(".v3-invest").textContent=rank(n)>=max(n)?"최대 레벨":n.kind==="awaken"?"Lv."+n.unlockLevel+" 필요":missing(n)&&!rank(n)?"선행 스킬 필요":sp<1?"SP 부족":"강화 · 1 SP";
+   drawEdges();
+ }
+ function ensureVisible(id){const b=nodesEl.querySelector('[data-id="'+id+'"]');if(!b)return;const a=b.getBoundingClientRect(),t=tree.getBoundingClientRect();if(a.top<t.top+4||a.bottom>t.bottom-4)tree.scrollTop+=a.top-t.top-(t.height-a.height)/2;}
+ function popup(){
+   const n=byId.get(selected),list=$(".v3-pop-list");list.replaceChildren();
+   for(const id of n.prereqs){
+     const pre=byId.get(id),btn=document.createElement("button");btn.className="v3-pre-row";btn.type="button";const name=document.createElement("span"),lv=document.createElement("span");name.textContent=(levels[id]?"✓ ":"🔒 ")+kind(pre)+" · "+pre.name;lv.textContent=(levels[id]??0)+"/1";btn.append(name,lv);btn.onclick=()=>{selected=id;closePopup();update();ensureVisible(id)};list.append(btn);
+   }
+   if(n.kind==="awaken"||n.id==="dawnblade"){const p=document.createElement("div");p.className="v3-pre-row";p.textContent=n.kind==="awaken"?"캐릭터 Lv."+n.unlockLevel+" 필요 (예시 Lv.3)":"1차 전직 필요";list.append(p);}
+   $(".v3-pop-title").textContent=n.name+" · 선행/해금 조건";$(".v3-overlay").hidden=false;$(".v3-prereq-trigger").setAttribute("aria-expanded","true");$(".v3-pop-close").focus();
+ }
+ function closePopup(){$(".v3-overlay").hidden=true;$(".v3-prereq-trigger").setAttribute("aria-expanded","false");$(".v3-prereq-trigger").focus();}
+ $(".v3-prereq-trigger").addEventListener("click",popup);$(".v3-pop-close").addEventListener("click",closePopup);
+ $(".v3-overlay").addEventListener("click",e=>{if(e.target===$(".v3-overlay"))closePopup()});
+ root.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$(".v3-overlay").hidden)closePopup()});
+ $(".v3-invest").addEventListener("click",()=>{const n=byId.get(selected);if(!$(".v3-invest").disabled){levels[n.id]=rank(n)+1;sp--;update();}});
+ $(".v3-reset").addEventListener("click",()=>{for(const k of Object.keys(levels))delete levels[k];levels.heavy=1;levels.whirl=1;levels.heal=1;sp=8;selected="heavy";update();ensureVisible(selected)});
+ renderNodes();layout();update();tree.scrollTop=tree.scrollHeight;
+ new ResizeObserver(()=>{layout()}).observe(tree);
+ const img=new Image();img.onload=()=>{atlasLoaded=true;renderNodes();layout();update()};img.src=url;
+})();
+
+</script></body></html>
