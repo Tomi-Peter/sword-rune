@@ -1,0 +1,3085 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "f736cdf2edf5f29cd945c97b46f67af09875cb14",
+  "backgrounds": [
+    {
+      "regionId": "meadow",
+      "name": "새벽 초원",
+      "existingTextureKey": "bg-field",
+      "file": "backgrounds/meadow.webp",
+      "width": 1024,
+      "height": 1536,
+      "worldWidth": 1560,
+      "worldHeight": 2340,
+      "worldY": 0,
+      "sha256": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+      "sourceAtlas": "exec-17867d8d-7b6b-4c06-bcfe-78e641ecb1f0.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 1536
+      },
+      "existingAsset": "assets/bg-field-hd.webp"
+    },
+    {
+      "regionId": "forest",
+      "name": "안개숲",
+      "existingTextureKey": "bg-forest",
+      "file": "backgrounds/forest.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 2340,
+      "sha256": "a12724f23f066b005e602d49635173e598494fea2beb5ede3777d9d754c6b8f2",
+      "sourceAtlas": "exec-29997c3b-dd18-4ead-bf42-a3cb01e4e195.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-forest-crop-hd.webp"
+    },
+    {
+      "regionId": "desert",
+      "name": "태양 유적 사막",
+      "existingTextureKey": "bg-desert",
+      "file": "backgrounds/desert.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 3510,
+      "sha256": "d74a1c5ebb084ed83435a2038dad8c0ba5ebf4ecf37ef03c93593986c8bab692",
+      "sourceAtlas": "exec-29997c3b-dd18-4ead-bf42-a3cb01e4e195.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 768,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-desert-crop-hd.webp"
+    },
+    {
+      "regionId": "snow",
+      "name": "서리 설원",
+      "existingTextureKey": "bg-snow",
+      "file": "backgrounds/snow.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 4680,
+      "sha256": "bdd3d6a5ce1dc49cd5ce1abaa472eb57bfddade2ef9caf3dc772a925b18d0b1f",
+      "sourceAtlas": "exec-f73c2265-8e18-4ebf-b0f2-ba1663803ab1.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-snow-crop-hd.webp"
+    },
+    {
+      "regionId": "dungeon",
+      "name": "룬 심연 던전",
+      "existingTextureKey": "bg-dungeon",
+      "file": "backgrounds/dungeon.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 5850,
+      "sha256": "6f9ddc279ad7ac578da937d5b0e0fadbfe1451a4e95f9b038d846959ebc794f3",
+      "sourceAtlas": "exec-f73c2265-8e18-4ebf-b0f2-ba1663803ab1.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 768,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-dungeon-crop-hd.webp"
+    },
+    {
+      "regionId": "canyon",
+      "name": "룬 협곡",
+      "existingTextureKey": "bg-canyon",
+      "file": "backgrounds/canyon.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 7020,
+      "sha256": "a10d5dfc90babe89355c67164b7e051212955588fe8763d429a4eeebbf290d0f",
+      "sourceAtlas": "exec-c18e8c5b-8de1-44b7-8e08-38dbe30776c3.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-canyon.webp"
+    },
+    {
+      "regionId": "ruins",
+      "name": "황혼 폐허",
+      "existingTextureKey": "bg-ruins",
+      "file": "backgrounds/ruins.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 8190,
+      "sha256": "37cf254e6ee07e1e6da199ec24fd3dc252115a27b82aa7f722fae5d2f9a3fa6c",
+      "sourceAtlas": "exec-c18e8c5b-8de1-44b7-8e08-38dbe30776c3.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 768,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-ruins.webp"
+    },
+    {
+      "regionId": "plateau",
+      "name": "별빛 고원",
+      "existingTextureKey": "bg-plateau",
+      "file": "backgrounds/plateau.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 9360,
+      "sha256": "7698d4b847c4f9dec16692d818e3a8c008970a245be6b373dee69eace8b7387e",
+      "sourceAtlas": "exec-ba957935-54b0-4e8c-9e8d-54b06d567920.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-plateau.webp"
+    },
+    {
+      "regionId": "citadel",
+      "name": "달빛 성채",
+      "existingTextureKey": "bg-citadel",
+      "file": "backgrounds/citadel.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 10530,
+      "sha256": "f67c166e87f5dedc9b5c2215425cc67b0ea5ad17852adcdf287e626ea7ef27c1",
+      "sourceAtlas": "exec-ba957935-54b0-4e8c-9e8d-54b06d567920.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 768,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-citadel.webp"
+    },
+    {
+      "regionId": "trench",
+      "name": "별바다 해구",
+      "existingTextureKey": "bg-trench",
+      "file": "backgrounds/trench.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 11700,
+      "sha256": "0961353431eda36ba387d1eb2de6b3930bcfd87e33e567ebfeaedca6128111f3",
+      "sourceAtlas": "exec-91bf959c-10f7-4070-9896-5171894e7055.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-trench.webp"
+    },
+    {
+      "regionId": "forge",
+      "name": "용암 대장간",
+      "existingTextureKey": "bg-forge",
+      "file": "backgrounds/forge.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 12870,
+      "sha256": "3331a0a3c204c7e1c17bbac3858bde008e3257b01f98119e1457362bc8aa7238",
+      "sourceAtlas": "exec-91bf959c-10f7-4070-9896-5171894e7055.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 768,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-forge.webp"
+    },
+    {
+      "regionId": "storm",
+      "name": "폭풍 유적",
+      "existingTextureKey": "bg-storm",
+      "file": "backgrounds/storm.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 14040,
+      "sha256": "72b5895a73ff59d8623d39d6b7dc659a74a91e5965eddd7ce33139128c7fc571",
+      "sourceAtlas": "exec-ae6ead6b-e8a3-4817-9d06-98cbc56cdbdf.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-storm.webp"
+    },
+    {
+      "regionId": "temple",
+      "name": "태초의 신전",
+      "existingTextureKey": "bg-temple",
+      "file": "backgrounds/temple.webp",
+      "width": 1024,
+      "height": 768,
+      "worldWidth": 1560,
+      "worldHeight": 1170,
+      "worldY": 15210,
+      "sha256": "588381ab5e4b18f2c20ba69b5d3f1ea48ef5bbcb5a7ea543b1eaebe363be76c0",
+      "sourceAtlas": "exec-ae6ead6b-e8a3-4817-9d06-98cbc56cdbdf.png",
+      "sourceCrop": {
+        "x": 0,
+        "y": 768,
+        "width": 1024,
+        "height": 768
+      },
+      "existingAsset": "assets/bg-temple.webp"
+    }
+  ],
+  "objects": [
+    {
+      "regionId": "canyon",
+      "role": "bush",
+      "description": "rust colored canyon hardy shrub",
+      "file": "objects/canyon/bush.png",
+      "width": 329,
+      "height": 253,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "a9e6afa619a6b00a19d3c6cccd065be52b0e3c9955ccab5629a19e6efb3ad021",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 4,
+      "sourceCrop": {
+        "x": 1100,
+        "y": 64,
+        "width": 319,
+        "height": 243
+      },
+      "textureKey": "world-b-canyon-bush"
+    },
+    {
+      "regionId": "canyon",
+      "role": "event",
+      "description": "upright carved red sandstone rune stele",
+      "file": "objects/canyon/event.png",
+      "width": 290,
+      "height": 342,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "13a847f60f49d47912a9ca2c4eb2fdc6bc890cec9d1b6046e6bd37fd2a5d280e",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 6,
+      "sourceCrop": {
+        "x": 402,
+        "y": 370,
+        "width": 280,
+        "height": 332
+      },
+      "textureKey": "world-b-canyon-event"
+    },
+    {
+      "regionId": "canyon",
+      "role": "flowers",
+      "description": "tiny ochre canyon wildflowers",
+      "file": "objects/canyon/flowers.png",
+      "width": 238,
+      "height": 223,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "956671064f4b108c05e54fcfead884b5726cf3bab0d2e4d520d03495d3a11ad2",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 5,
+      "sourceCrop": {
+        "x": 71,
+        "y": 461,
+        "width": 228,
+        "height": 213
+      },
+      "textureKey": "world-b-canyon-flowers"
+    },
+    {
+      "regionId": "canyon",
+      "role": "gather",
+      "description": "small harvestable amber crystal cluster",
+      "file": "objects/canyon/gather.png",
+      "width": 252,
+      "height": 292,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "c149e4c1595951e88d2332ea8badd6203c3801eccc5870e5b06da0bbfd4029ef",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 7,
+      "sourceCrop": {
+        "x": 784,
+        "y": 405,
+        "width": 242,
+        "height": 282
+      },
+      "textureKey": "world-b-canyon-gather"
+    },
+    {
+      "regionId": "canyon",
+      "role": "mushroom",
+      "description": "orange red desert shelf fungus cluster",
+      "file": "objects/canyon/mushroom.png",
+      "width": 275,
+      "height": 231,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "3962c0a91ae82551ee4967026f4288ec837632ab41bf786afb9df05708cdf07d",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 415,
+        "y": 84,
+        "width": 265,
+        "height": 221
+      },
+      "textureKey": "world-b-canyon-mushroom"
+    },
+    {
+      "regionId": "canyon",
+      "role": "pine",
+      "description": "tall narrow layered terracotta sandstone spire",
+      "file": "objects/canyon/pine.png",
+      "width": 269,
+      "height": 364,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "790b31a127de7e7d2fb2c041e6ce611e2d80efea99f875a58bb2d731b3947535",
+      "sourceAtlas": "exec-17aa821c-3263-46b9-b90b-ba2307e57bf2.png",
+      "sourceCell": 5,
+      "sourceCrop": {
+        "x": 633,
+        "y": 578,
+        "width": 259,
+        "height": 354
+      },
+      "textureKey": "world-b-canyon-pine"
+    },
+    {
+      "regionId": "canyon",
+      "role": "rock",
+      "description": "low red layered sandstone boulder cluster",
+      "file": "objects/canyon/rock.png",
+      "width": 334,
+      "height": 247,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "54943995333734ecb3e91e75627bbcf79e8498f5b24bba4e07ecfaf2e38b3a2e",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 37,
+        "y": 70,
+        "width": 324,
+        "height": 237
+      },
+      "textureKey": "world-b-canyon-rock"
+    },
+    {
+      "regionId": "canyon",
+      "role": "statue",
+      "description": "red sandstone guardian goddess statue",
+      "file": "objects/canyon/statue.png",
+      "width": 268,
+      "height": 372,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "cc3cbeffab4c6e66950666874240adb9b97e8a2ee79e551e6263985ec8d0c920",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 8,
+      "sourceCrop": {
+        "x": 1133,
+        "y": 347,
+        "width": 258,
+        "height": 362
+      },
+      "textureKey": "world-b-canyon-statue"
+    },
+    {
+      "regionId": "canyon",
+      "role": "stump",
+      "description": "short fractured red sandstone pillar base",
+      "file": "objects/canyon/stump.png",
+      "width": 290,
+      "height": 273,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "35fe7afae8d0a40341f4ae3d1f8d65a9755dbdd0ef962a33a85271d86b0d36cc",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 764,
+        "y": 57,
+        "width": 280,
+        "height": 263
+      },
+      "textureKey": "world-b-canyon-stump"
+    },
+    {
+      "regionId": "citadel",
+      "role": "bush",
+      "description": "low moonlit silvery ornamental shrub",
+      "file": "objects/citadel/bush.png",
+      "width": 292,
+      "height": 234,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "74f582bdf5448799f73eee4e8b2423ae544495f4bca180a74fc471753f1b2760",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 764,
+        "y": 106,
+        "width": 282,
+        "height": 224
+      },
+      "textureKey": "world-b-citadel-bush"
+    },
+    {
+      "regionId": "citadel",
+      "role": "event",
+      "description": "upright crescent moon marble stele",
+      "file": "objects/citadel/event.png",
+      "width": 255,
+      "height": 340,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "8437606f6eeb733f538e7686907c3d0f32a85cfd21b931a42ac3bedce1292044",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 4,
+      "sourceCrop": {
+        "x": 1147,
+        "y": 10,
+        "width": 245,
+        "height": 330
+      },
+      "textureKey": "world-b-citadel-event"
+    },
+    {
+      "regionId": "citadel",
+      "role": "gather",
+      "description": "small luminous silver-blue moon crystal cluster",
+      "file": "objects/citadel/gather.png",
+      "width": 254,
+      "height": 247,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "e12730319e1a369d72625faa74efb56370f346042eb5318b01c2c24bd0c2e25d",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 5,
+      "sourceCrop": {
+        "x": 67,
+        "y": 450,
+        "width": 244,
+        "height": 237
+      },
+      "textureKey": "world-b-citadel-gather"
+    },
+    {
+      "regionId": "citadel",
+      "role": "pine",
+      "description": "tall sculpted silver-blue cypress",
+      "file": "objects/citadel/pine.png",
+      "width": 191,
+      "height": 352,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "71d68df196104a3a7a49f4ecd2e10b868b650b3caae9ee743477b8aa19a552dd",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 450,
+        "y": 3,
+        "width": 181,
+        "height": 342
+      },
+      "textureKey": "world-b-citadel-pine"
+    },
+    {
+      "regionId": "citadel",
+      "role": "rock",
+      "description": "low silver marble rubble",
+      "file": "objects/citadel/rock.png",
+      "width": 290,
+      "height": 205,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "9ab52f81dfe0b3b99918cb17822a2f0fa882c80ef439650267d6db4e47625651",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 42,
+        "y": 138,
+        "width": 280,
+        "height": 195
+      },
+      "textureKey": "world-b-citadel-rock"
+    },
+    {
+      "regionId": "citadel",
+      "role": "signature",
+      "description": "large ornate crescent-shaped lunar crystal on low stone base",
+      "file": "objects/citadel/signature.png",
+      "width": 311,
+      "height": 344,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "036fded9748cba6ef66dc35a3663ebca2e849411fac654013d54f5eb42a4ae12",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 7,
+      "sourceCrop": {
+        "x": 749,
+        "y": 369,
+        "width": 301,
+        "height": 334
+      },
+      "textureKey": "world-b-citadel-signature"
+    },
+    {
+      "regionId": "citadel",
+      "role": "statue",
+      "description": "silver marble moon goddess statue",
+      "file": "objects/citadel/statue.png",
+      "width": 279,
+      "height": 369,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "754be934a6dc7a7050222eb7fa0214ddc24f93c84fae937640cf8c407076c078",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 6,
+      "sourceCrop": {
+        "x": 407,
+        "y": 352,
+        "width": 269,
+        "height": 359
+      },
+      "textureKey": "world-b-citadel-statue"
+    },
+    {
+      "regionId": "desert",
+      "role": "bush",
+      "description": "desert cactus and dry thorn shrub cluster",
+      "file": "objects/desert/bush.png",
+      "width": 294,
+      "height": 293,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "e5523158ec1a5dfccbb5889875526a927aa0be0e997d626601304426d0c0e70c",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 765,
+        "y": 36,
+        "width": 284,
+        "height": 283
+      },
+      "textureKey": "world-b-desert-bush"
+    },
+    {
+      "regionId": "desert",
+      "role": "event",
+      "description": "tall ancient sun-carved sandstone stele",
+      "file": "objects/desert/event.png",
+      "width": 271,
+      "height": 356,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "e49aa82cd1b45a875def1dd7c5e0768798ca34f4cd04daddc3ae58256ad8863b",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 6,
+      "sourceCrop": {
+        "x": 406,
+        "y": 363,
+        "width": 261,
+        "height": 346
+      },
+      "textureKey": "world-b-desert-event"
+    },
+    {
+      "regionId": "desert",
+      "role": "flowers",
+      "description": "small cluster of yellow desert blossoms",
+      "file": "objects/desert/flowers.png",
+      "width": 226,
+      "height": 204,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "d8330704d6d6bd99af9e425bcb757ceae9833653e7dd311529112442ef149c39",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 5,
+      "sourceCrop": {
+        "x": 84,
+        "y": 488,
+        "width": 216,
+        "height": 194
+      },
+      "textureKey": "world-b-desert-flowers"
+    },
+    {
+      "regionId": "desert",
+      "role": "gather",
+      "description": "harvestable desert saffron flower cluster with golden petals",
+      "file": "objects/desert/gather.png",
+      "width": 284,
+      "height": 237,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "6350cfad24c539fa39fbb850a50443a8bac9cf47d0ef04e7c16cb5d56f1bf11f",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 7,
+      "sourceCrop": {
+        "x": 766,
+        "y": 459,
+        "width": 274,
+        "height": 227
+      },
+      "textureKey": "world-b-desert-gather"
+    },
+    {
+      "regionId": "desert",
+      "role": "pine",
+      "description": "tall clustered desert cactus on tiny natural sandy rock base",
+      "file": "objects/desert/pine.png",
+      "width": 257,
+      "height": 333,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "f6c2e1026bad7284aefcabb725931a50156d3071e276a82037b35fa6e01cabca",
+      "sourceAtlas": "exec-17aa821c-3263-46b9-b90b-ba2307e57bf2.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 1148,
+        "y": 82,
+        "width": 247,
+        "height": 323
+      },
+      "textureKey": "world-b-desert-pine"
+    },
+    {
+      "regionId": "desert",
+      "role": "rock",
+      "description": "low eroded ochre sandstone boulder cluster",
+      "file": "objects/desert/rock.png",
+      "width": 325,
+      "height": 224,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "c686add31336e170ab9630d17f61d15a6ba1c057f57bba8671672e046fc9c305",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 31,
+        "y": 90,
+        "width": 315,
+        "height": 214
+      },
+      "textureKey": "world-b-desert-rock"
+    },
+    {
+      "regionId": "desert",
+      "role": "signpost",
+      "description": "weathered sandstone waymarker with blank plaque",
+      "file": "objects/desert/signpost.png",
+      "width": 248,
+      "height": 327,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "5485d6d129bc2e93594c73651f36fab4cd7aa3b962880e056645a5303f633253",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 4,
+      "sourceCrop": {
+        "x": 1149,
+        "y": 10,
+        "width": 238,
+        "height": 317
+      },
+      "textureKey": "world-b-desert-signpost"
+    },
+    {
+      "regionId": "desert",
+      "role": "statue",
+      "description": "sun goddess sandstone statue with sun disk crown",
+      "file": "objects/desert/statue.png",
+      "width": 268,
+      "height": 365,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "a8b75fd91ae51b9f354761efa9dd22bb266be37faaf6b171f579b16baaac65a6",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 8,
+      "sourceCrop": {
+        "x": 1131,
+        "y": 350,
+        "width": 258,
+        "height": 355
+      },
+      "textureKey": "world-b-desert-statue"
+    },
+    {
+      "regionId": "desert",
+      "role": "stump",
+      "description": "short broken weathered sandstone column base",
+      "file": "objects/desert/stump.png",
+      "width": 294,
+      "height": 254,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "b8ff0e53925da1e13a5c1b741ea005658aa6f25b9da200e7052641e30d5757c3",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 406,
+        "y": 70,
+        "width": 284,
+        "height": 244
+      },
+      "textureKey": "world-b-desert-stump"
+    },
+    {
+      "regionId": "dungeon",
+      "role": "bush",
+      "description": "low violet cave moss and spiky crystal plant",
+      "file": "objects/dungeon/bush.png",
+      "width": 306,
+      "height": 250,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "da010086e12cf07952b379072e72c5a586dfdf35f96138bb590140e6515adc10",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 8,
+      "sourceCrop": {
+        "x": 1116,
+        "y": 433,
+        "width": 296,
+        "height": 240
+      },
+      "textureKey": "world-b-dungeon-bush"
+    },
+    {
+      "regionId": "dungeon",
+      "role": "event",
+      "description": "upright dark rune monolith with violet glyph",
+      "file": "objects/dungeon/event.png",
+      "width": 270,
+      "height": 326,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "3a1fa93a98db031d6e6c97c12fd8f160d9110db8805d18e1f04ac0f847d76cae",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 9,
+      "sourceCrop": {
+        "x": 50,
+        "y": 742,
+        "width": 260,
+        "height": 316
+      },
+      "textureKey": "world-b-dungeon-event"
+    },
+    {
+      "regionId": "dungeon",
+      "role": "gather",
+      "description": "small luminous amethyst crystal cluster",
+      "file": "objects/dungeon/gather.png",
+      "width": 283,
+      "height": 263,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "b87061d53d1bb42d9cc2906f57401b8601e16bed8b13bf12370507716a0c1e03",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 10,
+      "sourceCrop": {
+        "x": 399,
+        "y": 796,
+        "width": 273,
+        "height": 253
+      },
+      "textureKey": "world-b-dungeon-gather"
+    },
+    {
+      "regionId": "dungeon",
+      "role": "mushroom",
+      "description": "shadowy deep purple cave fungus cluster",
+      "file": "objects/dungeon/mushroom.png",
+      "width": 279,
+      "height": 248,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "b8e049c3a73ae4e9eba290203059bb5c7e9a76e9963eb0d371f63bb26396406c",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 6,
+      "sourceCrop": {
+        "x": 402,
+        "y": 433,
+        "width": 269,
+        "height": 238
+      },
+      "textureKey": "world-b-dungeon-mushroom"
+    },
+    {
+      "regionId": "dungeon",
+      "role": "pine",
+      "description": "tall worn dark slate rune obelisk with faint purple carving",
+      "file": "objects/dungeon/pine.png",
+      "width": 253,
+      "height": 365,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "de80f7e6d8c5c8361ac8731344e320216f247d1128088b58fba137389ff2a824",
+      "sourceAtlas": "exec-17aa821c-3263-46b9-b90b-ba2307e57bf2.png",
+      "sourceCell": 4,
+      "sourceCrop": {
+        "x": 146,
+        "y": 579,
+        "width": 243,
+        "height": 355
+      },
+      "textureKey": "world-b-dungeon-pine"
+    },
+    {
+      "regionId": "dungeon",
+      "role": "portal",
+      "description": "upright dark stone dungeon entrance portal with violet energy",
+      "file": "objects/dungeon/portal.png",
+      "width": 330,
+      "height": 337,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "79d6b30599fea7591f01c090af3cc457cd1099dafa210807a0146314d0648473",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 12,
+      "sourceCrop": {
+        "x": 1106,
+        "y": 727,
+        "width": 320,
+        "height": 327
+      },
+      "textureKey": "world-b-dungeon-portal"
+    },
+    {
+      "regionId": "dungeon",
+      "role": "rock",
+      "description": "low dark slate rubble with purple mineral veins",
+      "file": "objects/dungeon/rock.png",
+      "width": 303,
+      "height": 220,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "49c436ee9b048732103805bad792a3a13083455a743266391b8db9cdef337a3d",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 5,
+      "sourceCrop": {
+        "x": 31,
+        "y": 456,
+        "width": 293,
+        "height": 210
+      },
+      "textureKey": "world-b-dungeon-rock"
+    },
+    {
+      "regionId": "dungeon",
+      "role": "statue",
+      "description": "hooded obsidian goddess statue with purple rune",
+      "file": "objects/dungeon/statue.png",
+      "width": 280,
+      "height": 338,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "d56f65ec1b79afdd63df2d2596a6fb374dfdeb5ba1aad40fa3e9cc71cdf13b95",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 11,
+      "sourceCrop": {
+        "x": 768,
+        "y": 727,
+        "width": 270,
+        "height": 328
+      },
+      "textureKey": "world-b-dungeon-statue"
+    },
+    {
+      "regionId": "dungeon",
+      "role": "stump",
+      "description": "broken dark rune pillar stump",
+      "file": "objects/dungeon/stump.png",
+      "width": 292,
+      "height": 299,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "59d3cb94d6f044421013de1fa03961ed024e228deebc16ae2af7a8559f367928",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 7,
+      "sourceCrop": {
+        "x": 759,
+        "y": 393,
+        "width": 282,
+        "height": 289
+      },
+      "textureKey": "world-b-dungeon-stump"
+    },
+    {
+      "regionId": "forest",
+      "role": "bush",
+      "description": "dark fern and bramble cluster",
+      "file": "objects/forest/bush.png",
+      "width": 307,
+      "height": 252,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "d99d0cd73c7ae113a713df4372165c4e8f14ff3433e0f55967a7a83045ce6786",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 4,
+      "sourceCrop": {
+        "x": 1120,
+        "y": 107,
+        "width": 297,
+        "height": 242
+      },
+      "textureKey": "world-b-forest-bush"
+    },
+    {
+      "regionId": "forest",
+      "role": "event",
+      "description": "ancient gnarled enchanted sacred tree with turquoise rune in trunk",
+      "file": "objects/forest/event.png",
+      "width": 381,
+      "height": 360,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "1f6832c58f00cea16a4eebc0b111d814ccc7ce7a9aa7844291186f94b5f649a1",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 7,
+      "sourceCrop": {
+        "x": 718,
+        "y": 356,
+        "width": 371,
+        "height": 350
+      },
+      "textureKey": "world-b-forest-event"
+    },
+    {
+      "regionId": "forest",
+      "role": "flowers",
+      "description": "small pale blue and white woodland flowers",
+      "file": "objects/forest/flowers.png",
+      "width": 272,
+      "height": 210,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "b52b853b08f424f82cd7efee2ea7db723e89067210f1fa57d3150d7204d24555",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 6,
+      "sourceCrop": {
+        "x": 406,
+        "y": 487,
+        "width": 262,
+        "height": 200
+      },
+      "textureKey": "world-b-forest-flowers"
+    },
+    {
+      "regionId": "forest",
+      "role": "gather",
+      "description": "small harvestable three glowing jade rune mushrooms",
+      "file": "objects/forest/gather.png",
+      "width": 256,
+      "height": 240,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "39353857f370857f41a871785b2c1991f122297ad9f675abb6c8b3f18b3a4543",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 8,
+      "sourceCrop": {
+        "x": 1141,
+        "y": 463,
+        "width": 246,
+        "height": 230
+      },
+      "textureKey": "world-b-forest-gather"
+    },
+    {
+      "regionId": "forest",
+      "role": "mushroom",
+      "description": "teal-capped luminous shelf fungi cluster",
+      "file": "objects/forest/mushroom.png",
+      "width": 257,
+      "height": 266,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "56de4cbd5f5a28382623417c44f3812833263d97827371f0cd6b6c529ea2fcdc",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 779,
+        "y": 88,
+        "width": 247,
+        "height": 256
+      },
+      "textureKey": "world-b-forest-mushroom"
+    },
+    {
+      "regionId": "forest",
+      "role": "pine",
+      "description": "tall dark green ancient conifer with shaggy moss",
+      "file": "objects/forest/pine.png",
+      "width": 273,
+      "height": 360,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "f9348fe8a52f35a16373e2a3f860e76bd754fd84d642188ebb5c6e326075ae9a",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 54,
+        "y": 0,
+        "width": 263,
+        "height": 350
+      },
+      "textureKey": "world-b-forest-pine"
+    },
+    {
+      "regionId": "forest",
+      "role": "rock",
+      "description": "moss-covered slate boulders",
+      "file": "objects/forest/rock.png",
+      "width": 319,
+      "height": 251,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "514f0cd9b46534a2467fa6f01a353b4d46cc4d3df6fbf2e1dfd56bbf90b3f7c7",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 5,
+      "sourceCrop": {
+        "x": 26,
+        "y": 454,
+        "width": 309,
+        "height": 241
+      },
+      "textureKey": "world-b-forest-rock"
+    },
+    {
+      "regionId": "forest",
+      "role": "statue",
+      "description": "woodland goddess statue draped in moss and ivy",
+      "file": "objects/forest/statue.png",
+      "width": 269,
+      "height": 355,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "3554bee785992ae3b10756d28c4f16ea508c077e2db224df5916db47d30cb241",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 12,
+      "sourceCrop": {
+        "x": 1140,
+        "y": 718,
+        "width": 259,
+        "height": 345
+      },
+      "textureKey": "world-b-forest-statue"
+    },
+    {
+      "regionId": "forest",
+      "role": "tree",
+      "description": "crooked old broadleaf tree with dense dark green canopy",
+      "file": "objects/forest/tree.png",
+      "width": 344,
+      "height": 334,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "1142273b78cf9db9b367e35c5d52019494469270278711aed36361be3f2679ca",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 375,
+        "y": 22,
+        "width": 334,
+        "height": 324
+      },
+      "textureKey": "world-b-forest-tree"
+    },
+    {
+      "regionId": "forge",
+      "role": "bush",
+      "description": "low cluster of glowing ember ore",
+      "file": "objects/forge/bush.png",
+      "width": 293,
+      "height": 215,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "91397b99d33f8bfb85cb6aff335af983795f3969b892fd7847b3d7020521973c",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 5,
+      "sourceCrop": {
+        "x": 48,
+        "y": 467,
+        "width": 283,
+        "height": 205
+      },
+      "textureKey": "world-b-forge-bush"
+    },
+    {
+      "regionId": "forge",
+      "role": "event",
+      "description": "upright forged bronze runic monument",
+      "file": "objects/forge/event.png",
+      "width": 277,
+      "height": 355,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "4383e17a68a94bf14e1a38a2c72a53dc14687dfa1e60bab87c0d5a9268dad78a",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 6,
+      "sourceCrop": {
+        "x": 411,
+        "y": 367,
+        "width": 267,
+        "height": 345
+      },
+      "textureKey": "world-b-forge-event"
+    },
+    {
+      "regionId": "forge",
+      "role": "gather",
+      "description": "small harvestable glowing red ore crystal cluster",
+      "file": "objects/forge/gather.png",
+      "width": 260,
+      "height": 253,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "fd2046e33daa610f5b351cffe0888046ff52c540e3bd309238635c967e0586dc",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 7,
+      "sourceCrop": {
+        "x": 785,
+        "y": 436,
+        "width": 250,
+        "height": 243
+      },
+      "textureKey": "world-b-forge-gather"
+    },
+    {
+      "regionId": "forge",
+      "role": "pine",
+      "description": "tall iron furnace chimney ornament with glowing vents",
+      "file": "objects/forge/pine.png",
+      "width": 277,
+      "height": 347,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "a4c346ae57bee729f88b125266c56bc7177f8acdf693d32e2b9dc6247fdc8f30",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 4,
+      "sourceCrop": {
+        "x": 1135,
+        "y": 15,
+        "width": 267,
+        "height": 337
+      },
+      "textureKey": "world-b-forge-pine"
+    },
+    {
+      "regionId": "forge",
+      "role": "rock",
+      "description": "low charcoal basalt boulder with ember veins",
+      "file": "objects/forge/rock.png",
+      "width": 331,
+      "height": 234,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "72c362b6c570b8cf25ad218c5eb0c00b945a0506a866b580a94e28e00d10bfd6",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 748,
+        "y": 96,
+        "width": 321,
+        "height": 224
+      },
+      "textureKey": "world-b-forge-rock"
+    },
+    {
+      "regionId": "forge",
+      "role": "signature",
+      "description": "heavy blacksmith anvil on dark stone base beside glowing metal ingot",
+      "file": "objects/forge/signature.png",
+      "width": 304,
+      "height": 297,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "c79811f6af85752c4b5b515faaeddc7a034de6530256e6a5062328130b1c0c5b",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 9,
+      "sourceCrop": {
+        "x": 42,
+        "y": 778,
+        "width": 294,
+        "height": 287
+      },
+      "textureKey": "world-b-forge-signature"
+    },
+    {
+      "regionId": "forge",
+      "role": "statue",
+      "description": "dark bronze forge goddess statue",
+      "file": "objects/forge/statue.png",
+      "width": 263,
+      "height": 364,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "f83973c6bd75f0b009de078f42d4141f6b67cb7855eddb5029ccfe6670cae298",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 8,
+      "sourceCrop": {
+        "x": 1140,
+        "y": 365,
+        "width": 253,
+        "height": 354
+      },
+      "textureKey": "world-b-forge-statue"
+    },
+    {
+      "regionId": "meadow",
+      "role": "bush",
+      "description": "low rounded leafy berry bush",
+      "file": "objects/meadow/bush.png",
+      "width": 300,
+      "height": 236,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "0733ec3d0ad128a09d832141f4c0e65d5ee2bf7014761eff4c984f8d91e94149",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 7,
+      "sourceCrop": {
+        "x": 763,
+        "y": 486,
+        "width": 290,
+        "height": 226
+      },
+      "textureKey": "world-b-meadow-bush"
+    },
+    {
+      "regionId": "meadow",
+      "role": "cottage",
+      "description": "stone and timber cottage with warm red roof",
+      "file": "objects/meadow/cottage.png",
+      "width": 351,
+      "height": 356,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "aa07fa12b04ee882e6210d1422e2de29e0474a45053c155057fade3ba2f8c159",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 21,
+        "y": 16,
+        "width": 341,
+        "height": 346
+      },
+      "textureKey": "world-b-meadow-cottage"
+    },
+    {
+      "regionId": "meadow",
+      "role": "event",
+      "description": "ancient standing mossy wind-rune stone with subtle turquoise swirl carved into it",
+      "file": "objects/meadow/event.png",
+      "width": 277,
+      "height": 318,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "fac6cb08c46d58a212e6254846e6526de0c70b71e11b234071821879c4ba5fad",
+      "sourceAtlas": "exec-17aa821c-3263-46b9-b90b-ba2307e57bf2.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 138,
+        "y": 94,
+        "width": 267,
+        "height": 308
+      },
+      "textureKey": "world-b-meadow-event"
+    },
+    {
+      "regionId": "meadow",
+      "role": "flowers",
+      "description": "low white and yellow wildflower patch",
+      "file": "objects/meadow/flowers.png",
+      "width": 317,
+      "height": 224,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "d994bc56c34bf1bf5e94eaa31b959bc1c7c64e618aec4dd578b9d4549b0b7705",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 9,
+      "sourceCrop": {
+        "x": 24,
+        "y": 835,
+        "width": 307,
+        "height": 214
+      },
+      "textureKey": "world-b-meadow-flowers"
+    },
+    {
+      "regionId": "meadow",
+      "role": "gather",
+      "description": "small collectable cluster of green medicinal leaves and white flowers",
+      "file": "objects/meadow/gather.png",
+      "width": 261,
+      "height": 204,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "2923cdd2925ae2e070ce6c41868b96d6a3910f39229d9058e3c26cde4d119215",
+      "sourceAtlas": "exec-17aa821c-3263-46b9-b90b-ba2307e57bf2.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 639,
+        "y": 163,
+        "width": 251,
+        "height": 194
+      },
+      "textureKey": "world-b-meadow-gather"
+    },
+    {
+      "regionId": "meadow",
+      "role": "lighthouse",
+      "description": "fantasy round cream stone lighthouse with blue roof and golden lantern",
+      "file": "objects/meadow/lighthouse.png",
+      "width": 272,
+      "height": 378,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "9375e1ddca5ad92062c2e789715d2779805d478fa6e4122444c2e2755a2e99bc",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 414,
+        "y": 0,
+        "width": 262,
+        "height": 368
+      },
+      "textureKey": "world-b-meadow-lighthouse"
+    },
+    {
+      "regionId": "meadow",
+      "role": "mushroom",
+      "description": "purple cap mushroom cluster",
+      "file": "objects/meadow/mushroom.png",
+      "width": 245,
+      "height": 239,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "6641e6d1256b65741c7bad93103a1dbb0a50331529b74e0f053b242a782cf2c2",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 10,
+      "sourceCrop": {
+        "x": 423,
+        "y": 814,
+        "width": 235,
+        "height": 229
+      },
+      "textureKey": "world-b-meadow-mushroom"
+    },
+    {
+      "regionId": "meadow",
+      "role": "pine",
+      "description": "lush green mature pine tree",
+      "file": "objects/meadow/pine.png",
+      "width": 301,
+      "height": 359,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "e786076a0ffb00fa6102dc7214482829904d252e98fe5439a09e934fa7a623f4",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 5,
+      "sourceCrop": {
+        "x": 39,
+        "y": 374,
+        "width": 291,
+        "height": 349
+      },
+      "textureKey": "world-b-meadow-pine"
+    },
+    {
+      "regionId": "meadow",
+      "role": "rock",
+      "description": "small cluster of rounded mossy gray boulders",
+      "file": "objects/meadow/rock.png",
+      "width": 324,
+      "height": 237,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "65eea3e9790059b77c4fd2f60bc879ebbc46b824d10883b3d5585acc3bbc65df",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 8,
+      "sourceCrop": {
+        "x": 1110,
+        "y": 479,
+        "width": 314,
+        "height": 227
+      },
+      "textureKey": "world-b-meadow-rock"
+    },
+    {
+      "regionId": "meadow",
+      "role": "signpost",
+      "description": "wooden direction signpost with blank signs",
+      "file": "objects/meadow/signpost.png",
+      "width": 274,
+      "height": 347,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "8711e90cfe627f2c523d0aab3ca7818ff1f0a5319a0738ca66ef698760e9abce",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 4,
+      "sourceCrop": {
+        "x": 1141,
+        "y": 28,
+        "width": 264,
+        "height": 337
+      },
+      "textureKey": "world-b-meadow-signpost"
+    },
+    {
+      "regionId": "meadow",
+      "role": "stump",
+      "description": "weathered sawn tree stump",
+      "file": "objects/meadow/stump.png",
+      "width": 328,
+      "height": 230,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "d56d2bdc5a2f80a0b8bd4a16c84e7286aeb7702973251432bee7d7b6db25b317",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 11,
+      "sourceCrop": {
+        "x": 746,
+        "y": 826,
+        "width": 318,
+        "height": 220
+      },
+      "textureKey": "world-b-meadow-stump"
+    },
+    {
+      "regionId": "meadow",
+      "role": "tree",
+      "description": "broad round green oak",
+      "file": "objects/meadow/tree.png",
+      "width": 356,
+      "height": 347,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "08a371e673bcc67947b9d6f593761db887cc9396307d646acac3a2e10c0200ba",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 6,
+      "sourceCrop": {
+        "x": 373,
+        "y": 385,
+        "width": 346,
+        "height": 337
+      },
+      "textureKey": "world-b-meadow-tree"
+    },
+    {
+      "regionId": "meadow",
+      "role": "well",
+      "description": "round masonry village well with timber canopy",
+      "file": "objects/meadow/well.png",
+      "width": 302,
+      "height": 337,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "60fa533194c4477f5f59fae280b1c77220c5a68d970f9e62a2a3820e60f7efca",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 757,
+        "y": 39,
+        "width": 292,
+        "height": 327
+      },
+      "textureKey": "world-b-meadow-well"
+    },
+    {
+      "regionId": "plateau",
+      "role": "bush",
+      "description": "low blue-silver highland grass tuft and shrub",
+      "file": "objects/plateau/bush.png",
+      "width": 308,
+      "height": 261,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "96eca3cb7b5724cb8492582558b78846632873931aecbcb5858ee7eaa6b0f796",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 8,
+      "sourceCrop": {
+        "x": 1119,
+        "y": 426,
+        "width": 298,
+        "height": 251
+      },
+      "textureKey": "world-b-plateau-bush"
+    },
+    {
+      "regionId": "plateau",
+      "role": "event",
+      "description": "upright blue stone astronomical observation stele with constellation engravings",
+      "file": "objects/plateau/event.png",
+      "width": 260,
+      "height": 332,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "b08c36c280b69dad0c3e41f588253bc3f12129cb442a3f49f4ed0dca676434fe",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 10,
+      "sourceCrop": {
+        "x": 418,
+        "y": 726,
+        "width": 250,
+        "height": 322
+      },
+      "textureKey": "world-b-plateau-event"
+    },
+    {
+      "regionId": "plateau",
+      "role": "flowers",
+      "description": "tiny pale sapphire star-shaped flowers",
+      "file": "objects/plateau/flowers.png",
+      "width": 245,
+      "height": 213,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "c1fe2842b2f9b38a1cca67905072d0adb15a168cadb33b3399a426fcb2ef4473",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 9,
+      "sourceCrop": {
+        "x": 73,
+        "y": 838,
+        "width": 235,
+        "height": 203
+      },
+      "textureKey": "world-b-plateau-flowers"
+    },
+    {
+      "regionId": "plateau",
+      "role": "gather",
+      "description": "small harvestable sapphire star crystal cluster",
+      "file": "objects/plateau/gather.png",
+      "width": 242,
+      "height": 227,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "bdf94612f5ec73181cf51b71c6f5129c9a6927e7523a083f8de2b7c96e1ffcf6",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 11,
+      "sourceCrop": {
+        "x": 784,
+        "y": 828,
+        "width": 232,
+        "height": 217
+      },
+      "textureKey": "world-b-plateau-gather"
+    },
+    {
+      "regionId": "plateau",
+      "role": "mushroom",
+      "description": "blue starcap fungi cluster",
+      "file": "objects/plateau/mushroom.png",
+      "width": 262,
+      "height": 220,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "6c546a717ff36ec80817ef8376ac26f7744457e6337badc78a6f12bd4f133088",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 7,
+      "sourceCrop": {
+        "x": 781,
+        "y": 460,
+        "width": 252,
+        "height": 210
+      },
+      "textureKey": "world-b-plateau-mushroom"
+    },
+    {
+      "regionId": "plateau",
+      "role": "pine",
+      "description": "blue highland fir with star-dusted needle tips",
+      "file": "objects/plateau/pine.png",
+      "width": 277,
+      "height": 325,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "26f8da536bb63e3f6cc55ac81a79cba5feb060c1cbcb7ff08f775db80a70c606",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 6,
+      "sourceCrop": {
+        "x": 411,
+        "y": 376,
+        "width": 267,
+        "height": 315
+      },
+      "textureKey": "world-b-plateau-pine"
+    },
+    {
+      "regionId": "plateau",
+      "role": "rock",
+      "description": "low dark indigo shale boulder cluster with tiny silver mineral flecks",
+      "file": "objects/plateau/rock.png",
+      "width": 305,
+      "height": 213,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "978270dea41bf7af2022faffff6eb38488c81bddd04f90b65cc15a9cd2f9b9dd",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 5,
+      "sourceCrop": {
+        "x": 32,
+        "y": 464,
+        "width": 295,
+        "height": 203
+      },
+      "textureKey": "world-b-plateau-rock"
+    },
+    {
+      "regionId": "plateau",
+      "role": "statue",
+      "description": "star crowned blue stone goddess statue",
+      "file": "objects/plateau/statue.png",
+      "width": 293,
+      "height": 351,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "a14c6e5125a41c611a2e11fba8418562dbbf9dd7005f5187ae50fe8cff50e54d",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 12,
+      "sourceCrop": {
+        "x": 1122,
+        "y": 714,
+        "width": 283,
+        "height": 341
+      },
+      "textureKey": "world-b-plateau-statue"
+    },
+    {
+      "regionId": "ruins",
+      "role": "bush",
+      "description": "dark purple tangled dried bramble shrub",
+      "file": "objects/ruins/bush.png",
+      "width": 335,
+      "height": 265,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "329c261e30419096043c7d1412ee8670e2db8921a06438c32dc6fa1be28b5422",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 12,
+      "sourceCrop": {
+        "x": 1095,
+        "y": 778,
+        "width": 325,
+        "height": 255
+      },
+      "textureKey": "world-b-ruins-bush"
+    },
+    {
+      "regionId": "ruins",
+      "role": "event",
+      "description": "weathered gothic twilight stone stele with carved rune",
+      "file": "objects/ruins/event.png",
+      "width": 256,
+      "height": 331,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "51039a1c37075b7f1262a81e89d5e63f2d67b2b4838965b770446b5f6027fd06",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 422,
+        "y": 20,
+        "width": 246,
+        "height": 321
+      },
+      "textureKey": "world-b-ruins-event"
+    },
+    {
+      "regionId": "ruins",
+      "role": "flowers",
+      "description": "small ghostly lavender blossoms",
+      "file": "objects/ruins/flowers.png",
+      "width": 255,
+      "height": 229,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "ead730ee1520aee114afe17d45a4c6a9d2e657707456053017e11a09795cdd62",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 74,
+        "y": 117,
+        "width": 245,
+        "height": 219
+      },
+      "textureKey": "world-b-ruins-flowers"
+    },
+    {
+      "regionId": "ruins",
+      "role": "gather",
+      "description": "small violet crystal cluster with sharp prismatic facets",
+      "file": "objects/ruins/gather.png",
+      "width": 221,
+      "height": 246,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "d69d77e515bdacab2da6f2b5402b1cef17a75425802ee10088419a56e7ea686f",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 783,
+        "y": 94,
+        "width": 211,
+        "height": 236
+      },
+      "textureKey": "world-b-ruins-gather"
+    },
+    {
+      "regionId": "ruins",
+      "role": "mushroom",
+      "description": "pale violet ghost fungi clump",
+      "file": "objects/ruins/mushroom.png",
+      "width": 289,
+      "height": 263,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "ba5680cb036e71ff9690851410d47498df61f42f833cb51295ee8ee4daa19243",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 10,
+      "sourceCrop": {
+        "x": 403,
+        "y": 779,
+        "width": 279,
+        "height": 253
+      },
+      "textureKey": "world-b-ruins-mushroom"
+    },
+    {
+      "regionId": "ruins",
+      "role": "pine",
+      "description": "tall gnarled dead leafless dark violet tree with a few withered leaves",
+      "file": "objects/ruins/pine.png",
+      "width": 371,
+      "height": 371,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "15300649a2fa48dc6dc6f750050f77c65c8a8de84e2ff194df6d9c44afc9b993",
+      "sourceAtlas": "exec-17aa821c-3263-46b9-b90b-ba2307e57bf2.png",
+      "sourceCell": 6,
+      "sourceCrop": {
+        "x": 1097,
+        "y": 573,
+        "width": 361,
+        "height": 361
+      },
+      "textureKey": "world-b-ruins-pine"
+    },
+    {
+      "regionId": "ruins",
+      "role": "rock",
+      "description": "low ancient grey lavender fallen masonry rubble",
+      "file": "objects/ruins/rock.png",
+      "width": 337,
+      "height": 215,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "bd9b8e2cd13102c0ad1b6873ce7f557432eb77b4e35c91f352b0e2dd6470e724",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 9,
+      "sourceCrop": {
+        "x": 25,
+        "y": 810,
+        "width": 327,
+        "height": 205
+      },
+      "textureKey": "world-b-ruins-rock"
+    },
+    {
+      "regionId": "ruins",
+      "role": "statue",
+      "description": "weathered crumbling violet-grey goddess statue",
+      "file": "objects/ruins/statue.png",
+      "width": 297,
+      "height": 329,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "1b698c0db7110ceca50577aabf00ad0d468f6aac9e06ead158be582b9cf29b77",
+      "sourceAtlas": "exec-8c853f90-c9c9-492b-a2f3-0faa55f66067.png",
+      "sourceCell": 4,
+      "sourceCrop": {
+        "x": 1123,
+        "y": 25,
+        "width": 287,
+        "height": 319
+      },
+      "textureKey": "world-b-ruins-statue"
+    },
+    {
+      "regionId": "ruins",
+      "role": "stump",
+      "description": "broken gothic courtyard stone pillar base",
+      "file": "objects/ruins/stump.png",
+      "width": 284,
+      "height": 308,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "753b2ab54b2c02f4dd61be815e32e208d2f0d347d7b039bb4a07460855f1b3a8",
+      "sourceAtlas": "exec-700ebfd1-e68e-4342-a8e7-51589f0a6413.png",
+      "sourceCell": 11,
+      "sourceCrop": {
+        "x": 766,
+        "y": 746,
+        "width": 274,
+        "height": 298
+      },
+      "textureKey": "world-b-ruins-stump"
+    },
+    {
+      "regionId": "shared",
+      "role": "chest",
+      "description": "closed ornate wooden gold treasure chest",
+      "file": "objects/shared/chest.png",
+      "width": 309,
+      "height": 270,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "c36a076c1c574f6a12952d8ef4f6ef02401be006a8f84a7c56c003148503b3ec",
+      "sourceAtlas": "exec-cc4ba766-295c-40fa-bc6e-35031715ed9d.png",
+      "sourceCell": 12,
+      "sourceCrop": {
+        "x": 1117,
+        "y": 789,
+        "width": 299,
+        "height": 260
+      },
+      "textureKey": "world-b-shared-chest"
+    },
+    {
+      "regionId": "shared",
+      "role": "chest-moon",
+      "description": "silver and blue crescent jeweled ornate treasure chest",
+      "file": "objects/shared/chest-moon.png",
+      "width": 303,
+      "height": 246,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "0ff82ecf23b802312be5ab5664ab31b61867a252002070e5845304cb36b55f14",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 11,
+      "sourceCrop": {
+        "x": 758,
+        "y": 817,
+        "width": 293,
+        "height": 236
+      },
+      "textureKey": "world-b-shared-chest-moon"
+    },
+    {
+      "regionId": "shared",
+      "role": "portal",
+      "description": "stone arc rune teleport portal, upright purple-blue luminous center",
+      "file": "objects/shared/portal.png",
+      "width": 332,
+      "height": 332,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "3fd06eed40ca224205bdf3316eabf0e18390ff5c0ed5cbd8109cd18af6b04dc3",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 10,
+      "sourceCrop": {
+        "x": 377,
+        "y": 734,
+        "width": 322,
+        "height": 322
+      },
+      "textureKey": "world-b-shared-portal"
+    },
+    {
+      "regionId": "shared",
+      "role": "statue",
+      "description": "ancient serene wingless goddess limestone statue on low pedestal",
+      "file": "objects/shared/statue.png",
+      "width": 251,
+      "height": 347,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "55f68a26bbb8c62cfc5b2b893c7b6ad3ebd093288e1e43632d21211a93f2beac",
+      "sourceAtlas": "exec-4f8115a0-9be9-4e0e-aee9-46dffbe1ecf6.png",
+      "sourceCell": 9,
+      "sourceCrop": {
+        "x": 62,
+        "y": 727,
+        "width": 241,
+        "height": 337
+      },
+      "textureKey": "world-b-shared-statue"
+    },
+    {
+      "regionId": "snow",
+      "role": "bush",
+      "description": "low snow-laden cold blue juniper shrub",
+      "file": "objects/snow/bush.png",
+      "width": 326,
+      "height": 248,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "f761dd9320954e18ce74cb98a65d71bcbd7a766bd97afc0d587ba6e52b6ec11a",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 12,
+      "sourceCrop": {
+        "x": 1102,
+        "y": 822,
+        "width": 316,
+        "height": 238
+      },
+      "textureKey": "world-b-snow-bush"
+    },
+    {
+      "regionId": "snow",
+      "role": "event",
+      "description": "upright shimmering blue ice mirror on frosted stone stand",
+      "file": "objects/snow/event.png",
+      "width": 252,
+      "height": 344,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "37e3cd981db020294a2be9183e6fb10e8b3768129b38305258a5dd0ad3763c57",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 422,
+        "y": 14,
+        "width": 242,
+        "height": 334
+      },
+      "textureKey": "world-b-snow-event"
+    },
+    {
+      "regionId": "snow",
+      "role": "flowers",
+      "description": "icy blue-white snow blossom clump",
+      "file": "objects/snow/flowers.png",
+      "width": 284,
+      "height": 259,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "cb91f595be819ea984f70ec0648bc9c6563b923414d23d5ed31c5730f108a5e7",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 48,
+        "y": 98,
+        "width": 274,
+        "height": 249
+      },
+      "textureKey": "world-b-snow-flowers"
+    },
+    {
+      "regionId": "snow",
+      "role": "gather",
+      "description": "small harvestable frost herb with pale blue leaves",
+      "file": "objects/snow/gather.png",
+      "width": 240,
+      "height": 252,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "4740690d68be9b14a147bceb9130323beca56fbe9cb04aa2881235e1c62c49fa",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 782,
+        "y": 94,
+        "width": 230,
+        "height": 242
+      },
+      "textureKey": "world-b-snow-gather"
+    },
+    {
+      "regionId": "snow",
+      "role": "pine",
+      "description": "snow-laden fir tree",
+      "file": "objects/snow/pine.png",
+      "width": 281,
+      "height": 349,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "55120f3f40bf9c8098f2d7a1e8bfaad157e830afd74ebbd9f065a58cd7b0e4bd",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 9,
+      "sourceCrop": {
+        "x": 49,
+        "y": 728,
+        "width": 271,
+        "height": 339
+      },
+      "textureKey": "world-b-snow-pine"
+    },
+    {
+      "regionId": "snow",
+      "role": "rock",
+      "description": "snow capped pale grey boulders",
+      "file": "objects/snow/rock.png",
+      "width": 338,
+      "height": 250,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "67e501a4a00bc4248e9fea978490c9ed36b2b52efa175d7b9a748fdecd17c0ca",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 10,
+      "sourceCrop": {
+        "x": 380,
+        "y": 823,
+        "width": 328,
+        "height": 240
+      },
+      "textureKey": "world-b-snow-rock"
+    },
+    {
+      "regionId": "snow",
+      "role": "statue",
+      "description": "frost-coated pale stone goddess statue",
+      "file": "objects/snow/statue.png",
+      "width": 256,
+      "height": 337,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "fce90293227ab8c51880f6bf2f78222629058d9632f7d4c5e865ab1873458c05",
+      "sourceAtlas": "exec-e0740ed0-3b4e-431a-a3f9-652f0a362290.png",
+      "sourceCell": 4,
+      "sourceCrop": {
+        "x": 1139,
+        "y": 22,
+        "width": 246,
+        "height": 327
+      },
+      "textureKey": "world-b-snow-statue"
+    },
+    {
+      "regionId": "snow",
+      "role": "tree",
+      "description": "leafless ice-coated white winter tree",
+      "file": "objects/snow/tree.png",
+      "width": 314,
+      "height": 348,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "164bd702c2a22c7582ec4669fc031bcc0e1a9bf768c946007585d578f4c1bd53",
+      "sourceAtlas": "exec-e44615a2-03b5-4e23-bdea-56028b2abbb1.png",
+      "sourceCell": 11,
+      "sourceCrop": {
+        "x": 747,
+        "y": 730,
+        "width": 304,
+        "height": 338
+      },
+      "textureKey": "world-b-snow-tree"
+    },
+    {
+      "regionId": "storm",
+      "role": "bush",
+      "description": "low windswept blue-grey shrub",
+      "file": "objects/storm/bush.png",
+      "width": 336,
+      "height": 241,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "887621ceb5850e17b028bd33db1aa40e12db95672456673ce49099a2e5626efa",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 12,
+      "sourceCrop": {
+        "x": 1100,
+        "y": 810,
+        "width": 326,
+        "height": 231
+      },
+      "textureKey": "world-b-storm-bush"
+    },
+    {
+      "regionId": "storm",
+      "role": "event",
+      "description": "upright dark slate electric rune stele",
+      "file": "objects/storm/event.png",
+      "width": 254,
+      "height": 319,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "c8f1cb3fa9e3d4434f7b790e1811af6ff4f2d4b6b85b2c7b8afb2d860ecce87f",
+      "sourceAtlas": "exec-22fd1b7a-ee5e-4bd4-9cc9-9a14c28d8a8c.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 73,
+        "y": 51,
+        "width": 244,
+        "height": 309
+      },
+      "textureKey": "world-b-storm-event"
+    },
+    {
+      "regionId": "storm",
+      "role": "gather",
+      "description": "small pale yellow lightning crystal cluster",
+      "file": "objects/storm/gather.png",
+      "width": 214,
+      "height": 221,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "c0d38d0dc5df85aaecaa15177d53095aed61bd7985cb7c415b2428877f8a726c",
+      "sourceAtlas": "exec-22fd1b7a-ee5e-4bd4-9cc9-9a14c28d8a8c.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 444,
+        "y": 138,
+        "width": 204,
+        "height": 211
+      },
+      "textureKey": "world-b-storm-gather"
+    },
+    {
+      "regionId": "storm",
+      "role": "pine",
+      "description": "tall jagged weathered lightning-scarred tree",
+      "file": "objects/storm/pine.png",
+      "width": 346,
+      "height": 365,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "814ba2f3e087c752d2a75720b67032b3e67d02399fe93ee3aea00f1a630bb579",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 11,
+      "sourceCrop": {
+        "x": 721,
+        "y": 720,
+        "width": 336,
+        "height": 355
+      },
+      "textureKey": "world-b-storm-pine"
+    },
+    {
+      "regionId": "storm",
+      "role": "rock",
+      "description": "low slate rubble with metallic ore",
+      "file": "objects/storm/rock.png",
+      "width": 321,
+      "height": 220,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "4ebdddfdf6989583d6b519cba3ba6379788085444e7f862cb38130afdefeb168",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 10,
+      "sourceCrop": {
+        "x": 384,
+        "y": 808,
+        "width": 311,
+        "height": 210
+      },
+      "textureKey": "world-b-storm-rock"
+    },
+    {
+      "regionId": "storm",
+      "role": "signature",
+      "description": "tall brass lightning rod on ancient stone pedestal with faint pale electric spark",
+      "file": "objects/storm/signature.png",
+      "width": 214,
+      "height": 350,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "37315b23374c3b7ceb53bb95d7e201d4a7a3722ce5227ad4586cda13242c7e82",
+      "sourceAtlas": "exec-22fd1b7a-ee5e-4bd4-9cc9-9a14c28d8a8c.png",
+      "sourceCell": 4,
+      "sourceCrop": {
+        "x": 1164,
+        "y": 22,
+        "width": 204,
+        "height": 340
+      },
+      "textureKey": "world-b-storm-signature"
+    },
+    {
+      "regionId": "storm",
+      "role": "statue",
+      "description": "storm-weathered stone goddess statue",
+      "file": "objects/storm/statue.png",
+      "width": 248,
+      "height": 350,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "0804c4545f7e3a1cd4e4df6fa40e59a1d1e1298deefc03ac0a59e5c72b526299",
+      "sourceAtlas": "exec-22fd1b7a-ee5e-4bd4-9cc9-9a14c28d8a8c.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 785,
+        "y": 20,
+        "width": 238,
+        "height": 340
+      },
+      "textureKey": "world-b-storm-statue"
+    },
+    {
+      "regionId": "temple",
+      "role": "altar",
+      "description": "grand upright ivory gold rune arch on low base with luminous golden center",
+      "file": "objects/temple/altar.png",
+      "width": 347,
+      "height": 349,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "ae6914e15f43d5dca38a0a63b5a8e1d9ba6ebbc57ba9183427c606761f194d34",
+      "sourceAtlas": "exec-22fd1b7a-ee5e-4bd4-9cc9-9a14c28d8a8c.png",
+      "sourceCell": 12,
+      "sourceCrop": {
+        "x": 1096,
+        "y": 724,
+        "width": 337,
+        "height": 339
+      },
+      "textureKey": "world-b-temple-altar"
+    },
+    {
+      "regionId": "temple",
+      "role": "bush",
+      "description": "low sacred ornamental golden-leaf shrub",
+      "file": "objects/temple/bush.png",
+      "width": 308,
+      "height": 242,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "21d5b7acef2a72729526f77fe73f864a1afd3714558f9a6522bfa20825e1c21b",
+      "sourceAtlas": "exec-22fd1b7a-ee5e-4bd4-9cc9-9a14c28d8a8c.png",
+      "sourceCell": 7,
+      "sourceCrop": {
+        "x": 755,
+        "y": 467,
+        "width": 298,
+        "height": 232
+      },
+      "textureKey": "world-b-temple-bush"
+    },
+    {
+      "regionId": "temple",
+      "role": "event",
+      "description": "ancient carved solar compass marble stele",
+      "file": "objects/temple/event.png",
+      "width": 379,
+      "height": 430,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "666e6c6271b0fafffbb2cd13ed89c29e58a055586c63df71023f9aa17cc4e89f",
+      "sourceAtlas": "exec-47a4f0b8-1e49-4788-a10d-92b49e87b2ee.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 824,
+        "y": 63,
+        "width": 502,
+        "height": 571
+      },
+      "textureKey": "world-b-temple-event"
+    },
+    {
+      "regionId": "temple",
+      "role": "gather",
+      "description": "floating milky opal sacred relic crystal over golden lotus",
+      "file": "objects/temple/gather.png",
+      "width": 252,
+      "height": 430,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "1c74725e5165c43bd18833c9a582d7512ee16207cf22939f56b987fd92e4b73e",
+      "sourceAtlas": "exec-47a4f0b8-1e49-4788-a10d-92b49e87b2ee.png",
+      "sourceCell": 3,
+      "sourceCrop": {
+        "x": 1650,
+        "y": 110,
+        "width": 304,
+        "height": 527
+      },
+      "textureKey": "world-b-temple-gather"
+    },
+    {
+      "regionId": "temple",
+      "role": "pine",
+      "description": "tall ivory obelisk with interlocking gold circles",
+      "file": "objects/temple/pine.png",
+      "width": 236,
+      "height": 430,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "3948601fbfef4e396bef203ceb19c2ffbff4dea29561fedaab1aadc13714bab1",
+      "sourceAtlas": "exec-47a4f0b8-1e49-4788-a10d-92b49e87b2ee.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 199,
+        "y": 22,
+        "width": 340,
+        "height": 633
+      },
+      "textureKey": "world-b-temple-pine"
+    },
+    {
+      "regionId": "temple",
+      "role": "rock",
+      "description": "low ivory marble fallen rubble trimmed with gold",
+      "file": "objects/temple/rock.png",
+      "width": 333,
+      "height": 229,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "4582643ff563208bd98de4af61dfe0c12bf313734cdf332a5e7d924ac318e9c4",
+      "sourceAtlas": "exec-22fd1b7a-ee5e-4bd4-9cc9-9a14c28d8a8c.png",
+      "sourceCell": 5,
+      "sourceCrop": {
+        "x": 29,
+        "y": 488,
+        "width": 323,
+        "height": 219
+      },
+      "textureKey": "world-b-temple-rock"
+    },
+    {
+      "regionId": "temple",
+      "role": "signature",
+      "description": "tall ornate primordial temple pillar with gold rune bands",
+      "file": "objects/temple/signature.png",
+      "width": 238,
+      "height": 360,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "f53db3bab29e249ec9d818cf4d3a4a25cfc9259b0c2561f011af6141452fe63d",
+      "sourceAtlas": "exec-22fd1b7a-ee5e-4bd4-9cc9-9a14c28d8a8c.png",
+      "sourceCell": 11,
+      "sourceCrop": {
+        "x": 789,
+        "y": 719,
+        "width": 228,
+        "height": 350
+      },
+      "textureKey": "world-b-temple-signature"
+    },
+    {
+      "regionId": "temple",
+      "role": "statue",
+      "description": "ivory and gold primordial goddess statue",
+      "file": "objects/temple/statue.png",
+      "width": 279,
+      "height": 362,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "81e58a3bf80b48d5e7f67024beb237d7a57ea2be99c6fdfe79febc3f7f4175f9",
+      "sourceAtlas": "exec-22fd1b7a-ee5e-4bd4-9cc9-9a14c28d8a8c.png",
+      "sourceCell": 10,
+      "sourceCrop": {
+        "x": 408,
+        "y": 717,
+        "width": 269,
+        "height": 352
+      },
+      "textureKey": "world-b-temple-statue"
+    },
+    {
+      "regionId": "trench",
+      "role": "bush",
+      "description": "low seaweed clump and small coral",
+      "file": "objects/trench/bush.png",
+      "width": 298,
+      "height": 317,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "a28ffcc5384e2f7d70650612a330d50b3d03041717dd28c5dc57c89add6084d0",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 10,
+      "sourceCrop": {
+        "x": 403,
+        "y": 751,
+        "width": 288,
+        "height": 307
+      },
+      "textureKey": "world-b-trench-bush"
+    },
+    {
+      "regionId": "trench",
+      "role": "event",
+      "description": "upright ancient undersea rune stele with shells and teal glyph",
+      "file": "objects/trench/event.png",
+      "width": 277,
+      "height": 346,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "a9f3474c8cda3c469873eff3bf416624f959efc6edd4535deceb4a0638811faa",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 11,
+      "sourceCrop": {
+        "x": 769,
+        "y": 730,
+        "width": 267,
+        "height": 336
+      },
+      "textureKey": "world-b-trench-event"
+    },
+    {
+      "regionId": "trench",
+      "role": "gather",
+      "description": "small open clam and iridescent pearl",
+      "file": "objects/trench/gather.png",
+      "width": 294,
+      "height": 238,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "28363e9e7560bb43502cdc403e1577ecb3535a84b0d0c5999594919b69c2db14",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 12,
+      "sourceCrop": {
+        "x": 1117,
+        "y": 840,
+        "width": 284,
+        "height": 228
+      },
+      "textureKey": "world-b-trench-gather"
+    },
+    {
+      "regionId": "trench",
+      "role": "pine",
+      "description": "tall branching sea fan coral",
+      "file": "objects/trench/pine.png",
+      "width": 335,
+      "height": 355,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "222dff5c87a3a1711237e63019f991d2a31c912328ea33428e102e21bfbe3293",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 9,
+      "sourceCrop": {
+        "x": 19,
+        "y": 723,
+        "width": 325,
+        "height": 345
+      },
+      "textureKey": "world-b-trench-pine"
+    },
+    {
+      "regionId": "trench",
+      "role": "rock",
+      "description": "low turquoise coral-encrusted seabed boulders",
+      "file": "objects/trench/rock.png",
+      "width": 339,
+      "height": 240,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "0b38d338fb54f5fb38b16328f864388ceb2d3404d5eab209ebb09411c6f85646",
+      "sourceAtlas": "exec-1518b4ad-ac6a-4d38-99a6-46e2bbf2dd62.png",
+      "sourceCell": 8,
+      "sourceCrop": {
+        "x": 1100,
+        "y": 460,
+        "width": 329,
+        "height": 230
+      },
+      "textureKey": "world-b-trench-rock"
+    },
+    {
+      "regionId": "trench",
+      "role": "signature",
+      "description": "large branching orange and teal coral with glowing pearl",
+      "file": "objects/trench/signature.png",
+      "width": 344,
+      "height": 322,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "8bb343ad4180f0ac5a6766121c2eccff6cd60d78ab386040bcc3858ca5a6b493",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 2,
+      "sourceCrop": {
+        "x": 373,
+        "y": 30,
+        "width": 334,
+        "height": 312
+      },
+      "textureKey": "world-b-trench-signature"
+    },
+    {
+      "regionId": "trench",
+      "role": "statue",
+      "description": "submerged teal stone sea goddess statue",
+      "file": "objects/trench/statue.png",
+      "width": 296,
+      "height": 352,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "sha256": "290f37a945bdbf7ce44c4a69ee5d7cc6e9d7c0e3b8d28bc026223d5e6052f86d",
+      "sourceAtlas": "exec-a2ec7e33-dd6f-4d6f-bde8-70977492b8d1.png",
+      "sourceCell": 1,
+      "sourceCrop": {
+        "x": 47,
+        "y": 12,
+        "width": 286,
+        "height": 342
+      },
+      "textureKey": "world-b-trench-statue"
+    }
+  ],
+  "warnings": [],
+  "notes": [
+    "Original art generated from approved B open-field concept. Backgrounds cropped to world aspect, encoded WebP quality 94. Sprites mechanically cropped from original atlas; PNG RGBA with transparent safety border.",
+    "The temple altar contains a detached luminous central rune inside the same crop; verified visually.",
+    "Background ground decoration is non-colliding; every gameplay collider and POI coordinate remains unchanged.",
+    "This is a staged art package, not implemented or runtime-tested."
+  ],
+  "runtimeQA": "NOT_TESTED",
+  "mapping": {
+    "regionIdBased": {
+      "canyon": {
+        "decoration": {
+          "obj-bush": "objects/canyon/bush.png",
+          "obj-flowers": "objects/canyon/flowers.png",
+          "obj-mushroom": "objects/canyon/mushroom.png",
+          "obj-pine": "objects/canyon/pine.png",
+          "obj-rock": "objects/canyon/rock.png",
+          "obj-stump": "objects/canyon/stump.png"
+        },
+        "poi": {
+          "event": "objects/canyon/event.png",
+          "gather": "objects/canyon/gather.png",
+          "statue": "objects/canyon/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {},
+        "boundary": {
+          "obj-rock": "objects/canyon/rock.png",
+          "obj-pine": "objects/canyon/pine.png"
+        }
+      },
+      "citadel": {
+        "decoration": {
+          "obj-bush": "objects/citadel/bush.png",
+          "obj-pine": "objects/citadel/pine.png",
+          "obj-rock": "objects/citadel/rock.png"
+        },
+        "poi": {
+          "event": "objects/citadel/event.png",
+          "gather": "objects/citadel/gather.png",
+          "statue": "objects/citadel/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {
+          "obj-moon-crystal": "objects/citadel/signature.png"
+        },
+        "boundary": {
+          "obj-rock": "objects/citadel/rock.png",
+          "obj-pine": "objects/citadel/pine.png"
+        }
+      },
+      "desert": {
+        "decoration": {
+          "obj-bush": "objects/desert/bush.png",
+          "obj-flowers": "objects/desert/flowers.png",
+          "obj-pine": "objects/desert/pine.png",
+          "obj-rock": "objects/desert/rock.png",
+          "obj-signpost": "objects/desert/signpost.png",
+          "obj-stump": "objects/desert/stump.png"
+        },
+        "poi": {
+          "event": "objects/desert/event.png",
+          "gather": "objects/desert/gather.png",
+          "statue": "objects/desert/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {},
+        "boundary": {
+          "obj-rock": "objects/desert/rock.png",
+          "obj-pine": "objects/desert/pine.png"
+        }
+      },
+      "dungeon": {
+        "decoration": {
+          "obj-bush": "objects/dungeon/bush.png",
+          "obj-mushroom": "objects/dungeon/mushroom.png",
+          "obj-pine": "objects/dungeon/pine.png",
+          "obj-rock": "objects/dungeon/rock.png",
+          "obj-stump": "objects/dungeon/stump.png"
+        },
+        "poi": {
+          "event": "objects/dungeon/event.png",
+          "gather": "objects/dungeon/gather.png",
+          "portal": "objects/dungeon/portal.png",
+          "statue": "objects/dungeon/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {},
+        "boundary": {
+          "obj-rock": "objects/dungeon/rock.png",
+          "obj-pine": "objects/dungeon/pine.png"
+        }
+      },
+      "forest": {
+        "decoration": {
+          "obj-bush": "objects/forest/bush.png",
+          "obj-flowers": "objects/forest/flowers.png",
+          "obj-mushroom": "objects/forest/mushroom.png",
+          "obj-pine": "objects/forest/pine.png",
+          "obj-rock": "objects/forest/rock.png",
+          "obj-tree": "objects/forest/tree.png"
+        },
+        "poi": {
+          "event": "objects/forest/event.png",
+          "gather": "objects/forest/gather.png",
+          "statue": "objects/forest/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {},
+        "boundary": {
+          "obj-rock": "objects/forest/rock.png",
+          "obj-pine": "objects/forest/pine.png"
+        }
+      },
+      "forge": {
+        "decoration": {
+          "obj-bush": "objects/forge/bush.png",
+          "obj-pine": "objects/forge/pine.png",
+          "obj-rock": "objects/forge/rock.png"
+        },
+        "poi": {
+          "event": "objects/forge/event.png",
+          "gather": "objects/forge/gather.png",
+          "statue": "objects/forge/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {
+          "obj-anvil": "objects/forge/signature.png"
+        },
+        "boundary": {
+          "obj-rock": "objects/forge/rock.png",
+          "obj-pine": "objects/forge/pine.png"
+        }
+      },
+      "meadow": {
+        "decoration": {
+          "obj-bush": "objects/meadow/bush.png",
+          "obj-cottage": "objects/meadow/cottage.png",
+          "obj-flowers": "objects/meadow/flowers.png",
+          "obj-lighthouse": "objects/meadow/lighthouse.png",
+          "obj-mushroom": "objects/meadow/mushroom.png",
+          "obj-pine": "objects/meadow/pine.png",
+          "obj-rock": "objects/meadow/rock.png",
+          "obj-signpost": "objects/meadow/signpost.png",
+          "obj-stump": "objects/meadow/stump.png",
+          "obj-tree": "objects/meadow/tree.png",
+          "obj-well": "objects/meadow/well.png"
+        },
+        "poi": {
+          "event": "objects/meadow/event.png",
+          "gather": "objects/meadow/gather.png",
+          "statue": "objects/shared/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {},
+        "boundary": {
+          "obj-rock": "objects/meadow/rock.png",
+          "obj-pine": "objects/meadow/pine.png"
+        }
+      },
+      "plateau": {
+        "decoration": {
+          "obj-bush": "objects/plateau/bush.png",
+          "obj-flowers": "objects/plateau/flowers.png",
+          "obj-mushroom": "objects/plateau/mushroom.png",
+          "obj-pine": "objects/plateau/pine.png",
+          "obj-rock": "objects/plateau/rock.png"
+        },
+        "poi": {
+          "event": "objects/plateau/event.png",
+          "gather": "objects/plateau/gather.png",
+          "statue": "objects/plateau/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {},
+        "boundary": {
+          "obj-rock": "objects/plateau/rock.png",
+          "obj-pine": "objects/plateau/pine.png"
+        }
+      },
+      "ruins": {
+        "decoration": {
+          "obj-bush": "objects/ruins/bush.png",
+          "obj-flowers": "objects/ruins/flowers.png",
+          "obj-mushroom": "objects/ruins/mushroom.png",
+          "obj-pine": "objects/ruins/pine.png",
+          "obj-rock": "objects/ruins/rock.png",
+          "obj-stump": "objects/ruins/stump.png"
+        },
+        "poi": {
+          "event": "objects/ruins/event.png",
+          "gather": "objects/ruins/gather.png",
+          "statue": "objects/ruins/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {},
+        "boundary": {
+          "obj-rock": "objects/ruins/rock.png",
+          "obj-pine": "objects/ruins/pine.png"
+        }
+      },
+      "snow": {
+        "decoration": {
+          "obj-bush": "objects/snow/bush.png",
+          "obj-flowers": "objects/snow/flowers.png",
+          "obj-pine": "objects/snow/pine.png",
+          "obj-rock": "objects/snow/rock.png",
+          "obj-tree": "objects/snow/tree.png"
+        },
+        "poi": {
+          "event": "objects/snow/event.png",
+          "gather": "objects/snow/gather.png",
+          "statue": "objects/snow/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {},
+        "boundary": {
+          "obj-rock": "objects/snow/rock.png",
+          "obj-pine": "objects/snow/pine.png"
+        }
+      },
+      "storm": {
+        "decoration": {
+          "obj-bush": "objects/storm/bush.png",
+          "obj-pine": "objects/storm/pine.png",
+          "obj-rock": "objects/storm/rock.png"
+        },
+        "poi": {
+          "event": "objects/storm/event.png",
+          "gather": "objects/storm/gather.png",
+          "statue": "objects/storm/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {
+          "obj-storm-rod": "objects/storm/signature.png"
+        },
+        "boundary": {
+          "obj-rock": "objects/storm/rock.png",
+          "obj-pine": "objects/storm/pine.png"
+        }
+      },
+      "temple": {
+        "decoration": {
+          "obj-bush": "objects/temple/bush.png",
+          "obj-pine": "objects/temple/pine.png",
+          "obj-rock": "objects/temple/rock.png"
+        },
+        "poi": {
+          "altar": "objects/temple/altar.png",
+          "event": "objects/temple/event.png",
+          "gather": "objects/temple/gather.png",
+          "statue": "objects/temple/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {
+          "obj-temple-pillar": "objects/temple/signature.png"
+        },
+        "boundary": {
+          "obj-rock": "objects/temple/rock.png",
+          "obj-pine": "objects/temple/pine.png"
+        }
+      },
+      "trench": {
+        "decoration": {
+          "obj-bush": "objects/trench/bush.png",
+          "obj-pine": "objects/trench/pine.png",
+          "obj-rock": "objects/trench/rock.png"
+        },
+        "poi": {
+          "event": "objects/trench/event.png",
+          "gather": "objects/trench/gather.png",
+          "statue": "objects/trench/statue.png",
+          "chest": "objects/shared/chest.png",
+          "regionPortal": "objects/shared/portal.png"
+        },
+        "special": {
+          "obj-coral-pearl": "objects/trench/signature.png"
+        },
+        "boundary": {
+          "obj-rock": "objects/trench/rock.png",
+          "obj-pine": "objects/trench/pine.png"
+        }
+      }
+    },
+    "shared": {
+      "prop-chest": "objects/shared/chest.png",
+      "prop-chest-moon": "objects/shared/chest-moon.png",
+      "prop-statue": "objects/shared/statue.png",
+      "prop-portal": "objects/shared/portal.png"
+    },
+    "rules": [
+      "Resolve decoration by regionAtY(y).id and legacy texture key. Boundary art uses the destination region (y+42).",
+      "Resolve event/gather/statue by region id AND POI kind (not just old sprite key). Preserve POI IDs, coordinates, labels, display heights, collider radius and handlers.",
+      "Keep portal travel shared; dungeon entrance uses dungeon/portal.png; raid_altar uses temple/altar.png. Do not change hidden lighthouse interaction; preserve its visibility state.",
+      "Remove per-instance color tint only for mapped original-colored replacement objects. No palette recoloring. Existing NPC tint logic is unrelated."
+    ]
+  }
+}
