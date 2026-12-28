@@ -755,3 +755,7 @@
 ### 2026-12-28 — Tomi / ChatGPT: G2 캐릭터 외형 승인 및 G3 독립 프로토타입 인계 / r131 전투 QA 검토
 - Tomi가 캐릭터 11종 외형을 승인. 승인 원본 고정: `36c11f9f3a360a4f4ac2588634fefc1703b782a2`, `art/b-character-assets-v1/art/characters-b-v1/sprites/` 11종, 447,266 bytes. [G3 구현 인계 및 완료 기준](CHARACTER_PROTOTYPE_GATE3.md). 정식 남녀 외형 선택 기능 계획은 별도 승인 대기, 기존 게임 통합/운영 배포 금지 유지. 실제 렌더링·43프레임/피벗/세이브/실기기 QA NOT_TESTED.
 - 별도 전투 QA 후보 `a27e2f6bc13a65e4c9ddac0bb5476dd984215037` / 문서 `2c183b19a872934fe3b029f04567968c4c218078`: 쿨다운 203/203 및 기존 21+6 PASS(구현자), R07 storm/temple 2 FAIL. 30회(HP=1/Gauge=100, 10.6초) 스모크 및 배속 각 1회 약화 전투와 장시간 정상 플레이 검증을 구분. 독립 [QA 검토](qa/reports/QA_FIELD_BATTLE_RESULT_20261228.md)에 배경 재현, 실제 반복/장시간·MP 색 구분·실기기 보완 조건 기록. 운영 배포 보류. 이번 커밋 main 문서만 변경, develop/gh-pages/BACKLOG 검증 상태 무변경.
+
+### 2026-12-28 — Tomi / ChatGPT: B안 수호자 스킬 VFX 8종 콘셉트 등록 (P1 디자인 / ART-001)
+- develop `e1d9f0a2a306c9effd333996695a583460cc5e03`의 실제 8액티브(shieldbash/tauntwall/holylight/judgement/earthslam/wallcharge/dawnprayer/lighthousejudge)와 대응하는 정적 VFX 보드 제작. 검사·마법사 원본 보존, 총 24/32종 콘셉트 등록. [VFX 명세·원본·승인 게이트](VFX_REFERENCE_20261228.md) 갱신. 수호의 벽 보호막·회복 2종은 피해 효과와 구별, 기존 전투 효과·ID·수치 변경 금지.
+- 상태: 외형 승인 후보. 투명 VFX·프레임·게임 적용·실제 QA NOT_TESTED. 별도 규격·외형 승인 후 제작, 구현·배포 별도 승인 전 금지. main 원본·문서만 변경, develop/gh-pages 무변경. 다음 궁수 8종.
