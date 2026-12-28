@@ -283,8 +283,9 @@
 .heroG3 .conceptTree.passive .conceptNode img{width:43px;height:43px}
 .heroG3 .conceptNode .nodeName{margin-top:9px;font-size:10.5px;line-height:13px;max-width:72px;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;text-align:center}
 .heroG3 .conceptNode .rank{bottom:-7px;font-size:10px;line-height:14px;padding:0 7px}
-.heroG3 .conceptBottom{flex:0 0 46px;gap:7px;margin-top:4px;align-items:center}
-.heroG3 .conceptBottom .g3Btn{height:42px;min-height:42px;font-size:14px}
+.heroG3 .conceptBottom{flex:0 0 44px;gap:6px;margin-top:2px;align-items:center}
+.heroG3 .conceptBottom .g3Btn{height:36px;min-height:36px;font-size:13.5px;padding:0 8px}
+.heroG3 .conceptBottom .g3Btn::after{inset:-4px 0}
 @media (max-height:700px){
  .heroG3 .g3Body{overflow-y:auto}
  .heroG3 .g3Body:has(.conceptBottom){overflow:hidden}
