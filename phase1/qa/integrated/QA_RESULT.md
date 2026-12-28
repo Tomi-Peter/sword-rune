@@ -31,3 +31,25 @@
 - NOT_TESTED: real device (htmlpreview + raw.githubusercontent on a
   phone, touch, mobile network), 360x730/390x844 for this loader,
   ChatGPT QA, Design Freeze verifier, Actions.
+
+### Execution candidate v3: htmlpreview abandoned, raw.githack (2026-12-29)
+- Real device: htmlpreview URL stuck at loading 0%, no title art, even
+  after jsDelivr/gzip/progress fix. htmlpreview rewrites the page
+  client-side; the module loader never ran there (static title + watchdog
+  retry only). Local headless with identical files passed, so the defect
+  is the htmlpreview hosting path, not the game/loader logic.
+- Fix: serve execution.html as-is via raw.githack (correct text/html,
+  no rewrite). Loader is now a classic script at end of body (no module
+  top-level await), packs/parts fetched same-origin relative to the
+  execution file, jsDelivr pinned URL only as fallback, 20s fetch
+  timeout, error message includes the failing stage/URL, progress starts
+  at 1% immediately.
+- Verification (headless Chromium 360x674 mobile, local same-origin
+  serving = githack layout, B-packs routed to local dist copy): title
+  ready 1.97s, art naturalWidth 780/246/420/243, assets 159/159, game
+  entry canvas, skill nodes 30, settings patch-notes present, page/
+  console errors 0, external requests 0 besides production B-packs.
+- NOT_TESTED: real-device githack loading/touch (sandbox tunnel blocks
+  direct headless access to raw.githack.com; file serving confirmed via
+  text fetch). Muse file storage rejected as host: serves
+  application/octet-stream (download, no render).
