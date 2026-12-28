@@ -1,0 +1,626 @@
+{
+  "sourceRef": "e8db91b7d58922a1bb01f79612cf1f498b62fe86",
+  "equipmentDefinitions": 86,
+  "registryKeys": 86,
+  "missingIds": [],
+  "explicitNullIds": [
+    "staff1",
+    "bow1"
+  ],
+  "mappedDefinitions": 84,
+  "uniqueMappedIconKeys": 22,
+  "originalIconFiles": 25,
+  "unresolvedMappedIconFiles": [],
+  "slotCounts": {
+    "weapon": 17,
+    "armor": 15,
+    "helmet": 15,
+    "boots": 15,
+    "ring": 12,
+    "necklace": 12
+  },
+  "items": [
+    {
+      "id": "sword1",
+      "name": "초원의 검",
+      "slot": "weapon",
+      "previousIcon": "weapon_ice_sword",
+      "proposedIcon": "weapon_ice_sword"
+    },
+    {
+      "id": "sword2",
+      "name": "룬 각인 검",
+      "slot": "weapon",
+      "previousIcon": "weapon_violet_sword",
+      "proposedIcon": "weapon_violet_sword"
+    },
+    {
+      "id": "staff1",
+      "name": "새싹 지팡이",
+      "slot": "weapon",
+      "previousIcon": null,
+      "proposedIcon": "weapon_sprout_staff"
+    },
+    {
+      "id": "bow1",
+      "name": "바람 활",
+      "slot": "weapon",
+      "previousIcon": null,
+      "proposedIcon": "weapon_wind_bow"
+    },
+    {
+      "id": "armor1",
+      "name": "가죽 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_red_leather",
+      "proposedIcon": "armor_red_leather"
+    },
+    {
+      "id": "armor2",
+      "name": "등대 수호 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_silver_blue",
+      "proposedIcon": "armor_silver_blue"
+    },
+    {
+      "id": "helm1",
+      "name": "가죽 모자",
+      "slot": "helmet",
+      "previousIcon": "helmet_blue_hood",
+      "proposedIcon": "helmet_blue_hood"
+    },
+    {
+      "id": "helm2",
+      "name": "여명 투구",
+      "slot": "helmet",
+      "previousIcon": "helmet_silver_winged",
+      "proposedIcon": "helmet_silver_winged"
+    },
+    {
+      "id": "boots1",
+      "name": "여행자 신발",
+      "slot": "boots",
+      "previousIcon": "boots_tan_leather",
+      "proposedIcon": "boots_tan_leather"
+    },
+    {
+      "id": "boots2",
+      "name": "여명 장화",
+      "slot": "boots",
+      "previousIcon": "boots_bronze",
+      "proposedIcon": "boots_bronze"
+    },
+    {
+      "id": "ring1",
+      "name": "이슬 반지",
+      "slot": "ring",
+      "previousIcon": "ring_sapphire",
+      "proposedIcon": "ring_sapphire"
+    },
+    {
+      "id": "ring2",
+      "name": "룬 반지",
+      "slot": "ring",
+      "previousIcon": "ring_ruby",
+      "proposedIcon": "ring_ruby"
+    },
+    {
+      "id": "neck1",
+      "name": "꽃 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_cyan",
+      "proposedIcon": "pendant_cyan"
+    },
+    {
+      "id": "neck2",
+      "name": "등대 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_violet",
+      "proposedIcon": "pendant_violet"
+    },
+    {
+      "id": "forestSword",
+      "name": "숲지기 검",
+      "slot": "weapon",
+      "previousIcon": "weapon_violet_sword",
+      "proposedIcon": "weapon_violet_sword"
+    },
+    {
+      "id": "forestArmor",
+      "name": "이끼 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_azure_heavy",
+      "proposedIcon": "armor_azure_heavy"
+    },
+    {
+      "id": "forestHelm",
+      "name": "숲의 왕관",
+      "slot": "helmet",
+      "previousIcon": "helmet_blue_hood",
+      "proposedIcon": "helmet_blue_hood"
+    },
+    {
+      "id": "forestBoots",
+      "name": "덩굴 장화",
+      "slot": "boots",
+      "previousIcon": "boots_forest",
+      "proposedIcon": "boots_forest"
+    },
+    {
+      "id": "desertSword",
+      "name": "태양 유적 검",
+      "slot": "weapon",
+      "previousIcon": "weapon_gold_sword",
+      "proposedIcon": "weapon_gold_sword"
+    },
+    {
+      "id": "desertArmor",
+      "name": "황금 유적 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_gold_plate",
+      "proposedIcon": "armor_gold_plate"
+    },
+    {
+      "id": "desertHelm",
+      "name": "태양 투구",
+      "slot": "helmet",
+      "previousIcon": "helmet_gold_winged",
+      "proposedIcon": "helmet_gold_winged"
+    },
+    {
+      "id": "desertBoots",
+      "name": "모래바람 장화",
+      "slot": "boots",
+      "previousIcon": "boots_tan_leather",
+      "proposedIcon": "boots_tan_leather"
+    },
+    {
+      "id": "snowSword",
+      "name": "빙결 룬검",
+      "slot": "weapon",
+      "previousIcon": "weapon_ice_sword",
+      "proposedIcon": "weapon_ice_sword"
+    },
+    {
+      "id": "snowArmor",
+      "name": "설원 수호 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_silver_blue",
+      "proposedIcon": "armor_silver_blue"
+    },
+    {
+      "id": "snowHelm",
+      "name": "서리 왕관",
+      "slot": "helmet",
+      "previousIcon": "helmet_silver_winged",
+      "proposedIcon": "helmet_silver_winged"
+    },
+    {
+      "id": "snowBoots",
+      "name": "눈보라 장화",
+      "slot": "boots",
+      "previousIcon": "boots_cobalt",
+      "proposedIcon": "boots_cobalt"
+    },
+    {
+      "id": "abyssSword",
+      "name": "심연 룬검",
+      "slot": "weapon",
+      "previousIcon": "weapon_violet_sword",
+      "proposedIcon": "weapon_violet_sword"
+    },
+    {
+      "id": "abyssArmor",
+      "name": "심연 군주 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_cobalt_plate",
+      "proposedIcon": "armor_cobalt_plate"
+    },
+    {
+      "id": "abyssHelm",
+      "name": "심연 왕관",
+      "slot": "helmet",
+      "previousIcon": "helmet_violet_closed",
+      "proposedIcon": "helmet_violet_closed"
+    },
+    {
+      "id": "abyssBoots",
+      "name": "공허 장화",
+      "slot": "boots",
+      "previousIcon": "boots_dark_leather",
+      "proposedIcon": "boots_dark_leather"
+    },
+    {
+      "id": "abyssRing",
+      "name": "심연 룬 반지",
+      "slot": "ring",
+      "previousIcon": "ring_ruby",
+      "proposedIcon": "ring_ruby"
+    },
+    {
+      "id": "abyssNeck",
+      "name": "새벽 등대 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_violet",
+      "proposedIcon": "pendant_violet"
+    },
+    {
+      "id": "canyonSword",
+      "name": "협곡 룬검",
+      "slot": "weapon",
+      "previousIcon": "weapon_ruby_sword",
+      "proposedIcon": "weapon_ruby_sword"
+    },
+    {
+      "id": "canyonArmor",
+      "name": "붉은 협곡 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_red_leather",
+      "proposedIcon": "armor_red_leather"
+    },
+    {
+      "id": "canyonHelm",
+      "name": "거신 왕관",
+      "slot": "helmet",
+      "previousIcon": "helmet_gold_winged",
+      "proposedIcon": "helmet_gold_winged"
+    },
+    {
+      "id": "canyonBoots",
+      "name": "협곡 질주 장화",
+      "slot": "boots",
+      "previousIcon": "boots_bronze",
+      "proposedIcon": "boots_bronze"
+    },
+    {
+      "id": "canyonRing",
+      "name": "협곡 룬 반지",
+      "slot": "ring",
+      "previousIcon": "ring_ruby",
+      "proposedIcon": "ring_ruby"
+    },
+    {
+      "id": "canyonNeck",
+      "name": "새벽 협곡 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_violet",
+      "proposedIcon": "pendant_violet"
+    },
+    {
+      "id": "ruinsSword",
+      "name": "황혼 룬검",
+      "slot": "weapon",
+      "previousIcon": "weapon_violet_sword",
+      "proposedIcon": "weapon_violet_sword"
+    },
+    {
+      "id": "ruinsArmor",
+      "name": "황혼 기사 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_cobalt_plate",
+      "proposedIcon": "armor_cobalt_plate"
+    },
+    {
+      "id": "ruinsHelm",
+      "name": "폐허 군주 왕관",
+      "slot": "helmet",
+      "previousIcon": "helmet_violet_closed",
+      "proposedIcon": "helmet_violet_closed"
+    },
+    {
+      "id": "ruinsBoots",
+      "name": "황혼 질주 장화",
+      "slot": "boots",
+      "previousIcon": "boots_dark_leather",
+      "proposedIcon": "boots_dark_leather"
+    },
+    {
+      "id": "ruinsRing",
+      "name": "황혼 룬 반지",
+      "slot": "ring",
+      "previousIcon": "ring_ruby",
+      "proposedIcon": "ring_ruby"
+    },
+    {
+      "id": "ruinsNeck",
+      "name": "새벽 황혼 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_violet",
+      "proposedIcon": "pendant_violet"
+    },
+    {
+      "id": "plateauSword",
+      "name": "별빛 룬검",
+      "slot": "weapon",
+      "previousIcon": "weapon_ice_sword",
+      "proposedIcon": "weapon_ice_sword"
+    },
+    {
+      "id": "plateauArmor",
+      "name": "별빛 기사 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_silver_blue",
+      "proposedIcon": "armor_silver_blue"
+    },
+    {
+      "id": "plateauHelm",
+      "name": "파수꾼 왕관",
+      "slot": "helmet",
+      "previousIcon": "helmet_silver_winged",
+      "proposedIcon": "helmet_silver_winged"
+    },
+    {
+      "id": "plateauBoots",
+      "name": "별빛 질주 장화",
+      "slot": "boots",
+      "previousIcon": "boots_cobalt",
+      "proposedIcon": "boots_cobalt"
+    },
+    {
+      "id": "plateauRing",
+      "name": "별빛 룬 반지",
+      "slot": "ring",
+      "previousIcon": "ring_sapphire",
+      "proposedIcon": "ring_sapphire"
+    },
+    {
+      "id": "plateauNeck",
+      "name": "새벽 별빛 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_cyan",
+      "proposedIcon": "pendant_cyan"
+    },
+    {
+      "id": "citadelSword",
+      "name": "월광 검",
+      "slot": "weapon",
+      "previousIcon": "weapon_ice_sword",
+      "proposedIcon": "weapon_ice_sword"
+    },
+    {
+      "id": "citadelHelm",
+      "name": "월광 투구",
+      "slot": "helmet",
+      "previousIcon": "helmet_silver_winged",
+      "proposedIcon": "helmet_silver_winged"
+    },
+    {
+      "id": "citadelArmor",
+      "name": "월광 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_silver_blue",
+      "proposedIcon": "armor_silver_blue"
+    },
+    {
+      "id": "citadelBoots",
+      "name": "월광 장화",
+      "slot": "boots",
+      "previousIcon": "boots_cobalt",
+      "proposedIcon": "boots_cobalt"
+    },
+    {
+      "id": "citadelRing",
+      "name": "월광 반지",
+      "slot": "ring",
+      "previousIcon": "ring_sapphire",
+      "proposedIcon": "ring_sapphire"
+    },
+    {
+      "id": "citadelNeck",
+      "name": "월광 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_cyan",
+      "proposedIcon": "pendant_cyan"
+    },
+    {
+      "id": "trenchSword",
+      "name": "성해 검",
+      "slot": "weapon",
+      "previousIcon": "weapon_violet_sword",
+      "proposedIcon": "weapon_violet_sword"
+    },
+    {
+      "id": "trenchHelm",
+      "name": "성해 투구",
+      "slot": "helmet",
+      "previousIcon": "helmet_blue_hood",
+      "proposedIcon": "helmet_blue_hood"
+    },
+    {
+      "id": "trenchArmor",
+      "name": "성해 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_azure_heavy",
+      "proposedIcon": "armor_azure_heavy"
+    },
+    {
+      "id": "trenchBoots",
+      "name": "성해 장화",
+      "slot": "boots",
+      "previousIcon": "boots_cobalt",
+      "proposedIcon": "boots_cobalt"
+    },
+    {
+      "id": "trenchRing",
+      "name": "성해 반지",
+      "slot": "ring",
+      "previousIcon": "ring_sapphire",
+      "proposedIcon": "ring_sapphire"
+    },
+    {
+      "id": "trenchNeck",
+      "name": "성해 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_cyan",
+      "proposedIcon": "pendant_cyan"
+    },
+    {
+      "id": "forgeSword",
+      "name": "용금 검",
+      "slot": "weapon",
+      "previousIcon": "weapon_gold_sword",
+      "proposedIcon": "weapon_gold_sword"
+    },
+    {
+      "id": "forgeHelm",
+      "name": "용금 투구",
+      "slot": "helmet",
+      "previousIcon": "helmet_gold_winged",
+      "proposedIcon": "helmet_gold_winged"
+    },
+    {
+      "id": "forgeArmor",
+      "name": "용금 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_gold_plate",
+      "proposedIcon": "armor_gold_plate"
+    },
+    {
+      "id": "forgeBoots",
+      "name": "용금 장화",
+      "slot": "boots",
+      "previousIcon": "boots_bronze",
+      "proposedIcon": "boots_bronze"
+    },
+    {
+      "id": "forgeRing",
+      "name": "용금 반지",
+      "slot": "ring",
+      "previousIcon": "ring_ruby",
+      "proposedIcon": "ring_ruby"
+    },
+    {
+      "id": "forgeNeck",
+      "name": "용금 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_violet",
+      "proposedIcon": "pendant_violet"
+    },
+    {
+      "id": "stormSword",
+      "name": "폭풍 검",
+      "slot": "weapon",
+      "previousIcon": "weapon_violet_sword",
+      "proposedIcon": "weapon_violet_sword"
+    },
+    {
+      "id": "stormHelm",
+      "name": "폭풍 투구",
+      "slot": "helmet",
+      "previousIcon": "helmet_violet_closed",
+      "proposedIcon": "helmet_violet_closed"
+    },
+    {
+      "id": "stormArmor",
+      "name": "폭풍 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_cobalt_plate",
+      "proposedIcon": "armor_cobalt_plate"
+    },
+    {
+      "id": "stormBoots",
+      "name": "폭풍 장화",
+      "slot": "boots",
+      "previousIcon": "boots_dark_leather",
+      "proposedIcon": "boots_dark_leather"
+    },
+    {
+      "id": "stormRing",
+      "name": "폭풍 반지",
+      "slot": "ring",
+      "previousIcon": "ring_sapphire",
+      "proposedIcon": "ring_sapphire"
+    },
+    {
+      "id": "stormNeck",
+      "name": "폭풍 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_cyan",
+      "proposedIcon": "pendant_cyan"
+    },
+    {
+      "id": "templeSword",
+      "name": "태초 검",
+      "slot": "weapon",
+      "previousIcon": "weapon_gold_sword",
+      "proposedIcon": "weapon_gold_sword"
+    },
+    {
+      "id": "templeHelm",
+      "name": "태초 투구",
+      "slot": "helmet",
+      "previousIcon": "helmet_gold_winged",
+      "proposedIcon": "helmet_gold_winged"
+    },
+    {
+      "id": "templeArmor",
+      "name": "태초 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_gold_plate",
+      "proposedIcon": "armor_gold_plate"
+    },
+    {
+      "id": "templeBoots",
+      "name": "태초 장화",
+      "slot": "boots",
+      "previousIcon": "boots_bronze",
+      "proposedIcon": "boots_bronze"
+    },
+    {
+      "id": "templeRing",
+      "name": "태초 반지",
+      "slot": "ring",
+      "previousIcon": "ring_ruby",
+      "proposedIcon": "ring_ruby"
+    },
+    {
+      "id": "templeNeck",
+      "name": "태초 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_violet",
+      "proposedIcon": "pendant_violet"
+    },
+    {
+      "id": "transcendentSword",
+      "name": "초월신 검",
+      "slot": "weapon",
+      "previousIcon": "weapon_gold_sword",
+      "proposedIcon": "weapon_gold_sword"
+    },
+    {
+      "id": "transcendentHelm",
+      "name": "초월신 투구",
+      "slot": "helmet",
+      "previousIcon": "helmet_gold_winged",
+      "proposedIcon": "helmet_gold_winged"
+    },
+    {
+      "id": "transcendentArmor",
+      "name": "초월신 갑옷",
+      "slot": "armor",
+      "previousIcon": "armor_gold_plate",
+      "proposedIcon": "armor_gold_plate"
+    },
+    {
+      "id": "transcendentBoots",
+      "name": "초월신 장화",
+      "slot": "boots",
+      "previousIcon": "boots_bronze",
+      "proposedIcon": "boots_bronze"
+    },
+    {
+      "id": "transcendentRing",
+      "name": "초월신 반지",
+      "slot": "ring",
+      "previousIcon": "ring_ruby",
+      "proposedIcon": "ring_ruby"
+    },
+    {
+      "id": "transcendentNeck",
+      "name": "초월신 목걸이",
+      "slot": "necklace",
+      "previousIcon": "pendant_violet",
+      "proposedIcon": "pendant_violet"
+    }
+  ]
+}
