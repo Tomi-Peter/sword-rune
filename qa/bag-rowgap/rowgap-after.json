@@ -1,0 +1,135 @@
+{
+ "label": "after",
+ "base": "develop 5ab63d681ae93b9147e87061d47d00d1c032c632 / r135 ed71654",
+ "fixture": "equipment64 potions28 level14",
+ "viewports": {
+  "390x844": {
+   "measure": {
+    "rowGap": "3px",
+    "columnGap": "5px",
+    "cellH": 94.59,
+    "rowPitch": 98,
+    "visualRowGap": 3.16,
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "wrapH": 537.75,
+    "overflowX": 0,
+    "broken": 0,
+    "filter": "전체▾",
+    "sort": "전투력순⇅"
+   },
+   "afterSort": {
+    "rowGap": "3px",
+    "columnGap": "5px",
+    "cellH": 94.59,
+    "rowPitch": 98,
+    "visualRowGap": 3.16,
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "wrapH": 537.75,
+    "overflowX": 0,
+    "broken": 0,
+    "filter": "전체▾",
+    "sort": "등급순⇅"
+   },
+   "filterMenu": [
+    "all",
+    "weapon",
+    "helmet",
+    "armor",
+    "boots",
+    "ring",
+    "necklace",
+    "consumable"
+   ],
+   "afterFilter": {
+    "rowGap": "3px",
+    "columnGap": "5px",
+    "cellH": 94.59,
+    "rowPitch": 98,
+    "visualRowGap": 3.16,
+    "cells": 25,
+    "fullCells": 25,
+    "fullRows": 5,
+    "wrapH": 537.75,
+    "overflowX": 0,
+    "broken": 0,
+    "filter": "무기▾",
+    "sort": "등급순⇅"
+   },
+   "popupOpen": true,
+   "enhanceBtn": {
+    "text": "강화",
+    "disabled": false
+   },
+   "enhance": {
+    "before": {
+     "gold": 6361474,
+     "essence": 39366,
+     "items": 64,
+     "equipped": {
+      "weapon": "g11",
+      "helmet": "g35",
+      "armor": "g23",
+      "boots": "g47",
+      "ring": "g55",
+      "necklace": "g63"
+     }
+    },
+    "after": {
+     "gold": 6361364,
+     "essence": 39360,
+     "items": 64
+    }
+   },
+   "equip": {
+    "uid": "g18",
+    "equippedNow": true
+   },
+   "decompose": {
+    "before": 64,
+    "after": 63
+   },
+   "errors": []
+  },
+  "320x568": {
+   "measure": {
+    "rowGap": "3px",
+    "columnGap": "5px",
+    "cellH": 78,
+    "rowPitch": 81,
+    "visualRowGap": 2.75,
+    "cells": 68,
+    "fullCells": 15,
+    "fullRows": 3,
+    "wrapH": 261.75,
+    "overflowX": 0,
+    "broken": 0,
+    "filter": "전체▾",
+    "sort": "전투력순⇅"
+   },
+   "errors": []
+  },
+  "844x390": {
+   "measure": {
+    "rowGap": "3px",
+    "columnGap": "5px",
+    "cellH": 80,
+    "rowPitch": 83,
+    "visualRowGap": 2.75,
+    "cells": 68,
+    "fullCells": 10,
+    "fullRows": 1,
+    "wrapH": 97.75,
+    "overflowX": 0,
+    "broken": 0,
+    "filter": "전체▾",
+    "sort": "전투력순⇅"
+   },
+   "errors": []
+  }
+ },
+ "fails": []
+}
