@@ -1,17 +1,19 @@
 {
- "version": "r129",
+ "version": "r130-candidate",
  "encoding": "exact original PNG bytes as base64 data URIs in text JS chunks",
  "sourceCommits": {
   "bag": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
   "hud": "c83c8440e1a597a66747befc836925c12dd1268a",
   "enemies": "0bd1159e1a0a73d212dd2307a487a4b5322e319b",
-  "world": "be0e54449643a9ae356df59f9ccd3e391e76d302"
+  "world": "be0e54449643a9ae356df59f9ccd3e391e76d302",
+  "potions": "b38b442e78d26873432bd8c6436cdaac2173f48d"
  },
  "counts": {
-  "core": 59,
+  "core": 63,
   "enemies": 96,
   "world": 127,
-  "total": 282
+  "potions": 4,
+  "total": 286
  },
  "packs": {
   "core": [
@@ -567,6 +569,30 @@
    "source": "art/bag-b-v1/icons/weapon_violet_sword.png@538baca6a70a48546b7b6e36bb1769d3c221ab01",
    "sha256": "7ceadd5d99123235128f59c6b80543346be664df3f02ed6ef082a45662d3c2b6",
    "bytes": 44335,
+   "pack": "core-10.js"
+  },
+  "potion:hpPotion": {
+   "source": "art/potions-b-v1/icons/hpPotion.png@b38b442e78d26873432bd8c6436cdaac2173f48d",
+   "sha256": "5322f303af4ad36f23af47ba277119e9bee1b2d213ef8e1d59563f56904d1952",
+   "bytes": 69413,
+   "pack": "core-10.js"
+  },
+  "potion:mpPotion": {
+   "source": "art/potions-b-v1/icons/mpPotion.png@b38b442e78d26873432bd8c6436cdaac2173f48d",
+   "sha256": "9d336c7b837d01e39be066bfc787c04450ec7c55b1dd5c600a746e23d6482c9b",
+   "bytes": 51536,
+   "pack": "core-10.js"
+  },
+  "potion:hpPotionL": {
+   "source": "art/potions-b-v1/icons/hpPotionL.png@b38b442e78d26873432bd8c6436cdaac2173f48d",
+   "sha256": "0b7646ccd5ddbfe80485eb2035f3af0446aee24d5dc21d8197adc87ec315016b",
+   "bytes": 75898,
+   "pack": "core-10.js"
+  },
+  "potion:cleansePotion": {
+   "source": "art/potions-b-v1/icons/cleansePotion.png@b38b442e78d26873432bd8c6436cdaac2173f48d",
+   "sha256": "a5624fee2dd92a7443436b21bd93311a9b8a7db1dadd1e76e030ae9746259b34",
+   "bytes": 58427,
    "pack": "core-10.js"
   },
   "enemy:canyonGoblin": {
