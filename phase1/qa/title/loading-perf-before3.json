@@ -1,0 +1,239 @@
+{
+  "label": "before3",
+  "unthrottled": {
+    "first": {
+      "marks": {},
+      "readyMs": 12255,
+      "domContentLoadedMs": 1386,
+      "responseEndMs": 28,
+      "firstProgressMs": 2761,
+      "progress87Ms": 4574,
+      "resourceCount": 25,
+      "transferBytes": 18236906,
+      "decodedBytes": 26494867,
+      "byType": {
+        "js": {
+          "count": 24,
+          "transfer": 18229359,
+          "decoded": 26453984
+        },
+        "css": {
+          "count": 1,
+          "transfer": 7547,
+          "decoded": 40883
+        }
+      },
+      "slowest": [
+        {
+          "name": "index-BH4ly6fh.js",
+          "ms": 1126,
+          "transfer": 9993076
+        },
+        {
+          "name": "world-shared-1.js?v=130",
+          "ms": 856,
+          "transfer": 462796
+        },
+        {
+          "name": "world-shared-2.js?v=130",
+          "ms": 851,
+          "transfer": 140393
+        },
+        {
+          "name": "world-meadow-3.js?v=130",
+          "ms": 850,
+          "transfer": 444223
+        },
+        {
+          "name": "world-meadow-4.js?v=130",
+          "ms": 758,
+          "transfer": 455091
+        },
+        {
+          "name": "world-meadow-2.js?v=130",
+          "ms": 750,
+          "transfer": 440281
+        },
+        {
+          "name": "world-meadow-5.js?v=130",
+          "ms": 745,
+          "transfer": 155214
+        },
+        {
+          "name": "world-meadow-1.js?v=130",
+          "ms": 735,
+          "transfer": 451992
+        }
+      ],
+      "largest": [
+        {
+          "name": "index-BH4ly6fh.js",
+          "transfer": 9993076,
+          "decoded": 14459652
+        },
+        {
+          "name": "core-8.js?v=130",
+          "transfer": 485625,
+          "decoded": 642479
+        },
+        {
+          "name": "core-5.js?v=130",
+          "transfer": 480341,
+          "decoded": 634700
+        },
+        {
+          "name": "core-7.js?v=130",
+          "transfer": 479623,
+          "decoded": 634273
+        },
+        {
+          "name": "core-1.js?v=130",
+          "transfer": 474179,
+          "decoded": 625704
+        },
+        {
+          "name": "core-9.js?v=130",
+          "transfer": 468380,
+          "decoded": 619903
+        },
+        {
+          "name": "enemies-meadow-1.js?v=130",
+          "transfer": 464103,
+          "decoded": 612786
+        },
+        {
+          "name": "world-shared-1.js?v=130",
+          "transfer": 462796,
+          "decoded": 611051
+        }
+      ],
+      "pageErrors": [],
+      "serverBytes": 19377539,
+      "serverRequests": 30,
+      "serverByExt": {
+        "html": 717438,
+        "css": 7247,
+        "js": 18616876,
+        "webmanifest": 35370,
+        "svg": 608
+      }
+    },
+    "revisit": {
+      "marks": {},
+      "readyMs": 14690,
+      "domContentLoadedMs": 1942,
+      "responseEndMs": 518,
+      "firstProgressMs": 2901,
+      "progress87Ms": 4635,
+      "resourceCount": 25,
+      "transferBytes": 0,
+      "decodedBytes": 26494867,
+      "byType": {
+        "js": {
+          "count": 24,
+          "transfer": 0,
+          "decoded": 26453984
+        },
+        "css": {
+          "count": 1,
+          "transfer": 0,
+          "decoded": 40883
+        }
+      },
+      "slowest": [
+        {
+          "name": "index-BH4ly6fh.js",
+          "ms": 1347,
+          "transfer": 0
+        },
+        {
+          "name": "core-1.js?v=130",
+          "ms": 302,
+          "transfer": 0
+        },
+        {
+          "name": "core-3.js?v=130",
+          "ms": 302,
+          "transfer": 0
+        },
+        {
+          "name": "core-4.js?v=130",
+          "ms": 302,
+          "transfer": 0
+        },
+        {
+          "name": "core-7.js?v=130",
+          "ms": 300,
+          "transfer": 0
+        },
+        {
+          "name": "core-8.js?v=130",
+          "ms": 300,
+          "transfer": 0
+        },
+        {
+          "name": "core-9.js?v=130",
+          "ms": 300,
+          "transfer": 0
+        },
+        {
+          "name": "enemies-meadow-1.js?v=130",
+          "ms": 299,
+          "transfer": 0
+        }
+      ],
+      "largest": [
+        {
+          "name": "index-BH4ly6fh.js",
+          "transfer": 0,
+          "decoded": 14459652
+        },
+        {
+          "name": "index-L6n9-Y1z.css",
+          "transfer": 0,
+          "decoded": 40883
+        },
+        {
+          "name": "core-1.js?v=130",
+          "transfer": 0,
+          "decoded": 625704
+        },
+        {
+          "name": "core-2.js?v=130",
+          "transfer": 0,
+          "decoded": 575604
+        },
+        {
+          "name": "core-3.js?v=130",
+          "transfer": 0,
+          "decoded": 579598
+        },
+        {
+          "name": "core-4.js?v=130",
+          "transfer": 0,
+          "decoded": 600650
+        },
+        {
+          "name": "core-5.js?v=130",
+          "transfer": 0,
+          "decoded": 634700
+        },
+        {
+          "name": "core-6.js?v=130",
+          "transfer": 0,
+          "decoded": 577717
+        }
+      ],
+      "pageErrors": [],
+      "serverBytes": 11878020,
+      "serverRequests": 7,
+      "serverByExt": {
+        "html": 239146,
+        "css": 0,
+        "js": 11638874,
+        "webmanifest": 0,
+        "svg": 0
+      }
+    }
+  }
+}

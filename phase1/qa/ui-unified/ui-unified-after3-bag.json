@@ -1,0 +1,203 @@
+{
+  "360x674": {
+    "overflowX": 0,
+    "gridLeft": 25,
+    "gridW": 310,
+    "cssRowGap": "2px",
+    "cssColGap": "5px",
+    "cols": 5,
+    "cellW": 58,
+    "slotW": 58,
+    "slotH": 58,
+    "colGap": 5,
+    "rowPitch": 88.5,
+    "slotToNextSlot": 30.5,
+    "headLeft": 17,
+    "headW": 326,
+    "headH": 44,
+    "nameHeights": [
+      13.8,
+      27.5
+    ],
+    "clippedNames": 0,
+    "nameSlotOverlap": 0,
+    "longNames": [
+      {
+        "t": "체력 물약",
+        "h": 13.8
+      },
+      {
+        "t": "마나 물약",
+        "h": 13.8
+      },
+      {
+        "t": "상급 체력 물약",
+        "h": 27.5
+      },
+      {
+        "t": "정화의 물약",
+        "h": 13.8
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      }
+    ],
+    "errors404": 0,
+    "otherErrors": []
+  },
+  "360x730": {
+    "overflowX": 0,
+    "gridLeft": 25,
+    "gridW": 310,
+    "cssRowGap": "2px",
+    "cssColGap": "5px",
+    "cols": 5,
+    "cellW": 58,
+    "slotW": 58,
+    "slotH": 58,
+    "colGap": 5,
+    "rowPitch": 88.5,
+    "slotToNextSlot": 30.5,
+    "headLeft": 17,
+    "headW": 326,
+    "headH": 44,
+    "nameHeights": [
+      13.8,
+      27.5
+    ],
+    "clippedNames": 0,
+    "nameSlotOverlap": 0,
+    "longNames": [
+      {
+        "t": "체력 물약",
+        "h": 13.8
+      },
+      {
+        "t": "마나 물약",
+        "h": 13.8
+      },
+      {
+        "t": "상급 체력 물약",
+        "h": 27.5
+      },
+      {
+        "t": "정화의 물약",
+        "h": 13.8
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      }
+    ],
+    "errors404": 0,
+    "otherErrors": []
+  },
+  "390x844": {
+    "overflowX": 0,
+    "gridLeft": 25,
+    "gridW": 340,
+    "cssRowGap": "2px",
+    "cssColGap": "5px",
+    "cols": 5,
+    "cellW": 64,
+    "slotW": 64,
+    "slotH": 64,
+    "colGap": 5,
+    "rowPitch": 94.5,
+    "slotToNextSlot": 30.5,
+    "headLeft": 17,
+    "headW": 356,
+    "headH": 44,
+    "nameHeights": [
+      13.8,
+      27.5
+    ],
+    "clippedNames": 0,
+    "nameSlotOverlap": 0,
+    "longNames": [
+      {
+        "t": "체력 물약",
+        "h": 13.8
+      },
+      {
+        "t": "마나 물약",
+        "h": 13.8
+      },
+      {
+        "t": "상급 체력 물약",
+        "h": 13.8
+      },
+      {
+        "t": "정화의 물약",
+        "h": 13.8
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      },
+      {
+        "t": "새벽 황혼 목걸이",
+        "h": 27.5
+      }
+    ],
+    "errors404": 0,
+    "otherErrors": []
+  }
+}

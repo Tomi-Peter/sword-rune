@@ -1,0 +1,122 @@
+{
+  "360x674": {
+    "hpClamp": {
+      "hp": 930,
+      "maxHp": 930,
+      "mp": 226,
+      "maxMp": 226
+    },
+    "stats": {
+      "overflowX": 0,
+      "awakenDisabled": true,
+      "awakenText": "Lv.100 필요",
+      "buttons": [],
+      "tree": null,
+      "info": null
+    },
+    "class": {
+      "overflowX": 0,
+      "awakenDisabled": null,
+      "awakenText": null,
+      "buttons": [],
+      "tree": null,
+      "info": null
+    },
+    "skill": {
+      "overflowX": 0,
+      "awakenDisabled": null,
+      "awakenText": null,
+      "buttons": [
+        {
+          "text": "자동빌드",
+          "top": 543,
+          "bottom": 579,
+          "disabled": false
+        },
+        {
+          "text": "초기화",
+          "top": 543,
+          "bottom": 579,
+          "disabled": false
+        },
+        {
+          "text": "강화하기 · SP 1",
+          "top": 543,
+          "bottom": 579,
+          "disabled": false
+        }
+      ],
+      "tree": {
+        "scrollRange": 25,
+        "clientHeight": 290
+      },
+      "info": "룬 강타 0/3현재미습득다음단일 ×2.10"
+    },
+    "prereqChip": 1,
+    "afterChip": {
+      "kind": "active",
+      "sel": "bloodoath"
+    },
+    "errors": []
+  },
+  "390x844": {
+    "hpClamp": {
+      "hp": 930,
+      "maxHp": 930,
+      "mp": 226,
+      "maxMp": 226
+    },
+    "stats": {
+      "overflowX": 0,
+      "awakenDisabled": true,
+      "awakenText": "Lv.100 필요",
+      "buttons": [],
+      "tree": null,
+      "info": null
+    },
+    "class": {
+      "overflowX": 0,
+      "awakenDisabled": null,
+      "awakenText": null,
+      "buttons": [],
+      "tree": null,
+      "info": null
+    },
+    "skill": {
+      "overflowX": 0,
+      "awakenDisabled": null,
+      "awakenText": null,
+      "buttons": [
+        {
+          "text": "자동빌드",
+          "top": 713,
+          "bottom": 749,
+          "disabled": false
+        },
+        {
+          "text": "초기화",
+          "top": 713,
+          "bottom": 749,
+          "disabled": false
+        },
+        {
+          "text": "강화하기 · SP 1",
+          "top": 713,
+          "bottom": 749,
+          "disabled": false
+        }
+      ],
+      "tree": {
+        "scrollRange": 25,
+        "clientHeight": 460
+      },
+      "info": "룬 강타 0/3현재미습득다음단일 ×2.10"
+    },
+    "prereqChip": 1,
+    "afterChip": {
+      "kind": "active",
+      "sel": "bloodoath"
+    },
+    "errors": []
+  }
+}

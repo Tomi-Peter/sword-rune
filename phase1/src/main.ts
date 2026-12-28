@@ -1,6 +1,19 @@
 import Phaser from 'phaser';
 import './character-g3.css';
-import { SKILL_ICON_DATA } from './skill-icons';
+import './common-ui.css';
+import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
+// Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
+// idle after title ready / on first skill-panel open, not in the boot bundle.
+let SKILL_ICON_DATA: Record<number, string> = {};
+let skillIconsPromise: Promise<void> | null = null;
+function loadSkillIcons(): Promise<void> {
+  if (!skillIconsPromise) {
+    skillIconsPromise = import('./skill-icons')
+      .then(m => { SKILL_ICON_DATA = m.SKILL_ICON_DATA; })
+      .catch(() => { skillIconsPromise = null; });
+  }
+  return skillIconsPromise;
+}
 import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rollDrop, Stats,
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
@@ -23,6 +36,7 @@ const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
 const fmtTextNums = (t: string): string => t.replace(/\d{4,}/g, m => Number(m).toLocaleString('ko-KR'));
 
 import bgField from '../../assets/bg-field-hd.webp?url';
+import { skillAtlas } from './skill-atlas';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
 import bgDesert from '../../assets/bg-desert-crop-hd.webp?url';
 import bgSnow from '../../assets/bg-snow-crop-hd.webp?url';
@@ -198,6 +212,50 @@ import propChestMoon from '../../assets/prop-chest-moon.webp?url';
     const img = document.getElementById(id) as HTMLImageElement | null;
     if (img && !img.src) { img.decoding = 'async'; img.src = url; }
   }
+}
+
+
+// Title loading state: start button shows real Phaser preload progress,
+// enables only after create() finishes, and offers retry on load failure.
+let titleLoadFailures = 0;
+function titleStartBtn(): HTMLButtonElement | null {
+  return document.getElementById('titleStart') as HTMLButtonElement | null;
+}
+function setTitleLoading(pct: number): void {
+  const btn = titleStartBtn(); if (!btn || btn.dataset.ready) return;
+  const v = Math.max(0, Math.min(100, Math.round(pct)));
+  btn.disabled = true;
+  btn.style.setProperty('--load-pct', `${v}%`);
+  btn.textContent = `로딩 중… ${v}%`;
+}
+function setTitleReady(): void {
+  const btn = titleStartBtn(); if (!btn) return;
+  if (titleLoadFailures > 0) { setTitleError(); return; }
+  btn.dataset.ready = '1';
+  btn.disabled = false;
+  btn.classList.remove('title-error');
+  btn.style.setProperty('--load-pct', '100%');
+  btn.textContent = '모험 시작';
+  const err = document.getElementById('titleError');
+  if (err) err.hidden = true;
+}
+function setTitleError(): void {
+  const btn = titleStartBtn(); if (!btn) return;
+  btn.dataset.ready = 'error';
+  btn.disabled = false;
+  btn.classList.add('title-error');
+  btn.textContent = '다시 시도';
+  btn.onclick = () => location.reload();
+  const err = document.getElementById('titleError');
+  if (err) {
+    err.hidden = false;
+    err.textContent = `에셋 로딩에 실패했습니다 (${titleLoadFailures}개). 네트워크를 확인한 뒤 다시 시도해 주세요.`;
+  }
+}
+{
+  const ver = document.getElementById('titleVersion');
+  if (ver) ver.textContent = currentPatchVersion();
+  setTitleLoading(0);
 }
 
 const WORLD_W = 1560, WORLD_H = 16380; // Lv.200: 13 regions
@@ -639,10 +697,14 @@ class GameScene extends Phaser.Scene {
   // is still unclaimed queues behind it instead of overwriting it.
   deferredOfflineMs = 0; deferredOfflineToken = 0;
   offlineSettlementOpen = false;
+  // Patch notes are an independent panel opened from settings; closing
+  // it (X/Escape) returns to settings instead of closing the menu.
+  patchNotesOpen = false;
   enemyLoading = new Set<string>(); enemyFailed = new Set<string>();
   bgImages = new Map<string, Phaser.GameObjects.Image>();
   worldLoading = new Set<string>(); worldApplied = new Set<string>();
   textureQueue: Array<{ queue: Array<[string, string]>; resolve: () => void }> = [];
+  deferredTextures: Array<[string, string]> = [];
   textureLoading = false;
 
   constructor() { super('game'); }
@@ -666,6 +728,7 @@ class GameScene extends Phaser.Scene {
   }
 
   preload(): void {
+    performance.mark('sr:preload-start');
     const imgs: Record<string, string> = {
       'bg-field': bgField, 'bg-forest': bgForest, 'bg-desert': bgDesert, 'bg-snow': bgSnow, 'bg-dungeon': bgDungeon, 'bg-canyon': bgCanyon, 'bg-ruins': bgRuins, 'bg-plateau': bgPlateau, 'hero-knight': heroKnight, 'hero-mage': heroMage, 'hero-guardian': heroGuardian,
       'hero-archer': heroArcher, 'hero-knight-m': heroKnightM, 'hero-mage-m': heroMageM, 'hero-guardian-m': heroGuardianM, 'hero-archer-m': heroArcherM, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
@@ -680,8 +743,38 @@ class GameScene extends Phaser.Scene {
       'foe-forest-wolf': foeForestWolf, 'foe-forest-shroom': foeForestShroom, 'boss-forest-ent': bossForestEnt, 'foe-forest-plant': foeForestPlant,
       'obj-moon-crystal': objMoonCrystal, 'obj-coral-pearl': objCoralPearl, 'obj-anvil': objAnvil, 'obj-storm-rod': objStormRod, 'obj-temple-pillar': objTemplePillar, 'prop-chest-moon': propChestMoon,
     };
-    for (const [k, url] of Object.entries(imgs)) this.load.image(k, url);
-    const startRegionId = regionAtY(this.save.y).id;
+    this.load.on(Phaser.Loader.Events.PROGRESS, (v: number) => setTitleLoading(v * 100));
+    this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, () => { titleLoadFailures++; });
+    // Perf: only title + hero/companions/objects + start-region art blocks
+    // title ready. Other regions' legacy foe/boss/bg textures (~5MB) load
+    // in the background after ready and swap into POIs/backgrounds in
+    // place (loadDeferredTextures); B-asset originals swap over them as
+    // before. Graphics bytes and gameplay are unchanged.
+    const startRegionId0 = regionAtY(this.save.y).id;
+    const regionBgKey: Record<string, string> = { meadow: 'bg-field', forest: 'bg-forest',
+      desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-canyon',
+      ruins: 'bg-ruins', plateau: 'bg-plateau', citadel: 'bg-citadel', trench: 'bg-trench',
+      forge: 'bg-forge', storm: 'bg-storm', temple: 'bg-temple' };
+    const critical = new Set<string>(['bg-field', regionBgKey[startRegionId0]]);
+    for (const m of Object.values(MONSTERS)) {
+      if ((m.regionId ?? 'meadow') !== startRegionId0) continue;
+      critical.add(m.sprite);
+      if (SPRITE_FALLBACK[m.sprite]) critical.add(SPRITE_FALLBACK[m.sprite]);
+    }
+    // Only the current class hero blocks ready; other heroes, decor and
+    // props arrive in the first deferred batches (seconds, behind title).
+    const heroKey: Record<string, string> = { swordsman: 'hero-knight', mage: 'hero-mage',
+      guardian: 'hero-guardian', archer: 'hero-archer' };
+    critical.add(heroKey[this.save.classId] ?? 'hero-knight');
+    critical.add('obj-lighthouse');
+    for (const [k, url] of Object.entries(imgs)) {
+      if (critical.has(k) || k === 'comp-ria' || k === 'comp-somi') {
+        this.load.image(k, url);
+      } else {
+        this.deferredTextures.push([k, url]);
+      }
+    }
+    const startRegionId = startRegionId0;
     const startBg = bWorldBgData(startRegionId);
     if (startBg) this.load.image(bWorldBgKey(startRegionId), startBg);
     for (const tex of worldRegionTextureKeys(startRegionId)) {
@@ -834,7 +927,8 @@ class GameScene extends Phaser.Scene {
     const st = classStats(this.save.level, this.classDef(), this.equipBonus(), this.passiveBonus(),
       !!this.save.advanced[this.save.classId], setBonusFor(this.setCounts()),
       !!this.save.advanced2[this.save.classId], specializationBonus(this.save.specialization));
-    st.hp = Math.min(this.save.hp, st.maxHp); st.mp = Math.min(this.save.mp, st.maxMp);
+    this.save.hp = Math.min(this.save.hp, st.maxHp); this.save.mp = Math.min(this.save.mp, st.maxMp);
+    st.hp = this.save.hp; st.mp = this.save.mp;
     return st;
   }
   skillPoints(): { total: number; spent: number; available: number } {
@@ -936,6 +1030,7 @@ class GameScene extends Phaser.Scene {
   // Frame textures are baked at runtime from the painted sprite (squash/stretch/
   // tilt/offset per frame) and played as real Phaser animations, lazily per key.
   ensureAnims(key: string, states: AnimState[]): void {
+    if (!this.textures.exists(key)) return; // deferred texture: bake on arrival, never bake __MISSING
     const src = this.textures.get(key).getSourceImage() as HTMLImageElement;
     if (!src || !src.width) return;
     const scale = key.startsWith('enemy-b-') ? 0.5 : 0.75; // B originals are 420px; bake at display-friendly size
@@ -984,11 +1079,14 @@ class GameScene extends Phaser.Scene {
   makeChar(rawKey: string, x: number, y: number, targetH: number,
            states: AnimState[] = ['idle', 'walk', 'run', 'attack', 'cast', 'skill', 'hit', 'dodge', 'victory', 'defeat']): Phaser.GameObjects.Sprite {
     const key = this.resolveSpriteKey(rawKey);
-    this.ensureAnims(key, states);
-    const sprite = this.add.sprite(x, y, `${key}-idle-f0`).setOrigin(0.5, 1);
+    void states; // lazy: non-idle states bake in playChar on first use
+    this.ensureAnims(key, ['idle']);
+    const frameReady = this.textures.exists(`${key}-idle-f0`);
+    const sprite = this.add.sprite(x, y, frameReady ? `${key}-idle-f0` : '__DEFAULT').setOrigin(0.5, 1);
+    if (!frameReady) sprite.setAlpha(0); // deferred: swapped in by loadDeferredTextures
     sprite.setData('charKey', key);
     this.fitChar(sprite, targetH);
-    sprite.play(`${key}-idle`);
+    if (frameReady) sprite.play(`${key}-idle`);
     return sprite;
   }
   playChar(sprite: Phaser.GameObjects.Sprite, state: AnimState, ignoreIfPlaying = true): void {
@@ -996,6 +1094,7 @@ class GameScene extends Phaser.Scene {
     if (!key || !sprite.active) return;
     this.ensureAnims(key, [state]);
     const animKey = `${key}-${state}`;
+    if (!this.anims.exists(animKey)) return; // deferred texture not arrived yet
     if (ignoreIfPlaying && sprite.anims.currentAnim?.key === animKey && sprite.anims.isPlaying) return;
     sprite.play(animKey);
   }
@@ -1046,6 +1145,63 @@ class GameScene extends Phaser.Scene {
       this.textureLoading = false;
     }
   }
+  // Perf: background-load deferred legacy textures in small batches after
+  // title ready, swapping each batch into waiting POIs/foes/backgrounds.
+  loadDeferredTextures(): void {
+    const rank = (k: string) => /^(obj-|prop-)/.test(k) ? 0
+      : /^(foe-|boss-)/.test(k) ? 1 : k.startsWith('bg-') ? 2 : 3;
+    const queue = this.deferredTextures.splice(0)
+      .sort((a, b) => rank(a[0]) - rank(b[0]));
+    if (!queue.length) return;
+    void (async () => {
+      for (let i = 0; i < queue.length; i += 16) {
+        const batch = queue.slice(i, i + 16);
+        await this.loadTexturesQueued(batch);
+        this.swapDeferredTextures(batch.map(([k]) => k));
+      }
+    })();
+  }
+  swapDeferredTextures(keys: string[]): void {
+    const wanted = new Set(keys);
+    const regionBgKey: Record<string, string> = { meadow: 'bg-field', forest: 'bg-forest',
+      desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-canyon',
+      ruins: 'bg-ruins', plateau: 'bg-plateau', citadel: 'bg-citadel', trench: 'bg-trench',
+      forge: 'bg-forge', storm: 'bg-storm', temple: 'bg-temple' };
+    for (const region of REGIONS) {
+      const legacy = regionBgKey[region.id];
+      const img = this.bgImages.get(region.id);
+      if (!img || !wanted.has(legacy) || !this.textures.exists(legacy)) continue;
+      if (img.texture.key === '__MISSING' || img.texture.key === '__DEFAULT') {
+        img.setTexture(legacy);
+        this.fitRegionBg(img, region);
+      }
+    }
+    const fixSprite = (sprite: Phaser.GameObjects.Sprite) => {
+      const key = sprite.getData('charKey') as string | undefined;
+      if (!key || !wanted.has(key) || !this.textures.exists(key)) return;
+      if (sprite.texture.key === `${key}-idle-f0`) return;
+      this.ensureAnims(key, ['idle']);
+      if (!this.textures.exists(`${key}-idle-f0`)) return;
+      sprite.setTexture(`${key}-idle-f0`);
+      this.fitChar(sprite, (sprite.getData('targetH') as number) || 64);
+      sprite.setAlpha(1);
+      this.playChar(sprite, 'idle', false);
+    };
+    for (const img of this.decor) {
+      const legacyKey = img.getData('legacyKey') as string | undefined;
+      if (!legacyKey || !wanted.has(legacyKey) || !this.textures.exists(legacyKey)) continue;
+      if (img.texture.key !== '__MISSING' && img.texture.key !== '__DEFAULT') continue;
+      img.setTexture(legacyKey);
+      img.setScale((((img.getData('objH') as number) || 100) * 0.85) / img.height);
+      img.setAlpha(1);
+    }
+    if (this.heroSprite) fixSprite(this.heroSprite);
+    if (this.pet) fixSprite(this.pet);
+    for (const f of this.followers) fixSprite(f.img);
+    for (const poi of this.pois) fixSprite(poi.sprite);
+    for (const foe of this.foes) fixSprite(foe.sprite);
+    for (const ally of this.allies) fixSprite(ally.sprite);
+  }
   loadEnemyTextures(ids: string[]): void {
     const missing = [...new Set(ids)].filter(id => MONSTERS[id]
       && !this.textures.exists(bEnemyTextureKey(id))
@@ -1077,11 +1233,11 @@ class GameScene extends Phaser.Scene {
       const key = bEnemyTextureKey(poi.monsterId);
       if (!this.textures.exists(key) || poi.sprite.getData('charKey') === key) continue;
       const targetH = (poi.sprite.getData('targetH') as number) || 64;
-      this.ensureAnims(key, ['idle', 'attack', 'hit', 'defeat']);
+      this.ensureAnims(key, ['idle']);
       poi.sprite.setData('charKey', key);
       poi.sprite.setTexture(`${key}-idle-f0`);
       this.fitChar(poi.sprite, targetH);
-      poi.sprite.clearTint();
+      poi.sprite.clearTint(); poi.sprite.setAlpha(1);
       this.playChar(poi.sprite, 'idle', false);
     }
     this.foes.forEach((foe, i) => {
@@ -1089,11 +1245,11 @@ class GameScene extends Phaser.Scene {
       const key = bEnemyTextureKey(foe.def.id);
       if (!this.textures.exists(key) || foe.sprite.getData('charKey') === key) return;
       const targetH = (foe.sprite.getData('targetH') as number) || 64;
-      this.ensureAnims(key, ['idle', 'attack', 'hit', 'defeat']);
+      this.ensureAnims(key, ['idle']);
       foe.sprite.setData('charKey', key);
       foe.sprite.setTexture(`${key}-idle-f0`);
       this.fitChar(foe.sprite, targetH);
-      foe.sprite.clearTint();
+      foe.sprite.clearTint(); foe.sprite.setAlpha(1);
       this.playChar(foe.sprite, 'idle', false);
       const img = document.querySelector(`#atb-foe-${i} .atbIcon`) as HTMLImageElement | null;
       if (img) img.src = bEnemySpriteUrl(foe.def.id);
@@ -1130,7 +1286,7 @@ class GameScene extends Phaser.Scene {
           if (poi.monsterId !== def.id) continue;
           if (poi.sprite.getData('charKey') !== key) continue;
           const targetH = (poi.sprite.getData('targetH') as number) || 64;
-          this.ensureAnims(def.sprite, ['idle', 'attack', 'hit', 'defeat']);
+          this.ensureAnims(def.sprite, ['idle']);
           poi.sprite.setData('charKey', def.sprite);
           poi.sprite.setTexture(`${def.sprite}-idle-f0`);
           this.fitChar(poi.sprite, targetH);
@@ -1304,7 +1460,7 @@ class GameScene extends Phaser.Scene {
       const h = (img.getData('objH') as number) || 100;
       img.setTexture(tex);
       img.setScale((h * 0.85) / img.height);
-      img.clearTint();
+      img.clearTint(); img.setAlpha(1);
       img.setData('worldTex', tex);
     }
     for (const poi of this.pois) {
@@ -1316,7 +1472,7 @@ class GameScene extends Phaser.Scene {
       const h = (poi.sprite.getData('poiH') as number) || 72;
       poi.sprite.setTexture(tex);
       poi.sprite.setScale((h * 0.85) / poi.sprite.height);
-      poi.sprite.clearTint();
+      poi.sprite.clearTint(); poi.sprite.setAlpha(1);
       poi.sprite.setData('worldTex', tex);
     }
     // R07: never mark applied while the B background is missing; the
@@ -1370,6 +1526,7 @@ class GameScene extends Phaser.Scene {
   addObj(key: string, x: number, y: number, h: number, collideR = 0): Phaser.GameObjects.Image {
     if (collideR > 0) this.add.ellipse(x, y - 4, collideR * 1.9, collideR * 0.55, 0x000000, 0.22).setDepth(y - 1);
     const img = this.add.image(x, y, key).setOrigin(0.5, 1);
+    if (!this.textures.exists(key)) img.setAlpha(0); // deferred: swapDeferredTextures restores
     img.setScale((h * 0.85) / img.height); img.setDepth(y);
     img.setData('legacyKey', key); img.setData('objH', h);
     this.decor.push(img); this.decorPts.push({ key, x, y });
@@ -1411,6 +1568,7 @@ class GameScene extends Phaser.Scene {
   }
 
   create(): void {
+    performance.mark('sr:create-start');
     sfx.enabled = this.save.sound;
     this.online = new OnlineClient(this.save.serverUrl.includes('supabase.co')
       ? new SupabaseAdapter(this.save.serverUrl)
@@ -1758,7 +1916,9 @@ class GameScene extends Phaser.Scene {
       shift: kb.addKey('SHIFT'),
     };
 
+    performance.mark('sr:create-world-done');
     this.bindUi();
+    performance.mark('sr:create-ui-done');
     this.applyQuality();
     this.scale.on('resize', () => {
       this.cameras.main.setViewport(0, 0, this.scale.width, this.scale.height);
@@ -1793,11 +1953,20 @@ class GameScene extends Phaser.Scene {
       } catch { /* ignore malformed */ }
     });
     this.lastRegionId = this.currentRegion().id;
-    this.loadRegionEnemies(this.lastRegionId);
     this.refreshHud();
     this.refreshClassVisual();
     this.checkIdleSettlement();
     $('loading').style.display = 'none';
+    performance.mark('sr:title-ready');
+    setTitleReady();
+    // Perf: B-asset packs start only now so they never compete with the
+    // critical title bundle/images for bandwidth or main-thread parse.
+    void loadBAssetPack('core');
+    this.loadRegionEnemies(this.lastRegionId);
+    this.loadDeferredTextures();
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+    if (idle) idle(() => { void loadSkillIcons(); });
+    else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
     if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
     // QA / debug handle: dev build, or localhost with ?qa=1 only (QA-005).
     const qaEnabled = import.meta.env.DEV
@@ -1842,7 +2011,7 @@ class GameScene extends Phaser.Scene {
   refreshClassVisual(): void {
     const sprite = this.classDef().sprite;
     if (this.heroSprite.getData('charKey') !== sprite) {
-      this.ensureAnims(sprite, ['idle', 'walk', 'run', 'attack', 'cast', 'skill', 'hit', 'dodge', 'victory', 'defeat']);
+      this.ensureAnims(sprite, ['idle']);
       this.heroSprite.setData('charKey', sprite);
       this.heroSprite.setTexture(`${sprite}-idle-f0`);
       this.fitChar(this.heroSprite, 70);
@@ -2195,7 +2364,7 @@ class GameScene extends Phaser.Scene {
     $('hpFill').style.clipPath = `inset(0 ${100 - hpPct}% 0 0)`;
     $('mpFill').style.clipPath = `inset(0 ${100 - mpPct}% 0 0)`;
     $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
-    $('goldPill').innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" alt="">${this.save.gold.toLocaleString()}</span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" alt="">${Math.floor(this.save.essence).toLocaleString()}</span>`;
+    $('goldPill').innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" data-b-asset="hud-icon:gold_coin" alt="">${this.save.gold.toLocaleString()}</span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" data-b-asset="hud-icon:essence_gem" alt="">${Math.floor(this.save.essence).toLocaleString()}</span>`;
     const q = this.save.quest;
     $('questText').innerHTML = this.currentObjectiveHtml();
     $('questTitle').textContent = q === 'done' ? '새벽의 등대 여정' : '무인도의 여정 (1)';
@@ -2272,6 +2441,7 @@ class GameScene extends Phaser.Scene {
   // content-height result/confirm popup (never full screen).
   showModal(title: string, html: string, kind: 'panel' | 'dialog' = 'panel'): void {
     this.offlineSettlementOpen = false; // QA-042: only the settlement dialog sets this
+    if (title !== '패치 내역') this.patchNotesOpen = false;
     // preserve scroll position when re-rendering the same panel
     // (e.g. repeated companion enhance clicks must not jump to top)
     const body = $('modalBody');
@@ -2287,7 +2457,18 @@ class GameScene extends Phaser.Scene {
     body.scrollTop = prevScroll;
     if (prevScroll > 0) requestAnimationFrame(() => { body.scrollTop = prevScroll; });
   }
+  // X / Escape: the patch-notes panel is a child of settings, so closing
+  // it returns to the settings panel; every other panel closes outright.
+  closeModal(): void {
+    if (this.patchNotesOpen && this.modalOpen()) {
+      this.patchNotesOpen = false;
+      this.showSettingsPanel();
+      return;
+    }
+    this.hideModal();
+  }
   hideModal(): void {
+    this.patchNotesOpen = false;
     // QA-042: closing the settlement dialog defers it; the snapshot stays
     // in the save and is re-presented on next entry, reward intact.
     if (this.offlineSettlementOpen && this.save.pendingOfflineHunt) {
@@ -2748,14 +2929,14 @@ class GameScene extends Phaser.Scene {
     const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); }; }
     const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => { sfx.ensure(); this.toggleAutoHunt(); };
     this.syncAutoHuntHud();
-    $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.hideModal(); };
+    $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.closeModal(); };
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       const confirm = document.getElementById('bagConfirm');
       if (confirm) { confirm.remove(); return; }
       const sheet = document.getElementById('itemSheet');
       if (sheet?.classList.contains('open')) { this.closeBagPopup(); return; }
-      if (this.modalOpen()) this.hideModal();
+      if (this.modalOpen()) this.closeModal();
     });
     document.querySelectorAll('.navBtn').forEach(btn => {
       (btn as HTMLButtonElement).onclick = () => {
@@ -3400,6 +3581,7 @@ class GameScene extends Phaser.Scene {
   }
 
   showQuestPanel(): void {
+    this.setNavActive('quest');
     const kindNames: Record<string, string> = { main: '메인', sub: '서브', explore: '탐험', daily: '일일', travel: '지역 이동' };
     const tabs = this.tabsHtml(this.questTab, Object.entries(kindNames) as Array<[string, string]>);
     let body = '';
@@ -3745,6 +3927,11 @@ class GameScene extends Phaser.Scene {
   }
   showHeroPanel(): void {
     this.setNavActive('hero');
+    if (this.heroTab === 'skill' && !Object.keys(SKILL_ICON_DATA).length) {
+      void loadSkillIcons().then(() => {
+        if (this.openNav === 'hero' && this.heroTab === 'skill') this.showHeroPanel();
+      });
+    }
     const s = this.stats();
     const pts = this.skillPoints();
     const tabs = this.tabsHtml(this.heroTab, [['stats', '능력치'], ['class', '직업·전직'], ['skill', '스킬']]);
@@ -3775,8 +3962,7 @@ class GameScene extends Phaser.Scene {
             <div class="expbar"><i style="width:${expPct.toFixed(1)}%"></i></div>
             <div class="expTxt">경험치 ${this.save.level >= MAX_LEVEL ? 'MAX' : `${fmtNum(this.save.exp)} / ${fmtNum(expNeed)}`}</div>
           </div></div>
-        <div class="secT">능력치</div>
-        <div class="statGrid6">
+        <div class="statGrid6" style="margin-top:5px">
           ${stat('HP', `${fmtNum(this.save.hp)}/${fmtNum(s.maxHp)}`)}${stat('MP', `${fmtNum(this.save.mp)}/${fmtNum(s.maxMp)}`)}${stat('공격', fmtNum(s.atk))}
           ${stat('방어', fmtNum(s.def))}${stat('속도', fmtNum(s.spd))}${stat('치명타', `${Math.round(s.critRate * 100)}%`)}
         </div>
@@ -3785,7 +3971,7 @@ class GameScene extends Phaser.Scene {
         <div class="growthGrid">
           <div class="card wideRow"><div><div class="t">별빛 각성 ${awnRank}랭크</div>
             <div class="d">SP ${pts.available}/${pts.total} · Lv.100부터</div></div>
-            <button class="g3Btn gold" id="awakenEntry">각성</button></div>
+            <button class="g3Btn gold" id="awakenEntry" ${this.save.level >= 100 ? '' : 'disabled'}>${this.save.level >= 100 ? '각성' : 'Lv.100 필요'}</button></div>
           <div class="card wideRow"><div><div class="t">SP 교환</div>
             <div class="d">1SP → 정수 300 · 보유 ${pts.available}</div></div>
             <button class="g3Btn" id="spExchangeBtn" ${pts.available > 0 ? '' : 'disabled'}>교환</button></div>
@@ -3819,14 +4005,14 @@ class GameScene extends Phaser.Scene {
       const chips = Object.values(CLASSES).map(c =>
         `<button class="chip ${selId === c.id ? 'sel' : ''}" data-pick-class="${c.id}" aria-pressed="${selId === c.id}">${c.name}</button>`).join('');
       const stage = (name: string, badge: string, cls: string, cond: string, icon: string) =>
-        `<button class="advCard" data-adv-card="${name}"><img class="ic2" src="${portraits[selId]}" alt="">
+        `<button class="advCard" data-adv-card="${name}"><span class="stageMark">${icon}</span>
           <span class="nm">${name}</span><span class="badge ${cls}">${badge}</span><span class="cond">${cond}</span></button>`;
       const cards = [
-        stage(sel.name, adv1 ? '완료' : isCurrent ? '현재' : '기본', adv1 ? 'ok' : 'cur', sel.role, ''),
+        stage(sel.name, adv1 ? '완료' : isCurrent ? '현재 직업' : '기본 직업', adv1 ? 'ok' : 'cur', sel.role, '기본'),
         stage(sel.advancedName, adv1 ? (adv2 ? '완료' : '현재') : '잠금', adv1 ? (adv2 ? 'ok' : 'cur') : 'lock',
-          `Lv.${ADVANCE_LEVEL} · 골드 ${ADVANCE_GOLD.toLocaleString()}`, ''),
+          `Lv.${ADVANCE_LEVEL} · 골드 ${ADVANCE_GOLD.toLocaleString()}`, '1차'),
         stage(sel.secondName, adv2 ? '현재' : '잠금', adv2 ? 'cur' : 'lock',
-          `Lv.${SECOND_ADVANCE_LEVEL} · 골드 ${SECOND_ADVANCE_GOLD.toLocaleString()}`, ''),
+          `Lv.${SECOND_ADVANCE_LEVEL} · 골드 ${SECOND_ADVANCE_GOLD.toLocaleString()}`, '2차'),
       ].join('');
       let summary = '', cta = '';
       if (!isCurrent) {
@@ -3861,7 +4047,7 @@ class GameScene extends Phaser.Scene {
       }).join('');
       body = `<div class="chipRow" role="tablist" aria-label="기본 직업">${chips}</div>
         <div class="advGrid">${cards}</div>
-        <div class="card summary"><div style="font-size:13px;font-weight:900;white-space:nowrap">${this.stageNameOf(selId)} · ${sel.role} · 골드 ${fmtNum(this.save.gold)}</div>
+        <div class="card summary"><div style="font-size:13px;font-weight:900;white-space:nowrap">${isCurrent ? '현재' : '전환 대상'} ${this.stageNameOf(selId)} · ${sel.role} · 골드 ${fmtNum(this.save.gold)}</div>
           <div class="chunks" style="margin-top:4px">${summary}</div></div>
         <div class="secT">특화</div><div class="specList">${specs}</div>
         <div class="advBtnRow">
@@ -3906,16 +4092,15 @@ class GameScene extends Phaser.Scene {
         if (d.spdAdd) parts.push(`속도 +${d.spdAdd * lv}`);
         return parts.join(' · ');
       };
-      const nodes: Node[] = this.skillKind === 'active'
-        ? actives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'active', index: i,
+      const nodes: Node[] = [
+        ...actives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'active', index: i,
             lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
             locked: prereqMissing('active', i) || (i === 3 && !this.save.advanced[this.save.classId]),
-            desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, prereqText: [prereqText('active', i), i === 3 && !this.save.advanced[this.save.classId] ? '1차 전직 필요' : ''].filter(Boolean).join(' · '), prereqs: prereqList('active', i), effect: activeEffect(i) }))
-        : this.skillKind === 'passive'
-        ? passives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'passive', index: i,
+            desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, prereqText: [prereqText('active', i), i === 3 && !this.save.advanced[this.save.classId] ? '1차 전직 필요' : ''].filter(Boolean).join(' · '), prereqs: prereqList('active', i), effect: activeEffect(i) })),
+        ...passives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'passive', index: i,
             lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
-            locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', prereqText: prereqText('passive', i), prereqs: prereqList('passive', i), effect: passiveEffect(i) }))
-        : AWAKEN_NODES.map((n, i): Node => ({ id: n.id, name: n.name, kind: 'awaken', index: i,
+            locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', prereqText: prereqText('passive', i), prereqs: prereqList('passive', i), effect: passiveEffect(i) })),
+        ...AWAKEN_NODES.map((n, i): Node => ({ id: n.id, name: n.name, kind: 'awaken', index: i,
             lv: Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), max: n.maxRank,
             locked: this.save.level < n.unlockLevel, desc: '별빛 각성 노드', meta: `각성 · Lv.${n.unlockLevel}+ 해금`, prereqText: `캐릭터 Lv.${n.unlockLevel} 필요 (현재 Lv.${this.save.level})`, prereqs: [],
             effect: (lv: number) => lv <= 0 ? `Lv.${n.unlockLevel} 해금`
@@ -3923,81 +4108,76 @@ class GameScene extends Phaser.Scene {
                  n.atkPct ? `공격 +${(n.atkPct * lv * 100).toFixed(1)}%` : '',
                  n.defPct ? `방어 +${Math.round(n.defPct * lv * 100)}%` : '',
                  n.critAdd ? `치명타 +${Math.round(n.critAdd * lv * 100)}%p` : '']
-                .filter(Boolean).join(' · ') }));
+                .filter(Boolean).join(' · ') })),
+      ];
       if (!this.skillSel || !nodes.some(n => n.id === this.skillSel))
         this.skillSel = (nodes.find(n => !n.locked && n.lv < n.max) ?? nodes[0]).id;
       const sel = nodes.find(n => n.id === this.skillSel)!;
-      const counts = { active: actives.length, passive: passives.length, awaken: AWAKEN_NODES.length };
-      const subtabs = ([['active', '액티브'], ['passive', '패시브'], ['awaken', '각성']] as const)
-        .map(([k, label]) => `<button class="chip ${this.skillKind === k ? 'sel' : ''}" data-skill-kind="${k}"
-          role="tab" aria-selected="${this.skillKind === k}">${label}<small>${counts[k]}</small></button>`).join('');
-      const bandOf = (n: Node): number => n.kind === 'active'
-        ? (n.index === 1 ? 0 : n.index <= 2 ? 1 : n.index <= 5 ? 2 : 3)
-        : n.kind === 'passive'
-        ? ([0, 2, 1, 5].includes(n.index) ? 0 : [3, 7, 4, 6, 8].includes(n.index) ? 1
-          : [9, 10, 11, 13, 12].includes(n.index) ? 2 : 3)
-        : (n.index === 0 || n.index === 2 ? 0 : n.index === 4 ? 2 : 1);
-      const bandLabels = this.skillKind === 'active' ? ['기본', 'T1', 'T2', 'T3']
-        : this.skillKind === 'passive' ? ['T1', 'T2', 'T3', 'T4'] : ['입문', '상위', '최종'];
-      const bandOrder: Record<string, number[]> = {
-        active: [1, 0, 2, 4, 5, 6, 7, 3],
-        passive: [0, 2, 1, 5, 3, 7, 4, 6, 8, 9, 10, 11, 13, 12, 14, 15, 16],
-        awaken: [0, 2, 1, 3, 4],
-      };
-      const ordered = [...nodes].sort((a, b) =>
-        bandOrder[this.skillKind].indexOf(a.index) - bandOrder[this.skillKind].indexOf(b.index));
+      // layout-v3: one graph, 12 general rows (82px) + awaken 2 rows (94px)
+      const canvasH = 12 * 82 + 2 * 94 + 58;
       const pos = new Map<string, { x: number; y: number }>();
-      bandLabels.forEach((_, band) => {
-        const row = ordered.filter(n => bandOf(n) === band);
-        row.forEach((n, i) => pos.set(n.id, {
-          x: row.length === 1 ? 50 : row.length === 2 ? [32, 68][i]
-            : row.length === 3 ? [25, 50, 75][i]
-            : row.length === 4 ? [20, 40, 60, 80][i] : [14, 32, 50, 68, 86][i],
-          y: bandLabels.length === 3 ? [85, 50, 15][band] : [88, 63, 38, 13][band],
-        }));
-      });
+      for (const n of nodes) {
+        let row: number, col: number;
+        if (n.kind === 'awaken') { row = n.index < 3 ? 12 : 13; col = [-1, 0, 1, -0.5, 0.5][n.index]; }
+        else { const c = skillTreeCell(n.kind, n.index); row = c.row; col = c.col; }
+        const y = row < 12 ? canvasH - 18 - (row + 1) * 82 : (13 - row) * 94 + 22;
+        pos.set(n.id, { x: 50 + col * 32, y });
+      }
+      const byKindIndex = new Map(nodes.map(n => [`${n.kind}-${n.index}`, n]));
       const edgePairs: Array<[Node, Node, boolean]> = [];
-      if (this.skillKind === 'awaken') {
-        [[0, 1], [2, 3], [1, 4], [3, 4]].forEach(([a, b]) =>
-          edgePairs.push([nodes[a], nodes[b], nodes[b].lv < 1]));
-      } else {
-        for (const n of nodes) for (const pre of skillTreePrereqs(this.skillKind, n.index)) {
-          if (pre.kind !== this.skillKind) continue;
-          const from = nodes[pre.index];
+      for (const n of nodes) {
+        if (n.kind === 'awaken') continue;
+        for (const pre of skillTreePrereqs(n.kind, n.index)) {
+          const from = byKindIndex.get(`${pre.kind}-${pre.index}`);
           if (from) edgePairs.push([from, n, n.lv < 1]);
         }
       }
-      const edges = edgePairs.map(([a, b, dashed]) => {
-        const p1 = pos.get(a.id)!, p2 = pos.get(b.id)!;
-        return `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" class="${dashed ? 'dash' : 'solid'}"/>`;
+      const edges = edgePairs.map(([a2, b2, dashed]) => {
+        const p1 = pos.get(a2.id)!, p2 = pos.get(b2.id)!;
+        const cy1 = p1.y + (a2.kind === 'awaken' ? 29 : 24), cy2 = p2.y + (b2.kind === 'awaken' ? 29 : 24);
+        return `<line x1="${p1.x}" y1="${cy1}" x2="${p2.x}" y2="${cy2}" class="${dashed ? 'dash' : 'solid'}${sel.id === b2.id ? ' hl' : ''}"/>`;
       }).join('');
-      const nodeHtml = ordered.map(n => {
+      const atlasMap: Record<string,string> = {heavy:'burst',whirl:'rush',p_blade:'strike',p_guardstance:'guard',p_runeedge:'rune',p_vital:'fort',p_warriorheart:'origin',awn_atk:'blade',awn_def:'warden',awn_reso:'arcane'};
+      const nodeHtml = nodes.map(n => {
         const p = pos.get(n.id)!;
-        return `<button class="snode conceptNode ${n.kind} ${n.locked && n.lv < 1 ? 'locked' : ''} ${sel.id === n.id ? 'sel' : ''} ${n.lv >= n.max ? 'maxed' : n.lv > 0 ? 'learned' : ''}"
-          style="left:${p.x}%;top:${p.y}%" data-skill-node="${n.id}" aria-label="${n.name} ${n.lv}/${n.max}">
+        return `<button class="snode conceptNode ${n.kind} ${n.locked && n.lv < 1 ? 'locked' : n.lv >= n.max ? 'maxed' : n.lv > 0 ? 'learned' : 'available'} ${sel.id === n.id ? 'sel' : ''}"
+          style="left:${p.x}%;top:${p.y}px" data-skill-node="${n.id}" data-kind="${n.kind}" aria-label="${n.name} ${n.lv}/${n.max}">
           <span class="iconBox">${n.lv >= n.max ? '<span class="maxRibbon">MAX</span>' : ''}
-            <img src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">
+            ${atlasMap[n.id] ? `<span class="srArt" data-atlas="${atlasMap[n.id]}" style="background-image:url(${skillAtlas})" role="img" aria-label="${n.name} 아이콘"></span>` : `<img src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">`}
             <span class="rank">${n.lv}/${n.max}</span></span>
           <span class="nodeName">${n.name}</span></button>`;
       }).join('');
-      const tierRail = bandLabels.map((label, band) =>
-        `<span class="tierLabel" style="top:${bandLabels.length === 3 ? [85, 50, 15][band] : [88, 63, 38, 13][band]}%">${label}</span>`).join('');
-      const awn = this.skillKind === 'awaken' ? AWAKEN_NODES[sel.index] : null;
+      const awn = sel.kind === 'awaken' ? AWAKEN_NODES[sel.index] : null;
       const cost = awn ? awn.spPerRank : 1;
       const ctaOff = (sel.locked && sel.lv < 1) || sel.lv >= sel.max || pts.available < cost;
       const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
         : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
         : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
-      body = `<div class="skillSubtabs" role="tablist" aria-label="스킬 분류">${subtabs}</div>
-        <div class="skillOneLine" title="${sel.name} ${sel.lv}/${sel.max}"><b>${sel.name} ${sel.lv}/${sel.max}</b><span>${sel.prereqs.length ? `${sel.locked && sel.lv < 1 ? '선행 필요' : '선행'} ${sel.prereqs.map(pre => `<button class="prereqChip" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}">${pre.kind === 'active' ? '액티브' : '패시브'} ${pre.name} Lv.1 (현재 ${pre.lv})</button>`).join(' ')} · ` : sel.prereqText ? `<span class="prereqNeed">선행 필요: ${sel.prereqText}</span> · ` : ''}현재 ${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}${sel.lv < sel.max ? ` ▸ 다음 ${sel.effect(sel.lv + 1)}` : ''}</span></div>
-        <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap"><span class="spChip treeSpChip">SP ${pts.available} / ${pts.total}</span><div class="treeCanvas">${tierRail}
-          <svg class="treeEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
+      const prereqRows = sel.prereqs.length
+        ? sel.prereqs.map(pre => `<button class="prereqRow ${pre.lv >= 1 ? 'met' : 'unmet'}" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}"><span class="prereqMark">${pre.lv >= 1 ? '✓' : '🔒'}</span><span class="prereqName">${pre.kind === 'active' ? '액티브' : '패시브'} · ${pre.name}</span><span class="prereqLv">${pre.lv}/1</span></button>`).join('')
+        : sel.prereqText ? `<div class="prereqRow static ${sel.locked && sel.lv < 1 ? 'unmet' : 'met'}"><span class="prereqMark">${sel.locked && sel.lv < 1 ? '🔒' : '✓'}</span><span class="prereqName">${sel.prereqText}</span></div>` : '';
+      const metCount = sel.prereqs.filter(x => x.lv >= 1).length;
+      const condLabel = sel.kind === 'awaken' ? '해금 조건 ▴'
+        : sel.prereqs.length ? `조건 ${metCount}/${sel.prereqs.length} ▴` : '선행 없음';
+      body = `<div class="v3Toolbar"><span class="treeLegend"><span><i class="lg active"></i>액티브</span><span><i class="lg passive"></i>패시브</span><span><i class="lg awaken"></i>각성</span></span><span class="spChip v3Sp">SP ${pts.available} / ${pts.total}</span></div>
+        <div class="treeWrap conceptTree growthTree unified" id="treeWrap"><div class="treeCanvas" style="height:${canvasH}px">
+          <span class="v3Zone" style="top:3px">각성</span>
+          <span class="v3Zone" style="top:${canvasH - 18 - 12 * 82 - 20}px">일반 스킬</span>
+          <svg class="treeEdges" viewBox="0 0 100 ${canvasH}" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
           ${nodeHtml}</div></div>
+        <div class="skillDetailV2"><div class="sdHead"><div class="sdMain"><b>${sel.name}</b><span>${sel.lv}/${sel.max} · ${sel.meta}</span></div>
+          <button class="v3CondBtn" id="prereqTrigger" ${sel.prereqs.length || sel.kind === 'awaken' ? '' : 'disabled'}><span>${condLabel}</span></button></div>
+          <div class="sdEffect"><span><em>현재</em>${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}</span><span class="sdArrow">→</span><span><em>다음</em>${sel.lv < sel.max ? sel.effect(sel.lv + 1) : '최대 강화'}</span></div>
+        </div>
         <div class="skillBottom conceptBottom">
           <button class="g3Btn" id="skillPresetEntry">자동빌드</button>
           <button class="g3Btn" id="skillReset">초기화</button>
           <button class="g3Btn gold skillCta" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>
-        </div>`;
+        </div>
+        <div class="v3Overlay" id="prereqOverlay" hidden><div class="v3Pop" role="dialog" aria-label="선행 조건">
+          <div class="v3PopHead"><span>${sel.name} · ${sel.kind === 'awaken' ? '해금 조건' : `선행 조건${sel.prereqs.length > 1 ? ' (모두 필요)' : ''}`}</span><button class="v3PopClose" id="prereqClose" aria-label="닫기">✕</button></div>
+          <div class="v3PopList">${prereqRows || '<div class="prereqRow static met"><span class="prereqMark">✓</span><span class="prereqName">선행 조건 없음</span></div>'}</div>
+        </div></div>`;
     }
     this.showModal(`토미 · ${this.className()}`,
       `<div class="heroG3">${this.battleNoticeHtml()}${tabs}<div class="g3Body">${body}</div></div>`);
@@ -4009,7 +4189,7 @@ class GameScene extends Phaser.Scene {
       };
     });
     const awakenEntry = document.getElementById('awakenEntry');
-    if (awakenEntry) awakenEntry.onclick = () => {
+    if (awakenEntry) awakenEntry.onclick = () => { if (this.save.level < 100) { this.toast('별빛 각성은 Lv.100부터 가능합니다'); return; }
       this.heroTab = 'skill'; this.skillKind = 'awaken'; this.skillSel = null; this.showHeroPanel();
     };
     const spBtn = document.getElementById('spExchangeBtn');
@@ -4035,19 +4215,27 @@ class GameScene extends Phaser.Scene {
     if (true) {
       const tree = document.getElementById('treeWrap');
       const selNode = document.querySelector<HTMLElement>('.conceptNode.sel');
-      if (tree && selNode) tree.scrollTop = Math.max(0,
-        selNode.offsetTop - tree.clientHeight / 2);
+      if (tree && selNode) {
+        const top = selNode.offsetTop, bottom = top + selNode.offsetHeight;
+        if (top < tree.scrollTop + 4 || bottom > tree.scrollTop + tree.clientHeight - 4)
+          tree.scrollTop = Math.max(0, top - (tree.clientHeight - selNode.offsetHeight) / 2);
+      }
     }
     const skillReset = document.getElementById('skillReset');
     if (skillReset) skillReset.onclick = () => this.resetSkills();
     document.querySelectorAll('[data-prereq-id]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
         const el = b as HTMLElement;
-        this.skillKind = el.dataset.prereqKind as 'active' | 'passive';
         this.skillSel = el.dataset.prereqId ?? null;
         this.showHeroPanel();
       };
     });
+    const prereqOverlay = document.getElementById('prereqOverlay');
+    const prereqTrigger = document.getElementById('prereqTrigger');
+    if (prereqTrigger && prereqOverlay) prereqTrigger.onclick = () => { prereqOverlay.hidden = false; };
+    const prereqClose = document.getElementById('prereqClose');
+    if (prereqClose && prereqOverlay) prereqClose.onclick = () => { prereqOverlay.hidden = true; };
+    if (prereqOverlay) prereqOverlay.onclick = (e) => { if (e.target === prereqOverlay) prereqOverlay.hidden = true; };
     const skillDetail = document.getElementById('skillDetailBtn');
     if (skillDetail) skillDetail.onclick = () => {
       const actives2 = SKILLS.filter(k => k.classId === this.save.classId);
@@ -4455,6 +4643,7 @@ class GameScene extends Phaser.Scene {
     $('setToggle').onclick = () => { this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
   }
   showPartyPanel(): void {
+    this.setNavActive('party');
     const deployedCount = COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed).length;
     const sprites: Record<string, string> = { ria: compRia, kai: compKai, somi: compSomi };
     const ordered = [...COMPANIONS].sort((a, b) => a.unlockLevel - b.unlockLevel);
@@ -4786,6 +4975,7 @@ class GameScene extends Phaser.Scene {
     location.reload();
   }
   showSettingsPanel(): void {
+    this.setNavActive('settings');
     const row = (label: string, id: string, val: string) =>
       `<div class="setRow"><span>${label}</span><button class="equipBtn setBtn" id="${id}">${val}</button></div>`;
     this.showModal('설정', `
@@ -4796,6 +4986,8 @@ class GameScene extends Phaser.Scene {
         ${row('품질', 'qualityToggle', this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음')}
         ${row('화면 흔들림', 'shakeToggle', this.save.shakeFx ? 'ON' : 'OFF')}
         ${row('FPS 표시', 'fpsToggle', this.save.showFps ? 'ON' : 'OFF')}
+        <div class="setRow"><span>패치 내역 <span class="patchCurrentVersion" id="patchCurrentVersion">현재 ${currentPatchVersion()}</span></span><button class="equipBtn setBtn patchOpenBtn" id="patchNotesOpen" aria-label="패치 내역 보기, 현재 버전 ${currentPatchVersion()}">보기</button></div>
+        ${row('앱 설치', 'installSettingsBtn', '설치')}
       </div>
       <p class="setHelp">이동 터치/WASD · 퀘스트 칩 자동 이동 · 자동사냥 ON이면 종료 후에도 최대 12시간 오프라인 사냥 정산 · 방치 보상 최대 36시간</p>
       <div class="row"><button class="equipBtn dangerBtn setReset" id="saveReset">처음부터 초기화</button></div>`);
@@ -4815,6 +5007,30 @@ class GameScene extends Phaser.Scene {
       this.save.showFps = !this.save.showFps; this.applyQuality(); this.persist(); this.showSettingsPanel();
     };
     $('saveReset').onclick = () => { if (!this.battleLocked('초기화')) this.confirmReset(); };
+    $('patchNotesOpen').onclick = () => this.showPatchNotesPanel();
+    $('installSettingsBtn').onclick = () => { void (window as unknown as { __srInstall?: () => Promise<void> }).__srInstall?.(); };
+  }
+
+  // Independent patch-notes menu opened from settings (settings itself
+  // shows only the button + current version). Same 'panel' modal shell as
+  // the bag standard (height/position/header/close via common-ui.css);
+  // closing returns to settings (see closeModal). Version/date/changes
+  // come from patch-notes.ts, the same source as the title version,
+  // newest first.
+  showPatchNotesPanel(): void {
+    this.setNavActive('settings');
+    this.patchNotesOpen = true;
+    const entry = (n: typeof CURRENT_PATCH, current: boolean) => `
+      <div class="patchEntry">
+        <div class="patchHead"><span class="patchVer">${n.version}${current ? ' · 현재 버전' : ''}</span><span class="patchDate">${n.date} 배포</span></div>
+        <ul class="patchList">${n.changes.map(c => `<li>${c}</li>`).join('')}</ul>
+      </div>`;
+    this.showModal('패치 내역', `
+      <section class="patchNotes" aria-label="패치 내역">
+        <div class="card patchCard">
+          ${PATCH_NOTES.map((n, i) => entry(n, i === 0)).join('')}
+        </div>
+      </section>`);
   }
 
   // ---------- dialogue / interaction ----------
@@ -6386,15 +6602,15 @@ function gameSize(): { width: number; height: number } {
   return { width: 390, height: Math.min(920, Math.round(390 / aspect)) };
 }
 async function boot(): Promise<void> {
+  performance.mark('sr:boot');
   const save = await loadSave();
-  // Core bag/HUD art and the current region's enemies are ready before the
-  // first field frame; other regions load lazily by pack. A pack failure
-  // never blocks entry: legacy sprites/SVG remain as the fallback.
-  await Promise.race([
-    Promise.all([loadBAssetPack('core'), loadBAssetPack(regionAtY(save.y).id),
-      loadBAssetPack(`world-${regionAtY(save.y).id}`), loadBAssetPack('world-shared')]),
-    new Promise((resolve) => window.setTimeout(resolve, 25000)),
-  ]);
+  performance.mark('sr:save-loaded');
+  // Perf: B-asset packs (~10.9MB for core+start region) no longer block
+  // Phaser boot / title ready. Core loads in parallel and swaps HUD/bag
+  // art in on arrival (applyBAssetDom); region enemy/world packs are
+  // loaded by create() -> loadRegionEnemies and swap legacy art in place.
+  // A pack failure never blocks entry: legacy sprites/SVG remain.
+  // (core/region packs start after title ready; see create())
   const size = gameSize();
   const game = new Phaser.Game({
     type: Phaser.AUTO,
@@ -6436,15 +6652,12 @@ let deferredInstall: BeforeInstallPromptEvent | null = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstall = e as BeforeInstallPromptEvent;
-  const btn = document.getElementById('installBtn');
-  if (btn) btn.style.display = 'block';
 });
-document.getElementById('installLabel')?.addEventListener('click', async () => {
+// Install entry lives only in Settings (no always-on HUD button).
+(window as unknown as { __srInstall: () => Promise<void> }).__srInstall = async () => {
   if (!deferredInstall) return;
   await deferredInstall.prompt();
   await deferredInstall.userChoice;
   deferredInstall = null;
-  const btn = document.getElementById('installBtn');
-  if (btn) btn.style.display = 'none';
-});
+};
 void boot();
