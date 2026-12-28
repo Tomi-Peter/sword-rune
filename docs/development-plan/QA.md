@@ -12,6 +12,7 @@
 | [QA_GAMEPLAY_BALANCE_20261227.md](./qa/reports/QA_GAMEPLAY_BALANCE_20261227.md) | QA-041: Lv.40 전직 이후 한 방 처치, 성장·난이도 QA(T30/T31 확장) |
 | [QA_FULL_AUDIT_20261227_R105.md](./qa/reports/QA_FULL_AUDIT_20261227_R105.md) | r104→r107 독립 전체 감사: ISS-01(QA-042)·ISS-03~05, A/B/D/E표 |
 | [QA_FIELD_BATTLE_RENDERING_20261228.md](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) | 2026-12-28 별바다 해구 필드·전투·HUD 사용자 캡처 관찰, 기존 QA-023/002/008/009/019~021/029/032~035 연결, R01~R11·5단계 구현·완료 수용 기준·실행 매트릭스; 최신 런타임 재현 NOT_TESTED |
+| [QA034_R137_CHARACTER_MOBILE_STABILIZATION_20261229.md](./qa/QA034_R137_CHARACTER_MOBILE_STABILIZATION_20261229.md) | 2026-12-29 r137 실기기 캡처 후속: 캐릭터 메뉴 모바일 안정화 C-01~09, 선행 조건 UX 및 148개 이동 회귀; 구현·검증 전 TODO / NOT_TESTED |
 | [SKILL_TREE_REFERENCE_20261227.md](./SKILL_TREE_REFERENCE_20261227.md) | 스킬·스킬트리 진단 D-01~D-16, 아이콘/프레임, 대안 5종·결정 항목 |
 | [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md) | 모바일 디자인 규격·수치 기준·전체 화면 수용 조건 |
 | [ROADMAP.md](./ROADMAP.md) | Phase별 실행 순서·소유권·출시 단계 |
@@ -53,7 +54,7 @@
 | QA-031 | 골드 HUD/가방 표시 불일치 | M |
 | QA-032 | 과도한 승리 모달 높이 | R, H RUN-008 부분 PASS |
 | QA-033 | 메뉴/가방 정보 밀도·스크롤·빈 목록·아이템 식별성 | R, H RUN-008 PARTIAL PASS; **P1 IMPLEMENTED r75, 재검증 대기** — 55개 실폰 가로 잘림/혼잡/아이콘 구별 FAIL, T56 확장 ([규격 제3.1/8.3절](./MOBILE_UI_UX_REFERENCE.md))  / **2026-12-28 사용자 최신 가방 캡처: Visual QA FAIL** (빌드 미확인; 기존 아이콘·두꺼운 프레임/그림자·장비명 대비 저하), [DESIGN_SYSTEM §0.2](DESIGN_SYSTEM.md) 가방 독립 프로토타입 85점 이상 및 핵심 위반 0, Tomi 승인 전 통합/배포 BLOCKED. 독립 프로토타입 NOT_TESTED. **r128 후속:** Tomi 승인 후 원본 가방 31+HUD/메뉴 28+적군 96 운영 통합/배포 IMPLEMENTED, qa_r128 5개 해상도 FAIL 0; 독립 QA/실기기 재검증 대기. **r129 후속:** Tomi 승인 후 B안 지역 배경 13+오브젝트 114 운영 통합/배포 IMPLEMENTED, qa_r129 13지역 이동·배경/장식/POI 교체 FAIL 0; 독립 QA/실기기 재검증 대기. **물약 4종 후속:** 등록 원본 SHA 4/4 일치, 가방/필터/상세/퀵슬롯 동일 에셋, qa_potions_b 전후 4개 해상도 FAIL 0, develop 7bd245c4 후보·배포 금지·승인 대기. **추가 사용자 캡처 2026-12-28:** 목록과 상·하단 조작 영역 분리 필요, Visual QA FAIL/재현 NOT_TESTED. [가방 스크롤 수정 인계](./qa/reports/QA_BAG_SCROLL_20261228.md) |
-| QA-034 | 전투 중 상태 변경/중복 스프라이트 및 버튼 잠금 | R, H RUN-008 PARTIAL PASS; 사용자 모바일 심연 3층 토미 Lv.41/Lv.1 동시 표시 회귀(P1)  / [2026-12-28 필드·전투 재검증](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) |
+| QA-034 | 전투 중 상태 변경/중복 스프라이트 및 버튼 잠금 | R, H RUN-008 PARTIAL PASS; 사용자 모바일 심연 3층 토미 Lv.41/Lv.1 동시 표시 회귀(P1)  / [2026-12-28 필드·전투 재검증](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md)  / [r137 캐릭터 메뉴 후속 C-01~09](./qa/QA034_R137_CHARACTER_MOBILE_STABILIZATION_20261229.md) (TODO / NOT_TESTED; 이전 이력 유지) |
 | QA-035 | 전투 종료 지연 콜백/상태 경쟁 | R |
 | QA-036 | 직업·전직·프리셋 과밀 및 스크롤 | C; **r81 IMPLEMENTED** 텍스트 간결화·패널 내용 높이·전투 안내 정책 문구 수정, 재검증 대기 |
 | QA-037 | 전직/특화 잠금 UI와 실제 가드 | C |
