@@ -21,6 +21,8 @@
 
 9. [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) — 공통 시각·아트·UI 토큰 및 화면별 레퍼런스 통일 기준. 디자인 작업은 먼저 이 문서와 고정 측정값을 확인한다.
 
+10. [UI_METRICS_STANDARD.md](UI_METRICS_STANDARD.md) 및 [ui-metrics.json](ui-metrics.json) — 모든 메뉴의 폰트·박스·버튼·간격·터치 규격 실측/공통 토큰 계약. JSON에 제안된 값은 사용자 승인 전 런타임 기준이 아니다.
+
 ## 단일 기준 문서 운영 (SSOT)
 - MASTER_PROMPT: 전체 기획·아키텍처·공통 개발 원칙과 실행 절차.
 - ROADMAP: Phase별 범위·소유권·작업 순서·의존성. Phase 7.1 실행 지침도 이곳에 통합.

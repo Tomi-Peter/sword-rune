@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_NOT_APPROVED_FOR_RUNTIME",
+  "unit": "CSS px",
+  "basis": {
+    "live": "r137",
+    "liveSha": "aa0580eca5b3abcc6f59b1deb09eac8ce201d0c2",
+    "reference": "approved bag as first measured baseline; cross-check approved component-specific rules",
+    "measurementStatus": "NOT_MEASURED",
+    "note": "Proposed numeric targets, not actual computed measurements. No runtime change until measurement and approval."
+  },
+  "fixedRequirements": {
+    "primaryViewports": [
+      {
+        "width": 360,
+        "height": 674,
+        "addressBar": "visible"
+      },
+      {
+        "width": 360,
+        "height": 730,
+        "addressBar": "hidden"
+      }
+    ],
+    "regressionViewports": [
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "minTouchWidth": 44,
+    "minTouchHeight": 44,
+    "horizontalOverflowMax": 0,
+    "touchOverlapMax": 0,
+    "navTabs": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+    ],
+    "sameWidthSameComponentMetrics": true
+  },
+  "proposedCommon": {
+    "typography": {
+      "menuTitle": {
+        "size": 15,
+        "lineHeight": 20,
+        "weight": 800
+      },
+      "sectionTitle": {
+        "size": 13,
+        "lineHeight": 18,
+        "weight": 800
+      },
+      "body": {
+        "size": 12,
+        "lineHeight": 17,
+        "weight": 600
+      },
+      "secondary": {
+        "size": 11,
+        "lineHeight": 15,
+        "weight": 600
+      },
+      "button": {
+        "size": 12,
+        "lineHeight": 16,
+        "weight": 800
+      },
+      "tab": {
+        "size": 12,
+        "lineHeight": 16,
+        "weight": 800
+      },
+      "badge": {
+        "size": 11,
+        "lineHeight": 14,
+        "weight": 800
+      },
+      "navLabel": {
+        "size": 11,
+        "lineHeight": 14,
+        "weight": 800
+      },
+      "statValue": {
+        "size": 15,
+        "lineHeight": 20,
+        "weight": 800
+      }
+    },
+    "spacing": {
+      "xs": 4,
+      "sm": 6,
+      "md": 8,
+      "lg": 12
+    },
+    "panel": {
+      "sidePadding": 8,
+      "topPadding": 6,
+      "bottomPadding": 8,
+      "sectionGap": 6,
+      "borderWidth": 1.5
+    },
+    "header": {
+      "height": 44,
+      "horizontalPadding": 8,
+      "closeVisualWidth": 34,
+      "closeVisualHeight": 34,
+      "closeGlyphSize": 15
+    },
+    "tab": {
+      "visualHeight": 38,
+      "hitHeight": 44,
+      "gap": 4
+    },
+    "button": {
+      "visualHeight": 38,
+      "hitHeight": 44,
+      "minHitWidth": 44,
+      "horizontalPadding": 8,
+      "gap": 6,
+      "iconSize": 20
+    },
+    "chip": {
+      "visualMinHeight": 28,
+      "hitMinHeight": 44,
+      "horizontalPadding": 6,
+      "gap": 4
+    },
+    "card": {
+      "padding": 6,
+      "gap": 6,
+      "borderWidth": 1.5,
+      "radius": 10
+    },
+    "footer": {
+      "bottomPaddingMax": 8,
+      "gap": 6
+    },
+    "nav": {
+      "baseHeight": 56,
+      "iconSize": 28,
+      "columns": 6,
+      "safeArea": "add once"
+    },
+    "comparisonTolerance": 1
+  },
+  "componentGroups": {
+    "common": [
+      "modal.header",
+      "modal.close",
+      "modal.body",
+      "tab.primary",
+      "tab.secondary",
+      "button.primary",
+      "button.secondary",
+      "button.destructive",
+      "button.disabled",
+      "chip.filter",
+      "chip.prerequisite",
+      "badge.status",
+      "card.summary",
+      "detail.panel",
+      "footer.actions",
+      "nav.item",
+      "toast",
+      "confirm"
+    ],
+    "adventure": [
+      "hud.portrait",
+      "hud.player",
+      "hud.hp",
+      "hud.mp",
+      "hud.currency",
+      "hud.power",
+      "hud.minimap",
+      "hud.turnOrder",
+      "combat.action",
+      "combat.speed",
+      "combat.autoHunt",
+      "combat.escape",
+      "combat.potion",
+      "map.panel",
+      "reward.panel"
+    ],
+    "character": [
+      "character.profile",
+      "character.stat",
+      "character.equippedSlot",
+      "character.growth",
+      "character.jobCard",
+      "character.specialization",
+      "skill.node",
+      "skill.rank",
+      "skill.maxBadge",
+      "skill.tier",
+      "skill.link",
+      "skill.detail",
+      "skill.sp",
+      "skill.footer"
+    ],
+    "bag": [
+      "bag.header",
+      "bag.filter",
+      "bag.sort",
+      "bag.itemSlot",
+      "bag.itemName",
+      "bag.upgradeBadge",
+      "bag.equippedBadge",
+      "bag.quantity",
+      "bag.detail",
+      "bag.actions",
+      "bag.commonActions"
+    ],
+    "companions": [
+      "party.slot",
+      "companion.row",
+      "companion.portrait",
+      "companion.stat",
+      "companion.aiMode",
+      "companion.detail",
+      "companion.actions"
+    ],
+    "quests": [
+      "quest.tab",
+      "quest.row",
+      "quest.status",
+      "quest.progress",
+      "quest.reward",
+      "quest.actions"
+    ],
+    "settings": [
+      "settings.row",
+      "settings.switch",
+      "settings.slider",
+      "settings.select",
+      "settings.save",
+      "settings.confirm"
+    ],
+    "other": [
+      "dialog.confirm",
+      "dialog.reward",
+      "dialog.error",
+      "dialog.loading",
+      "dialog.map",
+      "dialog.npc",
+      "dialog.dungeon"
+    ]
+  },
+  "screenSpecificPolicy": {
+    "status": "MEASURE_FROM_APPROVED_BASELINES_AND_PRESERVE",
+    "note": "Existing approved HUD/nav, combat controls, skill tree topology/tier geometry, bag grid/icon art and other component-specific dimensions override proposed general defaults. Do not infer numbers or normalize unrelated components.",
+    "exceptions": []
+  },
+  "measurementFields": [
+    "screen",
+    "componentId",
+    "selector",
+    "state",
+    "viewport",
+    "visualViewport",
+    "fixtureId",
+    "sourceSha",
+    "assetId",
+    "fontFamily",
+    "fontSize",
+    "fontWeight",
+    "lineHeight",
+    "letterSpacing",
+    "width",
+    "height",
+    "minWidth",
+    "minHeight",
+    "padding",
+    "margin",
+    "gap",
+    "borderWidth",
+    "borderRadius",
+    "visualRect",
+    "hitRect",
+    "containerRect",
+    "scrollClientHeight",
+    "scrollHeight",
+    "overflow",
+    "winningCssRule",
+    "approvedSource",
+    "result"
+  ],
+  "runtimePlan": {
+    "sourceOfTruth": "ui-metrics.json after explicit approval",
+    "css": "one shared ui-tokens.css or established equivalent, namespaced --sr-ui-*; derive from approved metadata",
+    "noUnapprovedOverrides": true,
+    "gate": "do not load this proposal into runtime or apply across screens before approved"
+  }
+}
