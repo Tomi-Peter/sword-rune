@@ -31,7 +31,6 @@ background:url(../world-b-v1-prototype/assets/backgrounds/meadow.webp) center 30
 .pill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .pill .inner{position:relative;display:flex;align-items:center;gap:4px;padding:2px 10px 0 7px;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill .cur{width:18px;height:18px;object-fit:contain}
-.notice{position:relative;z-index:2;flex:0 0 auto;width:100%;max-width:430px;margin:5px 0 6px;background:linear-gradient(180deg,rgba(44,61,102,.92),rgba(30,42,74,.92));color:#fff8e6;border:1.5px solid var(--gold);border-radius:999px;padding:3px 12px;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ---- 가방 패널: 고정/스크롤 분리 ---- */
 .modal{position:relative;z-index:1;flex:1 1 auto;min-height:0;width:100%;max-width:430px;display:flex;flex-direction:column;
 border:20px solid transparent;border-image:url(../bag-prototype-b-v1/hud/components/panel_cream.png) 62 fill/20px/0 stretch;
@@ -58,7 +57,7 @@ filter:drop-shadow(0 10px 18px rgba(20,30,60,.35));padding:0 2px;overflow:hidden
 .chip .caret{font-size:11px;color:#8a5f10}
 #filterBtn{flex:1 1 auto;justify-content:flex-start}
 #sortBtn{flex:0 0 auto}
-.fmenu{position:absolute;left:0;top:48px;z-index:12;width:min(240px,100%);background:linear-gradient(180deg,#fffef7,#f7e7bb);border:2px solid #b98a2e;border-radius:14px;padding:4px;box-shadow:0 10px 22px rgba(20,30,60,.35)}
+.fmenu{position:absolute;left:0;top:48px;z-index:12;max-height:364px;overflow-y:auto;overscroll-behavior:contain;width:min(240px,100%);background:linear-gradient(180deg,#fffef7,#f7e7bb);border:2px solid #b98a2e;border-radius:14px;padding:4px;box-shadow:0 10px 22px rgba(20,30,60,.35)}
 .fmenu[hidden]{display:none}
 .fmenu button{display:flex;align-items:center;gap:8px;width:100%;min-width:44px;min-height:44px;height:44px;padding:0 10px;border:0;border-radius:10px;background:none;font-size:13.5px;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit;text-align:left}
 .fmenu button img{width:28px;height:28px;object-fit:contain}
@@ -75,12 +74,8 @@ filter:drop-shadow(0 10px 18px rgba(20,30,60,.35));padding:0 2px;overflow:hidden
 .empty{grid-column:1/-1;text-align:center;padding:26px 10px;font-weight:800;color:#7a5c1e}
 /* 결함 수정: 상세는 축소·스크롤 금지, 그리드만 스크롤 (이중 스크롤 금지) */
 .detail{flex:0 0 auto;overflow:visible;border-top:2.5px solid var(--line);padding:7px 4px calc(8px + env(safe-area-inset-bottom));
-display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:6px;row-gap:6px;align-items:stretch}
-.detail .dtop{grid-column:1/-1}
-.detail .dbtns{grid-column:1/4;grid-row:2;margin-top:0}
-.detail .autoRow{grid-column:4/6;grid-row:2;margin-top:0}
-.detail .setRow{grid-column:1/-1;margin-top:0}
-.detail .setDetail{grid-column:1/-1;margin-top:0}
+display:grid;grid-template-columns:minmax(0,1fr);row-gap:6px;align-items:stretch}
+.detail .dbtns,.detail .autoRow{margin-top:0}
 .dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .dname{font-size:15px;font-weight:900;word-break:keep-all;line-height:1.3}
 .dname em{font-style:normal;color:var(--gold2)}
@@ -88,10 +83,10 @@ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:6px;row-ga
 .dstat{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .dx{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb);font-size:15px;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit}
 .dbtns{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:5px;margin-top:6px}
-.dbtns button,.autoRow button{min-width:44px;min-height:44px;height:100%;border:0;background:url(../bag-prototype-b-v1/hud/components/button_cream.png) center/100% 100% no-repeat;font-size:12px;line-height:1.15;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit;word-break:keep-all;padding:2px 3px}
+.dbtns button,.autoRow button{min-width:44px;min-height:48px;height:100%;border:0;background:url(../bag-prototype-b-v1/hud/components/button_cream.png) center/100% 100% no-repeat;font-size:13.5px;line-height:1.2;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit;word-break:keep-all;padding:4px 6px}
 .dbtns button.gold,.autoRow button.gold{background-image:url(../bag-prototype-b-v1/hud/components/button_gold.png);color:#4a2c05}
 button:disabled{opacity:.45;cursor:not-allowed}
-.autoRow{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.autoRow{display:grid;grid-template-columns:1fr 1.15fr .85fr;gap:5px;margin-top:6px}
 .setRow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;font-weight:800;color:#5a4310}
 .setRow button{min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb);font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit}
 .setDetail{margin-top:4px;font-size:11.5px;font-weight:700;color:#6b5016;line-height:1.5}
@@ -112,20 +107,20 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .nav img.ic{width:min(38px,90%);height:38px;object-fit:contain;display:block;margin:0 auto}
 .nav .nav-label{position:relative;z-index:2;display:block;line-height:1.15}
 .nav div.on{color:#fff;transform:translateY(-2px)}
-@media (max-width:340px){.pill{min-width:92px}.pill .inner{font-size:11px}.nameplate .nm{font-size:11.5px}.dbtns button,.autoRow button{font-size:10.5px;padding:1px}.dname{font-size:13.5px}.cell .nm{font-size:10px}.setRow{font-size:10.5px}}
-@media (max-height:680px){.notice{display:none}.modal{border-width:14px}.equip{max-width:260px;margin:0 auto;width:100%}
+@media (max-width:340px){.pill{min-width:92px}.pill .inner{font-size:11px}.nameplate .nm{font-size:11.5px}.dbtns button,.autoRow button{font-size:12px;padding:2px}.dname{font-size:13.5px}.cell .nm{font-size:10px}.setRow{font-size:10.5px}}
+@media (max-height:680px){.modal{border-width:14px}.equip{max-width:260px;margin:0 auto;width:100%}
 .fixed{padding-top:5px}.chips{margin:5px 0 5px}
 .gridwrap{min-height:0}.detail{padding-top:5px}.dsub{font-size:10.5px}
 .dbtns button,.autoRow button{min-height:44px}.setRow{margin-top:3px}.avatar{width:46px;height:46px;flex-basis:46px}
 .avatar .portrait{inset:5px;width:36px;height:36px}.nameplate{height:50px}.nameplate .inner{padding-top:6px}}
 @media (max-height:480px){.modal{max-width:640px;display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto auto minmax(0,1fr);column-gap:8px}
-.hud,.notice{display:none}.fieldChar{display:none}
+.hud{display:none}.fieldChar{display:none}
 .mhead{grid-column:1/-1}.fixed{grid-column:1;grid-row:2}.gridwrap{grid-column:1;grid-row:3;min-height:0}
 .detail{grid-column:2;grid-row:2/4;border-top:0;border-left:2.5px solid var(--line);align-content:start;padding:5px 4px;row-gap:4px}
 .detail .dname{font-size:13.5px}.detail .dsub{font-size:10px;line-height:1.25}.detail .dstat{font-size:11px}
 .detail .setRow{font-size:10.5px;flex-wrap:nowrap}.detail .setRow button{padding:0 8px}
 .equip{max-width:300px;margin:0 auto;width:100%}
-.detail .dbtns{grid-column:1/-1;grid-row:auto}.detail .autoRow{grid-column:1/-1;grid-row:auto}
+
 .setRow{flex-wrap:wrap}}
 </style></head><body>
 <img class="fieldChar" src="../character-prototype-g3/sprites/hero-knight-f.webp" alt="">
@@ -144,7 +139,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <div class="pill"><img src="../bag-prototype-b-v1/hud/components/currency_capsule.png" alt=""><div class="inner"><img class="cur" src="../bag-prototype-b-v1/hud/icons/essence_gem.png" alt="룬 정수"><span id="essVal">39,366</span></div></div>
   </div>
 </div>
-<div class="notice">⚔ 자동사냥 중 · 새벽 초원 — 가방을 열어도 전투는 계속됩니다 (fixture)</div>
 <button class="reopen" id="reopen" hidden>가방 열기</button>
 <section class="modal" id="modal" aria-label="가방 안정화 프로토타입">
   <div class="mhead"><h1><img src="../bag-prototype-b-v1/hud/icons/nav_bag.png" alt="">가방<span class="cnt" id="cnt"></span></h1><button class="xbtn" id="closeBtn" aria-label="가방 닫기">✕</button></div>
@@ -200,7 +194,7 @@ const S={
     {uid:103,cat:'potion',icon:'cleansePotion',name:'정화의 물약',frame:'purple',count:3,price:1500,desc:'디버프 해제'},
   ],
   equipped:{weapon:0,helmet:5,armor:10,boots:15,ring:20,necklace:22},
-  filter:'all',sort:'grade',selected:0,setOpen:false,
+  filter:'all',sort:'grade',selected:null,setOpen:false,
 };
 // 장착품 강화값 fixture (슬롯/체크/상세 동일 UID에서 표시)
 [[0,10],[5,9],[10,10],[15,8],[20,7],[22,10]].forEach(([u,p])=>S.items[u].plus=p);
@@ -243,11 +237,20 @@ function renderChips(){
     +`<div class="fmenu" id="filterMenu" role="listbox" aria-label="분류" ${filterOpen?'':'hidden'}>`
     +FILTERS.map(([f,l])=>`<button data-f="${f}" role="option" aria-selected="${S.filter===f}" class="${S.filter===f?'sel':''}"><img src="${filterIcon(f)}" alt="">${l}${S.filter===f?'<span class="chk">✓</span>':''}</button>`).join('')
     +`</div>`;
-  $('filterBtn').onclick=()=>{filterOpen=!filterOpen;renderChips();};
+  $('filterBtn').onclick=()=>{filterOpen=!filterOpen;renderChips();fitFilterMenu();};
   $('sortBtn').onclick=()=>{
     const i=SORTS.findIndex(([v])=>v===S.sort);
     S.sort=SORTS[(i+1)%SORTS.length][0];renderChips();renderGrid();};
   document.querySelectorAll('#filterMenu [data-f]').forEach(ch=>ch.onclick=()=>{filterOpen=false;setFilter(ch.dataset.f);});
+}
+function fitFilterMenu(){
+  const menu=$('filterMenu');if(!menu||menu.hidden)return;
+  const btn=$('filterBtn').getBoundingClientRect();
+  const modal=$('modal').getBoundingClientRect();
+  const below=modal.bottom-btn.bottom-6, above=btn.top-modal.top-6;
+  menu.style.top='';menu.style.bottom='';
+  if(below>=176){menu.style.maxHeight=Math.min(364,below)+'px';}
+  else{menu.style.top='auto';menu.style.bottom='48px';menu.style.maxHeight=Math.max(48,Math.min(364,above))+'px';}
 }
 function visible(){
   let cur=[...S.items,...S.potions].filter(x=>S.filter==='all'||x.cat===S.filter);
@@ -259,7 +262,7 @@ function visible(){
 function setFilter(f){
   S.filter=f;$('gridwrap').scrollTop=0;
   const cur=visible();
-  S.selected=cur.length?cur[0].uid:null; // G1-02: 필터 변경 시 첫 유효 UID로 선택 갱신
+  if(S.selected!=null&&!cur.some(x=>x.uid===S.selected))S.selected=null; // 이전 상세 잔류 금지, 자동 선택 금지
   renderAll();
 }
 function renderGrid(){
@@ -287,7 +290,7 @@ function renderDetail(){
   const x=S.selected==null?null:byUid(S.selected);
   const set=setSummary();
   let head,btns;
-  if(!x){head='<div class="dtop"><span class="dname">선택된 아이템 없음</span></div>';btns='';}
+  if(!x){head='';btns='';}
   else if(x.cat==='potion'){
     head=`<div class="dtop"><span><span class="dname">${x.name} <em>×${x.count}</em></span><div class="dsub">${x.desc} · 구매 골드 ${fmt(x.price)}</div></span>
       <span class="dstat">보유 ${x.count}개</span><button class="dx" data-act="closeDetail" aria-label="상세 닫기">✕</button></div>`;
@@ -306,10 +309,10 @@ function renderDetail(){
       <button data-act="decompose" ${eq?'disabled':''}>분해 (+${decomposeYield(x)})</button></div>`;
   }
   $('detail').innerHTML=head+btns+`
-    <div class="autoRow"><button class="gold" data-act="auto">자동 장착 (잠재 점수)</button>
-    <button data-act="bulk">잉여 일괄 분해</button></div>
-    <div class="setRow"><span>세트: ${set.text}</span><button data-act="setToggle">${S.setOpen?'접기':'자세히'}</button></div>
-    ${S.setOpen?`<div class="setDetail">여명 세트 ${set.n}개 — 2개: 공격 +10% · 4개: 체력 +18%, 방어 +10% (장착 ${set.n}개 기준)</div>`:''}`;
+    <div class="autoRow"><button class="gold" data-act="auto" aria-label="자동 장착 (잠재 점수 기준)">자동 장착</button>
+    <button data-act="bulk">잉여 일괄 분해</button>
+    <button data-act="setToggle" aria-label="세트 ${set.text}">${S.setOpen?'세트 접기':'세트 자세히'}</button></div>
+    ${S.setOpen?`<div class="setDetail">세트: ${set.text}<br>여명 세트 ${set.n}개 — 2개: 공격 +10% · 4개: 체력 +18%, 방어 +10% (장착 ${set.n}개 기준)</div>`:''}`;
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act));
 }
 let pendingConfirm=null;
@@ -334,7 +337,7 @@ function act(a){
     if(isEquipped(x))return;
     const y=decomposeYield(x);
     S.items=S.items.filter(i=>i.uid!==x.uid);S.essence+=y;
-    const cur=visible();S.selected=cur.length?cur[0].uid:null;
+    S.selected=null;
     renderAll();showToast(`${x.name} 분해 완료 · 룬 정수 +${y}`);return;
   }
   if(a==='use'&&x&&x.cat==='potion'){
@@ -373,7 +376,7 @@ function act(a){
         S.gold-=fee;S.essence+=gain;
         const ids=new Set(surplus.map(i=>i.uid));
         S.items=S.items.filter(i=>!ids.has(i.uid));
-        if(S.selected!=null&&!byUid(S.selected)){const cur=visible();S.selected=cur.length?cur[0].uid:null;}
+        if(S.selected!=null&&!byUid(S.selected))S.selected=null;
         renderAll();showToast(`잉여 ${surplus.length}개 분해 · 정수 +${fmt(gain)} · 수수료 -${fmt(fee)}G`);});
     return;
   }
@@ -402,9 +405,9 @@ if(new URLSearchParams(location.search).has('qa')){
   const pickFilter=f=>{document.getElementById('filterBtn').click();document.querySelector(`[data-f="${f}"]`).click();};
   out.filterBefore={filter:S.filter,selected:S.selected,detail:document.querySelector('.dname').textContent};
   pickFilter('potion');
-  out.filterAfter={filter:S.filter,selected:S.selected,detail:document.querySelector('.dname').textContent,
-    staleDetail:S.selected!==100||!document.querySelector('.dname').textContent.includes('체력 물약'),
-    cells:document.querySelectorAll('.cell').length};
+  out.filterAfter={filter:S.filter,selected:S.selected,detail:document.querySelector('.dname')?.textContent||null,
+    staleDetail:S.selected!==null,cells:document.querySelectorAll('.cell').length};
+  document.querySelector('[data-uid="100"]').click();
   out.potionDetailName=document.querySelector('.dname').textContent;
   out.potionNoDecompose=!document.querySelector('[data-act="decompose"]');
   // 물약 사용/구매 상태 전이
@@ -415,7 +418,7 @@ if(new URLSearchParams(location.search).has('qa')){
   out.potionBuy={count:S.potions[0].count,goldSpent:g0-S.gold};
   // 상세 닫기
   document.querySelector('[data-act="closeDetail"]').click();
-  out.detailClosed=S.selected===null&&$('detail').textContent.includes('선택된 아이템 없음');
+  out.detailClosed=S.selected===null&&!document.querySelector('.dname');
   // 강화 상태 전이
   pickFilter('weapon');
   const target=S.items.find(i=>i.cat==='weapon'&&!isEquipped(i)&&i.plus<10);
@@ -460,7 +463,7 @@ if(new URLSearchParams(location.search).has('qa')){
   out.allFilters=FILTERS.map(([f])=>{pickFilter(f);const cur=visible();
     return {f,cells:document.querySelectorAll('.cell').length,selected:S.selected,
       firstUid:cur.length?cur[0].uid:null,
-      detailMatches:cur.length?document.querySelector('.dname').textContent.includes(cur[0].name):S.selected===null,
+      detailMatches:S.selected===null||cur.some(x=>x.uid===S.selected),
       btnLabel:document.getElementById('filterBtn').textContent.trim()};});
   pickFilter('all');
   out.sortCycle=[0,1,2].map(()=>{document.getElementById('sortBtn').click();
