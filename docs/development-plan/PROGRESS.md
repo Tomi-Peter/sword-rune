@@ -726,3 +726,7 @@
 ### 2026-12-28 — Tomi / ChatGPT: B안 검사 스킬 VFX 8종 콘셉트 등록 (P1 디자인 / ART-001)
 - 기존 develop `b23adfc057e7232a4a90055a8e75cd5266928030` `phase1/src/data.ts`의 4직업 32액티브 중 검사 실제 ID 8종(whirl/heavy/heal/dawnblade/chargeblade/swordwave/bloodoath/heavensword)의 정적 디자인 시안 제작. [VFX 디자인 기준·원본 및 승인 게이트](VFX_REFERENCE_20261228.md)에 4×2 원본(1774×887), 1:1 매핑, 효과별 시각 요구·원본 해시 기록. 회복 2종은 공격과 구별. 기존 디자인/게임 수치 및 ID 유지.
 - 상태: 정적 외형 승인 후보, 최종 투명 VFX·애니메이션·인게임 QA NOT_TESTED. Muse는 현행 렌더러·효과 호출/규격을 분석하여 승인 요청. Tomi 별도 승인 전 원본 제작·통합·배포 금지. main 디자인 문서와 원본만 등록, develop/gh-pages 무변경 및 기존 BACKLOG/QA 상태 보존. 후속 직업 각 8종은 미제작.
+
+### 2026-12-28 — Tomi / ChatGPT: B안 마법사 스킬 VFX 8종 콘셉트 등록 (P1 디자인 / ART-001)
+- 기존 develop `b23adfc057e7232a4a90055a8e75cd5266928030`의 8액티브(firering/frostbolt/manashield/meteor/chainlightning/icespear/manaspring/meteorshower)와 대응하는 4×2 정적 디자인 보드 제작. 검사 원본 유지, 총 16/32종 콘셉트 등록. [VFX 디자인 기준·원본·ID 매핑·승인 게이트](VFX_REFERENCE_20261228.md) 갱신. 마나 샘과 마나 보호막은 실제 보호막 동작 보존, MP/HP 회복으로 변경 금지. 서리 화살/얼음 창 및 별똥별/유성우는 시각 표현 구분.
+- 상태: 외형 승인 후보, 투명 VFX·전체 애니메이션·실제 게임 QA NOT_TESTED. 검사·마법사 기존 효과/수치·타깃·기능 변경 및 통합/배포 금지. main 원본·문서만 변경, develop 및 gh-pages 무변경. 다음 수호자 8종과 궁수 8종 콘셉트.
