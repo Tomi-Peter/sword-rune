@@ -73,3 +73,19 @@
 #sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"] .sr-medal{border-radius:50%}
 #sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"] .sr-medal:before{border-radius:50%}
 #sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"].selected .sr-medal:after{border-radius:50%}
+
+/* Original Sword & Rune skill artwork. 5 columns × 2 rows; row-major atlas. */
+#sr-growth-preview .sr-art{display:block;width:40px;height:40px;border-radius:inherit;background-image:url("./skill-icons-atlas.png");background-repeat:no-repeat;background-size:500% 200%;background-color:#101817}
+#sr-growth-preview .sr-node[data-tier="awakening"] .sr-art{width:48px;height:48px}
+#sr-growth-preview .sr-detail-icon .sr-art{width:36px;height:36px;border-radius:5px}
+#sr-growth-preview .sr-node.locked .sr-art{filter:saturate(.52) brightness(.61)}
+#sr-growth-preview .sr-art[data-skill="origin"]{background-position:0% 0%}
+#sr-growth-preview .sr-art[data-skill="strike"]{background-position:25% 0%}
+#sr-growth-preview .sr-art[data-skill="guard"]{background-position:50% 0%}
+#sr-growth-preview .sr-art[data-skill="rune"]{background-position:75% 0%}
+#sr-growth-preview .sr-art[data-skill="rush"]{background-position:100% 0%}
+#sr-growth-preview .sr-art[data-skill="fort"]{background-position:0% 100%}
+#sr-growth-preview .sr-art[data-skill="burst"]{background-position:25% 100%}
+#sr-growth-preview .sr-art[data-skill="blade"]{background-position:50% 100%}
+#sr-growth-preview .sr-art[data-skill="warden"]{background-position:75% 100%}
+#sr-growth-preview .sr-art[data-skill="arcane"]{background-position:100% 100%}

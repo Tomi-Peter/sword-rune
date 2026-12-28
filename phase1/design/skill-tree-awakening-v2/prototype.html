@@ -101,6 +101,22 @@
 #sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"] .sr-medal{border-radius:50%}
 #sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"] .sr-medal:before{border-radius:50%}
 #sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"].selected .sr-medal:after{border-radius:50%}
+
+/* Original Sword & Rune skill artwork. 5 columns × 2 rows; row-major atlas. */
+#sr-growth-preview .sr-art{display:block;width:40px;height:40px;border-radius:inherit;background-image:url("./skill-icons-atlas.png");background-repeat:no-repeat;background-size:500% 200%;background-color:#101817}
+#sr-growth-preview .sr-node[data-tier="awakening"] .sr-art{width:48px;height:48px}
+#sr-growth-preview .sr-detail-icon .sr-art{width:36px;height:36px;border-radius:5px}
+#sr-growth-preview .sr-node.locked .sr-art{filter:saturate(.52) brightness(.61)}
+#sr-growth-preview .sr-art[data-skill="origin"]{background-position:0% 0%}
+#sr-growth-preview .sr-art[data-skill="strike"]{background-position:25% 0%}
+#sr-growth-preview .sr-art[data-skill="guard"]{background-position:50% 0%}
+#sr-growth-preview .sr-art[data-skill="rune"]{background-position:75% 0%}
+#sr-growth-preview .sr-art[data-skill="rush"]{background-position:100% 0%}
+#sr-growth-preview .sr-art[data-skill="fort"]{background-position:0% 100%}
+#sr-growth-preview .sr-art[data-skill="burst"]{background-position:25% 100%}
+#sr-growth-preview .sr-art[data-skill="blade"]{background-position:50% 100%}
+#sr-growth-preview .sr-art[data-skill="warden"]{background-position:75% 100%}
+#sr-growth-preview .sr-art[data-skill="arcane"]{background-position:100% 100%}
 </style>
 <script>
 (() => {
@@ -128,7 +144,7 @@
  function makeNodes(){
    skills.forEach(s=>{
      const b=document.createElement('button');b.type='button';b.className='sr-node cursor-interaction';b.style.left=s.x+'%';b.style.top=s.y+'%';
-     b.dataset.id=s.id;b.dataset.kind=activeIds.has(s.id)?'active':'passive';b.dataset.tier=s.type.includes('각성')?'awakening':s.id==='origin'?'origin':'standard';b.innerHTML='<span class="sr-medal"><i data-lucide="'+s.icon+'" aria-hidden="true">'+glyphs[s.icon]+'</i></span><span class="sr-level"></span><span class="sr-node-label">'+s.name+'</span>';
+     b.dataset.id=s.id;b.dataset.kind=activeIds.has(s.id)?'active':'passive';b.dataset.tier=s.type.includes('각성')?'awakening':s.id==='origin'?'origin':'standard';b.innerHTML='<span class="sr-medal"><span class="sr-art" data-skill="'+s.id+'" aria-hidden="true"></span></span><span class="sr-level"></span><span class="sr-node-label">'+s.name+'</span>';
      b.addEventListener('click',()=>{selected=s.id;update();});nodesEl.appendChild(b);
    });
  }
@@ -150,7 +166,7 @@
    }
    const s=find(selected),l=level(s.id),can=ready(s)&&points>0&&l<s.max;
    $('type').textContent=s.type+' · '+(activeIds.has(s.id)?'액티브':'패시브');$('name').textContent=s.name;
-   $('detail-icon').innerHTML='<i data-lucide="'+s.icon+'" aria-hidden="true">'+glyphs[s.icon]+'</i>';
+   $('detail-icon').innerHTML='<span class="sr-art" data-skill="'+s.id+'" aria-hidden="true"></span>';
    $('status').textContent=l===s.max?'최대 레벨':!ready(s)?'잠김':l>0?'Lv. '+l:'습득 가능';
    $('desc').textContent=s.desc;$('effect').textContent=s.effect;
    $('learn').disabled=!can;$('learn').textContent=l===s.max?'습득 완료':!ready(s)?'잠겨 있음':points===0?'포인트 부족':l?'강화하기 · 1 포인트':'습득하기 · 1 포인트';
