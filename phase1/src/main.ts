@@ -13,7 +13,8 @@ import { isNewerSave, pickNewestSave } from './save';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
-  bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, loadBAssetPack } from './b-assets';
+  bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, bWorldBgData, bWorldBgKey, bWorldObjData,
+  loadBAssetPack, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys } from './b-assets';
 
 import bgField from '../../assets/bg-field-hd.webp?url';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
@@ -606,6 +607,8 @@ class GameScene extends Phaser.Scene {
   deferredOfflineMs = 0; deferredOfflineToken = 0;
   offlineSettlementOpen = false;
   enemyLoading = new Set<string>(); enemyFailed = new Set<string>();
+  bgImages = new Map<string, Phaser.GameObjects.Image>();
+  worldLoading = new Set<string>(); worldApplied = new Set<string>();
 
   constructor() { super('game'); }
 
@@ -644,6 +647,12 @@ class GameScene extends Phaser.Scene {
     };
     for (const [k, url] of Object.entries(imgs)) this.load.image(k, url);
     const startRegionId = regionAtY(this.save.y).id;
+    const startBg = bWorldBgData(startRegionId);
+    if (startBg) this.load.image(bWorldBgKey(startRegionId), startBg);
+    for (const tex of worldRegionTextureKeys(startRegionId)) {
+      const data = bWorldObjData(tex);
+      if (data) this.load.image(tex, data);
+    }
     for (const monster of Object.values(MONSTERS)) {
       if ((monster.regionId ?? 'meadow') !== startRegionId) continue;
       const data = bAssetData(`enemy:${monster.id}`);
@@ -1007,6 +1016,7 @@ class GameScene extends Phaser.Scene {
     });
   }
   loadRegionEnemies(regionId: string, neighbors = true): void {
+    this.loadWorldRegion(regionId);
     const ids = Object.values(MONSTERS)
       .filter(m => (m.regionId ?? 'meadow') === regionId).map(m => m.id);
     this.loadEnemyTextures(ids);
@@ -1016,6 +1026,69 @@ class GameScene extends Phaser.Scene {
       if (!next) continue;
       window.setTimeout(() => this.loadRegionEnemies(next.id, false), 1200);
     }
+  }
+  // r129: B안 world art per region. Legacy art shows first; when the
+  // region pack arrives, background/decor/POI textures swap to the exact
+  // registered originals (tint removed). Coordinates, colliders, POI IDs,
+  // labels, visibility, and handlers never change. Pack failure keeps
+  // the legacy art and never breaks the screen.
+  loadWorldRegion(regionId: string): void {
+    if (this.worldApplied.has(regionId) || this.worldLoading.has(regionId)) return;
+    this.worldLoading.add(regionId);
+    void Promise.all([loadBAssetPack(`world-${regionId}`),
+      loadBAssetPack('world-shared')]).then(() => {
+      const queue: Array<[string, string]> = [];
+      const bgData = bWorldBgData(regionId);
+      if (bgData && !this.textures.exists(bWorldBgKey(regionId))) {
+        queue.push([bWorldBgKey(regionId), bgData]);
+      }
+      for (const tex of worldRegionTextureKeys(regionId)) {
+        const data = bWorldObjData(tex);
+        if (data && !this.textures.exists(tex)) queue.push([tex, data]);
+      }
+      const finish = () => {
+        this.worldLoading.delete(regionId);
+        this.swapWorldRegion(regionId);
+      };
+      if (!queue.length) { finish(); return; }
+      for (const [key, data] of queue) this.load.image(key, data);
+      this.load.once(Phaser.Loader.Events.COMPLETE, finish);
+      if (!this.load.isLoading()) this.load.start();
+    });
+  }
+  swapWorldRegion(regionId: string): void {
+    const region = REGIONS.find(r => r.id === regionId);
+    if (!region) return;
+    const bgImg = this.bgImages.get(regionId);
+    if (bgImg && this.textures.exists(bWorldBgKey(regionId))) {
+      bgImg.setTexture(bWorldBgKey(regionId));
+      bgImg.setDisplaySize(WORLD_W, region.y1 - region.y0);
+      bgImg.clearTint();
+    }
+    for (const img of this.decor) {
+      if (!img.active || img.getData('isPoi') || img.getData('worldTex')) continue;
+      if (regionAtY(img.y).id !== regionId) continue;
+      const tex = worldDecorTexture(regionId, img.getData('legacyKey') as string);
+      if (!tex || !this.textures.exists(tex)) continue;
+      const h = (img.getData('objH') as number) || 100;
+      img.setTexture(tex);
+      img.setScale((h * 0.85) / img.height);
+      img.clearTint();
+      img.setData('worldTex', tex);
+    }
+    for (const poi of this.pois) {
+      if (poi.regionId !== regionId || poi.monsterId) continue;
+      if (poi.kind === 'npc' || poi.kind === 'boss' || poi.kind === 'monster') continue;
+      const tex = worldPoiTexture(regionId, poi.kind, poi.id);
+      if (!tex || !this.textures.exists(tex)) continue;
+      if (poi.sprite.getData('worldTex') === tex) continue;
+      const h = (poi.sprite.getData('poiH') as number) || 72;
+      poi.sprite.setTexture(tex);
+      poi.sprite.setScale((h * 0.85) / poi.sprite.height);
+      poi.sprite.clearTint();
+      poi.sprite.setData('worldTex', tex);
+    }
+    this.worldApplied.add(regionId);
   }
   heroAnim(state: AnimState): void {
     if (this.heroAnimState === state && (state === 'idle' || state === 'walk' || state === 'run')) return;
@@ -1065,6 +1138,7 @@ class GameScene extends Phaser.Scene {
     if (collideR > 0) this.add.ellipse(x, y - 4, collideR * 1.9, collideR * 0.55, 0x000000, 0.22).setDepth(y - 1);
     const img = this.add.image(x, y, key).setOrigin(0.5, 1);
     img.setScale((h * 0.85) / img.height); img.setDepth(y);
+    img.setData('legacyKey', key); img.setData('objH', h);
     this.decor.push(img); this.decorPts.push({ key, x, y });
     if (collideR > 0) this.obstacles.push({ x, y: y - 6, r: collideR });
     return img;
@@ -1088,6 +1162,8 @@ class GameScene extends Phaser.Scene {
         ? this.makeChar(spriteKey, x, y, Math.round(h * 0.88), ['idle', 'attack', 'hit', 'defeat'])
         : (this.addObj(spriteKey, x, y, h) as unknown as Phaser.GameObjects.Sprite);
     sprite.setDepth(y);
+    sprite.setData('isPoi', true); sprite.setData('poiKind', kind);
+    sprite.setData('poiId', opts.id); sprite.setData('poiH', h);
     if (!monsterDef && opts.tint) sprite.setTint(opts.tint);
     const lbl = this.addLabel(x, y + 4, label, kind === 'monster' || kind === 'boss' ? '#ffb3a3' : '#ffe9b0');
     if (kind === 'monster' || kind === 'boss') {
@@ -1121,6 +1197,7 @@ class GameScene extends Phaser.Scene {
     // ground: hand-painted field map as world base
     const bg = this.add.image(0, 0, 'bg-field').setOrigin(0, 0).setDepth(-1000);
     bg.setDisplaySize(WORLD_W, 2340);
+    this.bgImages.set('meadow', bg);
     // Phase 3 region terrain: one proportional crop per region (no mirrored seam)
     // r126: dedicated plates for Lv.200 regions (tint fallback retired).
     const regionBg: Record<string, [string, number?]> = { forest: ['bg-forest'], desert: ['bg-desert'], snow: ['bg-snow'],
@@ -1132,6 +1209,7 @@ class GameScene extends Phaser.Scene {
       const img = this.add.image(0, region.y0, tex).setOrigin(0, 0).setDepth(-1000);
       img.setDisplaySize(WORLD_W, region.y1 - region.y0);
       if (tint) img.setTint(tint);
+      this.bgImages.set(region.id, img);
     }
     const startRegion = regionAtY(this.save.y);
     this.cameras.main.setBounds(0, startRegion.y0, WORLD_W, startRegion.y1 - startRegion.y0);
@@ -1513,6 +1591,11 @@ class GameScene extends Phaser.Scene {
         enemyLoaded: Object.values(MONSTERS).filter(m => this.textures.exists(bEnemyTextureKey(m.id))).length,
         enemyLoading: [...this.enemyLoading], enemyFailed: [...this.enemyFailed],
         poiEnemyKeys: this.pois.filter(p => p.monsterId).map(p => p.sprite.getData('charKey')),
+        worldApplied: [...this.worldApplied],
+        worldBgKeys: [...this.bgImages.entries()].map(([id, img]) => `${id}:${img.texture.key}`),
+        worldDecor: this.decor.filter(d => d.getData('worldTex')).length,
+        worldPoi: this.pois.filter(pp => pp.sprite.getData('worldTex')).length,
+        decorTotal: this.decor.length,
       }),
       showBag: () => this.showBagPanel(),
     };
@@ -5670,7 +5753,8 @@ async function boot(): Promise<void> {
   // first field frame; other regions load lazily by pack. A pack failure
   // never blocks entry: legacy sprites/SVG remain as the fallback.
   await Promise.race([
-    Promise.all([loadBAssetPack('core'), loadBAssetPack(regionAtY(save.y).id)]),
+    Promise.all([loadBAssetPack('core'), loadBAssetPack(regionAtY(save.y).id),
+      loadBAssetPack(`world-${regionAtY(save.y).id}`), loadBAssetPack('world-shared')]),
     new Promise((resolve) => window.setTimeout(resolve, 25000)),
   ]);
   const size = gameSize();

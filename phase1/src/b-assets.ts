@@ -4,6 +4,7 @@
 // crop, filter, tint, compression, or substitution is applied. Only
 // display size, layering, and gauge clipping are done at runtime.
 import { B_ASSET_PACKS } from './b-asset-packs';
+import { WORLD_B_REGION_MAP, WORLD_B_SHARED_MAP } from './world-b-map';
 
 export const B_BAG_ASSET_BASE =
   'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/538baca6a70a48546b7b6e36bb1769d3c221ab01/art/bag-b-v1';
@@ -11,6 +12,8 @@ export const B_HUD_ASSET_BASE =
   'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/c83c8440e1a597a66747befc836925c12dd1268a/art/hud-b-v1';
 export const B_ENEMY_ASSET_BASE =
   'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/0bd1159e1a0a73d212dd2307a487a4b5322e319b/art/enemies-b-v1';
+export const B_WORLD_ASSET_BASE =
+  'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/be0e54449643a9ae356df59f9ccd3e391e76d302/art/world-b-v1';
 export { B_ASSET_PACKS };
 
 const PLACEHOLDER =
@@ -38,7 +41,7 @@ export function loadBAssetPack(name: string): Promise<boolean> {
   const promise = Promise.all(files.map((file) => new Promise<boolean>((resolve) => {
     const script = document.createElement('script');
     const timer = window.setTimeout(() => resolve(false), 30000);
-    script.src = `assets-b/${file}?v=128`;
+    script.src = `assets-b/${file}?v=129`;
     script.async = true;
     script.onload = () => { window.clearTimeout(timer); resolve(true); };
     script.onerror = () => { window.clearTimeout(timer); resolve(false); };
@@ -152,3 +155,47 @@ export const NAV_B_ICON: Record<string, string> = {
   quest: 'nav_quests',
   settings: 'nav_settings',
 };
+
+// r129: B안 world backgrounds/objects. Resolution follows the registered
+// manifest mapping rules exactly: decoration by region + legacy texture
+// key, POI art by region + POI kind, shared chest/portal/statue art, the
+// dungeon entrance and raid altar specials. Coordinates, colliders, POI
+// IDs, labels, and handlers are untouched; only the texture changes and
+// the per-instance legacy tint is removed for mapped originals.
+export const bWorldBgKey = (regionId: string): string => `world-b-bg-${regionId}`;
+export const bWorldBgData = (regionId: string): string | undefined =>
+  bAssetData(`world-bg:${regionId}`);
+export const bWorldObjData = (textureKey: string): string | undefined =>
+  bAssetData(`world:${textureKey}`);
+
+export function worldDecorTexture(regionId: string, legacyKey: string): string | null {
+  const groups = WORLD_B_REGION_MAP[regionId];
+  if (!groups) return null;
+  return groups.decoration?.[legacyKey]
+    ?? groups.special?.[legacyKey]
+    ?? groups.boundary?.[legacyKey]
+    ?? null;
+}
+
+export function worldPoiTexture(regionId: string, kind: string,
+                                poiId?: string): string | null {
+  const poi = WORLD_B_REGION_MAP[regionId]?.poi ?? {};
+  if (poiId === 'raid_altar') return poi.altar ?? null;
+  if (kind === 'dungeon') return poi.portal ?? WORLD_B_SHARED_MAP['prop-portal'] ?? null;
+  if (kind === 'portal') return poi.regionPortal ?? WORLD_B_SHARED_MAP['prop-portal'] ?? null;
+  if (kind === 'chest') return poi.chest ?? WORLD_B_SHARED_MAP['prop-chest'] ?? null;
+  if (kind === 'statue') return poi.statue ?? WORLD_B_SHARED_MAP['prop-statue'] ?? null;
+  if (kind === 'event') return poi.event ?? null;
+  if (kind === 'gather') return poi.gather ?? null;
+  return null;
+}
+
+export function worldRegionTextureKeys(regionId: string): string[] {
+  const keys = new Set<string>();
+  const groups = WORLD_B_REGION_MAP[regionId] ?? {};
+  for (const entries of Object.values(groups)) {
+    for (const tex of Object.values(entries)) keys.add(tex);
+  }
+  for (const tex of Object.values(WORLD_B_SHARED_MAP)) keys.add(tex);
+  return [...keys];
+}

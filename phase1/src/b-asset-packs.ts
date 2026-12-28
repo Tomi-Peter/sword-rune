@@ -122,5 +122,81 @@ export const B_ASSET_PACKS: Record<string, string[]> = {
     "enemies-trench-4.js",
     "enemies-trench-5.js",
     "enemies-trench-6.js"
+  ],
+  "world-canyon": [
+    "world-canyon-1.js",
+    "world-canyon-2.js",
+    "world-canyon-3.js",
+    "world-canyon-4.js"
+  ],
+  "world-citadel": [
+    "world-citadel-1.js",
+    "world-citadel-2.js",
+    "world-citadel-3.js"
+  ],
+  "world-desert": [
+    "world-desert-1.js",
+    "world-desert-2.js",
+    "world-desert-3.js"
+  ],
+  "world-dungeon": [
+    "world-dungeon-1.js",
+    "world-dungeon-2.js",
+    "world-dungeon-3.js",
+    "world-dungeon-4.js"
+  ],
+  "world-forest": [
+    "world-forest-1.js",
+    "world-forest-2.js",
+    "world-forest-3.js",
+    "world-forest-4.js"
+  ],
+  "world-forge": [
+    "world-forge-1.js",
+    "world-forge-2.js",
+    "world-forge-3.js"
+  ],
+  "world-meadow": [
+    "world-meadow-1.js",
+    "world-meadow-2.js",
+    "world-meadow-3.js",
+    "world-meadow-4.js",
+    "world-meadow-5.js"
+  ],
+  "world-plateau": [
+    "world-plateau-1.js",
+    "world-plateau-2.js",
+    "world-plateau-3.js"
+  ],
+  "world-ruins": [
+    "world-ruins-1.js",
+    "world-ruins-2.js",
+    "world-ruins-3.js",
+    "world-ruins-4.js"
+  ],
+  "world-shared": [
+    "world-shared-1.js",
+    "world-shared-2.js"
+  ],
+  "world-snow": [
+    "world-snow-1.js",
+    "world-snow-2.js",
+    "world-snow-3.js"
+  ],
+  "world-storm": [
+    "world-storm-1.js",
+    "world-storm-2.js",
+    "world-storm-3.js"
+  ],
+  "world-temple": [
+    "world-temple-1.js",
+    "world-temple-2.js",
+    "world-temple-3.js",
+    "world-temple-4.js"
+  ],
+  "world-trench": [
+    "world-trench-1.js",
+    "world-trench-2.js",
+    "world-trench-3.js"
   ]
 };

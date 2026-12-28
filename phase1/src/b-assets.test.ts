@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { ITEMS, MONSTERS } from './data';
+import { REGIONS } from './data';
 import {
   B_ASSET_PACKS, B_BAG_ASSET_BASE, B_ENEMY_ASSET_BASE, B_HUD_ASSET_BASE,
-  GRADE_B_FRAME, ITEM_B_ICON, bEnemyTextureKey,
+  B_WORLD_ASSET_BASE, GRADE_B_FRAME, ITEM_B_ICON, bEnemyTextureKey,
+  worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
 } from './b-assets';
 
 describe('B안 original asset integration mapping', () => {
@@ -10,6 +12,7 @@ describe('B안 original asset integration mapping', () => {
     expect(B_BAG_ASSET_BASE).toContain('/538baca6a70a48546b7b6e36bb1769d3c221ab01/art/bag-b-v1');
     expect(B_HUD_ASSET_BASE).toContain('/c83c8440e1a597a66747befc836925c12dd1268a/art/hud-b-v1');
     expect(B_ENEMY_ASSET_BASE).toContain('/0bd1159e1a0a73d212dd2307a487a4b5322e319b/art/enemies-b-v1');
+    expect(B_WORLD_ASSET_BASE).toContain('/be0e54449643a9ae356df59f9ccd3e391e76d302/art/world-b-v1');
   });
 
   it('maps every existing equipment definition without changing item data', () => {
@@ -35,5 +38,29 @@ describe('B안 original asset integration mapping', () => {
     for (const region of regions) expect(B_ASSET_PACKS[region]?.length).toBeGreaterThan(0);
     const files = Object.values(B_ASSET_PACKS).flat();
     expect(new Set(files).size).toBe(files.length);
+  });
+
+  it('maps B안 world art for all 13 regions by manifest rules', () => {
+    expect(REGIONS).toHaveLength(13);
+    const allTex = new Set<string>();
+    for (const region of REGIONS) {
+      expect(B_ASSET_PACKS[`world-${region.id}`]?.length).toBeGreaterThan(0);
+      // every region resolves its core decor and POI art
+      expect(worldDecorTexture(region.id, 'obj-rock')).toBeTruthy();
+      expect(worldDecorTexture(region.id, 'obj-pine')).toBeTruthy();
+      expect(worldPoiTexture(region.id, 'event')).toBeTruthy();
+      expect(worldPoiTexture(region.id, 'gather')).toBeTruthy();
+      expect(worldPoiTexture(region.id, 'statue')).toBeTruthy();
+      expect(worldPoiTexture(region.id, 'chest')).toBeTruthy();
+      expect(worldPoiTexture(region.id, 'portal')).toBeTruthy();
+      for (const tex of worldRegionTextureKeys(region.id)) allTex.add(tex);
+    }
+    expect(B_ASSET_PACKS['world-shared']?.length).toBeGreaterThan(0);
+    // 114 registered objects, each a unique texture key
+    expect(allTex.size).toBe(114);
+    expect(worldPoiTexture('dungeon', 'dungeon')).toBe('world-b-dungeon-portal');
+    expect(worldPoiTexture('temple', 'event', 'raid_altar')).toBe('world-b-temple-altar');
+    expect(worldDecorTexture('meadow', 'obj-lighthouse')).toBe('world-b-meadow-lighthouse');
+    expect(worldDecorTexture('citadel', 'obj-moon-crystal')).toBe('world-b-citadel-signature');
   });
 });
