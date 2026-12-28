@@ -159,7 +159,10 @@ body #modal:has(.bag2) .bagChip2::before{
 body #modal:has(.bag2) .bagChip2::after{
   content:"";position:absolute;inset:-3px 0;
 }
-body #modal:has(.bag2) .bagGridWrap{padding:0}
+/* Restore pre-unification cell width (58px @360, 64px @390): the common
+   body padding widened cells 58->60.4px. 6px inline inset on the grid
+   wrap only; header/chips/footer stay on the common geometry. */
+body #modal:has(.bag2) .bagGridWrap{padding:0 6px}
 /* Footer = common action row; gradient fallback so buttons never render
    as bare text when the B button art has not loaded yet. */
 body #modal:has(.bag2) .bagAutoRow{
