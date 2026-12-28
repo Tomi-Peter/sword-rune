@@ -1,0 +1,128 @@
+{
+  "url": "https://tomi-peter.github.io/sword-rune/?r=135",
+  "deploy_sha": "ed71654d5451adbacec41799d0fe2b1d2c182ae4",
+  "checks": {
+    "sw v135 cache": {
+      "pass": true,
+      "detail": "{'controller': True, 'script': 'http://127.0.0.1:42309/sw.js', 'caches': ['sword-rune-v135']}"
+    },
+    "fixture items": {
+      "pass": true,
+      "detail": "64"
+    },
+    "hud nav overflow": {
+      "pass": true,
+      "detail": "{'lv': 'Lv.14', 'nav': ['모험', '캐릭터', '가방', '동료', '퀘스트', '설정'], 'overflowX': 0, 'broken': 0}"
+    },
+    "bag layout": {
+      "pass": true,
+      "detail": "{'cells': 68, 'headH': 44, 'border': '8px', 'pad': '1px 2px 0px', 'scrollH': 1409, 'clientH': 538, 'overflowX': 0}"
+    },
+    "bag scroll": {
+      "pass": true,
+      "detail": "{'top': 871, 'max': 871}"
+    },
+    "filter operates": {
+      "pass": true,
+      "detail": "before=68 after=68 {'menu': False, 'text': '토미 · 검사\\nLv.14\\n전투력 59,987\\n6,361,474\\n39,366\\n새벽 초원 · 권장 1-10\\n자동사냥 ON\\n안개숲으로 이동해 숲의 고대 엔트 처치\\n모험\\n캐릭터\\n가방\\n동료\\n퀘스트\\n설정\\n가방\\n장비 64 · 물약 28\\n✕\\n전체\\n▾\\n전투력순\\n⇅\\n전체\\n✓\\n무기\\n투구\\n갑옷\\n신발\\n반지\\n목걸이\\n물약\\n×12\\n체력 물약\\n×8\\n마나 물약\\nLv.20\\n상급 체력 물약\\n'}"
+    },
+    "sort operates": {
+      "pass": true,
+      "detail": "등급순⇅"
+    },
+    "popup open": {
+      "pass": true,
+      "detail": "{'open': True, 'btns': ['✕', '강화', '장착', '분해 (+84)']}"
+    },
+    "enhance transition": {
+      "pass": true,
+      "detail": "changed=['g54'] gold 6361474->6329474"
+    },
+    "equip transition": {
+      "pass": true,
+      "detail": "{'weapon': 'g11', 'helmet': 'g35', 'armor': 'g23', 'boots': 'g47', 'ring': 'g55', 'necklace': 'g63'}->{'weapon': 'g11', 'helmet': 'g35', 'armor': 'g23', 'boots': 'g47', 'ring': 'g54', 'necklace': 'g63'}"
+    },
+    "decompose transition": {
+      "pass": true,
+      "detail": "64->63"
+    },
+    "save reconnect": {
+      "pass": true,
+      "detail": "{'before': {'level': 14, 'gold': 6329474, 'items': 63, 'equipped': {'weapon': 'g11', 'helmet': 'g35', 'armor': 'g23', 'boots': 'g47', 'ring': 'g54', 'necklace': 'g63'}}, 'after': {'level': 14, 'gold': 6329474, 'items': 63, 'equipped': {'weapon': 'g11', 'helmet': 'g35', 'armor': 'g23', 'boots': 'g47', 'ring': 'g54', 'necklace': 'g63'}}}"
+    },
+    "console errors 0": {
+      "pass": true,
+      "detail": "[]"
+    }
+  },
+  "fails": [],
+  "errors": [],
+  "service_worker": {
+    "controller": true,
+    "script": "http://127.0.0.1:42309/sw.js",
+    "caches": [
+      "sword-rune-v135"
+    ]
+  },
+  "hud": {
+    "lv": "Lv.14",
+    "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+    ],
+    "overflowX": 0,
+    "broken": 0
+  },
+  "bag": {
+    "cells": 68,
+    "headH": 44,
+    "border": "8px",
+    "pad": "1px 2px 0px",
+    "scrollH": 1409,
+    "clientH": 538,
+    "overflowX": 0
+  },
+  "save": {
+    "before": {
+      "level": 14,
+      "gold": 6329474,
+      "items": 63,
+      "equipped": {
+        "weapon": "g11",
+        "helmet": "g35",
+        "armor": "g23",
+        "boots": "g47",
+        "ring": "g54",
+        "necklace": "g63"
+      }
+    },
+    "after": {
+      "level": 14,
+      "gold": 6329474,
+      "items": 63,
+      "equipped": {
+        "weapon": "g11",
+        "helmet": "g35",
+        "armor": "g23",
+        "boots": "g47",
+        "ring": "g54",
+        "necklace": "g63"
+      }
+    }
+  },
+  "method": "Live index/sw downloaded via curl, SHA-256 verified identical to prepared r135 files, then identical bytes served locally for Playwright mobile QA (direct browser tunnel to github.io blocked in this environment).",
+  "live_hashes": {
+    "index.html": "6b1187d384f4fca2d8f69795c9982fd782a2fb9d0e048cfe938d9941024e2e16",
+    "sw.js": "d6e79e9294b3abeef65bf9a43d5e68f5c1b2cc40fe5fac6f76e755c2dcc09b72"
+  },
+  "not_tested": [
+    "real-device address bar/rotation/touch",
+    "Design Freeze independent verifier",
+    "ChatGPT independent QA",
+    "mockup art live render"
+  ]
+}
