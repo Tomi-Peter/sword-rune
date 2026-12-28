@@ -5,7 +5,7 @@ sha = sys.argv[1]  # commit containing parts/
 js = next((ROOT/'dist/assets').glob('index-*.js')).read_text()
 css = next((ROOT/'dist/assets').glob('index-*.css')).read_text()
 # split JS into 8 parts (base64-safe plain text chunks)
-n = 8; size = (len(js)+n-1)//n
+n = 16; size = (len(js)+n-1)//n
 (QA/'parts').mkdir(exist_ok=True)
 for i in range(n):
     (QA/'parts'/f'part{i+1}.txt').write_text(js[i*size:(i+1)*size])
@@ -20,7 +20,7 @@ const apply=()=>{const reg=window.__SR_B_ASSETS__||{};
 await Promise.all([1,2,3,4,5,6,7,8,9,10].map(i=>new Promise(r=>{const s=document.createElement('script');s.src=PROD+'assets-b/core-'+i+'.js?v=130';s.onload=r;s.onerror=r;document.head.appendChild(s);})));
 apply();setInterval(apply,1000);
 const base='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/PARTSSHA/phase1/qa/ui-unified/parts/';
-let code='';for(let i=1;i<=8;i++){code+=await(await fetch(base+'part'+i+'.txt')).text();}
+let code='';for(let i=1;i<=16;i++){code+=await(await fetch(base+'part'+i+'.txt')).text();}
 const s=document.createElement('script');s.type='module';s.textContent=code;document.body.appendChild(s);apply();})();
 </script>""".replace('PARTSSHA', sha)
 html = re.sub(r'<script type="module"[^>]*></script>', loader, html)
