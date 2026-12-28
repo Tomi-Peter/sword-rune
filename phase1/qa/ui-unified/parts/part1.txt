@@ -4446,4 +4446,4 @@ return new `+this.key+`();
  * @author       Richard Davey <rich@phaser.io>
  * @copyright    2013-2025 Phaser Studio Inc.
  * @license      {@link https://opensource.org/licenses/MIT|MIT License}
- */var f=t(9674),v=t(83419),o=t(31884),r=t(95643),n=t(95540),e=t(72699),s=t(68287),a=t(26099),i=new v({Extends:s,Mixins:[o.Bounce,o.Collision,o.Force,o.Friction,o.Gravity,o.Mass,o.Sensor,o.SetBody,o.Sleep,o.Static,o.Transform,o.Velocity,e],initialize:function(l,A,u,d,g,m){r.call(this,l.scene,"Sprite"),this._crop=this.resetCropObject(),this.anims=new f(this),this.setTexture(d,g),this.setSizeToFrame(),this.setOrigin(),this.world=l,this._tempVec2=new a(A,u);var p=n(m,"shape",null);p?
+ */var f=t(9674),v=t(83419),o=t(31884),r=t(95643),n=t(95540),e=t(72699),s=t(68287),a=t(26099),i=new v({Extends:s,Mixins:[o.Bounce,o.Collision,o.Force,o.Friction,o.Gravity,o.Mass,o.Sensor,o.SetBody,o.Sleep,o.Static,o.Transform,o.Velocity,e],initialize:function(l,A,u,d,g,m){r.call(this,l.scene,"Sprite"),this._crop=this.resetCropObject(),this.anims=new f(this),this.setTexture(d,g),this.setSizeToFrame(),this.setOrigin(),this.world=l,this._tempVec2=new a(A,u);var p=n(m,"shape",null);p?this.s
