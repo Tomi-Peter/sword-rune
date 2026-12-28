@@ -1,0 +1,297 @@
+/* Sword & Rune — common UI CSS (design/ui-unified-css-v1 candidate).
+   One authoritative token set + opt-in sr-* primitives, mapped onto the
+   existing standard menus (character / bag / party / quest / settings).
+   Bag shell (inset navy header, gold close, cream panel) is the visual
+   standard. No global reset, no !important, B-art/data/save unchanged.
+   Proposed ui-metrics.json values are NOT approved for runtime; only the
+   fixed requirements (360x674 / 360x730 / 390x844, touch 44, overflow 0)
+   and already-approved bag measurements are applied here. */
+:root{
+  --sr-navy-top:#2c3d66; --sr-navy-bottom:#1e2a4a; --sr-ink:#4a3510;
+  --sr-ink-muted:#7a5c1e; --sr-cream:#fffaf0; --sr-cream-end:#f3e3b8;
+  --sr-gold:#e9b949; --sr-brass:#b98a2e; --sr-line:rgba(138,109,47,.38);
+  --sr-radius-shell:26px; --sr-radius-header:14px; --sr-radius-card:12px;
+  --sr-space:8px; --sr-gap:6px; --sr-touch:44px;
+  --sr-header-h:44px; --sr-title-size:16px; --sr-body-size:13px;
+  --sr-tab-h:38px; --sr-tab-size:12.5px; --sr-action-size:12.5px;
+  --sr-row-gap:2px; --sr-col-gap:5px; --sr-item-name-size:11px;
+  --sr-item-name-line:1.25;
+}
+/* ---- opt-in primitives (design common-ui.css, runtime copy) ---- */
+.sr-ui{color:var(--sr-ink)}
+.sr-ui,.sr-ui *,.sr-ui *::before,.sr-ui *::after{box-sizing:border-box}
+.sr-ui .sr-menu{min-width:0;min-height:0;max-width:100%;display:flex;flex-direction:column;gap:var(--sr-gap);padding:var(--sr-space);border:2px solid var(--sr-navy-bottom);border-radius:var(--sr-radius-shell);background:linear-gradient(180deg,var(--sr-cream),var(--sr-cream-end))}
+.sr-ui .sr-menu__header{flex:0 0 auto;min-height:var(--sr-header-h);min-width:0;display:flex;align-items:center;gap:var(--sr-gap);border-radius:var(--sr-radius-header);padding:0 10px;background:linear-gradient(180deg,var(--sr-navy-top),var(--sr-navy-bottom));color:#fff8e6}
+.sr-ui .sr-menu__title{flex:1 1 auto;min-width:0;margin:0;font-size:var(--sr-title-size);font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.sr-ui .sr-menu__badge{flex:0 1 auto;max-width:48%;border:1.5px solid var(--sr-gold);border-radius:999px;color:var(--sr-gold);font-size:11px;font-weight:800;line-height:1.25;padding:1px 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sr-ui .sr-close{flex:0 0 var(--sr-touch);width:var(--sr-touch);height:var(--sr-touch);min-width:var(--sr-touch);display:grid;place-items:center;position:relative;border:0;padding:0;background:none;color:#5a3d08;font-family:inherit;font-size:15px;font-weight:900;line-height:1;cursor:pointer}
+.sr-ui .sr-close::before{content:"";width:34px;height:34px;position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #c9932b;background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--sr-gold) 62%,#c9932b)}
+.sr-ui .sr-close>span{position:relative;z-index:1}
+.sr-ui .sr-menu__body{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding:0 2px}
+.sr-ui .sr-menu__footer{flex:0 0 auto;min-width:0;padding-top:var(--sr-gap);border-top:1px solid var(--sr-line);display:flex;gap:var(--sr-gap)}
+.sr-ui .sr-menu__footer>*{flex:1 1 0;min-width:0}
+.sr-ui .sr-tabs{display:flex;gap:5px;flex:0 0 auto}
+.sr-ui .sr-tabs>*{flex:1 1 0;min-width:0}
+.sr-ui .sr-action{display:inline-flex;justify-content:center;align-items:center;gap:4px;min-width:0;min-height:var(--sr-touch);border:1.5px solid var(--sr-brass);border-radius:999px;padding:4px 8px;background:linear-gradient(180deg,#fffef7,#f7e7bb);color:var(--sr-ink);font-family:inherit;font-size:var(--sr-action-size);font-weight:800;text-align:center;line-height:1.25;word-break:keep-all;cursor:pointer}
+.sr-ui .sr-action[data-variant="gold"]{background:linear-gradient(180deg,#ffe89a,var(--sr-gold));color:#4a2c05}
+.sr-ui .sr-action[aria-selected="true"],.sr-ui .sr-action[aria-pressed="true"]{background:linear-gradient(180deg,var(--sr-navy-top),var(--sr-navy-bottom));border-color:var(--sr-gold);color:#fff8e6}
+.sr-ui .sr-action:disabled{cursor:not-allowed;background:#e9dfc8;color:#6b5a36;border-color:#b8a67e;opacity:.72}
+.sr-ui .sr-card{min-width:0;padding:7px 8px;border:1.5px solid var(--sr-line);border-radius:var(--sr-radius-card);background:rgba(255,250,235,.72)}
+.sr-ui .sr-section-title{font-size:13px;line-height:1.3;font-weight:800;margin:6px 0 4px;color:var(--sr-ink)}
+.sr-ui .sr-numeric{font-variant-numeric:tabular-nums}
+.sr-ui .sr-skill-canvas{background:radial-gradient(ellipse at 50% 30%,#263434,#111719 70%);color:#e5dfd0;border-radius:var(--sr-radius-card)}
+
+/* ---- runtime mapping: one shell for every standard menu ---- */
+/* Same modal box as the approved bag/character (top clears the HUD Lv
+   badge, bottom clears the 6-menu nav). Dialogs and the map keep their
+   specialized geometry. */
+body #modal:not(.modal-dialog):not(.mapModal){
+  top:calc(53.25px + env(safe-area-inset-top));
+  bottom:calc(82px + env(safe-area-inset-bottom));
+  left:8px;right:8px;height:auto;max-height:none;transform:none;
+  border-radius:var(--sr-radius-shell);
+}
+/* Inset navy header, identical to the bag header (44px, radius 14). */
+body #modal:not(.modal-dialog) #modalHead{
+  flex:0 0 auto;min-height:var(--sr-header-h);height:var(--sr-header-h);
+  margin:6px 6px 0;padding:0 4px 0 10px;gap:var(--sr-gap);
+  display:flex;align-items:center;box-sizing:border-box;
+  background:linear-gradient(180deg,var(--sr-navy-top),var(--sr-navy-bottom));
+  border-bottom:0;border-radius:var(--sr-radius-header);color:#fff8e6;
+}
+body #modal:not(.modal-dialog) #modalTitle{
+  flex:1 1 auto;min-width:0;margin:0;font-size:var(--sr-title-size);
+  font-weight:800;line-height:1.2;color:#fff8e6;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+/* Gold close: 34px visual, 44x44 touch (bag .bagX standard). */
+body #modal:not(.modal-dialog) #modalClose{
+  position:relative;flex:0 0 var(--sr-touch);width:var(--sr-touch);
+  height:var(--sr-touch);min-width:var(--sr-touch);border:0;padding:0;
+  background:none;color:#5a3d08;font-size:15px;font-weight:900;
+  font-family:inherit;cursor:pointer;isolation:isolate;
+}
+body #modal:not(.modal-dialog) #modalClose::before{
+  content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;
+  transform:translate(-50%,-50%);border-radius:50%;z-index:-1;
+  border:2px solid #c9932b;
+  background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--sr-gold) 60%,#d9a83e);
+}
+body #modal:not(.modal-dialog) #modalClose::after{content:"";position:absolute;inset:0}
+/* One body rhythm for every menu, bag included. */
+body #modal:not(.modal-dialog) #modalBody{
+  padding:6px 8px 8px;font-size:var(--sr-body-size);
+}
+body #modal:has(.heroG3) #modalBody{padding:6px 8px 2px}
+/* Tabs: one visual height/size everywhere; ::after keeps 44px touch. */
+body #modal .tabs{gap:5px}
+body #modal .tabBtn{
+  min-height:var(--sr-tab-h);height:var(--sr-tab-h);
+  font-size:var(--sr-tab-size);border-radius:10px;padding:0 4px;
+}
+body #modal .tabBtn.active{
+  background:linear-gradient(180deg,var(--sr-navy-top),var(--sr-navy-bottom));
+  border-color:var(--sr-gold);color:#fff8e6;
+}
+/* Cards and primary buttons share radius/padding/type. */
+body #modal .card:not(.wideRow):not(.stat){
+  border:1.5px solid var(--sr-line);border-radius:var(--sr-radius-card);
+  background:rgba(255,250,235,.72);padding:7px 8px;
+}
+body #modal .bigBtn{
+  min-height:var(--sr-touch);font-size:13.5px;border-radius:999px;
+  padding:5px 12px;word-break:keep-all;
+}
+
+/* ---- bag compact rows: horizontal layout untouched, vertical only ----
+   Root cause of the excess up/down space: every name reserved two lines
+   (min-height:2.6em), including empty slots. Rows are now content-sized:
+   short names take one line, long names wrap to two, empty slots reserve
+   no name space. Column count/width/gap (5 / 1fr / 5px) unchanged. */
+body #modal:has(.bag2) .bag2 .invGrid{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-auto-rows:max-content;align-content:start;align-items:start;
+  row-gap:var(--sr-row-gap);column-gap:var(--sr-col-gap);
+}
+body #modal:has(.bag2) .bag2 .invCell .nm{
+  min-height:0;margin-top:0;max-height:calc(2em * var(--sr-item-name-line));
+  font-size:var(--sr-item-name-size);line-height:var(--sr-item-name-line);
+  overflow-wrap:anywhere;word-break:keep-all;
+}
+body #modal:has(.bag2) .bag2 .invEmpty .nm{display:none}
+/* Bag shell unification (user: bag did not match other menus).
+   Root cause: bag hid the common #modalHead and used its own bag2Head
+   inside a second border-image frame, so head/body/chips/footer all sat
+   6px further in and 3px lower than character/party/quest/settings,
+   close visual was 30px vs 34px, chips 44/36px·12px vs tabs 38px·12.5px.
+   Fix only the bag shell to the common geometry; 5-column horizontal
+   layout, row-gap reduction and long-name wrapping are preserved. */
+body #modal:has(.bag2) .bag2{
+  border:0;border-image:none;padding:0;gap:var(--sr-gap);
+}
+body #modal:has(.bag2) .bag2Head{
+  height:var(--sr-header-h);min-height:var(--sr-header-h);
+  margin:0 -2px;padding:0 4px 0 10px;gap:var(--sr-gap);
+  border-radius:var(--sr-radius-header);box-sizing:border-box;
+}
+body #modal:has(.bag2) .bag2Title{
+  font-size:var(--sr-title-size);font-weight:800;line-height:1.2;gap:0;
+}
+body #modal:has(.bag2) .bag2Title img{display:none}
+body #modal:has(.bag2) .bag2Count{
+  font-size:11px;font-weight:800;line-height:1.25;padding:1px 7px;
+  border:1.5px solid var(--sr-gold);border-radius:999px;color:var(--sr-gold);
+}
+body #modal:has(.bag2) .bag2Head .bagX{
+  flex:0 0 var(--sr-touch);width:var(--sr-touch);height:var(--sr-touch);
+  font-size:15px;
+}
+body #modal:has(.bag2) .bag2Head .bagX::before{width:34px;height:34px}
+/* Filter/sort = tab row: 38px visual, 12.5px, radius 10, 44px touch. */
+body #modal:has(.bag2) .bagChips2{gap:5px}
+body #modal:has(.bag2) .bagChip2{
+  height:var(--sr-tab-h);min-height:var(--sr-tab-h);
+  font-size:var(--sr-tab-size);font-weight:800;padding:0 8px;
+}
+body #modal:has(.bag2) .bagChip2::before{
+  inset:0;border-radius:10px;border:1.5px solid var(--sr-brass);
+}
+body #modal:has(.bag2) .bagChip2::after{
+  content:"";position:absolute;inset:-3px 0;
+}
+/* Restore pre-unification cell width (58px @360, 64px @390): the common
+   body padding widened cells 58->60.4px. 6px inline inset on the grid
+   wrap only; header/chips/footer stay on the common geometry. */
+body #modal:has(.bag2) .bagGridWrap{padding:0 6px}
+/* Footer = common action row; gradient fallback so buttons never render
+   as bare text when the B button art has not loaded yet. */
+body #modal:has(.bag2) .bagAutoRow{
+  gap:var(--sr-gap);border-top:1px solid var(--sr-line);padding-top:var(--sr-gap);
+}
+body #modal:has(.bag2) .bagAutoRow button{
+  min-height:var(--sr-touch);height:var(--sr-touch);
+  border:1.5px solid var(--sr-brass);border-radius:999px;
+  background:linear-gradient(180deg,#fffef7,#f7e7bb);
+  font-size:var(--sr-action-size);font-weight:800;padding:4px 8px;
+}
+body #modal:has(.bag2) .bagAutoRow button.gold{
+  background:linear-gradient(180deg,#ffe89a,var(--sr-gold));color:#4a2c05;
+}
+
+@media (orientation:landscape) and (max-height:480px){
+  body #modal:not(.modal-dialog):not(.mapModal){
+    bottom:calc(68px + env(safe-area-inset-bottom));
+  }
+  body #modal:has(.bag2) .bag2 .invGrid{
+    grid-template-columns:repeat(10,minmax(0,52px));
+  }
+}
+
+/* ---- exhaustive audit fixes (all menus, computed-style deviations) ----
+   Standard = tokens above (approved bag shell): header 44/title 16/close
+   34 visual+44 touch, tab 38 visual/12.5/radius10 (+::after 44 touch),
+   action 44/12.5/radius999, card radius12/border1.5/padding7px 8px,
+   section 13/800, body 13, badge 11/1px 7px, secondary 11.
+   Specialized approved geometry kept: bag 5-col cell58, skill nodes,
+   HUD/nav art, map canvas, battle round buttons. */
+body #modal .heroG3 .tabBtn,body #modal .mapTabs .tabBtn{
+  height:var(--sr-tab-h);min-height:var(--sr-tab-h);
+  font-size:var(--sr-tab-size);border-radius:10px;padding:0 4px;
+}
+body #modal .tabBtn.active,body #modal .heroG3 .tabBtn.active{
+  background:linear-gradient(180deg,var(--sr-navy-top),var(--sr-navy-bottom));
+  border-color:var(--sr-gold);color:#fff8e6;
+}
+body #modal .tabBtn:disabled,body #modal .chip:disabled{opacity:.55;cursor:not-allowed}
+/* Skill subtabs / chips = tab spec (was 36px, radius 999, 12px). */
+body #modal .heroG3 .chip,body #modal .heroG3 .skillSubtabs .chip,
+body #modal .heroG3 .chipRow .chip{
+  height:var(--sr-tab-h);min-height:var(--sr-tab-h);
+  font-size:var(--sr-tab-size);border-radius:10px;padding:0 4px;
+}
+body #modal .heroG3 .chip.sel,body #modal .heroG3 .chip.active{
+  background:linear-gradient(180deg,var(--sr-navy-top),var(--sr-navy-bottom));
+  border-color:var(--sr-gold);color:#fff8e6;
+}
+/* Actions: one size everywhere (was 30-40px, 12-14px, radius 9-999). */
+body #modal .equipBtn,body #modal .g3Btn,body #modal .smallBtn,
+body #modal .dangerBtn,body #modal .mapDetail .bigBtn,
+body #modal .mapDetail .equipBtn{
+  min-height:var(--sr-touch);min-width:var(--sr-touch);
+  font-size:var(--sr-action-size);border-radius:999px;padding:4px 8px;
+  word-break:keep-all;
+}
+body #modal .bigBtn{font-size:var(--sr-action-size)}
+body #modal .equipBtn:disabled,body #modal .g3Btn:disabled,
+body #modal .bigBtn:disabled,body #modal .smallBtn:disabled{
+  opacity:.55;cursor:not-allowed;
+}
+/* Character compact action rows: 38px visual + ::after 44 touch, tab type. */
+body #modal .heroG3 .skillHead .g3Btn,body #modal .heroG3 .growthGrid .g3Btn{
+  height:var(--sr-tab-h);min-height:var(--sr-tab-h);font-size:var(--sr-tab-size);
+}
+body #modal .heroG3 .conceptBottom .g3Btn{
+  height:var(--sr-touch);min-height:var(--sr-touch);font-size:var(--sr-action-size);
+}
+body #modal .heroG3 .prereqRow{font-size:var(--sr-action-size);min-height:var(--sr-touch)}
+/* Cards / rows: one radius, border, padding, body type (was radius
+   10/12/20, border 1.5/2.5, padding 3-10px, font 12-14px). */
+body #modal .card,body #modal .itemRow,body #modal .questCard,
+body #modal .compCard,body #modal .mapDetail{
+  border:1.5px solid var(--sr-line);border-radius:var(--sr-radius-card);
+  padding:7px 8px;font-size:var(--sr-body-size);
+}
+body #modal .questCard{border-left:4px solid var(--sr-gold)}
+body #modal .heroG3 .stat{
+  border:1.5px solid var(--sr-line);border-radius:var(--sr-radius-card);padding:5px 8px;
+}
+body #modal .secT,body #modal .heroG3 .secT{
+  font-size:13px;font-weight:800;line-height:1.3;margin:6px 0 4px;color:var(--sr-ink);
+}
+/* Badges: one type/padding (was 10.5-11px, 1px 8px). */
+body #modal .badge,body #modal .heroG3 .badge,body .pbadge{
+  font-size:11px;font-weight:800;line-height:1.25;padding:1px 7px;border-radius:999px;
+}
+body #modal .heroG3 .spChip{font-size:11px;padding:1px 7px;border-width:1.5px}
+/* Bag popup = common popup: close visual 34 (was 30), title 16,
+   secondary 11, stats card radius12, actions 44/12.5. */
+.popcard .dx::before,.popcard #itemSheetClose::before{width:34px;height:34px}
+body .pname{font-size:var(--sr-title-size);line-height:1.2}
+.psub{font-size:11px;line-height:1.25}
+body .pstats{border-radius:var(--sr-radius-card);padding:7px 8px;font-size:12.5px}
+body .pbtns button{min-height:var(--sr-touch);font-size:var(--sr-action-size)}
+.bag2 .setDetail{font-size:11px;line-height:1.4}
+body .bagChips2 .fmenu{border:1.5px solid var(--sr-brass);border-radius:var(--sr-radius-card);padding:5px;gap:5px}
+body .bagChips2 .fmenu button{font-size:var(--sr-action-size);border-radius:10px;min-height:var(--sr-touch)}
+/* Confirm dialog = common popup type/actions (was 48px/14px). */
+body .bagConfirm h2{font-size:var(--sr-title-size);line-height:1.2}
+body .bagConfirm .rows{font-size:var(--sr-body-size);line-height:1.5}
+body .bagConfirm .btns button{min-height:var(--sr-touch);font-size:var(--sr-action-size)}
+body #modal.modal-dialog #modalTitle{font-size:var(--sr-title-size)}
+/* Settings rows + inputs: 44 touch, body type, card radius. */
+body #modal .setRow{min-height:var(--sr-touch);padding:7px 8px;font-size:var(--sr-body-size)}
+body #modal .onlineInput{
+  height:var(--sr-touch);font-size:var(--sr-body-size);
+  border:1.5px solid var(--sr-brass);border-radius:var(--sr-radius-card);padding:0 8px;
+}
+/* Toast: common badge/pill type (battle variant same type). */
+#toast{font-size:var(--sr-body-size);padding:6px 14px;border:1.5px solid var(--sr-gold);border-radius:999px}
+body.battle #toast{font-size:var(--sr-action-size);padding:6px 14px}
+
+/* Audit-after re-render fixes: dialog close = common 44 touch (was 34),
+   objective card = common card radius/padding (was 22px/12px 14px),
+   popup note = secondary 11px (was 10.5px). */
+body #modal.modal-dialog #modalClose{width:44px;height:44px;min-width:44px;min-height:44px}
+body #modal .objectiveCard{border-radius:var(--sr-radius-card);padding:7px 8px}
+body .pnote{font-size:11px;line-height:1.35}
+
+/* PR #17 hold fix: short-label actions rendered as circles because the
+   common action spec set min-width:44px + height:44px + radius:999px, so
+   2-char labels (균형/공격/지원/영입, ON/OFF) became 44x44 discs.
+   Keep the existing navy/gold art; only give short actions a capsule
+   minimum width and wider inline padding. */
+body #modal .equipBtn[data-aimode],body #modal .equipBtn[data-recruit],
+body #modal .equipBtn.setBtn{
+  min-width:72px;padding:4px 14px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
