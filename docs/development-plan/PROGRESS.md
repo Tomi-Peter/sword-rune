@@ -770,3 +770,17 @@
 - 원본 무변경: 핀 고정 커밋 WebP 11종 SHA-256/bytes 로컬·브라우저 11/11 일치, 재제작·틴트·크롭·대체 없음. 기존 43프레임 베이크(10상태, scale 0.75, origin(0.5,1), 솜이 좌향 flip 예외) 재현, 주인공 70/동료 전투 62/솜이 전투 40px.
 - 자동 QA 51/51 PASS FAIL 0: 8종 fixture·동료 0~3·사방향/대각 이동·flip·경계/카메라·전투 진입/종료·공격/마법/스킬/피격/회피/승리/패배·1×/3×·13지역 테마·메뉴/프로필/HUD/ATB·320/360/390/412/430+가로 오버플로/콘솔 에러 0. 증거 PNG/WebM은 바이너리라 로컬 evidence/ 보관. 상세 [CHARACTER_PROTOTYPE_QA.md](CHARACTER_PROTOTYPE_QA.md).
 - NOT_TESTED: 실기기, 13지역 실제 배경 위 렌더, 적/물약/도망/30회 반복/장시간(전투 QA 범위), 세이브 호환, Visual QA 점수. 상태 IMPLEMENTED, 자체 합격 선언 아님 — Tomi G3 명시 승인 전 G4 통합/G5 배포 금지.
+
+### 2026-12-28 — Muse: 전투 QA r131 운영 배포 (Tomi 승인, 캐릭터 미포함)
+- Tomi 승인 범위: 전투 QA 배포 + 캐릭터 G4 통합 후보까지. 캐릭터 운영 배포는 별도 승인 전 금지.
+- 배포: develop 후보 `8c073a6fd1d2cee38263c7f20acd568b15d5fc52`를 r131로 빌드, SW 캐시 `sword-rune-v131` 상향(develop `55560b080cc9068514db4f7a567201707269dd79`), gh-pages `88c8e40bc55a8932ec9ed82b1a056e3bc376484e` (index.html+sw.js만 변경, 에셋 청크/팩 r130과 해시 동일). 라이브 https://tomi-peter.github.io/sword-rune/?r=131 응답 확인, gh-pages index blob `073443fb151a82e79ac85c4cd00b2b7312b3fbde`/sw blob `df50993a9d34330f1a6882328976be115dbb1516` 로컬 빌드와 일치.
+- 캐릭터 신규 에셋 11종 base64가 배포본에 없음(absent 11/11), 기존 캐릭터 에셋 유지 확인.
+- 배포 전 QA: 단위 97/97, 빌드 성공, `qa_battle_qa_r131.py deploy-r131 regions,hud,skill` FAIL 0 (13지역/HUD 60/스킬 색상, 콘솔·요청 실패 0). 기존 후보 검증(반복 32/32, 자동사냥 1x·3x 각 120초, 필드전투 103, 쿨다운 203) 유지. 상세 [QA_BATTLE_QA_R131](qa/reports/QA_BATTLE_QA_R131_20261228.md).
+- NOT_TESTED: 실기기 터치/FPS/사운드/PWA, ChatGPT/Tomi 독립 검증. IMPLEMENTED이며 VERIFIED 아님, 릴리스 BLOCKED 유지.
+
+### 2026-12-28 — Muse: 캐릭터 G4 통합 후보 구현 (develop 전용, 배포 없음)
+- 후보: develop `0af55bf458e2f5286691ba58cf9c535d70d27cac`, `phase1/src/main.ts`만 수정 + `phase1/qa_character_g4.py`/`phase1/qa/character-g4/` 증거. gh-pages/라이브 r131 무변경, 캐릭터 배포 미실행.
+- 승인 원본 `36c11f9f3a360a4f4ac2588634fefc1703b782a2` WebP 11종 바이트 무변경(SHA 11/11), 여성 4종 legacy 키 매핑, 동료 3종 교체, 마을 리아 `comp-ria` 재사용(안내자 NPC `npc-girl` 유지), 동료 진형 주인공 직업 일치 수정. 기존 ID/43프레임/flip(솜이 좌향 예외)/세이브 스키마 무변경.
+- 외형 선택: `APPEARANCE_SELECTION_PLAN.md`가 문서상 승인 요청 상태라 UI/`SaveState.appearance` 미구현. 남성 4종은 신규 키 등록만(진입점 없음), 승인 시 UI/세이브 추가 필요.
+- QA 51/51 PASS FAIL 0: 해시/번들 11/11, 텍스처 치수·43프레임×11, 직업 4종/HUD 초상, flip, 전투 진입, 세이브 재접속 호환(appearance 필드 없음), 뷰포트 5종 오버플로 0, 콘솔/요청 실패 0. 단위 97/97, 전투 회귀 HUD+스킬 FAIL 0. 상세 [CHARACTER_G4_QA.md](CHARACTER_G4_QA.md).
+- NOT_TESTED: 실기기, 독립 검증, 신규 스프라이트 장시간 자동사냥/보스전. 상태 IMPLEMENTED(후보), Tomi 캐릭터 배포 승인 대기.
