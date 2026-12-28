@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sword &amp; Rune — 상향 성장형 스킬트리</title>
+<style>html{background:#0c1113}body{margin:0;padding:12px 0;font-family:system-ui,-apple-system,sans-serif}.sr-preview-shell{min-height:calc(100vh - 24px)}</style>
+</head>
+<body>
+<div class="sr-preview-shell" id="sr-growth-preview">
+  <section class="sr-game" aria-label="Sword and Rune 특성 트리">
+    <header class="sr-top"><div><span class="sr-kicker">SWORD & RUNE</span><h2>특성</h2></div><div class="sr-points"><span class="sr-gem">◆</span><div><small>남은 포인트</small><strong id="sr-points">3</strong></div></div></header>
+    <div class="sr-sub"><span>검술 · 수호 · 룬</span><span id="sr-count">1 / 10 개방</span></div>
+    <div class="sr-tree" id="sr-tree">
+      <div class="sr-orbit sr-orbit-a"></div><div class="sr-orbit sr-orbit-b"></div>
+      <div class="sr-lines" id="sr-lines" aria-hidden="true"></div>
+      <div class="sr-nodes" id="sr-nodes"></div>
+    </div>
+    <div class="sr-kinds"><span><i class="sr-shape active"></i>액티브</span><span><i class="sr-shape passive"></i>패시브</span><span><i class="sr-shape awakening"></i>각성</span></div><div class="sr-legend"><span><i class="sr-dot learned"></i>습득</span><span><i class="sr-dot available"></i>습득 가능</span><span><i class="sr-dot locked"></i>잠김</span></div>
+    <div class="sr-detail" aria-live="polite">
+      <div class="sr-detail-head"><div id="sr-detail-icon" class="sr-detail-icon"></div><div class="sr-detail-title"><small id="sr-type"></small><h3 id="sr-name"></h3></div><span id="sr-status" class="sr-status"></span></div>
+      <p id="sr-desc"></p><div class="sr-effect" id="sr-effect"></div>
+      <button type="button" class="sr-learn cursor-interaction" id="sr-learn">습득하기</button>
+      <div class="sr-req" id="sr-req"></div>
+    </div>
+  </section>
+</div>
+<style>
+#sr-growth-preview {padding:12px;border-radius:14px;display:flex;justify-content:center;box-sizing:border-box}
+#sr-growth-preview *{box-sizing:border-box}
+#sr-growth-preview .sr-game{width:100%;max-width:410px;overflow:hidden;border:1px solid #47483e;border-radius:16px;background:#111719;color:#e5dfd0;font-family:system-ui,-apple-system,sans-serif;box-shadow:0 12px 28px #0004;}
+#sr-growth-preview .sr-top{display:flex;justify-content:space-between;align-items:center;padding:18px 17px 12px;background:linear-gradient(110deg,#1e2829,#151b1c);border-bottom:1px solid #3a413f}
+#sr-growth-preview .sr-kicker{font-family:Georgia,serif;letter-spacing:.19em;font-size:9px;color:#b69b69}
+#sr-growth-preview h2{font-size:25px;line-height:1.15;margin:4px 0 0;font-weight:650;letter-spacing:.03em}
+#sr-growth-preview .sr-points{display:flex;gap:9px;align-items:center;padding:8px 12px;border:1px solid #63543c;background:#29291f;border-radius:9px}
+#sr-growth-preview .sr-points small{display:block;color:#c5b799;font-size:10px;white-space:nowrap}
+#sr-growth-preview .sr-points strong{font-size:22px;color:#e9cf91;line-height:1.2}
+#sr-growth-preview .sr-gem{font-size:21px;color:#ebbf63;text-shadow:0 0 12px #e4a94465}
+#sr-growth-preview .sr-sub{display:flex;justify-content:space-between;padding:12px 16px 0;color:#97a09c;font-size:11px;letter-spacing:.04em}
+#sr-growth-preview .sr-tree{isolation:isolate;position:relative;width:100%;height:353px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#26343470 0%,transparent 58%),radial-gradient(circle at 15% 80%,#243d3a35 0%,transparent 42%);}
+#sr-growth-preview .sr-tree:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#b9b99e27 .6px,transparent .6px);background-size:17px 17px;mask-image:radial-gradient(ellipse,#000,transparent 80%);pointer-events:none}
+#sr-growth-preview .sr-orbit{position:absolute;top:50%;left:50%;width:78%;aspect-ratio:1;border:1px solid #74867d14;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#sr-growth-preview .sr-orbit-b{width:55%;border-style:dashed}
+#sr-growth-preview .sr-lines,#sr-growth-preview .sr-nodes{position:absolute;inset:0;pointer-events:none}
+#sr-growth-preview .sr-line{height:2px;position:absolute;transform-origin:left center;background:#3e4b48;opacity:.8}
+#sr-growth-preview .sr-line.path-ready{background:linear-gradient(90deg,#b79b61,#7d785b);opacity:1}
+#sr-growth-preview .sr-line.path-done{background:#e0be77;box-shadow:0 0 6px #dcb36c66;opacity:1}
+#sr-growth-preview .sr-node{position:absolute;transform:translate(-50%,-24px);pointer-events:auto;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;width:31%;color:#737e79;outline-offset:2px;border-radius:7px;font:inherit;white-space:nowrap;}
+#sr-growth-preview .sr-node .sr-medal{position:relative;display:grid;place-items:center;width:48px;height:48px;line-height:1;border:1px solid #4b5853;box-shadow:inset 0 0 0 3px #101719;background:radial-gradient(circle,#283432,#1a2222);border-radius:50%;color:#798780;transition:.15s}
+#sr-growth-preview .sr-medal i,#sr-growth-preview .sr-detail-icon i{font-style:normal;font-size:23px;}
+#sr-growth-preview .sr-node .sr-medal svg{width:23px;height:23px;stroke-width:1.5px}
+#sr-growth-preview .sr-node .sr-node-label{font-size:11px;font-weight:550;margin-top:4px;background:#111719d9;border-radius:3px;padding:0 4px;line-height:15px}
+#sr-growth-preview .sr-node .sr-level{position:absolute;top:-5px;right:calc(50% - 25px);background:#323d39;color:#b8c3bc;padding:1px 4px;font-size:9px;border-radius:5px;border:1px solid #526059;line-height:10px}
+#sr-growth-preview .sr-node.learned .sr-medal{color:#f2d693;border-color:#c2a36a;background:radial-gradient(circle,#6b5633,#322b20);box-shadow:0 0 14px #cfa45a35,inset 0 0 0 3px #1c211b;}
+#sr-growth-preview .sr-node.learned{color:#e1c88d}
+#sr-growth-preview .sr-node.learned .sr-level{background:#4e412d;color:#f6d995;border-color:#867048}
+#sr-growth-preview .sr-node.available .sr-medal{color:#c7dccd;border-color:#a49b77;background:radial-gradient(circle,#43584f,#26312b);box-shadow:inset 0 0 0 3px #16201b}
+#sr-growth-preview .sr-node.available{color:#e2d9c1}
+#sr-growth-preview .sr-node.selected .sr-medal:after{content:"";position:absolute;inset:-5px;border:1px solid #e6ca85;border-radius:50%;box-shadow:0 0 10px #dfbb6b54}
+#sr-growth-preview .sr-node[data-tier="awakening"]{transform:translate(-50%,-29px)}
+#sr-growth-preview .sr-node[data-tier="awakening"] .sr-medal{width:58px;height:58px;border-radius:16px;border:2px solid #8e7951;background:radial-gradient(circle,#3a3b2e,#242823);box-shadow:inset 0 0 0 3px #151c1a,0 0 9px #b79b6130;}
+#sr-growth-preview .sr-node[data-tier="awakening"] .sr-medal:before{content:"";position:absolute;inset:4px;border:1px solid #9d895754;border-radius:11px;pointer-events:none}
+#sr-growth-preview .sr-node[data-tier="awakening"] .sr-medal svg{width:27px;height:27px}
+#sr-growth-preview .sr-node[data-tier="awakening"] .sr-level{right:calc(50% - 30px)}
+#sr-growth-preview .sr-node[data-tier="awakening"] .sr-node-label{color:#c4b48c;}
+#sr-growth-preview .sr-node[data-tier="awakening"].learned .sr-medal{background:radial-gradient(circle,#877044,#3d3021);border-color:#f0cf86;color:#ffe6ac;box-shadow:0 0 16px #d5ad5470,inset 0 0 0 3px #201c16}
+#sr-growth-preview .sr-node[data-tier="awakening"].selected .sr-medal:after{border-radius:19px}
+#sr-growth-preview .sr-node[data-tier="origin"] .sr-medal{width:48px;height:48px}
+#sr-growth-preview .sr-node:active .sr-medal{scale:.95}
+#sr-growth-preview .sr-kinds{display:flex;justify-content:center;gap:16px;margin:0 12px 9px;color:#d2cfbf;font-size:11px}
+#sr-growth-preview .sr-kinds span{display:flex;align-items:center;gap:6px}
+#sr-growth-preview .sr-shape{width:12px;height:12px;border:1px solid #aab5a5;background:#35423b;display:inline-block}
+#sr-growth-preview .sr-shape.active{border-radius:3px}
+#sr-growth-preview .sr-shape.passive{border-radius:50%}
+#sr-growth-preview .sr-shape.awakening{border:2px solid #c4a76b;border-radius:4px;background:#4a4030}
+#sr-growth-preview .sr-node[data-kind="active"] .sr-medal{border-radius:11px}
+#sr-growth-preview .sr-node[data-kind="active"].selected .sr-medal:after{border-radius:15px}
+#sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"] .sr-medal{border-radius:50%}
+#sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"] .sr-medal:before{border-radius:50%}
+#sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"].selected .sr-medal:after{border-radius:50%}
+#sr-growth-preview .sr-legend{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 12px 13px;color:#a4aca4;font-size:11px}
+#sr-growth-preview .sr-legend span{display:flex;align-items:center;gap:5px}
+#sr-growth-preview .sr-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#43514b;border:1px solid #5a6b62}
+#sr-growth-preview .sr-dot.learned{background:#d5b46d;border-color:#e4c786}
+#sr-growth-preview .sr-dot.available{background:#9db4a3;border-color:#d7e7d6}
+#sr-growth-preview .sr-detail{padding:15px 15px 12px;border-top:1px solid #62604b;background:linear-gradient(135deg,#222b29,#1b2222);min-height:196px}
+#sr-growth-preview .sr-detail-head{display:flex;align-items:center;gap:10px}
+#sr-growth-preview .sr-detail-icon{display:grid;place-items:center;background:#34433c;border:1px solid #817655;border-radius:8px;color:#ddd1a6;width:44px;height:44px;flex:none}
+#sr-growth-preview .sr-detail-icon svg{width:25px;height:25px;stroke-width:1.5}
+#sr-growth-preview .sr-detail-title{flex:1;min-width:0}
+#sr-growth-preview .sr-detail-title small{display:block;color:#b8aa87;font-size:10px;letter-spacing:.06em}
+#sr-growth-preview h3{font-size:19px;line-height:1.25;margin:2px 0 0;color:#e9e3d5;font-weight:650}
+#sr-growth-preview .sr-status{font-size:11px;color:#c7d9c9;white-space:nowrap}
+#sr-growth-preview .sr-detail p{color:#c0c8bf;font-size:13px;margin:12px 0 6px;line-height:1.45}
+#sr-growth-preview .sr-effect{font-size:13px;color:#c8dbad;margin-bottom:12px;font-weight:600}
+#sr-growth-preview .sr-learn{width:100%;border:1px solid #c3a46a;border-radius:7px;padding:11px;background:linear-gradient(180deg,#ddc285,#b79551);color:#1b2119;min-height:44px;font:600 14px system-ui}
+#sr-growth-preview .sr-learn:disabled{background:#37413d;border-color:#515e55;color:#a0aaa1;cursor:not-allowed}
+#sr-growth-preview .sr-req{font-size:11px;margin-top:8px;color:#9ba69e;text-align:center;min-height:16px}
+@media (max-width:360px){#sr-growth-preview{padding:4px}#sr-growth-preview .sr-tree{height:341px}#sr-growth-preview .sr-legend{gap:11px}#sr-growth-preview .sr-node .sr-node-label{font-size:11px}}
+#sr-growth-preview .sr-node[data-kind="active"][data-tier="awakening"] .sr-medal{border-radius:13px}
+#sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"] .sr-medal{border-radius:50%}
+#sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"] .sr-medal:before{border-radius:50%}
+#sr-growth-preview .sr-node[data-kind="passive"][data-tier="awakening"].selected .sr-medal:after{border-radius:50%}
+</style>
+<script>
+(() => {
+ const root=document.getElementById('sr-growth-preview'), tree=root.querySelector('#sr-tree'), nodesEl=root.querySelector('#sr-nodes'), linesEl=root.querySelector('#sr-lines');
+ if(!root||!tree||!nodesEl) return;
+ const skills=[
+ {id:'origin',x:50,y:84,name:'전사의 의지',icon:'swords',type:'기본 특성',max:1,desc:'모든 성장의 시작점입니다.',effect:'공격력 +5%'},
+ {id:'strike',x:18,y:61,name:'예리한 칼날',icon:'sword',type:'검술 · 공격',max:2,pre:'origin',desc:'검의 날을 더욱 날카롭게 다듬습니다.',effect:'단계당 공격력 +8%'},
+ {id:'guard',x:50,y:61,name:'철벽',icon:'shield',type:'수호 · 방어',max:2,pre:'origin',desc:'적의 공격을 견딜 수 있는 방어 태세를 익힙니다.',effect:'단계당 방어력 +10%'},
+ {id:'rune',x:82,y:61,name:'룬 각인',icon:'sparkles',type:'룬 · 주문',max:2,pre:'origin',desc:'무기에 룬의 힘을 새깁니다.',effect:'단계당 룬 피해 +10%'},
+ {id:'rush',x:15,y:38,name:'연속 베기',icon:'zap',type:'검술 · 공격',max:1,pre:'strike',desc:'검을 빠르게 휘둘러 연속으로 공격합니다.',effect:'공격 속도 +12%'},
+ {id:'fort',x:50,y:38,name:'불굴의 힘',icon:'heart-pulse',type:'수호 · 방어',max:1,pre:'guard',desc:'전투 중 버틸 수 있는 생명력을 강화합니다.',effect:'최대 HP +15%'},
+ {id:'burst',x:85,y:38,name:'룬 폭발',icon:'flame',type:'룬 · 주문',max:1,pre:'rune',desc:'저장한 룬 에너지를 폭발시킵니다.',effect:'룬 피해 +20%'},
+ {id:'blade',x:18,y:12,name:'검의 경지',icon:'axe',type:'검술 · 각성',max:1,pre:'rush',desc:'검술의 한계를 넘어 강력한 일격을 가합니다.',effect:'치명타 피해 +30%'},
+ {id:'warden',x:50,y:12,name:'강철 수호',icon:'shield-check',type:'수호 · 각성',max:1,pre:'fort',desc:'위기 상황에서 자신을 지키는 수호막을 생성합니다.',effect:'HP 30% 이하 시 보호막 발동'},
+ {id:'arcane',x:82,y:12,name:'고대의 룬',icon:'wand-sparkles',type:'룬 · 각성',max:1,pre:'burst',desc:'오래된 룬의 진정한 힘을 해방합니다.',effect:'룬 재사용 대기시간 -20%'}
+ ];
+ const activeIds=new Set(['rush','burst','blade','arcane']);
+ let selected='strike',points=3; const levels={origin:1};
+ const $=id=>root.querySelector('#sr-'+id);
+ const level=id=>levels[id]||0, find=id=>skills.find(s=>s.id===id);
+ const glyphs={'swords':'⚔','sword':'†','shield':'⛨','sparkles':'✧','zap':'ϟ','heart-pulse':'♥','flame':'♨','axe':'⚒','shield-check':'⛨','wand-sparkles':'✦'};
+ const ready=s=>!s.pre||level(s.pre)>0;
+ function icons(){}
+ function makeNodes(){
+   skills.forEach(s=>{
+     const b=document.createElement('button');b.type='button';b.className='sr-node cursor-interaction';b.style.left=s.x+'%';b.style.top=s.y+'%';
+     b.dataset.id=s.id;b.dataset.kind=activeIds.has(s.id)?'active':'passive';b.dataset.tier=s.type.includes('각성')?'awakening':s.id==='origin'?'origin':'standard';b.innerHTML='<span class="sr-medal"><i data-lucide="'+s.icon+'" aria-hidden="true">'+glyphs[s.icon]+'</i></span><span class="sr-level"></span><span class="sr-node-label">'+s.name+'</span>';
+     b.addEventListener('click',()=>{selected=s.id;update();});nodesEl.appendChild(b);
+   });
+ }
+ function drawLines(){
+   linesEl.innerHTML='';const w=tree.clientWidth,h=tree.clientHeight;
+   skills.filter(s=>s.pre).forEach(s=>{
+     const p=find(s.pre),x1=w*p.x/100,y1=h*p.y/100,x2=w*s.x/100,y2=h*s.y/100;
+     const d=document.createElement('div');d.className='sr-line'+(level(s.id)>0?' path-done':ready(s)?' path-ready':'');
+     d.style.left=x1+'px';d.style.top=y1+'px';d.style.width=Math.hypot(x2-x1,y2-y1)+'px';d.style.transform='rotate('+Math.atan2(y2-y1,x2-x1)+'rad)';linesEl.appendChild(d);
+   });
+ }
+ function update(){
+   $('points').textContent=points;$('count').textContent=skills.filter(s=>level(s.id)>0).length+' / '+skills.length+' 개방';
+   for(const b of nodesEl.children){
+      const s=find(b.dataset.id),state=level(s.id)>0?'learned':ready(s)?'available':'locked';
+      b.className='sr-node cursor-interaction '+state+(selected===s.id?' selected':'');
+      b.setAttribute('aria-pressed',selected===s.id);b.setAttribute('aria-label',s.name+', '+(activeIds.has(s.id)?'액티브':'패시브')+', '+level(s.id)+'/'+s.max+' '+(state==='learned'?'습득':state==='available'?'습득 가능':'잠김'));
+      b.querySelector('.sr-level').textContent=level(s.id)+'/'+s.max;
+   }
+   const s=find(selected),l=level(s.id),can=ready(s)&&points>0&&l<s.max;
+   $('type').textContent=s.type+' · '+(activeIds.has(s.id)?'액티브':'패시브');$('name').textContent=s.name;
+   $('detail-icon').innerHTML='<i data-lucide="'+s.icon+'" aria-hidden="true">'+glyphs[s.icon]+'</i>';
+   $('status').textContent=l===s.max?'최대 레벨':!ready(s)?'잠김':l>0?'Lv. '+l:'습득 가능';
+   $('desc').textContent=s.desc;$('effect').textContent=s.effect;
+   $('learn').disabled=!can;$('learn').textContent=l===s.max?'습득 완료':!ready(s)?'잠겨 있음':points===0?'포인트 부족':l?'강화하기 · 1 포인트':'습득하기 · 1 포인트';
+   $('req').textContent=!ready(s)?'선행 특성: '+find(s.pre).name+' Lv. 1 필요':l===s.max?'모든 레벨을 습득했습니다.':'레벨 '+l+' / '+s.max;
+   drawLines();icons();
+ }
+ $('learn').addEventListener('click',()=>{const s=find(selected);if(ready(s)&&points>0&&level(s.id)<s.max){levels[s.id]=level(s.id)+1;points--;update();}});
+ makeNodes();update();new ResizeObserver(drawLines).observe(tree);
+})();
+</script>
+</body>
+</html>
