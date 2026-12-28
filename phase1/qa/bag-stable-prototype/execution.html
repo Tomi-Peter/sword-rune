@@ -44,14 +44,11 @@ filter:drop-shadow(0 10px 18px rgba(20,30,60,.35));padding:0 2px;overflow:hidden
 .mhead .cnt{font-size:11.5px;font-weight:900;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .xbtn{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold2);background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 60%,var(--gold2));color:#5a3d08;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit}
 .fixed{flex:0 0 auto;padding:8px 4px 0}
-.equip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.slot{position:relative;aspect-ratio:1/1;min-width:0;background:none;border:0;cursor:pointer;padding:0}
-.slot::after{content:'';position:absolute;inset:-4px}
-.slot .frame,.thumb .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.slot .ic,.thumb .ic{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;pointer-events:none}
+.thumb .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.thumb .ic{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;pointer-events:none}
 .plus{position:absolute;top:1px;right:2px;z-index:2;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:999px;font-size:9.5px;font-weight:900;padding:0 5px;line-height:15px;font-variant-numeric:tabular-nums}
 /* 터치 결함 수정: 분류 드롭다운(기존 아이콘)+정렬 버튼 한 줄, 각 44px 이상 */
-.chips{position:relative;display:flex;flex-wrap:nowrap;gap:6px;margin:8px 0 7px;align-items:stretch}
+.chips{position:relative;display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 7px;align-items:stretch}
 .chip{min-width:44px;min-height:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;white-space:nowrap;border-radius:999px;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb);font-size:13px;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit}
 .chip img{width:24px;height:24px;object-fit:contain;flex:0 0 auto}
 .chip .caret{font-size:11px;color:#8a5f10}
@@ -108,7 +105,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .nav .nav-label{position:relative;z-index:2;display:block;line-height:1.15}
 .nav div.on{color:#fff;transform:translateY(-2px)}
 @media (max-width:340px){.pill{min-width:92px}.pill .inner{font-size:11px}.nameplate .nm{font-size:11.5px}.dbtns button,.autoRow button{font-size:12px;padding:2px}.dname{font-size:13.5px}.cell .nm{font-size:10px}.setRow{font-size:10.5px}}
-@media (max-height:680px){.modal{border-width:14px}.equip{max-width:260px;margin:0 auto;width:100%}
+@media (max-height:680px){.modal{border-width:14px}
 .fixed{padding-top:5px}.chips{margin:5px 0 5px}
 .gridwrap{min-height:0}.detail{padding-top:5px}.dsub{font-size:10.5px}
 .dbtns button,.autoRow button{min-height:44px}.setRow{margin-top:3px}.avatar{width:46px;height:46px;flex-basis:46px}
@@ -119,7 +116,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .detail{grid-column:2;grid-row:2/4;border-top:0;border-left:2.5px solid var(--line);align-content:start;padding:5px 4px;row-gap:4px}
 .detail .dname{font-size:13.5px}.detail .dsub{font-size:10px;line-height:1.25}.detail .dstat{font-size:11px}
 .detail .setRow{font-size:10.5px;flex-wrap:nowrap}.detail .setRow button{padding:0 8px}
-.equip{max-width:300px;margin:0 auto;width:100%}
 
 .setRow{flex-wrap:wrap}}
 </style></head><body>
@@ -143,7 +139,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <section class="modal" id="modal" aria-label="가방 안정화 프로토타입">
   <div class="mhead"><h1><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_bag.png" alt="">가방<span class="cnt" id="cnt"></span></h1><button class="xbtn" id="closeBtn" aria-label="가방 닫기">✕</button></div>
   <div class="fixed">
-    <div class="equip" id="equip" aria-label="장착 슬롯 6종 고정"></div>
     <div class="chips" id="chips" aria-label="필터 정렬 고정"></div>
   </div>
   <div class="gridwrap" id="gridwrap" aria-label="아이템 목록 스크롤 영역"><div class="grid" id="grid"></div></div>
@@ -177,7 +172,7 @@ const BASE=[
 const GRADES=[['gold','전설',5],['purple','영웅',4],['blue','희귀',3],['green','고급',2],['slate','일반',1]];
 const CATS=['weapon','helmet','armor','boots','ring','necklace'];
 const CAT_LABEL={weapon:'무기',helmet:'투구',armor:'갑옷',boots:'신발',ring:'반지',necklace:'목걸이',potion:'물약'};
-// 단일 상태: 장착 슬롯·체크·상세는 모두 equipped[cat]=uid 에서 파생 렌더링
+// 단일 상태: 목록 장착 체크·상세는 모두 equipped[cat]=uid 에서 파생 렌더링 (G1-06: 가방 상단 장착 슬롯 제거, 캐릭터 메뉴 6슬롯은 별도 화면 보존)
 const S={
   gold:6361474, essence:39366, hpPct:82, mpPct:64,
   items:Array.from({length:64},(_,i)=>{
@@ -196,7 +191,7 @@ const S={
   equipped:{weapon:0,helmet:5,armor:10,boots:15,ring:20,necklace:22},
   filter:'all',sort:'grade',selected:null,setOpen:false,
 };
-// 장착품 강화값 fixture (슬롯/체크/상세 동일 UID에서 표시)
+// 장착품 강화값 fixture (체크/상세 동일 UID에서 표시)
 [[0,10],[5,9],[10,10],[15,8],[20,7],[22,10]].forEach(([u,p])=>S.items[u].plus=p);
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('ko-KR');
@@ -212,16 +207,6 @@ function renderHud(){
   $('goldVal').textContent=fmt(S.gold);$('essVal').textContent=fmt(S.essence);
   $('hpFill').style.clipPath=`inset(0 ${100-S.hpPct}% 0 0)`;
   $('mpFill').style.clipPath=`inset(0 ${100-S.mpPct}% 0 0)`;
-}
-function renderEquip(){
-  $('equip').innerHTML=CATS.map(cat=>{
-    const x=byUid(S.equipped[cat]);
-    return `<button class="slot" data-slot="${cat}" aria-label="${CAT_LABEL[cat]} 장착 ${x.name} +${x.plus}">${layer(x,'gold')}<span class="plus">+${x.plus}</span></button>`;
-  }).join('');
-  document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{
-    const cat=b.dataset.slot;S.filter=S.filter===cat?'all':cat;S.selected=S.equipped[cat];
-    $('gridwrap').scrollTop=0;renderAll();
-  });
 }
 const FILTERS=[['all','전체'],['weapon','무기'],['helmet','투구'],['armor','갑옷'],['boots','신발'],['ring','반지'],['necklace','목걸이'],['potion','물약']];
 const FICON={weapon:'filter_weapon',helmet:'filter_helmet',armor:'filter_armor',boots:'filter_boots',ring:'filter_ring',necklace:'filter_necklace'};
@@ -249,7 +234,7 @@ function fitFilterMenu(){
   const modal=$('modal').getBoundingClientRect();
   const below=modal.bottom-btn.bottom-6, above=btn.top-modal.top-6;
   menu.style.top='';menu.style.bottom='';
-  if(below>=176){menu.style.maxHeight=Math.min(364,below)+'px';}
+  if(below>=176||below>=above){menu.style.maxHeight=Math.min(364,below)+'px';} // G1-06: 슬롯 제거로 위 공간이 줄면 더 넓은 아래로 연다
   else{menu.style.top='auto';menu.style.bottom='48px';menu.style.maxHeight=Math.max(48,Math.min(364,above))+'px';}
 }
 function visible(){
@@ -381,7 +366,7 @@ function act(a){
     return;
   }
 }
-function renderAll(){renderHud();renderEquip();renderChips();renderGrid();renderDetail();}
+function renderAll(){renderHud();renderChips();renderGrid();renderDetail();}
 $('closeBtn').onclick=()=>{$('modal').hidden=true;$('reopen').hidden=false;};
 $('reopen').onclick=()=>{$('modal').hidden=false;$('reopen').hidden=true;};
 document.querySelector('[data-nav="bag"]').onclick=()=>{$('modal').hidden=false;$('reopen').hidden=true;};
@@ -392,7 +377,8 @@ if(new URLSearchParams(location.search).has('qa')){
     equipped:{...S.equipped},potions:S.potions.map(p=>p.count),hp:S.hpPct,mp:S.mpPct});
   out.before=snap();
   out.cntText=$('cnt').textContent;
-  out.slotPlus=[...document.querySelectorAll('.slot .plus')].map(e=>e.textContent);
+  out.equipSlots=document.querySelectorAll('[data-slot]').length+(document.getElementById('equip')?1:0);
+  out.equippedUids={...S.equipped};
   out.equipChecks=document.querySelectorAll('.eqcheck').length;
   const gw=$('gridwrap');gw.scrollTop=400;
   const fixedTop=document.querySelector('.fixed').getBoundingClientRect().top;
@@ -426,10 +412,11 @@ if(new URLSearchParams(location.search).has('qa')){
   const ec=enhanceCost(target.plus),p0=target.plus,g1=S.gold,e1=S.essence;
   document.querySelector('[data-act="enhance"]').click();
   out.enhance={plus:target.plus,expected:p0+1,goldSpent:g1-S.gold,expectedGold:ec.gold,essSpent:e1-S.essence,expectedEss:ec.essence};
-  // 장착 상태 전이 + 슬롯/체크 동기화
+  // 장착 상태 전이 + 목록 체크 동기화 (상단 슬롯 없음)
   document.querySelector('[data-act="equip"]').click();
   out.equip={equippedUid:S.equipped.weapon,expected:target.uid,
-    slotPlus:document.querySelector('[data-slot="weapon"] .plus').textContent,expectedPlus:'+'+target.plus,
+    equipSlots:document.querySelectorAll('[data-slot]').length+(document.getElementById('equip')?1:0),
+    checkedUids:[...document.querySelectorAll('.cell')].filter(c=>c.querySelector('.eqcheck')).map(c=>+c.dataset.uid),
     checks:document.querySelectorAll('.eqcheck').length};
   // 분해 상태 전이
   pickFilter('all');
