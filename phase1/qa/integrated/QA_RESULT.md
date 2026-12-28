@@ -20,3 +20,14 @@
   deployed site via <base>. Loader pins raw.githubusercontent to the
   packs/parts commit. No cdn.jsdelivr references remain.
 - Builder: build_execution_integrated.py <packs-parts-sha>.
+- Verification (headless Chromium 360x674, raw-GitHub paths routed to the
+  exact local files, B-packs to local dist copy): title ready (r137,
+  art naturalWidth 780/246/420/243, overflowX 0), 159/159 assets
+  resolved, 모험 시작 click enters game (canvas), skill panel 30 nodes,
+  bag/party/settings nav active with modals open, page errors 0,
+  console errors 0, CDN requests 0, placeholder network requests 0.
+  Reassembled main/skill/loader pass node --check; every packed WebP
+  SHA-256 matches the dist source. Script: qa_execution_integrated.py.
+- NOT_TESTED: real device (htmlpreview + raw.githubusercontent on a
+  phone, touch, mobile network), 360x730/390x844 for this loader,
+  ChatGPT QA, Design Freeze verifier, Actions.
