@@ -1,0 +1,75 @@
+{
+  "360x674": {
+    "buttonText": "모험 시작",
+    "buttonDisabled": false,
+    "errorHidden": true,
+    "errorText": "",
+    "version": "r137-candidate",
+    "versionRightGap": 12,
+    "versionBottomGap": 8,
+    "versionFontSize": "11px",
+    "overflowX": 0,
+    "animations": {
+      "hero": "titleIdle",
+      "somi": "titleIdle",
+      "lighthouse": "titleLighthouseGlow",
+      "bg": "titleBgDrift"
+    },
+    "pageErrors": []
+  },
+  "360x730": {
+    "buttonText": "모험 시작",
+    "buttonDisabled": false,
+    "errorHidden": true,
+    "errorText": "",
+    "version": "r137-candidate",
+    "versionRightGap": 12,
+    "versionBottomGap": 8,
+    "versionFontSize": "11px",
+    "overflowX": 0,
+    "animations": {
+      "hero": "titleIdle",
+      "somi": "titleIdle",
+      "lighthouse": "titleLighthouseGlow",
+      "bg": "titleBgDrift"
+    },
+    "pageErrors": []
+  },
+  "390x844": {
+    "buttonText": "모험 시작",
+    "buttonDisabled": false,
+    "errorHidden": true,
+    "errorText": "",
+    "version": "r137-candidate",
+    "versionRightGap": 12,
+    "versionBottomGap": 8,
+    "versionFontSize": "11px",
+    "overflowX": 0,
+    "animations": {
+      "hero": "titleIdle",
+      "somi": "titleIdle",
+      "lighthouse": "titleLighthouseGlow",
+      "bg": "titleBgDrift"
+    },
+    "pageErrors": []
+  },
+  "failureInjection": {
+    "buttonText": "다시 시도",
+    "buttonDisabled": false,
+    "errorHidden": false,
+    "errorText": "에셋 로딩에 실패했습니다 (1개). 네트워크를 확인한 뒤 다시 시도해 주세요.",
+    "version": "r137-candidate",
+    "versionRightGap": 12,
+    "versionBottomGap": 8,
+    "versionFontSize": "11px",
+    "overflowX": 0,
+    "animations": {
+      "hero": "titleIdle",
+      "somi": "titleIdle",
+      "lighthouse": "titleLighthouseGlow",
+      "bg": "titleBgDrift"
+    },
+    "pageErrors": [],
+    "retryReloadedAndFailedAgain": true
+  }
+}

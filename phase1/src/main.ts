@@ -1,7 +1,18 @@
 import Phaser from 'phaser';
 import './character-g3.css';
 import './common-ui.css';
-import { SKILL_ICON_DATA } from './skill-icons';
+// Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
+// idle after title ready / on first skill-panel open, not in the boot bundle.
+let SKILL_ICON_DATA: Record<number, string> = {};
+let skillIconsPromise: Promise<void> | null = null;
+function loadSkillIcons(): Promise<void> {
+  if (!skillIconsPromise) {
+    skillIconsPromise = import('./skill-icons')
+      .then(m => { SKILL_ICON_DATA = m.SKILL_ICON_DATA; })
+      .catch(() => { skillIconsPromise = null; });
+  }
+  return skillIconsPromise;
+}
 import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rollDrop, Stats,
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
@@ -199,6 +210,50 @@ import propChestMoon from '../../assets/prop-chest-moon.webp?url';
     const img = document.getElementById(id) as HTMLImageElement | null;
     if (img && !img.src) { img.decoding = 'async'; img.src = url; }
   }
+}
+
+
+// Title loading state: start button shows real Phaser preload progress,
+// enables only after create() finishes, and offers retry on load failure.
+let titleLoadFailures = 0;
+function titleStartBtn(): HTMLButtonElement | null {
+  return document.getElementById('titleStart') as HTMLButtonElement | null;
+}
+function setTitleLoading(pct: number): void {
+  const btn = titleStartBtn(); if (!btn || btn.dataset.ready) return;
+  const v = Math.max(0, Math.min(100, Math.round(pct)));
+  btn.disabled = true;
+  btn.style.setProperty('--load-pct', `${v}%`);
+  btn.textContent = `로딩 중… ${v}%`;
+}
+function setTitleReady(): void {
+  const btn = titleStartBtn(); if (!btn) return;
+  if (titleLoadFailures > 0) { setTitleError(); return; }
+  btn.dataset.ready = '1';
+  btn.disabled = false;
+  btn.classList.remove('title-error');
+  btn.style.setProperty('--load-pct', '100%');
+  btn.textContent = '모험 시작';
+  const err = document.getElementById('titleError');
+  if (err) err.hidden = true;
+}
+function setTitleError(): void {
+  const btn = titleStartBtn(); if (!btn) return;
+  btn.dataset.ready = 'error';
+  btn.disabled = false;
+  btn.classList.add('title-error');
+  btn.textContent = '다시 시도';
+  btn.onclick = () => location.reload();
+  const err = document.getElementById('titleError');
+  if (err) {
+    err.hidden = false;
+    err.textContent = `에셋 로딩에 실패했습니다 (${titleLoadFailures}개). 네트워크를 확인한 뒤 다시 시도해 주세요.`;
+  }
+}
+{
+  const ver = document.getElementById('titleVersion');
+  if (ver) ver.textContent = __PATCH_VERSION__;
+  setTitleLoading(0);
 }
 
 const WORLD_W = 1560, WORLD_H = 16380; // Lv.200: 13 regions
@@ -644,6 +699,7 @@ class GameScene extends Phaser.Scene {
   bgImages = new Map<string, Phaser.GameObjects.Image>();
   worldLoading = new Set<string>(); worldApplied = new Set<string>();
   textureQueue: Array<{ queue: Array<[string, string]>; resolve: () => void }> = [];
+  deferredTextures: Array<[string, string]> = [];
   textureLoading = false;
 
   constructor() { super('game'); }
@@ -667,6 +723,7 @@ class GameScene extends Phaser.Scene {
   }
 
   preload(): void {
+    performance.mark('sr:preload-start');
     const imgs: Record<string, string> = {
       'bg-field': bgField, 'bg-forest': bgForest, 'bg-desert': bgDesert, 'bg-snow': bgSnow, 'bg-dungeon': bgDungeon, 'bg-canyon': bgCanyon, 'bg-ruins': bgRuins, 'bg-plateau': bgPlateau, 'hero-knight': heroKnight, 'hero-mage': heroMage, 'hero-guardian': heroGuardian,
       'hero-archer': heroArcher, 'hero-knight-m': heroKnightM, 'hero-mage-m': heroMageM, 'hero-guardian-m': heroGuardianM, 'hero-archer-m': heroArcherM, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
@@ -681,8 +738,38 @@ class GameScene extends Phaser.Scene {
       'foe-forest-wolf': foeForestWolf, 'foe-forest-shroom': foeForestShroom, 'boss-forest-ent': bossForestEnt, 'foe-forest-plant': foeForestPlant,
       'obj-moon-crystal': objMoonCrystal, 'obj-coral-pearl': objCoralPearl, 'obj-anvil': objAnvil, 'obj-storm-rod': objStormRod, 'obj-temple-pillar': objTemplePillar, 'prop-chest-moon': propChestMoon,
     };
-    for (const [k, url] of Object.entries(imgs)) this.load.image(k, url);
-    const startRegionId = regionAtY(this.save.y).id;
+    this.load.on(Phaser.Loader.Events.PROGRESS, (v: number) => setTitleLoading(v * 100));
+    this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, () => { titleLoadFailures++; });
+    // Perf: only title + hero/companions/objects + start-region art blocks
+    // title ready. Other regions' legacy foe/boss/bg textures (~5MB) load
+    // in the background after ready and swap into POIs/backgrounds in
+    // place (loadDeferredTextures); B-asset originals swap over them as
+    // before. Graphics bytes and gameplay are unchanged.
+    const startRegionId0 = regionAtY(this.save.y).id;
+    const regionBgKey: Record<string, string> = { meadow: 'bg-field', forest: 'bg-forest',
+      desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-canyon',
+      ruins: 'bg-ruins', plateau: 'bg-plateau', citadel: 'bg-citadel', trench: 'bg-trench',
+      forge: 'bg-forge', storm: 'bg-storm', temple: 'bg-temple' };
+    const critical = new Set<string>(['bg-field', regionBgKey[startRegionId0]]);
+    for (const m of Object.values(MONSTERS)) {
+      if ((m.regionId ?? 'meadow') !== startRegionId0) continue;
+      critical.add(m.sprite);
+      if (SPRITE_FALLBACK[m.sprite]) critical.add(SPRITE_FALLBACK[m.sprite]);
+    }
+    // Only the current class hero blocks ready; other heroes, decor and
+    // props arrive in the first deferred batches (seconds, behind title).
+    const heroKey: Record<string, string> = { swordsman: 'hero-knight', mage: 'hero-mage',
+      guardian: 'hero-guardian', archer: 'hero-archer' };
+    critical.add(heroKey[this.save.classId] ?? 'hero-knight');
+    critical.add('obj-lighthouse');
+    for (const [k, url] of Object.entries(imgs)) {
+      if (critical.has(k) || k === 'comp-ria' || k === 'comp-somi') {
+        this.load.image(k, url);
+      } else {
+        this.deferredTextures.push([k, url]);
+      }
+    }
+    const startRegionId = startRegionId0;
     const startBg = bWorldBgData(startRegionId);
     if (startBg) this.load.image(bWorldBgKey(startRegionId), startBg);
     for (const tex of worldRegionTextureKeys(startRegionId)) {
@@ -938,6 +1025,7 @@ class GameScene extends Phaser.Scene {
   // Frame textures are baked at runtime from the painted sprite (squash/stretch/
   // tilt/offset per frame) and played as real Phaser animations, lazily per key.
   ensureAnims(key: string, states: AnimState[]): void {
+    if (!this.textures.exists(key)) return; // deferred texture: bake on arrival, never bake __MISSING
     const src = this.textures.get(key).getSourceImage() as HTMLImageElement;
     if (!src || !src.width) return;
     const scale = key.startsWith('enemy-b-') ? 0.5 : 0.75; // B originals are 420px; bake at display-friendly size
@@ -986,11 +1074,14 @@ class GameScene extends Phaser.Scene {
   makeChar(rawKey: string, x: number, y: number, targetH: number,
            states: AnimState[] = ['idle', 'walk', 'run', 'attack', 'cast', 'skill', 'hit', 'dodge', 'victory', 'defeat']): Phaser.GameObjects.Sprite {
     const key = this.resolveSpriteKey(rawKey);
-    this.ensureAnims(key, states);
-    const sprite = this.add.sprite(x, y, `${key}-idle-f0`).setOrigin(0.5, 1);
+    void states; // lazy: non-idle states bake in playChar on first use
+    this.ensureAnims(key, ['idle']);
+    const frameReady = this.textures.exists(`${key}-idle-f0`);
+    const sprite = this.add.sprite(x, y, frameReady ? `${key}-idle-f0` : '__DEFAULT').setOrigin(0.5, 1);
+    if (!frameReady) sprite.setAlpha(0); // deferred: swapped in by loadDeferredTextures
     sprite.setData('charKey', key);
     this.fitChar(sprite, targetH);
-    sprite.play(`${key}-idle`);
+    if (frameReady) sprite.play(`${key}-idle`);
     return sprite;
   }
   playChar(sprite: Phaser.GameObjects.Sprite, state: AnimState, ignoreIfPlaying = true): void {
@@ -998,6 +1089,7 @@ class GameScene extends Phaser.Scene {
     if (!key || !sprite.active) return;
     this.ensureAnims(key, [state]);
     const animKey = `${key}-${state}`;
+    if (!this.anims.exists(animKey)) return; // deferred texture not arrived yet
     if (ignoreIfPlaying && sprite.anims.currentAnim?.key === animKey && sprite.anims.isPlaying) return;
     sprite.play(animKey);
   }
@@ -1048,6 +1140,63 @@ class GameScene extends Phaser.Scene {
       this.textureLoading = false;
     }
   }
+  // Perf: background-load deferred legacy textures in small batches after
+  // title ready, swapping each batch into waiting POIs/foes/backgrounds.
+  loadDeferredTextures(): void {
+    const rank = (k: string) => /^(obj-|prop-)/.test(k) ? 0
+      : /^(foe-|boss-)/.test(k) ? 1 : k.startsWith('bg-') ? 2 : 3;
+    const queue = this.deferredTextures.splice(0)
+      .sort((a, b) => rank(a[0]) - rank(b[0]));
+    if (!queue.length) return;
+    void (async () => {
+      for (let i = 0; i < queue.length; i += 16) {
+        const batch = queue.slice(i, i + 16);
+        await this.loadTexturesQueued(batch);
+        this.swapDeferredTextures(batch.map(([k]) => k));
+      }
+    })();
+  }
+  swapDeferredTextures(keys: string[]): void {
+    const wanted = new Set(keys);
+    const regionBgKey: Record<string, string> = { meadow: 'bg-field', forest: 'bg-forest',
+      desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-canyon',
+      ruins: 'bg-ruins', plateau: 'bg-plateau', citadel: 'bg-citadel', trench: 'bg-trench',
+      forge: 'bg-forge', storm: 'bg-storm', temple: 'bg-temple' };
+    for (const region of REGIONS) {
+      const legacy = regionBgKey[region.id];
+      const img = this.bgImages.get(region.id);
+      if (!img || !wanted.has(legacy) || !this.textures.exists(legacy)) continue;
+      if (img.texture.key === '__MISSING' || img.texture.key === '__DEFAULT') {
+        img.setTexture(legacy);
+        this.fitRegionBg(img, region);
+      }
+    }
+    const fixSprite = (sprite: Phaser.GameObjects.Sprite) => {
+      const key = sprite.getData('charKey') as string | undefined;
+      if (!key || !wanted.has(key) || !this.textures.exists(key)) return;
+      if (sprite.texture.key === `${key}-idle-f0`) return;
+      this.ensureAnims(key, ['idle']);
+      if (!this.textures.exists(`${key}-idle-f0`)) return;
+      sprite.setTexture(`${key}-idle-f0`);
+      this.fitChar(sprite, (sprite.getData('targetH') as number) || 64);
+      sprite.setAlpha(1);
+      this.playChar(sprite, 'idle', false);
+    };
+    for (const img of this.decor) {
+      const legacyKey = img.getData('legacyKey') as string | undefined;
+      if (!legacyKey || !wanted.has(legacyKey) || !this.textures.exists(legacyKey)) continue;
+      if (img.texture.key !== '__MISSING' && img.texture.key !== '__DEFAULT') continue;
+      img.setTexture(legacyKey);
+      img.setScale((((img.getData('objH') as number) || 100) * 0.85) / img.height);
+      img.setAlpha(1);
+    }
+    if (this.heroSprite) fixSprite(this.heroSprite);
+    if (this.pet) fixSprite(this.pet);
+    for (const f of this.followers) fixSprite(f.img);
+    for (const poi of this.pois) fixSprite(poi.sprite);
+    for (const foe of this.foes) fixSprite(foe.sprite);
+    for (const ally of this.allies) fixSprite(ally.sprite);
+  }
   loadEnemyTextures(ids: string[]): void {
     const missing = [...new Set(ids)].filter(id => MONSTERS[id]
       && !this.textures.exists(bEnemyTextureKey(id))
@@ -1079,11 +1228,11 @@ class GameScene extends Phaser.Scene {
       const key = bEnemyTextureKey(poi.monsterId);
       if (!this.textures.exists(key) || poi.sprite.getData('charKey') === key) continue;
       const targetH = (poi.sprite.getData('targetH') as number) || 64;
-      this.ensureAnims(key, ['idle', 'attack', 'hit', 'defeat']);
+      this.ensureAnims(key, ['idle']);
       poi.sprite.setData('charKey', key);
       poi.sprite.setTexture(`${key}-idle-f0`);
       this.fitChar(poi.sprite, targetH);
-      poi.sprite.clearTint();
+      poi.sprite.clearTint(); poi.sprite.setAlpha(1);
       this.playChar(poi.sprite, 'idle', false);
     }
     this.foes.forEach((foe, i) => {
@@ -1091,11 +1240,11 @@ class GameScene extends Phaser.Scene {
       const key = bEnemyTextureKey(foe.def.id);
       if (!this.textures.exists(key) || foe.sprite.getData('charKey') === key) return;
       const targetH = (foe.sprite.getData('targetH') as number) || 64;
-      this.ensureAnims(key, ['idle', 'attack', 'hit', 'defeat']);
+      this.ensureAnims(key, ['idle']);
       foe.sprite.setData('charKey', key);
       foe.sprite.setTexture(`${key}-idle-f0`);
       this.fitChar(foe.sprite, targetH);
-      foe.sprite.clearTint();
+      foe.sprite.clearTint(); foe.sprite.setAlpha(1);
       this.playChar(foe.sprite, 'idle', false);
       const img = document.querySelector(`#atb-foe-${i} .atbIcon`) as HTMLImageElement | null;
       if (img) img.src = bEnemySpriteUrl(foe.def.id);
@@ -1132,7 +1281,7 @@ class GameScene extends Phaser.Scene {
           if (poi.monsterId !== def.id) continue;
           if (poi.sprite.getData('charKey') !== key) continue;
           const targetH = (poi.sprite.getData('targetH') as number) || 64;
-          this.ensureAnims(def.sprite, ['idle', 'attack', 'hit', 'defeat']);
+          this.ensureAnims(def.sprite, ['idle']);
           poi.sprite.setData('charKey', def.sprite);
           poi.sprite.setTexture(`${def.sprite}-idle-f0`);
           this.fitChar(poi.sprite, targetH);
@@ -1306,7 +1455,7 @@ class GameScene extends Phaser.Scene {
       const h = (img.getData('objH') as number) || 100;
       img.setTexture(tex);
       img.setScale((h * 0.85) / img.height);
-      img.clearTint();
+      img.clearTint(); img.setAlpha(1);
       img.setData('worldTex', tex);
     }
     for (const poi of this.pois) {
@@ -1318,7 +1467,7 @@ class GameScene extends Phaser.Scene {
       const h = (poi.sprite.getData('poiH') as number) || 72;
       poi.sprite.setTexture(tex);
       poi.sprite.setScale((h * 0.85) / poi.sprite.height);
-      poi.sprite.clearTint();
+      poi.sprite.clearTint(); poi.sprite.setAlpha(1);
       poi.sprite.setData('worldTex', tex);
     }
     // R07: never mark applied while the B background is missing; the
@@ -1372,6 +1521,7 @@ class GameScene extends Phaser.Scene {
   addObj(key: string, x: number, y: number, h: number, collideR = 0): Phaser.GameObjects.Image {
     if (collideR > 0) this.add.ellipse(x, y - 4, collideR * 1.9, collideR * 0.55, 0x000000, 0.22).setDepth(y - 1);
     const img = this.add.image(x, y, key).setOrigin(0.5, 1);
+    if (!this.textures.exists(key)) img.setAlpha(0); // deferred: swapDeferredTextures restores
     img.setScale((h * 0.85) / img.height); img.setDepth(y);
     img.setData('legacyKey', key); img.setData('objH', h);
     this.decor.push(img); this.decorPts.push({ key, x, y });
@@ -1413,6 +1563,7 @@ class GameScene extends Phaser.Scene {
   }
 
   create(): void {
+    performance.mark('sr:create-start');
     sfx.enabled = this.save.sound;
     this.online = new OnlineClient(this.save.serverUrl.includes('supabase.co')
       ? new SupabaseAdapter(this.save.serverUrl)
@@ -1760,7 +1911,9 @@ class GameScene extends Phaser.Scene {
       shift: kb.addKey('SHIFT'),
     };
 
+    performance.mark('sr:create-world-done');
     this.bindUi();
+    performance.mark('sr:create-ui-done');
     this.applyQuality();
     this.scale.on('resize', () => {
       this.cameras.main.setViewport(0, 0, this.scale.width, this.scale.height);
@@ -1795,11 +1948,20 @@ class GameScene extends Phaser.Scene {
       } catch { /* ignore malformed */ }
     });
     this.lastRegionId = this.currentRegion().id;
-    this.loadRegionEnemies(this.lastRegionId);
     this.refreshHud();
     this.refreshClassVisual();
     this.checkIdleSettlement();
     $('loading').style.display = 'none';
+    performance.mark('sr:title-ready');
+    setTitleReady();
+    // Perf: B-asset packs start only now so they never compete with the
+    // critical title bundle/images for bandwidth or main-thread parse.
+    void loadBAssetPack('core');
+    this.loadRegionEnemies(this.lastRegionId);
+    this.loadDeferredTextures();
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+    if (idle) idle(() => { void loadSkillIcons(); });
+    else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
     if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
     // QA / debug handle: dev build, or localhost with ?qa=1 only (QA-005).
     const qaEnabled = import.meta.env.DEV
@@ -1844,7 +2006,7 @@ class GameScene extends Phaser.Scene {
   refreshClassVisual(): void {
     const sprite = this.classDef().sprite;
     if (this.heroSprite.getData('charKey') !== sprite) {
-      this.ensureAnims(sprite, ['idle', 'walk', 'run', 'attack', 'cast', 'skill', 'hit', 'dodge', 'victory', 'defeat']);
+      this.ensureAnims(sprite, ['idle']);
       this.heroSprite.setData('charKey', sprite);
       this.heroSprite.setTexture(`${sprite}-idle-f0`);
       this.fitChar(this.heroSprite, 70);
@@ -3748,6 +3910,11 @@ class GameScene extends Phaser.Scene {
   }
   showHeroPanel(): void {
     this.setNavActive('hero');
+    if (this.heroTab === 'skill' && !Object.keys(SKILL_ICON_DATA).length) {
+      void loadSkillIcons().then(() => {
+        if (this.openNav === 'hero' && this.heroTab === 'skill') this.showHeroPanel();
+      });
+    }
     const s = this.stats();
     const pts = this.skillPoints();
     const tabs = this.tabsHtml(this.heroTab, [['stats', '능력치'], ['class', '직업·전직'], ['skill', '스킬']]);
@@ -6390,15 +6557,15 @@ function gameSize(): { width: number; height: number } {
   return { width: 390, height: Math.min(920, Math.round(390 / aspect)) };
 }
 async function boot(): Promise<void> {
+  performance.mark('sr:boot');
   const save = await loadSave();
-  // Core bag/HUD art and the current region's enemies are ready before the
-  // first field frame; other regions load lazily by pack. A pack failure
-  // never blocks entry: legacy sprites/SVG remain as the fallback.
-  await Promise.race([
-    Promise.all([loadBAssetPack('core'), loadBAssetPack(regionAtY(save.y).id),
-      loadBAssetPack(`world-${regionAtY(save.y).id}`), loadBAssetPack('world-shared')]),
-    new Promise((resolve) => window.setTimeout(resolve, 25000)),
-  ]);
+  performance.mark('sr:save-loaded');
+  // Perf: B-asset packs (~10.9MB for core+start region) no longer block
+  // Phaser boot / title ready. Core loads in parallel and swaps HUD/bag
+  // art in on arrival (applyBAssetDom); region enemy/world packs are
+  // loaded by create() -> loadRegionEnemies and swap legacy art in place.
+  // A pack failure never blocks entry: legacy sprites/SVG remain.
+  // (core/region packs start after title ready; see create())
   const size = gameSize();
   const game = new Phaser.Game({
     type: Phaser.AUTO,
