@@ -1,0 +1,217 @@
+{
+ "fails": [],
+ "results": {
+  "320x568 stats hudGap>=0 overflowX0 broken0": {
+   "ok": true,
+   "detail": "2.953125"
+  },
+  "320x568 skill active nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 492, 'left': 8, 'right': 312, 'width': 304, 'height': 438.75}, 'lv': {'top': 31.296875, 'bottom': 50.296875, 'left': 67, 'right': 101, 'width': 34, 'height': 19}, 'hudGap': 2.953125, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 441, 'left': 19, 'right': 301, 'width': 282, 'height': 187.75, 'scroll': 10}, 'nodes': 8, 'nodeMin': 48.578125, 'iconMin': 56, 'iconsOk': 8, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nA\\nMAX\\n회전 베기\\n3/3\\nA\\nMAX\\n룬 강타\\n3/3\\nA\\n새벽의 빛\\n2/3\\nA\\n여명 검무\\n1/3\\nA\\n돌진 베기\\n1/3\\nA\\n검기 파동\\n0/3\\nA\\n피의 맹세\\n0/3\\nA\\n천검 낙하\\n0/3\\n새벽의 빛\\n체력 41% 회복\\n→\\n체력 48% 회복\\n2/3\\n강화하기 SP 1'}"
+  },
+  "320x568 skill passive nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 492, 'left': 8, 'right': 312, 'width': 304, 'height': 438.75}, 'lv': {'top': 31.296875, 'bottom': 50.296875, 'left': 67, 'right': 101, 'width': 34, 'height': 19}, 'hudGap': 2.953125, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 441, 'left': 19, 'right': 301, 'width': 282, 'height': 187.75, 'scroll': 83}, 'nodes': 17, 'nodeMin': 44, 'iconMin': 56, 'iconsOk': 17, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nP\\nMAX\\n검의 숙련\\n3/3\\nP\\n강인한 체력\\n2/3\\nP\\n룬 각인\\n0/3\\nP\\n수호 자세\\n0/3\\nP\\n새벽 의지\\n0/3\\nP\\n여명 검세\\n0/3\\nP\\n철의 의지\\n0/3\\nP\\n전사의 심장\\n0/3\\nP\\n예리한 검끝\\n0/3\\nP\\n질풍 검보\\n0/3\\nP\\n등대 룬\\n0/3\\nP\\n검무 숙련\\n0/3\\nP\\n돌몸\\n0/3\\nP\\n받아치기\\n0/3\\nP\\n광전사\\n0/3\\nP\\n바람 보법\\n0/3\\nP\\n여명 투사\\n0/3\\n강인한 체력\\n체력 +16%\\n→\\n체력 +24%\\n2/3\\n강화하기 SP 1'}"
+  },
+  "320x568 skill awaken nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 492, 'left': 8, 'right': 312, 'width': 304, 'height': 438.75}, 'lv': {'top': 31.296875, 'bottom': 50.296875, 'left': 67, 'right': 101, 'width': 34, 'height': 19}, 'hudGap': 2.953125, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 441, 'left': 19, 'right': 301, 'width': 282, 'height': 187.75, 'scroll': 0}, 'nodes': 5, 'nodeMin': 76.875, 'iconMin': 64, 'iconsOk': 5, 'iconNatural': [256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\n★\\n각성 생명\\n2/8\\n★\\n각성 공격\\n0/8\\n★\\n각성 방어\\n0/8\\n★\\n각성 치명\\n0/8\\n★\\n초월 공명\\n0/8\\n각성 생명\\n체력 +4%\\n→\\n체력 +6%\\n2/8\\n강화하기 SP 2'}"
+  },
+  "320x568 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "360x740 stats hudGap>=0 overflowX0 broken0": {
+   "ok": true,
+   "detail": "1.859375"
+  },
+  "360x740 skill active nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 664, 'left': 8, 'right': 352, 'width': 344, 'height': 610.75}, 'lv': {'top': 32.390625, 'bottom': 51.390625, 'left': 67, 'right': 105, 'width': 38, 'height': 19}, 'hudGap': 1.859375, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 613, 'left': 19, 'right': 341, 'width': 322, 'height': 359.75, 'scroll': 0}, 'nodes': 8, 'nodeMin': 87, 'iconMin': 56, 'iconsOk': 8, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nA\\nMAX\\n회전 베기\\n3/3\\nA\\nMAX\\n룬 강타\\n3/3\\nA\\n새벽의 빛\\n2/3\\nA\\n여명 검무\\n1/3\\nA\\n돌진 베기\\n1/3\\nA\\n검기 파동\\n0/3\\nA\\n피의 맹세\\n0/3\\nA\\n천검 낙하\\n0/3\\n새벽의 빛\\n체력 41% 회복\\n→\\n체력 48% 회복\\n2/3\\n강화하기 SP 1'}"
+  },
+  "360x740 skill passive nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 664, 'left': 8, 'right': 352, 'width': 344, 'height': 610.75}, 'lv': {'top': 32.390625, 'bottom': 51.390625, 'left': 67, 'right': 105, 'width': 38, 'height': 19}, 'hudGap': 1.859375, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 613, 'left': 19, 'right': 341, 'width': 322, 'height': 359.75, 'scroll': 0}, 'nodes': 17, 'nodeMin': 65.9375, 'iconMin': 56, 'iconsOk': 17, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nP\\nMAX\\n검의 숙련\\n3/3\\nP\\n강인한 체력\\n2/3\\nP\\n룬 각인\\n0/3\\nP\\n수호 자세\\n0/3\\nP\\n새벽 의지\\n0/3\\nP\\n여명 검세\\n0/3\\nP\\n철의 의지\\n0/3\\nP\\n전사의 심장\\n0/3\\nP\\n예리한 검끝\\n0/3\\nP\\n질풍 검보\\n0/3\\nP\\n등대 룬\\n0/3\\nP\\n검무 숙련\\n0/3\\nP\\n돌몸\\n0/3\\nP\\n받아치기\\n0/3\\nP\\n광전사\\n0/3\\nP\\n바람 보법\\n0/3\\nP\\n여명 투사\\n0/3\\n강인한 체력\\n체력 +16%\\n→\\n체력 +24%\\n2/3\\n강화하기 SP 1'}"
+  },
+  "360x740 skill awaken nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 664, 'left': 8, 'right': 352, 'width': 344, 'height': 610.75}, 'lv': {'top': 32.390625, 'bottom': 51.390625, 'left': 67, 'right': 105, 'width': 38, 'height': 19}, 'hudGap': 1.859375, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 613, 'left': 19, 'right': 341, 'width': 322, 'height': 359.75, 'scroll': 0}, 'nodes': 5, 'nodeMin': 95, 'iconMin': 64, 'iconsOk': 5, 'iconNatural': [256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\n★\\n각성 생명\\n2/8\\n★\\n각성 공격\\n0/8\\n★\\n각성 방어\\n0/8\\n★\\n각성 치명\\n0/8\\n★\\n초월 공명\\n0/8\\n각성 생명\\n체력 +4%\\n→\\n체력 +6%\\n2/8\\n강화하기 SP 2'}"
+  },
+  "360x740 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "390x720 stats hudGap>=0 overflowX0 broken0": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "390x720 skill active nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 644, 'left': 8, 'right': 382, 'width': 374, 'height': 590.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 593, 'left': 19, 'right': 371, 'width': 352, 'height': 339.75, 'scroll': 0}, 'nodes': 8, 'nodeMin': 87, 'iconMin': 56, 'iconsOk': 8, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nA\\nMAX\\n회전 베기\\n3/3\\nA\\nMAX\\n룬 강타\\n3/3\\nA\\n새벽의 빛\\n2/3\\nA\\n여명 검무\\n1/3\\nA\\n돌진 베기\\n1/3\\nA\\n검기 파동\\n0/3\\nA\\n피의 맹세\\n0/3\\nA\\n천검 낙하\\n0/3\\n새벽의 빛\\n체력 41% 회복\\n→\\n체력 48% 회복\\n2/3\\n강화하기 SP 1'}"
+  },
+  "390x720 skill passive nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 644, 'left': 8, 'right': 382, 'width': 374, 'height': 590.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 593, 'left': 19, 'right': 371, 'width': 352, 'height': 339.75, 'scroll': 3}, 'nodes': 17, 'nodeMin': 61.9375, 'iconMin': 56, 'iconsOk': 17, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nP\\nMAX\\n검의 숙련\\n3/3\\nP\\n강인한 체력\\n2/3\\nP\\n룬 각인\\n0/3\\nP\\n수호 자세\\n0/3\\nP\\n새벽 의지\\n0/3\\nP\\n여명 검세\\n0/3\\nP\\n철의 의지\\n0/3\\nP\\n전사의 심장\\n0/3\\nP\\n예리한 검끝\\n0/3\\nP\\n질풍 검보\\n0/3\\nP\\n등대 룬\\n0/3\\nP\\n검무 숙련\\n0/3\\nP\\n돌몸\\n0/3\\nP\\n받아치기\\n0/3\\nP\\n광전사\\n0/3\\nP\\n바람 보법\\n0/3\\nP\\n여명 투사\\n0/3\\n강인한 체력\\n체력 +16%\\n→\\n체력 +24%\\n2/3\\n강화하기 SP 1'}"
+  },
+  "390x720 skill awaken nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 644, 'left': 8, 'right': 382, 'width': 374, 'height': 590.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 593, 'left': 19, 'right': 371, 'width': 352, 'height': 339.75, 'scroll': 0}, 'nodes': 5, 'nodeMin': 95, 'iconMin': 64, 'iconsOk': 5, 'iconNatural': [256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\n★\\n각성 생명\\n2/8\\n★\\n각성 공격\\n0/8\\n★\\n각성 방어\\n0/8\\n★\\n각성 치명\\n0/8\\n★\\n초월 공명\\n0/8\\n각성 생명\\n체력 +4%\\n→\\n체력 +6%\\n2/8\\n강화하기 SP 2'}"
+  },
+  "390x720 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "390x844 stats hudGap>=0 overflowX0 broken0": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "390 stats no-scroll": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 768, 'left': 8, 'right': 382, 'width': 374, 'height': 714.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': None, 'nodes': 0, 'nodeMin': None, 'iconMin': None, 'iconsOk': 0, 'iconNatural': [], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n토미룬 블레이드마스터Lv.127\\n전투력 24,637\\n경험치 8,817 / 702,993\\n능력치\\nHP\\n120/5,227\\nMP\\n40/1,080\\n공격\\n983\\n방어\\n375\\n속도\\n329\\n치명타\\n29%\\n장착 장비\\n+5\\n무기\\n초원의 검\\n+5\\n투구\\n가죽 모자\\n+5\\n갑옷\\n가죽 갑옷\\n+5\\n신발\\n여행자 신발\\n+5\\n반지\\n이슬 반지\\n+5\\n목걸이\\n꽃 목걸이\\n성장 · 자동사냥\\n별빛 각성 2랭크\\nSP 239/258 · Lv.100부터\\n각성\\nSP 교환\\n1SP → 정수 300 · 보유 239\\n교환\\n방치 보상\\n0분 · 골드 +0\\n수령\\n자동사냥'}"
+  },
+  "390 hudGap 0.75": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "stats gear popup opens": {
+   "ok": true,
+   "detail": "{'open': True, 'name': '초원의 검 +5 · 일반'}"
+  },
+  "SP exchange -1SP +300ess": {
+   "ok": true,
+   "detail": "({'sp': 239, 'ess': 39366}, {'sp': 238, 'ess': 39666})"
+  },
+  "autoHunt toggled off": {
+   "ok": true,
+   "detail": "False"
+  },
+  "390 class no-scroll": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 768, 'left': 8, 'right': 382, 'width': 374, 'height': 714.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': None, 'nodes': 0, 'nodeMin': None, 'iconMin': None, 'iconsOk': 0, 'iconNatural': [], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n검사\\n마법사\\n수호자\\n궁수\\n검사\\n완료\\n근접 딜러\\n듀얼리스트\\n완료\\nLv.50 · 골드 300\\n룬 블레이드마스터\\n현재\\nLv.100 · 골드 1,500\\n룬 블레이드마스터 · 근접 딜러 · 골드 6,361,474\\n전직 완료\\n전투력 24,637\\n공 983\\n방 375\\n체 5,227\\n특화\\n돌격 특화\\n공격 +12%\\n선택 가능\\n수호 특화\\n체력 +15%, 방어 +12%\\n선택 가능\\n신속 특화\\n속도 +12, 치명타 +6%\\n선택 가능\\n빌드 프리셋\\n전직 완료'}"
+  },
+  "spec guard + badge": {
+   "ok": true,
+   "detail": "{'spec': 'guard', 'badge': '장착 중'}"
+  },
+  "class switch cancel no-change": {
+   "ok": true,
+   "detail": "swordsman"
+  },
+  "390x844 skill active nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 768, 'left': 8, 'right': 382, 'width': 374, 'height': 714.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 717, 'left': 19, 'right': 371, 'width': 352, 'height': 463.75, 'scroll': 0}, 'nodes': 8, 'nodeMin': 87, 'iconMin': 56, 'iconsOk': 8, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 238/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nA\\nMAX\\n회전 베기\\n3/3\\nA\\nMAX\\n룬 강타\\n3/3\\nA\\n새벽의 빛\\n2/3\\nA\\n여명 검무\\n1/3\\nA\\n돌진 베기\\n1/3\\nA\\n검기 파동\\n0/3\\nA\\n피의 맹세\\n0/3\\nA\\n천검 낙하\\n0/3\\n새벽의 빛\\n체력 41% 회복\\n→\\n체력 48% 회복\\n2/3\\n강화하기 SP 1'}"
+  },
+  "390 skill active tree>=450 no-scroll icon>=56": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 768, 'left': 8, 'right': 382, 'width': 374, 'height': 714.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 717, 'left': 19, 'right': 371, 'width': 352, 'height': 463.75, 'scroll': 0}, 'nodes': 8, 'nodeMin': 87, 'iconMin': 56, 'iconsOk': 8, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 238/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nA\\nMAX\\n회전 베기\\n3/3\\nA\\nMAX\\n룬 강타\\n3/3\\nA\\n새벽의 빛\\n2/3\\nA\\n여명 검무\\n1/3\\nA\\n돌진 베기\\n1/3\\nA\\n검기 파동\\n0/3\\nA\\n피의 맹세\\n0/3\\nA\\n천검 낙하\\n0/3\\n새벽의 빛\\n체력 41% 회복\\n→\\n체력 48% 회복\\n2/3\\n강화하기 SP 1'}"
+  },
+  "390x844 skill passive nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 768, 'left': 8, 'right': 382, 'width': 374, 'height': 714.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 717, 'left': 19, 'right': 371, 'width': 352, 'height': 463.75, 'scroll': 0}, 'nodes': 17, 'nodeMin': 86.75, 'iconMin': 56, 'iconsOk': 17, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 238/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nP\\nMAX\\n검의 숙련\\n3/3\\nP\\n강인한 체력\\n2/3\\nP\\n룬 각인\\n0/3\\nP\\n수호 자세\\n0/3\\nP\\n새벽 의지\\n0/3\\nP\\n여명 검세\\n0/3\\nP\\n철의 의지\\n0/3\\nP\\n전사의 심장\\n0/3\\nP\\n예리한 검끝\\n0/3\\nP\\n질풍 검보\\n0/3\\nP\\n등대 룬\\n0/3\\nP\\n검무 숙련\\n0/3\\nP\\n돌몸\\n0/3\\nP\\n받아치기\\n0/3\\nP\\n광전사\\n0/3\\nP\\n바람 보법\\n0/3\\nP\\n여명 투사\\n0/3\\n강인한 체력\\n체력 +16%\\n→\\n체력 +24%\\n2/3\\n강화하기 SP 1'}"
+  },
+  "390 skill passive tree>=450 no-scroll icon>=56": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 768, 'left': 8, 'right': 382, 'width': 374, 'height': 714.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 717, 'left': 19, 'right': 371, 'width': 352, 'height': 463.75, 'scroll': 0}, 'nodes': 17, 'nodeMin': 86.75, 'iconMin': 56, 'iconsOk': 17, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 238/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nP\\nMAX\\n검의 숙련\\n3/3\\nP\\n강인한 체력\\n2/3\\nP\\n룬 각인\\n0/3\\nP\\n수호 자세\\n0/3\\nP\\n새벽 의지\\n0/3\\nP\\n여명 검세\\n0/3\\nP\\n철의 의지\\n0/3\\nP\\n전사의 심장\\n0/3\\nP\\n예리한 검끝\\n0/3\\nP\\n질풍 검보\\n0/3\\nP\\n등대 룬\\n0/3\\nP\\n검무 숙련\\n0/3\\nP\\n돌몸\\n0/3\\nP\\n받아치기\\n0/3\\nP\\n광전사\\n0/3\\nP\\n바람 보법\\n0/3\\nP\\n여명 투사\\n0/3\\n강인한 체력\\n체력 +16%\\n→\\n체력 +24%\\n2/3\\n강화하기 SP 1'}"
+  },
+  "390x844 skill awaken nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 768, 'left': 8, 'right': 382, 'width': 374, 'height': 714.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 717, 'left': 19, 'right': 371, 'width': 352, 'height': 463.75, 'scroll': 0}, 'nodes': 5, 'nodeMin': 95, 'iconMin': 64, 'iconsOk': 5, 'iconNatural': [256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 238/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\n★\\n각성 생명\\n2/8\\n★\\n각성 공격\\n0/8\\n★\\n각성 방어\\n0/8\\n★\\n각성 치명\\n0/8\\n★\\n초월 공명\\n0/8\\n각성 생명\\n체력 +4%\\n→\\n체력 +6%\\n2/8\\n강화하기 SP 2'}"
+  },
+  "390 skill awaken tree>=450 no-scroll icon>=56": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 768, 'left': 8, 'right': 382, 'width': 374, 'height': 714.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 717, 'left': 19, 'right': 371, 'width': 352, 'height': 463.75, 'scroll': 0}, 'nodes': 5, 'nodeMin': 95, 'iconMin': 64, 'iconsOk': 5, 'iconNatural': [256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 238/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\n★\\n각성 생명\\n2/8\\n★\\n각성 공격\\n0/8\\n★\\n각성 방어\\n0/8\\n★\\n각성 치명\\n0/8\\n★\\n초월 공명\\n0/8\\n각성 생명\\n체력 +4%\\n→\\n체력 +6%\\n2/8\\n강화하기 SP 2'}"
+  },
+  "skill invest heal +1 -1SP": {
+   "ok": true,
+   "detail": "({'lv': 2, 'sp': 238}, {'lv': 3, 'sp': 237})"
+  },
+  "awaken invest +1 -2SP": {
+   "ok": true,
+   "detail": "({'lv': 0, 'sp': 237}, {'lv': 1, 'sp': 235})"
+  },
+  "reset cancel keeps levels": {
+   "ok": true,
+   "detail": "3"
+  },
+  "reset refunds SP, awaken kept, equip cleared": {
+   "ok": true,
+   "detail": "(235, {'sp': 251, 'heal': 0, 'awn': 2, 'eq': 0})"
+  },
+  "bag hudGap>=0": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "battle capture state": {
+   "ok": true,
+   "detail": "{'inBattle': True, 'btns': [{'id': 'skill-basic', 'name': '기본공격', 'btnW': 46, 'nmScroll': 30, 'nmClient': 30, 'truncated': False}, {'id': 'skill-whirl', 'name': '회전 베기', 'btnW': 46, 'nmScroll': 32, 'nmClient': 32, 'truncated': False}, {'id': 'skill-heavy', 'name': '룬 강타', 'btnW': 46, 'nmScroll': 24, 'nmClient': 24, 'truncated': False}, {'id': 'skill-heal', 'name': '새벽의 빛', 'btnW': 46, 'nmScroll': 32, 'nmClient': 32, 'truncated': False}, {'id': 'potionBtn', 'name': '물약', 'btnW': 46, 'nmScroll': 16, 'nmClient': 16, 'truncated': False}]}"
+  },
+  "battle 새벽의 빛 46px no truncation": {
+   "ok": true,
+   "detail": "[{'id': 'skill-heal', 'name': '새벽의 빛', 'btnW': 46, 'nmScroll': 32, 'nmClient': 32, 'truncated': False}]"
+  },
+  "390x844 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "412x915 stats hudGap>=0 overflowX0 broken0": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "412x915 skill active nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 839, 'left': 8, 'right': 404, 'width': 396, 'height': 785.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 788, 'left': 19, 'right': 393, 'width': 374, 'height': 534.75, 'scroll': 0}, 'nodes': 8, 'nodeMin': 87, 'iconMin': 56, 'iconsOk': 8, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nA\\nMAX\\n회전 베기\\n3/3\\nA\\nMAX\\n룬 강타\\n3/3\\nA\\n새벽의 빛\\n2/3\\nA\\n여명 검무\\n1/3\\nA\\n돌진 베기\\n1/3\\nA\\n검기 파동\\n0/3\\nA\\n피의 맹세\\n0/3\\nA\\n천검 낙하\\n0/3\\n새벽의 빛\\n체력 41% 회복\\n→\\n체력 48% 회복\\n2/3\\n강화하기 SP 1'}"
+  },
+  "412x915 skill passive nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 839, 'left': 8, 'right': 404, 'width': 396, 'height': 785.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 788, 'left': 19, 'right': 393, 'width': 374, 'height': 534.75, 'scroll': 0}, 'nodes': 17, 'nodeMin': 87, 'iconMin': 56, 'iconsOk': 17, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nP\\nMAX\\n검의 숙련\\n3/3\\nP\\n강인한 체력\\n2/3\\nP\\n룬 각인\\n0/3\\nP\\n수호 자세\\n0/3\\nP\\n새벽 의지\\n0/3\\nP\\n여명 검세\\n0/3\\nP\\n철의 의지\\n0/3\\nP\\n전사의 심장\\n0/3\\nP\\n예리한 검끝\\n0/3\\nP\\n질풍 검보\\n0/3\\nP\\n등대 룬\\n0/3\\nP\\n검무 숙련\\n0/3\\nP\\n돌몸\\n0/3\\nP\\n받아치기\\n0/3\\nP\\n광전사\\n0/3\\nP\\n바람 보법\\n0/3\\nP\\n여명 투사\\n0/3\\n강인한 체력\\n체력 +16%\\n→\\n체력 +24%\\n2/3\\n강화하기 SP 1'}"
+  },
+  "412x915 skill awaken nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 839, 'left': 8, 'right': 404, 'width': 396, 'height': 785.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 788, 'left': 19, 'right': 393, 'width': 374, 'height': 534.75, 'scroll': 0}, 'nodes': 5, 'nodeMin': 95, 'iconMin': 64, 'iconsOk': 5, 'iconNatural': [256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\n★\\n각성 생명\\n2/8\\n★\\n각성 공격\\n0/8\\n★\\n각성 방어\\n0/8\\n★\\n각성 치명\\n0/8\\n★\\n초월 공명\\n0/8\\n각성 생명\\n체력 +4%\\n→\\n체력 +6%\\n2/8\\n강화하기 SP 2'}"
+  },
+  "412x915 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "430x932 stats hudGap>=0 overflowX0 broken0": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "430x932 skill active nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 856, 'left': 8, 'right': 422, 'width': 414, 'height': 802.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 805, 'left': 19, 'right': 411, 'width': 392, 'height': 551.75, 'scroll': 0}, 'nodes': 8, 'nodeMin': 87, 'iconMin': 56, 'iconsOk': 8, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nA\\nMAX\\n회전 베기\\n3/3\\nA\\nMAX\\n룬 강타\\n3/3\\nA\\n새벽의 빛\\n2/3\\nA\\n여명 검무\\n1/3\\nA\\n돌진 베기\\n1/3\\nA\\n검기 파동\\n0/3\\nA\\n피의 맹세\\n0/3\\nA\\n천검 낙하\\n0/3\\n새벽의 빛\\n체력 41% 회복\\n→\\n체력 48% 회복\\n2/3\\n강화하기 SP 1'}"
+  },
+  "430x932 skill passive nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 856, 'left': 8, 'right': 422, 'width': 414, 'height': 802.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 805, 'left': 19, 'right': 411, 'width': 392, 'height': 551.75, 'scroll': 0}, 'nodes': 17, 'nodeMin': 87, 'iconMin': 56, 'iconsOk': 17, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nP\\nMAX\\n검의 숙련\\n3/3\\nP\\n강인한 체력\\n2/3\\nP\\n룬 각인\\n0/3\\nP\\n수호 자세\\n0/3\\nP\\n새벽 의지\\n0/3\\nP\\n여명 검세\\n0/3\\nP\\n철의 의지\\n0/3\\nP\\n전사의 심장\\n0/3\\nP\\n예리한 검끝\\n0/3\\nP\\n질풍 검보\\n0/3\\nP\\n등대 룬\\n0/3\\nP\\n검무 숙련\\n0/3\\nP\\n돌몸\\n0/3\\nP\\n받아치기\\n0/3\\nP\\n광전사\\n0/3\\nP\\n바람 보법\\n0/3\\nP\\n여명 투사\\n0/3\\n강인한 체력\\n체력 +16%\\n→\\n체력 +24%\\n2/3\\n강화하기 SP 1'}"
+  },
+  "430x932 skill awaken nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 856, 'left': 8, 'right': 422, 'width': 414, 'height': 802.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 75, 'right': 117, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 253.25, 'bottom': 805, 'left': 19, 'right': 411, 'width': 392, 'height': 551.75, 'scroll': 0}, 'nodes': 5, 'nodeMin': 95, 'iconMin': 64, 'iconsOk': 5, 'iconNatural': [256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\n★\\n각성 생명\\n2/8\\n★\\n각성 공격\\n0/8\\n★\\n각성 방어\\n0/8\\n★\\n각성 치명\\n0/8\\n★\\n초월 공명\\n0/8\\n각성 생명\\n체력 +4%\\n→\\n체력 +6%\\n2/8\\n강화하기 SP 2'}"
+  },
+  "430x932 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "844x390 stats hudGap>=0 overflowX0 broken0": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "844x390 skill active nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 334, 'left': 8, 'right': 836, 'width': 828, 'height': 280.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 69, 'right': 111, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 213.25, 'bottom': 287, 'left': 19, 'right': 825, 'width': 806, 'height': 73.75, 'scroll': 51}, 'nodes': 8, 'nodeMin': 44, 'iconMin': 44, 'iconsOk': 8, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nA\\nMAX\\n회전 베기\\n3/3\\nA\\nMAX\\n룬 강타\\n3/3\\nA\\n새벽의 빛\\n2/3\\nA\\n여명 검무\\n1/3\\nA\\n돌진 베기\\n1/3\\nA\\n검기 파동\\n0/3\\nA\\n피의 맹세\\n0/3\\nA\\n천검 낙하\\n0/3\\n새벽의 빛\\n체력 41% 회복\\n→\\n체력 48% 회복\\n2/3\\n강화하기 SP 1'}"
+  },
+  "844x390 skill passive nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 334, 'left': 8, 'right': 836, 'width': 828, 'height': 280.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 69, 'right': 111, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 213.25, 'bottom': 287, 'left': 19, 'right': 825, 'width': 806, 'height': 73.75, 'scroll': 101}, 'nodes': 17, 'nodeMin': 44, 'iconMin': 56, 'iconsOk': 17, 'iconNatural': [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\nP\\nMAX\\n검의 숙련\\n3/3\\nP\\n강인한 체력\\n2/3\\nP\\n룬 각인\\n0/3\\nP\\n수호 자세\\n0/3\\nP\\n새벽 의지\\n0/3\\nP\\n여명 검세\\n0/3\\nP\\n철의 의지\\n0/3\\nP\\n전사의 심장\\n0/3\\nP\\n예리한 검끝\\n0/3\\nP\\n질풍 검보\\n0/3\\nP\\n등대 룬\\n0/3\\nP\\n검무 숙련\\n0/3\\nP\\n돌몸\\n0/3\\nP\\n받아치기\\n0/3\\nP\\n광전사\\n0/3\\nP\\n바람 보법\\n0/3\\nP\\n여명 투사\\n0/3\\n강인한 체력\\n체력 +16%\\n→\\n체력 +24%\\n2/3\\n강화하기 SP 1'}"
+  },
+  "844x390 skill awaken nodes/icons": {
+   "ok": true,
+   "detail": "{'modal': {'top': 53.25, 'bottom': 334, 'left': 8, 'right': 836, 'width': 828, 'height': 280.75}, 'lv': {'top': 33.5, 'bottom': 52.5, 'left': 69, 'right': 111, 'width': 42, 'height': 19}, 'hudGap': 0.75, 'bodyScroll': 0, 'g3Scroll': 0, 'tree': {'top': 213.25, 'bottom': 287, 'left': 19, 'right': 825, 'width': 806, 'height': 73.75, 'scroll': 0}, 'nodes': 5, 'nodeMin': 47.75, 'iconMin': 44, 'iconsOk': 5, 'iconNatural': [256, 256, 256, 256, 256], 'overflowX': 0, 'broken': 0, 'text': '능력치\\n직업·전직\\n스킬\\n스킬트리 ▲\\nSP 239/258\\n프리셋\\n초기화\\n액티브8\\n패시브17\\n각성5\\n★\\n각성 생명\\n2/8\\n★\\n각성 공격\\n0/8\\n★\\n각성 방어\\n0/8\\n★\\n각성 치명\\n0/8\\n★\\n초월 공명\\n0/8\\n각성 생명\\n체력 +4%\\n→\\n체력 +6%\\n2/8\\n강화하기 SP 2'}"
+  },
+  "844x390 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  }
+ }
+}
