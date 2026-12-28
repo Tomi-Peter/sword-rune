@@ -2054,4 +2054,17 @@ body.battle #toast{left:50%;right:auto;transform:translateX(-50%);
 .skillBtn.noMp:not(.onCooldown){border-color:#b0413e}
 .skillBtn.noMp .mp{color:#a01c10}
 .skillBtn.potionBtn:disabled{opacity:.94;filter:grayscale(.4) brightness(1.05)}
+
+/* Balance 20261228 B-03 / ISS-01 */
+.bag2 .invCell .nm{display:block;font-size:9px;font-weight:900;line-height:1.1;color:#4a2c05;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bag2 .invCell{min-height:76px}
+.bag2 .invCell .itemIc{width:46px;height:46px}
+body:has(#modal.open) #toast{bottom:auto;top:calc(58px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%)}
+@media (orientation:landscape) and (max-height:500px){
+  #modalBody:has(.mapWrap.region){display:flex;flex-direction:column;overflow:hidden}
+  #modalBody:has(.mapWrap.region) .mapLayout{flex:1;min-height:0;display:flex;flex-direction:row;gap:10px}
+  #modalBody:has(.mapWrap.region) .mapCol{flex:0 1 auto;display:flex;min-width:0}
+  #modalBody:has(.mapWrap.region) .mapWrap.region{width:min(52vw,calc((100dvh - 150px) * var(--ar,.75)));height:auto;max-height:100%}
+  #modalBody:has(.mapWrap.region) .mapDetail{flex:1 1 220px;min-width:0;overflow-y:auto}
+}
 </style>

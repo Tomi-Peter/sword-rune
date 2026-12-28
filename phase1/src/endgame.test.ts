@@ -14,17 +14,17 @@ import { REGIONS, MONSTERS, ITEMS, SETS, REGION_DROPS, QUESTS, regionAtY } from 
 describe('Lv.200 growth curve', () => {
   it('keeps Lv<=100 curve, transcend curve above', () => {
     expect(MAX_LEVEL).toBe(200);
-    expect(expForLevel(100)).toBe(47660);
-    expect(expForLevel(101)).toBe(683339);
-    expect(expForLevel(110)).toBe(857406);
-    expect(expForLevel(150)).toBe(2041752);
-    expect(expForLevel(199)).toBe(4494505);
+    expect(expForLevel(100)).toBe(238298);
+    expect(expForLevel(101)).toBe(391170);
+    expect(expForLevel(110)).toBe(487036);
+    expect(expForLevel(150)).toBe(1072491);
+    expect(expForLevel(199)).toBe(2185908);
     expect(expForLevel(200)).toBe(Infinity);
   });
   it('Lv.100->200 total matches spec model', () => {
     let total = 0;
     for (let l = 100; l < 200; l++) total += expForLevel(l);
-    expect(total).toBe(220549988);
+    expect(total).toBe(113696735);
   });
   it('gainExp caps at 200 and converts overflow to gold', () => {
     const r = gainExp(199, 0, expForLevel(199) + 1000);
@@ -89,7 +89,7 @@ describe('new regions / monsters / bosses', () => {
     const m = MONSTERS.citadelKnight;
     const scaled = scaledMonsterStats(m, 120, 120, citadel.scale);
     expect(scaled.level).toBe(120);
-    expect(scaled.hp).toBe(Math.round(m.hp * (1 + 0.07 * 19)));
+    expect(scaled.hp).toBe(Math.round(m.hp * (1 + 0.05 * 19)));
   });
   it('main quests + explore goal 13', () => {
     for (const id of ['citadel', 'trench', 'forge', 'storm', 'temple']) {
@@ -149,7 +149,7 @@ describe('equipment tiers / options / enhance', () => {
   it('enhance tier scaling, transcend +15, decompose', () => {
     expect(maxEnhancePlus('초월')).toBe(15);
     expect(maxEnhancePlus('신화')).toBe(10);
-    expect(enhanceCost(0, 6).gold).toBe(40 * 9000);
+    expect(enhanceCost(0, 6).gold).toBe(40 * 3200);
     expect(enhanceCost(0, 0).gold).toBe(40);
     expect(decomposeYield('초월', 10)).toBe(180);
   });
@@ -159,7 +159,7 @@ describe('equipment tiers / options / enhance', () => {
       expect(Object.keys(opts).length).toBe(2);
     }
     expect(rollItemOptions(0, makeRng(1))).toEqual({});
-    expect(refineCost(6)).toEqual({ gold: 3000000, essence: 3000 });
+    expect(refineCost(6)).toEqual({ gold: 3000000, essence: 1200 });
   });
 });
 
@@ -205,14 +205,14 @@ describe('endless / tower / bounty / week', () => {
 });
 
 describe('starlight awakening SP sink', () => {
-  it('5 nodes, 65 SP total, unlock levels', () => {
+  it('5 nodes, 104 SP total (rank 8), unlock levels', () => {
     expect(AWAKEN_NODES.length).toBe(5);
     const full: Record<string, number> = {};
     for (const n of AWAKEN_NODES) full[n.id] = n.maxRank;
-    expect(awakenSpSpent(full)).toBe(65);
+    expect(awakenSpSpent(full)).toBe(104);
     const b = awakenBonus(full);
-    expect(b.hpPct).toBeCloseTo(0.2);
-    expect(b.critAdd).toBeCloseTo(0.05);
+    expect(b.hpPct).toBeCloseTo(0.32);
+    expect(b.critAdd).toBeCloseTo(0.08);
   });
 });
 

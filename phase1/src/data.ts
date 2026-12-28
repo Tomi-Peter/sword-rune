@@ -96,11 +96,11 @@ export const MONSTERS: Record<string, MonsterDef> = {
   templeStatue: { id: 'templeStatue', name: '룬 수호 석상', sprite: 'foe-rune-statue', hp: 240000, atk: 7600, def: 4860, spd: 46, exp: 50400, gold: 68250, scale: 0.76, level: 182, regionId: 'temple', archetype: 'warden' },
   templeKnight: { id: 'templeKnight', name: '태초의 맹세 기사', sprite: 'foe-oath-knight', hp: 230000, atk: 10450, def: 4140, spd: 56, exp: 50400, gold: 68250, scale: 0.88, level: 182, regionId: 'temple', archetype: 'bruiser' },
   templePriest: { id: 'templePriest', name: '별의 사제', sprite: 'foe-star-priest', hp: 220000, atk: 7600, def: 3600, spd: 64, exp: 50400, gold: 68250, scale: 0.84, level: 183, regionId: 'temple', archetype: 'commander', summonId: 'templeEye' },
-  citadelBoss: { id: 'citadelBoss', name: '월영 성주 셀린', sprite: 'boss-lunar-sovereign', hp: 384000, atk: 5000, def: 1530, spd: 60, exp: 78400, gold: 80000, scale: 1.95, level: 104, boss: true, regionId: 'citadel', pattern: '월식의 심판', patternId: 'citadelBoss', phases: [{atHpPct:0.7,name:'월광 소환',summon:{id:'citadelKnight',count:2}},{atHpPct:0.5,name:'월식',shieldPct:0.12,dmgTakenMult:0.85,aoeBig:true}] },
-  trenchBoss: { id: 'trenchBoss', name: '별바다 포식자 나하르', sprite: 'boss-trench-nahar', hp: 560000, atk: 6800, def: 2210, spd: 60, exp: 120000, gold: 140000, scale: 1.95, level: 124, boss: true, regionId: 'trench', pattern: '대심해 우림', patternId: 'trenchBoss', phases: [{atHpPct:0.65,name:'해류 역전',dmgTakenMult:0.85,summon:{id:'trenchJelly',count:2}},{atHpPct:0.35,name:'심해의 아가리',atkMult:1.25,aoeBig:true}] },
-  forgeBoss: { id: 'forgeBoss', name: '대장장이 거신 포르곤', sprite: 'boss-forge-colossus', hp: 840000, atk: 9100, def: 3145, spd: 60, exp: 176000, gold: 240000, scale: 1.95, level: 144, boss: true, regionId: 'forge', pattern: '화산 단조', patternId: 'forgeBoss', phases: [{atHpPct:0.6,name:'과열',atkMult:1.15,aoeBig:true},{atHpPct:0.3,name:'용광로 폭발',atkMult:1.3,aoeBig:true,enrage:true}] },
-  stormBoss: { id: 'stormBoss', name: '폭풍의 눈 조른', sprite: 'boss-eye-of-storm', hp: 1200000, atk: 12100, def: 4420, spd: 62, exp: 260000, gold: 400000, scale: 1.95, level: 164, boss: true, regionId: 'storm', pattern: '뇌명의 심판', patternId: 'stormBoss', phases: [{atHpPct:0.66,name:'눈의 고요',shieldPct:0.25,dmgTakenMult:0.7},{atHpPct:0.33,name:'천둥 폭풍',atkMult:1.2,aoeBig:true}] },
-  templeBoss: { id: 'templeBoss', name: '태초의 룬 군주 아우렐', sprite: 'boss-prime-rune-lord', hp: 1600000, atk: 16000, def: 6120, spd: 64, exp: 384000, gold: 650000, scale: 1.95, level: 184, boss: true, regionId: 'temple', pattern: '태초의 룬 심판', patternId: 'templeBoss', phases: [{atHpPct:0.7,name:'룬 기둥',summon:{id:'templeStatue',count:2}},{atHpPct:0.6,name:'봉인 해제',dmgTakenMult:0.85},{atHpPct:0.3,name:'태초의 분노',atkMult:1.3,aoeBig:true,enrage:true}] },
+  citadelBoss: { id: 'citadelBoss', name: '월영 성주 셀린', sprite: 'boss-lunar-sovereign', hp: 330000, atk: 5000, def: 1530, spd: 60, exp: 78400, gold: 80000, scale: 1.95, level: 104, boss: true, regionId: 'citadel', pattern: '월식의 심판', patternId: 'citadelBoss', phases: [{atHpPct:0.7,name:'월광 소환',summon:{id:'citadelKnight',count:1}},{atHpPct:0.5,name:'월식',shieldPct:0.12,dmgTakenMult:0.9,aoeBig:true}] },
+  trenchBoss: { id: 'trenchBoss', name: '별바다 포식자 나하르', sprite: 'boss-trench-nahar', hp: 470000, atk: 6200, def: 2210, spd: 60, exp: 120000, gold: 140000, scale: 1.95, level: 124, boss: true, regionId: 'trench', pattern: '대심해 우림', patternId: 'trenchBoss', phases: [{atHpPct:0.65,name:'해류 역전',dmgTakenMult:0.85,summon:{id:'trenchJelly',count:1}},{atHpPct:0.35,name:'심해의 아가리',atkMult:1.15,aoeBig:true}] },
+  forgeBoss: { id: 'forgeBoss', name: '대장장이 거신 포르곤', sprite: 'boss-forge-colossus', hp: 798000, atk: 9100, def: 3145, spd: 60, exp: 176000, gold: 240000, scale: 1.95, level: 144, boss: true, regionId: 'forge', pattern: '화산 단조', patternId: 'forgeBoss', phases: [{atHpPct:0.6,name:'과열',atkMult:1.15,aoeBig:true},{atHpPct:0.3,name:'용광로 폭발',atkMult:1.3,aoeBig:true,enrage:true}] },
+  stormBoss: { id: 'stormBoss', name: '폭풍의 눈 조른', sprite: 'boss-eye-of-storm', hp: 1140000, atk: 12100, def: 4420, spd: 62, exp: 260000, gold: 400000, scale: 1.95, level: 164, boss: true, regionId: 'storm', pattern: '뇌명의 심판', patternId: 'stormBoss', phases: [{atHpPct:0.66,name:'눈의 고요',shieldPct:0.25,dmgTakenMult:0.7},{atHpPct:0.33,name:'천둥 폭풍',atkMult:1.2,aoeBig:true}] },
+  templeBoss: { id: 'templeBoss', name: '태초의 룬 군주 아우렐', sprite: 'boss-prime-rune-lord', hp: 1520000, atk: 16000, def: 6120, spd: 64, exp: 384000, gold: 650000, scale: 1.95, level: 184, boss: true, regionId: 'temple', pattern: '태초의 룬 심판', patternId: 'templeBoss', phases: [{atHpPct:0.7,name:'룬 기둥',summon:{id:'templeStatue',count:2}},{atHpPct:0.6,name:'봉인 해제',dmgTakenMult:0.85},{atHpPct:0.3,name:'태초의 분노',atkMult:1.3,aoeBig:true,enrage:true}] },
   raidAstel: { id: 'raidAstel', name: '태초신의 그림자 아스텔', sprite: 'boss-astel-shadow', hp: 9000000, atk: 24000, def: 7500, spd: 78, exp: 8000000, gold: 3000000, scale: 1.95, level: 200, boss: true, regionId: 'temple', pattern: '태초 심판', patternId: 'raidAstel', phases: [{atHpPct:0.75,name:'별의 감옥',dmgTakenMult:0.75,summon:{id:'templeEye',count:2}},{atHpPct:0.45,name:'종말의 룬',atkMult:1.3,spdMult:1.15,aoeBig:true,enrage:true}] },
   towerMirror: { id: 'towerMirror', name: '혼돈의 잔영', sprite: 'boss-chaos-echo', hp: 6500000, atk: 21000, def: 6500, spd: 85, exp: 5000000, gold: 2000000, scale: 1.95, level: 200, boss: true, regionId: 'temple', pattern: '혼돈의 심판', patternId: 'towerMirror', phases: [{atHpPct:0.7,name:'잔영 보호막',shieldPct:0.18,summon:{id:'templeHound',count:1}},{atHpPct:0.35,name:'혼돈 광폭',atkMult:1.25,aoeBig:true}] },
   // r125 monster roster 83->96: one new unique species per region (13).
@@ -161,7 +161,7 @@ export const SKILLS: SkillDef[] = [
   { id: 'heal', classId: 'swordsman', name: '새벽의 빛', icon: '✨', mp: 12, cooldown: 10, mult: 0, heal: 0.35, desc: '체력 35% 회복' },
   { id: 'dawnblade', classId: 'swordsman', name: '여명 검무', icon: '🌅', mp: 14, cooldown: 12, mult: 1.7, aoe: true, desc: '전직 스킬: 광역 강타' },
   // 마법사
-  { id: 'firering', classId: 'mage', name: '화염 고리', icon: '🔥', mp: 9, cooldown: 6, mult: 1.45, aoe: true, desc: '모든 적에게 화염 피해' },
+  { id: 'firering', classId: 'mage', name: '화염 고리', icon: '🔥', mp: 9, cooldown: 6, mult: 1.8, aoe: true, desc: '모든 적에게 화염 피해' },
   { id: 'frostbolt', classId: 'mage', name: '서리 화살', icon: '❄️', mp: 7, cooldown: 5, mult: 2.3, desc: '한 적에게 얼음 피해' },
   { id: 'manashield', classId: 'mage', name: '마나 보호막', icon: '🔮', mp: 10, cooldown: 12, mult: 0, shield: 0.3, desc: '최대 체력 30% 보호막' },
   { id: 'meteor', classId: 'mage', name: '별똥별', icon: '☄️', mp: 16, cooldown: 13, mult: 2.0, aoe: true, desc: '전직 스킬: 광역 운석' },
@@ -176,10 +176,10 @@ export const SKILLS: SkillDef[] = [
   { id: 'windstep', classId: 'archer', name: '바람 걸음', icon: '🍃', mp: 8, cooldown: 10, mult: 0, heal: 0.22, desc: '체력 22% 회복' },
   { id: 'arrowrain', classId: 'archer', name: '화살비', icon: '🌧️', mp: 15, cooldown: 12, mult: 1.85, aoe: true, desc: '전직 스킬: 광역 화살비' },
   // r113 expansion: 4 more actives per class (index 4..7), 25 nodes/class.
-  { id: 'chargeblade', classId: 'swordsman', name: '돌진 베기', icon: '➤', mp: 7, cooldown: 6, mult: 1.9, desc: '돌진하며 한 적을 벤다' },
-  { id: 'swordwave', classId: 'swordsman', name: '검기 파동', icon: '≋', mp: 10, cooldown: 8, mult: 1.45, aoe: true, desc: '검기를 날려 광역 피해' },
-  { id: 'bloodoath', classId: 'swordsman', name: '피의 맹세', icon: '♥', mp: 10, cooldown: 11, mult: 0, heal: 0.28, desc: '체력 28% 회복' },
-  { id: 'heavensword', classId: 'swordsman', name: '천검 낙하', icon: '⚔', mp: 15, cooldown: 13, mult: 1.95, aoe: true, desc: '하늘에서 검을 떨어뜨린다' },
+  { id: 'chargeblade', classId: 'swordsman', name: '돌진 베기', icon: '➤', mp: 7, cooldown: 6, mult: 2.3, desc: '돌진하며 한 적을 벤다' },
+  { id: 'swordwave', classId: 'swordsman', name: '검기 파동', icon: '≋', mp: 10, cooldown: 8, mult: 1.8, aoe: true, desc: '검기를 날려 광역 피해' },
+  { id: 'bloodoath', classId: 'swordsman', name: '피의 맹세', icon: '♥', mp: 10, cooldown: 11, mult: 0, heal: 0.35, desc: '체력 28% 회복' },
+  { id: 'heavensword', classId: 'swordsman', name: '천검 낙하', icon: '⚔', mp: 15, cooldown: 13, mult: 2.4, aoe: true, desc: '하늘에서 검을 떨어뜨린다' },
   { id: 'chainlightning', classId: 'mage', name: '번개 사슬', icon: 'ϟ', mp: 10, cooldown: 7, mult: 1.55, aoe: true, desc: '번개가 적 사이를 튄다' },
   { id: 'icespear', classId: 'mage', name: '얼음 창', icon: '❄', mp: 9, cooldown: 6, mult: 2.5, desc: '한 적에게 얼음 창' },
   { id: 'manaspring', classId: 'mage', name: '마나 샘', icon: '◎', mp: 11, cooldown: 12, mult: 0, shield: 0.38, desc: '최대 체력 38% 보호막' },
@@ -442,7 +442,7 @@ export const QUEST_TEXT: Record<QuestStage, string> = {
 // the boss quest at about Lv.8-9; boss + lighthouse rewards reach Lv.10 so
 // the forest gate opens with no dead zone.
 export const HUNT_GOAL = 30;
-export const LIGHTHOUSE_EXP = 1300;
+export const LIGHTHOUSE_EXP = 6500;
 
 
 // ---------- Phase 3: regions / quests / dungeon / builds ----------
@@ -469,7 +469,8 @@ export const REGIONS: RegionDef[] = [
   { id: 'ruins', name: '황혼 폐허', y0: 8190, y1: 9360, entrance: { x: 780, y: 8620 }, recommendedLevel: 60,
     bossId: 'ruinsBoss', unlockText: '협곡의 룬 거신 처치', minimap: '#6b5578', minimapAccent: '#3d2f4a', portal: { x: 1240, y: 9260 } },
   { id: 'plateau', name: '별빛 고원', y0: 9360, y1: 10530, entrance: { x: 780, y: 9790 }, recommendedLevel: 70,
-    bossId: 'plateauBoss', unlockText: '황혼의 폐허 군주 처치', minimap: '#2e4a7a', minimapAccent: '#16283f', portal: { x: 1240, y: 10430 } },
+    bossId: 'plateauBoss', unlockText: '황혼의 폐허 군주 처치', minimap: '#2e4a7a', minimapAccent: '#16283f', portal: { x: 1240, y: 10430 },
+    levelCap: 100, rangeLabel: '70-100' },
   { id: 'citadel', name: '달빛 성채', y0: 10530, y1: 11700, entrance: { x: 780, y: 10960 }, recommendedLevel: 100,
     bossId: 'citadelBoss', unlockText: '별의 파수꾼 처치', minimap: '#3d3f6e', minimapAccent: '#c9d4ff', portal: { x: 1240, y: 11600 },
     levelCap: 120, scale: ENDGAME_RATES, chainRate: 0.25, rangeLabel: '100-120', npcName: '달빛 파수자 셀라' },

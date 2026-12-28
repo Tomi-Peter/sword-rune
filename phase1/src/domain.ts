@@ -23,8 +23,10 @@ export function expForLevel(level: number): number {
   const l = Math.max(1, Math.floor(level));
   if (l >= MAX_LEVEL) return Infinity;
   const base = 60 * Math.pow(l, 1.45);
-  if (l <= 100) return Math.round(base);
-  const f = 14 + 21 * Math.pow((l - 100) / 100, 1.1);
+  // PLAYTEST_BALANCE_20261228 §7.1: early game x5, Lv.101+ at 43-51% of
+  // the old curve so 1->100 and 100->200 are no longer 1.6% / 98.4%.
+  if (l <= 100) return Math.round(base * 5);
+  const f = 8 + 9 * ((l - 100) / 100);
   return Math.round(base * f);
 }
 
@@ -155,7 +157,7 @@ export function awakenedSkillMult(baseMult: number, skillLevel: number, advanced
 export function enhancedStat(base: number, plus: number): number {
   return Math.round(base * (1 + 0.12 * plus));
 }
-export const ENHANCE_TIER_MULT: Array<[number, number]> = [[1,1],[150,8],[350,15],[800,30],[1800,55],[4000,100],[9000,200]];
+export const ENHANCE_TIER_MULT: Array<[number, number]> = [[1,1],[100,6],[220,10],[450,16],[900,26],[1700,40],[3200,70]];
 export function enhanceCost(plus: number, tier = 0): { gold: number; essence: number } {
   const [gm, em] = ENHANCE_TIER_MULT[Math.max(0, Math.min(6, Math.floor(tier)))];
   return { gold: (40 + plus * 35) * gm, essence: (2 + plus * 2) * em };
@@ -197,28 +199,32 @@ export function companionStats(level: number, hpMult: number, atkMult: number, d
   const maxHp = Math.round(base.maxHp * hpMult * m);
   return {
     level: base.level, hp: maxHp, maxHp, mp: 30, maxMp: 30,
-    atk: Math.round(base.atk * atkMult * m), def: Math.round(base.def * defMult * m),
+    atk: Math.round(base.atk * atkMult * m * (1 + Math.max(0, level - 80) * 0.004)), def: Math.round(base.def * defMult * m),
     spd, critRate: 0.1, critDmg: 1.7,
   };
 }
-export function companionEnhanceCost(plus: number): number { return 80 + plus * 70; }
+export function companionEnhanceCost(plus: number): number { return Math.round((80 + plus * 70) * Math.pow(1.55, Math.max(0, plus))); }
 
 // Idle / offline rewards: per-minute rates, lighthouse doubles, capped hours.
 export interface IdleReward { minutes: number; gold: number; exp: number; essence: number; }
 export function idleReward(level: number, elapsedMs: number, lighthouseLit: boolean, capHours = 36, clearedRegions = 0,
-                           contentLevel = level): IdleReward {
+                           contentLevel = level, foeGold?: number, foeExp?: number): IdleReward {
   const cappedMs = Math.min(Math.max(0, elapsedMs), capHours * 3600 * 1000);
   const minutes = Math.floor(cappedMs / 60000);
   const mult = (lighthouseLit ? 2 : 1) * (1 + Math.max(0, clearedRegions) * 0.25);
-  // GP-007: rates follow the highest unlocked content, not the hero level,
-  // and EXP takes the same level-gap penalty as field/dungeon/co-op kills.
   const content = Math.max(1, Math.floor(contentLevel));
-  const rawExp = Math.floor(minutes * (1 + content * 0.4) * mult);
+  // §4.5: idle (auto-hunt OFF) pays ~25% of offline auto-hunt instead of
+  // 0.13%. When the caller supplies the region's average foe rewards the
+  // curve is unified with offlineHuntReward (same foe, ~0.35 kills/min
+  // equivalent); the fallback approximates that foe curve by content level.
+  const approxFoeGold = foeGold ?? Math.round(14 * Math.exp(0.047 * Math.max(0, content - 1)) * (content >= 100 ? 6 : content >= 70 ? 2.4 : 1.6));
+  const approxFoeExp = foeExp ?? Math.round(95 * Math.exp(0.038 * Math.max(0, content - 1)) * (content >= 100 ? 2.2 : 1.4));
+  const rawExp = Math.floor(minutes * approxFoeExp * 0.35 * (lighthouseLit ? 1.25 : 1));
   return {
     minutes,
-    gold: Math.floor(minutes * (0.5 + content * 0.25) * mult),
+    gold: Math.floor(minutes * approxFoeGold * 0.35 * (lighthouseLit ? 1.25 : 1)),
     exp: rawExp > 0 ? adjustedExp(rawExp, level, content) : 0,
-    essence: Math.floor(Math.floor(minutes / 10) * mult),
+    essence: Math.floor(minutes * (0.4 + content / 25) * (lighthouseLit ? 1.25 : 1)),
   };
 }
 
@@ -356,8 +362,8 @@ export function potionUsable(count: number, cooldownUntil: number, now: number,
 export function rollPotionDrop(rng: () => number, boss: boolean, level: number): string | null {
   if (boss) return level >= 20 ? 'hpPotionL' : 'hpPotion';
   const r = rng();
-  if (r < 0.18) return 'hpPotion';
-  if (r < 0.26 && level >= 5) return 'mpPotion';
+  if (r < 0.06) return 'hpPotion';
+  if (r < 0.10 && level >= 5) return 'mpPotion';
   return null;
 }
 export function autoPotionShouldUse(autoHunt: boolean, hpRatio: number, count: number,
@@ -368,13 +374,44 @@ export function autoPotionShouldUse(autoHunt: boolean, hpRatio: number, count: n
 export function reviveStats(maxHp: number, maxMp: number): { hp: number; mp: number } {
   return { hp: maxHp, mp: maxMp };
 }
+// Death penalty (§4.5): 3% of held gold with a level-scaled cap, instead
+// of an uncapped 10% that made late-game deaths the largest gold sink.
+export function deathGoldLoss(gold: number, level: number): number {
+  const cap = 250000 + Math.max(1, Math.floor(level)) * 2500;
+  return Math.max(0, Math.min(Math.floor(Math.max(0, gold) * 0.03), cap));
+}
+// Potential (max-enhance) score: new-tier +0 vs old-tier +10 paradox fix.
+export function potentialScore(atk: number, def: number, hp: number, plus: number, grade: string): number {
+  const maxPlus = maxEnhancePlus(grade);
+  const ratio = (1 + 0.12 * maxPlus) / (1 + 0.12 * Math.max(0, plus));
+  return itemScore(atk * ratio, def * ratio, hp * ratio);
+}
+// Mid-band milestones (§8 P1): Lv.90 + every X10 in 100-200 bands.
+export const MILESTONE_LEVELS = [90, 110, 130, 150, 170, 190] as const;
+export function milestoneReward(level: number): { exp: number; gold: number; essence: number } {
+  const l = Math.max(1, Math.floor(level));
+  return { exp: Math.round(expForLevel(Math.min(199, l)) * 1.5),
+    gold: Math.round(20000 * Math.pow(1.045, l)), essence: 250 + l * 4 };
+}
 // Boss readiness for auto-hunt: if the party cannot realistically kill the
 // boss yet, auto-hunt farms nearby monsters to grow instead of wiping.
 export function bossReady(heroLevel: number, heroAtk: number, heroSpd: number, heroMaxHp: number,
-                          boss: { level: number; hp: number; atk: number; def: number }): boolean {
+                          boss: { level: number; hp: number; atk: number; def: number;
+                            phases?: BossPhaseLike[]; summonHpTotal?: number }): boolean {
   if (heroLevel < boss.level - 2) return false;
-  if (estimateTtk(heroAtk, boss.def, boss.hp, heroSpd) > 75) return false;
-  if (Math.max(1, boss.atk) > heroMaxHp * 0.4) return false;
+  // §7.2: phases count. Effective HP includes summons, shields and
+  // damage-taken reduction; effective ATK includes phase multipliers and
+  // the big-attack spike, with a stricter 28% max-HP threshold.
+  let effHp = boss.hp + Math.max(0, boss.summonHpTotal ?? 0);
+  let effAtk = Math.max(1, boss.atk);
+  for (const ph of boss.phases ?? []) {
+    if (ph.shieldPct) effHp += boss.hp * ph.shieldPct;
+    if (ph.dmgTakenMult && ph.dmgTakenMult < 1) effHp /= ph.dmgTakenMult;
+    if (ph.atkMult) effAtk = Math.max(effAtk, boss.atk * ph.atkMult);
+    if (ph.aoeBig) effAtk = Math.max(effAtk, boss.atk * (ph.atkMult ?? 1) * 1.35);
+  }
+  if (estimateTtk(heroAtk, boss.def, effHp, heroSpd) > 75) return false;
+  if (effAtk > heroMaxHp * 0.28) return false;
   return true;
 }
 
@@ -398,7 +435,7 @@ export interface ScalableMonster {
 }
 export interface ScaleRates { hp: number; atk: number; def: number; exp: number; gold: number; }
 export const LEGACY_RATES: ScaleRates = { hp: 0.16, atk: 0.10, def: 0.08, exp: 0.12, gold: 0.12 };
-export const ENDGAME_RATES: ScaleRates = { hp: 0.07, atk: 0.035, def: 0.04, exp: 0.025, gold: 0.025 };
+export const ENDGAME_RATES: ScaleRates = { hp: 0.05, atk: 0.035, def: 0.04, exp: 0.05, gold: 0.025 };
 export function regionLevelCapOf(region: { recommendedLevel: number; levelCap?: number }): number {
   return region.levelCap ?? regionLevelCap(region.recommendedLevel);
 }
@@ -434,12 +471,14 @@ export interface OfflineHuntInput {
   potions: number; potionHealPct: number;
   foe: { level: number; hp: number; atk: number; def: number; spd: number; exp: number; gold: number };
   recommendedLevel: number;
+  goldAvailable?: number; potionPrice?: number;
 }
 export interface OfflineHuntReward {
   minutes: number; huntedMinutes: number; kills: number; eliteKills: number;
   exp: number; gold: number; essence: number;
   itemDrops: number; potionDrops: number; potionsUsed: number;
   stoppedEarly: boolean; levelAfter: number; expAfter: number;
+  potionsBought?: number; goldSpentOnPotions?: number; overflowGold?: number;
 }
 export function offlineKillsPerMinute(ttk: number, recommendedLevel = 0): number {
   return recommendedLevel >= 100
@@ -451,7 +490,7 @@ export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
   const minutes = Math.floor(cappedMs / 60000);
   const zero: OfflineHuntReward = { minutes, huntedMinutes: 0, kills: 0, eliteKills: 0,
     exp: 0, gold: 0, essence: 0, itemDrops: 0, potionDrops: 0, potionsUsed: 0,
-    stoppedEarly: false, levelAfter: inp.level, expAfter: inp.exp };
+    stoppedEarly: false, levelAfter: inp.level, expAfter: inp.exp, potionsBought: 0, goldSpentOnPotions: 0, overflowGold: 0 };
   if (minutes < 5) return zero;
   if (inp.heroMaxHp <= 0 || autoHuntShouldStop(inp.heroHp / inp.heroMaxHp, inp.recommendedLevel)) return { ...zero, stoppedEarly: true };
   const ttk = estimateTtk(inp.heroAtk, inp.foe.def, inp.foe.hp, inp.heroSpd);
@@ -462,21 +501,28 @@ export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
   const dmgPerKill = Math.max(0, inp.foe.atk - inp.heroDef * 0.6) * foeHits * 0.5;
   const hpPool = Math.max(0, inp.heroHp - inp.heroMaxHp * (inp.recommendedLevel >= 100 ? 0.35 : 0.3));
   const healPerPotion = Math.max(1, inp.heroMaxHp * inp.potionHealPct);
-  const survivalPool = hpPool + Math.max(0, inp.potions) * healPerPotion;
+  // §7.5: potion shortage is auto-covered with gold (price is <0.5% of
+  // the reward) instead of ending the hunt early.
+  const potionPrice = Math.max(1, inp.potionPrice ?? 220);
+  const affordable = Math.floor(Math.max(0, inp.goldAvailable ?? 0) / potionPrice);
+  const effectivePotions = Math.max(0, inp.potions) + affordable;
+  const survivalPool = hpPool + effectivePotions * healPerPotion;
   const killsBySurvival = dmgPerKill > 0 ? Math.floor(survivalPool / dmgPerKill) : plannedKills;
   const kills = Math.max(0, Math.min(plannedKills, killsBySurvival));
   if (kills <= 0) return { ...zero, stoppedEarly: true };
   const healNeeded = Math.max(0, kills * dmgPerKill - hpPool);
-  const potionsUsed = Math.min(Math.max(0, inp.potions), Math.ceil(healNeeded / healPerPotion));
+  const potionsUsedTotal = Math.min(effectivePotions, Math.ceil(healNeeded / healPerPotion));
+  const potionsUsed = Math.min(Math.max(0, inp.potions), potionsUsedTotal);
+  const potionsBought = Math.max(0, potionsUsedTotal - potionsUsed);
   // EXP simulated in chunks so the level-gap penalty tightens as the hero
   // levels up during the offline hunt.
-  let level = inp.level, exp = inp.exp, totalExp = 0, remaining = kills;
+  let level = inp.level, exp = inp.exp, totalExp = 0, overflowGold = 0, remaining = kills;
   while (remaining > 0) {
     const chunk = Math.min(10, remaining);
     const gained = adjustedExp(inp.foe.exp * chunk, level, inp.foe.level);
     totalExp += gained;
     const lv = gainExp(level, exp, gained);
-    level = lv.level; exp = lv.exp; remaining -= chunk;
+    level = lv.level; exp = lv.exp; overflowGold += lv.overflowGold; remaining -= chunk;
   }
   return {
     minutes,
@@ -484,7 +530,7 @@ export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
     kills,
     eliteKills: Math.floor(kills * 0.05),
     exp: totalExp,
-    gold: Math.floor(kills * inp.foe.gold * 0.95),
+    gold: Math.floor(kills * inp.foe.gold * 0.95 * expRateForLevelGap(inp.level, inp.foe.level)) + overflowGold,
     essence: Math.floor(kills * (2 + Math.floor(inp.recommendedLevel / 3)) / 4),
     itemDrops: Math.min(10, Math.floor(kills * 0.15)),
     potionDrops: Math.min(20, Math.floor(kills * 0.09)),
@@ -492,6 +538,9 @@ export function offlineHuntReward(inp: OfflineHuntInput): OfflineHuntReward {
     stoppedEarly: kills < plannedKills,
     levelAfter: level,
     expAfter: exp,
+    potionsBought,
+    goldSpentOnPotions: potionsBought * potionPrice,
+    overflowGold,
   };
 }
 
@@ -641,7 +690,7 @@ export function rollItemOptions(tier:number, rng:()=>number): Record<string,numb
   return out;
 }
 export function refineCost(tier:number): {gold:number;essence:number} {
-  const t=Math.max(4,Math.min(6,Math.floor(tier))); return { gold:500000*t, essence:500*t };
+  const t=Math.max(4,Math.min(6,Math.floor(tier))); return { gold:500000*t, essence:200*t };
 }
 export function recommendedCpForRegion(recLv:number): number {
   const table:Record<number,number>={100:111000,120:149000,140:199000,160:263000,180:347000,200:457000};
@@ -649,11 +698,11 @@ export function recommendedCpForRegion(recLv:number): number {
 }
 // Starlight awakening (SP sink): 5 nodes x5 ranks, ids awn_* in skillLevels.
 export const AWAKEN_NODES = [
-  { id:'awn_hp', name:'각성 생명', unlockLevel:100, maxRank:5, spPerRank:2, hpPct:0.02, atkPct:0, defPct:0, critAdd:0 },
-  { id:'awn_atk', name:'각성 공격', unlockLevel:120, maxRank:5, spPerRank:2, hpPct:0, atkPct:0.015, defPct:0, critAdd:0 },
-  { id:'awn_def', name:'각성 방어', unlockLevel:140, maxRank:5, spPerRank:2, hpPct:0, atkPct:0, defPct:0.02, critAdd:0 },
-  { id:'awn_crit', name:'각성 치명', unlockLevel:160, maxRank:5, spPerRank:3, hpPct:0, atkPct:0, defPct:0, critAdd:0.01 },
-  { id:'awn_reso', name:'초월 공명', unlockLevel:180, maxRank:5, spPerRank:4, hpPct:0.02, atkPct:0.02, defPct:0, critAdd:0 },
+  { id:'awn_hp', name:'각성 생명', unlockLevel:100, maxRank:8, spPerRank:2, hpPct:0.02, atkPct:0, defPct:0, critAdd:0 },
+  { id:'awn_atk', name:'각성 공격', unlockLevel:120, maxRank:8, spPerRank:2, hpPct:0, atkPct:0.015, defPct:0, critAdd:0 },
+  { id:'awn_def', name:'각성 방어', unlockLevel:140, maxRank:8, spPerRank:2, hpPct:0, atkPct:0, defPct:0.02, critAdd:0 },
+  { id:'awn_crit', name:'각성 치명', unlockLevel:160, maxRank:8, spPerRank:3, hpPct:0, atkPct:0, defPct:0, critAdd:0.01 },
+  { id:'awn_reso', name:'초월 공명', unlockLevel:180, maxRank:8, spPerRank:4, hpPct:0.02, atkPct:0.02, defPct:0, critAdd:0 },
 ] as const;
 export function awakenBonus(skillLevels:Record<string,number>): PassiveBonus {
   const out={...NO_PASSIVE};

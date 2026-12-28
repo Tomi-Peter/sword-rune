@@ -29,7 +29,9 @@ describe('Phase 5 online core', () => {
   });
 
   it('server rejects tampered character values', () => {
-    expect(validateCharacter(char({ gold: 999_999_999 })).ok).toBe(false);
+    expect(validateCharacter(char({ gold: 999_999_999 })).ok).toBe(true); // Lv.200 economy
+    expect(validateCharacter(char({ gold: 2_000_000_000_000 })).ok).toBe(false);
+    expect(validateCharacter(char({ level: 200, gold: 21_150_933, essence: 500000 })).ok).toBe(true);
     expect(validateCharacter(char({ level: 500 })).ok).toBe(false);
     expect(validateCharacter(char({ classId: 'hacker' })).ok).toBe(false);
     expect(validateCharacter(char()).ok).toBe(true);
