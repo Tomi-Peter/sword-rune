@@ -35,3 +35,16 @@
 - ChatGPT 독립 QA: NOT_TESTED
 - Design Freeze 독립 검증기: NOT_TESTED
 - 전 메뉴 UI 실측·공통 수치 승인: NOT_TESTED (별도 작업)
+
+## 승인 보류 수정 (2026-12-29, 실기기 FAIL 반영)
+
+- 기준: 최신 main AGENTS.md 「필수 전 메뉴 UI 크기 규격화」, UI_METRICS_STANDARD.md, ui-metrics.json (`PROPOSED_NOT_APPROVED_FOR_RUNTIME`/`NOT_MEASURED` — 제안 수치는 런타임 미적용, 공통 고정 요구 360×674·360×730·390×844, 터치 44, overflow 0만 적용)
+- 성장 카드 말줄임: 원인 버튼 min-width 84px+padding 18px가 텍스트 열을 38px로 압박 (제목 scrollW 76 > clientW 38). 글자 축소 없이 버튼 박스 72px·padding 6px, 카드 gap 5px·padding 6px로 텍스트 열 확대, keep-all 줄바꿈. 수정 후 360px 카드 158.5×59.3, 제목 말줄임 0
+- 스킬 노드명: 5열 중심 간격 59px(360px)보다 이름 알약 max 72px가 넓어 겹침. 알약 max 56px·keep-all 2줄, 티어 라벨 left 2px. 수정 후 clippedNames 0 (360×674/730, 390×844)
+- 스킬 상세: 3열 그리드 제거. 스킬명·단계 + 현재→다음 한 행, 선행은 테두리 없는 목록 (✓/🔒, 액티브/패시브·이름, 우측 레벨, 행 높이 44px 터치). 선행 로직은 전부 AND (investSkill missing 검사)라 복수 시 "모두 필요 (AND)" 표기, OR 없음. 빨강/녹색 대형 캡슐 제거, B안 팔레트 유지
+- SP 칩: 트리 상단 전용 밴드 (canvas margin-top 34px)로 노드 겹침 제거. 선택 노드 이중 테두리: border를 금색 링과 합쳐 단일 링
+- HUD 재화·하단 6메뉴 흰 박스: 실행 후보에서 core B-asset 팩 상대 경로 로딩 실패 시 placeholder 표시가 원인. 실행 로더가 운영 절대 경로로 core 팩 10개를 선로딩하고 data-b-asset·CSS 변수를 적용하도록 수정. 재화 아이콘에도 data-b-asset 부여해 팩 로딩 후 갱신
+- 검증: 360×674·360×730·390×844 overflowX 0, console error 0, clippedNames 0, 하단 3버튼 표시 (674: 543–579, 730: 599–635, 844: 713–749), 선행 행 전수 148/148 PASS, 단위 테스트 104/104, tsc+Vite build PASS
+- 실측 JSON: qa034-hold.json (폰트·박스·버튼·여백 computed/rect), qa034-followup.json (선행 전수)
+- NOT_TESTED: 실기기 주소창 전환·터치, 실행 URL 실기기 로딩, ChatGPT 독립 QA, Design Freeze 검증기
+- 승인 전 병합·배포 금지. 운영 r137 유지

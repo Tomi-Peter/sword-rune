@@ -15,7 +15,7 @@ def show(pg,tab,kind=None,sel=None):
 out={'candidate':'dc508e1dfbe2c0218830314eb2282be9ce34c52a','viewports':{},'prereq':[]}
 with sync_playwright() as pw:
  b=pw.chromium.launch()
- for w,h in [(360,674),(390,844)]:
+ for w,h in [(360,674),(360,730),(390,844)]:
   ctx=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=ctx.new_page();errs=[]
   pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None);pg.on('pageerror',lambda e:errs.append(str(e)))
   pg.goto(URL);pg.wait_for_function("()=>window.__game&&window.__game.scene",timeout=90000);pg.wait_for_timeout(3000)
@@ -42,10 +42,10 @@ with sync_playwright() as pw:
    nodeIds=pg.evaluate("()=>[...document.querySelectorAll('[data-skill-node]')].map(e=>e.dataset.skillNode)")
    for fromId in nodeIds:
     show(pg,'skill',fromKind,fromId)
-    chips=pg.evaluate("()=>[...document.querySelectorAll('.prereqChip')].map(e=>({kind:e.dataset.prereqKind,id:e.dataset.prereqId,text:e.textContent.trim()}))")
+    chips=pg.evaluate("()=>[...document.querySelectorAll('.prereqRow')].map(e=>({kind:e.dataset.prereqKind,id:e.dataset.prereqId,text:e.textContent.trim()}))")
     for c in chips:
      show(pg,'skill',fromKind,fromId)
-     loc=pg.locator(f".prereqChip[data-prereq-kind='{c['kind']}'][data-prereq-id='{c['id']}']")
+     loc=pg.locator(f".prereqRow[data-prereq-kind='{c['kind']}'][data-prereq-id='{c['id']}']")
      cnt=loc.count();ok=False;got=None
      if cnt==1:
       loc.click();pg.wait_for_timeout(120)

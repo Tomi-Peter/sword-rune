@@ -2196,7 +2196,7 @@ class GameScene extends Phaser.Scene {
     $('hpFill').style.clipPath = `inset(0 ${100 - hpPct}% 0 0)`;
     $('mpFill').style.clipPath = `inset(0 ${100 - mpPct}% 0 0)`;
     $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
-    $('goldPill').innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" alt="">${this.save.gold.toLocaleString()}</span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" alt="">${Math.floor(this.save.essence).toLocaleString()}</span>`;
+    $('goldPill').innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" data-b-asset="hud-icon:gold_coin" alt="">${this.save.gold.toLocaleString()}</span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" data-b-asset="hud-icon:essence_gem" alt="">${Math.floor(this.save.essence).toLocaleString()}</span>`;
     const q = this.save.quest;
     $('questText').innerHTML = this.currentObjectiveHtml();
     $('questTitle').textContent = q === 'done' ? '새벽의 등대 여정' : '무인도의 여정 (1)';
@@ -3989,7 +3989,7 @@ class GameScene extends Phaser.Scene {
         : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
         : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
       body = `<div class="skillSubtabs" role="tablist" aria-label="스킬 분류">${subtabs}</div>
-        <div class="skillOneLine skillInfo"><b>${sel.name} ${sel.lv}/${sel.max}</b><span class="skillInfoGrid">${sel.prereqs.length || sel.prereqText ? `<span><em>선행</em>${sel.prereqs.length ? sel.prereqs.map(pre => `<button class="prereqChip ${pre.lv >= 1 ? 'met' : 'unmet'}" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}">${pre.lv >= 1 ? '✓' : '✗'} ${pre.kind === 'active' ? '액티브' : '패시브'} ${pre.name} ${pre.lv}/1</button>`).join(' ') : sel.prereqText ? `<span class="prereqNeed">${sel.prereqText}</span>` : ''}</span>` : ''}<span><em>현재</em>${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}</span><span><em>다음</em>${sel.lv < sel.max ? sel.effect(sel.lv + 1) : '최대 강화'}</span></span></div>
+        <div class="skillOneLine skillInfo"><div class="skillInfoTop"><b>${sel.name} ${sel.lv}/${sel.max}</b><span class="skillEffect">현재 ${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'} → 다음 ${sel.lv < sel.max ? sel.effect(sel.lv + 1) : '최대 강화'}</span></div>${sel.prereqs.length ? `<div class="skillPrereqList"><div class="skillPrereqHead">선행 스킬${sel.prereqs.length > 1 ? ' · 모두 필요 (AND)' : ''}</div>${sel.prereqs.map(pre => `<button class="prereqRow ${pre.lv >= 1 ? 'met' : 'unmet'}" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}"><span class="prereqState">${pre.lv >= 1 ? '✓' : '🔒'}</span><span class="prereqName">${pre.kind === 'active' ? '액티브' : '패시브'} · ${pre.name}</span><span class="prereqLv">${pre.lv}/1</span></button>`).join('')}</div>` : sel.prereqText ? `<div class="skillPrereqList"><div class="skillPrereqHead">선행 조건</div><div class="prereqRow unmet"><span class="prereqState">🔒</span><span class="prereqName">${sel.prereqText}</span></div></div>` : ''}</div>
         <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap"><span class="spChip treeSpChip">SP ${pts.available} / ${pts.total}</span><div class="treeCanvas">${tierRail}
           <svg class="treeEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
           ${nodeHtml}</div></div>

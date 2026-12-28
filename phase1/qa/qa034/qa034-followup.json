@@ -61,18 +61,18 @@
         ],
         "awaken": null,
         "tree": {
-          "top": 245,
+          "top": 220,
           "bottom": 537,
           "left": 19,
           "right": 341,
           "width": 322,
-          "height": 292,
+          "height": 317,
           "text": "SP 57 / 68기본T1T2T3\n          \n          \n          \n            \n            0/3\n          룬 강타\n          MAX\n          ",
-          "scrollHeight": 315,
-          "clientHeight": 290,
-          "scrollRange": 25
+          "scrollHeight": 349,
+          "clientHeight": 315,
+          "scrollRange": 34
         },
-        "info": "룬 강타 0/3현재미습득다음단일 ×2.10",
+        "info": "룬 강타 0/3현재 미습득 → 다음 단일 ×2.10",
         "buttons": [
           {
             "top": 543,
@@ -123,18 +123,18 @@
         ],
         "awaken": null,
         "tree": {
-          "top": 266,
+          "top": 278,
           "bottom": 537,
           "left": 19,
           "right": 341,
           "width": 322,
-          "height": 271,
+          "height": 259,
           "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
-          "scrollHeight": 525,
-          "clientHeight": 269,
-          "scrollRange": 256
+          "scrollHeight": 534,
+          "clientHeight": 257,
+          "scrollRange": 277
         },
-        "info": "강인한 체력 2/3선행✓ 액티브 새벽의 빛 3/1현재체력 +16%다음체력 +24%",
+        "info": "강인한 체력 2/3현재 체력 +16% → 다음 체력 +24%선행 스킬✓액티브 · 새벽의 빛3/1",
         "buttons": [
           {
             "top": 543,
@@ -185,18 +185,18 @@
         ],
         "awaken": null,
         "tree": {
-          "top": 260,
+          "top": 278,
           "bottom": 537,
           "left": 19,
           "right": 341,
           "width": 322,
-          "height": 277,
+          "height": 259,
           "text": "SP 57 / 68입문상위최종\n          \n          \n          \n            \n            0/8\n          각성 생명\n          \n            \n ",
-          "scrollHeight": 300,
-          "clientHeight": 275,
-          "scrollRange": 25
+          "scrollHeight": 291,
+          "clientHeight": 257,
+          "scrollRange": 34
         },
-        "info": "각성 생명 0/8선행캐릭터 Lv.100 필요 (현재 Lv.32)현재미습득다음체력 +2%",
+        "info": "각성 생명 0/8현재 미습득 → 다음 체력 +2%선행 조건🔒캐릭터 Lv.100 필요 (현재 Lv.32)",
         "buttons": [
           {
             "top": 543,
@@ -247,18 +247,18 @@
         ],
         "awaken": null,
         "tree": {
-          "top": 253,
+          "top": 278,
           "bottom": 537,
           "left": 19,
           "right": 341,
           "width": 322,
-          "height": 284,
+          "height": 259,
           "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
-          "scrollHeight": 525,
-          "clientHeight": 282,
-          "scrollRange": 243
+          "scrollHeight": 534,
+          "clientHeight": 257,
+          "scrollRange": 277
         },
-        "info": "바람 보법 0/3선행✗ 액티브 피의 맹세 0/1현재미습득다음속도 +5",
+        "info": "바람 보법 0/3현재 미습득 → 다음 속도 +5선행 스킬🔒액티브 · 피의 맹세0/1",
         "buttons": [
           {
             "top": 543,
@@ -283,6 +283,306 @@
           {
             "top": 543,
             "bottom": 579,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "선행 스킬 필요",
+            "disabled": true
+          }
+        ],
+        "brokenImages": 0
+      },
+      "windstepChipCount": 1,
+      "afterChip": {
+        "kind": "active",
+        "sel": "bloodoath",
+        "node": "bloodoath"
+      },
+      "errors": []
+    },
+    "360x730": {
+      "stats": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": {
+          "disabled": true,
+          "text": "Lv.100 필요"
+        },
+        "tree": null,
+        "info": null,
+        "buttons": [],
+        "brokenImages": 0
+      },
+      "class": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": null,
+        "info": null,
+        "buttons": [],
+        "brokenImages": 0
+      },
+      "skill-active": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 220,
+          "bottom": 593,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 373,
+          "text": "SP 57 / 68기본T1T2T3\n          \n          \n          \n            \n            0/3\n          룬 강타\n          MAX\n          ",
+          "scrollHeight": 405,
+          "clientHeight": 371,
+          "scrollRange": 34
+        },
+        "info": "룬 강타 0/3현재 미습득 → 다음 단일 ×2.10",
+        "buttons": [
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "강화하기 · SP 1",
+            "disabled": false
+          }
+        ],
+        "brokenImages": 0
+      },
+      "skill-passive": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 278,
+          "bottom": 593,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 315,
+          "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
+          "scrollHeight": 534,
+          "clientHeight": 313,
+          "scrollRange": 221
+        },
+        "info": "강인한 체력 2/3현재 체력 +16% → 다음 체력 +24%선행 스킬✓액티브 · 새벽의 빛3/1",
+        "buttons": [
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "강화하기 · SP 1",
+            "disabled": false
+          }
+        ],
+        "brokenImages": 0
+      },
+      "skill-awaken": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 278,
+          "bottom": 593,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 315,
+          "text": "SP 57 / 68입문상위최종\n          \n          \n          \n            \n            0/8\n          각성 생명\n          \n            \n ",
+          "scrollHeight": 347,
+          "clientHeight": 313,
+          "scrollRange": 34
+        },
+        "info": "각성 생명 0/8현재 미습득 → 다음 체력 +2%선행 조건🔒캐릭터 Lv.100 필요 (현재 Lv.32)",
+        "buttons": [
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 216,
+            "right": 341,
+            "width": 125,
+            "height": 36,
+            "text": "Lv.100 해금",
+            "disabled": true
+          }
+        ],
+        "brokenImages": 0
+      },
+      "windstep": {
+        "overflowX": 0,
+        "inner": [
+          360,
+          730
+        ],
+        "hp": [
+          930,
+          930
+        ],
+        "mp": [
+          226,
+          226
+        ],
+        "awaken": null,
+        "tree": {
+          "top": 278,
+          "bottom": 593,
+          "left": 19,
+          "right": 341,
+          "width": 322,
+          "height": 315,
+          "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
+          "scrollHeight": 534,
+          "clientHeight": 313,
+          "scrollRange": 221
+        },
+        "info": "바람 보법 0/3현재 미습득 → 다음 속도 +5선행 스킬🔒액티브 · 피의 맹세0/1",
+        "buttons": [
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 19,
+            "right": 112,
+            "width": 93,
+            "height": 36,
+            "text": "자동빌드",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
+            "left": 118,
+            "right": 210,
+            "width": 93,
+            "height": 36,
+            "text": "초기화",
+            "disabled": false
+          },
+          {
+            "top": 599,
+            "bottom": 635,
             "left": 216,
             "right": 341,
             "width": 125,
@@ -361,18 +661,18 @@
         ],
         "awaken": null,
         "tree": {
-          "top": 245,
+          "top": 220,
           "bottom": 707,
           "left": 19,
           "right": 371,
           "width": 352,
-          "height": 462,
+          "height": 487,
           "text": "SP 57 / 68기본T1T2T3\n          \n          \n          \n            \n            0/3\n          룬 강타\n          MAX\n          ",
-          "scrollHeight": 485,
-          "clientHeight": 460,
-          "scrollRange": 25
+          "scrollHeight": 519,
+          "clientHeight": 485,
+          "scrollRange": 34
         },
-        "info": "룬 강타 0/3현재미습득다음단일 ×2.10",
+        "info": "룬 강타 0/3현재 미습득 → 다음 단일 ×2.10",
         "buttons": [
           {
             "top": 713,
@@ -423,18 +723,18 @@
         ],
         "awaken": null,
         "tree": {
-          "top": 253,
+          "top": 278,
           "bottom": 707,
           "left": 19,
           "right": 371,
           "width": 352,
-          "height": 454,
+          "height": 429,
           "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
-          "scrollHeight": 525,
-          "clientHeight": 452,
-          "scrollRange": 73
+          "scrollHeight": 534,
+          "clientHeight": 427,
+          "scrollRange": 107
         },
-        "info": "강인한 체력 2/3선행✓ 액티브 새벽의 빛 3/1현재체력 +16%다음체력 +24%",
+        "info": "강인한 체력 2/3현재 체력 +16% → 다음 체력 +24%선행 스킬✓액티브 · 새벽의 빛3/1",
         "buttons": [
           {
             "top": 713,
@@ -485,18 +785,18 @@
         ],
         "awaken": null,
         "tree": {
-          "top": 246,
+          "top": 278,
           "bottom": 707,
           "left": 19,
           "right": 371,
           "width": 352,
-          "height": 461,
+          "height": 429,
           "text": "SP 57 / 68입문상위최종\n          \n          \n          \n            \n            0/8\n          각성 생명\n          \n            \n ",
-          "scrollHeight": 484,
-          "clientHeight": 459,
-          "scrollRange": 25
+          "scrollHeight": 461,
+          "clientHeight": 427,
+          "scrollRange": 34
         },
-        "info": "각성 생명 0/8선행캐릭터 Lv.100 필요 (현재 Lv.32)현재미습득다음체력 +2%",
+        "info": "각성 생명 0/8현재 미습득 → 다음 체력 +2%선행 조건🔒캐릭터 Lv.100 필요 (현재 Lv.32)",
         "buttons": [
           {
             "top": 713,
@@ -547,18 +847,18 @@
         ],
         "awaken": null,
         "tree": {
-          "top": 253,
+          "top": 278,
           "bottom": 707,
           "left": 19,
           "right": 371,
           "width": 352,
-          "height": 454,
+          "height": 429,
           "text": "SP 57 / 68T1T2T3T4\n          \n          \n          MAX\n            \n            3/3\n          검의 숙련\n          \n         ",
-          "scrollHeight": 525,
-          "clientHeight": 452,
-          "scrollRange": 73
+          "scrollHeight": 534,
+          "clientHeight": 427,
+          "scrollRange": 107
         },
-        "info": "바람 보법 0/3선행✗ 액티브 피의 맹세 0/1현재미습득다음속도 +5",
+        "info": "바람 보법 0/3현재 미습득 → 다음 속도 +5선행 스킬🔒액티브 · 피의 맹세0/1",
         "buttons": [
           {
             "top": 713,
@@ -609,13 +909,13 @@
       "from": "whirl",
       "kind": "active",
       "id": "heavy",
-      "text": "✗ 액티브 룬 강타 0/1",
+      "text": "🔒액티브 · 룬 강타0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "heavy",
         "node": "heavy",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -625,13 +925,13 @@
       "from": "heal",
       "kind": "active",
       "id": "heavy",
-      "text": "✗ 액티브 룬 강타 0/1",
+      "text": "🔒액티브 · 룬 강타0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "heavy",
         "node": "heavy",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -641,13 +941,13 @@
       "from": "chargeblade",
       "kind": "passive",
       "id": "p_ironwill",
-      "text": "✗ 패시브 철의 의지 0/1",
+      "text": "🔒패시브 · 철의 의지0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_ironwill",
         "node": "p_ironwill",
-        "treeScroll": 199
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -657,13 +957,13 @@
       "from": "chargeblade",
       "kind": "passive",
       "id": "p_critblade",
-      "text": "✗ 패시브 예리한 검끝 0/1",
+      "text": "🔒패시브 · 예리한 검끝0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_critblade",
         "node": "p_critblade",
-        "treeScroll": 206
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -673,13 +973,13 @@
       "from": "swordwave",
       "kind": "passive",
       "id": "p_swiftblade",
-      "text": "✗ 패시브 질풍 검보 0/1",
+      "text": "🔒패시브 · 질풍 검보0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_swiftblade",
         "node": "p_swiftblade",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -689,7 +989,7 @@
       "from": "swordwave",
       "kind": "active",
       "id": "chargeblade",
-      "text": "✗ 액티브 돌진 베기 0/1",
+      "text": "🔒액티브 · 돌진 베기0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -705,13 +1005,13 @@
       "from": "swordwave",
       "kind": "passive",
       "id": "p_lighthouserune",
-      "text": "✗ 패시브 등대 룬 0/1",
+      "text": "🔒패시브 · 등대 룬0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_lighthouserune",
         "node": "p_lighthouserune",
-        "treeScroll": 56
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -721,13 +1021,13 @@
       "from": "bloodoath",
       "kind": "passive",
       "id": "p_bladedance",
-      "text": "✗ 패시브 검무 숙련 0/1",
+      "text": "🔒패시브 · 검무 숙련0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_bladedance",
         "node": "p_bladedance",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -737,13 +1037,13 @@
       "from": "bloodoath",
       "kind": "passive",
       "id": "p_parry",
-      "text": "✗ 패시브 받아치기 0/1",
+      "text": "🔒패시브 · 받아치기0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_parry",
         "node": "p_parry",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -753,7 +1053,7 @@
       "from": "heavensword",
       "kind": "active",
       "id": "bloodoath",
-      "text": "✗ 액티브 피의 맹세 0/1",
+      "text": "🔒액티브 · 피의 맹세0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -769,7 +1069,7 @@
       "from": "heavensword",
       "kind": "passive",
       "id": "p_berserk",
-      "text": "✗ 패시브 광전사 0/1",
+      "text": "🔒패시브 · 광전사0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -785,7 +1085,7 @@
       "from": "dawnblade",
       "kind": "passive",
       "id": "p_windstep2",
-      "text": "✗ 패시브 바람 보법 0/1",
+      "text": "🔒패시브 · 바람 보법0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -801,7 +1101,7 @@
       "from": "dawnblade",
       "kind": "active",
       "id": "heavensword",
-      "text": "✗ 액티브 천검 낙하 0/1",
+      "text": "🔒액티브 · 천검 낙하0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -817,7 +1117,7 @@
       "from": "dawnblade",
       "kind": "passive",
       "id": "p_dawnchampion",
-      "text": "✗ 패시브 여명 투사 0/1",
+      "text": "🔒패시브 · 여명 투사0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -833,13 +1133,13 @@
       "from": "p_blade",
       "kind": "active",
       "id": "whirl",
-      "text": "✗ 액티브 회전 베기 0/1",
+      "text": "🔒액티브 · 회전 베기0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "whirl",
         "node": "whirl",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -849,13 +1149,13 @@
       "from": "p_runeedge",
       "kind": "active",
       "id": "whirl",
-      "text": "✗ 액티브 회전 베기 0/1",
+      "text": "🔒액티브 · 회전 베기0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "whirl",
         "node": "whirl",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -865,13 +1165,13 @@
       "from": "p_runeedge",
       "kind": "active",
       "id": "heal",
-      "text": "✗ 액티브 새벽의 빛 0/1",
+      "text": "🔒액티브 · 새벽의 빛0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "heal",
         "node": "heal",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -881,13 +1181,13 @@
       "from": "p_vital",
       "kind": "active",
       "id": "heal",
-      "text": "✗ 액티브 새벽의 빛 0/1",
+      "text": "🔒액티브 · 새벽의 빛0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "heal",
         "node": "heal",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -897,13 +1197,13 @@
       "from": "p_dawnedge",
       "kind": "passive",
       "id": "p_blade",
-      "text": "✗ 패시브 검의 숙련 0/1",
+      "text": "🔒패시브 · 검의 숙련0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_blade",
         "node": "p_blade",
-        "treeScroll": 243
+        "treeScroll": 277
       },
       "ok": true
     },
@@ -913,13 +1213,13 @@
       "from": "p_dawnedge",
       "kind": "passive",
       "id": "p_runeedge",
-      "text": "✗ 패시브 룬 각인 0/1",
+      "text": "🔒패시브 · 룬 각인0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_runeedge",
         "node": "p_runeedge",
-        "treeScroll": 278
+        "treeScroll": 321
       },
       "ok": true
     },
@@ -929,13 +1229,13 @@
       "from": "p_dawnedge",
       "kind": "passive",
       "id": "p_vital",
-      "text": "✗ 패시브 강인한 체력 0/1",
+      "text": "🔒패시브 · 강인한 체력0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_vital",
         "node": "p_vital",
-        "treeScroll": 256
+        "treeScroll": 277
       },
       "ok": true
     },
@@ -945,13 +1245,13 @@
       "from": "p_guardstance",
       "kind": "passive",
       "id": "p_dawnedge",
-      "text": "✗ 패시브 여명 검세 0/1",
+      "text": "🔒패시브 · 여명 검세0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_dawnedge",
         "node": "p_dawnedge",
-        "treeScroll": 327
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -961,13 +1261,13 @@
       "from": "p_warriorheart",
       "kind": "passive",
       "id": "p_dawnedge",
-      "text": "✗ 패시브 여명 검세 0/1",
+      "text": "🔒패시브 · 여명 검세0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_dawnedge",
         "node": "p_dawnedge",
-        "treeScroll": 327
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -977,13 +1277,13 @@
       "from": "p_dawnwill",
       "kind": "passive",
       "id": "p_dawnedge",
-      "text": "✗ 패시브 여명 검세 0/1",
+      "text": "🔒패시브 · 여명 검세0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_dawnedge",
         "node": "p_dawnedge",
-        "treeScroll": 327
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -993,13 +1293,13 @@
       "from": "p_ironwill",
       "kind": "passive",
       "id": "p_guardstance",
-      "text": "✗ 패시브 수호 자세 0/1",
+      "text": "🔒패시브 · 수호 자세0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_guardstance",
         "node": "p_guardstance",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -1009,13 +1309,13 @@
       "from": "p_ironwill",
       "kind": "passive",
       "id": "p_warriorheart",
-      "text": "✗ 패시브 전사의 심장 0/1",
+      "text": "🔒패시브 · 전사의 심장0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_warriorheart",
         "node": "p_warriorheart",
-        "treeScroll": 181
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -1025,13 +1325,13 @@
       "from": "p_critblade",
       "kind": "passive",
       "id": "p_warriorheart",
-      "text": "✗ 패시브 전사의 심장 0/1",
+      "text": "🔒패시브 · 전사의 심장0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_warriorheart",
         "node": "p_warriorheart",
-        "treeScroll": 181
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -1041,13 +1341,13 @@
       "from": "p_critblade",
       "kind": "passive",
       "id": "p_dawnwill",
-      "text": "✗ 패시브 새벽 의지 0/1",
+      "text": "🔒패시브 · 새벽 의지0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_dawnwill",
         "node": "p_dawnwill",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -1057,13 +1357,13 @@
       "from": "p_swiftblade",
       "kind": "passive",
       "id": "p_ironwill",
-      "text": "✗ 패시브 철의 의지 0/1",
+      "text": "🔒패시브 · 철의 의지0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_ironwill",
         "node": "p_ironwill",
-        "treeScroll": 199
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -1073,13 +1373,13 @@
       "from": "p_lighthouserune",
       "kind": "passive",
       "id": "p_critblade",
-      "text": "✗ 패시브 예리한 검끝 0/1",
+      "text": "🔒패시브 · 예리한 검끝0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_critblade",
         "node": "p_critblade",
-        "treeScroll": 206
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -1089,13 +1389,13 @@
       "from": "p_bladedance",
       "kind": "active",
       "id": "swordwave",
-      "text": "✗ 액티브 검기 파동 0/1",
+      "text": "🔒액티브 · 검기 파동0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "swordwave",
         "node": "swordwave",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -1105,13 +1405,13 @@
       "from": "p_parry",
       "kind": "active",
       "id": "swordwave",
-      "text": "✗ 액티브 검기 파동 0/1",
+      "text": "🔒액티브 · 검기 파동0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "swordwave",
         "node": "swordwave",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -1121,13 +1421,13 @@
       "from": "p_stonebody",
       "kind": "active",
       "id": "swordwave",
-      "text": "✗ 액티브 검기 파동 0/1",
+      "text": "🔒액티브 · 검기 파동0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "swordwave",
         "node": "swordwave",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -1137,13 +1437,13 @@
       "from": "p_berserk",
       "kind": "passive",
       "id": "p_parry",
-      "text": "✗ 패시브 받아치기 0/1",
+      "text": "🔒패시브 · 받아치기0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_parry",
         "node": "p_parry",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1153,13 +1453,13 @@
       "from": "p_berserk",
       "kind": "passive",
       "id": "p_stonebody",
-      "text": "✗ 패시브 돌몸 0/1",
+      "text": "🔒패시브 · 돌몸0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_stonebody",
         "node": "p_stonebody",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1169,7 +1469,7 @@
       "from": "p_windstep2",
       "kind": "active",
       "id": "bloodoath",
-      "text": "✗ 액티브 피의 맹세 0/1",
+      "text": "🔒액티브 · 피의 맹세0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -1185,7 +1485,7 @@
       "from": "p_dawnchampion",
       "kind": "passive",
       "id": "p_berserk",
-      "text": "✗ 패시브 광전사 0/1",
+      "text": "🔒패시브 · 광전사0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -1201,13 +1501,13 @@
       "from": "firering",
       "kind": "active",
       "id": "frostbolt",
-      "text": "✗ 액티브 서리 화살 0/1",
+      "text": "🔒액티브 · 서리 화살0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "frostbolt",
         "node": "frostbolt",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -1217,13 +1517,13 @@
       "from": "manashield",
       "kind": "active",
       "id": "frostbolt",
-      "text": "✗ 액티브 서리 화살 0/1",
+      "text": "🔒액티브 · 서리 화살0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "frostbolt",
         "node": "frostbolt",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -1233,13 +1533,13 @@
       "from": "chainlightning",
       "kind": "passive",
       "id": "p_frostward",
-      "text": "✗ 패시브 서리 장막 0/1",
+      "text": "🔒패시브 · 서리 장막0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_frostward",
         "node": "p_frostward",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -1249,13 +1549,13 @@
       "from": "chainlightning",
       "kind": "passive",
       "id": "p_arcaneeye",
-      "text": "✗ 패시브 비전의 눈 0/1",
+      "text": "🔒패시브 · 비전의 눈0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_arcaneeye",
         "node": "p_arcaneeye",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -1265,13 +1565,13 @@
       "from": "icespear",
       "kind": "passive",
       "id": "p_galecast",
-      "text": "✗ 패시브 질풍 영창 0/1",
+      "text": "🔒패시브 · 질풍 영창0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_galecast",
         "node": "p_galecast",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1281,7 +1581,7 @@
       "from": "icespear",
       "kind": "active",
       "id": "chainlightning",
-      "text": "✗ 액티브 번개 사슬 0/1",
+      "text": "🔒액티브 · 번개 사슬0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -1297,13 +1597,13 @@
       "from": "icespear",
       "kind": "passive",
       "id": "p_starrune",
-      "text": "✗ 패시브 별 룬 0/1",
+      "text": "🔒패시브 · 별 룬0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_starrune",
         "node": "p_starrune",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1313,13 +1613,13 @@
       "from": "manaspring",
       "kind": "passive",
       "id": "p_flameheart",
-      "text": "✗ 패시브 화염 심장 0/1",
+      "text": "🔒패시브 · 화염 심장0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_flameheart",
         "node": "p_flameheart",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1329,13 +1629,13 @@
       "from": "manaspring",
       "kind": "passive",
       "id": "p_runicshield",
-      "text": "✗ 패시브 룬 보호막 0/1",
+      "text": "🔒패시브 · 룬 보호막0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_runicshield",
         "node": "p_runicshield",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1345,7 +1645,7 @@
       "from": "meteorshower",
       "kind": "active",
       "id": "manaspring",
-      "text": "✗ 액티브 마나 샘 0/1",
+      "text": "🔒액티브 · 마나 샘0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -1361,7 +1661,7 @@
       "from": "meteorshower",
       "kind": "passive",
       "id": "p_stormmind",
-      "text": "✗ 패시브 폭풍 정신 0/1",
+      "text": "🔒패시브 · 폭풍 정신0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -1377,7 +1677,7 @@
       "from": "meteor",
       "kind": "passive",
       "id": "p_swiftchant",
-      "text": "✗ 패시브 속영창 0/1",
+      "text": "🔒패시브 · 속영창0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -1393,7 +1693,7 @@
       "from": "meteor",
       "kind": "active",
       "id": "meteorshower",
-      "text": "✗ 액티브 유성우 0/1",
+      "text": "🔒액티브 · 유성우0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -1409,7 +1709,7 @@
       "from": "meteor",
       "kind": "passive",
       "id": "p_dawnsage",
-      "text": "✗ 패시브 여명 현자 0/1",
+      "text": "🔒패시브 · 여명 현자0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -1425,13 +1725,13 @@
       "from": "p_arcane",
       "kind": "active",
       "id": "firering",
-      "text": "✗ 액티브 화염 고리 0/1",
+      "text": "🔒액티브 · 화염 고리0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "firering",
         "node": "firering",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -1441,13 +1741,13 @@
       "from": "p_starlight",
       "kind": "active",
       "id": "firering",
-      "text": "✗ 액티브 화염 고리 0/1",
+      "text": "🔒액티브 · 화염 고리0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "firering",
         "node": "firering",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -1457,13 +1757,13 @@
       "from": "p_starlight",
       "kind": "active",
       "id": "manashield",
-      "text": "✗ 액티브 마나 보호막 0/1",
+      "text": "🔒액티브 · 마나 보호막0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "manashield",
         "node": "manashield",
-        "treeScroll": 26
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -1473,13 +1773,13 @@
       "from": "p_focus",
       "kind": "active",
       "id": "manashield",
-      "text": "✗ 액티브 마나 보호막 0/1",
+      "text": "🔒액티브 · 마나 보호막0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "manashield",
         "node": "manashield",
-        "treeScroll": 26
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -1489,13 +1789,13 @@
       "from": "p_ember",
       "kind": "passive",
       "id": "p_arcane",
-      "text": "✗ 패시브 비전 숙련 0/1",
+      "text": "🔒패시브 · 비전 숙련0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_arcane",
         "node": "p_arcane",
-        "treeScroll": 243
+        "treeScroll": 277
       },
       "ok": true
     },
@@ -1505,13 +1805,13 @@
       "from": "p_ember",
       "kind": "passive",
       "id": "p_starlight",
-      "text": "✗ 패시브 별빛 공명 0/1",
+      "text": "🔒패시브 · 별빛 공명0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_starlight",
         "node": "p_starlight",
-        "treeScroll": 292
+        "treeScroll": 321
       },
       "ok": true
     },
@@ -1521,13 +1821,13 @@
       "from": "p_ember",
       "kind": "passive",
       "id": "p_focus",
-      "text": "✗ 패시브 집중 0/1",
+      "text": "🔒패시브 · 집중0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_focus",
         "node": "p_focus",
-        "treeScroll": 243
+        "treeScroll": 277
       },
       "ok": true
     },
@@ -1537,13 +1837,13 @@
       "from": "p_manaward",
       "kind": "passive",
       "id": "p_ember",
-      "text": "✗ 패시브 잔불 마력 0/1",
+      "text": "🔒패시브 · 잔불 마력0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_ember",
         "node": "p_ember",
-        "treeScroll": 314
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -1553,13 +1853,13 @@
       "from": "p_manaheart",
       "kind": "passive",
       "id": "p_ember",
-      "text": "✗ 패시브 잔불 마력 0/1",
+      "text": "🔒패시브 · 잔불 마력0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_ember",
         "node": "p_ember",
-        "treeScroll": 314
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -1569,13 +1869,13 @@
       "from": "p_lifecircle",
       "kind": "passive",
       "id": "p_ember",
-      "text": "✗ 패시브 잔불 마력 0/1",
+      "text": "🔒패시브 · 잔불 마력0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_ember",
         "node": "p_ember",
-        "treeScroll": 314
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -1585,13 +1885,13 @@
       "from": "p_frostward",
       "kind": "passive",
       "id": "p_manaward",
-      "text": "✗ 패시브 마나 장벽 0/1",
+      "text": "🔒패시브 · 마나 장벽0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_manaward",
         "node": "p_manaward",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -1601,13 +1901,13 @@
       "from": "p_frostward",
       "kind": "passive",
       "id": "p_manaheart",
-      "text": "✗ 패시브 마나 심장 0/1",
+      "text": "🔒패시브 · 마나 심장0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_manaheart",
         "node": "p_manaheart",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -1617,13 +1917,13 @@
       "from": "p_arcaneeye",
       "kind": "passive",
       "id": "p_manaheart",
-      "text": "✗ 패시브 마나 심장 0/1",
+      "text": "🔒패시브 · 마나 심장0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_manaheart",
         "node": "p_manaheart",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -1633,13 +1933,13 @@
       "from": "p_arcaneeye",
       "kind": "passive",
       "id": "p_lifecircle",
-      "text": "✗ 패시브 생명 순환 0/1",
+      "text": "🔒패시브 · 생명 순환0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_lifecircle",
         "node": "p_lifecircle",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -1649,13 +1949,13 @@
       "from": "p_galecast",
       "kind": "passive",
       "id": "p_frostward",
-      "text": "✗ 패시브 서리 장막 0/1",
+      "text": "🔒패시브 · 서리 장막0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_frostward",
         "node": "p_frostward",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -1665,13 +1965,13 @@
       "from": "p_starrune",
       "kind": "passive",
       "id": "p_arcaneeye",
-      "text": "✗ 패시브 비전의 눈 0/1",
+      "text": "🔒패시브 · 비전의 눈0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_arcaneeye",
         "node": "p_arcaneeye",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -1681,13 +1981,13 @@
       "from": "p_flameheart",
       "kind": "active",
       "id": "icespear",
-      "text": "✗ 액티브 얼음 창 0/1",
+      "text": "🔒액티브 · 얼음 창0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "icespear",
         "node": "icespear",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -1697,13 +1997,13 @@
       "from": "p_runicshield",
       "kind": "active",
       "id": "icespear",
-      "text": "✗ 액티브 얼음 창 0/1",
+      "text": "🔒액티브 · 얼음 창0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "icespear",
         "node": "icespear",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -1713,13 +2013,13 @@
       "from": "p_frostbody",
       "kind": "active",
       "id": "icespear",
-      "text": "✗ 액티브 얼음 창 0/1",
+      "text": "🔒액티브 · 얼음 창0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "icespear",
         "node": "icespear",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -1729,13 +2029,13 @@
       "from": "p_stormmind",
       "kind": "passive",
       "id": "p_runicshield",
-      "text": "✗ 패시브 룬 보호막 0/1",
+      "text": "🔒패시브 · 룬 보호막0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_runicshield",
         "node": "p_runicshield",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1745,13 +2045,13 @@
       "from": "p_stormmind",
       "kind": "passive",
       "id": "p_frostbody",
-      "text": "✗ 패시브 서리 몸 0/1",
+      "text": "🔒패시브 · 서리 몸0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_frostbody",
         "node": "p_frostbody",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1761,7 +2061,7 @@
       "from": "p_swiftchant",
       "kind": "active",
       "id": "manaspring",
-      "text": "✗ 액티브 마나 샘 0/1",
+      "text": "🔒액티브 · 마나 샘0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -1777,7 +2077,7 @@
       "from": "p_dawnsage",
       "kind": "passive",
       "id": "p_stormmind",
-      "text": "✗ 패시브 폭풍 정신 0/1",
+      "text": "🔒패시브 · 폭풍 정신0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -1793,13 +2093,13 @@
       "from": "shieldbash",
       "kind": "active",
       "id": "tauntwall",
-      "text": "✗ 액티브 수호의 벽 0/1",
+      "text": "🔒액티브 · 수호의 벽0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "tauntwall",
         "node": "tauntwall",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -1809,13 +2109,13 @@
       "from": "holylight",
       "kind": "active",
       "id": "tauntwall",
-      "text": "✗ 액티브 수호의 벽 0/1",
+      "text": "🔒액티브 · 수호의 벽0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "tauntwall",
         "node": "tauntwall",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -1825,13 +2125,13 @@
       "from": "earthslam",
       "kind": "passive",
       "id": "p_bulwark",
-      "text": "✗ 패시브 성벽 체력 0/1",
+      "text": "🔒패시브 · 성벽 체력0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_bulwark",
         "node": "p_bulwark",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -1841,13 +2141,13 @@
       "from": "earthslam",
       "kind": "passive",
       "id": "p_aegis",
-      "text": "✗ 패시브 아이기스 0/1",
+      "text": "🔒패시브 · 아이기스0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_aegis",
         "node": "p_aegis",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -1857,13 +2157,13 @@
       "from": "wallcharge",
       "kind": "passive",
       "id": "p_steadfast",
-      "text": "✗ 패시브 굳건함 0/1",
+      "text": "🔒패시브 · 굳건함0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_steadfast",
         "node": "p_steadfast",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1873,7 +2173,7 @@
       "from": "wallcharge",
       "kind": "active",
       "id": "earthslam",
-      "text": "✗ 액티브 대지 강타 0/1",
+      "text": "🔒액티브 · 대지 강타0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -1889,13 +2189,13 @@
       "from": "wallcharge",
       "kind": "passive",
       "id": "p_dawnwall",
-      "text": "✗ 패시브 여명 방벽 0/1",
+      "text": "🔒패시브 · 여명 방벽0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_dawnwall",
         "node": "p_dawnwall",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1905,13 +2205,13 @@
       "from": "dawnprayer",
       "kind": "passive",
       "id": "p_ironwall",
-      "text": "✗ 패시브 철벽 0/1",
+      "text": "🔒패시브 · 철벽0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_ironwall",
         "node": "p_ironwall",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1921,13 +2221,13 @@
       "from": "dawnprayer",
       "kind": "passive",
       "id": "p_thorns",
-      "text": "✗ 패시브 가시 갑옷 0/1",
+      "text": "🔒패시브 · 가시 갑옷0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_thorns",
         "node": "p_thorns",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -1937,7 +2237,7 @@
       "from": "lighthousejudge",
       "kind": "active",
       "id": "dawnprayer",
-      "text": "✗ 액티브 여명 기도 0/1",
+      "text": "🔒액티브 · 여명 기도0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -1953,7 +2253,7 @@
       "from": "lighthousejudge",
       "kind": "passive",
       "id": "p_sacredward",
-      "text": "✗ 패시브 성스러운 수호 0/1",
+      "text": "🔒패시브 · 성스러운 수호0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -1969,7 +2269,7 @@
       "from": "judgement",
       "kind": "passive",
       "id": "p_heavystep",
-      "text": "✗ 패시브 묵직한 발걸음 0/1",
+      "text": "🔒패시브 · 묵직한 발걸음0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -1985,7 +2285,7 @@
       "from": "judgement",
       "kind": "active",
       "id": "lighthousejudge",
-      "text": "✗ 액티브 등대 심판 0/1",
+      "text": "🔒액티브 · 등대 심판0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -2001,7 +2301,7 @@
       "from": "judgement",
       "kind": "passive",
       "id": "p_lighthousekeeper",
-      "text": "✗ 패시브 등대지기 0/1",
+      "text": "🔒패시브 · 등대지기0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -2017,13 +2317,13 @@
       "from": "p_iron",
       "kind": "active",
       "id": "shieldbash",
-      "text": "✗ 액티브 방패 강타 0/1",
+      "text": "🔒액티브 · 방패 강타0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "shieldbash",
         "node": "shieldbash",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -2033,13 +2333,13 @@
       "from": "p_counter",
       "kind": "active",
       "id": "shieldbash",
-      "text": "✗ 액티브 방패 강타 0/1",
+      "text": "🔒액티브 · 방패 강타0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "shieldbash",
         "node": "shieldbash",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -2049,13 +2349,13 @@
       "from": "p_counter",
       "kind": "active",
       "id": "holylight",
-      "text": "✗ 액티브 성스러운 빛 0/1",
+      "text": "🔒액티브 · 성스러운 빛0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "holylight",
         "node": "holylight",
-        "treeScroll": 26
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -2065,13 +2365,13 @@
       "from": "p_fort",
       "kind": "active",
       "id": "holylight",
-      "text": "✗ 액티브 성스러운 빛 0/1",
+      "text": "🔒액티브 · 성스러운 빛0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "holylight",
         "node": "holylight",
-        "treeScroll": 26
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -2081,13 +2381,13 @@
       "from": "p_oath",
       "kind": "passive",
       "id": "p_iron",
-      "text": "✗ 패시브 강철 피부 0/1",
+      "text": "🔒패시브 · 강철 피부0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_iron",
         "node": "p_iron",
-        "treeScroll": 243
+        "treeScroll": 277
       },
       "ok": true
     },
@@ -2097,13 +2397,13 @@
       "from": "p_oath",
       "kind": "passive",
       "id": "p_counter",
-      "text": "✗ 패시브 반격 태세 0/1",
+      "text": "🔒패시브 · 반격 태세0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_counter",
         "node": "p_counter",
-        "treeScroll": 292
+        "treeScroll": 321
       },
       "ok": true
     },
@@ -2113,13 +2413,13 @@
       "from": "p_oath",
       "kind": "passive",
       "id": "p_fort",
-      "text": "✗ 패시브 요새 0/1",
+      "text": "🔒패시브 · 요새0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_fort",
         "node": "p_fort",
-        "treeScroll": 243
+        "treeScroll": 277
       },
       "ok": true
     },
@@ -2129,13 +2429,13 @@
       "from": "p_lighthousewall",
       "kind": "passive",
       "id": "p_oath",
-      "text": "✗ 패시브 수호 서약 0/1",
+      "text": "🔒패시브 · 수호 서약0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_oath",
         "node": "p_oath",
-        "treeScroll": 314
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -2145,13 +2445,13 @@
       "from": "p_shieldedge",
       "kind": "passive",
       "id": "p_oath",
-      "text": "✗ 패시브 수호 서약 0/1",
+      "text": "🔒패시브 · 수호 서약0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_oath",
         "node": "p_oath",
-        "treeScroll": 314
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -2161,13 +2461,13 @@
       "from": "p_unyielding",
       "kind": "passive",
       "id": "p_oath",
-      "text": "✗ 패시브 수호 서약 0/1",
+      "text": "🔒패시브 · 수호 서약0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_oath",
         "node": "p_oath",
-        "treeScroll": 314
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -2177,13 +2477,13 @@
       "from": "p_bulwark",
       "kind": "passive",
       "id": "p_lighthousewall",
-      "text": "✗ 패시브 등대 방벽 0/1",
+      "text": "🔒패시브 · 등대 방벽0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_lighthousewall",
         "node": "p_lighthousewall",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -2193,13 +2493,13 @@
       "from": "p_bulwark",
       "kind": "passive",
       "id": "p_shieldedge",
-      "text": "✗ 패시브 방패 날 0/1",
+      "text": "🔒패시브 · 방패 날0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_shieldedge",
         "node": "p_shieldedge",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -2209,13 +2509,13 @@
       "from": "p_aegis",
       "kind": "passive",
       "id": "p_shieldedge",
-      "text": "✗ 패시브 방패 날 0/1",
+      "text": "🔒패시브 · 방패 날0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_shieldedge",
         "node": "p_shieldedge",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -2225,13 +2525,13 @@
       "from": "p_aegis",
       "kind": "passive",
       "id": "p_unyielding",
-      "text": "✗ 패시브 불굴 0/1",
+      "text": "🔒패시브 · 불굴0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_unyielding",
         "node": "p_unyielding",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -2241,13 +2541,13 @@
       "from": "p_steadfast",
       "kind": "passive",
       "id": "p_bulwark",
-      "text": "✗ 패시브 성벽 체력 0/1",
+      "text": "🔒패시브 · 성벽 체력0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_bulwark",
         "node": "p_bulwark",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -2257,13 +2557,13 @@
       "from": "p_dawnwall",
       "kind": "passive",
       "id": "p_aegis",
-      "text": "✗ 패시브 아이기스 0/1",
+      "text": "🔒패시브 · 아이기스0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_aegis",
         "node": "p_aegis",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -2273,13 +2573,13 @@
       "from": "p_ironwall",
       "kind": "active",
       "id": "wallcharge",
-      "text": "✗ 액티브 성벽 돌진 0/1",
+      "text": "🔒액티브 · 성벽 돌진0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "wallcharge",
         "node": "wallcharge",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -2289,13 +2589,13 @@
       "from": "p_thorns",
       "kind": "active",
       "id": "wallcharge",
-      "text": "✗ 액티브 성벽 돌진 0/1",
+      "text": "🔒액티브 · 성벽 돌진0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "wallcharge",
         "node": "wallcharge",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -2305,13 +2605,13 @@
       "from": "p_giantheart",
       "kind": "active",
       "id": "wallcharge",
-      "text": "✗ 액티브 성벽 돌진 0/1",
+      "text": "🔒액티브 · 성벽 돌진0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "wallcharge",
         "node": "wallcharge",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -2321,13 +2621,13 @@
       "from": "p_sacredward",
       "kind": "passive",
       "id": "p_thorns",
-      "text": "✗ 패시브 가시 갑옷 0/1",
+      "text": "🔒패시브 · 가시 갑옷0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_thorns",
         "node": "p_thorns",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -2337,13 +2637,13 @@
       "from": "p_sacredward",
       "kind": "passive",
       "id": "p_giantheart",
-      "text": "✗ 패시브 거인 심장 0/1",
+      "text": "🔒패시브 · 거인 심장0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_giantheart",
         "node": "p_giantheart",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -2353,7 +2653,7 @@
       "from": "p_heavystep",
       "kind": "active",
       "id": "dawnprayer",
-      "text": "✗ 액티브 여명 기도 0/1",
+      "text": "🔒액티브 · 여명 기도0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -2369,7 +2669,7 @@
       "from": "p_lighthousekeeper",
       "kind": "passive",
       "id": "p_sacredward",
-      "text": "✗ 패시브 성스러운 수호 0/1",
+      "text": "🔒패시브 · 성스러운 수호0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -2385,13 +2685,13 @@
       "from": "multishot",
       "kind": "active",
       "id": "pierce",
-      "text": "✗ 액티브 관통 화살 0/1",
+      "text": "🔒액티브 · 관통 화살0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "pierce",
         "node": "pierce",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -2401,13 +2701,13 @@
       "from": "windstep",
       "kind": "active",
       "id": "pierce",
-      "text": "✗ 액티브 관통 화살 0/1",
+      "text": "🔒액티브 · 관통 화살0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "pierce",
         "node": "pierce",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -2417,13 +2717,13 @@
       "from": "rapidshot",
       "kind": "passive",
       "id": "p_camouflage",
-      "text": "✗ 패시브 위장 0/1",
+      "text": "🔒패시브 · 위장0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_camouflage",
         "node": "p_camouflage",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -2433,13 +2733,13 @@
       "from": "rapidshot",
       "kind": "passive",
       "id": "p_deadeye",
-      "text": "✗ 패시브 급소 조준 0/1",
+      "text": "🔒패시브 · 급소 조준0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_deadeye",
         "node": "p_deadeye",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -2449,13 +2749,13 @@
       "from": "poisonarrow",
       "kind": "passive",
       "id": "p_tailwind",
-      "text": "✗ 패시브 순풍 0/1",
+      "text": "🔒패시브 · 순풍0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_tailwind",
         "node": "p_tailwind",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -2465,7 +2765,7 @@
       "from": "poisonarrow",
       "kind": "active",
       "id": "rapidshot",
-      "text": "✗ 액티브 속사 0/1",
+      "text": "🔒액티브 · 속사0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -2481,13 +2781,13 @@
       "from": "poisonarrow",
       "kind": "passive",
       "id": "p_moonarrow",
-      "text": "✗ 패시브 달빛 화살 0/1",
+      "text": "🔒패시브 · 달빛 화살0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_moonarrow",
         "node": "p_moonarrow",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -2497,13 +2797,13 @@
       "from": "snaretrap",
       "kind": "passive",
       "id": "p_windarrow",
-      "text": "✗ 패시브 바람 화살 0/1",
+      "text": "🔒패시브 · 바람 화살0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_windarrow",
         "node": "p_windarrow",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -2513,13 +2813,13 @@
       "from": "snaretrap",
       "kind": "passive",
       "id": "p_leatherward",
-      "text": "✗ 패시브 가죽 수호 0/1",
+      "text": "🔒패시브 · 가죽 수호0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_leatherward",
         "node": "p_leatherward",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -2529,7 +2829,7 @@
       "from": "starsnipe",
       "kind": "active",
       "id": "snaretrap",
-      "text": "✗ 액티브 덫 설치 0/1",
+      "text": "🔒액티브 · 덫 설치0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -2545,7 +2845,7 @@
       "from": "starsnipe",
       "kind": "passive",
       "id": "p_hawkeye2",
-      "text": "✗ 패시브 매눈 0/1",
+      "text": "🔒패시브 · 매눈0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -2561,7 +2861,7 @@
       "from": "arrowrain",
       "kind": "passive",
       "id": "p_wildvital",
-      "text": "✗ 패시브 야생 활력 0/1",
+      "text": "🔒패시브 · 야생 활력0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -2577,7 +2877,7 @@
       "from": "arrowrain",
       "kind": "active",
       "id": "starsnipe",
-      "text": "✗ 액티브 별빛 저격 0/1",
+      "text": "🔒액티브 · 별빛 저격0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -2593,7 +2893,7 @@
       "from": "arrowrain",
       "kind": "passive",
       "id": "p_dawnranger",
-      "text": "✗ 패시브 여명 레인저 0/1",
+      "text": "🔒패시브 · 여명 레인저0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
@@ -2609,13 +2909,13 @@
       "from": "p_eagle",
       "kind": "active",
       "id": "multishot",
-      "text": "✗ 액티브 다중 사격 0/1",
+      "text": "🔒액티브 · 다중 사격0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "multishot",
         "node": "multishot",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -2625,13 +2925,13 @@
       "from": "p_hunter",
       "kind": "active",
       "id": "multishot",
-      "text": "✗ 액티브 다중 사격 0/1",
+      "text": "🔒액티브 · 다중 사격0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "multishot",
         "node": "multishot",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -2641,13 +2941,13 @@
       "from": "p_hunter",
       "kind": "active",
       "id": "windstep",
-      "text": "✗ 액티브 바람 걸음 0/1",
+      "text": "🔒액티브 · 바람 걸음0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "windstep",
         "node": "windstep",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -2657,13 +2957,13 @@
       "from": "p_swift",
       "kind": "active",
       "id": "windstep",
-      "text": "✗ 액티브 바람 걸음 0/1",
+      "text": "🔒액티브 · 바람 걸음0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "windstep",
         "node": "windstep",
-        "treeScroll": 25
+        "treeScroll": 34
       },
       "ok": true
     },
@@ -2673,13 +2973,13 @@
       "from": "p_sharpshot",
       "kind": "passive",
       "id": "p_eagle",
-      "text": "✗ 패시브 매의 눈 0/1",
+      "text": "🔒패시브 · 매의 눈0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_eagle",
         "node": "p_eagle",
-        "treeScroll": 243
+        "treeScroll": 277
       },
       "ok": true
     },
@@ -2689,13 +2989,13 @@
       "from": "p_sharpshot",
       "kind": "passive",
       "id": "p_hunter",
-      "text": "✗ 패시브 사냥꾼 본능 0/1",
+      "text": "🔒패시브 · 사냥꾼 본능0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_hunter",
         "node": "p_hunter",
-        "treeScroll": 306
+        "treeScroll": 321
       },
       "ok": true
     },
@@ -2705,13 +3005,13 @@
       "from": "p_sharpshot",
       "kind": "passive",
       "id": "p_swift",
-      "text": "✗ 패시브 신속 0/1",
+      "text": "🔒패시브 · 신속0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_swift",
         "node": "p_swift",
-        "treeScroll": 243
+        "treeScroll": 277
       },
       "ok": true
     },
@@ -2721,13 +3021,13 @@
       "from": "p_windcloak",
       "kind": "passive",
       "id": "p_sharpshot",
-      "text": "✗ 패시브 명사수 0/1",
+      "text": "🔒패시브 · 명사수0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_sharpshot",
         "node": "p_sharpshot",
-        "treeScroll": 327
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -2737,13 +3037,13 @@
       "from": "p_wildheart",
       "kind": "passive",
       "id": "p_sharpshot",
-      "text": "✗ 패시브 명사수 0/1",
+      "text": "🔒패시브 · 명사수0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_sharpshot",
         "node": "p_sharpshot",
-        "treeScroll": 327
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -2753,13 +3053,13 @@
       "from": "p_forestlife",
       "kind": "passive",
       "id": "p_sharpshot",
-      "text": "✗ 패시브 명사수 0/1",
+      "text": "🔒패시브 · 명사수0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_sharpshot",
         "node": "p_sharpshot",
-        "treeScroll": 327
+        "treeScroll": 356
       },
       "ok": true
     },
@@ -2769,13 +3069,13 @@
       "from": "p_camouflage",
       "kind": "passive",
       "id": "p_windcloak",
-      "text": "✗ 패시브 바람 망토 0/1",
+      "text": "🔒패시브 · 바람 망토0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_windcloak",
         "node": "p_windcloak",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -2785,13 +3085,13 @@
       "from": "p_camouflage",
       "kind": "passive",
       "id": "p_wildheart",
-      "text": "✗ 패시브 야생 심장 0/1",
+      "text": "🔒패시브 · 야생 심장0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_wildheart",
         "node": "p_wildheart",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -2801,13 +3101,13 @@
       "from": "p_deadeye",
       "kind": "passive",
       "id": "p_wildheart",
-      "text": "✗ 패시브 야생 심장 0/1",
+      "text": "🔒패시브 · 야생 심장0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_wildheart",
         "node": "p_wildheart",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -2817,13 +3117,13 @@
       "from": "p_deadeye",
       "kind": "passive",
       "id": "p_forestlife",
-      "text": "✗ 패시브 숲의 생명 0/1",
+      "text": "🔒패시브 · 숲의 생명0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_forestlife",
         "node": "p_forestlife",
-        "treeScroll": 174
+        "treeScroll": 187
       },
       "ok": true
     },
@@ -2833,13 +3133,13 @@
       "from": "p_tailwind",
       "kind": "passive",
       "id": "p_camouflage",
-      "text": "✗ 패시브 위장 0/1",
+      "text": "🔒패시브 · 위장0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_camouflage",
         "node": "p_camouflage",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -2849,13 +3149,13 @@
       "from": "p_moonarrow",
       "kind": "passive",
       "id": "p_deadeye",
-      "text": "✗ 패시브 급소 조준 0/1",
+      "text": "🔒패시브 · 급소 조준0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_deadeye",
         "node": "p_deadeye",
-        "treeScroll": 192
+        "treeScroll": 209
       },
       "ok": true
     },
@@ -2865,13 +3165,13 @@
       "from": "p_windarrow",
       "kind": "active",
       "id": "poisonarrow",
-      "text": "✗ 액티브 독화살 0/1",
+      "text": "🔒액티브 · 독화살0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "poisonarrow",
         "node": "poisonarrow",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -2881,13 +3181,13 @@
       "from": "p_leatherward",
       "kind": "active",
       "id": "poisonarrow",
-      "text": "✗ 액티브 독화살 0/1",
+      "text": "🔒액티브 · 독화살0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "poisonarrow",
         "node": "poisonarrow",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -2897,13 +3197,13 @@
       "from": "p_foreststep",
       "kind": "active",
       "id": "poisonarrow",
-      "text": "✗ 액티브 독화살 0/1",
+      "text": "🔒액티브 · 독화살0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
         "sel": "poisonarrow",
         "node": "poisonarrow",
-        "treeScroll": 0
+        "treeScroll": 12
       },
       "ok": true
     },
@@ -2913,13 +3213,13 @@
       "from": "p_hawkeye2",
       "kind": "passive",
       "id": "p_leatherward",
-      "text": "✗ 패시브 가죽 수호 0/1",
+      "text": "🔒패시브 · 가죽 수호0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_leatherward",
         "node": "p_leatherward",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -2929,13 +3229,13 @@
       "from": "p_hawkeye2",
       "kind": "passive",
       "id": "p_foreststep",
-      "text": "✗ 패시브 숲 발걸음 0/1",
+      "text": "🔒패시브 · 숲 발걸음0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",
         "sel": "p_foreststep",
         "node": "p_foreststep",
-        "treeScroll": 49
+        "treeScroll": 62
       },
       "ok": true
     },
@@ -2945,7 +3245,7 @@
       "from": "p_wildvital",
       "kind": "active",
       "id": "snaretrap",
-      "text": "✗ 액티브 덫 설치 0/1",
+      "text": "🔒액티브 · 덫 설치0/1",
       "chipCount": 1,
       "got": {
         "kind": "active",
@@ -2961,7 +3261,7 @@
       "from": "p_dawnranger",
       "kind": "passive",
       "id": "p_hawkeye2",
-      "text": "✗ 패시브 매눈 0/1",
+      "text": "🔒패시브 · 매눈0/1",
       "chipCount": 1,
       "got": {
         "kind": "passive",

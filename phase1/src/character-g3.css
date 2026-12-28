@@ -355,3 +355,46 @@
 .heroG3 .prereqChip::after{content:"";position:absolute;inset:-6px 0}
 #modal .heroG3 button.prereqChip.met{background:#dff2e2!important;border-color:#2e7d4f!important;color:#1d5c38!important}
 #modal .heroG3 button.prereqChip.unmet{background:#ffe4d6!important;border-color:#c2410c!important;color:#7c2d12!important}
+
+/* QA-034 approval-hold fix (2026-12-29): box/spacing only, no font shrink.
+   Growth title ellipsis: button min-width 84+padding starved text column
+   (measured title clientW 38 vs scrollW 76 at 360px). Narrow button box,
+   widen text column, allow keep-all wrap. */
+.heroG3 .wideRow{gap:5px;padding:3px 6px}
+.heroG3 .wideRow .t{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;line-height:1.2}
+.heroG3 .wideRow .d{word-break:keep-all}
+.heroG3 .growthGrid .g3Btn{min-width:72px;padding:0 6px}
+/* Node names: 5-col centers are 59px apart at 360px; name pill max 72px
+   overlapped neighbours/edges. Cap pill to column pitch and wrap keep-all. */
+.heroG3 .conceptNode .nodeName{max-width:56px;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;line-height:12px;text-align:center}
+.heroG3 .tierLabel{left:2px;z-index:1}
+/* Skill detail compact: no 3-column grid. Name+effect one row, prereq chips
+   wrap across full width; chip visual 28px, touch 44px via ::after. */
+.heroG3 .skillInfo{display:block;height:auto;min-height:0;padding:4px 9px 5px}
+.heroG3 .skillInfoTop{display:flex;align-items:baseline;gap:7px;min-width:0}
+.heroG3 .skillInfoTop b{flex:0 0 auto;font-size:12.5px}
+.heroG3 .skillEffect{min-width:0;font-size:11px;font-weight:800;color:#5a4310;white-space:normal;word-break:keep-all;line-height:1.3}
+.heroG3 .skillPrereqRow{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;margin-top:3px}
+.heroG3 .skillPrereqRow em{font-style:normal;font-size:9.5px;font-weight:900;color:#7a5c1e}
+.heroG3 .prereqChip{min-height:28px;padding:1px 8px}
+.heroG3 .prereqChip::after{inset:-8px 0}
+/* SP chip: reserve its own band above canvas instead of overlapping nodes. */
+.heroG3 .treeSpChip{position:absolute;top:5px;left:6px;margin:0;z-index:6}
+.heroG3 .conceptTree .treeCanvas{margin-top:34px}
+/* Selected node: single gold ring (border merges with ring, no double frame). */
+#modal .heroG3 button.conceptNode.sel .iconBox{border-color:#e9b949;box-shadow:0 0 0 3px #e9b949}
+
+/* QA-034 hold 2: prereq borderless list (TapTitans2/RagnarokM grammar,
+   B안 palette). No red/green capsules; state by check/lock + text color. */
+.heroG3 .skillPrereqList{margin-top:2px}
+.heroG3 .skillPrereqHead{font-size:9.5px;font-weight:900;color:#7a5c1e;line-height:12px}
+#modal .heroG3 button.prereqRow,.heroG3 .prereqRow{display:flex;align-items:center;gap:7px;width:100%;min-height:44px;padding:2px 4px;background:none!important;border:0!important;border-radius:0;box-shadow:none!important;font:inherit;font-size:12px;font-weight:800;color:#4a3510;text-align:left;cursor:pointer}
+.heroG3 .prereqRow+.prereqRow{border-top:1px solid rgba(138,109,47,.25)!important}
+.heroG3 .prereqState{flex:0 0 18px;text-align:center;font-size:12px}
+.heroG3 .prereqRow.met .prereqState{color:#2e7d4f}
+.heroG3 .prereqRow.unmet{color:#8a6d3b}
+.heroG3 .prereqName{flex:1 1 auto;min-width:0;word-break:keep-all}
+.heroG3 .prereqLv{flex:0 0 auto;font-variant-numeric:tabular-nums;color:#7a5c1e}
+/* Growth button box: beat #modal padding rule so text column widens. */
+#modal .heroG3 .growthGrid .g3Btn{min-width:72px;padding:0 6px}
+.heroG3 .conceptTree .tierLabel{left:2px}
