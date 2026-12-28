@@ -3872,7 +3872,7 @@ class GameScene extends Phaser.Scene {
       const actives = SKILLS.filter(k => k.classId === this.save.classId);
       const passives = PASSIVES.filter(k => k.classId === this.save.classId);
       type Node = { id: string; name: string; kind: 'active' | 'passive' | 'awaken';
-        index: number; lv: number; max: number; locked: boolean; effect: (lv: number) => string };
+        index: number; lv: number; max: number; locked: boolean; desc: string; meta: string; effect: (lv: number) => string };
       const prereqMissing = (kind: 'active' | 'passive', index: number) =>
         skillTreePrereqs(kind, index).some(pre => {
           const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
@@ -3901,14 +3901,14 @@ class GameScene extends Phaser.Scene {
         ? actives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'active', index: i,
             lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
             locked: prereqMissing('active', i) || (i === 3 && !this.save.advanced[this.save.classId]),
-            effect: activeEffect(i) }))
+            desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, effect: activeEffect(i) }))
         : this.skillKind === 'passive'
         ? passives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'passive', index: i,
             lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
-            locked: prereqMissing('passive', i), effect: passiveEffect(i) }))
+            locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', effect: passiveEffect(i) }))
         : AWAKEN_NODES.map((n, i): Node => ({ id: n.id, name: n.name, kind: 'awaken', index: i,
             lv: Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), max: n.maxRank,
-            locked: this.save.level < n.unlockLevel,
+            locked: this.save.level < n.unlockLevel, desc: '별빛 각성 노드', meta: `각성 · Lv.${n.unlockLevel}+ 해금`,
             effect: (lv: number) => lv <= 0 ? `Lv.${n.unlockLevel} 해금`
               : [n.hpPct ? `체력 +${Math.round(n.hpPct * lv * 100)}%` : '',
                  n.atkPct ? `공격 +${(n.atkPct * lv * 100).toFixed(1)}%` : '',
@@ -3922,29 +3922,79 @@ class GameScene extends Phaser.Scene {
       const subtabs = ([['active', '액티브'], ['passive', '패시브'], ['awaken', '각성']] as const)
         .map(([k, label]) => `<button class="chip ${this.skillKind === k ? 'sel' : ''}" data-skill-kind="${k}"
           role="tab" aria-selected="${this.skillKind === k}">${label}<small>${counts[k]}</small></button>`).join('');
-      const nodeHtml = nodes.map(n => `<button class="snode ${n.kind} ${n.locked && n.lv < 1 ? 'locked' : ''} ${sel.id === n.id ? 'sel' : ''}"
-          data-skill-node="${n.id}" aria-label="${n.name} ${n.lv}/${n.max}">
-          <span class="typeTag">${n.kind === 'awaken' ? '★' : n.kind === 'passive' ? 'P' : 'A'}</span>
-          ${n.lv >= n.max ? '<span class="maxRibbon">MAX</span>' : ''}
-          <img src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">
-          <span class="nodeName">${n.name}</span><span class="rank">${n.lv}/${n.max}</span></button>`).join('');
+      const bandOf = (n: Node): number => n.kind === 'active'
+        ? (n.index === 1 ? 0 : n.index <= 2 ? 1 : n.index <= 5 ? 2 : 3)
+        : n.kind === 'passive'
+        ? ([0, 2, 1, 5].includes(n.index) ? 0 : [3, 7, 4, 6, 8].includes(n.index) ? 1
+          : [9, 10, 11, 13, 12].includes(n.index) ? 2 : 3)
+        : (n.index === 0 || n.index === 2 ? 0 : n.index === 4 ? 2 : 1);
+      const bandLabels = this.skillKind === 'active' ? ['기본', 'T1', 'T2', 'T3']
+        : this.skillKind === 'passive' ? ['T1', 'T2', 'T3', 'T4'] : ['입문', '상위', '최종'];
+      const bandOrder: Record<string, number[]> = {
+        active: [1, 0, 2, 4, 5, 6, 7, 3],
+        passive: [0, 2, 1, 5, 3, 7, 4, 6, 8, 9, 10, 11, 13, 12, 14, 15, 16],
+        awaken: [0, 2, 1, 3, 4],
+      };
+      const ordered = [...nodes].sort((a, b) =>
+        bandOrder[this.skillKind].indexOf(a.index) - bandOrder[this.skillKind].indexOf(b.index));
+      const pos = new Map<string, { x: number; y: number }>();
+      bandLabels.forEach((_, band) => {
+        const row = ordered.filter(n => bandOf(n) === band);
+        row.forEach((n, i) => pos.set(n.id, {
+          x: row.length === 1 ? 50 : row.length === 2 ? [32, 68][i]
+            : row.length === 3 ? [25, 50, 75][i]
+            : row.length === 4 ? [20, 40, 60, 80][i] : [16, 33, 50, 67, 84][i],
+          y: bandLabels.length === 3 ? [84, 50, 16][band] : [87, 62, 37, 13][band],
+        }));
+      });
+      const edgePairs: Array<[Node, Node, boolean]> = [];
+      if (this.skillKind === 'awaken') {
+        [[0, 1], [2, 3], [1, 4], [3, 4]].forEach(([a, b]) =>
+          edgePairs.push([nodes[a], nodes[b], nodes[b].lv < 1]));
+      } else {
+        for (const n of nodes) for (const pre of skillTreePrereqs(this.skillKind, n.index)) {
+          if (pre.kind !== this.skillKind) continue;
+          const from = nodes[pre.index];
+          if (from) edgePairs.push([from, n, n.lv < 1]);
+        }
+      }
+      const edges = edgePairs.map(([a, b, dashed]) => {
+        const p1 = pos.get(a.id)!, p2 = pos.get(b.id)!;
+        return `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" class="${dashed ? 'dash' : 'solid'}"/>`;
+      }).join('');
+      const nodeHtml = ordered.map(n => {
+        const p = pos.get(n.id)!;
+        return `<button class="snode conceptNode ${n.kind} ${n.locked && n.lv < 1 ? 'locked' : ''} ${sel.id === n.id ? 'sel' : ''} ${n.lv >= n.max ? 'maxed' : n.lv > 0 ? 'learned' : ''}"
+          style="left:${p.x}%;top:${p.y}%" data-skill-node="${n.id}" aria-label="${n.name} ${n.lv}/${n.max}">
+          <span class="iconBox">${n.lv >= n.max ? '<span class="maxRibbon">MAX</span>' : ''}
+            <img src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">
+            <span class="rank">${n.lv}/${n.max}</span></span>
+          <span class="nodeName">${n.name}</span></button>`;
+      }).join('');
+      const tierRail = bandLabels.map((label, band) =>
+        `<span class="tierLabel" style="top:${bandLabels.length === 3 ? [84, 50, 16][band] : [87, 62, 37, 13][band]}%">${label}</span>`).join('');
       const awn = this.skillKind === 'awaken' ? AWAKEN_NODES[sel.index] : null;
       const cost = awn ? awn.spPerRank : 1;
       const ctaOff = (sel.locked && sel.lv < 1) || sel.lv >= sel.max || pts.available < cost;
       const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
         : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
-        : pts.available < cost ? 'SP가 부족해요' : `강화하기 SP ${cost}`;
-      body = `<div class="skillHead"><span class="ttl">스킬트리 ▲</span>
-          <span class="spChip">SP ${pts.available}/${pts.total}</span><span class="spacer"></span>
+        : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
+      body = `<div class="skillHead conceptHead"><span class="spChip">SP ${pts.available} / ${pts.total}</span><span class="spacer"></span>
           <button class="g3Btn" id="skillPresetEntry">프리셋</button>
           <button class="g3Btn" id="skillReset">초기화</button></div>
         <div class="skillSubtabs" role="tablist" aria-label="스킬 분류">${subtabs}</div>
-        <div class="treeWrap" id="treeWrap"><div class="nodeGrid ${this.skillKind === 'passive' ? 'cols4' : 'cols3'}">${nodeHtml}</div></div>
-        <div class="skillBottom">
-          <div class="detailCard"><span class="skillName">${sel.name}</span>
-            <span class="comparePills"><span class="pill2">${sel.effect(Math.max(1, sel.lv))}</span>
-            ${sel.lv < sel.max ? `<span aria-hidden="true">→</span><span class="pill2 next">${sel.effect(sel.lv + 1)}</span>` : ''}
-            <span>${sel.lv}/${sel.max}</span></span></div>
+        <div class="skillDetailCard">
+          <span class="detailIcon"><img src="${this.skillIconPng(sel.kind, sel.index, sel.id)}" alt="">
+            <span class="rank">${sel.lv}/${sel.max}</span></span>
+          <span class="detailText"><span class="detailTitle"><b>${sel.name}</b><small>${sel.meta}</small></span>
+            <span class="comparePills"><span class="pill2">${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}</span>
+            ${sel.lv < sel.max ? `<span aria-hidden="true">▸</span><span class="pill2 next">${sel.effect(sel.lv + 1)}</span>` : ''}</span></span>
+        </div>
+        <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap">${tierRail}
+          <svg class="treeEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
+          ${nodeHtml}</div>
+        <div class="skillBottom conceptBottom">
+          <button class="g3Btn skillDetailBtn" id="skillDetailBtn">상세 보기</button>
           <button class="g3Btn gold skillCta" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>
         </div>`;
     }
@@ -3983,6 +4033,29 @@ class GameScene extends Phaser.Scene {
     });
     const skillReset = document.getElementById('skillReset');
     if (skillReset) skillReset.onclick = () => this.resetSkills();
+    const skillDetail = document.getElementById('skillDetailBtn');
+    if (skillDetail) skillDetail.onclick = () => {
+      const actives2 = SKILLS.filter(k => k.classId === this.save.classId);
+      const passives2 = PASSIVES.filter(k => k.classId === this.save.classId);
+      const id = this.skillSel ?? '';
+      const aIdx = actives2.findIndex(k => k.id === id);
+      const pIdx = passives2.findIndex(k => k.id === id);
+      const awn2 = AWAKEN_NODES.find(n => n.id === id);
+      const def = aIdx >= 0 ? actives2[aIdx] : pIdx >= 0 ? passives2[pIdx] : null;
+      const lv = this.save.skillLevels[id] ?? 0;
+      const pre = aIdx >= 0 ? skillTreePrereqs('active', aIdx)
+        : pIdx >= 0 ? skillTreePrereqs('passive', pIdx) : [];
+      const preNames = pre.map(x => (x.kind === 'active' ? actives2[x.index] : passives2[x.index])?.name)
+        .filter(Boolean).join(', ');
+      this.showModal(def?.name ?? awn2?.name ?? '스킬 상세',
+        `<div class="heroG3"><div class="card summary"><div class="chunks">
+          <span>현재 ${lv}레벨</span><span>${def?.desc ?? '별빛 각성 노드'}</span>
+          ${awn2 ? `<span>Lv.${awn2.unlockLevel} 해금 · SP ${awn2.spPerRank}/랭크</span>` : ''}
+          ${preNames ? `<span>선행: ${preNames}</span>` : ''}
+          </div></div>
+          <div class="advBtnRow"><button class="g3Btn" id="skillDetailBack">스킬트리로</button></div></div>`);
+      document.getElementById('skillDetailBack')!.onclick = () => this.showHeroPanel();
+    };
     const skillPreset = document.getElementById('skillPresetEntry');
     if (skillPreset) skillPreset.onclick = () => {
       this.heroTab = 'class'; this.classDetail = 'preset'; this.showHeroPanel();
