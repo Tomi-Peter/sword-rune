@@ -1,0 +1,917 @@
+{
+ "candidate": "bag defect-fix (local, uncommitted at measure time)",
+ "designFreezeVerifier": "NOT_TESTED - security block, not executed",
+ "viewports": {
+  "320x568": {
+   "chipTops": [
+    173
+   ],
+   "chipCount": 9,
+   "chipMinHeight": 44,
+   "chipMinWidth": 22.515625,
+   "detail": {
+    "top": 288,
+    "left": 24,
+    "width": 272,
+    "height": 178,
+    "bottom": 466,
+    "right": 296,
+    "scrollHeight": 176,
+    "clientHeight": 176,
+    "overflowY": "visible"
+   },
+   "grid": {
+    "top": 222.34375,
+    "left": 24,
+    "width": 272,
+    "height": 65.65625,
+    "bottom": 288,
+    "right": 296,
+    "scrollHeight": 967,
+    "clientHeight": 66,
+    "scrollable": true
+   },
+   "buttons": {
+    "auto": {
+     "exists": true,
+     "top": 364,
+     "left": 190,
+     "width": 51.8125,
+     "height": 44,
+     "bottom": 408,
+     "right": 241.8125,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 364,
+     "left": 248.8125,
+     "width": 43.171875,
+     "height": 44,
+     "bottom": 408,
+     "right": 291.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 414,
+     "left": 227.203125,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 458,
+     "right": 292,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 364,
+     "left": 28,
+     "width": 44.375,
+     "height": 44,
+     "bottom": 408,
+     "right": 72.375,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 364,
+     "left": 79.375,
+     "width": 53.25,
+     "height": 44,
+     "bottom": 408,
+     "right": 132.625,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 364,
+     "left": 139.625,
+     "width": 44.375,
+     "height": 44,
+     "bottom": 408,
+     "right": 184,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": []
+  },
+  "360x740": {
+   "chipTops": [
+    229
+   ],
+   "chipCount": 9,
+   "chipMinHeight": 44,
+   "chipMinWidth": 25.15625,
+   "detail": {
+    "top": 450.109375,
+    "left": 30,
+    "width": 300,
+    "height": 181.890625,
+    "bottom": 632,
+    "right": 330,
+    "scrollHeight": 180,
+    "clientHeight": 180,
+    "overflowY": "visible"
+   },
+   "grid": {
+    "top": 279.671875,
+    "left": 30,
+    "width": 300,
+    "height": 170.4375,
+    "bottom": 450.109375,
+    "right": 330,
+    "scrollHeight": 1064,
+    "clientHeight": 170,
+    "scrollable": true
+   },
+   "buttons": {
+    "auto": {
+     "exists": true,
+     "top": 528.609375,
+     "left": 212.796875,
+     "width": 57.90625,
+     "height": 45.390625,
+     "bottom": 574,
+     "right": 270.703125,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 528.609375,
+     "left": 277.703125,
+     "width": 48.28125,
+     "height": 45.390625,
+     "bottom": 574,
+     "right": 325.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 580,
+     "left": 261.1875,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 624,
+     "right": 325.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 528.609375,
+     "left": 34,
+     "width": 49.609375,
+     "height": 45.390625,
+     "bottom": 574,
+     "right": 83.609375,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 528.609375,
+     "left": 90.609375,
+     "width": 59.5625,
+     "height": 45.390625,
+     "bottom": 574,
+     "right": 150.171875,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 528.609375,
+     "left": 157.171875,
+     "width": 49.625,
+     "height": 45.390625,
+     "bottom": 574,
+     "right": 206.796875,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": []
+  },
+  "390x720": {
+   "chipTops": [
+    234
+   ],
+   "chipCount": 9,
+   "chipMinHeight": 44,
+   "chipMinWidth": 28,
+   "detail": {
+    "top": 443.5,
+    "left": 30,
+    "width": 330,
+    "height": 168.5,
+    "bottom": 612,
+    "right": 360,
+    "scrollHeight": 167,
+    "clientHeight": 167,
+    "overflowY": "visible"
+   },
+   "grid": {
+    "top": 284.671875,
+    "left": 30,
+    "width": 330,
+    "height": 158.828125,
+    "bottom": 443.5,
+    "right": 360,
+    "scrollHeight": 1148,
+    "clientHeight": 159,
+    "scrollable": true
+   },
+   "buttons": {
+    "auto": {
+     "exists": true,
+     "top": 510,
+     "left": 230.796875,
+     "width": 64.453125,
+     "height": 44,
+     "bottom": 554,
+     "right": 295.25,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 510,
+     "left": 302.25,
+     "width": 53.734375,
+     "height": 44,
+     "bottom": 554,
+     "right": 355.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 560,
+     "left": 291.1875,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 604,
+     "right": 355.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 510,
+     "left": 34,
+     "width": 55.234375,
+     "height": 44,
+     "bottom": 554,
+     "right": 89.234375,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 510,
+     "left": 96.234375,
+     "width": 66.3125,
+     "height": 44,
+     "bottom": 554,
+     "right": 162.546875,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 510,
+     "left": 169.546875,
+     "width": 55.25,
+     "height": 44,
+     "bottom": 554,
+     "right": 224.796875,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": []
+  },
+  "390x844": {
+   "chipTops": [
+    234
+   ],
+   "chipCount": 9,
+   "chipMinHeight": 44,
+   "chipMinWidth": 28,
+   "detail": {
+    "top": 567.5,
+    "left": 30,
+    "width": 330,
+    "height": 168.5,
+    "bottom": 736,
+    "right": 360,
+    "scrollHeight": 167,
+    "clientHeight": 167,
+    "overflowY": "visible"
+   },
+   "grid": {
+    "top": 284.671875,
+    "left": 30,
+    "width": 330,
+    "height": 282.828125,
+    "bottom": 567.5,
+    "right": 360,
+    "scrollHeight": 1148,
+    "clientHeight": 283,
+    "scrollable": true
+   },
+   "buttons": {
+    "auto": {
+     "exists": true,
+     "top": 634,
+     "left": 230.796875,
+     "width": 64.453125,
+     "height": 44,
+     "bottom": 678,
+     "right": 295.25,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 634,
+     "left": 302.25,
+     "width": 53.734375,
+     "height": 44,
+     "bottom": 678,
+     "right": 355.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 684,
+     "left": 291.1875,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 728,
+     "right": 355.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 634,
+     "left": 34,
+     "width": 55.234375,
+     "height": 44,
+     "bottom": 678,
+     "right": 89.234375,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 634,
+     "left": 96.234375,
+     "width": 66.3125,
+     "height": 44,
+     "bottom": 678,
+     "right": 162.546875,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 634,
+     "left": 169.546875,
+     "width": 55.25,
+     "height": 44,
+     "bottom": 678,
+     "right": 224.796875,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": []
+  },
+  "412x915": {
+   "chipTops": [
+    237
+   ],
+   "chipCount": 9,
+   "chipMinHeight": 44,
+   "chipMinWidth": 30.0625,
+   "detail": {
+    "top": 638.5,
+    "left": 30,
+    "width": 352,
+    "height": 168.5,
+    "bottom": 807,
+    "right": 382,
+    "scrollHeight": 167,
+    "clientHeight": 167,
+    "overflowY": "visible"
+   },
+   "grid": {
+    "top": 288.34375,
+    "left": 30,
+    "width": 352,
+    "height": 350.15625,
+    "bottom": 638.5,
+    "right": 382,
+    "scrollHeight": 1210,
+    "clientHeight": 350,
+    "scrollable": true
+   },
+   "buttons": {
+    "auto": {
+     "exists": true,
+     "top": 705,
+     "left": 244,
+     "width": 69.265625,
+     "height": 44,
+     "bottom": 749,
+     "right": 313.265625,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 705,
+     "left": 320.265625,
+     "width": 57.734375,
+     "height": 44,
+     "bottom": 749,
+     "right": 378,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 755,
+     "left": 313.203125,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 799,
+     "right": 378,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 705,
+     "left": 34,
+     "width": 59.375,
+     "height": 44,
+     "bottom": 749,
+     "right": 93.375,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 705,
+     "left": 100.375,
+     "width": 71.25,
+     "height": 44,
+     "bottom": 749,
+     "right": 171.625,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 705,
+     "left": 178.625,
+     "width": 59.375,
+     "height": 44,
+     "bottom": 749,
+     "right": 238,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": []
+  },
+  "430x932": {
+   "chipTops": [
+    240
+   ],
+   "chipCount": 9,
+   "chipMinHeight": 44,
+   "chipMinWidth": 31.765625,
+   "detail": {
+    "top": 655.5,
+    "left": 30,
+    "width": 370,
+    "height": 168.5,
+    "bottom": 824,
+    "right": 400,
+    "scrollHeight": 167,
+    "clientHeight": 167,
+    "overflowY": "visible"
+   },
+   "grid": {
+    "top": 291.34375,
+    "left": 30,
+    "width": 370,
+    "height": 364.15625,
+    "bottom": 655.5,
+    "right": 400,
+    "scrollHeight": 1260,
+    "clientHeight": 364,
+    "scrollable": true
+   },
+   "buttons": {
+    "auto": {
+     "exists": true,
+     "top": 722,
+     "left": 254.796875,
+     "width": 73.1875,
+     "height": 44,
+     "bottom": 766,
+     "right": 327.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 722,
+     "left": 334.984375,
+     "width": 61,
+     "height": 44,
+     "bottom": 766,
+     "right": 395.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 772,
+     "left": 331.1875,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 816,
+     "right": 395.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 722,
+     "left": 34,
+     "width": 62.734375,
+     "height": 44,
+     "bottom": 766,
+     "right": 96.734375,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 722,
+     "left": 103.734375,
+     "width": 75.3125,
+     "height": 44,
+     "bottom": 766,
+     "right": 179.046875,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 722,
+     "left": 186.046875,
+     "width": 62.75,
+     "height": 44,
+     "bottom": 766,
+     "right": 248.796875,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": []
+  },
+  "844x390": {
+   "chipTops": [
+    127
+   ],
+   "chipCount": 9,
+   "chipMinHeight": 44,
+   "chipMinWidth": 29.875,
+   "detail": {
+    "top": 72,
+    "left": 476,
+    "width": 250,
+    "height": 216,
+    "bottom": 288,
+    "right": 726,
+    "scrollHeight": 216,
+    "clientHeight": 216,
+    "overflowY": "visible"
+   },
+   "grid": {
+    "top": 176,
+    "left": 118,
+    "width": 350,
+    "height": 112,
+    "bottom": 288,
+    "right": 468,
+    "scrollHeight": 1204,
+    "clientHeight": 112,
+    "scrollable": true
+   },
+   "buttons": {
+    "auto": {
+     "exists": true,
+     "top": 184.5,
+     "left": 482,
+     "width": 127.078125,
+     "height": 44,
+     "bottom": 228.5,
+     "right": 609.078125,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 184.5,
+     "left": 616.078125,
+     "width": 105.921875,
+     "height": 44,
+     "bottom": 228.5,
+     "right": 722,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 232.5,
+     "left": 665.203125,
+     "width": 56.796875,
+     "height": 44,
+     "bottom": 276.5,
+     "right": 722,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 136.5,
+     "left": 482,
+     "width": 70.625,
+     "height": 44,
+     "bottom": 180.5,
+     "right": 552.625,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 136.5,
+     "left": 559.625,
+     "width": 84.75,
+     "height": 44,
+     "bottom": 180.5,
+     "right": 644.375,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 136.5,
+     "left": 651.375,
+     "width": 70.625,
+     "height": 44,
+     "bottom": 180.5,
+     "right": 722,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": []
+  }
+ },
+ "errors": [],
+ "stateTransitions": {
+  "before": {
+   "gold": 6361474,
+   "essence": 39366,
+   "items": 64,
+   "equipped": {
+    "weapon": 0,
+    "helmet": 5,
+    "armor": 10,
+    "boots": 15,
+    "ring": 20,
+    "necklace": 22
+   },
+   "potions": [
+    12,
+    8,
+    5,
+    3
+   ],
+   "hp": 82,
+   "mp": 64
+  },
+  "cntText": "장비 64 · 물약 28",
+  "slotPlus": [
+   "+10",
+   "+9",
+   "+10",
+   "+8",
+   "+7",
+   "+10"
+  ],
+  "equipChecks": 6,
+  "scrollable": true,
+  "fixedStay": true,
+  "scrollPreservedOnSelect": true,
+  "potionDetailName": "체력 물약 ×12",
+  "potionNoDecompose": true,
+  "potionUse": {
+   "count": 11,
+   "expected": 11,
+   "hp": 100
+  },
+  "potionBuy": {
+   "count": 12,
+   "goldSpent": 60
+  },
+  "detailClosed": true,
+  "enhance": {
+   "plus": 8,
+   "expected": 8,
+   "goldSpent": 285,
+   "expectedGold": 285,
+   "essSpent": 16,
+   "expectedEss": 16
+  },
+  "equip": {
+   "equippedUid": 1,
+   "expected": 1,
+   "slotPlus": "+8",
+   "expectedPlus": "+8",
+   "checks": 1
+  },
+  "decompose": {
+   "items": 63,
+   "expected": 63,
+   "essGain": 72,
+   "expectedYield": 72,
+   "removed": true
+  },
+  "autoPreviewShown": true,
+  "autoCancelNoChange": true,
+  "autoApplied": true,
+  "bulkPreviewShown": true,
+  "bulkCancelNoChange": true,
+  "modalClosed": true,
+  "modalReopened": true,
+  "scrollAfterReopen": 300,
+  "overflowX": 0,
+  "navSelected": "가방",
+  "minTouch": 44,
+  "brokenImages": 0,
+  "after": {
+   "gold": 6361129,
+   "essence": 39422,
+   "items": 63,
+   "equipped": {
+    "weapon": 25,
+    "helmet": 5,
+    "armor": 10,
+    "boots": 15,
+    "ring": 45,
+    "necklace": 22
+   },
+   "potions": [
+    12,
+    8,
+    5,
+    3
+   ],
+   "hp": 100,
+   "mp": 64
+  }
+ },
+ "stateErrors": [],
+ "videoErrors": [],
+ "video": "bag-fix-prototype-390x844.webm",
+ "videoBytes": 2134490,
+ "checks": {
+  "320x568": {
+   "filterOneLine": true,
+   "detailNoDoubleScroll": true,
+   "detailVisible": true,
+   "buttonsHit": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "360x740": {
+   "filterOneLine": true,
+   "detailNoDoubleScroll": true,
+   "detailVisible": true,
+   "buttonsHit": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "390x720": {
+   "filterOneLine": true,
+   "detailNoDoubleScroll": true,
+   "detailVisible": true,
+   "buttonsHit": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "390x844": {
+   "filterOneLine": true,
+   "detailNoDoubleScroll": true,
+   "detailVisible": true,
+   "buttonsHit": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "412x915": {
+   "filterOneLine": true,
+   "detailNoDoubleScroll": true,
+   "detailVisible": true,
+   "buttonsHit": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "430x932": {
+   "filterOneLine": true,
+   "detailNoDoubleScroll": true,
+   "detailVisible": true,
+   "buttonsHit": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "844x390": {
+   "filterOneLine": true,
+   "detailNoDoubleScroll": true,
+   "detailVisible": true,
+   "buttonsHit": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  }
+ },
+ "stateCheck": {
+  "cnt": "장비 64 · 물약 28",
+  "potionUse": true,
+  "enhance": true,
+  "equip": true,
+  "decompose": true,
+  "autoCancel": true,
+  "autoApplied": true
+ },
+ "localMeasure": "PASS"
+}

@@ -38,3 +38,19 @@
 
 - 실기기 터치 스크롤 감각, 실제 게임 데이터/세이브 연동, 자동사냥·전투 회귀, 원본 에셋 해시 전수 비교
 - 승인 전 동료·캐릭터 단계, 실게임 통합, 운영 배포 금지 (라이브 r133 무변경)
+
+## 결함 수정 후보 (Design Freeze 증거 기록 기반, 검증기 NOT_TESTED)
+
+- 기준: `docs/development-plan/qa/design-lock` Design Freeze 단일 기준. 기준 문서·검증기·승인 원본 무변경, 재해석/새 시안 없음.
+- 독립 검증기 실행: 보안 점검 차단으로 **NOT_TESTED**. 아래 로컬 측정은 검증기 대체가 아니며 PASS로 포장하지 않는다.
+- 수정 결함만:
+  - 필터 두 줄 → 필터 8종+정렬 한 줄 고정 (`flex-wrap:nowrap`)
+  - 상세 이중 스크롤/가시 높이 부족 → 상세 `flex:0 0 auto;overflow:visible`, 그리드만 스크롤
+  - 하단 버튼 잘림/hit-test FAIL → 조작 버튼 한 행 배치, 높이 44px 이상, 가로 화면 상세 우측 열 분리
+- 로컬 측정 (`qa_bag_defect_fix.py`, headless Chrome, 320×568·360×740·390×720·390×844·412×915·430×932·844×390):
+  - 필터 한 줄, 상세 scrollHeight≤clientHeight, 버튼 6개(auto·bulk·setToggle·enhance·equip·decompose) hit-test·뷰포트 내·높이 ≥44px, 그리드 스크롤 가능, 가로 오버플로 0, 깨진 이미지 0, 콘솔 오류 0 — 7종 전부 측정 통과
+  - 상태 전이: 물약 사용 수량-1, 구매 골드-60, 강화 plus+1·비용 차감, 장착 UID 교체, 분해 제거, 자동 장착 취소 무변경→적용 — 수치 일치
+  - 결과 JSON: `defect-fix-qa-result.json` (검증기 NOT_TESTED 명시)
+  - 캡처/영상: `bag-fix-before-390x844.png`, `bag-fix-after-390x844.png`, `bag-fix-compare-390x844.png`, `bag-fix-after-320x568.png`, `bag-fix-after-844x390.png`, `bag-fix-prototype-390x844.webm` (바이너리라 GitHub 텍스트 푸시 제외, 로컬 보관)
+- NOT_TESTED: Design Freeze 독립 검증기, 원본 에셋 해시 재확인, 실기기, 실게임/세이브 연동.
+- 승인 전 실게임 통합·후속 메뉴·운영 배포 금지. 라이브 r133 무변경.
