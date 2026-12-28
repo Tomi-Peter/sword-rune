@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-28",
+  "candidate_commit": "2bfca909e1d2e1e28385614eecaf2dae335fd429",
+  "execution_git_blob": "fd5be21097ce3667a630f757e365c3476add2a31",
+  "scope": {
+    "base": "f5e24663dd4360e0239181aa47abb12aa1f1073a",
+    "status": "PASS",
+    "changed_files": [
+      "phase1/qa/bag-stable-prototype/QA_RESULT.md",
+      "phase1/qa/bag-stable-prototype/execution.html",
+      "phase1/qa/bag-stable-prototype/g1-qa-result.json",
+      "phase1/qa/bag-stable-prototype/index.html",
+      "phase1/qa/bag-stable-prototype/make_execution.py",
+      "phase1/qa/bag-stable-prototype/make_standalone.py",
+      "phase1/qa/bag-stable-prototype/qa_bag_g1.py"
+    ],
+    "method": "GitHub compare commits"
+  },
+  "assets": {
+    "status": "PASS",
+    "count": 65,
+    "sha256_matches": 65,
+    "mismatches": 0,
+    "method": "GitHub connector actual source bytes; SHA-256 compared to pinned release and registered manifests"
+  },
+  "live_browser": {
+    "status": "FAIL",
+    "viewport": [
+      1363,
+      936
+    ],
+    "panel_max_css_px": 430,
+    "filter_row_top": [
+      243,
+      291
+    ],
+    "detail_client_height": 80,
+    "detail_scroll_height": 225,
+    "detail_clip": [
+      745.71875,
+      828
+    ],
+    "clipped_or_hit_fail": [
+      "auto",
+      "bulk",
+      "setToggle",
+      "enhance",
+      "equip",
+      "decompose"
+    ],
+    "bad_images": 0,
+    "method": "actual HTML preview; computed rectangles, ancestor detail boundary and elementFromPoint at button centers"
+  },
+  "guard_self_tests": {
+    "python_compile": "PASS",
+    "asset_tampering_rejected": "PASS",
+    "scope_allowed_change": "PASS",
+    "scope_out_of_scope_rejected": "PASS",
+    "candidate_bytes_mismatch_rejected": "PASS"
+  },
+  "guard_seven_viewports": {
+    "status": "NOT_TESTED",
+    "exit_code": 2,
+    "reason": "local Chromium launcher present but executable absent; browser automation script could not launch; browser manual inspection above is not a mobile replay"
+  },
+  "locked_visual_pixel_baseline": "NOT_TESTED",
+  "real_game_and_device": "NOT_TESTED",
+  "G1": "FAIL",
+  "approval": "NOT_GRANTED",
+  "deployment": "NOT_PERFORMED"
+}

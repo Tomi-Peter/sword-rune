@@ -1,0 +1,829 @@
+{
+  "version": 1,
+  "scope": "bag G1 isolated visual prototype only; not deployment approval",
+  "baseline": {
+    "release": "r128",
+    "develop": "9c1f269e511e1140220e78a918ab76f9557e8c1c",
+    "gh_pages": "ea311d6ae1891f897ced52b20d4a67503e6412eb",
+    "approval_record": "4f37775c91d3124bdb5765925704aa220f85d07f",
+    "manifest": "assets-b/manifest.json"
+  },
+  "allowed_candidate_prefix": "phase1/qa/bag-stable-prototype/",
+  "g1_diff_base": "f5e24663dd4360e0239181aa47abb12aa1f1073a",
+  "layout": {
+    "viewports": [
+      [
+        320,
+        568
+      ],
+      [
+        360,
+        740
+      ],
+      [
+        390,
+        720
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        412,
+        915
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "grid_columns": 5,
+    "equipped_slots": 6,
+    "min_touch_css_px": 44,
+    "filter_rows": 1,
+    "required_action_labels": [
+      "auto",
+      "bulk"
+    ],
+    "no_detail_scroll": true
+  },
+  "assets": [
+    {
+      "key": "hud-component:button_cream",
+      "path": "art/hud-b-v1/components/button_cream.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "2ff43e366a65973b57985453829035269463f017f8c14466dfd32a27cecda074",
+      "bytes": 82501,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:button_gold",
+      "path": "art/hud-b-v1/components/button_gold.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "0b3a5e050616764b7cc914e6b34722fe7aaac6b17ca1a6d4e53adfedf62c2a54",
+      "bytes": 85384,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:character_nameplate",
+      "path": "art/hud-b-v1/components/character_nameplate.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "bd3da80e12822ae783d2c18eac31c318b0e6304b87c6db5e214dc29802660684",
+      "bytes": 95868,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:currency_capsule",
+      "path": "art/hud-b-v1/components/currency_capsule.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "5bae01ff1ae0f9ce61d9936f8892df1d9ca1ea1f3e45079170f3daeff2ff5895",
+      "bytes": 82082,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:hp_fill",
+      "path": "art/hud-b-v1/components/hp_fill.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "159e8d56852bddc76e84a0458c30a5e01f1ee84535099c081f9db56c8bbf8e28",
+      "bytes": 33384,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:level_badge",
+      "path": "art/hud-b-v1/components/level_badge.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "a7f229550c423c442ad52d6f3210b96c9a9ade2f4a03d551c2f05309008e76f7",
+      "bytes": 42597,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:meter_track",
+      "path": "art/hud-b-v1/components/meter_track.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "995398fe70cc12660f0d99864f99a48a82d761f06c858be94c6fda60c5431b80",
+      "bytes": 47101,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:mp_fill",
+      "path": "art/hud-b-v1/components/mp_fill.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "e9fbcb797111f47fdb69fb5410e79065dfdc8c9d7150b6fea935be163b0daa86",
+      "bytes": 30170,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:nav_bar",
+      "path": "art/hud-b-v1/components/nav_bar.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "864c29b7be02d357310746ef320946e9e1f666a35f09dfaafb7572c71d031092",
+      "bytes": 108152,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:nav_selected",
+      "path": "art/hud-b-v1/components/nav_selected.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "1b0aec01b7d1a87f48625ddb1576110a28fb0bf3820b839aeaa3c37813a6a69a",
+      "bytes": 55685,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:panel_cream",
+      "path": "art/hud-b-v1/components/panel_cream.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "b17ba05f785274bd80410860eb156520218b9bf82aa7fa45f13b94d2091750c1",
+      "bytes": 116783,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-component:portrait_frame",
+      "path": "art/hud-b-v1/components/portrait_frame.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "dbebc612ad3262543aabe32b4bf9fa7cf236226e6ced2c71cc2594f11d149bcd",
+      "bytes": 120644,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:essence_gem",
+      "path": "art/hud-b-v1/icons/essence_gem.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "7aa76f366a541e412b995195fdec324c7dfa4804b90d053003e8e92584509470",
+      "bytes": 58669,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:filter_all",
+      "path": "art/hud-b-v1/icons/filter_all.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "9ea15bf395afa8c046a07c7eff6ebd73ec5861d8342a358228e152758520c222",
+      "bytes": 84343,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:filter_armor",
+      "path": "art/hud-b-v1/icons/filter_armor.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "8fabcf0e65e1fc927ff6081e6c2372473ce4f132acf8c3f36a6309b3dc8963d1",
+      "bytes": 85145,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:filter_boots",
+      "path": "art/hud-b-v1/icons/filter_boots.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "773e1b2cffb8751f9407390e69c7a50eaf6dc2dfcb919c083e88c0174f0aff7c",
+      "bytes": 71097,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:filter_helmet",
+      "path": "art/hud-b-v1/icons/filter_helmet.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "b864f86de42d38b70a15df2be626b7200047183222376fd43795e7c3568318b7",
+      "bytes": 76060,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:filter_necklace",
+      "path": "art/hud-b-v1/icons/filter_necklace.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "a565ad0cafae6f89126fa6ce2705e9ee8330639cd503fa431c538a62ae1d6d85",
+      "bytes": 59087,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:filter_ring",
+      "path": "art/hud-b-v1/icons/filter_ring.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "cbc81af6b3bcf44785581f9ed678bba0ffff0fee7bf66bfa7b62588f077e3dd8",
+      "bytes": 84950,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:filter_weapon",
+      "path": "art/hud-b-v1/icons/filter_weapon.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "750aac2de6d60a1ced7ed228c129fe3a7c8ce50aabaefc4c27f22f3c29b316d9",
+      "bytes": 53697,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:gold_coin",
+      "path": "art/hud-b-v1/icons/gold_coin.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "8fae5e4e106992e870214f48c7ec9d5ef9e6c74a1cf67e102bee6cf1bf24d4fa",
+      "bytes": 82015,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:lock",
+      "path": "art/hud-b-v1/icons/lock.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "4b621d4b542126a79a8147dd6c5acd36e0b737fc7aaef985c6aff1c6b2e47eb3",
+      "bytes": 75128,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:nav_adventure",
+      "path": "art/hud-b-v1/icons/nav_adventure.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "3cf957b5cbaedfa8e42dcec535790b10ecbf0ce7c6c265c9afc5117ac29c4200",
+      "bytes": 69784,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:nav_bag",
+      "path": "art/hud-b-v1/icons/nav_bag.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "b69fa0cdeea4dcaa34a9ef55ac383e319fac5e53059e58ba1ddb313e7f0993d1",
+      "bytes": 84628,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:nav_character",
+      "path": "art/hud-b-v1/icons/nav_character.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "29f53893ae1612537271a8d22922c9442deeef846134994ee922a48ff9700e3a",
+      "bytes": 92679,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:nav_companions",
+      "path": "art/hud-b-v1/icons/nav_companions.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "246737cf9c9a6cad0aeefd449dec5d68aa485bf31f1ce30036fadc6bc0adf072",
+      "bytes": 91724,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:nav_quests",
+      "path": "art/hud-b-v1/icons/nav_quests.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "2b35abee55bebfc1f2e35f235ace873197c1a20ccd4bece7f9cfe5107109dfbb",
+      "bytes": 78306,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "hud-icon:nav_settings",
+      "path": "art/hud-b-v1/icons/nav_settings.png",
+      "source_ref": "c83c8440e1a597a66747befc836925c12dd1268a",
+      "allowed_refs": [
+        "c83c8440e1a597a66747befc836925c12dd1268a",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "9134b9ff25d30f82468de004c3d546ec54d3990aa3258ac5454e7fca5c076cdf",
+      "bytes": 82550,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-frame:blue",
+      "path": "art/bag-b-v1/frames/blue.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "2fb523e64485c41a973d7ed9320785a57ffd0926e885972a9d6c096b4d8680a3",
+      "bytes": 65550,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-frame:gold",
+      "path": "art/bag-b-v1/frames/gold.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "0e9664555fdf7af16c58f670ea48db7790cd40ea5bbb6e86a518fce710c020d8",
+      "bytes": 64934,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-frame:green",
+      "path": "art/bag-b-v1/frames/green.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "096f43597fada8f4a4764ebb43f5b6527ac089d9268c9076d8c430ee55433a56",
+      "bytes": 64045,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-frame:purple",
+      "path": "art/bag-b-v1/frames/purple.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "797996cf1d03f3e4c9b1a9a3f715bfac3d5371cc7bcc1ee7fb690ec7cd67f3aa",
+      "bytes": 65002,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-frame:selected_gold",
+      "path": "art/bag-b-v1/frames/selected_gold.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "55cc3da1ae2e575852744a72ab253aec01ac492651b61a06d32db3d9a7d346ce",
+      "bytes": 67542,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-frame:slate",
+      "path": "art/bag-b-v1/frames/slate.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "7b9dd05b7f812f047de1223f30d126f266f4d6870715a5fe3a067a4c2679cc5d",
+      "bytes": 63535,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:armor_azure_heavy",
+      "path": "art/bag-b-v1/icons/armor_azure_heavy.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "5c3cbdcbb71efe2c3d710133b0d332662e8090751a6eda0d17a6dbafdbf0c0aa",
+      "bytes": 86246,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:armor_cobalt_plate",
+      "path": "art/bag-b-v1/icons/armor_cobalt_plate.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "7911a278ec2fe3e5863b7cbb122f7601883ebafe6aafdafd45a96ec5617c1939",
+      "bytes": 86623,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:armor_gold_plate",
+      "path": "art/bag-b-v1/icons/armor_gold_plate.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "cf913b735366c5afc97a80b482c37ef7eec9c0ed35c38c35469fbbb62206a7e9",
+      "bytes": 79027,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:armor_red_leather",
+      "path": "art/bag-b-v1/icons/armor_red_leather.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "fc1535bdcace3d3427febaa2609cfdf853a083a272cf65e7436eea8e84b7be38",
+      "bytes": 77136,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:armor_silver_blue",
+      "path": "art/bag-b-v1/icons/armor_silver_blue.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "0c8d657c44b1923bba6d922f778af1f0c5c14094140f7c4df5fa723f9a53dc9e",
+      "bytes": 81501,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:boots_bronze",
+      "path": "art/bag-b-v1/icons/boots_bronze.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "42d256056607c20a140493c7fe40ce02b8a4327bbf5d76e265b3d3493ab9b602",
+      "bytes": 79394,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:boots_cobalt",
+      "path": "art/bag-b-v1/icons/boots_cobalt.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "f166f60a5afcf0950dc046dc0302d16f61e07da2ec5613e4df0023f12a478d4f",
+      "bytes": 82398,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:boots_dark_leather",
+      "path": "art/bag-b-v1/icons/boots_dark_leather.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "a3cd2d7729e4e3b105f46322e9a45546e3b192223e4028ff5daaadaa18b09c11",
+      "bytes": 75940,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:boots_forest",
+      "path": "art/bag-b-v1/icons/boots_forest.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "62d9a9ede47d46aa1c798f2e5332e6d12d0a14345a4673624b091053bd4a0688",
+      "bytes": 76774,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:boots_tan_leather",
+      "path": "art/bag-b-v1/icons/boots_tan_leather.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "562731fa7a5783044f1ca5e70e2804cf31cda5ad3825d622186b891f7f349896",
+      "bytes": 70889,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:helmet_blue_hood",
+      "path": "art/bag-b-v1/icons/helmet_blue_hood.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "205477576d1feb7dec9d0b16dfcb52a1f70630491023602e2c987546ae2e9f8c",
+      "bytes": 65494,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:helmet_gold_winged",
+      "path": "art/bag-b-v1/icons/helmet_gold_winged.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "2d4a2a8cf689a1ff7da10982deee28a657c76224ba30f948c2763c679a049d7f",
+      "bytes": 68970,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:helmet_silver_winged",
+      "path": "art/bag-b-v1/icons/helmet_silver_winged.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "7414640810ab34701f7d6e4f6ba47331bf8035674d6d0f9d8f4cf6409d124306",
+      "bytes": 74240,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:helmet_steel_round",
+      "path": "art/bag-b-v1/icons/helmet_steel_round.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "d1c75e190dfb082ffff2505cef21bcba9a2bcbfe349a900295672a8ed1e9ffb4",
+      "bytes": 62017,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:helmet_violet_closed",
+      "path": "art/bag-b-v1/icons/helmet_violet_closed.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "5905063de21d15e1f3af6f29e4cd22b55d24024f6a76d6814bcd7db065e47e59",
+      "bytes": 63114,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:pendant_cyan",
+      "path": "art/bag-b-v1/icons/pendant_cyan.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "deebd0e117859cb163d7e48a21c5c70761c9422ed82eac6434a9cd71f611df8e",
+      "bytes": 46923,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:pendant_violet",
+      "path": "art/bag-b-v1/icons/pendant_violet.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "78e064b4700f9b3caa097fda4b3ec3b3d39fb26eacd8a629a60d011b6999e766",
+      "bytes": 48387,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:ring_ruby",
+      "path": "art/bag-b-v1/icons/ring_ruby.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "2098e26e9f7d566c1a6dd53f4f8713552b9bd545de853537e154f58fb85a1869",
+      "bytes": 59744,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:ring_sapphire",
+      "path": "art/bag-b-v1/icons/ring_sapphire.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "5d1301273fca4b3b3adb6a2bc4d335672d1b45bf6a419686f1511671d47256d9",
+      "bytes": 59512,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:tome_green",
+      "path": "art/bag-b-v1/icons/tome_green.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "480312f9d1e950d510ffcc9ed9752b3bb41e6b127f47d883f32137935b1ffce7",
+      "bytes": 81852,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:weapon_arcane_spear",
+      "path": "art/bag-b-v1/icons/weapon_arcane_spear.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "d2ed6e509cc97c31e83bde66cfc9ab38aa623889e6367c7d1c05c6b8af86ad0d",
+      "bytes": 36602,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:weapon_gold_sword",
+      "path": "art/bag-b-v1/icons/weapon_gold_sword.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "4c94988aa526b3b557ab2f342252db43a027c52d6fb51c0e3988e2f78be4e869",
+      "bytes": 43865,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:weapon_ice_sword",
+      "path": "art/bag-b-v1/icons/weapon_ice_sword.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "47416539753c66c7bdacdc47fd166e8cd14b3b31dff3878592a8fd7c518e22e8",
+      "bytes": 44624,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:weapon_ruby_sword",
+      "path": "art/bag-b-v1/icons/weapon_ruby_sword.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "2138db066ad9c8fc1d0da1e8f6e71773859c20da1bba1164c969c278eadb68d8",
+      "bytes": 42998,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "bag-icon:weapon_violet_sword",
+      "path": "art/bag-b-v1/icons/weapon_violet_sword.png",
+      "source_ref": "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+      "allowed_refs": [
+        "538baca6a70a48546b7b6e36bb1769d3c221ab01",
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "7ceadd5d99123235128f59c6b80543346be664df3f02ed6ef082a45662d3c2b6",
+      "bytes": 44335,
+      "scope": "r128-approved-core"
+    },
+    {
+      "key": "potion:hpPotion",
+      "path": "art/potions-b-v1/icons/hpPotion.png",
+      "source_ref": "b38b442e78d26873432bd8c6436cdaac2173f48d",
+      "allowed_refs": [
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "5322f303af4ad36f23af47ba277119e9bee1b2d213ef8e1d59563f56904d1952",
+      "bytes": 69413,
+      "scope": "registered-potion"
+    },
+    {
+      "key": "potion:mpPotion",
+      "path": "art/potions-b-v1/icons/mpPotion.png",
+      "source_ref": "b38b442e78d26873432bd8c6436cdaac2173f48d",
+      "allowed_refs": [
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "9d336c7b837d01e39be066bfc787c04450ec7c55b1dd5c600a746e23d6482c9b",
+      "bytes": 51536,
+      "scope": "registered-potion"
+    },
+    {
+      "key": "potion:hpPotionL",
+      "path": "art/potions-b-v1/icons/hpPotionL.png",
+      "source_ref": "b38b442e78d26873432bd8c6436cdaac2173f48d",
+      "allowed_refs": [
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "0b7646ccd5ddbfe80485eb2035f3af0446aee24d5dc21d8197adc87ec315016b",
+      "bytes": 75898,
+      "scope": "registered-potion"
+    },
+    {
+      "key": "potion:cleansePotion",
+      "path": "art/potions-b-v1/icons/cleansePotion.png",
+      "source_ref": "b38b442e78d26873432bd8c6436cdaac2173f48d",
+      "allowed_refs": [
+        "b38b442e78d26873432bd8c6436cdaac2173f48d"
+      ],
+      "sha256": "a5624fee2dd92a7443436b21bd93311a9b8a7db1dadd1e76e030ae9746259b34",
+      "bytes": 58427,
+      "scope": "registered-potion"
+    },
+    {
+      "key": "fixture:portrait",
+      "path": "art/characters-b-v1/sprites/hero-knight-f.webp",
+      "source_ref": "36c11f9f3a360a4f4ac2588634fefc1703b782a2",
+      "allowed_refs": [
+        "36c11f9f3a360a4f4ac2588634fefc1703b782a2"
+      ],
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1",
+      "bytes": 34978,
+      "scope": "fixture-only"
+    },
+    {
+      "key": "fixture:world",
+      "path": "art/world-b-v1/backgrounds/meadow.webp",
+      "source_ref": "be0e54449643a9ae356df59f9ccd3e391e76d302",
+      "allowed_refs": [
+        "be0e54449643a9ae356df59f9ccd3e391e76d302"
+      ],
+      "sha256": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+      "scope": "fixture-only"
+    }
+  ]
+}
