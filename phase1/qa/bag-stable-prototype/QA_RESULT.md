@@ -54,3 +54,13 @@
   - 캡처/영상: `bag-fix-before-390x844.png`, `bag-fix-after-390x844.png`, `bag-fix-compare-390x844.png`, `bag-fix-after-320x568.png`, `bag-fix-after-844x390.png`, `bag-fix-prototype-390x844.webm` (바이너리라 GitHub 텍스트 푸시 제외, 로컬 보관)
 - NOT_TESTED: Design Freeze 독립 검증기, 원본 에셋 해시 재확인, 실기기, 실게임/세이브 연동.
 - 승인 전 실게임 통합·후속 메뉴·운영 배포 금지. 라이브 r133 무변경.
+
+## 터치 영역 결함 수정 후보 (2026-12-28, 승인 대기)
+- 유지: 그리드만 스크롤/상세 고정 구조, 하단 버튼 한 행 배치, HUD/프레임/하단 6메뉴, `장비 64 · 물약 28`
+- 수정: 필터 칩 8종 → 기존 아이콘 포함 분류 드롭다운(8종 유지) + 정렬 버튼(등급/전투력/강화 순환) 한 줄
+- 수정: 자동 장착/잉여 일괄 분해 너비 균등화 — 320px 일괄 분해 43.2px → 48.5px
+- 로컬 측정 (`qa_bag_touch_fix.py`, headless Chrome, 7종): 분류/정렬/닫기/상세 닫기/강화/장착/분해/자동 장착/일괄 분해/세트 자세히 전부 너비·높이 ≥44px, hit-test·뷰포트 내, 드롭다운 옵션 8종 아이콘 포함 각 ≥44px, 필터 전환 시 상세 갱신(잔류 없음), 상세 이중 스크롤 없음, 그리드 스크롤 가능, 오버플로/깨진 이미지/콘솔 오류 0
+- 상태 전이: 8종 분류 전환 상세 일치, 정렬 순환, 물약 사용/구매, 강화, 장착, 분해, 자동 장착 취소 무변경/적용 일치
+- 장착 슬롯 표시 크기는 320px에서 38.3px, 360px에서 43.7px이며 터치 영역은 사방 4px 확장으로 46.3px/51.7px 확보 (시각 크기 무변경)
+- 캡처/영상: `bag-touch-before/after/compare-390x844.png`, `bag-touch-dropdown-390x844.png`, `bag-touch-after-320x568.png`, `bag-touch-after-844x390.png`, `bag-touch-prototype-390x844.webm` (바이너리라 GitHub 텍스트 푸시 제외, 로컬 보관)
+- Design Freeze 독립 검증기: 보안 점검 차단으로 NOT_TESTED. 로컬 측정은 검증기 대체가 아니며 검증 완료가 아니다.

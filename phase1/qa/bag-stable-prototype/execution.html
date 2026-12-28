@@ -47,20 +47,23 @@ filter:drop-shadow(0 10px 18px rgba(20,30,60,.35));padding:0 2px;overflow:hidden
 .fixed{flex:0 0 auto;padding:8px 4px 0}
 .equip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .slot{position:relative;aspect-ratio:1/1;min-width:0;background:none;border:0;cursor:pointer;padding:0}
+.slot::after{content:'';position:absolute;inset:-4px}
 .slot .frame,.thumb .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .slot .ic,.thumb .ic{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;pointer-events:none}
 .plus{position:absolute;top:1px;right:2px;z-index:2;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:999px;font-size:9.5px;font-weight:900;padding:0 5px;line-height:15px;font-variant-numeric:tabular-nums}
-/* 결함 수정: 필터 8종+정렬 한 줄 고정 (두 줄 금지) */
-.chips{display:flex;flex-wrap:nowrap;gap:3px;margin:8px 0 7px;align-items:stretch}
-.chip{flex:1 1 0;min-width:0;min-height:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:2px;padding:0 2px;white-space:nowrap;border-radius:999px;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb);font-size:12px;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit}
-.chip.on{background:linear-gradient(180deg,#31497c,#16233f);color:#fff8e6;border-color:var(--gold)}
-.chip.all{flex:1.5 1 0;font-size:11.5px}
-.chip img.allIc{flex:0 0 auto}
-.chip.ic{padding:2px;border-radius:14px}
-.chip.ic img{width:30px;height:30px;max-width:100%;object-fit:contain}
-.chip.ic.sel{background:linear-gradient(180deg,#ffe89a,#f5b93e);border-color:#8a5f10}
-.chip img.allIc{width:20px;height:20px;object-fit:contain}
-select.chip{flex:2.1 1 0;appearance:none;-webkit-appearance:none;padding-right:16px;background-image:linear-gradient(45deg,transparent 50%,#5a4310 50%),linear-gradient(135deg,#5a4310 50%,transparent 50%);background-position:calc(100% - 11px) 19px,calc(100% - 6px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+/* 터치 결함 수정: 분류 드롭다운(기존 아이콘)+정렬 버튼 한 줄, 각 44px 이상 */
+.chips{position:relative;display:flex;flex-wrap:nowrap;gap:6px;margin:8px 0 7px;align-items:stretch}
+.chip{min-width:44px;min-height:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;white-space:nowrap;border-radius:999px;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb);font-size:13px;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit}
+.chip img{width:24px;height:24px;object-fit:contain;flex:0 0 auto}
+.chip .caret{font-size:11px;color:#8a5f10}
+#filterBtn{flex:1 1 auto;justify-content:flex-start}
+#sortBtn{flex:0 0 auto}
+.fmenu{position:absolute;left:0;top:48px;z-index:12;width:min(240px,100%);background:linear-gradient(180deg,#fffef7,#f7e7bb);border:2px solid #b98a2e;border-radius:14px;padding:4px;box-shadow:0 10px 22px rgba(20,30,60,.35)}
+.fmenu[hidden]{display:none}
+.fmenu button{display:flex;align-items:center;gap:8px;width:100%;min-width:44px;min-height:44px;height:44px;padding:0 10px;border:0;border-radius:10px;background:none;font-size:13.5px;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit;text-align:left}
+.fmenu button img{width:28px;height:28px;object-fit:contain}
+.fmenu button.sel{background:linear-gradient(180deg,#31497c,#16233f);color:#fff8e6}
+.fmenu button .chk{margin-left:auto;color:var(--gold)}
 .gridwrap{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 5px}
 .cell{cursor:pointer;background:none;border:0;font:inherit;min-width:0;padding:0;display:flex;flex-direction:column;align-items:stretch}
@@ -84,13 +87,13 @@ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:6px;row-ga
 .dsub{font-size:11.5px;font-weight:800;color:#7a5c1e;font-variant-numeric:tabular-nums;word-break:keep-all}
 .dstat{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .dx{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb);font-size:15px;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit}
-.dbtns{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:7px;margin-top:6px}
-.dbtns button,.autoRow button{min-height:44px;height:100%;border:0;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_cream.png) center/100% 100% no-repeat;font-size:12px;line-height:1.15;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit;word-break:keep-all;padding:2px 3px}
+.dbtns{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:5px;margin-top:6px}
+.dbtns button,.autoRow button{min-width:44px;min-height:44px;height:100%;border:0;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_cream.png) center/100% 100% no-repeat;font-size:12px;line-height:1.15;font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit;word-break:keep-all;padding:2px 3px}
 .dbtns button.gold,.autoRow button.gold{background-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_gold.png);color:#4a2c05}
 button:disabled{opacity:.45;cursor:not-allowed}
-.autoRow{display:grid;grid-template-columns:1.2fr 1fr;gap:7px;margin-top:6px}
+.autoRow{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
 .setRow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;font-weight:800;color:#5a4310}
-.setRow button{min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb);font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit}
+.setRow button{min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb);font-weight:900;color:#5a4310;cursor:pointer;font-family:inherit}
 .setDetail{margin-top:4px;font-size:11.5px;font-weight:700;color:#6b5016;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:linear-gradient(180deg,#31497c,#16233f);color:#fff8e6;border:2px solid var(--gold);border-radius:999px;padding:8px 18px;font-weight:900;font-size:13.5px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1;transform:translateX(-50%)}
@@ -228,13 +231,23 @@ function renderEquip(){
 }
 const FILTERS=[['all','전체'],['weapon','무기'],['helmet','투구'],['armor','갑옷'],['boots','신발'],['ring','반지'],['necklace','목걸이'],['potion','물약']];
 const FICON={weapon:'filter_weapon',helmet:'filter_helmet',armor:'filter_armor',boots:'filter_boots',ring:'filter_ring',necklace:'filter_necklace'};
+const SORTS=[['grade','등급순'],['power','전투력순'],['plus','강화순']];
+let filterOpen=false;
+function filterIcon(f){return f==='all'?H+'icons/filter_all.png':f==='potion'?P+'icons/hpPotion.png':H+'icons/'+FICON[f]+'.png'}
 function renderChips(){
-  $('chips').innerHTML=FILTERS.map(([f,l])=>f==='all'
-    ?`<button class="chip all ${S.filter==='all'?'on':''}" data-f="all"><img class="allIc" src="${H}icons/filter_all.png" alt="">전체</button>`
-    :`<button class="chip ic ${S.filter===f?'sel':''}" data-f="${f}" title="${l}" aria-label="${l} 필터"><img src="${f==='potion'?P+'icons/hpPotion.png':H+'icons/'+FICON[f]+'.png'}" alt=""></button>`).join('')
-    +`<select class="chip" id="sortSel" aria-label="정렬"><option value="grade" ${S.sort==='grade'?'selected':''}>등급순</option><option value="power" ${S.sort==='power'?'selected':''}>전투력순</option><option value="plus" ${S.sort==='plus'?'selected':''}>강화순</option></select>`;
-  document.querySelectorAll('.chip[data-f]').forEach(ch=>ch.onclick=()=>setFilter(ch.dataset.f));
-  $('sortSel').onchange=e=>{S.sort=e.target.value;renderGrid();};
+  const cur=FILTERS.find(([f])=>f===S.filter);
+  const sortLabel=SORTS.find(([v])=>v===S.sort)[1];
+  $('chips').innerHTML=
+    `<button class="chip" id="filterBtn" aria-haspopup="listbox" aria-expanded="${filterOpen}" aria-label="분류 선택, 현재 ${cur[1]}"><img src="${filterIcon(S.filter)}" alt="">${cur[1]}<span class="caret">▾</span></button>`
+    +`<button class="chip" id="sortBtn" aria-label="정렬 변경, 현재 ${sortLabel}">${sortLabel}<span class="caret">⇅</span></button>`
+    +`<div class="fmenu" id="filterMenu" role="listbox" aria-label="분류" ${filterOpen?'':'hidden'}>`
+    +FILTERS.map(([f,l])=>`<button data-f="${f}" role="option" aria-selected="${S.filter===f}" class="${S.filter===f?'sel':''}"><img src="${filterIcon(f)}" alt="">${l}${S.filter===f?'<span class="chk">✓</span>':''}</button>`).join('')
+    +`</div>`;
+  $('filterBtn').onclick=()=>{filterOpen=!filterOpen;renderChips();};
+  $('sortBtn').onclick=()=>{
+    const i=SORTS.findIndex(([v])=>v===S.sort);
+    S.sort=SORTS[(i+1)%SORTS.length][0];renderChips();renderGrid();};
+  document.querySelectorAll('#filterMenu [data-f]').forEach(ch=>ch.onclick=()=>{filterOpen=false;setFilter(ch.dataset.f);});
 }
 function visible(){
   let cur=[...S.items,...S.potions].filter(x=>S.filter==='all'||x.cat===S.filter);
@@ -385,8 +398,13 @@ if(new URLSearchParams(location.search).has('qa')){
   const keep=gw.scrollTop;
   document.querySelectorAll('.cell')[30].click();
   out.scrollPreservedOnSelect=gw.scrollTop===keep;
-  // G1-02 필터 전환 시 상세 갱신
-  document.querySelector('[data-f="potion"]').click();
+  // G1-02 필터 전환 시 상세 갱신 (드롭다운 실제 조작 경로)
+  const pickFilter=f=>{document.getElementById('filterBtn').click();document.querySelector(`[data-f="${f}"]`).click();};
+  out.filterBefore={filter:S.filter,selected:S.selected,detail:document.querySelector('.dname').textContent};
+  pickFilter('potion');
+  out.filterAfter={filter:S.filter,selected:S.selected,detail:document.querySelector('.dname').textContent,
+    staleDetail:S.selected!==100||!document.querySelector('.dname').textContent.includes('체력 물약'),
+    cells:document.querySelectorAll('.cell').length};
   out.potionDetailName=document.querySelector('.dname').textContent;
   out.potionNoDecompose=!document.querySelector('[data-act="decompose"]');
   // 물약 사용/구매 상태 전이
@@ -399,7 +417,7 @@ if(new URLSearchParams(location.search).has('qa')){
   document.querySelector('[data-act="closeDetail"]').click();
   out.detailClosed=S.selected===null&&$('detail').textContent.includes('선택된 아이템 없음');
   // 강화 상태 전이
-  document.querySelector('[data-f="weapon"]').click();
+  pickFilter('weapon');
   const target=S.items.find(i=>i.cat==='weapon'&&!isEquipped(i)&&i.plus<10);
   document.querySelector(`[data-uid="${target.uid}"]`).click();
   const ec=enhanceCost(target.plus),p0=target.plus,g1=S.gold,e1=S.essence;
@@ -411,7 +429,7 @@ if(new URLSearchParams(location.search).has('qa')){
     slotPlus:document.querySelector('[data-slot="weapon"] .plus').textContent,expectedPlus:'+'+target.plus,
     checks:document.querySelectorAll('.eqcheck').length};
   // 분해 상태 전이
-  document.querySelector('[data-f="all"]').click();
+  pickFilter('all');
   const dec=S.items.find(i=>!isEquipped(i));
   document.querySelector(`[data-uid="${dec.uid}"]`).click();
   const y=decomposeYield(dec),n0=S.items.length,e2=S.essence;
@@ -439,9 +457,18 @@ if(new URLSearchParams(location.search).has('qa')){
   $('reopen').click();
   out.modalReopened=!$('modal').hidden;
   out.scrollAfterReopen=gw.scrollTop;
+  out.allFilters=FILTERS.map(([f])=>{pickFilter(f);const cur=visible();
+    return {f,cells:document.querySelectorAll('.cell').length,selected:S.selected,
+      firstUid:cur.length?cur[0].uid:null,
+      detailMatches:cur.length?document.querySelector('.dname').textContent.includes(cur[0].name):S.selected===null,
+      btnLabel:document.getElementById('filterBtn').textContent.trim()};});
+  pickFilter('all');
+  out.sortCycle=[0,1,2].map(()=>{document.getElementById('sortBtn').click();
+    return {sort:S.sort,label:document.getElementById('sortBtn').textContent.trim(),
+      firstUid:visible()[0].uid};});
   out.overflowX=document.documentElement.scrollWidth-innerWidth;
   out.navSelected=document.querySelector('.nav .on .nav-label').textContent;
-  out.minTouch=Math.min(...[...document.querySelectorAll('.chip,.xbtn,.dx,.dbtns button,.autoRow button')].map(e=>e.getBoundingClientRect().height));
+  out.minTouch=Math.min(...[...document.querySelectorAll('.chip,.xbtn,.dx,.dbtns button,.autoRow button,.setRow button')].flatMap(e=>{const r=e.getBoundingClientRect();return[r.width,r.height]}));
   out.brokenImages=[...document.images].filter(i=>i.complete&&i.naturalWidth===0).length;
   out.after=snap();
   const pre=document.createElement('pre');pre.id='qa-result';pre.textContent=JSON.stringify(out);document.body.appendChild(pre);
