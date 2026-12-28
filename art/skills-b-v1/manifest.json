@@ -1,0 +1,350 @@
+{
+  "id": "skills-b-v1",
+  "title": "Sword & Rune — B-style painted skill icons (25)",
+  "count": 25,
+  "iconSize": [
+    256,
+    256
+  ],
+  "format": "PNG RGBA, transparent background, centered with ~8% margin",
+  "marginPercent": 8,
+  "skillSource": {
+    "repo": "Tomi-Peter/sword-rune",
+    "branch": "develop",
+    "file": "phase1/qa/character-g2-prototype/execution.html",
+    "symbol": "SKILL_NAMES"
+  },
+  "contactSheet": "contact-sheet-25.png",
+  "sourceSheets": [
+    "sheet-3x3-v1.png",
+    "sheet-3x3-v2.png",
+    "sheet-3x3-v3.png"
+  ],
+  "icons": [
+    {
+      "index": 1,
+      "file": "icons/skill-01.png",
+      "name": "룬 강타",
+      "theme": "radiant golden dawn sword slash",
+      "sourceSheet": "sheet-3x3-v1.png",
+      "cell": {
+        "row": 1,
+        "col": 1
+      },
+      "slug": "rune_strike",
+      "sha256": "050ddd613e51f6ecfd3b54e056b9c96d98d8404729bd6e4799259ed2af21ac7c"
+    },
+    {
+      "index": 2,
+      "file": "icons/skill-02.png",
+      "name": "회전 베기",
+      "theme": "swirling blue whirlwind blade arc",
+      "sourceSheet": "sheet-3x3-v1.png",
+      "cell": {
+        "row": 1,
+        "col": 2
+      },
+      "slug": "whirlwind_slash",
+      "sha256": "486de0638eb574ad458886a90a2e3374d3d4eaceced53fa6bb087c1b0b33926b"
+    },
+    {
+      "index": 3,
+      "file": "icons/skill-03.png",
+      "name": "새벽의 빛",
+      "theme": "radiant golden dawn sun rising over clouds",
+      "sourceSheet": "sheet-3x3-v2.png",
+      "cell": {
+        "row": 1,
+        "col": 1
+      },
+      "slug": "dawn_light",
+      "sha256": "f242e3779ea19ea9e750fa85233c01b94c84efbead651c81014deee2cc4a69e3"
+    },
+    {
+      "index": 4,
+      "file": "icons/skill-04.png",
+      "name": "돌진 베기",
+      "theme": "golden charging sword thrust with speed streaks",
+      "sourceSheet": "sheet-3x3-v2.png",
+      "cell": {
+        "row": 1,
+        "col": 2
+      },
+      "slug": "charge_slash",
+      "sha256": "8e81e852aa9cb5afedd3640a1df2dc333ecc794d5540991dbb951f322c743b15"
+    },
+    {
+      "index": 5,
+      "file": "icons/skill-05.png",
+      "name": "검기 파동",
+      "theme": "cyan-blue crescent sword wave projectile",
+      "sourceSheet": "sheet-3x3-v2.png",
+      "cell": {
+        "row": 1,
+        "col": 3
+      },
+      "slug": "sword_wave",
+      "sha256": "40ef6dc6d7c92c83a64d2c2b0c7418c984cfdf24dcd4a64f29ac41966ca99e5b"
+    },
+    {
+      "index": 6,
+      "file": "icons/skill-06.png",
+      "name": "여명 검무",
+      "theme": "golden sword dancing in swirling dawn light ribbons",
+      "sourceSheet": "sheet-3x3-v2.png",
+      "cell": {
+        "row": 2,
+        "col": 1
+      },
+      "slug": "dawn_sword_dance",
+      "sha256": "529c1fcee3d206fc113218d22122868d98d02020b2061c5024a184e95d985627"
+    },
+    {
+      "index": 7,
+      "file": "icons/skill-07.png",
+      "name": "검의 의지",
+      "theme": "glowing ruby red willpower ring with flame aura",
+      "sourceSheet": "sheet-3x3-v1.png",
+      "cell": {
+        "row": 1,
+        "col": 3
+      },
+      "slug": "sword_will",
+      "sha256": "1dc47ecb6d4691ec425d09b19fef2645fc4688243e876a7a22d3143f51d96a6e"
+    },
+    {
+      "index": 8,
+      "file": "icons/skill-08.png",
+      "name": "활력",
+      "theme": "emerald crystal heart with leaf aura",
+      "sourceSheet": "sheet-3x3-v1.png",
+      "cell": {
+        "row": 2,
+        "col": 3
+      },
+      "slug": "vitality",
+      "sha256": "a444a250f2c33e0b31864bc06b6fb455a9328e952e9b21445ffcba1e7fb47e6c"
+    },
+    {
+      "index": 9,
+      "file": "icons/skill-09.png",
+      "name": "룬 각인",
+      "theme": "golden lightning strike rune circle",
+      "sourceSheet": "sheet-3x3-v1.png",
+      "cell": {
+        "row": 3,
+        "col": 1
+      },
+      "slug": "rune_engrave",
+      "sha256": "b8c6c975afd2f12a3aa3f11bae8915a1f06b5824a575d56af01f74e5b883aba0"
+    },
+    {
+      "index": 10,
+      "file": "icons/skill-10.png",
+      "name": "방어 태세",
+      "theme": "blue-gold kite shield with rune crest",
+      "sourceSheet": "sheet-3x3-v1.png",
+      "cell": {
+        "row": 2,
+        "col": 2
+      },
+      "slug": "guard_stance",
+      "sha256": "19ec24a57a86d3e7fdc0a7e39385e30aa7ea3748a9d10a2f178313cc8f5b492a"
+    },
+    {
+      "index": 11,
+      "file": "icons/skill-11.png",
+      "name": "새벽 의지",
+      "theme": "winged golden dawn crest with rising sun",
+      "sourceSheet": "sheet-3x3-v2.png",
+      "cell": {
+        "row": 2,
+        "col": 2
+      },
+      "slug": "dawn_will",
+      "sha256": "023b02682544b81c104324b7e0b865af87684052da5ea737ab41a98397db33cb"
+    },
+    {
+      "index": 12,
+      "file": "icons/skill-12.png",
+      "name": "별빛",
+      "theme": "cyan-gold constellation and falling star",
+      "sourceSheet": "sheet-3x3-v2.png",
+      "cell": {
+        "row": 2,
+        "col": 3
+      },
+      "slug": "starlight",
+      "sha256": "ecd68a083a33673ce847616bcb9264b10d45a0c66eab45bf8ca957f997da99ea"
+    },
+    {
+      "index": 13,
+      "file": "icons/skill-13.png",
+      "name": "검무",
+      "theme": "crossed silver-blue curved blades with blue ribbon swirl",
+      "sourceSheet": "sheet-3x3-v2.png",
+      "cell": {
+        "row": 3,
+        "col": 1
+      },
+      "slug": "sword_dance",
+      "sha256": "5a2a96b719ee7488dccad560e21371de526eb4d1a38f7009c796eaa183a03106"
+    },
+    {
+      "index": 14,
+      "file": "icons/skill-14.png",
+      "name": "돌몸",
+      "theme": "cracked granite boulder with glowing amber rune core",
+      "sourceSheet": "sheet-3x3-v2.png",
+      "cell": {
+        "row": 3,
+        "col": 2
+      },
+      "slug": "stone_body",
+      "sha256": "3cb214efe5f606bd4c4ca4175d66addea01e637aafd5ca5235c1aa95706aa07a"
+    },
+    {
+      "index": 15,
+      "file": "icons/skill-15.png",
+      "name": "반격",
+      "theme": "steel sword parrying blow with red-gold spark burst",
+      "sourceSheet": "sheet-3x3-v2.png",
+      "cell": {
+        "row": 3,
+        "col": 3
+      },
+      "slug": "counter",
+      "sha256": "2f6aff98f3ed8df6c3c328a1eee408b3517cd230e284b4946923133ca8bb978d"
+    },
+    {
+      "index": 16,
+      "file": "icons/skill-16.png",
+      "name": "광전사",
+      "theme": "crimson-gold berserker war axe blazing with flames",
+      "sourceSheet": "sheet-3x3-v3.png",
+      "cell": {
+        "row": 1,
+        "col": 1
+      },
+      "slug": "berserker",
+      "sha256": "e8ac4392404fe04131891b962539057b1e9b89115e0f67320f680e5232a12c30"
+    },
+    {
+      "index": 17,
+      "file": "icons/skill-17.png",
+      "name": "바람 걸음",
+      "theme": "golden winged dash boot with wind trails",
+      "sourceSheet": "sheet-3x3-v1.png",
+      "cell": {
+        "row": 2,
+        "col": 1
+      },
+      "slug": "wind_step",
+      "sha256": "05bb7fa220d100ccbb9e7f2a2e0eab3f45522d69625a0ead99f52a9b18087154"
+    },
+    {
+      "index": 18,
+      "file": "icons/skill-18.png",
+      "name": "여명 챔피언",
+      "theme": "divine blazing sunburst crown emblem",
+      "sourceSheet": "sheet-3x3-v1.png",
+      "cell": {
+        "row": 3,
+        "col": 3
+      },
+      "slug": "dawn_champion",
+      "sha256": "b41f701fe11e22921632c927024a9d523899be0a6f8d46cd2dc9cb3aae2e19e9"
+    },
+    {
+      "index": 19,
+      "file": "icons/skill-19.png",
+      "name": "치명 검",
+      "theme": "crimson-gold sword piercing critical-hit target spark",
+      "sourceSheet": "sheet-3x3-v3.png",
+      "cell": {
+        "row": 1,
+        "col": 2
+      },
+      "slug": "crit_sword",
+      "sha256": "83d7180543e432b4e51bcbb148a1e3d52496237f2163d520d2015df6e12568c7"
+    },
+    {
+      "index": 20,
+      "file": "icons/skill-20.png",
+      "name": "신속 검",
+      "theme": "silver-cyan sword with speed lines and afterimages",
+      "sourceSheet": "sheet-3x3-v3.png",
+      "cell": {
+        "row": 1,
+        "col": 3
+      },
+      "slug": "swift_sword",
+      "sha256": "6a2b5d1591a1796715295c6568ef7a2899ade1bc824d5c53695a44f6f11984cd"
+    },
+    {
+      "index": 21,
+      "file": "icons/skill-21.png",
+      "name": "등대 룬",
+      "theme": "golden rune lighthouse emitting sweeping beacon beam",
+      "sourceSheet": "sheet-3x3-v3.png",
+      "cell": {
+        "row": 2,
+        "col": 1
+      },
+      "slug": "lighthouse_rune",
+      "sha256": "9050e29ba80081233b632273ee9e0a1e3845bcd4bd43e9be1743de7395dfdb2b"
+    },
+    {
+      "index": 22,
+      "file": "icons/skill-22.png",
+      "name": "혈맹",
+      "theme": "blood-red oath emblem with crossed crimson blades and gem",
+      "sourceSheet": "sheet-3x3-v3.png",
+      "cell": {
+        "row": 2,
+        "col": 2
+      },
+      "slug": "blood_oath",
+      "sha256": "5c39bdbc740744e0cf49ceb7408fe7fa91fc374c421e9e660bc0dba02a6fb88c"
+    },
+    {
+      "index": 23,
+      "file": "icons/skill-23.png",
+      "name": "천검",
+      "theme": "celestial silver-gold sword descending from clouds with light wings",
+      "sourceSheet": "sheet-3x3-v3.png",
+      "cell": {
+        "row": 2,
+        "col": 3
+      },
+      "slug": "heaven_sword",
+      "sha256": "58d9bd185093aff358df6f6419b71ee641204adf9d10d2f77908eea380386014"
+    },
+    {
+      "index": 24,
+      "file": "icons/skill-24.png",
+      "name": "룬 엣지",
+      "theme": "violet arcane glowing blade thrust",
+      "sourceSheet": "sheet-3x3-v1.png",
+      "cell": {
+        "row": 3,
+        "col": 2
+      },
+      "slug": "rune_edge",
+      "sha256": "0c34b9f7b559ec28a22f036dfbeb98fa3f2cece872ad06a55dda642a906a5ac9"
+    },
+    {
+      "index": 25,
+      "file": "icons/skill-25.png",
+      "name": "여명 검무 각성",
+      "theme": "awakened blazing golden sword with radiant wings and halo",
+      "sourceSheet": "sheet-3x3-v3.png",
+      "cell": {
+        "row": 3,
+        "col": 1
+      },
+      "slug": "dawn_sword_dance_awakened",
+      "sha256": "8b502e3b6652d313fb6fb336b011ec01c0da0babfd6d4c04ee29b02384d7c830"
+    }
+  ]
+}
