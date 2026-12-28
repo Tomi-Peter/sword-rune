@@ -93,3 +93,5 @@
 5. 보고서 실행 양식: 담당/일자/배포 및 SHA/기기·브라우저/뷰포트/DPR/초기 세이브/테스트 ID/재현·기대·실제/결과(PASS·FAIL·BLOCKED·NOT_TESTED)/증거/연계 기존 ID/재검증. 실제 실행되지 않았다면 NOT_TESTED. 사용자 승인 및 기존 Phase 7 게이트를 따른다.
 
  r79 GP-007 동료 해금 검증(신규 Lv1 잠금·펫 미표시, Lv30 영입 가능, 기존 영입 유지) IMPLEMENTED;
+
+- 2026-12-28 사용자 동료·파티 캡처: [가방 B안 스타일 동료 UI 및 강화 비용 별도 QA](./qa/reports/QA_PARTY_B_DESIGN_20261228.md). QA-010/029/033 및 QA-041 연계. Visual QA FAIL, 실제 실행/밸런스 원인 NOT_TESTED, 기존 이력 보존.
