@@ -11,6 +11,7 @@
 | [QA_REPEAT_PLAYTEST_20261227.md](./qa/reports/QA_REPEAT_PLAYTEST_20261227.md) | 버드의 반복 부분 기능 실플레이 및 관찰; 전체 독립 완주/실기기는 미검증 |
 | [QA_GAMEPLAY_BALANCE_20261227.md](./qa/reports/QA_GAMEPLAY_BALANCE_20261227.md) | QA-041: Lv.40 전직 이후 한 방 처치, 성장·난이도 QA(T30/T31 확장) |
 | [QA_FULL_AUDIT_20261227_R105.md](./qa/reports/QA_FULL_AUDIT_20261227_R105.md) | r104→r107 독립 전체 감사: ISS-01(QA-042)·ISS-03~05, A/B/D/E표 |
+| [QA_FIELD_BATTLE_RENDERING_20261228.md](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) | 2026-12-28 별바다 해구 필드·전투·HUD 사용자 캡처 관찰, 기존 QA-023/002/008/009/019~021/029/032~035 연결, R01~R11·5단계 구현·완료 수용 기준·실행 매트릭스; 최신 런타임 재현 NOT_TESTED |
 | [SKILL_TREE_REFERENCE_20261227.md](./SKILL_TREE_REFERENCE_20261227.md) | 스킬·스킬트리 진단 D-01~D-16, 아이콘/프레임, 대안 5종·결정 항목 |
 | [MOBILE_UI_UX_REFERENCE.md](./MOBILE_UI_UX_REFERENCE.md) | 모바일 디자인 규격·수치 기준·전체 화면 수용 조건 |
 | [ROADMAP.md](./ROADMAP.md) | Phase별 실행 순서·소유권·출시 단계 |
@@ -20,7 +21,7 @@
 | QA ID | 이슈 범위 | 상세 근거 |
 |---|---|---|
 | QA-001 | 저장 롤백/최신 저장 경합 | H |
-| QA-002 | 전투 카메라/화면 밖 적 | H |
+| QA-002 | 전투 카메라/화면 밖 적 | H  / [2026-12-28 필드·전투 재검증](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) |
 | QA-003 | 일반 승리 팝업으로 자동 사냥 중단 | H |
 | QA-004 | 방치 보상 산정/화면·저장 불일치 | H |
 | QA-005 | 개발자 기능 노출 | H |
@@ -41,18 +42,18 @@
 | QA-020 | 세로 캔버스 비율 | H, R; RUN-008 부분 PASS |
 | QA-021 | 버튼 대비·크기·접근성 | H, RUN-008 잔여 |
 | QA-022 | 초기화 후 던전 잔류 | M |
-| QA-023 | 전투 HP·이름표·텍스트·버튼 가림 | M, H RUN-008 회귀, R 사용자 심연 전투 캡처; **r81 IMPLEMENTED** 공격 순서 축소·투명, 전투 토스트 하단 이동, 배너 축소, 스킬 버튼 텍스트 잘림 수정, 재검증 대기; [버드 독립 관찰](./qa/reports/QA_BROWSER_PLAYTEST_20261227_BIRD.md): 황혼 폐허 전투 이름·HP 가림 1회/1회, S3/P2 제안, 스크린샷 없음·원인 미확인. 기존 구현 기록과 별도, 추가 재검증 필요 |
+| QA-023 | 전투 HP·이름표·텍스트·버튼 가림 | M, H RUN-008 회귀, R 사용자 심연 전투 캡처; **r81 IMPLEMENTED** 공격 순서 축소·투명, 전투 토스트 하단 이동, 배너 축소, 스킬 버튼 텍스트 잘림 수정, 재검증 대기; [버드 독립 관찰](./qa/reports/QA_BROWSER_PLAYTEST_20261227_BIRD.md): 황혼 폐허 전투 이름·HP 가림 1회/1회, S3/P2 제안, 스크린샷 없음·원인 미확인. 기존 구현 기록과 별도, 추가 재검증 필요  / **2026-12-28 별바다 해구 Lv124 사용자 캡처 Visual QA FAIL; 재현/수정/독립 실제 기기 QA 대기**: [필드·전투 상세 수용 기준](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) R01~R11, 기존 기록 보존. |
 | QA-024 | 펫/동료 이동 방향 | M |
 | QA-025 | 펫 실제 전투 참여 및 역할 | M |
 | QA-026 | 목적지 도착 후 대기/입력권 | M |
 | QA-027 | 이동 퀘스트 중 강제 전투 | M |
 | QA-028 | 지도·지역 이동과 퀘스트 분리, 월드/지역/미니맵 디자인·조작성 | M; **P1 IMPLEMENTED r75, 재검증 대기** — 실폰 지도 색띠/장식원·목적지 식별·이동 CTA 미노출, [규격 제4.1절](./MOBILE_UI_UX_REFERENCE.md) T49/T50 확장 |
-| QA-029 | 전체 모바일 UI 크기·정보 밀도 | M |
+| QA-029 | 전체 모바일 UI 크기·정보 밀도 | M  / [2026-12-28 필드·전투 재검증](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) |
 | QA-030 | 방치 보상 수령 응답 및 중복 처리 | M |
 | QA-031 | 골드 HUD/가방 표시 불일치 | M |
 | QA-032 | 과도한 승리 모달 높이 | R, H RUN-008 부분 PASS |
 | QA-033 | 메뉴/가방 정보 밀도·스크롤·빈 목록·아이템 식별성 | R, H RUN-008 PARTIAL PASS; **P1 IMPLEMENTED r75, 재검증 대기** — 55개 실폰 가로 잘림/혼잡/아이콘 구별 FAIL, T56 확장 ([규격 제3.1/8.3절](./MOBILE_UI_UX_REFERENCE.md))  / **2026-12-28 사용자 최신 가방 캡처: Visual QA FAIL** (빌드 미확인; 기존 아이콘·두꺼운 프레임/그림자·장비명 대비 저하), [DESIGN_SYSTEM §0.2](DESIGN_SYSTEM.md) 가방 독립 프로토타입 85점 이상 및 핵심 위반 0, Tomi 승인 전 통합/배포 BLOCKED. 독립 프로토타입 NOT_TESTED. **r128 후속:** Tomi 승인 후 원본 가방 31+HUD/메뉴 28+적군 96 운영 통합/배포 IMPLEMENTED, qa_r128 5개 해상도 FAIL 0; 독립 QA/실기기 재검증 대기. **r129 후속:** Tomi 승인 후 B안 지역 배경 13+오브젝트 114 운영 통합/배포 IMPLEMENTED, qa_r129 13지역 이동·배경/장식/POI 교체 FAIL 0; 독립 QA/실기기 재검증 대기. **물약 4종 후속:** 등록 원본 SHA 4/4 일치, 가방/필터/상세/퀵슬롯 동일 에셋, qa_potions_b 전후 4개 해상도 FAIL 0, develop 7bd245c4 후보·배포 금지·승인 대기. |
-| QA-034 | 전투 중 상태 변경/중복 스프라이트 및 버튼 잠금 | R, H RUN-008 PARTIAL PASS; 사용자 모바일 심연 3층 토미 Lv.41/Lv.1 동시 표시 회귀(P1) |
+| QA-034 | 전투 중 상태 변경/중복 스프라이트 및 버튼 잠금 | R, H RUN-008 PARTIAL PASS; 사용자 모바일 심연 3층 토미 Lv.41/Lv.1 동시 표시 회귀(P1)  / [2026-12-28 필드·전투 재검증](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) |
 | QA-035 | 전투 종료 지연 콜백/상태 경쟁 | R |
 | QA-036 | 직업·전직·프리셋 과밀 및 스크롤 | C; **r81 IMPLEMENTED** 텍스트 간결화·패널 내용 높이·전투 안내 정책 문구 수정, 재검증 대기 |
 | QA-037 | 전직/특화 잠금 UI와 실제 가드 | C |

@@ -712,3 +712,8 @@
 - 검증: 단위 테스트 97/97 PASS(신규 물약 매핑 1: 등록 4종=consumable ID 1:1). 빌드 성공. Playwright `phase1/qa_potions_b.py` 변경 전(r129 dist)/후 동일 조건 실행, 둘 다 FAIL 0: 390x844/360x740/430x932/844x390 가방 전체·물약 필터, 가로 overflow 0, 물약 셀 4종·이미지 8/8 로드(프레임+원본), 필터 칩 이미지, 상세 4종 이미지 로드·SVG 0, 구매 hp 7→8, 사용 mp 6→5·MP 회복, 전투 퀵슬롯 이미지 로드·사용 hpPotionL 5→4·HP 회복, 콘솔 오류 0, 요청 실패 0. 전후 스크린샷 로컬 `phase1/qa/potions-b-v1-evidence/{before,after,before-after}-{bag-all,bag-filter,detail-hpPotion,detail-cleansePotion,battle-quickslot}*.png`(바이너리라 커넥터 텍스트 푸시 제외).
 - 커밋: develop 7bd245c4 (index/main/b-assets/b-assets.test/b-asset-packs/make_b_asset_packs/qa_potions_b/물약 manifest). gh-pages 무변경, 라이브는 r129 유지.
 - 잔여/상태: IMPLEMENTED(후보), 배포는 Tomi 승인 후에만. ChatGPT 독립 QA·실기기 전 VERIFIED 아님, 릴리스 BLOCKED 유지. 배포 시 SW 캐시 버전 상향과 팩 재배포 필요.
+
+### 2026-12-28 — Tomi / ChatGPT: 별바다 해구 필드·전투 Visual QA 재보고 및 Muse 수정 인계 (UI-005 / QA-023)
+- 사용자 세로 모바일 Chrome 캡처 3장: 토미 Lv124/전투력 105,177, HUD 재화 겹침, 이름표/HP 분리, 적군 미표시·그림자 후보, 데미지/알림 겹침, 보스 잘림 및 배경/버튼 가독성 등. 캡처 빌드 미확인; 현재 확인 main 6bd9a3b3, develop 7bd245c4, gh-pages a3633875. 스크린샷 관찰 Visual QA FAIL, 정확한 재현/동영상·실기기/원인 확정 NOT_TESTED. 이전 r128/129 구현자 테스트 결과 보존.
+- [필드·전투 QA 상세](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md)에 기존 ID 매핑 R01~R11, 소스 원인 후보, 상세 요구·단계별 게이트·실제 경계/가시성 정량 DoD·85점 Visual QA, 13지역/1×·3×/반복/전후 증거 및 보고 기준 등록. UI-005 주 소유, 기존 UI-001/003/004/006·ART-001·GP 이슈 연계. 물약 4종은 동시 갱신 r130 후보(develop 7bd245c4) IMPLEMENTED 이력 보존·재구현 금지, 독립 QA·배포 승인 대기.
+- Muse는 최신 main을 먼저 읽고 기존 에셋 원본·게임 기능·실제 세이브를 보호하며 재현→렌더링→배치/카메라→UI→통합 회귀→승인 요청 순서로 실행. 신규 Phase/QA ID 없음. 본 커밋은 main 문서만 변경하며 develop/gh-pages 또는 사용자 세이브는 변경하지 않음. 승인 전 운영 배포 금지. 릴리스 BLOCKED/독립 QA 대기 유지.
