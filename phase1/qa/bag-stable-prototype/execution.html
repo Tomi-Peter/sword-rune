@@ -77,8 +77,8 @@ filter:drop-shadow(0 10px 18px rgba(20,30,60,.35));padding:0 2px;overflow:hidden
 .cell.sel .thumb{outline:3px solid var(--gold);outline-offset:-1px;border-radius:8px;box-shadow:0 0 0 2px #fff8e6}
 .empty{grid-column:1/-1;text-align:center;padding:26px 10px;font-weight:800;color:#7a5c1e}
 /* 결함 수정: 상세는 축소·스크롤 금지, 그리드만 스크롤 (이중 스크롤 금지) */
-.detail{flex:0 0 auto;overflow:visible;border-top:2.5px solid var(--line);padding:5px 4px 2px;
-display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;align-items:stretch}
+.detail{flex:0 0 auto;overflow:visible;border-top:2.5px solid var(--line);padding:2px 4px 0;
+display:grid;grid-template-columns:minmax(0,1fr);row-gap:2px;align-items:stretch}
 .detail .dbtns,.detail .autoRow{margin-top:0}
 .dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .dname{font-size:14px;font-weight:800;word-break:keep-all;line-height:1.3}
@@ -92,11 +92,13 @@ display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;align-items:stretch
 .dthumb .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .dthumb .ic{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain}
 .dmain{flex:1 1 auto;min-width:0}
-.compare{display:grid;grid-template-columns:max-content auto auto;justify-content:start;gap:1px 12px;font-size:11px;font-weight:700;color:#5a4310;font-variant-numeric:tabular-nums;margin-top:2px}
-.compare>span{white-space:nowrap;word-break:keep-all}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px 10px;font-size:10px;line-height:1.2;font-weight:700;color:#5a4310;font-variant-numeric:tabular-nums;margin-top:0}
+.compare .citem{display:flex;gap:4px;align-items:baseline;white-space:nowrap;word-break:keep-all;min-width:0}
+.compare .citem>span{white-space:nowrap;word-break:keep-all}
+.setline{white-space:nowrap;word-break:keep-all;font-size:10px;line-height:1.2;letter-spacing:-.3px;overflow:hidden}
 .compare .lab{color:#7a5c1e;white-space:nowrap;word-break:keep-all}.compare .pos{color:#2e7d4f}.compare .neg{color:#b03a2e}
 .dbtns{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:5px;margin-top:0}
-.dbtns button,.autoRow button{min-width:44px;min-height:46px;height:100%;border:0;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_cream.png) center/100% 38px no-repeat;font-size:12.5px;line-height:1.2;font-weight:700;color:#5a4310;cursor:pointer;font-family:inherit;word-break:keep-all;padding:4px 6px}
+.dbtns button,.autoRow button{min-width:44px;min-height:44px;height:100%;border:0;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_cream.png) center/100% 38px no-repeat;font-size:12.5px;line-height:1.2;font-weight:700;color:#5a4310;cursor:pointer;font-family:inherit;word-break:keep-all;padding:4px 6px}
 .dbtns button.gold,.autoRow button.gold{background-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_gold.png);color:#4a2c05}
 button:disabled{opacity:.45;cursor:not-allowed}
 .autoRow{display:grid;grid-template-columns:1fr 1.15fr .85fr;gap:5px;margin-top:0}
@@ -121,7 +123,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .nav .nav-label{position:relative;z-index:2;display:block;line-height:1.15}
 .nav div.on{color:#fff;transform:translateY(-2px)}
 button:active{filter:brightness(.94)}button:focus-visible{outline:3px solid var(--navy2);outline-offset:1px}
-@media (max-width:340px){.pill{min-width:92px}.pill .inner{font-size:11px}.nameplate .nm{font-size:11.5px}.dbtns button,.autoRow button{font-size:12px;padding:2px}.dname{font-size:13.5px}.cell .nm{font-size:10px}.setRow{font-size:10.5px}}
+@media (max-width:340px){.compare{font-size:9.5px;gap:1px 6px}.compare .citem{gap:3px}.setline{font-size:8.5px}.pill{min-width:92px}.pill .inner{font-size:11px}.nameplate .nm{font-size:11.5px}.dbtns button,.autoRow button{font-size:12px;padding:2px}.dname{font-size:13.5px}.cell .nm{font-size:10px}.setRow{font-size:10.5px}}
 @media (max-height:680px){.modal{border-width:14px 14px 8px}
 .fixed{padding-top:5px}.chips{margin:5px 0 5px}
 .gridwrap{min-height:0}.detail{padding-top:5px}.dsub{font-size:10.5px}
@@ -133,7 +135,7 @@ button:active{filter:brightness(.94)}button:focus-visible{outline:3px solid var(
 .detail{grid-column:2;grid-row:2/4;border-top:0;border-left:2.5px solid var(--line);align-content:start;padding:5px 4px;row-gap:4px}
 .detail .dname{font-size:13.5px}.detail .dsub{font-size:11px;line-height:1.25}.detail .dstat{font-size:11.5px}
 .fmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(520px,calc(100vw - 24px));max-height:96px}
-.detail .compare{grid-template-columns:max-content auto auto;justify-content:start;font-size:9.5px;gap:0 5px;line-height:1.15}.detail .dsub{font-size:9.5px;line-height:1.15}.dthumb{flex-basis:32px;width:32px;height:32px}.detail .setRow{font-size:10.5px;flex-wrap:nowrap}.detail .setRow button{padding:0 8px}
+.detail .compare{grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:9px;gap:0 6px;line-height:1.3}.detail .setline{font-size:8.5px}.detail .dsub{font-size:9.5px;line-height:1.15}.dthumb{flex-basis:32px;width:32px;height:32px}.detail .setRow{font-size:10.5px;flex-wrap:nowrap}.detail .setRow button{padding:0 8px}
 
 .setRow{flex-wrap:wrap}}
 </style></head><body>
@@ -313,15 +315,12 @@ function renderDetail(){
     const dp=power(x)-power(cur),dpot=potential(x)-potential(cur),st=stats(x),cs=stats(cur);
     const sign=v=>(v>0?'+':'')+fmt(v),cls=v=>v>0?'pos':v<0?'neg':'';
     head=`<div class="dtop"><span class="dthumb">${layer(x)}</span><span class="dmain"><span class="dname">${x.name} <em>+${x.plus}</em> · ${x.grade}</span>
-      <div class="dsub">${CAT_LABEL[x.cat]} · ${x.set}${eq?' · ✓ 장착 중':' · 비교 '+cur.name+' +'+cur.plus}</div>
-      <div class="compare"><span class="lab">공격력</span><span>${fmt(st.atk)}</span><span class="${cls(st.atk-cs.atk)}">${eq?'장착 중':sign(st.atk-cs.atk)}</span>
-      <span class="lab">방어력</span><span>${fmt(st.def)}</span><span class="${cls(st.def-cs.def)}">${eq?'':sign(st.def-cs.def)}</span>
-      <span class="lab">HP</span><span>${fmt(st.hp)}</span><span class="${cls(st.hp-cs.hp)}">${eq?'':sign(st.hp-cs.hp)}</span>
-      <span class="lab">전투력</span><span>${fmt(power(x))}</span><span class="${cls(dp)}">${eq?'':sign(dp)}</span>
-      <span class="lab">잠재(강화 제외)</span><span>${fmt(potential(x))}</span><span class="${cls(dpot)}">${eq?'—':sign(dpot)}</span>
-      <span class="lab">강화 비용</span><span>${x.plus>=10?'최대 강화':fmt(cost.gold)+'G · 정수 '+cost.essence}</span><span></span></div>
-      <div class="dsub">부가 옵션 없음 · 여명 ${set.n}/6 (2세트 공+10%·4세트 체+18% 방+10%)</div></span>
-      <button class="dx" data-act="closeDetail" aria-label="상세 닫기"><span>✕</span></button></div>`;
+      <div class="dsub">${CAT_LABEL[x.cat]} · ${x.set}${eq?' · ✓ 장착 중':' · 비교 '+cur.name+' +'+cur.plus}</div></span>
+      <button class="dx" data-act="closeDetail" aria-label="상세 닫기"><span>✕</span></button></div>
+      <div class="compare"><span class="citem"><span class="lab">공격력</span><span>${fmt(st.atk)}</span><span class="${cls(st.atk-cs.atk)}">${eq?'장착 중':sign(st.atk-cs.atk)}</span></span><span class="citem"><span class="lab">방어력</span><span>${fmt(st.def)}</span><span class="${cls(st.def-cs.def)}">${eq?'':sign(st.def-cs.def)}</span></span>
+      <span class="citem"><span class="lab">HP</span><span>${fmt(st.hp)}</span><span class="${cls(st.hp-cs.hp)}">${eq?'':sign(st.hp-cs.hp)}</span></span><span class="citem"><span class="lab">전투력</span><span>${fmt(power(x))}</span><span class="${cls(dp)}">${eq?'':sign(dp)}</span></span>
+      <span class="citem"><span class="lab">잠재(강화 제외)</span><span>${fmt(potential(x))}</span><span class="${cls(dpot)}">${eq?'—':sign(dpot)}</span></span><span class="citem"><span class="lab">강화 비용</span><span>${x.plus>=10?'최대 강화':fmt(cost.gold)+'G·정수'+cost.essence}</span></span></div>
+      <div class="dsub setline">부가 없음 · 여명 ${set.n}/6 · 2셋 공+10% 4셋 체+18% 방+10%</div>`;
     btns=`<div class="dbtns"><button data-act="enhance" ${x.plus>=10||lack?'disabled':''}>${x.plus>=10?'최대 강화':lack?'강화 · 부족':'강화'}</button>
       <button class="gold" data-act="equip" ${eq?'disabled':''}>${eq?'장착 중':'장착'}</button>
       <button data-act="decompose" ${eq?'disabled':''}>${eq?'분해 불가':'분해 (+'+decomposeYield(x)+')'}</button></div>`;

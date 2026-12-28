@@ -127,3 +127,12 @@
 - .compare 열 간격: max-content auto auto + justify start로 숫자-대비 간 과도한 빈 공간 제거, 라벨 한 줄 유지.
 - 검증: qa_bag_detail.py 해상도 7종 실제 터치 전 항목 PASS (detail-qa-result.json), 상태 전이 수치 일치. 독립 검증기·실기기 재확인·실게임 연동 NOT_TESTED.
 - 추가 결함 수정: 셀 클릭 후 renderDetail 직후 선택 셀이 gridwrap 가시 영역 밖이면 scrollIntoView({block:'nearest'}) 보정 (장비·물약 공통). 해상도 7종 마지막 행·물약 마지막 셀 가시성 PASS.
+
+## 상세 높이 압축 (874cc23 실기기 FAIL 후속)
+
+- `.compare` 6줄 → 2열×3행 (공격력·방어력 / HP·전투력 / 잠재(강화 제외)·강화 비용), nowrap, 숫자/증감 한 줄. 정보 삭제 없음, `potential()` 무변경.
+- 세트/옵션 줄 1줄 축약: `부가 없음 · 여명 6/6 · 2셋 공+10% 4셋 체+18% 방+10%`, `세트 자세히` 유지.
+- 390×844 상세 열림: 상세 높이 274.2px→194px, 목록 높이 297.8px→378px, 완전한 행 수용 3행→4행 (목표 최소 3행 충족). 실기기 주소창 포함 재확인은 NOT_TESTED.
+- 검증 `qa_bag_compact.py` 해상도 7종 전 항목 로컬 PASS: 2열×3행, 항목 넘침 0, 세트 줄 1줄, 라벨 한 줄, 버튼 44px hit-test, 마지막 행·물약 선택 가시성(scrollIntoView nearest), 이중 스크롤·오버플로·깨진 이미지·콘솔 오류 0, 상태 전이 수치 일치.
+- 결과 JSON `compact-qa-result.json`, 캡처/영상 바이너리는 로컬 보관.
+- Design Freeze 독립 검증기 NOT_TESTED (보안 차단, 로컬 측정으로 대체하지 않음). 라이브 r133 무변경, 통합·배포·후속 메뉴 금지.
