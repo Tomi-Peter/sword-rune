@@ -2218,13 +2218,15 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 .popcard #itemSheetClose span{position:relative;z-index:1}
 #modal:has(.bag2){top:calc(53.25px + env(safe-area-inset-top));bottom:calc(82px + env(safe-area-inset-bottom));
   transform:none;height:auto;max-height:none}
-#modalBody:has(.bag2){padding:2px 6px 4px}
-.bag2{border-width:12px;border-image-width:12px;padding-bottom:0;gap:3px}
-.bag2Head{padding:3px 10px}
+/* QA-033 QA-B: bag-only spacing (double frame, header, battle notice, bottom gap). */
+#modalBody:has(.bag2){padding:1px 2px 0}
+.bag2{border-width:8px;border-image-width:8px;padding-bottom:0;gap:3px}
+.bag2Head{height:44px;box-sizing:border-box;padding:0 10px}
+.bag2 .battleNotice{display:none}
 @media (max-height:480px){
   #modal:has(.bag2){top:calc(53.25px + env(safe-area-inset-top));bottom:calc(68px + env(safe-area-inset-bottom));
     height:auto;max-height:none}
-  .bag2Head{padding:2px 8px}
+  .bag2Head{padding:0 8px}
   .bag2 .invGrid{grid-template-columns:repeat(10,minmax(0,52px))}
   .bagGridWrap{padding:0 2px}
   .bag2 .invCell .nm{min-height:2.2em;font-size:10px}
