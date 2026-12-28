@@ -11,7 +11,9 @@
    "overflowX0": true,
    "broken0": true,
    "noDetailDoubleScroll": true,
-   "console0": true
+   "console0": true,
+   "lastRowVisible": true,
+   "potionLastVisible": true
   },
   "360x740": {
    "labelsOneLineBoots": true,
@@ -23,7 +25,9 @@
    "overflowX0": true,
    "broken0": true,
    "noDetailDoubleScroll": true,
-   "console0": true
+   "console0": true,
+   "lastRowVisible": true,
+   "potionLastVisible": true
   },
   "390x720": {
    "labelsOneLineBoots": true,
@@ -35,7 +39,9 @@
    "overflowX0": true,
    "broken0": true,
    "noDetailDoubleScroll": true,
-   "console0": true
+   "console0": true,
+   "lastRowVisible": true,
+   "potionLastVisible": true
   },
   "390x844": {
    "labelsOneLineBoots": true,
@@ -47,7 +53,9 @@
    "overflowX0": true,
    "broken0": true,
    "noDetailDoubleScroll": true,
-   "console0": true
+   "console0": true,
+   "lastRowVisible": true,
+   "potionLastVisible": true
   },
   "412x915": {
    "labelsOneLineBoots": true,
@@ -59,7 +67,9 @@
    "overflowX0": true,
    "broken0": true,
    "noDetailDoubleScroll": true,
-   "console0": true
+   "console0": true,
+   "lastRowVisible": true,
+   "potionLastVisible": true
   },
   "430x932": {
    "labelsOneLineBoots": true,
@@ -71,7 +81,9 @@
    "overflowX0": true,
    "broken0": true,
    "noDetailDoubleScroll": true,
-   "console0": true
+   "console0": true,
+   "lastRowVisible": true,
+   "potionLastVisible": true
   },
   "844x390": {
    "labelsOneLineBoots": true,
@@ -83,7 +95,9 @@
    "overflowX0": true,
    "broken0": true,
    "noDetailDoubleScroll": true,
-   "console0": true
+   "console0": true,
+   "lastRowVisible": true,
+   "potionLastVisible": true
   },
   "functional390": {
    "potionUse": true,
@@ -536,7 +550,21 @@
     "compareRight": 246.078125,
     "viewportW": 320
    },
-   "consoleErrors": []
+   "consoleErrors": [],
+   "lastRow": {
+    "selTop": 245.359375,
+    "selBottom": 321.15625,
+    "gTop": 180,
+    "gBottom": 327,
+    "visible": true,
+    "scrollTop": 999,
+    "afterCloseScrollTop": 903
+   },
+   "potionLast": {
+    "visible": true,
+    "selBottom": 256.796875,
+    "gBottom": 327
+   }
   },
   "360x740": {
    "bootsDetail": {
@@ -981,7 +1009,21 @@
     "compareRight": 252.078125,
     "viewportW": 360
    },
-   "consoleErrors": []
+   "consoleErrors": [],
+   "lastRow": {
+    "selTop": 405,
+    "selBottom": 489,
+    "gTop": 180,
+    "gBottom": 495,
+    "visible": true,
+    "scrollTop": 946,
+    "afterCloseScrollTop": 848
+   },
+   "potionLast": {
+    "visible": true,
+    "selBottom": 265,
+    "gBottom": 495
+   }
   },
   "390x720": {
    "bootsDetail": {
@@ -1426,7 +1468,21 @@
     "compareRight": 252.078125,
     "viewportW": 390
    },
-   "consoleErrors": []
+   "consoleErrors": [],
+   "lastRow": {
+    "selTop": 379,
+    "selBottom": 469,
+    "gTop": 180,
+    "gBottom": 475,
+    "visible": true,
+    "scrollTop": 1050,
+    "afterCloseScrollTop": 952
+   },
+   "potionLast": {
+    "visible": true,
+    "selBottom": 271,
+    "gBottom": 475
+   }
   },
   "390x844": {
    "bootsDetail": {
@@ -1871,7 +1927,21 @@
     "compareRight": 252.078125,
     "viewportW": 390
    },
-   "consoleErrors": []
+   "consoleErrors": [],
+   "lastRow": {
+    "selTop": 503,
+    "selBottom": 593,
+    "gTop": 180,
+    "gBottom": 599,
+    "visible": true,
+    "scrollTop": 926,
+    "afterCloseScrollTop": 828
+   },
+   "potionLast": {
+    "visible": true,
+    "selBottom": 271,
+    "gBottom": 599
+   }
   },
   "412x915": {
    "bootsDetail": {
@@ -2316,7 +2386,21 @@
     "compareRight": 252.078125,
     "viewportW": 412
    },
-   "consoleErrors": []
+   "consoleErrors": [],
+   "lastRow": {
+    "selTop": 569.28125,
+    "selBottom": 663.671875,
+    "gTop": 180,
+    "gBottom": 670,
+    "visible": true,
+    "scrollTop": 917,
+    "afterCloseScrollTop": 819
+   },
+   "potionLast": {
+    "visible": true,
+    "selBottom": 275.390625,
+    "gBottom": 670
+   }
   },
   "430x932": {
    "bootsDetail": {
@@ -2761,7 +2845,21 @@
     "compareRight": 252.078125,
     "viewportW": 430
    },
-   "consoleErrors": []
+   "consoleErrors": [],
+   "lastRow": {
+    "selTop": 583,
+    "selBottom": 681,
+    "gTop": 180,
+    "gBottom": 687,
+    "visible": true,
+    "scrollTop": 950,
+    "afterCloseScrollTop": 852
+   },
+   "potionLast": {
+    "visible": true,
+    "selBottom": 279,
+    "gBottom": 687
+   }
   },
   "844x390": {
    "bootsDetail": {
@@ -3206,7 +3304,21 @@
     "compareRight": 657.90625,
     "viewportW": 844
    },
-   "consoleErrors": []
+   "consoleErrors": [],
+   "lastRow": {
+    "selTop": 198,
+    "selBottom": 292,
+    "gTop": 127,
+    "gBottom": 298,
+    "visible": true,
+    "scrollTop": 1230,
+    "afterCloseScrollTop": 1230
+   },
+   "potionLast": {
+    "visible": true,
+    "selBottom": 222,
+    "gBottom": 298
+   }
   },
   "functional390": {
    "potionBefore": {

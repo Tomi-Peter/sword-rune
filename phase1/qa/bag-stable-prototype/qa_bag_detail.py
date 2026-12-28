@@ -49,7 +49,20 @@ with sync_playwright() as p:
   pg.tap('#filterBtn');pg.wait_for_timeout(200);pg.tap('[data-f="weapon"]');pg.wait_for_timeout(300)
   pg.tap('[data-uid="0"]');pg.wait_for_timeout(300)
   m2=pg.evaluate(MEASURE)
-  res[f'{w}x{h}']={'bootsDetail':m,'swordDetail':m2,'consoleErrors':errs}
+  # 마지막 행 선택 가시성: 전체 목록 맨 아래 셀 + 물약 마지막 셀
+  pg.tap('#filterBtn');pg.wait_for_timeout(200);pg.tap('[data-f="all"]');pg.wait_for_timeout(300)
+  pg.evaluate("()=>{const g=document.querySelector('.gridwrap');g.scrollTop=g.scrollHeight}");pg.wait_for_timeout(300)
+  last=pg.evaluate("()=>{const cs=[...document.querySelectorAll('.cell')];return +cs[cs.length-1].dataset.uid}")
+  pg.tap(f'[data-uid="{last}"]');pg.wait_for_timeout(400)
+  vis=pg.evaluate("""()=>{const r=document.querySelector('.cell.sel').getBoundingClientRect(),g=document.querySelector('.gridwrap').getBoundingClientRect();
+   return{selTop:r.top,selBottom:r.bottom,gTop:g.top,gBottom:g.bottom,visible:r.top>=g.top-1&&r.bottom<=g.bottom+1,scrollTop:document.querySelector('.gridwrap').scrollTop}}""")
+  pg.tap('.dx');pg.wait_for_timeout(300)
+  vis['afterCloseScrollTop']=pg.evaluate("()=>document.querySelector('.gridwrap').scrollTop")
+  pg.tap('#filterBtn');pg.wait_for_timeout(200);pg.tap('[data-f="potion"]');pg.wait_for_timeout(300)
+  pg.tap('[data-uid="103"]');pg.wait_for_timeout(400)
+  pvis=pg.evaluate("""()=>{const r=document.querySelector('.cell.sel').getBoundingClientRect(),g=document.querySelector('.gridwrap').getBoundingClientRect();
+   return{visible:r.top>=g.top-1&&r.bottom<=g.bottom+1,selBottom:r.bottom,gBottom:g.bottom}}""")
+  res[f'{w}x{h}']={'bootsDetail':m,'swordDetail':m2,'consoleErrors':errs,'lastRow':vis,'potionLast':pvis}
   pg.close()
  # 상태 전이 390
  pg=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
@@ -92,7 +105,7 @@ for k,v in res.items():
   'potentialLabel':'잠재(강화 제외)' in (m['compareText'] or ''),'statsRows':all(k in (m['compareText'] or '') for k in ['공격력','방어력','HP']),
   'compareWithinViewport':m['compareRight']<=m['viewportW']+1 and m2['compareRight']<=m2['viewportW']+1,
   'ops44Hit':ops_ok(m),'overflowX0':m['overflowX']==0,'broken0':m['broken']==0,
-  'noDetailDoubleScroll':not m['detailDoubleScroll'],'console0':len(v['consoleErrors'])==0}
+  'noDetailDoubleScroll':not m['detailDoubleScroll'],'console0':len(v['consoleErrors'])==0,'lastRowVisible':v['lastRow']['visible'],'potionLastVisible':v['potionLast']['visible']}
 f=res['functional390']
 checks['functional390']={
  'potionUse':f['potionUse']['count']==f['potionBefore']['count']-1,

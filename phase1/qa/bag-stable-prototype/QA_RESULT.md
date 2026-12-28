@@ -126,3 +126,4 @@
 - 상세: 공격력/방어력/HP/전투력/잠재(강화 제외)/강화 비용 + 비교 대상 장비명·강화 단계 + 세트 장착 개수·효과 요약. 스탯은 카테고리별 실제 장비 비율을 itemScore로 정규화해 fixture 전투력과 일치시킴.
 - .compare 열 간격: max-content auto auto + justify start로 숫자-대비 간 과도한 빈 공간 제거, 라벨 한 줄 유지.
 - 검증: qa_bag_detail.py 해상도 7종 실제 터치 전 항목 PASS (detail-qa-result.json), 상태 전이 수치 일치. 독립 검증기·실기기 재확인·실게임 연동 NOT_TESTED.
+- 추가 결함 수정: 셀 클릭 후 renderDetail 직후 선택 셀이 gridwrap 가시 영역 밖이면 scrollIntoView({block:'nearest'}) 보정 (장비·물약 공통). 해상도 7종 마지막 행·물약 마지막 셀 가시성 PASS.

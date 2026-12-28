@@ -285,7 +285,10 @@ function renderGrid(){
       <span class="thumb">${layer(x)}${eq?'<span class="eqcheck" title="장착 중">✓</span>':up?'<span class="upbadge" title="잠재 점수 우세">↑</span>':''}${x.cat==='potion'?`<span class="cntbadge">×${x.count}</span>`:`<span class="plus">+${x.plus}</span>`}</span>
       <span class="nm">${x.name}</span></button>`;
   }).join(''):'<div class="empty">해당 종류의 아이템이 없습니다.</div>';
-  document.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{S.selected=+c.dataset.uid;renderGrid();renderDetail();});
+  document.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{S.selected=+c.dataset.uid;renderGrid();renderDetail();
+    const sel=document.querySelector('.cell.sel'),gw=document.querySelector('.gridwrap');
+    if(sel&&gw){const r=sel.getBoundingClientRect(),g=gw.getBoundingClientRect();
+      if(r.top<g.top||r.bottom>g.bottom)sel.scrollIntoView({block:'nearest'});}});
   $('gridwrap').scrollTop=keep;
 }
 let toastT;
