@@ -1,0 +1,425 @@
+{
+  "version": "b-character-assets-v1",
+  "status": "gate2_candidate",
+  "referenceCommit": "981719eff07ae1b2734d06ab1fa34638967a0176",
+  "specCommit": "e79b4a3b9a01c731824f3b4e56c0613199cedcc4",
+  "productionBaseMain": "12147a8f92b5df24971878fe664d5f38b96fc157",
+  "productionBaseDevelop": "a27e2f6bc13a65e4c9ddac0bb5476dd984215037",
+  "assetCount": 11,
+  "webpTotalBytes": 447266,
+  "animation": {
+    "mode": "existing_runtime_bake",
+    "framesPerCharacter": 43,
+    "externalFrameFiles": 0
+  },
+  "exportNote": "2x2 transparent sheets split per character, alpha dust below 4% removed, aspect-preserving sizing plus transparent 3px margin; WebP quality 88, alpha quality 100. No external frames or ground shadow. All source sheets and masters retained. Candidate; no game implementation.",
+  "assets": [
+    {
+      "key": "comp-kai",
+      "character": "kai",
+      "variant": "companion",
+      "stage": "base",
+      "direction": "right",
+      "direction_note": "near frontal three-quarter intended right; validate flip in prototype",
+      "file": "sprites/comp-kai.webp",
+      "targetFile": "assets/comp-kai.webp",
+      "legacyTextureKey": "comp-kai",
+      "width": 315,
+      "height": 420,
+      "bytes": 43378,
+      "sha256": "65eb3475df7ac3a6d289cf3bace79c776e704164b4a0d495a0bb36ce665f21a0",
+      "gitBlob": "5d55ad5c85ae5f4dc03b1dc6219092ce1dff3f60",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/comp-kai.png",
+        "width": 466,
+        "height": 622,
+        "bytes": 413330,
+        "sha256": "0970d189e05e9b14c5367998b255087852974f1a68c4461112ab51790dabb28e"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261228-b-companions.png",
+        "generatedSheet": "sheets/companions.png",
+        "sheetSha256": "184f32b01c854dba1f3d9225880246a20390c5889d286123acf564a8f3a32961",
+        "quadrant": "top-right"
+      },
+      "status": "concept"
+    },
+    {
+      "key": "comp-ria",
+      "character": "ria",
+      "variant": "companion",
+      "stage": "base",
+      "direction": "right",
+      "direction_note": "near frontal three-quarter intended right; validate flip in prototype",
+      "file": "sprites/comp-ria.webp",
+      "targetFile": "assets/comp-ria.webp",
+      "legacyTextureKey": "comp-ria",
+      "width": 312,
+      "height": 420,
+      "bytes": 53176,
+      "sha256": "75c23aa486ce605425ae50d0f6b08938a31f11ab5a3f7026464ce32e43880a27",
+      "gitBlob": "c290317e7060e73378519c928cc95a26b9c57e2e",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/comp-ria.png",
+        "width": 464,
+        "height": 625,
+        "bytes": 463347,
+        "sha256": "cba740a46d77599caf7d711fd18e40b3a7f9aa90d8edbb25163a82e52fd276c5"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261228-b-companions.png",
+        "generatedSheet": "sheets/companions.png",
+        "sheetSha256": "184f32b01c854dba1f3d9225880246a20390c5889d286123acf564a8f3a32961",
+        "quadrant": "top-left"
+      },
+      "status": "concept"
+    },
+    {
+      "key": "comp-somi",
+      "character": "somi",
+      "variant": "companion",
+      "stage": "base",
+      "direction": "left",
+      "direction_note": "preserve existing Somi flip exception",
+      "file": "sprites/comp-somi.webp",
+      "targetFile": "assets/comp-somi.webp",
+      "legacyTextureKey": "comp-somi",
+      "width": 420,
+      "height": 383,
+      "bytes": 44552,
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490",
+      "gitBlob": "480b9ddf7bcba083f6b163f620f73e0431d492c8",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/comp-somi.png",
+        "width": 527,
+        "height": 480,
+        "bytes": 365169,
+        "sha256": "1afad0b5848fb207018bd48ab91d859f7f0730f850d321ae7652f16ead0e5ed2"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261228-b-companions.png",
+        "generatedSheet": "sheets/companions.png",
+        "sheetSha256": "184f32b01c854dba1f3d9225880246a20390c5889d286123acf564a8f3a32961",
+        "quadrant": "bottom-left"
+      },
+      "status": "concept"
+    },
+    {
+      "key": "hero-archer-f",
+      "character": "archer",
+      "variant": "female",
+      "stage": "base",
+      "direction": "right",
+      "direction_note": "near frontal three-quarter intended right; validate flip in prototype",
+      "file": "sprites/hero-archer-f.webp",
+      "targetFile": "assets/hero-archer-f.webp",
+      "legacyTextureKey": "hero-archer",
+      "width": 235,
+      "height": 420,
+      "bytes": 37606,
+      "sha256": "85bd2e3b98809a32a6a87dea4420a21859748c130e5426486238a497d7938c84",
+      "gitBlob": "4c979c11a94306e67bfb928b1702d27e4711a971",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/hero-archer-f.png",
+        "width": 339,
+        "height": 606,
+        "bytes": 316791,
+        "sha256": "777b310d7a7fed493007bd357c971a0bde9abe9625f3a48a2e536b6505115b2f"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261227-b-female-classes.png",
+        "generatedSheet": "sheets/female.png",
+        "sheetSha256": "14ec0f96b495a9bc6376c51bcfb8bcf93a26007b959c2694592309cc9ff2e4d0",
+        "quadrant": "bottom-right"
+      },
+      "status": "concept"
+    },
+    {
+      "key": "hero-archer-m",
+      "character": "archer",
+      "variant": "male",
+      "stage": "base",
+      "direction": "right",
+      "direction_note": "near frontal three-quarter intended right; validate flip in prototype",
+      "file": "sprites/hero-archer-m.webp",
+      "targetFile": "assets/hero-archer-m.webp",
+      "legacyTextureKey": null,
+      "width": 250,
+      "height": 420,
+      "bytes": 38056,
+      "sha256": "7e1b9cde897df606ddb8e320e8ba4b5a9969557a1b8d6b53bc97ec3fc43913c6",
+      "gitBlob": "46bd7b63622ecd996838fb191748bdf813667159",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/hero-archer-m.png",
+        "width": 358,
+        "height": 603,
+        "bytes": 317482,
+        "sha256": "15d97fecab00baffebf43844e2d2a7425192e23d1ed0e6b5046ddaf0bf02662d"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261228-b-male-classes.png",
+        "generatedSheet": "sheets/male.png",
+        "sheetSha256": "2fe1ff9283ff5563a14595e39a14da8d66a23fc997d20e81d9b6b129dc47d0a5",
+        "quadrant": "bottom-right"
+      },
+      "status": "concept"
+    },
+    {
+      "key": "hero-guardian-f",
+      "character": "guardian",
+      "variant": "female",
+      "stage": "base",
+      "direction": "right",
+      "direction_note": "near frontal three-quarter intended right; validate flip in prototype",
+      "file": "sprites/hero-guardian-f.webp",
+      "targetFile": "assets/hero-guardian-f.webp",
+      "legacyTextureKey": "hero-guardian",
+      "width": 293,
+      "height": 420,
+      "bytes": 40884,
+      "sha256": "1257c1a928e5009367e2a8ffcc6156eb60bfb22c7dc37013f9e801225ae54b02",
+      "gitBlob": "db2dae5c297d5ec1625c5b1ff6e73ad43faa4d10",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/hero-guardian-f.png",
+        "width": 420,
+        "height": 603,
+        "bytes": 385579,
+        "sha256": "a438033747484a9c45859e0986edaf74f78bec8d2785ca6dd357f90882be8f88"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261227-b-female-classes.png",
+        "generatedSheet": "sheets/female.png",
+        "sheetSha256": "14ec0f96b495a9bc6376c51bcfb8bcf93a26007b959c2694592309cc9ff2e4d0",
+        "quadrant": "bottom-left"
+      },
+      "status": "concept"
+    },
+    {
+      "key": "hero-guardian-m",
+      "character": "guardian",
+      "variant": "male",
+      "stage": "base",
+      "direction": "right",
+      "direction_note": "near frontal three-quarter intended right; validate flip in prototype",
+      "file": "sprites/hero-guardian-m.webp",
+      "targetFile": "assets/hero-guardian-m.webp",
+      "legacyTextureKey": null,
+      "width": 283,
+      "height": 420,
+      "bytes": 39452,
+      "sha256": "b6bb81a7056a428a781dc68ba69045f4acd5cdfa59743139fb78ff8584f6d129",
+      "gitBlob": "4f315344c8e4dba3c5825aef2e8fcb16c0548ba3",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/hero-guardian-m.png",
+        "width": 405,
+        "height": 601,
+        "bytes": 357898,
+        "sha256": "593292a36a596da4e1099df23331f6d146cfeb42501aaf27131d6b00aaba9320"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261228-b-male-classes.png",
+        "generatedSheet": "sheets/male.png",
+        "sheetSha256": "2fe1ff9283ff5563a14595e39a14da8d66a23fc997d20e81d9b6b129dc47d0a5",
+        "quadrant": "bottom-left"
+      },
+      "status": "concept"
+    },
+    {
+      "key": "hero-knight-f",
+      "character": "swordsman",
+      "variant": "female",
+      "stage": "base",
+      "direction": "right",
+      "direction_note": "near frontal three-quarter intended right; validate flip in prototype",
+      "file": "sprites/hero-knight-f.webp",
+      "targetFile": "assets/hero-knight-f.webp",
+      "legacyTextureKey": "hero-knight",
+      "width": 246,
+      "height": 420,
+      "bytes": 34978,
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1",
+      "gitBlob": "da93e280b99d60ef098d4e1bc65258fd09cc5e6f",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/hero-knight-f.png",
+        "width": 356,
+        "height": 609,
+        "bytes": 320646,
+        "sha256": "21cf2f52507060961411f28989c9a5bf2111732c0d2eb0e2d13ac9fa20f5e4d6"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261227-b-female-classes.png",
+        "generatedSheet": "sheets/female.png",
+        "sheetSha256": "14ec0f96b495a9bc6376c51bcfb8bcf93a26007b959c2694592309cc9ff2e4d0",
+        "quadrant": "top-left"
+      },
+      "status": "concept"
+    },
+    {
+      "key": "hero-knight-m",
+      "character": "swordsman",
+      "variant": "male",
+      "stage": "base",
+      "direction": "right",
+      "direction_note": "near frontal three-quarter intended right; validate flip in prototype",
+      "file": "sprites/hero-knight-m.webp",
+      "targetFile": "assets/hero-knight-m.webp",
+      "legacyTextureKey": null,
+      "width": 250,
+      "height": 420,
+      "bytes": 33720,
+      "sha256": "cb8b8ab6fc66966182c871a53121a2bbbad4e6ce6bd44155a8d3e792d3528275",
+      "gitBlob": "c66ceaa213e102d9e21b64a92ddbb1ee2ea1c498",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/hero-knight-m.png",
+        "width": 349,
+        "height": 586,
+        "bytes": 297890,
+        "sha256": "d94677576e7b8fc7284abe506d590ebef9a061c88c0840f721f96d55ed8a99c8"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261228-b-male-classes.png",
+        "generatedSheet": "sheets/male.png",
+        "sheetSha256": "2fe1ff9283ff5563a14595e39a14da8d66a23fc997d20e81d9b6b129dc47d0a5",
+        "quadrant": "top-left"
+      },
+      "status": "concept"
+    },
+    {
+      "key": "hero-mage-f",
+      "character": "mage",
+      "variant": "female",
+      "stage": "base",
+      "direction": "right",
+      "direction_note": "near frontal three-quarter intended right; validate flip in prototype",
+      "file": "sprites/hero-mage-f.webp",
+      "targetFile": "assets/hero-mage-f.webp",
+      "legacyTextureKey": "hero-mage",
+      "width": 266,
+      "height": 420,
+      "bytes": 43078,
+      "sha256": "74e461d370e456041646b0f4d8c8a90fdf7f9b2b6cd18b9e2705b7952e3772c5",
+      "gitBlob": "441ad78f41c40e3656e6006f83cd443674dd4622",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/hero-mage-f.png",
+        "width": 378,
+        "height": 598,
+        "bytes": 379668,
+        "sha256": "d9804218928e69221f53e02c4b6c1c806f72d2fd45ee8baaed94ff559904d0a1"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261227-b-female-classes.png",
+        "generatedSheet": "sheets/female.png",
+        "sheetSha256": "14ec0f96b495a9bc6376c51bcfb8bcf93a26007b959c2694592309cc9ff2e4d0",
+        "quadrant": "top-right"
+      },
+      "status": "concept"
+    },
+    {
+      "key": "hero-mage-m",
+      "character": "mage",
+      "variant": "male",
+      "stage": "base",
+      "direction": "right",
+      "direction_note": "near frontal three-quarter intended right; validate flip in prototype",
+      "file": "sprites/hero-mage-m.webp",
+      "targetFile": "assets/hero-mage-m.webp",
+      "legacyTextureKey": null,
+      "width": 264,
+      "height": 420,
+      "bytes": 38386,
+      "sha256": "920da936bb6770da44bedc36c38960e8f1bd061bba7d24e82c4fe9792c0deda9",
+      "gitBlob": "8618b8bda7fe589f0f7c1a81260f096b44d7ead8",
+      "alpha": "RGBA",
+      "anchor": {
+        "x": 0.5,
+        "y": 1,
+        "alpha_bbox_bottom_offset_px": 3,
+        "alpha_bbox_threshold_pct": 4
+      },
+      "master": {
+        "file": "originals/hero-mage-m.png",
+        "width": 368,
+        "height": 586,
+        "bytes": 321963,
+        "sha256": "693d176a69fcc80b342447cb7525ec04ae2884fff1ea914d9bb35f0dbbcccedb"
+      },
+      "source": {
+        "concept": "docs/development-plan/references/visual-concepts/20261228-b-male-classes.png",
+        "generatedSheet": "sheets/male.png",
+        "sheetSha256": "2fe1ff9283ff5563a14595e39a14da8d66a23fc997d20e81d9b6b129dc47d0a5",
+        "quadrant": "top-right"
+      },
+      "status": "concept"
+    }
+  ]
+}
