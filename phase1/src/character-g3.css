@@ -329,3 +329,4 @@
 .heroG3 .skillOneLine span{overflow:visible;text-overflow:clip}
 .heroG3 .prereqChip{display:inline-flex;align-items:center;min-height:28px;margin:1px 0;padding:2px 8px;border:1.5px solid #b98a2e;border-radius:999px;background:#fff3d6;color:#7c2d12;font:inherit;font-size:11px;font-weight:900;cursor:pointer}
 .heroG3 .skillOneLine{flex-basis:52px;height:52px}
+#modal .heroG3 button.prereqChip{background:#fff3d6!important;border:1.5px solid #b98a2e!important;border-radius:999px!important;box-shadow:none!important;color:#7c2d12!important;padding:2px 8px!important}
