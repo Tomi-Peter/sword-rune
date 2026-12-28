@@ -1,0 +1,252 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>캐릭터 G2 3탭 격리 프로토타입</title><style>
+img{-webkit-user-drag:none;user-select:none}*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--navy:#1e2a4a;--navy2:#2c3d66;--gold:#e9b949;--gold2:#c9932b;--ink:#3a2c14;--line:rgba(138,109,47,.55)}
+html,body{overflow-x:hidden}body{font-family:-apple-system,'Malgun Gothic',sans-serif;height:100dvh;display:flex;flex-direction:column;align-items:center;padding:6px 8px calc(84px + env(safe-area-inset-bottom));color:var(--ink);word-break:keep-all;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/be0e54449643a9ae356df59f9ccd3e391e76d302/art/world-b-v1/backgrounds/meadow.webp) center 30%/cover no-repeat #8fc7e8}
+.hud{position:relative;z-index:2;flex:0 0 auto;width:100%;max-width:430px;display:flex;align-items:center;gap:4px}
+.avatar{position:relative;width:52px;height:52px;flex:0 0 52px;z-index:2}.avatar .portrait{position:absolute;inset:6px;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 8%}.avatar .pframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.nameplate{position:relative;margin-left:-9px;flex:1 1 auto;min-width:0;height:56px;color:#fff}.nameplate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.nameplate .inner{position:relative;padding:8px 8px 3px 18px}
+.nameplate .nm{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;text-shadow:0 1px 2px #0009}
+.meters{display:flex;align-items:center;gap:4px;margin-top:2px}.lv{position:relative;width:38px;height:16px;flex:0 0 38px}.lv img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.lv span{position:relative;display:block;text-align:center;font-size:9.5px;font-weight:900;line-height:16px;color:#fff8e6;text-shadow:0 1px 1px #000}
+.bars{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}.bar{position:relative;height:8px}.bar .track,.bar .fillwrap{position:absolute;inset:0}.bar img{width:100%;height:100%;object-fit:fill;display:block}
+.curCol{display:flex;flex-direction:column;gap:3px;flex:0 0 auto}.pill{position:relative;height:25px;min-width:104px;color:#fff8e6}.pill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.pill .inner{position:relative;display:flex;align-items:center;gap:4px;padding:2px 10px 0 7px;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.pill .cur{width:18px;height:18px;object-fit:contain}
+.modal{position:relative;z-index:1;flex:1 1 auto;min-height:0;width:100%;max-width:430px;margin-top:8px;display:flex;flex-direction:column;border:12px solid transparent;border-width:12px 16px 8px;border-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/panel_cream.png) 62 fill/16px/0 stretch;filter:drop-shadow(0 10px 18px rgba(20,30,60,.35));padding:0 2px;overflow:hidden}
+.mhead{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff8e6;border-radius:14px;padding:2px 4px 2px 10px}
+.mhead h1{font-size:16px;font-weight:800;display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}.mhead h1 img{width:23px;height:23px;object-fit:contain}
+.mhead .cnt{font-size:11px;font-weight:700;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xbtn{position:relative;flex:0 0 auto;width:44px;height:44px;border:0;background:none;color:#5a3d08;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit}
+.xbtn::before{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--gold2);background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 60%,var(--gold2))}.xbtn span{position:relative;z-index:1}
+.tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px 2px 2px}
+.tabBtn{position:relative;min-width:44px;min-height:44px;height:44px;border:0;background:none;font-size:13px;font-weight:800;color:#5a4310;cursor:pointer;font-family:inherit;white-space:nowrap}
+.tabBtn::before{content:"";position:absolute;inset:4px 0;border-radius:999px;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb)}.tabBtn span{position:relative;z-index:1}
+.tabBtn.sel{color:#fff8e6}.tabBtn.sel::before{background:linear-gradient(180deg,#31497c,#16233f);border-color:var(--gold)}
+.body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 4px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.body.noscroll{overflow:hidden;display:flex;flex-direction:column}
+.secT{font-size:13px;font-weight:900;color:#5a4310;margin:7px 2px 4px;display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
+.card{background:rgba(255,250,235,.72);border:1.5px solid rgba(138,109,47,.35);border-radius:12px;padding:8px}
+.profile{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center}
+.heroBox{position:relative;height:112px;border-radius:12px;background:linear-gradient(180deg,#bfe3f5,#eaf6d8);border:1.5px solid rgba(138,109,47,.35);overflow:hidden}
+.heroBox img{position:absolute;left:50%;bottom:0;height:110px;transform:translateX(-50%);object-fit:contain}
+.pinfo{min-width:0}.pname2{font-size:18px;font-weight:900;white-space:nowrap}.pjob{font-size:14px;font-weight:800;color:#7a5c1e;word-break:keep-all;line-height:1.3;margin-top:2px}
+.plv{display:inline-block;margin-top:6px;background:linear-gradient(180deg,#31497c,#16233f);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ppow{margin-top:7px;font-size:13px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.ppow b{font-size:19px;color:#8a5f10}
+.expbar{margin-top:7px;height:14px;border-radius:999px;background:#e8dcc0;border:1.5px solid rgba(138,109,47,.5);overflow:hidden;position:relative}
+.expbar i{position:absolute;inset:0;width:80%;background:linear-gradient(90deg,#f5b93e,#e9b949)}
+.expTxt{margin-top:4px;font-size:11.5px;font-weight:800;color:#7a5c1e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.statGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stat{min-width:0;background:rgba(255,250,235,.72);border:1.5px solid rgba(138,109,47,.35);border-radius:10px;padding:5px 8px}
+.stat .lab{font-size:11px;font-weight:800;color:#7a5c1e;white-space:nowrap}.stat .val{font-size:15px;font-weight:900;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:1px}
+.gearGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}
+.gear{min-width:0;background:none;border:0;font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:stretch}
+.thumb{position:relative;aspect-ratio:1/1;display:block;max-height:60px;margin:0 auto;width:min(100%,60px)}
+.thumb .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.thumb .ic{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain}
+.plus{position:absolute;top:1px;right:2px;z-index:2;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:999px;font-size:9.5px;font-weight:900;padding:0 5px;line-height:15px;font-variant-numeric:tabular-nums}
+.gear .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-top:2px;min-height:1.3em;font-size:11px;font-weight:800;color:#4a3510;text-align:center;overflow:hidden;word-break:keep-all;line-height:1.3}
+.gear .slot{font-size:10px;font-weight:800;color:#7a5c1e;text-align:center;white-space:nowrap}
+.wideRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:6px}
+.wideRow .t{font-size:13px;font-weight:900;white-space:nowrap}.wideRow .d{font-size:11.5px;font-weight:700;color:#7a5c1e;word-break:keep-all;line-height:1.35;margin-top:2px;font-variant-numeric:tabular-nums}
+.btn{position:relative;min-width:44px;min-height:44px;border:0;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_cream.png) center/100% 36px no-repeat;font-size:12px;font-weight:800;color:#5a4310;cursor:pointer;font-family:inherit;white-space:nowrap;word-break:keep-all;padding:4px 12px}
+.btn.gold{background-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_gold.png);color:#4a2c05}
+.btn:disabled{background-image:none;background:#e9dfc8;border:1.5px solid #b8a67e;border-radius:999px;color:#5a4310;cursor:not-allowed}
+.chipRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.chip{position:relative;min-width:44px;min-height:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0 4px;white-space:nowrap;border:0;background:none;font-size:12px;font-weight:700;color:#5a4310;cursor:pointer;font-family:inherit}
+.chip::before{content:"";position:absolute;inset:4px 0;border-radius:999px;border:2px solid #b98a2e;background:linear-gradient(180deg,#fffef7,#f7e7bb)}.chip span{position:relative;z-index:1}
+.chip.sel{color:#fff8e6}.chip.sel::before{background:linear-gradient(180deg,#31497c,#16233f);border-color:var(--gold)}
+.advGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.advCard{min-width:0;height:148px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;text-align:center;background:rgba(255,250,235,.72);border:1.5px solid rgba(138,109,47,.35);border-radius:12px;padding:9px 4px;cursor:pointer;font:inherit;color:var(--ink)}
+.advCard.sel{outline:3px solid var(--gold);outline-offset:-1px;box-shadow:0 0 0 2px #fff8e6}
+.advCard .ic2{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:900}
+.advCard .nm{font-size:12px;font-weight:900;white-space:nowrap;word-break:keep-all;max-width:100%}
+.badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:900;white-space:nowrap}
+.badge.cur{background:linear-gradient(180deg,#31497c,#16233f);color:var(--gold);border:1px solid var(--gold)}
+.badge.lock{background:#ddd3ba;color:#5a4310;border:1px solid #b8a67e}
+.badge.ok{background:#dff2e2;color:#2e7d4f;border:1px solid #2e7d4f}
+.advCard .cond{font-size:10.5px;font-weight:800;color:#7a5c1e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.summary{margin-top:8px}
+.summary .chunks{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.5}
+.summary .chunks span{white-space:nowrap;word-break:keep-all}
+.advBtnRow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.skillHead{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:2px 2px 6px}
+.skillHead .ttl{font-size:14px;font-weight:900;white-space:nowrap}
+.spChip{font-size:11px;font-weight:800;color:var(--gold);background:linear-gradient(180deg,#31497c,#16233f);border:1.5px solid var(--gold);border-radius:999px;padding:4px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.skillHead .spacer{flex:1}
+.detailCard{flex:0 0 auto;position:relative;background:rgba(255,250,235,.85);border:1.5px solid rgba(138,109,47,.45);border-radius:12px;padding:8px 10px}
+.detailTop{display:flex;align-items:center;gap:8px}
+.skillName{flex:1 1 auto;min-width:0;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spBadge{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--gold);background:linear-gradient(180deg,#31497c,#16233f);border:1.5px solid var(--gold);border-radius:999px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.comparePills{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill2{border:1.5px solid rgba(138,109,47,.45);background:#fffef7;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill2.next{border-color:#e07b2a;color:#b35a12;background:#fff3e2}
+.treeWrap{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin-top:8px;background:radial-gradient(circle at 50% 20%,#24365f,#101c38 70%);border:1.5px solid rgba(233,185,73,.55);border-radius:12px;position:relative}scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.treeCanvas{position:relative;margin:0 auto}
+.treeCanvas svg{position:absolute;inset:0;z-index:0}
+.node{position:absolute;z-index:1;width:52px;height:56px;border:2px solid #b98a2e;border-radius:8px;cursor:pointer;font:inherit;padding:0;color:#fff;box-shadow:0 3px 8px rgba(90,67,16,.25)}
+.node .ic3{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:32px;height:32px}.node .ic3 img{width:100%;height:100%;object-fit:contain;display:block}
+.node .ic3 svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.node .rank{position:absolute;left:3px;right:3px;bottom:2px;background:rgba(10,16,34,.88);border-radius:999px;line-height:14px;text-align:center;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
+.node .maxRibbon{position:absolute;top:-7px;right:-7px;z-index:3;background:linear-gradient(180deg,#ffe89a,#f5b93e);color:#5a3d08;border:1px solid #8a5f10;border-radius:4px;font-size:9px;font-weight:900;padding:1px 4px;line-height:1.2}
+.node .typeDot{position:absolute;top:3px;left:4px;width:8px;height:8px;border-radius:50%;background:#fff8e6;border:1.5px solid rgba(90,67,16,.6);z-index:2}
+.node.locked{background:#3d465c!important;border-color:#6b7690}.node.locked .ic3 img{filter:grayscale(1) brightness(.75)}
+.node.sel{box-shadow:0 0 0 3px #fff8e6,0 0 0 6px var(--gold),0 0 0 8px #fff3c4}
+.ctaRow{flex:0 0 auto;display:flex;justify-content:center;padding:8px 0 2px}
+.cta{min-width:150px;min-height:52px;border:0;border-radius:999px;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/button_gold.png) center/100% 100% no-repeat;font-size:14px;font-weight:900;color:#4a2c05;cursor:pointer;font-family:inherit;white-space:nowrap;padding:4px 22px;line-height:1.25}
+.cta small{display:block;font-size:12px}
+.cta:disabled{background-image:none;background:#e9dfc8;border:1.5px solid #b8a67e;color:#5a4310;cursor:not-allowed}
+.popdim{position:fixed;inset:0;z-index:40;background:rgba(16,22,40,.58);display:flex;align-items:center;justify-content:center;padding:16px}
+.popdim[hidden]{display:none!important}
+.popcard{position:relative;width:100%;max-width:316px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;border:12px solid transparent;border-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/panel_cream.png) 62 fill/16px/0 stretch;filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:flex;flex-direction:column;gap:5px}
+.phead{display:flex;align-items:center;gap:8px;border-bottom:1.5px solid rgba(138,109,47,.35);padding-bottom:5px}
+.pthumb{position:relative;flex:0 0 46px;width:46px;height:46px}.pthumb .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.pthumb .ic{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain}
+.pmeta{flex:1 1 auto;min-width:0}.pname{font-size:16px;font-weight:900;line-height:1.25;word-break:keep-all}.pname em{font-style:normal;color:var(--gold2)}
+.psub{font-size:11.5px;font-weight:700;color:#7a5c1e;margin-top:2px;word-break:keep-all}
+.pstats{background:rgba(255,250,235,.72);border:1.5px solid rgba(138,109,47,.35);border-radius:10px;padding:6px 9px;display:grid;grid-template-columns:max-content 1fr auto;gap:3px 10px;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;align-items:center}
+.pstats .lab{color:#7a5c1e;white-space:nowrap}.pstats .val{text-align:right;white-space:nowrap}.pstats .dif{text-align:right;min-width:48px;white-space:nowrap}
+.pnote{background:rgba(30,42,74,.06);border:1px dashed rgba(138,109,47,.45);border-radius:8px;padding:4px 8px;font-size:10.5px;font-weight:700;color:#5a4310;line-height:1.4;word-break:keep-all}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pbtns .btn{background-size:100% 36px}
+.toast{position:fixed;z-index:60;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:linear-gradient(180deg,#31497c,#16233f);color:#fff8e6;border:2px solid var(--gold);border-radius:999px;padding:8px 18px;font-weight:900;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:min(418px,calc(100% - 12px));height:76px;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/nav_bar.png) center/100% 100% no-repeat;padding:7px 10px 5px;z-index:10;filter:drop-shadow(0 8px 12px rgba(10,20,45,.4))}
+.nav div{position:relative;min-width:0;cursor:pointer;text-align:center;color:#fff;font-size:12.5px;font-weight:900;padding:2px 0 3px;min-height:58px;text-shadow:0 1px 2px #0008}
+.nav div .selbg{position:absolute;inset:-3px 1px 0;width:calc(100% - 2px);height:62px;object-fit:fill;z-index:0}.nav div>*{position:relative;z-index:1}
+.nav img.ic{width:min(38px,90%);height:38px;object-fit:contain;display:block;margin:0 auto}.nav .nav-label{position:relative;z-index:2;display:block;line-height:1.15}
+.nav div.on{transform:translateY(-2px)}
+button:active{filter:brightness(.94)}button:focus-visible{outline:3px solid var(--navy2);outline-offset:1px}
+.growthGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.growthGrid .wideRow{margin-top:0}
+.specList{display:flex;flex-direction:column;gap:6px}.specRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;text-align:left;background:rgba(255,250,235,.72);border:1.5px solid rgba(138,109,47,.35);border-radius:12px;padding:6px 10px;min-height:44px;cursor:pointer;font:inherit;color:var(--ink);white-space:nowrap}
+.specRow.sel{outline:3px solid var(--gold);outline-offset:-1px}.specRow .nm{font-size:13px;font-weight:900}.specRow .cond{font-size:11.5px;font-weight:800;color:#7a5c1e}
+.advCard .ic2 img{width:42px;height:42px;object-fit:contain}
+.tierRail{position:absolute;left:4px;top:0;bottom:0;width:26px;z-index:0}
+.tierRail span{position:absolute;left:0;transform:translateY(-50%);font-size:9px;font-weight:900;color:#e9b949;background:rgba(16,28,56,.9);border:1px solid rgba(233,185,73,.6);border-radius:999px;padding:1px 4px;white-space:nowrap}
+.node.passive{border-radius:26px 26px 8px 8px}.node .typeTag{position:absolute;top:2px;left:3px;z-index:3;font-size:9px;font-weight:900;color:#16233f;background:#ffe89a;border-radius:4px;padding:0 3px;line-height:13px}
+.skillBtns{flex:0 0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:6px;padding:8px 0 2px}
+.body.statsBody{overflow:hidden;display:flex;flex-direction:column}
+@media (max-height:700px){.heroBox{height:84px}.heroBox img{height:82px}.thumb{max-height:48px;width:min(100%,48px)}.gear .nm{min-height:0}.secT{margin:4px 2px 3px}}
+.statsBody .profile{grid-template-columns:76px minmax(0,1fr);gap:8px;padding:6px}.statsBody .heroBox{height:76px}.statsBody .heroBox img{height:76px}
+.statsBody .pname2{font-size:16px;display:inline}.statsBody .pjob{display:inline;font-size:13px;margin-left:6px}.statsBody .plv{margin:0 0 0 6px}.statsBody .ppow{margin-top:3px}.statsBody .expbar{margin-top:3px;height:10px}.statsBody .expTxt{margin-top:2px;font-size:10.5px}
+.statsBody .secT{margin:5px 2px 3px;font-size:12px}.statsBody .stat{padding:3px 8px}.statsBody .stat .val{font-size:14px}
+.statsBody .thumb{max-height:44px;width:min(100%,44px)}.statsBody .gearGrid{gap:4px 6px}.statsBody .gear .nm{font-size:10.5px;min-height:0}
+.statsBody .growthGrid{gap:5px}.statsBody .growthGrid .card{padding:5px 7px}.statsBody .wideRow .t{font-size:12px}.statsBody .wideRow .d{font-size:10px;line-height:1.25}
+.statsBody .body{padding-top:2px}
+@media (max-width:340px){.profile{grid-template-columns:1fr}.heroBox{height:132px}.heroBox img{height:130px}.statGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.advGrid{grid-template-columns:1fr}.advCard{height:104px}.pill{min-width:92px}.pill .inner{font-size:11px}.nameplate .nm{font-size:11.5px}.chip{font-size:11px}.advCard .nm{font-size:13px}}
+@media (max-height:480px){.hud{display:none}.modal{max-width:640px;margin-top:0}.profile{grid-template-columns:96px minmax(0,1fr)}.heroBox{height:104px}.heroBox img{height:102px}.statGrid{grid-template-columns:repeat(5,minmax(0,1fr))}.gearGrid{grid-template-columns:repeat(6,minmax(0,1fr))}.advCard{height:118px}.node{width:48px;height:48px}}
+</style></head><body>
+<div class="hud" id="hud">
+ <div class="avatar"><img class="portrait" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/36c11f9f3a360a4f4ac2588634fefc1703b782a2/art/characters-b-v1/sprites/hero-knight-f.webp" alt="캐릭터 초상화"><img class="pframe" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/portrait_frame.png" alt=""></div>
+ <div class="nameplate"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/character_nameplate.png" alt=""><div class="inner">
+  <div class="nm">토미 · 룬 블레이드마스터</div>
+  <div class="meters"><span class="lv"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/level_badge.png" alt=""><span>Lv.127</span></span>
+  <span class="bars"><span class="bar" role="meter" aria-label="HP 82%"><span class="track"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/meter_track.png" alt=""></span><span class="fillwrap" style="clip-path:inset(0 18% 0 0)"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/hp_fill.png" alt=""></span></span>
+  <span class="bar" role="meter" aria-label="MP 64%"><span class="track"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/meter_track.png" alt=""></span><span class="fillwrap" style="clip-path:inset(0 36% 0 0)"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/mp_fill.png" alt=""></span></span></span></div>
+ </div></div>
+ <div class="curCol">
+  <div class="pill"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/currency_capsule.png" alt=""><div class="inner"><img class="cur" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/gold_coin.png" alt="골드"><span id="goldVal"></span></div></div>
+  <div class="pill"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/currency_capsule.png" alt=""><div class="inner"><img class="cur" src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/essence_gem.png" alt="룬 정수"><span id="essVal"></span></div></div>
+ </div>
+</div>
+<section class="modal" id="modal" aria-label="캐릭터 G2 프로토타입">
+ <div class="mhead"><h1><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/icons/nav_character.png" alt="">캐릭터<span class="cnt">Lv.127 · 룬 블레이드마스터</span></h1><button class="xbtn" id="closeBtn" aria-label="캐릭터 닫기"><span>✕</span></button></div>
+ <div class="tabs" role="tablist" aria-label="캐릭터 탭">
+  <button class="tabBtn" data-tab="stats" role="tab"><span>능력치</span></button>
+  <button class="tabBtn" data-tab="class" role="tab"><span>직업·전직</span></button>
+  <button class="tabBtn" data-tab="skill" role="tab"><span>스킬</span></button>
+ </div>
+ <div class="body" id="body"></div>
+</section>
+<div class="popdim" id="popdim" hidden><div class="popcard" id="popcard" role="dialog" aria-modal="true" aria-label="장착 장비 상세"></div></div>
+<div class="toast" id="toast"></div>
+<nav class="nav" aria-label="하단 메뉴" id="nav"></nav>
+<script>
+// 캐릭터 G2 격리 fixture. 실제 게임 코드/세이브/수치 공식 무변경, 표시 레이어 프로토타입.
+const A='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/bag-b-v1/',H='https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/';
+const fmt=n=>n.toLocaleString('ko-KR');const $=id=>document.getElementById(id);
+const S={tab:'stats',gold:6361474,essence:39366,sp:25,spMax:28,preset:'단일 집중',autoHunt:true,awakening:3,exchange:0,idleGold:12480,
+ cls:'swordsman',advSel:2,skillSel:10,spec:0,armed:false,
+ gear:[
+  {slot:'무기',icon:'weapon_gold_sword',name:'성휘의 검',frame:'gold',grade:'전설',plus:10,atk:361,def:23,hp:247,power:8690},
+  {slot:'투구',icon:'helmet_gold_winged',name:'황금 날개 투구',frame:'gold',grade:'전설',plus:9,atk:79,def:205,hp:798,power:7415},
+  {slot:'갑옷',icon:'armor_gold_plate',name:'황금 갑옷',frame:'gold',grade:'전설',plus:10,atk:21,def:306,hp:1238,power:8120},
+  {slot:'신발',icon:'boots_bronze',name:'청동 장화',frame:'gold',grade:'전설',plus:8,atk:47,def:155,hp:640,power:5980},
+  {slot:'반지',icon:'ring_ruby',name:'루비 반지',frame:'gold',grade:'전설',plus:7,atk:96,def:23,hp:320,power:5120},
+  {slot:'목걸이',icon:'pendant_cyan',name:'청록 목걸이',frame:'blue',grade:'희귀',plus:10,atk:56,def:46,hp:959,power:6340}]};
+const CLASSES={swordsman:['검사','듀얼리스트','룬 블레이드마스터','근접 딜러'],mage:['마법사','아크메이지','새벽의 대현자','광역 마법 딜러'],guardian:['수호자','팔라딘','등대 성기사단장','탱커'],archer:['궁수','레인저','바람의 명사수','원거리 치명타 딜러']};
+const SKILL_NAMES=['룬 강타','회전 베기','새벽의 빛','돌진 베기','검기 파동','여명 검무','검의 의지','활력','룬 각인','방어 태세','새벽 의지','별빛','검무','돌몸','반격','광전사','바람 걸음','여명 챔피언','치명 검','신속 검','등대 룬','혈맹','천검','룬 엣지','여명 검무 각성'];
+const ICON_PATHS=['M5 19L17 7M14 4l6 6-3 1-4-4z','M20 12a8 8 0 11-2.3-5.6M20 3v5h-5','M12 3v18M5 10h14','M4 12h13M13 6l6 6-6 6','M3 8c4-3 8 3 12 0M3 13c4-3 8 3 12 0','M4 18h16M6 18a6 6 0 0112 0M12 5V3','M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z','M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z','M12 3l5 9-5 9-5-9zM12 8v8','M6 21V10l6-6 6 6v11M6 21h12','M12 13a4 4 0 100-8 4 4 0 000 8zM4 20h16','M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'];
+const GRADS=[['#f59e0b','#b45309'],['#38bdf8','#2563eb'],['#facc15','#ca8a04'],['#fb7185','#be123c'],['#a78bfa','#6d28d9'],['#34d399','#047857'],['#60a5fa','#1d4ed8'],['#f472b6','#be185d']];
+const ROWS=[1,2,3,2,3,2,3,2,3,2,1,1]; // 아래->위 25노드 다이아/병목
+let nodes=[];{let id=0;ROWS.forEach((cnt,row)=>{for(let i=0;i<cnt;i++){const lv=id<8?3:(id<14?(id%3):0);nodes.push({id,row,col:i,cnt,lv,max:3,name:SKILL_NAMES[id]});id++;}});}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800);}
+function renderNav(){const items=[['adventure','모험'],['character','캐릭터'],['bag','가방'],['companions','동료'],['quests','퀘스트'],['settings','설정']];
+ $('nav').innerHTML=items.map(([id,label])=>`<div class="${id==='character'?'on':''}" data-nav="${id}" ${id==='character'?'aria-current="page"':''}>${id==='character'?`<img class="selbg" src="${H}components/nav_selected.png" alt="">`:''}<img class="ic" src="${H}icons/nav_${id}.png" alt=""><span class="nav-label">${label}</span></div>`).join('');}
+function layer(g){return `<img class="frame" src="${A}frames/${g.frame}.png" alt=""><img class="ic" src="${A}icons/${g.icon}.png" alt="">`}
+function powerTotal(){return 48920+S.gear.reduce((a,g)=>a+(g.plus-8)*120,0);}function statsHtml(){const ga=S.gear.reduce((a,g)=>a+g.atk,0),gd=S.gear.reduce((a,g)=>a+g.def,0),gh=S.gear.reduce((a,g)=>a+g.hp,0);const stats=[['HP',fmt(12480+gh-4202)],['MP','3,260'],['공격',fmt(1248+ga-660)],['방어',fmt(986+gd-758)],['속도','142'],['치명타','38.5%']];
+ return `<div class="card profile"><div class="heroBox"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/36c11f9f3a360a4f4ac2588634fefc1703b782a2/art/characters-b-v1/sprites/hero-knight-f.webp" alt="토미 전신 일러스트"></div>
+ <div class="pinfo"><div class="pname2">토미</div><div class="pjob">룬 블레이드마스터</div><span class="plv">Lv.127</span>
+ <div class="ppow">전투력 <b id="powerVal">${fmt(powerTotal())}</b></div><div class="expbar"><i></i></div><div class="expTxt">경험치 8,817 / 11,014</div></div></div>
+ <div class="secT">능력치</div><div class="statGrid">${stats.map(([l,v])=>`<div class="stat"><div class="lab">${l}</div><div class="val">${v}</div></div>`).join('')}</div>
+ <div class="secT">장착 장비</div><div class="gearGrid">${S.gear.map((g,i)=>`<button class="gear" data-gear="${i}" aria-label="${g.slot} ${g.name} +${g.plus}"><span class="thumb">${layer(g)}<span class="plus">+${g.plus}</span></span><span class="slot">${g.slot}</span><span class="nm">${g.name}</span></button>`).join('')}</div>
+ <div class="secT">성장 · 자동사냥</div><div class="growthGrid">
+ <div class="card wideRow"><div><div class="t">별빛 각성 ${S.awakening}랭크</div><div class="d">공격 +${S.awakening*3}% · 다음 랭크 SP 2 필요</div></div><button class="btn gold" id="awakenBtn">각성</button></div>
+ <div class="card wideRow"><div><div class="t">SP 교환</div><div class="d">룬 정수 100 → SP 1 · 보유 SP ${S.sp}</div></div><button class="btn" id="exchangeBtn">교환</button></div>
+ <div class="card wideRow"><div><div class="t">방치 보상</div><div class="d">골드 ${fmt(S.idleGold)} 수령 가능</div></div><button class="btn gold" id="idleBtn">수령</button></div>
+ <div class="card wideRow"><div><div class="t">자동사냥</div><div class="d">${S.autoHunt?'켜짐 · 가까운 몬스터 우선':'꺼짐'}</div></div><button class="btn" id="autoBtn">${S.autoHunt?'끄기':'켜기'}</button></div></div>`;}
+function classHtml(){const c=CLASSES[S.cls];const stages=[{nm:c[0],badge:'완료',cls:'ok',cond:'기본 직업',icon:'weapon_gold_sword'},{nm:c[1],badge:'완료',cls:'ok',cond:'Lv.50 · 골드 300',icon:'helmet_gold_winged'},{nm:c[2],badge:'현재',cls:'cur',cond:'Lv.100 · 골드 1,500',icon:'armor_gold_plate'}];
+ return `<div class="chipRow" role="tablist" aria-label="기본 직업">${Object.entries(CLASSES).map(([id,v])=>`<button class="chip ${S.cls===id?'sel':''}" data-cls="${id}"><span>${v[0]}</span></button>`).join('')}</div>
+ <div class="advGrid">${stages.map((s,i)=>`<button class="advCard ${S.advSel===i?'sel':''}" data-adv="${i}"><span class="ic2"><img src="${A}icons/${s.icon}.png" alt=""></span><span class="nm">${s.nm}</span><span class="badge ${s.cls}">${s.badge}</span><span class="cond">${s.cond}</span></button>`).join('')}</div>
+ <div class="card summary"><div class="t" style="font-size:13px;font-weight:900;white-space:nowrap">${c[2]} · ${c[3]}</div>
+ <div class="chunks" style="margin-top:5px"><span>전투력 2,498→2,852</span><span>공 87→100</span><span>방 43→49</span><span>체 452→520</span><span>골드 1,500</span></div></div>
+ <div class="secT">특화</div><div class="specList">${[['돌격 특화','공격 +12%'],['수호 특화','체력 +15% · 방어 +12%'],['신속 특화','속도 +12 · 치명타 +6%']].map((v,i)=>`<button class="specRow ${S.spec===i?'sel':''}" data-spec="${i}"><span class="nm">${v[0]}</span><span class="cond">${v[1]}</span>${S.spec===i?'<span class="badge cur">장착 중</span>':'<span class="badge ok">선택 가능</span>'}</button>`).join('')}</div>
+ <div class="advBtnRow"><button class="btn" id="presetBtn">빌드 프리셋</button><button class="btn" id="advanceBtn" disabled>전직하기 · 조건 부족</button></div>`;}
+function nodePos(n,W){const N=innerWidth<=360?48:50,COL=N*1.42,ROW=N*1.76,PAD=24;const offs=n.cnt===1?[0]:n.cnt===2?[-COL/2,COL/2]:[-COL,0,COL];
+ const cx=W/2+offs[n.col];const totalH=PAD*2+N+(ROWS.length-1)*ROW;const cy=totalH-PAD-N/2-n.row*ROW;return{x:cx-N/2,y:cy-N/2,cx,cy,N,totalH};}
+function skillHtml(){const sel=nodes[S.skillSel];const cur=sel.lv===0?'해금 시 효과':`피해 ×${(1+sel.lv*.25).toFixed(2)}`;const nxt=sel.lv>=3?'최대 레벨':`피해 ×${(1+(sel.lv+1)*.25).toFixed(2)}`;
+ return `<div class="skillHead"><span class="ttl">스킬트리 ▲</span><span class="spChip">SP ${S.sp}/${S.spMax}</span><span class="spacer"></span><button class="btn" id="presetBtn2">빌드 프리셋</button></div>
+ <div class="detailCard"><div class="detailTop"><div class="skillName" id="skillName">${sel.name}</div><span class="spBadge" id="spBadge">SP 1 · 보유 ${S.sp}</span></div>
+ <div class="comparePills"><span class="pill2">${cur}</span><span aria-hidden="true">▼</span><span class="pill2 next">${nxt}</span><span>${sel.lv}/${sel.max}</span></div></div>
+ <div class="treeWrap" id="treeWrap"><div class="treeCanvas" id="treeCanvas"></div></div>
+ <div class="skillBtns"><button class="btn" id="skillReset">초기화</button><button class="btn gold" id="skillCta" ${sel.lv>=3||S.sp<1?'disabled':''}>${sel.lv>=3?'최대 레벨이에요':(S.armed?'정말 투자?':'강화하기 SP 1')}</button></div>`;}
+function renderTree(){const wrap=$('treeWrap'),cv=$('treeCanvas');if(!wrap)return;const W=Math.min(wrap.clientWidth,320);const pos=nodes.map(n=>nodePos(n,W));const H=pos[0].totalH;
+ cv.style.width=W+'px';cv.style.height=H+'px';
+ let lines='';nodes.forEach(n=>{if(n.row===0)return;const below=nodes.filter(m=>m.row===n.row-1);const p=pos[n.id];
+  below.forEach(m=>{const q=pos[m.id];const on=m.lv>0;lines+=`<line x1="${q.cx}" y1="${q.cy}" x2="${p.cx}" y2="${p.cy}" stroke="${on?'#e9b949':'#5b6b8c'}" stroke-width="${on?3.3:2.2}" ${on?'':'stroke-dasharray="6.5 3"'} stroke-linecap="round"/>`;});});
+ const tiers=[['기본',0],['T1',3],['T2',6],['T3',9],['각성',11]];
+ cv.innerHTML=`<div class="tierRail">${tiers.map(([t,r])=>`<span style="top:${pos[nodes.find(n=>n.row===r).id].cy}px">${t}</span>`).join('')}</div><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${lines}</svg>`+nodes.map(n=>{const p=pos[n.id];const type=n.row===11?'awaken':(n.id%3===1?'passive':'active');const tag=type==='awaken'?'★':type==='passive'?'P':'A';
+  return `<button class="node ${type} ${n.lv===0&&n.row>2?'locked':''} ${S.skillSel===n.id?'sel':''}" data-node="${n.id}" aria-label="${n.name} ${n.lv}/${n.max}" style="left:${p.x}px;top:${p.y}px;width:${p.N}px;height:${p.N+6}px;background:linear-gradient(145deg,#2c3d66,#16233f)"><span class="typeTag">${tag}</span>${n.lv>=n.max?'<span class="maxRibbon">MAX</span>':''}<span class="ic3"><img src="https://raw.githubusercontent.com/Tomi-Peter/sword-rune/bc8c2481f8a65fdbc5b780ef3137f481685420e0/art/skills-b-v1/icons/skill-${String(n.id+1).padStart(2,'0')}.png" alt=""></span><span class="rank">${n.lv}/${n.max}</span></button>`;}).join('');
+ cv.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{S.skillSel=+b.dataset.node;S.armed=false;const st=wrap.scrollTop;renderBody();$('treeWrap').scrollTop=st;});}
+function openGear(i){const g=S.gear[i];$('popcard').innerHTML=`<div class="phead"><div class="pthumb">${layer(g)}<span class="plus">+${g.plus}</span></div><div class="pmeta"><div class="pname">${g.name} <em>+${g.plus}</em></div><div class="psub">${g.slot} · ${g.grade} · 여명 세트 · 장착 중</div></div><button class="xbtn" data-close aria-label="닫기"><span>✕</span></button></div>
+ <div class="pstats"><span class="lab">공격력</span><span class="val">${fmt(g.atk)}</span><span class="dif">장착 중</span><span class="lab">방어력</span><span class="val">${fmt(g.def)}</span><span class="dif">—</span><span class="lab">HP</span><span class="val">${fmt(g.hp)}</span><span class="dif">—</span><span class="lab">전투력</span><span class="val">${fmt(g.power)}</span><span class="dif">—</span></div>
+ <div class="pnote">부가 옵션 없음 · 여명 6/6 · 2셋 공+10% 4셋 체+18% 방+10%</div>
+ <div class="pbtns"><button class="btn" data-close>닫기</button><button class="btn gold" id="gearEnhance">강화</button></div>`;
+ $('popdim').hidden=false;
+ $('popcard').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeGear);
+ $('gearEnhance').onclick=()=>{const cost=40+g.plus*35;if(g.plus>=10){toast('최대 강화입니다');return;}if(S.gold<cost){toast('골드가 부족합니다');return;}S.gold-=cost;g.plus++;g.power+=120;g.atk+=12;renderHud();renderBody();openGear(i);toast(`${g.name} +${g.plus} 강화 완료`);};}
+function closeGear(){$('popdim').hidden=true;}
+function renderHud(){$('goldVal').textContent=fmt(S.gold);$('essVal').textContent=fmt(S.essence);}
+function renderBody(){const body=$('body');body.className='body'+(S.tab==='skill'?' noscroll':S.tab==='stats'?' statsBody':'');
+ document.querySelectorAll('.tabBtn').forEach(b=>{b.classList.toggle('sel',b.dataset.tab===S.tab);b.setAttribute('aria-selected',b.dataset.tab===S.tab);});
+ body.innerHTML=S.tab==='stats'?statsHtml():S.tab==='class'?classHtml():skillHtml();
+ if(S.tab==='stats'){
+  body.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>openGear(+b.dataset.gear));
+  $('awakenBtn').onclick=()=>{if(S.sp<2){toast('SP가 부족합니다');return;}S.sp-=2;S.awakening++;renderBody();toast(`별빛 각성 ${S.awakening}랭크`);};
+  $('exchangeBtn').onclick=()=>{if(S.essence<100){toast('룬 정수가 부족합니다');return;}S.essence-=100;S.sp++;S.exchange++;renderHud();renderBody();toast(`SP 교환 완료 · 보유 ${S.sp}`);};
+  $('idleBtn').onclick=()=>{if(S.idleGold<=0){toast('수령할 보상이 없습니다');return;}S.gold+=S.idleGold;S.idleGold=0;renderHud();renderBody();toast('방치 보상 수령 완료');};
+  $('autoBtn').onclick=()=>{S.autoHunt=!S.autoHunt;renderBody();toast(`자동사냥 ${S.autoHunt?'켜짐':'꺼짐'}`);};
+ }
+ if(S.tab==='class'){
+  body.querySelectorAll('[data-cls]').forEach(b=>b.onclick=()=>{S.cls=b.dataset.cls;S.advSel=2;renderBody();});
+  body.querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>{S.advSel=+b.dataset.adv;renderBody();});
+  body.querySelectorAll('[data-spec]').forEach(b=>b.onclick=()=>{S.spec=+b.dataset.spec;renderBody();toast('특화 변경 완료');});
+  $('presetBtn').onclick=()=>toast(`빌드 프리셋 · ${S.preset}`);
+ }
+ if(S.tab==='skill'){renderTree();const wrap=$('treeWrap');if(!S.skillEntered){S.skillEntered=true;const selEl=wrap.querySelector('.node.sel');if(selEl)wrap.scrollTop=Math.max(0,selEl.offsetTop-wrap.clientHeight/2+28);}else if(S.treeScroll!=null)wrap.scrollTop=S.treeScroll;wrap.onscroll=()=>{S.treeScroll=wrap.scrollTop;};$('skillReset').onclick=()=>{const st=wrap.scrollTop;nodes.forEach(n=>{if(n.id>=8)n.lv=0;});S.sp=25;S.armed=false;renderBody();$('treeWrap').scrollTop=st;toast('스킬 초기화 완료');};
+  $('presetBtn2').onclick=()=>toast(`빌드 프리셋 · ${S.preset}`);
+  const cta=$('skillCta');if(cta)cta.onclick=()=>{const sel=nodes[S.skillSel];if(sel.lv>=3||S.sp<1)return;
+   if(!S.armed){S.armed=true;renderBody();return;}S.armed=false;S.sp--;sel.lv++;const st=$('treeWrap').scrollTop;renderBody();$('treeWrap').scrollTop=st;toast(`${sel.name} ${sel.lv}/${sel.max} 강화 완료`);};}
+}
+document.querySelectorAll('.tabBtn').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.armed=false;renderBody();$('body').scrollTop=0;});
+$('closeBtn').onclick=()=>toast('격리 프로토타입입니다');
+$('popdim').addEventListener('click',e=>{if(e.target===$('popdim'))closeGear();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGear();});
+renderHud();renderNav();renderBody();
+window.__G2={S,nodes,renderBody};
+</script></body></html>
