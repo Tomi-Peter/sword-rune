@@ -109,11 +109,12 @@ export function applyBAssetDom(): void {
 // The registered bag set has 25 equipment illustrations. Existing item IDs,
 // stats, grades, sets, saves, and economy are unchanged; this table only
 // chooses which original illustration represents each existing definition.
-// staff1/bow1 intentionally stay on their existing staff/bow SVG because the
-// registered set contains no staff or bow and a sword/tome would misrepresent
-// the item name and silhouette.
-export const ITEM_B_ICON: Record<string, string | null> = {
-  sword1: 'weapon_ice_sword', sword2: 'weapon_violet_sword', staff1: null, bow1: null,
+// staff1/bow1 use the registered additions pack
+// (art/bag-b-weapon-additions-v1 @ 884b365): exact original PNG bytes,
+// display-fit only. All 86 equipment definitions map to a registered PNG.
+export const ITEM_B_ICON: Record<string, string> = {
+  sword1: 'weapon_ice_sword', sword2: 'weapon_violet_sword',
+  staff1: 'weapon_sprout_staff', bow1: 'weapon_wind_bow',
   armor1: 'armor_red_leather', armor2: 'armor_silver_blue',
   helm1: 'helmet_blue_hood', helm2: 'helmet_silver_winged',
   boots1: 'boots_tan_leather', boots2: 'boots_bronze',
