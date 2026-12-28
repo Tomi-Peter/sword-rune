@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import './character-g3.css';
+import './common-ui.css';
 import { SKILL_ICON_DATA } from './skill-icons';
 import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rollDrop, Stats,
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
