@@ -53,3 +53,33 @@ Note: 4Mbps first-visit margin under 3s is slim (runs 2.63-2.94s); real-device C
 - `qa_gameplay_after_perf.py` PASS: at ready hero/title art visible; after 12s background loading POI alpha0 159->0, decor alpha0 302->0, missing textures 0, world meadow/forest applied, enemy B textures 11, HUD/nav images loaded; temple teleport alpha0 0; skill panel icons 8/8 loaded; page errors 0. Evidence `gameplay-after-perf.json`.
 - `npx tsc --noEmit` PASS, Vite build PASS. Vitest 102/104 PASS; 2 failures are pre-existing ENOENT for `supabase/migrations/20261228001000_net001_player_authority.sql` absent from this local copy, unrelated to this change.
 - NOT_TESTED: real device (first/revisit, address bar, touch), Slow 4G 1.6Mbps, ChatGPT independent QA, Design Freeze verifier, Actions. Execution loader `execution.html`/`parts/` still represent the pre-optimization single-file build and do not reflect optimized loading; a dist-hosted execution candidate is still needed for phone verification.
+
+### P0 fix: execution loader CDN 404 (2026-12-29)
+- Root cause: `execution-opt.html` loader rewrote 159 WebP URLs to
+  `cdn.jsdelivr.net/gh/Tomi-Peter/sword-rune@2e165f1/assets/*.webp`, but the
+  repo has no `assets/` directory, so title/game art 404'd on a real phone.
+- Fix (candidate only, no merge/deploy): the 159 referenced WebP files
+  (7,488,540 bytes) ship as base64 JSON text packs
+  `asset-packs/pack0..13.txt` (push_files is UTF-8 only). pack0 = title /
+  critical art (15 files) loads first in parallel with the main JS; title
+  bg/hero/Somi/lighthouse are set from pack0 blob URLs. Remaining packs load
+  in the background (3 workers); main JS WebP URLs use the placeholder
+  origin `https://sr-asset.invalid/<name>.webp` and the loader intercepts
+  Image src / DOM img / fetch / XHR for that origin, waiting for the pack
+  and then serving the blob URL, so deferred textures never 404. Skill
+  icons stay lazy (wrapper module fetches skill parts on first import).
+  No `cdn.jsdelivr` references remain in execution-opt.html, opt-parts, or
+  asset-packs.
+- Local verification (headless Chromium 360x674, raw-GitHub paths routed to
+  the exact local files): title art naturalWidth > 0 for bg/hero/Somi/
+  lighthouse, `모험 시작` enabled, click enters the game (title hidden,
+  canvas present), 159/159 assets resolved, 0 CDN requests, 0 placeholder
+  network requests. Reassembled main/skill/loader JS pass `node --check`;
+  every packed WebP SHA-256 matches the local source file.
+- Caveat: in the local VM the production B-asset packs
+  (`tomi-peter.github.io/sword-rune/assets-b/*`) were unreachable
+  (ERR_TUNNEL_CONNECTION_FAILED), so HUD B-art showed placeholders locally;
+  on a phone those load from the deployed site via the existing base href.
+- NOT_TESTED: real device (first/revisit, address bar, touch, mobile
+  network timing), htmlpreview + raw.githubusercontent on a phone,
+  ChatGPT independent QA, Design Freeze verifier, Actions.
