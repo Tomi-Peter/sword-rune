@@ -1,22 +1,40 @@
-# 가방 안정화 실제 HTML 프로토타입
+# 가방 안정화 G1 재작업 (G1-01~09)
 
-- 실행 (단일 파일, 원본 에셋 인라인): https://htmlpreview.github.io/?https://github.com/Tomi-Peter/sword-rune/blob/develop/phase1/qa/bag-stable-prototype/execution.html
-- 소스: `phase1/qa/bag-stable-prototype/index.html` (등록 B안 원본 에셋 상대 경로, 게임 코드/세이브 무변경)
-- execution.html 생성: `make_execution.py` (등록 원본 커밋 b38b442 raw URL 참조, 원본 무변경). standalone 인라인본은 5.9MB로 GitHub 푸시 413이라 로컬 전용
-- 구조: HUD(이름·Lv·HP/MP·골드·보석) 유지 / 헤더·장착 슬롯 6·필터·정렬 고정 / 아이템 그리드만 내부 스크롤 / 상세·강화·장착·분해·자동 장착 하단 고정 / 하단 메뉴 가방 선택
-- 기능: 장비 64 + 물약 4 = 68개, 부위 필터 7종 + 물약 필터(체력/마나/상급 체력/정화, 개수 배지, 사용/구매 상세), 등급순·전투력순·강화순 정렬, 셀 선택 시 스크롤 위치 유지, 장착 중 아이템 ✓ 체크 배지 6개 + 상세 "✓ 장착 중", 토스트
+- 실행 링크: https://htmlpreview.github.io/?https://github.com/Tomi-Peter/sword-rune/blob/develop/phase1/qa/bag-stable-prototype/execution.html
+- 소스: `phase1/qa/bag-stable-prototype/index.html` (격리 fixture, 게임 코드/세이브/경제 무변경)
+- execution.html: 등록 원본 커밋 raw URL 참조 (가방/HUD/물약 `b38b442`, 캐릭터 `36c11f9`, 월드 `be0e544`, 원본 무변경)
+- 규칙 참조: `phase1/src/domain.ts` enhanceCost/decomposeYield/potentialScore, `data.ts` CONSUMABLES 가격, `main.ts` 자동 장착 미리보기·잉여 일괄 분해(개당 골드 1,000)
 
-## 자체 검증 (?qa=1, headless Chrome, standalone file://)
+## G1 항목별 수정
 
-```json
-{"cells":68,"scrollable":true,"fixedStay":true,"detailStay":true,"scrollPreservedOnSelect":true,"weaponCells":15,"sortPowerFirst":true,"overflowX":0,"navSelected":"가방","autoVisible":true,"hudVisible":true,"potionCells":4,"potionDetail":true,"equipChecks":6}
-```
+| ID | 수정 |
+|---|---|
+| G1-01 | 고정 용량 150 제거, `장비 N · 물약 총수량` 실수량 표시 (상태에서 파생) |
+| G1-02 | 필터 변경 시 첫 유효 UID로 선택·상세 갱신, 빈 결과 처리 |
+| G1-03 | 단일 상태 `equipped[cat]=uid`에서 장착 슬롯·✓체크·상세 파생 렌더링 (+10/+9/+10/+8/+7/+10 일치) |
+| G1-04 | 실제 상태 전이: 장착/강화(비용 차감·plus 증가)/분해(제거·정수 지급)/물약 사용·구매(수량·골드·HP/MP)/자동 장착 미리보기·취소·적용/일괄 분해 미리보기·취소 |
+| G1-05 | 물약 상세 분해 버튼 제거, 사용/구매/닫기만, 수량 0·골드 부족 비활성화. 세트 요약·자세히 + 잉여 일괄 분해 접근 유지 |
+| G1-06 | 헤더 닫기→가방 열기/하단 메뉴 재열기, 상세 닫기(선택 해제), 스크롤 유지 |
+| G1-07 | 기존 B안 원본 복원: 초원 배경, 캐릭터 초상+portrait_frame, character_nameplate, level_badge, meter_track/hp·mp_fill, currency_capsule+gold_coin/essence_gem, panel_cream, button_gold/cream, nav 원본. 전투 공지 바 유지 |
+| G1-08 | 이름은 썸네일 아래 별도 행, 물약 프레임 종류별 색상(녹/청/금/보라), 터치 영역 전부 44px 이상, 좁은/짧은 화면 필터 행 분리·가로 스크롤 |
+| G1-09 | 아래 검증 범위 참조. 실기기·실게임 연동·원본 해시 전수는 NOT_TESTED |
 
-- 깨진 이미지 0/164, 콘솔 오류 0
+## 검증 (`qa_bag_g1.py`, headless Chrome)
 
-## 조작 영상 (390×844, 11.6초)
+- 뷰포트 320×568·360×740·390×720·390×844·412×915·430×932·844×390 전부 PASS
+- 항목: G1-01 개수, G1-02 필터 상세, G1-03 슬롯/체크 동기화, G1-04 상태 전이 수치 일치
+  (물약 사용 수량-1·HP 회복, 구매 골드-60, 강화 plus+1·비용 차감, 장착 UID 교체·슬롯 표시,
+  분해 제거·정수 지급, 자동 장착 취소 무변경→적용 후 전 부위 잠재 최고, 일괄 분해 취소 무변경),
+  G1-05 물약 분해 없음, G1-06 닫기/재열기, G1-08 터치 ≥44px,
+  독립 스크롤·고정 영역·선택 시 스크롤 유지, 가로 오버플로 0, 깨진 이미지 0, 콘솔 오류 0
+- 결과 JSON: `g1-qa-result.json`
+- 조작 영상 (390×844): 스크롤→선택→물약 필터→사용→전체→강화→장착→자동 장착 미리보기 취소→적용→닫기/재열기
+  - `bag-g1-prototype-390x844.mp4` / `.webm` (바이너리라 GitHub 텍스트 푸시 제외, 로컬 보관)
+- 캡처: `bag-g1-390x844.png`, `bag-g1-potion-390x844.png`, `bag-g1-auto-preview-390x844.png`,
+  `bag-g1-320x568.png`, `bag-g1-430x932.png`, `bag-g1-844x390.png`, 전후 비교 `bag-g1-compare-390x844.png`
+  (바이너리라 GitHub 텍스트 푸시 제외, 로컬 보관)
 
-- `record_video.py` 녹화: 그리드 스크롤 → 셀 선택 → 무기 필터 → 물약 필터 → 물약 사용 → 전체 → 전투력순 정렬 → 자동 장착
-- 결과: `video-result.json` (cells 68, equipChecks 6, potionCells 4, scrollTop 607, overflowX 0, errors [])
-- 영상 파일(webm/mp4)과 스크린샷 PNG는 바이너리라 GitHub 텍스트 푸시에서 제외, 로컬 `phase1/qa/bag-stable-prototype/` 보관
-- NOT_TESTED: 실기기 터치 스크롤 감각, 실제 게임 데이터 연동, 배포 (승인 전 통합·배포 금지)
+## NOT_TESTED
+
+- 실기기 터치 스크롤 감각, 실제 게임 데이터/세이브 연동, 자동사냥·전투 회귀, 원본 에셋 해시 전수 비교
+- 승인 전 동료·캐릭터 단계, 실게임 통합, 운영 배포 금지 (라이브 r133 무변경)
