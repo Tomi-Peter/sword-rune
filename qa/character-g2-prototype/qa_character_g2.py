@@ -24,7 +24,7 @@ MEASURE="""()=>{const hud=document.getElementById('hud'),modal=document.getEleme
   navOn:document.querySelector('.nav .on .nav-label')?.textContent,
   bodyText:document.getElementById('body').innerText.slice(0,400),bodyScrollH:document.getElementById('body').scrollHeight,bodyClientH:document.getElementById('body').clientHeight,overflow:Math.max(0,document.getElementById('body').scrollHeight-document.getElementById('body').clientHeight),tree:document.getElementById('treeWrap')?{scrollHeight:document.getElementById('treeWrap').scrollHeight,clientHeight:document.getElementById('treeWrap').clientHeight,overflow:Math.max(0,document.getElementById('treeWrap').scrollHeight-document.getElementById('treeWrap').clientHeight)}:null}}"""
 SKILL="""()=>{const name=document.getElementById('skillName').getBoundingClientRect();
- const badge=document.getElementById('spBadge').getBoundingClientRect();
+ const badge=document.getElementById('spChip').getBoundingClientRect();
  const ix=Math.max(0,Math.min(name.right,badge.right)-Math.max(name.left,badge.left));
  const iy=Math.max(0,Math.min(name.bottom,badge.bottom)-Math.max(name.top,badge.top));
  const cv=document.getElementById('treeCanvas'),wrap=document.getElementById('treeWrap');
@@ -34,12 +34,12 @@ SKILL="""()=>{const name=document.getElementById('skillName').getBoundingClientR
  const preset=document.getElementById('presetBtn2').getBoundingClientRect();
  const cta=document.getElementById('skillCta').getBoundingClientRect();
  const lines=[...cv.querySelectorAll('line')].map(l=>({x1:+l.getAttribute('x1'),y1:+l.getAttribute('y1'),x2:+l.getAttribute('x2'),y2:+l.getAttribute('y2')}));
- return{r01:{name:document.getElementById('skillName').textContent,badge:document.getElementById('spBadge').textContent,intersect:ix*iy,nameW:name.width,badgeRight:badge.right,cardRight:document.querySelector('.detailCard').getBoundingClientRect().right},
+ return{r01:{name:document.getElementById('skillName').textContent,badge:document.getElementById('spChip').textContent,spChips:document.querySelectorAll('.spChip,.spBadge').length,intersect:ix*iy,nameW:name.width,badgeRight:badge.right,cardRight:document.querySelector('.detailCard').getBoundingClientRect().right},
   r02:{padTop:Math.min(...tops),padBottom:cv.offsetHeight-Math.max(...bots),canvasH:cv.offsetHeight,lines:lines.length,
    linesOutside:lines.filter(l=>l.x1<0||l.x2<0||l.y1<0||l.y2<0||l.x1>cv.offsetWidth||l.x2>cv.offsetWidth||l.y1>cv.offsetHeight||l.y2>cv.offsetHeight).length},
   r03:{nodes:nodes.length,gradients:nodes.filter(n=>getComputedStyle(n).backgroundImage.includes('gradient')).length,
    maxRibbons:document.querySelectorAll('.maxRibbon').length,ranks:document.querySelectorAll('.node .rank').length,
-   lockEmoji:document.getElementById('body').innerText.includes('🔒'),pngIcons:document.querySelectorAll('.node .ic3 img[src*="skills-b-v1/icons/skill-"]').length,pngComplete:[...document.querySelectorAll('.node .ic3 img')].filter(i=>i.complete&&i.naturalWidth>0).length,pngNatural:[...document.querySelectorAll('.node .ic3 img')].map(i=>i.naturalWidth),nodeSvg:document.querySelectorAll('.node svg').length,rankOverlap:(()=>{let n=0;document.querySelectorAll('.node').forEach(e=>{const a=e.querySelector('.ic3').getBoundingClientRect(),b=e.querySelector('.rank').getBoundingClientRect();if(Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top))n++});return n})(),lockedOpaque:[...document.querySelectorAll('.node.locked')].every(e=>getComputedStyle(e).opacity==='1'),tierRail:document.querySelectorAll('.tierRail span').length,
+   lockEmoji:document.getElementById('body').innerText.includes('🔒'),pngIcons:document.querySelectorAll('.node .ic3 img[src*="skills-b-v1/icons/skill-"]').length,pngComplete:[...document.querySelectorAll('.node .ic3 img')].filter(i=>i.complete&&i.naturalWidth>0).length,pngNatural:[...document.querySelectorAll('.node .ic3 img')].map(i=>i.naturalWidth),nodeSvg:document.querySelectorAll('.node svg').length,rankOverlap:(()=>{let n=0;document.querySelectorAll('.node').forEach(e=>{const a=e.querySelector('.ic3').getBoundingClientRect(),b=e.querySelector('.rank').getBoundingClientRect();if(Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top))n++});return n})(),lockedOpaque:[...document.querySelectorAll('.node.locked')].every(e=>getComputedStyle(e).opacity==='1'),tierRail:document.querySelectorAll('.tierRail span').length,subtabs:document.querySelectorAll('[data-kind]').length,kind:window.__G2.S.skillKind,iconMin:Math.min(...[...document.querySelectorAll('.node .ic3')].map(e=>e.getBoundingClientRect().width)),nodeMinW:Math.min(...nodes.map(e=>e.getBoundingClientRect().width)),nodeMinH:Math.min(...nodes.map(e=>e.getBoundingClientRect().height)),treeH:wrap.clientHeight,treeOverflow:Math.max(0,wrap.scrollHeight-wrap.clientHeight),
    selRing:getComputedStyle(document.querySelector('.node.sel')).boxShadow},
   r04:{headH:head.height,presetH:preset.height,presetW:preset.width,ctaH:cta.height,ctaW:cta.width,
    ctaBottomGap:document.querySelector('.nav').getBoundingClientRect().top-cta.bottom}}}"""
@@ -65,7 +65,14 @@ with sync_playwright() as p:
   for tab in ['stats','class','skill']:
    pg.tap(f'[data-tab="{tab}"]');pg.wait_for_timeout(450)
    tabs[tab]=pg.evaluate(MEASURE)
-   if tab=='skill':tabs[tab]['skill']=pg.evaluate(SKILL)
+   if tab=='skill':
+    subs={}
+    for kind in ['active','passive','awaken']:
+     pg.tap(f'[data-kind="{kind}"]');pg.wait_for_timeout(400)
+     subs[kind]=pg.evaluate(SKILL)
+     if (w,h)==(390,844):pg.screenshot(path=str(OUT/f'character-g2-skill-{kind}-390x844.png'))
+    tabs[tab]['subtabs']=subs;tabs[tab]['skill']=subs['active']
+    pg.tap('[data-kind="active"]');pg.wait_for_timeout(300)
    if (w,h) in [(390,844),(320,568),(844,390)]:
     pg.screenshot(path=str(OUT/f'character-g2-{tab}-{w}x{h}.png'))
   res[key]={'tabs':tabs,'errors':errs}
@@ -92,13 +99,17 @@ with sync_playwright() as p:
  pg.tap('[data-cls="mage"]');pg.wait_for_timeout(350);afterCls=st()
  pg.tap('[data-adv="1"]');pg.wait_for_timeout(350);afterAdv=st()
  pg.tap('[data-tab="skill"]');pg.wait_for_timeout(500)
- pg.evaluate("()=>{__G2.S.skillSel=10;__G2.renderBody();document.getElementById('treeWrap').scrollTop=99999}");pg.wait_for_timeout(400)
+ pg.evaluate("()=>{__G2.S.skillKind='active';__G2.S.skillSel=11;__G2.renderBody()}");pg.wait_for_timeout(400)
+ for kind in ['passive','awaken','active']:
+  pg.tap(f'[data-kind="{kind}"]');pg.wait_for_timeout(350)
+ pg.tap('[data-node="11"]');pg.wait_for_timeout(350)
  skillBefore=st();skillMeasure=pg.evaluate(SKILL)
  pg.tap('#skillCta');pg.wait_for_timeout(350);armed=pg.evaluate("()=>document.getElementById('skillCta').textContent")
  pg.tap('#skillCta');pg.wait_for_timeout(450);afterSkill=st()
+ pg.tap('#skillReset');pg.wait_for_timeout(400);afterReset=st()
  res['transitions']={'before':before,'popup':popup,'afterEnhance':afterEnhance,'afterAwaken':afterAwaken,
   'afterExchange':afterExchange,'afterIdle':afterIdle,'afterAuto':afterAuto,'afterCls':afterCls,'afterAdv':afterAdv,
-  'skillBefore':skillBefore,'skillMeasure':skillMeasure,'armed':armed,'afterSkill':afterSkill,'errors':errs}
+  'skillBefore':skillBefore,'skillMeasure':skillMeasure,'armed':armed,'afterSkill':afterSkill,'afterReset':afterReset,'errors':errs}
  ctx.close()
  # 영상 파일명 정리
  vids=sorted(OUT.glob('*.webm'),key=lambda x:x.stat().st_mtime)
@@ -111,11 +122,14 @@ for key in [f'{w}x{h}' for w,h in VP]:
   'broken0':all(r['tabs'][t]['broken']==0 for t in r['tabs']),
   'console0':len(r['errors'])==0,
   'hudNoOverlap':all((not r['tabs'][t]['hudVisible']) or r['tabs'][t]['overlap']<=0 for t in r['tabs']),
-  'noScroll390':(key!='390x844' or all(r['tabs'][t]['overflow']==0 for t in r['tabs'])),'treeNoScroll390':(key!='390x844' or r['tabs']['skill']['tree']['overflow']==0),'png25Complete':r['tabs']['skill']['skill']['r03']['pngComplete']==25,'navCharacter':all(r['tabs'][t]['navOn']=='캐릭터' and len(r['tabs'][t]['nav'])==6 for t in r['tabs']),
-  'r01':r['tabs']['skill']['skill']['r01']['intersect']==0,
-  'r02':r['tabs']['skill']['skill']['r02']['padTop']>=16 and r['tabs']['skill']['skill']['r02']['padBottom']>=16 and r['tabs']['skill']['skill']['r02']['linesOutside']==0,
-  'r03':r['tabs']['skill']['skill']['r03']['pngIcons']==25 and r['tabs']['skill']['skill']['r03']['nodeSvg']==0 and r['tabs']['skill']['skill']['r03']['rankOverlap']==0 and r['tabs']['skill']['skill']['r03']['lockedOpaque'] and r['tabs']['skill']['skill']['r03']['tierRail']==5 and r['tabs']['skill']['skill']['r03']['maxRibbons']>0 and not r['tabs']['skill']['skill']['r03']['lockEmoji'],
-  'r04':r['tabs']['skill']['skill']['r04']['presetH']>=44 and r['tabs']['skill']['skill']['r04']['ctaH']>=44}
+  'noScroll390':(key!='390x844' or all(r['tabs'][t]['overflow']==0 for t in r['tabs'])),'treeNoScroll390':(key!='390x844' or r['tabs']['skill']['tree']['overflow']==0),'png25Complete':sum(r['tabs']['skill']['subtabs'][k]['r03']['pngComplete'] for k in r['tabs']['skill']['subtabs'])==25,'navCharacter':all(r['tabs'][t]['navOn']=='캐릭터' and len(r['tabs'][t]['nav'])==6 for t in r['tabs']),
+  'r01':all(r['tabs']['skill']['subtabs'][k]['r01']['intersect']==0 and r['tabs']['skill']['subtabs'][k]['r01']['spChips']==1 for k in r['tabs']['skill']['subtabs']),
+  'r02':all(r['tabs']['skill']['subtabs'][k]['r02']['padTop']>=16 and r['tabs']['skill']['subtabs'][k]['r02']['padBottom']>=16 and r['tabs']['skill']['subtabs'][k]['r02']['linesOutside']==0 for k in r['tabs']['skill']['subtabs']),
+  'r03':sum(r['tabs']['skill']['subtabs'][k]['r03']['pngIcons'] for k in r['tabs']['skill']['subtabs'])==25 and all(r['tabs']['skill']['subtabs'][k]['r03']['nodeSvg']==0 and r['tabs']['skill']['subtabs'][k]['r03']['rankOverlap']==0 and r['tabs']['skill']['subtabs'][k]['r03']['lockedOpaque'] and r['tabs']['skill']['subtabs'][k]['r03']['subtabs']==3 and not r['tabs']['skill']['subtabs'][k]['r03']['lockEmoji'] for k in r['tabs']['skill']['subtabs']) and sum(r['tabs']['skill']['subtabs'][k]['r03']['maxRibbons'] for k in r['tabs']['skill']['subtabs'])>0,
+  'r04':r['tabs']['skill']['skill']['r04']['presetH']>=44 and r['tabs']['skill']['skill']['r04']['ctaH']>=44,
+  'subtabCounts':[r['tabs']['skill']['subtabs'][k]['r03']['nodes'] for k in ['active','passive','awaken']]==[9,11,5],
+  'tree460NoScroll390':(key!='390x844' or all(r['tabs']['skill']['subtabs'][k]['r03']['treeH']>=450 and r['tabs']['skill']['subtabs'][k]['r03']['treeOverflow']==0 for k in r['tabs']['skill']['subtabs'])),
+  'icon56':all(r['tabs']['skill']['subtabs'][k]['r03']['iconMin']>=56 and r['tabs']['skill']['subtabs'][k]['r03']['nodeMinW']>=44 and r['tabs']['skill']['subtabs'][k]['r03']['nodeMinH']>=44 for k in r['tabs']['skill']['subtabs'])}
 t=res['transitions']
 checks['transitions']={
  'gearEnhance':t['afterEnhance']['gearPlus']==t['before']['gearPlus']+1 and t['afterEnhance']['gold']<t['before']['gold'] and all(t['afterEnhance']['gear'][k]>t['before']['gear'][k] for k in ['atk','def','hp','power']),
@@ -124,7 +138,8 @@ checks['transitions']={
  'idle':t['afterIdle']['idle']==0 and t['afterIdle']['gold']>t['afterExchange']['gold'],
  'autoToggle':t['afterAuto']['auto']!=t['before']['auto'],
  'classSwitch':t['afterCls']['cls']=='mage','advSelect':t['afterAdv']['advSel']==1,
- 'skillInvest':t['afterSkill']['skillLv']==t['skillBefore']['skillLv']+1 and t['afterSkill']['sp']==t['skillBefore']['sp']-1}
+ 'skillInvest':t['afterSkill']['skillLv']==t['skillBefore']['skillLv']+1 and t['afterSkill']['sp']==t['skillBefore']['sp']-1,
+ 'skillReset':t['afterReset']['sp']==25}
 out={'viewports':res,'checks':checks,'notTested':['Design Freeze 독립 검증기 (보안 차단)','실기기 Android Chrome 주소창/회전','실게임·세이브 연동','원본 에셋 해시 재확인']}
 (OUT/'g2-qa-result.json').write_text(json.dumps(out,ensure_ascii=False,indent=1))
 print(json.dumps(checks,ensure_ascii=False,indent=1))

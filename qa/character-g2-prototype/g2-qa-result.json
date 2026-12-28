@@ -55,189 +55,13 @@
     "skill": {
      "tab": "skill",
      "hudBottom": 62,
-     "modalTop": 70,
+     "modalTop": 64,
      "hudVisible": true,
      "overlap": 0,
      "overflowX": 0,
      "broken": 0,
-     "smallBtns": [
-      {
-       "text": "AMAX3/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "PMAX3/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "AMAX3/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "AMAX3/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "PMAX3/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "AMAX3/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "AMAX3/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "PMAX3/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "A2/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "A0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "P1/3",
-       "w": 36,
-       "h": 54,
-       "hit": true,
-       "inVp": true
-      },
-      {
-       "text": "A2/3",
-       "w": 36,
-       "h": 54,
-       "hit": true,
-       "inVp": true
-      },
-      {
-       "text": "A0/3",
-       "w": 36,
-       "h": 54,
-       "hit": true,
-       "inVp": true
-      },
-      {
-       "text": "P1/3",
-       "w": 36,
-       "h": 54,
-       "hit": true,
-       "inVp": true
-      },
-      {
-       "text": "A0/3",
-       "w": 36,
-       "h": 54,
-       "hit": true,
-       "inVp": true
-      },
-      {
-       "text": "A0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "P0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "A0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "A0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "P0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "★0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "★0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "★0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "★0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      },
-      {
-       "text": "★0/3",
-       "w": 36,
-       "h": 54,
-       "hit": false,
-       "inVp": true
-      }
-     ],
-     "btnCount": 32,
+     "smallBtns": [],
+     "btnCount": 19,
      "nav": [
       "모험",
       "캐릭터",
@@ -247,56 +71,215 @@
       "설정"
      ],
      "navOn": "캐릭터",
-     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\n기본\nT1\nT2\nT3\n각성\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n0/3\nA\n0/3\nP\n0/3\nA\n0/3\nA\n0/3\nP\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n초기화\n강화하기 SP 1",
-     "bodyScrollH": 294,
-     "bodyClientH": 294,
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 324,
+     "bodyClientH": 324,
      "overflow": 0,
      "tree": {
-      "scrollHeight": 340,
-      "clientHeight": 90,
-      "overflow": 250
+      "scrollHeight": 344,
+      "clientHeight": 186,
+      "overflow": 158
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 172
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 344,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 70,
+        "nodeMinH": 96,
+        "treeH": 186,
+        "treeOverflow": 158,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 172
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 452,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 70,
+        "nodeMinH": 96,
+        "treeH": 186,
+        "treeOverflow": 266,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 172
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 268,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 70,
+        "nodeMinH": 112,
+        "treeH": 186,
+        "treeOverflow": 82,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
      },
      "skill": {
       "r01": {
-       "name": "새벽 의지",
-       "badge": "SP 1 · 보유 25",
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
        "intersect": 0,
-       "nameW": 141.03125,
-       "badgeRight": 279,
-       "cardRight": 290
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 172
       },
       "r02": {
-       "padTop": 18,
-       "padBottom": 18,
-       "canvasH": 340,
-       "lines": 20,
+       "padTop": 16,
+       "padBottom": 16,
+       "canvasH": 344,
+       "lines": 8,
        "linesOutside": 0
       },
       "r03": {
-       "nodes": 25,
-       "gradients": 13,
-       "maxRibbons": 8,
-       "ranks": 25,
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
        "lockEmoji": false,
-       "pngIcons": 25,
-       "pngComplete": 25,
+       "pngIcons": 9,
+       "pngComplete": 9,
        "pngNatural": [
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
         256,
         256,
         256,
@@ -310,16 +293,23 @@
        "nodeSvg": 0,
        "rankOverlap": 0,
        "lockedOpaque": true,
-       "tierRail": 5,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 70,
+       "nodeMinH": 96,
+       "treeH": 186,
+       "treeOverflow": 158,
        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
       },
       "r04": {
-       "headH": 52,
+       "headH": 44,
        "presetH": 44,
-       "presetW": 82.546875,
+       "presetW": 49.125,
        "ctaH": 44,
-       "ctaW": 148.15625,
-       "ctaBottomGap": 18
+       "ctaW": 116,
+       "ctaBottomGap": 2
       }
      }
     }
@@ -381,13 +371,13 @@
     "skill": {
      "tab": "skill",
      "hudBottom": 62,
-     "modalTop": 70,
+     "modalTop": 64,
      "hudVisible": true,
      "overlap": 0,
      "overflowX": 0,
      "broken": 0,
      "smallBtns": [],
-     "btnCount": 32,
+     "btnCount": 19,
      "nav": [
       "모험",
       "캐릭터",
@@ -397,56 +387,215 @@
       "설정"
      ],
      "navOn": "캐릭터",
-     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\n기본\nT1\nT2\nT3\n각성\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n0/3\nA\n0/3\nP\n0/3\nA\n0/3\nA\n0/3\nP\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n초기화\n강화하기 SP 1",
-     "bodyScrollH": 466,
-     "bodyClientH": 466,
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 496,
+     "bodyClientH": 496,
      "overflow": 0,
      "tree": {
-      "scrollHeight": 340,
-      "clientHeight": 262,
-      "overflow": 78
+      "scrollHeight": 358,
+      "clientHeight": 358,
+      "overflow": 0
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 212
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 358,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 83,
+        "nodeMinH": 96,
+        "treeH": 358,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 212
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 452,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 83,
+        "nodeMinH": 96,
+        "treeH": 358,
+        "treeOverflow": 94,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 212
+       },
+       "r02": {
+        "padTop": 53,
+        "padBottom": 53,
+        "canvasH": 358,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 83,
+        "nodeMinH": 112,
+        "treeH": 358,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
      },
      "skill": {
       "r01": {
-       "name": "새벽 의지",
-       "badge": "SP 1 · 보유 25",
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
        "intersect": 0,
-       "nameW": 181.03125,
-       "badgeRight": 319,
-       "cardRight": 330
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 212
       },
       "r02": {
-       "padTop": 18,
-       "padBottom": 18,
-       "canvasH": 340,
-       "lines": 20,
+       "padTop": 16,
+       "padBottom": 16,
+       "canvasH": 358,
+       "lines": 8,
        "linesOutside": 0
       },
       "r03": {
-       "nodes": 25,
-       "gradients": 13,
-       "maxRibbons": 8,
-       "ranks": 25,
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
        "lockEmoji": false,
-       "pngIcons": 25,
-       "pngComplete": 25,
+       "pngIcons": 9,
+       "pngComplete": 9,
        "pngNatural": [
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
         256,
         256,
         256,
@@ -460,16 +609,23 @@
        "nodeSvg": 0,
        "rankOverlap": 0,
        "lockedOpaque": true,
-       "tierRail": 5,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 83,
+       "nodeMinH": 96,
+       "treeH": 358,
+       "treeOverflow": 0,
        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
       },
       "r04": {
-       "headH": 52,
+       "headH": 44,
        "presetH": 44,
-       "presetW": 82.546875,
+       "presetW": 49.125,
        "ctaH": 44,
-       "ctaW": 171.5,
-       "ctaBottomGap": 18
+       "ctaW": 116,
+       "ctaBottomGap": 2
       }
      }
     }
@@ -531,13 +687,13 @@
     "skill": {
      "tab": "skill",
      "hudBottom": 62,
-     "modalTop": 70,
+     "modalTop": 64,
      "hudVisible": true,
      "overlap": 0,
      "overflowX": 0,
      "broken": 0,
      "smallBtns": [],
-     "btnCount": 32,
+     "btnCount": 19,
      "nav": [
       "모험",
       "캐릭터",
@@ -547,56 +703,215 @@
       "설정"
      ],
      "navOn": "캐릭터",
-     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\n기본\nT1\nT2\nT3\n각성\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n0/3\nA\n0/3\nP\n0/3\nA\n0/3\nA\n0/3\nP\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n초기화\n강화하기 SP 1",
-     "bodyScrollH": 446,
-     "bodyClientH": 446,
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 476,
+     "bodyClientH": 476,
      "overflow": 0,
      "tree": {
-      "scrollHeight": 340,
-      "clientHeight": 242,
-      "overflow": 98
+      "scrollHeight": 344,
+      "clientHeight": 338,
+      "overflow": 6
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 344,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 93,
+        "nodeMinH": 96,
+        "treeH": 338,
+        "treeOverflow": 6,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 452,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 93,
+        "nodeMinH": 96,
+        "treeH": 338,
+        "treeOverflow": 114,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 43,
+        "padBottom": 43,
+        "canvasH": 338,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 93,
+        "nodeMinH": 112,
+        "treeH": 338,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
      },
      "skill": {
       "r01": {
-       "name": "새벽 의지",
-       "badge": "SP 1 · 보유 25",
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
        "intersect": 0,
-       "nameW": 211.03125,
-       "badgeRight": 349,
-       "cardRight": 360
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 242
       },
       "r02": {
-       "padTop": 18,
-       "padBottom": 18,
-       "canvasH": 340,
-       "lines": 20,
+       "padTop": 16,
+       "padBottom": 16,
+       "canvasH": 344,
+       "lines": 8,
        "linesOutside": 0
       },
       "r03": {
-       "nodes": 25,
-       "gradients": 13,
-       "maxRibbons": 8,
-       "ranks": 25,
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
        "lockEmoji": false,
-       "pngIcons": 25,
-       "pngComplete": 25,
+       "pngIcons": 9,
+       "pngComplete": 9,
        "pngNatural": [
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
         256,
         256,
         256,
@@ -610,16 +925,23 @@
        "nodeSvg": 0,
        "rankOverlap": 0,
        "lockedOpaque": true,
-       "tierRail": 5,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 93,
+       "nodeMinH": 96,
+       "treeH": 338,
+       "treeOverflow": 6,
        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
       },
       "r04": {
-       "headH": 52,
+       "headH": 44,
        "presetH": 44,
-       "presetW": 82.546875,
+       "presetW": 49.125,
        "ctaH": 44,
-       "ctaW": 189,
-       "ctaBottomGap": 18
+       "ctaW": 116,
+       "ctaBottomGap": 2
       }
      }
     }
@@ -681,13 +1003,13 @@
     "skill": {
      "tab": "skill",
      "hudBottom": 62,
-     "modalTop": 70,
+     "modalTop": 64,
      "hudVisible": true,
      "overlap": 0,
      "overflowX": 0,
      "broken": 0,
      "smallBtns": [],
-     "btnCount": 32,
+     "btnCount": 19,
      "nav": [
       "모험",
       "캐릭터",
@@ -697,56 +1019,215 @@
       "설정"
      ],
      "navOn": "캐릭터",
-     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\n기본\nT1\nT2\nT3\n각성\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n0/3\nA\n0/3\nP\n0/3\nA\n0/3\nA\n0/3\nP\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n초기화\n강화하기 SP 1",
-     "bodyScrollH": 570,
-     "bodyClientH": 570,
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 600,
+     "bodyClientH": 600,
      "overflow": 0,
      "tree": {
-      "scrollHeight": 366,
-      "clientHeight": 366,
+      "scrollHeight": 462,
+      "clientHeight": 462,
       "overflow": 0
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 59,
+        "padBottom": 59,
+        "canvasH": 462,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 93,
+        "nodeMinH": 96,
+        "treeH": 462,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 462,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 93,
+        "nodeMinH": 96,
+        "treeH": 462,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 105,
+        "padBottom": 105,
+        "canvasH": 462,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 93,
+        "nodeMinH": 112,
+        "treeH": 462,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
      },
      "skill": {
       "r01": {
-       "name": "새벽 의지",
-       "badge": "SP 1 · 보유 25",
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
        "intersect": 0,
-       "nameW": 211.03125,
-       "badgeRight": 349,
-       "cardRight": 360
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 242
       },
       "r02": {
-       "padTop": 18,
-       "padBottom": 18,
-       "canvasH": 366,
-       "lines": 20,
+       "padTop": 59,
+       "padBottom": 59,
+       "canvasH": 462,
+       "lines": 8,
        "linesOutside": 0
       },
       "r03": {
-       "nodes": 25,
-       "gradients": 13,
-       "maxRibbons": 8,
-       "ranks": 25,
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
        "lockEmoji": false,
-       "pngIcons": 25,
-       "pngComplete": 25,
+       "pngIcons": 9,
+       "pngComplete": 9,
        "pngNatural": [
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
         256,
         256,
         256,
@@ -760,16 +1241,23 @@
        "nodeSvg": 0,
        "rankOverlap": 0,
        "lockedOpaque": true,
-       "tierRail": 5,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 93,
+       "nodeMinH": 96,
+       "treeH": 462,
+       "treeOverflow": 0,
        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
       },
       "r04": {
-       "headH": 52,
+       "headH": 44,
        "presetH": 44,
-       "presetW": 82.546875,
+       "presetW": 49.125,
        "ctaH": 44,
-       "ctaW": 189,
-       "ctaBottomGap": 18
+       "ctaW": 116,
+       "ctaBottomGap": 2
       }
      }
     }
@@ -831,13 +1319,13 @@
     "skill": {
      "tab": "skill",
      "hudBottom": 62,
-     "modalTop": 70,
+     "modalTop": 64,
      "hudVisible": true,
      "overlap": 0,
      "overflowX": 0,
      "broken": 0,
      "smallBtns": [],
-     "btnCount": 32,
+     "btnCount": 19,
      "nav": [
       "모험",
       "캐릭터",
@@ -847,56 +1335,215 @@
       "설정"
      ],
      "navOn": "캐릭터",
-     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\n기본\nT1\nT2\nT3\n각성\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n0/3\nA\n0/3\nP\n0/3\nA\n0/3\nA\n0/3\nP\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n초기화\n강화하기 SP 1",
-     "bodyScrollH": 641,
-     "bodyClientH": 641,
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 671,
+     "bodyClientH": 671,
      "overflow": 0,
      "tree": {
-      "scrollHeight": 437,
-      "clientHeight": 437,
+      "scrollHeight": 533,
+      "clientHeight": 533,
       "overflow": 0
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 264
+       },
+       "r02": {
+        "padTop": 95,
+        "padBottom": 94,
+        "canvasH": 533,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 100,
+        "nodeMinH": 96,
+        "treeH": 533,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 264
+       },
+       "r02": {
+        "padTop": 33,
+        "padBottom": 32,
+        "canvasH": 533,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 100,
+        "nodeMinH": 96,
+        "treeH": 533,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 264
+       },
+       "r02": {
+        "padTop": 141,
+        "padBottom": 140,
+        "canvasH": 533,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 100,
+        "nodeMinH": 112,
+        "treeH": 533,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
      },
      "skill": {
       "r01": {
-       "name": "새벽 의지",
-       "badge": "SP 1 · 보유 25",
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
        "intersect": 0,
-       "nameW": 233.03125,
-       "badgeRight": 371,
-       "cardRight": 382
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 264
       },
       "r02": {
-       "padTop": 18,
-       "padBottom": 18,
-       "canvasH": 437,
-       "lines": 20,
+       "padTop": 95,
+       "padBottom": 94,
+       "canvasH": 533,
+       "lines": 8,
        "linesOutside": 0
       },
       "r03": {
-       "nodes": 25,
-       "gradients": 13,
-       "maxRibbons": 8,
-       "ranks": 25,
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
        "lockEmoji": false,
-       "pngIcons": 25,
-       "pngComplete": 25,
+       "pngIcons": 9,
+       "pngComplete": 9,
        "pngNatural": [
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
         256,
         256,
         256,
@@ -910,16 +1557,23 @@
        "nodeSvg": 0,
        "rankOverlap": 0,
        "lockedOpaque": true,
-       "tierRail": 5,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 100,
+       "nodeMinH": 96,
+       "treeH": 533,
+       "treeOverflow": 0,
        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
       },
       "r04": {
-       "headH": 52,
+       "headH": 44,
        "presetH": 44,
-       "presetW": 82.546875,
+       "presetW": 49.125,
        "ctaH": 44,
-       "ctaW": 201.828125,
-       "ctaBottomGap": 18
+       "ctaW": 116,
+       "ctaBottomGap": 2
       }
      }
     }
@@ -981,13 +1635,13 @@
     "skill": {
      "tab": "skill",
      "hudBottom": 62,
-     "modalTop": 70,
+     "modalTop": 64,
      "hudVisible": true,
      "overlap": 0,
      "overflowX": 0,
      "broken": 0,
      "smallBtns": [],
-     "btnCount": 32,
+     "btnCount": 19,
      "nav": [
       "모험",
       "캐릭터",
@@ -997,56 +1651,215 @@
       "설정"
      ],
      "navOn": "캐릭터",
-     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\n기본\nT1\nT2\nT3\n각성\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n0/3\nA\n0/3\nP\n0/3\nA\n0/3\nA\n0/3\nP\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n초기화\n강화하기 SP 1",
-     "bodyScrollH": 658,
-     "bodyClientH": 658,
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 688,
+     "bodyClientH": 688,
      "overflow": 0,
      "tree": {
-      "scrollHeight": 454,
-      "clientHeight": 454,
+      "scrollHeight": 550,
+      "clientHeight": 550,
       "overflow": 0
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 282
+       },
+       "r02": {
+        "padTop": 103,
+        "padBottom": 103,
+        "canvasH": 550,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 106,
+        "nodeMinH": 96,
+        "treeH": 550,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 282
+       },
+       "r02": {
+        "padTop": 41,
+        "padBottom": 41,
+        "canvasH": 550,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 106,
+        "nodeMinH": 96,
+        "treeH": 550,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 282
+       },
+       "r02": {
+        "padTop": 149,
+        "padBottom": 149,
+        "canvasH": 550,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 106,
+        "nodeMinH": 112,
+        "treeH": 550,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
      },
      "skill": {
       "r01": {
-       "name": "새벽 의지",
-       "badge": "SP 1 · 보유 25",
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
        "intersect": 0,
-       "nameW": 251.03125,
-       "badgeRight": 389,
-       "cardRight": 400
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 282
       },
       "r02": {
-       "padTop": 18,
-       "padBottom": 18,
-       "canvasH": 454,
-       "lines": 20,
+       "padTop": 103,
+       "padBottom": 103,
+       "canvasH": 550,
+       "lines": 8,
        "linesOutside": 0
       },
       "r03": {
-       "nodes": 25,
-       "gradients": 13,
-       "maxRibbons": 8,
-       "ranks": 25,
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
        "lockEmoji": false,
-       "pngIcons": 25,
-       "pngComplete": 25,
+       "pngIcons": 9,
+       "pngComplete": 9,
        "pngNatural": [
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
         256,
         256,
         256,
@@ -1060,16 +1873,23 @@
        "nodeSvg": 0,
        "rankOverlap": 0,
        "lockedOpaque": true,
-       "tierRail": 5,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 106,
+       "nodeMinH": 96,
+       "treeH": 550,
+       "treeOverflow": 0,
        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
       },
       "r04": {
-       "headH": 52,
+       "headH": 44,
        "presetH": 44,
-       "presetW": 82.546875,
+       "presetW": 49.125,
        "ctaH": 44,
-       "ctaW": 212.328125,
-       "ctaBottomGap": 18
+       "ctaW": 116,
+       "ctaBottomGap": 2
       }
      }
     }
@@ -1131,13 +1951,13 @@
     "skill": {
      "tab": "skill",
      "hudBottom": 0,
-     "modalTop": 6,
+     "modalTop": 8,
      "hudVisible": false,
      "overlap": 0,
      "overflowX": 0,
      "broken": 0,
      "smallBtns": [],
-     "btnCount": 32,
+     "btnCount": 19,
      "nav": [
       "모험",
       "캐릭터",
@@ -1147,56 +1967,215 @@
       "설정"
      ],
      "navOn": "캐릭터",
-     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\n기본\nT1\nT2\nT3\n각성\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\nMAX\n3/3\nA\nMAX\n3/3\nP\nMAX\n3/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n2/3\nA\n0/3\nP\n1/3\nA\n0/3\nA\n0/3\nP\n0/3\nA\n0/3\nA\n0/3\nP\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n★\n0/3\n초기화\n강화하기 SP 1",
-     "bodyScrollH": 180,
-     "bodyClientH": 180,
-     "overflow": 0,
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 206,
+     "bodyClientH": 202,
+     "overflow": 4,
      "tree": {
-      "scrollHeight": 340,
-      "clientHeight": 4,
-      "overflow": 336
+      "scrollHeight": 344,
+      "clientHeight": 62,
+      "overflow": 282
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 261.34375,
+        "cardRight": 602
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 344,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 182,
+        "nodeMinH": 96,
+        "treeH": 62,
+        "treeOverflow": 282,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": -2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 261.34375,
+        "cardRight": 602
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 452,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 182,
+        "nodeMinH": 96,
+        "treeH": 62,
+        "treeOverflow": 390,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": -2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 261.34375,
+        "cardRight": 602
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 268,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 182,
+        "nodeMinH": 112,
+        "treeH": 62,
+        "treeOverflow": 206,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": -2
+       }
+      }
      },
      "skill": {
       "r01": {
-       "name": "새벽 의지",
-       "badge": "SP 1 · 보유 25",
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
        "intersect": 0,
-       "nameW": 477.03125,
-       "badgeRight": 709,
-       "cardRight": 720
+       "nameW": 23.921875,
+       "badgeRight": 261.34375,
+       "cardRight": 602
       },
       "r02": {
-       "padTop": 18,
-       "padBottom": 18,
-       "canvasH": 340,
-       "lines": 20,
+       "padTop": 16,
+       "padBottom": 16,
+       "canvasH": 344,
+       "lines": 8,
        "linesOutside": 0
       },
       "r03": {
-       "nodes": 25,
-       "gradients": 13,
-       "maxRibbons": 8,
-       "ranks": 25,
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
        "lockEmoji": false,
-       "pngIcons": 25,
-       "pngComplete": 25,
+       "pngIcons": 9,
+       "pngComplete": 9,
        "pngNatural": [
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
-        256,
         256,
         256,
         256,
@@ -1210,16 +2189,23 @@
        "nodeSvg": 0,
        "rankOverlap": 0,
        "lockedOpaque": true,
-       "tierRail": 5,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 182,
+       "nodeMinH": 96,
+       "treeH": 62,
+       "treeOverflow": 282,
        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
       },
       "r04": {
-       "headH": 46,
+       "headH": 44,
        "presetH": 44,
-       "presetW": 82.546875,
+       "presetW": 49.125,
        "ctaH": 44,
-       "ctaW": 344.171875,
-       "ctaBottomGap": 16
+       "ctaW": 116,
+       "ctaBottomGap": -2
       }
      }
     }
@@ -1249,7 +2235,7 @@
     },
     "cls": "swordsman",
     "advSel": 2,
-    "skillLv": 1,
+    "skillLv": 2,
     "tab": "stats"
    },
    "popup": {
@@ -1279,7 +2265,7 @@
     },
     "cls": "swordsman",
     "advSel": 2,
-    "skillLv": 1,
+    "skillLv": 2,
     "tab": "stats"
    },
    "afterAwaken": {
@@ -1304,7 +2290,7 @@
     },
     "cls": "swordsman",
     "advSel": 2,
-    "skillLv": 1,
+    "skillLv": 2,
     "tab": "stats"
    },
    "afterExchange": {
@@ -1329,7 +2315,7 @@
     },
     "cls": "swordsman",
     "advSel": 2,
-    "skillLv": 1,
+    "skillLv": 2,
     "tab": "stats"
    },
    "afterIdle": {
@@ -1354,7 +2340,7 @@
     },
     "cls": "swordsman",
     "advSel": 2,
-    "skillLv": 1,
+    "skillLv": 2,
     "tab": "stats"
    },
    "afterAuto": {
@@ -1379,7 +2365,7 @@
     },
     "cls": "swordsman",
     "advSel": 2,
-    "skillLv": 1,
+    "skillLv": 2,
     "tab": "stats"
    },
    "afterCls": {
@@ -1404,7 +2390,7 @@
     },
     "cls": "mage",
     "advSel": 2,
-    "skillLv": 1,
+    "skillLv": 2,
     "tab": "class"
    },
    "afterAdv": {
@@ -1429,7 +2415,7 @@
     },
     "cls": "mage",
     "advSel": 1,
-    "skillLv": 1,
+    "skillLv": 2,
     "tab": "class"
    },
    "skillBefore": {
@@ -1454,50 +2440,35 @@
     },
     "cls": "mage",
     "advSel": 1,
-    "skillLv": 1,
+    "skillLv": 2,
     "tab": "skill"
    },
    "skillMeasure": {
     "r01": {
-     "name": "새벽 의지",
-     "badge": "SP 1 · 보유 24",
+     "name": "별빛",
+     "badge": "SP 24/28",
+     "spChips": 1,
      "intersect": 0,
-     "nameW": 211.03125,
-     "badgeRight": 349,
-     "cardRight": 360
+     "nameW": 23.921875,
+     "badgeRight": 167.34375,
+     "cardRight": 242
     },
     "r02": {
-     "padTop": 18,
-     "padBottom": 18,
-     "canvasH": 366,
-     "lines": 20,
+     "padTop": 59,
+     "padBottom": 59,
+     "canvasH": 462,
+     "lines": 8,
      "linesOutside": 0
     },
     "r03": {
-     "nodes": 25,
-     "gradients": 13,
-     "maxRibbons": 8,
-     "ranks": 25,
+     "nodes": 9,
+     "gradients": 7,
+     "maxRibbons": 6,
+     "ranks": 9,
      "lockEmoji": false,
-     "pngIcons": 25,
-     "pngComplete": 25,
+     "pngIcons": 9,
+     "pngComplete": 9,
      "pngNatural": [
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
-      256,
       256,
       256,
       256,
@@ -1511,16 +2482,23 @@
      "nodeSvg": 0,
      "rankOverlap": 0,
      "lockedOpaque": true,
-     "tierRail": 5,
+     "tierRail": 0,
+     "subtabs": 3,
+     "kind": "active",
+     "iconMin": 56,
+     "nodeMinW": 93,
+     "nodeMinH": 96,
+     "treeH": 462,
+     "treeOverflow": 0,
      "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
     },
     "r04": {
-     "headH": 52,
+     "headH": 44,
      "presetH": 44,
-     "presetW": 82.546875,
+     "presetW": 49.125,
      "ctaH": 44,
-     "ctaW": 189,
-     "ctaBottomGap": 18
+     "ctaW": 116,
+     "ctaBottomGap": 2
     }
    },
    "armed": "정말 투자?",
@@ -1546,7 +2524,32 @@
     },
     "cls": "mage",
     "advSel": 1,
-    "skillLv": 2,
+    "skillLv": 3,
+    "tab": "skill"
+   },
+   "afterReset": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 25,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "mage",
+    "advSel": 1,
+    "skillLv": 0,
     "tab": "skill"
    },
    "errors": []
@@ -1565,7 +2568,10 @@
    "r01": true,
    "r02": true,
    "r03": true,
-   "r04": true
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
   },
   "360x740": {
    "overflow0": true,
@@ -1579,7 +2585,10 @@
    "r01": true,
    "r02": true,
    "r03": true,
-   "r04": true
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
   },
   "390x720": {
    "overflow0": true,
@@ -1593,7 +2602,10 @@
    "r01": true,
    "r02": true,
    "r03": true,
-   "r04": true
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
   },
   "390x844": {
    "overflow0": true,
@@ -1607,7 +2619,10 @@
    "r01": true,
    "r02": true,
    "r03": true,
-   "r04": true
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
   },
   "412x915": {
    "overflow0": true,
@@ -1621,7 +2636,10 @@
    "r01": true,
    "r02": true,
    "r03": true,
-   "r04": true
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
   },
   "430x932": {
    "overflow0": true,
@@ -1635,7 +2653,10 @@
    "r01": true,
    "r02": true,
    "r03": true,
-   "r04": true
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
   },
   "844x390": {
    "overflow0": true,
@@ -1649,7 +2670,10 @@
    "r01": true,
    "r02": true,
    "r03": true,
-   "r04": true
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
   },
   "transitions": {
    "gearEnhance": true,
@@ -1659,7 +2683,8 @@
    "autoToggle": true,
    "classSwitch": true,
    "advSelect": true,
-   "skillInvest": true
+   "skillInvest": true,
+   "skillReset": true
   }
  },
  "notTested": [

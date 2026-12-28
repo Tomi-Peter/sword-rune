@@ -1,16 +1,21 @@
-# 캐릭터 G2 3탭 격리 프로토타입 QA 결과 (2026-12-28, 재제출)
+# 캐릭터 G2 스킬 탭 서브탭 개선 QA 결과 (2026-12-28, 재제출)
 
-- 단일 경로: `qa/character-g2-prototype/execution.html` (이전 보고의 구버전 경로 링크 오류를 인정하고 단일화함)
-- 기준: 확정 목업 7d18de3, art/skills-b-v1 bc8c248 icons/skill-01~25.png 그대로 사용. 임의 SVG/글자 박스/임시 아이콘 0.
-- 390×844 무스크롤 실측:
-- stats: scrollHeight 570 / clientHeight 570 / overflow 0
-- class: scrollHeight 570 / clientHeight 570 / overflow 0
-- skill: scrollHeight 570 / clientHeight 570 / overflow 0
-- 스킬 treeWrap: scrollHeight 366 / clientHeight 366 / overflow 0 (5티어×5노드 한 화면 배치)
-- 스킬 아이콘 PNG: complete && naturalWidth>0 25/25, naturalWidth [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256]
-- CSS L81 중괄호 오타 수정: `.treeWrap{...;scrollbar-width:thin;-webkit-overflow-scrolling:touch}`
-- 하드코딩 제거: 직업 요약은 charStats() 실제 계산(전투력·공·방·체), 장비 강화 시 atk 47→49, def 155→161, hp 640→666, power 5980→6100 연동 검증.
-- R-01 SP 칩 교집합 0, R-02 여백 18px·연결선 이탈 0, R-03 PNG 25/25·MAX·n/max 겹침 0, R-04 헤더·버튼 44px 이상.
-- 검증: 해상도 7종 실제 터치 전 체크 PASS, 콘솔 오류 0, 깨진 이미지 0, 상태 전이 수치 일치. 390×844 캡처 3장은 SVG 임베드로 GitHub에 함께 등록.
-- NOT_TESTED: Design Freeze 독립 검증기(보안 차단), 실기기 Android Chrome 주소창/회전, 실게임·세이브 연동, 원본 해시 재확인, 목업 PNG 직접 픽셀 대조.
-- gh-pages 배포·실게임 통합 없음, 라이브 r134 무변경.
+- 단일 경로: `qa/character-g2-prototype/execution.html`
+- 기준 후보: `91c9d76`에서 스킬 탭만 개선. 능력치·직업 탭 무변경, 실게임 통합·gh-pages 배포 없음, 라이브 r134 무변경.
+- 서브탭 분리: 액티브 9개, 패시브 11개, 각성 5개, 기존 25종 전부 유지. 5×5 격자 폐기.
+- 아이콘: `art/skills-b-v1` bc8c248 PNG 25/25 complete && naturalWidth>0 (전부 256), 표시 아이콘 액티브·패시브 56px, 각성 64px, 노드 터치 44px 이상.
+- 스킬 창 확대: 390×844 treeWrap 366px → 462px. SP 배지는 상단 1개로 통합, 상세는 1줄 컴팩트 바, 초기화는 상단 우측, 하단은 `강화하기 SP 1` 단일 CTA.
+- 390×844 실측: 액티브 treeWrap 462px/overflow 0, 패시브 462px/overflow 0, 각성 462px/overflow 0. 본문 scrollHeight 600/clientHeight 600/overflow 0.
+- 해상도별 treeWrap:
+- 320x568: active tree 186px/overflow 158, passive tree 186px/overflow 266, awaken tree 186px/overflow 82
+- 360x740: active tree 358px/overflow 0, passive tree 358px/overflow 94, awaken tree 358px/overflow 0
+- 390x720: active tree 338px/overflow 6, passive tree 338px/overflow 114, awaken tree 338px/overflow 0
+- 390x844: active tree 462px/overflow 0, passive tree 462px/overflow 0, awaken tree 462px/overflow 0
+- 412x915: active tree 533px/overflow 0, passive tree 533px/overflow 0, awaken tree 533px/overflow 0
+- 430x932: active tree 550px/overflow 0, passive tree 550px/overflow 0, awaken tree 550px/overflow 0
+- 844x390: active tree 62px/overflow 282, passive tree 62px/overflow 390, awaken tree 62px/overflow 206
+- R-01: SP 칩 1개, 스킬명 교집합 0. R-02: 노드 상하 여백 16px 이상, 연결선 이탈 0. R-03: PNG 25/25, SVG 노드 0, MAX 리본·n/max 겹침 0, 잠김 불투명. R-04: 헤더·프리셋·초기화·CTA 44px 이상.
+- 검증: 해상도 7종 실제 터치 전 체크 PASS, 콘솔 오류 0, 깨진 이미지 0. 상태 전이: 장비 강화 atk/def/hp/power 연동, 각성, SP 교환, 방치 보상, 자동사냥, 직업 전환, 전직 선택, 스킬 투자, 스킬 초기화 전부 수치 일치 ({'gearEnhance': True, 'awaken': True, 'exchange': True, 'idle': True, 'autoToggle': True, 'classSwitch': True, 'advSelect': True, 'skillInvest': True, 'skillReset': True}).
+- 캡처: 390×844 액티브·패시브·각성 캡처를 SVG 임베드로 GitHub에 함께 등록.
+- NOT_TESTED: Design Freeze 독립 검증기(보안 차단), 실기기 Android Chrome 주소창/회전, 실게임·세이브 연동, 원본 에셋 해시 재확인, 목업 PNG 직접 픽셀 대조.
+- 작은 화면·가로 화면에서는 트리 내부 스크롤이 발생할 수 있음. 무스크롤 보장은 390×844 기준.
