@@ -325,3 +325,5 @@
 @media (max-height:500px) and (min-width:600px){.heroG3 .g3Body:has(.conceptBottom){grid-template-rows:36px 36px 30px minmax(0,1fr)}}
 .heroG3 .conceptBottom{flex-basis:44px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:44px}
 @media (max-height:500px){.heroG3 .conceptBottom{flex-basis:40px;grid-template-rows:40px}}
+.heroG3 .skillOneLine{flex-basis:44px;height:44px;white-space:normal;line-height:1.25;border-radius:12px}
+.heroG3 .skillOneLine span{overflow:visible;text-overflow:clip}
