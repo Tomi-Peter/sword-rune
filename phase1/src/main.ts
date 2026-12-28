@@ -834,7 +834,8 @@ class GameScene extends Phaser.Scene {
     const st = classStats(this.save.level, this.classDef(), this.equipBonus(), this.passiveBonus(),
       !!this.save.advanced[this.save.classId], setBonusFor(this.setCounts()),
       !!this.save.advanced2[this.save.classId], specializationBonus(this.save.specialization));
-    st.hp = Math.min(this.save.hp, st.maxHp); st.mp = Math.min(this.save.mp, st.maxMp);
+    this.save.hp = Math.min(this.save.hp, st.maxHp); this.save.mp = Math.min(this.save.mp, st.maxMp);
+    st.hp = this.save.hp; st.mp = this.save.mp;
     return st;
   }
   skillPoints(): { total: number; spent: number; available: number } {
@@ -3775,8 +3776,7 @@ class GameScene extends Phaser.Scene {
             <div class="expbar"><i style="width:${expPct.toFixed(1)}%"></i></div>
             <div class="expTxt">경험치 ${this.save.level >= MAX_LEVEL ? 'MAX' : `${fmtNum(this.save.exp)} / ${fmtNum(expNeed)}`}</div>
           </div></div>
-        <div class="secT">능력치</div>
-        <div class="statGrid6">
+        <div class="statGrid6" style="margin-top:5px">
           ${stat('HP', `${fmtNum(this.save.hp)}/${fmtNum(s.maxHp)}`)}${stat('MP', `${fmtNum(this.save.mp)}/${fmtNum(s.maxMp)}`)}${stat('공격', fmtNum(s.atk))}
           ${stat('방어', fmtNum(s.def))}${stat('속도', fmtNum(s.spd))}${stat('치명타', `${Math.round(s.critRate * 100)}%`)}
         </div>
@@ -3785,7 +3785,7 @@ class GameScene extends Phaser.Scene {
         <div class="growthGrid">
           <div class="card wideRow"><div><div class="t">별빛 각성 ${awnRank}랭크</div>
             <div class="d">SP ${pts.available}/${pts.total} · Lv.100부터</div></div>
-            <button class="g3Btn gold" id="awakenEntry">각성</button></div>
+            <button class="g3Btn gold" id="awakenEntry" ${this.save.level >= 100 ? '' : 'disabled'}>${this.save.level >= 100 ? '각성' : 'Lv.100 필요'}</button></div>
           <div class="card wideRow"><div><div class="t">SP 교환</div>
             <div class="d">1SP → 정수 300 · 보유 ${pts.available}</div></div>
             <button class="g3Btn" id="spExchangeBtn" ${pts.available > 0 ? '' : 'disabled'}>교환</button></div>
@@ -3819,14 +3819,14 @@ class GameScene extends Phaser.Scene {
       const chips = Object.values(CLASSES).map(c =>
         `<button class="chip ${selId === c.id ? 'sel' : ''}" data-pick-class="${c.id}" aria-pressed="${selId === c.id}">${c.name}</button>`).join('');
       const stage = (name: string, badge: string, cls: string, cond: string, icon: string) =>
-        `<button class="advCard" data-adv-card="${name}"><img class="ic2" src="${portraits[selId]}" alt="">
+        `<button class="advCard" data-adv-card="${name}"><span class="stageMark">${icon}</span>
           <span class="nm">${name}</span><span class="badge ${cls}">${badge}</span><span class="cond">${cond}</span></button>`;
       const cards = [
-        stage(sel.name, adv1 ? '완료' : isCurrent ? '현재' : '기본', adv1 ? 'ok' : 'cur', sel.role, ''),
+        stage(sel.name, adv1 ? '완료' : isCurrent ? '현재 직업' : '기본 직업', adv1 ? 'ok' : 'cur', sel.role, '기본'),
         stage(sel.advancedName, adv1 ? (adv2 ? '완료' : '현재') : '잠금', adv1 ? (adv2 ? 'ok' : 'cur') : 'lock',
-          `Lv.${ADVANCE_LEVEL} · 골드 ${ADVANCE_GOLD.toLocaleString()}`, ''),
+          `Lv.${ADVANCE_LEVEL} · 골드 ${ADVANCE_GOLD.toLocaleString()}`, '1차'),
         stage(sel.secondName, adv2 ? '현재' : '잠금', adv2 ? 'cur' : 'lock',
-          `Lv.${SECOND_ADVANCE_LEVEL} · 골드 ${SECOND_ADVANCE_GOLD.toLocaleString()}`, ''),
+          `Lv.${SECOND_ADVANCE_LEVEL} · 골드 ${SECOND_ADVANCE_GOLD.toLocaleString()}`, '2차'),
       ].join('');
       let summary = '', cta = '';
       if (!isCurrent) {
@@ -3861,7 +3861,7 @@ class GameScene extends Phaser.Scene {
       }).join('');
       body = `<div class="chipRow" role="tablist" aria-label="기본 직업">${chips}</div>
         <div class="advGrid">${cards}</div>
-        <div class="card summary"><div style="font-size:13px;font-weight:900;white-space:nowrap">${this.stageNameOf(selId)} · ${sel.role} · 골드 ${fmtNum(this.save.gold)}</div>
+        <div class="card summary"><div style="font-size:13px;font-weight:900;white-space:nowrap">${isCurrent ? '현재' : '전환 대상'} ${this.stageNameOf(selId)} · ${sel.role} · 골드 ${fmtNum(this.save.gold)}</div>
           <div class="chunks" style="margin-top:4px">${summary}</div></div>
         <div class="secT">특화</div><div class="specList">${specs}</div>
         <div class="advBtnRow">
@@ -3989,7 +3989,7 @@ class GameScene extends Phaser.Scene {
         : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
         : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
       body = `<div class="skillSubtabs" role="tablist" aria-label="스킬 분류">${subtabs}</div>
-        <div class="skillOneLine" title="${sel.name} ${sel.lv}/${sel.max}"><b>${sel.name} ${sel.lv}/${sel.max}</b><span>${sel.prereqs.length ? `${sel.locked && sel.lv < 1 ? '선행 필요' : '선행'} ${sel.prereqs.map(pre => `<button class="prereqChip" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}">${pre.kind === 'active' ? '액티브' : '패시브'} ${pre.name} Lv.1 (현재 ${pre.lv})</button>`).join(' ')} · ` : sel.prereqText ? `<span class="prereqNeed">선행 필요: ${sel.prereqText}</span> · ` : ''}현재 ${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}${sel.lv < sel.max ? ` ▸ 다음 ${sel.effect(sel.lv + 1)}` : ''}</span></div>
+        <div class="skillOneLine skillInfo"><b>${sel.name} ${sel.lv}/${sel.max}</b><span class="skillInfoGrid">${sel.prereqs.length || sel.prereqText ? `<span><em>선행</em>${sel.prereqs.length ? sel.prereqs.map(pre => `<button class="prereqChip ${pre.lv >= 1 ? 'met' : 'unmet'}" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}">${pre.lv >= 1 ? '✓' : '✗'} ${pre.kind === 'active' ? '액티브' : '패시브'} ${pre.name} ${pre.lv}/1</button>`).join(' ') : sel.prereqText ? `<span class="prereqNeed">${sel.prereqText}</span>` : ''}</span>` : ''}<span><em>현재</em>${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}</span><span><em>다음</em>${sel.lv < sel.max ? sel.effect(sel.lv + 1) : '최대 강화'}</span></span></div>
         <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap"><span class="spChip treeSpChip">SP ${pts.available} / ${pts.total}</span><div class="treeCanvas">${tierRail}
           <svg class="treeEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
           ${nodeHtml}</div></div>
@@ -4009,7 +4009,7 @@ class GameScene extends Phaser.Scene {
       };
     });
     const awakenEntry = document.getElementById('awakenEntry');
-    if (awakenEntry) awakenEntry.onclick = () => {
+    if (awakenEntry) awakenEntry.onclick = () => { if (this.save.level < 100) { this.toast('별빛 각성은 Lv.100부터 가능합니다'); return; }
       this.heroTab = 'skill'; this.skillKind = 'awaken'; this.skillSel = null; this.showHeroPanel();
     };
     const spBtn = document.getElementById('spExchangeBtn');

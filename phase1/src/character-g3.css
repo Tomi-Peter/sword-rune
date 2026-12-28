@@ -331,3 +331,27 @@
 .heroG3 .skillOneLine{flex-basis:52px;height:52px}
 #modal .heroG3 button.prereqChip{background:#fff3d6!important;border:1.5px solid #b98a2e!important;border-radius:999px!important;box-shadow:none!important;color:#7c2d12!important;padding:2px 8px!important}
 .heroG3 .skillOneLine{flex:0 0 auto;height:auto;min-height:52px;position:relative;z-index:3}
+
+/* QA-034 candidate: compact character menu, single selection ring. */
+.heroG3 .stageMark{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#31497c,#16233f);color:#e9b949;border:1.5px solid #e9b949;font-size:12px;font-weight:900}
+.heroG3 .advCard{height:96px}
+.heroG3 .skillInfo{align-items:flex-start;padding:5px 9px}
+.heroG3 .skillInfoGrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:2px 8px;width:100%}
+.heroG3 .skillInfoGrid>span{min-width:0;overflow-wrap:anywhere}
+.heroG3 .skillInfoGrid em{display:block;font-style:normal;font-size:9.5px;font-weight:900;color:#7a5c1e}
+.heroG3 .conceptTree .treeCanvas{margin-top:4px;min-height:252px}
+.heroG3 .conceptTree.awaken .treeCanvas{min-height:240px}
+.heroG3 .conceptTree.passive .treeCanvas{height:500px;min-height:500px}
+.heroG3 .treeSpChip{margin:4px 0 -26px 6px}
+.heroG3 .treeEdges{opacity:.5}
+#modal .heroG3 button.conceptNode.sel .iconBox{box-shadow:0 0 0 3px #e9b949}
+.heroG3 .conceptNode.learned .iconBox{border-color:#31497c}
+.heroG3 .conceptNode.maxed .iconBox{border-color:#e9b949}
+.heroG3 .conceptBottom{position:relative;z-index:4;background:transparent}
+@media (max-width:380px){.heroG3 .skillInfoGrid{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,.9fr)}}
+.heroG3 .wideRow .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heroG3 .growthGrid .g3Btn{min-width:84px;padding:0 10px}
+.heroG3 .prereqChip{position:relative;min-height:32px}
+.heroG3 .prereqChip::after{content:"";position:absolute;inset:-6px 0}
+#modal .heroG3 button.prereqChip.met{background:#dff2e2!important;border-color:#2e7d4f!important;color:#1d5c38!important}
+#modal .heroG3 button.prereqChip.unmet{background:#ffe4d6!important;border-color:#c2410c!important;color:#7c2d12!important}
