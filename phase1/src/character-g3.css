@@ -474,3 +474,33 @@
 .heroG3 .treeLegend{position:relative;bottom:auto}
 .heroG3 .growthTree .conceptNode .nodeName{max-width:56px}
 .heroG3 .growthTree .tierLabel{left:4px}
+/* layout-v3 unified graph (design layout-v3 8cb1b9e) */
+.heroG3 .v3Toolbar{flex:0 0 22px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.heroG3 .v3Toolbar .treeLegend{position:static;background:none;padding:0;gap:10px;font-size:10.5px;color:#5a4310}
+.heroG3 .v3Sp{font-size:11px;padding:3px 7px;border-radius:999px;background:#29291f;border:1px solid #63543c;color:#e9cf91;white-space:nowrap}
+.heroG3 .growthTree.unified{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.heroG3 .growthTree.unified .treeCanvas{position:relative;margin-top:0;min-height:0}
+.heroG3 .v3Zone{position:absolute;left:4%;width:92%;text-align:center;font-size:11px;font-weight:700;color:#b69b69;pointer-events:none;z-index:1}
+.heroG3 .v3Zone::before,.heroG3 .v3Zone::after{content:"";display:inline-block;width:13%;height:1px;background:#806e4d66;vertical-align:middle;margin:0 5px}
+#modal .heroG3 .growthTree.unified button.conceptNode{transform:translateX(-50%);width:82px;min-height:44px;gap:3px;background:none;border:0;box-shadow:none}
+.heroG3 .growthTree.unified .conceptNode .nodeName{margin-top:0;max-width:80px;max-height:26px;font-size:11px;line-height:13px;font-weight:750;white-space:normal;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;background:none;color:#c9c2ae;padding:0 1px}
+.heroG3 .growthTree.unified .conceptNode .rank{bottom:1px;font-size:10px;line-height:12px;padding:0 4px}
+.heroG3 .growthTree .treeEdges line.hl{stroke:#e9c878;stroke-width:2}
+.heroG3 .skillDetailV2{min-height:64px;padding:4px 7px 6px;border-radius:9px}
+.heroG3 .sdMain{display:flex;flex-direction:column;min-width:0}
+.heroG3 .sdMain b{font-size:14px;line-height:17px}
+.heroG3 .sdMain span{font-size:11px;line-height:14px;color:#c5b89a}
+#modal .heroG3 button.v3CondBtn{min-height:44px;flex:0 0 auto;background:none;border:0;box-shadow:none;color:#e6cf95;font-size:11px;font-weight:700;padding:0;cursor:pointer}
+.heroG3 .v3CondBtn span{display:inline-block;border:1px solid #8b7955;border-radius:999px;padding:4px 7px;white-space:nowrap}
+.heroG3 .v3CondBtn:disabled{opacity:.55;cursor:default}
+.heroG3 .sdEffect{font-size:11px;line-height:14px}
+.heroG3 .conceptBottom{grid-template-columns:1fr 1fr 1.35fr;gap:4px;flex-basis:44px}
+.heroG3 .conceptBottom .g3Btn{height:44px;min-height:44px;font-size:12px}
+.heroG3{position:relative}
+.heroG3 .v3Overlay{position:absolute;inset:0;background:rgba(8,16,13,.82);display:flex;align-items:flex-end;padding:8px;z-index:20}
+.heroG3 .v3Overlay[hidden]{display:none}
+.heroG3 .v3Pop{width:100%;max-height:72%;display:flex;flex-direction:column;gap:5px;padding:8px;border:1px solid #8b7955;border-radius:12px;background:#202b27;color:#e5dfd0}
+.heroG3 .v3PopHead{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:800}
+#modal .heroG3 button.v3PopClose{width:44px;height:44px;background:none;border:0;box-shadow:none;color:#e6cf95;font-size:16px;cursor:pointer}
+.heroG3 .v3PopList{overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:340px){#modal .heroG3 .growthTree.unified button.conceptNode{width:76px}}

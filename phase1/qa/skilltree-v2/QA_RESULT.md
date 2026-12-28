@@ -23,3 +23,11 @@
 - Invest transition: heavy Lv0->1, SP 57->56, auto-equipped (two-tap confirm).
 - Windstep -> bloodoath cross-tab jump PASS at all viewports.
 - Console errors in local QA are asset-pack 404/tunnel only (execution loader preloads production packs); no JS page errors recorded separately. NOT_TESTED: real device, atlas pixel load in sandbox, ChatGPT independent QA, Design Freeze verifier, Actions (pending PR).
+
+## layout-v3 후속 (2026-12-29)
+- 기준: design/skill-tree-awakening-v2 layout-v3 @8cb1b9e README/layout.css/preview.
+- 액티브8+패시브17+각성5=30 통합 그래프, 분류 서브탭 제거, skillTreeCell 12행(82px)+각성 2행(94px), 실제 선행 엣지 37개 전부 표시(교차 포함), 각성 가짜 엣지 제거.
+- 상세 컴팩트(64px+), 조건 x/y 버튼→하단 오버레이 팝업(행 44px, 닫기/바깥/Escape), 선행 클릭 이동 유지. SP 툴바 우측, 범례 22px 한 줄, 노드 48/각성58, 이름 11px 최대2줄, 랭크 아이콘 내부 하단, 선택 단일 링, 하단 3버튼 44px 1:1:1.35.
+- 아틀라스 로컬 인라인(webp) 포함, HUD/하단6메뉴 에셋 실제 표시 캡처(흰 박스 없음) stv3-*.png/svg.
+- 캡처: 360x674·360x730·390x844 통합/각성상단/선행팝업/이동후. tsc·Vite build PASS.
+- NOT_TESTED: 선행 148 전수 재실행(실행 환경 OOM/부하로 중단, 대표 바람보법→피의맹세 이동 캡처 PASS), 실기기, ChatGPT 독립 QA, Design Freeze 검증기, Actions(푸시 후 확인).
