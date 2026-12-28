@@ -4987,6 +4987,7 @@ class GameScene extends Phaser.Scene {
         ${row('화면 흔들림', 'shakeToggle', this.save.shakeFx ? 'ON' : 'OFF')}
         ${row('FPS 표시', 'fpsToggle', this.save.showFps ? 'ON' : 'OFF')}
         <div class="setRow"><span>패치 내역 <span class="patchCurrentVersion" id="patchCurrentVersion">현재 ${currentPatchVersion()}</span></span><button class="equipBtn setBtn patchOpenBtn" id="patchNotesOpen" aria-label="패치 내역 보기, 현재 버전 ${currentPatchVersion()}">보기</button></div>
+        ${row('앱 설치', 'installSettingsBtn', '설치')}
       </div>
       <p class="setHelp">이동 터치/WASD · 퀘스트 칩 자동 이동 · 자동사냥 ON이면 종료 후에도 최대 12시간 오프라인 사냥 정산 · 방치 보상 최대 36시간</p>
       <div class="row"><button class="equipBtn dangerBtn setReset" id="saveReset">처음부터 초기화</button></div>`);
@@ -5007,6 +5008,7 @@ class GameScene extends Phaser.Scene {
     };
     $('saveReset').onclick = () => { if (!this.battleLocked('초기화')) this.confirmReset(); };
     $('patchNotesOpen').onclick = () => this.showPatchNotesPanel();
+    $('installSettingsBtn').onclick = () => { void (window as unknown as { __srInstall?: () => Promise<void> }).__srInstall?.(); };
   }
 
   // Independent patch-notes menu opened from settings (settings itself
@@ -6650,15 +6652,12 @@ let deferredInstall: BeforeInstallPromptEvent | null = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstall = e as BeforeInstallPromptEvent;
-  const btn = document.getElementById('installBtn');
-  if (btn) btn.style.display = 'block';
 });
-document.getElementById('installLabel')?.addEventListener('click', async () => {
+// Install entry lives only in Settings (no always-on HUD button).
+(window as unknown as { __srInstall: () => Promise<void> }).__srInstall = async () => {
   if (!deferredInstall) return;
   await deferredInstall.prompt();
   await deferredInstall.userChoice;
   deferredInstall = null;
-  const btn = document.getElementById('installBtn');
-  if (btn) btn.style.display = 'none';
-});
+};
 void boot();
