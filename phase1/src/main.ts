@@ -201,6 +201,50 @@ import propChestMoon from '../../assets/prop-chest-moon.webp?url';
   }
 }
 
+
+// Title loading state: start button shows real Phaser preload progress,
+// enables only after create() finishes, and offers retry on load failure.
+let titleLoadFailures = 0;
+function titleStartBtn(): HTMLButtonElement | null {
+  return document.getElementById('titleStart') as HTMLButtonElement | null;
+}
+function setTitleLoading(pct: number): void {
+  const btn = titleStartBtn(); if (!btn || btn.dataset.ready) return;
+  const v = Math.max(0, Math.min(100, Math.round(pct)));
+  btn.disabled = true;
+  btn.style.setProperty('--load-pct', `${v}%`);
+  btn.textContent = `로딩 중… ${v}%`;
+}
+function setTitleReady(): void {
+  const btn = titleStartBtn(); if (!btn) return;
+  if (titleLoadFailures > 0) { setTitleError(); return; }
+  btn.dataset.ready = '1';
+  btn.disabled = false;
+  btn.classList.remove('title-error');
+  btn.style.setProperty('--load-pct', '100%');
+  btn.textContent = '모험 시작';
+  const err = document.getElementById('titleError');
+  if (err) err.hidden = true;
+}
+function setTitleError(): void {
+  const btn = titleStartBtn(); if (!btn) return;
+  btn.dataset.ready = 'error';
+  btn.disabled = false;
+  btn.classList.add('title-error');
+  btn.textContent = '다시 시도';
+  btn.onclick = () => location.reload();
+  const err = document.getElementById('titleError');
+  if (err) {
+    err.hidden = false;
+    err.textContent = `에셋 로딩에 실패했습니다 (${titleLoadFailures}개). 네트워크를 확인한 뒤 다시 시도해 주세요.`;
+  }
+}
+{
+  const ver = document.getElementById('titleVersion');
+  if (ver) ver.textContent = __PATCH_VERSION__;
+  setTitleLoading(0);
+}
+
 const WORLD_W = 1560, WORLD_H = 16380; // Lv.200: 13 regions
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -681,6 +725,8 @@ class GameScene extends Phaser.Scene {
       'foe-forest-wolf': foeForestWolf, 'foe-forest-shroom': foeForestShroom, 'boss-forest-ent': bossForestEnt, 'foe-forest-plant': foeForestPlant,
       'obj-moon-crystal': objMoonCrystal, 'obj-coral-pearl': objCoralPearl, 'obj-anvil': objAnvil, 'obj-storm-rod': objStormRod, 'obj-temple-pillar': objTemplePillar, 'prop-chest-moon': propChestMoon,
     };
+    this.load.on(Phaser.Loader.Events.PROGRESS, (v: number) => setTitleLoading(v * 100));
+    this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, () => { titleLoadFailures++; });
     for (const [k, url] of Object.entries(imgs)) this.load.image(k, url);
     const startRegionId = regionAtY(this.save.y).id;
     const startBg = bWorldBgData(startRegionId);
@@ -1800,6 +1846,7 @@ class GameScene extends Phaser.Scene {
     this.refreshClassVisual();
     this.checkIdleSettlement();
     $('loading').style.display = 'none';
+    setTitleReady();
     if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
     // QA / debug handle: dev build, or localhost with ?qa=1 only (QA-005).
     const qaEnabled = import.meta.env.DEV

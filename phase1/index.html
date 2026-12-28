@@ -603,7 +603,9 @@
     <div class="titleDivider"><i></i><b>◆</b><i></i></div>
     <div class="sub">새벽의 등대</div>
   </div>
-  <button class="bigBtn" id="titleStart">모험 시작</button>
+  <button class="bigBtn" id="titleStart" disabled aria-live="polite">로딩 중… 0%</button>
+  <div id="titleError" role="alert" hidden></div>
+  <div id="titleVersion" aria-label="패치 버전"></div>
   <div id="titleHint">안개에 잠긴 하늘섬 아우렐리아에서<br>꺼진 룬 등대를 다시 밝혀라</div>
 </div>
 
@@ -2288,4 +2290,42 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
   #autoHuntHud{bottom:calc(127px + env(safe-area-inset-bottom))}
   #topRight{right:calc(14px + env(safe-area-inset-right))}
 }
+</style>
+
+<style>
+/* Title improvement candidate: loading state, gold logo, patch version,
+   CSS-only ambient animation (no GIF; existing art untouched). */
+#titleLogo{padding:18px 26px 14px;border-radius:28px;
+  background:radial-gradient(120% 130% at 50% 0%,rgba(20,36,64,.42),rgba(10,22,38,.18) 55%,transparent 78%)}
+#titleLogo h1{
+  background:linear-gradient(100deg,#fffde0 0%,#fff3a6 30%,#ffd94d 52%,#fff8c9 64%,#ffcf3f 85%,#fff3a6 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  
+  filter:brightness(1.45) saturate(1.25) drop-shadow(2px 0 0 rgba(90,52,4,.9)) drop-shadow(-2px 0 0 rgba(90,52,4,.9)) drop-shadow(0 2px 0 rgba(90,52,4,.9)) drop-shadow(0 -2px 0 rgba(90,52,4,.9)) drop-shadow(0 8px 18px rgba(0,0,0,.72)) drop-shadow(0 0 26px rgba(255,190,60,.55));
+  animation:titleGoldShine 3.2s ease-in-out infinite}
+@keyframes titleGoldShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+#titleStart{--load-pct:0%}
+#titleStart:disabled{cursor:wait;opacity:.92;animation:none;color:#5b3a08;
+  background:linear-gradient(90deg,#ffe9a8 var(--load-pct),rgba(255,233,168,.45) var(--load-pct)),
+             linear-gradient(180deg,#f7d98a,#d9a441)}
+#titleStart.title-error{cursor:pointer;background:linear-gradient(180deg,#ffd9a8,#e08a3c)}
+#titleError{position:relative;z-index:2;margin-top:10px;max-width:86vw;padding:8px 14px;border-radius:12px;
+  background:rgba(60,18,10,.78);color:#ffe3c2;font-size:13px;font-weight:700;text-align:center;line-height:1.45}
+#titleVersion{position:absolute;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;
+  font-size:11px;line-height:1;color:rgba(255,244,214,.92);text-shadow:0 1px 4px rgba(0,0,0,.85);
+  font-weight:700;letter-spacing:.4px;pointer-events:none}
+/* Ambient animation: hero/Somi idle bob, lighthouse rune glow, particles,
+   slow background drift. Transform/opacity/filter only (compositor-friendly). */
+#titleBg{animation:titleBgDrift 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes titleBgDrift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.09) translateY(-1.2%)}}
+#titleHero{animation:titleIdle 3.4s ease-in-out infinite}
+#titleSomi{animation:titleIdle 2.8s ease-in-out .6s infinite}
+@keyframes titleIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#titleLighthouse{animation:titleLighthouseGlow 3.6s ease-in-out infinite}
+@keyframes titleLighthouseGlow{0%,100%{filter:drop-shadow(0 14px 16px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(120,240,225,.25))}
+  50%{filter:drop-shadow(0 14px 16px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(120,240,225,.75))}}
+.titleGlow{animation:titleGlowPulse 3.6s ease-in-out infinite}
+@keyframes titleGlowPulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){
+  #titleBg,#titleHero,#titleSomi,#titleLighthouse,.titleGlow,#titleLogo h1{animation:none}}
 </style>
