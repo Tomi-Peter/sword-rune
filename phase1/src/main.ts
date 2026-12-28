@@ -3402,6 +3402,7 @@ class GameScene extends Phaser.Scene {
   }
 
   showQuestPanel(): void {
+    this.setNavActive('quest');
     const kindNames: Record<string, string> = { main: '메인', sub: '서브', explore: '탐험', daily: '일일', travel: '지역 이동' };
     const tabs = this.tabsHtml(this.questTab, Object.entries(kindNames) as Array<[string, string]>);
     let body = '';
@@ -4456,6 +4457,7 @@ class GameScene extends Phaser.Scene {
     $('setToggle').onclick = () => { this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
   }
   showPartyPanel(): void {
+    this.setNavActive('party');
     const deployedCount = COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed).length;
     const sprites: Record<string, string> = { ria: compRia, kai: compKai, somi: compSomi };
     const ordered = [...COMPANIONS].sort((a, b) => a.unlockLevel - b.unlockLevel);
@@ -4787,6 +4789,7 @@ class GameScene extends Phaser.Scene {
     location.reload();
   }
   showSettingsPanel(): void {
+    this.setNavActive('settings');
     const row = (label: string, id: string, val: string) =>
       `<div class="setRow"><span>${label}</span><button class="equipBtn setBtn" id="${id}">${val}</button></div>`;
     this.showModal('설정', `

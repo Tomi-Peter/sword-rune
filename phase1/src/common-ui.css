@@ -284,3 +284,14 @@ body.battle #toast{font-size:var(--sr-action-size);padding:6px 14px}
 body #modal.modal-dialog #modalClose{width:44px;height:44px;min-width:44px;min-height:44px}
 body #modal .objectiveCard{border-radius:var(--sr-radius-card);padding:7px 8px}
 body .pnote{font-size:11px;line-height:1.35}
+
+/* PR #17 hold fix: short-label actions rendered as circles because the
+   common action spec set min-width:44px + height:44px + radius:999px, so
+   2-char labels (균형/공격/지원/영입, ON/OFF) became 44x44 discs.
+   Keep the existing navy/gold art; only give short actions a capsule
+   minimum width and wider inline padding. */
+body #modal .equipBtn[data-aimode],body #modal .equipBtn[data-recruit],
+body #modal .equipBtn.setBtn{
+  min-width:72px;padding:4px 14px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
