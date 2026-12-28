@@ -145,3 +145,18 @@ Computed Style·rect·터치·overflow 열거, 메뉴별 캡처).
 - 캡처: audit-after-*-{360x674,360x730,390x844}.png 63장,
   ui-audit-audit-after.json, 기존 after2/after3/compare 캡처.
 승인 전 병합·배포 금지. 운영 r137 유지.
+
+## ce210fc 실행 후보 갱신 + 최종 QA (2026-12-29)
+- 원형 버튼 캡슐화·하단 활성 동기화(ce210fc) 반영 빌드로 실행 후보 갱신:
+  JS 파트 16개 커밋 11aae8a, execution.html 로더가 해당 SHA 파트 로드.
+- PASS: tsc --noEmit + Vite build, 단위 테스트 104/104.
+- PASS(직전 ce210fc 재렌더): 360×674·360×730·390×844 × 21상태
+  overflowX 0·404 0, 동료/설정 버튼 72×44 캡슐, 하단 활성 5메뉴 일치,
+  가방 셀 58px·행간격 2px·긴 이름 2줄 유지, 전투 안내 문구 0건.
+- Actions NOT_TESTED: 워크플로가 pull_request branches [develop]만
+  대상으로 하고 PR #17 base는 work/qa034-character-mobile이라
+  build-and-unit 체크가 실행되지 않음(total_count 0, Supabase Preview
+  skipped만 존재). 로컬에서 동일 명령(npm test, npm run build) PASS로 대체 확인.
+- NOT_TESTED: 실기기 주소창 전환·터치, 실행 URL 실기기 로딩,
+  ChatGPT 독립 QA, Design Freeze 검증기.
+승인 전 병합·배포 금지. 운영 r137 유지.
