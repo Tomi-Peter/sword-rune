@@ -16,6 +16,9 @@ import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bB
   bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, bPotionIconUrl, bWorldBgData, bWorldBgKey, bWorldObjData,
   loadBAssetPack, loadBAssetPackHead, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
   WORLD_B_BG_LEGACY, WORLD_B_SHARED_KEYS } from './b-assets';
+// C-03/F-03: one number formatter for every screen (ko-KR commas).
+const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
+const fmtTextNums = (t: string): string => t.replace(/\d{4,}/g, m => Number(m).toLocaleString('ko-KR'));
 
 import bgField from '../../assets/bg-field-hd.webp?url';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
@@ -2059,6 +2062,7 @@ class GameScene extends Phaser.Scene {
   toastTimer = 0;
   lastToast = '';
   toast(msg: string): void {
+    msg = fmtTextNums(msg); // F-03: 4+ digit numbers always comma-formatted
     const el = $('toast');
     if (msg === this.lastToast && el.style.display === 'block') return;
     if (el.style.display === 'block') {
@@ -2273,7 +2277,7 @@ class GameScene extends Phaser.Scene {
     body.innerHTML = html;
     const modal = $('modal');
     modal.classList.toggle('modal-dialog', kind === 'dialog');
-    modal.style.display = 'flex';
+    modal.style.display = 'flex'; modal.classList.add('open'); // B-03 toast placement key
     body.scrollTop = prevScroll;
     if (prevScroll > 0) requestAnimationFrame(() => { body.scrollTop = prevScroll; });
   }
@@ -2285,7 +2289,7 @@ class GameScene extends Phaser.Scene {
       this.toast('오프라인 정산 보상은 보관됐다. 다음 접속 때 다시 표시된다');
     }
     this.openNav = null;
-    $('modal').style.display = 'none';
+    $('modal').style.display = 'none'; $('modal').classList.remove('open');
     this.hideItemSheet();
     document.querySelectorAll('.navBtn').forEach(b =>
       b.classList.toggle('active', (b as HTMLElement).dataset.nav === 'explore'));
@@ -2675,7 +2679,10 @@ class GameScene extends Phaser.Scene {
         <circle cx="24" cy="31" r="11" fill="rgba(20,14,6,.28)" stroke="${a}" stroke-width="1.6"/>${emblem(24, 31)}`;
     }
     const defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.28" stop-color="${c}"/><stop offset="0.72" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient><radialGradient id="${gid}g" cx="0.5" cy="0.42" r="0.55"><stop offset="0" stop-color="${aura || a}" stop-opacity=".38"/><stop offset="0.7" stop-color="${aura || a}" stop-opacity=".14"/><stop offset="1" stop-color="${aura || a}" stop-opacity="0"/></radialGradient></defs>`;
-    const glow = `<circle cx="24" cy="23" r="22" fill="url(#${gid}g)"/>` + (aura ? `<circle cx="24" cy="23" r="21.5" fill="none" stroke="${aura}" stroke-width="1.3" opacity=".45"/>` : '');
+    // B-05: staff/bow fallback SVGs sit inside the B frame like the
+    // illustrated icons; no dark glow disc / inner rect behind them.
+    const bare = defId === 'staff1' || defId === 'bow1';
+    const glow = bare ? '' : `<circle cx="24" cy="23" r="22" fill="url(#${gid}g)"/>` + (aura ? `<circle cx="24" cy="23" r="21.5" fill="none" stroke="${aura}" stroke-width="1.3" opacity=".45"/>` : '');
     const shadow = `<ellipse cx="24" cy="45" rx="15" ry="3" fill="rgba(0,0,0,.35)"/>`;
     // Grade symbol (shape + colour, readable in grayscale / at 28px):
     // 희귀 circle, 영웅 triangle, 전설 diamond, 신화 star. Bottom-left,
@@ -2686,7 +2693,7 @@ class GameScene extends Phaser.Scene {
       : grade === '신화' ? `<path d="M6 37.8 L7.5 40.5 L10.4 42 L7.5 43.5 L6 46.2 L4.5 43.5 L1.6 42 L4.5 40.5 Z" fill="${aura}" stroke="${O}" stroke-width="1.2" stroke-linejoin="round"/>` : '';
     const sparkle = (grade === '전설' || grade === '신화' || grade === '영웅')
       ? `<path d="M40 6 l1.4 3.6 3.6 1.4 -3.6 1.4 L40 16 l-1.4-3.6 -3.6-1.4 3.6-1.4 Z" fill="#fff3c4" opacity=".95"/><path d="M8 12 l1 2.6 2.6 1 -2.6 1 L8 19.2 7 16.6 4.4 15.6 7 14.6 Z" fill="#fff" opacity=".8"/>` : '';
-    return `<svg viewBox="0 0 48 48" aria-hidden="true">${defs}${glow}<rect x="1.6" y="1.6" width="44.8" height="44.8" rx="9" fill="none" stroke="${aura || 'rgba(255,255,255,.28)'}" stroke-width="1.6" opacity=".8"/><ellipse cx="17" cy="9" rx="13" ry="6" fill="#fff" opacity=".14"/>${shadow}<g transform="translate(-2.4,-2.6) scale(1.1)">${body}</g>${sparkle}${gradeMark}</svg>`;
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">${defs}${glow}${bare ? '' : `<rect x="1.6" y="1.6" width="44.8" height="44.8" rx="9" fill="none" stroke="${aura || 'rgba(255,255,255,.28)'}" stroke-width="1.6" opacity=".8"/>`}<ellipse cx="17" cy="9" rx="13" ry="6" fill="#fff" opacity=".14"/>${shadow}<g transform="translate(-2.4,-2.6) scale(1.1)">${body}</g>${sparkle}${gradeMark}</svg>`;
   }
   // Potion bottle icons: distinct silhouettes per kind (round belly / tall
   // flask / ornate large bottle), glass highlight, liquid gradient, bubbles.
@@ -3704,16 +3711,17 @@ class GameScene extends Phaser.Scene {
         const inst = this.itemByUid(this.save.equipped[slot]);
         return `<div class="slot ${inst ? 'filled' : ''}"><span class="slotIc">${inst ? this.bItemArt(inst.defId, 'gold') : this.bEmptyArt()}</span><span>${SLOT_NAMES[slot]}</span><b>${inst ? ITEMS[inst.defId].name + (inst.plus ? ` +${inst.plus}` : '') : '비어 있음'}</b></div>`;
       }).join('');
+      const statCard = (label: string, value: string) => `<span class="statCard"><small>${label}</small><b>${value}</b></span>`;
       body = `<div class="split">
-        <div class="charStage"><div class="stageName">토미 · ${this.className()} · Lv.${this.save.level}</div>
+        <div class="charStage"><div class="stageName">토미 · Lv.${this.save.level}<br>${this.className()}</div>
           <img class="heroFull" src="${portraits[this.save.classId]}" alt=""></div>
         <div>
           <div class="statGrid">
-            <span>레벨 <b>${this.save.level}</b></span><span>경험치 <b>${this.save.level >= MAX_LEVEL ? 'MAX' : `${this.save.exp.toLocaleString()}/${expForLevel(this.save.level).toLocaleString()}`}</b></span>
-            <span>체력 <b>${Math.ceil(this.save.hp)}/${s.maxHp}</b></span><span>마나 <b>${Math.floor(this.save.mp)}/${s.maxMp}</b></span>
-            <span>공격 <b>${s.atk}</b></span><span>방어 <b>${s.def}</b></span>
-            <span>속도 <b>${s.spd}</b></span><span>치명타 <b>${Math.round(s.critRate * 100)}%</b></span>
-            <span>전투력 <b>${combatPower(s).toLocaleString()}</b></span><span>룬 정수 <b>${this.save.essence}</b></span>
+            ${statCard('레벨', fmtNum(this.save.level))}${statCard('경험치', this.save.level >= MAX_LEVEL ? 'MAX' : `${fmtNum(this.save.exp)} / ${fmtNum(expForLevel(this.save.level))}`)}
+            ${statCard('체력', `${fmtNum(this.save.hp)} / ${fmtNum(s.maxHp)}`)}${statCard('마나', `${fmtNum(this.save.mp)} / ${fmtNum(s.maxMp)}`)}
+            ${statCard('공격', fmtNum(s.atk))}${statCard('방어', fmtNum(s.def))}
+            ${statCard('속도', fmtNum(s.spd))}${statCard('치명타', `${Math.round(s.critRate * 100)}%`)}
+            ${statCard('전투력', fmtNum(combatPower(s)))}${statCard('룬 정수', fmtNum(this.save.essence))}
           </div>
           <p><b>장착 장비</b></p><div class="slotGrid">${slots}</div>
           ${this.save.level >= 100 ? `<p style="margin-top:8px"><b>별빛 각성</b> · SP ${pts.available}/${pts.total}</p>
@@ -3727,7 +3735,7 @@ class GameScene extends Phaser.Scene {
               <button class="equipBtn" data-awaken="${n.id}" ${lockedAw || rank >= n.maxRank || pts.available < n.spPerRank ? 'disabled' : ''}>SP ${n.spPerRank}</button></div>`;
           }).join('')}` : ''}
           ${pts.available > 0 ? `<div class="itemRow"><span><b>잉여 SP 교환</b> · 보유 SP ${pts.available}<br>1SP → 정수 300 (골드 싱크와 병행)</span><button class="equipBtn" id="spExchangeBtn">SP 1 교환</button></div>` : ''}
-          <p style="margin-top:8px"><b>방치 보상</b> ${idle.minutes}분 · 골드 +${idle.gold} · EXP +${idle.exp} · 정수 +${idle.essence}</p>
+          <p style="margin-top:8px"><b>방치 보상</b> ${fmtNum(idle.minutes)}분 · 골드 +${fmtNum(idle.gold)} · EXP +${fmtNum(idle.exp)} · 정수 +${fmtNum(idle.essence)}</p>
           <div class="row">
             <button class="bigBtn" id="idleClaim2">방치 보상 받기</button>
             <button class="bigBtn" id="autoHuntBtn">자동사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}</button>
@@ -4897,6 +4905,7 @@ class GameScene extends Phaser.Scene {
     if (battleAffixes.length) def = applyAffixes(def, battleAffixes);
     this.heroDotStacks = 0; this.heroDefBreak = 0; this.heroDefBreakTurns = 0;
     this.inBattle = true; this.battlePoi = poi; this.battleId++;
+    { const t = document.getElementById('toast'); if (t) t.style.display = 'none'; window.clearTimeout(this.toastTimer); } // F-08 no stale arrival toast in battle
     document.body.classList.add('battle');
     // foreground trees/rocks near the arena must not cover fighters/nameplates
     this.fadedDecor = this.decor.filter(img => img.active
@@ -4938,8 +4947,10 @@ class GameScene extends Phaser.Scene {
     for (let i = 0; i < n; i++) {
       const angle = -Math.PI / 2 + (i - (n - 1) / 2) * (n > 2 ? 0.92 : 1.5);
       const dist = landscape ? (def.boss ? 88 : 104) : (def.boss ? 100 : 132);
+      const view0 = this.cameras.main.worldView;
       homes.push({
-        x: Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist, 78, WORLD_W - 78),
+        x: Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist,
+          Math.max(78, view0.x + 72), Math.min(WORLD_W - 78, view0.right - 72)),
         y: Phaser.Math.Clamp(this.hero.y + Math.sin(angle) * dist - (landscape ? 4 : 12),
           battleRegion.y0 + (def.boss ? 108 : 88), battleRegion.y1 - 72),
       });
@@ -4971,15 +4982,15 @@ class GameScene extends Phaser.Scene {
       const sprite = this.makeMonsterChar(def, fx, fy - 44, def.boss ? 118 : poi.elite || wave?.elite ? 76 : 64,
         ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
       sprite.setAlpha(0);
-      const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999);
+      const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999 + fy);
       shadow.setData('foeShadow', true);
       shadow.setAlpha(0);
       const labelDy = n > 1 ? (i % 2) * 30 : 0;
       const affixPrefix = battleAffixes.length ? `★ ${battleAffixes.map(a => AFFIXES[a].name).join(' ')} ` : (poi.elite || wave?.elite ? '★ 정예 ' : '');
-      const name = this.addLabel(fx, fy + 6 + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
+      const name = this.addLabel(fx, fy + 6 + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(22000);
       name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
       name.setAlpha(0);
-      const bar = this.add.graphics().setDepth(5600);
+      const bar = this.add.graphics().setDepth(22000);
       bar.setAlpha(0);
       const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false, labelDy, shield: 0, affixes: battleAffixes, dmgTakenMult: (def as MonsterDef & { dmgTakenMult?: number }).dmgTakenMult ?? 1, phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1, shadow };
       this.foes.push(foe);
@@ -4997,11 +5008,11 @@ class GameScene extends Phaser.Scene {
       const offsets: Array<[number, number]> = landscape ? [[-86, 8], [86, 8], [0, 48]] : [[-80, 16], [80, 16], [0, 82]];
       const ax = Phaser.Math.Clamp(this.hero.x + offsets[i][0], 64, WORLD_W - 64);
       const ay = Phaser.Math.Clamp(this.hero.y + offsets[i][1], battleRegion.y0 + 72, battleRegion.y1 - 60);
-      const shadow = this.add.ellipse(ax, ay + 2, 44, 13, 0x000000, 0.3).setDepth(4999);
+      const shadow = this.add.ellipse(ax, ay + 2, 44, 13, 0x000000, 0.3).setDepth(4999 + ay);
       const sprite = this.makeChar(cdef.sprite, ax, ay, cdef.id === 'somi' ? 40 : 62,
         ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay);
-      const nameText = this.addLabel(ax, ay + 6, cdef.name, '#bfe3ff', 14).setDepth(5600);
-      const bar = this.add.graphics().setDepth(5600);
+      const nameText = this.addLabel(ax, ay + 6, cdef.name, '#bfe3ff', 14).setDepth(22000);
+      const bar = this.add.graphics().setDepth(22000);
       const hp = Math.min(Math.max(1, cst.hp), cs.maxHp);
       this.allies.push({ id: cdef.id, name: cdef.name, role: cdef.role, hp, maxHp: cs.maxHp,
         atk: cs.atk, def: cs.def, spd: cs.spd, gauge: 15 + i * 10, acts: 0, dead: false,
@@ -5168,6 +5179,7 @@ class GameScene extends Phaser.Scene {
     this.refreshBattleUi();
   }
   damageNumber(x: number, y: number, text: string, color = '#ffffff', big = false): void {
+    text = fmtTextNums(text); // F-03/F-07 comma formatting
     // R05: bounding-box lane allocation. Simultaneous numbers (damage,
     // crit, thorns, shield, DoT) try deterministic offsets around the
     // anchor and take the first slot that overlaps no live number, so
@@ -5186,12 +5198,15 @@ class GameScene extends Phaser.Scene {
     const clampX = (cx: number) => view.width > estW + 8
       ? Phaser.Math.Clamp(cx, view.x + estW / 2 + 4, view.right - estW / 2 - 4) : cx;
     const clampY = (cy: number) => view.height > 360
-      ? Phaser.Math.Clamp(cy, view.y + 176, view.bottom - 196) : cy;
+      ? Phaser.Math.Clamp(cy, view.y + 214, view.bottom - 196) : cy;
     let px = clampX(x), py = clampY(y), bestOverlap = Infinity;
     for (const [dx, dy] of slots) {
       const cx = clampX(x + dx), cy = clampY(y + dy);
       let overlapArea = 0;
-      for (const b of this.damageBoxes) {
+      const obstacles = [...this.damageBoxes,
+        ...this.foes.filter(f => !f.dead).map(f => ({ x: f.name.x, y: f.name.y + 12, w: f.name.width + 16, h: 44 })),
+        ...this.allies.filter(a => !a.dead).map(a => ({ x: a.nameText.x, y: a.nameText.y + 12, w: a.nameText.width + 16, h: 44 }))];
+      for (const b of obstacles) {
         const ox = (b.w + estW) / 2 + 4 - Math.abs(b.x - cx);
         const oy = (b.h + estH) / 2 + 2 - Math.abs(b.y - cy);
         if (ox > 0 && oy > 0) overlapArea += ox * oy;
@@ -5203,14 +5218,14 @@ class GameScene extends Phaser.Scene {
     const t = this.add.text(px, py, text, {
       fontFamily: 'Malgun Gothic, sans-serif', fontSize: big ? '30px' : '21px', fontStyle: 'bold',
       color, stroke: '#20140a', strokeThickness: 5,
-    }).setOrigin(0.5).setDepth(6000).setScale(big ? 1.35 : 1.15);
+    }).setOrigin(0.5).setDepth(23000).setScale(big ? 1.35 : 1.15);
     this.tweens.add({ targets: t, scale: big ? 1.1 : 1, duration: 130, ease: 'Back.easeOut' });
     this.tweens.add({ targets: t, y: py - 68, alpha: 0, duration: 880, delay: 90, onComplete: () => t.destroy() });
-    if (big && /^\d+$/.test(text)) {
+    if (big && /^[\d,]+$/.test(text)) {
       const c = this.add.text(px, py - 34, '치명타!', {
         fontFamily: 'Malgun Gothic, sans-serif', fontSize: '15px', fontStyle: 'bold',
         color: '#ffd93d', stroke: '#20140a', strokeThickness: 4,
-      }).setOrigin(0.5).setDepth(6000);
+      }).setOrigin(0.5).setDepth(23000);
       this.tweens.add({ targets: c, y: py - 92, alpha: 0, duration: 820, onComplete: () => c.destroy() });
     }
   }
@@ -5415,7 +5430,7 @@ class GameScene extends Phaser.Scene {
     const name = this.addLabel(fx, fy + 6 + labelDy, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
     name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
     name.setAlpha(0);
-    const bar = this.add.graphics().setDepth(5600);
+    const bar = this.add.graphics().setDepth(22000);
     bar.setAlpha(0);
     const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 5, acts: 0, sprite, bar, name,
       homeX: fx, homeY: fy, dead: false, labelDy, shield: 0, affixes: [], dmgTakenMult: 1,
@@ -6131,7 +6146,7 @@ class GameScene extends Phaser.Scene {
     } else {
       this.heroAnim('idle');
     }
-    this.hero.setDepth(this.hero.y);
+    this.hero.setDepth(this.inBattle ? 5000 + this.hero.y : this.hero.y); // F-01 same depth space as battle foes/allies
     // pet follows
     const petTx = this.hero.x + this.facing * 48, petTy = this.hero.y + 12; // r102: opposite side from companions
     const petDx = (petTx - this.pet.x) * Math.min(1, dt * 4);
