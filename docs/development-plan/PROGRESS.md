@@ -784,3 +784,7 @@
 - 외형 선택: `APPEARANCE_SELECTION_PLAN.md`가 문서상 승인 요청 상태라 UI/`SaveState.appearance` 미구현. 남성 4종은 신규 키 등록만(진입점 없음), 승인 시 UI/세이브 추가 필요.
 - QA 51/51 PASS FAIL 0: 해시/번들 11/11, 텍스처 치수·43프레임×11, 직업 4종/HUD 초상, flip, 전투 진입, 세이브 재접속 호환(appearance 필드 없음), 뷰포트 5종 오버플로 0, 콘솔/요청 실패 0. 단위 97/97, 전투 회귀 HUD+스킬 FAIL 0. 상세 [CHARACTER_G4_QA.md](CHARACTER_G4_QA.md).
 - NOT_TESTED: 실기기, 독립 검증, 신규 스프라이트 장시간 자동사냥/보스전. 상태 IMPLEMENTED(후보), Tomi 캐릭터 배포 승인 대기.
+
+### 2026-12-28 — Tomi / ChatGPT: B안 동료 6종 및 공통 전투 12종 콘셉트 등록 (P1 디자인 / ART-001)
+- 개발 기준 e1d9f0a2a306c9effd333996695a583460cc5e03의 기존 행동을 참조해 리아/카이/솜이 6종 및 4직업 기본 공격·피격·치명타·보스 예고/충격·회피·처치·보호막 흡수 공통 12종을 정적 디자인 보드로 제작. 4직업 각 8종 포함 총 50/50종. [VFX 레퍼런스 및 이벤트 매핑](VFX_REFERENCE_20261228.md) 및 [전체 B안 구현 인계](VFX_IMPLEMENTATION_HANDOFF_20261228.md) 등록. 실제 투명 프레임 및 게임 적용은 NOT_TESTED. 최신 develop 이벤트 재검증, Gate 1 규격 승인 요청.
+- r132 gh-pages HEAD 0120869a9cbb0f2c0d8fd54afecc7661998d79b9 (index.html, sw.js 변경) 확인. 최신 개발 후보 2aece0c84ff797f6aee03db26034438608fe6a67. 별도 최신 UI 후보 푸시 및 운영 일치 여부 NOT_TESTED. 앞선 r131 개발자 회귀 PASS 기록 보존. 캐릭터 화면 캡처에서 이름표 얼굴 가림/장비 레이아웃 공백/경험치 초과 표기/검사 지팡이 장착 확인 — 원인과 실제 버그 여부 분석 필요. VFX/별도 UI QA 섞지 않음. 이번 작업 main 디자인 문서·원본만 변경, develop/gh-pages/기존 BACKLOG·QA 상태 무변경.
