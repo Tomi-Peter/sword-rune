@@ -1,0 +1,465 @@
+{
+ "date": "2026-12-28",
+ "deploy": false,
+ "regions13": {
+  "pass": 29,
+  "fail": 0,
+  "note": "650ms sequential, B texture+uniform crop scale, temple eventual applied, heapMB probe in log"
+ },
+ "hudLongClassNames": {
+  "cases": 60,
+  "pass": 60,
+  "fail": 0,
+  "viewports": [
+   "320x568",
+   "360x740",
+   "390x844",
+   "430x932",
+   "844x390"
+  ],
+  "classes": 4,
+  "stages": 3,
+  "beforeFail": 8
+ },
+ "skillColour": {
+  "cooldownOnly": [
+   {
+    "id": "whirl",
+    "name": "회전 베기",
+    "mpCost": 8,
+    "disabled": true,
+    "classes": "skillBtn onCooldown",
+    "noMp": false,
+    "opacity": "0.94",
+    "filter": "grayscale(0.45) brightness(1.06)",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(51, 36, 13)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(122, 31, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "flex",
+     "text": "4",
+     "color": "rgb(255, 233, 176)",
+     "bg": "rgba(16, 24, 48, 0.72)",
+     "opacity": "1"
+    }
+   },
+   {
+    "id": "heavy",
+    "name": "룬 강타",
+    "mpCost": 6,
+    "disabled": true,
+    "classes": "skillBtn onCooldown",
+    "noMp": false,
+    "opacity": "0.94",
+    "filter": "grayscale(0.45) brightness(1.06)",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(51, 36, 13)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(122, 31, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "flex",
+     "text": "4",
+     "color": "rgb(255, 233, 176)",
+     "bg": "rgba(16, 24, 48, 0.72)",
+     "opacity": "1"
+    }
+   },
+   {
+    "id": "heal",
+    "name": "새벽의 빛",
+    "mpCost": 12,
+    "disabled": true,
+    "classes": "skillBtn onCooldown",
+    "noMp": false,
+    "opacity": "0.94",
+    "filter": "grayscale(0.45) brightness(1.06)",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(51, 36, 13)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(122, 31, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "flex",
+     "text": "4",
+     "color": "rgb(255, 233, 176)",
+     "bg": "rgba(16, 24, 48, 0.72)",
+     "opacity": "1"
+    }
+   }
+  ],
+  "noMpOnly": [
+   {
+    "id": "whirl",
+    "name": "회전 베기",
+    "mpCost": 8,
+    "disabled": true,
+    "classes": "skillBtn noMp",
+    "noMp": true,
+    "opacity": "0.94",
+    "filter": "grayscale(0.45) brightness(1.06)",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(51, 36, 13)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(160, 28, 16)",
+     "bg": "rgba(255, 250, 235, 0.75)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "none",
+     "text": "",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0.62)",
+     "opacity": "1"
+    }
+   },
+   {
+    "id": "heavy",
+    "name": "룬 강타",
+    "mpCost": 6,
+    "disabled": true,
+    "classes": "skillBtn noMp",
+    "noMp": true,
+    "opacity": "0.94",
+    "filter": "grayscale(0.45) brightness(1.06)",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(51, 36, 13)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(160, 28, 16)",
+     "bg": "rgba(255, 250, 235, 0.75)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "none",
+     "text": "",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0.62)",
+     "opacity": "1"
+    }
+   },
+   {
+    "id": "heal",
+    "name": "새벽의 빛",
+    "mpCost": 12,
+    "disabled": true,
+    "classes": "skillBtn noMp",
+    "noMp": true,
+    "opacity": "0.94",
+    "filter": "grayscale(0.45) brightness(1.06)",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(51, 36, 13)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(160, 28, 16)",
+     "bg": "rgba(255, 250, 235, 0.75)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "none",
+     "text": "",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0.62)",
+     "opacity": "1"
+    }
+   }
+  ],
+  "both": [
+   {
+    "id": "whirl",
+    "name": "회전 베기",
+    "mpCost": 8,
+    "disabled": true,
+    "classes": "skillBtn noMp onCooldown",
+    "noMp": true,
+    "opacity": "0.94",
+    "filter": "grayscale(0.45) brightness(1.06)",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(51, 36, 13)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(160, 28, 16)",
+     "bg": "rgba(255, 250, 235, 0.75)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "flex",
+     "text": "4",
+     "color": "rgb(255, 233, 176)",
+     "bg": "rgba(16, 24, 48, 0.72)",
+     "opacity": "1"
+    }
+   },
+   {
+    "id": "heavy",
+    "name": "룬 강타",
+    "mpCost": 6,
+    "disabled": true,
+    "classes": "skillBtn noMp onCooldown",
+    "noMp": true,
+    "opacity": "0.94",
+    "filter": "grayscale(0.45) brightness(1.06)",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(51, 36, 13)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(160, 28, 16)",
+     "bg": "rgba(255, 250, 235, 0.75)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "flex",
+     "text": "4",
+     "color": "rgb(255, 233, 176)",
+     "bg": "rgba(16, 24, 48, 0.72)",
+     "opacity": "1"
+    }
+   },
+   {
+    "id": "heal",
+    "name": "새벽의 빛",
+    "mpCost": 12,
+    "disabled": true,
+    "classes": "skillBtn noMp onCooldown",
+    "noMp": true,
+    "opacity": "0.94",
+    "filter": "grayscale(0.45) brightness(1.06)",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(51, 36, 13)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(160, 28, 16)",
+     "bg": "rgba(255, 250, 235, 0.75)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "flex",
+     "text": "4",
+     "color": "rgb(255, 233, 176)",
+     "bg": "rgba(16, 24, 48, 0.72)",
+     "opacity": "1"
+    }
+   }
+  ],
+  "ready": [
+   {
+    "id": "whirl",
+    "name": "회전 베기",
+    "mpCost": 8,
+    "disabled": false,
+    "classes": "skillBtn",
+    "noMp": false,
+    "opacity": "1",
+    "filter": "none",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(36, 91, 143)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "none",
+     "text": "",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0.62)",
+     "opacity": "1"
+    }
+   },
+   {
+    "id": "heavy",
+    "name": "룬 강타",
+    "mpCost": 6,
+    "disabled": false,
+    "classes": "skillBtn",
+    "noMp": false,
+    "opacity": "1",
+    "filter": "none",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(36, 91, 143)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "none",
+     "text": "",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0.62)",
+     "opacity": "1"
+    }
+   },
+   {
+    "id": "heal",
+    "name": "새벽의 빛",
+    "mpCost": 12,
+    "disabled": false,
+    "classes": "skillBtn",
+    "noMp": false,
+    "opacity": "1",
+    "filter": "none",
+    "color": "rgb(43, 33, 24)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "nm": {
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "mpEl": {
+     "color": "rgb(36, 91, 143)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "opacity": "1"
+    },
+    "cd": {
+     "display": "none",
+     "text": "",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0.62)",
+     "opacity": "1"
+    }
+   }
+  ]
+ },
+ "repeat32": {
+  "battles": 32,
+  "outcomes": [
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory",
+   "victory"
+  ],
+  "foeHp": [
+   {
+    "name": "심해 갑각기사",
+    "hp": 95760,
+    "maxHp": 95760,
+    "defHp": 95760
+   },
+   {
+    "name": "심해 갑각기사",
+    "hp": 95760,
+    "maxHp": 95760,
+    "defHp": 95760
+   }
+  ]
+ },
+ "autoHunt": {
+  "auto1x": {
+   "seconds": 120,
+   "battlesSeen": 5,
+   "goldGain": 249380,
+   "stuck": false
+  },
+  "auto-hunt 1x 120s battles>=3 goldGain>0 not stuck": {},
+  "auto3x": {
+   "seconds": 120,
+   "battlesSeen": 18,
+   "goldGain": 530090,
+   "stuck": false
+  },
+  "auto-hunt 3x 120s battles>=3 goldGain>0 not stuck": {}
+ },
+ "fieldBattleR130": {
+  "pass": 103,
+  "fail": 0
+ },
+ "cooldown203": {
+  "pass": 203,
+  "fail": 0
+ },
+ "unit": {
+  "pass": 97,
+  "fail": 0
+ },
+ "notTested": [
+  "real device touch/FPS/sound/PWA",
+  "boss/elite/summon long auto-hunt (field normal only)"
+ ]
+}

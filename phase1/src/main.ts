@@ -14,7 +14,8 @@ import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter,
   browserStore, CharacterSnapshot, CommandResult } from './online';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
   bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, bPotionIconUrl, bWorldBgData, bWorldBgKey, bWorldObjData,
-  loadBAssetPack, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys } from './b-assets';
+  loadBAssetPack, loadBAssetPackHead, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
+  WORLD_B_BG_LEGACY, WORLD_B_SHARED_KEYS } from './b-assets';
 
 import bgField from '../../assets/bg-field-hd.webp?url';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
@@ -615,6 +616,8 @@ class GameScene extends Phaser.Scene {
   enemyLoading = new Set<string>(); enemyFailed = new Set<string>();
   bgImages = new Map<string, Phaser.GameObjects.Image>();
   worldLoading = new Set<string>(); worldApplied = new Set<string>();
+  textureQueue: Array<{ queue: Array<[string, string]>; resolve: () => void }> = [];
+  textureLoading = false;
 
   constructor() { super('game'); }
 
@@ -966,6 +969,43 @@ class GameScene extends Phaser.Scene {
     sprite.clearTint(); // B originals must never be tinted/recolored.
     return sprite;
   }
+  // R07: Phaser Loader COMPLETE is global, so concurrent batches used to
+  // finish each other's callbacks before their own textures existed
+  // (storm/temple stayed on legacy art, marked applied, never retried).
+  // Serialize every runtime texture batch; a batch resolves only after
+  // its own files complete. Combat/skill/auto-hunt logic is untouched.
+  loadTexturesQueued(queue: Array<[string, string]>, priority = false): Promise<void> {
+    return new Promise(resolve => {
+      const item = { queue, resolve };
+      if (priority) this.textureQueue.unshift(item);
+      else this.textureQueue.push(item);
+      void this.pumpTextureQueue();
+    });
+  }
+  async pumpTextureQueue(): Promise<void> {
+    if (this.textureLoading) return;
+    this.textureLoading = true;
+    try {
+      while (this.textureQueue.length) {
+        const item = this.textureQueue.shift()!;
+        await new Promise<void>(resolve => {
+          const todo = item.queue.filter(([key]) => !this.textures.exists(key));
+          if (!todo.length) { resolve(); return; }
+          const start = () => {
+            for (const [key, data] of todo) this.load.image(key, data);
+            this.load.once(Phaser.Loader.Events.COMPLETE, () => resolve());
+            if (!this.load.isLoading()) this.load.start();
+          };
+          if (this.load.isLoading()) {
+            this.load.once(Phaser.Loader.Events.COMPLETE, start);
+          } else start();
+        });
+        item.resolve();
+      }
+    } finally {
+      this.textureLoading = false;
+    }
+  }
   loadEnemyTextures(ids: string[]): void {
     const missing = [...new Set(ids)].filter(id => MONSTERS[id]
       && !this.textures.exists(bEnemyTextureKey(id))
@@ -982,14 +1022,12 @@ class GameScene extends Phaser.Scene {
         }
       }
       if (!ready.length) return;
-      for (const id of ready) {
-        this.load.image(bEnemyTextureKey(id), bAssetData(`enemy:${id}`)!);
-      }
-      this.load.once(Phaser.Loader.Events.COMPLETE, () => {
-        for (const id of ready) this.enemyLoading.delete(id);
-        this.swapEnemyTextures(ready);
-      });
-      if (!this.load.isLoading()) this.load.start();
+      void this.loadTexturesQueued(ready.map(id =>
+        [bEnemyTextureKey(id), bAssetData(`enemy:${id}`)!] as [string, string]))
+        .then(() => {
+          for (const id of ready) this.enemyLoading.delete(id);
+          this.swapEnemyTextures(ready);
+        });
     });
   }
   swapEnemyTextures(ids: string[]): void {
@@ -1021,7 +1059,71 @@ class GameScene extends Phaser.Scene {
       if (img) img.src = bEnemySpriteUrl(foe.def.id);
     });
   }
+  // R07: same residency bound for enemy B textures; sequential region
+  // traversal otherwise accumulates every region's decoded sprites and
+  // OOM-crashes the renderer. Far POIs revert to legacy sprites and
+  // reload the exact originals on re-entry. Combat logic untouched.
+  evictCharFrames(key: string): void {
+    for (const texKey of Object.keys(this.textures.list)) {
+      if (texKey.startsWith(`${key}-`)) this.textures.remove(texKey);
+    }
+    for (const state of ['idle', 'attack', 'hit', 'defeat']) {
+      if (this.anims.exists(`${key}-${state}`)) this.anims.remove(`${key}-${state}`);
+      this.animReady.delete(`${key}-${state}`);
+    }
+    this.charFrac.delete(key);
+  }
+  evictFarEnemyTextures(currentId: string): void {
+    const idx = REGIONS.findIndex(r => r.id === currentId);
+    if (idx < 0) return;
+    const nearSprites = new Set(Object.values(MONSTERS)
+      .filter(d => Math.abs(REGIONS.findIndex(r => r.id === (d.regionId ?? 'meadow')) - idx) <= 1)
+      .map(d => d.sprite));
+    for (const def of Object.values(MONSTERS)) {
+      const rid = def.regionId ?? 'meadow';
+      const dist = Math.abs(REGIONS.findIndex(r => r.id === rid) - idx);
+      if (dist <= 1 || this.enemyLoading.has(def.id)) continue;
+      if (this.foes.some(f => f.def.id === def.id && !f.dead)) continue;
+      const key = bEnemyTextureKey(def.id);
+      if (this.textures.exists(key)) {
+        for (const poi of this.pois) {
+          if (poi.monsterId !== def.id) continue;
+          if (poi.sprite.getData('charKey') !== key) continue;
+          const targetH = (poi.sprite.getData('targetH') as number) || 64;
+          this.ensureAnims(def.sprite, ['idle', 'attack', 'hit', 'defeat']);
+          poi.sprite.setData('charKey', def.sprite);
+          poi.sprite.setTexture(`${def.sprite}-idle-f0`);
+          this.fitChar(poi.sprite, targetH);
+          this.playChar(poi.sprite, 'idle', false);
+        }
+        this.evictCharFrames(key);
+        this.textures.remove(key);
+      }
+      // Legacy baked frames for far species are the bulk of retained
+      // canvas memory; rebake on re-entry. Shared legacy sprites and
+      // anything a live POI/foe is showing are kept.
+      if (!nearSprites.has(def.sprite)
+        && !this.pois.some(pp => pp.sprite.getData('charKey') === def.sprite
+          && Math.abs(REGIONS.findIndex(r => r.id === pp.regionId) - idx) <= 1)
+        && !this.foes.some(f => f.sprite.getData('charKey') === def.sprite)) {
+        // far POIs showing the legacy sprite must stop animating it first
+        for (const poi of this.pois) {
+          if (poi.monsterId !== def.id) continue;
+          if (poi.sprite.getData('charKey') === def.sprite) {
+            poi.sprite.anims.stop();
+            if (this.textures.exists(def.sprite)) {
+              const targetH = (poi.sprite.getData('targetH') as number) || 64;
+              poi.sprite.setTexture(def.sprite);
+              poi.sprite.setScale(targetH / poi.sprite.height);
+            }
+          }
+        }
+        this.evictCharFrames(def.sprite);
+      }
+    }
+  }
   loadRegionEnemies(regionId: string, neighbors = true): void {
+    this.evictFarEnemyTextures(regionAtY(this.save.y).id);
     this.loadWorldRegion(regionId);
     const ids = Object.values(MONSTERS)
       .filter(m => (m.regionId ?? 'meadow') === regionId).map(m => m.id);
@@ -1030,6 +1132,9 @@ class GameScene extends Phaser.Scene {
     const idx = REGIONS.findIndex(r => r.id === regionId);
     for (const next of [REGIONS[idx - 1], REGIONS[idx + 1]]) {
       if (!next) continue;
+      // R07: neighbour backgrounds prefetch immediately (priority
+      // queue), enemy packs keep the delayed prefetch.
+      this.loadWorldRegion(next.id);
       window.setTimeout(() => this.loadRegionEnemies(next.id, false), 1200);
     }
   }
@@ -1038,29 +1143,87 @@ class GameScene extends Phaser.Scene {
   // registered originals (tint removed). Coordinates, colliders, POI IDs,
   // labels, visibility, and handlers never change. Pack failure keeps
   // the legacy art and never breaks the screen.
+  // R07: decoded B world textures are large; keeping all 13 regions
+  // resident OOM-crashed the renderer during sequential region QA.
+  // Keep current +/-1 region, evict the rest back to legacy art (the
+  // exact originals reload from the pack registry on re-entry).
+  evictFarWorldRegions(currentId: string): void {
+    const idx = REGIONS.findIndex(r => r.id === currentId);
+    if (idx < 0) return;
+    for (const region of REGIONS) {
+      const dist = Math.abs(REGIONS.findIndex(r => r.id === region.id) - idx);
+      if (dist <= 1 || this.worldLoading.has(region.id)) continue;
+      if (!this.worldApplied.has(region.id)
+        && !this.textures.exists(bWorldBgKey(region.id))) continue;
+      const bgImg = this.bgImages.get(region.id);
+      const legacy = WORLD_B_BG_LEGACY[region.id];
+      if (bgImg && legacy && bgImg.texture.key === bWorldBgKey(region.id)) {
+        bgImg.setTexture(legacy);
+        this.fitRegionBg(bgImg, region);
+      }
+      for (const img of this.decor) {
+        if (!img.active || !img.getData('worldTex')) continue;
+        if (regionAtY(img.y).id !== region.id) continue;
+        const legacyKey = img.getData('legacyKey') as string | undefined;
+        if (!legacyKey || !this.textures.exists(legacyKey)) continue;
+        img.setTexture(legacyKey);
+        img.setScale((((img.getData('objH') as number) || 100) * 0.85) / img.height);
+        img.setData('worldTex', undefined);
+      }
+      for (const poi of this.pois) {
+        if (poi.regionId !== region.id || !poi.sprite.getData('worldTex')) continue;
+        const legacyKey = poi.sprite.getData('legacyKey') as string | undefined;
+        if (!legacyKey || !this.textures.exists(legacyKey)) continue;
+        poi.sprite.setTexture(legacyKey);
+        poi.sprite.setScale((((poi.sprite.getData('poiH') as number) || 72) * 0.85)
+          / poi.sprite.height);
+        poi.sprite.setData('worldTex', undefined);
+      }
+      if (this.textures.exists(bWorldBgKey(region.id))) {
+        this.textures.remove(bWorldBgKey(region.id));
+      }
+      for (const tex of worldRegionTextureKeys(region.id)) {
+        if (WORLD_B_SHARED_KEYS.has(tex)) continue;
+        const stillUsed = this.decor.some(d => d.active && d.texture.key === tex)
+          || this.pois.some(pp => pp.sprite.texture.key === tex);
+        if (!stillUsed && this.textures.exists(tex)) this.textures.remove(tex);
+      }
+      this.worldApplied.delete(region.id);
+    }
+  }
   loadWorldRegion(regionId: string): void {
+    this.evictFarWorldRegions(regionAtY(this.save.y).id);
     if (this.worldApplied.has(regionId) || this.worldLoading.has(regionId)) return;
     this.worldLoading.add(regionId);
-    void Promise.all([loadBAssetPack(`world-${regionId}`),
-      loadBAssetPack('world-shared')]).then(() => {
-      const queue: Array<[string, string]> = [];
-      const bgData = bWorldBgData(regionId);
-      if (bgData && !this.textures.exists(bWorldBgKey(regionId))) {
-        queue.push([bWorldBgKey(regionId), bgData]);
-      }
-      for (const tex of worldRegionTextureKeys(regionId)) {
-        const data = bWorldObjData(tex);
-        if (data && !this.textures.exists(tex)) queue.push([tex, data]);
-      }
-      const finish = () => {
-        this.worldLoading.delete(regionId);
+    void (async () => {
+      try {
+        await loadBAssetPackHead(`world-${regionId}`);
+        // R07: background first, on its own. It used to wait behind every
+        // decor/POI texture in the same Loader batch, so under load the
+        // last regions (storm/temple) were still on legacy art long
+        // after entry while earlier regions had already swapped.
+        const bgData = bWorldBgData(regionId);
+        if (bgData && !this.textures.exists(bWorldBgKey(regionId))) {
+          await this.loadTexturesQueued([[bWorldBgKey(regionId), bgData]], true);
+        }
+        this.swapWorldRegionBg(regionId);
+        await Promise.all([loadBAssetPack(`world-${regionId}`),
+          loadBAssetPack('world-shared')]);
+        const heroIdx = REGIONS.findIndex(r => r.id === regionAtY(this.save.y).id);
+        const thisIdx = REGIONS.findIndex(r => r.id === regionId);
+        if (Math.abs(thisIdx - heroIdx) > 1) return;
+        const queue: Array<[string, string]> = [];
+        for (const tex of worldRegionTextureKeys(regionId)) {
+          const data = bWorldObjData(tex);
+          if (data && !this.textures.exists(tex)) queue.push([tex, data]);
+        }
+        if (queue.length) await this.loadTexturesQueued(queue);
         this.swapWorldRegion(regionId);
-      };
-      if (!queue.length) { finish(); return; }
-      for (const [key, data] of queue) this.load.image(key, data);
-      this.load.once(Phaser.Loader.Events.COMPLETE, finish);
-      if (!this.load.isLoading()) this.load.start();
-    });
+        this.evictFarWorldRegions(regionAtY(this.save.y).id);
+      } finally {
+        this.worldLoading.delete(regionId);
+      }
+    })();
   }
   // R07: fit a region background without non-uniform stretch. The crop
   // rectangle takes the region aspect ratio from the centre of the source
@@ -1078,15 +1241,21 @@ class GameScene extends Phaser.Scene {
     img.setPosition(0, region.y0);
     img.setDisplaySize(WORLD_W, rh);
   }
-  swapWorldRegion(regionId: string): void {
+  swapWorldRegionBg(regionId: string): boolean {
     const region = REGIONS.find(r => r.id === regionId);
-    if (!region) return;
     const bgImg = this.bgImages.get(regionId);
-    if (bgImg && this.textures.exists(bWorldBgKey(regionId))) {
+    if (!region || !bgImg || !this.textures.exists(bWorldBgKey(regionId))) return false;
+    if (bgImg.texture.key !== bWorldBgKey(regionId)) {
       bgImg.setTexture(bWorldBgKey(regionId));
       this.fitRegionBg(bgImg, region);
       bgImg.clearTint();
     }
+    return true;
+  }
+  swapWorldRegion(regionId: string): void {
+    const region = REGIONS.find(r => r.id === regionId);
+    if (!region) return;
+    const bgOk = this.swapWorldRegionBg(regionId);
     for (const img of this.decor) {
       if (!img.active || img.getData('isPoi') || img.getData('worldTex')) continue;
       if (regionAtY(img.y).id !== regionId) continue;
@@ -1110,7 +1279,9 @@ class GameScene extends Phaser.Scene {
       poi.sprite.clearTint();
       poi.sprite.setData('worldTex', tex);
     }
-    this.worldApplied.add(regionId);
+    // R07: never mark applied while the B background is missing; the
+    // next entry retries instead of keeping legacy art forever.
+    if (bgOk) this.worldApplied.add(regionId);
   }
   heroAnim(state: AnimState): void {
     if (this.heroAnimState === state && (state === 'idle' || state === 'walk' || state === 'run')) return;
@@ -1549,7 +1720,10 @@ class GameScene extends Phaser.Scene {
 
     this.bindUi();
     this.applyQuality();
-    this.scale.on('resize', () => this.cameras.main.setViewport(0, 0, this.scale.width, this.scale.height));
+    this.scale.on('resize', () => {
+      this.cameras.main.setViewport(0, 0, this.scale.width, this.scale.height);
+      this.fitHeroName();
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { this.hiddenAt = Date.now(); this.persist(); return; }
       // r101: returning from background with auto-hunt ON settles the hunt.
@@ -1641,6 +1815,20 @@ class GameScene extends Phaser.Scene {
     };
     ($('portrait') as HTMLImageElement).src = portraits[this.save.classId];
     $('heroName').textContent = `토미 · ${this.className()}`;
+    this.fitHeroName();
+  }
+  // R01: long 2nd-advancement names (룬 블레이드마스터, 등대 성기사단장)
+  // ellipsised inside the nameplate at 320-390px. Shrink only the name
+  // font until the full text fits; plate/currency geometry is unchanged,
+  // so no overlap is introduced. Short names keep the CSS size.
+  fitHeroName(): void {
+    const el = $('heroName');
+    el.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(el).fontSize) || 15;
+    while (el.scrollWidth > el.clientWidth && size > 9) {
+      size -= 0.5;
+      el.style.fontSize = `${size}px`;
+    }
   }
   petVisible(): boolean { const st=this.save.companions.somi; return !!(st?.recruited && st.deployed); } // GP-007: no pet before Lv20 rescue/recruit
   refreshFollowers(): void {

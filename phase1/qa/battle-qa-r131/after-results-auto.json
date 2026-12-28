@@ -1,0 +1,2972 @@
+{
+ "label": "after",
+ "sections": [
+  "auto"
+ ],
+ "fails": [],
+ "results": {
+  "auto1x": {
+   "seconds": 120,
+   "battlesSeen": 5,
+   "goldGain": 249380,
+   "samples": [
+    {
+     "t": 1798429598217,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 38453,
+     "maxHp": 38453,
+     "gold": 9876543,
+     "exp": 0,
+     "level": 124,
+     "region": "trench",
+     "x": 780,
+     "y": 12250,
+     "foes": [],
+     "elapsed": 0.0
+    },
+    {
+     "t": 1798429600297,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 38453,
+     "maxHp": 38453,
+     "gold": 9876543,
+     "exp": 0,
+     "level": 124,
+     "region": "trench",
+     "x": 807,
+     "y": 12370,
+     "foes": [],
+     "elapsed": 2.1
+    },
+    {
+     "t": 1798429602320,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 38453,
+     "maxHp": 38453,
+     "gold": 9876543,
+     "exp": 0,
+     "level": 124,
+     "region": "trench",
+     "x": 825,
+     "y": 12397,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 48528,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 49565,
+       "dead": false
+      }
+     ],
+     "elapsed": 4.1
+    },
+    {
+     "t": 1798429604397,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 38453,
+     "maxHp": 38453,
+     "gold": 9876543,
+     "exp": 0,
+     "level": 124,
+     "region": "trench",
+     "x": 825,
+     "y": 12397,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -5201,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 49565,
+       "dead": false
+      }
+     ],
+     "elapsed": 6.2
+    },
+    {
+     "t": 1798429606413,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 38453,
+     "maxHp": 38453,
+     "gold": 9876543,
+     "exp": 0,
+     "level": 124,
+     "region": "trench",
+     "x": 859,
+     "y": 12356,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -5201,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 44833,
+       "dead": false
+      }
+     ],
+     "elapsed": 8.2
+    },
+    {
+     "t": 1798429608489,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 38453,
+     "maxHp": 38453,
+     "gold": 9876543,
+     "exp": 0,
+     "level": 124,
+     "region": "trench",
+     "x": 825,
+     "y": 12397,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -5201,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 39782,
+       "dead": false
+      }
+     ],
+     "elapsed": 10.3
+    },
+    {
+     "t": 1798429610500,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 38453,
+     "maxHp": 38453,
+     "gold": 9876543,
+     "exp": 0,
+     "level": 124,
+     "region": "trench",
+     "x": 825,
+     "y": 12397,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -5201,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 10993,
+       "dead": false
+      }
+     ],
+     "elapsed": 12.3
+    },
+    {
+     "t": 1798429612513,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 38453,
+     "maxHp": 38453,
+     "gold": 9876543,
+     "exp": 0,
+     "level": 124,
+     "region": "trench",
+     "x": 825,
+     "y": 12397,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -5201,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 618,
+       "dead": false
+      }
+     ],
+     "elapsed": 14.3
+    },
+    {
+     "t": 1798429614590,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 38453,
+     "maxHp": 38453,
+     "gold": 9876543,
+     "exp": 0,
+     "level": 124,
+     "region": "trench",
+     "x": 826,
+     "y": 12397,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -5201,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": -4364,
+       "dead": true
+      }
+     ],
+     "elapsed": 16.4
+    },
+    {
+     "t": 1798429616609,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 35377,
+     "maxHp": 38453,
+     "gold": 9904721,
+     "exp": 32250,
+     "level": 124,
+     "region": "trench",
+     "x": 695,
+     "y": 12486,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 79860,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 77384,
+       "dead": false
+      }
+     ],
+     "elapsed": 18.4
+    },
+    {
+     "t": 1798429618690,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 33839,
+     "maxHp": 38453,
+     "gold": 9904721,
+     "exp": 32250,
+     "level": 124,
+     "region": "trench",
+     "x": 729,
+     "y": 12528,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 50254,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 77384,
+       "dead": false
+      }
+     ],
+     "elapsed": 20.5
+    },
+    {
+     "t": 1798429620714,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 33299,
+     "maxHp": 38453,
+     "gold": 9904721,
+     "exp": 32250,
+     "level": 124,
+     "region": "trench",
+     "x": 689,
+     "y": 12480,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 44853,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 77384,
+       "dead": false
+      }
+     ],
+     "elapsed": 22.5
+    },
+    {
+     "t": 1798429622797,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 31859,
+     "maxHp": 38453,
+     "gold": 9904721,
+     "exp": 32250,
+     "level": 124,
+     "region": "trench",
+     "x": 729,
+     "y": 12528,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 30462,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 77384,
+       "dead": false
+      }
+     ],
+     "elapsed": 24.6
+    },
+    {
+     "t": 1798429624890,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 28783,
+     "maxHp": 38453,
+     "gold": 9904721,
+     "exp": 32250,
+     "level": 124,
+     "region": "trench",
+     "x": 729,
+     "y": 12528,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 12529,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 57288,
+       "dead": false
+      }
+     ],
+     "elapsed": 26.7
+    },
+    {
+     "t": 1798429626900,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 27245,
+     "maxHp": 38453,
+     "gold": 9904721,
+     "exp": 32250,
+     "level": 124,
+     "region": "trench",
+     "x": 729,
+     "y": 12528,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -46863,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 57288,
+       "dead": false
+      }
+     ],
+     "elapsed": 28.7
+    },
+    {
+     "t": 1798429628910,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 25741,
+     "maxHp": 38453,
+     "gold": 9904721,
+     "exp": 32250,
+     "level": 124,
+     "region": "trench",
+     "x": 729,
+     "y": 12528,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -46863,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 42246,
+       "dead": false
+      }
+     ],
+     "elapsed": 30.7
+    },
+    {
+     "t": 1798429630920,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 25273,
+     "maxHp": 38453,
+     "gold": 9904721,
+     "exp": 32250,
+     "level": 124,
+     "region": "trench",
+     "x": 729,
+     "y": 12528,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -46863,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 37567,
+       "dead": false
+      }
+     ],
+     "elapsed": 32.7
+    },
+    {
+     "t": 1798429632999,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23228,
+     "maxHp": 38453,
+     "gold": 9935235,
+     "exp": 65326,
+     "level": 124,
+     "region": "trench",
+     "x": 772,
+     "y": 12535,
+     "foes": [],
+     "elapsed": 34.8
+    },
+    {
+     "t": 1798429635027,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23228,
+     "maxHp": 38453,
+     "gold": 9935235,
+     "exp": 65326,
+     "level": 124,
+     "region": "trench",
+     "x": 832,
+     "y": 12526,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 49778,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 33651,
+       "dead": false
+      }
+     ],
+     "elapsed": 36.8
+    },
+    {
+     "t": 1798429637119,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 11993,
+     "maxHp": 38453,
+     "gold": 9935235,
+     "exp": 65326,
+     "level": 124,
+     "region": "trench",
+     "x": 832,
+     "y": 12526,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 19915,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 33651,
+       "dead": false
+      }
+     ],
+     "elapsed": 38.9
+    },
+    {
+     "t": 1798429639191,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 25452,
+     "maxHp": 38453,
+     "gold": 9935235,
+     "exp": 65326,
+     "level": 124,
+     "region": "trench",
+     "x": 783,
+     "y": 12466,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 14893,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 33651,
+       "dead": false
+      }
+     ],
+     "elapsed": 41.0
+    },
+    {
+     "t": 1798429641205,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 25452,
+     "maxHp": 38453,
+     "gold": 9935235,
+     "exp": 65326,
+     "level": 124,
+     "region": "trench",
+     "x": 832,
+     "y": 12526,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 5457,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 33651,
+       "dead": false
+      }
+     ],
+     "elapsed": 43.0
+    },
+    {
+     "t": 1798429643216,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 9935235,
+     "exp": 65326,
+     "level": 124,
+     "region": "trench",
+     "x": 832,
+     "y": 12526,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -24588,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 16317,
+       "dead": false
+      }
+     ],
+     "elapsed": 45.0
+    },
+    {
+     "t": 1798429645225,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 9971105,
+     "exp": 97576,
+     "level": 124,
+     "region": "trench",
+     "x": 970,
+     "y": 12465,
+     "foes": [],
+     "elapsed": 47.0
+    },
+    {
+     "t": 1798429647293,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 9971105,
+     "exp": 97576,
+     "level": 124,
+     "region": "trench",
+     "x": 1040,
+     "y": 12399,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": 39587,
+       "dead": false
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 41777,
+       "dead": false
+      }
+     ],
+     "elapsed": 49.1
+    },
+    {
+     "t": 1798429649315,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 9971105,
+     "exp": 97576,
+     "level": 124,
+     "region": "trench",
+     "x": 1040,
+     "y": 12399,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": -17866,
+       "dead": true
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 36300,
+       "dead": false
+      }
+     ],
+     "elapsed": 51.1
+    },
+    {
+     "t": 1798429651395,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 9971105,
+     "exp": 97576,
+     "level": 124,
+     "region": "trench",
+     "x": 1040,
+     "y": 12399,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": -17866,
+       "dead": true
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 30343,
+       "dead": false
+      }
+     ],
+     "elapsed": 53.2
+    },
+    {
+     "t": 1798429653414,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 9971105,
+     "exp": 97576,
+     "level": 124,
+     "region": "trench",
+     "x": 1063,
+     "y": 12371,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": -17866,
+       "dead": true
+      },
+      {
+       "name": "성해 해파리",
+       "hp": -9087,
+       "dead": true
+      }
+     ],
+     "elapsed": 55.2
+    },
+    {
+     "t": 1798429655426,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 10000469,
+     "exp": 128214,
+     "level": 124,
+     "region": "trench",
+     "x": 1227,
+     "y": 12213,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 148302,
+       "dead": false
+      }
+     ],
+     "elapsed": 57.3
+    },
+    {
+     "t": 1798429657491,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 10000469,
+     "exp": 128214,
+     "level": 124,
+     "region": "trench",
+     "x": 1227,
+     "y": 12213,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 113455,
+       "dead": false
+      }
+     ],
+     "elapsed": 59.3
+    },
+    {
+     "t": 1798429659514,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 10000469,
+     "exp": 128214,
+     "level": 124,
+     "region": "trench",
+     "x": 1227,
+     "y": 12213,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 104406,
+       "dead": false
+      }
+     ],
+     "elapsed": 61.3
+    },
+    {
+     "t": 1798429661593,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 10000469,
+     "exp": 128214,
+     "level": 124,
+     "region": "trench",
+     "x": 1227,
+     "y": 12213,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 98836,
+       "dead": false
+      }
+     ],
+     "elapsed": 63.4
+    },
+    {
+     "t": 1798429663617,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 10000469,
+     "exp": 128214,
+     "level": 124,
+     "region": "trench",
+     "x": 1227,
+     "y": 12213,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 37155,
+       "dead": false
+      }
+     ],
+     "elapsed": 65.4
+    },
+    {
+     "t": 1798429665626,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 10000469,
+     "exp": 128214,
+     "level": 124,
+     "region": "trench",
+     "x": 1227,
+     "y": 12213,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 28748,
+       "dead": false
+      }
+     ],
+     "elapsed": 67.4
+    },
+    {
+     "t": 1798429667692,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 10000469,
+     "exp": 128214,
+     "level": 124,
+     "region": "trench",
+     "x": 1227,
+     "y": 12134,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": -11150,
+       "dead": true
+      }
+     ],
+     "elapsed": 69.5
+    },
+    {
+     "t": 1798429669712,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 10034269,
+     "exp": 160502,
+     "level": 124,
+     "region": "trench",
+     "x": 1109,
+     "y": 12278,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": 37643,
+       "dead": false
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 38349,
+       "dead": false
+      }
+     ],
+     "elapsed": 71.5
+    },
+    {
+     "t": 1798429671797,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23454,
+     "maxHp": 38453,
+     "gold": 10034269,
+     "exp": 160502,
+     "level": 124,
+     "region": "trench",
+     "x": 1061,
+     "y": 12221,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": 9046,
+       "dead": false
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 38349,
+       "dead": false
+      }
+     ],
+     "elapsed": 73.6
+    },
+    {
+     "t": 1798429673810,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 22776,
+     "maxHp": 38453,
+     "gold": 10034269,
+     "exp": 160502,
+     "level": 124,
+     "region": "trench",
+     "x": 1109,
+     "y": 12278,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": 3218,
+       "dead": false
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 38349,
+       "dead": false
+      }
+     ],
+     "elapsed": 75.6
+    },
+    {
+     "t": 1798429675826,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 22776,
+     "maxHp": 38453,
+     "gold": 10034269,
+     "exp": 160502,
+     "level": 124,
+     "region": "trench",
+     "x": 1109,
+     "y": 12278,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": -7459,
+       "dead": true
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 38349,
+       "dead": false
+      }
+     ],
+     "elapsed": 77.7
+    },
+    {
+     "t": 1798429677894,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 22776,
+     "maxHp": 38453,
+     "gold": 10065244,
+     "exp": 191140,
+     "level": 124,
+     "region": "trench",
+     "x": 1063,
+     "y": 12319,
+     "foes": [],
+     "elapsed": 79.7
+    },
+    {
+     "t": 1798429679908,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 22776,
+     "maxHp": 38453,
+     "gold": 10065244,
+     "exp": 191140,
+     "level": 124,
+     "region": "trench",
+     "x": 976,
+     "y": 12405,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 48439,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 37017,
+       "dead": false
+      }
+     ],
+     "elapsed": 81.7
+    },
+    {
+     "t": 1798429681991,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 22776,
+     "maxHp": 38453,
+     "gold": 10065244,
+     "exp": 191140,
+     "level": 124,
+     "region": "trench",
+     "x": 976,
+     "y": 12405,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -8673,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 37017,
+       "dead": false
+      }
+     ],
+     "elapsed": 83.8
+    },
+    {
+     "t": 1798429684005,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 22776,
+     "maxHp": 38453,
+     "gold": 10065244,
+     "exp": 191140,
+     "level": 124,
+     "region": "trench",
+     "x": 1025,
+     "y": 12345,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -8673,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 22273,
+       "dead": false
+      }
+     ],
+     "elapsed": 85.8
+    },
+    {
+     "t": 1798429686087,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 20446,
+     "maxHp": 38453,
+     "gold": 10065244,
+     "exp": 191140,
+     "level": 124,
+     "region": "trench",
+     "x": 976,
+     "y": 12405,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -8673,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 17138,
+       "dead": false
+      }
+     ],
+     "elapsed": 87.9
+    },
+    {
+     "t": 1798429688098,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 20446,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 802,
+     "y": 12465,
+     "foes": [],
+     "elapsed": 89.9
+    },
+    {
+     "t": 1798429690115,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 17370,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 62610,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 77379,
+       "dead": false
+      }
+     ],
+     "elapsed": 91.9
+    },
+    {
+     "t": 1798429692191,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 15365,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 708,
+     "y": 12502,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 30078,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 77379,
+       "dead": false
+      }
+     ],
+     "elapsed": 94.0
+    },
+    {
+     "t": 1798429694209,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 28824,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 30077,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 77379,
+       "dead": false
+      }
+     ],
+     "elapsed": 96.0
+    },
+    {
+     "t": 1798429696224,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 28294,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 24775,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 77379,
+       "dead": false
+      }
+     ],
+     "elapsed": 98.1
+    },
+    {
+     "t": 1798429698313,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 25127,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 4116,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 56933,
+       "dead": false
+      }
+     ],
+     "elapsed": 100.1
+    },
+    {
+     "t": 1798429700396,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 23090,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -54245,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 51942,
+       "dead": false
+      }
+     ],
+     "elapsed": 102.2
+    },
+    {
+     "t": 1798429702404,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 22593,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -54245,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 46975,
+       "dead": false
+      }
+     ],
+     "elapsed": 104.2
+    },
+    {
+     "t": 1798429704421,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 22105,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -54245,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 42099,
+       "dead": false
+      }
+     ],
+     "elapsed": 106.2
+    },
+    {
+     "t": 1798429706507,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 20078,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -54245,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 4615,
+       "dead": false
+      }
+     ],
+     "elapsed": 108.3
+    },
+    {
+     "t": 1798429708586,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 20078,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -54245,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 4615,
+       "dead": false
+      }
+     ],
+     "elapsed": 110.4
+    },
+    {
+     "t": 1798429710609,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 18345,
+     "maxHp": 38453,
+     "gold": 10097074,
+     "exp": 223390,
+     "level": 124,
+     "region": "trench",
+     "x": 765,
+     "y": 12489,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -54245,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": -27011,
+       "dead": true
+      }
+     ],
+     "elapsed": 112.4
+    },
+    {
+     "t": 1798429712622,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 18345,
+     "maxHp": 38453,
+     "gold": 10125923,
+     "exp": 256466,
+     "level": 124,
+     "region": "trench",
+     "x": 834,
+     "y": 12526,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 34884,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 35222,
+       "dead": false
+      }
+     ],
+     "elapsed": 114.4
+    },
+    {
+     "t": 1798429714689,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 18345,
+     "maxHp": 38453,
+     "gold": 10125923,
+     "exp": 256466,
+     "level": 124,
+     "region": "trench",
+     "x": 834,
+     "y": 12526,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 2507,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 35222,
+       "dead": false
+      }
+     ],
+     "elapsed": 116.5
+    },
+    {
+     "t": 1798429716708,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 1,
+     "heroHp": 18345,
+     "maxHp": 38453,
+     "gold": 10125923,
+     "exp": 256466,
+     "level": 124,
+     "region": "trench",
+     "x": 834,
+     "y": 12526,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 2507,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 35222,
+       "dead": false
+      }
+     ],
+     "elapsed": 118.5
+    }
+   ],
+   "stuck": false
+  },
+  "auto-hunt 1x 120s battles>=3 goldGain>0 not stuck": {
+   "ok": true,
+   "detail": "battles=5 goldGain=249380 stuck=False endHp=18345/38453 region=trench"
+  },
+  "auto3x": {
+   "seconds": 120,
+   "battlesSeen": 18,
+   "goldGain": 530090,
+   "samples": [
+    {
+     "t": 1798429719506,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 38453,
+     "maxHp": 38453,
+     "gold": 10125923,
+     "exp": 256466,
+     "level": 124,
+     "region": "trench",
+     "x": 780,
+     "y": 12250,
+     "foes": [],
+     "elapsed": 0.1
+    },
+    {
+     "t": 1798429721585,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27606,
+     "maxHp": 38453,
+     "gold": 10125923,
+     "exp": 256466,
+     "level": 124,
+     "region": "trench",
+     "x": 851,
+     "y": 12386,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 20105,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 49438,
+       "dead": false
+      }
+     ],
+     "elapsed": 2.2
+    },
+    {
+     "t": 1798429723615,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27606,
+     "maxHp": 38453,
+     "gold": 10160804,
+     "exp": 288716,
+     "level": 124,
+     "region": "trench",
+     "x": 851,
+     "y": 12386,
+     "foes": [],
+     "elapsed": 4.2
+    },
+    {
+     "t": 1798429725694,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27606,
+     "maxHp": 38453,
+     "gold": 10160804,
+     "exp": 288716,
+     "level": 124,
+     "region": "trench",
+     "x": 964,
+     "y": 12321,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": 24753,
+       "dead": false
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 55682,
+       "dead": false
+      }
+     ],
+     "elapsed": 6.3
+    },
+    {
+     "t": 1798429727714,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26915,
+     "maxHp": 38453,
+     "gold": 10160804,
+     "exp": 288716,
+     "level": 124,
+     "region": "trench",
+     "x": 997,
+     "y": 12361,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": 9370,
+       "dead": false
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 55682,
+       "dead": false
+      }
+     ],
+     "elapsed": 8.3
+    },
+    {
+     "t": 1798429729806,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26915,
+     "maxHp": 38453,
+     "gold": 10194876,
+     "exp": 319354,
+     "level": 124,
+     "region": "trench",
+     "x": 1116,
+     "y": 12318,
+     "foes": [],
+     "elapsed": 10.4
+    },
+    {
+     "t": 1798429731888,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26915,
+     "maxHp": 38453,
+     "gold": 10194876,
+     "exp": 319354,
+     "level": 124,
+     "region": "trench",
+     "x": 1225,
+     "y": 12214,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 112554,
+       "dead": false
+      }
+     ],
+     "elapsed": 12.5
+    },
+    {
+     "t": 1798429733914,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26915,
+     "maxHp": 38453,
+     "gold": 10194876,
+     "exp": 319354,
+     "level": 124,
+     "region": "trench",
+     "x": 1225,
+     "y": 12214,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 42934,
+       "dead": false
+      }
+     ],
+     "elapsed": 14.5
+    },
+    {
+     "t": 1798429735991,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26915,
+     "maxHp": 38453,
+     "gold": 10219439,
+     "exp": 351642,
+     "level": 124,
+     "region": "trench",
+     "x": 1136,
+     "y": 12235,
+     "foes": [],
+     "elapsed": 16.6
+    },
+    {
+     "t": 1798429737997,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26915,
+     "maxHp": 38453,
+     "gold": 10219439,
+     "exp": 351642,
+     "level": 124,
+     "region": "trench",
+     "x": 818,
+     "y": 12442,
+     "foes": [],
+     "elapsed": 18.6
+    },
+    {
+     "t": 1798429740019,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 21528,
+     "maxHp": 38453,
+     "gold": 10219439,
+     "exp": 351642,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12529,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 27140,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 65351,
+       "dead": false
+      }
+     ],
+     "elapsed": 20.6
+    },
+    {
+     "t": 1798429742092,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 17998,
+     "maxHp": 38453,
+     "gold": 10219439,
+     "exp": 351642,
+     "level": 124,
+     "region": "trench",
+     "x": 731,
+     "y": 12529,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -10624,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 30899,
+       "dead": false
+      }
+     ],
+     "elapsed": 22.7
+    },
+    {
+     "t": 1798429744101,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 16460,
+     "maxHp": 38453,
+     "gold": 10251876,
+     "exp": 384718,
+     "level": 124,
+     "region": "trench",
+     "x": 834,
+     "y": 12526,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 48699,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 49725,
+       "dead": false
+      }
+     ],
+     "elapsed": 24.7
+    },
+    {
+     "t": 1798429746111,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 16460,
+     "maxHp": 38453,
+     "gold": 10251876,
+     "exp": 384718,
+     "level": 124,
+     "region": "trench",
+     "x": 834,
+     "y": 12526,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 11820,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 49725,
+       "dead": false
+      }
+     ],
+     "elapsed": 26.7
+    },
+    {
+     "t": 1798429748186,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 16460,
+     "maxHp": 38453,
+     "gold": 10285825,
+     "exp": 416968,
+     "level": 124,
+     "region": "trench",
+     "x": 995,
+     "y": 12443,
+     "foes": [],
+     "elapsed": 28.8
+    },
+    {
+     "t": 1798429750207,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 16460,
+     "maxHp": 38453,
+     "gold": 10285825,
+     "exp": 416968,
+     "level": 124,
+     "region": "trench",
+     "x": 1034,
+     "y": 12406,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": -4671,
+       "dead": true
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 48677,
+       "dead": false
+      }
+     ],
+     "elapsed": 30.8
+    },
+    {
+     "t": 1798429752219,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27227,
+     "maxHp": 38453,
+     "gold": 10285825,
+     "exp": 416968,
+     "level": 124,
+     "region": "trench",
+     "x": 1034,
+     "y": 12406,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": -4671,
+       "dead": true
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 6633,
+       "dead": false
+      }
+     ],
+     "elapsed": 32.8
+    },
+    {
+     "t": 1798429754309,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27227,
+     "maxHp": 38453,
+     "gold": 10310726,
+     "exp": 447606,
+     "level": 124,
+     "region": "trench",
+     "x": 1170,
+     "y": 12270,
+     "foes": [],
+     "elapsed": 34.9
+    },
+    {
+     "t": 1798429756392,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27227,
+     "maxHp": 38453,
+     "gold": 10310726,
+     "exp": 447606,
+     "level": 124,
+     "region": "trench",
+     "x": 1223,
+     "y": 12217,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 106163,
+       "dead": false
+      }
+     ],
+     "elapsed": 37.0
+    },
+    {
+     "t": 1798429758409,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27227,
+     "maxHp": 38453,
+     "gold": 10310726,
+     "exp": 447606,
+     "level": 124,
+     "region": "trench",
+     "x": 1223,
+     "y": 12217,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 35671,
+       "dead": false
+      }
+     ],
+     "elapsed": 39.0
+    },
+    {
+     "t": 1798429760496,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27227,
+     "maxHp": 38453,
+     "gold": 10342183,
+     "exp": 479894,
+     "level": 124,
+     "region": "trench",
+     "x": 1149,
+     "y": 12234,
+     "foes": [],
+     "elapsed": 41.1
+    },
+    {
+     "t": 1798429762512,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27227,
+     "maxHp": 38453,
+     "gold": 10342183,
+     "exp": 479894,
+     "level": 124,
+     "region": "trench",
+     "x": 882,
+     "y": 12379,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 47335,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 32865,
+       "dead": false
+      }
+     ],
+     "elapsed": 43.1
+    },
+    {
+     "t": 1798429764591,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27227,
+     "maxHp": 38453,
+     "gold": 10342183,
+     "exp": 479894,
+     "level": 124,
+     "region": "trench",
+     "x": 882,
+     "y": 12379,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 10786,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 32865,
+       "dead": false
+      }
+     ],
+     "elapsed": 45.2
+    },
+    {
+     "t": 1798429766610,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27227,
+     "maxHp": 38453,
+     "gold": 10367190,
+     "exp": 512144,
+     "level": 124,
+     "region": "trench",
+     "x": 753,
+     "y": 12507,
+     "foes": [],
+     "elapsed": 47.2
+    },
+    {
+     "t": 1798429768687,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 22123,
+     "maxHp": 38453,
+     "gold": 10367190,
+     "exp": 512144,
+     "level": 124,
+     "region": "trench",
+     "x": 730,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 44111,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 76829,
+       "dead": false
+      }
+     ],
+     "elapsed": 49.3
+    },
+    {
+     "t": 1798429770697,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 18550,
+     "maxHp": 38453,
+     "gold": 10367190,
+     "exp": 512144,
+     "level": 124,
+     "region": "trench",
+     "x": 696,
+     "y": 12489,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 20482,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 42891,
+       "dead": false
+      }
+     ],
+     "elapsed": 51.3
+    },
+    {
+     "t": 1798429772711,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 28715,
+     "maxHp": 38453,
+     "gold": 10367190,
+     "exp": 512144,
+     "level": 124,
+     "region": "trench",
+     "x": 730,
+     "y": 12530,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -34165,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 25337,
+       "dead": false
+      }
+     ],
+     "elapsed": 53.3
+    },
+    {
+     "t": 1798429774718,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27177,
+     "maxHp": 38453,
+     "gold": 10392959,
+     "exp": 545220,
+     "level": 124,
+     "region": "trench",
+     "x": 948,
+     "y": 12483,
+     "foes": [],
+     "elapsed": 55.3
+    },
+    {
+     "t": 1798429776790,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27177,
+     "maxHp": 38453,
+     "gold": 10392959,
+     "exp": 545220,
+     "level": 124,
+     "region": "trench",
+     "x": 1035,
+     "y": 12403,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": 24676,
+       "dead": false
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 54496,
+       "dead": false
+      }
+     ],
+     "elapsed": 57.4
+    },
+    {
+     "t": 1798429778890,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27177,
+     "maxHp": 38453,
+     "gold": 10418339,
+     "exp": 575858,
+     "level": 124,
+     "region": "trench",
+     "x": 1057,
+     "y": 12382,
+     "foes": [],
+     "elapsed": 59.5
+    },
+    {
+     "t": 1798429780896,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27177,
+     "maxHp": 38453,
+     "gold": 10418339,
+     "exp": 575858,
+     "level": 124,
+     "region": "trench",
+     "x": 1222,
+     "y": 12218,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 117583,
+       "dead": false
+      }
+     ],
+     "elapsed": 61.5
+    },
+    {
+     "t": 1798429782903,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27177,
+     "maxHp": 38453,
+     "gold": 10418339,
+     "exp": 575858,
+     "level": 124,
+     "region": "trench",
+     "x": 1222,
+     "y": 12218,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 94747,
+       "dead": false
+      }
+     ],
+     "elapsed": 63.5
+    },
+    {
+     "t": 1798429784911,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27177,
+     "maxHp": 38453,
+     "gold": 10418339,
+     "exp": 575858,
+     "level": 124,
+     "region": "trench",
+     "x": 1222,
+     "y": 12218,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 48679,
+       "dead": false
+      }
+     ],
+     "elapsed": 65.5
+    },
+    {
+     "t": 1798429786993,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27177,
+     "maxHp": 38453,
+     "gold": 10418339,
+     "exp": 575858,
+     "level": 124,
+     "region": "trench",
+     "x": 1222,
+     "y": 12218,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 6421,
+       "dead": false
+      }
+     ],
+     "elapsed": 67.6
+    },
+    {
+     "t": 1798429789021,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27177,
+     "maxHp": 38453,
+     "gold": 10445082,
+     "exp": 608146,
+     "level": 124,
+     "region": "trench",
+     "x": 1005,
+     "y": 12375,
+     "foes": [],
+     "elapsed": 69.6
+    },
+    {
+     "t": 1798429791102,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27177,
+     "maxHp": 38453,
+     "gold": 10445082,
+     "exp": 608146,
+     "level": 124,
+     "region": "trench",
+     "x": 975,
+     "y": 12406,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": -11101,
+       "dead": true
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 43369,
+       "dead": false
+      }
+     ],
+     "elapsed": 71.7
+    },
+    {
+     "t": 1798429793188,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 27177,
+     "maxHp": 38453,
+     "gold": 10470575,
+     "exp": 640396,
+     "level": 124,
+     "region": "trench",
+     "x": 793,
+     "y": 12473,
+     "foes": [],
+     "elapsed": 73.8
+    },
+    {
+     "t": 1798429795210,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 22095,
+     "maxHp": 38453,
+     "gold": 10470575,
+     "exp": 640396,
+     "level": 124,
+     "region": "trench",
+     "x": 681,
+     "y": 12471,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 15761,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 78488,
+       "dead": false
+      }
+     ],
+     "elapsed": 75.8
+    },
+    {
+     "t": 1798429797292,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 18501,
+     "maxHp": 38453,
+     "gold": 10470575,
+     "exp": 640396,
+     "level": 124,
+     "region": "trench",
+     "x": 730,
+     "y": 12531,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -6678,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 60616,
+       "dead": false
+      }
+     ],
+     "elapsed": 77.9
+    },
+    {
+     "t": 1798429799309,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 25808,
+     "maxHp": 38453,
+     "gold": 10470575,
+     "exp": 640396,
+     "level": 124,
+     "region": "trench",
+     "x": 730,
+     "y": 12531,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -6678,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 10765,
+       "dead": false
+      }
+     ],
+     "elapsed": 79.9
+    },
+    {
+     "t": 1798429801385,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 24270,
+     "maxHp": 38453,
+     "gold": 10502635,
+     "exp": 673472,
+     "level": 124,
+     "region": "trench",
+     "x": 956,
+     "y": 12476,
+     "foes": [],
+     "elapsed": 82.0
+    },
+    {
+     "t": 1798429803397,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 24270,
+     "maxHp": 38453,
+     "gold": 10502635,
+     "exp": 673472,
+     "level": 124,
+     "region": "trench",
+     "x": 1035,
+     "y": 12403,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": -2777,
+       "dead": true
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 54619,
+       "dead": false
+      }
+     ],
+     "elapsed": 84.0
+    },
+    {
+     "t": 1798429805419,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 24270,
+     "maxHp": 38453,
+     "gold": 10528228,
+     "exp": 704110,
+     "level": 124,
+     "region": "trench",
+     "x": 1035,
+     "y": 12403,
+     "foes": [],
+     "elapsed": 86.0
+    },
+    {
+     "t": 1798429807490,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 24270,
+     "maxHp": 38453,
+     "gold": 10528228,
+     "exp": 704110,
+     "level": 124,
+     "region": "trench",
+     "x": 1225,
+     "y": 12131,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 118775,
+       "dead": false
+      }
+     ],
+     "elapsed": 88.1
+    },
+    {
+     "t": 1798429809503,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 24270,
+     "maxHp": 38453,
+     "gold": 10528228,
+     "exp": 704110,
+     "level": 124,
+     "region": "trench",
+     "x": 1225,
+     "y": 12215,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 104840,
+       "dead": false
+      }
+     ],
+     "elapsed": 90.1
+    },
+    {
+     "t": 1798429811512,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 24270,
+     "maxHp": 38453,
+     "gold": 10528228,
+     "exp": 704110,
+     "level": 124,
+     "region": "trench",
+     "x": 1225,
+     "y": 12215,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 52711,
+       "dead": false
+      }
+     ],
+     "elapsed": 92.1
+    },
+    {
+     "t": 1798429813593,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 24270,
+     "maxHp": 38453,
+     "gold": 10556449,
+     "exp": 736398,
+     "level": 124,
+     "region": "trench",
+     "x": 1167,
+     "y": 12232,
+     "foes": [],
+     "elapsed": 94.2
+    },
+    {
+     "t": 1798429815606,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 24270,
+     "maxHp": 38453,
+     "gold": 10556449,
+     "exp": 736398,
+     "level": 124,
+     "region": "trench",
+     "x": 925,
+     "y": 12347,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 15418,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 34018,
+       "dead": false
+      }
+     ],
+     "elapsed": 96.2
+    },
+    {
+     "t": 1798429817621,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26412,
+     "maxHp": 38453,
+     "gold": 10556449,
+     "exp": 736398,
+     "level": 124,
+     "region": "trench",
+     "x": 974,
+     "y": 12406,
+     "foes": [
+      {
+       "name": "별바다 추적자",
+       "hp": 9988,
+       "dead": false
+      },
+      {
+       "name": "별바다 추적자",
+       "hp": 34018,
+       "dead": false
+      }
+     ],
+     "elapsed": 98.2
+    },
+    {
+     "t": 1798429819791,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26412,
+     "maxHp": 38453,
+     "gold": 10587685,
+     "exp": 768648,
+     "level": 124,
+     "region": "trench",
+     "x": 761,
+     "y": 12502,
+     "foes": [],
+     "elapsed": 100.4
+    },
+    {
+     "t": 1798429821804,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 21317,
+     "maxHp": 38453,
+     "gold": 10587685,
+     "exp": 768648,
+     "level": 124,
+     "region": "trench",
+     "x": 730,
+     "y": 12532,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 45716,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 66010,
+       "dead": false
+      }
+     ],
+     "elapsed": 102.4
+    },
+    {
+     "t": 1798429823825,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 17221,
+     "maxHp": 38453,
+     "gold": 10587685,
+     "exp": 768648,
+     "level": 124,
+     "region": "trench",
+     "x": 730,
+     "y": 12532,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": 18725,
+       "dead": false
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 30879,
+       "dead": false
+      }
+     ],
+     "elapsed": 104.5
+    },
+    {
+     "t": 1798429825902,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 28604,
+     "maxHp": 38453,
+     "gold": 10587685,
+     "exp": 768648,
+     "level": 124,
+     "region": "trench",
+     "x": 730,
+     "y": 12532,
+     "foes": [
+      {
+       "name": "심해 갑각기사",
+       "hp": -15651,
+       "dead": true
+      },
+      {
+       "name": "심해 갑각기사",
+       "hp": 25500,
+       "dead": false
+      }
+     ],
+     "elapsed": 106.5
+    },
+    {
+     "t": 1798429827908,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26589,
+     "maxHp": 38453,
+     "gold": 10626377,
+     "exp": 801724,
+     "level": 124,
+     "region": "trench",
+     "x": 914,
+     "y": 12515,
+     "foes": [],
+     "elapsed": 108.5
+    },
+    {
+     "t": 1798429829913,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26589,
+     "maxHp": 38453,
+     "gold": 10626377,
+     "exp": 801724,
+     "level": 124,
+     "region": "trench",
+     "x": 1040,
+     "y": 12399,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": 26707,
+       "dead": false
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 54283,
+       "dead": false
+      }
+     ],
+     "elapsed": 110.5
+    },
+    {
+     "t": 1798429831986,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26589,
+     "maxHp": 38453,
+     "gold": 10626377,
+     "exp": 801724,
+     "level": 124,
+     "region": "trench",
+     "x": 1040,
+     "y": 12399,
+     "foes": [
+      {
+       "name": "성해 해파리",
+       "hp": 16424,
+       "dead": false
+      },
+      {
+       "name": "성해 해파리",
+       "hp": 54283,
+       "dead": false
+      }
+     ],
+     "elapsed": 112.6
+    },
+    {
+     "t": 1798429834001,
+     "inBattle": false,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26589,
+     "maxHp": 38453,
+     "gold": 10656013,
+     "exp": 832362,
+     "level": 124,
+     "region": "trench",
+     "x": 1121,
+     "y": 12319,
+     "foes": [],
+     "elapsed": 114.6
+    },
+    {
+     "t": 1798429836011,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 26589,
+     "maxHp": 38453,
+     "gold": 10656013,
+     "exp": 832362,
+     "level": 124,
+     "region": "trench",
+     "x": 1227,
+     "y": 12213,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 94543,
+       "dead": false
+      }
+     ],
+     "elapsed": 116.6
+    },
+    {
+     "t": 1798429838090,
+     "inBattle": true,
+     "autoHunt": true,
+     "autoBattle": true,
+     "speed": 3,
+     "heroHp": 25760,
+     "maxHp": 38453,
+     "gold": 10656013,
+     "exp": 832362,
+     "level": 124,
+     "region": "trench",
+     "x": 1227,
+     "y": 12213,
+     "foes": [
+      {
+       "name": "해구 인도자",
+       "hp": 57901,
+       "dead": false
+      }
+     ],
+     "elapsed": 118.7
+    }
+   ],
+   "stuck": false
+  },
+  "auto-hunt 3x 120s battles>=3 goldGain>0 not stuck": {
+   "ok": true,
+   "detail": "battles=18 goldGain=530090 stuck=False endHp=25760/38453 region=trench"
+  },
+  "console errors 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "request failures 0": {
+   "ok": true,
+   "detail": ""
+  }
+ },
+ "errors": [],
+ "failed": []
+}

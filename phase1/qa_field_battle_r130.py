@@ -232,17 +232,21 @@ with sync_playwright() as pw:
                     s.loadWorldRegion(id);
                     await new Promise(r=>setTimeout(r,650));
                     const img=s.bgImages.get(id); const src=img.texture.getSourceImage();
+                    const cropW=img._crop?img._crop.width:src.width;
+                    const cropH=img._crop?img._crop.height:src.height;
                     out.push({id, region:s.currentRegion().id, key:img.texture.key,
-                      tex:[src.width,src.height], disp:[Math.round(img.displayWidth),Math.round(img.displayHeight)],
+                      tex:[src.width,src.height], crop:[Math.round(cropW),Math.round(cropH)],
+                      disp:[Math.round(img.displayWidth),Math.round(img.displayHeight)],
                       texRatio:+(src.width/src.height).toFixed(3),
                       dispRatio:+(img.displayWidth/img.displayHeight).toFixed(3),
-                      scaleX:+(img.displayWidth/src.width).toFixed(3),
-                      scaleY:+(img.displayHeight/src.height).toFixed(3)}); }
+                      scaleX:+(img.displayWidth/cropW).toFixed(3),
+                      scaleY:+(img.displayHeight/cropH).toFixed(3)}); }
                   return out; }''')
                 print('regions', json.dumps(regions, ensure_ascii=False))
             results['regions'] = regions
             for r in regions:
                 check(f"R07 bg {r['id']} uniform scale", abs(r['scaleX'] - r['scaleY']) < 0.02, r)
+                check(f"R07 bg {r['id']} B texture", r['key'] == f"world-b-bg-{r['id']}", r)
             try:
                 page.evaluate("window.__game.scene.hero.setPosition(780,12250)")
                 page.wait_for_timeout(600)

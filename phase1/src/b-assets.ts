@@ -4,7 +4,8 @@
 // crop, filter, tint, compression, or substitution is applied. Only
 // display size, layering, and gauge clipping are done at runtime.
 import { B_ASSET_PACKS } from './b-asset-packs';
-import { WORLD_B_REGION_MAP, WORLD_B_SHARED_MAP } from './world-b-map';
+import { WORLD_B_BG_LEGACY, WORLD_B_REGION_MAP, WORLD_B_SHARED_MAP } from './world-b-map';
+export { WORLD_B_BG_LEGACY };
 
 export const B_BAG_ASSET_BASE =
   'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/538baca6a70a48546b7b6e36bb1769d3c221ab01/art/bag-b-v1';
@@ -52,9 +53,37 @@ export function loadBAssetPack(name: string): Promise<boolean> {
   }))).then((results) => {
     const ok = results.every(Boolean);
     if (name === 'core') applyBAssetDom();
+    // R07: a failed pack must not be cached forever; next region entry
+    // refetches it instead of keeping legacy background art permanently.
+    if (!ok && packPromises.get(name) === promise) packPromises.delete(name);
     return ok;
   });
   packPromises.set(name, promise);
+  return promise;
+}
+
+// R07: the region background lives in the first chunk of every world
+// pack. Loading only that chunk first lets the background swap without
+// waiting for the decor chunks behind it.
+const packHeadPromises = new Map<string, Promise<boolean>>();
+export function loadBAssetPackHead(name: string): Promise<boolean> {
+  const existing = packHeadPromises.get(name);
+  if (existing) return existing;
+  const file = (B_ASSET_PACKS[name] ?? [])[0];
+  if (!file) return Promise.resolve(false);
+  const promise = new Promise<boolean>((resolve) => {
+    const script = document.createElement('script');
+    const timer = window.setTimeout(() => resolve(false), 30000);
+    script.src = `assets-b/${file}?v=130`;
+    script.async = true;
+    script.onload = () => { window.clearTimeout(timer); resolve(true); };
+    script.onerror = () => { window.clearTimeout(timer); resolve(false); };
+    document.head.appendChild(script);
+  }).then((ok) => {
+    if (!ok && packHeadPromises.get(name) === promise) packHeadPromises.delete(name);
+    return ok;
+  });
+  packHeadPromises.set(name, promise);
   return promise;
 }
 
@@ -207,3 +236,5 @@ export function worldRegionTextureKeys(regionId: string): string[] {
   for (const tex of Object.values(WORLD_B_SHARED_MAP)) keys.add(tex);
   return [...keys];
 }
+
+export const WORLD_B_SHARED_KEYS = new Set(Object.values(WORLD_B_SHARED_MAP));
