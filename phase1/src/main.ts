@@ -2331,9 +2331,8 @@ class GameScene extends Phaser.Scene {
     return false;
   }
   battleNoticeHtml(): string {
-    return this.inBattle
-      ? '<div class="battleNotice">전투 중 · 모든 메뉴 사용 가능</div>'
-      : '';
+    // Menu use during battle remains enabled; no banner text or reserved height.
+    return '';
   }
   // QA-035: schedule a battle-end result; stale tokens are dropped and the
   // result waits instead of covering an open menu or a new battle.
