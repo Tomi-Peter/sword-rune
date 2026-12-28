@@ -283,9 +283,11 @@
 .heroG3 .conceptTree.passive .conceptNode img{width:43px;height:43px}
 .heroG3 .conceptNode .nodeName{margin-top:9px;font-size:10.5px;line-height:13px;max-width:72px;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;text-align:center}
 .heroG3 .conceptNode .rank{bottom:-7px;font-size:10px;line-height:14px;padding:0 7px}
-.heroG3 .conceptBottom{flex:0 0 44px;gap:6px;margin-top:2px;align-items:center}
+.heroG3 .conceptBottom{flex:0 0 88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:44px 44px;gap:0 6px;margin-top:2px;align-items:center}
 .heroG3 .conceptBottom .g3Btn{height:36px;min-height:36px;font-size:13.5px;padding:0 8px}
 .heroG3 .conceptBottom .g3Btn::after{inset:-4px 0}
+.heroG3 .treeSpChip{position:sticky;top:6px;left:6px;z-index:6;display:inline-block;margin:6px 0 -30px 6px;font-size:11px;padding:3px 8px;pointer-events:none}
+.heroG3 .conceptTree .treeCanvas{margin-top:34px}
 @media (max-height:700px){
  .heroG3 .g3Body{overflow-y:auto}
  .heroG3 .g3Body:has(.conceptBottom){overflow:hidden}
@@ -302,8 +304,8 @@
  .heroG3 .skillDetailCard{flex-basis:44px;margin-top:2px}
  .heroG3 .detailIcon{flex-basis:36px;width:36px;height:36px}
  .heroG3 .detailIcon img{width:32px;height:32px}
- .heroG3 .conceptBottom{flex-basis:40px;margin-top:2px}
- .heroG3 .conceptBottom .g3Btn{height:38px;min-height:38px;font-size:13px}
+ .heroG3 .conceptBottom{flex-basis:80px;grid-template-rows:40px 40px;margin-top:2px}
+ .heroG3 .conceptBottom .g3Btn{height:34px;min-height:34px;font-size:13px}
  .heroG3 .treeCanvas{min-height:280px}
  .heroG3 .conceptTree.awaken .treeCanvas{min-height:260px}
 }

@@ -3809,7 +3809,7 @@ class GameScene extends Phaser.Scene {
           장착 액티브: ${plan.equippedActive.map(skillName).join(', ') || '없음'} · 패시브: ${plan.equippedPassive.map(skillName).join(', ') || '없음'}</span>
           <button class="equipBtn" data-preset-apply="${id}">적용</button></div>`;
       }).join('');
-      body = `<p><b>빌드 프리셋</b> · SP ${pts.available}</p>${rows}
+      body = `<p><b>자동빌드</b> · SP ${pts.available}</p>${rows}
         <div class="row"><button class="bigBtn" id="detailBack">직업·전직으로</button></div>`;
     } else if (this.heroTab === 'class') {
       const selId = this.classPreview ?? this.save.classId;
@@ -3865,7 +3865,7 @@ class GameScene extends Phaser.Scene {
           <div class="chunks" style="margin-top:4px">${summary}</div></div>
         <div class="secT">특화</div><div class="specList">${specs}</div>
         <div class="advBtnRow">
-          <button class="g3Btn" id="presetEntry">빌드 프리셋${this.save.buildPreset ? ` · ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</button>
+          <button class="g3Btn" id="presetEntry">자동빌드${this.save.buildPreset ? ` · ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</button>
           ${cta}</div>`;
     } else {
       const actives = SKILLS.filter(k => k.classId === this.save.classId);
@@ -3978,10 +3978,7 @@ class GameScene extends Phaser.Scene {
       const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
         : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
         : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
-      body = `<div class="skillHead conceptHead"><span class="spChip">SP ${pts.available} / ${pts.total}</span><span class="spacer"></span>
-          <button class="g3Btn" id="skillPresetEntry">프리셋</button>
-          <button class="g3Btn" id="skillReset">초기화</button></div>
-        <div class="skillSubtabs" role="tablist" aria-label="스킬 분류">${subtabs}</div>
+      body = `<div class="skillSubtabs" role="tablist" aria-label="스킬 분류">${subtabs}</div>
         <div class="skillDetailCard">
           <span class="detailIcon"><img src="${this.skillIconPng(sel.kind, sel.index, sel.id)}" alt="">
             <span class="rank">${sel.lv}/${sel.max}</span></span>
@@ -3989,10 +3986,12 @@ class GameScene extends Phaser.Scene {
             <span class="comparePills"><span class="pill2">${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}</span>
             ${sel.lv < sel.max ? `<span aria-hidden="true">▸</span><span class="pill2 next">${sel.effect(sel.lv + 1)}</span>` : ''}</span></span>
         </div>
-        <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap"><div class="treeCanvas">${tierRail}
+        <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap"><span class="spChip treeSpChip">SP ${pts.available} / ${pts.total}</span><div class="treeCanvas">${tierRail}
           <svg class="treeEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
           ${nodeHtml}</div></div>
         <div class="skillBottom conceptBottom">
+          <button class="g3Btn" id="skillPresetEntry">자동빌드</button>
+          <button class="g3Btn" id="skillReset">초기화</button>
           <button class="g3Btn skillDetailBtn" id="skillDetailBtn">상세 보기</button>
           <button class="g3Btn gold skillCta" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>
         </div>`;
