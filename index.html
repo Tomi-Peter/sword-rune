@@ -8984,3 +8984,30 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 <style>
 @media (min-height:481px){#modal:has(.bag2){height:calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
 </style>
+<style>
+/* BAG-R134-01/02: popup close legacy ID isolation + bag modal offset/bottom gap.
+   Scoped to the bag popup/modal only; header close and other modals unchanged. */
+.popcard #itemSheetClose{position:relative;right:auto;top:auto;left:auto;margin:0;z-index:auto;
+  width:44px;height:44px;flex:0 0 44px;border:0;border-radius:0;background:none;
+  color:#5a3d08;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit}
+.popcard #itemSheetClose::before{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;
+  transform:translate(-50%,-50%);border-radius:50%;border:2px solid #c9932b;
+  background:radial-gradient(circle at 35% 30%,#ffe9a8,#e9b949 60%,#d9a83e)}
+.popcard #itemSheetClose::after{content:"";position:absolute;inset:0}
+.popcard #itemSheetClose span{position:relative;z-index:1}
+#modal:has(.bag2){top:calc(53.25px + env(safe-area-inset-top));bottom:calc(82px + env(safe-area-inset-bottom));
+  transform:none;height:auto;max-height:none}
+/* QA-033 QA-B: bag-only spacing (double frame, header, battle notice, bottom gap). */
+#modalBody:has(.bag2){padding:1px 2px 0}
+.bag2{border-width:8px;border-image-width:8px;padding-bottom:0;gap:3px}
+.bag2Head{height:44px;box-sizing:border-box;padding:0 10px}
+.bag2 .battleNotice{display:none}
+@media (max-height:480px){
+  #modal:has(.bag2){top:calc(53.25px + env(safe-area-inset-top));bottom:calc(68px + env(safe-area-inset-bottom));
+    height:auto;max-height:none}
+  .bag2Head{padding:0 8px}
+  .bag2 .invGrid{grid-template-columns:repeat(10,minmax(0,52px))}
+  .bagGridWrap{padding:0 2px}
+  .bag2 .invCell .nm{min-height:2.2em;font-size:10px}
+}
+</style>
