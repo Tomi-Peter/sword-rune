@@ -1,0 +1,397 @@
+{
+ "fails": [],
+ "results": {
+  "320x568 bag rows": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 2, 'fullCells': 10, 'btns': [{'id': 'autoEquipBtn', 'w': 78, 'h': 44, 'bottom': 426}, {'id': 'autoDecomposeBtn', 'w': 89.6875, 'h': 44, 'bottom': 426}, {'id': 'setToggle', 'w': 66.3125, 'h': 44, 'bottom': 426}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "320x568 no equip slots + count": {
+   "ok": true,
+   "detail": "장비 64 · 물약 28"
+  },
+  "320x568 bottom row touch": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'w': 78, 'h': 44, 'bottom': 426}, {'id': 'autoDecomposeBtn', 'w': 89.6875, 'h': 44, 'bottom': 426}, {'id': 'setToggle', 'w': 66.3125, 'h': 44, 'bottom': 426}]"
+  },
+  "320x568 overflow/broken": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 2, 'fullCells': 10, 'btns': [{'id': 'autoEquipBtn', 'w': 78, 'h': 44, 'bottom': 426}, {'id': 'autoDecomposeBtn', 'w': 89.6875, 'h': 44, 'bottom': 426}, {'id': 'setToggle', 'w': 66.3125, 'h': 44, 'bottom': 426}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "320x568 popup open compact": {
+   "ok": true,
+   "detail": "{'open': True, 'cardW': 288, 'cardH': 327.3125, 'name': '용금 갑옷 +3 · 신화', 'stats': 6, 'labels': ['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용'], 'badge': '✓ 현재 장착 중', 'note': '부가 옵션 없음 · 용금 세트 3/62세트: 공격 +76% · 4세트: 체력 +100%, 방어 +76%', 'btns': [{'t': '강화', 'w': 77.453125, 'h': 44}, {'t': '장착 중', 'w': 89.078125, 'h': 44}, {'t': '분해 불가', 'w': 77.453125, 'h': 44}]}"
+  },
+  "320x568 popup labels": {
+   "ok": true,
+   "detail": "['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용']"
+  },
+  "320x568 popup btn touch": {
+   "ok": true,
+   "detail": "[{'t': '강화', 'w': 77.453125, 'h': 44}, {'t': '장착 중', 'w': 89.078125, 'h': 44}, {'t': '분해 불가', 'w': 77.453125, 'h': 44}]"
+  },
+  "320x568 console errors": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "360x740 bag rows": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 4, 'fullCells': 20, 'btns': [{'id': 'autoEquipBtn', 'w': 91.328125, 'h': 44, 'bottom': 598}, {'id': 'autoDecomposeBtn', 'w': 105.03125, 'h': 44, 'bottom': 598}, {'id': 'setToggle', 'w': 77.640625, 'h': 44, 'bottom': 598}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "360x740 no equip slots + count": {
+   "ok": true,
+   "detail": "장비 64 · 물약 28"
+  },
+  "360x740 bottom row touch": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'w': 91.328125, 'h': 44, 'bottom': 598}, {'id': 'autoDecomposeBtn', 'w': 105.03125, 'h': 44, 'bottom': 598}, {'id': 'setToggle', 'w': 77.640625, 'h': 44, 'bottom': 598}]"
+  },
+  "360x740 overflow/broken": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 4, 'fullCells': 20, 'btns': [{'id': 'autoEquipBtn', 'w': 91.328125, 'h': 44, 'bottom': 598}, {'id': 'autoDecomposeBtn', 'w': 105.03125, 'h': 44, 'bottom': 598}, {'id': 'setToggle', 'w': 77.640625, 'h': 44, 'bottom': 598}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "360x740 popup open compact": {
+   "ok": true,
+   "detail": "{'open': True, 'cardW': 316, 'cardH': 327.3125, 'name': '용금 갑옷 +3 · 신화', 'stats': 6, 'labels': ['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용'], 'badge': '✓ 현재 장착 중', 'note': '부가 옵션 없음 · 용금 세트 3/62세트: 공격 +76% · 4세트: 체력 +100%, 방어 +76%', 'btns': [{'t': '강화', 'w': 86.34375, 'h': 44}, {'t': '장착 중', 'w': 99.296875, 'h': 44}, {'t': '분해 불가', 'w': 86.34375, 'h': 44}]}"
+  },
+  "360x740 popup labels": {
+   "ok": true,
+   "detail": "['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용']"
+  },
+  "360x740 popup btn touch": {
+   "ok": true,
+   "detail": "[{'t': '강화', 'w': 86.34375, 'h': 44}, {'t': '장착 중', 'w': 99.296875, 'h': 44}, {'t': '분해 불가', 'w': 86.34375, 'h': 44}]"
+  },
+  "360x740 console errors": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "390x720 bag rows": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 3, 'fullCells': 15, 'btns': [{'id': 'autoEquipBtn', 'w': 102.65625, 'h': 44, 'bottom': 580}, {'id': 'autoDecomposeBtn', 'w': 118.0625, 'h': 44, 'bottom': 580}, {'id': 'setToggle', 'w': 87.265625, 'h': 44, 'bottom': 580}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "390x720 no equip slots + count": {
+   "ok": true,
+   "detail": "장비 64 · 물약 28"
+  },
+  "390x720 bottom row touch": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'w': 102.65625, 'h': 44, 'bottom': 580}, {'id': 'autoDecomposeBtn', 'w': 118.0625, 'h': 44, 'bottom': 580}, {'id': 'setToggle', 'w': 87.265625, 'h': 44, 'bottom': 580}]"
+  },
+  "390x720 overflow/broken": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 3, 'fullCells': 15, 'btns': [{'id': 'autoEquipBtn', 'w': 102.65625, 'h': 44, 'bottom': 580}, {'id': 'autoDecomposeBtn', 'w': 118.0625, 'h': 44, 'bottom': 580}, {'id': 'setToggle', 'w': 87.265625, 'h': 44, 'bottom': 580}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "390x720 popup open compact": {
+   "ok": true,
+   "detail": "{'open': True, 'cardW': 316, 'cardH': 327.3125, 'name': '용금 갑옷 +3 · 신화', 'stats': 6, 'labels': ['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용'], 'badge': '✓ 현재 장착 중', 'note': '부가 옵션 없음 · 용금 세트 3/62세트: 공격 +76% · 4세트: 체력 +100%, 방어 +76%', 'btns': [{'t': '강화', 'w': 86.34375, 'h': 44}, {'t': '장착 중', 'w': 99.296875, 'h': 44}, {'t': '분해 불가', 'w': 86.34375, 'h': 44}]}"
+  },
+  "390x720 popup labels": {
+   "ok": true,
+   "detail": "['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용']"
+  },
+  "390x720 popup btn touch": {
+   "ok": true,
+   "detail": "[{'t': '강화', 'w': 86.34375, 'h': 44}, {'t': '장착 중', 'w': 99.296875, 'h': 44}, {'t': '분해 불가', 'w': 86.34375, 'h': 44}]"
+  },
+  "390x720 console errors": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "390x844 bag rows": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 5, 'fullCells': 25, 'btns': [{'id': 'autoEquipBtn', 'w': 102.65625, 'h': 44, 'bottom': 704}, {'id': 'autoDecomposeBtn', 'w': 118.0625, 'h': 44, 'bottom': 704}, {'id': 'setToggle', 'w': 87.265625, 'h': 44, 'bottom': 704}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "390x844 no equip slots + count": {
+   "ok": true,
+   "detail": "장비 64 · 물약 28"
+  },
+  "390x844 bottom row touch": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'w': 102.65625, 'h': 44, 'bottom': 704}, {'id': 'autoDecomposeBtn', 'w': 118.0625, 'h': 44, 'bottom': 704}, {'id': 'setToggle', 'w': 87.265625, 'h': 44, 'bottom': 704}]"
+  },
+  "390x844 overflow/broken": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 5, 'fullCells': 25, 'btns': [{'id': 'autoEquipBtn', 'w': 102.65625, 'h': 44, 'bottom': 704}, {'id': 'autoDecomposeBtn', 'w': 118.0625, 'h': 44, 'bottom': 704}, {'id': 'setToggle', 'w': 87.265625, 'h': 44, 'bottom': 704}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "390x844 popup open compact": {
+   "ok": true,
+   "detail": "{'open': True, 'cardW': 316, 'cardH': 327.3125, 'name': '용금 갑옷 +3 · 신화', 'stats': 6, 'labels': ['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용'], 'badge': '✓ 현재 장착 중', 'note': '부가 옵션 없음 · 용금 세트 3/62세트: 공격 +76% · 4세트: 체력 +100%, 방어 +76%', 'btns': [{'t': '강화', 'w': 86.34375, 'h': 44}, {'t': '장착 중', 'w': 99.296875, 'h': 44}, {'t': '분해 불가', 'w': 86.34375, 'h': 44}]}"
+  },
+  "390x844 popup labels": {
+   "ok": true,
+   "detail": "['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용']"
+  },
+  "390x844 popup btn touch": {
+   "ok": true,
+   "detail": "[{'t': '강화', 'w': 86.34375, 'h': 44}, {'t': '장착 중', 'w': 99.296875, 'h': 44}, {'t': '분해 불가', 'w': 86.34375, 'h': 44}]"
+  },
+  "dim close via X": {
+   "ok": true,
+   "detail": ""
+  },
+  "enhance transition + popup stays": {
+   "ok": true,
+   "detail": "({'plus': 0, 'gold': 6361474, 'essence': 39366}, {'plus': 1, 'gold': 6361434, 'essence': 39364, 'popup': True})"
+  },
+  "equip transition": {
+   "ok": true,
+   "detail": "{'equipped': True, 'checks': 6}"
+  },
+  "decompose confirm above popup": {
+   "ok": true,
+   "detail": ""
+  },
+  "decompose cancel no change": {
+   "ok": true,
+   "detail": ""
+  },
+  "decompose apply": {
+   "ok": true,
+   "detail": ""
+  },
+  "filter menu 8": {
+   "ok": true,
+   "detail": ""
+  },
+  "potion filter cells": {
+   "ok": true,
+   "detail": "4"
+  },
+  "potion popup 2 btns 1 close": {
+   "ok": true,
+   "detail": "{'name': '체력 물약 ×12', 'btns': ['구매 (60G)', '사용'], 'closes': 1}"
+  },
+  "potion use": {
+   "ok": true,
+   "detail": ""
+  },
+  "potion buy": {
+   "ok": true,
+   "detail": ""
+  },
+  "dim tap close": {
+   "ok": true,
+   "detail": "{'open': False, 'scroll': 0}"
+  },
+  "sort cycle": {
+   "ok": true,
+   "detail": ""
+  },
+  "auto preview cancel no change": {
+   "ok": true,
+   "detail": ""
+  },
+  "bulk cancel no change": {
+   "ok": true,
+   "detail": ""
+  },
+  "battle bag open": {
+   "ok": true,
+   "detail": "(True, '전투 중 · 모든 메뉴 사용 가능')"
+  },
+  "battle popup open": {
+   "ok": true,
+   "detail": ""
+  },
+  "save schema preserved": {
+   "ok": true,
+   "detail": "{'keys': ['advanced', 'advanced2', 'autoBattle', 'autoHunt', 'bossRush', 'bounty', 'buildPreset', 'chestOpened', 'claimedQuests', 'classId', 'clearedBosses', 'companionMode', 'companions', 'consumables', 'counters', 'dailyDate', 'dungeonBestFloor', 'dungeonClears', 'dungeonUnlockedDiff', 'endlessBest', 'endlessMilestones', 'epoch', 'equipped', 'equippedActive', 'equippedPassive', 'essence', 'exp', 'foundEvents', 'gold', 'hp', 'hunt', 'idleSince', 'items', 'lastSeen', 'level', 'lighthouseLit', 'milestonesClaimed', 'mp', 'onlineFriendCode', 'onlineName', 'openedChests', 'pendingOfflineHunt', 'quality', 'quest', 'raid', 'revision', 'savedAt', 'serverUrl', 'shakeFx', 'showFps', 'skillLevels', 'sound', 'specialization', 'tower', 'v', 'visitedRegions', 'writerId', 'x', 'y'], 'autoHunt': True, 'i"
+  },
+  "saveKeys": [
+   "advanced",
+   "advanced2",
+   "autoBattle",
+   "autoHunt",
+   "bossRush",
+   "bounty",
+   "buildPreset",
+   "chestOpened",
+   "claimedQuests",
+   "classId",
+   "clearedBosses",
+   "companionMode",
+   "companions",
+   "consumables",
+   "counters",
+   "dailyDate",
+   "dungeonBestFloor",
+   "dungeonClears",
+   "dungeonUnlockedDiff",
+   "endlessBest",
+   "endlessMilestones",
+   "epoch",
+   "equipped",
+   "equippedActive",
+   "equippedPassive",
+   "essence",
+   "exp",
+   "foundEvents",
+   "gold",
+   "hp",
+   "hunt",
+   "idleSince",
+   "items",
+   "lastSeen",
+   "level",
+   "lighthouseLit",
+   "milestonesClaimed",
+   "mp",
+   "onlineFriendCode",
+   "onlineName",
+   "openedChests",
+   "pendingOfflineHunt",
+   "quality",
+   "quest",
+   "raid",
+   "revision",
+   "savedAt",
+   "serverUrl",
+   "shakeFx",
+   "showFps",
+   "skillLevels",
+   "sound",
+   "specialization",
+   "tower",
+   "v",
+   "visitedRegions",
+   "writerId",
+   "x",
+   "y"
+  ],
+  "390x844 console errors": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "412x915 bag rows": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 5, 'fullCells': 25, 'btns': [{'id': 'autoEquipBtn', 'w': 110, 'h': 44, 'bottom': 775}, {'id': 'autoDecomposeBtn', 'w': 126.5, 'h': 44, 'bottom': 775}, {'id': 'setToggle', 'w': 93.5, 'h': 44, 'bottom': 775}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "412x915 no equip slots + count": {
+   "ok": true,
+   "detail": "장비 64 · 물약 28"
+  },
+  "412x915 bottom row touch": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'w': 110, 'h': 44, 'bottom': 775}, {'id': 'autoDecomposeBtn', 'w': 126.5, 'h': 44, 'bottom': 775}, {'id': 'setToggle', 'w': 93.5, 'h': 44, 'bottom': 775}]"
+  },
+  "412x915 overflow/broken": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 5, 'fullCells': 25, 'btns': [{'id': 'autoEquipBtn', 'w': 110, 'h': 44, 'bottom': 775}, {'id': 'autoDecomposeBtn', 'w': 126.5, 'h': 44, 'bottom': 775}, {'id': 'setToggle', 'w': 93.5, 'h': 44, 'bottom': 775}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "412x915 popup open compact": {
+   "ok": true,
+   "detail": "{'open': True, 'cardW': 316, 'cardH': 327.3125, 'name': '용금 갑옷 +3 · 신화', 'stats': 6, 'labels': ['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용'], 'badge': '✓ 현재 장착 중', 'note': '부가 옵션 없음 · 용금 세트 3/62세트: 공격 +76% · 4세트: 체력 +100%, 방어 +76%', 'btns': [{'t': '강화', 'w': 86.34375, 'h': 44}, {'t': '장착 중', 'w': 99.296875, 'h': 44}, {'t': '분해 불가', 'w': 86.34375, 'h': 44}]}"
+  },
+  "412x915 popup labels": {
+   "ok": true,
+   "detail": "['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용']"
+  },
+  "412x915 popup btn touch": {
+   "ok": true,
+   "detail": "[{'t': '강화', 'w': 86.34375, 'h': 44}, {'t': '장착 중', 'w': 99.296875, 'h': 44}, {'t': '분해 불가', 'w': 86.34375, 'h': 44}]"
+  },
+  "412x915 console errors": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "430x932 bag rows": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 5, 'fullCells': 25, 'btns': [{'id': 'autoEquipBtn', 'w': 116, 'h': 44, 'bottom': 792}, {'id': 'autoDecomposeBtn', 'w': 133.390625, 'h': 44, 'bottom': 792}, {'id': 'setToggle', 'w': 98.609375, 'h': 44, 'bottom': 792}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "430x932 no equip slots + count": {
+   "ok": true,
+   "detail": "장비 64 · 물약 28"
+  },
+  "430x932 bottom row touch": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'w': 116, 'h': 44, 'bottom': 792}, {'id': 'autoDecomposeBtn', 'w': 133.390625, 'h': 44, 'bottom': 792}, {'id': 'setToggle', 'w': 98.609375, 'h': 44, 'bottom': 792}]"
+  },
+  "430x932 overflow/broken": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 5, 'fullCells': 25, 'btns': [{'id': 'autoEquipBtn', 'w': 116, 'h': 44, 'bottom': 792}, {'id': 'autoDecomposeBtn', 'w': 133.390625, 'h': 44, 'bottom': 792}, {'id': 'setToggle', 'w': 98.609375, 'h': 44, 'bottom': 792}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "430x932 popup open compact": {
+   "ok": true,
+   "detail": "{'open': True, 'cardW': 316, 'cardH': 327.3125, 'name': '용금 갑옷 +3 · 신화', 'stats': 6, 'labels': ['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용'], 'badge': '✓ 현재 장착 중', 'note': '부가 옵션 없음 · 용금 세트 3/62세트: 공격 +76% · 4세트: 체력 +100%, 방어 +76%', 'btns': [{'t': '강화', 'w': 86.34375, 'h': 44}, {'t': '장착 중', 'w': 99.296875, 'h': 44}, {'t': '분해 불가', 'w': 86.34375, 'h': 44}]}"
+  },
+  "430x932 popup labels": {
+   "ok": true,
+   "detail": "['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용']"
+  },
+  "430x932 popup btn touch": {
+   "ok": true,
+   "detail": "[{'t': '강화', 'w': 86.34375, 'h': 44}, {'t': '장착 중', 'w': 99.296875, 'h': 44}, {'t': '분해 불가', 'w': 86.34375, 'h': 44}]"
+  },
+  "430x932 console errors": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "844x390 bag rows": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 1, 'fullCells': 10, 'btns': [{'id': 'autoEquipBtn', 'w': 254, 'h': 44, 'bottom': 294}, {'id': 'autoDecomposeBtn', 'w': 292.09375, 'h': 44, 'bottom': 294}, {'id': 'setToggle', 'w': 215.90625, 'h': 44, 'bottom': 294}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "844x390 no equip slots + count": {
+   "ok": true,
+   "detail": "장비 64 · 물약 28"
+  },
+  "844x390 bottom row touch": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'w': 254, 'h': 44, 'bottom': 294}, {'id': 'autoDecomposeBtn', 'w': 292.09375, 'h': 44, 'bottom': 294}, {'id': 'setToggle', 'w': 215.90625, 'h': 44, 'bottom': 294}]"
+  },
+  "844x390 overflow/broken": {
+   "ok": true,
+   "detail": "{'count': '장비 64 · 물약 28', 'equipSlots': 0, 'cells': 68, 'fullRows': 1, 'fullCells': 10, 'btns': [{'id': 'autoEquipBtn', 'w': 254, 'h': 44, 'bottom': 294}, {'id': 'autoDecomposeBtn', 'w': 292.09375, 'h': 44, 'bottom': 294}, {'id': 'setToggle', 'w': 215.90625, 'h': 44, 'bottom': 294}], 'overflowX': 0, 'broken': 0, 'navBag': '가방', 'autoHunt': True}"
+  },
+  "844x390 popup open compact": {
+   "ok": true,
+   "detail": "{'open': True, 'cardW': 380, 'cardH': 316.3125, 'name': '용금 갑옷 +3 · 신화', 'stats': 6, 'labels': ['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용'], 'badge': '✓ 현재 장착 중', 'note': '부가 옵션 없음 · 용금 세트 3/62세트: 공격 +76% · 4세트: 체력 +100%, 방어 +76%', 'btns': [{'t': '강화', 'w': 106.65625, 'h': 44}, {'t': '장착 중', 'w': 122.671875, 'h': 44}, {'t': '분해 불가', 'w': 106.65625, 'h': 44}]}"
+  },
+  "844x390 popup labels": {
+   "ok": true,
+   "detail": "['공격력', '방어력', 'HP', '전투력', '잠재(강화 제외)', '강화 비용']"
+  },
+  "844x390 popup btn touch": {
+   "ok": true,
+   "detail": "[{'t': '강화', 'w': 106.65625, 'h': 44}, {'t': '장착 중', 'w': 122.671875, 'h': 44}, {'t': '분해 불가', 'w': 106.65625, 'h': 44}]"
+  },
+  "844x390 console errors": {
+   "ok": true,
+   "detail": "[]"
+  }
+ },
+ "viewports": [
+  [
+   320,
+   568
+  ],
+  [
+   360,
+   740
+  ],
+  [
+   390,
+   720
+  ],
+  [
+   390,
+   844
+  ],
+  [
+   412,
+   915
+  ],
+  [
+   430,
+   932
+  ],
+  [
+   844,
+   390
+  ]
+ ],
+ "notTested": [
+  "Design Freeze independent verifier (security block)",
+  "real device",
+  "gh-pages deploy (prohibited)"
+ ]
+}
