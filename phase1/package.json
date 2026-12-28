@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node ../.github/ci/restore-assets.mjs --fetch ..",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run"
   },
