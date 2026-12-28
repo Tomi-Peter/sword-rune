@@ -1,0 +1,1018 @@
+{
+ "version": "gate1-20261228",
+ "status": "GATE1_APPROVAL_REQUESTED",
+ "count": 50,
+ "base": {
+  "main": "76b32222e8b2ccb0db0873416562eeabac6dcc77",
+  "develop": "2aece0c84ff797f6aee03db26034438608fe6a67",
+  "ghPages": "0120869a9cbb0f2c0d8fd54afecc7661998d79b9",
+  "live": "r132"
+ },
+ "rules": [
+  "기존 skill ID 32종 무변경, 동료/공통 키는 시각 전용",
+  "피해/회복/보호막/MP/쿨다운/타깃/타격횟수/범위 변경 금지",
+  "manaspring·tauntwall=보호막, bloodoath·windstep·snaretrap=회복, poisonarrow=단일피해"
+ ],
+ "effects": [
+  {
+   "vfxId": "whirl",
+   "group": "skill",
+   "classId": "swordsman",
+   "name": "회전 베기",
+   "existingId": "whirl",
+   "kind": "aoe",
+   "visual": "은빛·황금 원형 회전 검기, 중심 비움",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "heavy",
+   "group": "skill",
+   "classId": "swordsman",
+   "name": "룬 강타",
+   "existingId": "heavy",
+   "kind": "single",
+   "visual": "청금색 사선 검기+국소 섬광",
+   "trigger": "heroAct: targets=[focus], damageFoe+slashFx 지점 + lunge(검사/수호자)",
+   "target": "focus 적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "heal",
+   "group": "skill",
+   "classId": "swordsman",
+   "name": "새벽의 빛",
+   "existingId": "heal",
+   "kind": "heal",
+   "visual": "금빛·연두 상승 룬",
+   "trigger": "heroAct: sk.heal 분기, sparkle(home) 지점",
+   "target": "영웅",
+   "canvas": "384x384",
+   "display": "120-150px",
+   "durationMs": 450,
+   "anchor": "시전자/대상 중심, 상승",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "dawnblade",
+   "group": "skill",
+   "classId": "swordsman",
+   "name": "여명 검무",
+   "existingId": "dawnblade",
+   "kind": "aoe",
+   "visual": "여명빛 중첩 초승달 검기",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "chargeblade",
+   "group": "skill",
+   "classId": "swordsman",
+   "name": "돌진 베기",
+   "existingId": "chargeblade",
+   "kind": "single",
+   "visual": "좁은 전진 검기, 흰·금 잔광",
+   "trigger": "heroAct: targets=[focus], damageFoe+slashFx 지점 + lunge(검사/수호자)",
+   "target": "focus 적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "swordwave",
+   "group": "skill",
+   "classId": "swordsman",
+   "name": "검기 파동",
+   "existingId": "swordwave",
+   "kind": "aoe",
+   "visual": "청록·금빛 전방 파동",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "bloodoath",
+   "group": "skill",
+   "classId": "swordsman",
+   "name": "피의 맹세",
+   "existingId": "bloodoath",
+   "kind": "heal",
+   "visual": "붉은·로즈골드 상승 룬 (피해 표현 금지)",
+   "trigger": "heroAct: sk.heal 분기, sparkle(home) 지점",
+   "target": "영웅",
+   "canvas": "384x384",
+   "display": "120-150px",
+   "durationMs": 450,
+   "anchor": "시전자/대상 중심, 상승",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "heavensword",
+   "group": "skill",
+   "classId": "swordsman",
+   "name": "천검 낙하",
+   "existingId": "heavensword",
+   "kind": "aoe",
+   "visual": "낙하하는 청금 룬검+황금 충격원",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "firering",
+   "group": "skill",
+   "classId": "mage",
+   "name": "화염 고리",
+   "existingId": "firering",
+   "kind": "aoe",
+   "visual": "주황·붉은 원형 화염, 중심 비움",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "frostbolt",
+   "group": "skill",
+   "classId": "mage",
+   "name": "서리 화살",
+   "existingId": "frostbolt",
+   "kind": "single",
+   "visual": "푸른 얼음 화살 투사체",
+   "trigger": "heroAct: targets=[focus], damageFoe+slashFx 지점 + projectile(마법사/궁수 직업)",
+   "target": "focus 적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "manashield",
+   "group": "skill",
+   "classId": "mage",
+   "name": "마나 보호막",
+   "existingId": "manashield",
+   "kind": "shield",
+   "visual": "보라·청색 구형 보호막",
+   "trigger": "heroAct: sk.shield 분기, sparkle(home) 지점",
+   "target": "영웅",
+   "canvas": "384x384",
+   "display": "130-160px",
+   "durationMs": 450,
+   "anchor": "시전자 중심",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "meteor",
+   "group": "skill",
+   "classId": "mage",
+   "name": "별똥별",
+   "existingId": "meteor",
+   "kind": "aoe",
+   "visual": "단일 운석+황금 적중원",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "chainlightning",
+   "group": "skill",
+   "classId": "mage",
+   "name": "번개 사슬",
+   "existingId": "chainlightning",
+   "kind": "aoe",
+   "visual": "남보라 번개 연결",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "icespear",
+   "group": "skill",
+   "classId": "mage",
+   "name": "얼음 창",
+   "existingId": "icespear",
+   "kind": "single",
+   "visual": "길고 뾰족한 청색 결정창 투사체",
+   "trigger": "heroAct: targets=[focus], damageFoe+slashFx 지점 + projectile(마법사/궁수 직업)",
+   "target": "focus 적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "manaspring",
+   "group": "skill",
+   "classId": "mage",
+   "name": "마나 샘",
+   "existingId": "manaspring",
+   "kind": "shield",
+   "visual": "청록·보라 상승 빛+열린 장막 (회복 금지)",
+   "trigger": "heroAct: sk.shield 분기, sparkle(home) 지점",
+   "target": "영웅",
+   "canvas": "384x384",
+   "display": "130-160px",
+   "durationMs": 450,
+   "anchor": "시전자 중심",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "meteorshower",
+   "group": "skill",
+   "classId": "mage",
+   "name": "유성우",
+   "existingId": "meteorshower",
+   "kind": "aoe",
+   "visual": "복수 운석+국소 충격광",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "shieldbash",
+   "group": "skill",
+   "classId": "guardian",
+   "name": "방패 강타",
+   "existingId": "shieldbash",
+   "kind": "single",
+   "visual": "청금 방패+국소 섬광",
+   "trigger": "heroAct: targets=[focus], damageFoe+slashFx 지점 + lunge(검사/수호자)",
+   "target": "focus 적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "tauntwall",
+   "group": "skill",
+   "classId": "guardian",
+   "name": "수호의 벽",
+   "existingId": "tauntwall",
+   "kind": "shield",
+   "visual": "룬 방패 3장 열린 장막 (도발 추가 금지)",
+   "trigger": "heroAct: sk.shield 분기, sparkle(home) 지점",
+   "target": "영웅",
+   "canvas": "384x384",
+   "display": "130-160px",
+   "durationMs": 450,
+   "anchor": "시전자 중심",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "holylight",
+   "group": "skill",
+   "classId": "guardian",
+   "name": "성스러운 빛",
+   "existingId": "holylight",
+   "kind": "heal",
+   "visual": "금·연두 상승 치유광",
+   "trigger": "heroAct: sk.heal 분기, sparkle(home) 지점",
+   "target": "영웅",
+   "canvas": "384x384",
+   "display": "120-150px",
+   "durationMs": 450,
+   "anchor": "시전자/대상 중심, 상승",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "judgement",
+   "group": "skill",
+   "classId": "guardian",
+   "name": "심판",
+   "existingId": "judgement",
+   "kind": "aoe",
+   "visual": "복수 신성 광선+황금 룬",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "earthslam",
+   "group": "skill",
+   "classId": "guardian",
+   "name": "대지 강타",
+   "existingId": "earthslam",
+   "kind": "aoe",
+   "visual": "황금 충격원·균열·암석 파편",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "wallcharge",
+   "group": "skill",
+   "classId": "guardian",
+   "name": "성벽 돌진",
+   "existingId": "wallcharge",
+   "kind": "single",
+   "visual": "전방 방패+금빛 이동 잔광",
+   "trigger": "heroAct: targets=[focus], damageFoe+slashFx 지점 + lunge(검사/수호자)",
+   "target": "focus 적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "dawnprayer",
+   "group": "skill",
+   "classId": "guardian",
+   "name": "여명 기도",
+   "existingId": "dawnprayer",
+   "kind": "heal",
+   "visual": "금·연분홍 상승 나선",
+   "trigger": "heroAct: sk.heal 분기, sparkle(home) 지점",
+   "target": "영웅",
+   "canvas": "384x384",
+   "display": "120-150px",
+   "durationMs": 450,
+   "anchor": "시전자/대상 중심, 상승",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "lighthousejudge",
+   "group": "skill",
+   "classId": "guardian",
+   "name": "등대 심판",
+   "existingId": "lighthousejudge",
+   "kind": "aoe",
+   "visual": "단일 수직 황금 광선+다중 룬원",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "multishot",
+   "group": "skill",
+   "classId": "archer",
+   "name": "다중 사격",
+   "existingId": "multishot",
+   "kind": "aoe",
+   "visual": "연두·황금 화살 부채꼴",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "pierce",
+   "group": "skill",
+   "classId": "archer",
+   "name": "관통 화살",
+   "existingId": "pierce",
+   "kind": "single",
+   "visual": "은청·금 단일 직선 화살 투사체",
+   "trigger": "heroAct: targets=[focus], damageFoe+slashFx 지점 + projectile(마법사/궁수 직업)",
+   "target": "focus 적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "windstep",
+   "group": "skill",
+   "classId": "archer",
+   "name": "바람 걸음",
+   "existingId": "windstep",
+   "kind": "heal",
+   "visual": "연두 바람·잎사귀 상승 룬",
+   "trigger": "heroAct: sk.heal 분기, sparkle(home) 지점",
+   "target": "영웅",
+   "canvas": "384x384",
+   "display": "120-150px",
+   "durationMs": 450,
+   "anchor": "시전자/대상 중심, 상승",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "arrowrain",
+   "group": "skill",
+   "classId": "archer",
+   "name": "화살비",
+   "existingId": "arrowrain",
+   "kind": "aoe",
+   "visual": "하강 황금 화살+넓은 룬원",
+   "trigger": "heroAct: sk.aoe, targets=alive 전체, 각 foe damageFoe+slashFx 지점",
+   "target": "살아있는 적 전체(각 적)",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "rapidshot",
+   "group": "skill",
+   "classId": "archer",
+   "name": "속사",
+   "existingId": "rapidshot",
+   "kind": "single",
+   "visual": "좁은 연속 화살 잔광 투사체",
+   "trigger": "heroAct: targets=[focus], damageFoe+slashFx 지점 + projectile(마법사/궁수 직업)",
+   "target": "focus 적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "poisonarrow",
+   "group": "skill",
+   "classId": "archer",
+   "name": "독화살",
+   "existingId": "poisonarrow",
+   "kind": "single",
+   "visual": "자주·녹색 화살촉 투사체 (DoT 금지)",
+   "trigger": "heroAct: targets=[focus], damageFoe+slashFx 지점 + projectile(마법사/궁수 직업)",
+   "target": "focus 적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "snaretrap",
+   "group": "skill",
+   "classId": "archer",
+   "name": "덫 설치",
+   "existingId": "snaretrap",
+   "kind": "heal",
+   "visual": "덩굴 룬+상승 회복빛 (구속·피해 금지)",
+   "trigger": "heroAct: sk.heal 분기, sparkle(home) 지점",
+   "target": "영웅",
+   "canvas": "384x384",
+   "display": "120-150px",
+   "durationMs": 450,
+   "anchor": "시전자/대상 중심, 상승",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "starsnipe",
+   "group": "skill",
+   "classId": "archer",
+   "name": "별빛 저격",
+   "existingId": "starsnipe",
+   "kind": "single",
+   "visual": "별 황금 화살촉+청보라 긴 화살 투사체",
+   "trigger": "heroAct: targets=[focus], damageFoe+slashFx 지점 + projectile(마법사/궁수 직업)",
+   "target": "focus 적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "comp-ria-heal",
+   "group": "companion",
+   "classId": "ria",
+   "name": "리아 회복",
+   "existingId": null,
+   "kind": "heal",
+   "visual": "연두·백합·금빛 상승",
+   "trigger": "compAct healer: wounded[0].ratio<기준(모드별 0.8/0.4/0.62)",
+   "target": "가장 상처 입은 아군(영웅/동료)",
+   "canvas": "384x384",
+   "display": "120-150px",
+   "durationMs": 450,
+   "anchor": "시전자/대상 중심, 상승",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "comp-ria-basic",
+   "group": "companion",
+   "classId": "ria",
+   "name": "리아 원거리 기본공격",
+   "existingId": null,
+   "kind": "projectile",
+   "visual": "녹금 잎 투사체",
+   "trigger": "compAct: 회복 조건 미충족 시 projectile(ria)",
+   "target": "focus 적 1체",
+   "canvas": "384x192",
+   "display": "길이 84-110px",
+   "durationMs": "이동 230/battleSpeed (현행)",
+   "anchor": "시전자->대상, 진행방향 회전",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "comp-kai-single",
+   "group": "companion",
+   "classId": "kai",
+   "name": "카이 단일 마법",
+   "existingId": null,
+   "kind": "projectile",
+   "visual": "작은 보라 룬 구체",
+   "trigger": "compAct: aoe 조건 미충족",
+   "target": "적 1체",
+   "canvas": "384x192",
+   "display": "길이 84-110px",
+   "durationMs": "이동 230/battleSpeed (현행)",
+   "anchor": "시전자->대상, 진행방향 회전",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "comp-kai-aoe",
+   "group": "companion",
+   "classId": "kai",
+   "name": "카이 광역 마법",
+   "existingId": null,
+   "kind": "aoe",
+   "visual": "보라 룬원·복수 적중광",
+   "trigger": "compAct: dps && alive>1 && acts%2==0",
+   "target": "살아있는 적 전체",
+   "canvas": "512x512",
+   "display": "170-220px",
+   "durationMs": 480,
+   "anchor": "center(0.5,0.5) 대상군 중심/각 대상",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "comp-somi-buff",
+   "group": "companion",
+   "classId": "somi",
+   "name": "솜이 공격 강화",
+   "existingId": null,
+   "kind": "buff",
+   "visual": "금빛 발바닥+청록 상승 룬",
+   "trigger": "compAct support: acts%(support?2:3)==1, partyAtkBuff +0.1(상한 0.3)",
+   "target": "영웅 위치(현행 sparkle 지점)",
+   "canvas": "384x384",
+   "display": "120-150px",
+   "durationMs": 450,
+   "anchor": "영웅 중심, 상승",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "comp-somi-basic",
+   "group": "companion",
+   "classId": "somi",
+   "name": "솜이 근접 기본공격",
+   "existingId": null,
+   "kind": "single",
+   "visual": "짧은 금청록 발바닥 적중광",
+   "trigger": "compAct: 강화 조건 미충족 시 lunge",
+   "target": "적 1체",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "basic-swordsman",
+   "group": "common",
+   "classId": "swordsman",
+   "name": "검사 기본공격",
+   "existingId": null,
+   "kind": "single",
+   "visual": "짧은 청금 검기",
+   "trigger": "heroAct skillId=basic && classId=swordsman (lunge)",
+   "target": "focus 적",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "basic-mage",
+   "group": "common",
+   "classId": "mage",
+   "name": "마법사 기본공격",
+   "existingId": null,
+   "kind": "projectile",
+   "visual": "작은 주황금 마력 구체",
+   "trigger": "heroAct basic && mage (projectile)",
+   "target": "focus 적",
+   "canvas": "384x192",
+   "display": "길이 84-110px",
+   "durationMs": "이동 230/battleSpeed (현행)",
+   "anchor": "시전자->대상, 진행방향 회전",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "basic-guardian",
+   "group": "common",
+   "classId": "guardian",
+   "name": "수호자 기본공격",
+   "existingId": null,
+   "kind": "single",
+   "visual": "청금 방패·접촉 섬광",
+   "trigger": "heroAct basic && guardian (lunge)",
+   "target": "focus 적",
+   "canvas": "384x384",
+   "display": "110-140px",
+   "durationMs": 320,
+   "anchor": "대상 중심 y-45",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "basic-archer",
+   "group": "common",
+   "classId": "archer",
+   "name": "궁수 기본공격",
+   "existingId": null,
+   "kind": "projectile",
+   "visual": "녹금 단일 화살",
+   "trigger": "heroAct basic && archer (projectile)",
+   "target": "focus 적",
+   "canvas": "384x192",
+   "display": "길이 84-110px",
+   "durationMs": "이동 230/battleSpeed (현행)",
+   "anchor": "시전자->대상, 진행방향 회전",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "hit-normal",
+   "group": "common",
+   "classId": "common",
+   "name": "일반 적중",
+   "existingId": null,
+   "kind": "hit",
+   "visual": "작은 중립 금빛 섬광",
+   "trigger": "damageFoe 경유 실제 피해 && crit 아님 (hero/comp)",
+   "target": "피격 적",
+   "canvas": "256x256",
+   "display": "72-96px",
+   "durationMs": 220,
+   "anchor": "피격 중심",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "hit-critical",
+   "group": "common",
+   "classId": "common",
+   "name": "치명타 적중",
+   "existingId": null,
+   "kind": "hit",
+   "visual": "큰 별 모양 금빛 섬광",
+   "trigger": "calcDamage hit.crit==true 인 경우만",
+   "target": "피격 적",
+   "canvas": "256x256",
+   "display": "72-96px",
+   "durationMs": 220,
+   "anchor": "피격 중심",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "boss-warning",
+   "group": "common",
+   "classId": "common",
+   "name": "보스 공격 예고",
+   "existingId": null,
+   "kind": "ground",
+   "visual": "붉은 윤곽·옅은 해칭",
+   "trigger": "foeAct bigAttack(보스 && acts%3==0) 기존 원 r78",
+   "target": "영웅 위치(현행 고정)",
+   "canvas": "512x512",
+   "display": "156-220px",
+   "durationMs": 420,
+   "anchor": "발밑",
+   "blend": "NORMAL(예고)/ADD(충격·처치)",
+   "origin": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "vfxId": "boss-impact",
+   "group": "common",
+   "classId": "common",
+   "name": "보스 강공격 충격",
+   "existingId": null,
+   "kind": "ground",
+   "visual": "붉은 충격파",
+   "trigger": "foeAct bigAttack 적중 후 shockwave(110) 지점",
+   "target": "피격 대상(영웅/동료)",
+   "canvas": "512x512",
+   "display": "156-220px",
+   "durationMs": 420,
+   "anchor": "발밑",
+   "blend": "NORMAL(예고)/ADD(충격·처치)",
+   "origin": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "vfxId": "hit-incoming",
+   "group": "common",
+   "classId": "common",
+   "name": "아군 피격",
+   "existingId": null,
+   "kind": "hit",
+   "visual": "짧은 붉은 접촉광",
+   "trigger": "foeAct 실제 피해 적용(회피 실패)",
+   "target": "영웅 또는 동료",
+   "canvas": "256x256",
+   "display": "72-96px",
+   "durationMs": 220,
+   "anchor": "피격 중심",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "dodge",
+   "group": "common",
+   "classId": "common",
+   "name": "회피",
+   "existingId": null,
+   "kind": "dodge",
+   "visual": "청색 방향성 잔광",
+   "trigger": "foeAct !bigAttack && rng<dodgeChance, also hero basic vs assassin 25%",
+   "target": "회피한 아군/적",
+   "canvas": "256x256",
+   "display": "80-100px",
+   "durationMs": 300,
+   "anchor": "회피자 중심, 이동 반대방향",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "vfxId": "foe-defeat",
+   "group": "common",
+   "classId": "common",
+   "name": "몬스터 처치",
+   "existingId": null,
+   "kind": "ground",
+   "visual": "사라지는 금빛 입자",
+   "trigger": "killFoe (dead 가드로 1회)",
+   "target": "처치된 적 발밑",
+   "canvas": "512x512",
+   "display": "156-220px",
+   "durationMs": 420,
+   "anchor": "발밑",
+   "blend": "NORMAL(예고)/ADD(충격·처치)",
+   "origin": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "vfxId": "shield-absorb",
+   "group": "common",
+   "classId": "common",
+   "name": "보호막 흡수",
+   "existingId": null,
+   "kind": "shieldhit",
+   "visual": "푸른 방어막 파문",
+   "trigger": "heroShield 흡수>0 (foeAct) 또는 foe.shield 흡수>0 (damageFoe)",
+   "target": "흡수한 영웅/적",
+   "canvas": "256x256",
+   "display": "96-120px",
+   "durationMs": 300,
+   "anchor": "흡수자 중심",
+   "blend": "ADD",
+   "origin": [
+    0.5,
+    0.5
+   ]
+  }
+ ]
+}
