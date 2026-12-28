@@ -691,3 +691,8 @@
 - 검증: 단위 테스트 95/95 PASS(신규 b-assets 3), 빌드 성공. Playwright 실제 렌더 QA `phase1/qa_r128.py` FAIL 0: 360x740/390x844/430x932/390x720/844x390 필드+가방, 가로 overflow 0, 셀 정사각 비율 1.000, 필터 칩 overflow 0, 장착 6/셀 25/칩 8, 깨진 B 이미지 0, 콘솔 오류 0, 팩 요청 실패 0. 390x844에서 무기/물약 필터, 등급순 정렬, 아이템 선택 상세, 숲 보스 전투 B 스프라이트와 공격 순서 아이콘 확인. 증거 캡처는 로컬 `phase1/qa/r128-{field,bag}-*.png`, `r128-bag-selected-390x844.png`, `r128-battle-boss-390x844.png`(바이너리라 커넥터 텍스트 푸시 제외).
 - 배포: develop 9c1f269e, gh-pages 최종 ea311d6a(팩/청크 선행 커밋 포함), SW cache sword-rune-v128, 라이브 https://tomi-peter.github.io/sword-rune/?r=128 . 배포 폴더 기준 QA도 FAIL 0. 라이브 페이지는 크롤 확인됐으나 헤드리스 브라우저의 외부 터널 실패로 라이브 Playwright 직접 조작은 NOT_TESTED.
 - 잔여/상태: IMPLEMENTED, ChatGPT 독립 QA와 Tomi 실기기/디자인 최종 승인 전 VERIFIED 아님. 실기기 터치/FPS/사운드/PWA 캐시 교체, 오프라인 재실행, 온라인 협동/실서버 마이그레이션은 기존대로 미확인·범위 제외·별도 승인. 릴리스 BLOCKED 유지.
+
+### 2026-12-28 — Tomi / ChatGPT: B안 물약 4종 신규 원본 등록 (QA-033 / GP-007 / ART-001)
+- 사용자 r128 가방 캡처에서 평면 물약 아이콘이 기존 입체적인 B안 장비 아트와 불일치. 장비 화풍에 맞춘 손그림 유리·금속 미니어처 물약 4종을 신규 제작. 실제 develop `data.ts`의 ID 확인: hpPotion/체력, mpPotion/마나, hpPotionL/상급 체력, cleansePotion/정화.
+- 원본, 256×256 RGBA PNG 4종, 44px/56px 검수 미리보기, 정확한 기존 ID·해시 매핑 및 Muse 인계 README는 [art/potions-b-v1](https://github.com/Tomi-Peter/sword-rune/tree/b38b442e78d26873432bd8c6436cdaac2173f48d/art/potions-b-v1), 기존 가방 아트 브랜치 `art/b-bag-assets-v1`, 커밋 `b38b442e78d26873432bd8c6436cdaac2173f48d`에 등록. 정적 축소 콘택트시트에서 판독성 확인, 게임 통합/실제 모바일 기능 QA NOT_TESTED.
+- Muse: 별도 통합 승인 시 가방/필터/상세/전투 퀵슬롯의 기존 ID에 동일 PNG 사용, r128 same-origin 원본 보존 전달 및 기존 fallback/수량/쿨다운 유지. 게임 로직·세이브·경제·장비/HUD/적군/기존 UI 배치는 그대로. 정화 물약 기존 HP 아이콘 재사용 금지. 통합 및 배포는 별도 승인 전 금지. 이번 작업으로 develop/gh-pages 게임 코드 또는 기존 BACKLOG/QA 구현/검증 상태 변경 없음.
