@@ -13,7 +13,7 @@ import { isNewerSave, pickNewestSave } from './save';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
-  bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, bWorldBgData, bWorldBgKey, bWorldObjData,
+  bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, bPotionIconUrl, bWorldBgData, bWorldBgKey, bWorldObjData,
   loadBAssetPack, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys } from './b-assets';
 
 import bgField from '../../assets/bg-field-hd.webp?url';
@@ -1866,7 +1866,7 @@ class GameScene extends Phaser.Scene {
   bPotionArt(id: string): string {
     const frame = id === 'mpPotion' ? 'blue' : id === 'hpPotionL' ? 'purple'
       : id === 'cleansePotion' ? 'gold' : 'green';
-    return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl(frame)}" alt="" draggable="false"><span class="bAssetIcon bAssetSvg potionArtSvg">${this.potionIconSvg(id)}</span></span>`;
+    return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl(frame)}" alt="" draggable="false"><img class="bAssetIcon" src="${bPotionIconUrl(id)}" alt="" draggable="false"></span>`;
   }
   showPotionDetail(id: string): void {
     const def = consumableById(id); if (!def) { this.hideItemSheet(); return; }
@@ -1896,7 +1896,7 @@ class GameScene extends Phaser.Scene {
     const b = document.getElementById('potionBtn') as HTMLButtonElement | null; if (!b) return;
     const id = this.bestHpPotionId(); const def = consumableById(id)!;
     const cd = Math.max(0, Math.ceil((this.potionCooldownUntil - Date.now()) / 1000));
-    b.innerHTML = `<span class="ic potionQuickIc">${this.potionIconSvg(id)}</span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : this.potionCount(id) + '개'}</span>`;
+    b.innerHTML = `<span class="ic potionQuickIc"><img src="${bPotionIconUrl(id)}" alt="" draggable="false"></span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : this.potionCount(id) + '개'}</span>`;
     b.disabled = this.potionCount(id) <= 0;
     b.setAttribute('aria-label', `${def.name} ${this.potionCount(id)}개 보유, 눌러서 사용`);
   }
@@ -3969,7 +3969,7 @@ class GameScene extends Phaser.Scene {
     const chips = [['all', '전체'], ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string]), ['consumable', '물약'] as [string, string]]
       .map(([id, label]) => {
         const icon = id === 'consumable'
-          ? `<span class="bag2ChipPotion">${this.potionIconSvg('hpPotion')}</span>`
+          ? `<span class="bag2ChipPotion"><img src="${bPotionIconUrl('hpPotion')}" alt="" draggable="false"></span>`
           : `<img src="${bHudIconUrl(FILTER_B_ICON[id])}" alt="" draggable="false">`;
         return `<button class="bag2Chip ${id === 'all' ? 'allChip' : 'iconChip'} ${this.bagFilter === id ? 'on' : ''}" data-bag-chip="${id}" aria-label="${label} 필터" title="${label}">${icon}${id === 'all' ? '<span>전체</span>' : `<span class="srOnly">${label}</span>`}</button>`;
       }).join('');

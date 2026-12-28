@@ -813,7 +813,7 @@ button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
 /* Potions (ROADMAP 2.6): compact consumable row in bag, round quick-slot in battle */
 .potionRow{display:flex;flex-direction:column;gap:6px;margin:2px 0 8px}
 .potionCell{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.5);border:1.5px solid rgba(138,109,47,.45);border-radius:12px;padding:6px 8px}
-.potionIc{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}.potionIc svg{width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}.potionQuickIc svg{width:30px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
+.potionIc{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}.potionIc svg{width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}.potionQuickIc svg{width:30px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}.potionQuickIc img{width:32px;height:32px;object-fit:contain}
 .potionNm{flex:1;font-size:13px;font-weight:800;color:#4a3517;line-height:1.25;min-width:0}
 .potionNm small{display:block;font-size:11px;font-weight:700;color:#7a6234}
 .potionUse,.potionBuy{position:relative;flex:none;border-radius:10px;border:1.5px solid #8a6d2f;background:linear-gradient(#fff6df,#f3dfae);color:#5a3d12;font-size:12px;font-weight:800;padding:7px 10px;cursor:pointer}
@@ -1947,7 +1947,7 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .bag2Chip.iconChip{width:100%;max-width:34px;aspect-ratio:1/1;height:auto;min-height:0;justify-self:center;border-radius:50%;padding:0}
 .bag2Chip.iconChip img{width:88%;height:88%}
 .bag2ChipPotion{display:grid;place-items:center;width:30px;height:30px}
-.bag2ChipPotion svg{width:28px;height:28px}
+.bag2ChipPotion svg{width:28px;height:28px}.bag2ChipPotion img{width:28px;height:28px;object-fit:contain}
 .bag2Chip.on{background:linear-gradient(180deg,#ffe89a,#f5b93e);border-color:#8a5f10;color:#5a4310}
 .bag2Chip.allChip.on{background:linear-gradient(180deg,#31497c,#16233f);border-color:#e9b949;color:#fff8e6}
 .bag2Sort{width:66px;height:34px;margin:0;padding:0 4px;font-size:12px}

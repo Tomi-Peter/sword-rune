@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { ITEMS, MONSTERS } from './data';
+import { CONSUMABLES, ITEMS, MONSTERS } from './data';
 import { REGIONS } from './data';
 import {
   B_ASSET_PACKS, B_BAG_ASSET_BASE, B_ENEMY_ASSET_BASE, B_HUD_ASSET_BASE,
-  B_WORLD_ASSET_BASE, GRADE_B_FRAME, ITEM_B_ICON, bEnemyTextureKey,
+  B_POTION_ASSET_BASE, B_WORLD_ASSET_BASE, GRADE_B_FRAME, POTION_B_IDS, ITEM_B_ICON, bEnemyTextureKey,
   worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
 } from './b-assets';
 
@@ -13,6 +13,7 @@ describe('B안 original asset integration mapping', () => {
     expect(B_HUD_ASSET_BASE).toContain('/c83c8440e1a597a66747befc836925c12dd1268a/art/hud-b-v1');
     expect(B_ENEMY_ASSET_BASE).toContain('/0bd1159e1a0a73d212dd2307a487a4b5322e319b/art/enemies-b-v1');
     expect(B_WORLD_ASSET_BASE).toContain('/be0e54449643a9ae356df59f9ccd3e391e76d302/art/world-b-v1');
+    expect(B_POTION_ASSET_BASE).toContain('/b38b442e78d26873432bd8c6436cdaac2173f48d/art/potions-b-v1');
   });
 
   it('maps every existing equipment definition without changing item data', () => {
@@ -26,6 +27,11 @@ describe('B안 original asset integration mapping', () => {
     for (const grade of new Set(Object.values(ITEMS).map((item) => item.grade))) {
       expect(GRADE_B_FRAME[grade]).toBeTruthy();
     }
+  });
+
+  it('maps the 4 registered potion originals 1:1 by consumable ID', () => {
+    expect([...POTION_B_IDS].sort()).toEqual(CONSUMABLES.map((c) => c.id).sort());
+    expect(new Set(POTION_B_IDS).size).toBe(4);
   });
 
   it('maps all 96 monsters 1:1 by existing monster ID', () => {

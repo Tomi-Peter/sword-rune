@@ -1,0 +1,64 @@
+{
+  "project": "Sword & Rune",
+  "artDirection": "B",
+  "version": "1.0-draft",
+  "status": "ASSET_REGISTERED_PENDING_INTEGRATION_APPROVAL",
+  "sourceDataRef": "9c1f269e511e1140220e78a918ab76f9557e8c1c:phase1/src/data.ts",
+  "sourceAtlas": {
+    "file": "potion_atlas.png",
+    "width": 1774,
+    "height": 887,
+    "format": "PNG RGBA",
+    "sha256": "42a31e40cf27d0e9c2b0b66b22e97e505aee948558523845a4e589aa2486ecce"
+  },
+  "width": 256,
+  "height": 256,
+  "format": "PNG RGBA",
+  "count": 4,
+  "previews": [
+    "previews/potions_44px.png",
+    "previews/potions_56px.png"
+  ],
+  "items": [
+    {
+      "id": "hpPotion",
+      "name": "체력 물약",
+      "row": 1,
+      "col": 1,
+      "appearance": "ruby red round flask, brass heart clasp",
+      "file": "icons/hpPotion.png",
+      "sha256": "5322f303af4ad36f23af47ba277119e9bee1b2d213ef8e1d59563f56904d1952",
+      "bytes": 69413
+    },
+    {
+      "id": "mpPotion",
+      "name": "마나 물약",
+      "row": 1,
+      "col": 2,
+      "appearance": "sapphire blue narrow faceted flask, star clasp",
+      "file": "icons/mpPotion.png",
+      "sha256": "9d336c7b837d01e39be066bfc787c04450ec7c55b1dd5c600a746e23d6482c9b",
+      "bytes": 51536
+    },
+    {
+      "id": "hpPotionL",
+      "name": "상급 체력 물약",
+      "row": 2,
+      "col": 1,
+      "appearance": "orange-red broad hexagonal flask, gold cross clasp",
+      "file": "icons/hpPotionL.png",
+      "sha256": "0b7646ccd5ddbfe80485eb2035f3af0446aee24d5dc21d8197adc87ec315016b",
+      "bytes": 75898
+    },
+    {
+      "id": "cleansePotion",
+      "name": "정화의 물약",
+      "row": 2,
+      "col": 2,
+      "appearance": "mint teal crystal teardrop flask, leaf rune",
+      "file": "icons/cleansePotion.png",
+      "sha256": "a5624fee2dd92a7443436b21bd93311a9b8a7db1dadd1e76e030ae9746259b34",
+      "bytes": 58427
+    }
+  ]
+}

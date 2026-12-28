@@ -14,6 +14,8 @@ export const B_ENEMY_ASSET_BASE =
   'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/0bd1159e1a0a73d212dd2307a487a4b5322e319b/art/enemies-b-v1';
 export const B_WORLD_ASSET_BASE =
   'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/be0e54449643a9ae356df59f9ccd3e391e76d302/art/world-b-v1';
+export const B_POTION_ASSET_BASE =
+  'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/potions-b-v1';
 export { B_ASSET_PACKS };
 
 const PLACEHOLDER =
@@ -30,6 +32,7 @@ export const bBagIconUrl = (id: string): string => bAssetUrl(`bag-icon:${id}`);
 export const bBagFrameUrl = (id: string): string => bAssetUrl(`bag-frame:${id}`);
 export const bHudIconUrl = (id: string): string => bAssetUrl(`hud-icon:${id}`);
 export const bHudComponentUrl = (id: string): string => bAssetUrl(`hud-component:${id}`);
+export const bPotionIconUrl = (id: string): string => bAssetUrl(`potion:${id}`);
 export const bEnemySpriteUrl = (monsterId: string): string => bAssetUrl(`enemy:${monsterId}`);
 export const bEnemyTextureKey = (monsterId: string): string => `enemy-b-${monsterId}`;
 
@@ -41,7 +44,7 @@ export function loadBAssetPack(name: string): Promise<boolean> {
   const promise = Promise.all(files.map((file) => new Promise<boolean>((resolve) => {
     const script = document.createElement('script');
     const timer = window.setTimeout(() => resolve(false), 30000);
-    script.src = `assets-b/${file}?v=129`;
+    script.src = `assets-b/${file}?v=130`;
     script.async = true;
     script.onload = () => { window.clearTimeout(timer); resolve(true); };
     script.onerror = () => { window.clearTimeout(timer); resolve(false); };
@@ -127,6 +130,11 @@ export const ITEM_B_ICON: Record<string, string | null> = {
   transcendentArmor: 'armor_gold_plate', transcendentBoots: 'boots_bronze',
   transcendentRing: 'ring_ruby', transcendentNeck: 'pendant_violet',
 };
+
+// Registered potion originals (art/potions-b-v1, commit b38b442): exact
+// PNG bytes, same asset in bag/filter/detail/quick-slot. Filter chip
+// reuses hpPotion scaled down, per the registered README handoff.
+export const POTION_B_IDS = ['hpPotion', 'mpPotion', 'hpPotionL', 'cleansePotion'] as const;
 
 export const GRADE_B_FRAME: Record<string, string> = {
   '일반': 'slate',
