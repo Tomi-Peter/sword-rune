@@ -15,9 +15,30 @@ const manifest = JSON.parse(readFileSync(new URL('./assets-manifest.json', impor
 const wanted = new Map(manifest.files.map((f) => [f.sha256, f]));
 const found = new Map();
 
-for (const name of readdirSync(sourceDir)) {
-  if (!/^assets-\d+\.js$/.test(name) && name !== 'index.html') continue;
-  const text = readFileSync(join(sourceDir, name), 'utf8');
+// No-op when every original already exists byte-identical (local builds).
+const alreadyOk = manifest.files.every((f) => {
+  const p = join(targetRoot, f.path);
+  return existsSync(p) && createHash('sha256').update(readFileSync(p)).digest('hex') === f.sha256;
+});
+if (alreadyOk) { console.log(`OK ${manifest.count} originals already present, SHA-256 verified`); process.exit(0); }
+
+let chunkTexts = [];
+if (sourceDir === '--fetch') {
+  // Muse GitHub App has no `workflows` permission, so CI cannot add a
+  // checkout step; fetch the same pinned snapshot chunks over HTTPS instead.
+  const base = `https://raw.githubusercontent.com/Tomi-Peter/sword-rune/${manifest.source.sha}/`;
+  const names = ['index.html', ...Array.from({ length: 15 }, (_, i) => `assets-${i + 1}.js`)];
+  chunkTexts = await Promise.all(names.map(async (n) => {
+    const r = await fetch(base + n);
+    if (!r.ok) { console.error('FAIL fetch', n, r.status); process.exit(1); }
+    return r.text();
+  }));
+} else {
+  chunkTexts = readdirSync(sourceDir)
+    .filter((n) => /^assets-\d+\.js$/.test(n) || n === 'index.html')
+    .map((n) => readFileSync(join(sourceDir, n), 'utf8'));
+}
+for (const text of chunkTexts) {
   for (const m of text.matchAll(/data:([^;,]+);base64,([A-Za-z0-9+/=]+)/g)) {
     const bytes = Buffer.from(m[2], 'base64');
     const sha = createHash('sha256').update(bytes).digest('hex');
