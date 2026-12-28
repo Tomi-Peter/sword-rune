@@ -25,14 +25,23 @@ import bgDungeon from '../../assets/bg-dungeon-crop-hd.webp?url';
 import bgCanyon from '../../assets/bg-canyon.webp?url';
 import bgRuins from '../../assets/bg-ruins.webp?url';
 import bgPlateau from '../../assets/bg-plateau.webp?url';
-import heroKnight from '../../assets/hero-knight.webp?url';
-import heroMage from '../../assets/hero-mage.webp?url';
-import heroGuardian from '../../assets/hero-guardian.webp?url';
-import heroArcher from '../../assets/hero-archer.webp?url';
-import compRia from '../../assets/hero-healer.webp?url';
-import compKai from '../../assets/hero-sorcerer.webp?url';
+// G4 character integration candidate (develop only, NOT deployed): approved
+// B안 originals 36c11f9 art/characters-b-v1, bytes unmodified (SHA-256 in
+// qa/character-g4/CHARACTER_G4_QA.md). Female files map to legacy texture
+// keys; male keys are registered only — appearance selection/SaveState
+// (APPEARANCE_SELECTION_PLAN.md) is not approved, so no UI/save change.
+import heroKnight from '../../assets/hero-knight-f.webp?url';
+import heroMage from '../../assets/hero-mage-f.webp?url';
+import heroGuardian from '../../assets/hero-guardian-f.webp?url';
+import heroArcher from '../../assets/hero-archer-f.webp?url';
+import compRia from '../../assets/comp-ria.webp?url';
+import compKai from '../../assets/comp-kai.webp?url';
 import npcGirl from '../../assets/npc-girl.webp?url';
-import compSomi from '../../assets/comp-somi-bichon.webp?url';
+import compSomi from '../../assets/comp-somi.webp?url'; // left-facing original; flip exception kept
+import heroKnightM from '../../assets/hero-knight-m.webp?url';
+import heroMageM from '../../assets/hero-mage-m.webp?url';
+import heroGuardianM from '../../assets/hero-guardian-m.webp?url';
+import heroArcherM from '../../assets/hero-archer-m.webp?url';
 import foeSlime from '../../assets/foe-slime.webp?url';
 import foeSlimeB from '../../assets/foe-slime-b.webp?url';
 import foeShroom from '../../assets/foe-shroom.webp?url';
@@ -522,7 +531,7 @@ const ANIM_FRAMES: Record<AnimState, AnimFrame[]> = {
 const ANIM_RATE: Record<AnimState, number> = {
   idle: 6, walk: 10, run: 14, attack: 12, cast: 10, skill: 12, hit: 12, dodge: 14, victory: 8, defeat: 6,
 };
-const CHAR_KEYS = new Set(['foe-slime','foe-shroom','foe-wolf','foe-goblin','foe-plant','foe-skeleton','boss-ent','boss-golem','boss-abyss','boss-ice-golem','boss-sand-lich', 'hero-knight', 'hero-mage', 'hero-guardian', 'hero-archer', 'comp-ria', 'comp-kai',
+const CHAR_KEYS = new Set(['foe-slime','foe-shroom','foe-wolf','foe-goblin','foe-plant','foe-skeleton','boss-ent','boss-golem','boss-abyss','boss-ice-golem','boss-sand-lich', 'hero-knight', 'hero-mage', 'hero-guardian', 'hero-archer', 'hero-knight-m', 'hero-mage-m', 'hero-guardian-m', 'hero-archer-m', 'comp-ria', 'comp-kai',
   'npc-girl', 'comp-somi', 'foe-slime-b', 'foe-shroom-b', 'foe-wolf-b', 'foe-goblin-b', 'foe-plant-b', 'foe-skeleton-b',
   'boss-ent-b', 'boss-golem-b', 'boss-lich', 'boss-abyss-b', 'boss-ice-golem-b', 'boss-sand-lich-b', 'foe-ember-spirit', 'foe-spark-imp', 'foe-molten-golem', 'foe-anvil-guardian', 'foe-forge-foreman', 'boss-forge-colossus', 'foe-lightning-spirit', 'foe-lightning-rod-statue', 'foe-storm-falcon', 'foe-gale-titan', 'foe-thunder-drummer', 'boss-eye-of-storm', 'foe-judgement-eye', 'foe-prime-hound', 'foe-rune-statue', 'foe-oath-knight', 'foe-star-priest', 'boss-prime-rune-lord', 'boss-astel-shadow', 'boss-chaos-echo', 'foe-desert-bandit', 'foe-desert-sand-spirit', 'foe-desert-mummy', 'foe-desert-scorpion', 'foe-desert-scarab', 'boss-dune-lich', 'foe-frost-fox', 'foe-blizzard-wisp', 'foe-snow-yeti', 'foe-glacier-bat', 'foe-icicle-golem', 'boss-frost-giant', 'foe-chain-knight', 'foe-bat-swarm', 'foe-abyss-gargoyle', 'foe-shadow-mage', 'foe-abyss-leech', 'foe-gaze-horror', 'boss-abyss-lord', 'foe-canyon-lizard', 'foe-stone-golem', 'foe-rock-harpy', 'foe-canyon-hawk', 'foe-canyon-ibex', 'foe-magma-beetle', 'boss-canyon-titan', 'foe-armor-wraith', 'foe-ghost-butler', 'foe-raven-knight', 'foe-phantom-hound', 'foe-candle-wisp', 'foe-broken-bell', 'foe-dusk-idol', 'boss-ruins-lord', 'foe-zodiac-lion', 'foe-star-wisp', 'foe-sky-griffin', 'foe-meteor-elemental', 'foe-sky-whale', 'foe-crystal-wyvern', 'foe-constellation-keeper', 'foe-crystal-golem', 'foe-moon-hound', 'foe-citadel-knight', 'foe-silver-statue', 'foe-moon-weaver', 'boss-lunar-sovereign', 'foe-coral-beast', 'foe-star-jelly', 'foe-trench-crab', 'foe-star-shark', 'foe-trench-guide', 'boss-trench-nahar', 'boss-star-warden', 'foe-meadow-fox', 'foe-fog-owl', 'foe-dune-jackal', 'foe-snow-hare', 'foe-abyss-moth', 'foe-canyon-goat', 'foe-ruins-cat', 'foe-plateau-deer', 'foe-moon-moth', 'foe-trench-octopus', 'foe-forge-salamander', 'foe-storm-rabbit', 'foe-temple-serpent']);
 
@@ -642,7 +651,7 @@ class GameScene extends Phaser.Scene {
   preload(): void {
     const imgs: Record<string, string> = {
       'bg-field': bgField, 'bg-forest': bgForest, 'bg-desert': bgDesert, 'bg-snow': bgSnow, 'bg-dungeon': bgDungeon, 'bg-canyon': bgCanyon, 'bg-ruins': bgRuins, 'bg-plateau': bgPlateau, 'hero-knight': heroKnight, 'hero-mage': heroMage, 'hero-guardian': heroGuardian,
-      'hero-archer': heroArcher, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
+      'hero-archer': heroArcher, 'hero-knight-m': heroKnightM, 'hero-mage-m': heroMageM, 'hero-guardian-m': heroGuardianM, 'hero-archer-m': heroArcherM, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
       'foe-slime': foeSlime, 'foe-slime-b': foeSlimeB, 'foe-shroom': foeShroom, 'foe-shroom-b': foeShroomB, 'foe-wolf': foeWolf, 'foe-wolf-b': foeWolfB, 'boss-ent': bossEnt, 'boss-ent-b': bossEntB,
       'foe-goblin': foeGoblin, 'foe-goblin-b': foeGoblinB, 'foe-plant': foePlant, 'foe-plant-b': foePlantB, 'foe-skeleton': foeSkeleton, 'foe-skeleton-b': foeSkeletonB,
       'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich': bossSandLich, 'boss-sand-lich-b': bossSandLichB, 'foe-ember-spirit': FoeEmberSpirit, 'foe-spark-imp': FoeSparkImp, 'foe-molten-golem': FoeMoltenGolem, 'foe-anvil-guardian': FoeAnvilGuardian, 'foe-forge-foreman': FoeForgeForeman, 'boss-forge-colossus': BossForgeColossus, 'foe-lightning-spirit': FoeLightningSpirit, 'foe-lightning-rod-statue': FoeLightningRodStatue, 'foe-storm-falcon': FoeStormFalcon, 'foe-gale-titan': FoeGaleTitan, 'foe-thunder-drummer': FoeThunderDrummer, 'boss-eye-of-storm': BossEyeOfStorm, 'foe-judgement-eye': FoeJudgementEye, 'foe-prime-hound': FoePrimeHound, 'foe-rune-statue': FoeRuneStatue, 'foe-oath-knight': FoeOathKnight, 'foe-star-priest': FoeStarPriest, 'boss-prime-rune-lord': BossPrimeRuneLord, 'boss-astel-shadow': BossAstelShadow, 'boss-chaos-echo': BossChaosEcho, 'foe-desert-bandit': FoeDesertBandit, 'foe-desert-sand-spirit': FoeDesertSandSpirit, 'foe-desert-mummy': FoeDesertMummy, 'foe-desert-scorpion': FoeDesertScorpion, 'foe-desert-scarab': FoeDesertScarab, 'boss-dune-lich': BossDuneLich, 'foe-frost-fox': FoeFrostFox, 'foe-blizzard-wisp': FoeBlizzardWisp, 'foe-snow-yeti': FoeSnowYeti, 'foe-glacier-bat': FoeGlacierBat, 'foe-icicle-golem': FoeIcicleGolem, 'boss-frost-giant': BossFrostGiant, 'foe-chain-knight': FoeChainKnight, 'foe-bat-swarm': FoeBatSwarm, 'foe-abyss-gargoyle': FoeAbyssGargoyle, 'foe-shadow-mage': FoeShadowMage, 'foe-abyss-leech': FoeAbyssLeech, 'foe-gaze-horror': FoeGazeHorror, 'boss-abyss-lord': BossAbyssLord, 'foe-canyon-lizard': FoeCanyonLizard, 'foe-stone-golem': FoeStoneGolem, 'foe-rock-harpy': FoeRockHarpy, 'foe-canyon-hawk': FoeCanyonHawk, 'foe-canyon-ibex': FoeCanyonIbex, 'foe-magma-beetle': FoeMagmaBeetle, 'boss-canyon-titan': BossCanyonTitan, 'foe-armor-wraith': FoeArmorWraith, 'foe-ghost-butler': FoeGhostButler, 'foe-raven-knight': FoeRavenKnight, 'foe-phantom-hound': FoePhantomHound, 'foe-candle-wisp': FoeCandleWisp, 'foe-broken-bell': FoeBrokenBell, 'foe-dusk-idol': FoeDuskIdol, 'boss-ruins-lord': BossRuinsLord, 'foe-zodiac-lion': FoeZodiacLion, 'foe-star-wisp': FoeStarWisp, 'foe-sky-griffin': FoeSkyGriffin, 'foe-meteor-elemental': FoeMeteorElemental, 'foe-sky-whale': FoeSkyWhale, 'foe-crystal-wyvern': FoeCrystalWyvern, 'foe-constellation-keeper': FoeConstellationKeeper, 'foe-crystal-golem': FoeCrystalGolem, 'foe-moon-hound': FoeMoonHound, 'foe-citadel-knight': FoeCitadelKnight, 'foe-silver-statue': FoeSilverStatue, 'foe-moon-weaver': FoeMoonWeaver, 'boss-lunar-sovereign': BossLunarSovereign, 'foe-coral-beast': FoeCoralBeast, 'foe-star-jelly': FoeStarJelly, 'foe-trench-crab': FoeTrenchCrab, 'foe-star-shark': FoeStarShark, 'foe-trench-guide': FoeTrenchGuide, 'boss-trench-nahar': BossTrenchNahar, 'boss-star-warden': BossStarWarden, 'foe-meadow-fox': FoeMeadowFox, 'foe-fog-owl': FoeFogOwl, 'foe-dune-jackal': FoeDuneJackal, 'foe-snow-hare': FoeSnowHare, 'foe-abyss-moth': FoeAbyssMoth, 'foe-canyon-goat': FoeCanyonGoat, 'foe-ruins-cat': FoeRuinsCat, 'foe-plateau-deer': FoePlateauDeer, 'foe-moon-moth': FoeMoonMoth, 'foe-trench-octopus': FoeTrenchOctopus, 'foe-forge-salamander': FoeForgeSalamander, 'foe-storm-rabbit': FoeStormRabbit, 'foe-temple-serpent': FoeTempleSerpent,
@@ -1444,7 +1453,7 @@ class GameScene extends Phaser.Scene {
     this.addObj('obj-flowers', 820, 2220, 80, 0); this.addObj('obj-bush', 1050, 1960, 75, 0);
 
     // ---- POIs ----
-    this.addPoi('npc', 455, 965, 'npc-girl', 78, '리아');
+    this.addPoi('npc', 455, 965, 'comp-ria', 78, '리아'); // village Ria reuses approved Ria original; guide NPCs keep npc-girl
     this.addPoi('lighthouse', 845, 655, 'prop-portal', 1, '룬 등대').sprite.setVisible(false);
     this.addPoi('monster', 720, 1280, 'foe-slime-b', 62, '이끼 슬라임', 'slime', 2);
     this.addPoi('monster', 430, 1520, 'foe-shroom-b', 70, '버섯 요정', 'shroom', 2);
@@ -4256,7 +4265,8 @@ class GameScene extends Phaser.Scene {
              <button class="equipBtn" data-cenhance="${def.id}">강화 ${cost}</button>`
           : `<button class="equipBtn" data-recruit="${def.id}" ${!unlocked ? 'disabled' : ''}>${unlocked ? '영입' : `Lv.${def.unlockLevel} 해금`}</button>`}</span></div>`;
     }).join('');
-    const formation = `<div class="formationStage">${[heroKnight, ...ordered.map(d => sprites[d.id])].map((src, i) => {
+    const heroPortrait = { swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher }[this.save.classId];
+    const formation = `<div class="formationStage">${[heroPortrait, ...ordered.map(d => sprites[d.id])].map((src, i) => {
       const def = ordered[i - 1];
       const on = i === 0 || (this.save.companions[def.id].recruited && this.save.companions[def.id].deployed);
       const label = i === 0 ? '토미' : (companionUnlocked(this.save.level, def.unlockLevel, this.save.companions[def.id].recruited) ? def.name : `Lv.${def.unlockLevel}`);
