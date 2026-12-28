@@ -3944,7 +3944,7 @@ class GameScene extends Phaser.Scene {
           x: row.length === 1 ? 50 : row.length === 2 ? [32, 68][i]
             : row.length === 3 ? [25, 50, 75][i]
             : row.length === 4 ? [20, 40, 60, 80][i] : [14, 32, 50, 68, 86][i],
-          y: bandLabels.length === 3 ? [84, 50, 16][band] : [87, 62, 37, 13][band],
+          y: bandLabels.length === 3 ? [85, 50, 15][band] : [88, 63, 38, 13][band],
         }));
       });
       const edgePairs: Array<[Node, Node, boolean]> = [];
@@ -3972,7 +3972,7 @@ class GameScene extends Phaser.Scene {
           <span class="nodeName">${n.name}</span></button>`;
       }).join('');
       const tierRail = bandLabels.map((label, band) =>
-        `<span class="tierLabel" style="top:${bandLabels.length === 3 ? [84, 50, 16][band] : [87, 62, 37, 13][band]}%">${label}</span>`).join('');
+        `<span class="tierLabel" style="top:${bandLabels.length === 3 ? [85, 50, 15][band] : [88, 63, 38, 13][band]}%">${label}</span>`).join('');
       const awn = this.skillKind === 'awaken' ? AWAKEN_NODES[sel.index] : null;
       const cost = awn ? awn.spPerRank : 1;
       const ctaOff = (sel.locked && sel.lv < 1) || sel.lv >= sel.max || pts.available < cost;
@@ -4031,7 +4031,7 @@ class GameScene extends Phaser.Scene {
         this.showHeroPanel();
       };
     });
-    if (this.skillKind === 'passive') {
+    if (true) {
       const tree = document.getElementById('treeWrap');
       const selNode = document.querySelector<HTMLElement>('.conceptNode.sel');
       if (tree && selNode) tree.scrollTop = Math.max(0,
