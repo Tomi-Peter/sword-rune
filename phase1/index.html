@@ -610,11 +610,19 @@
 <div id="loading"><div>검과 룬 — 새벽의 등대</div><div class="sub">아우렐리아로 이동 중…</div></div>
 
 <div class="hud" id="profile">
-  <div id="portraitWrap"><img id="portrait" alt="" /><div id="lvBadge">Lv.1</div></div>
+  <div id="portraitWrap"><img id="portrait" alt="" /><img id="portraitFrame" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:portrait_frame" alt="" draggable="false" /></div>
   <div id="profileInfo">
-    <div id="heroName">토미 · 검사</div>
-    <div class="bar"><div id="hpFill" style="width:100%"></div></div>
-    <div class="bar"><div id="mpFill" style="width:100%"></div></div>
+    <img class="nameplateArt" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:character_nameplate" alt="" draggable="false" />
+    <div class="profileInner">
+      <div id="heroName">토미 · 검사</div>
+      <div class="profileMeters">
+        <div id="lvBadge">Lv.1</div>
+        <div class="meterStack">
+          <div class="bar" role="meter" aria-label="HP"><img class="meterTrack" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:meter_track" alt="" draggable="false" /><span class="meterFill" id="hpFill"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:hp_fill" alt="" draggable="false" /></span></div>
+          <div class="bar" role="meter" aria-label="MP"><img class="meterTrack" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:meter_track" alt="" draggable="false" /><span class="meterFill" id="mpFill"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:mp_fill" alt="" draggable="false" /></span></div>
+        </div>
+      </div>
+    </div>
     <span id="power">전투력 0</span>
   </div>
 </div>
@@ -647,13 +655,12 @@
 <div class="hud" id="interactBtn"><button class="bigBtn" id="interactLabel">대화하기</button></div>
 
 <nav class="hud" id="nav">
-  <button class="navBtn active" data-nav="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>모험</button>
-  <button class="navBtn" data-nav="hero"><svg viewBox="0 0 24 24"><path d="M5 19L17 7M14 4l6 6-3 1-4-4zM5 15l4 4M3 21l2-2"/></svg>캐릭터</button>
-  <button class="navBtn" data-nav="bag"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0v11a2 2 0 01-2 2H8a2 2 0 01-2-2zM9 8V6a3 3 0 016 0v2M9 13h6"/></svg>가방</button>
-  <button class="navBtn" data-nav="party"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.7-5 5.5-5s4.9 1.6 5.5 5M16 5.4a3.2 3.2 0 010 5.9M17.5 15.3c1.7.7 2.7 2.2 3 4.7"/></svg>동료</button>
-  <button class="navBtn" data-nav="quest"><svg viewBox="0 0 24 24"><path d="M7 3h11a1 1 0 011 1v16l-3-2.4L13 20l-3-2.4L7 20zM10 8h6M10 12h6"/></svg>퀘스트</button>
-  <!-- online nav removed for now (r93); online code/panel preserved -->
-  <button class="navBtn" data-nav="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>설정</button>
+  <button class="navBtn active" data-nav="explore" aria-label="모험"><img class="navSel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-icon:nav_adventure" alt="" draggable="false" /><span class="nav-label">모험</span></button>
+  <button class="navBtn" data-nav="hero" aria-label="캐릭터"><img class="navSel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-icon:nav_character" alt="" draggable="false" /><span class="nav-label">캐릭터</span></button>
+  <button class="navBtn" data-nav="bag" aria-label="가방"><img class="navSel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-icon:nav_bag" alt="" draggable="false" /><span class="nav-label">가방</span></button>
+  <button class="navBtn" data-nav="party" aria-label="동료"><img class="navSel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-icon:nav_companions" alt="" draggable="false" /><span class="nav-label">동료</span></button>
+  <button class="navBtn" data-nav="quest" aria-label="퀘스트"><img class="navSel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-icon:nav_quests" alt="" draggable="false" /><span class="nav-label">퀘스트</span></button>
+  <button class="navBtn" data-nav="settings" aria-label="설정"><img class="navSel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-b-asset="hud-icon:nav_settings" alt="" draggable="false" /><span class="nav-label">설정</span></button>
 </nav>
 
 <div class="sheet" id="dialogue">
@@ -683,6 +690,8 @@
 #titleHint{margin-top:14px;font-size:13.5px;line-height:1.55;color:#f5ecd2;text-shadow:0 2px 8px #000}
 #titleBg{filter:saturate(1.12) contrast(1.05)}
 </style>
+
+
 </body>
 </html>
 
@@ -1871,4 +1880,125 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .bag2Set button{margin-left:auto;min-height:32px;padding:3px 12px;border-radius:999px;border:2px solid #d8c493;background:#fffdf4;font-weight:900;color:#5a4310}
 .bag2Auto{width:100%;min-height:44px;border-radius:999px;border:2px solid #a87b1e;background:linear-gradient(180deg,#ffd76a,#f2b63c);color:#4a2c05;font-size:15px;font-weight:900;box-shadow:0 3px 0 #a87b1e}
 @media (max-width:360px){.bag2 .invCell{min-height:56px}.bag2 .invCell .itemIc{width:36px;height:36px}.bag2 .invCell .itemIc svg{width:32px;height:32px}}
+</style>
+<style>
+/* r128 B안 원본 에셋 운영 통합: 가방 31 + HUD/메뉴 28 + 적군 96.
+   원본 PNG 무변경, 표시 크기/레이어/게이지 클리핑만 적용. */
+.srOnly{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+.bAsset{position:relative;display:block;width:100%;height:100%}
+.bAssetFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.bAssetIcon{position:absolute;left:4%;top:4%;width:92%;height:92%;object-fit:contain;pointer-events:none}
+.bAssetSvg{display:grid;place-items:center}
+.bAssetSvg svg{width:88%;height:88%}
+.bAsset .emptySlotMark{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:rgba(90,67,16,.55)}
+.bBtnCream,.bBtnGold{border:0!important;border-radius:0!important;background-color:transparent!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;color:#5a4310!important}
+.bBtnCream{background-image:var(--b-button-cream)}
+.bBtnGold{background-image:var(--b-button-gold);color:#4a2c05!important}
+.bBtnCream:disabled,.bBtnGold:disabled{opacity:.45}
+
+/* HUD */
+#profile{top:calc(6px + env(safe-area-inset-top));left:calc(6px + env(safe-area-inset-left));gap:0;padding:0;background:none!important;border:0!important;box-shadow:none!important;align-items:flex-start}
+#portraitWrap{width:56px;height:56px;flex:0 0 56px;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;border-radius:0;z-index:2}
+#portrait{position:absolute;inset:7px;width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 12%;transform:none}
+#portraitFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#profileInfo{position:relative;margin-left:-10px;width:190px;max-width:52vw;height:58px;padding:0;text-shadow:none;color:#fff}
+.nameplateArt{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.profileInner{position:relative;padding:5px 10px 4px 20px}
+#heroName{font-size:15px;line-height:1.15;font-weight:900;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profileMeters{display:flex;align-items:center;gap:5px;margin-top:2px}
+#lvBadge{position:relative;left:auto;bottom:auto;transform:none;width:42px;height:20px;flex:0 0 42px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--b-level-badge) center/100% 100% no-repeat;font-size:10px;line-height:1;font-weight:900;color:#fff}
+.meterStack{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:2px}
+#profileInfo .bar{position:relative;width:auto;min-width:34px;height:10px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+.meterTrack,.meterFill{position:absolute;inset:0;width:100%;height:100%}
+.meterTrack{object-fit:fill}
+.meterFill{overflow:hidden}
+.meterFill img{width:100%;height:100%;object-fit:fill;display:block}
+#power{position:absolute;left:22px;top:60px;margin:0;padding:1px 8px;border:1px solid rgba(233,185,73,.65);border-radius:999px;background:rgba(30,42,74,.86);color:#ffe9b0;font-size:11px;font-weight:900;white-space:nowrap}
+#topRight{top:calc(6px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));gap:4px}
+#goldPill{position:relative;min-width:118px;height:42px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:7px;border:0!important;border-radius:0;background:var(--b-currency) center/100% 100% no-repeat!important;box-shadow:none!important;color:#fff;font-size:14px;font-weight:900}
+#goldPill .cur{display:inline-flex;align-items:center;gap:4px}
+#goldPill .curIc{width:24px;height:24px;object-fit:contain}
+
+/* Bottom menu */
+#nav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(6px + env(safe-area-inset-bottom));width:min(430px,calc(100% - 12px));height:76px;padding:7px 10px 5px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;border:0;border-radius:0;background:var(--b-nav-bar) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 8px 12px rgba(10,16,34,.4))}
+.navBtn{position:relative;min-width:0;height:62px;padding:2px 0 3px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:#fff;font-size:12.5px;font-weight:900;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.55);overflow:visible}
+.navBtn .navSel{position:absolute;inset:-3px 1px 0;width:calc(100% - 2px);height:62px;object-fit:fill;opacity:0;pointer-events:none;z-index:0}
+.navBtn.active .navSel{opacity:1}
+.navBtn .navIc{position:relative;z-index:1;width:min(38px,90%);height:38px;object-fit:contain;display:block;pointer-events:none}
+.navBtn .nav-label{position:relative;z-index:2;display:block;line-height:1.15;pointer-events:none}
+.navBtn.active{color:#fff;transform:translateY(-2px)}
+.navBtn:active{transform:translateY(1px)}
+#questChip{bottom:calc(92px + env(safe-area-inset-bottom))}
+#battleBtns{bottom:calc(92px + env(safe-area-inset-bottom))}
+#battleLeft{bottom:calc(92px + env(safe-area-inset-bottom))}
+#modal{bottom:calc(88px + env(safe-area-inset-bottom))}
+
+/* Bag */
+.bag2{border:14px solid transparent;border-image:var(--b-panel-cream) 62 fill / 14px / 0 stretch;padding:0 2px 2px;gap:8px}
+.bag2Title img{width:26px;height:26px;object-fit:contain}
+.bag2Equip{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:0;border:0;background:none;box-shadow:none}
+.bag2Equip .equipMini{position:relative;min-width:0;min-height:0;aspect-ratio:1/1;padding:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;overflow:visible}
+.bag2Equip .equipMini .itemIc{display:block;width:100%;height:100%;background:none}
+.bag2Equip .equipMini .plusBadge{right:1px;top:1px;bottom:auto;z-index:3}
+.bag2Chips{display:grid;grid-template-columns:50px repeat(7,minmax(0,1fr)) 66px;gap:2px;overflow:visible;padding:0;align-items:center}
+.bag2Chip{min-width:0;min-height:34px;height:34px;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap}
+.bag2Chip img{width:30px;height:30px;object-fit:contain;pointer-events:none}
+.bag2Chip.allChip img{width:24px;height:24px}
+.bag2Chip.iconChip{width:100%;max-width:34px;aspect-ratio:1/1;height:auto;min-height:0;justify-self:center;border-radius:50%;padding:0}
+.bag2Chip.iconChip img{width:88%;height:88%}
+.bag2ChipPotion{display:grid;place-items:center;width:30px;height:30px}
+.bag2ChipPotion svg{width:28px;height:28px}
+.bag2Chip.on{background:linear-gradient(180deg,#ffe89a,#f5b93e);border-color:#8a5f10;color:#5a4310}
+.bag2Chip.allChip.on{background:linear-gradient(180deg,#31497c,#16233f);border-color:#e9b949;color:#fff8e6}
+.bag2Sort{width:66px;height:34px;margin:0;padding:0 4px;font-size:12px}
+.bag2 .invGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.bag2 .invCell{position:relative;min-width:0;min-height:0;aspect-ratio:1/1;padding:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;overflow:visible}
+.bag2 .invCell .itemIc{display:block;width:100%;height:100%;background:none}
+.bag2 .invCell.selected{outline:0;box-shadow:none}
+.bag2 .invCell .eqBadge,.bag2 .invCell .upBadge{z-index:3}
+.bag2 .invCell .plusBadge{right:2px;top:2px;bottom:auto;z-index:3}
+.bag2 .invCell .countBadge{right:2px;top:auto;bottom:2px;z-index:3}
+.bag2 .invCell .lockBadge{width:22px;height:22px;background:transparent}
+.bag2 .invCell .lockBadge img{width:22px;height:22px;object-fit:contain}
+.bag2 .invCell.potionInv.isLocked{filter:none;opacity:.82}
+.bag2 .invEmpty{display:block;min-height:0;border:0;background:transparent!important}
+.bag2Detail{border:18px solid transparent;border-image:var(--b-panel-cream) 62 fill / 18px / 0 stretch;padding:0 2px;background:transparent;box-shadow:none;border-radius:0}
+.bag2DetailArt{width:62px;height:62px;flex:0 0 62px;border:0;border-radius:0;background:transparent;box-shadow:none;display:block}
+.bag2Btns button{min-height:50px;border:0;border-radius:0;background-image:var(--b-button-cream);background-position:center;background-size:100% 100%;background-repeat:no-repeat;box-shadow:none}
+.bag2Btns button.gold{background-image:var(--b-button-gold);background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+.bag2Auto{min-height:50px;border:0;border-radius:0;background-image:var(--b-button-gold);background-position:center;background-size:100% 100%;background-repeat:no-repeat;box-shadow:none}
+.bag2Set button{min-height:38px;border:0;border-radius:0;background-image:var(--b-button-cream);background-position:center;background-size:100% 100%;background-repeat:no-repeat;box-shadow:none}
+.bDetailArt{width:62px;height:62px;flex:0 0 62px;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;display:block}
+.slot .slotIc{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:0;background:transparent;box-shadow:none;display:block;margin-right:6px}
+@media (max-width:380px){
+  #portraitWrap{width:50px;height:50px;flex-basis:50px}
+  #portrait{inset:6px;width:38px;height:38px}
+  #profileInfo{width:172px;height:54px}
+  #heroName{font-size:14px}
+  #power{top:56px}
+  #goldPill{min-width:104px;height:38px;font-size:13px;padding:0 7px;gap:5px}
+  #goldPill .curIc{width:20px;height:20px}
+  .bag2{border-width:16px;border-image-width:16px}
+  .bag2Chips{grid-template-columns:52px repeat(7,minmax(0,1fr)) 66px;gap:2px}
+  .bag2Sort{width:66px;font-size:11.5px}
+  .bag2Title,.bag2Count{font-size:13.5px;padding-left:8px;padding-right:8px}
+  #nav{height:70px;padding:6px 7px 4px}
+  .navBtn{height:56px;font-size:12px}
+  .navBtn .navIc{height:34px}
+  .navBtn .navSel{height:56px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #profileInfo{width:176px;height:54px}
+  #portraitWrap{width:50px;height:50px;flex-basis:50px}
+  #portrait{inset:6px;width:38px;height:38px}
+  #power{top:56px}
+  #goldPill{height:38px}
+  #nav{width:min(520px,calc(100% - 12px));height:64px;padding:5px 10px 3px}
+  .navBtn{height:52px}
+  .navBtn .navIc{height:30px}
+  .navBtn .navSel{height:52px}
+  #modal{bottom:calc(72px + env(safe-area-inset-bottom))}
+  #questChip{bottom:calc(74px + env(safe-area-inset-bottom))}
+  #battleBtns,#battleLeft{bottom:calc(74px + env(safe-area-inset-bottom))}
+}
 </style>

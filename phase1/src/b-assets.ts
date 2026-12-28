@@ -1,0 +1,154 @@
+// B안 original assets, pinned to the exact GitHub commits registered by
+// the user. The operating game serves the exact original PNG bytes from
+// same-origin text packs (see make_b_asset_packs.py): no remake, recolor,
+// crop, filter, tint, compression, or substitution is applied. Only
+// display size, layering, and gauge clipping are done at runtime.
+import { B_ASSET_PACKS } from './b-asset-packs';
+
+export const B_BAG_ASSET_BASE =
+  'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/538baca6a70a48546b7b6e36bb1769d3c221ab01/art/bag-b-v1';
+export const B_HUD_ASSET_BASE =
+  'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/c83c8440e1a597a66747befc836925c12dd1268a/art/hud-b-v1';
+export const B_ENEMY_ASSET_BASE =
+  'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/0bd1159e1a0a73d212dd2307a487a4b5322e319b/art/enemies-b-v1';
+export { B_ASSET_PACKS };
+
+const PLACEHOLDER =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=';
+type BAssetRegistry = Record<string, string>;
+const registry = (): BAssetRegistry => {
+  const w = window as unknown as { __SR_B_ASSETS__?: BAssetRegistry };
+  w.__SR_B_ASSETS__ = w.__SR_B_ASSETS__ || {};
+  return w.__SR_B_ASSETS__;
+};
+export const bAssetData = (key: string): string | undefined => registry()[key];
+export const bAssetUrl = (key: string): string => bAssetData(key) ?? PLACEHOLDER;
+export const bBagIconUrl = (id: string): string => bAssetUrl(`bag-icon:${id}`);
+export const bBagFrameUrl = (id: string): string => bAssetUrl(`bag-frame:${id}`);
+export const bHudIconUrl = (id: string): string => bAssetUrl(`hud-icon:${id}`);
+export const bHudComponentUrl = (id: string): string => bAssetUrl(`hud-component:${id}`);
+export const bEnemySpriteUrl = (monsterId: string): string => bAssetUrl(`enemy:${monsterId}`);
+export const bEnemyTextureKey = (monsterId: string): string => `enemy-b-${monsterId}`;
+
+const packPromises = new Map<string, Promise<boolean>>();
+export function loadBAssetPack(name: string): Promise<boolean> {
+  const existing = packPromises.get(name);
+  if (existing) return existing;
+  const files = B_ASSET_PACKS[name] ?? [];
+  const promise = Promise.all(files.map((file) => new Promise<boolean>((resolve) => {
+    const script = document.createElement('script');
+    const timer = window.setTimeout(() => resolve(false), 30000);
+    script.src = `assets-b/${file}?v=128`;
+    script.async = true;
+    script.onload = () => { window.clearTimeout(timer); resolve(true); };
+    script.onerror = () => { window.clearTimeout(timer); resolve(false); };
+    document.head.appendChild(script);
+  }))).then((results) => {
+    const ok = results.every(Boolean);
+    if (name === 'core') applyBAssetDom();
+    return ok;
+  });
+  packPromises.set(name, promise);
+  return promise;
+}
+
+export function applyBAssetDom(): void {
+  document.querySelectorAll<HTMLImageElement>('[data-b-asset]').forEach((img) => {
+    const data = bAssetData(img.dataset.bAsset ?? '');
+    if (data) img.src = data;
+  });
+  const vars: Record<string, string> = {
+    '--b-button-cream': 'hud-component:button_cream',
+    '--b-button-gold': 'hud-component:button_gold',
+    '--b-panel-cream': 'hud-component:panel_cream',
+    '--b-nav-bar': 'hud-component:nav_bar',
+    '--b-currency': 'hud-component:currency_capsule',
+    '--b-level-badge': 'hud-component:level_badge',
+  };
+  for (const [cssVar, key] of Object.entries(vars)) {
+    const data = bAssetData(key);
+    if (data) document.documentElement.style.setProperty(cssVar, `url("${data}")`);
+  }
+}
+
+// The registered bag set has 25 equipment illustrations. Existing item IDs,
+// stats, grades, sets, saves, and economy are unchanged; this table only
+// chooses which original illustration represents each existing definition.
+// staff1/bow1 intentionally stay on their existing staff/bow SVG because the
+// registered set contains no staff or bow and a sword/tome would misrepresent
+// the item name and silhouette.
+export const ITEM_B_ICON: Record<string, string | null> = {
+  sword1: 'weapon_ice_sword', sword2: 'weapon_violet_sword', staff1: null, bow1: null,
+  armor1: 'armor_red_leather', armor2: 'armor_silver_blue',
+  helm1: 'helmet_blue_hood', helm2: 'helmet_silver_winged',
+  boots1: 'boots_tan_leather', boots2: 'boots_bronze',
+  ring1: 'ring_sapphire', ring2: 'ring_ruby',
+  neck1: 'pendant_cyan', neck2: 'pendant_violet',
+
+  forestSword: 'weapon_violet_sword', forestArmor: 'armor_azure_heavy',
+  forestHelm: 'helmet_blue_hood', forestBoots: 'boots_forest',
+  desertSword: 'weapon_gold_sword', desertArmor: 'armor_gold_plate',
+  desertHelm: 'helmet_gold_winged', desertBoots: 'boots_tan_leather',
+  snowSword: 'weapon_ice_sword', snowArmor: 'armor_silver_blue',
+  snowHelm: 'helmet_silver_winged', snowBoots: 'boots_cobalt',
+  abyssSword: 'weapon_violet_sword', abyssArmor: 'armor_cobalt_plate',
+  abyssHelm: 'helmet_violet_closed', abyssBoots: 'boots_dark_leather',
+  abyssRing: 'ring_ruby', abyssNeck: 'pendant_violet',
+
+  canyonSword: 'weapon_ruby_sword', canyonArmor: 'armor_red_leather',
+  canyonHelm: 'helmet_gold_winged', canyonBoots: 'boots_bronze',
+  canyonRing: 'ring_ruby', canyonNeck: 'pendant_violet',
+  ruinsSword: 'weapon_violet_sword', ruinsArmor: 'armor_cobalt_plate',
+  ruinsHelm: 'helmet_violet_closed', ruinsBoots: 'boots_dark_leather',
+  ruinsRing: 'ring_ruby', ruinsNeck: 'pendant_violet',
+  plateauSword: 'weapon_ice_sword', plateauArmor: 'armor_silver_blue',
+  plateauHelm: 'helmet_silver_winged', plateauBoots: 'boots_cobalt',
+  plateauRing: 'ring_sapphire', plateauNeck: 'pendant_cyan',
+
+  citadelSword: 'weapon_ice_sword', citadelHelm: 'helmet_silver_winged',
+  citadelArmor: 'armor_silver_blue', citadelBoots: 'boots_cobalt',
+  citadelRing: 'ring_sapphire', citadelNeck: 'pendant_cyan',
+  trenchSword: 'weapon_violet_sword', trenchHelm: 'helmet_blue_hood',
+  trenchArmor: 'armor_azure_heavy', trenchBoots: 'boots_cobalt',
+  trenchRing: 'ring_sapphire', trenchNeck: 'pendant_cyan',
+  forgeSword: 'weapon_gold_sword', forgeHelm: 'helmet_gold_winged',
+  forgeArmor: 'armor_gold_plate', forgeBoots: 'boots_bronze',
+  forgeRing: 'ring_ruby', forgeNeck: 'pendant_violet',
+  stormSword: 'weapon_violet_sword', stormHelm: 'helmet_violet_closed',
+  stormArmor: 'armor_cobalt_plate', stormBoots: 'boots_dark_leather',
+  stormRing: 'ring_sapphire', stormNeck: 'pendant_cyan',
+  templeSword: 'weapon_gold_sword', templeHelm: 'helmet_gold_winged',
+  templeArmor: 'armor_gold_plate', templeBoots: 'boots_bronze',
+  templeRing: 'ring_ruby', templeNeck: 'pendant_violet',
+  transcendentSword: 'weapon_gold_sword', transcendentHelm: 'helmet_gold_winged',
+  transcendentArmor: 'armor_gold_plate', transcendentBoots: 'boots_bronze',
+  transcendentRing: 'ring_ruby', transcendentNeck: 'pendant_violet',
+};
+
+export const GRADE_B_FRAME: Record<string, string> = {
+  '일반': 'slate',
+  '희귀': 'blue',
+  '영웅': 'purple',
+  '전설': 'gold',
+  '신화': 'gold',
+  '초월': 'gold',
+};
+
+export const FILTER_B_ICON: Record<string, string> = {
+  all: 'filter_all',
+  weapon: 'filter_weapon',
+  helmet: 'filter_helmet',
+  armor: 'filter_armor',
+  boots: 'filter_boots',
+  ring: 'filter_ring',
+  necklace: 'filter_necklace',
+};
+
+export const NAV_B_ICON: Record<string, string> = {
+  explore: 'nav_adventure',
+  hero: 'nav_character',
+  bag: 'nav_bag',
+  party: 'nav_companions',
+  quest: 'nav_quests',
+  settings: 'nav_settings',
+};

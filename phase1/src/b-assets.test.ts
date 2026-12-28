@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest';
+import { ITEMS, MONSTERS } from './data';
+import {
+  B_ASSET_PACKS, B_BAG_ASSET_BASE, B_ENEMY_ASSET_BASE, B_HUD_ASSET_BASE,
+  GRADE_B_FRAME, ITEM_B_ICON, bEnemyTextureKey,
+} from './b-assets';
+
+describe('B안 original asset integration mapping', () => {
+  it('pins bag, HUD, and enemy assets to the registered commits', () => {
+    expect(B_BAG_ASSET_BASE).toContain('/538baca6a70a48546b7b6e36bb1769d3c221ab01/art/bag-b-v1');
+    expect(B_HUD_ASSET_BASE).toContain('/c83c8440e1a597a66747befc836925c12dd1268a/art/hud-b-v1');
+    expect(B_ENEMY_ASSET_BASE).toContain('/0bd1159e1a0a73d212dd2307a487a4b5322e319b/art/enemies-b-v1');
+  });
+
+  it('maps every existing equipment definition without changing item data', () => {
+    expect(Object.keys(ITEM_B_ICON).sort()).toEqual(Object.keys(ITEMS).sort());
+    // No registered staff/bow illustration exists; those two keep their
+    // truthful staff/bow SVG instead of being shown as a sword or tome.
+    expect(ITEM_B_ICON.staff1).toBeNull();
+    expect(ITEM_B_ICON.bow1).toBeNull();
+    const used = new Set(Object.values(ITEM_B_ICON).filter(Boolean));
+    expect(used.size).toBeGreaterThanOrEqual(22);
+    for (const grade of new Set(Object.values(ITEMS).map((item) => item.grade))) {
+      expect(GRADE_B_FRAME[grade]).toBeTruthy();
+    }
+  });
+
+  it('maps all 96 monsters 1:1 by existing monster ID', () => {
+    const monsters = Object.values(MONSTERS);
+    expect(monsters).toHaveLength(96);
+    expect(new Set(monsters.map((m) => bEnemyTextureKey(m.id))).size).toBe(96);
+    // Same-origin packs: core bag/HUD plus one lazy pack set per region.
+    expect(B_ASSET_PACKS.core.length).toBeGreaterThan(0);
+    const regions = new Set(monsters.map((m) => m.regionId ?? 'meadow'));
+    for (const region of regions) expect(B_ASSET_PACKS[region]?.length).toBeGreaterThan(0);
+    const files = Object.values(B_ASSET_PACKS).flat();
+    expect(new Set(files).size).toBe(files.length);
+  });
+});

@@ -44,3 +44,15 @@ for name in ('manifest.webmanifest', 'sw.js', 'icon.svg'):
     assert src.exists(), f'missing {name} in dist'
     shutil.copyfile(src, deploy / name)
     print(name, src.stat().st_size)
+
+
+# B안 original-asset packs (exact PNG bytes as base64 text chunks).
+# Core loads at boot; enemy packs load lazily by region.
+src_b = dist / 'assets-b'
+assert src_b.exists(), 'missing assets-b in dist; run make_b_asset_packs.py'
+dst_b = deploy / 'assets-b'
+if dst_b.exists():
+    shutil.rmtree(dst_b)
+shutil.copytree(src_b, dst_b)
+pack_files = sorted(dst_b.glob('*.js'))
+print('assets-b packs', len(pack_files), sum(f.stat().st_size for f in pack_files))

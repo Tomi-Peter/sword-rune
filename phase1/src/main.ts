@@ -12,6 +12,8 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
 import { isNewerSave, pickNewestSave } from './save';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
+import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
+  bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, loadBAssetPack } from './b-assets';
 
 import bgField from '../../assets/bg-field-hd.webp?url';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
@@ -603,6 +605,7 @@ class GameScene extends Phaser.Scene {
   // is still unclaimed queues behind it instead of overwriting it.
   deferredOfflineMs = 0; deferredOfflineToken = 0;
   offlineSettlementOpen = false;
+  enemyLoading = new Set<string>(); enemyFailed = new Set<string>();
 
   constructor() { super('game'); }
 
@@ -640,6 +643,12 @@ class GameScene extends Phaser.Scene {
       'obj-moon-crystal': objMoonCrystal, 'obj-coral-pearl': objCoralPearl, 'obj-anvil': objAnvil, 'obj-storm-rod': objStormRod, 'obj-temple-pillar': objTemplePillar, 'prop-chest-moon': propChestMoon,
     };
     for (const [k, url] of Object.entries(imgs)) this.load.image(k, url);
+    const startRegionId = regionAtY(this.save.y).id;
+    for (const monster of Object.values(MONSTERS)) {
+      if ((monster.regionId ?? 'meadow') !== startRegionId) continue;
+      const data = bAssetData(`enemy:${monster.id}`);
+      if (data) this.load.image(bEnemyTextureKey(monster.id), data);
+    }
   }
 
   itemByUid(uid: string | null): ItemInst | null {
@@ -871,7 +880,7 @@ class GameScene extends Phaser.Scene {
   ensureAnims(key: string, states: AnimState[]): void {
     const src = this.textures.get(key).getSourceImage() as HTMLImageElement;
     if (!src || !src.width) return;
-    const scale = 0.75; // Phase 6: sharper baked frames (QA-008)
+    const scale = key.startsWith('enemy-b-') ? 0.5 : 0.75; // B originals are 420px; bake at display-friendly size
     const cw = Math.round(src.width * scale), ch = Math.round(src.height * scale);
     const padX = Math.round(cw * 0.34), padTop = Math.round(ch * 0.30), padBot = Math.round(ch * 0.06);
     const W = cw + padX * 2, H = ch + padTop + padBot;
@@ -931,6 +940,82 @@ class GameScene extends Phaser.Scene {
     const animKey = `${key}-${state}`;
     if (ignoreIfPlaying && sprite.anims.currentAnim?.key === animKey && sprite.anims.isPlaying) return;
     sprite.play(animKey);
+  }
+  makeMonsterChar(def: MonsterDef, x: number, y: number, targetH: number,
+                  states: AnimState[] = ['idle', 'attack', 'hit', 'defeat'],
+                  loadIfMissing = true): Phaser.GameObjects.Sprite {
+    const key = bEnemyTextureKey(def.id);
+    if (loadIfMissing && !this.textures.exists(key)) this.loadEnemyTextures([def.id]);
+    const sprite = this.makeChar(this.textures.exists(key) ? key : def.sprite, x, y, targetH, states);
+    sprite.setData('monsterId', def.id);
+    sprite.clearTint(); // B originals must never be tinted/recolored.
+    return sprite;
+  }
+  loadEnemyTextures(ids: string[]): void {
+    const missing = [...new Set(ids)].filter(id => MONSTERS[id]
+      && !this.textures.exists(bEnemyTextureKey(id))
+      && !this.enemyLoading.has(id) && !this.enemyFailed.has(id));
+    if (!missing.length) return;
+    for (const id of missing) this.enemyLoading.add(id);
+    const regions = [...new Set(missing.map(id => MONSTERS[id].regionId ?? 'meadow'))];
+    void Promise.all(regions.map(region => loadBAssetPack(region))).then(() => {
+      const ready = missing.filter(id => bAssetData(`enemy:${id}`));
+      for (const id of missing) {
+        if (!ready.includes(id)) {
+          this.enemyFailed.add(id); // keep legacy sprite; never break the screen
+          this.enemyLoading.delete(id);
+        }
+      }
+      if (!ready.length) return;
+      for (const id of ready) {
+        this.load.image(bEnemyTextureKey(id), bAssetData(`enemy:${id}`)!);
+      }
+      this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+        for (const id of ready) this.enemyLoading.delete(id);
+        this.swapEnemyTextures(ready);
+      });
+      if (!this.load.isLoading()) this.load.start();
+    });
+  }
+  swapEnemyTextures(ids: string[]): void {
+    const wanted = new Set(ids);
+    for (const poi of this.pois) {
+      if (!poi.monsterId || !wanted.has(poi.monsterId)) continue;
+      const key = bEnemyTextureKey(poi.monsterId);
+      if (!this.textures.exists(key) || poi.sprite.getData('charKey') === key) continue;
+      const targetH = (poi.sprite.getData('targetH') as number) || 64;
+      this.ensureAnims(key, ['idle', 'attack', 'hit', 'defeat']);
+      poi.sprite.setData('charKey', key);
+      poi.sprite.setTexture(`${key}-idle-f0`);
+      this.fitChar(poi.sprite, targetH);
+      poi.sprite.clearTint();
+      this.playChar(poi.sprite, 'idle', false);
+    }
+    this.foes.forEach((foe, i) => {
+      if (!wanted.has(foe.def.id) || foe.dead) return;
+      const key = bEnemyTextureKey(foe.def.id);
+      if (!this.textures.exists(key) || foe.sprite.getData('charKey') === key) return;
+      const targetH = (foe.sprite.getData('targetH') as number) || 64;
+      this.ensureAnims(key, ['idle', 'attack', 'hit', 'defeat']);
+      foe.sprite.setData('charKey', key);
+      foe.sprite.setTexture(`${key}-idle-f0`);
+      this.fitChar(foe.sprite, targetH);
+      foe.sprite.clearTint();
+      this.playChar(foe.sprite, 'idle', false);
+      const img = document.querySelector(`#atb-foe-${i} .atbIcon`) as HTMLImageElement | null;
+      if (img) img.src = bEnemySpriteUrl(foe.def.id);
+    });
+  }
+  loadRegionEnemies(regionId: string, neighbors = true): void {
+    const ids = Object.values(MONSTERS)
+      .filter(m => (m.regionId ?? 'meadow') === regionId).map(m => m.id);
+    this.loadEnemyTextures(ids);
+    if (!neighbors) return;
+    const idx = REGIONS.findIndex(r => r.id === regionId);
+    for (const next of [REGIONS[idx - 1], REGIONS[idx + 1]]) {
+      if (!next) continue;
+      window.setTimeout(() => this.loadRegionEnemies(next.id, false), 1200);
+    }
   }
   heroAnim(state: AnimState): void {
     if (this.heroAnimState === state && (state === 'idle' || state === 'walk' || state === 'run')) return;
@@ -993,17 +1078,21 @@ class GameScene extends Phaser.Scene {
   addPoi(kind: Poi['kind'], x: number, y: number, spriteKey: string, h: number,
          label: string, monsterId?: string, count = 1,
          opts: { id?: string; elite?: boolean; npcName?: string; tint?: number; affixes?: AffixId[] } = {}): Poi {
-    if (monsterId && MONSTERS[monsterId]) spriteKey = MONSTERS[monsterId].sprite;
-    if (CHAR_KEYS.has(spriteKey)) {
+    const monsterDef = monsterId ? MONSTERS[monsterId] : undefined;
+    if (monsterDef || CHAR_KEYS.has(spriteKey)) {
       this.add.ellipse(x, y - 2, h * 0.52, h * 0.16, 0x000000, 0.28).setDepth(y - 1);
     }
-    const sprite = CHAR_KEYS.has(spriteKey)
-      ? this.makeChar(spriteKey, x, y, Math.round(h * 0.88), ['idle', 'attack', 'hit', 'defeat'])
-      : (this.addObj(spriteKey, x, y, h) as unknown as Phaser.GameObjects.Sprite);
+    const sprite = monsterDef
+      ? this.makeMonsterChar(monsterDef, x, y, Math.round(h * 0.88), ['idle', 'attack', 'hit', 'defeat'], false)
+      : CHAR_KEYS.has(spriteKey)
+        ? this.makeChar(spriteKey, x, y, Math.round(h * 0.88), ['idle', 'attack', 'hit', 'defeat'])
+        : (this.addObj(spriteKey, x, y, h) as unknown as Phaser.GameObjects.Sprite);
     sprite.setDepth(y);
-    const defTint = monsterId ? MONSTERS[monsterId]?.tint : undefined;
-    if (opts.tint ?? defTint) sprite.setTint(opts.tint ?? defTint!);
+    if (!monsterDef && opts.tint) sprite.setTint(opts.tint);
     const lbl = this.addLabel(x, y + 4, label, kind === 'monster' || kind === 'boss' ? '#ffb3a3' : '#ffe9b0');
+    if (kind === 'monster' || kind === 'boss') {
+      lbl.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
+    }
     const poi: Poi = { kind, x, y, monsterId, count, sprite, label: lbl, alive: true, respawnAt: 0,
       cooldownUntil: this.time.now + 4000, id: opts.id, elite: opts.elite, npcName: opts.npcName, affixes: opts.affixes,
       regionId: regionAtY(y).id };
@@ -1387,6 +1476,8 @@ class GameScene extends Phaser.Scene {
         }
       } catch { /* ignore malformed */ }
     });
+    this.lastRegionId = this.currentRegion().id;
+    this.loadRegionEnemies(this.lastRegionId);
     this.refreshHud();
     this.refreshClassVisual();
     this.checkIdleSettlement();
@@ -1418,6 +1509,12 @@ class GameScene extends Phaser.Scene {
       persistNow: () => this.persist(),
       idbSettled: () => lastIdbWrite,
       tabId: TAB_ID,
+      bAssets: () => ({
+        enemyLoaded: Object.values(MONSTERS).filter(m => this.textures.exists(bEnemyTextureKey(m.id))).length,
+        enemyLoading: [...this.enemyLoading], enemyFailed: [...this.enemyFailed],
+        poiEnemyKeys: this.pois.filter(p => p.monsterId).map(p => p.sprite.getData('charKey')),
+      }),
+      showBag: () => this.showBagPanel(),
     };
   }
 
@@ -1670,6 +1767,24 @@ class GameScene extends Phaser.Scene {
   }
   // r107: potions live in the inventory grid like equipment; tapping a
   // potion cell opens this use/buy popup (same sheet as equipment detail).
+  bItemArt(defId: string, frameOverride?: string): string {
+    const def = ITEMS[defId];
+    if (!def) return this.bEmptyArt();
+    const frame = frameOverride ?? GRADE_B_FRAME[def.grade] ?? 'slate';
+    const icon = ITEM_B_ICON[defId];
+    const inner = icon
+      ? `<img class="bAssetIcon" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
+      : `<span class="bAssetIcon bAssetSvg">${this.itemIconSvg(def.slot, def.id)}</span>`;
+    return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl(frame)}" alt="" draggable="false">${inner}</span>`;
+  }
+  bEmptyArt(): string {
+    return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl('slate')}" alt="" draggable="false"><span class="emptySlotMark">·</span></span>`;
+  }
+  bPotionArt(id: string): string {
+    const frame = id === 'mpPotion' ? 'blue' : id === 'hpPotionL' ? 'purple'
+      : id === 'cleansePotion' ? 'gold' : 'green';
+    return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl(frame)}" alt="" draggable="false"><span class="bAssetIcon bAssetSvg potionArtSvg">${this.potionIconSvg(id)}</span></span>`;
+  }
   showPotionDetail(id: string): void {
     const def = consumableById(id); if (!def) { this.hideItemSheet(); return; }
     const count = this.potionCount(id);
@@ -1678,14 +1793,14 @@ class GameScene extends Phaser.Scene {
     sheet.innerHTML = `
       <button id="itemSheetClose" aria-label="상세 닫기">✕</button>
       <div class="detailHead">
-        <span class="detailArt" style="border-color:${def.color}">${this.potionIconSvg(def.id)}</span>
+        <span class="detailArt bDetailArt">${this.bPotionArt(def.id)}</span>
         <span class="detailTitle"><h3>${def.name}</h3>
         <span class="sub"><i class="gradeChip" style="color:${def.color};border-color:${def.color}">물약</i> ${def.desc}<br>
         보유 <b>${count}개</b> · 가격 ${def.price}G${locked ? ` · Lv.${def.unlockLevel} 해금` : ''}</span></span>
       </div>
       <div class="row">
-        <button class="equipBtn" id="potionDetailUse" ${count > 0 && !locked ? '' : 'disabled'}>사용</button>
-        <button class="equipBtn" id="potionDetailBuy" ${locked ? 'disabled' : ''}>구매 (${def.price}G)</button>
+        <button class="equipBtn bBtnGold" id="potionDetailUse" ${count > 0 && !locked ? '' : 'disabled'}>사용</button>
+        <button class="equipBtn bBtnCream" id="potionDetailBuy" ${locked ? 'disabled' : ''}>구매 (${def.price}G)</button>
       </div>`;
     sheet.classList.add('open');
     $('itemSheetClose').onclick = () => this.hideItemSheet();
@@ -1705,10 +1820,12 @@ class GameScene extends Phaser.Scene {
   refreshHud(): void {
     const s = this.stats();
     $('lvBadge').textContent = `Lv.${this.save.level}`;
-    $('hpFill').style.width = `${Math.max(0, (this.save.hp / s.maxHp) * 100)}%`;
-    $('mpFill').style.width = `${Math.max(0, (this.save.mp / s.maxMp) * 100)}%`;
+    const hpPct = Math.max(0, Math.min(100, (this.save.hp / s.maxHp) * 100));
+    const mpPct = Math.max(0, Math.min(100, (this.save.mp / s.maxMp) * 100));
+    $('hpFill').style.clipPath = `inset(0 ${100 - hpPct}% 0 0)`;
+    $('mpFill').style.clipPath = `inset(0 ${100 - mpPct}% 0 0)`;
     $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
-    $('goldPill').innerHTML = `<span class="cur"><span class="coinIc"></span>${this.save.gold.toLocaleString()}</span><span class="cur"><span class="gemIc"></span>${Math.floor(this.save.essence).toLocaleString()}</span>`;
+    $('goldPill').innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" alt="">${this.save.gold.toLocaleString()}</span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" alt="">${Math.floor(this.save.essence).toLocaleString()}</span>`;
     const q = this.save.quest;
     $('questText').innerHTML = this.currentObjectiveHtml();
     $('questTitle').textContent = q === 'done' ? '새벽의 등대 여정' : '무인도의 여정 (1)';
@@ -2428,6 +2545,7 @@ class GameScene extends Phaser.Scene {
     this.eraseFog(region.entrance.x, region.entrance.y, 1.6);
     this.cameras.main.setBounds(0, region.y0, WORLD_W, region.y1 - region.y0);
     this.cameras.main.centerOn(region.entrance.x, region.entrance.y);
+    this.lastRegionId = id; this.loadRegionEnemies(id);
     sfx.quest(); this.hideModal(); this.persist(); this.refreshHud();
     this.showRegionBanner(region.name, `권장 ${regionLevelRange(region.recommendedLevel, region.rangeLabel)}`);
   }
@@ -3202,7 +3320,7 @@ class GameScene extends Phaser.Scene {
       const idle = idleReward(this.save.level, Date.now() - this.save.idleSince, this.save.lighthouseLit, 36, this.clearedRegionCount(), this.idleContentLevel());
       const slots = (Object.keys(SLOT_NAMES) as SlotId[]).map(slot => {
         const inst = this.itemByUid(this.save.equipped[slot]);
-        return `<div class="slot ${inst ? 'filled' : ''}"><span class="slotIc">${this.itemIconSvg(slot, inst?.defId ?? '')}</span><span>${SLOT_NAMES[slot]}</span><b>${inst ? ITEMS[inst.defId].name + (inst.plus ? ` +${inst.plus}` : '') : '비어 있음'}</b></div>`;
+        return `<div class="slot ${inst ? 'filled' : ''}"><span class="slotIc">${inst ? this.bItemArt(inst.defId, 'gold') : this.bEmptyArt()}</span><span>${SLOT_NAMES[slot]}</span><b>${inst ? ITEMS[inst.defId].name + (inst.plus ? ` +${inst.plus}` : '') : '비어 있음'}</b></div>`;
       }).join('');
       body = `<div class="split">
         <div class="charStage"><div class="stageName">토미 · ${this.className()} · Lv.${this.save.level}</div>
@@ -3660,7 +3778,7 @@ class GameScene extends Phaser.Scene {
     sheet.innerHTML = `
       <button id="itemSheetClose" aria-label="상세 닫기">✕</button>
       <div class="detailHead">
-        <span class="detailArt grade-${it.grade}">${this.itemIconSvg(it.slot, it.id)}</span>
+        <span class="detailArt bDetailArt">${this.bItemArt(it.id, 'selected_gold')}</span>
         <span class="detailTitle"><h3>${it.name}${inst.plus ? ` +${inst.plus}` : ''}</h3>
         <span class="sub"><i class="gradeChip gradeChip-${it.grade}">${it.grade}</i> ${SLOT_NAMES[it.slot]}${it.setId ? ` · ${SETS[it.setId].name}` : ''}${equipped ? ' · 장착 중 ✓' : ''}<br>비교 점수 <b>${score}</b></span></span>
       </div>
@@ -3674,10 +3792,10 @@ class GameScene extends Phaser.Scene {
         `${({ atkPct: '공격%', hpPct: '체력%', defPct: '방어%', crit: '치명타%', spd: '속도', bossDmg: '보스피해%', pen: '방어관통%' } as Record<string, string>)[k] ?? k} +${v}`).join(' · ')}${inst.refineCount ? ` · 재련 ${inst.refineCount}회` : ''}</p>` : ''}
       ${this.inBattle ? '<div class="battleNotice">전투 중 — 장비 변경은 즉시 전투 수치에 반영된다.</div>' : ''}
       <div class="row">
-        <button class="equipBtn" id="detailEquip" ${equipped || locked ? 'disabled' : ''}>${equipped ? '장착 중' : '장착'}</button>
-        <button class="equipBtn" id="detailEnhance" ${locked || inst.plus >= maxEnhancePlus(it.grade) ? 'disabled' : ''}>강화 (골드 ${cost.gold}·정수 ${cost.essence})</button>
-        <button class="equipBtn" id="detailDecompose" ${equipped || locked ? 'disabled' : ''}>분해 (정수 +${yieldEssence})</button>
-        ${(it.tier ?? 0) >= 4 ? `<button class="equipBtn" id="detailRefine">옵션 재련 (골드 ${refineCost(it.tier!).gold.toLocaleString()}·정수 ${refineCost(it.tier!).essence})</button>` : ''}
+        <button class="equipBtn bBtnGold" id="detailEquip" ${equipped || locked ? 'disabled' : ''}>${equipped ? '장착 중' : '장착'}</button>
+        <button class="equipBtn bBtnCream" id="detailEnhance" ${locked || inst.plus >= maxEnhancePlus(it.grade) ? 'disabled' : ''}>강화 (골드 ${cost.gold}·정수 ${cost.essence})</button>
+        <button class="equipBtn bBtnCream" id="detailDecompose" ${equipped || locked ? 'disabled' : ''}>분해 (정수 +${yieldEssence})</button>
+        ${(it.tier ?? 0) >= 4 ? `<button class="equipBtn bBtnCream" id="detailRefine">옵션 재련 (골드 ${refineCost(it.tier!).gold.toLocaleString()}·정수 ${refineCost(it.tier!).essence})</button>` : ''}
       </div>`;
     sheet.classList.add('open');
     $('itemSheetClose').onclick = () => this.hideItemSheet();
@@ -3700,8 +3818,9 @@ class GameScene extends Phaser.Scene {
       const grade = inst ? ITEMS[inst.defId].grade : '일반';
       return `<button class="equipMini grade-${grade} ${inst ? '' : 'empty'}" data-equip-slot="${slot}"
         aria-label="${SLOT_NAMES[slot]} ${inst ? ITEMS[inst.defId].name : '비어 있음'}">
-        <span class="itemIc">${inst ? this.itemIconSvg(slot, inst.defId) : '<span class="emptySlotMark">·</span>'}</span>
-        <span>${SLOT_NAMES[slot]}${inst?.plus ? ` +${inst.plus}` : ''}</span></button>`;
+        <span class="itemIc">${inst ? this.bItemArt(inst.defId, 'gold') : this.bEmptyArt()}</span>
+        ${inst?.plus ? `<i class="plusBadge">+${inst.plus}</i>` : ''}
+        <span class="srOnly">${SLOT_NAMES[slot]}${inst?.plus ? ` +${inst.plus}` : ''}</span></button>`;
     }).join('');
     const items = this.save.items.filter(inst => this.bagFilter === 'all' || ITEMS[inst.defId].slot === this.bagFilter)
       .sort((a, b) => {
@@ -3720,8 +3839,8 @@ class GameScene extends Phaser.Scene {
           const count = this.potionCount(c.id);
           return `<button class="invCell potionInv ${locked ? 'isLocked' : ''}" data-potion-cell="${c.id}"
             style="--pc:${c.color}" aria-label="${c.name} ${count}개 보유${locked ? `, Lv.${c.unlockLevel} 해금` : ', 눌러서 사용·구매'}">
-            ${locked ? '<span class="eqBadge lockBadge" aria-hidden="true">🔒</span>' : ''}
-            <span class="itemIc">${this.potionIconSvg(c.id)}</span>
+            ${locked ? `<span class="eqBadge lockBadge" aria-hidden="true"><img src="${bHudIconUrl('lock')}" alt=""></span>` : ''}
+            <span class="itemIc">${this.bPotionArt(c.id)}</span>
             <i class="plusBadge countBadge">${locked ? `Lv.${c.unlockLevel}` : `×${count}`}</i>
             <span class="nm">${c.name.replace(' 물약', '')}</span>
           </button>`;
@@ -3737,7 +3856,7 @@ class GameScene extends Phaser.Scene {
       return `<button class="invCell grade-${it.grade} ${equipped ? 'isEquipped' : ''} ${this.selectedItemUid === inst.uid ? 'selected' : ''}"
         data-item="${inst.uid}" aria-label="${it.name}${inst.plus ? ` +${inst.plus}` : ''} ${it.grade} ${SLOT_NAMES[it.slot]}${equipped ? ' 장착 중' : delta > 0 ? ` 장착품보다 비교 점수 ${delta} 높음` : ''}">
         ${equipped ? '<span class="eqBadge" aria-hidden="true">✓</span>' : delta > 0 ? '<span class="upBadge" aria-hidden="true">↑</span>' : ''}
-        <span class="itemIc">${this.itemIconSvg(it.slot, it.id)}</span>
+        <span class="itemIc">${this.bItemArt(it.id, this.selectedItemUid === inst.uid ? 'selected_gold' : undefined)}</span>
         ${inst.plus ? `<i class="plusBadge">+${inst.plus}</i>` : ''}
         <span class="nm">${it.name}</span>
       </button>`;
@@ -3753,7 +3872,7 @@ class GameScene extends Phaser.Scene {
       const cost = enhanceCost(selInst.plus, it.tier ?? 0);
       const main = st.atk ? `공격력 +${st.atk.toLocaleString()}` : st.def ? `방어력 +${st.def.toLocaleString()}` : `체력 +${st.hp.toLocaleString()}`;
       return `<div class="bag2Detail">
-        <div class="bag2DetailHead"><span class="bag2DetailArt">${this.itemIconSvg(it.slot, it.id)}</span>
+        <div class="bag2DetailHead"><span class="bag2DetailArt">${this.bItemArt(it.id, 'selected_gold')}</span>
         <span><h3>${it.name}${selInst.plus ? ` +${selInst.plus}` : ''}<span class="bag2Grade">${it.grade}</span></h3>
         <div class="bag2Stat">⚔ ${main} · ${SLOT_NAMES[it.slot]}${equipped ? ' · 장착 중 ✓' : ''}</div></span></div>
         <div class="bag2Btns">
@@ -3765,15 +3884,20 @@ class GameScene extends Phaser.Scene {
       </div>`;
     })() : '';
     const chips = [['all', '전체'], ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string]), ['consumable', '물약'] as [string, string]]
-      .map(([id, label]) => `<button class="bag2Chip ${this.bagFilter === id ? 'on' : ''}" data-bag-chip="${id}">${label}</button>`).join('');
+      .map(([id, label]) => {
+        const icon = id === 'consumable'
+          ? `<span class="bag2ChipPotion">${this.potionIconSvg('hpPotion')}</span>`
+          : `<img src="${bHudIconUrl(FILTER_B_ICON[id])}" alt="" draggable="false">`;
+        return `<button class="bag2Chip ${id === 'all' ? 'allChip' : 'iconChip'} ${this.bagFilter === id ? 'on' : ''}" data-bag-chip="${id}" aria-label="${label} 필터" title="${label}">${icon}${id === 'all' ? '<span>전체</span>' : `<span class="srOnly">${label}</span>`}</button>`;
+      }).join('');
     this.showModal('가방 · 장비', `
       ${this.battleNoticeHtml()}
       <div class="bag2">
-      <div class="bag2Head"><span class="bag2Title">가방</span>
+      <div class="bag2Head"><span class="bag2Title"><img src="${bHudIconUrl('nav_bag')}" alt="" draggable="false">가방</span>
         <span class="bag2Count">장비 <b>${this.save.items.length}</b> · 물약 <b>${CONSUMABLES.reduce((a, c) => a + this.potionCount(c.id), 0)}</b></span></div>
       <div class="bag2Equip">${slots}</div>
       <div class="bag2Chips">${chips}<select class="bag2Sort" id="bagSortSel" aria-label="장비 정렬">${sortOptions}</select></div>
-      <div class="invGrid">${potionCells}${cells}${'<div class="invCell invEmpty" aria-hidden="true"><span class="emptySlotMark">·</span></div>'.repeat(Math.max(0, 25 - items.length - (potionCells ? (potionCells.match(/data-potion-cell/g) || []).length : 0)))}</div>
+      <div class="invGrid">${potionCells}${cells}${`<div class="invCell invEmpty" aria-hidden="true"><span class="itemIc">${this.bEmptyArt()}</span></div>`.repeat(Math.max(0, 25 - items.length - (potionCells ? (potionCells.match(/data-potion-cell/g) || []).length : 0)))}</div>
       ${selDetail}
       <button class="bag2Auto" id="autoEquipBtn">자동 장착</button>
       <div class="bag2Set"><span>세트: ${setSummary} · 골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence}</span><button id="setToggle">${this.bagSetOpen ? '접기' : '자세히'}</button></div>
@@ -4358,6 +4482,7 @@ class GameScene extends Phaser.Scene {
         exp: Math.round(def.exp * m), gold: Math.round(def.gold * m) };
     }
     const battleAffixes: AffixId[] = ctx.affixes ?? poi.affixes ?? endlessAffixes;
+    this.loadEnemyTextures([baseDef.id, ...(baseDef.summonId ? [baseDef.summonId] : [])]);
     if (battleAffixes.length) def = applyAffixes(def, battleAffixes);
     this.heroDotStacks = 0; this.heroDefBreak = 0; this.heroDefBreakTurns = 0;
     this.inBattle = true; this.battlePoi = poi; this.battleId++;
@@ -4398,15 +4523,15 @@ class GameScene extends Phaser.Scene {
       const dist = landscape ? (def.boss ? 82 : 88) : (def.boss ? 88 : 92);
       const fx = Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist, 70, WORLD_W - 70);
       const fy = Phaser.Math.Clamp(this.hero.y + Math.sin(angle) * dist - (landscape ? 4 : 12), 110, WORLD_H - 80);
-      const sprite = this.makeChar(def.sprite, fx, fy - 160, def.boss ? 118 : poi.elite || wave?.elite ? 76 : 64,
+      const sprite = this.makeMonsterChar(def, fx, fy - 160, def.boss ? 118 : poi.elite || wave?.elite ? 76 : 64,
         ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
-      if (def.tint) sprite.setTint(def.tint);
       sprite.setAlpha(0);
       const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999);
       shadow.setData('foeShadow', true);
       const labelDy = n > 1 ? (i % 2) * 20 : 0;
       const affixPrefix = battleAffixes.length ? `★ ${battleAffixes.map(a => AFFIXES[a].name).join(' ')} ` : (poi.elite || wave?.elite ? '★ 정예 ' : '');
       const name = this.addLabel(fx, fy + 6 + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
+      name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
       const bar = this.add.graphics().setDepth(5600);
       const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false, labelDy, shield: 0, affixes: battleAffixes, dmgTakenMult: (def as MonsterDef & { dmgTakenMult?: number }).dmgTakenMult ?? 1, phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1 };
       (foe as unknown as { shadow: Phaser.GameObjects.Ellipse }).shadow = shadow;
@@ -4457,9 +4582,11 @@ class GameScene extends Phaser.Scene {
       (unit.querySelector('.atbIcon') as HTMLElement).style.borderColor = '#7ac7ff';
     });
     this.foes.forEach((f, i) => {
-      mkUnit(`atb-foe-${i}`, ({ 'foe-slime': foeSlime, 'foe-slime-b': foeSlimeB, 'foe-shroom': foeShroom, 'foe-shroom-b': foeShroomB, 'foe-wolf': foeWolf, 'foe-wolf-b': foeWolfB, 'boss-ent': bossEnt, 'boss-ent-b': bossEntB,
+      const unit = mkUnit(`atb-foe-${i}`, bEnemySpriteUrl(f.def.id), true);
+      const img = unit.querySelector('.atbIcon') as HTMLImageElement;
+      img.onerror = () => { img.onerror = null; img.src = ({ 'foe-slime': foeSlime, 'foe-slime-b': foeSlimeB, 'foe-shroom': foeShroom, 'foe-shroom-b': foeShroomB, 'foe-wolf': foeWolf, 'foe-wolf-b': foeWolfB, 'boss-ent': bossEnt, 'boss-ent-b': bossEntB,
         'foe-goblin': foeGoblin, 'foe-goblin-b': foeGoblinB, 'foe-plant': foePlant, 'foe-plant-b': foePlantB, 'foe-skeleton': foeSkeleton, 'foe-skeleton-b': foeSkeletonB,
-        'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich-b': bossSandLichB, 'foe-ember-spirit': FoeEmberSpirit, 'foe-spark-imp': FoeSparkImp, 'foe-molten-golem': FoeMoltenGolem, 'foe-anvil-guardian': FoeAnvilGuardian, 'foe-forge-foreman': FoeForgeForeman, 'boss-forge-colossus': BossForgeColossus, 'foe-lightning-spirit': FoeLightningSpirit, 'foe-lightning-rod-statue': FoeLightningRodStatue, 'foe-storm-falcon': FoeStormFalcon, 'foe-gale-titan': FoeGaleTitan, 'foe-thunder-drummer': FoeThunderDrummer, 'boss-eye-of-storm': BossEyeOfStorm, 'foe-judgement-eye': FoeJudgementEye, 'foe-prime-hound': FoePrimeHound, 'foe-rune-statue': FoeRuneStatue, 'foe-oath-knight': FoeOathKnight, 'foe-star-priest': FoeStarPriest, 'boss-prime-rune-lord': BossPrimeRuneLord, 'boss-astel-shadow': BossAstelShadow, 'boss-chaos-echo': BossChaosEcho, 'foe-desert-bandit': FoeDesertBandit, 'foe-desert-sand-spirit': FoeDesertSandSpirit, 'foe-desert-mummy': FoeDesertMummy, 'foe-desert-scorpion': FoeDesertScorpion, 'foe-desert-scarab': FoeDesertScarab, 'boss-dune-lich': BossDuneLich, 'foe-frost-fox': FoeFrostFox, 'foe-blizzard-wisp': FoeBlizzardWisp, 'foe-snow-yeti': FoeSnowYeti, 'foe-glacier-bat': FoeGlacierBat, 'foe-icicle-golem': FoeIcicleGolem, 'boss-frost-giant': BossFrostGiant, 'foe-chain-knight': FoeChainKnight, 'foe-bat-swarm': FoeBatSwarm, 'foe-abyss-gargoyle': FoeAbyssGargoyle, 'foe-shadow-mage': FoeShadowMage, 'foe-abyss-leech': FoeAbyssLeech, 'foe-gaze-horror': FoeGazeHorror, 'boss-abyss-lord': BossAbyssLord, 'foe-canyon-lizard': FoeCanyonLizard, 'foe-stone-golem': FoeStoneGolem, 'foe-rock-harpy': FoeRockHarpy, 'foe-canyon-hawk': FoeCanyonHawk, 'foe-canyon-ibex': FoeCanyonIbex, 'foe-magma-beetle': FoeMagmaBeetle, 'boss-canyon-titan': BossCanyonTitan, 'foe-armor-wraith': FoeArmorWraith, 'foe-ghost-butler': FoeGhostButler, 'foe-raven-knight': FoeRavenKnight, 'foe-phantom-hound': FoePhantomHound, 'foe-candle-wisp': FoeCandleWisp, 'foe-broken-bell': FoeBrokenBell, 'foe-dusk-idol': FoeDuskIdol, 'boss-ruins-lord': BossRuinsLord, 'foe-zodiac-lion': FoeZodiacLion, 'foe-star-wisp': FoeStarWisp, 'foe-sky-griffin': FoeSkyGriffin, 'foe-meteor-elemental': FoeMeteorElemental, 'foe-sky-whale': FoeSkyWhale, 'foe-crystal-wyvern': FoeCrystalWyvern, 'foe-constellation-keeper': FoeConstellationKeeper, 'foe-crystal-golem': FoeCrystalGolem, 'boss-star-warden': BossStarWarden } as Record<string, string>)[f.def.sprite] ?? foeSlime, true);
+        'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich-b': bossSandLichB, 'foe-ember-spirit': FoeEmberSpirit, 'foe-spark-imp': FoeSparkImp, 'foe-molten-golem': FoeMoltenGolem, 'foe-anvil-guardian': FoeAnvilGuardian, 'foe-forge-foreman': FoeForgeForeman, 'boss-forge-colossus': BossForgeColossus, 'foe-lightning-spirit': FoeLightningSpirit, 'foe-lightning-rod-statue': FoeLightningRodStatue, 'foe-storm-falcon': FoeStormFalcon, 'foe-gale-titan': FoeGaleTitan, 'foe-thunder-drummer': FoeThunderDrummer, 'boss-eye-of-storm': BossEyeOfStorm, 'foe-judgement-eye': FoeJudgementEye, 'foe-prime-hound': FoePrimeHound, 'foe-rune-statue': FoeRuneStatue, 'foe-oath-knight': FoeOathKnight, 'foe-star-priest': FoeStarPriest, 'boss-prime-rune-lord': BossPrimeRuneLord, 'boss-astel-shadow': BossAstelShadow, 'boss-chaos-echo': BossChaosEcho, 'foe-desert-bandit': FoeDesertBandit, 'foe-desert-sand-spirit': FoeDesertSandSpirit, 'foe-desert-mummy': FoeDesertMummy, 'foe-desert-scorpion': FoeDesertScorpion, 'foe-desert-scarab': FoeDesertScarab, 'boss-dune-lich': BossDuneLich, 'foe-frost-fox': FoeFrostFox, 'foe-blizzard-wisp': FoeBlizzardWisp, 'foe-snow-yeti': FoeSnowYeti, 'foe-glacier-bat': FoeGlacierBat, 'foe-icicle-golem': FoeIcicleGolem, 'boss-frost-giant': BossFrostGiant, 'foe-chain-knight': FoeChainKnight, 'foe-bat-swarm': FoeBatSwarm, 'foe-abyss-gargoyle': FoeAbyssGargoyle, 'foe-shadow-mage': FoeShadowMage, 'foe-abyss-leech': FoeAbyssLeech, 'foe-gaze-horror': FoeGazeHorror, 'boss-abyss-lord': BossAbyssLord, 'foe-canyon-lizard': FoeCanyonLizard, 'foe-stone-golem': FoeStoneGolem, 'foe-rock-harpy': FoeRockHarpy, 'foe-canyon-hawk': FoeCanyonHawk, 'foe-canyon-ibex': FoeCanyonIbex, 'foe-magma-beetle': FoeMagmaBeetle, 'boss-canyon-titan': BossCanyonTitan, 'foe-armor-wraith': FoeArmorWraith, 'foe-ghost-butler': FoeGhostButler, 'foe-raven-knight': FoeRavenKnight, 'foe-phantom-hound': FoePhantomHound, 'foe-candle-wisp': FoeCandleWisp, 'foe-broken-bell': FoeBrokenBell, 'foe-dusk-idol': FoeDuskIdol, 'boss-ruins-lord': BossRuinsLord, 'foe-zodiac-lion': FoeZodiacLion, 'foe-star-wisp': FoeStarWisp, 'foe-sky-griffin': FoeSkyGriffin, 'foe-meteor-elemental': FoeMeteorElemental, 'foe-sky-whale': FoeSkyWhale, 'foe-crystal-wyvern': FoeCrystalWyvern, 'foe-constellation-keeper': FoeConstellationKeeper, 'foe-crystal-golem': FoeCrystalGolem, 'boss-star-warden': BossStarWarden } as Record<string, string>)[f.def.sprite] ?? foeSlime; };
     });
     $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '공격 순서';
   }
@@ -4736,10 +4863,10 @@ class GameScene extends Phaser.Scene {
     def = { ...def, hp: Math.round(def.hp * hpPct), atk: Math.round(def.atk * atkPct), exp: 0, gold: 0 };
     const fx = Phaser.Math.Clamp(from.homeX + (this.rng() - 0.5) * 160, 70, WORLD_W - 70);
     const fy = Phaser.Math.Clamp(from.homeY + 30 + this.rng() * 40, 110, WORLD_H - 80);
-    const sprite = this.makeChar(def.sprite, fx, fy, 60, ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
-    if (def.tint) sprite.setTint(def.tint);
+    const sprite = this.makeMonsterChar(def, fx, fy, 60, ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
     const shadow = this.add.ellipse(fx, fy + 2, 52, 16, 0x000000, 0.3).setDepth(4999);
     const name = this.addLabel(fx, fy + 6, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
+    name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
     const bar = this.add.graphics().setDepth(5600);
     const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 5, acts: 0, sprite, bar, name,
       homeX: fx, homeY: fy, dead: false, shield: 0, affixes: [], dmgTakenMult: 1,
@@ -5337,6 +5464,13 @@ class GameScene extends Phaser.Scene {
   }
   update(time: number, deltaMs: number): void {
     const dt = Math.min(0.05, deltaMs / 1000);
+    if (this.hero) {
+      const regionId = this.currentRegion().id;
+      if (regionId !== this.lastRegionId) {
+        this.lastRegionId = regionId;
+        this.loadRegionEnemies(regionId);
+      }
+    }
     // respawns
     for (const p of this.pois) {
       if (!p.alive && (p.kind === 'monster' || p.kind === 'event' || p.kind === 'gather') && time > p.respawnAt) {
@@ -5532,6 +5666,13 @@ function gameSize(): { width: number; height: number } {
 }
 async function boot(): Promise<void> {
   const save = await loadSave();
+  // Core bag/HUD art and the current region's enemies are ready before the
+  // first field frame; other regions load lazily by pack. A pack failure
+  // never blocks entry: legacy sprites/SVG remain as the fallback.
+  await Promise.race([
+    Promise.all([loadBAssetPack('core'), loadBAssetPack(regionAtY(save.y).id)]),
+    new Promise((resolve) => window.setTimeout(resolve, 25000)),
+  ]);
   const size = gameSize();
   const game = new Phaser.Game({
     type: Phaser.AUTO,
