@@ -5,7 +5,7 @@ Design reference only. No production code, game data or QA-034 branch changes.
 ## Reference and findings
 - The bag's inset navy header, gold close button, cream shell and metal slot frames are the chosen visual standard.
 - Character header is flush to the frame, and its equipped-slot chrome differs from bag slots.
-- Bag inventory rows have too much vertical gap, even when most slots are empty.
+- Bag inventory slots have too much up/down (Y-axis) space between rows, even when most slots are empty. Horizontal gaps and slot widths are not the problem.
 - Reference: QA-034 Draft PR #14 candidate 1c69948f60de65dc69bfb9caea297c96ea94ca11.
 - Source inspection found duplicated cascading modal/bag rules in phase1/index.html, and separate character rules/scoped resets in phase1/src/character-g3.css. Row gap is visible in the screenshot; computed-style root cause still requires browser investigation.
 
@@ -30,7 +30,7 @@ Create one authoritative runtime stylesheet, e.g. phase1/src/common-ui.css, impo
 ## Bag spacing correction (required)
 1. Inspect computed styles of .bag2, .bagGridWrap, .invGrid, .invCell and .nm at 360×674, 390×844 and 320×568. Identify the actual height/stretch rule, not merely reduce font size.
 2. Use content-sized rows: align-content:start; align-items:start; grid-auto-rows:max-content; height:auto. The scroll wrapper may grow but grid rows must not distribute spare space.
-3. Portrait remains five columns unless a confirmed layout requires otherwise. Target CSS row-gap 8px and column-gap 5px, 6px/4px on very narrow screens. Empty slots do not reserve two lines of name space. Slots stay square with no overlap or cropped asset. Do not force every item to a fixed cell height.
+3. Preserve existing five-column portrait layout, slot widths, column spacing and landscape behavior. In the current reference CSS the column gap is 5px; do not change the actual existing horizontal gap. Target a 6px vertical grid row gap and remove vertical track stretching / excess cell height. Empty slots do not reserve two lines of name space. Slots stay square with no overlap or cropped asset. Do not force every item to a fixed cell height.
 4. Show normal names on one line when possible, wrapping up to two lines at 11px. Long unbroken Korean/English names may wrap. If over two lines, show complete name in item detail and accessible label. Detail text must not truncate.
 5. Row height follows tallest occupied label; empty-only rows use slot height plus gap. Keep all slots, count, lock, rarity, filtering/sorting, and scrolling.
 6. Footer stays reachable outside inventory scroll; do not obscure global nav or shrink map.
@@ -43,7 +43,7 @@ Create one authoritative runtime stylesheet, e.g. phase1/src/common-ui.css, impo
 - Keep approved skill graph dark inside shared shell; preserve active/passive/awakening and data.
 - Test 360×674, 390×844, 320×568 and landscape. Compare bag/character/other menus, verify no overflow, clipped text, footer overlap or unintended map/HUD regression.
 - Test empty bag, short/long/two-line names, locked potions, rarity/count, 107-item scroll, filter/sort, equipped slots, selection, auto-equip, bulk dismantle, set detail. Preserve QA-034 148 prerequisite checks, awakening and HP conditions.
-- Report computed row-gap and actual gap between adjacent empty-row slots before vs after; include screenshots and measured mobile results with PASS/FAIL/NOT_TESTED. Avoid layering another override without addressing cause.
+- Report computed row-gap and actual vertical distance from the bottom of a slot to the top of the next row slot before vs after; confirm horizontal slot width and column gap are unchanged; include screenshots and measured mobile results with PASS/FAIL/NOT_TESTED. Avoid layering another override without addressing cause.
 - Submit separate Draft PR and mobile execution candidate. No production deploy or merge before approval.
 
 QA: source inspection and CSS static review only. Runtime migration, live mobile rendering and game regression/Actions are NOT_TESTED. Screenshot reference is described; original screenshots are not included in public repo.

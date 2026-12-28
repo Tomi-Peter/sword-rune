@@ -6,7 +6,7 @@
   --sr-gold:#e9b949; --sr-brass:#b98a2e; --sr-line:rgba(138,109,47,.38);
   --sr-radius-shell:24px; --sr-radius-header:14px; --sr-radius-card:12px;
   --sr-space:8px; --sr-gap:6px; --sr-touch:44px; --sr-slot-radius:9px;
-  --sr-row-gap:8px; --sr-col-gap:5px; --sr-item-name-size:11px;
+  --sr-row-gap:6px; --sr-col-gap:5px; --sr-item-name-size:11px;
   --sr-item-name-line:1.3;
   color:var(--sr-ink); font-family:inherit;
 }
@@ -66,7 +66,8 @@
 .sr-ui [aria-selected="true"]>.sr-slot{outline:2px solid var(--sr-gold);outline-offset:-1px}
 .sr-ui .sr-slot__badge{position:absolute;right:1px;top:1px;z-index:1;border-radius:999px;border:1px solid var(--sr-gold);background:var(--sr-navy-bottom);color:#fff8e6;padding:0 4px;max-width:100%;font-size:10px;line-height:15px;font-weight:800;font-variant-numeric:tabular-nums}
 /* Compact inventory: only scroll wrapper grows. No full-height grid,
-   distributed rows, stretched slots, or empty name placeholders. */
+   distributed rows, stretched slots, or empty name placeholders.
+   Vertical-only density adjustment: preserve existing 5-column horizontal geometry. */
 .sr-ui .sr-inventory-scroll{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
 .sr-ui .sr-inventory-grid{
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;
@@ -91,7 +92,7 @@
 /* Only skill canvas has the dark palette, standard menu shell remains shared. */
 .sr-ui .sr-skill-canvas{background:radial-gradient(ellipse at 50% 30%,#263434,#111719 70%);color:#e5dfd0;border-radius:var(--sr-radius-card)}
 @media(max-width:340px){
-  .sr-ui{--sr-space:6px;--sr-row-gap:6px;--sr-col-gap:4px}
+  .sr-ui{--sr-space:6px;--sr-row-gap:6px}
   .sr-ui .sr-menu__header{padding-inline:7px}.sr-ui .sr-menu__title{font-size:15px}
 }
 @media (orientation:landscape) and (max-height:480px){
