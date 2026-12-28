@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import './character-g3.css';
 import './common-ui.css';
+import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
 // Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
 // idle after title ready / on first skill-panel open, not in the boot bundle.
 let SKILL_ICON_DATA: Record<number, string> = {};
@@ -35,6 +36,7 @@ const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
 const fmtTextNums = (t: string): string => t.replace(/\d{4,}/g, m => Number(m).toLocaleString('ko-KR'));
 
 import bgField from '../../assets/bg-field-hd.webp?url';
+import { skillAtlas } from './skill-atlas';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
 import bgDesert from '../../assets/bg-desert-crop-hd.webp?url';
 import bgSnow from '../../assets/bg-snow-crop-hd.webp?url';
@@ -252,7 +254,7 @@ function setTitleError(): void {
 }
 {
   const ver = document.getElementById('titleVersion');
-  if (ver) ver.textContent = __PATCH_VERSION__;
+  if (ver) ver.textContent = currentPatchVersion();
   setTitleLoading(0);
 }
 
@@ -695,6 +697,9 @@ class GameScene extends Phaser.Scene {
   // is still unclaimed queues behind it instead of overwriting it.
   deferredOfflineMs = 0; deferredOfflineToken = 0;
   offlineSettlementOpen = false;
+  // Patch notes are an independent panel opened from settings; closing
+  // it (X/Escape) returns to settings instead of closing the menu.
+  patchNotesOpen = false;
   enemyLoading = new Set<string>(); enemyFailed = new Set<string>();
   bgImages = new Map<string, Phaser.GameObjects.Image>();
   worldLoading = new Set<string>(); worldApplied = new Set<string>();
@@ -2436,6 +2441,7 @@ class GameScene extends Phaser.Scene {
   // content-height result/confirm popup (never full screen).
   showModal(title: string, html: string, kind: 'panel' | 'dialog' = 'panel'): void {
     this.offlineSettlementOpen = false; // QA-042: only the settlement dialog sets this
+    if (title !== '패치 내역') this.patchNotesOpen = false;
     // preserve scroll position when re-rendering the same panel
     // (e.g. repeated companion enhance clicks must not jump to top)
     const body = $('modalBody');
@@ -2451,7 +2457,18 @@ class GameScene extends Phaser.Scene {
     body.scrollTop = prevScroll;
     if (prevScroll > 0) requestAnimationFrame(() => { body.scrollTop = prevScroll; });
   }
+  // X / Escape: the patch-notes panel is a child of settings, so closing
+  // it returns to the settings panel; every other panel closes outright.
+  closeModal(): void {
+    if (this.patchNotesOpen && this.modalOpen()) {
+      this.patchNotesOpen = false;
+      this.showSettingsPanel();
+      return;
+    }
+    this.hideModal();
+  }
   hideModal(): void {
+    this.patchNotesOpen = false;
     // QA-042: closing the settlement dialog defers it; the snapshot stays
     // in the save and is re-presented on next entry, reward intact.
     if (this.offlineSettlementOpen && this.save.pendingOfflineHunt) {
@@ -2912,14 +2929,14 @@ class GameScene extends Phaser.Scene {
     const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); }; }
     const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => { sfx.ensure(); this.toggleAutoHunt(); };
     this.syncAutoHuntHud();
-    $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.hideModal(); };
+    $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.closeModal(); };
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       const confirm = document.getElementById('bagConfirm');
       if (confirm) { confirm.remove(); return; }
       const sheet = document.getElementById('itemSheet');
       if (sheet?.classList.contains('open')) { this.closeBagPopup(); return; }
-      if (this.modalOpen()) this.hideModal();
+      if (this.modalOpen()) this.closeModal();
     });
     document.querySelectorAll('.navBtn').forEach(btn => {
       (btn as HTMLButtonElement).onclick = () => {
@@ -3564,6 +3581,7 @@ class GameScene extends Phaser.Scene {
   }
 
   showQuestPanel(): void {
+    this.setNavActive('quest');
     const kindNames: Record<string, string> = { main: '메인', sub: '서브', explore: '탐험', daily: '일일', travel: '지역 이동' };
     const tabs = this.tabsHtml(this.questTab, Object.entries(kindNames) as Array<[string, string]>);
     let body = '';
@@ -4074,16 +4092,15 @@ class GameScene extends Phaser.Scene {
         if (d.spdAdd) parts.push(`속도 +${d.spdAdd * lv}`);
         return parts.join(' · ');
       };
-      const nodes: Node[] = this.skillKind === 'active'
-        ? actives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'active', index: i,
+      const nodes: Node[] = [
+        ...actives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'active', index: i,
             lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
             locked: prereqMissing('active', i) || (i === 3 && !this.save.advanced[this.save.classId]),
-            desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, prereqText: [prereqText('active', i), i === 3 && !this.save.advanced[this.save.classId] ? '1차 전직 필요' : ''].filter(Boolean).join(' · '), prereqs: prereqList('active', i), effect: activeEffect(i) }))
-        : this.skillKind === 'passive'
-        ? passives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'passive', index: i,
+            desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, prereqText: [prereqText('active', i), i === 3 && !this.save.advanced[this.save.classId] ? '1차 전직 필요' : ''].filter(Boolean).join(' · '), prereqs: prereqList('active', i), effect: activeEffect(i) })),
+        ...passives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'passive', index: i,
             lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
-            locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', prereqText: prereqText('passive', i), prereqs: prereqList('passive', i), effect: passiveEffect(i) }))
-        : AWAKEN_NODES.map((n, i): Node => ({ id: n.id, name: n.name, kind: 'awaken', index: i,
+            locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', prereqText: prereqText('passive', i), prereqs: prereqList('passive', i), effect: passiveEffect(i) })),
+        ...AWAKEN_NODES.map((n, i): Node => ({ id: n.id, name: n.name, kind: 'awaken', index: i,
             lv: Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), max: n.maxRank,
             locked: this.save.level < n.unlockLevel, desc: '별빛 각성 노드', meta: `각성 · Lv.${n.unlockLevel}+ 해금`, prereqText: `캐릭터 Lv.${n.unlockLevel} 필요 (현재 Lv.${this.save.level})`, prereqs: [],
             effect: (lv: number) => lv <= 0 ? `Lv.${n.unlockLevel} 해금`
@@ -4091,81 +4108,76 @@ class GameScene extends Phaser.Scene {
                  n.atkPct ? `공격 +${(n.atkPct * lv * 100).toFixed(1)}%` : '',
                  n.defPct ? `방어 +${Math.round(n.defPct * lv * 100)}%` : '',
                  n.critAdd ? `치명타 +${Math.round(n.critAdd * lv * 100)}%p` : '']
-                .filter(Boolean).join(' · ') }));
+                .filter(Boolean).join(' · ') })),
+      ];
       if (!this.skillSel || !nodes.some(n => n.id === this.skillSel))
         this.skillSel = (nodes.find(n => !n.locked && n.lv < n.max) ?? nodes[0]).id;
       const sel = nodes.find(n => n.id === this.skillSel)!;
-      const counts = { active: actives.length, passive: passives.length, awaken: AWAKEN_NODES.length };
-      const subtabs = ([['active', '액티브'], ['passive', '패시브'], ['awaken', '각성']] as const)
-        .map(([k, label]) => `<button class="chip ${this.skillKind === k ? 'sel' : ''}" data-skill-kind="${k}"
-          role="tab" aria-selected="${this.skillKind === k}">${label}<small>${counts[k]}</small></button>`).join('');
-      const bandOf = (n: Node): number => n.kind === 'active'
-        ? (n.index === 1 ? 0 : n.index <= 2 ? 1 : n.index <= 5 ? 2 : 3)
-        : n.kind === 'passive'
-        ? ([0, 2, 1, 5].includes(n.index) ? 0 : [3, 7, 4, 6, 8].includes(n.index) ? 1
-          : [9, 10, 11, 13, 12].includes(n.index) ? 2 : 3)
-        : (n.index === 0 || n.index === 2 ? 0 : n.index === 4 ? 2 : 1);
-      const bandLabels = this.skillKind === 'active' ? ['기본', 'T1', 'T2', 'T3']
-        : this.skillKind === 'passive' ? ['T1', 'T2', 'T3', 'T4'] : ['입문', '상위', '최종'];
-      const bandOrder: Record<string, number[]> = {
-        active: [1, 0, 2, 4, 5, 6, 7, 3],
-        passive: [0, 2, 1, 5, 3, 7, 4, 6, 8, 9, 10, 11, 13, 12, 14, 15, 16],
-        awaken: [0, 2, 1, 3, 4],
-      };
-      const ordered = [...nodes].sort((a, b) =>
-        bandOrder[this.skillKind].indexOf(a.index) - bandOrder[this.skillKind].indexOf(b.index));
+      // layout-v3: one graph, 12 general rows (82px) + awaken 2 rows (94px)
+      const canvasH = 12 * 82 + 2 * 94 + 58;
       const pos = new Map<string, { x: number; y: number }>();
-      bandLabels.forEach((_, band) => {
-        const row = ordered.filter(n => bandOf(n) === band);
-        row.forEach((n, i) => pos.set(n.id, {
-          x: row.length === 1 ? 50 : row.length === 2 ? [32, 68][i]
-            : row.length === 3 ? [25, 50, 75][i]
-            : row.length === 4 ? [20, 40, 60, 80][i] : [14, 32, 50, 68, 86][i],
-          y: bandLabels.length === 3 ? [85, 50, 15][band] : [88, 63, 38, 13][band],
-        }));
-      });
+      for (const n of nodes) {
+        let row: number, col: number;
+        if (n.kind === 'awaken') { row = n.index < 3 ? 12 : 13; col = [-1, 0, 1, -0.5, 0.5][n.index]; }
+        else { const c = skillTreeCell(n.kind, n.index); row = c.row; col = c.col; }
+        const y = row < 12 ? canvasH - 18 - (row + 1) * 82 : (13 - row) * 94 + 22;
+        pos.set(n.id, { x: 50 + col * 32, y });
+      }
+      const byKindIndex = new Map(nodes.map(n => [`${n.kind}-${n.index}`, n]));
       const edgePairs: Array<[Node, Node, boolean]> = [];
-      if (this.skillKind === 'awaken') {
-        [[0, 1], [2, 3], [1, 4], [3, 4]].forEach(([a, b]) =>
-          edgePairs.push([nodes[a], nodes[b], nodes[b].lv < 1]));
-      } else {
-        for (const n of nodes) for (const pre of skillTreePrereqs(this.skillKind, n.index)) {
-          if (pre.kind !== this.skillKind) continue;
-          const from = nodes[pre.index];
+      for (const n of nodes) {
+        if (n.kind === 'awaken') continue;
+        for (const pre of skillTreePrereqs(n.kind, n.index)) {
+          const from = byKindIndex.get(`${pre.kind}-${pre.index}`);
           if (from) edgePairs.push([from, n, n.lv < 1]);
         }
       }
-      const edges = edgePairs.map(([a, b, dashed]) => {
-        const p1 = pos.get(a.id)!, p2 = pos.get(b.id)!;
-        return `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" class="${dashed ? 'dash' : 'solid'}"/>`;
+      const edges = edgePairs.map(([a2, b2, dashed]) => {
+        const p1 = pos.get(a2.id)!, p2 = pos.get(b2.id)!;
+        const cy1 = p1.y + (a2.kind === 'awaken' ? 29 : 24), cy2 = p2.y + (b2.kind === 'awaken' ? 29 : 24);
+        return `<line x1="${p1.x}" y1="${cy1}" x2="${p2.x}" y2="${cy2}" class="${dashed ? 'dash' : 'solid'}${sel.id === b2.id ? ' hl' : ''}"/>`;
       }).join('');
-      const nodeHtml = ordered.map(n => {
+      const atlasMap: Record<string,string> = {heavy:'burst',whirl:'rush',p_blade:'strike',p_guardstance:'guard',p_runeedge:'rune',p_vital:'fort',p_warriorheart:'origin',awn_atk:'blade',awn_def:'warden',awn_reso:'arcane'};
+      const nodeHtml = nodes.map(n => {
         const p = pos.get(n.id)!;
-        return `<button class="snode conceptNode ${n.kind} ${n.locked && n.lv < 1 ? 'locked' : ''} ${sel.id === n.id ? 'sel' : ''} ${n.lv >= n.max ? 'maxed' : n.lv > 0 ? 'learned' : ''}"
-          style="left:${p.x}%;top:${p.y}%" data-skill-node="${n.id}" aria-label="${n.name} ${n.lv}/${n.max}">
+        return `<button class="snode conceptNode ${n.kind} ${n.locked && n.lv < 1 ? 'locked' : n.lv >= n.max ? 'maxed' : n.lv > 0 ? 'learned' : 'available'} ${sel.id === n.id ? 'sel' : ''}"
+          style="left:${p.x}%;top:${p.y}px" data-skill-node="${n.id}" data-kind="${n.kind}" aria-label="${n.name} ${n.lv}/${n.max}">
           <span class="iconBox">${n.lv >= n.max ? '<span class="maxRibbon">MAX</span>' : ''}
-            <img src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">
+            ${atlasMap[n.id] ? `<span class="srArt" data-atlas="${atlasMap[n.id]}" style="background-image:url(${skillAtlas})" role="img" aria-label="${n.name} 아이콘"></span>` : `<img src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">`}
             <span class="rank">${n.lv}/${n.max}</span></span>
           <span class="nodeName">${n.name}</span></button>`;
       }).join('');
-      const tierRail = bandLabels.map((label, band) =>
-        `<span class="tierLabel" style="top:${bandLabels.length === 3 ? [85, 50, 15][band] : [88, 63, 38, 13][band]}%">${label}</span>`).join('');
-      const awn = this.skillKind === 'awaken' ? AWAKEN_NODES[sel.index] : null;
+      const awn = sel.kind === 'awaken' ? AWAKEN_NODES[sel.index] : null;
       const cost = awn ? awn.spPerRank : 1;
       const ctaOff = (sel.locked && sel.lv < 1) || sel.lv >= sel.max || pts.available < cost;
       const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
         : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
         : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
-      body = `<div class="skillSubtabs" role="tablist" aria-label="스킬 분류">${subtabs}</div>
-        <div class="skillOneLine skillInfo"><div class="skillInfoTop"><b>${sel.name} ${sel.lv}/${sel.max}</b><span class="skillEffect">현재 ${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'} → 다음 ${sel.lv < sel.max ? sel.effect(sel.lv + 1) : '최대 강화'}</span></div>${sel.prereqs.length ? `<div class="skillPrereqList"><div class="skillPrereqHead">선행 스킬${sel.prereqs.length > 1 ? ' · 모두 필요 (AND)' : ''}</div>${sel.prereqs.map(pre => `<button class="prereqRow ${pre.lv >= 1 ? 'met' : 'unmet'}" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}"><span class="prereqState">${pre.lv >= 1 ? '✓' : '🔒'}</span><span class="prereqName">${pre.kind === 'active' ? '액티브' : '패시브'} · ${pre.name}</span><span class="prereqLv">${pre.lv}/1</span></button>`).join('')}</div>` : sel.prereqText ? `<div class="skillPrereqList"><div class="skillPrereqHead">선행 조건</div><div class="prereqRow unmet"><span class="prereqState">🔒</span><span class="prereqName">${sel.prereqText}</span></div></div>` : ''}</div>
-        <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap"><span class="spChip treeSpChip">SP ${pts.available} / ${pts.total}</span><div class="treeCanvas">${tierRail}
-          <svg class="treeEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
+      const prereqRows = sel.prereqs.length
+        ? sel.prereqs.map(pre => `<button class="prereqRow ${pre.lv >= 1 ? 'met' : 'unmet'}" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}"><span class="prereqMark">${pre.lv >= 1 ? '✓' : '🔒'}</span><span class="prereqName">${pre.kind === 'active' ? '액티브' : '패시브'} · ${pre.name}</span><span class="prereqLv">${pre.lv}/1</span></button>`).join('')
+        : sel.prereqText ? `<div class="prereqRow static ${sel.locked && sel.lv < 1 ? 'unmet' : 'met'}"><span class="prereqMark">${sel.locked && sel.lv < 1 ? '🔒' : '✓'}</span><span class="prereqName">${sel.prereqText}</span></div>` : '';
+      const metCount = sel.prereqs.filter(x => x.lv >= 1).length;
+      const condLabel = sel.kind === 'awaken' ? '해금 조건 ▴'
+        : sel.prereqs.length ? `조건 ${metCount}/${sel.prereqs.length} ▴` : '선행 없음';
+      body = `<div class="v3Toolbar"><span class="treeLegend"><span><i class="lg active"></i>액티브</span><span><i class="lg passive"></i>패시브</span><span><i class="lg awaken"></i>각성</span></span><span class="spChip v3Sp">SP ${pts.available} / ${pts.total}</span></div>
+        <div class="treeWrap conceptTree growthTree unified" id="treeWrap"><div class="treeCanvas" style="height:${canvasH}px">
+          <span class="v3Zone" style="top:3px">각성</span>
+          <span class="v3Zone" style="top:${canvasH - 18 - 12 * 82 - 20}px">일반 스킬</span>
+          <svg class="treeEdges" viewBox="0 0 100 ${canvasH}" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
           ${nodeHtml}</div></div>
+        <div class="skillDetailV2"><div class="sdHead"><div class="sdMain"><b>${sel.name}</b><span>${sel.lv}/${sel.max} · ${sel.meta}</span></div>
+          <button class="v3CondBtn" id="prereqTrigger" ${sel.prereqs.length || sel.kind === 'awaken' ? '' : 'disabled'}><span>${condLabel}</span></button></div>
+          <div class="sdEffect"><span><em>현재</em>${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}</span><span class="sdArrow">→</span><span><em>다음</em>${sel.lv < sel.max ? sel.effect(sel.lv + 1) : '최대 강화'}</span></div>
+        </div>
         <div class="skillBottom conceptBottom">
           <button class="g3Btn" id="skillPresetEntry">자동빌드</button>
           <button class="g3Btn" id="skillReset">초기화</button>
           <button class="g3Btn gold skillCta" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>
-        </div>`;
+        </div>
+        <div class="v3Overlay" id="prereqOverlay" hidden><div class="v3Pop" role="dialog" aria-label="선행 조건">
+          <div class="v3PopHead"><span>${sel.name} · ${sel.kind === 'awaken' ? '해금 조건' : `선행 조건${sel.prereqs.length > 1 ? ' (모두 필요)' : ''}`}</span><button class="v3PopClose" id="prereqClose" aria-label="닫기">✕</button></div>
+          <div class="v3PopList">${prereqRows || '<div class="prereqRow static met"><span class="prereqMark">✓</span><span class="prereqName">선행 조건 없음</span></div>'}</div>
+        </div></div>`;
     }
     this.showModal(`토미 · ${this.className()}`,
       `<div class="heroG3">${this.battleNoticeHtml()}${tabs}<div class="g3Body">${body}</div></div>`);
@@ -4203,19 +4215,27 @@ class GameScene extends Phaser.Scene {
     if (true) {
       const tree = document.getElementById('treeWrap');
       const selNode = document.querySelector<HTMLElement>('.conceptNode.sel');
-      if (tree && selNode) tree.scrollTop = Math.max(0,
-        selNode.offsetTop - tree.clientHeight / 2);
+      if (tree && selNode) {
+        const top = selNode.offsetTop, bottom = top + selNode.offsetHeight;
+        if (top < tree.scrollTop + 4 || bottom > tree.scrollTop + tree.clientHeight - 4)
+          tree.scrollTop = Math.max(0, top - (tree.clientHeight - selNode.offsetHeight) / 2);
+      }
     }
     const skillReset = document.getElementById('skillReset');
     if (skillReset) skillReset.onclick = () => this.resetSkills();
     document.querySelectorAll('[data-prereq-id]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
         const el = b as HTMLElement;
-        this.skillKind = el.dataset.prereqKind as 'active' | 'passive';
         this.skillSel = el.dataset.prereqId ?? null;
         this.showHeroPanel();
       };
     });
+    const prereqOverlay = document.getElementById('prereqOverlay');
+    const prereqTrigger = document.getElementById('prereqTrigger');
+    if (prereqTrigger && prereqOverlay) prereqTrigger.onclick = () => { prereqOverlay.hidden = false; };
+    const prereqClose = document.getElementById('prereqClose');
+    if (prereqClose && prereqOverlay) prereqClose.onclick = () => { prereqOverlay.hidden = true; };
+    if (prereqOverlay) prereqOverlay.onclick = (e) => { if (e.target === prereqOverlay) prereqOverlay.hidden = true; };
     const skillDetail = document.getElementById('skillDetailBtn');
     if (skillDetail) skillDetail.onclick = () => {
       const actives2 = SKILLS.filter(k => k.classId === this.save.classId);
@@ -4623,6 +4643,7 @@ class GameScene extends Phaser.Scene {
     $('setToggle').onclick = () => { this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
   }
   showPartyPanel(): void {
+    this.setNavActive('party');
     const deployedCount = COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed).length;
     const sprites: Record<string, string> = { ria: compRia, kai: compKai, somi: compSomi };
     const ordered = [...COMPANIONS].sort((a, b) => a.unlockLevel - b.unlockLevel);
@@ -4954,6 +4975,7 @@ class GameScene extends Phaser.Scene {
     location.reload();
   }
   showSettingsPanel(): void {
+    this.setNavActive('settings');
     const row = (label: string, id: string, val: string) =>
       `<div class="setRow"><span>${label}</span><button class="equipBtn setBtn" id="${id}">${val}</button></div>`;
     this.showModal('설정', `
@@ -4964,6 +4986,7 @@ class GameScene extends Phaser.Scene {
         ${row('품질', 'qualityToggle', this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음')}
         ${row('화면 흔들림', 'shakeToggle', this.save.shakeFx ? 'ON' : 'OFF')}
         ${row('FPS 표시', 'fpsToggle', this.save.showFps ? 'ON' : 'OFF')}
+        <div class="setRow"><span>패치 내역 <span class="patchCurrentVersion" id="patchCurrentVersion">현재 ${currentPatchVersion()}</span></span><button class="equipBtn setBtn patchOpenBtn" id="patchNotesOpen" aria-label="패치 내역 보기, 현재 버전 ${currentPatchVersion()}">보기</button></div>
       </div>
       <p class="setHelp">이동 터치/WASD · 퀘스트 칩 자동 이동 · 자동사냥 ON이면 종료 후에도 최대 12시간 오프라인 사냥 정산 · 방치 보상 최대 36시간</p>
       <div class="row"><button class="equipBtn dangerBtn setReset" id="saveReset">처음부터 초기화</button></div>`);
@@ -4983,6 +5006,29 @@ class GameScene extends Phaser.Scene {
       this.save.showFps = !this.save.showFps; this.applyQuality(); this.persist(); this.showSettingsPanel();
     };
     $('saveReset').onclick = () => { if (!this.battleLocked('초기화')) this.confirmReset(); };
+    $('patchNotesOpen').onclick = () => this.showPatchNotesPanel();
+  }
+
+  // Independent patch-notes menu opened from settings (settings itself
+  // shows only the button + current version). Same 'panel' modal shell as
+  // the bag standard (height/position/header/close via common-ui.css);
+  // closing returns to settings (see closeModal). Version/date/changes
+  // come from patch-notes.ts, the same source as the title version,
+  // newest first.
+  showPatchNotesPanel(): void {
+    this.setNavActive('settings');
+    this.patchNotesOpen = true;
+    const entry = (n: typeof CURRENT_PATCH, current: boolean) => `
+      <div class="patchEntry">
+        <div class="patchHead"><span class="patchVer">${n.version}${current ? ' · 현재 버전' : ''}</span><span class="patchDate">${n.date} 배포</span></div>
+        <ul class="patchList">${n.changes.map(c => `<li>${c}</li>`).join('')}</ul>
+      </div>`;
+    this.showModal('패치 내역', `
+      <section class="patchNotes" aria-label="패치 내역">
+        <div class="card patchCard">
+          ${PATCH_NOTES.map((n, i) => entry(n, i === 0)).join('')}
+        </div>
+      </section>`);
   }
 
   // ---------- dialogue / interaction ----------

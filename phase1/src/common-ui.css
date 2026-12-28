@@ -186,3 +186,125 @@ body #modal:has(.bag2) .bagAutoRow button.gold{
     grid-template-columns:repeat(10,minmax(0,52px));
   }
 }
+
+/* ---- exhaustive audit fixes (all menus, computed-style deviations) ----
+   Standard = tokens above (approved bag shell): header 44/title 16/close
+   34 visual+44 touch, tab 38 visual/12.5/radius10 (+::after 44 touch),
+   action 44/12.5/radius999, card radius12/border1.5/padding7px 8px,
+   section 13/800, body 13, badge 11/1px 7px, secondary 11.
+   Specialized approved geometry kept: bag 5-col cell58, skill nodes,
+   HUD/nav art, map canvas, battle round buttons. */
+body #modal .heroG3 .tabBtn,body #modal .mapTabs .tabBtn{
+  height:var(--sr-tab-h);min-height:var(--sr-tab-h);
+  font-size:var(--sr-tab-size);border-radius:10px;padding:0 4px;
+}
+body #modal .tabBtn.active,body #modal .heroG3 .tabBtn.active{
+  background:linear-gradient(180deg,var(--sr-navy-top),var(--sr-navy-bottom));
+  border-color:var(--sr-gold);color:#fff8e6;
+}
+body #modal .tabBtn:disabled,body #modal .chip:disabled{opacity:.55;cursor:not-allowed}
+/* Skill subtabs / chips = tab spec (was 36px, radius 999, 12px). */
+body #modal .heroG3 .chip,body #modal .heroG3 .skillSubtabs .chip,
+body #modal .heroG3 .chipRow .chip{
+  height:var(--sr-tab-h);min-height:var(--sr-tab-h);
+  font-size:var(--sr-tab-size);border-radius:10px;padding:0 4px;
+}
+body #modal .heroG3 .chip.sel,body #modal .heroG3 .chip.active{
+  background:linear-gradient(180deg,var(--sr-navy-top),var(--sr-navy-bottom));
+  border-color:var(--sr-gold);color:#fff8e6;
+}
+/* Actions: one size everywhere (was 30-40px, 12-14px, radius 9-999). */
+body #modal .equipBtn,body #modal .g3Btn,body #modal .smallBtn,
+body #modal .dangerBtn,body #modal .mapDetail .bigBtn,
+body #modal .mapDetail .equipBtn{
+  min-height:var(--sr-touch);min-width:var(--sr-touch);
+  font-size:var(--sr-action-size);border-radius:999px;padding:4px 8px;
+  word-break:keep-all;
+}
+body #modal .bigBtn{font-size:var(--sr-action-size)}
+body #modal .equipBtn:disabled,body #modal .g3Btn:disabled,
+body #modal .bigBtn:disabled,body #modal .smallBtn:disabled{
+  opacity:.55;cursor:not-allowed;
+}
+/* Character compact action rows: 38px visual + ::after 44 touch, tab type. */
+body #modal .heroG3 .skillHead .g3Btn,body #modal .heroG3 .growthGrid .g3Btn{
+  height:var(--sr-tab-h);min-height:var(--sr-tab-h);font-size:var(--sr-tab-size);
+}
+body #modal .heroG3 .conceptBottom .g3Btn{
+  height:var(--sr-touch);min-height:var(--sr-touch);font-size:var(--sr-action-size);
+}
+body #modal .heroG3 .prereqRow{font-size:var(--sr-action-size);min-height:var(--sr-touch)}
+/* Cards / rows: one radius, border, padding, body type (was radius
+   10/12/20, border 1.5/2.5, padding 3-10px, font 12-14px). */
+body #modal .card,body #modal .itemRow,body #modal .questCard,
+body #modal .compCard,body #modal .mapDetail{
+  border:1.5px solid var(--sr-line);border-radius:var(--sr-radius-card);
+  padding:7px 8px;font-size:var(--sr-body-size);
+}
+body #modal .questCard{border-left:4px solid var(--sr-gold)}
+body #modal .heroG3 .stat{
+  border:1.5px solid var(--sr-line);border-radius:var(--sr-radius-card);padding:5px 8px;
+}
+body #modal .secT,body #modal .heroG3 .secT{
+  font-size:13px;font-weight:800;line-height:1.3;margin:6px 0 4px;color:var(--sr-ink);
+}
+/* Badges: one type/padding (was 10.5-11px, 1px 8px). */
+body #modal .badge,body #modal .heroG3 .badge,body .pbadge{
+  font-size:11px;font-weight:800;line-height:1.25;padding:1px 7px;border-radius:999px;
+}
+body #modal .heroG3 .spChip{font-size:11px;padding:1px 7px;border-width:1.5px}
+/* Bag popup = common popup: close visual 34 (was 30), title 16,
+   secondary 11, stats card radius12, actions 44/12.5. */
+.popcard .dx::before,.popcard #itemSheetClose::before{width:34px;height:34px}
+body .pname{font-size:var(--sr-title-size);line-height:1.2}
+.psub{font-size:11px;line-height:1.25}
+body .pstats{border-radius:var(--sr-radius-card);padding:7px 8px;font-size:12.5px}
+body .pbtns button{min-height:var(--sr-touch);font-size:var(--sr-action-size)}
+.bag2 .setDetail{font-size:11px;line-height:1.4}
+body .bagChips2 .fmenu{border:1.5px solid var(--sr-brass);border-radius:var(--sr-radius-card);padding:5px;gap:5px}
+body .bagChips2 .fmenu button{font-size:var(--sr-action-size);border-radius:10px;min-height:var(--sr-touch)}
+/* Confirm dialog = common popup type/actions (was 48px/14px). */
+body .bagConfirm h2{font-size:var(--sr-title-size);line-height:1.2}
+body .bagConfirm .rows{font-size:var(--sr-body-size);line-height:1.5}
+body .bagConfirm .btns button{min-height:var(--sr-touch);font-size:var(--sr-action-size)}
+body #modal.modal-dialog #modalTitle{font-size:var(--sr-title-size)}
+/* Settings rows + inputs: 44 touch, body type, card radius. */
+body #modal .setRow{min-height:var(--sr-touch);padding:7px 8px;font-size:var(--sr-body-size)}
+body #modal .onlineInput{
+  height:var(--sr-touch);font-size:var(--sr-body-size);
+  border:1.5px solid var(--sr-brass);border-radius:var(--sr-radius-card);padding:0 8px;
+}
+/* Toast: common badge/pill type (battle variant same type). */
+#toast{font-size:var(--sr-body-size);padding:6px 14px;border:1.5px solid var(--sr-gold);border-radius:999px}
+body.battle #toast{font-size:var(--sr-action-size);padding:6px 14px}
+
+/* Audit-after re-render fixes: dialog close = common 44 touch (was 34),
+   objective card = common card radius/padding (was 22px/12px 14px),
+   popup note = secondary 11px (was 10.5px). */
+body #modal.modal-dialog #modalClose{width:44px;height:44px;min-width:44px;min-height:44px}
+body #modal .objectiveCard{border-radius:var(--sr-radius-card);padding:7px 8px}
+body .pnote{font-size:11px;line-height:1.35}
+
+/* PR #17 hold fix: short-label actions rendered as circles because the
+   common action spec set min-width:44px + height:44px + radius:999px, so
+   2-char labels (균형/공격/지원/영입, ON/OFF) became 44x44 discs.
+   Keep the existing navy/gold art; only give short actions a capsule
+   minimum width and wider inline padding. */
+body #modal .equipBtn[data-aimode],body #modal .equipBtn[data-recruit],
+body #modal .equipBtn.setBtn{
+  min-width:72px;padding:4px 14px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+
+/* Patch notes: settings shows only the button + current version (common
+   settings row/capsule); the notes themselves are an independent panel
+   on the common modal shell (bag-standard height/position/header/close).
+   Common tokens only — card radius/padding, body size, keep-all. */
+body #modal .patchCurrentVersion{font-size:11px;font-weight:700;color:var(--sr-ink-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+body #modal .patchNotes{margin:0}
+body #modal .patchEntry{padding:2px 0}
+body #modal .patchEntry + .patchEntry{border-top:1px solid var(--sr-line);margin-top:var(--sr-gap);padding-top:var(--sr-gap)}
+body #modal .patchHead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sr-gap)}
+body #modal .patchVer{font-size:var(--sr-body-size);font-weight:800;color:var(--sr-ink);font-variant-numeric:tabular-nums}
+body #modal .patchDate{font-size:11px;color:var(--sr-ink-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+body #modal .patchList{margin:4px 0 0;padding-left:16px;font-size:var(--sr-body-size);line-height:1.45;color:var(--sr-ink);word-break:keep-all}

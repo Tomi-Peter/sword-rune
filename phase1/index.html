@@ -2343,3 +2343,17 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 @media (prefers-reduced-motion:reduce){
   #titleBg,#titleHero,#titleSomi,#titleLighthouse,.titleGlow,#titleLogo h1{animation:none}}
 </style>
+<style>
+/* Real-device overlap fix: install prompt below top HUD; quest chip above POI labels */
+#installBtn{top:calc(146px + env(safe-area-inset-top));z-index:18;padding:3px}
+#interactBtn{bottom:calc(172px + env(safe-area-inset-bottom))}
+#installLabel{min-height:38px;height:38px;padding:0 12px;font-size:12.5px;border-radius:19px}
+#questChip{bottom:calc(112px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(112px + env(safe-area-inset-bottom))}
+@media (orientation:landscape) and (max-height:500px){
+  #installBtn{top:calc(118px + env(safe-area-inset-top))}
+  #questChip{bottom:calc(92px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+</style>
+
