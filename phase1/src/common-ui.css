@@ -78,11 +78,10 @@ body #modal:not(.modal-dialog) #modalClose::before{
   background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--sr-gold) 60%,#d9a83e);
 }
 body #modal:not(.modal-dialog) #modalClose::after{content:"";position:absolute;inset:0}
-/* One body rhythm. Bag keeps its approved frame padding (specialized). */
+/* One body rhythm for every menu, bag included. */
 body #modal:not(.modal-dialog) #modalBody{
   padding:6px 8px 8px;font-size:var(--sr-body-size);
 }
-body #modal:has(.bag2) #modalBody{padding:1px 2px 0}
 body #modal:has(.heroG3) #modalBody{padding:6px 8px 2px}
 /* Tabs: one visual height/size everywhere; ::after keeps 44px touch. */
 body #modal .tabs{gap:5px}
@@ -120,7 +119,61 @@ body #modal:has(.bag2) .bag2 .invCell .nm{
   overflow-wrap:anywhere;word-break:keep-all;
 }
 body #modal:has(.bag2) .bag2 .invEmpty .nm{display:none}
-body #modal:has(.bag2) .bagGridWrap{padding:1px 2px 2px}
+/* Bag shell unification (user: bag did not match other menus).
+   Root cause: bag hid the common #modalHead and used its own bag2Head
+   inside a second border-image frame, so head/body/chips/footer all sat
+   6px further in and 3px lower than character/party/quest/settings,
+   close visual was 30px vs 34px, chips 44/36px·12px vs tabs 38px·12.5px.
+   Fix only the bag shell to the common geometry; 5-column horizontal
+   layout, row-gap reduction and long-name wrapping are preserved. */
+body #modal:has(.bag2) .bag2{
+  border:0;border-image:none;padding:0;gap:var(--sr-gap);
+}
+body #modal:has(.bag2) .bag2Head{
+  height:var(--sr-header-h);min-height:var(--sr-header-h);
+  margin:0 -2px;padding:0 4px 0 10px;gap:var(--sr-gap);
+  border-radius:var(--sr-radius-header);box-sizing:border-box;
+}
+body #modal:has(.bag2) .bag2Title{
+  font-size:var(--sr-title-size);font-weight:800;line-height:1.2;gap:0;
+}
+body #modal:has(.bag2) .bag2Title img{display:none}
+body #modal:has(.bag2) .bag2Count{
+  font-size:11px;font-weight:800;line-height:1.25;padding:1px 7px;
+  border:1.5px solid var(--sr-gold);border-radius:999px;color:var(--sr-gold);
+}
+body #modal:has(.bag2) .bag2Head .bagX{
+  flex:0 0 var(--sr-touch);width:var(--sr-touch);height:var(--sr-touch);
+  font-size:15px;
+}
+body #modal:has(.bag2) .bag2Head .bagX::before{width:34px;height:34px}
+/* Filter/sort = tab row: 38px visual, 12.5px, radius 10, 44px touch. */
+body #modal:has(.bag2) .bagChips2{gap:5px}
+body #modal:has(.bag2) .bagChip2{
+  height:var(--sr-tab-h);min-height:var(--sr-tab-h);
+  font-size:var(--sr-tab-size);font-weight:800;padding:0 8px;
+}
+body #modal:has(.bag2) .bagChip2::before{
+  inset:0;border-radius:10px;border:1.5px solid var(--sr-brass);
+}
+body #modal:has(.bag2) .bagChip2::after{
+  content:"";position:absolute;inset:-3px 0;
+}
+body #modal:has(.bag2) .bagGridWrap{padding:0}
+/* Footer = common action row; gradient fallback so buttons never render
+   as bare text when the B button art has not loaded yet. */
+body #modal:has(.bag2) .bagAutoRow{
+  gap:var(--sr-gap);border-top:1px solid var(--sr-line);padding-top:var(--sr-gap);
+}
+body #modal:has(.bag2) .bagAutoRow button{
+  min-height:var(--sr-touch);height:var(--sr-touch);
+  border:1.5px solid var(--sr-brass);border-radius:999px;
+  background:linear-gradient(180deg,#fffef7,#f7e7bb);
+  font-size:var(--sr-action-size);font-weight:800;padding:4px 8px;
+}
+body #modal:has(.bag2) .bagAutoRow button.gold{
+  background:linear-gradient(180deg,#ffe89a,var(--sr-gold));color:#4a2c05;
+}
 
 @media (orientation:landscape) and (max-height:480px){
   body #modal:not(.modal-dialog):not(.mapModal){

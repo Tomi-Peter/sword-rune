@@ -28,7 +28,7 @@ MEAS="""()=>{const R=e=>{if(!e)return null;const r=e.getBoundingClientRect(),c=g
    names:cells.slice(0,10).map(e=>{const n=e.querySelector('.nm');return n?{t:n.textContent,h:Math.round(n.getBoundingClientRect().height*10)/10,minH:getComputedStyle(n).minHeight,clipped:n.scrollHeight>n.clientHeight+1}:null}),
    emptyNameH:(()=>{const e=document.querySelector('.invEmpty .nm');return e?Math.round(e.getBoundingClientRect().height*10)/10:null})(),
    wrap:(()=>{const w=document.getElementById('bagGridWrap');return w?{...R(w),scrollRange:w.scrollHeight-w.clientHeight}:null})(),
-   foot:[...document.querySelectorAll('.bagAutoRow button')].map(R),
+   foot:[...document.querySelectorAll('.bagAutoRow button')].map(R),chips:[...document.querySelectorAll('.bagChip2')].map(R),bagTitle:R(document.querySelector('.bag2Title')),bagClose:R(document.querySelector('.bagX')),autoRow:R(document.querySelector('.bagAutoRow')),bag2:R(document.querySelector('.bag2')),
    head:R(document.querySelector('.bag2Head'))};}
  return{inner:[innerWidth,innerHeight],overflowX:document.documentElement.scrollWidth-innerWidth,
   modal:R(document.getElementById('modal')),head:R(document.getElementById('modalHead')),

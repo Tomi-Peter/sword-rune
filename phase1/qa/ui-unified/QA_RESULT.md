@@ -44,3 +44,24 @@ ui-metrics.json (제안 수치는 PROPOSED_NOT_APPROVED_FOR_RUNTIME이라 런타
 - NOT_TESTED: 실기기 주소창 전환·터치, 실행 URL 실기기 로딩,
   ChatGPT 독립 QA, Design Freeze 검증기, Actions (푸시 후 확인).
 - 승인 전 병합·배포 금지. 운영 r137 유지.
+
+## 가방 통일 수정 (사용자 지적: 가방이랑 통일 안됨)
+원인: 가방만 공통 #modalHead를 숨기고 이중 border-image 프레임 안의
+자체 bag2Head를 사용해 헤더/본문/칩/푸터가 다른 메뉴보다 6px 안쪽·
+3px 아래였고, 닫기 시각 30px(타 메뉴 34), 칩 44/36px·12px(탭 38px·12.5px),
+본문 padding 1px 2px 0(타 메뉴 6px 8px 8px)이었다.
+수정(common-ui.css 가방 셸만): 이중 프레임 제거, 본문 padding 공통화,
+헤더 margin -2px로 공통 헤더와 동일 좌표, 제목 아이콘 제거(제목 x 일치),
+닫기 시각 34px, 칩=탭 규격(38px·12.5px·radius10·터치44), 푸터 공통
+액션 행(44px·12.5px·gap6·상단선1px, 아트 미로딩 시 그라데이션 폴백).
+가로 배치 유지: 5열·열 간격 5px, 셀 폭 58→60.4px(본문 여백 공통화),
+행 간격 2px·긴 이름 2줄 잘림 0 유지, 행 pitch 90.9px(360×674).
+실측 일치(360×674): 헤더 left17/top62.3/326×44, 제목 left27·16px,
+닫기 left295·44×44, 본문 padding 6px 8px 8px — 캐릭터·동료·퀘스트·
+설정과 동일. 칩 top112.3·38px·12.5px, 그리드 left19, 푸터 44px.
+360×730·390×844도 동일 좌표 규칙, overflowX 0, 콘솔 오류 0.
+흰 박스: 캡처 환경에 assets-b 팩이 없던 것이 원인. 팩을 붙여 재캡처해
+404 0건, HUD·재화·아이템·하단 6메뉴 아트 정상 표시 확인
+(after2-*.png, compare-bag-unified-360x674.png).
+테스트 104/104, tsc·Vite build PASS, 팝업 열기/Escape 닫기 PASS.
+NOT_TESTED: 실기기, ChatGPT 독립 QA, Design Freeze 검증기, Actions.
