@@ -1,0 +1,924 @@
+{
+ "task": "전투 스킬 버튼 활성/비활성 vs 실제 MP·쿨다운 조건 검증 (r130 dist)",
+ "generatedAt": "2026-12-28T11:27:51.342712+09:00",
+ "dist": "/home/hatch/workspace/sword-rune/phase1/dist",
+ "viewport": "390x844",
+ "url": "http://127.0.0.1:43489/index.html?qa=1&skillbtn=verify",
+ "criterion": {
+  "usable": "mp >= mpCost AND cooldownRemaining <= 0",
+  "expectedDisabled": "NOT usable (MP 부족 OR 쿨다운 중이면 disabled)",
+  "subchecks": "disabled 일치 / .cd 오버레이 표시·초 일치 / noMp 클래스 일치",
+  "note": "쿨다운 중에도 버튼을 눌러 토스트를 보여주는 것이 의도된 설계라면 C/F-before/G 행은 설계 의도와 다르게 FAIL로 읽힌다. 그 경우에도 disabled 속성은 MP 조건만 반영한다는 사실 자체는 동일하다."
+ },
+ "fixture": {
+  "region": "trench",
+  "inBattle": true,
+  "equipped": [
+   {
+    "id": "whirl",
+    "name": "회전 베기",
+    "mp": 8,
+    "cooldown": 6
+   },
+   {
+    "id": "heavy",
+    "name": "룬 강타",
+    "mp": 6,
+    "cooldown": 5
+   },
+   {
+    "id": "heal",
+    "name": "새벽의 빛",
+    "mp": 12,
+    "cooldown": 10
+   }
+  ],
+  "maxMp": 778
+ },
+ "sourceEvidence": {
+  "src/main.ts refreshBattleUi (~4831-4840)": "cd overlay shown when cd>0; btn.disabled = save.mp < sk.mp; noMp toggled by mp only — cooldown is not part of disabled",
+  "src/main.ts queueSkill (~4865-4875)": "click guard rejects cd>0 (재사용 대기 중 toast) and mp<cost (마나가 부족하다 toast)",
+  "dist bundle": "same disabled expression confirmed in dist/assets/index-*.js (h.disabled=this.save.mp<c.mp) before running",
+  "skills (data.ts)": [
+   {
+    "id": "whirl",
+    "name": "회전 베기",
+    "mp": 8,
+    "cooldown": 6
+   },
+   {
+    "id": "heavy",
+    "name": "룬 강타",
+    "mp": 6,
+    "cooldown": 5
+   },
+   {
+    "id": "heal",
+    "name": "새벽의 빛",
+    "mp": 12,
+    "cooldown": 10
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "A-whirl",
+   "condition": "MP충분+쿨다운없음",
+   "skillId": "whirl",
+   "skillName": "회전 베기",
+   "mp": 100,
+   "mpCost": 8,
+   "cooldownDef": 6,
+   "cooldownRemaining": 0,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "회전베기 / MP 8",
+   "mpSufficient": true,
+   "cooldownReady": true,
+   "expectedDisabled": false,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "A-heavy",
+   "condition": "MP충분+쿨다운없음",
+   "skillId": "heavy",
+   "skillName": "룬 강타",
+   "mp": 100,
+   "mpCost": 6,
+   "cooldownDef": 5,
+   "cooldownRemaining": 0,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "룬강타 / MP 6",
+   "mpSufficient": true,
+   "cooldownReady": true,
+   "expectedDisabled": false,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "A-heal",
+   "condition": "MP충분+쿨다운없음",
+   "skillId": "heal",
+   "skillName": "새벽의 빛",
+   "mp": 100,
+   "mpCost": 12,
+   "cooldownDef": 10,
+   "cooldownRemaining": 0,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "새벽의빛 / MP 12",
+   "mpSufficient": true,
+   "cooldownReady": true,
+   "expectedDisabled": false,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "B-whirl",
+   "condition": "MP부족(mp=0)+쿨다운없음",
+   "skillId": "whirl",
+   "skillName": "회전 베기",
+   "mp": 0,
+   "mpCost": 8,
+   "cooldownDef": 6,
+   "cooldownRemaining": 0,
+   "actualDisabled": true,
+   "noMp": true,
+   "queuedClass": false,
+   "classes": "skillBtn noMp",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
+   "text": "회전베기 / MP 8",
+   "mpSufficient": false,
+   "cooldownReady": true,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "B-heavy",
+   "condition": "MP부족(mp=0)+쿨다운없음",
+   "skillId": "heavy",
+   "skillName": "룬 강타",
+   "mp": 0,
+   "mpCost": 6,
+   "cooldownDef": 5,
+   "cooldownRemaining": 0,
+   "actualDisabled": true,
+   "noMp": true,
+   "queuedClass": false,
+   "classes": "skillBtn noMp",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
+   "text": "룬강타 / MP 6",
+   "mpSufficient": false,
+   "cooldownReady": true,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "B-heal",
+   "condition": "MP부족(mp=0)+쿨다운없음",
+   "skillId": "heal",
+   "skillName": "새벽의 빛",
+   "mp": 0,
+   "mpCost": 12,
+   "cooldownDef": 10,
+   "cooldownRemaining": 0,
+   "actualDisabled": true,
+   "noMp": true,
+   "queuedClass": false,
+   "classes": "skillBtn noMp",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
+   "text": "새벽의빛 / MP 12",
+   "mpSufficient": false,
+   "cooldownReady": true,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "C-whirl",
+   "condition": "MP충분+쿨다운중(3.2s)",
+   "skillId": "whirl",
+   "skillName": "회전 베기",
+   "mp": 100,
+   "mpCost": 8,
+   "cooldownDef": 6,
+   "cooldownRemaining": 3.2,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "flex",
+   "cdText": "4",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "회전베기 / MP 8 / 4",
+   "mpSufficient": true,
+   "cooldownReady": false,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": true,
+    "text": "4"
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": false,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "id": "C-heavy",
+   "condition": "MP충분+쿨다운중(3.2s)",
+   "skillId": "heavy",
+   "skillName": "룬 강타",
+   "mp": 100,
+   "mpCost": 6,
+   "cooldownDef": 5,
+   "cooldownRemaining": 3.2,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "flex",
+   "cdText": "4",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "룬강타 / MP 6 / 4",
+   "mpSufficient": true,
+   "cooldownReady": false,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": true,
+    "text": "4"
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": false,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "id": "C-heal",
+   "condition": "MP충분+쿨다운중(3.2s)",
+   "skillId": "heal",
+   "skillName": "새벽의 빛",
+   "mp": 100,
+   "mpCost": 12,
+   "cooldownDef": 10,
+   "cooldownRemaining": 3.2,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "flex",
+   "cdText": "4",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "새벽의빛 / MP 12 / 4",
+   "mpSufficient": true,
+   "cooldownReady": false,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": true,
+    "text": "4"
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": false,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "id": "D-whirl",
+   "condition": "MP부족(mp=0)+쿨다운중(3.2s)",
+   "skillId": "whirl",
+   "skillName": "회전 베기",
+   "mp": 0,
+   "mpCost": 8,
+   "cooldownDef": 6,
+   "cooldownRemaining": 3.2,
+   "actualDisabled": true,
+   "noMp": true,
+   "queuedClass": false,
+   "classes": "skillBtn noMp",
+   "cdDisplay": "flex",
+   "cdText": "4",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
+   "text": "회전베기 / MP 8 / 4",
+   "mpSufficient": false,
+   "cooldownReady": false,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": true,
+    "text": "4"
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "D-heavy",
+   "condition": "MP부족(mp=0)+쿨다운중(3.2s)",
+   "skillId": "heavy",
+   "skillName": "룬 강타",
+   "mp": 0,
+   "mpCost": 6,
+   "cooldownDef": 5,
+   "cooldownRemaining": 3.2,
+   "actualDisabled": true,
+   "noMp": true,
+   "queuedClass": false,
+   "classes": "skillBtn noMp",
+   "cdDisplay": "flex",
+   "cdText": "4",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
+   "text": "룬강타 / MP 6 / 4",
+   "mpSufficient": false,
+   "cooldownReady": false,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": true,
+    "text": "4"
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "D-heal",
+   "condition": "MP부족(mp=0)+쿨다운중(3.2s)",
+   "skillId": "heal",
+   "skillName": "새벽의 빛",
+   "mp": 0,
+   "mpCost": 12,
+   "cooldownDef": 10,
+   "cooldownRemaining": 3.2,
+   "actualDisabled": true,
+   "noMp": true,
+   "queuedClass": false,
+   "classes": "skillBtn noMp",
+   "cdDisplay": "flex",
+   "cdText": "4",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
+   "text": "새벽의빛 / MP 12 / 4",
+   "mpSufficient": false,
+   "cooldownReady": false,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": true,
+    "text": "4"
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "E-exact-whirl",
+   "condition": "MP경계 정확히비용(mp=8)+쿨다운없음",
+   "skillId": "whirl",
+   "skillName": "회전 베기",
+   "mp": 8,
+   "mpCost": 8,
+   "cooldownDef": 6,
+   "cooldownRemaining": 0,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "회전베기 / MP 8",
+   "mpSufficient": true,
+   "cooldownReady": true,
+   "expectedDisabled": false,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "E-minus1-whirl",
+   "condition": "MP경계 비용-1(mp=7)+쿨다운없음",
+   "skillId": "whirl",
+   "skillName": "회전 베기",
+   "mp": 7,
+   "mpCost": 8,
+   "cooldownDef": 6,
+   "cooldownRemaining": 0,
+   "actualDisabled": true,
+   "noMp": true,
+   "queuedClass": false,
+   "classes": "skillBtn noMp",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
+   "text": "회전베기 / MP 8",
+   "mpSufficient": false,
+   "cooldownReady": true,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "E-exact-heavy",
+   "condition": "MP경계 정확히비용(mp=6)+쿨다운없음",
+   "skillId": "heavy",
+   "skillName": "룬 강타",
+   "mp": 6,
+   "mpCost": 6,
+   "cooldownDef": 5,
+   "cooldownRemaining": 0,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "룬강타 / MP 6",
+   "mpSufficient": true,
+   "cooldownReady": true,
+   "expectedDisabled": false,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "E-minus1-heavy",
+   "condition": "MP경계 비용-1(mp=5)+쿨다운없음",
+   "skillId": "heavy",
+   "skillName": "룬 강타",
+   "mp": 5,
+   "mpCost": 6,
+   "cooldownDef": 5,
+   "cooldownRemaining": 0,
+   "actualDisabled": true,
+   "noMp": true,
+   "queuedClass": false,
+   "classes": "skillBtn noMp",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
+   "text": "룬강타 / MP 6",
+   "mpSufficient": false,
+   "cooldownReady": true,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "E-exact-heal",
+   "condition": "MP경계 정확히비용(mp=12)+쿨다운없음",
+   "skillId": "heal",
+   "skillName": "새벽의 빛",
+   "mp": 12,
+   "mpCost": 12,
+   "cooldownDef": 10,
+   "cooldownRemaining": 0,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "새벽의빛 / MP 12",
+   "mpSufficient": true,
+   "cooldownReady": true,
+   "expectedDisabled": false,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "E-minus1-heal",
+   "condition": "MP경계 비용-1(mp=11)+쿨다운없음",
+   "skillId": "heal",
+   "skillName": "새벽의 빛",
+   "mp": 11,
+   "mpCost": 12,
+   "cooldownDef": 10,
+   "cooldownRemaining": 0,
+   "actualDisabled": true,
+   "noMp": true,
+   "queuedClass": false,
+   "classes": "skillBtn noMp",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "0.94",
+   "filter": "grayscale(0.45) brightness(1.06)",
+   "cursor": "not-allowed",
+   "text": "새벽의빛 / MP 12",
+   "mpSufficient": false,
+   "cooldownReady": true,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "F-expiry-before-whirl",
+   "condition": "MP충분+쿨다운종료직전(0.25s)",
+   "skillId": "whirl",
+   "skillName": "회전 베기",
+   "mp": 100,
+   "mpCost": 8,
+   "cooldownDef": 6,
+   "cooldownRemaining": 0.25,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "flex",
+   "cdText": "1",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "회전베기 / MP 8 / 1",
+   "mpSufficient": true,
+   "cooldownReady": false,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": true,
+    "text": "1"
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": false,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "id": "F-expiry-after-whirl",
+   "condition": "MP충분+쿨다운실제종료후",
+   "skillId": "whirl",
+   "skillName": "회전 베기",
+   "mp": 100,
+   "mpCost": 8,
+   "cooldownDef": 6,
+   "cooldownRemaining": 0,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "none",
+   "cdText": "",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "회전베기 / MP 8",
+   "queuedSkill": null,
+   "inBattle": true,
+   "toast": "심해 갑각기사 무리와 전투!",
+   "toastDisplay": "none",
+   "mpSufficient": true,
+   "cooldownReady": true,
+   "expectedDisabled": false,
+   "expectedCdOverlay": {
+    "visible": false,
+    "text": ""
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": true,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "G-natural-heal",
+   "condition": "실제시전직후 MP충분+쿨다운중(자연발생)",
+   "skillId": "heal",
+   "skillName": "새벽의 빛",
+   "mp": 88,
+   "mpCost": 12,
+   "cooldownDef": 10,
+   "cooldownRemaining": 9.799999999999997,
+   "actualDisabled": false,
+   "noMp": false,
+   "queuedClass": false,
+   "classes": "skillBtn",
+   "cdDisplay": "flex",
+   "cdText": "10",
+   "opacity": "1",
+   "filter": "none",
+   "cursor": "pointer",
+   "text": "새벽의빛 / MP 12 / 10",
+   "queuedSkill": null,
+   "inBattle": true,
+   "toast": "",
+   "toastDisplay": "none",
+   "mpSufficient": true,
+   "cooldownReady": false,
+   "expectedDisabled": true,
+   "expectedCdOverlay": {
+    "visible": true,
+    "text": "10"
+   },
+   "subchecks": {
+    "disabledMatchesMpAndCooldown": false,
+    "cdOverlayMatches": true,
+    "noMpMatches": true
+   },
+   "verdict": "FAIL",
+   "naturalCast": {
+    "mpBeforeCast": 100,
+    "queuedBeforeCast": null,
+    "mpAfterCastRead": 88,
+    "note": "heal mpCost 12, cooldownDef 10; mp may include +1.5 post-act regen"
+   }
+  }
+ ],
+ "clickCases": [
+  {
+   "id": "CLICK-usable",
+   "condition": "MP충분+쿨다운없음 실제클릭→큐등록",
+   "verdict": "PASS",
+   "actualDisabled": false,
+   "queuedSkill": "whirl",
+   "queuedClass": true
+  },
+  {
+   "id": "CLICK-cooldown",
+   "condition": "MP충분+쿨다운중 실제클릭시도→큐등록거부",
+   "verdict": "PASS",
+   "actualDisabled": false,
+   "realClickDelivered": true,
+   "clickError": null,
+   "queuedSkill": null,
+   "toast": "회전 베기 재사용 대기 중"
+  },
+  {
+   "id": "CLICK-noMp",
+   "condition": "MP부족+쿨다운없음 실제클릭시도→큐등록거부",
+   "verdict": "PASS",
+   "actualDisabled": true,
+   "realClickDelivered": false,
+   "clickError": "playwright click timed out (button not enabled/actionable)",
+   "queuedSkill": null,
+   "toast": ""
+  },
+  {
+   "id": "GUARD-cooldown",
+   "condition": "queueSkill직접호출 MP충분+쿨다운중",
+   "verdict": "PASS",
+   "queuedSkill": null,
+   "toast": "회전 베기 재사용 대기 중"
+  },
+  {
+   "id": "GUARD-noMp",
+   "condition": "queueSkill직접호출 MP부족+쿨다운없음",
+   "verdict": "PASS",
+   "queuedSkill": null,
+   "toast": "마나가 부족하다"
+  },
+  {
+   "id": "CLICK-basic",
+   "condition": "기본공격 MP0에서도 큐등록",
+   "verdict": "PASS",
+   "actualDisabled": false,
+   "queuedSkill": "basic"
+  }
+ ],
+ "summary": {
+  "stateCases": {
+   "total": 21,
+   "pass": 16,
+   "fail": 5
+  },
+  "clickCases": {
+   "total": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  "byCondition": {
+   "MP충분+쿨다운없음": {
+    "total": 3,
+    "pass": 3,
+    "fail": 0
+   },
+   "MP부족(mp=0)+쿨다운없음": {
+    "total": 3,
+    "pass": 3,
+    "fail": 0
+   },
+   "MP충분+쿨다운중(3.2s)": {
+    "total": 3,
+    "pass": 0,
+    "fail": 3
+   },
+   "MP부족(mp=0)+쿨다운중(3.2s)": {
+    "total": 3,
+    "pass": 3,
+    "fail": 0
+   },
+   "MP경계 정확히비용(mp=8)+쿨다운없음": {
+    "total": 1,
+    "pass": 1,
+    "fail": 0
+   },
+   "MP경계 비용-1(mp=7)+쿨다운없음": {
+    "total": 1,
+    "pass": 1,
+    "fail": 0
+   },
+   "MP경계 정확히비용(mp=6)+쿨다운없음": {
+    "total": 1,
+    "pass": 1,
+    "fail": 0
+   },
+   "MP경계 비용-1(mp=5)+쿨다운없음": {
+    "total": 1,
+    "pass": 1,
+    "fail": 0
+   },
+   "MP경계 정확히비용(mp=12)+쿨다운없음": {
+    "total": 1,
+    "pass": 1,
+    "fail": 0
+   },
+   "MP경계 비용-1(mp=11)+쿨다운없음": {
+    "total": 1,
+    "pass": 1,
+    "fail": 0
+   },
+   "MP충분+쿨다운종료직전(0.25s)": {
+    "total": 1,
+    "pass": 0,
+    "fail": 1
+   },
+   "MP충분+쿨다운실제종료후": {
+    "total": 1,
+    "pass": 1,
+    "fail": 0
+   },
+   "실제시전직후 MP충분+쿨다운중(자연발생)": {
+    "total": 1,
+    "pass": 0,
+    "fail": 1
+   }
+  },
+  "subchecks": {
+   "disabledMatchesMpAndCooldown": {
+    "pass": 16,
+    "fail": 5
+   },
+   "cdOverlayMatches": {
+    "pass": 21,
+    "fail": 0
+   },
+   "noMpMatches": {
+    "pass": 21,
+    "fail": 0
+   }
+  },
+  "consoleErrors": [],
+  "requestFailures": [],
+  "overall": "FAIL"
+ },
+ "screenshots": [
+  "skill-button-mp0-disabled-390x844.png",
+  "skill-button-cooldown-mp-full-390x844.png",
+  "skill-button-natural-heal-cooldown-390x844.png"
+ ]
+}

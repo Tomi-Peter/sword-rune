@@ -8,7 +8,7 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, SPECIALIZATIONS, regionById, regionAtY,
-  QuestStage, MonsterDef, ClassId, SlotId, RegionId, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
+  QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
@@ -456,6 +456,7 @@ interface Poi {
   id?: string; regionId?: RegionId; elite?: boolean; npcName?: string; affixes?: AffixId[];
   x: number; y: number; monsterId?: string; count?: number;
   sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text;
+  shadow?: Phaser.GameObjects.Ellipse;
   alive: boolean; respawnAt: number; cooldownUntil: number;
 }
 interface Ally {
@@ -471,6 +472,7 @@ interface Foe {
   phaseAtkMult?: number; phaseSpdMult?: number; summoned?: boolean; firstStruck?: boolean;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
   name: Phaser.GameObjects.Text; homeX: number; homeY: number; dead: boolean; labelDy?: number;
+  shadow?: Phaser.GameObjects.Ellipse;
 }
 
 
@@ -566,6 +568,10 @@ class GameScene extends Phaser.Scene {
     rushIdx?: number; startedAt?: number; label?: string } = { kind: 'field' };
   heroDotStacks = 0; heroDefBreak = 0; heroDefBreakTurns = 0; cleanseCdUntil = 0; focusFoe = 0; resetting = false; questMove = false; interactWait = false; petDir = 1; huntSession = { kills: 0, gold: 0, exp: 0 };
   acting = false;
+  // QA_FIELD_BATTLE_RENDERING_20261228: active damage-number boxes (R05)
+  // and queued toast messages (R09) so neither stacks on itself.
+  damageBoxes: Array<{ x: number; y: number; w: number; h: number; until: number }> = [];
+  toastQueue: string[] = [];
   rng = makeRng(Date.now() % 100000);
   saveTimer = 0;
   minimapTimer = 0;
@@ -1056,13 +1062,29 @@ class GameScene extends Phaser.Scene {
       if (!this.load.isLoading()) this.load.start();
     });
   }
+  // R07: fit a region background without non-uniform stretch. The crop
+  // rectangle takes the region aspect ratio from the centre of the source
+  // (full frame when the source already matches, as every B original
+  // does), then scales uniformly to the region plate. World coordinates,
+  // region bounds and the original bytes are unchanged.
+  fitRegionBg(img: Phaser.GameObjects.Image, region: RegionDef): void {
+    const src = img.texture.getSourceImage() as HTMLImageElement;
+    const rh = region.y1 - region.y0;
+    const target = WORLD_W / rh;
+    const iw = src.width || WORLD_W, ih = src.height || rh;
+    let cw = iw, ch = Math.round(iw / target);
+    if (ch > ih) { ch = ih; cw = Math.round(ih * target); }
+    img.setCrop(Math.round((iw - cw) / 2), Math.round((ih - ch) / 2), cw, ch);
+    img.setPosition(0, region.y0);
+    img.setDisplaySize(WORLD_W, rh);
+  }
   swapWorldRegion(regionId: string): void {
     const region = REGIONS.find(r => r.id === regionId);
     if (!region) return;
     const bgImg = this.bgImages.get(regionId);
     if (bgImg && this.textures.exists(bWorldBgKey(regionId))) {
       bgImg.setTexture(bWorldBgKey(regionId));
-      bgImg.setDisplaySize(WORLD_W, region.y1 - region.y0);
+      this.fitRegionBg(bgImg, region);
       bgImg.clearTint();
     }
     for (const img of this.decor) {
@@ -1153,8 +1175,9 @@ class GameScene extends Phaser.Scene {
          label: string, monsterId?: string, count = 1,
          opts: { id?: string; elite?: boolean; npcName?: string; tint?: number; affixes?: AffixId[] } = {}): Poi {
     const monsterDef = monsterId ? MONSTERS[monsterId] : undefined;
+    let poiShadow: Phaser.GameObjects.Ellipse | undefined;
     if (monsterDef || CHAR_KEYS.has(spriteKey)) {
-      this.add.ellipse(x, y - 2, h * 0.52, h * 0.16, 0x000000, 0.28).setDepth(y - 1);
+      poiShadow = this.add.ellipse(x, y - 2, h * 0.52, h * 0.16, 0x000000, 0.28).setDepth(y - 1);
     }
     const sprite = monsterDef
       ? this.makeMonsterChar(monsterDef, x, y, Math.round(h * 0.88), ['idle', 'attack', 'hit', 'defeat'], false)
@@ -1169,7 +1192,7 @@ class GameScene extends Phaser.Scene {
     if (kind === 'monster' || kind === 'boss') {
       lbl.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
     }
-    const poi: Poi = { kind, x, y, monsterId, count, sprite, label: lbl, alive: true, respawnAt: 0,
+    const poi: Poi = { kind, x, y, monsterId, count, sprite, label: lbl, shadow: poiShadow, alive: true, respawnAt: 0,
       cooldownUntil: this.time.now + 4000, id: opts.id, elite: opts.elite, npcName: opts.npcName, affixes: opts.affixes,
       regionId: regionAtY(y).id };
     this.pois.push(poi);
@@ -1196,7 +1219,7 @@ class GameScene extends Phaser.Scene {
     });
     // ground: hand-painted field map as world base
     const bg = this.add.image(0, 0, 'bg-field').setOrigin(0, 0).setDepth(-1000);
-    bg.setDisplaySize(WORLD_W, 2340);
+    this.fitRegionBg(bg, REGIONS[0]);
     this.bgImages.set('meadow', bg);
     // Phase 3 region terrain: one proportional crop per region (no mirrored seam)
     // r126: dedicated plates for Lv.200 regions (tint fallback retired).
@@ -1207,7 +1230,7 @@ class GameScene extends Phaser.Scene {
     for (const region of REGIONS.slice(1)) {
       const [tex, tint] = regionBg[region.id] ?? ['bg-field'];
       const img = this.add.image(0, region.y0, tex).setOrigin(0, 0).setDepth(-1000);
-      img.setDisplaySize(WORLD_W, region.y1 - region.y0);
+      this.fitRegionBg(img, region);
       if (tint) img.setTint(tint);
       this.bgImages.set(region.id, img);
     }
@@ -1456,6 +1479,7 @@ class GameScene extends Phaser.Scene {
     for (const bossPoi of this.pois.filter(pp => pp.kind === 'boss' && pp.regionId && pp.regionId !== 'meadow')) {
       if (this.save.clearedBosses[bossPoi.regionId!]) {
         bossPoi.alive = false; bossPoi.sprite.setVisible(false); bossPoi.label.setVisible(false);
+        bossPoi.shadow?.setVisible(false);
       }
     }
     // idle bobbing for monsters / npc
@@ -1803,11 +1827,28 @@ class GameScene extends Phaser.Scene {
   toastTimer = 0;
   lastToast = '';
   toast(msg: string): void {
-    if (msg === this.lastToast && $('toast').style.display === 'block') return;
+    const el = $('toast');
+    if (msg === this.lastToast && el.style.display === 'block') return;
+    if (el.style.display === 'block') {
+      // R09: queue instead of overwriting/stacking; keep at most two
+      // pending notices so 3x auto-hunt cannot bury the HUD.
+      if (!this.toastQueue.includes(msg)) {
+        this.toastQueue.push(msg);
+        if (this.toastQueue.length > 2) this.toastQueue.shift();
+      }
+      return;
+    }
+    this.showToast(msg);
+  }
+  showToast(msg: string): void {
     this.lastToast = msg;
     const el = $('toast'); el.textContent = msg; el.style.display = 'block';
     window.clearTimeout(this.toastTimer);
-    this.toastTimer = window.setTimeout(() => { el.style.display = 'none'; this.lastToast = ''; }, 2600);
+    this.toastTimer = window.setTimeout(() => {
+      el.style.display = 'none'; this.lastToast = '';
+      const next = this.toastQueue.shift();
+      if (next) this.showToast(next);
+    }, 2600);
   }
   potionCount(id: string): number { return this.save.consumables?.[id] ?? 0; }
   bestHpPotionId(): string { return this.potionCount('hpPotionL') > 0 && this.save.level >= 20 ? 'hpPotionL' : 'hpPotion'; }
@@ -4579,7 +4620,7 @@ class GameScene extends Phaser.Scene {
       this.cameras.main.flash(350, 255, 220, 160);
       this.shakeFx(220, 0.004);
     }
-    for (const pp of this.pois) { pp.sprite.setVisible(false); pp.label.setVisible(false); } // QA-023: field POIs must not overlap battle
+    for (const pp of this.pois) { pp.sprite.setVisible(false); pp.label.setVisible(false); pp.shadow?.setVisible(false); } // QA-023/R06: field POIs and their ground shadows must not overlap battle
     this.moveTarget = null; this.heroGauge = 30; this.queuedSkill = null;
     this.heroShield = 0; this.partyAtkBuff = 0;
     for (const f of this.followers) f.img.setVisible(false);
@@ -4601,27 +4642,64 @@ class GameScene extends Phaser.Scene {
     if (!def.boss) this.toast(ctx.label ? `${ctx.label} · ${def.name}` : this.dungeonEndless && wave ? `무한 심연 ${floor}층 · ${def.name}` : wave ? wave.label : `${poi.elite ? '정예 ' : ''}${def.name} 무리와 전투!`);
     const n = ctx.count ?? wave?.count ?? poi.count ?? 1;
     this.foes = [];
+    this.damageBoxes = [];
+    // R03/R08: wider arc + deeper label stagger so adjacent nameplates
+    // (135px wide) never overlap; formation clamped inside the current
+    // region so a battle at the region edge cannot push foes off-camera.
+    const battleRegion = this.currentRegion();
+    const homes: Array<{ x: number; y: number }> = [];
     for (let i = 0; i < n; i++) {
-      const angle = -Math.PI / 2 + (i - (n - 1) / 2) * (n > 2 ? 0.78 : 1.0);
-      const dist = landscape ? (def.boss ? 82 : 88) : (def.boss ? 88 : 92);
-      const fx = Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist, 70, WORLD_W - 70);
-      const fy = Phaser.Math.Clamp(this.hero.y + Math.sin(angle) * dist - (landscape ? 4 : 12), 110, WORLD_H - 80);
-      const sprite = this.makeMonsterChar(def, fx, fy - 160, def.boss ? 118 : poi.elite || wave?.elite ? 76 : 64,
+      const angle = -Math.PI / 2 + (i - (n - 1) / 2) * (n > 2 ? 0.92 : 1.5);
+      const dist = landscape ? (def.boss ? 88 : 104) : (def.boss ? 100 : 132);
+      homes.push({
+        x: Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist, 78, WORLD_W - 78),
+        y: Phaser.Math.Clamp(this.hero.y + Math.sin(angle) * dist - (landscape ? 4 : 12),
+          battleRegion.y0 + (def.boss ? 108 : 88), battleRegion.y1 - 72),
+      });
+    }
+    // Edge clamping can stack two foes on one point; separate bodies by
+    // at least 60px, pushing inward/downward inside the region.
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < homes.length; i++) {
+        for (let j = i + 1; j < homes.length; j++) {
+          const dx = homes[j].x - homes[i].x, dy = homes[j].y - homes[i].y;
+          const d = Math.hypot(dx, dy);
+          if (d >= 60) continue;
+          const push = 60 - d;
+          const ux = d > 0.01 ? dx / d : 1, uy = d > 0.01 ? dy / d : 0.45;
+          homes[j].x = Phaser.Math.Clamp(homes[j].x + ux * push, 78, WORLD_W - 78);
+          homes[j].y = Phaser.Math.Clamp(homes[j].y + uy * push,
+            battleRegion.y0 + (def.boss ? 108 : 88), battleRegion.y1 - 72);
+          if (Math.hypot(homes[j].x - homes[i].x, homes[j].y - homes[i].y) < 60) {
+            homes[j].y = Phaser.Math.Clamp(homes[j].y + 44,
+              battleRegion.y0 + (def.boss ? 108 : 88), battleRegion.y1 - 72);
+          }
+        }
+      }
+    }
+    for (let i = 0; i < n; i++) {
+      const fx = homes[i].x, fy = homes[i].y;
+      // R02/R04: short drop-in at the home anchor; body, nameplate, HP bar
+      // and shadow share one alpha lifecycle so none is visible alone.
+      const sprite = this.makeMonsterChar(def, fx, fy - 44, def.boss ? 118 : poi.elite || wave?.elite ? 76 : 64,
         ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
       sprite.setAlpha(0);
       const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999);
       shadow.setData('foeShadow', true);
-      const labelDy = n > 1 ? (i % 2) * 20 : 0;
+      shadow.setAlpha(0);
+      const labelDy = n > 1 ? (i % 2) * 30 : 0;
       const affixPrefix = battleAffixes.length ? `★ ${battleAffixes.map(a => AFFIXES[a].name).join(' ')} ` : (poi.elite || wave?.elite ? '★ 정예 ' : '');
       const name = this.addLabel(fx, fy + 6 + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
       name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
+      name.setAlpha(0);
       const bar = this.add.graphics().setDepth(5600);
-      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false, labelDy, shield: 0, affixes: battleAffixes, dmgTakenMult: (def as MonsterDef & { dmgTakenMult?: number }).dmgTakenMult ?? 1, phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1 };
-      (foe as unknown as { shadow: Phaser.GameObjects.Ellipse }).shadow = shadow;
+      bar.setAlpha(0);
+      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false, labelDy, shield: 0, affixes: battleAffixes, dmgTakenMult: (def as MonsterDef & { dmgTakenMult?: number }).dmgTakenMult ?? 1, phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1, shadow };
       this.foes.push(foe);
       sprite.setInteractive({ useHandCursor: true });
       sprite.on('pointerdown', () => { this.focusFoe = this.foes.indexOf(foe); this.toast(`집중 대상: ${foe.def.name} (피해 +15%)`); });
-      this.tweens.add({ targets: sprite, y: fy, alpha: 1, duration: 420, ease: 'Bounce.easeOut' });
+      this.tweens.add({ targets: sprite, y: fy, alpha: 1, duration: 340, ease: 'Bounce.easeOut' });
+      this.tweens.add({ targets: [name, shadow, bar], alpha: 1, duration: 300, delay: 50 });
     }
     // party companions join the battle
     this.allies = [];
@@ -4629,9 +4707,9 @@ class GameScene extends Phaser.Scene {
     deployed.forEach((cdef, i) => {
       const cst = this.save.companions[cdef.id];
       const cs = companionStats(this.save.level, cdef.hpMult, cdef.atkMult, cdef.defMult, cdef.spd, cst.plus);
-      const offsets: Array<[number, number]> = landscape ? [[-82, 6], [82, 6], [0, 46]] : [[-72, 14], [72, 14], [0, 74]];
-      const ax = Phaser.Math.Clamp(this.hero.x + offsets[i][0], 60, WORLD_W - 60);
-      const ay = Phaser.Math.Clamp(this.hero.y + offsets[i][1], 120, WORLD_H - 60);
+      const offsets: Array<[number, number]> = landscape ? [[-86, 8], [86, 8], [0, 48]] : [[-80, 16], [80, 16], [0, 82]];
+      const ax = Phaser.Math.Clamp(this.hero.x + offsets[i][0], 64, WORLD_W - 64);
+      const ay = Phaser.Math.Clamp(this.hero.y + offsets[i][1], battleRegion.y0 + 72, battleRegion.y1 - 60);
       const shadow = this.add.ellipse(ax, ay + 2, 44, 13, 0x000000, 0.3).setDepth(4999);
       const sprite = this.makeChar(cdef.sprite, ax, ay, cdef.id === 'somi' ? 40 : 62,
         ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay);
@@ -4643,8 +4721,38 @@ class GameScene extends Phaser.Scene {
         sprite, bar, nameText, homeX: ax, homeY: ay, shadow });
     });
     if (def.boss) { this.shakeFx(350, 0.006); this.shockwave(this.hero.x, this.hero.y - 40, 0xff7a6b, 130); }
+    this.layoutBattleLabels();
     this.buildAtbIcons();
     this.refreshBattleUi();
+  }
+  // R03: choose each foe nameplate row so its box overlaps neither the
+  // hero, allies, nor another foe nameplate. Rows are offsets from the
+  // feet anchor; the HP bar follows the chosen row in refreshBattleUi.
+  layoutBattleLabels(): void {
+    type Box = { x: number; y: number; w: number; h: number };
+    const placed: Box[] = [
+      { x: this.hero.x - 34, y: this.hero.y - 74, w: 68, h: 104 },
+      ...this.allies.map(a => ({ x: a.homeX - 30, y: a.homeY + 4, w: 60, h: 36 })),
+    ];
+    const rows = [0, 30, -34, 62, -68, 94];
+    for (const f of this.foes) {
+      if (f.dead || !f.name.active) continue;
+      const w = Math.max(f.name.width, 64);
+      let bestDy = 0, bestOverlap = Infinity;
+      for (const dy of rows) {
+        const box: Box = { x: f.homeX - w / 2, y: f.homeY + 6 + dy, w, h: 25 };
+        let overlapArea = 0;
+        for (const b of placed) {
+          const ox = Math.min(box.x + box.w, b.x + b.w) - Math.max(box.x, b.x);
+          const oy = Math.min(box.y + box.h, b.y + b.h) - Math.max(box.y, b.y);
+          if (ox > 0 && oy > 0) overlapArea += ox * oy;
+        }
+        if (overlapArea < bestOverlap) { bestOverlap = overlapArea; bestDy = dy; }
+        if (overlapArea === 0) break;
+      }
+      f.labelDy = bestDy;
+      placed.push({ x: f.homeX - w / 2, y: f.homeY + 6 + bestDy, w, h: 25 });
+    }
   }
   buildAtbIcons(): void {
     const track = $('atbTrack'); track.innerHTML = '';
@@ -4685,15 +4793,26 @@ class GameScene extends Phaser.Scene {
     const w = track.clientWidth || 300;
     const heroIcon = $('atb-hero');
     if (heroIcon) heroIcon.style.left = `${12 + (this.heroGauge / 100) * (w - 24)}px`;
+    // R04/R08: nameplate + HP bar share the home (feet) anchor, never the
+    // lunging sprite position, and the label centre is clamped inside the
+    // camera view so edge battles cannot clip it. The sprite and shadow
+    // stay at home; only the label shifts, by at most half its width.
+    const view = this.cameras.main.worldView;
+    const clampLabelX = (x: number, width: number): number => {
+      if (!view.width || view.width <= width + 4) return x;
+      return Phaser.Math.Clamp(x, view.x + width / 2 + 2, view.right - width / 2 - 2);
+    };
     this.foes.forEach((f, i) => {
       const el = document.getElementById(`atb-foe-${i}`);
       if (el) { el.style.left = `${12 + (f.gauge / 100) * (w - 24)}px`; el.style.opacity = f.dead ? '0.25' : '1'; }
       f.bar.clear();
-      if (!f.dead) {
+      if (!f.dead && f.name.active) {
         const bw = f.def.boss ? 120 : 64;
-        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(f.sprite.x - bw / 2, f.sprite.y + 30 + (f.labelDy ?? 0), bw, 9);
+        const lx = clampLabelX(f.homeX, Math.max(f.name.width, bw));
+        f.name.setPosition(lx, f.homeY + 6 + (f.labelDy ?? 0));
+        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(lx - bw / 2, f.homeY + 32 + (f.labelDy ?? 0), bw, 9);
         f.bar.fillStyle(f.hp / f.maxHp > 0.3 ? 0xe23b2e : 0xff7a3d, 1);
-        f.bar.fillRect(f.sprite.x - bw / 2 + 1, f.sprite.y + 31 + (f.labelDy ?? 0), (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
+        f.bar.fillRect(lx - bw / 2 + 1, f.homeY + 33 + (f.labelDy ?? 0), (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
       }
     });
     this.allies.forEach((a, i) => {
@@ -4702,9 +4821,11 @@ class GameScene extends Phaser.Scene {
       a.bar.clear();
       if (!a.dead) {
         const bw = 56;
-        a.bar.fillStyle(0x000000, 0.55); a.bar.fillRect(a.sprite.x - bw / 2, a.sprite.y + 29, bw, 8);
+        const lx = clampLabelX(a.homeX, Math.max(a.nameText.width, bw));
+        a.nameText.setPosition(lx, a.homeY + 6);
+        a.bar.fillStyle(0x000000, 0.55); a.bar.fillRect(lx - bw / 2, a.homeY + 29, bw, 8);
         a.bar.fillStyle(0x3ddc6e, 1);
-        a.bar.fillRect(a.sprite.x - bw / 2 + 1, a.sprite.y + 30, (bw - 2) * Math.max(0, a.hp / a.maxHp), 6);
+        a.bar.fillRect(lx - bw / 2 + 1, a.homeY + 30, (bw - 2) * Math.max(0, a.hp / a.maxHp), 6);
       }
     });
     for (const sk of this.equippedSkills()) {
@@ -4715,6 +4836,7 @@ class GameScene extends Phaser.Scene {
       cdEl.style.display = cd > 0 ? 'flex' : 'none';
       cdEl.textContent = cd > 0 ? String(Math.ceil(cd)) : '';
       btn.disabled = this.save.mp < sk.mp;
+      btn.classList.toggle('noMp', this.save.mp < sk.mp);
       btn.classList.toggle('queued', this.queuedSkill === sk.id);
     }
     const basic = document.getElementById('skill-basic');
@@ -4753,19 +4875,50 @@ class GameScene extends Phaser.Scene {
     this.refreshBattleUi();
   }
   damageNumber(x: number, y: number, text: string, color = '#ffffff', big = false): void {
-    x += (Math.random() - 0.5) * 56; // QA-023 stagger simultaneous numbers
-    const t = this.add.text(x, y, text, {
+    // R05: bounding-box lane allocation. Simultaneous numbers (damage,
+    // crit, thorns, shield, DoT) try deterministic offsets around the
+    // anchor and take the first slot that overlaps no live number, so
+    // they stay individually readable at 1x and 3x. Values, timing and
+    // combat order are unchanged.
+    const now = this.time.now;
+    this.damageBoxes = this.damageBoxes.filter(b => b.until > now);
+    const estW = Math.max(34, text.length * (big ? 19 : 13.5));
+    const estH = big ? 64 : 30; // includes the crit caption above big hits
+    const slots: Array<[number, number]> = [[0, 0], [-56, -30], [56, -30],
+      [-64, 34], [64, 34], [0, -64], [-70, -96], [70, -96], [0, 72],
+      [-116, -30], [116, -30], [0, -128], [-116, 40], [116, 40]];
+    // Keep numbers inside the visible field, clear of the top HUD/ATB
+    // panel and the bottom nav, even when lanes push them outward.
+    const view = this.cameras.main.worldView;
+    const clampX = (cx: number) => view.width > estW + 8
+      ? Phaser.Math.Clamp(cx, view.x + estW / 2 + 4, view.right - estW / 2 - 4) : cx;
+    const clampY = (cy: number) => view.height > 360
+      ? Phaser.Math.Clamp(cy, view.y + 176, view.bottom - 196) : cy;
+    let px = clampX(x), py = clampY(y), bestOverlap = Infinity;
+    for (const [dx, dy] of slots) {
+      const cx = clampX(x + dx), cy = clampY(y + dy);
+      let overlapArea = 0;
+      for (const b of this.damageBoxes) {
+        const ox = (b.w + estW) / 2 + 4 - Math.abs(b.x - cx);
+        const oy = (b.h + estH) / 2 + 2 - Math.abs(b.y - cy);
+        if (ox > 0 && oy > 0) overlapArea += ox * oy;
+      }
+      if (overlapArea < bestOverlap) { bestOverlap = overlapArea; px = cx; py = cy; }
+      if (overlapArea === 0) break;
+    }
+    this.damageBoxes.push({ x: px, y: py, w: estW, h: estH, until: now + 780 });
+    const t = this.add.text(px, py, text, {
       fontFamily: 'Malgun Gothic, sans-serif', fontSize: big ? '30px' : '21px', fontStyle: 'bold',
       color, stroke: '#20140a', strokeThickness: 5,
-    }).setOrigin(0.5).setDepth(6000).setScale(big ? 1.7 : 1.35);
-    this.tweens.add({ targets: t, scale: big ? 1.15 : 1, duration: 130, ease: 'Back.easeOut' });
-    this.tweens.add({ targets: t, y: y - 68, alpha: 0, duration: 880, delay: 90, onComplete: () => t.destroy() });
+    }).setOrigin(0.5).setDepth(6000).setScale(big ? 1.35 : 1.15);
+    this.tweens.add({ targets: t, scale: big ? 1.1 : 1, duration: 130, ease: 'Back.easeOut' });
+    this.tweens.add({ targets: t, y: py - 68, alpha: 0, duration: 880, delay: 90, onComplete: () => t.destroy() });
     if (big && /^\d+$/.test(text)) {
-      const c = this.add.text(x, y - 34, '치명타!', {
+      const c = this.add.text(px, py - 34, '치명타!', {
         fontFamily: 'Malgun Gothic, sans-serif', fontSize: '15px', fontStyle: 'bold',
         color: '#ffd93d', stroke: '#20140a', strokeThickness: 4,
       }).setOrigin(0.5).setDepth(6000);
-      this.tweens.add({ targets: c, y: y - 92, alpha: 0, duration: 820, onComplete: () => c.destroy() });
+      this.tweens.add({ targets: c, y: py - 92, alpha: 0, duration: 820, onComplete: () => c.destroy() });
     }
   }
   slashFx(x: number, y: number, color = 0xffe9b0, big = false): void {
@@ -4944,31 +5097,57 @@ class GameScene extends Phaser.Scene {
     const region = regionById(base.regionId ?? 'meadow');
     let def = scaledMonsterStats(base, this.save.level, regionLevelCapOf(region), region.scale);
     def = { ...def, hp: Math.round(def.hp * hpPct), atk: Math.round(def.atk * atkPct), exp: 0, gold: 0 };
-    const fx = Phaser.Math.Clamp(from.homeX + (this.rng() - 0.5) * 160, 70, WORLD_W - 70);
-    const fy = Phaser.Math.Clamp(from.homeY + 30 + this.rng() * 40, 110, WORLD_H - 80);
-    const sprite = this.makeMonsterChar(def, fx, fy, 60, ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
+    // R03/R08: pick a summon slot that keeps clear of living foes and
+    // stays inside the region instead of a purely random offset.
+    const curRegion = this.currentRegion();
+    const aliveFoes = this.foes.filter(f => !f.dead);
+    const candidates: Array<[number, number]> = [[-96, 40], [96, 40], [0, 84], [-128, -6], [128, -6], [0, -84]];
+    let fx = Phaser.Math.Clamp(from.homeX, 78, WORLD_W - 78);
+    let fy = Phaser.Math.Clamp(from.homeY + 64, curRegion.y0 + 88, curRegion.y1 - 72);
+    for (const [dx, dy] of candidates) {
+      const cx = Phaser.Math.Clamp(from.homeX + dx, 78, WORLD_W - 78);
+      const cy = Phaser.Math.Clamp(from.homeY + dy, curRegion.y0 + 88, curRegion.y1 - 72);
+      if (aliveFoes.every(f => Math.hypot(f.homeX - cx, f.homeY - cy) > 88)) { fx = cx; fy = cy; break; }
+    }
+    const sprite = this.makeMonsterChar(def, fx, fy - 44, 60, ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
+    sprite.setAlpha(0);
     const shadow = this.add.ellipse(fx, fy + 2, 52, 16, 0x000000, 0.3).setDepth(4999);
-    const name = this.addLabel(fx, fy + 6, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
+    shadow.setData('foeShadow', true);
+    shadow.setAlpha(0);
+    const labelDy = 0;
+    const name = this.addLabel(fx, fy + 6 + labelDy, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
     name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
+    name.setAlpha(0);
     const bar = this.add.graphics().setDepth(5600);
+    bar.setAlpha(0);
     const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 5, acts: 0, sprite, bar, name,
-      homeX: fx, homeY: fy, dead: false, shield: 0, affixes: [], dmgTakenMult: 1,
-      phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1, summoned: true };
-    (foe as unknown as { shadow: Phaser.GameObjects.Ellipse }).shadow = shadow;
+      homeX: fx, homeY: fy, dead: false, labelDy, shield: 0, affixes: [], dmgTakenMult: 1,
+      phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1, summoned: true, shadow };
     sprite.setInteractive({ useHandCursor: true });
     sprite.on('pointerdown', () => { this.focusFoe = this.foes.indexOf(foe); });
     this.foes.push(foe);
+    this.tweens.add({ targets: sprite, y: fy, alpha: 1, duration: 340, ease: 'Bounce.easeOut' });
+    this.tweens.add({ targets: [name, shadow, bar], alpha: 1, duration: 300, delay: 50 });
+    this.layoutBattleLabels();
     this.buildAtbIcons();
+    this.refreshBattleUi();
     this.toast(`${def.name} 소환!`);
   }
   killFoe(foe: Foe): void {
+    if (foe.dead) return;
     foe.dead = true; foe.bar.clear(); foe.bar.setVisible(false); foe.name.setVisible(false); foe.name.destroy();
     this.playChar(foe.sprite, 'defeat', false);
     this.burst(foe.homeX, foe.homeY - 46, 0xffd97a, 20, 160, 560);
-    const shadow = (foe as unknown as { shadow?: Phaser.GameObjects.Ellipse }).shadow;
+    const shadow = foe.shadow;
+    // R06: the ground shadow fades in place; it must not float up with
+    // the body or outlive it.
     this.tweens.add({
-      targets: [foe.sprite, shadow].filter(Boolean), alpha: 0, y: '-=26', duration: 550,
-      onComplete: () => { foe.sprite.destroy(); shadow?.destroy(); },
+      targets: foe.sprite, alpha: 0, y: '-=26', duration: 550,
+      onComplete: () => foe.sprite.destroy(),
+    });
+    if (shadow) this.tweens.add({
+      targets: shadow, alpha: 0, duration: 420,
+      onComplete: () => shadow.destroy(),
     });
     this.sparkle(foe.homeX, foe.homeY - 50, 0xffd97a);
   }
@@ -5155,10 +5334,10 @@ class GameScene extends Phaser.Scene {
   }
   endBattleCleanup(): void {
     this.battleId++;
-    for (const pp of this.pois) if (pp.alive) { pp.sprite.setVisible(true); pp.label.setVisible(true); }
+    for (const pp of this.pois) if (pp.alive) { pp.sprite.setVisible(true); pp.label.setVisible(true); pp.shadow?.setVisible(true); }
     for (const f of this.foes) {
       f.sprite.destroy(); f.bar.destroy(); f.name.destroy();
-      (f as unknown as { shadow?: Phaser.GameObjects.Ellipse }).shadow?.destroy();
+      f.shadow?.destroy();
     }
     for (const a of this.allies) {
       const cst = this.save.companions[a.id];
@@ -5222,7 +5401,7 @@ class GameScene extends Phaser.Scene {
     this.addCounter(`kills_${regionId}`, defs.length); // r95 expedition chain
     if (poi.elite || ctx.affixes?.length || (waveIndex >= 0 && DUNGEON_WAVES[waveIndex % DUNGEON_WAVES.length].elite)) { this.addCounter('eliteKills', defs.length); this.addCounter(`elite_${regionId}`, defs.length); }
     if (waveIndex < 0 && ctx.kind === 'field') {
-      poi.alive = false; poi.sprite.setVisible(false); poi.label.setVisible(false);
+      poi.alive = false; poi.sprite.setVisible(false); poi.label.setVisible(false); poi.shadow?.setVisible(false);
       poi.respawnAt = poi.kind === 'boss' ? Infinity : this.time.now + 12000; // r86 fast respawn
     }
     if (this.save.quest === 'hunt' && poi.kind === 'monster' && regionId === 'meadow') {
@@ -5557,13 +5736,21 @@ class GameScene extends Phaser.Scene {
     // respawns
     for (const p of this.pois) {
       if (!p.alive && (p.kind === 'monster' || p.kind === 'event' || p.kind === 'gather') && time > p.respawnAt) {
-        p.alive = true; p.sprite.setVisible(!this.inBattle); p.label.setVisible(!this.inBattle); p.sprite.setAlpha(1);
+        p.alive = true; p.sprite.setVisible(!this.inBattle); p.label.setVisible(!this.inBattle);
+        p.shadow?.setVisible(!this.inBattle); p.sprite.setAlpha(1);
         if (p.kind === 'event') p.label.setText(p.id === 'meadow_wind' ? '바람의 돌' : '탐험 흔적');
         if (p.kind === 'gather') p.label.setText('채집 오브젝트');
         p.cooldownUntil = time + 3000;
       }
       if (p.alive && (p.kind === 'monster' || p.kind === 'npc' || p.kind === 'portal' || p.kind === 'dungeon')) {
-        p.label.setPosition(p.sprite.x, p.sprite.y + 4);
+        // R08: only the label is clamped, and only while its sprite is
+        // actually in view, so exploration entry/exit stays natural.
+        const view = this.cameras.main.worldView;
+        let lx = p.sprite.x;
+        if (view.width > p.label.width + 4 && lx > view.x - 20 && lx < view.right + 20) {
+          lx = Phaser.Math.Clamp(lx, view.x + p.label.width / 2 + 2, view.right - p.label.width / 2 - 2);
+        }
+        p.label.setPosition(lx, p.sprite.y + 4);
       }
     }
 

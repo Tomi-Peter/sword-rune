@@ -2002,3 +2002,50 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
   #battleBtns,#battleLeft{bottom:calc(74px + env(safe-area-inset-bottom))}
 }
 </style>
+<style>
+/* QA_FIELD_BATTLE_RENDERING_20261228 R01/R09/R10.
+   R01: profile plate and currency capsule share the top row without
+   overlap at every width; both shrink instead of covering each other.
+   Original HUD art is unchanged, only display size/position. */
+#profile{max-width:calc(100vw - 168px)}
+#profileInfo{width:min(190px,calc(100vw - 238px));min-width:104px}
+.profileInner{padding:5px 8px 4px 18px}
+#goldPill{min-width:0;max-width:48vw;height:40px;padding:0 8px;gap:5px;font-size:12.5px;white-space:nowrap}
+#goldPill .cur{gap:3px}
+#goldPill .curIc{width:20px;height:20px}
+@media (max-width:380px){
+  #profileInfo{width:min(172px,calc(100vw - 212px));min-width:100px}
+  #lvBadge{width:38px;flex-basis:38px}
+  #goldPill{height:37px;padding:0 7px;gap:4px;font-size:11.5px}
+  #goldPill .curIc{width:18px;height:18px}
+}
+@media (max-width:340px){
+  #profile{max-width:calc(100vw - 150px)}
+  #profileInfo{width:calc(100vw - 196px);min-width:92px}
+  .profileInner{padding:5px 6px 4px 15px}
+  #lvBadge{width:34px;flex-basis:34px;font-size:9.5px}
+  #heroName{font-size:13px}
+  #goldPill{height:35px;padding:0 6px;gap:3px;font-size:10.5px}
+  #goldPill .curIc{width:15px;height:15px}
+}
+/* R09: field toast sits right of the quest chip on the same row instead
+   of centred over it; battle toast stays centred above the nav. */
+#questChip{max-width:min(46vw,250px)}
+#toast{left:auto;right:8px;transform:none;bottom:calc(92px + env(safe-area-inset-bottom));
+  max-width:min(48vw,240px);white-space:normal;word-break:keep-all;line-height:1.3}
+body.battle #toast{left:50%;right:auto;transform:translateX(-50%);
+  bottom:calc(132px + env(safe-area-inset-bottom));max-width:min(64vw,300px)}
+@media (orientation:landscape) and (max-height:500px){
+  #questChip{max-width:min(34vw,220px)}
+  #toast{bottom:calc(74px + env(safe-area-inset-bottom));max-width:min(40vw,300px)}
+  body.battle #toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+}
+/* R10: disabled (MP-short) skill buttons stay readable: no 0.45 opacity
+   washout, darker name/MP text, MP value flagged on a light chip. */
+.skillBtn:disabled{opacity:.94;filter:grayscale(.45) brightness(1.06);border-color:#8a7a5a;cursor:not-allowed}
+.skillBtn:disabled .nm{color:#33240d}
+.skillBtn:disabled .mp{color:#7a1f14;font-weight:900}
+.skillBtn:disabled .ic svg{stroke:#4a3a20}
+.skillBtn.noMp .mp{background:rgba(255,250,235,.75);border-radius:6px;padding:0 4px}
+.skillBtn.potionBtn:disabled{opacity:.94;filter:grayscale(.4) brightness(1.05)}
+</style>
