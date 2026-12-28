@@ -2230,3 +2230,60 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
   .bag2 .invCell .nm{min-height:2.2em;font-size:10px}
 }
 </style>
+<style>
+/* BTL-R134-01~06 battle HUD alignment candidate (no deploy).
+   Geometry/text only: B art, HUD assets, combat logic, numbers, save unchanged. */
+/* 06-1 nameplate: name/Lv/power share one left baseline inside the curve,
+   uniform vertical rhythm, Lv badge clear of the plate bottom edge. */
+.profileInner{padding:6px 8px 5px 23px}
+#heroName{line-height:1.1}
+.profileMeters{margin-top:3px;gap:5px}
+#lvBadge{height:19px}
+.meterStack{gap:3px}
+#power{left:23px;top:60px}
+/* 06-4 region label safe padding aligned with minimap right edge */
+#topRight{right:calc(14px + env(safe-area-inset-right))}
+#regionLabel{max-width:min(168px,44vw);padding:2px 9px;white-space:nowrap}
+/* 02 left column: uniform 9px gaps, flee aligns with potion bottom.
+   battleLeft bottom 92 + 46 + 9 + 46 = speed top 193; auto bottom 202. */
+#battleLeft{gap:9px}
+#battleBtns{gap:9px}
+#autoHuntHud{bottom:calc(202px + env(safe-area-inset-bottom));padding:3px 7px}
+#autoHuntHud{word-break:keep-all}
+/* 01/03/06 skill buttons: colour icon chip, name always visible,
+   cooldown = translucent overlay + number above icon only. */
+.skillBtn{gap:1px;padding:3px 1px 2px;justify-content:center}
+.skillBtn .ic{width:18px;height:18px;flex:0 0 18px;display:grid;place-items:center;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd4ff,#245b8f 78%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 1px 3px rgba(10,16,34,.45)}
+.skillBtn .ic svg{width:13px;height:13px;stroke:#fff8e6;stroke-width:2.2}
+#skill-basic .ic{background:radial-gradient(circle at 35% 30%,#ffd97a,#c97a1e 78%)}
+#skill-heal .ic{background:radial-gradient(circle at 35% 30%,#bff0d2,#2e7d4f 78%)}
+.skillBtn .nm{font-size:8.5px;line-height:1.12;white-space:nowrap;word-break:keep-all;letter-spacing:-.4px}
+.skillBtn .mp{font-size:8px;line-height:1.1}
+.skillBtn.onCooldown .nm,.skillBtn.onCooldown .mp{visibility:visible}
+.skillBtn .cd{inset:2px 2px auto 2px;height:20px;border-radius:999px;
+  background:rgba(16,24,48,.58);font-size:13px;line-height:1;z-index:3;
+  text-shadow:0 1px 3px #000;pointer-events:none}
+.skillBtn.onCooldown{filter:none}
+.skillBtn.onCooldown .ic{filter:grayscale(.35) brightness(.82)}
+/* 01 potion: icon on top, count pill below, no label over the bottle */
+.skillBtn.potionBtn{gap:1px;padding:3px 1px 2px}
+.skillBtn.potionBtn .ic{width:20px;height:20px;flex-basis:20px;background:none;box-shadow:none}
+.skillBtn.potionBtn .ic img{width:20px;height:20px;object-fit:contain;display:block}
+.skillBtn.potionBtn .nm{font-size:9px;line-height:1.05}
+.skillBtn.potionBtn .mp{font-size:9px;line-height:1.15;padding:0 5px;border-radius:999px;
+  background:rgba(30,42,74,.88);color:#ffe9b0;font-weight:900;white-space:nowrap}
+/* 05 attack order badges: smaller badge, no touching neighbours */
+.atbBadge{right:-3px;bottom:-3px;width:12px;height:12px;font-size:8.5px;border-width:1px}
+@media (max-width:380px){
+  .profileInner{padding-left:21px}
+  #power{left:21px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #battleLeft{gap:9px}
+  #battleBtns{gap:9px}
+  #autoHuntHud{bottom:calc(127px + env(safe-area-inset-bottom))}
+  #topRight{right:calc(14px + env(safe-area-inset-right))}
+}
+</style>

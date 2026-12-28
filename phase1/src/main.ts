@@ -2179,7 +2179,7 @@ class GameScene extends Phaser.Scene {
     const b = document.getElementById('potionBtn') as HTMLButtonElement | null; if (!b) return;
     const id = this.bestHpPotionId(); const def = consumableById(id)!;
     const cd = Math.max(0, Math.ceil((this.potionCooldownUntil - Date.now()) / 1000));
-    b.innerHTML = `<span class="ic potionQuickIc"><img src="${bPotionIconUrl(id)}" alt="" draggable="false"></span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : this.potionCount(id) + '개'}</span>`;
+    b.innerHTML = `<span class="ic potionQuickIc"><img src="${bPotionIconUrl(id)}" alt="" draggable="false"></span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
     b.disabled = this.potionCount(id) <= 0;
     b.setAttribute('aria-label', `${def.name} ${this.potionCount(id)}개 보유, 눌러서 사용`);
   }
@@ -2794,7 +2794,7 @@ class GameScene extends Phaser.Scene {
     for (const sk of this.equippedSkills()) {
       const b = document.createElement('button');
       b.className = 'skillBtn'; b.id = `skill-${sk.id}`;
-      b.innerHTML = `<span class="ic">${this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name.replace(/\s/g, '')}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
+      b.innerHTML = `<span class="ic">${this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
       b.onclick = () => this.queueSkill(sk.id);
       wrap.appendChild(b);
     }
@@ -4992,7 +4992,8 @@ class GameScene extends Phaser.Scene {
       const view0 = this.cameras.main.worldView;
       homes.push({
         x: Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist,
-          Math.max(78, view0.x + 72), Math.min(WORLD_W - 78, view0.right - 72)),
+          Math.max(78, view0.x + 72),
+          Math.min(WORLD_W - 78, view0.right - (landscape ? 72 : 108))),
         y: Phaser.Math.Clamp(this.hero.y + Math.sin(angle) * dist - (landscape ? 4 : 12),
           battleRegion.y0 + (def.boss ? 108 : 88), battleRegion.y1 - 72),
       });
@@ -5140,7 +5141,13 @@ class GameScene extends Phaser.Scene {
     const view = this.cameras.main.worldView;
     const clampLabelX = (x: number, width: number): number => {
       if (!view.width || view.width <= width + 4) return x;
-      return Phaser.Math.Clamp(x, view.x + width / 2 + 2, view.right - width / 2 - 2);
+      // BTL-R134-04: portrait right skill column (46px + 8px edge + 8px
+      // gap, in world units via zoom) is a no-entry zone for nameplates.
+      const cssRatio = this.scale.width / Math.max(1, window.innerWidth);
+      const rightInset = this.scale.height > this.scale.width
+        ? 68 * cssRatio / Math.max(0.5, this.cameras.main.zoom) : 2;
+      return Phaser.Math.Clamp(x, view.x + width / 2 + 2,
+        view.right - rightInset - width / 2);
     };
     this.foes.forEach((f, i) => {
       const el = document.getElementById(`atb-foe-${i}`);
@@ -5200,7 +5207,12 @@ class GameScene extends Phaser.Scene {
       if (!el) return;
       el.classList.toggle('next', rank === 0);
       const tw = ($('atbTrack') as HTMLElement | null)?.clientWidth ?? 200;
-      el.style.left = `${order.length > 1 ? 14 + (rank / (order.length - 1)) * (tw - 28) : tw / 2}px`;
+      const slot = order.length > 1 ? (tw - 24) / (order.length - 1) : 24;
+      const unitSize = Math.max(14, Math.min(20, slot - 4));
+      el.style.width = `${unitSize}px`; el.style.height = `${unitSize}px`;
+      const iconEl = el.querySelector('.atbIcon') as HTMLElement | null;
+      if (iconEl) { iconEl.style.width = `${unitSize}px`; iconEl.style.height = `${unitSize}px`; }
+      el.style.left = `${order.length > 1 ? 12 + (rank / (order.length - 1)) * (tw - 24) : tw / 2}px`;
       el.style.zIndex = rank === 0 ? '3' : '1';
       const badge = el.querySelector('.atbBadge');
       if (badge) badge.textContent = String(rank + 1);
