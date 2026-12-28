@@ -14,22 +14,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-FAIL_INIT = """
-(() => {
-  const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
-  let n = 0;
-  Object.defineProperty(HTMLImageElement.prototype, 'src', {
-    configurable: true, enumerable: desc.enumerable,
-    get() { return desc.get.call(this); },
-    set(v) {
-      n++;
-      if (n === 30 && typeof v === 'string' && v.startsWith('data:image/')) {
-        desc.set.call(this, '/__qa_injected_missing_asset__.webp');
-      } else desc.set.call(this, v);
-    }
-  });
-})();
-"""
 
 async def measure(page):
     return await page.evaluate("""() => {
@@ -69,10 +53,13 @@ async def main():
             await page.screenshot(path=os.path.join(OUT, f'title-ready-{name}.png'))
             await ctx.close()
         # Failure injection: corrupt exactly one Phaser preload image src.
-        ctx = await browser.new_context(viewport={'width':360,'height':674}, is_mobile=True, has_touch=True)
+        ctx = await browser.new_context(viewport={'width':360,'height':674}, is_mobile=True, has_touch=True, service_workers='block')
         page = await ctx.new_page(); errors=[]
         page.on('pageerror', lambda e: errors.append(str(e)))
-        await page.add_init_script(FAIL_INIT)
+        # Failure injection: 404 one critical Phaser preload image file.
+        async def _fail(route):
+            await route.fulfill(status=404, body='qa')
+        await page.route('**/foe-slime-b-*.webp', _fail)
         await page.goto(f'http://127.0.0.1:{port}/')
         await page.wait_for_function("document.getElementById('titleStart').textContent==='다시 시도' && !document.getElementById('titleError').hidden", timeout=90000)
         results['failureInjection'] = await measure(page)
