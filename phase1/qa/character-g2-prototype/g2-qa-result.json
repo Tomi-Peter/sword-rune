@@ -1,0 +1,978 @@
+{
+ "viewports": {
+  "320x568": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미\n룬 블레이드마스터\nLv.127\n전투력 48,920\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기"
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검\n검사\n현재\n기본 직업\n룬\n듀얼리스트\n완료\nLv.50 · 골드 300\n빛\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 2,498→2,852\n공 87→100\n방 43→49\n체 452→520\n골드 1,500\n특화\n돌격 특화\n현재\n공격 +12%\n수호 특화\n선택 가능\n체력 +15% · 방어 +12%\n신속 특화\n선택 가능\n속도 +12 · 치명타 +6%\n빌드 프리셋\n전직하기 · 조건 부족"
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 31,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\n2/3\n0/3\n1/3\n2/3\n0/3\n1/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n강화\nSP 1",
+     "skill": {
+      "r01": {
+       "name": "새벽 의지",
+       "badge": "SP 1 · 보유 25",
+       "intersect": 0,
+       "nameW": 141.03125,
+       "badgeRight": 279,
+       "cardRight": 290
+      },
+      "r02": {
+       "padTop": 24,
+       "padBottom": 24,
+       "canvasH": 1025,
+       "lines": 53,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 25,
+       "gradients": 25,
+       "maxRibbons": 8,
+       "ranks": 25,
+       "lockEmoji": false,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 52,
+       "presetH": 44,
+       "presetW": 82.546875,
+       "ctaH": 52,
+       "ctaW": 150,
+       "ctaBottomGap": 18
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "360x740": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미\n룬 블레이드마스터\nLv.127\n전투력 48,920\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기"
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검\n검사\n현재\n기본 직업\n룬\n듀얼리스트\n완료\nLv.50 · 골드 300\n빛\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 2,498→2,852\n공 87→100\n방 43→49\n체 452→520\n골드 1,500\n특화\n돌격 특화\n현재\n공격 +12%\n수호 특화\n선택 가능\n체력 +15% · 방어 +12%\n신속 특화\n선택 가능\n속도 +12 · 치명타 +6%\n빌드 프리셋\n전직하기 · 조건 부족"
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 31,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\n2/3\n0/3\n1/3\n2/3\n0/3\n1/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n강화\nSP 1",
+     "skill": {
+      "r01": {
+       "name": "새벽 의지",
+       "badge": "SP 1 · 보유 25",
+       "intersect": 0,
+       "nameW": 181.03125,
+       "badgeRight": 319,
+       "cardRight": 330
+      },
+      "r02": {
+       "padTop": 24,
+       "padBottom": 24,
+       "canvasH": 1025,
+       "lines": 53,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 25,
+       "gradients": 25,
+       "maxRibbons": 8,
+       "ranks": 25,
+       "lockEmoji": false,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 52,
+       "presetH": 44,
+       "presetW": 82.546875,
+       "ctaH": 52,
+       "ctaW": 150,
+       "ctaBottomGap": 18
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "390x720": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미\n룬 블레이드마스터\nLv.127\n전투력 48,920\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기"
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검\n검사\n현재\n기본 직업\n룬\n듀얼리스트\n완료\nLv.50 · 골드 300\n빛\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 2,498→2,852\n공 87→100\n방 43→49\n체 452→520\n골드 1,500\n특화\n돌격 특화\n현재\n공격 +12%\n수호 특화\n선택 가능\n체력 +15% · 방어 +12%\n신속 특화\n선택 가능\n속도 +12 · 치명타 +6%\n빌드 프리셋\n전직하기 · 조건 부족"
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 31,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\n2/3\n0/3\n1/3\n2/3\n0/3\n1/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n강화\nSP 1",
+     "skill": {
+      "r01": {
+       "name": "새벽 의지",
+       "badge": "SP 1 · 보유 25",
+       "intersect": 0,
+       "nameW": 211.03125,
+       "badgeRight": 349,
+       "cardRight": 360
+      },
+      "r02": {
+       "padTop": 24,
+       "padBottom": 24,
+       "canvasH": 1066,
+       "lines": 53,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 25,
+       "gradients": 25,
+       "maxRibbons": 8,
+       "ranks": 25,
+       "lockEmoji": false,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 52,
+       "presetH": 44,
+       "presetW": 82.546875,
+       "ctaH": 52,
+       "ctaW": 150,
+       "ctaBottomGap": 18
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "390x844": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미\n룬 블레이드마스터\nLv.127\n전투력 48,920\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기"
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검\n검사\n현재\n기본 직업\n룬\n듀얼리스트\n완료\nLv.50 · 골드 300\n빛\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 2,498→2,852\n공 87→100\n방 43→49\n체 452→520\n골드 1,500\n특화\n돌격 특화\n현재\n공격 +12%\n수호 특화\n선택 가능\n체력 +15% · 방어 +12%\n신속 특화\n선택 가능\n속도 +12 · 치명타 +6%\n빌드 프리셋\n전직하기 · 조건 부족"
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 31,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\n2/3\n0/3\n1/3\n2/3\n0/3\n1/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n강화\nSP 1",
+     "skill": {
+      "r01": {
+       "name": "새벽 의지",
+       "badge": "SP 1 · 보유 25",
+       "intersect": 0,
+       "nameW": 211.03125,
+       "badgeRight": 349,
+       "cardRight": 360
+      },
+      "r02": {
+       "padTop": 24,
+       "padBottom": 24,
+       "canvasH": 1066,
+       "lines": 53,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 25,
+       "gradients": 25,
+       "maxRibbons": 8,
+       "ranks": 25,
+       "lockEmoji": false,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 52,
+       "presetH": 44,
+       "presetW": 82.546875,
+       "ctaH": 52,
+       "ctaW": 150,
+       "ctaBottomGap": 18
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "412x915": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미\n룬 블레이드마스터\nLv.127\n전투력 48,920\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기"
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검\n검사\n현재\n기본 직업\n룬\n듀얼리스트\n완료\nLv.50 · 골드 300\n빛\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 2,498→2,852\n공 87→100\n방 43→49\n체 452→520\n골드 1,500\n특화\n돌격 특화\n현재\n공격 +12%\n수호 특화\n선택 가능\n체력 +15% · 방어 +12%\n신속 특화\n선택 가능\n속도 +12 · 치명타 +6%\n빌드 프리셋\n전직하기 · 조건 부족"
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 31,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\n2/3\n0/3\n1/3\n2/3\n0/3\n1/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n강화\nSP 1",
+     "skill": {
+      "r01": {
+       "name": "새벽 의지",
+       "badge": "SP 1 · 보유 25",
+       "intersect": 0,
+       "nameW": 233.03125,
+       "badgeRight": 371,
+       "cardRight": 382
+      },
+      "r02": {
+       "padTop": 24,
+       "padBottom": 24,
+       "canvasH": 1066,
+       "lines": 53,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 25,
+       "gradients": 25,
+       "maxRibbons": 8,
+       "ranks": 25,
+       "lockEmoji": false,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 52,
+       "presetH": 44,
+       "presetW": 82.546875,
+       "ctaH": 52,
+       "ctaW": 150,
+       "ctaBottomGap": 18
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "430x932": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미\n룬 블레이드마스터\nLv.127\n전투력 48,920\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기"
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검\n검사\n현재\n기본 직업\n룬\n듀얼리스트\n완료\nLv.50 · 골드 300\n빛\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 2,498→2,852\n공 87→100\n방 43→49\n체 452→520\n골드 1,500\n특화\n돌격 특화\n현재\n공격 +12%\n수호 특화\n선택 가능\n체력 +15% · 방어 +12%\n신속 특화\n선택 가능\n속도 +12 · 치명타 +6%\n빌드 프리셋\n전직하기 · 조건 부족"
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 31,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\n2/3\n0/3\n1/3\n2/3\n0/3\n1/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n강화\nSP 1",
+     "skill": {
+      "r01": {
+       "name": "새벽 의지",
+       "badge": "SP 1 · 보유 25",
+       "intersect": 0,
+       "nameW": 251.03125,
+       "badgeRight": 389,
+       "cardRight": 400
+      },
+      "r02": {
+       "padTop": 24,
+       "padBottom": 24,
+       "canvasH": 1066,
+       "lines": 53,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 25,
+       "gradients": 25,
+       "maxRibbons": 8,
+       "ranks": 25,
+       "lockEmoji": false,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 52,
+       "presetH": 44,
+       "presetW": 82.546875,
+       "ctaH": 52,
+       "ctaW": 150,
+       "ctaBottomGap": 18
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "844x390": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 0,
+     "modalTop": 6,
+     "hudVisible": false,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미\n룬 블레이드마스터\nLv.127\n전투력 48,920\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기"
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 0,
+     "modalTop": 6,
+     "hudVisible": false,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검\n검사\n현재\n기본 직업\n룬\n듀얼리스트\n완료\nLv.50 · 골드 300\n빛\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 2,498→2,852\n공 87→100\n방 43→49\n체 452→520\n골드 1,500\n특화\n돌격 특화\n현재\n공격 +12%\n수호 특화\n선택 가능\n체력 +15% · 방어 +12%\n신속 특화\n선택 가능\n속도 +12 · 치명타 +6%\n빌드 프리셋\n전직하기 · 조건 부족"
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 0,
+     "modalTop": 6,
+     "hudVisible": false,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 31,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n빌드 프리셋\n새벽 의지\nSP 1 · 보유 25\n피해 ×1.25\n▼\n피해 ×1.50\n1/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\nMAX\n3/3\n2/3\n0/3\n1/3\n2/3\n0/3\n1/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n0/3\n강화\nSP 1",
+     "skill": {
+      "r01": {
+       "name": "새벽 의지",
+       "badge": "SP 1 · 보유 25",
+       "intersect": 0,
+       "nameW": 477.03125,
+       "badgeRight": 709,
+       "cardRight": 720
+      },
+      "r02": {
+       "padTop": 24,
+       "padBottom": 24,
+       "canvasH": 1066,
+       "lines": 53,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 25,
+       "gradients": 25,
+       "maxRibbons": 8,
+       "ranks": 25,
+       "lockEmoji": false,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 52,
+       "presetH": 44,
+       "presetW": 82.546875,
+       "ctaH": 52,
+       "ctaW": 150,
+       "ctaBottomGap": -14
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "transitions": {
+   "before": {
+    "gold": 6361474,
+    "essence": 39366,
+    "sp": 25,
+    "awakening": 3,
+    "idle": 12480,
+    "auto": true,
+    "gearPlus": 8,
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 1,
+    "tab": "stats"
+   },
+   "popup": {
+    "open": true,
+    "name": "청동 장화 +8",
+    "cardW": 316
+   },
+   "afterEnhance": {
+    "gold": 6361154,
+    "essence": 39366,
+    "sp": 25,
+    "awakening": 3,
+    "idle": 12480,
+    "auto": true,
+    "gearPlus": 9,
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 1,
+    "tab": "stats"
+   },
+   "afterAwaken": {
+    "gold": 6361154,
+    "essence": 39366,
+    "sp": 23,
+    "awakening": 4,
+    "idle": 12480,
+    "auto": true,
+    "gearPlus": 9,
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 1,
+    "tab": "stats"
+   },
+   "afterExchange": {
+    "gold": 6361154,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 12480,
+    "auto": true,
+    "gearPlus": 9,
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 1,
+    "tab": "stats"
+   },
+   "afterIdle": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 0,
+    "auto": true,
+    "gearPlus": 9,
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 1,
+    "tab": "stats"
+   },
+   "afterAuto": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 1,
+    "tab": "stats"
+   },
+   "afterCls": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "cls": "mage",
+    "advSel": 2,
+    "skillLv": 1,
+    "tab": "class"
+   },
+   "afterAdv": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "cls": "mage",
+    "advSel": 1,
+    "skillLv": 1,
+    "tab": "class"
+   },
+   "skillBefore": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "cls": "mage",
+    "advSel": 1,
+    "skillLv": 1,
+    "tab": "skill"
+   },
+   "skillMeasure": {
+    "r01": {
+     "name": "새벽 의지",
+     "badge": "SP 1 · 보유 24",
+     "intersect": 0,
+     "nameW": 211.03125,
+     "badgeRight": 349,
+     "cardRight": 360
+    },
+    "r02": {
+     "padTop": 24,
+     "padBottom": 24,
+     "canvasH": 1066,
+     "lines": 53,
+     "linesOutside": 0
+    },
+    "r03": {
+     "nodes": 25,
+     "gradients": 25,
+     "maxRibbons": 8,
+     "ranks": 25,
+     "lockEmoji": false,
+     "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+    },
+    "r04": {
+     "headH": 52,
+     "presetH": 44,
+     "presetW": 82.546875,
+     "ctaH": 52,
+     "ctaW": 150,
+     "ctaBottomGap": 18
+    }
+   },
+   "armed": "정말 투자?SP 1",
+   "afterSkill": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 23,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "cls": "mage",
+    "advSel": 1,
+    "skillLv": 2,
+    "tab": "skill"
+   },
+   "errors": []
+  }
+ },
+ "checks": {
+  "320x568": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true
+  },
+  "360x740": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true
+  },
+  "390x720": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true
+  },
+  "390x844": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true
+  },
+  "412x915": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true
+  },
+  "430x932": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true
+  },
+  "844x390": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true
+  },
+  "transitions": {
+   "gearEnhance": true,
+   "awaken": true,
+   "exchange": true,
+   "idle": true,
+   "autoToggle": true,
+   "classSwitch": true,
+   "advSelect": true,
+   "skillInvest": true
+  }
+ },
+ "notTested": [
+  "Design Freeze 독립 검증기 (보안 차단)",
+  "실기기 Android Chrome 주소창/회전",
+  "실게임·세이브 연동",
+  "원본 에셋 해시 재확인"
+ ]
+}
