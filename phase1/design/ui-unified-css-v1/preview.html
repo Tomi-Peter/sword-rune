@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sword & Rune — 공통 UI 비교</title>
+<style>
+/* Sword & Rune — opt-in shared UI primitives, design reference v1.
+   Import into runtime only after migration + QA. No global button reset or !important. */
+.sr-ui {
+  --sr-navy-top:#2c3d66; --sr-navy-bottom:#1e2a4a; --sr-ink:#4a3510;
+  --sr-ink-muted:#7a5c1e; --sr-cream:#fffaf0; --sr-cream-end:#f3e3b8;
+  --sr-gold:#e9b949; --sr-brass:#b98a2e; --sr-line:rgba(138,109,47,.38);
+  --sr-radius-shell:24px; --sr-radius-header:14px; --sr-radius-card:12px;
+  --sr-space:8px; --sr-gap:6px; --sr-touch:44px; --sr-slot-radius:9px;
+  --sr-row-gap:8px; --sr-col-gap:5px; --sr-item-name-size:11px;
+  --sr-item-name-line:1.3;
+  color:var(--sr-ink); font-family:inherit;
+}
+.sr-ui,.sr-ui *,.sr-ui *::before,.sr-ui *::after{box-sizing:border-box}
+.sr-ui .sr-menu{
+  min-width:0;min-height:0;max-width:100%;display:flex;flex-direction:column;
+  gap:var(--sr-gap);padding:var(--sr-space);border:2px solid var(--sr-navy-bottom);
+  border-radius:var(--sr-radius-shell);background:linear-gradient(180deg,var(--sr-cream),var(--sr-cream-end));
+  box-shadow:inset 0 0 0 2px #fff8e6,inset 0 0 0 4px rgba(233,185,73,.48);
+}
+/* Use B frame OR CSS frame, not both. Opt in only when asset is available. */
+.sr-ui .sr-menu[data-frame="asset"]{border:8px solid transparent;border-image:var(--b-panel-cream) 62 fill/8px/0 stretch;background:transparent;box-shadow:none}
+.sr-ui .sr-menu__header{
+  flex:0 0 auto;min-height:48px;min-width:0;display:flex;align-items:center;gap:var(--sr-gap);
+  border-radius:var(--sr-radius-header);padding:0 10px;
+  background:linear-gradient(180deg,var(--sr-navy-top),var(--sr-navy-bottom));color:#fff8e6;
+}
+.sr-ui .sr-menu__title{flex:1 1 auto;min-width:0;margin:0;font-size:16px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.sr-ui .sr-menu__icon{flex:0 0 23px;width:23px;height:23px;object-fit:contain}
+.sr-ui .sr-menu__badge{flex:0 1 auto;max-width:48%;border:1.5px solid var(--sr-gold);border-radius:999px;color:var(--sr-gold);font-size:11px;font-weight:800;line-height:1.25;padding:3px 7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sr-ui .sr-close{
+  flex:0 0 var(--sr-touch);width:var(--sr-touch);height:var(--sr-touch);min-width:var(--sr-touch);
+  display:grid;place-items:center;position:relative;border:0;padding:0;background:none;color:#5a3d08;
+  font-family:inherit;font-size:20px;font-weight:800;line-height:1;cursor:pointer;
+}
+.sr-ui .sr-close::before{content:"";width:34px;height:34px;position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #c9932b;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e9b949 62%,#c9932b)}
+.sr-ui .sr-close>span{position:relative;z-index:1;font-size:22px;line-height:1}
+.sr-ui .sr-menu__body{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding:0 2px}
+.sr-ui .sr-menu__footer{flex:0 0 auto;min-width:0;padding-top:var(--sr-gap);border-top:1px solid var(--sr-line);display:flex;gap:var(--sr-gap)}
+.sr-ui .sr-menu__footer>*{flex:1 1 0;min-width:0}
+.sr-ui .sr-tabs{display:flex;gap:var(--sr-gap);flex:0 0 auto}
+.sr-ui .sr-tabs>*{flex:1 1 0;min-width:0}
+.sr-ui .sr-action{
+  display:inline-flex;justify-content:center;align-items:center;gap:4px;min-width:0;min-height:var(--sr-touch);
+  border:1.5px solid var(--sr-brass);border-radius:999px;padding:4px 8px;
+  background:linear-gradient(180deg,#fffef7,#f7e7bb);color:var(--sr-ink);
+  font-family:inherit;font-size:12px;font-weight:800;text-align:center;line-height:1.25;
+  overflow-wrap:anywhere;word-break:keep-all;cursor:pointer;
+}
+.sr-ui .sr-action[data-variant="gold"]{background:linear-gradient(180deg,#ffe89a,var(--sr-gold));color:#4a2c05}
+.sr-ui .sr-action[data-variant="cream-asset"]{border:0;background:var(--b-button-cream,linear-gradient(180deg,#fffef7,#f7e7bb)) center/100% 100% no-repeat}
+.sr-ui .sr-action[data-variant="gold-asset"]{border:0;background:var(--b-button-gold,linear-gradient(180deg,#ffe89a,var(--sr-gold))) center/100% 100% no-repeat;color:#4a2c05}
+.sr-ui .sr-action[aria-selected="true"],.sr-ui .sr-action[aria-pressed="true"]{background:linear-gradient(180deg,var(--sr-navy-top),var(--sr-navy-bottom));border-color:var(--sr-gold);color:#fff8e6}
+.sr-ui .sr-action:disabled{cursor:not-allowed;background:#e9dfc8;color:#6b5a36;border-color:#b8a67e;opacity:.72}
+.sr-ui button:focus-visible{outline:2px solid var(--sr-brass);outline-offset:2px}
+.sr-ui .sr-card{min-width:0;padding:7px 8px;border:1.5px solid var(--sr-line);border-radius:var(--sr-radius-card);background:rgba(255,250,235,.72)}
+.sr-ui .sr-section-title{font-size:13px;line-height:1.3;font-weight:800;margin:6px 0 4px;color:var(--sr-ink)}
+.sr-ui .sr-numeric{font-variant-numeric:tabular-nums}
+/* Same visual slot in bag and character; feature grid determines size. */
+.sr-ui .sr-slot{
+  display:block;position:relative;min-width:0;width:100%;aspect-ratio:1;border:2px solid #a4acb3;
+  border-radius:var(--sr-slot-radius);background:radial-gradient(circle at 50% 42%,#344052,#20283a 73%);
+  box-shadow:inset 0 0 0 2px #586170;
+}
+.sr-ui .sr-slot[data-frame="asset"]{border:0;border-radius:0;background:none;box-shadow:none}
+.sr-ui .sr-slot>img,.sr-ui .sr-slot>.bAsset{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sr-ui [aria-selected="true"]>.sr-slot{outline:2px solid var(--sr-gold);outline-offset:-1px}
+.sr-ui .sr-slot__badge{position:absolute;right:1px;top:1px;z-index:1;border-radius:999px;border:1px solid var(--sr-gold);background:var(--sr-navy-bottom);color:#fff8e6;padding:0 4px;max-width:100%;font-size:10px;line-height:15px;font-weight:800;font-variant-numeric:tabular-nums}
+/* Compact inventory: only scroll wrapper grows. No full-height grid,
+   distributed rows, stretched slots, or empty name placeholders. */
+.sr-ui .sr-inventory-scroll{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+.sr-ui .sr-inventory-grid{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;
+  grid-auto-rows:max-content;align-content:start;align-items:start;justify-content:start;
+  row-gap:var(--sr-row-gap);column-gap:var(--sr-col-gap);flex:0 0 auto;height:auto;min-height:0;
+  margin:0;padding:0 2px 4px;
+}
+.sr-ui .sr-inventory-cell{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;
+  min-width:0;min-height:0;height:auto;aspect-ratio:auto;padding:0;margin:0;border:0;
+  background:none;box-shadow:none;color:inherit;font-family:inherit;cursor:pointer;text-align:center;
+}
+.sr-ui .sr-item-name{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  min-width:0;min-height:0;max-height:calc(2em * var(--sr-item-name-line));margin:0;
+  color:var(--sr-ink);font-size:var(--sr-item-name-size);font-weight:800;line-height:var(--sr-item-name-line);
+  text-align:center;overflow:hidden;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;
+}
+.sr-ui .sr-inventory-cell[data-empty="true"]>.sr-item-name{display:none}
+.sr-ui .sr-gear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;align-items:start}
+.sr-ui .sr-gear-grid .sr-slot{max-width:44px;margin-inline:auto}
+/* Only skill canvas has the dark palette, standard menu shell remains shared. */
+.sr-ui .sr-skill-canvas{background:radial-gradient(ellipse at 50% 30%,#263434,#111719 70%);color:#e5dfd0;border-radius:var(--sr-radius-card)}
+@media(max-width:340px){
+  .sr-ui{--sr-space:6px;--sr-row-gap:6px;--sr-col-gap:4px}
+  .sr-ui .sr-menu__header{padding-inline:7px}.sr-ui .sr-menu__title{font-size:15px}
+}
+@media (orientation:landscape) and (max-height:480px){
+  .sr-ui .sr-inventory-grid{grid-template-columns:repeat(10,minmax(0,52px));justify-content:start}
+  .sr-ui .sr-gear-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+html{background:#253123}body{margin:0;padding:12px;font-family:system-ui,sans-serif}
+.preview-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,380px));justify-content:center;gap:12px;max-width:790px;margin:auto}
+.preview-menu{height:590px}.preview-filled{display:grid;place-items:center}.preview-glyph{font-size:24px;color:#e9b949}.preview-muted{font-size:11px;color:#7a5c1e;display:block}.preview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.preview-stats strong{display:block;font-size:14px}.preview-profile{display:grid;gap:3px}.preview-footnote{font-size:12px;color:#fff8e6;text-align:center;margin:12px auto;max-width:760px}.preview-body{display:flex;flex-direction:column;gap:7px}
+@media(max-width:700px){.preview-wrap{grid-template-columns:minmax(0,380px)}.preview-menu{height:570px}body{padding:7px}}
+</style></head><body>
+<main class="sr-ui preview-wrap">
+<section class="sr-menu preview-menu">
+<header class="sr-menu__header"><h2 class="sr-menu__title">가방</h2><span class="sr-menu__badge">장비 3 · 물약 3</span><span class="sr-close" aria-hidden="true"><span>×</span></span></header>
+<div class="sr-tabs"><span class="sr-action" style="flex:1.7">전체 ▾</span><span class="sr-action">전투력순 ↕</span></div>
+<div class="sr-inventory-scroll"><div class="sr-inventory-grid"><div class="sr-inventory-cell"><span class="sr-slot preview-filled"><span class="preview-glyph">♦</span><span class="sr-slot__badge">×3</span></span><span class="sr-item-name" title="체력 물약">체력 물약</span></div><div class="sr-inventory-cell"><span class="sr-slot preview-filled"><span class="preview-glyph">◆</span></span><span class="sr-item-name" title="마나 물약">마나 물약</span></div><div class="sr-inventory-cell"><span class="sr-slot preview-filled"><span class="preview-glyph">⚔</span></span><span class="sr-item-name" title="고대의 수호자 장검">고대의 수호자 장검</span></div><div class="sr-inventory-cell"><span class="sr-slot preview-filled"><span class="preview-glyph">◉</span></span><span class="sr-item-name" title="불멸의 수도사 반지">불멸의 수도사 반지</span></div><div class="sr-inventory-cell"><span class="sr-slot preview-filled"><span class="preview-glyph">⛨</span></span><span class="sr-item-name" title="강철 방패">강철 방패</span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div><div class="sr-inventory-cell" data-empty="true"><span class="sr-slot"></span></div></div></div>
+<footer class="sr-menu__footer"><span class="sr-action" data-variant="gold">자동 장착</span><span class="sr-action">잉여 일괄 분해</span><span class="sr-action">세트 자세히</span></footer>
+</section>
+<section class="sr-menu preview-menu">
+<header class="sr-menu__header"><h2 class="sr-menu__title">토미 · 검사</h2><span class="sr-menu__badge">Lv.2</span><span class="sr-close" aria-hidden="true"><span>×</span></span></header>
+<div class="sr-tabs"><span class="sr-action" aria-selected="true">능력치</span><span class="sr-action">직업 · 전직</span><span class="sr-action">스킬</span></div>
+<div class="sr-menu__body preview-body">
+<div class="sr-card preview-profile"><strong>토미 검사</strong><span class="sr-numeric">전투력 871</span><span class="preview-muted">경험치 495 / 820</span></div>
+<div class="preview-stats"><div class="sr-card"><span class="preview-muted">HP</span><strong class="sr-numeric">142/142</strong></div><div class="sr-card"><span class="preview-muted">MP</span><strong class="sr-numeric">46/46</strong></div><div class="sr-card"><span class="preview-muted">공격</span><strong class="sr-numeric">24</strong></div><div class="sr-card"><span class="preview-muted">방어</span><strong class="sr-numeric">8</strong></div><div class="sr-card"><span class="preview-muted">속도</span><strong class="sr-numeric">68</strong></div><div class="sr-card"><span class="preview-muted">치명타</span><strong class="sr-numeric">20%</strong></div></div>
+<h3 class="sr-section-title">장착 장비</h3><div class="sr-gear-grid"><div class="sr-inventory-cell"><span class="sr-slot"></span><span class="sr-item-name">무기</span><span class="preview-muted">비어 있음</span></div><div class="sr-inventory-cell"><span class="sr-slot"></span><span class="sr-item-name">투구</span><span class="preview-muted">비어 있음</span></div><div class="sr-inventory-cell"><span class="sr-slot"></span><span class="sr-item-name">갑옷</span><span class="preview-muted">비어 있음</span></div><div class="sr-inventory-cell"><span class="sr-slot"></span><span class="sr-item-name">신발</span><span class="preview-muted">비어 있음</span></div><div class="sr-inventory-cell"><span class="sr-slot"></span><span class="sr-item-name">반지</span><span class="preview-muted">비어 있음</span></div><div class="sr-inventory-cell"><span class="sr-slot"></span><span class="sr-item-name">목걸이</span><span class="preview-muted">비어 있음</span></div></div>
+<h3 class="sr-section-title">성장 · 자동사냥</h3><div class="sr-card">별빛 각성 · Lv.100 필요</div><div class="sr-card">SP 교환 · 보유 8</div>
+</div></section>
+</main><p class="preview-footnote">공통 프레임·헤더·버튼·슬롯 스타일 및 행 간격 비교. 예시 아이템과 대체 슬롯 그래픽이며 실제 게임 데이터/기능은 연결되지 않음.</p>
+</body></html>
