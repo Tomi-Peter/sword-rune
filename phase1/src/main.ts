@@ -3984,16 +3984,13 @@ class GameScene extends Phaser.Scene {
         : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
         : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
       body = `<div class="skillSubtabs" role="tablist" aria-label="스킬 분류">${subtabs}</div>
-        <div class="skillOneLine" title="${sel.name} ${sel.lv}/${sel.max}">${sel.locked && sel.lv < 1 && sel.prereqText
-          ? `<b>${sel.name}</b><span class="prereqNeed">선행 필요: ${sel.prereqText}</span>`
-          : `<b>${sel.name} ${sel.lv}/${sel.max}</b><span>${sel.meta} · ${sel.lv < sel.max ? sel.effect(sel.lv + 1) : sel.effect(sel.lv)}</span>`}</div>
+        <div class="skillOneLine" title="${sel.name} ${sel.lv}/${sel.max}"><b>${sel.name} ${sel.lv}/${sel.max}</b><span>${sel.locked && sel.lv < 1 && sel.prereqText ? `<span class="prereqNeed">선행 필요: ${sel.prereqText}</span> · ` : sel.prereqText ? `선행: ${sel.prereqText} · ` : ''}현재 ${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}${sel.lv < sel.max ? ` ▸ 다음 ${sel.effect(sel.lv + 1)}` : ''}</span></div>
         <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap"><span class="spChip treeSpChip">SP ${pts.available} / ${pts.total}</span><div class="treeCanvas">${tierRail}
           <svg class="treeEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
           ${nodeHtml}</div></div>
         <div class="skillBottom conceptBottom">
           <button class="g3Btn" id="skillPresetEntry">자동빌드</button>
           <button class="g3Btn" id="skillReset">초기화</button>
-          <button class="g3Btn skillDetailBtn" id="skillDetailBtn">상세 보기</button>
           <button class="g3Btn gold skillCta" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>
         </div>`;
     }
