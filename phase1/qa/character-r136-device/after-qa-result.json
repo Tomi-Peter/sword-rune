@@ -1,0 +1,129 @@
+{
+ "fails": [],
+ "results": {
+  "412x740 battle stats text truncation 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "412x740 battle stats growth reachable (visible or internal scroll)": {
+   "ok": true,
+   "detail": "{'growth': {'top': 537, 'bottom': 634}, 'g3': {'scroll': 0, 'client': 477, 'top': 0, 'overflowY': 'auto'}}"
+  },
+  "412x740 battle class adv names unclipped": {
+   "ok": true,
+   "detail": "[{'name': '검사', 'sw': 21, 'cw': 21, 'nameTop': 260.25, 'nameBottom': 274.25, 'cardTop': 217.25, 'cardBottom': 321.25}, {'name': '듀얼리스트', 'sw': 53, 'cw': 53, 'nameTop': 260.25, 'nameBottom': 274.25, 'cardTop': 217.25, 'cardBottom': 321.25}, {'name': '룬 블레이드마스터', 'sw': 88, 'cw': 88, 'nameTop': 260.25, 'nameBottom': 274.25, 'cardTop': 217.25, 'cardBottom': 321.25}]"
+  },
+  "412x740 battle class CTA reachable": {
+   "ok": true,
+   "detail": "{'cta': {'top': 551.28125, 'bottom': 591.28125}, 'g3': {'scroll': 0, 'client': 477, 'top': 0, 'overflowY': 'auto'}}"
+  },
+  "412x740 battle skill active nodes=8 truncation0": {
+   "ok": true,
+   "detail": "{'nodes': 8, 'trunc': []}"
+  },
+  "412x740 battle skill active fixed CTA visible": {
+   "ok": true,
+   "detail": "{'cta': {'top': 603, 'bottom': 649, 'left': 19, 'right': 393, 'width': 374, 'height': 46}, 'modal': {'top': 53.25, 'bottom': 658, 'left': 8, 'right': 404, 'width': 396, 'height': 604.75}}"
+  },
+  "412x740 battle skill active icon boxes square": {
+   "ok": true,
+   "detail": "[{'top': 530.90625, 'bottom': 574.90625, 'left': 184, 'right': 228, 'width': 44, 'height': 44}, {'top': 460.40625, 'bottom': 504.40625, 'left': 117.03125, 'right': 161.03125, 'width': 44, 'height': 44}, {'top': 460.40625, 'bottom': 504.40625, 'left': 250.953125, 'right': 294.953125, 'width': 44, 'height': 44}]"
+  },
+  "412x740 battle skill active bottom node accessible": {
+   "ok": true,
+   "detail": "{'bottom': {'text': '룬 강타', 'top': 584.90625, 'bottom': 597.90625, 'left': 185.046875, 'right': 226.953125, 'width': 41.90625, 'height': 13}, 'tree': {'top': 2, 'bottom': 599, 'left': 19, 'right': 393, 'width': 374, 'height': 281.75, 'scroll': 2, 'overflowY': 'auto'}}"
+  },
+  "412x740 battle skill passive nodes=17 truncation0": {
+   "ok": true,
+   "detail": "{'nodes': 17, 'trunc': []}"
+  },
+  "412x740 battle skill passive fixed CTA visible": {
+   "ok": true,
+   "detail": "{'cta': {'top': 603, 'bottom': 649, 'left': 19, 'right': 393, 'width': 374, 'height': 46}, 'modal': {'top': 53.25, 'bottom': 658, 'left': 8, 'right': 404, 'width': 396, 'height': 604.75}}"
+  },
+  "412x740 battle skill passive icon boxes square": {
+   "ok": true,
+   "detail": "[{'top': 495.546875, 'bottom': 543.546875, 'left': 70.390625, 'right': 118.390625, 'width': 48, 'height': 48}, {'top': 495.546875, 'bottom': 543.546875, 'left': 144.796875, 'right': 192.796875, 'width': 48, 'height': 48}, {'top': 495.546875, 'bottom': 543.546875, 'left': 219.1875, 'right': 267.1875, 'width': 48, 'height': 48}]"
+  },
+  "412x740 battle skill passive bottom node accessible": {
+   "ok": true,
+   "detail": "{'bottom': {'text': '검의 숙련', 'top': 553.546875, 'bottom': 566.546875, 'left': 70.609375, 'right': 118.171875, 'width': 47.5625, 'height': 13}, 'tree': {'top': 280, 'bottom': 599, 'left': 19, 'right': 393, 'width': 374, 'height': 281.75, 'scroll': 280, 'overflowY': 'auto'}}"
+  },
+  "412x740 battle skill awaken nodes=5 truncation0": {
+   "ok": true,
+   "detail": "{'nodes': 5, 'trunc': []}"
+  },
+  "412x740 battle skill awaken fixed CTA visible": {
+   "ok": true,
+   "detail": "{'cta': {'top': 603, 'bottom': 649, 'left': 19, 'right': 393, 'width': 374, 'height': 46}, 'modal': {'top': 53.25, 'bottom': 658, 'left': 8, 'right': 404, 'width': 396, 'height': 604.75}}"
+  },
+  "412x740 battle skill awaken icon boxes square": {
+   "ok": true,
+   "detail": "[{'top': 522.4375, 'bottom': 566.4375, 'left': 117.03125, 'right': 161.03125, 'width': 44, 'height': 44}, {'top': 522.4375, 'bottom': 566.4375, 'left': 250.953125, 'right': 294.953125, 'width': 44, 'height': 44}, {'top': 423.75, 'bottom': 467.75, 'left': 117.03125, 'right': 161.03125, 'width': 44, 'height': 44}]"
+  },
+  "412x740 battle skill awaken bottom node accessible": {
+   "ok": true,
+   "detail": "{'bottom': {'text': '각성 생명', 'top': 576.4375, 'bottom': 589.4375, 'left': 113.25, 'right': 164.8125, 'width': 51.5625, 'height': 13}, 'tree': {'top': 2, 'bottom': 599, 'left': 19, 'right': 393, 'width': 374, 'height': 281.75, 'scroll': 2, 'overflowY': 'auto'}}"
+  },
+  "412x740 invest heavy +1 -1SP": {
+   "ok": true,
+   "detail": "({'lv': 0, 'sp': 41}, {'lv': 1, 'sp': 40})"
+  },
+  "412x740 skill detail opens": {
+   "ok": true,
+   "detail": "룬 강타"
+  },
+  "412x740 reset cancel keeps level": {
+   "ok": true,
+   "detail": "1"
+  },
+  "412x740 stats gear popup opens": {
+   "ok": true,
+   "detail": "True"
+  },
+  "412x740 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "390x720 skill active CTA visible + bottom accessible + trunc0": {
+   "ok": true,
+   "detail": "{'cta': {'top': 583, 'bottom': 629, 'left': 19, 'right': 371, 'width': 352, 'height': 46}, 'tree': {'top': 22, 'bottom': 579, 'left': 19, 'right': 371, 'width': 352, 'height': 261.75, 'scroll': 22, 'overflowY': 'auto'}, 'bottom': {'text': '룬 강타', 'top': 564.90625, 'bottom': 577.90625, 'left': 174.046875, 'right': 215.953125, 'width': 41.90625, 'height': 13}, 'trunc': []}"
+  },
+  "390x720 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "390x844 skill active CTA visible + bottom accessible + trunc0": {
+   "ok": true,
+   "detail": "{'cta': {'top': 707, 'bottom': 753, 'left': 19, 'right': 371, 'width': 352, 'height': 46}, 'tree': {'top': 0, 'bottom': 703, 'left': 19, 'right': 371, 'width': 352, 'height': 385.75, 'scroll': 0, 'overflowY': 'auto'}, 'bottom': {'text': '룬 강타', 'top': 676.4375, 'bottom': 689.4375, 'left': 174.046875, 'right': 215.953125, 'width': 41.90625, 'height': 13}, 'trunc': []}"
+  },
+  "390x844 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "360x640 skill active CTA visible + bottom accessible + trunc0": {
+   "ok": true,
+   "detail": "{'cta': {'top': 503, 'bottom': 549, 'left': 19, 'right': 341, 'width': 322, 'height': 46}, 'tree': {'top': 102, 'bottom': 499, 'left': 19, 'right': 341, 'width': 322, 'height': 181.75, 'scroll': 102, 'overflowY': 'auto'}, 'bottom': {'text': '룬 강타', 'top': 484.90625, 'bottom': 497.90625, 'left': 159.046875, 'right': 200.953125, 'width': 41.90625, 'height': 13}, 'trunc': []}"
+  },
+  "360x640 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "320x568 skill active CTA visible + bottom accessible + trunc0": {
+   "ok": true,
+   "detail": "{'cta': {'top': 431, 'bottom': 477, 'left': 19, 'right': 301, 'width': 282, 'height': 46}, 'tree': {'top': 174, 'bottom': 427, 'left': 19, 'right': 301, 'width': 282, 'height': 109.75, 'scroll': 174, 'overflowY': 'auto'}, 'bottom': {'text': '룬 강타', 'top': 412.90625, 'bottom': 425.90625, 'left': 139.046875, 'right': 180.953125, 'width': 41.90625, 'height': 13}, 'trunc': []}"
+  },
+  "320x568 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "844x390 skill active CTA visible + bottom accessible + trunc0": {
+   "ok": true,
+   "detail": "{'cta': {'top': 279, 'bottom': 317, 'left': 19, 'right': 325.265625, 'width': 306.265625, 'height': 38}, 'tree': {'top': 80, 'bottom': 317, 'left': 333.265625, 'right': 825, 'width': 491.734375, 'height': 204, 'scroll': 80, 'overflowY': 'auto'}, 'bottom': {'text': '룬 강타', 'top': 302.65625, 'bottom': 315.65625, 'left': 558.171875, 'right': 600.078125, 'width': 41.90625, 'height': 13}, 'trunc': []}"
+  },
+  "844x390 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  }
+ }
+}
