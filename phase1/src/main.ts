@@ -3871,7 +3871,7 @@ class GameScene extends Phaser.Scene {
       const actives = SKILLS.filter(k => k.classId === this.save.classId);
       const passives = PASSIVES.filter(k => k.classId === this.save.classId);
       type Node = { id: string; name: string; kind: 'active' | 'passive' | 'awaken';
-        index: number; lv: number; max: number; locked: boolean; desc: string; meta: string; prereqText: string; effect: (lv: number) => string };
+        index: number; lv: number; max: number; locked: boolean; desc: string; meta: string; prereqText: string; prereqs: {kind:'active'|'passive';id:string;name:string;lv:number}[]; effect: (lv: number) => string };
       const prereqMissing = (kind: 'active' | 'passive', index: number) =>
         skillTreePrereqs(kind, index).some(pre => {
           const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
@@ -3882,6 +3882,11 @@ class GameScene extends Phaser.Scene {
           const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
           return def ? `${def.name} Lv.1 (현재 ${this.save.skillLevels[def.id] ?? 0})` : '';
         }).filter(Boolean).join(' · ');
+      const prereqList = (kind: 'active' | 'passive', index: number) =>
+        skillTreePrereqs(kind, index).map(pre => {
+          const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
+          return def ? { kind: pre.kind, id: def.id, name: def.name, lv: this.save.skillLevels[def.id] ?? 0 } : null;
+        }).filter((x): x is {kind:'active'|'passive';id:string;name:string;lv:number} => !!x);
       const activeEffect = (i: number) => (lv: number) => {
         if (lv <= 0) return '미습득';
         const k = actives[i]; const scale = 1 + 0.18 * (lv - 1);
@@ -3905,14 +3910,14 @@ class GameScene extends Phaser.Scene {
         ? actives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'active', index: i,
             lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
             locked: prereqMissing('active', i) || (i === 3 && !this.save.advanced[this.save.classId]),
-            desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, prereqText: [prereqText('active', i), i === 3 && !this.save.advanced[this.save.classId] ? '1차 전직 필요' : ''].filter(Boolean).join(' · '), effect: activeEffect(i) }))
+            desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, prereqText: [prereqText('active', i), i === 3 && !this.save.advanced[this.save.classId] ? '1차 전직 필요' : ''].filter(Boolean).join(' · '), prereqs: prereqList('active', i), effect: activeEffect(i) }))
         : this.skillKind === 'passive'
         ? passives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'passive', index: i,
             lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
-            locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', prereqText: prereqText('passive', i), effect: passiveEffect(i) }))
+            locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', prereqText: prereqText('passive', i), prereqs: prereqList('passive', i), effect: passiveEffect(i) }))
         : AWAKEN_NODES.map((n, i): Node => ({ id: n.id, name: n.name, kind: 'awaken', index: i,
             lv: Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), max: n.maxRank,
-            locked: this.save.level < n.unlockLevel, desc: '별빛 각성 노드', meta: `각성 · Lv.${n.unlockLevel}+ 해금`, prereqText: `캐릭터 Lv.${n.unlockLevel} 필요 (현재 Lv.${this.save.level})`,
+            locked: this.save.level < n.unlockLevel, desc: '별빛 각성 노드', meta: `각성 · Lv.${n.unlockLevel}+ 해금`, prereqText: `캐릭터 Lv.${n.unlockLevel} 필요 (현재 Lv.${this.save.level})`, prereqs: [],
             effect: (lv: number) => lv <= 0 ? `Lv.${n.unlockLevel} 해금`
               : [n.hpPct ? `체력 +${Math.round(n.hpPct * lv * 100)}%` : '',
                  n.atkPct ? `공격 +${(n.atkPct * lv * 100).toFixed(1)}%` : '',
@@ -3984,7 +3989,7 @@ class GameScene extends Phaser.Scene {
         : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
         : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
       body = `<div class="skillSubtabs" role="tablist" aria-label="스킬 분류">${subtabs}</div>
-        <div class="skillOneLine" title="${sel.name} ${sel.lv}/${sel.max}"><b>${sel.name} ${sel.lv}/${sel.max}</b><span>${sel.locked && sel.lv < 1 && sel.prereqText ? `<span class="prereqNeed">선행 필요: ${sel.prereqText}</span> · ` : sel.prereqText ? `선행: ${sel.prereqText} · ` : ''}현재 ${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}${sel.lv < sel.max ? ` ▸ 다음 ${sel.effect(sel.lv + 1)}` : ''}</span></div>
+        <div class="skillOneLine" title="${sel.name} ${sel.lv}/${sel.max}"><b>${sel.name} ${sel.lv}/${sel.max}</b><span>${sel.prereqs.length ? `${sel.locked && sel.lv < 1 ? '선행 필요' : '선행'} ${sel.prereqs.map(pre => `<button class="prereqChip" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}">${pre.kind === 'active' ? '액티브' : '패시브'} ${pre.name} Lv.1 (현재 ${pre.lv})</button>`).join(' ')} · ` : sel.prereqText ? `<span class="prereqNeed">선행 필요: ${sel.prereqText}</span> · ` : ''}현재 ${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}${sel.lv < sel.max ? ` ▸ 다음 ${sel.effect(sel.lv + 1)}` : ''}</span></div>
         <div class="treeWrap conceptTree ${this.skillKind}" id="treeWrap"><span class="spChip treeSpChip">SP ${pts.available} / ${pts.total}</span><div class="treeCanvas">${tierRail}
           <svg class="treeEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
           ${nodeHtml}</div></div>
@@ -4035,6 +4040,14 @@ class GameScene extends Phaser.Scene {
     }
     const skillReset = document.getElementById('skillReset');
     if (skillReset) skillReset.onclick = () => this.resetSkills();
+    document.querySelectorAll('[data-prereq-id]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        const el = b as HTMLElement;
+        this.skillKind = el.dataset.prereqKind as 'active' | 'passive';
+        this.skillSel = el.dataset.prereqId ?? null;
+        this.showHeroPanel();
+      };
+    });
     const skillDetail = document.getElementById('skillDetailBtn');
     if (skillDetail) skillDetail.onclick = () => {
       const actives2 = SKILLS.filter(k => k.classId === this.save.classId);
