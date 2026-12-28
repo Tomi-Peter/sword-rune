@@ -158,3 +158,60 @@
 #modal .heroG3 button.g3-gear{background:none!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
 
 #modal .heroG3 .gear .slotName{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
+
+/* Character skill concept 2026-12-28: user attachments 3 + G2 mockup refs.
+   Cream parchment tree, top detail card, tier rail, connectors, bottom CTA.
+   Real data/function/save unchanged; B안 PNG icons only. */
+.heroG3 .conceptHead{flex-basis:44px}
+.heroG3 .conceptHead .spChip{font-size:13px;padding:6px 12px}
+.heroG3 .skillDetailCard{flex:0 0 68px;display:flex;align-items:center;gap:10px;margin-top:6px;padding:6px 10px;background:linear-gradient(180deg,#fffef7,#fbf0d2);border:1.5px solid #c9a24d;border-radius:14px;box-shadow:inset 0 1px 0 #fff}
+.heroG3 .detailIcon{position:relative;flex:0 0 52px;width:52px;height:52px;border-radius:12px;background:linear-gradient(145deg,#2c3d66,#16233f);border:2px solid #b98a2e;display:grid;place-items:center}
+.heroG3 .detailIcon img{width:46px;height:46px;object-fit:contain}
+.heroG3 .detailIcon .rank{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);background:#16233f;color:#fff;border-radius:999px;font-size:10px;font-weight:900;line-height:15px;padding:0 7px;white-space:nowrap}
+.heroG3 .detailText{min-width:0;display:flex;flex-direction:column;gap:4px}
+.heroG3 .detailTitle{display:flex;align-items:baseline;gap:7px;white-space:nowrap;overflow:hidden}
+.heroG3 .detailTitle b{font-size:17px;font-weight:900;color:#3d2c08}
+.heroG3 .detailTitle small{font-size:11.5px;font-weight:800;color:#7a5c1e;overflow:hidden;text-overflow:ellipsis}
+.heroG3 .conceptTree{flex:1 1 auto;min-height:0;overflow:hidden;margin-top:6px;background:radial-gradient(circle at 50% 42%,#fffaf0,#f7ecd2 78%);border:1.5px solid rgba(185,138,46,.55);border-radius:14px;position:relative}
+.heroG3 .treeEdges{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.heroG3 .treeEdges line{stroke:#b98a2e;stroke-width:.55;vector-effect:non-scaling-stroke}
+.heroG3 .treeEdges line.dash{stroke:#b8a67e;stroke-dasharray:2 2}
+.heroG3 .tierLabel{position:absolute;left:9px;transform:translateY(-50%);z-index:1;font-size:11px;font-weight:900;color:#a68a55;white-space:nowrap}
+#modal .heroG3 button.conceptNode{position:absolute;z-index:2;transform:translate(-50%,-50%);width:64px;min-height:44px;background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:1px;color:#4a3510}
+.heroG3 .conceptNode .iconBox{position:relative;width:56px;height:56px;border-radius:14px;border:2px solid #b98a2e;background:linear-gradient(145deg,#6b4a1f,#3d2c08);display:grid;place-items:center;box-shadow:0 2px 5px rgba(90,67,16,.25)}
+.heroG3 .conceptNode.learned .iconBox{background:linear-gradient(145deg,#31497c,#16233f)}
+.heroG3 .conceptNode.maxed .iconBox{background:linear-gradient(145deg,#7a5518,#4a3510)}
+.heroG3 .conceptNode.locked .iconBox{background:linear-gradient(145deg,#d8d8d8,#bdbdbd);border-color:#9a9a9a}
+.heroG3 .conceptNode img{width:50px;height:50px;object-fit:contain;display:block}
+.heroG3 .conceptNode.locked img{filter:grayscale(1);opacity:.72}
+.heroG3 .conceptNode .rank{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);z-index:3;background:#16233f;color:#fff;border-radius:999px;font-size:10.5px;font-weight:900;line-height:16px;padding:0 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.heroG3 .conceptNode.locked .rank{background:#555}
+.heroG3 .conceptNode .nodeName{margin-top:11px;font-size:11px;font-weight:900;line-height:14px;color:#4a3510;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
+.heroG3 .conceptNode .maxRibbon{top:-8px;right:-9px;font-size:9.5px;padding:1px 5px;border-radius:999px}
+#modal .heroG3 button.conceptNode.sel .iconBox{box-shadow:0 0 0 3px #fff8e6,0 0 0 6px #e9b949}
+.heroG3 .conceptBottom{flex:0 0 52px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:8px;margin-top:6px}
+.heroG3 .conceptBottom .g3Btn{height:52px;font-size:15px;font-weight:900}
+@media (max-height:700px){
+ .heroG3 .skillDetailCard{flex-basis:56px}.heroG3 .detailIcon{flex-basis:44px;width:44px;height:44px}
+ .heroG3 .detailIcon img{width:39px;height:39px}.heroG3 .conceptNode .iconBox{width:46px;height:46px}
+ .heroG3 .conceptNode img{width:41px;height:41px}.heroG3 .conceptNode .nodeName{font-size:10px;margin-top:7px}
+ .heroG3 .conceptBottom{flex-basis:44px}.heroG3 .conceptBottom .g3Btn{height:44px}
+}
+
+.heroG3 .treeCanvas{position:relative;height:100%}
+.heroG3 .conceptTree.passive{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.heroG3 .conceptTree.passive .treeCanvas{height:600px;min-height:100%}
+.heroG3 .conceptTree.passive .conceptNode{width:72px}
+.heroG3 .conceptTree.passive .iconBox{width:56px;height:56px}
+.heroG3 .conceptTree.passive .conceptNode img{width:50px;height:50px}
+.heroG3 .conceptTree.passive .nodeName{font-size:10.5px;max-width:62px;padding:0 3px}
+.heroG3 .conceptTree .tierLabel{left:6px;font-size:10.5px}
+
+@media (max-height:700px){
+ .heroG3 .g3Body{overflow-y:auto}
+ .heroG3 .conceptTree{flex:0 0 340px;min-height:340px}
+ .heroG3 .skillDetailCard{flex-basis:52px}
+}
+.heroG3 .conceptNode .iconBox{flex:0 0 56px}
+.heroG3 .conceptTree.passive .iconBox{flex-basis:56px}
+.heroG3 .conceptNode .nodeName{background:rgba(255,250,235,.92);border-radius:999px;padding:0 5px}
