@@ -6,7 +6,7 @@ class PublicIdentityTests(unittest.TestCase):
         self.source="1"*40
         self.package="2"*40
         self.manifest={"environment":"QA","sourceCommit":self.source,"commit":self.package,"saveNamespace":"sword-rune-qa"}
-        self.html=f"const SR_BASE = 'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/{self.source}/phase1/qa/integrated/';".encode()
+        self.html=f"const SR_BASE = 'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/{self.package}/phase1/qa/integrated/';".encode()
         self.digest=public_qa.digest(self.html)
 
     def check(self,manifest=None,html=None,source=None,package=None,digest=None):
@@ -19,7 +19,7 @@ class PublicIdentityTests(unittest.TestCase):
         self.assertIn("QA manifest sourceCommit != tested source SHA",self.check(manifest={**self.manifest,"sourceCommit":"3"*40}))
 
     def test_loader_mismatch_even_if_manifest_new(self):
-        self.assertTrue(any("Pinned loader" in e for e in self.check(html=self.html.replace(self.source.encode(),b"3"*40))))
+        self.assertTrue(any("Pinned loader" in e for e in self.check(html=self.html.replace(self.package.encode(),b"3"*40))))
 
     def test_changed_package_bytes(self):
         self.assertIn("Published index bytes differ from tested package",self.check(html=self.html+b"changed"))

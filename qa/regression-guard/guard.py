@@ -157,8 +157,6 @@ def inspect_image(page,selector,count,errors):
 
 def boot(page,url):
     t=time.monotonic()
-    if "127.0.0.1" in url or "localhost" in url:
-        url=url+("&" if "?" in url else "?")+"qa=1"
     page.goto(url,wait_until="domcontentloaded",timeout=30000)
     page.locator("#titleStart").wait_for(state="visible",timeout=30000)
     page.wait_for_function("""() => {

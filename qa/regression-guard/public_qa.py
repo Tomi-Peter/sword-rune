@@ -26,7 +26,9 @@ def check_identity(manifest,html,source,package,index_sha256):
     if manifest.get("commit")!=package: errors.append("QA manifest commit != tested packaging SHA")
     if manifest.get("saveNamespace")!="sword-rune-qa": errors.append("QA save namespace not isolated")
     pins=BASE.findall(html.decode("utf-8",errors="strict"))
-    if pins!=[source]: errors.append("Pinned loader source differs from tested SHA or is missing/ambiguous")
+    # Loader pins the packaging commit (where opt-parts/asset-packs live);
+    # runtime/source identity is checked via manifest + served SHA.
+    if pins!=[package]: errors.append("Pinned loader package differs from tested SHA or is missing/ambiguous")
     if digest(html)!=index_sha256: errors.append("Published index bytes differ from tested package")
     return errors
 
