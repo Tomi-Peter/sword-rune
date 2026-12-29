@@ -5,11 +5,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: sword-rune-regression-${{ github.event_name }}-${{ github.ref }}-e719995fa9680ff1914356e95677068aadd1a56a
+  group: sword-rune-regression-${{ github.event_name }}-${{ github.ref }}-f3a16cdfb40033942c28386d4b194ac3ea78638c
   cancel-in-progress: false
 env:
   GUARD_SHA: ${{ github.event.pull_request.head.sha }}
-  CANDIDATE_SHA: e719995fa9680ff1914356e95677068aadd1a56a
+  CANDIDATE_SHA: f3a16cdfb40033942c28386d4b194ac3ea78638c
   RESULT_SCOPE: CANDIDATE_SHA_PULL_REQUEST
 jobs:
   regression-guard:
