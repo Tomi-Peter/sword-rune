@@ -28,6 +28,16 @@ def sha256(path):
 def finite_number(n):
     return isinstance(n,(float,int)) and not isinstance(n,bool) and math.isfinite(n)
 
+def rect_overlap_area(a,b):
+    """Intersection area of two {top,bottom,left,right} rects (0 = no overlap)."""
+    x=max(0.0,min(a["right"],b["right"])-max(a["left"],b["left"]))
+    y=max(0.0,min(a["bottom"],b["bottom"])-max(a["top"],b["top"]))
+    return x*y
+
+def rect_fully_inside(inner,outer,tol=1.0):
+    return (inner["left"]>=outer["left"]-tol and inner["right"]<=outer["right"]+tol
+            and inner["top"]>=outer["top"]-tol and inner["bottom"]<=outer["bottom"]+tol)
+
 def diff_ratio(a,b,box=None):
     from PIL import Image, ImageChops
     with Image.open(a) as ai, Image.open(b) as bi:
@@ -207,6 +217,114 @@ def bounds(page,errors):
             if not box or box["width"]<43.5 or box["height"]<43.5:
                 errors.append(f"nav[{i}] touch target under 44 CSS px")
 
+LAYOUT_JS = """(sel) => {
+  const n=document.querySelector(sel); if(!n) return {missing:true};
+  const rect=e=>{const r=e.getBoundingClientRect();
+    return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,w:r.width,h:r.height};};
+  let scroller=null,p=n.parentElement;
+  while(p){const cs=getComputedStyle(p);
+    if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight+1){scroller=p;break;}
+    p=p.parentElement;}
+  const r=rect(n),cx=r.left+r.w/2,cy=r.top+r.h/2;
+  const hit=(cx>=0&&cy>=0&&cx<innerWidth&&cy<innerHeight)?document.elementFromPoint(cx,cy):null;
+  return {rect:r,hitSelf:!!hit&&(hit===n||n.contains(hit)),
+    hitTag:hit?(hit.id||hit.className||hit.tagName):null,
+    inViewport:r.top>=-1&&r.bottom<=innerHeight+1&&r.left>=-1&&r.right<=innerWidth+1,
+    scroller:scroller?{rect:rect(scroller),scrollH:scroller.scrollHeight,
+      clientH:scroller.clientHeight,scrollTop:scroller.scrollTop}:null};
+}"""
+
+def check_settings_layout(page,errors):
+    """Patch-notes button below the modal scroll fold is normal scrolling only
+    if scrolling makes it fully visible inside the modal body and clickable.
+    Still clipped after scroll, or hit intercepted, is a layout defect."""
+    btn=page.locator("#patchNotesOpen")
+    if btn.count()!=1:
+        errors.append(f"patchNotesOpen count {btn.count()} != 1"); return
+    before=page.evaluate(LAYOUT_JS,"#patchNotesOpen")
+    btn.scroll_into_view_if_needed(timeout=4000); page.wait_for_timeout(200)
+    after=page.evaluate(LAYOUT_JS,"#patchNotesOpen")
+    if after.get("missing"):
+        errors.append("patchNotesOpen missing after scroll"); return
+    sc=after.get("scroller")
+    if sc and not rect_fully_inside(after["rect"],sc["rect"]):
+        errors.append(f"settings patch button still clipped by modal fold after scroll: "
+                      f"btn={after['rect']} modalBody={sc['rect']} scrollTop={sc['scrollTop']}")
+    if not after["inViewport"] or not after["hitSelf"]:
+        errors.append(f"settings patch button not clickable after scroll: {after}")
+
+def check_skill_layout(page,errors):
+    """Skill nodes crossing the tree scroll boundary are normal only if every
+    node can be scrolled fully into the tree viewport (top row at scrollTop=0,
+    bottom row at max scroll) and no node name is permanently clipped."""
+    info=page.evaluate("""()=>{
+      const nodes=[...document.querySelectorAll('[data-skill-node]')];
+      let sc=null,p=nodes[0]?.parentElement;
+      while(p){const cs=getComputedStyle(p);
+        if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight+1){sc=p;break;}
+        p=p.parentElement;}
+      if(!sc||!nodes.length) return {missing:true,count:nodes.length};
+      const rect=e=>{const r=e.getBoundingClientRect();
+        return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,w:r.width,h:r.height,
+          text:(e.innerText||'').replace(/\\n/g,' ').slice(0,40)};};
+      const saved=sc.scrollTop;
+      const nameClipped=nodes.filter(n=>{const e=n.querySelector('[class*=name]')||n;
+        return e.scrollWidth>e.clientWidth+1;}).length;
+      sc.scrollTop=0;
+      const sr=rect(sc);
+      const topClipped=nodes.map(rect).filter(r=>r.top<sr.top-1&&r.bottom>sr.top);
+      sc.scrollTop=sc.scrollHeight;
+      const sr2=rect(sc);
+      const bottomClipped=nodes.map(rect).filter(r=>r.bottom>sr2.bottom+1&&r.top<sr2.bottom);
+      sc.scrollTop=saved;
+      return {count:nodes.length,scrollH:sc.scrollHeight,clientH:sc.clientHeight,
+        nameClipped,topClipped,bottomClipped};
+    }""")
+    if info.get("missing"):
+        errors.append(f"skill tree scroller/nodes missing: {info}"); return
+    if info["nameClipped"]:
+        errors.append(f"skill node names permanently clipped: {info['nameClipped']}")
+    if info["topClipped"]:
+        errors.append(f"skill nodes clipped at tree top even at scrollTop=0: {info['topClipped']}")
+    if info["bottomClipped"]:
+        errors.append(f"skill nodes clipped at tree bottom even at max scroll: {info['bottomClipped']}")
+
+def check_party_layout(page,errors):
+    """Party label vs stance buttons: real overlap is rect intersection > 0
+    or a button whose center hit-test lands on another element. Inline
+    proximity inside the same paragraph is not overlap."""
+    info=page.evaluate("""()=>{
+      const rect=e=>{const r=e.getBoundingClientRect();
+        return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,w:r.width,h:r.height};};
+      let label=null;
+      const walker=document.createTreeWalker(document.querySelector('#modalBody'),NodeFilter.SHOW_TEXT);
+      while(walker.nextNode()){const t=walker.currentNode;
+        if(/파티/.test(t.textContent)){const rg=document.createRange();rg.selectNodeContents(t);
+          label={text:t.textContent.trim(),...rect(rg)};break;}}
+      const btns=[...document.querySelectorAll('#modalBody button')]
+        .filter(b=>/균형|공격|지원/.test(b.innerText||''))
+        .map(b=>{const r=rect(b);
+          const hit=document.elementFromPoint(r.left+r.w/2,r.top+r.h/2);
+          return {text:(b.innerText||'').trim(),...r,
+            hitSelf:!!hit&&(hit===b||b.contains(hit)),
+            hitTag:hit?(hit.id||hit.className||hit.tagName):null};});
+      return {label,buttons:btns};
+    }""")
+    btns=info.get("buttons") or []
+    if len(btns)!=3:
+        errors.append(f"party stance buttons: {len(btns)} != 3"); return
+    label=info.get("label")
+    if label:
+        for b in btns:
+            area=rect_overlap_area(label,b)
+            if area>0: errors.append(f"party label overlaps {b['text']}: {area:.1f}px2")
+    for i,a in enumerate(btns):
+        for b in btns[i+1:]:
+            area=rect_overlap_area(a,b)
+            if area>0: errors.append(f"party buttons overlap {a['text']}/{b['text']}: {area:.1f}px2")
+        if not a["hitSelf"]:
+            errors.append(f"party button {a['text']} hit intercepted by {a['hitTag']}")
+
 def capture(page,out,case,errors,**extra):
     path=out/(case+".png")
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -335,6 +453,7 @@ def run_browser(url,out,sha,published=False,runtime_sha=None):
                     kinds=set(nodes.evaluate_all("ns=>ns.map(n=>n.dataset.kind)"))
                     if nodes.count()!=30 or kinds!={"active","passive","awaken"}:
                         errs.append(f"Expected 30 unified active/passive/awakening nodes, found {nodes.count()}, {sorted(kinds)}")
+                    check_skill_layout(page,errs)
                 screen("skill",lambda:(modal(page,"hero"),page.locator('[data-tab=skill]').click(timeout=4000,no_wait_after=True)),check_skill)
                 def check_bag(errs):
                     # Bag icons load lazily (core-6..12 after entry); wait for
@@ -357,8 +476,9 @@ def run_browser(url,out,sha,published=False,runtime_sha=None):
                       g.grant({items:inv}); }""")
                     modal(page,"bag"); page.wait_for_timeout(600)
                 screen("bag",open_bag,check_bag)
-                for menu in ("party","quest","settings"):
-                    screen(menu,lambda menu=menu:modal(page,menu))
+                screen("party",lambda:modal(page,"party"),lambda errs:check_party_layout(page,errs))
+                screen("quest",lambda:modal(page,"quest"))
+                screen("settings",lambda:modal(page,"settings"),lambda errs:check_settings_layout(page,errs))
                 def open_patch():
                     # At 320x568 the button sits below the modal scroll fold;
                     # scroll it into view first (same as promotion buttons)

@@ -42,6 +42,17 @@ class GuardTests(unittest.TestCase):
             errors=guard.validate_report(self.baseline,{"candidate_sha":"a"*40,"cases":{}},Path(d),"a"*40)
         self.assertEqual(sum("NOT_TESTED (3 real samples" in e for e in errors),3)
 
+    def test_layout_overlap_and_clip_geometry(self):
+        label={"top":282.5,"bottom":302.5,"left":19,"right":47.6}
+        button={"top":271,"bottom":315,"left":96.1,"right":168.1}
+        self.assertEqual(guard.rect_overlap_area(label,button),0)
+        self.assertGreater(guard.rect_overlap_area(label,{**button,"left":40}),0)
+        modal={"top":106.25,"bottom":483,"left":11,"right":309}
+        below_fold={"top":446.2,"bottom":490.2,"left":221,"right":293}
+        after_scroll={"top":439.2,"bottom":483.2,"left":221,"right":293}
+        self.assertFalse(guard.rect_fully_inside(below_fold,modal))
+        self.assertTrue(guard.rect_fully_inside(after_scroll,modal))
+
     def test_detect_markup_without_art(self):
         # Synthetic known regression: image validator must reject a white 1px placeholder.
         from playwright.sync_api import sync_playwright
