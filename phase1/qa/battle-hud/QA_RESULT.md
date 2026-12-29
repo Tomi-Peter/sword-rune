@@ -40,3 +40,9 @@
 - H05/H06/그림자: 이름표 머리 위 앵커·그림자 alpha 동기화·전투 버튼 46px 공통 토큰 기존 PASS 유지.
 - 검증: tsc PASS, 단위 108/108 PASS, Vite build(r138) PASS, 헤드리스 360x674/360x730/390x844 overflowX 0, page error 0, 지역 Lv.1–10 유지. 캡처 after-a-*.png(로컬 B-asset 팩 미서빙 흰 박스는 후보 무관), 실측 after-a-qa.json.
 - NOT_TESTED: 실기기, ChatGPT 재검증, Design Freeze, Actions. 승인 전 병합·배포 금지.
+
+## Pretendard candidate (2026-12-29)
+- Profile name 12.5px/600, profile box 148x70 (360w) preserved; tokens --sr-weight-title 700 / hud 600 / body 400, line tokens.
+- Font: Pretendard Variable dynamic subset CDN, document.fonts.check true, title ready ~2.2s local headless.
+- 360x674/360x730/390x844: title/adventure/character/bag/companion/quest/settings/battle captures pretendard-*-<viewport>.png, before before-pretendard-<viewport>.png; overflowX 0, clipped [], pageErrors [].
+- tsc PASS, vite build r138 PASS, unit 108/108 PASS. Real device/ChatGPT/Actions NOT_TESTED. No merge/deploy.
