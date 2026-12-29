@@ -263,9 +263,13 @@ function setTitleError(): void {
     err.textContent = `에셋 로딩에 실패했습니다 (${titleLoadFailures}개). 네트워크를 확인한 뒤 다시 시도해 주세요.`;
   }
 }
+// Candidate identity: when served from a pinned-commit URL (raw.githack
+// .../<40-hex>/phase1/qa/integrated/execution.html) the runtime commit is
+// that head SHA, so loader/runtime/head identity match exactly.
+const RUNTIME_COMMIT = location.pathname.match(/\/([0-9a-f]{40})\//)?.[1] ?? __BUILD_COMMIT__;
 {
   const ver = document.getElementById('titleVersion');
-  if (ver) ver.textContent = __QA_BUILD__ ? `QA · ${currentPatchVersion()} · ${__BUILD_COMMIT__.slice(0,7)}` : currentPatchVersion();
+  if (ver) ver.textContent = __QA_BUILD__ ? `QA · ${currentPatchVersion()} · ${RUNTIME_COMMIT.slice(0,7)}` : currentPatchVersion();
   setTitleLoading(0);
 }
 
@@ -438,7 +442,7 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
 // it instead of overwriting (no rollback). IDB writes are transaction-tracked.
 const IS_QA = __QA_BUILD__ || /(^|\/)qa(\/|$)/.test(location.pathname);
 (window as unknown as { __SR_BUILD__?: unknown }).__SR_BUILD__ =
-  { commit: __BUILD_COMMIT__, qa: IS_QA, patch: currentPatchVersion() };
+  { commit: RUNTIME_COMMIT, qa: IS_QA, patch: currentPatchVersion() };
 const LS_KEY = IS_QA ? 'sword-rune-qa-save-v1' : 'sword-rune-save-v1';
 const TAB_ID = `tab-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 let lastIdbWrite: Promise<boolean> = Promise.resolve(true);
@@ -1345,7 +1349,7 @@ class GameScene extends Phaser.Scene {
       // R07: neighbour backgrounds prefetch immediately (priority
       // queue), enemy packs keep the delayed prefetch.
       this.loadWorldRegion(next.id);
-      window.setTimeout(() => this.loadRegionEnemies(next.id, false), 1200);
+      window.setTimeout(() => this.loadRegionEnemies(next.id, false), 8000);
     }
   }
   // r129: B안 world art per region. Legacy art shows first; when the
@@ -1989,7 +1993,7 @@ class GameScene extends Phaser.Scene {
       const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
       if (idle) idle(() => { void loadSkillIcons(); });
       else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
-      window.setTimeout(() => { void loadBAssetPack('core'); }, 1500);
+      window.setTimeout(() => { void loadBAssetPack('core'); }, 8000); // menu packs: on-demand first, idle prefetch later
     };
     // Essential HUD art (core-1..5) started downloading at boot in
     // parallel and swaps in on arrival (applyBAssetDom). Entry is NOT
@@ -2968,7 +2972,14 @@ class GameScene extends Phaser.Scene {
       // title art assigned at module load (r98)
       if (new URLSearchParams(location.search).get('qa') === '1') { title.style.display = 'none'; document.body.classList.remove('title-on'); }
       const start = document.getElementById('titleStart');
-      if (start) start.onclick = () => {
+      if (start) start.onclick = async () => {
+        // Entry gate: essential HUD lite pack must be decoded so the first
+        // field frame has zero missing HUD/currency/nav art (no placeholder).
+        const ok = await loadHudLitePack();
+        if (!ok) { setTitleError(); return; }
+        const imgs = [...document.querySelectorAll<HTMLImageElement>(
+          '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
+        await Promise.all(imgs.map(i => i.decode().catch(() => undefined)));
         sfx.ensure(); sfx.startBgm(); sfx.quest();
         title.classList.add('hide'); document.body.classList.remove('title-on');
         window.setTimeout(() => { title.style.display = 'none'; }, 600);
@@ -2997,7 +3008,7 @@ class GameScene extends Phaser.Scene {
         document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b === btn));
         if (nav === 'explore') this.hideModal();
         else if (nav === 'hero') this.showHeroPanel();
-        else if (nav === 'bag') this.showBagPanel();
+        else if (nav === 'bag') { void loadBAssetPack('core').then(() => applyBAssetDom()); this.showBagPanel(); }
         else if (nav === 'party') this.showPartyPanel();
         else if (nav === 'quest') { if (this.questTab === 'travel') this.questTab = 'main'; this.showQuestPanel(); }
         else if (nav === 'settings') this.showSettingsPanel();

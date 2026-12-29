@@ -69,12 +69,22 @@ export function bPackCandidates(file: string): string[] {
   // document <base> (production root) and escapes /sword-rune/ entirely.
   const prod = new URL(`../assets-b/${file}?v=130`, location.href).href;
   // QA-only packs (core-11/12 staff/bow) ship under qa/assets-b/.
-  return /^(core-1[12]|hud-.*)\.js$/.test(file) ? [local, prod] : [prod, local];
+  // Lite packs ship with the candidate (qa/integrated/assets-b, qa/assets-b);
+  // never fall back to production originals (duplicate download / masking).
+  return /^(lite-|hud-).*\.js$/.test(file) ? [local] : [prod, local];
 }
 const loadedPackFiles = new Set<string>();
 let hudLitePromise: Promise<boolean> | null = null;
 export function loadHudLitePack(): Promise<boolean> {
   if (hudLitePromise) return hudLitePromise;
+  // Execution loader may have already fetched+executed the lite pack.
+  const pre = registry(); const lite0 = liteRegistry();
+  for (const k of LITE_KEYS) if (pre[k]) lite0[k] = pre[k];
+  if (Object.keys(lite0).length === LITE_KEYS.size) {
+    applyBAssetDom();
+    hudLitePromise = Promise.resolve(true);
+    return hudLitePromise;
+  }
   hudLitePromise = new Promise<boolean>((resolve) => {
     const script = document.createElement('script');
     const timer = window.setTimeout(() => resolve(false), 30000);
@@ -103,8 +113,7 @@ export function loadBAssetPack(name: string): Promise<boolean> {
   if (existing) return existing;
   // Essential-first: HUD/nav/currency art lives in core-1..5; bag icons
   // (core-6..10) are non-essential and load lazily after entry.
-  const all = name === 'core-essential' ? ['hud-menu-extra.js']
-    : name === 'core' ? ['hud-menu-extra.js', ...(B_ASSET_PACKS.core ?? []).slice(5)]
+  const all = name === 'core-essential' ? []
     : (B_ASSET_PACKS[name] ?? []);
   const files = all.filter((f) => !loadedPackFiles.has(f));
   const promise = Promise.all(files.map((file) => new Promise<boolean>((resolve) => {
