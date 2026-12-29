@@ -292,3 +292,17 @@
 .companion-upgrade-stats>:nth-child(4n+1){text-align:left}
 .companion-upgrade-stats .upgrade-label{font-size:10px;color:var(--sr-ui-muted);font-weight:700}
 .upgrade-gain{color:#236e4f}.upgrade-shortfall{color:#a33b32;font-size:11px;font-weight:800}
+/* User-requested narrow right gutter: keep 5 columns and native vertical scrollbar. */
+.bag-modal .bag-grid{padding-inline-end:6px;box-sizing:border-box;min-width:0}
+/* D10: four challenge cards fill available body; no hidden-overflow trick. */
+.challenge-modal .body{display:grid;grid-template-rows:repeat(4,minmax(72px,1fr));gap:4px;padding:0 1px}
+.challenge-modal .challenge-card{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(76px,27%);gap:5px;align-items:center;min-height:0;padding:4px 5px}
+.challenge-modal .challenge-card>img{width:100%;height:min(68px,100%);max-height:100%;object-fit:contain}
+.challenge-modal .challenge-copy{min-width:0;display:grid;gap:3px;align-content:center}
+.challenge-modal .challenge-heading{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.challenge-modal .challenge-heading h3{font-size:13px;line-height:16px;margin:0}
+.challenge-modal .challenge-heading .tag{font-size:9.5px;line-height:12px;padding:1px 4px}
+.challenge-modal .challenge-copy .small{font-size:11px;line-height:14px;overflow-wrap:anywhere}
+.challenge-modal .challenge-card .btn{height:44px;min-width:44px;font-size:11px;padding:2px 3px;white-space:normal}
+@media(max-height:620px) and (orientation:portrait){.challenge-modal .challenge-card{grid-template-columns:44px minmax(0,1fr) minmax(76px,27%);padding:3px 4px}.challenge-modal .challenge-card>img{height:52px}}
+@media(orientation:landscape){.challenge-modal .body{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(65px,1fr));gap:3px}.challenge-modal .challenge-card{grid-template-columns:44px minmax(0,1fr) minmax(76px,27%);padding:3px 4px}.challenge-modal .challenge-card>img{height:52px}}
