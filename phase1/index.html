@@ -647,9 +647,9 @@
   <div id="goldPill"></div>
   <canvas id="minimap" width="376" height="376"></canvas>
   <div id="regionLabel">새벽 마을</div>
-  <button id="autoHuntHud" aria-pressed="false">자동사냥 OFF</button>
 </div>
 
+<button id="autoHuntHud" aria-pressed="false">자동사냥 OFF</button>
 <div class="hud" id="toast"></div>
 <div class="hud" id="fpsMeter">60 FPS</div>
 
@@ -2391,4 +2391,18 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 #power{position:static;display:block;margin:2px 0 0 1px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:11px;line-height:1.2;font-weight:900;color:#ffe9b0;white-space:nowrap}
 @media (max-width:380px){#profileInfo{height:70px}}
 @media (orientation:landscape) and (max-height:500px){#profileInfo{height:70px}}
+</style>
+<style>
+/* PR22 real-device FAIL fix: edge margin guaranteed by common token.
+   Auto-hunt circle was clipped at the left screen edge and its label
+   overflowed the 46px circle; pin left/right HUD to --sr-battle-edge
+   (8px + safe-area) and fit the label inside the circle. */
+:root{--sr-battle-edge:8px}
+#autoHuntHud{left:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-left)));
+  right:auto;margin:0;box-sizing:border-box;padding:0 2px;
+  font-size:10px;line-height:1.15;letter-spacing:-.5px;word-break:keep-all;overflow:visible}
+#battleLeft{left:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-left)))}
+#battleBtns{right:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-right)))}
+#profile{left:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-left)))}
+#topRight{right:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-right)))}
 </style>

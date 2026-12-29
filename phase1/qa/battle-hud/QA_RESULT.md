@@ -26,3 +26,9 @@
 - H06 자동사냥·배속·도망·스킬·물약 46px 원형, 좌우 edge 8px, gap 8px, 공통 border/shadow 토큰.
 - H02 다음 차례 margin-top 0, 아이콘 바로 아래 배치, 패널 padding 축소.
 - NOT_TESTED: 실기기, ChatGPT 재검증, Design Freeze. 승인 전 병합·배포 금지.
+
+## PR22 실기기 캡처 FAIL 수정 (자동사냥 잘림·이름표 겹침)
+- 전: 자동사냥 원형 버튼이 왼쪽 화면 밖으로 잘리고 글자가 원 밖으로 넘침. 등대 수호자 이름표가 발밑(y+4)에 있어 캐릭터와 겹침.
+- 후: 자동사냥 버튼을 #topRight 밖 body 직속 fixed로 이동, 공통 토큰 --sr-battle-edge(8px+safe-area)로 좌우 HUD 여백 보장, 글자 10px로 원 안에 맞춤. 몬스터·보스 이름표를 스프라이트 머리 위(y-h*0.88-28)로 이동.
+- 검증: tsc PASS, 단위 108/108 PASS, Vite build PASS. 헤드리스 360x674/360x730/390x844 자동사냥 rect x=8 w=46 h=46, overflowX 0, page error 0.
+- NOT_TESTED: 실기기, ChatGPT 재검증, Design Freeze. 승인 전 병합·배포 금지.

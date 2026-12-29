@@ -1556,7 +1556,11 @@ class GameScene extends Phaser.Scene {
     sprite.setData('isPoi', true); sprite.setData('poiKind', kind);
     sprite.setData('poiId', opts.id); sprite.setData('poiH', h);
     if (!monsterDef && opts.tint) sprite.setTint(opts.tint);
-    const lbl = this.addLabel(x, y + 4, label, kind === 'monster' || kind === 'boss' ? '#ffb3a3' : '#ffe9b0');
+    // Monster/boss nameplates sit above the sprite head (feet anchor y,
+    // sprite height h*0.88) so they never overlap the hero standing at
+    // the feet; other POI labels stay below the object.
+    const lblY = kind === 'monster' || kind === 'boss' ? y - Math.round(h * 0.88) - 28 : y + 4;
+    const lbl = this.addLabel(x, lblY, label, kind === 'monster' || kind === 'boss' ? '#ffb3a3' : '#ffe9b0');
     if (kind === 'monster' || kind === 'boss') {
       lbl.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
     }
