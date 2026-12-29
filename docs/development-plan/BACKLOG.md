@@ -97,10 +97,10 @@
 - [사용자 캡처 기반 가방 스크롤 QA 및 Muse 수정 절차](./qa/reports/QA_BAG_SCROLL_20261228.md): 목록 단독 스크롤, 장착·필터·정렬 및 하단 주요 버튼 가시성, 상세·동일 목록 스크롤 위치 유지. 기존 IMPLEMENTED 이력 및 별도 VFX 작업 유지; 시각 QA FAIL, 재현·수정·실기기 NOT_TESTED. 승인 전 배포 금지.
 
 ### 2026-12-28 — 동료·파티 UI B안 통일 및 강화 비용 회귀 조사
-- UI-002/004/006, QA-010/029/033: [동료 디자인·스크롤·상태 및 완료 기준](./qa/reports/QA_PARTY_B_DESIGN_20261228.md). GP-005 기능 및 승인 원본 보호. GP-007/QA-041: +428/+285 비용 지수 표기 및 경제 분석, 수치/세이브 변경 별도 승인. 사용자 화면 FAIL, 실제 재현·개선 NOT_TESTED. 기존 구현/배포 이력 유지.
+- UI-002/004/006, QA-010/029/033: [동료 디자인·스크롤·상태 및 완료 기준](./qa/reports/QA_PARTY_B_DESIGN_20261228.md). GP-005 기능 및 승인 원본 보호. GP-007/QA-041: +428/+285 비용 지수 표기 및 경제 분석, 수치/세이브 변경 별도 승인. 사용자 화면 FAIL, 실제 재현·개선 NOT_TESTED. 기존 구현/배포 이력 유지. 2026-12-30 [v5 수정 시안 및 브라우저 실측](https://github.com/Tomi-Peter/sword-rune/blob/efcd1d312c1b6439587780e07106bce06ae665ec/docs/development-plan/UI_REDESIGN_EXECUTION_PLAN_20261229.md) 등록: 시안 9해상도 무스크롤 확인, 디자인 승인 및 실제 구현/실기기/회귀 NOT_TESTED 유지.
 
 ### 2026-12-28 — 캐릭터 능력치 메뉴 B안 전체 너비 개선 (UI-002/004/006, P1)
-- [사용자 캡처·원인·시안/구현/완료 기준](./qa/reports/QA_CHARACTER_B_LAYOUT_20261228.md): 얼굴 가림, 오른쪽 카드 잘림, 장비/각성/보상 우측 몰림, 탭과 스크롤 분리. 기존 승인 에셋/수치/게임 기능 유지. QA-010/029/033 연계; 시각 FAIL·재현/구현 NOT_TESTED, 기존 이력 보존. 승인 전 운영 배포 금지.
+- [사용자 캡처·원인·시안/구현/완료 기준](./qa/reports/QA_CHARACTER_B_LAYOUT_20261228.md): 얼굴 가림, 오른쪽 카드 잘림, 장비/각성/보상 우측 몰림, 탭과 스크롤 분리. 기존 승인 에셋/수치/게임 기능 유지. QA-010/029/033 연계; 시각 FAIL·재현/구현 NOT_TESTED, 기존 이력 보존. 승인 전 운영 배포 금지. 2026-12-30 [v5 수정 시안 및 브라우저 실측](https://github.com/Tomi-Peter/sword-rune/blob/efcd1d312c1b6439587780e07106bce06ae665ec/docs/development-plan/UI_REDESIGN_EXECUTION_PLAN_20261229.md) 등록: 시안 9해상도 무스크롤 확인, 디자인 승인 및 실제 구현/실기기/회귀 NOT_TESTED 유지.
 
 ### 2026-12-28 — B안 UI 안정화 우선 (UI-002/004/006, QA-033 P1)
 - [가방·동료·캐릭터 UI 안정화/승인 순서](./qa/reports/QA_B_UI_STABILIZATION_20261228.md) 등록. 반복 CSS 덮어쓰기와 시각 회귀 원인 재현, 가방부터 독립 실제 프로토타입 승인, 이후 동료/캐릭터 순차 승인. 신규 UI 통합 및 운영 배포 보류 권고. 기존 기능/아트/세이브 보존. 사용자 승인 대기, 실제 재현 NOT_TESTED.
