@@ -20,7 +20,7 @@ export const B_POTION_ASSET_BASE =
 export { B_ASSET_PACKS };
 
 const PLACEHOLDER =
-  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=';
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 type BAssetRegistry = Record<string, string>;
 const registry = (): BAssetRegistry => {
   const w = window as unknown as { __SR_B_ASSETS__?: BAssetRegistry };
@@ -38,21 +38,25 @@ export const bEnemySpriteUrl = (monsterId: string): string => bAssetUrl(`enemy:$
 export const bEnemyTextureKey = (monsterId: string): string => `enemy-b-${monsterId}`;
 
 const packPromises = new Map<string, Promise<boolean>>();
+const loadedPackFiles = new Set<string>();
 export function loadBAssetPack(name: string): Promise<boolean> {
   const existing = packPromises.get(name);
   if (existing) return existing;
-  const files = B_ASSET_PACKS[name] ?? [];
+  // Essential-first: HUD/nav/currency art lives in core-1..5; bag icons
+  // (core-6..10) are non-essential and load lazily after entry.
+  const all = name === 'core-essential' ? (B_ASSET_PACKS.core ?? []).slice(0, 5) : (B_ASSET_PACKS[name] ?? []);
+  const files = all.filter((f) => !loadedPackFiles.has(f));
   const promise = Promise.all(files.map((file) => new Promise<boolean>((resolve) => {
     const script = document.createElement('script');
     const timer = window.setTimeout(() => resolve(false), 30000);
     script.src = `assets-b/${file}?v=130`;
     script.async = true;
-    script.onload = () => { window.clearTimeout(timer); resolve(true); };
+    script.onload = () => { window.clearTimeout(timer); loadedPackFiles.add(file); resolve(true); };
     script.onerror = () => { window.clearTimeout(timer); resolve(false); };
     document.head.appendChild(script);
   }))).then((results) => {
     const ok = results.every(Boolean);
-    if (name === 'core') applyBAssetDom();
+    if (name === 'core' || name === 'core-essential') applyBAssetDom();
     // R07: a failed pack must not be cached forever; next region entry
     // refetches it instead of keeping legacy background art permanently.
     if (!ok && packPromises.get(name) === promise) packPromises.delete(name);
@@ -76,7 +80,7 @@ export function loadBAssetPackHead(name: string): Promise<boolean> {
     const timer = window.setTimeout(() => resolve(false), 30000);
     script.src = `assets-b/${file}?v=130`;
     script.async = true;
-    script.onload = () => { window.clearTimeout(timer); resolve(true); };
+    script.onload = () => { window.clearTimeout(timer); loadedPackFiles.add(file); resolve(true); };
     script.onerror = () => { window.clearTimeout(timer); resolve(false); };
     document.head.appendChild(script);
   }).then((ok) => {
@@ -90,7 +94,7 @@ export function loadBAssetPackHead(name: string): Promise<boolean> {
 export function applyBAssetDom(): void {
   document.querySelectorAll<HTMLImageElement>('[data-b-asset]').forEach((img) => {
     const data = bAssetData(img.dataset.bAsset ?? '');
-    if (data) { img.src = data; const done = () => img.classList.add('b-loaded'); if (img.complete && img.naturalWidth > 1) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); } }
+    if (data) { img.src = data; const done = () => img.classList.add('b-loaded'); if (img.complete && img.naturalWidth > 1) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', () => img.classList.remove('b-loaded'), { once: true }); } }
   });
   const vars: Record<string, string> = {
     '--b-button-cream': 'hud-component:button_cream',

@@ -1971,18 +1971,28 @@ class GameScene extends Phaser.Scene {
     // opacity:0 (img[data-b-asset]:not(.b-loaded)) instead of white.
     setTitleLoading(96);
     void (async () => {
-      try {
-        await Promise.race([loadBAssetPack('core'),
-          new Promise(r => window.setTimeout(r, 8000))]);
+      // Essential gate (no timeout bypass): entry only after core pack
+      // applied AND every essential HUD/nav/currency img decoded with
+      // real art (naturalWidth>1). Failure shows retry, never white boxes.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try { await loadBAssetPack('core-essential'); } catch { /* retry below */ }
         this.refreshPotionBtn(); this.refreshHud();
         const imgs = [...document.querySelectorAll<HTMLImageElement>(
-          '#profile img, #topRight img, #nav img')];
-        await Promise.race([
-          Promise.all(imgs.map(i => i.decode().catch(() => undefined))),
-          new Promise(r => window.setTimeout(r, 3000))]);
-      } catch { /* entry still allowed; placeholders stay hidden */ }
-      performance.mark('sr:title-ready');
-      setTitleReady();
+          '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
+        await Promise.all(imgs.map(i => i.decode().catch(() => undefined)));
+        const missing = imgs.filter(i => !(i.complete && i.naturalWidth > 1));
+        if (imgs.length > 0 && missing.length === 0) {
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          performance.mark('sr:title-ready');
+          setTitleReady();
+          // Non-essential core remainder (bag icons) loads after entry.
+          window.setTimeout(() => { void loadBAssetPack('core'); }, 1500);
+          return;
+        }
+        await new Promise(r => window.setTimeout(r, 1000 * (attempt + 1)));
+      }
+      titleLoadFailures += 1;
+      setTitleError();
     })();
     this.loadRegionEnemies(this.lastRegionId);
     this.loadDeferredTextures();
@@ -6697,7 +6707,7 @@ async function boot(): Promise<void> {
 // PWA: service worker (offline) + install prompt
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register(__QA_BUILD__ ? `./qa-sw.js?v=${__BUILD_COMMIT__}` : './sw.js').catch(() => { /* offline unsupported */ });
+    (__QA_BUILD__ ? navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.filter(r => !r.scope.endsWith('/qa/')).map(r => r.unregister()))).catch(() => undefined) : Promise.resolve()).then(() => navigator.serviceWorker.register(__QA_BUILD__ ? `./qa-sw.js?v=${__BUILD_COMMIT__}` : './sw.js')).catch(() => { /* offline unsupported */ });
   });
 }
 interface BeforeInstallPromptEvent extends Event {
