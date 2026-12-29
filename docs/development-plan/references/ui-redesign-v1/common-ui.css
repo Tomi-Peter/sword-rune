@@ -168,3 +168,63 @@
 .job-funds b{font-size:10px;white-space:nowrap;display:flex;align-items:center;gap:2px}
 .job-funds .money img{width:12px;height:12px}
 @media(max-width:340px){.job-deltas span{flex-direction:column;gap:1px}.jobs-v2 .stage-requirement{flex-direction:column}}
+
+/* D06/D08 v5 — available-height layout, scoped to the two reviewed screens.
+   Do not hide overflow: content or true screen constraints must remain observable. */
+.character-modal .body{gap:5px;padding-bottom:0}
+.character-modal .paperdoll{flex:1 0 0;min-height:182px;display:flex;flex-direction:column;padding:5px}
+.character-modal .doll-layout{flex:1 1 0;min-height:0;margin:0;max-width:none;grid-template-columns:minmax(48px,19%) minmax(0,1fr) minmax(48px,19%);grid-template-rows:minmax(0,1fr);align-items:stretch}
+.character-modal .doll-side{min-height:0;grid-template-rows:repeat(3,minmax(0,1fr));align-items:center;align-self:stretch}
+.character-modal .doll-hero{height:auto;align-self:stretch;min-height:0}
+.character-modal .doll-hero:before{bottom:5%;left:20%;width:60%;height:7%}
+.character-modal .character-summary{flex:0 0 auto;margin-top:0}
+@media(max-width:340px) and (orientation:portrait){
+  .character-modal .body{gap:3px}
+  .character-modal .paperdoll{min-height:148px;padding:4px}
+  .character-modal .doll-slot{min-height:44px;grid-template-rows:11px 33px;font-size:10px}
+  .character-modal .doll-slot .slot{width:33px;height:33px;padding:3px}
+  .character-modal .doll-label{line-height:11px}
+  .character-modal .character-summary{padding:3px 4px}
+  .character-modal .character-summary .stat{padding:2px 4px}
+  .character-modal .power-card{padding-bottom:2px}
+}
+.party-modal .body{gap:4px;padding-bottom:0}
+.party-modal .party-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);flex:1 0 0;min-height:76px;gap:3px;padding:5px 4px;align-items:stretch}
+.party-modal .party-person{width:100%;height:100%;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:stretch;gap:2px}
+.party-modal .party-art{position:relative;min-height:0;min-width:0;width:100%}
+.party-modal .party-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.party-modal .party-person .tag{justify-self:center;font-size:10.5px;padding:1px 6px}
+.party-modal .party-actions{display:grid;grid-template-columns:auto repeat(3,minmax(44px,1fr));gap:3px;align-items:center;white-space:nowrap}
+.party-modal .party-actions>b{font-size:11px}
+.party-modal .party-actions .btn{min-width:44px;padding:3px 4px}
+.party-modal .party-manage{display:flex;flex-direction:column;gap:2px;min-width:0;padding:4px 6px}
+.party-manage-head{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+.party-manage-head b{font-size:13px}
+.party-manage-head .tag{padding:1px 4px;font-size:10px}
+.party-manage-stats{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 5px;color:#685433;font-size:11px;line-height:14px}
+.party-manage-stats b{color:#253e62;font-variant-numeric:tabular-nums}
+.party-heal{font-size:10.5px;line-height:13px;color:var(--sr-ui-muted)}
+.party-manage-actions{display:grid;grid-template-columns:repeat(2,minmax(44px,1fr));gap:3px;margin-top:0}
+.party-locks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.party-locks .party-lock{min-width:44px;min-height:50px;padding:4px 5px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;color:var(--sr-ui-ink);background:linear-gradient(#fbf4df,#efe4c8)}
+.party-lock-head{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:11px;line-height:14px}
+.party-lock-arrow{font-size:15px;color:#8b682e;font-weight:700}
+.party-lock-note{font-size:10px;line-height:13px;color:#68583d;overflow-wrap:anywhere}
+@media(orientation:landscape){
+  .character-modal .body{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:44px minmax(65px,1fr);gap:3px}
+  .character-modal .body>.tabs{grid-column:2;grid-row:1}
+  .character-modal .paperdoll{grid-column:1;grid-row:1/3;min-height:105px;padding:3px}
+  .character-modal .doll-layout{grid-template-columns:90px minmax(0,1fr) 90px;gap:2px}
+  .character-modal .doll-side{grid-template-columns:repeat(2,minmax(44px,1fr));grid-template-rows:repeat(2,44px);align-content:center;gap:2px}
+  .character-modal .doll-slot{min-height:44px;grid-template-rows:11px 33px;font-size:10px;padding:0}
+  .character-modal .doll-slot .slot{width:33px;height:33px;padding:3px}
+  .character-modal .doll-label{line-height:11px}
+  .character-modal .character-summary{grid-column:2;grid-row:2;align-self:end;padding:2px 4px}
+  .character-modal .power-card{padding-bottom:1px}.character-modal .power-card strong{font-size:17px}
+  .character-modal .character-summary .stat{padding:2px 4px}
+  .party-modal .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:44px minmax(0,1fr) auto;gap:3px}
+  .party-modal .party-line{grid-column:1;grid-row:1/3;min-height:60px;padding:3px}
+  .party-modal .party-actions{grid-column:2;grid-row:1}
+  .party-modal .party-manage{grid-column:2;grid-row:2/4;justify-content:center}
+  .party-modal .party-locks{grid-column:1;grid-row:3}
+}
