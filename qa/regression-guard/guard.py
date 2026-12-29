@@ -223,20 +223,59 @@ def route_assets_b(page):
             route.fulfill(status=404, body="assets-b pack fetch failed: "+rel)
     page.route("**/assets-b/**", handler)
 
-def run_browser(url,out,sha):
+def configure_page(page,report,published):
+    # A production-origin fallback is diagnostic ONLY on a local preview.
+    # Never intercept, fulfill or repair a request during published QA.
+    if not published:
+        route_assets_b(page)
+    page.on("pageerror",lambda e:report["browser_errors"].append(str(e)))
+    page.on("response",lambda r:report["browser_errors"].append(f"HTTP {r.status}: {r.url}") if r.status>=400 else None)
+    if published:
+        page.on("requestfailed",lambda r:report["browser_errors"].append(f"Request failed: {r.url} ({r.failure})"))
+
+def check_runtime(page,runtime_sha):
+    if not runtime_sha or not SHA.fullmatch(runtime_sha):
+        raise ValueError("Trusted expected runtime SHA required")
+    title=page.locator("#titleVersion")
+    title.wait_for(state="visible",timeout=5000)
+    label=title.inner_text().strip()
+    if "QA" not in label or not re.search(r"(?<![0-9a-f])"+re.escape(runtime_sha[:7])+r"(?![0-9a-f])",label):
+        raise ValueError("Published title runtime fingerprint differs: "+label)
+
+def check_fixed_footer(page,errors):
+    # Fixed class controls may not be clipped by the modal, a scroll ancestor or viewport.
+    for selector in ("#classCta","#presetEntry"):
+        node=page.locator(selector)
+        if node.count()!=1 or not node.is_visible():
+            errors.append(selector+": missing/hidden fixed footer")
+            continue
+        result=node.evaluate("""n=>{const r=n.getBoundingClientRect();
+          let x1=0,y1=0,x2=innerWidth,y2=innerHeight;
+          for(let a=n.parentElement;a;a=a.parentElement){
+            const s=getComputedStyle(a),q=a.getBoundingClientRect();
+            if(/hidden|clip|auto|scroll/.test(s.overflowX)){x1=Math.max(x1,q.left+a.clientLeft);x2=Math.min(x2,q.left+a.clientLeft+a.clientWidth)}
+            if(/hidden|clip|auto|scroll/.test(s.overflowY)){y1=Math.max(y1,q.top+a.clientTop);y2=Math.min(y2,q.top+a.clientTop+a.clientHeight)}
+          }
+          return {full:r.left>=x1-1&&r.top>=y1-1&&r.right<=x2+1&&r.bottom<=y2+1,width:r.width,height:r.height};
+        }""")
+        if not result["full"] or result["width"]<43.5 or result["height"]<43.5:
+            errors.append(selector+": clipped or under 44 CSS px: "+str(result))
+
+def run_browser(url,out,sha, *, published=False, runtime_sha=None):
     from playwright.sync_api import sync_playwright
-    report={"candidate_sha":sha,"url":url,"cases":{},"performance":{k:[] for k in PROFILES},"browser_errors":[]}
+    report={"candidate_sha":sha,"url":url,"cases":{},"performance":{k:[] for k in PROFILES},"browser_errors":[],
+            "mode":"published-unmodified" if published else "local-routed-assets",
+            "service_workers":"allow" if published else "block"}
     out.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get('REGRESSION_CHROMIUM_EXECUTABLE'))
         for w,h in VIEWPORTS:
             prefix=f"{w}x{h}/"
-            context=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,is_mobile=True,has_touch=True,locale="ko-KR",reduced_motion="reduce",service_workers="block")
-            page=context.new_page(); route_assets_b(page)
-            page.on("pageerror",lambda e:report["browser_errors"].append(str(e)))
-            page.on("response",lambda r: report["browser_errors"].append(f"HTTP {r.status}: {r.url}") if r.status>=400 else None)
+            context=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,is_mobile=True,has_touch=True,locale="ko-KR",reduced_motion="reduce",service_workers="allow" if published else "block")
+            page=context.new_page(); configure_page(page,report,published)
             try:
                 boot(page,url)
+                if published: check_runtime(page,runtime_sha)
                 errs=[]
                 for sel in ("#titleBg","#titleHero","#titleSomi","#titleLighthouse"): inspect_image(page,sel,1,errs)
                 report["cases"][prefix+"title"]=capture(page,out,prefix+"title",errs)
@@ -264,6 +303,7 @@ def run_browser(url,out,sha):
                     page.locator('[data-tab=class]').click(timeout=4000)
                     page.locator(f'[data-pick-class={c}]').click(timeout=4000)
                 def check_class(errs):
+                    check_fixed_footer(page,errs)
                     if page.locator(".advCard").count()!=3: errs.append("Expected three advancement cards")
                     inspect_image(page,".advCard img",3,errs)
                     # A badge is allowed only alongside actual original art, never as its replacement.
@@ -289,20 +329,23 @@ def run_browser(url,out,sha):
                 report["cases"].setdefault(prefix+s,{"status":"NOT_TESTED","errors":["scenario not reached"]})
         # Cold, throttled (4 Mbps, 100ms RTT simulation), and warm start. Three samples each.
         for _ in range(3):
-            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
+            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="allow" if published else "block")
             try:
-                page=ctx.new_page(); route_assets_b(page)
+                page=ctx.new_page(); configure_page(page,report,published)
                 report["performance"]["cold_start_ms"].append(boot(page,url))
+                if published: check_runtime(page,runtime_sha)
                 report["performance"]["warm_start_ms"].append(boot(page,url))
+                if published: check_runtime(page,runtime_sha)
             except Exception as e: report["browser_errors"].append("cold/warm: "+str(e).splitlines()[0])
             finally: ctx.close()
-            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
+            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="allow" if published else "block")
             try:
-                page=ctx.new_page(); route_assets_b(page)
+                page=ctx.new_page(); configure_page(page,report,published)
                 cdp=ctx.new_cdp_session(page)
                 cdp.send("Network.enable")
                 cdp.send("Network.emulateNetworkConditions",{"offline":False,"latency":100,"downloadThroughput":500000,"uploadThroughput":500000})
                 report["performance"]["slow_start_ms"].append(boot(page,url))
+                if published: check_runtime(page,runtime_sha)
             except Exception as e: report["browser_errors"].append("slow: "+str(e).splitlines()[0])
             finally: ctx.close()
         browser.close()

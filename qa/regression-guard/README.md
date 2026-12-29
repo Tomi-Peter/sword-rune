@@ -45,3 +45,6 @@ PR마다 보고: 테스트 HEAD SHA와 실제 실행된 merge SHA, 변경 파일
     python qa/regression-guard/guard.py capture --sha "$(git rev-parse HEAD)" --out regression-output
     python qa/regression-guard/guard.py verify --sha "$(git rev-parse HEAD)" --out regression-output
 검증 실패에도 증거 보존. 기준이 아직 승인되지 않은 상태에서 verify는 실패해야 정상이다.
+
+## 공개 QA 회귀 재발 방지 (2026-12-29)
+[실기기 회귀 사례 RG-01~05, 공개 QA 검증 및 SHA 일치 게이트](QA_REGRESSION_20261229.md)를 반드시 적용한다. 로컬 에셋 route는 진단용이며 공개 검증에서 금지. 별도 public_qa.py 검사와 승인된 에셋/fixture/실기기 검증이 모두 필요하다.
