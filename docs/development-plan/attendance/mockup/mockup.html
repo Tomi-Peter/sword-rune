@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sword & Rune — 7일 누적 출석 시안</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#1e2d52;--navy2:#2d4375;--navy-deep:#131d38;
+  --gold:#f0be4a;--gold2:#c68f20;--gold-line:#c89635;--gold-soft:#fff4cc;
+  --ink:#36240c;--muted:#7d5d22;
+  --cream-card:linear-gradient(180deg,#fffef8,#f6e8c3);
+  --navy-card:linear-gradient(180deg,#2c4170,#182647);
+  --gold-btn:linear-gradient(180deg,#ffe588,#f0b132 58%,#d68f16);
+}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,'Malgun Gothic','Noto Sans KR',sans-serif;
+  height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:14px 10px 18px;
+  color:var(--ink);word-break:keep-all;
+  background:linear-gradient(rgba(10,18,36,.42),rgba(10,18,36,.58)),
+    url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/be0e54449643a9ae356df59f9ccd3e391e76d302/art/world-b-v1/backgrounds/meadow.webp) center 35%/cover no-repeat #8fc7e8;
+}
+
+/* Modal frame — exact r135 B parchment panel */
+.modal{
+  position:relative;width:100%;max-width:370px;
+  display:flex;flex-direction:column;gap:10px;
+  padding:8px 8px 12px;
+  border:8px solid transparent;
+  border-image:url(https://raw.githubusercontent.com/Tomi-Peter/sword-rune/b38b442e78d26873432bd8c6436cdaac2173f48d/art/hud-b-v1/components/panel_cream.png) 62 fill/10px/0 stretch;
+  filter:drop-shadow(0 14px 28px rgba(10,16,34,.55));
+}
+
+/* Header */
+.mhead{
+  height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:linear-gradient(180deg,var(--navy2),var(--navy) 70%,var(--navy-deep));
+  color:#fff8e6;border-radius:11px;padding:0 3px 0 12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 5px rgba(18,28,58,.32);
+}
+.mhead h1{font-size:15.5px;font-weight:900;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.curMini{
+  display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:2px;
+  padding:3px 9px;border-radius:999px;
+  background:rgba(12,20,42,.55);border:1.5px solid rgba(240,190,74,.7);
+  font-size:11px;font-weight:900;color:#fff8e6;font-variant-numeric:tabular-nums;
+}
+.curMini span{display:flex;align-items:center;gap:3px}
+.coinDot{width:11px;height:11px;border-radius:50%;display:inline-block;background:radial-gradient(circle at 35% 30%,#fff3b0,#f0b330 65%,#9e6508);border:1px solid #ffd866}
+.gemDot{width:10px;height:10px;display:inline-block;transform:rotate(45deg);border-radius:2px;background:linear-gradient(135deg,#99f0ff,#2ba8e8 60%,#165fa6);border:1px solid #c2f5ff}
+.xbtn{position:relative;flex:0 0 38px;width:38px;height:38px;border:0;background:none;color:#4a3106;font-size:14px;font-weight:900}
+.xbtn::before{content:"";position:absolute;left:50%;top:50%;width:27px;height:27px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--gold2);background:radial-gradient(circle at 35% 30%,#fff1bf,var(--gold) 62%,var(--gold2));box-shadow:0 2px 4px rgba(0,0,0,.28)}
+.xbtn span{position:relative;z-index:1}
+
+/* Progress bar row */
+.progWrap{
+  background:rgba(255,250,235,.72);
+  border:1.5px solid #d5b472;border-radius:11px;
+  padding:8px 11px;display:flex;flex-direction:column;gap:6px;
+}
+.progTop{display:flex;align-items:baseline;justify-content:space-between}
+.progTitle{font-size:13px;font-weight:900;color:var(--navy)}
+.progSub{font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.segRow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.seg{height:7px;border-radius:999px;background:#d9c89f;border:1px solid rgba(138,109,47,.3)}
+.seg.on{background:linear-gradient(90deg,#f0b330,#ffe07d);border-color:#c68f20}
+
+/* 3x2 grid */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.cell{
+  position:relative;min-height:114px;border-radius:12px;padding:11px 5px 7px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;
+  border:1.5px solid #c9ab6b;background:var(--cream-card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 4px rgba(60,40,10,.12);
+  text-align:center;
+}
+.cell .dayLbl{font-size:11px;font-weight:900;letter-spacing:.02em;color:var(--navy2)}
+.cell .iconBox{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#fff6db,#ead39b);
+  border:1.5px solid #d4a13b;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+.cell .rewMain{font-size:11.5px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.cell .rewSub{font-size:10px;font-weight:800;color:var(--muted);line-height:1.1;white-space:nowrap}
+
+/* Claimed state */
+.cell.claimed{
+  background:linear-gradient(180deg,#2c4170,#1a294a);
+  border-color:#d4a644;color:#fff8e6;
+}
+.cell.claimed .dayLbl{color:#ffd97a}
+.cell.claimed .iconBox{background:rgba(12,20,42,.55);border-color:rgba(240,190,74,.45);opacity:.55}
+.cell.claimed .rewMain{color:rgba(255,248,230,.75)}
+.cell.claimed .rewSub{color:rgba(255,224,140,.65)}
+.stamp{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.stamp span{
+  padding:3px 8px;border-radius:999px;transform:rotate(-10deg);
+  border:2px solid #ffd97a;background:rgba(19,29,56,.88);
+  color:#ffe9a8;font-size:10.5px;font-weight:900;letter-spacing:.02em;
+  box-shadow:0 3px 8px rgba(0,0,0,.35);
+}
+
+/* Today / claimable state */
+.cell.today{
+  border:2.5px solid #e09c14;
+  background:linear-gradient(180deg,#fffdf2,#ffe89e);
+  box-shadow:0 0 0 3px rgba(240,190,74,.38),0 5px 12px rgba(180,120,10,.28);
+}
+.cell.today .dayLbl{color:#8a4f00}
+.cell.today .iconBox{
+  background:radial-gradient(circle at 35% 30%,#fffdf0,#ffd970);
+  border:2px solid #d48e0e;
+}
+.todayTag{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  padding:2px 8px;border-radius:999px;
+  background:linear-gradient(180deg,#ffae34,#d86e00);
+  border:1.5px solid #fff3cf;
+  color:#fff;font-size:9.5px;font-weight:900;white-space:nowrap;
+  box-shadow:0 2px 5px rgba(0,0,0,.25);
+}
+
+/* Locked future state */
+.cell.locked{opacity:.78;border-style:dashed;border-color:#b89c63}
+.cell.locked .iconBox{opacity:.82}
+
+/* Day 7 wide banner */
+.wide7{
+  position:relative;min-height:82px;border-radius:14px;padding:10px 12px;
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,#354f8c 0%,#1d2e58 55%,#14203e 100%);
+  border:2.5px solid #f0be4a;
+  box-shadow:inset 0 1px 0 rgba(255,244,198,.4),0 4px 12px rgba(18,28,58,.32);
+  color:#fff8e6;overflow:hidden;
+}
+.wide7::after{
+  content:"";position:absolute;right:-18px;top:-22px;width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,220,115,.22),transparent 70%);
+}
+.wide7 .chestIcon{
+  flex:0 0 58px;width:58px;height:58px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#fff0b8,#d99a22 70%,#7d5106);
+  border:2px solid #ffe699;box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.wide7 .wInfo{flex:1 1 auto;min-width:0;position:relative;z-index:1}
+.wide7 .wBadge{
+  display:inline-block;padding:2px 7px;border-radius:999px;margin-bottom:3px;
+  background:rgba(240,190,74,.2);border:1px solid #f0be4a;
+  color:#ffe58a;font-size:9.5px;font-weight:900;letter-spacing:.03em;
+}
+.wide7 .wTitle{font-size:14.5px;font-weight:900;color:#fff8e6;line-height:1.2}
+.wide7 .wDesc{font-size:11px;font-weight:800;color:#ffd97a;margin-top:3px;font-variant-numeric:tabular-nums}
+
+/* Rule notice */
+.rule{
+  background:rgba(255,250,235,.66);border:1px solid #d5bc84;border-radius:10px;
+  padding:7px 10px;font-size:11px;font-weight:700;color:#62481a;text-align:center;line-height:1.35;
+}
+.rule b{color:var(--navy)}
+
+/* Bottom CTA button */
+.cta{
+  width:100%;height:52px;border-radius:14px;border:2px solid #9d6908;
+  background:var(--gold-btn);
+  color:#3b2304;font-size:15.5px;font-weight:900;font-family:inherit;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 4px 10px rgba(90,60,10,.3);
+  cursor:pointer;font-variant-numeric:tabular-nums;
+}
+.cta.done{
+  background:linear-gradient(180deg,#2c4170,#182647);
+  border-color:#788cb8;color:#dce6ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+/* Inline SVG icons */
+.svgIc{width:28px;height:28px;display:block}
+.svgChest{width:38px;height:38px;display:block}
+</style>
+</head>
+<body>
+<div class="modal" id="modal">
+  <div class="mhead">
+    <h1>7일 출석</h1>
+    <div class="curMini">
+      <span><i class="coinDot"></i><b id="hdrGold">12,450</b></span>
+      <span><i class="gemDot"></i><b id="hdrEss">280</b></span>
+    </div>
+    <button class="xbtn" aria-label="닫기"><span>×</span></button>
+  </div>
+
+  <div class="progWrap">
+    <div class="progTop">
+      <span class="progTitle" id="progTxt">누적 3 / 7일 · 1주차</span>
+      <span class="progSub" id="progSub">7일차까지 4일 남음</span>
+    </div>
+    <div class="segRow" id="segRow"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="wide7">
+    <div class="chestIcon">
+      <svg class="svgChest" viewBox="0 0 48 48" fill="none">
+        <rect x="6" y="18" width="36" height="22" rx="4" fill="#7a4212" stroke="#2c1604" stroke-width="2.5"/>
+        <path d="M6 21C6 14 11 10 24 10C37 10 42 14 42 21V24H6V21Z" fill="#b86b24" stroke="#2c1604" stroke-width="2.5"/>
+        <rect x="6" y="22" width="36" height="4.5" fill="#f5c84c" stroke="#2c1604" stroke-width="1.8"/>
+        <rect x="19" y="19" width="10" height="10" rx="2" fill="#ffe27a" stroke="#2c1604" stroke-width="2"/>
+        <circle cx="24" cy="24" r="2" fill="#4a2c0a"/>
+      </svg>
+    </div>
+    <div class="wInfo">
+      <span class="wBadge">DAY 7 · 주간 특별 보상</span>
+      <div class="wTitle">룬 보급 상자</div>
+      <div class="wDesc">골드 8,000 · 룬 정수 250 · 상급 물약 ×5</div>
+    </div>
+  </div>
+
+  <div class="rule">
+    하루 빠져도 리셋 없이 이어서 받아요 · <b>매일 00:00(KST) 초기화</b>
+  </div>
+
+  <button class="cta" id="ctaBtn">Day 4 보상 받기</button>
+</div>
+
+<script>
+const DAYS = [
+  { d:1, g:'500G', e:'정수 20', p:'체력물약 ×3', ic:'coin' },
+  { d:2, g:'800G', e:'정수 30', p:'마나물약 ×3', ic:'mp' },
+  { d:3, g:'1,200G', e:'정수 40', p:'', ic:'gem' },
+  { d:4, g:'1,500G', e:'정수 50', p:'체력물약 ×5', ic:'hp' },
+  { d:5, g:'2,000G', e:'정수 70', p:'마나물약 ×5', ic:'mp' },
+  { d:6, g:'3,000G', e:'정수 90', p:'상급물약 ×3', ic:'hpl' },
+];
+const ICONS = {
+  coin: '<svg class="svgIc" viewBox="0 0 36 36"><circle cx="18" cy="18" r="13" fill="#f5c23b" stroke="#855606" stroke-width="2.5"/><circle cx="18" cy="18" r="9" fill="#ffe47a" stroke="#c98e12" stroke-width="1.5"/><text x="18" y="22.5" text-anchor="middle" font-size="13" font-weight="900" fill="#7a4c00">G</text></svg>',
+  gem: '<svg class="svgIc" viewBox="0 0 36 36"><polygon points="18,4 30,18 18,32 6,18" fill="#35b0ed" stroke="#114b7d" stroke-width="2.5"/><polygon points="18,8 25,18 18,27 11,18" fill="#99e8ff"/></svg>',
+  hp: '<svg class="svgIc" viewBox="0 0 36 36"><path d="M14 7h8v5l6 10c2 3.5 0 8-4 8H12c-4 0-6-4.5-4-8l6-10V7z" fill="#e6464e" stroke="#6b141a" stroke-width="2.2"/><ellipse cx="14" cy="21" rx="2.5" ry="4" fill="#ff9ca0" opacity=".8"/></svg>',
+  mp: '<svg class="svgIc" viewBox="0 0 36 36"><path d="M14 7h8v5l6 10c2 3.5 0 8-4 8H12c-4 0-6-4.5-4-8l6-10V7z" fill="#3e8ef7" stroke="#123a78" stroke-width="2.2"/><ellipse cx="14" cy="21" rx="2.5" ry="4" fill="#a8d1ff" opacity=".85"/></svg>',
+  hpl: '<svg class="svgIc" viewBox="0 0 36 36"><path d="M13 6h10v5l6.5 11c2 3.5 0 8.5-4.5 8.5H11c-4.5 0-6.5-5-4.5-8.5L13 11V6z" fill="#ff7a3d" stroke="#7d2c06" stroke-width="2.2"/><ellipse cx="14" cy="21" rx="2.8" ry="4.5" fill="#ffd4b0" opacity=".85"/></svg>',
+};
+
+const params = new URLSearchParams(location.search);
+const mode = params.get('state') || 'claimable'; // claimable | claimed
+const claimedUpTo = mode === 'claimed' ? 4 : 3;
+const todayDay = mode === 'claimed' ? 0 : 4;
+
+document.getElementById('hdrGold').textContent = mode === 'claimed' ? '13,950' : '12,450';
+document.getElementById('hdrEss').textContent = mode === 'claimed' ? '330' : '280';
+document.getElementById('progTxt').textContent = `누적 ${claimedUpTo} / 7일 · 1주차`;
+document.getElementById('progSub').textContent = `7일차까지 ${7 - claimedUpTo}일 남음`;
+
+const segRow = document.getElementById('segRow');
+for (let i = 1; i <= 7; i++) {
+  const s = document.createElement('div');
+  s.className = 'seg' + (i <= claimedUpTo ? ' on' : '');
+  segRow.appendChild(s);
+}
+
+const grid = document.getElementById('grid');
+DAYS.forEach(item => {
+  const isClaimed = item.d <= claimedUpTo;
+  const isToday = item.d === todayDay;
+  const el = document.createElement('div');
+  el.className = 'cell ' + (isClaimed ? 'claimed' : isToday ? 'today' : 'locked');
+  el.innerHTML =
+    (isToday ? '<span class="todayTag">오늘</span>' : '') +
+    `<span class="dayLbl">DAY ${item.d}</span>` +
+    `<div class="iconBox">${ICONS[item.ic]}</div>` +
+    `<div><div class="rewMain">${item.g} · ${item.e}</div>${item.p ? `<div class="rewSub">${item.p}</div>` : '<div class="rewSub">&nbsp;</div>'}</div>` +
+    (isClaimed ? '<div class="stamp"><span>✓ 받음</span></div>' : '');
+  grid.appendChild(el);
+});
+
+const cta = document.getElementById('ctaBtn');
+if (mode === 'claimed') {
+  cta.className = 'cta done';
+  cta.textContent = '다음 출석까지 00:09:12';
+  cta.disabled = true;
+}
+</script>
+</body>
+</html>
