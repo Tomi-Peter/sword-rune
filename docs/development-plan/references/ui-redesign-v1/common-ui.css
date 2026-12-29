@@ -404,6 +404,6 @@
 .bulk-icon img{width:20px;height:20px;object-fit:contain}
 .bulk-name{min-width:0;overflow-wrap:anywhere;word-break:keep-all;font-weight:700}
 .bulk-item>b{color:#243351;white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(orientation:landscape){.pop.bulk-pop{max-height:min(340px,82dvh)}.bulk-pop .bulk-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(orientation:landscape){.pop.bulk-pop{max-width:438px;max-height:min(300px,82dvh)}.bulk-pop .bulk-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .bulk-fixture-note{font-size:10px;font-weight:500;color:#766142;white-space:nowrap}
