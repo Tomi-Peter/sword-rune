@@ -390,3 +390,18 @@
  .jobs-modal .job-picker{grid-column:2;grid-row:2;align-self:start}
  .jobs-modal .jobs-content{grid-column:1;grid-row:1/3;align-self:stretch;padding-inline-end:var(--sr-scroll-gutter)}
 }
+
+/* Compact bulk confirmation: grouped quantities, never one tall card per UID. */
+.pop.bulk-pop{max-height:min(350px,68dvh);padding:10px}
+.bulk-pop>.mhead{margin:0 0 6px}
+.bulk-pop>.pop-body{display:flex;flex-direction:column;gap:4px;padding:0;margin:0;min-height:0;overflow:visible;scrollbar-gutter:auto}
+.bulk-summary{flex:none;min-width:0;padding:2px 4px;line-height:16px}
+.bulk-summary strong{font-size:16px;line-height:19px;color:#243351;white-space:nowrap}
+.bulk-summary strong small{font-size:11px;color:#766142;font-weight:600}
+.bulk-list{flex:1 1 auto;min-height:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:3px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bda984 transparent;padding-inline-end:4px}
+.bulk-item{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:3px;padding:2px 4px;min-width:0;min-height:28px;border:1px solid #cbb58a;border-radius:6px;background:#fff8e6;font-size:10.5px;line-height:12px}
+.bulk-icon{display:grid;place-items:center;width:24px;height:24px;background-size:100% 100%}
+.bulk-icon img{width:20px;height:20px;object-fit:contain}
+.bulk-name{min-width:0;overflow-wrap:anywhere;word-break:keep-all;font-weight:700}
+.bulk-item>b{color:#243351;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(orientation:landscape){.pop.bulk-pop{max-height:min(350px,82dvh)}.bulk-pop .bulk-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
