@@ -94,7 +94,7 @@ export function loadBAssetPackHead(name: string): Promise<boolean> {
 export function applyBAssetDom(): void {
   document.querySelectorAll<HTMLImageElement>('[data-b-asset]').forEach((img) => {
     const data = bAssetData(img.dataset.bAsset ?? '');
-    if (data) { img.src = data; const done = () => img.classList.add('b-loaded'); if (img.complete && img.naturalWidth > 1) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', () => img.classList.remove('b-loaded'), { once: true }); } }
+    if (data) { if (img.src !== data) img.src = data; const done = () => img.classList.add('b-loaded'); if (img.complete && img.naturalWidth > 1) done(); else if (!img.classList.contains('b-loaded')) { img.addEventListener('load', done, { once: true }); img.addEventListener('error', () => img.classList.remove('b-loaded'), { once: true }); } }
   });
   const vars: Record<string, string> = {
     '--b-button-cream': 'hud-component:button_cream',
@@ -106,7 +106,7 @@ export function applyBAssetDom(): void {
   };
   for (const [cssVar, key] of Object.entries(vars)) {
     const data = bAssetData(key);
-    if (data) document.documentElement.style.setProperty(cssVar, `url("${data}")`);
+    if (data && document.documentElement.style.getPropertyValue(cssVar) !== `url("${data}")`) document.documentElement.style.setProperty(cssVar, `url("${data}")`);
   }
 }
 

@@ -333,8 +333,7 @@
 .heroG3 .skillOneLine{flex:0 0 auto;height:auto;min-height:52px;position:relative;z-index:3}
 
 /* QA-034 candidate: compact character menu, single selection ring. */
-.heroG3 .stageMark{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#31497c,#16233f);color:#e9b949;border:1.5px solid #e9b949;font-size:12px;font-weight:var(--sr-weight-hud)}
-.heroG3 .advCard{height:96px}
+.heroG3 .advCard{height:112px}.heroG3 .advCard .ic2{width:40px;height:40px;flex:0 0 40px;object-fit:contain}
 .heroG3 .skillInfo{align-items:flex-start;padding:5px 9px}
 .heroG3 .skillInfoGrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:2px 8px;width:100%}
 .heroG3 .skillInfoGrid>span{min-width:0;overflow-wrap:anywhere}

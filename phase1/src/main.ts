@@ -31,7 +31,7 @@ import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter,
   browserStore, CharacterSnapshot, CommandResult } from './online';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
   bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, bPotionIconUrl, bWorldBgData, bWorldBgKey, bWorldObjData,
-  loadBAssetPack, loadBAssetPackHead, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
+  applyBAssetDom, loadBAssetPack, loadBAssetPackHead, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
   WORLD_B_BG_LEGACY, WORLD_B_SHARED_KEYS } from './b-assets';
 // C-03/F-03: one number formatter for every screen (ko-KR commas).
 const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
@@ -1970,35 +1970,40 @@ class GameScene extends Phaser.Scene {
     // A slow/failed core pack never hangs entry: placeholders remain
     // opacity:0 (img[data-b-asset]:not(.b-loaded)) instead of white.
     setTitleLoading(96);
-    void (async () => {
+    const finishTitleReady = () => {
+      performance.mark('sr:title-ready');
+      setTitleReady();
+      this.loadRegionEnemies(this.lastRegionId);
+      this.loadDeferredTextures();
+      const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+      if (idle) idle(() => { void loadSkillIcons(); });
+      else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
+      window.setTimeout(() => { void loadBAssetPack('core'); }, 1500);
+    };
+    // Fast path: essential pack was preloaded+decoded from boot in
+    // parallel; if every essential img already has real art, enable entry
+    // synchronously in create() before the first-render longtask.
+    const essentialImgs = [...document.querySelectorAll<HTMLImageElement>(
+      '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
+    if (essentialImgs.length > 0 && essentialImgs.every(i => i.complete && i.naturalWidth > 1)) {
+      finishTitleReady();
+    } else void (async () => {
       // Essential gate (no timeout bypass): entry only after core pack
       // applied AND every essential HUD/nav/currency img decoded with
       // real art (naturalWidth>1). Failure shows retry, never white boxes.
       for (let attempt = 0; attempt < 3; attempt++) {
-        try { await loadBAssetPack('core-essential'); } catch { /* retry below */ }
-        this.refreshPotionBtn(); this.refreshHud();
+        performance.mark('sr:essential-wait'); try { await loadBAssetPack('core-essential'); } catch { /* retry below */ }
+        performance.mark('sr:essential-loaded'); this.refreshPotionBtn(); this.refreshHud();
         const imgs = [...document.querySelectorAll<HTMLImageElement>(
           '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
-        await Promise.all(imgs.map(i => i.decode().catch(() => undefined)));
-        const missing = imgs.filter(i => !(i.complete && i.naturalWidth > 1));
-        if (imgs.length > 0 && missing.length === 0) {
-          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-          performance.mark('sr:title-ready');
-          setTitleReady();
-          // Non-essential core remainder (bag icons) loads after entry.
-          window.setTimeout(() => { void loadBAssetPack('core'); }, 1500);
-          return;
-        }
+        performance.mark('sr:essential-decode-start'); await Promise.all([...new Map(imgs.filter(i => !(i.complete && i.naturalWidth > 1)).map(i => [i.src, i])).values()].map(i => i.decode().catch(() => undefined)));
+        performance.mark('sr:essential-decode-done'); const missing = imgs.filter(i => !(i.complete && i.naturalWidth > 1));
+        if (imgs.length > 0 && missing.length === 0) { finishTitleReady(); return; }
         await new Promise(r => window.setTimeout(r, 1000 * (attempt + 1)));
       }
       titleLoadFailures += 1;
       setTitleError();
     })();
-    this.loadRegionEnemies(this.lastRegionId);
-    this.loadDeferredTextures();
-    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
-    if (idle) idle(() => { void loadSkillIcons(); });
-    else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
     if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
     // QA / debug handle: dev build, or localhost with ?qa=1 only (QA-005).
     const qaEnabled = import.meta.env.DEV
@@ -2401,6 +2406,7 @@ class GameScene extends Phaser.Scene {
     $('mpFill').style.clipPath = `inset(0 ${100 - mpPct}% 0 0)`;
     $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
     $('goldPill').innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" data-b-asset="hud-icon:gold_coin" alt="">${this.save.gold.toLocaleString()}</span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" data-b-asset="hud-icon:essence_gem" alt="">${Math.floor(this.save.essence).toLocaleString()}</span>`;
+    applyBAssetDom(); // recreated currency imgs regain .b-loaded
     const q = this.save.quest;
     $('questText').innerHTML = this.currentObjectiveHtml();
     $('questTitle').textContent = q === 'done' ? '새벽의 등대 여정' : '무인도의 여정 (1)';
@@ -4043,8 +4049,10 @@ class GameScene extends Phaser.Scene {
       const adv1 = !!this.save.advanced[selId], adv2 = !!this.save.advanced2[selId];
       const chips = Object.values(CLASSES).map(c =>
         `<button class="chip ${selId === c.id ? 'sel' : ''}" data-pick-class="${c.id}" aria-pressed="${selId === c.id}">${c.name}</button>`).join('');
+      // 4 jobs x 3 stages: approved job portrait per stage card (no
+      // stage-specific art exists; do not fabricate/recolor originals).
       const stage = (name: string, badge: string, cls: string, cond: string, icon: string) =>
-        `<button class="advCard" data-adv-card="${name}"><span class="stageMark">${icon}</span>
+        `<button class="advCard" data-adv-card="${name}" data-stage="${icon}"><img class="ic2" src="${portraits[selId]}" alt="${name} 캐릭터">
           <span class="nm">${name}</span><span class="badge ${cls}">${badge}</span><span class="cond">${cond}</span></button>`;
       const cards = [
         stage(sel.name, adv1 ? '완료' : isCurrent ? '현재 직업' : '기본 직업', adv1 ? 'ok' : 'cur', sel.role, '기본'),
@@ -6669,6 +6677,18 @@ function gameSize(): { width: number; height: number } {
 }
 async function boot(): Promise<void> {
   performance.mark('sr:boot');
+  // Perf: essential HUD/menu packs download+parse in parallel with save
+  // load, Phaser preload and create() instead of starting after create().
+  void loadBAssetPack('core-essential').then(() => {
+    // Kick essential HUD decode immediately on pack arrival, in parallel
+    // with Phaser preload/create; the entry gate then reuses the result.
+    const imgs = [...document.querySelectorAll<HTMLImageElement>(
+      '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
+    performance.mark('sr:essential-decode-kick');
+    void Promise.all([...new Map(imgs.map(i => [i.src, i])).values()]
+      .map(i => i.decode().catch(() => undefined)))
+      .then(() => performance.mark('sr:essential-decoded'));
+  });
   const save = await loadSave();
   performance.mark('sr:save-loaded');
   // Perf: B-asset packs (~10.9MB for core+start region) no longer block

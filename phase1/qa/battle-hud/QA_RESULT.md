@@ -79,3 +79,11 @@
 - 디자인: 360x674/360x730/390x844 dist 실빌드 캡처 refactor-title/adventure/battle-*.png, 보스전 영상 refactor-boss-360x674.webm. 토미·검사 11px/600 프로필 내부, 공격순서 프로필 아래 gap 7px, nav y 동일, weights {400,600,700}, overflowX 0, styleBlocks 0.
 - 기능: tsc PASS, Vite build(r138) PASS, 단위 108/108. 보스전 12샘플 x 3해상도 이름표 히어로 겹침 0, HUD 겹침 0. 흰 placeholder 0, B-asset 적용 18개. page error 0. 로컬 ready 8.7~12.1s(코어 팩 5.7MB 로컬 라우팅 기준, 실네트워크 아님).
 - NOT_TESTED: 실기기 Chrome/삼성 인터넷, 공개 QA URL 최신 후보 반영(현재 QA URL은 이전 후보), ChatGPT 재검증, Actions. 최종 승인 전 병합·운영 배포 금지.
+
+## 전직 이미지·화폐·성능 회귀 수정 (2026-12-29, PR25 게이트 기준)
+- 전직: .stageMark 텍스트 배지 제거, 4직업×3단계 카드에 승인 직업 원본 img.ic2 복원(단계 전용 아트 없음, 재제작·틴트 없음). 12/12 naturalWidth>0, badgeMark 0.
+- 화폐: refreshHud 재생성 아이콘이 .b-loaded 없어 opacity:0이던 결함 수정(applyBAssetDom 동일 src 표시 복원). 캡처에서 골드·정수 아이콘 표시.
+- 성능 병목: 필수 팩이 create 후 시작 + 게이트 재디코딩/rAF가 첫 렌더 롱태스크(로컬 6.9s) 뒤로 밀림. 부팅 병렬 선로딩+디코딩 킥, 완료 이미지 재디코딩 제거, 비필수 로딩 게이트 후, qa-sw 불변 에셋 cache-first.
+- 로컬 헤드리스 360x674: ready 11.0s→2.07s, 재접속 1.90s, 흰/투명 placeholder 프레임 0, 전 메뉴(캐릭터·가방·동료·퀘스트·설정) broken 0·hiddenArt 0·overflowX 0, tsc/build PASS, 단위 108/108.
+- NOT_TESTED: 실기기 Chrome/삼성 인터넷, 보스전 동적, Actions, PR25 baseline 승인(PENDING_APPROVAL, 승인자 결정 필요). 병합·운영 배포 금지.
+- 증거: class-perf-qa.json, qa_class_perf.py, classperf-class-*.png, classperf-menu-*.png, currency-crop.png
