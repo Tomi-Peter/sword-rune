@@ -52,3 +52,12 @@ python <trusted-dir>/verify_design_lock.py \
 3. G2: 가방 디자인/HTML/CSS 승인본을 기준으로 후속 패널 순차 작업, 별도 잠금 및 승인. 타 메뉴 선행 금지.
 4. G3: 사용자 승인 시 기존 실제 게임 로직 연결 후보로 진행, 독립 기능/디자인/저장 회귀. 다른 게임 기능 변경 금지.
 5. G4: 사용자 별도 운영 배포 승인 후에만 배포. 현재 통합·배포 금지. 자동 검사 통과가 승인이나 릴리스 의미하지 않음.
+
+## 5. 2026-12-29 사용자 승인 — 전 메뉴 개편 D05 가방 시안 (D04 공통 틀 참고)
+- Tomi 명시 승인: **"응 가방 오케이"**. 승인 대상은 바로 앞 제시한 가방 디자인 목업 및 그 가방에 나타난 공통 모달의 시각 규격. `BAG_DESIGN_CONCEPT_APPROVED`, `IMPLEMENTATION_NOT_STARTED`, `RUNTIME_METRICS_PENDING`. 이 기록은 기존 G1 안정화 검증/원본 65개 lock, r135 승인 기준, 원본 게임 기능, 통합/배포 및 다른 화면의 승인 상태를 변경하지 않는다.
+- 고정 시안 소스: `717eb5dd64ce34b46a7c96dcfbdc805f3681f81d`의 [가방 화면](https://raw.githack.com/Tomi-Peter/sword-rune/717eb5dd64ce34b46a7c96dcfbdc805f3681f81d/docs/development-plan/references/ui-redesign-v1/preview.html#bag), [모바일 비교](https://raw.githack.com/Tomi-Peter/sword-rune/717eb5dd64ce34b46a7c96dcfbdc805f3681f81d/docs/development-plan/references/ui-redesign-v1/review.html), [검증 범위](https://github.com/Tomi-Peter/sword-rune/blob/71ea72cb92c3742d607849c533d8c4dbc8bd8b9a/docs/development-plan/references/ui-redesign-v1/README.md).
+- 해당 SHA의 `common-ui.css` Git blob `70826817e796b76758f9efae8130efa516ec8333`, `preview.html` blob `9f7b290c9e6e6a25edfb1aa4172d79b37ee719b9`, `preview.js` blob `5bb491c979267c903bda165018c62892256afe6c`, `asset-references.json` blob `7ce573b51afaf1601dd8bbe982e1b666129f9b4b`. 이 값은 Git blob ID이지 에셋 SHA-256이 아니다. 시안의 해당 화면을 그대로 비교 기준으로 보존한다.
+- 승인한 시각 방향: B안 네이비/골드/양피지, 8px 모달 프레임, 44px 헤더, 16px 제목/12px 본문 기본 토큰, 최소 44px 터치 목표, 가방 기준 모달 위치, 선택 금색 라벨+밑줄, 내용 독립 스크롤/하단 기능 CTA 고정. 가방 자체 5열·필터/정렬 한 줄·중복 장착 슬롯 없음 유지. 개별 아이템명은 시안의 10.5px/10px 반응형 규칙으로 별도 역할이며 실제 가독성 검증 필요. 공통 CSS를 전 화면 런타임에 무조건 덮어쓰지 않는다.
+- 증거: 기존 목업 브라우저 구조 검사 9×14=126/126, 가방 9/9; 360×674 헤더 44, 모달 top95/bottom602/width344, 내부 clientH382/scrollH466. 실기기·동일 상태 r135 픽셀 대조·실제 게임 기능·전체 터치 및 세이브 미검증. 기존 r135 승인 치수와 새 제안 충돌 시 사용자 결정 전 기존 규격 보존; 런타임 숫자/에셋 요구 확정은 실제 실측·기존 lock 대조 후 별도 기록한다.
+- **범위 제외:** 새 캐릭터/도전 아이콘과 모험→도전 IA, 필드/전투 HUD의 이름/HP/화폐 배치, 타 메뉴 디자인, 모든 예시 수치·게임 데이터·신규 에셋, 기존 65개 lock 및 golden/성능 예산 수정. 이번 승인만으로 다른 화면 구현을 시작하거나 운영/공개 QA 반영·병합하지 않는다.
+- 다음 단계: ChatGPT가 D02 필드 HUD / D03 전투 HUD의 시안을 제시하고 Tomi가 별도 승인한다. 전체 승인 및 기존 게이트에 따른 구현 범위 명시 전 Muse는 구현 보류. 
