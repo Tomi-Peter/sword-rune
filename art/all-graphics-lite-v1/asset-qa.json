@@ -1,0 +1,115 @@
+{
+  "all": {
+    "count": 474,
+    "smaller": 301,
+    "original_bytes": 58086918,
+    "optimized_bytes": 27094716
+  },
+  "title_variant": {
+    "count": 5,
+    "smaller": 4,
+    "original_bytes": 923537,
+    "optimized_bytes": 368652
+  },
+  "by_category": {
+    "bag-frame": {
+      "count": 6,
+      "smaller": 6,
+      "original_bytes": 390608,
+      "optimized_bytes": 180646
+    },
+    "bag-icon": {
+      "count": 27,
+      "smaller": 27,
+      "original_bytes": 2637875,
+      "optimized_bytes": 878226
+    },
+    "enemy": {
+      "count": 96,
+      "smaller": 96,
+      "original_bytes": 25084115,
+      "optimized_bytes": 7799124
+    },
+    "hud-component": {
+      "count": 12,
+      "smaller": 12,
+      "original_bytes": 900351,
+      "optimized_bytes": 521580
+    },
+    "hud-icon": {
+      "count": 16,
+      "smaller": 16,
+      "original_bytes": 1229862,
+      "optimized_bytes": 323788
+    },
+    "legacy-bg": {
+      "count": 13,
+      "smaller": 0,
+      "original_bytes": 1541914,
+      "optimized_bytes": 1541914
+    },
+    "legacy-character": {
+      "count": 12,
+      "smaller": 0,
+      "original_bytes": 475970,
+      "optimized_bytes": 475970
+    },
+    "legacy-enemy": {
+      "count": 114,
+      "smaller": 0,
+      "original_bytes": 4937970,
+      "optimized_bytes": 4937970
+    },
+    "legacy-world": {
+      "count": 20,
+      "smaller": 0,
+      "original_bytes": 532686,
+      "optimized_bytes": 532686
+    },
+    "potion": {
+      "count": 4,
+      "smaller": 4,
+      "original_bytes": 255274,
+      "optimized_bytes": 133708
+    },
+    "skill": {
+      "count": 25,
+      "smaller": 25,
+      "original_bytes": 1953020,
+      "optimized_bytes": 1004370
+    },
+    "skill-atlas": {
+      "count": 1,
+      "smaller": 0,
+      "original_bytes": 41230,
+      "optimized_bytes": 41230
+    },
+    "title-logo": {
+      "count": 1,
+      "smaller": 1,
+      "original_bytes": 609527,
+      "optimized_bytes": 297398
+    },
+    "world": {
+      "count": 114,
+      "smaller": 114,
+      "original_bytes": 14479962,
+      "optimized_bytes": 5409552
+    },
+    "world-bg": {
+      "count": 13,
+      "smaller": 0,
+      "original_bytes": 3016554,
+      "optimized_bytes": 3016554
+    }
+  },
+  "quality": {
+    "decoded": 479,
+    "missing": 0,
+    "hash_mismatch": 0,
+    "blank": 0,
+    "max_alpha_error": 1,
+    "max_visible_rgb_mae": 3.562,
+    "game_visual_QA": "NOT_TESTED"
+  }
+}
