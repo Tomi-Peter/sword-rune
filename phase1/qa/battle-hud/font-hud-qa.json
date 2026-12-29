@@ -1,0 +1,1298 @@
+{
+ "360x674-normal": {
+  "readySec": 2.12,
+  "menus": {
+   "adventure": {
+    "title": {
+     "text": "",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "section": null,
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "character": {
+    "title": {
+     "text": "토미 · 검사",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": {
+     "text": "장착 장비",
+     "font": "\"Pretendard Variable\"",
+     "size": "13px",
+     "weight": "600",
+     "rect": [
+      19,
+      355,
+      322,
+      17
+     ]
+    },
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "bag": {
+    "title": {
+     "text": "가방 · 장비",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "section": null,
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "companion": {
+    "title": {
+     "text": "동료 · 파티",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "파티 1/4 · AI ● 균형 공격 지원",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      270,
+      322,
+      48
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "quest": {
+    "title": {
+     "text": "퀘스트",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "🔒 다음 퀘스트 12개는 진행하면 하나씩 해금된다.",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      259,
+      322,
+      20
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "settings": {
+    "title": {
+     "text": "설정",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "이동 터치/WASD · 퀘스트 칩 자동 이동 · 자동사",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      569,
+      322,
+      59
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   }
+  },
+  "hud": {
+   "hero": {
+    "text": "토미 · 검사",
+    "font": "\"Pretendard Variable\"",
+    "size": "12.5px",
+    "weight": "600",
+    "rect": [
+     66,
+     14,
+     122,
+     14
+    ]
+   },
+   "power": {
+    "text": "전투력 764",
+    "font": "\"Pretendard Variable\"",
+    "size": "11px",
+    "weight": "600",
+    "rect": [
+     67,
+     56,
+     121,
+     13
+    ]
+   },
+   "gold": {
+    "text": "3010",
+    "font": "\"Pretendard Variable\"",
+    "size": "11.5px",
+    "weight": "600",
+    "rect": [
+     266,
+     6,
+     86,
+     37
+    ]
+   },
+   "quest": {
+    "text": "무인도의 여정 (1)",
+    "font": "\"Pretendard Variable\"",
+    "size": "12px",
+    "weight": "600",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "nav": {
+    "text": "모험",
+    "font": "\"Pretendard Variable\"",
+    "size": "12px",
+    "weight": "600",
+    "rect": [
+     13,
+     604,
+     54,
+     56
+    ]
+   },
+   "navActive": {
+    "text": "설정",
+    "font": "\"Pretendard Variable\"",
+    "size": "12px",
+    "weight": "600",
+    "rect": [
+     293,
+     604,
+     54,
+     56
+    ]
+   },
+   "body": {
+    "text": "SWORD & RUNE\n    검과 룬\n    ◆\n  ",
+    "font": "\"Pretendard Variable\"",
+    "size": "16px",
+    "weight": "400",
+    "rect": [
+     0,
+     0,
+     360,
+     674
+    ]
+   },
+   "fontCheck": true,
+   "atb": [],
+   "overflowX": 0,
+   "weights": [
+    "600",
+    "700",
+    "400"
+   ]
+  },
+  "pageErrors": []
+ },
+ "360x674-fontfail": {
+  "readySec": 1.67,
+  "menus": {
+   "adventure": {
+    "title": {
+     "text": "",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "section": null,
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "character": {
+    "title": {
+     "text": "토미 · 검사",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": {
+     "text": "장착 장비",
+     "font": "\"Pretendard Variable\"",
+     "size": "13px",
+     "weight": "600",
+     "rect": [
+      19,
+      355,
+      322,
+      17
+     ]
+    },
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "bag": {
+    "title": {
+     "text": "가방 · 장비",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "section": null,
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "companion": {
+    "title": {
+     "text": "동료 · 파티",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "파티 1/4 · AI ● 균형 공격 지원",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      270,
+      322,
+      48
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "quest": {
+    "title": {
+     "text": "퀘스트",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "🔒 다음 퀘스트 12개는 진행하면 하나씩 해금된다.",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      259,
+      322,
+      20
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "settings": {
+    "title": {
+     "text": "설정",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "이동 터치/WASD · 퀘스트 칩 자동 이동 · 자동사",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      569,
+      322,
+      59
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   }
+  },
+  "hud": {
+   "hero": {
+    "text": "토미 · 검사",
+    "font": "\"Pretendard Variable\"",
+    "size": "12.5px",
+    "weight": "600",
+    "rect": [
+     66,
+     14,
+     122,
+     14
+    ]
+   },
+   "power": {
+    "text": "전투력 764",
+    "font": "\"Pretendard Variable\"",
+    "size": "11px",
+    "weight": "600",
+    "rect": [
+     67,
+     56,
+     121,
+     13
+    ]
+   },
+   "gold": {
+    "text": "3010",
+    "font": "\"Pretendard Variable\"",
+    "size": "11.5px",
+    "weight": "600",
+    "rect": [
+     266,
+     6,
+     86,
+     37
+    ]
+   },
+   "quest": {
+    "text": "무인도의 여정 (1)",
+    "font": "\"Pretendard Variable\"",
+    "size": "12px",
+    "weight": "600",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "nav": {
+    "text": "모험",
+    "font": "\"Pretendard Variable\"",
+    "size": "12px",
+    "weight": "600",
+    "rect": [
+     13,
+     604,
+     54,
+     56
+    ]
+   },
+   "navActive": {
+    "text": "설정",
+    "font": "\"Pretendard Variable\"",
+    "size": "12px",
+    "weight": "600",
+    "rect": [
+     293,
+     604,
+     54,
+     56
+    ]
+   },
+   "body": {
+    "text": "SWORD & RUNE\n    검과 룬\n    ◆\n  ",
+    "font": "\"Pretendard Variable\"",
+    "size": "16px",
+    "weight": "400",
+    "rect": [
+     0,
+     0,
+     360,
+     674
+    ]
+   },
+   "fontCheck": true,
+   "atb": [],
+   "overflowX": 0,
+   "weights": [
+    "600",
+    "700",
+    "400"
+   ]
+  },
+  "pageErrors": []
+ },
+ "360x730-normal": {
+  "readySec": 1.96,
+  "menus": {
+   "adventure": {
+    "title": {
+     "text": "",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "section": null,
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "character": {
+    "title": {
+     "text": "토미 · 검사",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": {
+     "text": "장착 장비",
+     "font": "\"Pretendard Variable\"",
+     "size": "13px",
+     "weight": "600",
+     "rect": [
+      19,
+      355,
+      322,
+      17
+     ]
+    },
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "bag": {
+    "title": {
+     "text": "가방 · 장비",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "section": null,
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "companion": {
+    "title": {
+     "text": "동료 · 파티",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "파티 1/4 · AI ● 균형 공격 지원",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      270,
+      322,
+      48
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "quest": {
+    "title": {
+     "text": "퀘스트",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "🔒 다음 퀘스트 12개는 진행하면 하나씩 해금된다.",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      259,
+      322,
+      20
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "settings": {
+    "title": {
+     "text": "설정",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      262,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "이동 터치/WASD · 퀘스트 칩 자동 이동 · 자동사",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      569,
+      322,
+      59
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      295,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   }
+  },
+  "hud": {
+   "hero": {
+    "text": "토미 · 검사",
+    "font": "\"Pretendard Variable\"",
+    "size": "12.5px",
+    "weight": "600",
+    "rect": [
+     66,
+     14,
+     122,
+     14
+    ]
+   },
+   "power": {
+    "text": "전투력 764",
+    "font": "\"Pretendard Variable\"",
+    "size": "11px",
+    "weight": "600",
+    "rect": [
+     67,
+     56,
+     121,
+     13
+    ]
+   },
+   "gold": {
+    "text": "3010",
+    "font": "\"Pretendard Variable\"",
+    "size": "11.5px",
+    "weight": "600",
+    "rect": [
+     266,
+     6,
+     86,
+     37
+    ]
+   },
+   "quest": {
+    "text": "무인도의 여정 (1)",
+    "font": "\"Pretendard Variable\"",
+    "size": "12px",
+    "weight": "600",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "nav": {
+    "text": "모험",
+    "font": "\"Pretendard Variable\"",
+    "size": "12px",
+    "weight": "600",
+    "rect": [
+     13,
+     660,
+     54,
+     56
+    ]
+   },
+   "navActive": {
+    "text": "설정",
+    "font": "\"Pretendard Variable\"",
+    "size": "12px",
+    "weight": "600",
+    "rect": [
+     293,
+     660,
+     54,
+     56
+    ]
+   },
+   "body": {
+    "text": "SWORD & RUNE\n    검과 룬\n    ◆\n  ",
+    "font": "\"Pretendard Variable\"",
+    "size": "16px",
+    "weight": "400",
+    "rect": [
+     0,
+     0,
+     360,
+     730
+    ]
+   },
+   "fontCheck": true,
+   "atb": [],
+   "overflowX": 0,
+   "weights": [
+    "600",
+    "700",
+    "400"
+   ]
+  },
+  "pageErrors": []
+ },
+ "390x844-normal": {
+  "readySec": 2.39,
+  "menus": {
+   "adventure": {
+    "title": {
+     "text": "",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "section": null,
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "character": {
+    "title": {
+     "text": "토미 · 검사",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      292,
+      19
+     ]
+    },
+    "section": {
+     "text": "장착 장비",
+     "font": "\"Pretendard Variable\"",
+     "size": "13px",
+     "weight": "600",
+     "rect": [
+      19,
+      355,
+      352,
+      17
+     ]
+    },
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      325,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "bag": {
+    "title": {
+     "text": "가방 · 장비",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "section": null,
+    "body": null,
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "companion": {
+    "title": {
+     "text": "동료 · 파티",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      292,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "파티 1/4 · AI ● 균형 공격 지원",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      270,
+      352,
+      48
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      325,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "quest": {
+    "title": {
+     "text": "퀘스트",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      292,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "🔒 다음 퀘스트 12개는 진행하면 하나씩 해금된다.",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      259,
+      352,
+      20
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      325,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   },
+   "settings": {
+    "title": {
+     "text": "설정",
+     "font": "\"Pretendard Variable\"",
+     "size": "16px",
+     "weight": "600",
+     "rect": [
+      27,
+      75,
+      292,
+      19
+     ]
+    },
+    "section": null,
+    "body": {
+     "text": "이동 터치/WASD · 퀘스트 칩 자동 이동 · 자동사",
+     "font": "\"Pretendard Variable\"",
+     "size": "13.5px",
+     "weight": "400",
+     "rect": [
+      19,
+      569,
+      352,
+      39
+     ]
+    },
+    "btn": {
+     "text": "✕",
+     "font": "\"Pretendard Variable\"",
+     "size": "15px",
+     "weight": "600",
+     "rect": [
+      325,
+      62,
+      44,
+      44
+     ]
+    },
+    "overflowX": 0,
+    "clipped": []
+   }
+  },
+  "hud": {
+   "hero": {
+    "text": "토미 · 검사",
+    "font": "\"Pretendard Variable\"",
+    "size": "12.5px",
+    "weight": "600",
+    "rect": [
+     72,
+     14,
+     126,
+     14
+    ]
+   },
+   "power": {
+    "text": "전투력 764",
+    "font": "\"Pretendard Variable\"",
+    "size": "11px",
+    "weight": "600",
+    "rect": [
+     73,
+     56,
+     125,
+     13
+    ]
+   },
+   "gold": {
+    "text": "3010",
+    "font": "\"Pretendard Variable\"",
+    "size": "12.5px",
+    "weight": "600",
+    "rect": [
+     287,
+     6,
+     95,
+     40
+    ]
+   },
+   "quest": {
+    "text": "무인도의 여정 (1)",
+    "font": "\"Pretendard Variable\"",
+    "size": "12px",
+    "weight": "600",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "nav": {
+    "text": "모험",
+    "font": "\"Pretendard Variable\"",
+    "size": "12.5px",
+    "weight": "600",
+    "rect": [
+     16,
+     769,
+     58,
+     62
+    ]
+   },
+   "navActive": {
+    "text": "설정",
+    "font": "\"Pretendard Variable\"",
+    "size": "12.5px",
+    "weight": "600",
+    "rect": [
+     316,
+     769,
+     58,
+     62
+    ]
+   },
+   "body": {
+    "text": "SWORD & RUNE\n    검과 룬\n    ◆\n  ",
+    "font": "\"Pretendard Variable\"",
+    "size": "16px",
+    "weight": "400",
+    "rect": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "fontCheck": true,
+   "atb": [],
+   "overflowX": 0,
+   "weights": [
+    "600",
+    "700",
+    "400"
+   ]
+  },
+  "pageErrors": []
+ }
+}

@@ -1535,7 +1535,7 @@ class GameScene extends Phaser.Scene {
   }
   addLabel(x: number, y: number, text: string, color = '#ffffff', size = 15): Phaser.GameObjects.Text {
     return this.add.text(x, y, text, {
-      fontFamily: 'Malgun Gothic, sans-serif', fontSize: `${size}px`, fontStyle: 'bold',
+      fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: `${size}px`, fontStyle: '600',
       color, stroke: '#1c2b1c', strokeThickness: 4,
     }).setOrigin(0.5, 0).setDepth(y + 500);
   }
@@ -1866,7 +1866,7 @@ class GameScene extends Phaser.Scene {
     const shadow = this.add.ellipse(0, 2, 44, 14, 0x000000, 0.3);
     this.heroSprite = this.makeChar(this.classDef().sprite, 0, 0, 70);
     const name = this.add.text(0, 6, '토미', {
-      fontFamily: 'Malgun Gothic, sans-serif', fontSize: '16px', fontStyle: 'bold',
+      fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '16px', fontStyle: '600',
       color: '#ffffff', stroke: '#1c2b1c', strokeThickness: 4,
     }).setOrigin(0.5, 0);
     this.heroBar = this.add.graphics();
@@ -4058,7 +4058,7 @@ class GameScene extends Phaser.Scene {
       }).join('');
       body = `<div class="chipRow" role="tablist" aria-label="기본 직업">${chips}</div>
         <div class="advGrid">${cards}</div>
-        <div class="card summary"><div style="font-size:13px;font-weight:900;white-space:nowrap">${isCurrent ? '현재' : '전환 대상'} ${this.stageNameOf(selId)} · ${sel.role} · 골드 ${fmtNum(this.save.gold)}</div>
+        <div class="card summary"><div style="font-size:13px;font-weight:var(--sr-weight-hud);white-space:nowrap">${isCurrent ? '현재' : '전환 대상'} ${this.stageNameOf(selId)} · ${sel.role} · 골드 ${fmtNum(this.save.gold)}</div>
           <div class="chunks" style="margin-top:4px">${summary}</div></div>
         <div class="secT">특화</div><div class="specList">${specs}</div>
         <div class="advBtnRow">
@@ -4907,7 +4907,7 @@ class GameScene extends Phaser.Scene {
       if (!rec) {
         const img = this.makeChar(w.sprite, w.x, w.y, 74, ['idle', 'walk', 'run']);
         const label = this.add.text(w.x, w.y + 4, `${w.name} Lv.${w.level}`, {
-          fontFamily: 'Malgun Gothic, sans-serif', fontSize: '14px', fontStyle: 'bold',
+          fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '14px', fontStyle: '600',
           color: partyIds.has(w.accountId) ? '#7dff9a' : '#bfe3ff', stroke: '#1c2b1c', strokeThickness: 4,
         }).setOrigin(0.5, 0);
         rec = { img, label, tx: w.x, ty: w.y };
@@ -5286,7 +5286,10 @@ class GameScene extends Phaser.Scene {
     for (let i = 0; i < n; i++) {
       const angle = -Math.PI / 2 + (i - (n - 1) / 2) * (n > 2 ? 0.92 : 1.5);
       const dist = landscape ? (def.boss ? 88 : 104) : (def.boss ? 100 : 132);
-      const view0 = this.cameras.main.worldView;
+      // Hero-centred view estimate: worldView lags after teleports/zoom
+      // transitions and pushed the boss under the ATB panel.
+      const vw = this.cameras.main.worldView.width || this.scale.width;
+      const view0 = { x: this.hero.x - vw / 2, right: this.hero.x + vw / 2 };
       homes.push({
         x: Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist,
           Math.max(78, view0.x + 72),
@@ -5443,8 +5446,10 @@ class GameScene extends Phaser.Scene {
       const cssRatio = this.scale.width / Math.max(1, window.innerWidth);
       const rightInset = this.scale.height > this.scale.width
         ? 68 * cssRatio / Math.max(0.5, this.cameras.main.zoom) : 2;
-      return Phaser.Math.Clamp(x, view.x + width / 2 + 2,
+      const clamped = Phaser.Math.Clamp(x, view.x + width / 2 + 2,
         view.right - rightInset - width / 2);
+      // Never detach nameplate/HP from sprite+shadow anchor.
+      return Phaser.Math.Clamp(clamped, x - 48, x + 48);
     };
     this.foes.forEach((f, i) => {
       const el = document.getElementById(`atb-foe-${i}`);
@@ -5567,14 +5572,14 @@ class GameScene extends Phaser.Scene {
     }
     this.damageBoxes.push({ x: px, y: py, w: estW, h: estH, until: now + 780 });
     const t = this.add.text(px, py, text, {
-      fontFamily: 'Malgun Gothic, sans-serif', fontSize: big ? '30px' : '21px', fontStyle: 'bold',
+      fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: big ? '30px' : '21px', fontStyle: '600',
       color, stroke: '#20140a', strokeThickness: 5,
     }).setOrigin(0.5).setDepth(23000).setScale(big ? 1.35 : 1.15);
     this.tweens.add({ targets: t, scale: big ? 1.1 : 1, duration: 130, ease: 'Back.easeOut' });
     this.tweens.add({ targets: t, y: py - 68, alpha: 0, duration: 880, delay: 90, onComplete: () => t.destroy() });
     if (big && /^[\d,]+$/.test(text)) {
       const c = this.add.text(px, py - 34, '치명타!', {
-        fontFamily: 'Malgun Gothic, sans-serif', fontSize: '15px', fontStyle: 'bold',
+        fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '15px', fontStyle: '600',
         color: '#ffd93d', stroke: '#20140a', strokeThickness: 4,
       }).setOrigin(0.5).setDepth(23000);
       this.tweens.add({ targets: c, y: py - 92, alpha: 0, duration: 820, onComplete: () => c.destroy() });

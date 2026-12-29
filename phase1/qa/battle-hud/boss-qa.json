@@ -1,0 +1,103 @@
+{
+ "info": {
+  "poi": {
+   "x": 1075,
+   "y": 815,
+   "monsterId": "boss"
+  }
+ },
+ "meas": {
+  "inBattle": true,
+  "hero": {
+   "x": 1075,
+   "y": 935
+  },
+  "foes": [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "def": "등대 수호자 엔트",
+    "boss": true,
+    "home": [
+     1075,
+     823
+    ],
+    "labelDy": 0,
+    "nameBox": {
+     "x": 1007,
+     "y": 829,
+     "w": 136,
+     "h": 25
+    },
+    "nameOverlapsHero": false,
+    "hpBarY": 855,
+    "shadow": {
+     "x": 1075,
+     "y": 825,
+     "w": 110,
+     "alpha": 1,
+     "visible": true
+    },
+    "spriteY": 823,
+    "spriteAlpha": 1
+   }
+  ],
+  "atb": [
+   {
+    "icon": [
+     15,
+     124,
+     24,
+     24
+    ],
+    "badge": [
+     39,
+     136,
+     12,
+     12
+    ],
+    "badgeInsideIcon": true
+   },
+   {
+    "icon": [
+     123,
+     126,
+     20,
+     20
+    ],
+    "badge": [
+     145,
+     136,
+     12,
+     12
+    ],
+    "badgeInsideIcon": true
+   }
+  ],
+  "titleWeight": "700",
+  "heroName": {
+   "size": "12.5px",
+   "weight": "600",
+   "rect": [
+    76,
+    14,
+    106,
+    14
+   ],
+   "profile": [
+    48,
+    6,
+    148,
+    70
+   ],
+   "inside": true
+  }
+ },
+ "after6s": {
+  "inBattle": true,
+  "foeHp": [
+   1113
+  ],
+  "heroHp": 120
+ },
+ "pageErrors": []
+}

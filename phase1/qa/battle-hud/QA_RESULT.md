@@ -46,3 +46,12 @@
 - Font: Pretendard Variable dynamic subset CDN, document.fonts.check true, title ready ~2.2s local headless.
 - 360x674/360x730/390x844: title/adventure/character/bag/companion/quest/settings/battle captures pretendard-*-<viewport>.png, before before-pretendard-<viewport>.png; overflowX 0, clipped [], pageErrors [].
 - tsc PASS, vite build r138 PASS, unit 108/108 PASS. Real device/ChatGPT/Actions NOT_TESTED. No merge/deploy.
+
+## 폰트·HUD 독립 QA 실패 수정 (2026-12-29)
+- 800/900/750/700 중복 선언 202건 → --sr-weight-hud(600) 토큰 정규화, 제목 700/본문 400 단일 권한 블록. 소스·dist 800/900 0건.
+- computed 실측(360x674/730, 390x844): 토미·검사 12.5px/600 프로필 박스(148x70) 내부, 전투력·하단메뉴·버튼 600, 메뉴제목 700, 본문 400, weights 집합 {400,600,700}, overflowX 0, clipped [], page error 0, 타이틀 ready 1.96~2.39s.
+- 폰트 로딩 실패(차단) 폴백: ready 1.67s, 동일 computed, 오류 0.
+- 보스전 실제 렌더링: 이름표 중심=홈 앵커(1075), HP바 이름표 아래, 그림자 홈 앵커 alpha1, 토미 겹침 false. 이름표 이탈 상한 48px, 대형 기준 토미 중심(패널 가림 수정). ATB 배지 아이콘 밖.
+- Canvas 이름표/전투텍스트 Pretendard 600.
+- 증거: font-hud-qa.json, boss-qa.json, fontfix-*.png, boss-after/hit-360x674.png, boss-battle-360x674.webm
+- NOT_TESTED: 실기기, ChatGPT 재검증, Design Freeze, Actions, 공개 URL 직접 실행.
