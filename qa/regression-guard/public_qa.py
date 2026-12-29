@@ -13,6 +13,11 @@ import guard
 URL = "https://tomi-peter.github.io/sword-rune/qa/"
 HEX256 = re.compile(r"^[0-9a-f]{64}$")
 BASE = re.compile(r"""const\s+SR_BASE\s*=\s*['"]https://raw\.githubusercontent\.com/Tomi-Peter/sword-rune/([0-9a-f]{40})/phase1/qa/integrated/['"]""")
+RELATIVE = re.compile(r"""const\s+SR_SHA\s*=\s*['"]([0-9a-f]{40})['"]""")
+# Single-SHA QA loader: parts/packs ship under qa/ itself, pinned by SR_SHA
+# cache-buster; manifest commit == sourceCommit == runtime == SR_SHA.
+SHA_PIN = re.compile(r"""const\s+SR_SHA\s*=\s*['"]([0-9a-f]{40})['"]""")
+REL_BASE = re.compile(r"""const\s+SR_BASE\s*=\s*new URL\(['"]\./['"],\s*location\.href\)\.href""")
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -25,10 +30,16 @@ def check_identity(manifest,html,source,package,index_sha256):
     if manifest.get("sourceCommit")!=source: errors.append("QA manifest sourceCommit != tested source SHA")
     if manifest.get("commit")!=package: errors.append("QA manifest commit != tested packaging SHA")
     if manifest.get("saveNamespace")!="sword-rune-qa": errors.append("QA save namespace not isolated")
-    pins=BASE.findall(html.decode("utf-8",errors="strict"))
+    text=html.decode("utf-8",errors="strict")
+    pins=BASE.findall(text)
+    sha_pins=SHA_PIN.findall(text)
     # Loader pins the packaging commit (where opt-parts/asset-packs live);
     # runtime/source identity is checked via manifest + served SHA.
-    if pins!=[package]: errors.append("Pinned loader package differs from tested SHA or is missing/ambiguous")
+    # Single-SHA form: SR_SHA pin + QA-relative base, all identities equal.
+    if sha_pins:
+        if sha_pins!=[package] or source!=package or not REL_BASE.search(text):
+            errors.append("Single-SHA loader pin/base differs from tested SHA or is ambiguous")
+    elif pins!=[package]: errors.append("Pinned loader package differs from tested SHA or is missing/ambiguous")
     if digest(html)!=index_sha256: errors.append("Published index bytes differ from tested package")
     return errors
 
