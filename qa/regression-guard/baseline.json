@@ -74,6 +74,7 @@
     "old-save-migration",
     "published-qa-url-and-assets",
     "independent-visual-review",
-    "actual-touch-video"
+    "actual-touch-video",
+    "service-worker-update-and-offline"
   ]
 }

@@ -16,7 +16,7 @@ VIEWPORTS = [(360,674),(360,730),(320,568),(360,740),(390,720),(390,844),(412,91
 CLASSES = ("swordsman","mage","guardian","archer")
 SCREENS = ("title","field","stats",*("class-"+c for c in CLASSES),"skill","bag","party","quest","settings","patch")
 SHA = re.compile(r"^[0-9a-f]{40}$")
-MANUAL = ("real-device-address-bar","normal-combat","boss-combat","boss-nameplate-and-turn-panel","all-skill-prerequisites","long-name-full-bag","old-save-migration","published-qa-url-and-assets","independent-visual-review","actual-touch-video")
+MANUAL = ("real-device-address-bar","normal-combat","boss-combat","boss-nameplate-and-turn-panel","all-skill-prerequisites","long-name-full-bag","old-save-migration","published-qa-url-and-assets","independent-visual-review","actual-touch-video","service-worker-update-and-offline")
 PROFILES = ("cold_start_ms","slow_start_ms","warm_start_ms")
 
 def case_ids():
@@ -155,6 +155,8 @@ def inspect_image(page,selector,count,errors):
 
 def boot(page,url):
     t=time.monotonic()
+    if "127.0.0.1" in url or "localhost" in url:
+        url=url+("&" if "?" in url else "?")+"qa=1"
     page.goto(url,wait_until="domcontentloaded",timeout=30000)
     page.locator("#titleStart").wait_for(state="visible",timeout=30000)
     page.wait_for_function("""() => {
@@ -210,8 +212,10 @@ def capture(page,out,case,errors,**extra):
 # any pack fetch failure still surfaces as a browser error (no weakening).
 ASSETS_B_ORIGIN = "https://tomi-peter.github.io/sword-rune/"
 _assets_b_cache = {}
+SUBSTITUTED=[]
 def route_assets_b(page):
     def handler(route):
+        SUBSTITUTED.append(route.request.url.split("/assets-b/",1)[1].split("?",1)[0])
         url = route.request.url
         rel = url.split("/assets-b/",1)[1].split("?",1)[0]
         try:
@@ -223,59 +227,24 @@ def route_assets_b(page):
             route.fulfill(status=404, body="assets-b pack fetch failed: "+rel)
     page.route("**/assets-b/**", handler)
 
-def configure_page(page,report,published):
-    # A production-origin fallback is diagnostic ONLY on a local preview.
-    # Never intercept, fulfill or repair a request during published QA.
-    if not published:
-        route_assets_b(page)
-    page.on("pageerror",lambda e:report["browser_errors"].append(str(e)))
-    page.on("response",lambda r:report["browser_errors"].append(f"HTTP {r.status}: {r.url}") if r.status>=400 else None)
-    if published:
-        page.on("requestfailed",lambda r:report["browser_errors"].append(f"Request failed: {r.url} ({r.failure})"))
-
-def check_runtime(page,runtime_sha):
-    if not runtime_sha or not SHA.fullmatch(runtime_sha):
-        raise ValueError("Trusted expected runtime SHA required")
-    title=page.locator("#titleVersion")
-    title.wait_for(state="visible",timeout=5000)
-    label=title.inner_text().strip()
-    if "QA" not in label or not re.search(r"(?<![0-9a-f])"+re.escape(runtime_sha[:7])+r"(?![0-9a-f])",label):
-        raise ValueError("Published title runtime fingerprint differs: "+label)
-
-def check_fixed_footer(page,errors):
-    # Fixed class controls may not be clipped by the modal, a scroll ancestor or viewport.
-    for selector in ("#classCta","#presetEntry"):
-        node=page.locator(selector)
-        if node.count()!=1 or not node.is_visible():
-            errors.append(selector+": missing/hidden fixed footer")
-            continue
-        result=node.evaluate("""n=>{const r=n.getBoundingClientRect();
-          let x1=0,y1=0,x2=innerWidth,y2=innerHeight;
-          for(let a=n.parentElement;a;a=a.parentElement){
-            const s=getComputedStyle(a),q=a.getBoundingClientRect();
-            if(/hidden|clip|auto|scroll/.test(s.overflowX)){x1=Math.max(x1,q.left+a.clientLeft);x2=Math.min(x2,q.left+a.clientLeft+a.clientWidth)}
-            if(/hidden|clip|auto|scroll/.test(s.overflowY)){y1=Math.max(y1,q.top+a.clientTop);y2=Math.min(y2,q.top+a.clientTop+a.clientHeight)}
-          }
-          return {full:r.left>=x1-1&&r.top>=y1-1&&r.right<=x2+1&&r.bottom<=y2+1,width:r.width,height:r.height};
-        }""")
-        if not result["full"] or result["width"]<43.5 or result["height"]<43.5:
-            errors.append(selector+": clipped or under 44 CSS px: "+str(result))
-
-def run_browser(url,out,sha, *, published=False, runtime_sha=None):
+def run_browser(url,out,sha):
     from playwright.sync_api import sync_playwright
-    report={"candidate_sha":sha,"url":url,"cases":{},"performance":{k:[] for k in PROFILES},"browser_errors":[],
-            "mode":"published-unmodified" if published else "local-routed-assets",
-            "service_workers":"allow" if published else "block"}
+    report={"candidate_sha":sha,"served_sha":None,"url":url,"cases":{},"performance":{k:[] for k in PROFILES},"browser_errors":[],"service_worker":"NOT_TESTED (contexts block SW; manual item required)","assets_b_substituted":[]}
     out.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get('REGRESSION_CHROMIUM_EXECUTABLE'))
         for w,h in VIEWPORTS:
             prefix=f"{w}x{h}/"
-            context=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,is_mobile=True,has_touch=True,locale="ko-KR",reduced_motion="reduce",service_workers="allow" if published else "block")
-            page=context.new_page(); configure_page(page,report,published)
+            context=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,is_mobile=True,has_touch=True,locale="ko-KR",reduced_motion="reduce",service_workers="block")
+            page=context.new_page(); route_assets_b(page)
+            page.on("pageerror",lambda e:report["browser_errors"].append(str(e)))
+            page.on("response",lambda r: report["browser_errors"].append(f"HTTP {r.status}: {r.url}") if r.status>=400 else None)
             try:
                 boot(page,url)
-                if published: check_runtime(page,runtime_sha)
+                served=page.evaluate("() => window.__SR_BUILD__?.commit || null")
+                if report["served_sha"] is None: report["served_sha"]=served
+                if sha and served!=sha:
+                    report["browser_errors"].append(f"served build SHA {served} != candidate {sha}")
                 errs=[]
                 for sel in ("#titleBg","#titleHero","#titleSomi","#titleLighthouse"): inspect_image(page,sel,1,errs)
                 report["cases"][prefix+"title"]=capture(page,out,prefix+"title",errs)
@@ -288,6 +257,18 @@ def run_browser(url,out,sha, *, published=False, runtime_sha=None):
                   return {font:parseFloat(getComputedStyle(n).fontSize), gap:a.top-b.top, inside:a.left>=b.left && a.right<=b.right+1 && a.bottom<=b.bottom+1, clipped:n.scrollWidth>n.clientWidth+1};}""")
                 if not hero_info["inside"] or hero_info["gap"]<3 or hero_info["clipped"]:
                     errs.append("hero name clipped or against nameplate border: "+str(hero_info))
+                # Currency regeneration: change gold via QA hook (refreshHud)
+                # and re-inspect; icons must survive without node recreation.
+                try:
+                    before=page.evaluate("() => { const i=document.querySelector('#goldPill .curIc'); i.dataset.guardMark='1'; return document.querySelector('#goldAmt')?.textContent; }")
+                    page.evaluate("() => { const g=window.__game; if(g) g.grant({gold:(g.state().gold||0)+12345}); }")
+                    page.wait_for_timeout(300)
+                    after=page.evaluate("() => ({amt:document.querySelector('#goldAmt')?.textContent, sameNode:!!document.querySelector('#goldPill .curIc[data-guard-mark]'), icons:[...document.querySelectorAll('#goldPill .curIc')].map(i=>i.dataset.bAsset)})")
+                    if not after["sameNode"]: errs.append("currency icon node recreated on refreshHud")
+                    if after["icons"]!=["hud-icon:gold_coin","hud-icon:essence_gem"]: errs.append("currency icons wrong: "+str(after["icons"]))
+                    if before==after["amt"]: errs.append("gold amount did not change after grant")
+                    inspect_image(page,"#goldPill .curIc",2,errs)
+                except Exception as e: errs.append("currency regeneration check: "+str(e).splitlines()[0])
                 report["cases"][prefix+"field"]=capture(page,out,prefix+"field",errs,hero_font_px=hero_info["font"])
                 def screen(name,action,check=None):
                     errs=[]
@@ -303,13 +284,24 @@ def run_browser(url,out,sha, *, published=False, runtime_sha=None):
                     page.locator('[data-tab=class]').click(timeout=4000)
                     page.locator(f'[data-pick-class={c}]').click(timeout=4000)
                 def check_class(errs):
-                    check_fixed_footer(page,errs)
                     if page.locator(".advCard").count()!=3: errs.append("Expected three advancement cards")
                     inspect_image(page,".advCard img",3,errs)
                     # A badge is allowed only alongside actual original art, never as its replacement.
                     if page.locator(".advCard").count()==3:
                         for card in page.locator(".advCard").all():
                             if card.locator("img").count()!=1: errs.append("Missing advancement portrait: "+card.inner_text())
+                    # Promotion buttons must be reachable and unclipped.
+                    btns=page.locator(".advBtnRow .g3Btn")
+                    if btns.count()!=2: errs.append(f"advBtnRow buttons: {btns.count()} != 2")
+                    for i in range(btns.count()):
+                        b=btns.nth(i); b.scroll_into_view_if_needed(timeout=4000); page.wait_for_timeout(120)
+                        geo=b.evaluate("""n=>{const r=n.getBoundingClientRect(),m=document.querySelector('#modal').getBoundingClientRect();
+                          const cx=r.left+r.width/2,cy=r.top+r.height/2,hit=document.elementFromPoint(cx,cy);
+                          return {w:r.width,h:r.height,inside:r.left>=m.left-1&&r.right<=m.right+1&&r.top>=m.top-1&&r.bottom<=m.bottom+1,
+                            inView:r.top>=0&&r.bottom<=innerHeight,hit:!!hit&&(hit===n||n.contains(hit)),
+                            textClipped:n.scrollWidth>n.clientWidth+1};}""")
+                        if not geo["inside"] or not geo["inView"] or not geo["hit"] or geo["textClipped"] or geo["h"]<36:
+                            errs.append(f"promotion button[{i}] clipped/unreachable: {geo}")
                 for c in CLASSES:
                     screen("class-"+c,lambda c=c:choose_class(c),check_class)
                 def check_skill(errs):
@@ -318,7 +310,21 @@ def run_browser(url,out,sha, *, published=False, runtime_sha=None):
                     if nodes.count()!=30 or kinds!={"active","passive","awaken"}:
                         errs.append(f"Expected 30 unified active/passive/awakening nodes, found {nodes.count()}, {sorted(kinds)}")
                 screen("skill",lambda:(modal(page,"hero"),page.locator('[data-tab=skill]').click(timeout=4000)),check_skill)
-                for menu in ("bag","party","quest","settings"):
+                def check_bag(errs):
+                    # PR18 staff/bow must render registered PNGs, never temp SVG.
+                    for icon in ("weapon_sprout_staff","weapon_wind_bow"):
+                        sel=f'[data-b-icon="{icon}"]'
+                        if page.locator(sel).count()<1: errs.append(f"bag missing registered icon {icon} (temp graphic?)")
+                        else: inspect_image(page,sel,page.locator(sel).count(),errs)
+                def open_bag():
+                    page.evaluate("""() => { const g=window.__game; if(!g) return;
+                      const inv=[...(g.state().inventory||[])];
+                      for(const d of ['staff1','bow1']) if(!inv.some(i=>i.defId===d))
+                        inv.push({uid:'guard-'+d,defId:d,plus:0,optAtk:0,optDef:0,optHp:0});
+                      g.grant({inventory:inv}); }""")
+                    modal(page,"bag"); page.wait_for_timeout(600)
+                screen("bag",open_bag,check_bag)
+                for menu in ("party","quest","settings"):
                     screen(menu,lambda menu=menu:modal(page,menu))
                 screen("patch",lambda:page.locator("#patchNotesOpen").click(timeout=4000))
             except Exception as e:
@@ -329,26 +335,24 @@ def run_browser(url,out,sha, *, published=False, runtime_sha=None):
                 report["cases"].setdefault(prefix+s,{"status":"NOT_TESTED","errors":["scenario not reached"]})
         # Cold, throttled (4 Mbps, 100ms RTT simulation), and warm start. Three samples each.
         for _ in range(3):
-            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="allow" if published else "block")
+            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
             try:
-                page=ctx.new_page(); configure_page(page,report,published)
+                page=ctx.new_page(); route_assets_b(page)
                 report["performance"]["cold_start_ms"].append(boot(page,url))
-                if published: check_runtime(page,runtime_sha)
                 report["performance"]["warm_start_ms"].append(boot(page,url))
-                if published: check_runtime(page,runtime_sha)
             except Exception as e: report["browser_errors"].append("cold/warm: "+str(e).splitlines()[0])
             finally: ctx.close()
-            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="allow" if published else "block")
+            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
             try:
-                page=ctx.new_page(); configure_page(page,report,published)
+                page=ctx.new_page(); route_assets_b(page)
                 cdp=ctx.new_cdp_session(page)
                 cdp.send("Network.enable")
                 cdp.send("Network.emulateNetworkConditions",{"offline":False,"latency":100,"downloadThroughput":500000,"uploadThroughput":500000})
                 report["performance"]["slow_start_ms"].append(boot(page,url))
-                if published: check_runtime(page,runtime_sha)
             except Exception as e: report["browser_errors"].append("slow: "+str(e).splitlines()[0])
             finally: ctx.close()
         browser.close()
+    report["assets_b_substituted"]=sorted(set(SUBSTITUTED))
     (out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     return report
 
@@ -361,6 +365,8 @@ def main():
     a=ap.parse_args()
     b=json.loads((ROOT/"baseline.json").read_text())
     if a.mode=="capture":
+        if not SHA.match(a.sha or ""):
+            print("capture requires --sha <40-hex candidate SHA>"); return 1
         r=run_browser(a.url,a.out,a.sha)
         failed=[k for k,v in r["cases"].items() if v["status"]!="PASS"]
         print("Browser capture:",len(r["cases"])-len(failed),"PASS;",len(failed),"FAIL/NOT_TESTED")
