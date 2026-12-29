@@ -18,7 +18,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, regionLevelCapOf, scaledMonsterStats, MAX_LEVEL, AFFIXES, applyAffixes, affixHooks, nextPhase, dotTick, thornDamage, infiniteContentLevel, endlessAtkMult, endlessMilestoneReward, towerRecLevel, weekKeyKst, attendanceDateKeyKst05, normalizeAttendance, claimAttendance, AttendanceState, ATTENDANCE_REWARDS, attendanceNextDay, nextAttendanceResetMs, bountyTarget, rollItemOptions, refineCost, recommendedCpForRegion, AWAKEN_NODES, awakenBonus, awakenSpSpent, maxEnhancePlus, AffixId, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward, deathGoldLoss, potentialScore, MILESTONE_LEVELS, milestoneReward } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, regionLevelCapOf, scaledMonsterStats, MAX_LEVEL, AFFIXES, applyAffixes, affixHooks, nextPhase, dotTick, thornDamage, infiniteContentLevel, endlessAtkMult, endlessMilestoneReward, towerRecLevel, weekKeyKst, kstDateKey, normalizeAttendance, claimAttendance, AttendanceState, ATTENDANCE_REWARDS, attendanceNextDay, nextKstResetMs, bountyTarget, rollItemOptions, refineCost, recommendedCpForRegion, AWAKEN_NODES, awakenBonus, awakenSpSpent, maxEnhancePlus, AffixId, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward, deathGoldLoss, potentialScore, MILESTONE_LEVELS, milestoneReward } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
@@ -2106,7 +2106,7 @@ class GameScene extends Phaser.Scene {
   }
   // Attendance 1A: claim logic only (panel/auto-open UI is 1B).
   claimAttendanceReward(nowMs = Date.now()): boolean {
-    const result = claimAttendance(normalizeAttendance(this.save.attendance), attendanceDateKeyKst05(nowMs));
+    const result = claimAttendance(normalizeAttendance(this.save.attendance), kstDateKey(nowMs));
     if (!result) return false;
     this.save.attendance = result.state;
     this.save.gold += result.reward.gold;
@@ -2120,7 +2120,7 @@ class GameScene extends Phaser.Scene {
   }
   // Attendance 1B: panel, countdown, auto-open queue, quest badge entry.
   attendanceClaimableDay(nowMs = Date.now()): number {
-    return attendanceNextDay(normalizeAttendance(this.save.attendance), attendanceDateKeyKst05(nowMs));
+    return attendanceNextDay(normalizeAttendance(this.save.attendance), kstDateKey(nowMs));
   }
   clearAttendanceTimer(): void {
     if (this.attendanceTimer) { window.clearInterval(this.attendanceTimer); this.attendanceTimer = 0; }
@@ -2131,7 +2131,7 @@ class GameScene extends Phaser.Scene {
     return `골드 ${r.gold.toLocaleString()} · 룬 정수 ${r.essence.toLocaleString()}${item}`;
   }
   attendanceCountdownText(nowMs = Date.now()): string {
-    const remain = Math.max(0, nextAttendanceResetMs(nowMs) - nowMs);
+    const remain = Math.max(0, nextKstResetMs(nowMs) - nowMs);
     const h = Math.floor(remain / 3600000), m = Math.floor(remain % 3600000 / 60000), sec = Math.floor(remain % 60000 / 1000);
     return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
   }
@@ -2155,7 +2155,7 @@ class GameScene extends Phaser.Scene {
       <p class="attHead">7일 누적 출석 · ${claimedUpTo}/7일 · ${state.cycle}주차</p>
       <div class="attGrid">${[1, 2, 3, 4, 5, 6].map(cell).join('')}</div>
       ${wide}
-      <p class="attRule">하루를 빠져도 리셋되지 않는다 · 매일 05:00(KST) 초기화</p>
+      <p class="attRule">하루를 빠져도 리셋되지 않는다 · 매일 00:00(KST) 초기화</p>
       <div class="attFooter"><button class="bigBtn attClaim" id="attClaimBtn" ${nextDay ? '' : 'disabled'}>${
         nextDay ? `Day ${nextDay} 보상 받기` : `다음 출석까지 ${this.attendanceCountdownText()}`}</button></div>`);
     const btn = document.getElementById('attClaimBtn') as HTMLButtonElement | null;
@@ -2178,11 +2178,11 @@ class GameScene extends Phaser.Scene {
       }, 1000);
     }
   }
-  // Auto-open once per KST 05:00 day, only when claimable, behind
+  // Auto-open once per KST day, only when claimable, behind
   // dialogue/tutorial and settlement (queued by checkIdleSettlement).
   maybeOpenAttendance(): void {
     if (document.body.classList.contains('title-on') || this.dialogueOpen || this.modalOpen()) return;
-    const todayKey = attendanceDateKeyKst05(Date.now());
+    const todayKey = kstDateKey(Date.now());
     const state = normalizeAttendance(this.save.attendance);
     if (state.lastAutoOpenDate === todayKey) return;
     if (!attendanceNextDay(state, todayKey)) return;
@@ -3723,7 +3723,7 @@ class GameScene extends Phaser.Scene {
           <button class="equipBtn" data-claim="${q.id}" ${ready ? '' : 'disabled'}>보상 받기</button></div>`;
       }).join('') + (hiddenCount > 0 ? `<p class="lockedHint">🔒 다음 퀘스트 ${hiddenCount}개는 진행하면 하나씩 해금된다.</p>` : '')
         || '<p>퀘스트가 없다.</p>';
-      if (kind === 'daily') body = `<p>오늘 날짜 ${this.save.dailyDate} · 자정에 초기화된다.</p>` + body;
+      if (kind === 'daily') body = `<p>오늘 날짜 ${this.save.dailyDate} · 매일 00:00(KST)에 초기화된다.</p>` + body;
     }
     this.showModal(this.questTab === 'travel' ? '지도 · 지역 이동' : '퀘스트', `
       ${this.battleNoticeHtml()}<div class="objectiveCard"><span class="objectiveBadge">현재 목표</span><b>${this.currentObjectiveHtml()}</b><span>${this.currentRegion().name} · 권장 ${regionLevelRange(this.currentRegion().recommendedLevel, this.currentRegion().rangeLabel)}</span></div>
@@ -3787,7 +3787,7 @@ class GameScene extends Phaser.Scene {
     const t = this.save.tower!, r = this.save.bossRush!, b = this.save.bounty!;
     const nextFloor = Math.min(50, t.highest + 1);
     return `<div class="itemRow questCard"><span><b>시련의 탑</b> 50층 · 이번 주 ${t.highest}층 · 최고 ${t.best}층<br>
-      ${towerOk ? `다음 ${nextFloor}층 권장 Lv.${towerRecLevel(nextFloor)} · 월요일 05:00 초기화` : '별빛 고원 보스 처치 + Lv.80 필요'}</span>
+      ${towerOk ? `다음 ${nextFloor}층 권장 Lv.${towerRecLevel(nextFloor)} · 월요일 00:00(KST) 초기화` : '별빛 고원 보스 처치 + Lv.80 필요'}</span>
       <span><button class="equipBtn" id="towerBtn" ${towerOk ? '' : 'disabled'}>도전</button>
       <button class="equipBtn" id="towerSweepBtn" ${towerOk && t.best > 10 ? '' : 'disabled'}>소탕</button></span></div>
       <div class="itemRow questCard"><span><b>보스 러시</b> 신규 보스 5연전 · ${r.cleared ? `이번 주 완주${r.bestMs ? ` · 최고 ${(r.bestMs / 1000).toFixed(1)}초` : ''}` : '이번 주 미완주'}<br>
@@ -5201,7 +5201,7 @@ class GameScene extends Phaser.Scene {
     } else if (poi.id === 'raid_altar') {
       this.syncEndgameResets();
       if (!this.save.clearedBosses.temple) this.toast('태초의 룬 군주 아우렐을 처치하면 레이드가 열린다');
-      else if (this.save.raid!.cleared) this.toast('이번 주 레이드 클리어 완료 · 월요일 05:00 초기화');
+      else if (this.save.raid!.cleared) this.toast('이번 주 레이드 클리어 완료 · 월요일 00:00(KST) 초기화');
       else this.startRaid();
     } else if (poi.kind === 'event' && poi.alive) {
       const first = !this.save.foundEvents.includes(poi.id!);

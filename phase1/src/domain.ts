@@ -262,9 +262,23 @@ export function unlockedRegions(lighthouseLit: boolean, clearedBosses: Record<st
 export function questReady(progress: number, goal: number, claimed: boolean): boolean {
   return !claimed && progress >= goal;
 }
-export function dailyKey(date = new Date()): string {
-  const y = date.getFullYear(), m = String(date.getMonth() + 1).padStart(2, '0'), d = String(date.getDate()).padStart(2, '0');
+// Common KST reset clock (Tomi confirmed 2026-12-30): attendance, daily
+// quests, daily bounty/challenge reset every day at 00:00 KST; weekly
+// content resets Monday 00:00 KST. All reset keys derive from these
+// helpers only, so the device timezone never moves a reset boundary.
+const KST_OFFSET_MS = 9 * 3600 * 1000;
+export function kstDateKey(nowMs: number): string {
+  const kst = new Date(nowMs + KST_OFFSET_MS);
+  const y = kst.getUTCFullYear(), m = String(kst.getUTCMonth() + 1).padStart(2, '0'), d = String(kst.getUTCDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
+}
+export function nextKstResetMs(nowMs: number): number {
+  const kst = new Date(nowMs + KST_OFFSET_MS);
+  const nextKstMidnight = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + 1);
+  return nextKstMidnight - KST_OFFSET_MS;
+}
+export function dailyKey(date = new Date()): string {
+  return kstDateKey(date.getTime());
 }
 export function isNewDaily(savedKey: string, date = new Date()): boolean {
   return savedKey !== dailyKey(date);
@@ -653,9 +667,8 @@ export function endlessMilestoneReward(floor:number): {gold:number;essence:numbe
   return { gold: Math.round(40000*(1+content/20)), essence: Math.round(150*(1+content/20)), gear: floor%25===0 };
 }
 export function towerRecLevel(floor:number): number { return Math.round(80+(Math.max(1,Math.min(50,floor))-1)*120/49); }
-// 7-day cumulative attendance (1A logic only; UI is 1B).
-// Separate KST 05:00 key: dailyKey() (local midnight, daily quests/bounty)
-// must not move, so attendance never reuses or changes it.
+// 7-day cumulative attendance. Uses the common KST 00:00 reset key
+// (kstDateKey) shared with daily quests/bounty/challenge.
 export interface AttendanceState { day: number; lastClaimDate: string; cycle: number; lastAutoOpenDate?: string; }
 export interface AttendanceReward { gold: number; essence: number; consumableId?: string; consumableQty?: number; }
 // Spec section 2 proposed values, kept as data so tuning touches only this table.
@@ -668,17 +681,6 @@ export const ATTENDANCE_REWARDS: AttendanceReward[] = [
   { gold: 3000, essence: 90, consumableId: 'hpPotionL', consumableQty: 3 },
   { gold: 8000, essence: 250, consumableId: 'hpPotionL', consumableQty: 5 },
 ];
-export function attendanceDateKeyKst05(nowMs: number): string {
-  const kst = new Date(nowMs + 9*3600*1000 - 5*3600*1000);
-  const y = kst.getUTCFullYear(), m = String(kst.getUTCMonth()+1).padStart(2,'0'), dd = String(kst.getUTCDate()).padStart(2,'0');
-  return `${y}-${m}-${dd}`;
-}
-export function nextAttendanceResetMs(nowMs: number): number {
-  const shifted = nowMs + 9*3600*1000 - 5*3600*1000;
-  const d = new Date(shifted);
-  const nextShiftedMidnight = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()+1);
-  return nextShiftedMidnight - 9*3600*1000 + 5*3600*1000;
-}
 export function normalizeAttendance(raw: Partial<AttendanceState> | undefined | null): AttendanceState {
   const day = Number.isFinite(raw?.day) ? Math.min(7, Math.max(0, Math.floor(raw!.day!))) : 0;
   const cycle = Number.isFinite(raw?.cycle) ? Math.max(1, Math.floor(raw!.cycle!)) : 1;
@@ -687,7 +689,7 @@ export function normalizeAttendance(raw: Partial<AttendanceState> | undefined | 
   return lastAutoOpenDate ? { day, lastClaimDate, cycle, lastAutoOpenDate } : { day, lastClaimDate, cycle };
 }
 // Next claimable day (1..7) for display/claim, or 0 when already claimed in
-// this KST 05:00 window (or the clock moved backwards past the last claim).
+// this KST day (or the clock moved backwards past the last claim).
 export function attendanceNextDay(state: AttendanceState, todayKey: string): number {
   if (state.lastClaimDate && todayKey <= state.lastClaimDate) return 0;
   return state.day >= 7 ? 1 : state.day + 1;
@@ -700,8 +702,8 @@ export function claimAttendance(state: AttendanceState, todayKey: string):
   return { state: { day, lastClaimDate: todayKey, cycle, ...(state.lastAutoOpenDate ? { lastAutoOpenDate: state.lastAutoOpenDate } : {}) }, day, reward: ATTENDANCE_REWARDS[day-1] };
 }
 export function weekKeyKst(nowMs:number): string {
-  // Monday 05:00 KST boundary. Shift to KST, subtract 5h, then ISO week of that date.
-  const kst = new Date(nowMs + 9*3600*1000 - 5*3600*1000);
+  // Monday 00:00 KST boundary: ISO week of the KST calendar date.
+  const kst = new Date(nowMs + KST_OFFSET_MS);
   const d = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate()));
   const day = (d.getUTCDay()+6)%7; d.setUTCDate(d.getUTCDate()-day+3);
   const first = new Date(Date.UTC(d.getUTCFullYear(),0,4));
