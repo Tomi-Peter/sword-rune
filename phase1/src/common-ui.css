@@ -18,7 +18,7 @@
   --sr-item-name-line:1.25;
   --sr-font:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
   --sr-weight-title:700; --sr-weight-hud:600; --sr-weight-body:400;
-  --sr-line-title:1.25; --sr-line-hud:1.3; --sr-line-body:1.45;
+  --sr-profile-name-size:11px; --sr-line-title:1.25; --sr-line-hud:1.3; --sr-line-body:1.45;
 }
 /* ---- opt-in primitives (design common-ui.css, runtime copy) ---- */
 .sr-ui{color:var(--sr-ink)}
@@ -334,10 +334,10 @@ body #modal .patchList{margin:4px 0 0;padding-left:16px;font-size:var(--sr-body-
 #portraitWrap{border-color:var(--sr-hud-gold);box-shadow:var(--sr-hud-shadow)}
 #lvBadge{border-color:var(--sr-hud-gold);font-size:var(--sr-hud-font-sm)}
 #profileInfo{text-shadow:var(--sr-hud-text-shadow)}
-#heroName{font-size:12.5px}
+
 .bar{width:var(--sr-hud-bar-w);height:var(--sr-hud-bar-h)}
 #hpFill{background:var(--sr-hud-hp)} #mpFill{background:var(--sr-hud-mp)}
-#power{font-size:12px;font-variant-numeric:tabular-nums}
+
 #goldPill{border-color:var(--sr-hud-gold);font-size:12px;font-variant-numeric:tabular-nums}
 #minimap{border-color:var(--sr-hud-gold)}
 #regionLabel{font-size:var(--sr-hud-font-sm);text-shadow:var(--sr-hud-text-shadow)}
@@ -345,7 +345,7 @@ body #modal .patchList{margin:4px 0 0;padding-left:16px;font-size:var(--sr-body-
 #questTitle{font-size:12px;color:var(--sr-hud-gold-bright)}
 #questText{font-size:var(--sr-hud-font-lg);word-break:keep-all}
 #atbWrap{left:var(--sr-hud-edge);width:min(148px,40vw);border-radius:10px}
-#atbNext{color:var(--sr-hud-gold-bright)}
+
 #battleBtns{right:var(--sr-hud-edge);gap:var(--sr-hud-gap)}
 #battleLeft{left:var(--sr-hud-edge);gap:var(--sr-hud-gap)}
 .skillBtn{width:var(--sr-hud-round);height:var(--sr-hud-round);border:var(--sr-hud-round-border);border-radius:50%}
@@ -365,9 +365,9 @@ body #modal .patchList{margin:4px 0 0;padding-left:16px;font-size:var(--sr-body-
 .navBtn .nav-label::after{content:"";position:absolute;left:50%;bottom:0;width:var(--sr-nav-indicator-w);height:var(--sr-nav-indicator-h);border-radius:999px;background:var(--sr-nav-indicator);transform:translateX(-50%) scaleX(0);transition:transform .15s ease}
 .navBtn.active .nav-label::after{transform:translateX(-50%) scaleX(1)}
 .navBtn.active .nav-label{color:var(--sr-nav-indicator)}
-#atbTrack{height:23px!important}
-#atbNext{margin-top:1px!important}
-.profileInner{padding-top:8px!important}
+
+
+
 
 /* PR22 font QA fix: single weight authority 700 title / 600 HUD-button / 400 body.
    All legacy 700/750/800/900 declarations normalized to --sr-weight-hud above;
@@ -377,7 +377,7 @@ body{font-family:var(--sr-font);font-weight:var(--sr-weight-body);line-height:va
 body #modal .sr-section-title,.heroG3 .secT,.heroG3 .skillHead .ttl,
 .heroG3 .detailTitle b,.heroG3 .v3PopHead,.rbName,#titleLogo h1{
   font-weight:var(--sr-weight-title);line-height:var(--sr-line-title)}
-#heroName{font-size:12.5px;font-weight:var(--sr-weight-hud);line-height:1.25}
+
 #power,#goldPill,#questTitle,.navBtn,button,.tabBtn,.smallBtn,.bigBtn{
   font-weight:var(--sr-weight-hud)}
 #modal{font-weight:var(--sr-weight-body)}
@@ -387,9 +387,9 @@ body #modal .sr-section-title,.heroG3 .secT,.heroG3 .skillHead .ttl,
 body #modal #modalTitle,body #modal:has(.bag2) .bag2Title,body #modal .sr-section-title,
 body .heroG3 .secT,body .heroG3 .skillHead .ttl{font-weight:var(--sr-weight-title)}
 /* profile name inside box with margin */
-#profileInfo .profileInner{padding:9px 12px 6px 26px}
-#heroName{margin:0 0 2px 2px;max-width:calc(100% - 4px);overflow:hidden;text-overflow:ellipsis}
+#profileInfo 
+
 
 /* ATB badge fully outside icon (no overlap) */
 .atbBadge{right:-14px!important;bottom:-2px!important}
-#atbTrack{overflow:visible}
+

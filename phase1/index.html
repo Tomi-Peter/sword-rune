@@ -26,12 +26,12 @@
   #portrait { width:100%; height:100%; object-fit:cover; object-position:50% 0%; transform:scale(1.55) translateY(10%); }
   #lvBadge { position:absolute; left:50%; bottom:-2px; transform:translateX(-50%); background:#274b8f; border:1.5px solid #c9a24d; border-radius:8px; font-size:11px; font-weight:var(--sr-weight-hud); padding:0 6px; line-height:16px; }
   #profileInfo { padding-top:2px; text-shadow:0 1px 3px #000; }
-  #heroName { font-size:12.5px; white-space:nowrap; font-weight:var(--sr-weight-hud); }
+  
   .bar { width:96px; height:9px; background:rgba(0,0,0,.55); border:1.5px solid rgba(255,255,255,.75); border-radius:6px; overflow:hidden; margin-top:3px; }
   .bar > div { height:100%; transition:width .25s; }
   #hpFill { background:linear-gradient(#ff8a7a,#e23b2e); }
   #mpFill { background:linear-gradient(#7ac7ff,#2470d8); }
-  #power { display:inline-block; margin-top:3px; font-size:11px; background:rgba(0,0,0,.5); border-radius:8px; padding:1px 8px; font-size:12px; font-weight:var(--sr-weight-hud); }
+  
   /* top right */
   #topRight { top:calc(10px + env(safe-area-inset-top)); right:10px; display:flex; flex-direction:column; align-items:flex-end; gap:6px; pointer-events:none; }
   #goldPill { background:rgba(0,0,0,.55); border:1.5px solid #c9a24d; border-radius:14px; padding:2px 10px; font-size:12px; font-weight:var(--sr-weight-hud); }
@@ -58,7 +58,7 @@
      behind it stay visible */
   #atbWrap { top:calc(100px + env(safe-area-inset-top)); left:8px; width:min(168px,44vw); background:rgba(0,0,0,.36); border:1px solid rgba(255,255,255,.45); border-radius:10px; padding:4px 8px 3px; pointer-events:none; }
   #atbLabel { font-size:10px; font-weight:var(--sr-weight-hud); text-align:center; white-space:nowrap; overflow:hidden; }
-  #atbTrack { position:relative; height:20px; margin-top:2px; }
+  
   .atbIcon { position:absolute; top:0; width:22px; height:22px; border-radius:50%; border:2px solid #fff; object-fit:cover; object-position:50% 0%; background:#333; transform:translateX(-50%); }
   .atbIcon.foe { border-color:#ff7a6b; }
   .atbUnit{position:absolute;top:0;width:20px;height:20px;transform:translateX(-50%)}
@@ -70,8 +70,8 @@
   .atbUnit.next .atbBadge{background:#e8a33d;color:#3a2c14}
   .atbUnit.next:before{content:"▼";position:absolute;left:50%;top:-13px;transform:translateX(-50%);
     color:#ffd93d;font-size:11px;text-shadow:0 1px 3px #000;z-index:2}
-  #atbTrack{margin-top:10px}
-  #atbNext{font-size:10px;font-weight:var(--sr-weight-hud);color:#ffd97a;text-align:center;white-space:nowrap;overflow:hidden;margin-top:2px}
+  
+  
   #battleBtns { right:8px; bottom:calc(84px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:7px; align-items:flex-end; }
   .skillBtn { position:relative; width:52px; height:52px; flex:none; border-radius:50%; border:2.5px solid #ffd97a; background:radial-gradient(circle at 35% 30%, #4a7a8c, #1d4049); color:#fff; cursor:pointer; overflow:hidden; }
   .skillBtn .ic { font-size:24px; line-height:1; display:block; }
@@ -103,9 +103,9 @@
   /* landscape phones: compact HUD so the world stays visible */
   @media (orientation: landscape) and (max-height: 500px) {
     #portraitWrap { width:42px; height:42px; }
-    #heroName { font-size:12.5px; }
+    
     .bar { width:92px; height:9px; }
-    #power { font-size:11px; }
+    
     #minimap { width:62px; height:62px; }
     #goldPill { font-size:12px; padding:2px 9px; }
     #regionLabel { font-size:11px; }
@@ -589,8 +589,8 @@
 /* PR22 Pretendard candidate: weight tokens 700/600/400, profile name shrink */
 :root{--sr-font:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;--sr-weight-title:700;--sr-weight-hud:600;--sr-weight-body:400;--sr-line-title:1.25;--sr-line-hud:1.3;--sr-line-body:1.45}
 body{font-family:var(--sr-font);font-weight:var(--sr-weight-body);line-height:var(--sr-line-body)}
-#heroName{font-size:12.5px;font-weight:var(--sr-weight-hud)!important;line-height:1.25;letter-spacing:0}
-#power{font-weight:var(--sr-weight-hud)}
+
+
 .hud,button{font-family:var(--sr-font)}
 #atbTrack .atbIcon{margin-right:2px}
 </style>
@@ -722,9 +722,9 @@ body{font-family:var(--sr-font);font-weight:var(--sr-weight-body);line-height:va
 <style>
 /* H01-H07 battle HUD candidate */
 #atbWrap{width:min(148px,40vw);padding:3px 6px 2px}
-#atbTrack{height:18px;margin-top:8px}
-#atbLabel{font-size:9.5px}#atbNext{font-size:9.5px;margin-top:1px}
-#power{top:58px;padding:0 7px;font-size:10.5px;line-height:16px}
+
+#atbLabel{font-size:9.5px}
+
 .skillBtn .ic .skillPng{width:18px;height:18px;object-fit:contain;display:block;border-radius:50%}
 .skillBtn.potionBtn .ic svg{width:20px;height:20px;display:block}
 #battleBtns{gap:8px}#battleLeft{gap:8px}
@@ -736,15 +736,15 @@ body{font-family:var(--sr-font);font-weight:var(--sr-weight-body);line-height:va
 <style>
 /* PR22 boss follow-up: alignment tokens */
 :root{--sr-battle-round:46px;--sr-battle-gap:8px;--sr-battle-edge:8px;--sr-battle-border:2px solid rgba(233,185,73,.7);--sr-battle-shadow:0 4px 12px rgba(10,16,34,.4)}
-.profileInner{padding:6px 10px 5px 22px}
-#heroName,#power{text-align:left}
+
+#heroName,
 #battleLeft{left:calc(var(--sr-battle-edge) + env(safe-area-inset-left));gap:var(--sr-battle-gap);align-items:center}
 #autoHuntHud{left:calc(var(--sr-battle-edge) + env(safe-area-inset-left));width:var(--sr-battle-round);height:var(--sr-battle-round);min-width:var(--sr-battle-round);min-height:var(--sr-battle-round);border-radius:50%;display:grid;place-items:center;text-align:center}
 #battleLeft .smallBtn,.skillBtn{width:var(--sr-battle-round);height:var(--sr-battle-round);min-width:var(--sr-battle-round);min-height:var(--sr-battle-round);border:var(--sr-battle-border);box-shadow:var(--sr-battle-shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #battleBtns{right:calc(var(--sr-battle-edge) + env(safe-area-inset-right));gap:var(--sr-battle-gap);align-items:center}
 #atbWrap{padding:3px 6px 2px}
-#atbTrack{height:20px;margin-top:8px}
-#atbNext{margin-top:0;line-height:1.15}
+
+
 </style>
 </body>
 </html>
@@ -913,9 +913,9 @@ body.battle #fpsMeter{bottom:calc(242px + env(safe-area-inset-bottom))}
   /* profile compact so attack-order panel sits below it without overlap */
   #profile{top:calc(6px + env(safe-area-inset-top));padding:4px 12px 5px 5px}
   #portraitWrap{width:38px;height:38px}
-  #heroName{font-size:12.5px;line-height:1.15}
+  
   .bar{width:84px;height:8px;margin-top:2px}
-  #power{font-size:10.5px;margin-top:2px;padding:0 7px;line-height:16px}
+  
   #topRight{top:calc(6px + env(safe-area-inset-top));gap:4px}
   #goldPill{font-size:11.5px;padding:1px 9px}
   #minimap{width:54px;height:54px}
@@ -923,9 +923,9 @@ body.battle #fpsMeter{bottom:calc(242px + env(safe-area-inset-bottom))}
   /* attack order below profile (profile bottom ~88px), narrower + shorter */
   #atbWrap{top:calc(94px + env(safe-area-inset-top));width:min(190px,28vw);padding:3px 7px 2px}
   #atbLabel{font-size:9.5px;line-height:1.2}
-  #atbTrack{height:18px;margin-top:8px}
+  
   .atbUnit,.atbUnit .atbIcon{width:18px;height:18px}
-  #atbNext{font-size:9.5px;margin-top:1px;line-height:1.2}
+  
   /* left/right round buttons balanced 44px, aligned bottom row */
   .skillBtn{width:44px;height:44px}
   #battleBtns{bottom:calc(60px + env(safe-area-inset-bottom));gap:6px;
@@ -1781,7 +1781,7 @@ button:focus-visible,[tabindex]:focus-visible{
 #profile{background:linear-gradient(90deg,rgba(30,42,74,.88),rgba(30,42,74,.45) 78%,transparent);border:1.5px solid rgba(233,185,73,.65);border-left:none;color:#fff8e6}
 #portraitWrap{border-color:var(--b-gold);background:var(--b-navy);box-shadow:0 0 0 2px rgba(30,42,74,.85),0 4px 12px rgba(10,16,34,.5)}
 #lvBadge{background:var(--b-navy2);border-color:var(--b-gold);color:#fff8e6}
-#power{background:rgba(30,42,74,.82);border:1px solid rgba(233,185,73,.55);color:#ffe9b0}
+
 .bar{border-color:rgba(255,248,230,.9);background:rgba(22,32,58,.72)}
 #goldPill{background:linear-gradient(180deg,rgba(44,61,102,.94),rgba(30,42,74,.94));border-color:var(--b-gold);color:#fff8e6;box-shadow:0 3px 10px rgba(10,16,34,.45)}
 #minimap{border-color:var(--b-gold);box-shadow:0 0 0 2px rgba(30,42,74,.9),0 4px 12px rgba(10,16,34,.5)}
@@ -1791,7 +1791,7 @@ button:focus-visible,[tabindex]:focus-visible{
 #questText b{color:#ffb3a7}
 #atbWrap{background:rgba(30,42,74,.72);border:1.5px solid rgba(233,185,73,.7);color:#fff8e6;box-shadow:0 4px 14px rgba(10,16,34,.4);backdrop-filter:blur(2px)}
 #atbLabel{color:#ffe9b0}
-#atbNext{color:var(--b-gold)}
+
 .atbIcon{border-color:#fff8e6;background:var(--b-navy)}
 .atbIcon.foe{border-color:#ff9a8a}
 .atbBadge{background:var(--b-navy2);border-color:var(--b-gold)}
@@ -1957,8 +1957,8 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 #portraitFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 #profileInfo{position:relative;margin-left:-10px;width:190px;max-width:52vw;height:58px;padding:0;text-shadow:none;color:#fff}
 .nameplateArt{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
-.profileInner{position:relative;padding:5px 10px 4px 20px}
-#heroName{font-size:12.5px;line-height:1.15;font-weight:var(--sr-weight-hud);letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
 .profileMeters{display:flex;align-items:center;gap:5px;margin-top:2px}
 #lvBadge{position:relative;left:auto;bottom:auto;transform:none;width:42px;height:20px;flex:0 0 42px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--b-level-badge) center/100% 100% no-repeat;font-size:10px;line-height:1;font-weight:var(--sr-weight-hud);color:#fff}
 .meterStack{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:2px}
@@ -1967,7 +1967,7 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .meterTrack{object-fit:fill}
 .meterFill{overflow:hidden}
 .meterFill img{width:100%;height:100%;object-fit:fill;display:block}
-#power{position:absolute;left:22px;top:60px;margin:0;padding:1px 8px;border:1px solid rgba(233,185,73,.65);border-radius:999px;background:rgba(30,42,74,.86);color:#ffe9b0;font-size:11px;font-weight:var(--sr-weight-hud);white-space:nowrap}
+
 #topRight{top:calc(6px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));gap:4px}
 #goldPill{position:relative;min-width:118px;height:42px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:7px;border:0!important;border-radius:0;background:var(--b-currency) center/100% 100% no-repeat!important;box-shadow:none!important;color:#fff;font-size:14px;font-weight:var(--sr-weight-hud)}
 #goldPill .cur{display:inline-flex;align-items:center;gap:4px}
@@ -2028,8 +2028,8 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
   #portraitWrap{width:50px;height:50px;flex-basis:50px}
   #portrait{inset:6px;width:38px;height:38px}
   #profileInfo{width:172px;height:54px}
-  #heroName{font-size:12.5px}
-  #power{top:56px}
+  
+  
   #goldPill{min-width:104px;height:38px;font-size:13px;padding:0 7px;gap:5px}
   #goldPill .curIc{width:20px;height:20px}
   .bag2{border-width:16px;border-image-width:16px}
@@ -2045,7 +2045,7 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
   #profileInfo{width:176px;height:54px}
   #portraitWrap{width:50px;height:50px;flex-basis:50px}
   #portrait{inset:6px;width:38px;height:38px}
-  #power{top:56px}
+  
   #goldPill{height:38px}
   #nav{width:min(520px,calc(100% - 12px));height:64px;padding:5px 10px 3px}
   .navBtn{height:52px}
@@ -2063,7 +2063,7 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
    Original HUD art is unchanged, only display size/position. */
 #profile{max-width:calc(100vw - 168px)}
 #profileInfo{width:min(190px,calc(100vw - 238px));min-width:104px}
-.profileInner{padding:5px 8px 4px 18px}
+
 #goldPill{min-width:0;max-width:48vw;height:40px;padding:0 8px;gap:5px;font-size:12.5px;white-space:nowrap}
 #goldPill .cur{gap:3px}
 #goldPill .curIc{width:20px;height:20px}
@@ -2076,9 +2076,9 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 @media (max-width:340px){
   #profile{max-width:calc(100vw - 150px)}
   #profileInfo{width:calc(100vw - 196px);min-width:92px}
-  .profileInner{padding:5px 6px 4px 15px}
+  
   #lvBadge{width:34px;flex-basis:34px;font-size:9.5px}
-  #heroName{font-size:12.5px}
+  
   #goldPill{height:35px;padding:0 6px;gap:3px;font-size:10.5px}
   #goldPill .curIc{width:15px;height:15px}
 }
@@ -2138,7 +2138,7 @@ body:has(#modal.open) #toast{bottom:auto;top:calc(58px + env(safe-area-inset-top
 .bag2{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
 .bag2Auto{margin-bottom:2px}
 body:has(#modal.open) #toast{top:calc(112px + env(safe-area-inset-top)) !important;bottom:auto !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;z-index:90 !important;max-width:min(86vw,340px)}
-#heroName{word-break:keep-all}
+
 .skillBtn.onCooldown .nm,.skillBtn.onCooldown .mp{visibility:hidden}
 .skillBtn .cd{z-index:3;border-radius:50%}
 .skillBtn.potionBtn .mp{font-size:10px;line-height:1.05;padding:0 3px}
@@ -2290,12 +2290,12 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
    Geometry/text only: B art, HUD assets, combat logic, numbers, save unchanged. */
 /* 06-1 nameplate: name/Lv/power share one left baseline inside the curve,
    uniform vertical rhythm, Lv badge clear of the plate bottom edge. */
-.profileInner{padding:6px 8px 5px 23px}
-#heroName{line-height:1.1}
+
+
 .profileMeters{margin-top:3px;gap:5px}
 #lvBadge{height:19px}
 .meterStack{gap:3px}
-#power{left:23px;top:60px}
+
 /* 06-4 region label safe padding aligned with minimap right edge */
 #topRight{right:calc(14px + env(safe-area-inset-right))}
 #regionLabel{max-width:min(168px,44vw);padding:2px 9px;white-space:nowrap}
@@ -2332,8 +2332,8 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 /* 05 attack order badges: smaller badge, no touching neighbours */
 .atbBadge{right:-3px;bottom:-3px;width:12px;height:12px;font-size:8.5px;border-width:1px}
 @media (max-width:380px){
-  .profileInner{padding-left:21px}
-  #power{left:21px}
+  
+  
 }
 @media (orientation:landscape) and (max-height:500px){
   #battleLeft{gap:9px}
@@ -2397,8 +2397,8 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 <style>
 /* H03: combat power lives inside the profile HUD plate (no floating capsule). */
 #profileInfo{height:74px}
-.profileInner{padding:5px 8px 4px 18px}
-#power{position:static;display:block;margin:2px 0 0 1px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:11px;line-height:1.2;font-weight:var(--sr-weight-hud);color:#ffe9b0;white-space:nowrap}
+
+
 @media (max-width:380px){#profileInfo{height:70px}}
 @media (orientation:landscape) and (max-height:500px){#profileInfo{height:70px}}
 </style>
@@ -2415,4 +2415,25 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 #battleBtns{right:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-right)))}
 #profile{left:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-left)))}
 #topRight{right:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-right)))}
+</style>
+<style>
+/* PR22 profile name inside plate: smaller name, clear top/bottom inner margins */
+
+
+.profileMeters{margin-top:2px}
+#lvBadge{height:17px}
+
+@media (max-width:380px){}
+</style>
+<style>
+/* PR22 single authority: profile + attack-order (duplicates removed above).
+   Common tokens only; execution build must be regenerated from this source. */
+.profileInner{position:relative;z-index:1;padding:9px 8px 3px 20px;color:#fff8e6}
+#heroName{color:#fff8e6;font-size:11px;font-weight:var(--sr-weight-hud);line-height:1.15;margin:0 0 1px 1px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.profileMeters{margin-top:2px}
+#lvBadge{height:17px}
+#power{position:static;display:block;margin:1px 0 0 1px;padding:0;border:0;background:none;box-shadow:none;font-size:10.5px;line-height:1.15;font-weight:var(--sr-weight-hud);color:#ffe9b0;white-space:nowrap;text-align:left}
+#atbTrack{position:relative;height:23px;margin-top:6px}
+#atbNext{font-size:9.5px;font-weight:var(--sr-weight-hud);color:var(--b-gold,#ffd97a);text-align:center;white-space:nowrap;overflow:hidden;margin-top:1px;line-height:1.15}
+@media (max-width:380px){.profileInner{padding:8px 8px 3px 19px}}
 </style>
