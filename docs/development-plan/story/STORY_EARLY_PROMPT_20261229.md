@@ -1,7 +1,7 @@
 # Sword & Rune — 초반 인터랙티브 스토리 컷 뮤즈 프롬프트 (2026-12-29)
 
 - 대상: Muse (개발)
-- 대본 문서: https://github.com/Tomi-Peter/sword-rune/blob/main/docs/development-plan/story/STORY_EARLY_DRAFT_V1_20261229.md
+- 스토리보드 문서: https://github.com/Tomi-Peter/sword-rune/blob/main/docs/development-plan/story/STORY_EARLY_STORYBOARD_V1_20261229.md
 - 상태: **분석·설계 요청만, 구현 금지** (승인 후 구현)
 
 ---
@@ -11,7 +11,7 @@
 
 Sword & Rune 초반에 인터랙티브 스토리 컷을 넣으려고 합니다. 대본은 아래 문서로 확정 초안을 전달했으니 뮤즈는 대사를 새로 쓰지 말고 이 대본을 입력으로 받아 그대로 실행하는 구조만 설계해 주세요.
 
-- 스토리 대본 v1 (main 1a94c6d): https://github.com/Tomi-Peter/sword-rune/blob/main/docs/development-plan/story/STORY_EARLY_DRAFT_V1_20261229.md
+- 스토리보드 v1 (main 신규): https://github.com/Tomi-Peter/sword-rune/blob/main/docs/development-plan/story/STORY_EARLY_STORYBOARD_V1_20261229.md
 
 [대본에서 요구하는 표현 범위]
 - 인게임 컷만 사용(영상·새 일러스트·새 렌더링 없음). 기존 말풍선·초상(comp-somi.webp 등)·스킬/가방 버튼 스포트라이트 UI 재사용, 등장 효과는 CSS 수준.
