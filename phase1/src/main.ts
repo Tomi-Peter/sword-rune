@@ -2008,7 +2008,7 @@ class GameScene extends Phaser.Scene {
     })();
     if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
     // QA / debug handle: dev build, or localhost with ?qa=1 only (QA-005).
-    const qaEnabled = import.meta.env.DEV
+    const qaEnabled = import.meta.env.DEV || IS_QA
       || ((location.hostname === 'localhost' || location.hostname === '127.0.0.1')
         && new URLSearchParams(location.search).get('qa') === '1');
     if (qaEnabled) (window as unknown as { __game: unknown }).__game = {
