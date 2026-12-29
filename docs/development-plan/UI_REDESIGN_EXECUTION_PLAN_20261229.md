@@ -184,3 +184,24 @@ Tomi 승인 요청 항목: 공통 규격 실측/확정, 6탭 모험→도전 IA,
 - 기존 가방 커스텀 드롭다운 8옵션(실제 브라우저 높이 최소 44px, 이미지 8/8), 무기 분류 시 지팡이·활·검 5개 fixture 항목 표시, 정렬 전환 실측(중간 후보). 네이티브 select 대체 금지. 실제 게임 데이터 연결은 Muse 작업.
 - 직업 카드 단계 선택 시 승인된 1.25/1.30 배수·치명/속도 반영, 단일 CP 공식 예시(캐릭터 목업 HP값을 기존 3,519 CP와 맞춘 예시 조정) 사용. UI에 ‘예시’ 표시; 실제 스탯·골드 변경 미연결. 기존 직업별 차이, 기존 저장, 기존 장착과 스킬 데이터 유지. 실제 적용 및 적군·경제 밸런스 분석은 별도 테스트/승인 대상.
 - DESIGN_REVIEW_PENDING / GAME_IMPLEMENTATION_NOT_STARTED. Tomi의 전직 외형 및 v3 화면별 승인 전 Muse 구현 금지. 기존 가방/필드·전투 승인 기록 보존. PR #22/#25 및 운영/공개 QA 배포·Baseline·보호 정책 미변경.
+
+#### §9 후속 수정 시안 v4 — 컴팩트 버튼·캐릭터 겹침·스킬트리 공간 (2026-12-30)
+- 사용자 실기기 캡처 및 명시 요청 4건: 모든 버튼의 시각 높이/크기 비례 축소, 캐릭터 전신이 능력치 덮는 회귀 수정, 스킬 설명/선행 조건 박스 제거 및 트리 공간 확대, 별빛각성·SP·교환의 별도 상단 행 제거.
+- 고정 시안 `4aa29b8fcb7cd77f627249ebb5880cfc127bad5d`: [전 메뉴 리뷰](https://raw.githack.com/Tomi-Peter/sword-rune/4aa29b8fcb7cd77f627249ebb5880cfc127bad5d/docs/development-plan/references/ui-redesign-v1/review.html) · [캐릭터](https://raw.githack.com/Tomi-Peter/sword-rune/4aa29b8fcb7cd77f627249ebb5880cfc127bad5d/docs/development-plan/references/ui-redesign-v1/preview.html#character) · [스킬트리](https://raw.githack.com/Tomi-Peter/sword-rune/4aa29b8fcb7cd77f627249ebb5880cfc127bad5d/docs/development-plan/references/ui-redesign-v1/preview.html#skills) · [CSS/JS 원본](https://github.com/Tomi-Peter/sword-rune/tree/4aa29b8fcb7cd77f627249ebb5880cfc127bad5d/docs/development-plan/references/ui-redesign-v1). 변경 파일 common-ui.css, preview.js(시안만); 에셋/ID/게임 스킬 노드 데이터/전직 조건 불변.
+- **공통 컨트롤 규격 제안**: 일반 메뉴 탭/버튼/팝업/타이틀 시각 표면 32 CSS px(이전 38), 실제 독립 hit box 최소 44×44 CSS px, 세로 inset 6px, 좌우 2px, radius 8px, 일반 버튼 글자 11px(타이틀 16px). 탭 3개 동일 폭. 전체 UI scale/transform 금지. 좁은 화면에서 내용이 두 줄이면 읽을 수 있도록 hit 영역을 늘리고 잘라내지 않는다. 닫기 원형 표면 29, 전투 버튼 표면 40/실제 44, 방치 38/실제 44, 기존 메뉴/스킬 노드/전직 아트 카드/지도·장비 셀의 의미와 최소 조작 영역 보존. 가방 기존 커스텀 드롭다운 8옵션과 선택 표시 유지(네이티브 select 대체 금지). 모든 메뉴 CSS 변형은 승인 필요, 이전 가방/HUD 디자인 Freeze와 충돌 시 Tomi 승인 우선.
+- **캐릭터 근본 원인**: v3 390×844에서 .doll-hero 높이 169px, .full-hero 273.98px(이미지 intrinsic sizing과 grid), 능력치 rect top 394·이미지 bottom 485.48으로 약 91.48px 침범. v4 .doll-hero 높이 clamp(169px, calc(100dvh - 590px), 235px); .full-hero absolute inset 3px, 명시적 width/height/max-size, object-fit contain. 390×844 전신 높이 229px, 잘림 없이 표시, 능력치 교차 0. 이미지 자체 크롭/투명 placeholder/숨김으로 해결 금지.
+- **스킬 정보**: .skill-info는 카드 배경/테두리 없이 선택된 이름, SP 비용/타입/MP, 효과를 44px 안에 가능한 2줄 요약. 선행 조건은 작은 텍스트 링크(실제 44px 높이), 조건 없으면 비활성 텍스트 '선행 없음'. 탭하면 필요 스킬 이름/현재 랭크·실제 구현에서는 필요 랭크 충족 여부 표시, 선택 시 해당 기존 노드로 이동. 실제 선행 레벨은 원본 데이터에서 읽고 시안 예시를 하드코딩하지 않는다. 기존 30노드/선행 연결/액티브·패시브·각성 모양과 아래→위 성장 보존. '별빛 각성 · 스킬'/범례 별도 행 제거, 별빛 각성 기능은 트리 내 유지. 기존 제목줄에 'SP 8 교환 ›' 44px 링크/버튼 통합(8은 fixture, 실제 보유 SP 반영), 기존 교환 팝업 접근 가능. 하단 추천 스킬 빌드/초기화/강화 유지. 가로 844×390은 트리 왼쪽, 탭·선택 정보 오른쪽의 2열(작은 세로 화면의 스크롤과 구분).
+- **고정 SHA 브라우저 실측, 디자인 시안 한정** (CSS px):
+| viewport | 전신 rect 높이 | 능력치 교차 | 캐릭터 body 추가 스크롤 | 스킬 트리 높이 | 스킬 body 추가 스크롤/가로 넘침 |
+|---|---:|---:|---:|---:|---:|
+| 320×568 | 163 | 0 | 59 | 195 | 0/0 |
+| 360×674 | 163 | 0 | 0 | 301 | 0/0 |
+| 360×730 | 163 | 0 | 0 | 357 | 0/0 |
+| 360×740 | 163 | 0 | 0 | 367 | 0/0 |
+| 390×720 | 163 | 0 | 0 | 347 | 0/0 |
+| 390×844 | 229 | 0 | 0 | 471 | 0/0 |
+| 412×915 | 229 | 0 | 0 | 542 | 0/0 |
+| 430×932 | 229 | 0 | 0 | 559 | 0/0 |
+| 844×390 | 163 | 0 | 235 | 113 | 0/0 |
+- v3→v4 390×844 동일 화면: 트리 359.31→471px(+111.69px, 31.1%), 스킬 정보 62.69→44px. 9개 개별 화면 로드에서 30노드와 SP 버튼 44px, 전신 정상 디코딩·frame 안 경계 검사 PASS. iframe 크기 변경 직후 과도 상태 수치는 제외하고 개별 화면 재로딩/안정 후 다시 측정. 실제 기기 가로·세로 전환은 NOT_TESTED. 360×674에서 14 화면의 공통 컨트롤 164 rect 측정(반복 nav 포함), 44×44 미만 0; 측정 대상 일반 btn/tab/close/job-choice/round/title/SP/선행링크/nav, 지도 및 콘텐츠 카드의 전수 hit-test는 별도 검증. 중간 후보에서 가방 8 옵션 44px와 무기 분류 실제 클릭; 최종 SHA에서 선행 조건 1개 링크 → 새벽의 빛 노드 이동, SP 교환 팝업 열기/취소 확인. 시안은 실제 게임과 미연결, 실제 SP 소비/저장/전투/전체 117 회귀/실기기·성능·독립 게임 QA NOT_TESTED.
+- **DESIGN_REVIEW_PENDING**. 이 문서는 사용자가 요청한 수정안의 실행 가능한 시각 기준이며 실제 구현 승인/운영 변경이 아니다. Muse는 Tomi 승인 후 최신 고정 SHA의 공통 CSS·해상도별 스샷을 대조하고, 모든 화면의 상호작용/동적 내용/긴 직업명/선행 148/148, 기존 저장 및 117 회귀를 재검증. 기존 승인/골든/보호 정책, PR #22/#25, main 게임 코드, gh-pages 운영/공개 QA 배포 불변.
