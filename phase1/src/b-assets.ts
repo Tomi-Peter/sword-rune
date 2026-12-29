@@ -27,7 +27,26 @@ const registry = (): BAssetRegistry => {
   w.__SR_B_ASSETS__ = w.__SR_B_ASSETS__ || {};
   return w.__SR_B_ASSETS__;
 };
-export const bAssetData = (key: string): string | undefined => registry()[key];
+// ChatGPT lightweight HUD pack (art/hud-b-lite-v1 @ f046c43): same asset
+// IDs/design, lossless WebP at display size. Lite data wins over the
+// original core packs so HUD art never swaps/flickers after entry.
+const LITE_KEYS = new Set([
+  'hud-icon:nav_adventure','hud-icon:nav_character','hud-icon:nav_bag',
+  'hud-icon:nav_companions','hud-icon:nav_quests','hud-icon:nav_settings',
+  'hud-icon:gold_coin','hud-icon:essence_gem',
+  'hud-component:portrait_frame','hud-component:character_nameplate',
+  'hud-component:currency_capsule','hud-component:level_badge',
+  'hud-component:meter_track','hud-component:hp_fill',
+  'hud-component:mp_fill','hud-component:nav_selected',
+  'hud-component:nav_bar',
+]);
+const liteRegistry = (): BAssetRegistry => {
+  const w = window as unknown as { __SR_B_LITE__?: BAssetRegistry };
+  w.__SR_B_LITE__ = w.__SR_B_LITE__ || {};
+  return w.__SR_B_LITE__;
+};
+export const bAssetData = (key: string): string | undefined =>
+  liteRegistry()[key] ?? registry()[key];
 export const bAssetUrl = (key: string): string => bAssetData(key) ?? PLACEHOLDER;
 export const bBagIconUrl = (id: string): string => bAssetUrl(`bag-icon:${id}`);
 export const bBagFrameUrl = (id: string): string => bAssetUrl(`bag-frame:${id}`);
@@ -50,15 +69,43 @@ export function bPackCandidates(file: string): string[] {
   // document <base> (production root) and escapes /sword-rune/ entirely.
   const prod = new URL(`../assets-b/${file}?v=130`, location.href).href;
   // QA-only packs (core-11/12 staff/bow) ship under qa/assets-b/.
-  return /^core-1[12]\.js$/.test(file) ? [local, prod] : [prod, local];
+  return /^(core-1[12]|hud-.*)\.js$/.test(file) ? [local, prod] : [prod, local];
 }
 const loadedPackFiles = new Set<string>();
+let hudLitePromise: Promise<boolean> | null = null;
+export function loadHudLitePack(): Promise<boolean> {
+  if (hudLitePromise) return hudLitePromise;
+  hudLitePromise = new Promise<boolean>((resolve) => {
+    const script = document.createElement('script');
+    const timer = window.setTimeout(() => resolve(false), 30000);
+    const candidates = bPackCandidates('hud-essential-lite.js');
+    let attempt = 0;
+    script.src = candidates[0];
+    script.async = true;
+    script.onload = () => {
+      window.clearTimeout(timer);
+      const reg = registry(); const lite = liteRegistry();
+      for (const k of LITE_KEYS) if (reg[k]) lite[k] = reg[k];
+      applyBAssetDom();
+      resolve(Object.keys(lite).length === LITE_KEYS.size);
+    };
+    script.onerror = () => {
+      attempt += 1;
+      if (attempt < candidates.length) { script.src = candidates[attempt]; return; }
+      window.clearTimeout(timer); resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  return hudLitePromise;
+}
 export function loadBAssetPack(name: string): Promise<boolean> {
   const existing = packPromises.get(name);
   if (existing) return existing;
   // Essential-first: HUD/nav/currency art lives in core-1..5; bag icons
   // (core-6..10) are non-essential and load lazily after entry.
-  const all = name === 'core-essential' ? (B_ASSET_PACKS.core ?? []).slice(0, 5) : (B_ASSET_PACKS[name] ?? []);
+  const all = name === 'core-essential' ? ['hud-menu-extra.js']
+    : name === 'core' ? ['hud-menu-extra.js', ...(B_ASSET_PACKS.core ?? []).slice(5)]
+    : (B_ASSET_PACKS[name] ?? []);
   const files = all.filter((f) => !loadedPackFiles.has(f));
   const promise = Promise.all(files.map((file) => new Promise<boolean>((resolve) => {
     const script = document.createElement('script');
