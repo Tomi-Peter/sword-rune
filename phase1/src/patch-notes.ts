@@ -16,6 +16,15 @@ export interface PatchNote {
 // Newest first.
 export const PATCH_NOTES: PatchNote[] = [
   {
+    version: 'r139',
+    date: '2026-12-29',
+    changes: [
+      'r138에서 HUD와 하단 메뉴가 사라지던 심각한 오류를 수정했습니다',
+      '타이틀·프로필·미니맵·퀘스트·하단 6메뉴 표시를 복구했습니다',
+      '전투 화면에서도 메뉴와 HUD가 정상 표시되도록 검증했습니다',
+    ],
+  },
+  {
     version: 'r138',
     date: '2026-12-29',
     changes: [
