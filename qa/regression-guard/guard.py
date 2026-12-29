@@ -1,0 +1,310 @@
+"""Read-only QA for the built game. Never updates golden files or deployment."""
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import statistics
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+VIEWPORTS = [(360,674),(360,730),(320,568),(360,740),(390,720),(390,844),(412,915),(430,932),(844,390)]
+CLASSES = ("swordsman","mage","guardian","archer")
+SCREENS = ("title","field","stats",*("class-"+c for c in CLASSES),"skill","bag","party","quest","settings","patch")
+SHA = re.compile(r"^[0-9a-f]{40}$")
+MANUAL = ("real-device-address-bar","normal-combat","boss-combat","boss-nameplate-and-turn-panel","all-skill-prerequisites","long-name-full-bag","old-save-migration","published-qa-url-and-assets","independent-visual-review","actual-touch-video")
+PROFILES = ("cold_start_ms","slow_start_ms","warm_start_ms")
+
+def case_ids():
+    return [f"{w}x{h}/{screen}" for w,h in VIEWPORTS for screen in SCREENS]
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def finite_number(n):
+    return isinstance(n,(float,int)) and not isinstance(n,bool) and math.isfinite(n)
+
+def diff_ratio(a,b,box=None):
+    from PIL import Image, ImageChops
+    with Image.open(a) as ai, Image.open(b) as bi:
+        a,b = ai.convert("RGB"), bi.convert("RGB")
+        if a.size != b.size:
+            raise ValueError("screenshot size mismatch")
+        if box is not None:
+            x,y,w,h = box
+            if not all(isinstance(v,int) for v in box) or x<0 or y<0 or w<=0 or h<=0 or x+w>a.width or y+h>a.height:
+                raise ValueError("invalid approved crop")
+            a,b = a.crop((x,y,x+w,y+h)),b.crop((x,y,x+w,y+h))
+        delta = ImageChops.difference(a,b)
+        return sum(1 for p in delta.getdata() if max(p)>12)/(a.width*a.height)
+
+def validate_baseline(b, base=ROOT):
+    errors=[]
+    if b.get("schema")!=1 or b.get("status")!="APPROVED" or b.get("approved_by")!="Tomi" or not SHA.fullmatch(str(b.get("approved_source_sha",""))) or not str(b.get("approval_url","")).startswith("https://github.com/Tomi-Peter/sword-rune/"):
+        errors.append("Approved golden baseline missing (HOLD; no auto-approval).")
+    if b.get("viewports") != [list(x) for x in VIEWPORTS] or b.get("screens")!=list(SCREENS) or b.get("manual_required")!=list(MANUAL):
+        errors.append("Required scenarios/viewports changed.")
+    refs=b.get("references",{})
+    if not isinstance(refs,dict) or set(refs)!=set(case_ids()):
+        errors.append("Golden screenshot coverage incomplete.")
+        refs={}
+    for case,ref in refs.items():
+        try:
+            if not isinstance(ref,dict): raise ValueError("invalid reference")
+            path=base/"golden"/(case+".png")
+            if not path.is_file() or sha256(path)!=ref.get("sha256"): raise ValueError("missing/changed golden PNG")
+            if not finite_number(ref.get("max_changed_ratio")) or not 0<=ref["max_changed_ratio"]<=0.05:
+                raise ValueError("invalid approved visual tolerance")
+            from PIL import Image
+            with Image.open(path) as im:
+                expected=tuple(map(int,case.split("/")[0].split("x")))
+                if im.size!=expected: raise ValueError("reference dimensions")
+                im.verify()
+            if ref.get("crop") is not None: diff_ratio(path,path,ref["crop"])
+            if case.endswith("/field"):
+                if not finite_number(ref.get("hero_font_px")) or not 0<ref["hero_font_px"]<=30:
+                    raise ValueError("missing approved hero name font size")
+        except (OSError,ValueError,TypeError) as exc:
+            errors.append(f"{case}: {exc}")
+    for k in PROFILES:
+        n=b.get("performance",{}).get(k)
+        if not finite_number(n) or n<=0: errors.append("Missing approved performance budget: "+k)
+    return errors
+
+def validate_report(b,r,out,expected_sha,base=ROOT):
+    errors=validate_baseline(b,base)
+    if not SHA.fullmatch(expected_sha) or r.get("candidate_sha")!=expected_sha:
+        errors.append("Candidate SHA mismatch.")
+    cases=r.get("cases",{})
+    if not isinstance(cases,dict) or set(cases)!=set(case_ids()):
+        errors.append("Incomplete scenario coverage.")
+        cases={}
+    for case,data in cases.items():
+        if data.get("status")!="PASS":
+            errors.append(f"{case}: {data.get('status','NOT_TESTED')} {data.get('errors',[])}")
+        path=out/(case+".png")
+        if not path.is_file() or data.get("sha256")!=sha256(path):
+            errors.append(f"{case}: missing/changed candidate capture")
+            continue
+        ref=b.get("references",{}).get(case)
+        if ref and not validate_reference_exists(base,case):
+            errors.append(f"{case}: reference not found")
+        elif ref:
+            try:
+                ratio=diff_ratio(base/"golden"/(case+".png"),path,ref.get("crop"))
+                if ratio>ref["max_changed_ratio"]:
+                    errors.append(f"{case}: visual diff {ratio:.3%} exceeds approved threshold")
+                if case.endswith("/field") and abs(data["hero_font_px"]-ref["hero_font_px"])>0.1:
+                    errors.append(f"{case}: hero name font differs from approved computed CSS")
+            except (ValueError,OSError,KeyError,TypeError) as exc: errors.append(f"{case}: {exc}")
+    for k in PROFILES:
+        samples=r.get("performance",{}).get(k,[])
+        budget=b.get("performance",{}).get(k)
+        if not isinstance(samples,list) or len(samples)<3 or not all(finite_number(n) and n>0 for n in samples):
+            errors.append(k+": NOT_TESTED (3 real samples required)")
+        elif finite_number(budget) and statistics.median(samples)>budget:
+            errors.append(f"{k}: median {statistics.median(samples):.0f}ms > {budget}ms")
+    if r.get("browser_errors"):
+        errors.append("Browser errors: "+str(r["browser_errors"]))
+    return errors
+
+def validate_reference_exists(base,case):
+    return (base/"golden"/(case+".png")).is_file()
+
+# Real decoded image, not a transparent/white substitute; opacity inherited from ancestors.
+IMAGE_JS = """img => {
+  if (!img.complete || img.naturalWidth < 2 || img.naturalHeight < 2) return 'missing/1px placeholder';
+  const r=img.getBoundingClientRect();
+  if(r.width<2 || r.height<2) return 'zero-sized';
+  for(let n=img;n;n=n.parentElement){
+    const s=getComputedStyle(n);
+    if(s.display==='none'||s.visibility==='hidden'||Number(s.opacity)<0.05) return 'hidden/transparent CSS';
+  }
+  try{
+    const c=document.createElement('canvas'); c.width=c.height=48;
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0,48,48);
+    const a=ctx.getImageData(0,0,48,48).data;
+    let colored=0;
+    for(let i=0;i<a.length;i+=4)
+      if(a[i+3]>24 && Math.min(a[i],a[i+1],a[i+2])<235) colored++;
+    if(colored<5) return 'white/transparent image';
+  }catch(e){return 'cannot inspect image: '+e.message;}
+  return '';
+}"""
+
+def inspect_image(page,selector,count,errors):
+    nodes=page.locator(selector)
+    try:
+        nodes.first.wait_for(state="attached",timeout=4000)
+        if nodes.count()!=count: errors.append(f"{selector}: expected {count} images, got {nodes.count()}")
+        for i in range(nodes.count()):
+            node=nodes.nth(i)
+            # Late image decode receives bounded grace period; still fails if hidden/blank.
+            end=time.monotonic()+4
+            while True:
+                reason=node.evaluate(IMAGE_JS)
+                if not reason or time.monotonic()>=end: break
+                page.wait_for_timeout(120)
+            if reason: errors.append(f"{selector}[{i}]: {reason}")
+    except Exception as e:
+        errors.append(f"{selector}: {str(e).splitlines()[0]}")
+
+def boot(page,url):
+    t=time.monotonic()
+    page.goto(url,wait_until="domcontentloaded",timeout=30000)
+    page.locator("#titleStart").wait_for(state="visible",timeout=30000)
+    page.wait_for_function("""() => {
+      const b=document.querySelector('#titleStart');
+      return b && !b.disabled && b.textContent.includes('모험 시작');
+    }""",timeout=30000)
+    return (time.monotonic()-t)*1000
+
+def start(page):
+    page.locator("#titleStart").click(timeout=5000)
+    page.wait_for_function("""() => {
+      const t=document.querySelector('#titleScreen');
+      return !t || t.classList.contains('hide') || getComputedStyle(t).display==='none';
+    }""",timeout=20000)
+    page.locator("#nav [data-nav=hero]").wait_for(state="visible",timeout=20000)
+    page.wait_for_timeout(700)
+
+def modal(page,name):
+    close=page.locator("#modalClose")
+    if close.is_visible(): close.click(timeout=4000)
+    page.locator(f"#nav [data-nav={name}]").click(timeout=5000)
+    page.locator("#modalBody").wait_for(state="visible",timeout=5000)
+
+def bounds(page,errors):
+    overflow=page.evaluate("() => document.documentElement.scrollWidth - innerWidth")
+    if overflow>1: errors.append(f"horizontal document overflow: {overflow}")
+    nav=page.locator("#nav .navBtn")
+    if nav.count()!=6: errors.append("six navigation tabs required")
+    for i in range(nav.count()):
+        n=nav.nth(i)
+        if n.is_visible():
+            box=n.bounding_box()
+            if not box or box["width"]<43.5 or box["height"]<43.5:
+                errors.append(f"nav[{i}] touch target under 44 CSS px")
+
+def capture(page,out,case,errors,**extra):
+    path=out/(case+".png")
+    path.parent.mkdir(parents=True,exist_ok=True)
+    try:
+        page.screenshot(path=str(path),animations="disabled",timeout=10000)
+        result={"sha256":sha256(path),**extra}
+    except Exception as e:
+        errors.append("capture failed: "+str(e))
+        result=extra
+    return {"status":"FAIL" if errors else "PASS","errors":errors,**result}
+
+def run_browser(url,out,sha):
+    from playwright.sync_api import sync_playwright
+    report={"candidate_sha":sha,"url":url,"cases":{},"performance":{k:[] for k in PROFILES},"browser_errors":[]}
+    out.mkdir(parents=True,exist_ok=True)
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path=os.environ.get('REGRESSION_CHROMIUM_EXECUTABLE'))
+        for w,h in VIEWPORTS:
+            prefix=f"{w}x{h}/"
+            context=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,is_mobile=True,has_touch=True,locale="ko-KR",reduced_motion="reduce",service_workers="block")
+            page=context.new_page()
+            page.on("pageerror",lambda e:report["browser_errors"].append(str(e)))
+            page.on("response",lambda r: report["browser_errors"].append(f"HTTP {r.status}: {r.url}") if r.status>=400 else None)
+            try:
+                boot(page,url)
+                errs=[]
+                for sel in ("#titleBg","#titleHero","#titleSomi","#titleLighthouse"): inspect_image(page,sel,1,errs)
+                report["cases"][prefix+"title"]=capture(page,out,prefix+"title",errs)
+                start(page)
+                errs=[]; bounds(page,errs)
+                for sel,n in (("#portrait",1),("#portraitFrame",1),(".nameplateArt",1),("#goldPill .curIc",2),("#nav .navIc",6)):
+                    inspect_image(page,sel,n,errs)
+                hero=page.locator("#heroName")
+                hero_info=hero.evaluate("""n=>{const a=n.getBoundingClientRect(),b=document.querySelector('#profileInfo').getBoundingClientRect();
+                  return {font:parseFloat(getComputedStyle(n).fontSize), gap:a.top-b.top, inside:a.left>=b.left && a.right<=b.right+1 && a.bottom<=b.bottom+1, clipped:n.scrollWidth>n.clientWidth+1};}""")
+                if not hero_info["inside"] or hero_info["gap"]<3 or hero_info["clipped"]:
+                    errs.append("hero name clipped or against nameplate border: "+str(hero_info))
+                report["cases"][prefix+"field"]=capture(page,out,prefix+"field",errs,hero_font_px=hero_info["font"])
+                def screen(name,action,check=None):
+                    errs=[]
+                    try:
+                        action()
+                        bounds(page,errs)
+                        if check: check(errs)
+                    except Exception as e: errs.append(str(e).splitlines()[0])
+                    report["cases"][prefix+name]=capture(page,out,prefix+name,errs)
+                screen("stats",lambda: (modal(page,"hero"),page.locator('[data-tab=stats]').click(timeout=4000)))
+                def choose_class(c):
+                    modal(page,"hero")
+                    page.locator('[data-tab=class]').click(timeout=4000)
+                    page.locator(f'[data-pick-class={c}]').click(timeout=4000)
+                def check_class(errs):
+                    if page.locator(".advCard").count()!=3: errs.append("Expected three advancement cards")
+                    inspect_image(page,".advCard img",3,errs)
+                    # A badge is allowed only alongside actual original art, never as its replacement.
+                    if page.locator(".advCard").count()==3:
+                        for card in page.locator(".advCard").all():
+                            if card.locator("img").count()!=1: errs.append("Missing advancement portrait: "+card.inner_text())
+                for c in CLASSES:
+                    screen("class-"+c,lambda c=c:choose_class(c),check_class)
+                def check_skill(errs):
+                    nodes=page.locator("[data-skill-node]")
+                    kinds=set(nodes.evaluate_all("ns=>ns.map(n=>n.dataset.kind)"))
+                    if nodes.count()!=30 or kinds!={"active","passive","awaken"}:
+                        errs.append(f"Expected 30 unified active/passive/awakening nodes, found {nodes.count()}, {sorted(kinds)}")
+                screen("skill",lambda:(modal(page,"hero"),page.locator('[data-tab=skill]').click(timeout=4000)),check_skill)
+                for menu in ("bag","party","quest","settings"):
+                    screen(menu,lambda menu=menu:modal(page,menu))
+                screen("patch",lambda:page.locator("#patchNotesOpen").click(timeout=4000))
+            except Exception as e:
+                report["browser_errors"].append(f"{prefix}: {str(e).splitlines()[0]}")
+            finally:
+                context.close()
+            for s in SCREENS:
+                report["cases"].setdefault(prefix+s,{"status":"NOT_TESTED","errors":["scenario not reached"]})
+        # Cold, throttled (4 Mbps, 100ms RTT simulation), and warm start. Three samples each.
+        for _ in range(3):
+            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
+            try:
+                page=ctx.new_page()
+                report["performance"]["cold_start_ms"].append(boot(page,url))
+                report["performance"]["warm_start_ms"].append(boot(page,url))
+            except Exception as e: report["browser_errors"].append("cold/warm: "+str(e).splitlines()[0])
+            finally: ctx.close()
+            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
+            try:
+                page=ctx.new_page()
+                cdp=ctx.new_cdp_session(page)
+                cdp.send("Network.enable")
+                cdp.send("Network.emulateNetworkConditions",{"offline":False,"latency":100,"downloadThroughput":500000,"uploadThroughput":500000})
+                report["performance"]["slow_start_ms"].append(boot(page,url))
+            except Exception as e: report["browser_errors"].append("slow: "+str(e).splitlines()[0])
+            finally: ctx.close()
+        browser.close()
+    (out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+    return report
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("mode",choices=("capture","verify","baseline"))
+    ap.add_argument("--url",default="http://127.0.0.1:4173/")
+    ap.add_argument("--out",type=Path,default=Path("regression-output"))
+    ap.add_argument("--sha",default="")
+    a=ap.parse_args()
+    b=json.loads((ROOT/"baseline.json").read_text())
+    if a.mode=="capture":
+        r=run_browser(a.url,a.out,a.sha)
+        failed=[k for k,v in r["cases"].items() if v["status"]!="PASS"]
+        print("Browser capture:",len(r["cases"])-len(failed),"PASS;",len(failed),"FAIL/NOT_TESTED")
+        return 1 if failed or r["browser_errors"] or any(len(r["performance"][k])<3 for k in PROFILES) else 0
+    elif a.mode=="baseline": errors=validate_baseline(b)
+    else:
+        try: errors=validate_report(b,json.loads((a.out/"report.json").read_text()),a.out,a.sha)
+        except (OSError,ValueError,TypeError,KeyError) as e: errors=["Report invalid or missing: "+str(e)]
+    print("\n".join(errors) if errors else "Automated visual/performance gate PASS; independent and real-device approval still required.")
+    return 1 if errors else 0
+
+if __name__=="__main__":
+    sys.exit(main())

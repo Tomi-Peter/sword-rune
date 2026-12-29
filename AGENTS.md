@@ -47,3 +47,8 @@ Muse는 작업 시작마다 최신 main의 AGENTS.md와 해당 작업의 [DESIGN
 - 신규 유료 서비스, 기존 시스템 전면 교체, 대규모 범위 변경은 Tomi 승인 후 진행.
 
 다른 브랜치에서 작업 중이면 git fetch origin main 후 git show origin/main:AGENTS.md 및 각 문서 경로를 읽어 기준을 확보하라. 문서의 이용 순서는 docs/development-plan/README.md를 참조한다.
+
+## 모바일 회귀 방지 게이트 (추가 규칙 제안)
+- [qa/regression-guard/README.md](qa/regression-guard/README.md)를 확인한다. 최신 main 계약 및 화면별 Design Freeze를 우선 적용한다.
+- 기존 단위 테스트와 실제 브라우저 시각 검사, 실기기, 독립 QA를 서로 구분한다. 9뷰포트·정상 디코딩·승인 캡처 비교·성능·저장 호환 등 필수 검증에서 FAIL/NOT_TESTED면 HOLD. 승인 없는 golden 변경, placeholder 숨김으로 해결 주장, 기준/검증기 약화 금지.
+- 승인된 기준/required checks 활성화는 사용자 결정 사항이며 본 PR 자체는 통합/배포 승인이 아니다.

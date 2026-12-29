@@ -1,0 +1,66 @@
+name: Sword-Rune Regression Guard
+on:
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sword-rune-regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression-guard:
+    name: Sword-Rune mobile regression gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: phase1/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install regression dependencies
+        run: |
+          python -m pip install -r qa/regression-guard/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Regression guard self-tests
+        run: python -m unittest discover -s qa/regression-guard -v
+      - name: Install and build real game (no QA mock)
+        working-directory: phase1
+        run: |
+          npm ci
+          npm run build
+      - name: Capture mobile screens and measure loading
+        run: |
+          set -euo pipefail
+          mkdir -p regression-output
+          cd phase1
+          npm exec -- vite preview --host 127.0.0.1 --port 4173 --strictPort > ../regression-output/server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cd ..
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python qa/regression-guard/guard.py capture --sha "$(git rev-parse HEAD)" --out regression-output
+      - name: Compare with approved golden and performance budgets
+        if: always()
+        run: python qa/regression-guard/guard.py verify --sha "$(git rev-parse HEAD)" --out regression-output
+      - name: Preserve actual results even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: regression-output/
+          if-no-files-found: error
+      - name: Explain scope
+        if: always()
+        run: |
+          printf '%s\n' 'Automated check only. Real-device combat, save compatibility, independent QA and Tomi integration/release approvals are separate; untested = HOLD.' >> "$GITHUB_STEP_SUMMARY"
