@@ -1,0 +1,95 @@
+{
+  "original_git_blob_match": 17,
+  "decoded_webp": 17,
+  "optimized_digest_match": 17,
+  "rendering_comparison_reference": "Lanczos at manifest size, composited on navy, 8-bit",
+  "asset_results": [
+    {
+      "key": "hud-icon:nav_adventure",
+      "display_reference_rmse": "97.9954 (0.00149531)",
+      "decoded": true
+    },
+    {
+      "key": "hud-icon:nav_character",
+      "display_reference_rmse": "103.193 (0.00157463)",
+      "decoded": true
+    },
+    {
+      "key": "hud-icon:nav_bag",
+      "display_reference_rmse": "106.425 (0.00162393)",
+      "decoded": true
+    },
+    {
+      "key": "hud-icon:nav_companions",
+      "display_reference_rmse": "104.218 (0.00159026)",
+      "decoded": true
+    },
+    {
+      "key": "hud-icon:nav_quests",
+      "display_reference_rmse": "97.3693 (0.00148576)",
+      "decoded": true
+    },
+    {
+      "key": "hud-icon:nav_settings",
+      "display_reference_rmse": "109.421 (0.00166965)",
+      "decoded": true
+    },
+    {
+      "key": "hud-icon:gold_coin",
+      "display_reference_rmse": "105.827 (0.00161481)",
+      "decoded": true
+    },
+    {
+      "key": "hud-icon:essence_gem",
+      "display_reference_rmse": "95.9776 (0.00146452)",
+      "decoded": true
+    },
+    {
+      "key": "hud-component:portrait_frame",
+      "display_reference_rmse": "83.0594 (0.00126741)",
+      "decoded": true
+    },
+    {
+      "key": "hud-component:character_nameplate",
+      "display_reference_rmse": "0 (0)",
+      "decoded": true
+    },
+    {
+      "key": "hud-component:currency_capsule",
+      "display_reference_rmse": "0 (0)",
+      "decoded": true
+    },
+    {
+      "key": "hud-component:level_badge",
+      "display_reference_rmse": "116.239 (0.00177369)",
+      "decoded": true
+    },
+    {
+      "key": "hud-component:meter_track",
+      "display_reference_rmse": "123.699 (0.00188752)",
+      "decoded": true
+    },
+    {
+      "key": "hud-component:hp_fill",
+      "display_reference_rmse": "107.703 (0.00164344)",
+      "decoded": true
+    },
+    {
+      "key": "hud-component:mp_fill",
+      "display_reference_rmse": "108.135 (0.00165003)",
+      "decoded": true
+    },
+    {
+      "key": "hud-component:nav_selected",
+      "display_reference_rmse": "0 (0)",
+      "decoded": true
+    },
+    {
+      "key": "hud-component:nav_bar",
+      "display_reference_rmse": "0 (0)",
+      "decoded": true
+    }
+  ],
+  "full_game_visual": "NOT_TESTED",
+  "performance": "NOT_TESTED"
+}
