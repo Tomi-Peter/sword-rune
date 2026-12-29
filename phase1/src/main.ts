@@ -2350,7 +2350,9 @@ class GameScene extends Phaser.Scene {
     const b = document.getElementById('potionBtn') as HTMLButtonElement | null; if (!b) return;
     const id = this.bestHpPotionId(); const def = consumableById(id)!;
     const cd = Math.max(0, Math.ceil((this.potionCooldownUntil - Date.now()) / 1000));
-    b.innerHTML = `<span class="ic potionQuickIc"><img src="${bPotionIconUrl(id)}" alt="" draggable="false"></span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
+    const pUrl = bPotionIconUrl(id);
+    const pIcon = pUrl.length > 200 ? `<img src="${pUrl}" data-b-asset="potion:${id}" alt="" draggable="false">` : this.potionIconSvg(id);
+    b.innerHTML = `<span class="ic potionQuickIc">${pIcon}</span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
     b.disabled = this.potionCount(id) <= 0;
     b.setAttribute('aria-label', `${def.name} ${this.potionCount(id)}개 보유, 눌러서 사용`);
   }
@@ -2978,7 +2980,9 @@ class GameScene extends Phaser.Scene {
     for (const sk of this.equippedSkills()) {
       const b = document.createElement('button');
       b.className = 'skillBtn'; b.id = `skill-${sk.id}`;
-      b.innerHTML = `<span class="ic">${this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
+      const idx = SKILLS.filter(k => k.classId === this.save.classId).indexOf(sk);
+      const png = this.skillIconPng('active', idx, sk.id);
+      b.innerHTML = `<span class="ic">${png ? `<img class="skillPng" src="${png}" alt="" draggable="false">` : this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
       b.onclick = () => this.queueSkill(sk.id);
       wrap.appendChild(b);
     }
@@ -2987,6 +2991,7 @@ class GameScene extends Phaser.Scene {
     pot.onclick = () => this.usePotion(this.bestHpPotionId());
     wrap.appendChild(pot);
     this.refreshPotionBtn();
+    if (!Object.keys(SKILL_ICON_DATA).length) void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
   }
   questTarget(): Poi | null {
     const q = this.save.quest;
