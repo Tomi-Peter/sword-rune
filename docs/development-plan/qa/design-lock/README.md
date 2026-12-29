@@ -60,4 +60,10 @@ python <trusted-dir>/verify_design_lock.py \
 - 승인한 시각 방향: B안 네이비/골드/양피지, 8px 모달 프레임, 44px 헤더, 16px 제목/12px 본문 기본 토큰, 최소 44px 터치 목표, 가방 기준 모달 위치, 선택 금색 라벨+밑줄, 내용 독립 스크롤/하단 기능 CTA 고정. 가방 자체 5열·필터/정렬 한 줄·중복 장착 슬롯 없음 유지. 개별 아이템명은 시안의 10.5px/10px 반응형 규칙으로 별도 역할이며 실제 가독성 검증 필요. 공통 CSS를 전 화면 런타임에 무조건 덮어쓰지 않는다.
 - 증거: 기존 목업 브라우저 구조 검사 9×14=126/126, 가방 9/9; 360×674 헤더 44, 모달 top95/bottom602/width344, 내부 clientH382/scrollH466. 실기기·동일 상태 r135 픽셀 대조·실제 게임 기능·전체 터치 및 세이브 미검증. 기존 r135 승인 치수와 새 제안 충돌 시 사용자 결정 전 기존 규격 보존; 런타임 숫자/에셋 요구 확정은 실제 실측·기존 lock 대조 후 별도 기록한다.
 - **범위 제외:** 새 캐릭터/도전 아이콘과 모험→도전 IA, 필드/전투 HUD의 이름/HP/화폐 배치, 타 메뉴 디자인, 모든 예시 수치·게임 데이터·신규 에셋, 기존 65개 lock 및 golden/성능 예산 수정. 이번 승인만으로 다른 화면 구현을 시작하거나 운영/공개 QA 반영·병합하지 않는다.
-- 다음 단계: ChatGPT가 D02 필드 HUD / D03 전투 HUD의 시안을 제시하고 Tomi가 별도 승인한다. 전체 승인 및 기존 게이트에 따른 구현 범위 명시 전 Muse는 구현 보류. 
+- 다음 단계: ChatGPT가 D02 필드 HUD / D03 전투 HUD의 시안을 제시하고 Tomi가 별도 승인한다. 전체 승인 및 기존 게이트에 따른 구현 범위 명시 전 Muse는 구현 보류.
+
+## 6. 2026-12-29 사용자 승인 — D02 필드·D03 전투 HUD 시안
+- Tomi 명시 승인: **“오케이”** (직전 필드 및 전투 HUD 2화면 시안 확인 요청에 대한 답변). `FIELD_BATTLE_HUD_CONCEPT_APPROVED` / `IMPLEMENTATION_NOT_STARTED`. 고정 시안 SHA `717eb5dd64ce34b46a7c96dcfbdc805f3681f81d`: [필드](https://raw.githack.com/Tomi-Peter/sword-rune/717eb5dd64ce34b46a7c96dcfbdc805f3681f81d/docs/development-plan/references/ui-redesign-v1/preview.html#field), [전투](https://raw.githack.com/Tomi-Peter/sword-rune/717eb5dd64ce34b46a7c96dcfbdc805f3681f81d/docs/development-plan/references/ui-redesign-v1/preview.html#battle). CSS/JS/manifest 원본은 §5의 동일 blob.
+- 시각 방향만 고정: 프로필 9-slice, 이름/직업 11px 기본 시안, 이름·전투력 및 HP/MP 안쪽 여백, 프로필과 재화 분리, 다음 차례 패널 상단 배치, 적 이름/HP를 몸통 위로 분리, 원형 액션과 일관된 간격 및 가독성, 하단 활성 라벨+밑줄. 기존 6탭의 구성/새 아이콘 및 도전 IA는 별도 승인 대기. 예시 전투 수치·지역·적·직업·배경 이미지 배치를 실제 게임 데이터로 덮어쓰지 않는다.
+- 이전 동일 SHA 정적 목업 구조 검사 필드 9/9, 전투 9/9; 위 지정 rect/이미지/overflow 검사 결과만 인정한다. 실제 장직업명·실제 nameplate 에셋 비율·폰트/MP 대비·FPS/자동사냥·동적 이름표와 HP·공격순서·일반/정예/보스 전환·터치·실기기·성능·세이브 검증 NOT_TESTED. 기존 H01~H07, DEF-03/04/06, N-02~05/11/16, r135/r138 기준 및 기존 검사기는 유지한다.
+- 런타임 수치/에셋 매핑은 실제 기준 대조, 별도 승인 필요 시 요청. 모달 및 가방 시각 승인과 마찬가지로 구현/통합/공개 QA/운영 배포/golden/성능 예산 승인이 아니다. 다음 D06 캐릭터 능력치·직업/전직, D07 스킬트리 시안 확인. Muse 전면 구현은 보류.
