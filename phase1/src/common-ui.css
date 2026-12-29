@@ -352,3 +352,16 @@ body #modal .patchList{margin:4px 0 0;padding-left:16px;font-size:var(--sr-body-
 .navBtn{height:var(--sr-hud-nav-h);font-size:11.5px;border-color:var(--sr-hud-brass)}
 .navBtn.active{background:var(--sr-hud-nav-active);border-color:var(--sr-hud-gold-bright)}
 #toast{background:var(--sr-hud-panel-dark);border-color:var(--sr-hud-gold);border-radius:var(--sr-radius-card);font-size:var(--sr-hud-font-lg);box-shadow:var(--sr-hud-shadow-lg)}
+
+/* PR22 후속: 하단 메뉴 A안(금색 박스 제거, 인디케이터 라인) + 다음 차례 겹침 + 프로필 여백 */
+:root{--sr-nav-indicator:#ffd97a;--sr-nav-indicator-w:22px;--sr-nav-indicator-h:3px}
+.navBtn .navSel{display:none!important}
+.navBtn.active{transform:none!important;background:transparent!important;box-shadow:none!important}
+.navBtn{transform:none}
+.navBtn .nav-label{position:relative;padding-bottom:5px}
+.navBtn .nav-label::after{content:"";position:absolute;left:50%;bottom:0;width:var(--sr-nav-indicator-w);height:var(--sr-nav-indicator-h);border-radius:999px;background:var(--sr-nav-indicator);transform:translateX(-50%) scaleX(0);transition:transform .15s ease}
+.navBtn.active .nav-label::after{transform:translateX(-50%) scaleX(1)}
+.navBtn.active .nav-label{color:var(--sr-nav-indicator)}
+#atbTrack{height:23px!important}
+#atbNext{margin-top:1px!important}
+.profileInner{padding-top:8px!important}

@@ -32,3 +32,11 @@
 - 후: 자동사냥 버튼을 #topRight 밖 body 직속 fixed로 이동, 공통 토큰 --sr-battle-edge(8px+safe-area)로 좌우 HUD 여백 보장, 글자 10px로 원 안에 맞춤. 몬스터·보스 이름표를 스프라이트 머리 위(y-h*0.88-28)로 이동.
 - 검증: tsc PASS, 단위 108/108 PASS, Vite build PASS. 헤드리스 360x674/360x730/390x844 자동사냥 rect x=8 w=46 h=46, overflowX 0, page error 0.
 - NOT_TESTED: 실기기, ChatGPT 재검증, Design Freeze. 승인 전 병합·배포 금지.
+
+## PR22 후속 전 항목 (프로필·전투버튼·다음차례·이름표·그림자·하단메뉴 A안·공통CSS)
+- 하단 6메뉴 A안: 금색 박스(navSel 이미지) 제거, 활성 탭 이름 아래 금색 인디케이터 라인(22x3px, 토큰 --sr-nav-indicator)만 표시. 활성 translateY(-2px) 제거로 6개 버튼 y좌표 동일(360x674 y=604, 360x730 y=660, 390x844 y=769), transform none, 인디케이터는 활성 탭만 scaleX(1).
+- H02 다음 차례: 배지 overflow(bottom -3px)로 인한 3px 중첩 제거. #atbTrack height 23px, #atbNext margin-top 1px.
+- H03 프로필: profileInner 상단 여백 8px, 이름/전투력 좌측 정렬 유지, 전투력 프로필 내부 유지.
+- H05/H06/그림자: 이름표 머리 위 앵커·그림자 alpha 동기화·전투 버튼 46px 공통 토큰 기존 PASS 유지.
+- 검증: tsc PASS, 단위 108/108 PASS, Vite build(r138) PASS, 헤드리스 360x674/360x730/390x844 overflowX 0, page error 0, 지역 Lv.1–10 유지. 캡처 after-a-*.png(로컬 B-asset 팩 미서빙 흰 박스는 후보 무관), 실측 after-a-qa.json.
+- NOT_TESTED: 실기기, ChatGPT 재검증, Design Freeze, Actions. 승인 전 병합·배포 금지.
