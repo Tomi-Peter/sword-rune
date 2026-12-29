@@ -43,13 +43,13 @@
 | QA-020 | 세로 캔버스 비율 | H, R; RUN-008 부분 PASS |
 | QA-021 | 버튼 대비·크기·접근성 | H, RUN-008 잔여 |
 | QA-022 | 초기화 후 던전 잔류 | M |
-| QA-023 | 전투 HP·이름표·텍스트·버튼 가림 | M, H RUN-008 회귀, R 사용자 심연 전투 캡처; **r81 IMPLEMENTED** 공격 순서 축소·투명, 전투 토스트 하단 이동, 배너 축소, 스킬 버튼 텍스트 잘림 수정, 재검증 대기; [버드 독립 관찰](./qa/reports/QA_BROWSER_PLAYTEST_20261227_BIRD.md): 황혼 폐허 전투 이름·HP 가림 1회/1회, S3/P2 제안, 스크린샷 없음·원인 미확인. 기존 구현 기록과 별도, 추가 재검증 필요  / **2026-12-28 별바다 해구 Lv124 사용자 캡처 Visual QA FAIL; 재현/수정/독립 실제 기기 QA 대기**: [필드·전투 상세 수용 기준](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) R01~R11, 기존 기록 보존. |
+| QA-023 | 전투 HP·이름표·텍스트·버튼 가림 | M, H RUN-008 회귀, R 사용자 심연 전투 캡처; **r81 IMPLEMENTED** 공격 순서 축소·투명, 전투 토스트 하단 이동, 배너 축소, 스킬 버튼 텍스트 잘림 수정, 재검증 대기; [버드 독립 관찰](./qa/reports/QA_BROWSER_PLAYTEST_20261227_BIRD.md): 황혼 폐허 전투 이름·HP 가림 1회/1회, S3/P2 제안, 스크린샷 없음·원인 미확인. 기존 구현 기록과 별도, 추가 재검증 필요  / **2026-12-28 별바다 해구 Lv124 사용자 캡처 Visual QA FAIL; 재현/수정/독립 실제 기기 QA 대기**: [필드·전투 상세 수용 기준](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) R01~R11, 기존 기록 보존. / **2026-12-29 전투 HUD·지역 레벨 후속 H01~H07**: [상세 QA](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md), H01 사용자 캡처 FAIL; 최신 재현/수정/검증 NOT_TESTED. |
 | QA-024 | 펫/동료 이동 방향 | M |
 | QA-025 | 펫 실제 전투 참여 및 역할 | M |
 | QA-026 | 목적지 도착 후 대기/입력권 | M |
 | QA-027 | 이동 퀘스트 중 강제 전투 | M |
-| QA-028 | 지도·지역 이동과 퀘스트 분리, 월드/지역/미니맵 디자인·조작성 | M; **P1 IMPLEMENTED r75, 재검증 대기** — 실폰 지도 색띠/장식원·목적지 식별·이동 CTA 미노출, [규격 제4.1절](./MOBILE_UI_UX_REFERENCE.md) T49/T50 확장 |
-| QA-029 | 전체 모바일 UI 크기·정보 밀도 | M  / [2026-12-28 필드·전투 재검증](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) |
+| QA-028 | 지도·지역 이동과 퀘스트 분리, 월드/지역/미니맵 디자인·조작성 | M; **P1 IMPLEMENTED r75, 재검증 대기** — 실폰 지도 색띠/장식원·목적지 식별·이동 CTA 미노출, [규격 제4.1절](./MOBILE_UI_UX_REFERENCE.md) T49/T50 확장 / **2026-12-29 전투 HUD·지역 레벨 후속 H01~H07**: [상세 QA](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md), H01 사용자 캡처 FAIL; 최신 재현/수정/검증 NOT_TESTED. |
+| QA-029 | 전체 모바일 UI 크기·정보 밀도 | M  / [2026-12-28 필드·전투 재검증](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) / **2026-12-29 전투 HUD·지역 레벨 후속 H01~H07**: [상세 QA](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md), H01 사용자 캡처 FAIL; 최신 재현/수정/검증 NOT_TESTED. |
 | QA-030 | 방치 보상 수령 응답 및 중복 처리 | M |
 | QA-031 | 골드 HUD/가방 표시 불일치 | M |
 | QA-032 | 과도한 승리 모달 높이 | R, H RUN-008 부분 PASS |
