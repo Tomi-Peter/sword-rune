@@ -601,7 +601,7 @@ body{font-family:var(--sr-font);font-weight:var(--sr-weight-body);line-height:va
 // has no assets/ directory (the old jsDelivr URLs 404'd). pack0 (title /
 // critical) loads first in parallel with the main JS; the remaining packs
 // load in the background and placeholder image requests wait for them.
-const SR_BASE = './';
+const SR_BASE = new URL('./', location.href).href; // ignore <base> (production) for candidate packs/parts
 const SR_PH = 'https://sr-asset.invalid/';
 const SR_PACKS = 14;
 const srAssets = new Map();
