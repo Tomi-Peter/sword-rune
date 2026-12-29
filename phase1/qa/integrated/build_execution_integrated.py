@@ -142,7 +142,7 @@ def main():
                         '<head>\n<base href="https://tomi-peter.github.io/sword-rune/">',
                         1)
     # Inline the stylesheet; drop preload links (loader sets title art).
-    html, n_css = re.subn(r'<link rel="stylesheet"[^>]*>',
+    html, n_css = re.subn(r'<link rel="stylesheet" crossorigin href="\./assets/[^"]+">',
                           lambda _m: '<style>\n' + css + '\n</style>', html)
     assert n_css == 1
     html = re.sub(r'<link rel="preload"[^>]*>\n?', '', html)
@@ -161,7 +161,7 @@ def main():
     html, n_mod = re.subn(r'<script type="module"[^>]*></script>',
                           lambda _m: loader, html)
     assert n_mod == 1, n_mod
-    assert 'cdn.jsdelivr' not in html
+    assert 'cdn.jsdelivr.net/gh/Tomi-Peter' not in html
     open(os.path.join(base_dir, 'execution.html'), 'w').write(html)
     print(f'main parts {n_main}, skill parts {n_skill}, packs {len(packs)}, '
           f'html bytes {len(html)}, sha {sha}')
