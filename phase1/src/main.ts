@@ -31,7 +31,7 @@ import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter,
   browserStore, CharacterSnapshot, CommandResult } from './online';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
   bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, bPotionIconUrl, bWorldBgData, bWorldBgKey, bWorldObjData,
-  applyBAssetDom, loadBAssetPack, loadBAssetPackHead, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
+  applyBAssetDom, loadBAssetPack, loadBAssetPackHead, loadHudLitePack, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
   WORLD_B_BG_LEGACY, WORLD_B_SHARED_KEYS } from './b-assets';
 // C-03/F-03: one number formatter for every screen (ko-KR commas).
 const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
@@ -1997,7 +1997,7 @@ class GameScene extends Phaser.Scene {
     // white-box fix made title ready wait for ~3MB of packs competing
     // with background downloads (31s at 4Mbps). Placeholders are
     // transparent (opacity:0), never white boxes.
-    void loadBAssetPack('core-essential').then(() => {
+    void loadHudLitePack().then(() => {
       this.refreshPotionBtn(); this.refreshHud();
     });
     finishTitleReady();
@@ -6687,7 +6687,7 @@ async function boot(): Promise<void> {
   performance.mark('sr:boot');
   // Perf: essential HUD/menu packs download+parse in parallel with save
   // load, Phaser preload and create() instead of starting after create().
-  void loadBAssetPack('core-essential').then(() => {
+  void loadHudLitePack().then(() => {
     // Kick essential HUD decode immediately on pack arrival, in parallel
     // with Phaser preload/create; the entry gate then reuses the result.
     const imgs = [...document.querySelectorAll<HTMLImageElement>(
