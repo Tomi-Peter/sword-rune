@@ -254,7 +254,7 @@ function setTitleError(): void {
 }
 {
   const ver = document.getElementById('titleVersion');
-  if (ver) ver.textContent = currentPatchVersion();
+  if (ver) ver.textContent = __QA_BUILD__ ? `QA · ${currentPatchVersion()} · ${__BUILD_COMMIT__.slice(0,7)}` : currentPatchVersion();
   setTitleLoading(0);
 }
 
@@ -425,13 +425,14 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
 // QA-001: saves carry revision/savedAt/writerId. Load picks the newest of the
 // two stores; a stale tab detects a newer revision before writing and adopts
 // it instead of overwriting (no rollback). IDB writes are transaction-tracked.
-const LS_KEY = 'sword-rune-save-v1';
+const IS_QA = __QA_BUILD__ || /(^|\/)qa(\/|$)/.test(location.pathname);
+const LS_KEY = IS_QA ? 'sword-rune-qa-save-v1' : 'sword-rune-save-v1';
 const TAB_ID = `tab-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 let lastIdbWrite: Promise<boolean> = Promise.resolve(true);
 function idbOpen(): Promise<IDBDatabase | null> {
   return new Promise(resolve => {
     try {
-      const req = indexedDB.open('sword-rune', 1);
+      const req = indexedDB.open(IS_QA ? 'sword-rune-qa' : 'sword-rune', 1);
       req.onupgradeneeded = () => req.result.createObjectStore('kv');
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => resolve(null);
@@ -966,7 +967,7 @@ class GameScene extends Phaser.Scene {
       // The visible/active tab owns saving; a reloaded active tab steals
       // leadership back from an idle background tab.
       const steal = document.visibilityState === 'visible';
-      void locks.request('sword-rune-save-writer', steal ? { steal: true } : { ifAvailable: true }, async (lock) => {
+      void locks.request(IS_QA ? 'sword-rune-qa-save-writer' : 'sword-rune-save-writer', steal ? { steal: true } : { ifAvailable: true }, async (lock) => {
         if (!lock) {
           if (this.isSaveLeader) this.toast('다른 탭이 저장을 담당 중 — 이 탭은 최신 저장을 따라간다');
           this.isSaveLeader = false;
@@ -5330,7 +5331,7 @@ class GameScene extends Phaser.Scene {
       shadow.setAlpha(0);
       const labelDy = n > 1 ? (i % 2) * 30 : 0;
       const affixPrefix = battleAffixes.length ? `★ ${battleAffixes.map(a => AFFIXES[a].name).join(' ')} ` : (poi.elite || wave?.elite ? '★ 정예 ' : '');
-      const name = this.addLabel(fx, fy + 6 + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(22000);
+      const name = this.addLabel(fx, fy - (def.boss ? 132 : 72) + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(22000);
       name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
       name.setAlpha(0);
       const bar = this.add.graphics().setDepth(22000);
@@ -5369,19 +5370,20 @@ class GameScene extends Phaser.Scene {
   // R03: choose each foe nameplate row so its box overlaps neither the
   // hero, allies, nor another foe nameplate. Rows are offsets from the
   // feet anchor; the HP bar follows the chosen row in refreshBattleUi.
+  foeLabelY(f: Foe): number { return f.homeY - (f.def.boss ? 132 : 72) + (f.labelDy ?? 0); }
   layoutBattleLabels(): void {
     type Box = { x: number; y: number; w: number; h: number };
     const placed: Box[] = [
       { x: this.hero.x - 34, y: this.hero.y - 74, w: 68, h: 104 },
       ...this.allies.map(a => ({ x: a.homeX - 30, y: a.homeY + 4, w: 60, h: 36 })),
     ];
-    const rows = [0, 30, -34, 62, -68, 94];
+    const rows = [0, -30, 30, -60, 60];
     for (const f of this.foes) {
       if (f.dead || !f.name.active) continue;
       const w = Math.max(f.name.width, 64);
       let bestDy = 0, bestOverlap = Infinity;
       for (const dy of rows) {
-        const box: Box = { x: f.homeX - w / 2, y: f.homeY + 6 + dy, w, h: 25 };
+        const box: Box = { x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + dy, w, h: 41 };
         let overlapArea = 0;
         for (const b of placed) {
           const ox = Math.min(box.x + box.w, b.x + b.w) - Math.max(box.x, b.x);
@@ -5392,7 +5394,7 @@ class GameScene extends Phaser.Scene {
         if (overlapArea === 0) break;
       }
       f.labelDy = bestDy;
-      placed.push({ x: f.homeX - w / 2, y: f.homeY + 6 + bestDy, w, h: 25 });
+      placed.push({ x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + bestDy, w, h: 41 });
     }
   }
   buildAtbIcons(): void {
@@ -5458,10 +5460,10 @@ class GameScene extends Phaser.Scene {
       if (!f.dead && f.name.active) {
         const bw = f.def.boss ? 120 : 64;
         const lx = clampLabelX(f.homeX, Math.max(f.name.width, bw));
-        f.name.setPosition(lx, f.homeY + 6 + (f.labelDy ?? 0));
-        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(lx - bw / 2, f.homeY + 32 + (f.labelDy ?? 0), bw, 9);
+        f.name.setPosition(lx, this.foeLabelY(f));
+        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(lx - bw / 2, this.foeLabelY(f) + 26, bw, 9);
         f.bar.fillStyle(f.hp / f.maxHp > 0.3 ? 0xe23b2e : 0xff7a3d, 1);
-        f.bar.fillRect(lx - bw / 2 + 1, f.homeY + 33 + (f.labelDy ?? 0), (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
+        f.bar.fillRect(lx - bw / 2 + 1, this.foeLabelY(f) + 27, (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
       }
     });
     this.allies.forEach((a, i) => {
@@ -5783,7 +5785,7 @@ class GameScene extends Phaser.Scene {
     shadow.setData('foeShadow', true);
     shadow.setAlpha(0);
     const labelDy = 0;
-    const name = this.addLabel(fx, fy + 6 + labelDy, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
+    const name = this.addLabel(fx, fy - (def.boss ? 132 : 72) + labelDy, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
     name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
     name.setAlpha(0);
     const bar = this.add.graphics().setDepth(22000);
@@ -6657,7 +6659,7 @@ async function boot(): Promise<void> {
 // PWA: service worker (offline) + install prompt
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => { /* offline unsupported */ });
+    navigator.serviceWorker.register(__QA_BUILD__ ? `./qa-sw.js?v=${__BUILD_COMMIT__}` : './sw.js').catch(() => { /* offline unsupported */ });
   });
 }
 interface BeforeInstallPromptEvent extends Event {

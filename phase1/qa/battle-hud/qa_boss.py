@@ -39,9 +39,13 @@ with sync_playwright() as pw:
   heroName:(()=>{const e=document.getElementById('heroName'),c=getComputedStyle(e),r=e.getBoundingClientRect(),pi=document.getElementById('profileInfo').getBoundingClientRect();return{size:c.fontSize,weight:c.fontWeight,rect:[r.x,r.y,r.width,r.height].map(Math.round),profile:[pi.x,pi.y,pi.width,pi.height].map(Math.round),inside:r.left>=pi.left&&r.right<=pi.right+1&&r.top>=pi.top&&r.bottom<=pi.bottom}})()};}""")
  p.screenshot(path=os.path.join(OUT,'boss-after-360x674.png'))
  # let battle run for hit effects
- p.wait_for_timeout(6000);p.screenshot(path=os.path.join(OUT,'boss-hit-360x674.png'))
+ samples=[]
+ for _ in range(48):
+  samples.append(p.evaluate("""()=>{const s=window.__game.scene;const ov=(a,b)=>!(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y);const hero={x:s.hero.x-34,y:s.hero.y-74,w:68,h:104};return s.foes.map(f=>{const nb={x:f.name.x-f.name.width/2,y:f.name.y,w:f.name.width,h:f.name.height+14};return{name:f.name.text,overlap:ov(nb,hero),nameY:Math.round(f.name.y),spriteY:Math.round(f.sprite.y),shadowY:f.shadow?Math.round(f.shadow.y):null,alpha:f.sprite.alpha}})}"""))
+  p.wait_for_timeout(250)
+ p.screenshot(path=os.path.join(OUT,'boss-hit-360x674.png'))
  meas2=p.evaluate("()=>{const s=window.__game.scene;return{inBattle:s.inBattle,foeHp:s.foes.map(f=>Math.round(f.hp)),heroHp:Math.round(s.save.hp)}}")
- res={'info':info,'meas':meas,'after6s':meas2,'pageErrors':errs}
+ res={'info':info,'meas':meas,'after6s':meas2,'samples':samples,'sampleCount':len(samples),'overlapSamples':sum(1 for sm in samples for f in sm if f['overlap']),'pageErrors':errs}
  ctx.close();b.close()
 srv.shutdown();print(json.dumps(res,ensure_ascii=False,indent=1))
 open(os.path.join(OUT,'boss-qa.json'),'w').write(json.dumps(res,ensure_ascii=False,indent=1))

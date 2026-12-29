@@ -1,13 +1,13 @@
 {
  "360x674-normal": {
-  "readySec": 2.12,
+  "readySec": 2.06,
   "menus": {
    "adventure": {
     "title": {
      "text": "",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       0,
       0,
@@ -37,7 +37,7 @@
      "text": "토미 · 검사",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -78,7 +78,7 @@
      "text": "가방 · 장비",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       0,
       0,
@@ -108,7 +108,7 @@
      "text": "동료 · 파티",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -149,7 +149,7 @@
      "text": "퀘스트",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -190,7 +190,7 @@
      "text": "설정",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -234,9 +234,9 @@
     "size": "12.5px",
     "weight": "600",
     "rect": [
-     66,
+     76,
      14,
-     122,
+     106,
      14
     ]
    },
@@ -246,9 +246,9 @@
     "size": "11px",
     "weight": "600",
     "rect": [
-     67,
+     75,
      56,
-     121,
+     109,
      13
     ]
    },
@@ -324,14 +324,14 @@
   "pageErrors": []
  },
  "360x674-fontfail": {
-  "readySec": 1.67,
+  "readySec": 1.49,
   "menus": {
    "adventure": {
     "title": {
      "text": "",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       0,
       0,
@@ -361,7 +361,7 @@
      "text": "토미 · 검사",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -402,7 +402,7 @@
      "text": "가방 · 장비",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       0,
       0,
@@ -432,7 +432,7 @@
      "text": "동료 · 파티",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -473,7 +473,7 @@
      "text": "퀘스트",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -514,7 +514,7 @@
      "text": "설정",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -558,9 +558,9 @@
     "size": "12.5px",
     "weight": "600",
     "rect": [
-     66,
+     76,
      14,
-     122,
+     106,
      14
     ]
    },
@@ -570,9 +570,9 @@
     "size": "11px",
     "weight": "600",
     "rect": [
-     67,
+     75,
      56,
-     121,
+     109,
      13
     ]
    },
@@ -648,14 +648,14 @@
   "pageErrors": []
  },
  "360x730-normal": {
-  "readySec": 1.96,
+  "readySec": 1.61,
   "menus": {
    "adventure": {
     "title": {
      "text": "",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       0,
       0,
@@ -685,7 +685,7 @@
      "text": "토미 · 검사",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -726,7 +726,7 @@
      "text": "가방 · 장비",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       0,
       0,
@@ -756,7 +756,7 @@
      "text": "동료 · 파티",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -797,7 +797,7 @@
      "text": "퀘스트",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -838,7 +838,7 @@
      "text": "설정",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -882,9 +882,9 @@
     "size": "12.5px",
     "weight": "600",
     "rect": [
-     66,
+     76,
      14,
-     122,
+     106,
      14
     ]
    },
@@ -894,9 +894,9 @@
     "size": "11px",
     "weight": "600",
     "rect": [
-     67,
+     75,
      56,
-     121,
+     109,
      13
     ]
    },
@@ -972,14 +972,14 @@
   "pageErrors": []
  },
  "390x844-normal": {
-  "readySec": 2.39,
+  "readySec": 2.37,
   "menus": {
    "adventure": {
     "title": {
      "text": "",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       0,
       0,
@@ -1009,7 +1009,7 @@
      "text": "토미 · 검사",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -1050,7 +1050,7 @@
      "text": "가방 · 장비",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       0,
       0,
@@ -1080,7 +1080,7 @@
      "text": "동료 · 파티",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -1121,7 +1121,7 @@
      "text": "퀘스트",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -1162,7 +1162,7 @@
      "text": "설정",
      "font": "\"Pretendard Variable\"",
      "size": "16px",
-     "weight": "600",
+     "weight": "700",
      "rect": [
       27,
       75,
@@ -1206,9 +1206,9 @@
     "size": "12.5px",
     "weight": "600",
     "rect": [
-     72,
+     82,
      14,
-     126,
+     110,
      14
     ]
    },
@@ -1218,9 +1218,9 @@
     "size": "11px",
     "weight": "600",
     "rect": [
-     73,
+     81,
      56,
-     125,
+     113,
      13
     ]
    },

@@ -64,7 +64,7 @@ body #modal:not(.modal-dialog) #modalHead{
 }
 body #modal:not(.modal-dialog) #modalTitle{
   flex:1 1 auto;min-width:0;margin:0;font-size:var(--sr-title-size);
-  font-weight:var(--sr-weight-hud);line-height:1.2;color:#fff8e6;white-space:nowrap;
+  font-weight:var(--sr-weight-title);line-height:1.2;color:#fff8e6;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;
 }
 /* Gold close: 34px visual, 44x44 touch (bag .bagX standard). */
@@ -138,7 +138,7 @@ body #modal:has(.bag2) .bag2Head{
   border-radius:var(--sr-radius-header);box-sizing:border-box;
 }
 body #modal:has(.bag2) .bag2Title{
-  font-size:var(--sr-title-size);font-weight:var(--sr-weight-hud);line-height:1.2;gap:0;
+  font-size:var(--sr-title-size);font-weight:var(--sr-weight-title);line-height:1.2;gap:0;
 }
 body #modal:has(.bag2) .bag2Title img{display:none}
 body #modal:has(.bag2) .bag2Count{
@@ -384,7 +384,7 @@ body #modal .sr-section-title,.heroG3 .secT,.heroG3 .skillHead .ttl,
 #modal p,.psub,.pnote,.lockedHint,.mapNote,.skillReq,.setDetail,
 .heroG3 .wideRow .d,.heroG3 .advCard .cond,.heroG3 .specRow .cond,
 .heroG3 .skillEffect,.desc,.note{font-weight:var(--sr-weight-body);line-height:var(--sr-line-body)}
-body #modal:not(.modal-dialog) #modalTitle,body #modal .sr-section-title,
+body #modal #modalTitle,body #modal:has(.bag2) .bag2Title,body #modal .sr-section-title,
 body .heroG3 .secT,body .heroG3 .skillHead .ttl{font-weight:var(--sr-weight-title)}
 /* profile name inside box with margin */
 #profileInfo .profileInner{padding:9px 12px 6px 26px}

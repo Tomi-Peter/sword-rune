@@ -55,3 +55,11 @@
 - Canvas 이름표/전투텍스트 Pretendard 600.
 - 증거: font-hud-qa.json, boss-qa.json, fontfix-*.png, boss-after/hit-360x674.png, boss-battle-360x674.webm
 - NOT_TESTED: 실기기, ChatGPT 재검증, Design Freeze, Actions, 공개 URL 직접 실행.
+
+## PR22 재검증 FAIL 수정 (2026-12-29)
+- 로딩 404: 로더가 현재 URL 디렉터리 → jsDelivr 브랜치 → raw.githack 브랜치 → raw.githubusercontent 브랜치 순으로 asset-packs/opt-parts(main1 포함) 폴백. 로컬 무라우팅 실행에서 pack0~13, main1~3, skill1~4 전부 200, badLocal [], page error 0, 타이틀 진입 PASS.
+- 제목 굵기: #modalTitle·.bag2Title 선언을 --sr-weight-title(700)로 수정. computed 실측 360x674/360x730/390x844 전 메뉴 제목 700, 가방 제목 16px/700, 토미·검사 12.5px/600, HUD·버튼·하단 600, 본문 400, weights {400,600,700}, overflowX 0.
+- 보스 이름표: 발밑 앵커에서 머리 위(보스 homeY-132, 일반 homeY-72)로 이동, HP바는 이름표 아래, 겹침 계산 높이 41px(HP바 포함). 실제 보스전 12초·48샘플(250ms 간격) 토미 겹침 0/48, 그림자 홈 앵커 유지.
+- 회귀: tsc PASS, Vite build(r138) PASS, 단위 108/108 PASS(저장 호환 포함).
+- 증거: font-hud-qa.json, bag-title-qa.json, boss-qa.json, bag-title700-*.png, boss-hit-360x674.png, boss-battle-360x674.webm, fontfix-*.png.
+- NOT_TESTED: 실기기, ChatGPT 재검증, Design Freeze, Actions, 공개 URL 브라우저 직접(샌드박스 터널 차단). 승인 전 병합·배포 금지.

@@ -24,7 +24,7 @@
     "labelDy": 0,
     "nameBox": {
      "x": 1007,
-     "y": 829,
+     "y": 691,
      "w": 136,
      "h": 25
     },
@@ -95,9 +95,493 @@
  "after6s": {
   "inBattle": true,
   "foeHp": [
-   1113
+   1074
   ],
-  "heroHp": 120
+  "heroHp": 51
  },
+ "samples": [
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 879,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 879,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ],
+  [
+   {
+    "name": "등대 수호자 엔트 Lv.9",
+    "overlap": false,
+    "nameY": 691,
+    "spriteY": 823,
+    "shadowY": 825,
+    "alpha": 1
+   }
+  ]
+ ],
+ "sampleCount": 48,
+ "overlapSamples": 0,
  "pageErrors": []
 }
