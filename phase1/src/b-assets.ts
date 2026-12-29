@@ -77,6 +77,21 @@ const loadedPackFiles = new Set<string>();
 let hudLitePromise: Promise<boolean> | null = null;
 export function loadHudLitePack(): Promise<boolean> {
   if (hudLitePromise) return hudLitePromise;
+  // Perf: the execution loader starts the essential HUD fetch before the
+  // main bundle runs and publishes its promise; reuse it instead of
+  // downloading hud-essential-lite.js a second time via a script tag.
+  const shared = (window as unknown as {
+    __srHudLitePromise?: Promise<boolean>;
+  }).__srHudLitePromise;
+  if (shared) {
+    hudLitePromise = shared.then((ok) => {
+      const reg = registry(); const lite = liteRegistry();
+      for (const k of LITE_KEYS) if (reg[k]) lite[k] = reg[k];
+      applyBAssetDom();
+      return ok && Object.keys(lite).length === LITE_KEYS.size;
+    });
+    return hudLitePromise;
+  }
   // Execution loader may have already fetched+executed the lite pack.
   const pre = registry(); const lite0 = liteRegistry();
   for (const k of LITE_KEYS) if (pre[k]) lite0[k] = pre[k];

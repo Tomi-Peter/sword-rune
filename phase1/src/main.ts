@@ -774,19 +774,17 @@ class GameScene extends Phaser.Scene {
       ruins: 'bg-ruins', plateau: 'bg-plateau', citadel: 'bg-citadel', trench: 'bg-trench',
       forge: 'bg-forge', storm: 'bg-storm', temple: 'bg-temple' };
     const critical = new Set<string>(['bg-field', regionBgKey[startRegionId0]]);
-    for (const m of Object.values(MONSTERS)) {
-      if ((m.regionId ?? 'meadow') !== startRegionId0) continue;
-      critical.add(m.sprite);
-      if (SPRITE_FALLBACK[m.sprite]) critical.add(SPRITE_FALLBACK[m.sprite]);
-    }
-    // Only the current class hero blocks ready; other heroes, decor and
-    // props arrive in the first deferred batches (seconds, behind title).
+    // Perf: start-region foe textures do not block title ready. They are
+    // deferred (alpha 0 until swap, never a white box) and load on entry
+    // via loadDeferredTextures(region) + the B enemy pack. Only the
+    // current class hero blocks ready; other heroes, decor and props
+    // arrive in the first deferred batches after entry.
     const heroKey: Record<string, string> = { swordsman: 'hero-knight', mage: 'hero-mage',
       guardian: 'hero-guardian', archer: 'hero-archer' };
     critical.add(heroKey[this.save.classId] ?? 'hero-knight');
     critical.add('obj-lighthouse');
     for (const [k, url] of Object.entries(imgs)) {
-      if (critical.has(k) || k === 'comp-ria' || k === 'comp-somi') {
+      if (critical.has(k) || k === 'comp-somi') {
         this.load.image(k, url);
       } else {
         this.deferredTextures.push([k, url]);
@@ -1165,11 +1163,30 @@ class GameScene extends Phaser.Scene {
   }
   // Perf: background-load deferred legacy textures in small batches after
   // title ready, swapping each batch into waiting POIs/foes/backgrounds.
-  loadDeferredTextures(): void {
-    const rank = (k: string) => /^(obj-|prop-)/.test(k) ? 0
-      : /^(foe-|boss-)/.test(k) ? 1 : k.startsWith('bg-') ? 2 : 3;
-    const queue = this.deferredTextures.splice(0)
-      .sort((a, b) => rank(a[0]) - rank(b[0]));
+  loadDeferredTextures(regionId: string = this.currentRegion().id): void {
+    // Perf: only the entered region's legacy textures (+ shared decor /
+    // hero / companion art) download now; other regions stay deferred
+    // until that region is entered (loadRegionEnemies calls this).
+    const regionBgKey: Record<string, string> = { meadow: 'bg-field', forest: 'bg-forest',
+      desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-canyon',
+      ruins: 'bg-ruins', plateau: 'bg-plateau', citadel: 'bg-citadel', trench: 'bg-trench',
+      forge: 'bg-forge', storm: 'bg-storm', temple: 'bg-temple' };
+    const wanted = new Set<string>([regionBgKey[regionId]]);
+    for (const m of Object.values(MONSTERS)) {
+      if ((m.regionId ?? 'meadow') !== regionId) continue;
+      wanted.add(m.sprite);
+      if (SPRITE_FALLBACK[m.sprite]) wanted.add(SPRITE_FALLBACK[m.sprite]);
+    }
+    const rank = (k: string) => /^(foe-|boss-)/.test(k) ? 0
+      : /^(obj-|prop-)/.test(k) ? 1 : k.startsWith('bg-') ? 2 : 3;
+    const queue: Array<[string, string]> = [];
+    this.deferredTextures = this.deferredTextures.filter(([k, url]) => {
+      if (wanted.has(k) || /^(obj-|prop-|hero-|comp-|npc-)/.test(k)) {
+        queue.push([k, url]); return false;
+      }
+      return true;
+    });
+    queue.sort((a, b) => rank(a[0]) - rank(b[0]));
     if (!queue.length) return;
     void (async () => {
       for (let i = 0; i < queue.length; i += 16) {
@@ -1338,6 +1355,7 @@ class GameScene extends Phaser.Scene {
   }
   loadRegionEnemies(regionId: string, neighbors = true): void {
     this.evictFarEnemyTextures(regionAtY(this.save.y).id);
+    this.loadDeferredTextures(regionId);
     this.loadWorldRegion(regionId);
     const ids = Object.values(MONSTERS)
       .filter(m => (m.regionId ?? 'meadow') === regionId).map(m => m.id);
@@ -1346,9 +1364,9 @@ class GameScene extends Phaser.Scene {
     const idx = REGIONS.findIndex(r => r.id === regionId);
     for (const next of [REGIONS[idx - 1], REGIONS[idx + 1]]) {
       if (!next) continue;
-      // R07: neighbour backgrounds prefetch immediately (priority
-      // queue), enemy packs keep the delayed prefetch.
-      this.loadWorldRegion(next.id);
+      // Perf: neighbour world/enemy prefetch is delayed so it never
+      // competes with the entered region's packs or the HUD gate.
+      // Entering the neighbour loads it immediately via this method.
       window.setTimeout(() => this.loadRegionEnemies(next.id, false), 8000);
     }
   }
@@ -1988,12 +2006,27 @@ class GameScene extends Phaser.Scene {
     const finishTitleReady = () => {
       performance.mark('sr:title-ready');
       setTitleReady();
-      this.loadRegionEnemies(this.lastRegionId);
-      this.loadDeferredTextures();
-      const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
-      if (idle) idle(() => { void loadSkillIcons(); });
-      else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
-      window.setTimeout(() => { void loadBAssetPack('core'); }, 8000); // menu packs: on-demand first, idle prefetch later
+      // Perf: no non-essential download competes with the essential HUD
+      // decode gate. Region/menu/skill packs start on entry (or at once
+      // when QA hides the title), then load on demand per region/menu.
+      const startBackground = () => {
+        this.loadRegionEnemies(this.lastRegionId);
+        const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+        if (idle) idle(() => { void loadSkillIcons(); });
+        else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
+        window.setTimeout(() => { void loadBAssetPack('core'); }, 8000); // menu packs: on-demand first, idle prefetch later
+      };
+      const w = window as unknown as { __srEntered?: boolean };
+      if (w.__srEntered || document.getElementById('titleScreen')?.style.display === 'none') startBackground();
+      else {
+        window.addEventListener('sr:entered', startBackground, { once: true });
+        // Perf: the world renders behind the opaque title screen; its
+        // first WebGL frame (texture upload + full display list) blocked
+        // the main thread for seconds on slow GPUs, delaying the entry
+        // click itself. Sleep the loop until entry; DOM title/HUD and
+        // the entry gate are unaffected.
+        this.game.loop.sleep();
+      }
     };
     // Essential HUD art (core-1..5) started downloading at boot in
     // parallel and swaps in on arrival (applyBAssetDom). Entry is NOT
@@ -2973,15 +3006,22 @@ class GameScene extends Phaser.Scene {
       if (new URLSearchParams(location.search).get('qa') === '1') { title.style.display = 'none'; document.body.classList.remove('title-on'); }
       const start = document.getElementById('titleStart');
       if (start) start.onclick = async () => {
+        performance.mark('sr:entry-click');
         // Entry gate: essential HUD lite pack must be decoded so the first
         // field frame has zero missing HUD/currency/nav art (no placeholder).
         const ok = await loadHudLitePack();
+        performance.mark('sr:entry-hud-ok');
         if (!ok) { setTitleError(); return; }
         const imgs = [...document.querySelectorAll<HTMLImageElement>(
           '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
         await Promise.all(imgs.map(i => i.decode().catch(() => undefined)));
+        performance.mark('sr:entry-decoded');
+        const w = window as unknown as { __srEntered?: boolean };
+        w.__srEntered = true;
+        window.dispatchEvent(new Event('sr:entered'));
         sfx.ensure(); sfx.startBgm(); sfx.quest();
         title.classList.add('hide'); document.body.classList.remove('title-on');
+        this.game.loop.wake();
         window.setTimeout(() => { title.style.display = 'none'; }, 600);
         // idle settlement waits behind the title; show it after starting
         window.setTimeout(() => this.checkIdleSettlement(), 650);
@@ -3050,7 +3090,11 @@ class GameScene extends Phaser.Scene {
     pot.onclick = () => this.usePotion(this.bestHpPotionId());
     wrap.appendChild(pot);
     this.refreshPotionBtn();
-    if (!Object.keys(SKILL_ICON_DATA).length) void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
+    // Perf: skill icons (1.34MB) never compete with title/HUD/entry;
+    // they load at idle after entry (finishTitleReady) or on skill tab.
+    const entered = (window as unknown as { __srEntered?: boolean }).__srEntered
+      || document.getElementById('titleScreen')?.style.display === 'none';
+    if (entered && !Object.keys(SKILL_ICON_DATA).length) void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
   }
   questTarget(): Poi | null {
     const q = this.save.quest;
