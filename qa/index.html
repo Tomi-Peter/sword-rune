@@ -21,8 +21,7 @@
 // has no assets/ directory (the old jsDelivr URLs 404'd). pack0 (title /
 // critical) loads first in parallel with the main JS; the remaining packs
 // load in the background and placeholder image requests wait for them.
-const SR_SHA = '457ef709411c7e18eaa330f747c21fc8409f51d8';
-const SR_BASE = new URL('./', location.href).href;
+const SR_BASE = 'https://raw.githubusercontent.com/Tomi-Peter/sword-rune/5bb0f9b344c5c4206df0a1560c2271790acf1697/phase1/qa/integrated/';
 const SR_PH = 'https://sr-asset.invalid/';
 const SR_PACKS = 14;
 const srAssets = new Map();
@@ -105,7 +104,7 @@ XMLHttpRequest.prototype.send = function (body) {
   return srXhrSend.call(this, body);
 };
 async function srLoadPack(index) {
-  const res = await srFetch(SR_BASE + 'asset-packs/pack' + index + '.txt?v=' + SR_SHA);
+  const res = await srFetch(SR_BASE + 'asset-packs/pack' + index + '.txt');
   if (!res.ok) throw new Error('asset pack ' + index + ' HTTP ' + res.status);
   const obj = await res.json();
   for (const [name, b64] of Object.entries(obj)) {
@@ -139,7 +138,7 @@ function srSetTitleArt() {
 async function srLoadText(name, count) {
   let text = '';
   for (let i = 1; i <= count; i++) {
-    const res = await srFetch(SR_BASE + 'opt-parts/' + name + i + '.txt?v=' + SR_SHA);
+    const res = await srFetch(SR_BASE + 'opt-parts/' + name + i + '.txt');
     if (!res.ok) throw new Error(name + i + ' HTTP ' + res.status);
     text += await res.text();
   }
@@ -150,7 +149,7 @@ window.__srSkillIcons = URL.createObjectURL(new Blob([
   'const base = ' + JSON.stringify(SR_BASE) + ';\n' +
   'let s = "";\n' +
   'for (let i = 1; i <= 4; i++) {\n' +
-  '  const r = await fetch(base + "opt-parts/skill" + i + ".txt?v=457ef709411c7e18eaa330f747c21fc8409f51d8");\n' +
+  '  const r = await fetch(base + "opt-parts/skill" + i + ".txt");\n' +
   '  if (!r.ok) throw new Error("skill" + i + " HTTP " + r.status);\n' +
   '  s += await r.text();\n' +
   '}\n' +
