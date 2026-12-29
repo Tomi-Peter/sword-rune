@@ -228,3 +228,15 @@
   .party-modal .party-manage{grid-column:2;grid-row:2/4;justify-content:center}
   .party-modal .party-locks{grid-column:1;grid-row:3}
 }
+/* v5 fit polish: center party figures, keep 44px hits on shortest viewports. */
+@media(orientation:portrait){
+  .party-modal .party-person{height:min(100%,184px);align-self:center}
+}
+@media(max-width:340px) and (orientation:portrait){
+  .character-modal .paperdoll{min-height:143px}
+}
+@media(orientation:landscape){
+  .character-modal .mhead{margin-bottom:1px}
+  .character-modal .character-summary{padding:1px 4px}
+  .character-modal .power-card{padding-bottom:0}
+}
