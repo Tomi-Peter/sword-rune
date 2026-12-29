@@ -3,64 +3,197 @@ on:
   pull_request:
     branches: [develop]
   workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: "Game candidate commit SHA (40 hex, required)"
+        required: true
+        type: string
 permissions:
   contents: read
 concurrency:
-  group: sword-rune-regression-${{ github.ref }}
-  cancel-in-progress: true
+  group: sword-rune-regression-${{ github.event_name }}-${{ inputs.candidate_sha || github.ref }}
+  cancel-in-progress: false
+env:
+  GUARD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+  RESULT_SCOPE: ${{ github.event_name == 'workflow_dispatch' && 'CANDIDATE_SHA_DISPATCH' || 'PULL_REQUEST_SELF_TREE_NOT_CANDIDATE' }}
 jobs:
   regression-guard:
     name: Sword-Rune mobile regression gate
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - name: Validate candidate SHA and result scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::candidate_sha must be a full 40-hex commit SHA: $CANDIDATE_SHA"
+            exit 1
+          fi
+          {
+            echo "## Sword-Rune regression result scope"
+            echo "- event: $GITHUB_EVENT_NAME"
+            echo "- scope: $RESULT_SCOPE"
+            echo "- guard_sha_input: $GUARD_SHA"
+            echo "- candidate_sha_input: $CANDIDATE_SHA"
+            if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+              echo "- WARNING: pull_request checks the PR #25 self tree; this is not a PR #22 candidate result."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "event=$GITHUB_EVENT_NAME scope=$RESULT_SCOPE guard_sha=$GUARD_SHA candidate_sha=$CANDIDATE_SHA"
+
+      - name: Checkout regression guard source
+        uses: actions/checkout@v4
         with:
+          ref: ${{ env.GUARD_SHA }}
+          path: guard-src
           persist-credentials: false
+
+      - name: Checkout game candidate source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          path: candidate
+          persist-credentials: false
+
+      - name: Record checked-out identities and asset sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          guard_actual="$(git -C guard-src rev-parse HEAD)"
+          candidate_actual="$(git -C candidate rev-parse HEAD)"
+          echo "guard_sha_actual=$guard_actual"
+          echo "candidate_sha_actual=$candidate_actual"
+          test "$candidate_actual" = "$CANDIDATE_SHA"
+          {
+            echo "- guard_sha_actual: $guard_actual"
+            echo "- candidate_sha_actual: $candidate_actual"
+            echo "- public_qa_url: https://tomi-peter.github.io/sword-rune/qa/"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          manifest="$(curl -fsSL 'https://tomi-peter.github.io/sword-rune/qa/manifest.json' || true)"
+          if [ -n "$manifest" ]; then
+            echo "public_qa_manifest=$manifest"
+            echo "- public_qa_manifest: \`$manifest\`" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::public QA manifest could not be fetched; public QA identity is NOT_TESTED in this run"
+            echo "- public_qa_manifest: NOT_TESTED (fetch failed)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          qa_assets="$GITHUB_WORKSPACE/candidate/phase1/qa/integrated/assets-b"
+          echo "SR_ASSETS_B_LOCAL=$qa_assets"
+          echo "- qa_only_assets_source: candidate/phase1/qa/integrated/assets-b" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            test -f "$qa_assets/core-11.js"
+            test -f "$qa_assets/core-12.js"
+          fi
+          if [ -f "$qa_assets/core-11.js" ]; then sha256sum "$qa_assets/core-11.js"; fi
+          if [ -f "$qa_assets/core-12.js" ]; then sha256sum "$qa_assets/core-12.js"; fi
+          echo "asset_source_note=core-11/core-12 use candidate QA packs via SR_ASSETS_B_LOCAL; any other assets-b pack fetched by guard.py from the production origin is listed in report.json assets_b_substituted and is not public-QA-rendering evidence."
+          echo "- other_assets_b: guard.py production-origin fetches, if any, are listed in report.json and excluded from public QA PASS" >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: phase1/package-lock.json
+          cache-dependency-path: candidate/phase1/package-lock.json
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - name: Install regression dependencies
         run: |
-          python -m pip install -r qa/regression-guard/requirements.txt
+          python -m pip install -r guard-src/qa/regression-guard/requirements.txt
           python -m playwright install --with-deps chromium
+
       - name: Regression guard self-tests
-        run: python -m unittest discover -s qa/regression-guard -v
-      - name: Install and build real game (no QA mock)
-        working-directory: phase1
+        run: python -m unittest discover -s guard-src/qa/regression-guard -v
+
+      - name: Install, test and build candidate game
+        working-directory: candidate/phase1
+        env:
+          QA_BUILD: '1'
+          BUILD_COMMIT: ${{ env.CANDIDATE_SHA }}
         run: |
           npm ci
+          npm test
           npm run build
-      - name: Capture mobile screens and measure loading
+
+      - name: Capture 117 mobile combinations
+        env:
+          SR_ASSETS_B_LOCAL: ${{ github.workspace }}/candidate/phase1/qa/integrated/assets-b
+        shell: bash
         run: |
           set -euo pipefail
           mkdir -p regression-output
-          cd phase1
-          npm exec -- vite preview --host 127.0.0.1 --port 4173 --strictPort > ../regression-output/server.log 2>&1 &
+          cd candidate/phase1
+          npm exec -- vite preview --host 127.0.0.1 --port 4173 --strictPort > ../../regression-output/server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
-          cd ..
+          cd ../..
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
             sleep 1
           done
-          python qa/regression-guard/guard.py capture --sha "$(git rev-parse HEAD)" --out regression-output
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          python guard-src/qa/regression-guard/guard.py capture \
+            --url http://127.0.0.1:4173/ \
+            --sha "$CANDIDATE_SHA" \
+            --out regression-output
+
+      - name: Summarize capture result without mixing scopes
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          report_path = Path("regression-output/report.json")
+          with summary.open("a", encoding="utf-8") as f:
+              f.write("\n## Capture result\n")
+              f.write(f"- scope: {os.environ['RESULT_SCOPE']}\n")
+              f.write(f"- candidate_sha: {os.environ['CANDIDATE_SHA']}\n")
+              if not report_path.exists():
+                  f.write("- capture: FAIL/NOT_TESTED (report.json missing)\n")
+                  print("capture_report=missing")
+              else:
+                  report = json.loads(report_path.read_text(encoding="utf-8"))
+                  cases = report.get("cases", {})
+                  passed = [k for k, v in cases.items() if v.get("status") == "PASS"]
+                  failed = [k for k, v in cases.items() if v.get("status") != "PASS"]
+                  f.write(f"- cases: {len(passed)}/{len(cases)} PASS\n")
+                  f.write(f"- failed_cases: {', '.join(failed) if failed else 'none'}\n")
+                  f.write(f"- served_sha: {report.get('served_sha')}\n")
+                  f.write(f"- browser_errors: {report.get('browser_errors', [])}\n")
+                  f.write(f"- assets_b_substituted: {report.get('assets_b_substituted', [])}\n")
+                  print(f"capture_cases={len(passed)}/{len(cases)} failed={failed}")
+                  print(f"served_sha={report.get('served_sha')}")
+                  print(f"browser_errors={report.get('browser_errors', [])}")
+                  print(f"assets_b_substituted={report.get('assets_b_substituted', [])}")
+          PY
+
       - name: Compare with approved golden and performance budgets
         if: always()
-        run: python qa/regression-guard/guard.py verify --sha "$(git rev-parse HEAD)" --out regression-output
+        run: >-
+          python guard-src/qa/regression-guard/guard.py verify
+          --sha "$CANDIDATE_SHA"
+          --out regression-output
+
       - name: Preserve actual results even on failure
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-regression-${{ github.run_id }}-${{ github.run_attempt }}
+          name: mobile-regression-${{ github.event_name }}-${{ env.CANDIDATE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: regression-output/
           if-no-files-found: error
+
       - name: Explain scope
         if: always()
         run: |
-          printf '%s\n' 'Automated check only. Real-device combat, save compatibility, independent QA and Tomi integration/release approvals are separate; untested = HOLD.' >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "Automated check only. Real-device Chrome/Samsung Internet, public QA direct rendering, old-save migration, independent QA and Tomi integration/release approvals are separate; untested = HOLD."
+            echo "Baseline remains PENDING_APPROVAL until Tomi approves it; verify HOLD/FAIL must not be relabeled PASS."
+          } >> "$GITHUB_STEP_SUMMARY"
