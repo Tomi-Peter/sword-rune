@@ -1,1 +1,1 @@
-{"environment": "QA", "patch": "r138", "commit": "ab14a8055080b3d6cfe7f895f97246f78575c850", "saveNamespace": "sword-rune-qa", "cache": "network-first qa-sw.js?v=commit"}
+{"environment":"QA","patch":"r138","commit":"3663e474ba22179b81ce721dc525b20e5d0903c1","sourceCommit":"4a1d4a53182c93ee69019b8b9a8669a2ba7922f9","saveNamespace":"sword-rune-qa","cache":"immutable cache-first qa-sw.js?v=commit"}
