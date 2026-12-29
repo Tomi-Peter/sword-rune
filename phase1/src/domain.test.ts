@@ -492,3 +492,50 @@ describe('r101 offline auto-hunt settlement', () => {
     expect(long.levelAfter).toBeGreaterThan(base.level);
   });
 });
+
+import { ATTENDANCE_REWARDS, attendanceDateKeyKst05, nextAttendanceResetMs,
+  normalizeAttendance, attendanceNextDay, claimAttendance } from './domain';
+
+describe('attendance 1A', () => {
+  it('KST 05:00 boundary: 04:59 belongs to previous attendance day', () => {
+    // 2026-12-29 04:59 KST = 2026-12-28 19:59 UTC
+    expect(attendanceDateKeyKst05(Date.UTC(2026, 11, 28, 19, 59))).toBe('2026-12-28');
+    // 2026-12-29 05:00 KST = 2026-12-28 20:00 UTC
+    expect(attendanceDateKeyKst05(Date.UTC(2026, 11, 28, 20, 0))).toBe('2026-12-29');
+    expect(nextAttendanceResetMs(Date.UTC(2026, 11, 28, 20, 0))).toBe(Date.UTC(2026, 11, 29, 20, 0));
+  });
+  it('old save without attendance normalizes to day 0 cycle 1; corrupt values clamp', () => {
+    expect(normalizeAttendance(undefined)).toEqual({ day: 0, lastClaimDate: '', cycle: 1 });
+    expect(normalizeAttendance({ day: 99, lastClaimDate: 'bad', cycle: 0 }))
+      .toEqual({ day: 7, lastClaimDate: '', cycle: 1 });
+  });
+  it('claims Day 1 reward once; same window and clock rollback are blocked', () => {
+    const r = claimAttendance(normalizeAttendance(undefined), '2026-12-29')!;
+    expect(r.day).toBe(1);
+    expect(r.reward).toEqual({ gold: 500, essence: 20, consumableId: 'hpPotion', consumableQty: 3 });
+    expect(claimAttendance(r.state, '2026-12-29')).toBeNull();
+    expect(claimAttendance(r.state, '2026-12-28')).toBeNull();
+    expect(attendanceNextDay(r.state, '2026-12-29')).toBe(0);
+  });
+  it('missed days keep cumulative progress (no reset)', () => {
+    const s = { day: 1, lastClaimDate: '2026-12-29', cycle: 1 };
+    const r = claimAttendance(s, '2027-01-02')!;
+    expect(r.day).toBe(2);
+    expect(r.state).toEqual({ day: 2, lastClaimDate: '2027-01-02', cycle: 1 });
+  });
+  it('Day 7 then next day restarts at Day 1 with cycle + 1', () => {
+    const s = { day: 6, lastClaimDate: '2026-12-29', cycle: 1 };
+    const d7 = claimAttendance(s, '2026-12-30')!;
+    expect(d7.day).toBe(7);
+    expect(d7.reward.gold).toBe(8000);
+    expect(claimAttendance(d7.state, '2026-12-30')).toBeNull();
+    const next = claimAttendance(d7.state, '2026-12-31')!;
+    expect(next.day).toBe(1);
+    expect(next.state.cycle).toBe(2);
+  });
+  it('reward table totals match spec section 2', () => {
+    expect(ATTENDANCE_REWARDS).toHaveLength(7);
+    expect(ATTENDANCE_REWARDS.reduce((a, r) => a + r.gold, 0)).toBe(17000);
+    expect(ATTENDANCE_REWARDS.reduce((a, r) => a + r.essence, 0)).toBe(550);
+  });
+});

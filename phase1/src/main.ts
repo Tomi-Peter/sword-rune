@@ -18,7 +18,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, regionLevelCapOf, scaledMonsterStats, MAX_LEVEL, AFFIXES, applyAffixes, affixHooks, nextPhase, dotTick, thornDamage, infiniteContentLevel, endlessAtkMult, endlessMilestoneReward, towerRecLevel, weekKeyKst, bountyTarget, rollItemOptions, refineCost, recommendedCpForRegion, AWAKEN_NODES, awakenBonus, awakenSpSpent, maxEnhancePlus, AffixId, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward, deathGoldLoss, potentialScore, MILESTONE_LEVELS, milestoneReward } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, regionLevelCapOf, scaledMonsterStats, MAX_LEVEL, AFFIXES, applyAffixes, affixHooks, nextPhase, dotTick, thornDamage, infiniteContentLevel, endlessAtkMult, endlessMilestoneReward, towerRecLevel, weekKeyKst, attendanceDateKeyKst05, normalizeAttendance, claimAttendance, AttendanceState, bountyTarget, rollItemOptions, refineCost, recommendedCpForRegion, AWAKEN_NODES, awakenBonus, awakenSpSpent, maxEnhancePlus, AffixId, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward, deathGoldLoss, potentialScore, MILESTONE_LEVELS, milestoneReward } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
@@ -302,6 +302,7 @@ interface SaveState {
   bossRush?: { week: string; cleared: boolean; bestMs: number; claimed: boolean };
   bounty?: { dailyKey: string; dailyDone: boolean; weeklyKey: string; weeklyDone: boolean };
   endlessMilestones?: number[]; raid?: { week: string; cleared: boolean };
+  attendance?: AttendanceState;
   buildPreset: BuildPresetId | null;
   // Phase 5 online
   onlineName: string; onlineFriendCode: string; serverUrl: string;
@@ -346,6 +347,7 @@ const freshSave = (): SaveState => ({
   bossRush: { week: '', cleared: false, bestMs: 0, claimed: false },
   bounty: { dailyKey: '', dailyDone: false, weeklyKey: '', weeklyDone: false },
   endlessMilestones: [], raid: { week: '', cleared: false },
+  attendance: { day: 0, lastClaimDate: '', cycle: 1 },
   onlineName: '', onlineFriendCode: '', serverUrl: '',
   revision: 0, savedAt: 0, writerId: '', epoch: 0,
 });
@@ -389,6 +391,7 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   s.bounty = raw.bounty ?? { dailyKey: '', dailyDone: false, weeklyKey: '', weeklyDone: false };
   s.endlessMilestones = Array.isArray(raw.endlessMilestones) ? raw.endlessMilestones : [];
   s.raid = raw.raid ?? { week: '', cleared: false };
+  s.attendance = normalizeAttendance(raw.attendance);
   // Balance 20261228 optional fields: old saves default without loss.
   s.lastHuntRegion = raw.lastHuntRegion ?? s.visitedRegions[s.visitedRegions.length - 1] ?? 'meadow';
   s.bossFails = raw.bossFails ?? {};
@@ -2095,6 +2098,20 @@ class GameScene extends Phaser.Scene {
       sfx.coin(); this.persist(); this.refreshHud(); this.hideModal();
       this.toast(`방치 보상 수령! 골드 +${reward.gold}`);
     };
+  }
+  // Attendance 1A: claim logic only (panel/auto-open UI is 1B).
+  claimAttendanceReward(nowMs = Date.now()): boolean {
+    const result = claimAttendance(normalizeAttendance(this.save.attendance), attendanceDateKeyKst05(nowMs));
+    if (!result) return false;
+    this.save.attendance = result.state;
+    this.save.gold += result.reward.gold;
+    this.save.essence += result.reward.essence;
+    if (result.reward.consumableId && result.reward.consumableQty) {
+      const id = result.reward.consumableId;
+      this.save.consumables[id] = (this.save.consumables[id] ?? 0) + result.reward.consumableQty;
+    }
+    this.persist(); this.refreshHud(); this.refreshPotionBtn();
+    return true;
   }
 // r101 offline auto-hunt settlement (ROADMAP 2.8): the hero kept hunting
   // the current region's normal monsters while the game was closed.

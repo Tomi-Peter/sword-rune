@@ -653,6 +653,51 @@ export function endlessMilestoneReward(floor:number): {gold:number;essence:numbe
   return { gold: Math.round(40000*(1+content/20)), essence: Math.round(150*(1+content/20)), gear: floor%25===0 };
 }
 export function towerRecLevel(floor:number): number { return Math.round(80+(Math.max(1,Math.min(50,floor))-1)*120/49); }
+// 7-day cumulative attendance (1A logic only; UI is 1B).
+// Separate KST 05:00 key: dailyKey() (local midnight, daily quests/bounty)
+// must not move, so attendance never reuses or changes it.
+export interface AttendanceState { day: number; lastClaimDate: string; cycle: number; }
+export interface AttendanceReward { gold: number; essence: number; consumableId?: string; consumableQty?: number; }
+// Spec section 2 proposed values, kept as data so tuning touches only this table.
+export const ATTENDANCE_REWARDS: AttendanceReward[] = [
+  { gold: 500, essence: 20, consumableId: 'hpPotion', consumableQty: 3 },
+  { gold: 800, essence: 30, consumableId: 'mpPotion', consumableQty: 3 },
+  { gold: 1200, essence: 40 },
+  { gold: 1500, essence: 50, consumableId: 'hpPotion', consumableQty: 5 },
+  { gold: 2000, essence: 70, consumableId: 'mpPotion', consumableQty: 5 },
+  { gold: 3000, essence: 90, consumableId: 'hpPotionL', consumableQty: 3 },
+  { gold: 8000, essence: 250, consumableId: 'hpPotionL', consumableQty: 5 },
+];
+export function attendanceDateKeyKst05(nowMs: number): string {
+  const kst = new Date(nowMs + 9*3600*1000 - 5*3600*1000);
+  const y = kst.getUTCFullYear(), m = String(kst.getUTCMonth()+1).padStart(2,'0'), dd = String(kst.getUTCDate()).padStart(2,'0');
+  return `${y}-${m}-${dd}`;
+}
+export function nextAttendanceResetMs(nowMs: number): number {
+  const shifted = nowMs + 9*3600*1000 - 5*3600*1000;
+  const d = new Date(shifted);
+  const nextShiftedMidnight = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()+1);
+  return nextShiftedMidnight - 9*3600*1000 + 5*3600*1000;
+}
+export function normalizeAttendance(raw: Partial<AttendanceState> | undefined | null): AttendanceState {
+  const day = Number.isFinite(raw?.day) ? Math.min(7, Math.max(0, Math.floor(raw!.day!))) : 0;
+  const cycle = Number.isFinite(raw?.cycle) ? Math.max(1, Math.floor(raw!.cycle!)) : 1;
+  const lastClaimDate = typeof raw?.lastClaimDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.lastClaimDate) ? raw.lastClaimDate : '';
+  return { day, lastClaimDate, cycle };
+}
+// Next claimable day (1..7) for display/claim, or 0 when already claimed in
+// this KST 05:00 window (or the clock moved backwards past the last claim).
+export function attendanceNextDay(state: AttendanceState, todayKey: string): number {
+  if (state.lastClaimDate && todayKey <= state.lastClaimDate) return 0;
+  return state.day >= 7 ? 1 : state.day + 1;
+}
+export function claimAttendance(state: AttendanceState, todayKey: string):
+  { state: AttendanceState; day: number; reward: AttendanceReward } | null {
+  const day = attendanceNextDay(state, todayKey);
+  if (!day) return null;
+  const cycle = state.day >= 7 ? state.cycle + 1 : state.cycle;
+  return { state: { day, lastClaimDate: todayKey, cycle }, day, reward: ATTENDANCE_REWARDS[day-1] };
+}
 export function weekKeyKst(nowMs:number): string {
   // Monday 05:00 KST boundary. Shift to KST, subtract 5h, then ISO week of that date.
   const kst = new Date(nowMs + 9*3600*1000 - 5*3600*1000);
