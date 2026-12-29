@@ -102,3 +102,5 @@
 - 2026-12-28 B안 가방·동료·캐릭터 추가 시각 회귀 및 사용자 제출 동료 목업 재검토: [공통 UI 안정화 우선](./qa/reports/QA_B_UI_STABILIZATION_20261228.md). QA-033/QA-010/029 연계; 사용자 캡처 FAIL/목업 미승인 권고, 실제 재현 NOT_TESTED. 기존 구현자 PASS/실패 기록 보존.
 
 - 2026-12-29 PR #22 사용자 실기기 보스전 캡처 후속: [원본 캡처 및 전체 수정 기준](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#2026-12-29-pr-22-실기기-보스전-후속-qa). QA-021/023/029 및 기존 H02/H03/H05/H06 정렬·공통 CSS 후속. Visual FAIL/개선 TODO, 실제 재수정·전수 검증 NOT_TESTED.
+
+- 2026-12-29 PR #22 추가 실기기 [보스 조우 캡처 및 독립 재검증](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#2026-12-29-pr-22-보스-조우-후속-실기기-캡처-및-독립-재검증): QA-023/H05 필드에서 보스 이름표가 토미 몸을 가림 Visual FAIL; QA-023/H02 독립 일반전 ATB 배지·다음 차례 세로 영역 3px 중첩 FAIL; QA-029/H03 제목 상단 여백 재확인. 46×46px 및 중심축은 독립 일반전 관찰 PASS, 실기기 필수 viewport·보스전 전수 회귀 NOT_TESTED. HOLD.
