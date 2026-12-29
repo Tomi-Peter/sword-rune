@@ -224,20 +224,23 @@ function titleStartBtn(): HTMLButtonElement | null {
 function setTitleLoading(pct: number): void {
   const btn = titleStartBtn(); if (!btn || btn.dataset.ready) return;
   const v = Math.max(0, Math.min(100, Math.round(pct)));
-  btn.disabled = true;
+  btn.disabled = false;
+  btn.setAttribute('aria-disabled', 'true');
   btn.style.setProperty('--load-pct', `${v}%`);
-  btn.textContent = `로딩 중… ${v}%`;
+  btn.textContent = btn.dataset.queued ? `로딩 중… ${v}% · 자동 시작` : `로딩 중… ${v}%`;
 }
 function setTitleReady(): void {
   const btn = titleStartBtn(); if (!btn) return;
   if (titleLoadFailures > 0) { setTitleError(); return; }
   btn.dataset.ready = '1';
   btn.disabled = false;
+  btn.removeAttribute('aria-disabled');
   btn.classList.remove('title-error');
   btn.style.setProperty('--load-pct', '100%');
   btn.textContent = '모험 시작';
   const err = document.getElementById('titleError');
   if (err) err.hidden = true;
+  if (btn.dataset.queued) { delete btn.dataset.queued; window.setTimeout(() => btn.click(), 0); }
 }
 function setTitleError(): void {
   const btn = titleStartBtn(); if (!btn) return;
@@ -1909,6 +1912,25 @@ class GameScene extends Phaser.Scene {
         .setStrokeStyle(3, 0xffe9b0, 0.95).setDepth(3950);
       this.tweens.add({ targets: ring, scale: 2.2, alpha: 0, duration: 450, onComplete: () => ring.destroy() });
     });
+    // r142 real-device freeze guard: Phaser canvas input can go stale
+    // after mobile address-bar resize / SW cache swap, leaving taps dead
+    // while the game renders. A DOM fallback converts the tap to world
+    // coordinates directly; HUD/modal/title taps are excluded.
+    document.addEventListener('pointerdown', (e) => {
+      if (document.body.classList.contains('title-on')) return;
+      if (this.inBattle || this.dialogueOpen || this.modalOpen()) return;
+      const t = e.target as HTMLElement | null;
+      if (!t || t.closest('button,nav,#modal,#titleScreen,#dialogue,#itemSheet')) return;
+      if (e.clientY > window.innerHeight - 84) return;
+      const canvas = this.game.canvas;
+      const r = canvas.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+      const gx = (e.clientX - r.left) / r.width * this.scale.width;
+      const gy = (e.clientY - r.top) / r.height * this.scale.height;
+      const wp = this.cameras.main.getWorldPoint(gx, gy);
+      this.moveTarget = { x: Phaser.Math.Clamp(wp.x, 40, WORLD_W - 40), y: Phaser.Math.Clamp(wp.y, 60, WORLD_H - 30) };
+      this.questMove = false; this.interactWait = false;
+    }, { passive: true });
     const kb = this.input.keyboard!;
     this.keys = {
       up: kb.addKey('W'), down: kb.addKey('S'), left: kb.addKey('A'), right: kb.addKey('D'),
@@ -1961,9 +1983,13 @@ class GameScene extends Phaser.Scene {
     setTitleReady();
     // Perf: B-asset packs start only now so they never compete with the
     // critical title bundle/images for bandwidth or main-thread parse.
-    void loadBAssetPack('core');
-    this.loadRegionEnemies(this.lastRegionId);
-    this.loadDeferredTextures();
+    // r142: heavy B-asset packs (multi-MB base64 parse) must not freeze
+    // the first seconds of play on a real phone; start them after entry.
+    window.setTimeout(() => {
+      void loadBAssetPack('core');
+      this.loadRegionEnemies(this.lastRegionId);
+      this.loadDeferredTextures();
+    }, 3000);
     const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
     if (idle) idle(() => { void loadSkillIcons(); });
     else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
@@ -2919,7 +2945,10 @@ class GameScene extends Phaser.Scene {
       if (new URLSearchParams(location.search).get('qa') === '1') { title.style.display = 'none'; document.body.classList.remove('title-on'); }
       const start = document.getElementById('titleStart');
       if (start) start.onclick = () => {
+        if (!(start as HTMLButtonElement).dataset.ready) { (start as HTMLButtonElement).dataset.queued = '1'; start.textContent = '준비되면 자동 시작'; return; }
         sfx.ensure(); sfx.startBgm(); sfx.quest();
+        // r142: never enter the field with a stale blocking state.
+        if (document.getElementById('dialogue')?.style.display !== 'block') this.dialogueOpen = false;
         title.classList.add('hide'); document.body.classList.remove('title-on');
         window.setTimeout(() => { title.style.display = 'none'; }, 600);
         // idle settlement waits behind the title; show it after starting

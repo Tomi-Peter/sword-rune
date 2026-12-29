@@ -16,6 +16,15 @@ export interface PatchNote {
 // Newest first.
 export const PATCH_NOTES: PatchNote[] = [
   {
+    version: 'r142',
+    date: '2026-12-29',
+    changes: [
+      '실기기에서 게임이 움직이지 않던 오류를 수정했습니다',
+      '화면 터치 이동이 주소창 크기 변화 뒤에도 동작하도록 보강했습니다',
+      '무거운 에셋 팩을 진입 뒤로 미뤄 첫 화면 멈춤을 없앴습니다',
+    ],
+  },
+  {
     version: 'r141',
     date: '2026-12-29',
     changes: [
