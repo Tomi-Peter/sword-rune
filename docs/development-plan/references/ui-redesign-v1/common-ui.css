@@ -380,3 +380,6 @@
  .settings-modal .settings-row .btn{min-width:44px}
  .settings-modal .settings-row .small{display:none}
 }
+
+/* Short landscape: overlay the filter row instead of covering the footer. */
+@media(orientation:landscape){.bagChips2 .fmenu{top:0}}
