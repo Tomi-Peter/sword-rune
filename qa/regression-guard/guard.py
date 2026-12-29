@@ -8,6 +8,7 @@ import re
 import statistics
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -200,6 +201,25 @@ def capture(page,out,case,errors,**extra):
         result=extra
     return {"status":"FAIL" if errors else "PASS","errors":errors,**result}
 
+# assets-b packs (approved B art) ship only on gh-pages, not in the repo, so a
+# local preview build 404s them and HUD art never renders. Serve the exact
+# production pack bytes for those paths; every other request stays local and
+# any pack fetch failure still surfaces as a browser error (no weakening).
+ASSETS_B_ORIGIN = "https://tomi-peter.github.io/sword-rune/"
+_assets_b_cache = {}
+def route_assets_b(page):
+    def handler(route):
+        url = route.request.url
+        rel = url.split("/assets-b/",1)[1].split("?",1)[0]
+        try:
+            if rel not in _assets_b_cache:
+                with urllib.request.urlopen(ASSETS_B_ORIGIN+"assets-b/"+rel, timeout=30) as r:
+                    _assets_b_cache[rel] = r.read()
+            route.fulfill(status=200, content_type="application/javascript", body=_assets_b_cache[rel])
+        except Exception:
+            route.fulfill(status=404, body="assets-b pack fetch failed: "+rel)
+    page.route("**/assets-b/**", handler)
+
 def run_browser(url,out,sha):
     from playwright.sync_api import sync_playwright
     report={"candidate_sha":sha,"url":url,"cases":{},"performance":{k:[] for k in PROFILES},"browser_errors":[]}
@@ -209,7 +229,7 @@ def run_browser(url,out,sha):
         for w,h in VIEWPORTS:
             prefix=f"{w}x{h}/"
             context=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,is_mobile=True,has_touch=True,locale="ko-KR",reduced_motion="reduce",service_workers="block")
-            page=context.new_page()
+            page=context.new_page(); route_assets_b(page)
             page.on("pageerror",lambda e:report["browser_errors"].append(str(e)))
             page.on("response",lambda r: report["browser_errors"].append(f"HTTP {r.status}: {r.url}") if r.status>=400 else None)
             try:
@@ -268,14 +288,14 @@ def run_browser(url,out,sha):
         for _ in range(3):
             ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
             try:
-                page=ctx.new_page()
+                page=ctx.new_page(); route_assets_b(page)
                 report["performance"]["cold_start_ms"].append(boot(page,url))
                 report["performance"]["warm_start_ms"].append(boot(page,url))
             except Exception as e: report["browser_errors"].append("cold/warm: "+str(e).splitlines()[0])
             finally: ctx.close()
             ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
             try:
-                page=ctx.new_page()
+                page=ctx.new_page(); route_assets_b(page)
                 cdp=ctx.new_cdp_session(page)
                 cdp.send("Network.enable")
                 cdp.send("Network.emulateNetworkConditions",{"offline":False,"latency":100,"downloadThroughput":500000,"uploadThroughput":500000})
