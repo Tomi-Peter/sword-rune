@@ -143,12 +143,12 @@
 .bagChips2 .bagChip2.filter{justify-content:flex-start;padding-left:10px}
 .bagChips2 .bagChip2 img{width:20px;height:20px;flex:none}
 .bagChips2 .caret{font-size:11px;color:#8a5f10}
-.bagChips2 .fmenu{position:absolute;left:0;top:48px;z-index:12;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:196px;overflow-y:auto;overscroll-behavior:contain;width:min(320px,100%);background:linear-gradient(#fffef7,#f7e7bb);border:1.5px solid #b98a2e;border-radius:10px;padding:5px;box-shadow:0 10px 22px #14203c59}
+.bagChips2 .fmenu{position:absolute;left:0;top:48px;z-index:12;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:none;overflow:visible;width:min(320px,100%);background:linear-gradient(#fffef7,#f7e7bb);border:1.5px solid #b98a2e;border-radius:10px;padding:5px;box-shadow:0 10px 22px #14203c59}
 .bagChips2 .fmenu button{display:flex;align-items:center;gap:6px;width:100%;min-width:44px;min-height:44px;padding:0 8px;border:0;border-radius:10px;background:none;font-size:11px;font-weight:750;color:#5a4310;text-align:left}
 .bagChips2 .fmenu button img{width:18px;height:18px;flex:none}
 .bagChips2 .fmenu button.sel{background:none;color:#fff8e6}
 .bagChips2 .fmenu button .chk{margin-left:auto;color:#e9b949}
-@media(orientation:landscape){.bagChips2 .fmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(520px,100%);max-height:96px}}
+@media(orientation:landscape){.bagChips2 .fmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(520px,100%);max-height:none}}
 /* v3: compact stage forecast, all six stats fit in two rows. */
 .job-deltas span{display:flex;flex-direction:column;gap:1px;line-height:12px;padding:2px 1px}
 .job-deltas small{font-size:10px;color:#705b36;font-weight:600}
@@ -308,3 +308,54 @@
 .challenge-modal .challenge-card .btn{height:44px;min-width:44px;font-size:11px;padding:2px 3px;white-space:normal}
 @media(max-height:620px) and (orientation:portrait){.challenge-modal .challenge-card{grid-template-columns:44px minmax(0,1fr) minmax(76px,27%);padding:3px 4px}.challenge-modal .challenge-card>img{height:52px}}
 @media(orientation:landscape){.challenge-modal .body{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(65px,1fr));gap:3px}.challenge-modal .challenge-card{grid-template-columns:44px minmax(0,1fr) minmax(76px,27%);padding:3px 4px}.challenge-modal .challenge-card>img{height:52px}}
+
+/* Dense-fixture review: one internal scroll owner. A native or overlay scrollbar
+   sits on its own inset rail, never over the card, filter, or modal outer frame. */
+:root{--sr-scroll-inset:4px;--sr-scroll-gutter:8px}
+.scroll-rail,.bag-modal .bag-grid,.modal:not(.bag-modal):not(.quest-modal):not(.map-modal):not(.character-modal):not(.party-modal):not(.challenge-modal):not(.skill-modal):not(.settings-modal)>.body,.pop>.pop-body,.tree-body{
+ min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bda984 transparent;scrollbar-gutter:stable;
+ margin-inline-end:var(--sr-scroll-inset);padding-inline-end:var(--sr-scroll-gutter);box-sizing:border-box
+}
+.bag-modal .bag-filter{margin-inline-end:calc(var(--sr-scroll-gutter) + var(--sr-scroll-inset))}
+.bag-modal .bag-grid{padding-block:3px 4px;grid-auto-rows:max-content}
+.bagChips2 .fmenu{max-height:none;overflow:visible;grid-auto-rows:minmax(44px,auto)}
+.quest-modal>.body,.map-modal>.body{overflow:visible;gap:4px;padding:0 1px 0;min-height:0}
+.quest-fixed,.map-fixed{flex:none;display:flex;flex-direction:column;gap:4px;min-width:0}
+.quest-fixed .goal{padding:4px 6px;font-size:11px}
+.quest-list,.region-list.scroll-rail{flex:1 1 0;display:flex;flex-direction:column;gap:5px;align-items:stretch;padding-block:2px 3px;min-height:0}
+.quest-list>.quest-card,.region-list.scroll-rail>.region-card{flex:0 0 auto;min-width:0}
+.quest-card .quest-title{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.quest-card .tag,.quest-card .btn{flex-shrink:0}
+.map-fixed .map-current{height:clamp(64px,12dvh,112px)}
+.map-fixed .section-title{margin:0;padding:1px 2px}
+.settings-modal>.body{gap:4px;padding:0 1px 0;overflow:auto}
+.settings-core,.settings-links{padding:3px;display:grid;gap:2px;min-width:0}
+.settings-core{grid-template-columns:repeat(2,minmax(0,1fr))}
+.settings-core>.settings-row:last-child{grid-column:1/-1}
+.settings-modal .settings-row{min-height:44px;padding:0 3px;gap:3px}
+.settings-modal .settings-row strong{font-size:11px;line-height:13px;overflow-wrap:anywhere}
+.settings-modal .settings-row .small{font-size:10px;line-height:12px}
+.settings-modal .settings-row .btn{min-width:48px;min-height:44px;padding:2px 4px;flex:none}
+.settings-modal .settings-row:last-child{border-bottom:0}
+.settings-modal .settings-links>.settings-row{min-height:44px}
+.pop{max-height:100%;display:flex;flex-direction:column;min-height:0}
+.pop>.mhead,.pop>.foot{flex:none}
+.pop>.pop-body,.build-pop>.pop-body{flex:1 1 auto;min-height:0;max-height:none;align-content:start;grid-auto-rows:max-content;padding:1px var(--sr-scroll-gutter) 3px 0;overflow:auto;overflow-x:hidden;margin-inline-end:var(--sr-scroll-inset)}
+@media(max-height:620px) and (orientation:portrait){.map-fixed .map-current{height:64px}}
+@media(orientation:landscape){
+ .quest-fixed{flex-direction:row;align-items:center}
+ .quest-fixed>.tabs{flex:1 1 auto}
+ .quest-fixed>.goal{flex:0 1 47%}
+ .map-modal>.body{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:6px}
+ .map-fixed{min-height:0;gap:3px}
+ .map-fixed .map-current{height:52px}
+ .map-fixed .card{padding:3px}
+ .region-list.scroll-rail{min-height:0;height:100%}
+ .settings-modal>.body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:4px}
+ .settings-core,.settings-links{align-content:start}
+}
+@media(orientation:portrait) and (max-height:620px){
+ .settings-core,.settings-links{gap:0;padding:1px 3px}
+ .settings-modal .mhead{margin-bottom:3px}
+ .settings-modal>.body{gap:2px}
+}
