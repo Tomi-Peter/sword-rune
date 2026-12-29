@@ -1,1 +1,1 @@
-{"environment":"QA","patch":"r138","commit":"5bb0f9b344c5c4206df0a1560c2271790acf1697","sourceCommit":"f636665c1230db32663992ab6c1f1ba747df9d24","runtimeCommit":"f636665c1230db32663992ab6c1f1ba747df9d24","saveNamespace":"sword-rune-qa","cache":"qa-sw.js?v=commit network-first, qa scope only"}
+{"environment": "QA", "patch": "r138", "commit": "457ef709411c7e18eaa330f747c21fc8409f51d8", "sourceCommit": "457ef709411c7e18eaa330f747c21fc8409f51d8", "saveNamespace": "sword-rune-qa", "cache": "network-first qa-sw.js?v=commit"}
