@@ -179,7 +179,15 @@ def start(page):
 
 def modal(page,name):
     close=page.locator("#modalClose")
-    if close.is_visible(): close.click(timeout=4000)
+    if close.is_visible():
+        close.click(timeout=4000)
+        # The closing modal overlay still intercepts nav taps until it is
+        # fully hidden; clicking through it is the intermittent timeout
+        # (worst at 320x568 where the modal covers most of the viewport).
+        page.wait_for_function("""() => {
+          const m=document.querySelector('#modal');
+          return !m || getComputedStyle(m).display==='none' || m.getBoundingClientRect().height===0;
+        }""",timeout=5000)
     page.locator(f"#nav [data-nav={name}]").click(timeout=5000)
     page.locator("#modalBody").wait_for(state="visible",timeout=5000)
 
@@ -227,7 +235,13 @@ def route_assets_b(page):
                     _assets_b_cache[rel] = r.read()
             route.fulfill(status=200, content_type="application/javascript", body=_assets_b_cache[rel])
         except Exception:
-            route.fulfill(status=404, body="assets-b pack fetch failed: "+rel)
+            # QA-only packs (core-11/12 staff/bow) do not exist on
+            # production; they ship with the candidate under qa/assets-b/.
+            # Substituting production bytes for them manufactured a 404 and
+            # hid the candidate's own pack. Fall through to the local
+            # server so the candidate bytes are what actually renders;
+            # if neither exists the local 404 still surfaces as an error.
+            route.continue_()
     page.route("**/assets-b/**", handler)
 
 def run_browser(url,out,sha,published=False,runtime_sha=None):
@@ -319,6 +333,13 @@ def run_browser(url,out,sha,published=False,runtime_sha=None):
                         errs.append(f"Expected 30 unified active/passive/awakening nodes, found {nodes.count()}, {sorted(kinds)}")
                 screen("skill",lambda:(modal(page,"hero"),page.locator('[data-tab=skill]').click(timeout=4000)),check_skill)
                 def check_bag(errs):
+                    # Bag icons load lazily (core-6..12 after entry); wait for
+                    # the actual decode condition instead of a fixed sleep.
+                    try:
+                        page.wait_for_function("""() => [...document.querySelectorAll('[data-b-icon="weapon_sprout_staff"],[data-b-icon="weapon_wind_bow"]')]
+                          .every(i => i.complete && i.naturalWidth > 1)""",timeout=15000)
+                    except Exception:
+                        pass  # inspect_image below records the precise failure
                     # PR18 staff/bow must render registered PNGs, never temp SVG.
                     for icon in ("weapon_sprout_staff","weapon_wind_bow"):
                         sel=f'[data-b-icon="{icon}"]'
@@ -334,7 +355,14 @@ def run_browser(url,out,sha,published=False,runtime_sha=None):
                 screen("bag",open_bag,check_bag)
                 for menu in ("party","quest","settings"):
                     screen(menu,lambda menu=menu:modal(page,menu))
-                screen("patch",lambda:page.locator("#patchNotesOpen").click(timeout=4000))
+                def open_patch():
+                    # At 320x568 the button sits below the modal scroll fold;
+                    # scroll it into view first (same as promotion buttons)
+                    # instead of relying on click auto-scroll under load.
+                    btn=page.locator("#patchNotesOpen")
+                    btn.scroll_into_view_if_needed(timeout=4000)
+                    btn.click(timeout=4000)
+                screen("patch",open_patch)
             except Exception as e:
                 report["browser_errors"].append(f"{prefix}: {str(e).splitlines()[0]}")
             finally:
