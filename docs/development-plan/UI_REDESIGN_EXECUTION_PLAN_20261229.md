@@ -106,7 +106,7 @@ Tomi 승인 요청 항목: 공통 규격 실측/확정, 6탭 모험→도전 IA,
 ### 전체 디자인
 - r135 가방 B안 골드·양피지·네이비, 가방과 기존 스킬트리 디자인 보존, 공통 CSS로 메뉴 통일.
 - 기존 경량 에셋 최대 재사용, 불필요한 메뉴/중복 기능 제거, 모바일 가독성 및 화면 활용 개선.
-- §5의 승인된 가방 화면 및 §6의 승인된 필드/전투 HUD 시안은 그대로 보존한다. 예외: 아래 명시한 방치 보상 HUD 진입 버튼 추가만 허용.
+- [기존 승인 기록(design-lock README §5/§6)](qa/design-lock/README.md)의 승인된 가방 화면 및 필드/전투 HUD 시안은 그대로 보존한다. 예외: 아래 명시한 방치 보상 HUD 진입 버튼 추가만 허용.
 
 ### 캐릭터 (D06)
 - 탭 명칭: 능력치 → **캐릭터**, 직업·전직/스킬 유지.
@@ -136,3 +136,9 @@ Tomi 승인 요청 항목: 공통 규격 실측/확정, 6탭 모험→도전 IA,
 - 구현 시 현재 실제 투자 이력 보존(다른 직업·각성 포함), 부족 SP/선행 조건/이미 배운 스킬/장착 한도를 포함한 실제 현재 시점 plan 재검증. 확인 시 선택 계획만 적용, 취소/닫기 시 무변경, 반복 적용/중복 차감 방지, 기존 스킬 투자 및 액티브·패시브 장착 결과 QA 필수.
 - 변경 금지: 기존 가방/스킬트리의 승인된 원본, 범위 외 메뉴, 기존 세이브 및 데이터 호환, 기존 성능 최적화, PWA/QA 결함 수정 이력. 기존 golden/성능 기준 임의 변경 금지.
 - 이번 결정은 **설계 요구의 확정**이다. 시안 수정 후 SHA 고정 및 Tomi 시각 승인, 기존 실측/원본 비교, 구현 범위/실행 승인, 회귀/기능 QA, 통합/배포 별도 승인 절차를 유지한다. Muse 무단 재해석 또는 미승인 구현/운영·공개 QA 배포 금지.
+
+### §9 검토 시안 v2 고정본 및 현재 검증 범위
+- 디자인 자체 고정 SHA `1e63b275992eed7dd809552cc3f46fca29f92b44`, [실행 리뷰](https://raw.githack.com/Tomi-Peter/sword-rune/1e63b275992eed7dd809552cc3f46fca29f92b44/docs/development-plan/references/ui-redesign-v1/review.html), [캐릭터](https://raw.githack.com/Tomi-Peter/sword-rune/1e63b275992eed7dd809552cc3f46fca29f92b44/docs/development-plan/references/ui-redesign-v1/preview.html#character), [직업·전직](https://raw.githack.com/Tomi-Peter/sword-rune/1e63b275992eed7dd809552cc3f46fca29f92b44/docs/development-plan/references/ui-redesign-v1/preview.html#jobs), [스킬·추천 빌드](https://raw.githack.com/Tomi-Peter/sword-rune/1e63b275992eed7dd809552cc3f46fca29f92b44/docs/development-plan/references/ui-redesign-v1/preview.html#skills), [원본 CSS/JS 및 경량 에셋](https://github.com/Tomi-Peter/sword-rune/tree/1e63b275992eed7dd809552cc3f46fca29f92b44/docs/development-plan/references/ui-redesign-v1). 확정 요구사항은 본 §9이며 시안이 충돌할 때 요구사항과 기존 승인 원본 우선.
+- 시안은 독립 HTML/CSS/JS이며 게임과 미연결. 기존 가방 및 전투 fixture HTML 동일성, 필드 방치 보상 버튼만 추가, 기존 에셋 86개 변경 없음. 15개 격리 JS 계약 검사 및 문법 검사 PASS. 브라우저 360×674 직업/전직 선택·비용부족 안내, 6장비/투구 상세, 스킬 진입 확인. 390×844 빌드 카드 선택, SP 8→3 예상·변경 목록, 확인/취소 및 시안 적용 결과 확인. 확인 시 수치는 예시이며 실제 재화/장착/저장 변경 없음. 관찰된 콘솔 오류는 브라우저 확장 메타데이터 메시지이며 게임 런타임 오류 검증이 아님.
+- 실제 게임의 전직 단계별 신규 아트는 없는 것으로 확인하여 원본 직업 아트를 유지했다. 기존 실게임 스킬트리 배경·배치·아이콘·연결선·수치 일치의 전수 비교는 미완료; 목업은 기존 bottom-up 좌표 방향을 복원한 레이아웃 예시이며 새 트리 원본이 아니다. 기존 실제 스킬트리 디자인은 반드시 그대로 유지. 이전 v1의 126개 구조 검사는 이 v2의 결과가 아니다. 360×730 및 나머지 해상도의 최신 시안 전수 검사/실기기/실제 스킬 및 장비·골드/특화 세이브 호환/117회귀는 NOT_TESTED.
+- 상태: REQUIREMENTS_CONFIRMED / REVISED_MOCKUP_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED. Muse는 본 §9 및 기존 Freeze를 우선 적용하며, 사용자 추가 승인 전 시안 임의 변경·게임 코드 구현·병합·QA/운영 배포 금지.
