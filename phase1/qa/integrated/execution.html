@@ -944,6 +944,19 @@ try {
 #autoHuntHud{min-width:56px;min-height:48px}
 @media (orientation:landscape) and (max-height:500px){.skillBtn{width:48px;height:48px}#battleLeft .smallBtn{height:48px}}
 </style>
+<style>
+/* PR22 boss follow-up: alignment tokens */
+:root{--sr-battle-round:46px;--sr-battle-gap:8px;--sr-battle-edge:8px;--sr-battle-border:2px solid rgba(233,185,73,.7);--sr-battle-shadow:0 4px 12px rgba(10,16,34,.4)}
+.profileInner{padding:6px 10px 5px 22px}
+#heroName,#power{text-align:left}
+#battleLeft{left:calc(var(--sr-battle-edge) + env(safe-area-inset-left));gap:var(--sr-battle-gap);align-items:center}
+#autoHuntHud{left:calc(var(--sr-battle-edge) + env(safe-area-inset-left));width:var(--sr-battle-round);height:var(--sr-battle-round);min-width:var(--sr-battle-round);min-height:var(--sr-battle-round);border-radius:50%;display:grid;place-items:center;text-align:center}
+#battleLeft .smallBtn,.skillBtn{width:var(--sr-battle-round);height:var(--sr-battle-round);min-width:var(--sr-battle-round);min-height:var(--sr-battle-round);border:var(--sr-battle-border);box-shadow:var(--sr-battle-shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#battleBtns{right:calc(var(--sr-battle-edge) + env(safe-area-inset-right));gap:var(--sr-battle-gap);align-items:center}
+#atbWrap{padding:3px 6px 2px}
+#atbTrack{height:20px;margin-top:8px}
+#atbNext{margin-top:0;line-height:1.15}
+</style>
 </body>
 </html>
 
