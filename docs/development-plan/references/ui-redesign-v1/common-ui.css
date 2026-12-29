@@ -295,7 +295,7 @@
 /* User-requested narrow right gutter: keep 5 columns and native vertical scrollbar. */
 .bag-modal .body{overflow:visible;min-height:0;gap:3px}
 .bag-modal .bag-filter{flex:none;margin-inline-end:6px}
-.bag-modal .bag-grid{flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bda984 transparent;scrollbar-gutter:stable;padding:3px 6px 4px 0;box-sizing:border-box;align-content:start}
+.bag-modal .bag-grid{flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bda984 transparent;scrollbar-gutter:stable;padding:3px 6px 4px 0;box-sizing:border-box;align-content:start;grid-auto-rows:max-content}
 /* D10: four challenge cards fill available body; no hidden-overflow trick. */
 .challenge-modal .body{display:grid;grid-template-rows:repeat(4,minmax(72px,1fr));gap:4px;padding:0 1px}
 .challenge-modal .challenge-card{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(76px,27%);gap:5px;align-items:center;min-height:0;padding:4px 5px}
