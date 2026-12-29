@@ -178,9 +178,13 @@ def start(page):
     page.wait_for_timeout(700)
 
 def modal(page,name):
+    # no_wait_after: in-game clicks never navigate, but Playwright's default
+    # post-click navigation wait intermittently stalls ("click action done,
+    # waiting for scheduled navigations") under load -- the settings timeout.
+    # The modal visibility waits below are the real completion condition.
     close=page.locator("#modalClose")
     if close.is_visible():
-        close.click(timeout=4000)
+        close.click(timeout=4000,no_wait_after=True)
         # The closing modal overlay still intercepts nav taps until it is
         # fully hidden; clicking through it is the intermittent timeout
         # (worst at 320x568 where the modal covers most of the viewport).
@@ -188,7 +192,7 @@ def modal(page,name):
           const m=document.querySelector('#modal');
           return !m || getComputedStyle(m).display==='none' || m.getBoundingClientRect().height===0;
         }""",timeout=5000)
-    page.locator(f"#nav [data-nav={name}]").click(timeout=5000)
+    page.locator(f"#nav [data-nav={name}]").click(timeout=5000,no_wait_after=True)
     page.locator("#modalBody").wait_for(state="visible",timeout=5000)
 
 def bounds(page,errors):
@@ -300,11 +304,11 @@ def run_browser(url,out,sha,published=False,runtime_sha=None):
                         if check: check(errs)
                     except Exception as e: errs.append(str(e).splitlines()[0])
                     report["cases"][prefix+name]=capture(page,out,prefix+name,errs)
-                screen("stats",lambda: (modal(page,"hero"),page.locator('[data-tab=stats]').click(timeout=4000)))
+                screen("stats",lambda: (modal(page,"hero"),page.locator('[data-tab=stats]').click(timeout=4000,no_wait_after=True)))
                 def choose_class(c):
                     modal(page,"hero")
-                    page.locator('[data-tab=class]').click(timeout=4000)
-                    page.locator(f'[data-pick-class={c}]').click(timeout=4000)
+                    page.locator('[data-tab=class]').click(timeout=4000,no_wait_after=True)
+                    page.locator(f'[data-pick-class={c}]').click(timeout=4000,no_wait_after=True)
                 def check_class(errs):
                     if page.locator(".advCard").count()!=3: errs.append("Expected three advancement cards")
                     inspect_image(page,".advCard img",3,errs)
@@ -331,7 +335,7 @@ def run_browser(url,out,sha,published=False,runtime_sha=None):
                     kinds=set(nodes.evaluate_all("ns=>ns.map(n=>n.dataset.kind)"))
                     if nodes.count()!=30 or kinds!={"active","passive","awaken"}:
                         errs.append(f"Expected 30 unified active/passive/awakening nodes, found {nodes.count()}, {sorted(kinds)}")
-                screen("skill",lambda:(modal(page,"hero"),page.locator('[data-tab=skill]').click(timeout=4000)),check_skill)
+                screen("skill",lambda:(modal(page,"hero"),page.locator('[data-tab=skill]').click(timeout=4000,no_wait_after=True)),check_skill)
                 def check_bag(errs):
                     # Bag icons load lazily (core-6..12 after entry); wait for
                     # the actual decode condition instead of a fixed sleep.
@@ -361,7 +365,7 @@ def run_browser(url,out,sha,published=False,runtime_sha=None):
                     # instead of relying on click auto-scroll under load.
                     btn=page.locator("#patchNotesOpen")
                     btn.scroll_into_view_if_needed(timeout=4000)
-                    btn.click(timeout=4000)
+                    btn.click(timeout=4000,no_wait_after=True)
                 screen("patch",open_patch)
             except Exception as e:
                 report["browser_errors"].append(f"{prefix}: {str(e).splitlines()[0]}")
