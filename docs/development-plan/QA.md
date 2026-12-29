@@ -95,9 +95,9 @@
 
  r79 GP-007 동료 해금 검증(신규 Lv1 잠금·펫 미표시, Lv30 영입 가능, 기존 영입 유지) IMPLEMENTED;
 
-- 2026-12-28 사용자 동료·파티 캡처: [가방 B안 스타일 동료 UI 및 강화 비용 별도 QA](./qa/reports/QA_PARTY_B_DESIGN_20261228.md). QA-010/029/033 및 QA-041 연계. Visual QA FAIL, 실제 실행/밸런스 원인 NOT_TESTED, 기존 이력 보존.
+- 2026-12-28 사용자 동료·파티 캡처: [가방 B안 스타일 동료 UI 및 강화 비용 별도 QA](./qa/reports/QA_PARTY_B_DESIGN_20261228.md). QA-010/029/033 및 QA-041 연계. Visual QA FAIL, 실제 실행/밸런스 원인 NOT_TESTED, 기존 이력 보존. 2026-12-30 [v5 수정 시안 및 브라우저 실측](https://github.com/Tomi-Peter/sword-rune/blob/efcd1d312c1b6439587780e07106bce06ae665ec/docs/development-plan/UI_REDESIGN_EXECUTION_PLAN_20261229.md) 등록: 시안 9해상도 무스크롤 확인, 디자인 승인 및 실제 구현/실기기/회귀 NOT_TESTED 유지.
 
-- 2026-12-28 사용자 캐릭터 능력치 캡처: [캐릭터 B안 전체 너비 레이아웃 및 모바일 QA](./qa/reports/QA_CHARACTER_B_LAYOUT_20261228.md). QA-010/029/033 및 전직 QA-036/037/039/040 연계, 사용자 시각 QA FAIL; 최신 후보 실제 재현/수정 NOT_TESTED. 기존 상태 보존.
+- 2026-12-28 사용자 캐릭터 능력치 캡처: [캐릭터 B안 전체 너비 레이아웃 및 모바일 QA](./qa/reports/QA_CHARACTER_B_LAYOUT_20261228.md). QA-010/029/033 및 전직 QA-036/037/039/040 연계, 사용자 시각 QA FAIL; 최신 후보 실제 재현/수정 NOT_TESTED. 기존 상태 보존. 2026-12-30 [v5 수정 시안 및 브라우저 실측](https://github.com/Tomi-Peter/sword-rune/blob/efcd1d312c1b6439587780e07106bce06ae665ec/docs/development-plan/UI_REDESIGN_EXECUTION_PLAN_20261229.md) 등록: 시안 9해상도 무스크롤 확인, 디자인 승인 및 실제 구현/실기기/회귀 NOT_TESTED 유지.
 
 - 2026-12-28 B안 가방·동료·캐릭터 추가 시각 회귀 및 사용자 제출 동료 목업 재검토: [공통 UI 안정화 우선](./qa/reports/QA_B_UI_STABILIZATION_20261228.md). QA-033/QA-010/029 연계; 사용자 캡처 FAIL/목업 미승인 권고, 실제 재현 NOT_TESTED. 기존 구현자 PASS/실패 기록 보존.
 
