@@ -18,7 +18,7 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, regionLevelCapOf, scaledMonsterStats, MAX_LEVEL, AFFIXES, applyAffixes, affixHooks, nextPhase, dotTick, thornDamage, infiniteContentLevel, endlessAtkMult, endlessMilestoneReward, towerRecLevel, weekKeyKst, attendanceDateKeyKst05, normalizeAttendance, claimAttendance, AttendanceState, bountyTarget, rollItemOptions, refineCost, recommendedCpForRegion, AWAKEN_NODES, awakenBonus, awakenSpSpent, maxEnhancePlus, AffixId, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward, deathGoldLoss, potentialScore, MILESTONE_LEVELS, milestoneReward } from './domain';
+  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, regionLevelCapOf, scaledMonsterStats, MAX_LEVEL, AFFIXES, applyAffixes, affixHooks, nextPhase, dotTick, thornDamage, infiniteContentLevel, endlessAtkMult, endlessMilestoneReward, towerRecLevel, weekKeyKst, attendanceDateKeyKst05, normalizeAttendance, claimAttendance, AttendanceState, ATTENDANCE_REWARDS, attendanceNextDay, nextAttendanceResetMs, bountyTarget, rollItemOptions, refineCost, recommendedCpForRegion, AWAKEN_NODES, awakenBonus, awakenSpSpent, maxEnhancePlus, AffixId, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward, deathGoldLoss, potentialScore, MILESTONE_LEVELS, milestoneReward } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
@@ -700,6 +700,7 @@ class GameScene extends Phaser.Scene {
   // is still unclaimed queues behind it instead of overwriting it.
   deferredOfflineMs = 0; deferredOfflineToken = 0;
   offlineSettlementOpen = false;
+  attendanceTimer = 0; attendanceQueued = false;
   // Patch notes are an independent panel opened from settings; closing
   // it (X/Escape) returns to settings instead of closing the menu.
   patchNotesOpen = false;
@@ -1994,6 +1995,8 @@ class GameScene extends Phaser.Scene {
         snapshot: this.online.snapshot, remotes: this.remoteSprites.size }),
       onlineSend: (cmd: never) => this.online.send(cmd),
       showOnline: () => this.showOnlinePanel(),
+      openAttendance: () => this.showAttendancePanel(),
+      maybeOpenAttendance: () => this.maybeOpenAttendance(),
       persistNow: () => this.persist(),
       idbSettled: () => lastIdbWrite,
       tabId: TAB_ID,
@@ -2072,11 +2075,13 @@ class GameScene extends Phaser.Scene {
     // r101: auto-hunt ON at exit -> offline hunt settlement replaces the
     // idle reward for the same period (no double payment).
     if ((this.save.pendingOfflineHunt || this.save.autoHunt) && this.offlinePendingMs >= 5 * 60000) {
+      this.attendanceQueued = true; // attendance opens after settlement (1B queue)
       this.showOfflineHuntSettlement();
       return;
     }
     const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
-    if (reward.minutes < 5) return;
+    if (reward.minutes < 5) { this.maybeOpenAttendance(); return; }
+    this.attendanceQueued = true;
     const hours = Math.floor(reward.minutes / 60), mins = reward.minutes % 60;
     this.showModal('방치 보상 정산', `
       <p>자리를 비운 동안 등대지기들이 초원을 지켰다.<br>
@@ -2112,6 +2117,78 @@ class GameScene extends Phaser.Scene {
     }
     this.persist(); this.refreshHud(); this.refreshPotionBtn();
     return true;
+  }
+  // Attendance 1B: panel, countdown, auto-open queue, quest badge entry.
+  attendanceClaimableDay(nowMs = Date.now()): number {
+    return attendanceNextDay(normalizeAttendance(this.save.attendance), attendanceDateKeyKst05(nowMs));
+  }
+  clearAttendanceTimer(): void {
+    if (this.attendanceTimer) { window.clearInterval(this.attendanceTimer); this.attendanceTimer = 0; }
+  }
+  attendanceRewardText(day: number): string {
+    const r = ATTENDANCE_REWARDS[day - 1];
+    const item = r.consumableId ? ` · ${consumableById(r.consumableId)?.name ?? r.consumableId} ×${r.consumableQty}` : '';
+    return `골드 ${r.gold.toLocaleString()} · 룬 정수 ${r.essence.toLocaleString()}${item}`;
+  }
+  attendanceCountdownText(nowMs = Date.now()): string {
+    const remain = Math.max(0, nextAttendanceResetMs(nowMs) - nowMs);
+    const h = Math.floor(remain / 3600000), m = Math.floor(remain % 3600000 / 60000), sec = Math.floor(remain % 60000 / 1000);
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  }
+  showAttendancePanel(): void {
+    const state = normalizeAttendance(this.save.attendance);
+    const nextDay = this.attendanceClaimableDay();
+    // After Day 7 claimed, the next cycle starts unclaimed (progress 0/7).
+    const claimedUpTo = nextDay === 1 && state.day >= 7 ? 0 : state.day;
+    const cell = (day: number) => {
+      const claimed = day <= claimedUpTo;
+      const claimable = day === nextDay;
+      const cls = claimed ? 'claimed' : claimable ? 'claimable' : 'locked';
+      const mark = claimed ? '수령 완료 ✓' : claimable ? '오늘 받기 가능' : '잠김';
+      return `<div class="attCell ${cls}" data-att-day="${day}"><span class="attDay">Day ${day}</span>
+        <span class="attReward">${this.attendanceRewardText(day)}</span><span class="attMark">${mark}</span></div>`;
+    };
+    const wide = `<div class="attCell attWide ${7 <= claimedUpTo ? 'claimed' : nextDay === 7 ? 'claimable' : 'locked'}" data-att-day="7">
+      <span class="attDay">Day 7 · 주간 보상</span><span class="attReward">${this.attendanceRewardText(7)}</span>
+      <span class="attMark">${7 <= claimedUpTo ? '수령 완료 ✓' : nextDay === 7 ? '오늘 받기 가능' : '잠김'}</span></div>`;
+    this.showModal('매일 출석', `
+      <p class="attHead">7일 누적 출석 · ${claimedUpTo}/7일 · ${state.cycle}주차</p>
+      <div class="attGrid">${[1, 2, 3, 4, 5, 6].map(cell).join('')}</div>
+      ${wide}
+      <p class="attRule">하루를 빠져도 리셋되지 않는다 · 매일 05:00(KST) 초기화</p>
+      <div class="attFooter"><button class="bigBtn attClaim" id="attClaimBtn" ${nextDay ? '' : 'disabled'}>${
+        nextDay ? `Day ${nextDay} 보상 받기` : `다음 출석까지 ${this.attendanceCountdownText()}`}</button></div>`);
+    const btn = document.getElementById('attClaimBtn') as HTMLButtonElement | null;
+    if (btn && nextDay) btn.onclick = () => {
+      btn.disabled = true; // duplicate-click guard; claim re-checks the date
+      const goldBefore = this.save.gold;
+      if (this.claimAttendanceReward()) {
+        sfx.coin();
+        this.toast(`출석 보상 수령! 골드 +${(this.save.gold - goldBefore).toLocaleString()}`);
+      }
+      this.showAttendancePanel(); // re-render: claimed mark + countdown button
+    };
+    if (!nextDay) {
+      this.clearAttendanceTimer();
+      this.attendanceTimer = window.setInterval(() => {
+        const b = document.getElementById('attClaimBtn');
+        if (!b || !this.modalOpen()) { this.clearAttendanceTimer(); return; }
+        if (this.attendanceClaimableDay()) { this.clearAttendanceTimer(); this.showAttendancePanel(); return; }
+        b.textContent = `다음 출석까지 ${this.attendanceCountdownText()}`;
+      }, 1000);
+    }
+  }
+  // Auto-open once per KST 05:00 day, only when claimable, behind
+  // dialogue/tutorial and settlement (queued by checkIdleSettlement).
+  maybeOpenAttendance(): void {
+    if (document.body.classList.contains('title-on') || this.dialogueOpen || this.modalOpen()) return;
+    const todayKey = attendanceDateKeyKst05(Date.now());
+    const state = normalizeAttendance(this.save.attendance);
+    if (state.lastAutoOpenDate === todayKey) return;
+    if (!attendanceNextDay(state, todayKey)) return;
+    this.save.attendance = { ...state, lastAutoOpenDate: todayKey };
+    this.persist();
+    this.showAttendancePanel();
   }
 // r101 offline auto-hunt settlement (ROADMAP 2.8): the hero kept hunting
   // the current region's normal monsters while the game was closed.
@@ -2457,6 +2534,8 @@ class GameScene extends Phaser.Scene {
   // QA-032: 'panel' = full-height management menu, 'dialog' = short
   // content-height result/confirm popup (never full screen).
   showModal(title: string, html: string, kind: 'panel' | 'dialog' = 'panel'): void {
+    this.clearAttendanceTimer();
+    if (!['방치 보상 정산', '오프라인 자동사냥 정산', '매일 출석'].includes(title)) this.attendanceQueued = false;
     this.offlineSettlementOpen = false; // QA-042: only the settlement dialog sets this
     if (title !== '패치 내역') this.patchNotesOpen = false;
     // preserve scroll position when re-rendering the same panel
@@ -2485,6 +2564,7 @@ class GameScene extends Phaser.Scene {
     this.hideModal();
   }
   hideModal(): void {
+    this.clearAttendanceTimer();
     this.patchNotesOpen = false;
     // QA-042: closing the settlement dialog defers it; the snapshot stays
     // in the save and is re-presented on next entry, reward intact.
@@ -2501,6 +2581,13 @@ class GameScene extends Phaser.Scene {
     if (this.pendingResult && !this.inBattle) {
       const pending = this.pendingResult; this.pendingResult = null;
       if (pending.token === this.resultToken) pending.show();
+    }
+    // Attendance queue: settlement claimed or X-closed -> open once if
+    // still claimable today (maybeOpenAttendance re-checks every guard).
+    if (this.attendanceQueued && !this.pendingResult && !this.dialogueOpen
+      && !document.body.classList.contains('title-on') && this.deferredOfflineMs < 5 * 60000) {
+      this.attendanceQueued = false;
+      window.setTimeout(() => this.maybeOpenAttendance(), 60);
     }
   }
   hideItemSheet(): void {
@@ -3640,8 +3727,13 @@ class GameScene extends Phaser.Scene {
     }
     this.showModal(this.questTab === 'travel' ? '지도 · 지역 이동' : '퀘스트', `
       ${this.battleNoticeHtml()}<div class="objectiveCard"><span class="objectiveBadge">현재 목표</span><b>${this.currentObjectiveHtml()}</b><span>${this.currentRegion().name} · 권장 ${regionLevelRange(this.currentRegion().recommendedLevel, this.currentRegion().rangeLabel)}</span></div>
+      <button class="attendanceBadge" id="attendanceBadgeBtn">매일 출석 ${this.attendanceClaimableDay()
+        ? `<span class="attDot"></span>Day ${this.attendanceClaimableDay()} 보상 받기 가능`
+        : `${normalizeAttendance(this.save.attendance).day}/7일 · 다음 초기화 ${this.attendanceCountdownText()}`}</button>
       ${tabs}${body}`);
     this.bindTabs(id => { this.questTab = id; this.showQuestPanel(); });
+    const attBtn = document.getElementById('attendanceBadgeBtn');
+    if (attBtn) attBtn.onclick = () => this.showAttendancePanel();
     document.querySelectorAll('[data-travel]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => this.travelTo((b as HTMLElement).dataset.travel as RegionId);
     });

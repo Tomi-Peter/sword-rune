@@ -656,7 +656,7 @@ export function towerRecLevel(floor:number): number { return Math.round(80+(Math
 // 7-day cumulative attendance (1A logic only; UI is 1B).
 // Separate KST 05:00 key: dailyKey() (local midnight, daily quests/bounty)
 // must not move, so attendance never reuses or changes it.
-export interface AttendanceState { day: number; lastClaimDate: string; cycle: number; }
+export interface AttendanceState { day: number; lastClaimDate: string; cycle: number; lastAutoOpenDate?: string; }
 export interface AttendanceReward { gold: number; essence: number; consumableId?: string; consumableQty?: number; }
 // Spec section 2 proposed values, kept as data so tuning touches only this table.
 export const ATTENDANCE_REWARDS: AttendanceReward[] = [
@@ -683,7 +683,8 @@ export function normalizeAttendance(raw: Partial<AttendanceState> | undefined | 
   const day = Number.isFinite(raw?.day) ? Math.min(7, Math.max(0, Math.floor(raw!.day!))) : 0;
   const cycle = Number.isFinite(raw?.cycle) ? Math.max(1, Math.floor(raw!.cycle!)) : 1;
   const lastClaimDate = typeof raw?.lastClaimDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.lastClaimDate) ? raw.lastClaimDate : '';
-  return { day, lastClaimDate, cycle };
+  const lastAutoOpenDate = typeof raw?.lastAutoOpenDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.lastAutoOpenDate) ? raw.lastAutoOpenDate : '';
+  return lastAutoOpenDate ? { day, lastClaimDate, cycle, lastAutoOpenDate } : { day, lastClaimDate, cycle };
 }
 // Next claimable day (1..7) for display/claim, or 0 when already claimed in
 // this KST 05:00 window (or the clock moved backwards past the last claim).
@@ -696,7 +697,7 @@ export function claimAttendance(state: AttendanceState, todayKey: string):
   const day = attendanceNextDay(state, todayKey);
   if (!day) return null;
   const cycle = state.day >= 7 ? state.cycle + 1 : state.cycle;
-  return { state: { day, lastClaimDate: todayKey, cycle }, day, reward: ATTENDANCE_REWARDS[day-1] };
+  return { state: { day, lastClaimDate: todayKey, cycle, ...(state.lastAutoOpenDate ? { lastAutoOpenDate: state.lastAutoOpenDate } : {}) }, day, reward: ATTENDANCE_REWARDS[day-1] };
 }
 export function weekKeyKst(nowMs:number): string {
   // Monday 05:00 KST boundary. Shift to KST, subtract 5h, then ISO week of that date.

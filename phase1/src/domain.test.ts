@@ -539,3 +539,14 @@ describe('attendance 1A', () => {
     expect(ATTENDANCE_REWARDS.reduce((a, r) => a + r.essence, 0)).toBe(550);
   });
 });
+
+describe('attendance 1B auto-open record', () => {
+  it('normalize preserves a valid lastAutoOpenDate and drops a broken one', () => {
+    expect(normalizeAttendance({ day: 2, lastClaimDate: '2026-12-28', cycle: 1, lastAutoOpenDate: '2026-12-29' }).lastAutoOpenDate).toBe('2026-12-29');
+    expect(normalizeAttendance({ day: 2, lastClaimDate: '', cycle: 1, lastAutoOpenDate: 'x' }).lastAutoOpenDate).toBeUndefined();
+  });
+  it('claim keeps the auto-open record', () => {
+    const r = claimAttendance({ day: 0, lastClaimDate: '', cycle: 1, lastAutoOpenDate: '2026-12-29' }, '2026-12-29');
+    expect(r?.state.lastAutoOpenDate).toBe('2026-12-29');
+  });
+});
