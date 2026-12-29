@@ -13,37 +13,37 @@
 /* D06/D07 v2 — only requested character, job and skill controls. 
    Existing approved bag, shell, nav and field/battle styles remain unchanged.
    Idle reward button is the sole explicitly requested field HUD addition. */
-.paperdoll{padding:7px;gap:5px;background:radial-gradient(ellipse at 50% 54%,#fef9e9 0%,#f5e7c7 70%,#e8d6a7 100%)}
+.paperdoll{padding:5px;gap:3px;background:radial-gradient(ellipse at 50% 54%,#fef9e9 0%,#f5e7c7 70%,#e8d6a7 100%)}
 .doll-heading{padding:0 3px}
 .doll-layout{display:grid;grid-template-columns:minmax(48px,1fr) minmax(90px,1.85fr) minmax(48px,1fr);gap:5px;align-items:center}
-.doll-side{display:grid;gap:7px;justify-items:center}
-.doll-slot{display:grid;justify-items:center;gap:2px;min-width:44px;width:100%;min-height:62px;padding:2px 3px;border:0;background:none;color:var(--sr-ui-ink);font-size:10px;font-weight:700}
-.doll-slot .slot{width:49px;height:49px;display:grid;place-items:center;background-image:var(--frame);background-size:100% 100%;background-repeat:no-repeat;padding:4px;border-radius:8px}
+.doll-side{display:grid;gap:2px;justify-items:center}
+.doll-slot{display:grid;justify-items:center;gap:0;min-width:44px;width:100%;min-height:55px;padding:0 2px;border:0;background:none;color:var(--sr-ui-ink);font-size:10px;font-weight:700}
+.doll-slot .slot{width:44px;height:44px;display:grid;place-items:center;background-image:var(--frame);background-size:100% 100%;background-repeat:no-repeat;padding:4px;border-radius:8px}
 .doll-slot img{width:100%;height:100%;object-fit:contain}
 .doll-label{line-height:12px}
-.doll-hero{height:226px;display:grid;place-items:center;min-width:0;position:relative}
+.doll-hero{height:169px;display:grid;place-items:center;min-width:0;position:relative}
 .doll-hero:before{content:'';position:absolute;bottom:8%;left:14%;width:72%;height:10%;border-radius:50%;background:#827a5540}
 .full-hero{width:100%;height:100%;position:relative;filter:drop-shadow(0 3px 3px #5a482f55)}
-.power-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;color:#253e62;font-weight:700}
+.power-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 4px;color:#253e62;font-weight:700}
 .power-card strong{font-size:20px;font-variant-numeric:tabular-nums}
 .job-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .job-choice,.job-stage,.build-option{min-width:0;min-height:44px;position:relative}
-.job-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:70px;padding:4px 2px;border:1.5px solid var(--sr-ui-line);border-radius:9px;background:#fff9e9;color:var(--sr-ui-ink);font-size:11px;font-weight:700}
-.job-choice img{width:28px;height:28px}
+.job-choice{display:flex;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:3px 2px;border:1.5px solid var(--sr-ui-line);border-radius:9px;background:#fff9e9;color:var(--sr-ui-ink);font-size:11px;font-weight:700}
+.job-choice img{width:22px;height:22px;flex:none}.job-choice span{display:grid;gap:0;line-height:14px}
 .job-choice small{font-size:9px;color:var(--sr-ui-muted);line-height:12px}
 .job-choice.selected,.job-stage.selected,.build-option.selected{border:2px solid #d6a336;box-shadow:inset 0 0 0 1px #fff3b0;background:linear-gradient(#fff5d5,#ebd6a0)}
 .job-section-title{display:flex;align-items:center;justify-content:space-between;padding:1px 3px;gap:4px}
 .jobs-v2{align-items:stretch}
-.jobs-v2 .job-stage{padding:6px 3px;min-height:208px;justify-content:flex-start;background-color:#fff8e6;gap:4px}
-.jobs-v2 .job-stage img{width:100%;height:112px;max-width:92px;object-fit:contain;filter:drop-shadow(0 3px 2px #5b4a3730)}
+.jobs-v2 .job-stage{padding:4px 3px;min-height:144px;justify-content:flex-start;background-color:#fff8e6;gap:2px}
+.jobs-v2 .job-stage img{width:100%;height:76px;max-width:92px;object-fit:contain;filter:drop-shadow(0 3px 2px #5b4a3730)}
 .jobs-v2 .job-stage strong{min-height:28px;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;line-height:14px}
 .stage-label{color:#715521;font-size:10px;font-weight:800}
 .stage-condition,.stage-cost{font-size:10px;line-height:13px;text-align:center;white-space:normal;overflow-wrap:anywhere}
-.job-summary{display:grid;gap:5px;padding:7px 8px}
+.job-summary{display:grid;gap:2px;padding:5px 7px}
 .job-power{display:flex;justify-content:space-between;align-items:center;gap:4px;font-weight:700}
 .job-power b,.sp-value{color:#2b6e4b;font-size:15px}
 .job-deltas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.job-deltas span{font-size:11px;text-align:center;padding:4px 1px;border-radius:5px;background:#f1e5ca}
+.job-deltas span{font-size:11px;text-align:center;padding:2px 1px;border-radius:5px;background:#f1e5ca}
 .idle-hud{position:absolute;right:8px;bottom:calc(var(--sr-ui-nav) + 24px);z-index:5;width:48px;min-height:48px;border:1.5px solid #cfaf67;border-radius:10px;background:linear-gradient(#394e70,#1e304f);color:#fff1c2;font-size:10px;font-weight:700;display:grid;place-items:center;gap:0;padding:3px;line-height:12px}
 .idle-hud img{width:22px;height:22px}
 .skill-tools{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
@@ -54,19 +54,32 @@
 .build-pop{display:flex;flex-direction:column;max-height:calc(100% - 14px);min-height:0}
 .build-pop>.mhead,.build-pop>.foot{flex-shrink:0}
 .build-pop>.pop-body{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;padding:1px 0 3px;overscroll-behavior:contain}
-.build-options{display:grid;gap:5px}
-.build-option{display:grid;grid-template-columns:33px minmax(0,1fr) 19px;align-items:center;gap:6px;min-height:55px;border:1.5px solid var(--sr-ui-line);border-radius:9px;background:var(--sr-ui-paper);padding:5px 6px;text-align:left;color:var(--sr-ui-ink)}
-.build-option img{height:30px;width:30px;object-fit:contain}
-.build-option b{font-size:13px;display:block}
+.build-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.build-option{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:3px;min-height:88px;border:1.5px solid var(--sr-ui-line);border-radius:9px;background:var(--sr-ui-paper);padding:5px 3px;text-align:center;color:var(--sr-ui-ink)}
+.build-option img{height:24px;width:24px;object-fit:contain}
+.build-option b{font-size:12px;display:block}
 .build-option small{display:block;color:#6f5d40;font-size:10.5px;line-height:14px;margin-top:2px}
-.selected-tick{font-weight:800;color:#6b5018;text-align:center}
-.build-summary{display:grid;gap:5px}
+.selected-tick{position:absolute;top:3px;right:4px;font-weight:800;color:#6b5018;text-align:center}
+.build-summary{display:grid;gap:3px;padding:6px}
 .build-change-list{display:grid;gap:3px;padding:5px 0;border-top:1px solid var(--sr-ui-line);border-bottom:1px solid var(--sr-ui-line);font-size:11px}
 .build-change-list .row{gap:4px;align-items:start}
 .build-change-list b{white-space:nowrap}
 .build-pop .foot .btn:first-child{flex:.65}
 .build-pop .foot .btn:last-child{flex:1.35}
-@media(max-width:340px){.doll-hero{height:204px}.doll-slot .slot{width:45px;height:45px}.jobs-v2 .job-stage img{height:98px}.job-choice{min-height:64px}.job-choice img{width:25px;height:25px}.jobs-v2 .job-stage{min-height:188px}.build-option{grid-template-columns:28px minmax(0,1fr) 17px;gap:4px}.build-option img{width:26px;height:26px}}
-@media(orientation:landscape){.doll-hero{height:196px}.doll-layout{max-width:370px;margin:auto}.idle-hud{bottom:calc(var(--sr-ui-nav) + 12px);right:8px}.jobs-v2 .job-stage img{height:96px}.jobs-v2 .job-stage{min-height:188px}.build-pop{max-width:410px;max-height:calc(100% - 10px)}}
+@media(max-width:340px){.job-choice{gap:1px}.job-choice img{width:19px;height:19px}.stage-head .tag{padding:1px 2px;font-size:9.5px}.build-option{padding:4px 2px}}
+@media(orientation:landscape){.doll-layout{max-width:370px;margin:auto}.idle-hud{bottom:calc(var(--sr-ui-nav) + 12px);right:8px}.build-pop{max-width:410px;max-height:calc(100% - 10px)}}
 .skill-tabs{display:grid;grid-template-columns:74px minmax(88px,1fr) minmax(70px,1.1fr);gap:5px;flex-shrink:0}
 .skill-tabs .btn{font-size:11px;font-weight:650;padding:4px}.skill-tabs .tab{min-height:44px}
+
+/* D06/D07 compact v3: scoped layouts; no font or shared touch-size reduction. */
+.character-summary{padding:5px 6px}
+.character-summary .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.character-summary .stat{padding:3px 5px;gap:3px;font-size:11px;align-items:center}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:2px;width:100%}
+.stage-head .tag{padding:1px 3px;font-size:9.5px}
+.stage-requirement{display:grid;gap:0;justify-items:center;margin-top:auto}
+.tree-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;min-height:0;padding:5px 7px}
+.detail-copy{display:grid;gap:1px;min-width:0}
+.detail-name{gap:4px;flex-wrap:wrap}
+.detail-name .tag{padding:1px 4px}
+.tree-detail .btn{min-height:44px;padding:3px 6px;font-size:11px}
