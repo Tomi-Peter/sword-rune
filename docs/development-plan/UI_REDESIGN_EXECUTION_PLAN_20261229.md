@@ -257,3 +257,13 @@ Tomi 승인 요청 항목: 공통 규격 실측/확정, 6탭 모험→도전 IA,
 - 고정 시안 SHA `8728c8d12abcb7550a11345e98499999c2fc7994`, [최다 항목 전체 리뷰](https://raw.githack.com/Tomi-Peter/sword-rune/8728c8d12abcb7550a11345e98499999c2fc7994/docs/development-plan/references/ui-redesign-v1/review.html). 테스트 중간 후보 dc01a27에서 가로 지도/설정 overflow 확인 → 4006c60에서 보정. 4006c60 브라우저 시안: 지도·설정 각 9해상도 outerX/Y=0, 지도 13개와 inset 13px/padding 8px/footer gap 3px, 퀘스트 9×4=36조합 12개/탭, outerX/Y=0·목록 X=0·footer gap 3px, 가방 110 타일 및 8개 필터 9해상도 검사(가로 필터 footer -42px 발견). 360×674 마지막 장비 클릭→상세→scrollTop=1409, 마지막 퀘스트 보상→복귀 scrollTop=1007, 마지막 태초의 신전 선택→scrollTop=444 확인. dc01a27의 4해상도 캐릭터/동료/도전 모두 body X/Y=0. 최종 `8728c8d12abcb7550a11345e98499999c2fc7994` 변경은 가로 filter top 0 한 선언: 844×390 8개 hit true, filter X/Y=0, outer X/Y=0, footer gap 6px. 최종 360×674 분해 92대상+안내1 본문 X=0, inset 20px, footer gap 3px. 최종 SHA 전 조합 재실행, 모든 popup 종류, 실제 모바일/게임 기능/성능/117 회귀는 NOT_TESTED. 로컬 Chromium 실행 바이너리 부재로 로컬 검증 불가, 위는 공개 디자인 시안 브라우저 실측. 테스트는 실게임 PASS 또는 Baseline 승인 아님.
 - DESIGN_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED. Muse는 사용자 승인 후 정확한 디자인 SHA와 공통 CSS 구조를 실제 게임에 연결. 단일 스크롤 소유자와 최대 데이터 fixture 필수; 작은 데이터만 확인하는 테스트로 대체 금지. PR #22/#25 및 main 게임 코드, gh-pages, 공개 QA, Baseline, 보호 정책 무변경.
 
+## 14. 2026-12-30 — HUD 방치 보상·퀘스트 보상·설정 FPS·패치 닫기 (v9)
+
+- 이전 §13의 설정 FPS 항목은 사용자 요청으로 폐기. 나머지 v8 최대 항목/공통 스크롤/단일 프레임 구조 보존.
+- 방치 보상: 기존 보물상자 아이콘 재사용, 자동사냥과 동일 44×44px hit 영역, 40px 원형 시각 버튼, 동일 하단 기준선. 보조 조작인 방치 보상은 네이비; 클릭 시 기존 방치 보상 팝업, 기능/보상 산정 변경 금지.
+- 퀘스트: 수령 가능 상태는 골드 '보상 받기' 버튼 하나로 표현하고 중복 상태 배지 삭제. 진행 중은 상태 배지만 표시, 비활성 보상 버튼 중복 표시 금지. 제목과 80px 조작 열을 같은 행에 배치, 진행률은 본문 가로 전체에 맞춰 실제 비율 표시, 보상 금액 천 단위 쉼표. 기존 4탭, 독립 목록 스크롤, 고정 일괄 받기/지도 및 12개/탭 최대 검토 데이터 유지. 구현 시 수령 후 상태·중복 수령 방지 및 일괄 수령 기능 검증.
+- 설정: 사용자용 FPS 보기 옵션 및 필드/전투 FPS 배지 제거. 성능 계측/개발 진단 기능이나 실제 프레임 제한 로직은 변경하지 않는다. 소리·자동사냥·품질·화면 흔들림 2×2, 기존 기타 설정 유지.
+- 패치 내역: 상단 X 기존 동작 보존, 하단에 전체폭 골드 '닫기' 44px 높이 추가. 상단 X와 하단 닫기 모두 설정 화면으로 복귀. 패치 본문만 스크롤, footer 고정, 스크롤 끝까지 이동하지 않아도 닫기 가능. 패치 기록/버전 정보 유지.
+- [고정 v9 전체 시안](https://raw.githack.com/Tomi-Peter/sword-rune/5e7dbe631a67c74483e2490204f6f15a716e74cf/docs/development-plan/references/ui-redesign-v1/review.html), SHA `5e7dbe631a67c74483e2490204f6f15a716e74cf`. 중간 SHA `db935bb78e8cf7086603f495f46cfcfd3f693ec9` 브라우저 360×674 HUD 자동사냥/방치 버튼 44×44, top=550 동일, 원형, hit true, 클릭 팝업과 복귀 확인; 퀘스트 시각 표기 확인. 최종 SHA 패치/설정 브라우저 360×674, 360×730, 320×568, 844×390: 설정 본문 X/Y overflow=0·FPS 없음, 패치 닫기 44px 높이, hit=true, footer gap 6px, 본문 스크롤 915/859/1021/1027px, 각각 하단 닫기 클릭 후 설정 복귀 확인. 실제 게임 기능, 실기기, 성능, 최종 SHA 전체 117조합 NOT_TESTED.
+- DESIGN_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED. Muse는 승인 후 이 고정 SHA 및 규격과 이전 승인 규칙 그대로 구현. 실제 게임 코드 및 PR #22/#25, 배포, Baseline, 보호 정책 변경 금지.
+
