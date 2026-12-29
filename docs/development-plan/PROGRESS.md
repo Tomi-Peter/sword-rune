@@ -809,3 +809,8 @@
 - [보스 조우 원본 캡처·독립 측정·수용 기준](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#2026-12-29-pr-22-보스-조우-후속-실기기-캡처-및-독립-재검증) 등록. 실기기 H05 이름표가 토미를 가림 FAIL, 독립 H02 순번 배지·다음 차례 영역 3px 중첩 FAIL. 독립 일반전 원형 버튼 46×46px·중심축 및 x1→x3 전환 PASS; 제목 상단 여백/그림자 재확인, 실기기 필수 뷰포트/보스전 전수 회귀 NOT_TESTED. 구현자 108/108 보고와 분리. 승인 HOLD. main 문서·원본 증거만 변경; PR #22 코드·gh-pages/운영 배포 변경 없음.
 
 - 후속: 사용자 하단 모험 탭 금색 활성 포커스 돌출/정렬 문제를 [추가 기준](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#추가-사용자-지적--하단-6메뉴-활성-금색-포커스-프레임-qa-021029-ui-005006)으로 연결. 모든 6탭 활성 프레임·아이콘·라벨 기준축 및 터치 회귀 검증 요구. main 문서만 변경, 승인 HOLD.
+
+### 2026-12-29 — Tomi / ChatGPT: 전 메뉴 UI 개편 설계 계획 등록
+- [전 메뉴 UI 개편 실행 계획(고정본)](https://github.com/Tomi-Peter/sword-rune/blob/744753266d7d5155e4837a31d4e4a56594ad53b9/docs/development-plan/UI_REDESIGN_EXECUTION_PLAN_20261229.md) 등록. 기존 r138 전체 QA DEF-01~06/N-01~17, 승인 r135 가방 B안, 13개 디자인 분야와 승인·회귀·PWA·성능 게이트를 연결한다.
+- 기존 474개 경량 에셋 패키지 보존 및 진행 중 PR #22 로딩 안정화·#25 검증·#26/#27 규칙 후보의 범위 유지. 모험→도전 6탭 IA 변경, 새 에셋 및 실측 CSS는 시안/Freeze 승인 대기. PLAN_REGISTERED / DESIGN_FREEZE_PENDING / IMPLEMENTATION_NOT_STARTED. 구현·테스트 NOT_TESTED; 기존 BACKLOG/QA 판정 변경 없음.
+- 다음: ChatGPT 공통 실측 및 전 화면 시안/규격 작성, Muse PRE-FLIGHT 읽기 전용 자료 협조와 기존 승인 범위 안정화만 수행. 사용자 승인 전 전면 개편 구현·공개 QA/운영 반영·병합·보호 정책 변경 금지. main 문서만 등록.
