@@ -823,3 +823,6 @@
 ### 2026-12-29 — Tomi / ChatGPT: D05 가방 디자인 시안 승인
 - Tomi: “응 가방 오케이”. [가방 및 공통 모달 시각 승인 기록](https://github.com/Tomi-Peter/sword-rune/blob/8508db237804dcd4056101bfd7447bafda4ca6b2/docs/development-plan/qa/design-lock/README.md#5-2026-12-29-사용자-승인--전-메뉴-개편-d05-가방-시안-d04-공통-틀-참고). 고정 목업 SHA `717eb5dd64ce34b46a7c96dcfbdc805f3681f81d`: BAG_DESIGN_CONCEPT_APPROVED / IMPLEMENTATION_NOT_STARTED / RUNTIME_METRICS_PENDING. 기존 r135 및 G1 확정 규격·65개 lock·검증/QA 상태를 보존. 모험→도전 IA, HUD, 다른 화면, 런타임 수치/에셋 변경, 통합·배포는 별도 승인 필요.
 - 다음 D02 필드 HUD / D03 전투 HUD 시안 리뷰. Muse 구현 보류. main 승인 문서만 등록; PR #22/#25 및 다른 개발/배포 브랜치 무변경.
+
+### 2026-12-29 — Tomi / ChatGPT: D02/D03 필드·전투 HUD 디자인 시안 승인
+- Tomi “오케이” (직전 필드+전투 리뷰). [승인 기록](https://github.com/Tomi-Peter/sword-rune/blob/4573712f44e0437cfabc062af79178d89fb62786/docs/development-plan/qa/design-lock/README.md#6-2026-12-29-사용자-승인--d02-필드d03-전투-hud-시안), 목업 SHA `717eb5dd64ce34b46a7c96dcfbdc805f3681f81d`. FIELD_BATTLE_HUD_CONCEPT_APPROVED / IMPLEMENTATION_NOT_STARTED. 기존 H/DEF/N QA 상태 유지, 동적 전투/실기기/성능 미검증. 새 하단 메뉴 IA·아이콘은 승인 대기. 다음은 D06 캐릭터·전직, D07 스킬 디자인 검토. main 문서만 변경.
