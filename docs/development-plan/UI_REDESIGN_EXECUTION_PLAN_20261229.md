@@ -205,3 +205,23 @@ Tomi 승인 요청 항목: 공통 규격 실측/확정, 6탭 모험→도전 IA,
 | 844×390 | 163 | 0 | 235 | 113 | 0/0 |
 - v3→v4 390×844 동일 화면: 트리 359.31→471px(+111.69px, 31.1%), 스킬 정보 62.69→44px. 9개 개별 화면 로드에서 30노드와 SP 버튼 44px, 전신 정상 디코딩·frame 안 경계 검사 PASS. iframe 크기 변경 직후 과도 상태 수치는 제외하고 개별 화면 재로딩/안정 후 다시 측정. 실제 기기 가로·세로 전환은 NOT_TESTED. 360×674에서 14 화면의 공통 컨트롤 164 rect 측정(반복 nav 포함), 44×44 미만 0; 측정 대상 일반 btn/tab/close/job-choice/round/title/SP/선행링크/nav, 지도 및 콘텐츠 카드의 전수 hit-test는 별도 검증. 중간 후보에서 가방 8 옵션 44px와 무기 분류 실제 클릭; 최종 SHA에서 선행 조건 1개 링크 → 새벽의 빛 노드 이동, SP 교환 팝업 열기/취소 확인. 시안은 실제 게임과 미연결, 실제 SP 소비/저장/전투/전체 117 회귀/실기기·성능·독립 게임 QA NOT_TESTED.
 - **DESIGN_REVIEW_PENDING**. 이 문서는 사용자가 요청한 수정안의 실행 가능한 시각 기준이며 실제 구현 승인/운영 변경이 아니다. Muse는 Tomi 승인 후 최신 고정 SHA의 공통 CSS·해상도별 스샷을 대조하고, 모든 화면의 상호작용/동적 내용/긴 직업명/선행 148/148, 기존 저장 및 117 회귀를 재검증. 기존 승인/골든/보호 정책, PR #22/#25, main 게임 코드, gh-pages 운영/공개 QA 배포 불변.
+
+#### §9 후속 수정 시안 v5 — 캐릭터 영역 확장·동료/파티 한 화면 (2026-12-30)
+- Tomi 명시 요청: 캐릭터/장비 박스를 위아래 남는 공간에 맞춰 확대하고 능력치 박스를 하단 버튼에 붙인다. 동료·파티는 별도 세로/가로 스크롤 없이 한 화면에서 파티 전체와 관리 기능을 확인한다.
+- 고정 디자인 SHA `2c186c46eda6ccbc6390600e47a2e68b6ec562d2`: [캐릭터](https://raw.githack.com/Tomi-Peter/sword-rune/2c186c46eda6ccbc6390600e47a2e68b6ec562d2/docs/development-plan/references/ui-redesign-v1/preview.html#character) · [동료·파티](https://raw.githack.com/Tomi-Peter/sword-rune/2c186c46eda6ccbc6390600e47a2e68b6ec562d2/docs/development-plan/references/ui-redesign-v1/preview.html#party) · [9해상도 리뷰](https://raw.githack.com/Tomi-Peter/sword-rune/2c186c46eda6ccbc6390600e47a2e68b6ec562d2/docs/development-plan/references/ui-redesign-v1/review.html) · [CSS/JS 원본](https://github.com/Tomi-Peter/sword-rune/tree/2c186c46eda6ccbc6390600e47a2e68b6ec562d2/docs/development-plan/references/ui-redesign-v1). v4의 스킬트리·가방·공통 버튼·전직/경제 승인 규칙 유지. 변경 파일 common-ui.css, preview.js 한정, 시안 전용.
+- 캐릭터: .character-modal .body의 남는 세로 가용 공간은 .paperdoll이 flex로 흡수. 3열 장비 19%/중앙/19%에 장비 6개(각 측 3개)를 균등 분배. 전신은 전용 영역 내부에서 object-fit:contain, intrinsic overflow/비율 변형 금지. 능력치 6개와 전투력은 콘텐츠 하단, footer와 3 CSS px 간격. 작은 세로 화면 장비 터치 ≥44×44(아이콘은 33), 가로 화면 2열 배치. 강제로 overflow:hidden하여 잘림을 숨기지 않는다.
+- 동료: 4자리(주인공, 리아, Lv20/Lv30 잠김) 한 행, 비율 보존 원본 아트 및 중앙 정렬, AI 3버튼 1행, 현재 동료 능력치·역할과 배치/강화 버튼을 하단의 간결한 카드에 표시. 두 잠김 카드는 2열이며 각 상세 조건은 탭→팝업(실제 해금 데이터 연결), 이름/실루엣 스포일러 금지. 모든 파티가 영입된 경우에도 4자리와 선택한 동료 한 명 관리 패널의 높이 계약 유지; 실제 동료 선택·전환·강화·배치·AI/해금 및 저장 처리는 구현 QA 대상. fixture 수치 하드코딩 금지. 가로는 파티/잠김 왼쪽, AI/관리 오른쪽. modal body overflow:auto 유지하고 실제 scrollHeight-clientHeight=0 및 scrollWidth-clientWidth=0 목표.
+- 최종 고정 SHA 공개 시안 브라우저 실측 (CSS px, 캐릭터/파티 18조합):
+| viewport | 캐릭터 박스 높이 | 전신 rect 높이 | 스탯-하단 간격 | 캐릭터 세로 스크롤 | 파티 세로/가로 스크롤 | 최소 장비 hit |
+|---|---:|---:|---:|---:|---:|---:|
+|360×674|235.63|217.63|3|0|0/0|56|
+|360×730|291.63|273.63|3|0|0/0|56|
+|390×844|405.63|387.63|3|0|0/0|56|
+|320×568|143.63|127.63|3|0|0/0|44|
+|360×740|301.63|283.63|3|0|0/0|56|
+|390×720|281.63|263.63|3|0|0/0|56|
+|412×915|476.63|458.63|3|0|0/0|56|
+|430×932|493.63|475.63|3|0|0/0|56|
+|844×390|113|99|3|0|0/0|44|
+- 전신 rect 영역 내부 9/9, 파티 4자리·이미지 디코딩 4/4 모든 9해상도, 파티 button 44px 미달 0. 최종 SHA에서 장비 상세 열기, AI 공격 선택, 잠긴 Lv20/Lv30 조건 팝업 열기 및 닫기 확인. 콘솔 최근 20건은 브라우저 확장 자체 오류; 앱 전체 네트워크/콘솔 전수, 실제 게임 기능/세이브/117 회귀, 모든 동료 영입 상태, 실기기 NOT_TESTED. 실제 이미지 rect 크기는 object-fit 캔버스 영역이며 원본 픽셀 외형 높이와 구분한다.
+- **DESIGN_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED**. Muse는 승인 후 고정 CSS/JS 및 실제 원본을 대조하여 반영. 시안 스크롤 실측은 게임 구현 PASS가 아니다. 기존 승인 디자인·PR #22/#25 및 운영/공개 QA 배포·Baseline·보호 정책 무변경.
