@@ -100,3 +100,5 @@
 - 2026-12-28 사용자 캐릭터 능력치 캡처: [캐릭터 B안 전체 너비 레이아웃 및 모바일 QA](./qa/reports/QA_CHARACTER_B_LAYOUT_20261228.md). QA-010/029/033 및 전직 QA-036/037/039/040 연계, 사용자 시각 QA FAIL; 최신 후보 실제 재현/수정 NOT_TESTED. 기존 상태 보존.
 
 - 2026-12-28 B안 가방·동료·캐릭터 추가 시각 회귀 및 사용자 제출 동료 목업 재검토: [공통 UI 안정화 우선](./qa/reports/QA_B_UI_STABILIZATION_20261228.md). QA-033/QA-010/029 연계; 사용자 캡처 FAIL/목업 미승인 권고, 실제 재현 NOT_TESTED. 기존 구현자 PASS/실패 기록 보존.
+
+- 2026-12-29 PR #22 사용자 실기기 보스전 캡처 후속: [원본 캡처 및 전체 수정 기준](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#2026-12-29-pr-22-실기기-보스전-후속-qa). QA-021/023/029 및 기존 H02/H03/H05/H06 정렬·공통 CSS 후속. Visual FAIL/개선 TODO, 실제 재수정·전수 검증 NOT_TESTED.
