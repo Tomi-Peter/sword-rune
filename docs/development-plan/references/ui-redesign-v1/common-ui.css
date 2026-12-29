@@ -104,3 +104,8 @@
 .bagChips2 .fmenu button.sel{background:linear-gradient(#31497c,#16233f);color:#fff8e6}
 .bagChips2 .fmenu button .chk{margin-left:auto;color:#e9b949}
 @media(orientation:landscape){.bagChips2 .fmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(520px,100%);max-height:96px}}
+/* v3: compact stage forecast, all six stats fit in two rows. */
+.job-deltas span{display:flex;flex-direction:column;gap:1px;line-height:12px;padding:2px 1px}
+.job-deltas small{font-size:10px;color:#705b36;font-weight:600}
+.job-deltas b{font-size:11px;line-height:13px;white-space:nowrap;color:#283c58}
+.jobs-v2 .job-stage img.promotion-sprite{height:83px;max-width:98px;object-fit:contain}

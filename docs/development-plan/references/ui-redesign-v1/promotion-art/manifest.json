@@ -1,0 +1,81 @@
+{
+  "status": "DESIGN_PROPOSAL_PENDING_APPROVAL",
+  "source": "ChatGPT generated contact sheet using four existing female base sprites as identity/style references",
+  "sourcePngSha256": "843dfef73ede35c6f98a9e0558eddb803198dbf5a0ca97622c9ab850dc51dea7",
+  "encoding": "WebP quality 88 / transparent; distinct cropped cells; game IDs and animation not yet assigned",
+  "totalBytes": 356942,
+  "assets": [
+    {
+      "file": "archer-stage1.webp",
+      "id": "archer-stage1",
+      "width": 288,
+      "height": 366,
+      "bytes": 37326,
+      "sha256": "229001e4572a3e32dec256ec5fcfef11b5261ccb4636b3d9bee5d1583c3a749b",
+      "transparent": true
+    },
+    {
+      "file": "archer-stage2.webp",
+      "id": "archer-stage2",
+      "width": 282,
+      "height": 394,
+      "bytes": 48296,
+      "sha256": "860f76fcf37c258807bd50d544ee2f17a53847600b0e50f54fbf39b95a6876d6",
+      "transparent": true
+    },
+    {
+      "file": "guardian-stage1.webp",
+      "id": "guardian-stage1",
+      "width": 288,
+      "height": 359,
+      "bytes": 39514,
+      "sha256": "d101778cb3a0c23badb5043e3463c2085ac9af0b250e1bbf5c2aabc0343df775",
+      "transparent": true
+    },
+    {
+      "file": "guardian-stage2.webp",
+      "id": "guardian-stage2",
+      "width": 288,
+      "height": 394,
+      "bytes": 47108,
+      "sha256": "d3f17107c5dd66ce382a38a1e6fc499e17b70a617c71665f94d190449462b5db",
+      "transparent": true
+    },
+    {
+      "file": "knight-stage1.webp",
+      "id": "knight-stage1",
+      "width": 288,
+      "height": 366,
+      "bytes": 39682,
+      "sha256": "73885008241c3cb2a4e1346e99ae27e9ab1327fa26a1d7fd7296d9a6b698a307",
+      "transparent": true
+    },
+    {
+      "file": "knight-stage2.webp",
+      "id": "knight-stage2",
+      "width": 282,
+      "height": 394,
+      "bytes": 44094,
+      "sha256": "3b650faf64d7a4bef5547517cc524105144c37edf2307638c28f47ae57c51ca5",
+      "transparent": true
+    },
+    {
+      "file": "mage-stage1.webp",
+      "id": "mage-stage1",
+      "width": 288,
+      "height": 374,
+      "bytes": 47220,
+      "sha256": "8202fd24e43cd60561df38c07905bd57084a860d53140dbc24a4c527103389e3",
+      "transparent": true
+    },
+    {
+      "file": "mage-stage2.webp",
+      "id": "mage-stage2",
+      "width": 276,
+      "height": 394,
+      "bytes": 53702,
+      "sha256": "2e8b3f23bfd1eebf3314d94544dd6b0be4b37c69112e362276995000759db6a0",
+      "transparent": true
+    }
+  ]
+}
