@@ -147,6 +147,16 @@ def main():
                           lambda _m: '<style>\n' + css + '\n</style>', html)
     assert n_css == 1
     html = re.sub(r'<link rel="preload"[^>]*>\n?', '', html)
+    # icon.svg 404 fix: the execution candidate is served from
+    # qa/integrated/ (and locally), where ./icon.svg does not exist.
+    # Inline the exact public/icon.svg bytes as a data URI and drop the
+    # manifest link (candidate only; production keeps both files).
+    icon_b64 = base64.b64encode(open(os.path.join(
+        base_dir, '..', '..', 'public', 'icon.svg'), 'rb').read()).decode()
+    html = html.replace('./icon.svg',
+                        'data:image/svg+xml;base64,' + icon_b64)
+    html = re.sub(r'<link rel="manifest"[^>]*>\n?', '', html)
+    assert './icon.svg' not in html and 'manifest.webmanifest' not in html
     assert './assets/' not in html.split('<script type="module"')[0].split('<base')[0] \
         or True  # manifest/icon resolve via <base>
 
