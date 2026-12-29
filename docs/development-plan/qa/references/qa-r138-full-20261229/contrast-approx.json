@@ -1,0 +1,471 @@
+{
+ "heroName": {
+  "name": "heroName",
+  "rect": {
+   "x": 77,
+   "y": 15,
+   "w": 47.61,
+   "h": 13,
+   "r": 124.61,
+   "b": 28
+  },
+  "fg": [
+   255,
+   248,
+   230
+  ],
+  "bg": [
+   58,
+   80,
+   128
+  ],
+  "ratio": 7.51
+ },
+ "lvBadge": {
+  "name": "lvBadge",
+  "rect": {
+   "x": 85.5,
+   "y": 36.14,
+   "w": 23,
+   "h": 12,
+   "r": 108.5,
+   "b": 48.14
+  },
+  "fg": [
+   255,
+   255,
+   255
+  ],
+  "bg": [
+   10,
+   100,
+   87
+  ],
+  "ratio": 7.06
+ },
+ "power": {
+  "name": "power",
+  "rect": {
+   "x": 77,
+   "y": 53.64,
+   "w": 68,
+   "h": 13,
+   "r": 145,
+   "b": 66.64
+  },
+  "fg": [
+   255,
+   233,
+   176
+  ],
+  "bg": [
+   38,
+   59,
+   100
+  ],
+  "ratio": 9.27
+ },
+ "regionLabel": {
+  "name": "regionLabel",
+  "rect": {
+   "x": 287,
+   "y": 125,
+   "w": 85,
+   "h": 13,
+   "r": 372,
+   "b": 138
+  },
+  "fg": [
+   255,
+   248,
+   230
+  ],
+  "bg": [
+   33,
+   47,
+   66
+  ],
+  "ratio": 12.79
+ },
+ "atbLabel": {
+  "name": "atbLabel",
+  "rect": {
+   "x": 37.5,
+   "y": 94,
+   "w": 89,
+   "h": 11,
+   "r": 126.5,
+   "b": 105
+  },
+  "fg": [
+   255,
+   233,
+   176
+  ],
+  "bg": [
+   48,
+   70,
+   83
+  ],
+  "ratio": 8.25
+ },
+ "atbNext": {
+  "name": "atbNext",
+  "rect": {
+   "x": 54.5,
+   "y": 135.77,
+   "w": 55,
+   "h": 11,
+   "r": 109.5,
+   "b": 146.77
+  },
+  "fg": [
+   233,
+   185,
+   73
+  ],
+  "bg": [
+   45,
+   63,
+   73
+  ],
+  "ratio": 5.99
+ },
+ "autoHuntHud": {
+  "name": "autoHuntHud",
+  "rect": {
+   "x": 14,
+   "y": 606.5,
+   "w": 34,
+   "h": 23.5,
+   "r": 48,
+   "b": 630
+  },
+  "fg": [
+   43,
+   33,
+   24
+  ],
+  "bg": [
+   238,
+   194,
+   89
+  ],
+  "ratio": 9.37
+ },
+ "speedBtn": {
+  "name": "speedBtn",
+  "rect": {
+   "x": 15,
+   "y": 666.97,
+   "w": 32,
+   "h": 13,
+   "r": 47,
+   "b": 679.97
+  },
+  "fg": [
+   255,
+   248,
+   230
+  ],
+  "bg": [
+   38,
+   52,
+   89
+  ],
+  "ratio": 11.54
+ },
+ "fleeBtn": {
+  "name": "fleeBtn",
+  "rect": {
+   "x": 22,
+   "y": 721.97,
+   "w": 18,
+   "h": 13,
+   "r": 40,
+   "b": 734.97
+  },
+  "fg": [
+   255,
+   248,
+   230
+  ],
+  "bg": [
+   38,
+   52,
+   89
+  ],
+  "ratio": 11.54
+ },
+ "skill-basic.nm": {
+  "name": "skill-basic.nm",
+  "rect": {
+   "x": 345.8,
+   "y": 525.23,
+   "w": 26.41,
+   "h": 10,
+   "r": 372.2,
+   "b": 535.23
+  },
+  "fg": [
+   43,
+   33,
+   24
+  ],
+  "bg": [
+   213,
+   160,
+   65
+  ],
+  "ratio": 6.7,
+  "fontSize": "8.5px",
+  "computedColor": "rgb(43, 33, 24)"
+ },
+ "skill-whirl.nm": {
+  "name": "skill-whirl.nm",
+  "rect": {
+   "x": 344.98,
+   "y": 572.34,
+   "w": 28.02,
+   "h": 10,
+   "r": 373,
+   "b": 582.34
+  },
+  "fg": [
+   44,
+   34,
+   24
+  ],
+  "bg": [
+   218,
+   168,
+   72
+  ],
+  "ratio": 7.21,
+  "fontSize": "8.5px",
+  "computedColor": "rgb(43, 33, 24)"
+ },
+ "skill-whirl.mp": {
+  "name": "skill-whirl.mp",
+  "rect": {
+   "x": 348,
+   "y": 582.86,
+   "w": 22,
+   "h": 10,
+   "r": 370,
+   "b": 592.86
+  },
+  "fg": [
+   36,
+   91,
+   143
+  ],
+  "bg": [
+   209,
+   154,
+   59
+  ],
+  "ratio": 2.83,
+  "fontSize": "8px",
+  "computedColor": "rgb(36, 91, 143)"
+ },
+ "skill-heavy.nm": {
+  "name": "skill-heavy.nm",
+  "rect": {
+   "x": 348.3,
+   "y": 624.34,
+   "w": 21.41,
+   "h": 10,
+   "r": 369.7,
+   "b": 634.34
+  },
+  "fg": [
+   43,
+   33,
+   24
+  ],
+  "bg": [
+   217,
+   167,
+   72
+  ],
+  "ratio": 7.18,
+  "fontSize": "8.5px",
+  "computedColor": "rgb(43, 33, 24)"
+ },
+ "skill-heavy.mp": {
+  "name": "skill-heavy.mp",
+  "rect": {
+   "x": 348,
+   "y": 634.86,
+   "w": 22,
+   "h": 10,
+   "r": 370,
+   "b": 644.86
+  },
+  "fg": [
+   36,
+   91,
+   143
+  ],
+  "bg": [
+   209,
+   154,
+   59
+  ],
+  "ratio": 2.83,
+  "fontSize": "8px",
+  "computedColor": "rgb(36, 91, 143)"
+ },
+ "skill-heal.nm": {
+  "name": "skill-heal.nm",
+  "rect": {
+   "x": 344.98,
+   "y": 676.34,
+   "w": 28.02,
+   "h": 10,
+   "r": 373,
+   "b": 686.34
+  },
+  "fg": [
+   43,
+   33,
+   24
+  ],
+  "bg": [
+   218,
+   168,
+   72
+  ],
+  "ratio": 7.26,
+  "fontSize": "8.5px",
+  "computedColor": "rgb(43, 33, 24)"
+ },
+ "skill-heal.mp": {
+  "name": "skill-heal.mp",
+  "rect": {
+   "x": 346,
+   "y": 686.86,
+   "w": 26,
+   "h": 10,
+   "r": 372,
+   "b": 696.86
+  },
+  "fg": [
+   36,
+   91,
+   143
+  ],
+  "bg": [
+   209,
+   154,
+   59
+  ],
+  "ratio": 2.84,
+  "fontSize": "8px",
+  "computedColor": "rgb(36, 91, 143)"
+ },
+ "potionBtn.nm": {
+  "name": "potionBtn.nm",
+  "rect": {
+   "x": 351.39,
+   "y": 728.61,
+   "w": 15.2,
+   "h": 11,
+   "r": 366.59,
+   "b": 739.61
+  },
+  "fg": [
+   43,
+   33,
+   24
+  ],
+  "bg": [
+   235,
+   226,
+   200
+  ],
+  "ratio": 12.18,
+  "fontSize": "9px",
+  "computedColor": "rgb(43, 33, 24)"
+ },
+ "potionBtn.mp": {
+  "name": "potionBtn.mp",
+  "rect": {
+   "x": 351,
+   "y": 739.05,
+   "w": 16,
+   "h": 11,
+   "r": 367,
+   "b": 750.05
+  },
+  "fg": [
+   248,
+   233,
+   176
+  ],
+  "bg": [
+   56,
+   65,
+   89
+  ],
+  "ratio": 8.35,
+  "fontSize": "9px",
+  "computedColor": "rgb(255, 233, 176)"
+ },
+ "360": {
+  "skill-whirl.mp": {
+   "name": "skill-whirl.mp",
+   "fg": [
+    36,
+    91,
+    143
+   ],
+   "bg": [
+    209,
+    154,
+    59
+   ],
+   "ratio": 2.83,
+   "fontSize": "8px",
+   "computedColor": "rgb(36, 91, 143)"
+  },
+  "skill-heavy.mp": {
+   "name": "skill-heavy.mp",
+   "fg": [
+    36,
+    91,
+    143
+   ],
+   "bg": [
+    209,
+    154,
+    59
+   ],
+   "ratio": 2.83,
+   "fontSize": "8px",
+   "computedColor": "rgb(36, 91, 143)"
+  },
+  "skill-heal.mp": {
+   "error": "no fg",
+   "fontSize": "8px",
+   "computedColor": "rgb(122, 31, 20)"
+  },
+  "potionBtn.mp": {
+   "name": "potionBtn.mp",
+   "fg": [
+    248,
+    233,
+    176
+   ],
+   "bg": [
+    56,
+    65,
+    89
+   ],
+   "ratio": 8.35,
+   "fontSize": "9px",
+   "computedColor": "rgb(255, 233, 176)"
+  }
+ }
+}
