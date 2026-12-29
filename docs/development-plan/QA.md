@@ -104,3 +104,5 @@
 - 2026-12-29 PR #22 사용자 실기기 보스전 캡처 후속: [원본 캡처 및 전체 수정 기준](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#2026-12-29-pr-22-실기기-보스전-후속-qa). QA-021/023/029 및 기존 H02/H03/H05/H06 정렬·공통 CSS 후속. Visual FAIL/개선 TODO, 실제 재수정·전수 검증 NOT_TESTED.
 
 - 2026-12-29 PR #22 추가 실기기 [보스 조우 캡처 및 독립 재검증](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#2026-12-29-pr-22-보스-조우-후속-실기기-캡처-및-독립-재검증): QA-023/H05 필드에서 보스 이름표가 토미 몸을 가림 Visual FAIL; QA-023/H02 독립 일반전 ATB 배지·다음 차례 세로 영역 3px 중첩 FAIL; QA-029/H03 제목 상단 여백 재확인. 46×46px 및 중심축은 독립 일반전 관찰 PASS, 실기기 필수 viewport·보스전 전수 회귀 NOT_TESTED. HOLD.
+
+- PR #22 추가 사용자 지적: [하단 6메뉴 활성 금색 포커스 프레임](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#추가-사용자-지적--하단-6메뉴-활성-금색-포커스-프레임-qa-021029-ui-005006)이 공통 내비 프레임 상단으로 돌출된 상태. QA-021/029, UI-005/006 재사용. 사용자 실기기 Visual FAIL; 6탭 각각 활성 시 외곽·중심축·아이콘/글자/터치 정렬과 공통 CSS 검증 필요. 수정·전수 검증 NOT_TESTED, 승인 HOLD.
