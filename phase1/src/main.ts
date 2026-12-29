@@ -226,9 +226,12 @@ function titleStartBtn(): HTMLButtonElement | null {
 function setTitleLoading(pct: number): void {
   const btn = titleStartBtn(); if (!btn || btn.dataset.ready) return;
   const v = Math.max(0, Math.min(100, Math.round(pct)));
-  btn.disabled = true;
+  // Progress is informational only: the button stays tappable during
+  // loading and a tap queues auto-entry the moment create() finishes
+  // (pre-PR19 immediate-entry behaviour). No forced wait on the button.
+  btn.disabled = false;
   btn.style.setProperty('--load-pct', `${v}%`);
-  btn.textContent = `로딩 중… ${v}%`;
+  btn.textContent = btn.dataset.queued ? '준비되면 자동 시작' : `로딩 중… ${v}%`;
 }
 function setTitleReady(): void {
   const btn = titleStartBtn(); if (!btn) return;
@@ -240,6 +243,12 @@ function setTitleReady(): void {
   btn.textContent = '모험 시작';
   const err = document.getElementById('titleError');
   if (err) err.hidden = true;
+  // Non-essential asset packs load sequentially only after this point,
+  // so they never compete with title/essential bandwidth.
+  const w = window as unknown as { __srTitleReady?: boolean };
+  w.__srTitleReady = true;
+  window.dispatchEvent(new Event('sr:title-ready'));
+  if (btn.dataset.queued) { delete btn.dataset.queued; btn.click(); }
 }
 function setTitleError(): void {
   const btn = titleStartBtn(); if (!btn) return;
@@ -1982,30 +1991,16 @@ class GameScene extends Phaser.Scene {
       else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
       window.setTimeout(() => { void loadBAssetPack('core'); }, 1500);
     };
-    // Fast path: essential pack was preloaded+decoded from boot in
-    // parallel; if every essential img already has real art, enable entry
-    // synchronously in create() before the first-render longtask.
-    const essentialImgs = [...document.querySelectorAll<HTMLImageElement>(
-      '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
-    if (essentialImgs.length > 0 && essentialImgs.every(i => i.complete && i.naturalWidth > 1)) {
-      finishTitleReady();
-    } else void (async () => {
-      // Essential gate (no timeout bypass): entry only after core pack
-      // applied AND every essential HUD/nav/currency img decoded with
-      // real art (naturalWidth>1). Failure shows retry, never white boxes.
-      for (let attempt = 0; attempt < 3; attempt++) {
-        performance.mark('sr:essential-wait'); try { await loadBAssetPack('core-essential'); } catch { /* retry below */ }
-        performance.mark('sr:essential-loaded'); this.refreshPotionBtn(); this.refreshHud();
-        const imgs = [...document.querySelectorAll<HTMLImageElement>(
-          '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
-        performance.mark('sr:essential-decode-start'); await Promise.all([...new Map(imgs.filter(i => !(i.complete && i.naturalWidth > 1)).map(i => [i.src, i])).values()].map(i => i.decode().catch(() => undefined)));
-        performance.mark('sr:essential-decode-done'); const missing = imgs.filter(i => !(i.complete && i.naturalWidth > 1));
-        if (imgs.length > 0 && missing.length === 0) { finishTitleReady(); return; }
-        await new Promise(r => window.setTimeout(r, 1000 * (attempt + 1)));
-      }
-      titleLoadFailures += 1;
-      setTitleError();
-    })();
+    // Essential HUD art (core-1..5) started downloading at boot in
+    // parallel and swaps in on arrival (applyBAssetDom). Entry is NOT
+    // gated on its decode: the no-timeout essential gate added for the
+    // white-box fix made title ready wait for ~3MB of packs competing
+    // with background downloads (31s at 4Mbps). Placeholders are
+    // transparent (opacity:0), never white boxes.
+    void loadBAssetPack('core-essential').then(() => {
+      this.refreshPotionBtn(); this.refreshHud();
+    });
+    finishTitleReady();
     if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
     // QA / debug handle: dev build, or localhost with ?qa=1 only (QA-005).
     const qaEnabled = import.meta.env.DEV || IS_QA
