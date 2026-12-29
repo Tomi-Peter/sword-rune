@@ -45,7 +45,12 @@ const packPromises = new Map<string, Promise<boolean>>();
 export function bPackCandidates(file: string): string[] {
   const qa = /(^|\/)qa(\/|$)/.test(location.pathname);
   const local = new URL(`assets-b/${file}?v=130`, location.href).href;
-  return qa ? [`../assets-b/${file}?v=130`, local] : [`assets-b/${file}?v=130`, local];
+  if (!qa) return [local];
+  // Absolute URLs only: a relative ../assets-b resolves against the
+  // document <base> (production root) and escapes /sword-rune/ entirely.
+  const prod = new URL(`../assets-b/${file}?v=130`, location.href).href;
+  // QA-only packs (core-11/12 staff/bow) ship under qa/assets-b/.
+  return /^core-1[12]\.js$/.test(file) ? [local, prod] : [prod, local];
 }
 const loadedPackFiles = new Set<string>();
 export function loadBAssetPack(name: string): Promise<boolean> {
