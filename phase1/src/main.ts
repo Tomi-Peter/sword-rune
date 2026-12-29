@@ -1961,7 +1961,7 @@ class GameScene extends Phaser.Scene {
     setTitleReady();
     // Perf: B-asset packs start only now so they never compete with the
     // critical title bundle/images for bandwidth or main-thread parse.
-    void loadBAssetPack('core');
+    void loadBAssetPack('core').then(() => { this.refreshPotionBtn(); this.refreshHud(); });
     this.loadRegionEnemies(this.lastRegionId);
     this.loadDeferredTextures();
     const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
@@ -2353,6 +2353,8 @@ class GameScene extends Phaser.Scene {
     const pUrl = bPotionIconUrl(id);
     const pIcon = pUrl.length > 200 ? `<img src="${pUrl}" data-b-asset="potion:${id}" alt="" draggable="false">` : this.potionIconSvg(id);
     b.innerHTML = `<span class="ic potionQuickIc">${pIcon}</span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
+    const pImg = b.querySelector<HTMLImageElement>('.potionQuickIc img');
+    if (pImg) pImg.onerror = () => { pImg.outerHTML = this.potionIconSvg(id); };
     b.disabled = this.potionCount(id) <= 0;
     b.setAttribute('aria-label', `${def.name} ${this.potionCount(id)}개 보유, 눌러서 사용`);
   }
@@ -2437,7 +2439,7 @@ class GameScene extends Phaser.Scene {
     const localName = region.id === 'meadow'
       ? (this.hero.x > 1020 && this.hero.y < 1120 ? '등대 유적' : this.hero.y < 1080 ? '새벽 마을' : '새벽 초원')
       : region.name;
-    $('regionLabel').textContent = `${localName} · 권장 ${regionLevelRange(region.recommendedLevel, region.rangeLabel)}`;
+    $('regionLabel').textContent = `${localName} · ${regionLevelRange(region.recommendedLevel, region.rangeLabel)}`;
   }
   // QA-032: 'panel' = full-height management menu, 'dialog' = short
   // content-height result/confirm popup (never full screen).
