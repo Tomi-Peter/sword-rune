@@ -117,3 +117,5 @@
 - PR #22 추가 [보스 조우 및 독립 QA](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#2026-12-29-pr-22-보스-조우-후속-실기기-캡처-및-독립-재검증): H05 탐험 중 보스 이름표가 토미를 가리는 실기기 Visual FAIL, H02 ATB 순번 배지/다음 차례 3px 영역 겹침 독립 FAIL. H03 프로필 상단 여백 재확인. 기존 UI-005 및 QA-023/029 소유 유지; 수정/전수 재검증 TODO, 승인 HOLD.
 
 - PR #22 추가 사용자 지적: [하단 6메뉴 활성 금색 포커스 프레임](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#추가-사용자-지적--하단-6메뉴-활성-금색-포커스-프레임-qa-021029-ui-005006)이 공통 내비 프레임 상단으로 돌출된 상태. QA-021/029, UI-005/006 재사용. 사용자 실기기 Visual FAIL; 6탭 각각 활성 시 외곽·중심축·아이콘/글자/터치 정렬과 공통 CSS 검증 필요. 수정·전수 검증 NOT_TESTED, 승인 HOLD.
+
+- 2026-12-30 UI-002/004/006 후속: [v6 사용자 확정 요청 및 시안 승인 대기](https://github.com/Tomi-Peter/sword-rune/blob/984bda3e7ad75d6b278edfd2750313bd07b5b80a/docs/development-plan/UI_REDESIGN_EXECUTION_PLAN_20261229.md). 3개 동료 독립 행 및 강화 예측, 가방 우측 6px 여유, 도전 무스크롤, 모달 이중 테두리 제거. 시안 브라우저 검증 완료, 실제 구현·전수 및 실기기 NOT_TESTED; 승인 전 적용 금지. 기존 QA 이력 보존.
