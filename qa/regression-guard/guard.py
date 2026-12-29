@@ -326,10 +326,10 @@ def run_browser(url,out,sha,published=False,runtime_sha=None):
                         else: inspect_image(page,sel,page.locator(sel).count(),errs)
                 def open_bag():
                     page.evaluate("""() => { const g=window.__game; if(!g) return;
-                      const inv=[...(g.state().inventory||[])];
+                      const inv=[...(g.state().items||[])];
                       for(const d of ['staff1','bow1']) if(!inv.some(i=>i.defId===d))
                         inv.push({uid:'guard-'+d,defId:d,plus:0,optAtk:0,optDef:0,optHp:0});
-                      g.grant({inventory:inv}); }""")
+                      g.grant({items:inv}); }""")
                     modal(page,"bag"); page.wait_for_timeout(600)
                 screen("bag",open_bag,check_bag)
                 for menu in ("party","quest","settings"):
