@@ -63,3 +63,19 @@
 - 회귀: tsc PASS, Vite build(r138) PASS, 단위 108/108 PASS(저장 호환 포함).
 - 증거: font-hud-qa.json, bag-title-qa.json, boss-qa.json, bag-title700-*.png, boss-hit-360x674.png, boss-battle-360x674.webm, fontfix-*.png.
 - NOT_TESTED: 실기기, ChatGPT 재검증, Design Freeze, Actions, 공개 URL 브라우저 직접(샌드박스 터널 차단). 승인 전 병합·배포 금지.
+
+## 구조 리팩토링 (2026-12-29, 근본 원인 FAIL 후속)
+### 근본 원인
+- index.html 인라인 <style> 68블록(head 4 + body 64)이 소스·빌드·실행 HTML 3곳에서 따로 덮어써져 수정이 반영 안 된 것처럼 보임. 중복 규칙 38건, !important 잔존.
+- HUD 프로필/공격순서가 각각 fixed 고정 좌표라 서로의 높이 변화를 모름.
+- Canvas 이름표 충돌 검사가 히어로/동료/타 이름표만 보고 HUD(DOM)를 모름.
+- 코어 B-asset 팩이 타이틀 ready 이후 로드돼 진입 직후 흰 박스 노출. execution.html 로더 __SHA__ 미치환 가능.
+### 수정 구조
+- CSS 통합: 인라인 68블록 → src/app-base.css(head 순서) + src/app.css(body 순서, character-g3/common-ui 뒤) 단일 소스, index.html <style> 0개, dist <style> 0개. 정확 중복 규칙 38건 제거. 공통 토큰 --sr-hud-edge/gap/safe-x/safe-y/profile-w/h/atb-w 추가, 최종 권한 블록이 토큰 참조.
+- HUD 상대 레이아웃: #hudLeft flex column(프로필 → 공격 순서 바로 아래, gap 토큰), safe-area는 컬럼에만. 프로필 내부 안전영역 padding 토큰, 토미·검사 11px/600 유지. 전투 표시 body.in-battle 클래스 토글.
+- Canvas 충돌: hudWorldBoxes()가 profile/atbWrap/topRight/battleBtns/battleLeft/nav DOM rect를 월드 좌표로 변환해 이름표 배치 금지구역에 추가, refreshBattleUi(0.1s)마다 재배치.
+- 로딩: 필수 코어 팩 로드+decode 완료 후 타이틀 ready(8s/3s 타임아웃 폴백), 미도착 placeholder opacity:0(.b-loaded 시 표시)이라 흰 박스 노출 없음. build_execution_integrated.py는 40자 SHA 필수 + __SHA__ 등 플레이스홀더 잔존 시 빌드 실패.
+### 검증 (디자인 QA / 기능 QA 분리)
+- 디자인: 360x674/360x730/390x844 dist 실빌드 캡처 refactor-title/adventure/battle-*.png, 보스전 영상 refactor-boss-360x674.webm. 토미·검사 11px/600 프로필 내부, 공격순서 프로필 아래 gap 7px, nav y 동일, weights {400,600,700}, overflowX 0, styleBlocks 0.
+- 기능: tsc PASS, Vite build(r138) PASS, 단위 108/108. 보스전 12샘플 x 3해상도 이름표 히어로 겹침 0, HUD 겹침 0. 흰 placeholder 0, B-asset 적용 18개. page error 0. 로컬 ready 8.7~12.1s(코어 팩 5.7MB 로컬 라우팅 기준, 실네트워크 아님).
+- NOT_TESTED: 실기기 Chrome/삼성 인터넷, 공개 QA URL 최신 후보 반영(현재 QA URL은 이전 후보), ChatGPT 재검증, Actions. 최종 승인 전 병합·운영 배포 금지.

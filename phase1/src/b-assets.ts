@@ -90,7 +90,7 @@ export function loadBAssetPackHead(name: string): Promise<boolean> {
 export function applyBAssetDom(): void {
   document.querySelectorAll<HTMLImageElement>('[data-b-asset]').forEach((img) => {
     const data = bAssetData(img.dataset.bAsset ?? '');
-    if (data) img.src = data;
+    if (data) { img.src = data; const done = () => img.classList.add('b-loaded'); if (img.complete && img.naturalWidth > 1) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); } }
   });
   const vars: Record<string, string> = {
     '--b-button-cream': 'hud-component:button_cream',

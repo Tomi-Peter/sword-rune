@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
+import './app-base.css';
 import './character-g3.css';
 import './common-ui.css';
+import './app.css';
 import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
 // Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
 // idle after title ready / on first skill-panel open, not in the boot bundle.
@@ -1962,11 +1964,26 @@ class GameScene extends Phaser.Scene {
     this.refreshClassVisual();
     this.checkIdleSettlement();
     $('loading').style.display = 'none';
-    performance.mark('sr:title-ready');
-    setTitleReady();
-    // Perf: B-asset packs start only now so they never compete with the
-    // critical title bundle/images for bandwidth or main-thread parse.
-    void loadBAssetPack('core').then(() => { this.refreshPotionBtn(); this.refreshHud(); });
+    // Essential-art gate: core HUD/menu B-assets must load AND decode
+    // before entry is offered, so no white placeholder boxes appear in
+    // the first seconds of play. Non-essential packs stay lazy below.
+    // A slow/failed core pack never hangs entry: placeholders remain
+    // opacity:0 (img[data-b-asset]:not(.b-loaded)) instead of white.
+    setTitleLoading(96);
+    void (async () => {
+      try {
+        await Promise.race([loadBAssetPack('core'),
+          new Promise(r => window.setTimeout(r, 8000))]);
+        this.refreshPotionBtn(); this.refreshHud();
+        const imgs = [...document.querySelectorAll<HTMLImageElement>(
+          '#profile img, #topRight img, #nav img')];
+        await Promise.race([
+          Promise.all(imgs.map(i => i.decode().catch(() => undefined))),
+          new Promise(r => window.setTimeout(r, 3000))]);
+      } catch { /* entry still allowed; placeholders stay hidden */ }
+      performance.mark('sr:title-ready');
+      setTitleReady();
+    })();
     this.loadRegionEnemies(this.lastRegionId);
     this.loadDeferredTextures();
     const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
@@ -5265,7 +5282,7 @@ class GameScene extends Phaser.Scene {
     this.pet.setVisible(false);
     this.cooldowns = {}; this.acting = false;
     this.heroStatsCache = this.stats();
-    $('battleUi').style.display = 'block';
+    $('battleUi').style.display = 'block'; document.body.classList.add('in-battle');
     $('questChip').style.display = 'none';
     $('interactBtn').style.display = 'none';
     this.heroAnimState = ''; this.heroAnim('idle');
@@ -5370,12 +5387,32 @@ class GameScene extends Phaser.Scene {
   // R03: choose each foe nameplate row so its box overlaps neither the
   // hero, allies, nor another foe nameplate. Rows are offsets from the
   // feet anchor; the HP bar follows the chosen row in refreshBattleUi.
+  hudWorldBoxes(): Array<{ x: number; y: number; w: number; h: number }> {
+    const view = this.cameras.main.worldView;
+    if (!view.width || !window.innerWidth) return [];
+    const sx = view.width / window.innerWidth;
+    const sy = view.height / Math.max(1, window.innerHeight);
+    const boxes: Array<{ x: number; y: number; w: number; h: number }> = [];
+    for (const id of ['profile', 'atbWrap', 'topRight', 'battleBtns', 'battleLeft', 'nav']) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) continue;
+      boxes.push({ x: view.x + r.left * sx, y: view.y + r.top * sy,
+        w: r.width * sx, h: r.height * sy });
+    }
+    return boxes;
+  }
   foeLabelY(f: Foe): number { return f.homeY - (f.def.boss ? 132 : 72) + (f.labelDy ?? 0); }
   layoutBattleLabels(): void {
     type Box = { x: number; y: number; w: number; h: number };
     const placed: Box[] = [
       { x: this.hero.x - 34, y: this.hero.y - 74, w: 68, h: 104 },
       ...this.allies.map(a => ({ x: a.homeX - 30, y: a.homeY + 4, w: 60, h: 36 })),
+      // HUD no-entry zones: DOM rects (profile, attack-order panel,
+      // minimap/currency, battle buttons, bottom nav) converted to
+      // world coordinates so nameplates never slide under the HUD.
+      ...this.hudWorldBoxes(),
     ];
     const rows = [0, -30, 30, -60, 60];
     for (const f of this.foes) {
@@ -5432,6 +5469,7 @@ class GameScene extends Phaser.Scene {
       this.heroBar.fillStyle(0x3ddc6e, 1);
       this.heroBar.fillRect(-bw / 2 + 1, 30, (bw - 2) * Math.max(0, Math.min(1, this.save.hp / st.maxHp)), 6);
     }
+    this.layoutBattleLabels();
     const track = $('atbTrack');
     const w = track.clientWidth || 300;
     const heroIcon = $('atb-hero');
@@ -6022,7 +6060,7 @@ class GameScene extends Phaser.Scene {
     this.foes = []; this.inBattle = false; this.acting = false;
     this.refreshFollowers(); // QA-034: field sprites rebuilt once from saved party
     this.pet.setVisible(this.petVisible());
-    $('battleUi').style.display = 'none';
+    $('battleUi').style.display = 'none'; document.body.classList.remove('in-battle');
     $('questChip').style.display = 'block';
     this.cameras.main.zoomTo(1, 450);
     this.cameras.main.setFollowOffset(0, 0);

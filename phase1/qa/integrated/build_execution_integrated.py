@@ -55,7 +55,8 @@ def unhash(name):
 
 
 def main():
-    sha = sys.argv[1] if len(sys.argv) > 1 else '__SHA__'
+    sha = sys.argv[1] if len(sys.argv) > 1 else ''
+    assert re.fullmatch(r'[0-9a-f]{40}', sha), 'usage: build_execution_integrated.py <40-char commit sha with packs+parts pushed>'; assert '__SHA__' not in sha
 
     main_path = glob.glob(os.path.join(dist_assets, 'index-*.js'))[0]
     skill_path = glob.glob(os.path.join(dist_assets, 'skill-icons-*.js'))[0]
@@ -162,6 +163,7 @@ def main():
                           lambda _m: loader, html)
     assert n_mod == 1, n_mod
     assert 'cdn.jsdelivr.net/gh/Tomi-Peter' not in html
+    assert '__SHA__' not in html and '__PACKS__' not in html and '__N_MAIN__' not in html and '__N_SKILL__' not in html, 'unsubstituted loader placeholder'
     open(os.path.join(base_dir, 'execution.html'), 'w').write(html)
     print(f'main parts {n_main}, skill parts {n_skill}, packs {len(packs)}, '
           f'html bytes {len(html)}, sha {sha}')
