@@ -167,3 +167,20 @@ Tomi 승인 요청 항목: 공통 규격 실측/확정, 6탭 모험→도전 IA,
 - 기존 후보 f3a16cdf의 domain.ts scaledMonsterStats/regionLevelCap 및 data.ts REGIONS, 기존 expRateForLevelGap을 확인했다. 기존 지역별 레벨 상한 및 저레벨 경험치 페널티를 보존한다. 현재 대비 전직 공격·방어·HP·MP 보정의 차이는 1차 1.25/1.15≈+8.7%, 2차 1.625/1.357≈+19.7%(동일 레벨·장비·스킬·반올림 전).
 - 제안: Lv.1~49 몬스터 기존 유지. Lv.50 룬 협곡 이후와 Lv.100 달빛 성채 이후 적군, 정예·보스 중심으로 난이도 분석. 플레이어 전직 상태에 따라 적 HP/공격/방어를 자동으로 동배수 상향하지 않는다. 이전 지역으로 돌아갔을 때 전직 성장 체감·저레벨 보상 제한을 모두 유지한다.
 - 4직업 각각 Lv.49/50/99/100 및 120~200 주요 구간, 동일 장비/스킬·동료 조건과 현실적인 장비 차이를 분리해 전직 전후 TTK/생존율/포션 소모/시간당 골드·경험치/오프라인 자동사냥 시뮬레이션. 일반/정예/보스, 시련의 탑·보스 러시 등 도전 모드별 결과 분리. 전직 미완료 캐릭터 및 기존 세이브 진입 불가/진행 정체 방지. 실제 측정 후 필요한 적군·경제 수치만 제안·사용자 승인; 기존 몬스터 스탯/보상/밸런스는 그 전까지 변경 금지. 실제 QA NOT_TESTED.
+
+#### §9 후속 최종 검토 시안 v3 — 전직 외형·컴팩트 레이아웃 (2026-12-29)
+- 고정 후보 `c8c78484ba9f556cce13ef57f2a1ecad96eb09ed`, [전 메뉴 리뷰](https://raw.githack.com/Tomi-Peter/sword-rune/c8c78484ba9f556cce13ef57f2a1ecad96eb09ed/docs/development-plan/references/ui-redesign-v1/review.html) · [기본/1차/2차 12종 전직 외형 비교](https://raw.githack.com/Tomi-Peter/sword-rune/c8c78484ba9f556cce13ef57f2a1ecad96eb09ed/docs/development-plan/references/ui-redesign-v1/promotion-gallery.html) · [원본 CSS/JS 및 에셋](https://github.com/Tomi-Peter/sword-rune/tree/c8c78484ba9f556cce13ef57f2a1ecad96eb09ed/docs/development-plan/references/ui-redesign-v1) · [전직 이미지 manifest](https://github.com/Tomi-Peter/sword-rune/blob/c8c78484ba9f556cce13ef57f2a1ecad96eb09ed/docs/development-plan/references/ui-redesign-v1/promotion-art/manifest.json).
+- 4직업 기본 여성 캐릭터 원본 유지. ChatGPT 신규 1/2차 8종 투명 WebP, 356,942B, 276~288×359~394px, 개별 SHA256/바이트/크기 manifest, Git blob 8개 로컬 해시 일치; 브라우저 8/8 정상 표시 및 갤러리 12/12 디코딩. 시안 정적 아트로 게임 texture ID/전투·애니메이션/남성 외형/실제 성능 매핑은 미승인·NOT_TESTED. 기존 474개 경량 패키지·기존 에셋 ID는 변경하지 않았다. 새 8개는 진입·해금에 따라 로딩하고 필수 타이틀/HUD 번들을 늘리지 않는 방향으로 설계한다.
+- 독립 브라우저 모바일 CSS viewport 실측(정적 시안, 실제 게임 아님):
+
+| CSS viewport | 캐릭터 body 추가 스크롤 | 직업·전직 body 추가 스크롤 | 선택형 빌드 pop-body 추가 스크롤 | 스킬 설명 rect |
+|---|---:|---:|---:|---:|
+| 360×674 | 0px (382/382) | 0px (382/382) | 0px (274/274) | 62.69px |
+| 360×730 | 0px (438/438) | 0px (438/438) | 0px (274/274) | 62.69px |
+| 390×844 | 0px (552/552) | 0px (552/552) | 0px (274/274) | 62.69px |
+| 320×568 | 66px (342/276) | 128px (404/276) | 0px (274/274) | 62.69px |
+
+- v2 360×674 기준 캐릭터 118/직업·전직 146px 추가 스크롤, 스킬 설명 96px. v3에서 기존 스킬 노드 30개·내부 트리 전체 1230px 유지(중간 후보 실측), 설명 축소·터치 영역 유지. 320×568 극소형에서는 접근 가능한 스크롤 유지; 9뷰포트 전수와 실제 게임 기능/세이브/전직·적군 밸런스/117회귀 및 실기기 NOT_TESTED. 사용자 요구가 최소화이지 가독성·터치 훼손이 아니므로 정상 스크롤을 강제로 숨기지 않는다.
+- 기존 가방 커스텀 드롭다운 8옵션(실제 브라우저 높이 최소 44px, 이미지 8/8), 무기 분류 시 지팡이·활·검 5개 fixture 항목 표시, 정렬 전환 실측(중간 후보). 네이티브 select 대체 금지. 실제 게임 데이터 연결은 Muse 작업.
+- 직업 카드 단계 선택 시 승인된 1.25/1.30 배수·치명/속도 반영, 단일 CP 공식 예시(캐릭터 목업 HP값을 기존 3,519 CP와 맞춘 예시 조정) 사용. UI에 ‘예시’ 표시; 실제 스탯·골드 변경 미연결. 기존 직업별 차이, 기존 저장, 기존 장착과 스킬 데이터 유지. 실제 적용 및 적군·경제 밸런스 분석은 별도 테스트/승인 대상.
+- DESIGN_REVIEW_PENDING / GAME_IMPLEMENTATION_NOT_STARTED. Tomi의 전직 외형 및 v3 화면별 승인 전 Muse 구현 금지. 기존 가방/필드·전투 승인 기록 보존. PR #22/#25 및 운영/공개 QA 배포·Baseline·보호 정책 미변경.
