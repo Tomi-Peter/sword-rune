@@ -47,3 +47,24 @@ Muse는 작업 시작마다 최신 main의 AGENTS.md와 해당 작업의 [DESIGN
 - 신규 유료 서비스, 기존 시스템 전면 교체, 대규모 범위 변경은 Tomi 승인 후 진행.
 
 다른 브랜치에서 작업 중이면 git fetch origin main 후 git show origin/main:AGENTS.md 및 각 문서 경로를 읽어 기준을 확보하라. 문서의 이용 순서는 docs/development-plan/README.md를 참조한다.
+
+## 저장소 전역 회귀 방지 계약 (Tomi 지시, 2026-12-29)
+
+**모든 브랜치·Phase·작업·에이전트에 적용한다.** 개별 PR만의 규칙이 아니다. 최신 main 계약을 기준으로 develop 및 작업 브랜치에 적용한다. 기존 Design Freeze, 역할 분리, 승인 수치, 기존 기능·저장 데이터 및 단계별 승인 절차는 유지한다.
+
+### 회귀 예방 및 검증
+- 작업 전 최신 main의 AGENTS.md, 승인 기준 SHA/원본 에셋, 공통 CSS 및 화면별 규격, 실제 운영/QA 버전을 확인한다. 허용 범위 및 영향받는 기존 화면/기능을 기록하고 승인 없는 화면·기능·에셋 변경을 금지한다.
+- 모든 게임 코드·CSS·에셋·빌드·로더·저장 구조 변경 PR은 기존 build/unit/통합/저장 호환성과 실제 렌더링 검증을 함께 실행한다. 타이틀, 필드/HUD·일반전·보스전, 캐릭터(능력치·4직업×3전직·통합 스킬 30개), 가방(장비 86개 매핑/물약/긴 이름·가득 찬 상태), 동료, 퀘스트, 설정·독립 패치 내역, 지도·팝업을 포함한다. 신규 화면/기능은 검증 목록을 확장하며 기존 검사 삭제 금지.
+- 사용자 실측 360×674, 360×730 및 기존 7뷰포트(총 9)를 유지한다. 현재 자동 브라우저 117조합(9×13), 선행조건 148건 등 기존 검증 범위를 축소하지 않는다. 실제 원본 에셋 디코딩·가시성·의미·매핑, 화폐·전직 이미지·지팡이/활 임시 에셋 재발, computed CSS·폰트·배치·버튼 잘림/겹침·터치·스크롤·cold/warm/4Mbps 로딩, 보스전·기존 save를 확인한다. 실기기/동적 상태/독립 QA는 자동 검사로 대체하지 않는다.
+- 사용자 승인된 golden/Design Freeze 및 승인 원본을 고정하고, 미승인/고장 후보를 기준으로 채택하지 않는다. 검증기·기준·허용치·검사 범위 무단 변경/완화/삭제, 1×1·흰색·투명 placeholder나 텍스트/임시 그래픽으로 원본 대체, CSS opacity 등으로 오류 숨김, 실패를 PASS로 바꾸는 행위를 금지한다.
+- **기존 정상 화면/기능 하나라도 회귀하면 전체 FAIL/HOLD.** 필수 검증 누락은 NOT_TESTED/HOLD. 단위 테스트 PASS만으로 시각 QA·실기기·통합/배포 완료를 주장하지 않는다.
+
+### 동일 후보·공개 QA 공급망
+- 테스트한 소스 전체 SHA, 빌드/패키징 SHA, 런타임 SHA, 패키지 index.html SHA256 및 승인 자산 해시를 검증 증거로 기록하고, 실제 공개 QA manifest/로더 pin/런타임 표시/응답 바이트와 대조한다. 검사 대상과 공개 QA 후보가 다르거나 테스트 중 변경되면 결과 무효 및 HOLD. 다른 브랜치/로컬 mock PASS 재사용 금지.
+- 로컬 preview에 대한 에셋 보충은 진단으로만 구분한다. 실제 공개 QA URL 검증에서 운영 에셋 보충 라우팅, 응답 가로채기, Service Worker 차단 등으로 오류를 숨기지 않는다. 정상 URL cold/warm 및 이전 캐시 업데이트 경로, QA 저장 namespace 격리 확인. 기존 저장 데이터 삭제로 회귀 해결 주장 금지.
+- 초기 구현/검증 상세: [PR #25](https://github.com/Tomi-Peter/sword-rune/pull/25), [실기기 회귀 RG-01~05 및 공개 QA 검증](https://github.com/Tomi-Peter/sword-rune/blob/286c79aec0b4e55cae2bc68eeea46ebad9574931/qa/regression-guard/QA_REGRESSION_20261229.md), [PR #22](https://github.com/Tomi-Peter/sword-rune/pull/22). 이후 모든 개발 작업에도 적용한다.
+
+### GitHub 강제 게이트·승인
+- 게임 개발은 승인된 작업 브랜치 → PR → 동일 후보 build/unit, mobile regression, 공개 QA 증거, 독립 QA/실기기 → Tomi 통합 승인 → 통합 후보 재검증 → 별도 운영 배포 승인 순서를 지킨다. HEAD/merge SHA 변경 시 새 후보를 재검증한다.
+- 검증기와 워크플로는 개발 루트 qa/regression-guard 및 .github/workflows에 공통 유지한다. 체크 이름 및 최초 정상 실행, golden 승인 이후 Tomi의 별도 승인으로 GitHub Ruleset/branch protection 필수 검사·PR 필수·직접 push 및 bypass 제한·최신 기준 재검증을 활성화한다. 기준/검증기/보호 설정 변경 역시 별도 승인 필요. 문서 등록 자체는 보호 활성화, baseline 확정, 병합, 검증 완료 또는 QA/운영 배포 승인이 아니다.
+- 보고: 실제 후보 SHA·QA URL, 화면별/기능별 PASS/FAIL/NOT_TESTED, 승인 원본과 후보 캡처/영상·Actions 링크·성능·저장 전후 및 실패 원인. 회귀는 즉시 전체 HOLD하고 원인 분석·최소 수정·전체 재검증을 수행한다.
