@@ -87,3 +87,12 @@
 - 로컬 헤드리스 360x674: ready 11.0s→2.07s, 재접속 1.90s, 흰/투명 placeholder 프레임 0, 전 메뉴(캐릭터·가방·동료·퀘스트·설정) broken 0·hiddenArt 0·overflowX 0, tsc/build PASS, 단위 108/108.
 - NOT_TESTED: 실기기 Chrome/삼성 인터넷, 보스전 동적, Actions, PR25 baseline 승인(PENDING_APPROVAL, 승인자 결정 필요). 병합·운영 배포 금지.
 - 증거: class-perf-qa.json, qa_class_perf.py, classperf-class-*.png, classperf-menu-*.png, currency-crop.png
+
+## 감사 후속 수정 (2026-12-29, PR22/25/18)
+- 지팡이·활: PR18 이식 — staff1=weapon_sprout_staff, bow1=weapon_wind_bow, core-11/12 팩(sha256 6d602701…/a06c46ce…), 스케일 1.15/1.08, make_b_asset_packs 무기 추가 검증(65), 테스트 전 장비 매핑. 임시 SVG 재등장 차단.
+- 화폐 재생성: refreshHud가 goldPill innerHTML을 매번 파괴하던 구조 제거. 아이콘 노드 1회 생성·금액 텍스트만 갱신.
+- 전직 버튼: class 본문 스크롤 + advBtnRow sticky bottom (360x674 잘림 수정).
+- SW 분리: 운영 sw.js가 /qa/ 미개입·QA 캐시 미삭제, QA는 prod 컨트롤러 해제+1회 리로드 후 qa-sw(scope ./)만 등록.
+- QA 헤드 일치: window.__SR_BUILD__.commit 노출, guard가 served_sha==candidate 검사. 팩 경로는 QA에서 ../assets-b/ 우선 + qa/assets-b/ 폴백(core-11/12).
+- guard 보강(PR25): served SHA, 화폐 재생성 노드 유지, 가방 지팡이·활 등록 아이콘, 전직 버튼 기하/히트, SW 수동 항목, assets-b 대체 기록.
+- NOT_TESTED: 실기기 Chrome/삼성, Actions, baseline 승인(PENDING_APPROVAL 유지). 병합·운영 배포 금지.

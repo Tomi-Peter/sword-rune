@@ -428,6 +428,8 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
 // two stores; a stale tab detects a newer revision before writing and adopts
 // it instead of overwriting (no rollback). IDB writes are transaction-tracked.
 const IS_QA = __QA_BUILD__ || /(^|\/)qa(\/|$)/.test(location.pathname);
+(window as unknown as { __SR_BUILD__?: unknown }).__SR_BUILD__ =
+  { commit: __BUILD_COMMIT__, qa: IS_QA, patch: currentPatchVersion() };
 const LS_KEY = IS_QA ? 'sword-rune-qa-save-v1' : 'sword-rune-save-v1';
 const TAB_ID = `tab-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 let lastIdbWrite: Promise<boolean> = Promise.resolve(true);
@@ -2345,8 +2347,10 @@ class GameScene extends Phaser.Scene {
     if (!def) return this.bEmptyArt();
     const frame = frameOverride ?? GRADE_B_FRAME[def.grade] ?? 'slate';
     const icon = ITEM_B_ICON[defId];
+    const iconScale = defId === 'staff1' ? ' bAssetIcon--staff'
+      : defId === 'bow1' ? ' bAssetIcon--bow' : '';
     const inner = icon
-      ? `<img class="bAssetIcon" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
+      ? `<img class="bAssetIcon${iconScale}" data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
       : `<span class="bAssetIcon bAssetSvg">${this.itemIconSvg(def.slot, def.id)}</span>`;
     return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl(frame)}" alt="" draggable="false">${inner}</span>`;
   }
@@ -2405,8 +2409,17 @@ class GameScene extends Phaser.Scene {
     $('hpFill').style.clipPath = `inset(0 ${100 - hpPct}% 0 0)`;
     $('mpFill').style.clipPath = `inset(0 ${100 - mpPct}% 0 0)`;
     $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
-    $('goldPill').innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" data-b-asset="hud-icon:gold_coin" alt="">${this.save.gold.toLocaleString()}</span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" data-b-asset="hud-icon:essence_gem" alt="">${Math.floor(this.save.essence).toLocaleString()}</span>`;
-    applyBAssetDom(); // recreated currency imgs regain .b-loaded
+    // Currency icons are built once and never recreated: refreshHud used to
+    // rebuild innerHTML every call, destroying the decoded <img> nodes so
+    // the new ones sat at opacity:0 (no .b-loaded) until re-decode — the
+    // recurring gold/essence disappearance. Update amount text only.
+    const pill = $('goldPill');
+    if (!pill.querySelector('.curIc')) {
+      pill.innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" data-b-asset="hud-icon:gold_coin" alt=""><span id="goldAmt"></span></span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" data-b-asset="hud-icon:essence_gem" alt=""><span id="essenceAmt"></span></span>`;
+      applyBAssetDom();
+    }
+    $('goldAmt').textContent = this.save.gold.toLocaleString();
+    $('essenceAmt').textContent = Math.floor(this.save.essence).toLocaleString();
     const q = this.save.quest;
     $('questText').innerHTML = this.currentObjectiveHtml();
     $('questTitle').textContent = q === 'done' ? '새벽의 등대 여정' : '무인도의 여정 (1)';
@@ -6727,7 +6740,25 @@ async function boot(): Promise<void> {
 // PWA: service worker (offline) + install prompt
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
-    (__QA_BUILD__ ? navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.filter(r => !r.scope.endsWith('/qa/')).map(r => r.unregister()))).catch(() => undefined) : Promise.resolve()).then(() => navigator.serviceWorker.register(__QA_BUILD__ ? `./qa-sw.js?v=${__BUILD_COMMIT__}` : './sw.js')).catch(() => { /* offline unsupported */ });
+    if (IS_QA) {
+      // QA separation: a production SW (scope /sword-rune/) registered from
+      // an earlier prod visit also controls /qa/. Unregister it and reload
+      // once so the QA SW (scope /qa/) is the only controller; the prod
+      // registration is recreated on the next production visit.
+      const ctrl = navigator.serviceWorker.controller;
+      if (ctrl && !new URL(ctrl.scriptURL).pathname.endsWith('/qa-sw.js')
+          && !sessionStorage.getItem('sr-qa-sw-handoff')) {
+        sessionStorage.setItem('sr-qa-sw-handoff', '1');
+        navigator.serviceWorker.getRegistrations()
+          .then(rs => Promise.all(rs.filter(r => !r.scope.endsWith('/qa/')).map(r => r.unregister())))
+          .then(() => location.reload()).catch(() => undefined);
+        return;
+      }
+      navigator.serviceWorker.register(`./qa-sw.js?v=${__BUILD_COMMIT__}`, { scope: './' })
+        .catch(() => { /* offline unsupported */ });
+    } else {
+      navigator.serviceWorker.register('./sw.js').catch(() => { /* offline unsupported */ });
+    }
   });
 }
 interface BeforeInstallPromptEvent extends Event {

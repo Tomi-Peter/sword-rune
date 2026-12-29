@@ -503,3 +503,10 @@
 #modal .heroG3 button.v3PopClose{width:44px;height:44px;background:none;border:0;box-shadow:none;color:#e6cf95;font-size:16px;cursor:pointer}
 .heroG3 .v3PopList{overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:340px){#modal .heroG3 .growthTree.unified button.conceptNode{width:76px}}
+
+/* Class/promotion tab: content is taller than the modal at 360x674 and
+   .g3Body overflow:hidden clipped the bottom promotion buttons. Scroll
+   the class body and pin the button row to its bottom edge. */
+.heroG3 .g3Body:has(.advGrid){overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.heroG3 .g3Body:has(.advGrid)>*{flex:0 0 auto}
+.heroG3 .advBtnRow{position:sticky;bottom:0;z-index:3;background:linear-gradient(180deg,rgba(255,248,230,0),#fff8e6 30%);padding:6px 0 2px}

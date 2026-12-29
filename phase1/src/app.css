@@ -1607,3 +1607,8 @@ body.in-battle #hudLeft>#atbWrap{display:block}
    art is applied and decoded (applyBAssetDom adds .b-loaded). */
 img[data-b-asset]:not(.b-loaded){opacity:0}
 img[data-b-asset].b-loaded{opacity:1;transition:opacity .15s}
+
+/* PR #18 staff/bow display-fit (transparent margins): original PNG bytes
+   unchanged, rendering scale only, no slot clipping (PR18 scale QA). */
+.bAssetIcon--staff{transform:scale(1.15)}
+.bAssetIcon--bow{transform:scale(1.08)}

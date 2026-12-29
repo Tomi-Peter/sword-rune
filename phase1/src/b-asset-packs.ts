@@ -10,7 +10,9 @@ export const B_ASSET_PACKS: Record<string, string[]> = {
     "core-7.js",
     "core-8.js",
     "core-9.js",
-    "core-10.js"
+    "core-10.js",
+    "core-11.js",
+    "core-12.js"
   ],
   "canyon": [
     "enemies-canyon-1.js",

@@ -38,6 +38,15 @@ export const bEnemySpriteUrl = (monsterId: string): string => bAssetUrl(`enemy:$
 export const bEnemyTextureKey = (monsterId: string): string => `enemy-b-${monsterId}`;
 
 const packPromises = new Map<string, Promise<boolean>>();
+// Pack location: production serves assets-b/ at the site root. The QA
+// build lives under /qa/, so approved production packs resolve via
+// ../assets-b/, while QA-only packs (core-11/12 staff/bow, not yet on
+// production) ship under qa/assets-b/ and are the retry candidate.
+export function bPackCandidates(file: string): string[] {
+  const qa = /(^|\/)qa(\/|$)/.test(location.pathname);
+  const local = new URL(`assets-b/${file}?v=130`, location.href).href;
+  return qa ? [`../assets-b/${file}?v=130`, local] : [`assets-b/${file}?v=130`, local];
+}
 const loadedPackFiles = new Set<string>();
 export function loadBAssetPack(name: string): Promise<boolean> {
   const existing = packPromises.get(name);
@@ -49,10 +58,19 @@ export function loadBAssetPack(name: string): Promise<boolean> {
   const promise = Promise.all(files.map((file) => new Promise<boolean>((resolve) => {
     const script = document.createElement('script');
     const timer = window.setTimeout(() => resolve(false), 30000);
-    script.src = `assets-b/${file}?v=130`;
+    const candidates = bPackCandidates(file);
+    let attempt = 0;
+    script.src = candidates[0];
     script.async = true;
     script.onload = () => { window.clearTimeout(timer); loadedPackFiles.add(file); resolve(true); };
-    script.onerror = () => { window.clearTimeout(timer); resolve(false); };
+    script.onerror = () => {
+      attempt += 1;
+      if (attempt < candidates.length && candidates[attempt] !== candidates[attempt - 1]) {
+        script.src = candidates[attempt];
+        return;
+      }
+      window.clearTimeout(timer); resolve(false);
+    };
     document.head.appendChild(script);
   }))).then((results) => {
     const ok = results.every(Boolean);
@@ -78,10 +96,19 @@ export function loadBAssetPackHead(name: string): Promise<boolean> {
   const promise = new Promise<boolean>((resolve) => {
     const script = document.createElement('script');
     const timer = window.setTimeout(() => resolve(false), 30000);
-    script.src = `assets-b/${file}?v=130`;
+    const candidates = bPackCandidates(file);
+    let attempt = 0;
+    script.src = candidates[0];
     script.async = true;
     script.onload = () => { window.clearTimeout(timer); loadedPackFiles.add(file); resolve(true); };
-    script.onerror = () => { window.clearTimeout(timer); resolve(false); };
+    script.onerror = () => {
+      attempt += 1;
+      if (attempt < candidates.length && candidates[attempt] !== candidates[attempt - 1]) {
+        script.src = candidates[attempt];
+        return;
+      }
+      window.clearTimeout(timer); resolve(false);
+    };
     document.head.appendChild(script);
   }).then((ok) => {
     if (!ok && packHeadPromises.get(name) === promise) packHeadPromises.delete(name);
@@ -113,11 +140,13 @@ export function applyBAssetDom(): void {
 // The registered bag set has 25 equipment illustrations. Existing item IDs,
 // stats, grades, sets, saves, and economy are unchanged; this table only
 // chooses which original illustration represents each existing definition.
-// staff1/bow1 intentionally stay on their existing staff/bow SVG because the
-// registered set contains no staff or bow and a sword/tome would misrepresent
-// the item name and silhouette.
-export const ITEM_B_ICON: Record<string, string | null> = {
-  sword1: 'weapon_ice_sword', sword2: 'weapon_violet_sword', staff1: null, bow1: null,
+// staff1/bow1 use the registered additions pack (PR #18,
+// art/bag-b-weapon-additions-v1 @ 884b365): exact original PNG bytes in
+// core-11/12, display-fit only. Every equipment definition maps to a
+// registered PNG; the temporary staff/bow SVG must never reappear.
+export const ITEM_B_ICON: Record<string, string> = {
+  sword1: 'weapon_ice_sword', sword2: 'weapon_violet_sword',
+  staff1: 'weapon_sprout_staff', bow1: 'weapon_wind_bow',
   armor1: 'armor_red_leather', armor2: 'armor_silver_blue',
   helm1: 'helmet_blue_hood', helm2: 'helmet_silver_winged',
   boots1: 'boots_tan_leather', boots2: 'boots_bronze',
