@@ -308,3 +308,47 @@ body #modal .patchHead{display:flex;align-items:baseline;justify-content:space-b
 body #modal .patchVer{font-size:var(--sr-body-size);font-weight:800;color:var(--sr-ink);font-variant-numeric:tabular-nums}
 body #modal .patchDate{font-size:11px;color:var(--sr-ink-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 body #modal .patchList{margin:4px 0 0;padding-left:16px;font-size:var(--sr-body-size);line-height:1.45;color:var(--sr-ink);word-break:keep-all}
+
+/* Main-field + battle HUD common tokens (PR #22 H01-H07 follow-up).
+   Values mirror the approved HUD art exactly; this layer only gives
+   profile/HP/MP/power/currency, minimap/region/quest, attack-order,
+   battle round buttons, auto/speed/flee, bottom-6 nav, nameplates and
+   toast one token source. Round battle buttons and approved art kept. */
+:root{
+  --sr-hud-gold:#c9a24d; --sr-hud-gold-bright:#ffd97a; --sr-hud-brass:#8a6d2f;
+  --sr-hud-panel:rgba(20,40,36,.85); --sr-hud-panel-dark:rgba(12,22,17,.92);
+  --sr-hud-text:#fff; --sr-hud-text-shadow:0 1px 3px #000;
+  --sr-hud-shadow:0 2px 8px rgba(0,0,0,.5); --sr-hud-shadow-lg:0 6px 18px rgba(0,0,0,.55);
+  --sr-hud-radius:12px; --sr-hud-gap:7px; --sr-hud-edge:8px;
+  --sr-hud-font:12.5px; --sr-hud-font-sm:11px; --sr-hud-font-lg:13px;
+  --sr-hud-bar-w:96px; --sr-hud-bar-h:9px;
+  --sr-hud-hp:linear-gradient(#ff8a7a,#e23b2e); --sr-hud-mp:linear-gradient(#7ac7ff,#2470d8);
+  --sr-hud-round:52px; --sr-hud-round-border:2.5px solid var(--sr-hud-gold-bright);
+  --sr-hud-nav-h:50px; --sr-hud-nav-active:linear-gradient(#4b93a8,#25606f);
+  --sr-hud-nameplate-bg:rgba(0,0,0,.55);
+}
+#profile{gap:var(--sr-hud-gap)}
+#portraitWrap{border-color:var(--sr-hud-gold);box-shadow:var(--sr-hud-shadow)}
+#lvBadge{border-color:var(--sr-hud-gold);font-size:var(--sr-hud-font-sm)}
+#profileInfo{text-shadow:var(--sr-hud-text-shadow)}
+#heroName{font-size:var(--sr-hud-font-lg)}
+.bar{width:var(--sr-hud-bar-w);height:var(--sr-hud-bar-h)}
+#hpFill{background:var(--sr-hud-hp)} #mpFill{background:var(--sr-hud-mp)}
+#power{font-size:12px;font-variant-numeric:tabular-nums}
+#goldPill{border-color:var(--sr-hud-gold);font-size:12px;font-variant-numeric:tabular-nums}
+#minimap{border-color:var(--sr-hud-gold)}
+#regionLabel{font-size:var(--sr-hud-font-sm);text-shadow:var(--sr-hud-text-shadow)}
+#questChip{left:var(--sr-hud-edge);border-color:var(--sr-hud-gold);border-radius:var(--sr-radius-card);box-shadow:var(--sr-hud-shadow-lg)}
+#questTitle{font-size:12px;color:var(--sr-hud-gold-bright)}
+#questText{font-size:var(--sr-hud-font-lg);word-break:keep-all}
+#atbWrap{left:var(--sr-hud-edge);width:min(148px,40vw);border-radius:10px}
+#atbNext{color:var(--sr-hud-gold-bright)}
+#battleBtns{right:var(--sr-hud-edge);gap:var(--sr-hud-gap)}
+#battleLeft{left:var(--sr-hud-edge);gap:var(--sr-hud-gap)}
+.skillBtn{width:var(--sr-hud-round);height:var(--sr-hud-round);border:var(--sr-hud-round-border);border-radius:50%}
+.smallBtn{min-height:var(--sr-touch);border-color:var(--sr-hud-brass);background:var(--sr-hud-panel);font-size:var(--sr-hud-font-lg)}
+#autoHuntHud{border-color:var(--sr-hud-gold);font-size:var(--sr-hud-font)}
+#nav{gap:5px}
+.navBtn{height:var(--sr-hud-nav-h);font-size:11.5px;border-color:var(--sr-hud-brass)}
+.navBtn.active{background:var(--sr-hud-nav-active);border-color:var(--sr-hud-gold-bright)}
+#toast{background:var(--sr-hud-panel-dark);border-color:var(--sr-hud-gold);border-radius:var(--sr-radius-card);font-size:var(--sr-hud-font-lg);box-shadow:var(--sr-hud-shadow-lg)}
