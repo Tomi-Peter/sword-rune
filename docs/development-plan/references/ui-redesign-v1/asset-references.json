@@ -1,0 +1,523 @@
+{
+  "status": "DESIGN_FIXTURE_ONLY",
+  "source": "724b3afe0a6667dd5009dad100beab7580f0fd3a",
+  "note": "Exact optimized bytes, no new artwork; only subset reused for offline preview. Not runtime bundling or real loading test. Atlas mapping retained; other node icon mapping is illustrative and needs actual source verification.",
+  "assets": {
+    "world-bg/meadow.webp": {
+      "id": "world-bg:meadow",
+      "sha256": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+      "bytes": 340126,
+      "original_pack": "world-meadow-1.js"
+    },
+    "title/bg-field-hd.webp": {
+      "id": "legacy:bg-field-hd",
+      "sha256": "995386a8f2c2db419756a9fbbc5b737c9e92194d140afa19d03eef97bef863bc",
+      "bytes": 167576,
+      "original_pack": "pack0.txt"
+    },
+    "title/sword-rune-logo.webp": {
+      "id": "title-logo:sword-rune-logo",
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520",
+      "bytes": 111868,
+      "original_pack": null
+    },
+    "enemy/forestBoss.webp": {
+      "id": "enemy:forestBoss",
+      "sha256": "1152cb017f3e0635270311b822a62c6cafe8bc6dca5526162ad6754d1608c96d",
+      "bytes": 97346,
+      "original_pack": "enemies-forest-3.js"
+    },
+    "enemy/boss.webp": {
+      "id": "enemy:boss",
+      "sha256": "9762c7bba83df6d48a7e5ac0444278368a05ba7f9e47d39dae7e364fcfcfc054",
+      "bytes": 85556,
+      "original_pack": "enemies-meadow-3.js"
+    },
+    "hud-component/panel_cream.webp": {
+      "id": "hud-component:panel_cream",
+      "sha256": "eed408e5bc123f62d1d185a6be4da9a9b8e96ae565f187bdd70fb8059a10f37f",
+      "bytes": 76362,
+      "original_pack": "core-2.js"
+    },
+    "hud-component/nav_bar.webp": {
+      "id": "hud-component:nav_bar",
+      "sha256": "cab755c2d1e520d82c18cb520ba94462650b25dfe3f9491921d802df0cefb828",
+      "bytes": 70294,
+      "original_pack": "core-2.js"
+    },
+    "hud-component/character_nameplate.webp": {
+      "id": "hud-component:character_nameplate",
+      "sha256": "0c99c949a596367b2a52f4eb6698dca1d3a67deacf369715236be0e0be08376a",
+      "bytes": 61186,
+      "original_pack": "core-1.js"
+    },
+    "legacy-character/comp-ria.webp": {
+      "id": "legacy:comp-ria",
+      "sha256": "75c23aa486ce605425ae50d0f6b08938a31f11ab5a3f7026464ce32e43880a27",
+      "bytes": 53176,
+      "original_pack": "pack0.txt"
+    },
+    "skill/22.webp": {
+      "id": "skill:22",
+      "sha256": "10946f23a909950e384364ffadc11646de1d1391f3960d97f6cd8fd4aac799dc",
+      "bytes": 47836,
+      "original_pack": null
+    },
+    "skill/16.webp": {
+      "id": "skill:16",
+      "sha256": "c36e366e4dfa388e327ff8dfc2fb9e4338d46412c6ca36b990bee34e1b54ff0e",
+      "bytes": 46068,
+      "original_pack": null
+    },
+    "skill/19.webp": {
+      "id": "skill:19",
+      "sha256": "a6989e7be66903878cf0caa32275d46834ad59e1f13063205bf70c14cd9c6e57",
+      "bytes": 45402,
+      "original_pack": null
+    },
+    "legacy-character/comp-somi.webp": {
+      "id": "legacy:comp-somi",
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490",
+      "bytes": 44552,
+      "original_pack": "pack0.txt"
+    },
+    "skill/6.webp": {
+      "id": "skill:6",
+      "sha256": "43d628054f38bf68913b02b65fcaaa2f2494aea01b30410916c2fe4f94db0a3a",
+      "bytes": 44002,
+      "original_pack": null
+    },
+    "skill/10.webp": {
+      "id": "skill:10",
+      "sha256": "2f083cb5afa0a9d92f08486003540dd1fd8c49df107439be2145de738550b0ef",
+      "bytes": 43810,
+      "original_pack": null
+    },
+    "skill/13.webp": {
+      "id": "skill:13",
+      "sha256": "2b88cef8780357b7bdb5d4e1baa76b95a032b1d5c66d1189ab61300f889dda0d",
+      "bytes": 43484,
+      "original_pack": null
+    },
+    "legacy-character/comp-kai.webp": {
+      "id": "legacy:comp-kai",
+      "sha256": "65eb3475df7ac3a6d289cf3bace79c776e704164b4a0d495a0bb36ce665f21a0",
+      "bytes": 43378,
+      "original_pack": "pack1.txt"
+    },
+    "skill/1.webp": {
+      "id": "skill:1",
+      "sha256": "dbefa4ec8640e14ed71940196516c2706b99498c21da5cd5e9ea85b61ff6b0d5",
+      "bytes": 43236,
+      "original_pack": null
+    },
+    "legacy-character/hero-mage-f.webp": {
+      "id": "legacy:hero-mage-f",
+      "sha256": "74e461d370e456041646b0f4d8c8a90fdf7f9b2b6cd18b9e2705b7952e3772c5",
+      "bytes": 43078,
+      "original_pack": "pack1.txt"
+    },
+    "skill/25.webp": {
+      "id": "skill:25",
+      "sha256": "7801aa380f46d5927a6908bea951641df78262cccbec8798c44a66e970a42ccc",
+      "bytes": 42194,
+      "original_pack": null
+    },
+    "skill/20.webp": {
+      "id": "skill:20",
+      "sha256": "a2b44a22cc899fd7d10eeaec930ea6f357a932e9c8f55317c362eaea897328e2",
+      "bytes": 42120,
+      "original_pack": null
+    },
+    "bag-icon/armor_cobalt_plate.webp": {
+      "id": "bag-icon:armor_cobalt_plate",
+      "sha256": "af10612ea2109f07f19251fca7f6a1f86a333acf4ab9598bf72e3528e2857557",
+      "bytes": 41794,
+      "original_pack": "core-6.js"
+    },
+    "skill/8.webp": {
+      "id": "skill:8",
+      "sha256": "73f2b819debe6101e4b00323eac79ef8475196289e7915c8a711ef24bd35cb26",
+      "bytes": 41580,
+      "original_pack": null
+    },
+    "skill-atlas/atlas.webp": {
+      "id": "skill-atlas:atlas",
+      "sha256": "8bd59618b3646dbecebcf3ffabe598943fa97c75b333fae35197403eb3e97d40",
+      "bytes": 41230,
+      "original_pack": null
+    },
+    "skill/4.webp": {
+      "id": "skill:4",
+      "sha256": "e50a560cc1346ff6fe1078e31ed3de5276f29ed7962a71d9dcaa5c5dbc1bcc08",
+      "bytes": 41198,
+      "original_pack": null
+    },
+    "legacy-character/hero-guardian-f.webp": {
+      "id": "legacy:hero-guardian-f",
+      "sha256": "1257c1a928e5009367e2a8ffcc6156eb60bfb22c7dc37013f9e801225ae54b02",
+      "bytes": 40884,
+      "original_pack": "pack1.txt"
+    },
+    "skill/12.webp": {
+      "id": "skill:12",
+      "sha256": "e3608d5c80f283a6f76885980315b0442a4aac3ace49f714fb7971b3b1387b4e",
+      "bytes": 40830,
+      "original_pack": null
+    },
+    "skill/17.webp": {
+      "id": "skill:17",
+      "sha256": "0cbf317dec53b4be50a00b5785868882e6d39fe919b604852c00922f91a6d5ec",
+      "bytes": 40478,
+      "original_pack": null
+    },
+    "potion/hpPotionL.webp": {
+      "id": "potion:hpPotionL",
+      "sha256": "131b3d2810e28bea39f303b931610b7fcdff91f804f936ad08e42fa56836a0ae",
+      "bytes": 40170,
+      "original_pack": "core-10.js"
+    },
+    "legacy-world/prop-portal.webp": {
+      "id": "legacy:prop-portal",
+      "sha256": "d8de42c5eb4be8b879786e1c2f2e38ff1d2bfca629f45da8918fdad8099974b6",
+      "bytes": 40118,
+      "original_pack": "pack2.txt"
+    },
+    "skill/15.webp": {
+      "id": "skill:15",
+      "sha256": "780d82b546e3cadf5949834b720b2334bfae363f1d6c4a5d79ab9714a8c76d7c",
+      "bytes": 39480,
+      "original_pack": null
+    },
+    "skill/23.webp": {
+      "id": "skill:23",
+      "sha256": "995bbec3e68ad78b408171bc0b225b773469eaa6effb6ea194267e5abdbf79ec",
+      "bytes": 39008,
+      "original_pack": null
+    },
+    "skill/14.webp": {
+      "id": "skill:14",
+      "sha256": "e5f3aad18d21862b15668f62310d183a8f4812367f87f380440c7e0eebb56f0a",
+      "bytes": 38754,
+      "original_pack": null
+    },
+    "skill/5.webp": {
+      "id": "skill:5",
+      "sha256": "c6fbb76e0a242d6faad66a7f3436b522fd104608d31e41a3ba3560d840f67fec",
+      "bytes": 38018,
+      "original_pack": null
+    },
+    "skill/2.webp": {
+      "id": "skill:2",
+      "sha256": "e2dc596ebb5632a94575b420c622d731b8ed3be76d2cdc784fbd622b17308f51",
+      "bytes": 37942,
+      "original_pack": null
+    },
+    "bag-icon/boots_forest.webp": {
+      "id": "bag-icon:boots_forest",
+      "sha256": "ff96e824bf0975efe9dc405f586ea1e14eedda68ede61b1c4b4a7ba4fc341744",
+      "bytes": 37798,
+      "original_pack": "core-8.js"
+    },
+    "bag-icon/armor_red_leather.webp": {
+      "id": "bag-icon:armor_red_leather",
+      "sha256": "be7dc03340cd81d47088c4c4693d3c9bf4604708551fa97cc2a80b8612c748a9",
+      "bytes": 37648,
+      "original_pack": "core-7.js"
+    },
+    "legacy-character/hero-archer-f.webp": {
+      "id": "legacy:hero-archer-f",
+      "sha256": "85bd2e3b98809a32a6a87dea4420a21859748c130e5426486238a497d7938c84",
+      "bytes": 37606,
+      "original_pack": "pack1.txt"
+    },
+    "legacy-world/obj-coral-pearl.webp": {
+      "id": "legacy:obj-coral-pearl",
+      "sha256": "bf6508fb774235069bf6f62a4be46dfd1863584ce3511072aeb3cb3b09c00171",
+      "bytes": 37370,
+      "original_pack": "pack1.txt"
+    },
+    "skill/21.webp": {
+      "id": "skill:21",
+      "sha256": "e38a295e04a5bfac0b675a4286ed617d79cf31c9c593d7de7e47f4723f40249b",
+      "bytes": 36686,
+      "original_pack": null
+    },
+    "skill/11.webp": {
+      "id": "skill:11",
+      "sha256": "6d485a6978216b0e36015b8a08962a211b0795771fc45b6b2cb24e52d9e0c0dd",
+      "bytes": 36562,
+      "original_pack": null
+    },
+    "potion/hpPotion.webp": {
+      "id": "potion:hpPotion",
+      "sha256": "121a2667a45d89d5db70d6fa2ee64be3e36740b0a634568166acbfb2f2e0c5cb",
+      "bytes": 36532,
+      "original_pack": "core-10.js"
+    },
+    "skill/9.webp": {
+      "id": "skill:9",
+      "sha256": "49873dd1357f479e4d168666596e4043b06b325f4d54167636d17575ddebac06",
+      "bytes": 36430,
+      "original_pack": null
+    },
+    "bag-icon/weapon_wind_bow.webp": {
+      "id": "bag-icon:weapon_wind_bow",
+      "sha256": "b08312940c2d54e87f2100f503b47116f30cd41b76795d3452bf9e6be6ea6975",
+      "bytes": 36214,
+      "original_pack": "core-12.js"
+    },
+    "skill/7.webp": {
+      "id": "skill:7",
+      "sha256": "7f9009593e2893e7ce5f5e379863c7e9e607ccfe50e7a65f4fc8869002a8cb7c",
+      "bytes": 35900,
+      "original_pack": null
+    },
+    "title/comp-somi.webp": {
+      "id": "legacy:comp-somi",
+      "sha256": "ef92247af0e7555bf40272eea56a6577b8364d0a27912a771835cce5d803c688",
+      "bytes": 35468,
+      "original_pack": "pack0.txt"
+    },
+    "hud-component/portrait_frame.webp": {
+      "id": "hud-component:portrait_frame",
+      "sha256": "ef5d03a0faa3d0cdc1721cec338124cb6357a29c8f6225e8eb10fe76d6ca8c22",
+      "bytes": 35316,
+      "original_pack": "core-2.js"
+    },
+    "legacy-character/hero-knight-f.webp": {
+      "id": "legacy:hero-knight-f",
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1",
+      "bytes": 34978,
+      "original_pack": "pack0.txt"
+    },
+    "skill/18.webp": {
+      "id": "skill:18",
+      "sha256": "49e2037726b85784998c0529019827fb90a7f8296273ee66ee4263e828ddc124",
+      "bytes": 34826,
+      "original_pack": null
+    },
+    "skill/3.webp": {
+      "id": "skill:3",
+      "sha256": "bc70838051acec5112bfc95b30ae6971ed8c3cdb14c1fad347f1bda77fef09e1",
+      "bytes": 34820,
+      "original_pack": null
+    },
+    "legacy-world/prop-chest-moon.webp": {
+      "id": "legacy:prop-chest-moon",
+      "sha256": "e726cdc18cca6c163d69bd5987a7d921a6b49da1af96e807497324649e9bb98f",
+      "bytes": 34536,
+      "original_pack": "pack2.txt"
+    },
+    "bag-icon/boots_tan_leather.webp": {
+      "id": "bag-icon:boots_tan_leather",
+      "sha256": "94298a0b3bdebdbfa51663f5f75f0f7a268ddc0c28ef727a4d675eab9c0324c7",
+      "bytes": 34412,
+      "original_pack": "core-8.js"
+    },
+    "skill/24.webp": {
+      "id": "skill:24",
+      "sha256": "1213971352285b51698735c72040ddfdd16a533c31a10e17e3c4583bcc370f0a",
+      "bytes": 33706,
+      "original_pack": null
+    },
+    "bag-icon/helmet_blue_hood.webp": {
+      "id": "bag-icon:helmet_blue_hood",
+      "sha256": "5b49929175887c498df6514f8aeb5f3bdac51de164ac9801f704dd3333fc71f2",
+      "bytes": 32742,
+      "original_pack": "core-8.js"
+    },
+    "title/hero-knight-f.webp": {
+      "id": "legacy:hero-knight-f",
+      "sha256": "b14415cc6ad82f547a9441886213b6345647c298de6718a5a7b9faea2f75f160",
+      "bytes": 32434,
+      "original_pack": "pack0.txt"
+    },
+    "legacy-world/obj-cottage.webp": {
+      "id": "legacy:obj-cottage",
+      "sha256": "717f4b24f1918886c2dd0ddf72b9991488fa8b67d2f29b3bf4bd495872607847",
+      "bytes": 31818,
+      "original_pack": "pack1.txt"
+    },
+    "bag-icon/ring_sapphire.webp": {
+      "id": "bag-icon:ring_sapphire",
+      "sha256": "12e92deee5f7c0e325a0643ed170c9bef20b4f8af838957cd581c4da701ddc34",
+      "bytes": 31684,
+      "original_pack": "core-9.js"
+    },
+    "bag-frame/blue.webp": {
+      "id": "bag-frame:blue",
+      "sha256": "8c2597852ed61a9c56f9bf2710a53b03a57e90db85f984e57ba3d8c4904cee94",
+      "bytes": 30722,
+      "original_pack": "core-5.js"
+    },
+    "bag-icon/helmet_steel_round.webp": {
+      "id": "bag-icon:helmet_steel_round",
+      "sha256": "8b5bdb996c147ff59f52472520766e023b5c6fa7837905e5a008566f50ecd348",
+      "bytes": 30026,
+      "original_pack": "core-8.js"
+    },
+    "bag-frame/purple.webp": {
+      "id": "bag-frame:purple",
+      "sha256": "9e1ddd274f835c7fcabe7a6e9de77aca4190b22c7cb8c45fc73fda8d7e44dde3",
+      "bytes": 29996,
+      "original_pack": "core-6.js"
+    },
+    "legacy-world/obj-storm-rod.webp": {
+      "id": "legacy:obj-storm-rod",
+      "sha256": "96d242dc828ca2793ad5b621c1672367e8e784b94600107cb10b69afd9a12d37",
+      "bytes": 29732,
+      "original_pack": "pack1.txt"
+    },
+    "bag-frame/green.webp": {
+      "id": "bag-frame:green",
+      "sha256": "ce62f6849874604d8e106b2d9e9a792700ed6c88a5f4675412df25887faa39d2",
+      "bytes": 28738,
+      "original_pack": "core-6.js"
+    },
+    "legacy-world/obj-anvil.webp": {
+      "id": "legacy:obj-anvil",
+      "sha256": "833572feee36536dbee8a2eb4de32e00474ab93d393a58ddc78e7e0f007d7ac5",
+      "bytes": 28448,
+      "original_pack": "pack1.txt"
+    },
+    "hud-icon/filter_all.webp": {
+      "id": "hud-icon:filter_all",
+      "sha256": "d29a112534a850508f4524dffc342b4c570d5e187994bb61648fc1f60c8ad727",
+      "bytes": 28058,
+      "original_pack": "core-3.js"
+    },
+    "bag-frame/slate.webp": {
+      "id": "bag-frame:slate",
+      "sha256": "1128bbb95f045b26df692485c483956497998b2492bf399bc5f56776854650dd",
+      "bytes": 28050,
+      "original_pack": "core-6.js"
+    },
+    "legacy-world/obj-moon-crystal.webp": {
+      "id": "legacy:obj-moon-crystal",
+      "sha256": "0001accc072135190d3b7ebe3e1e1c92a9c3847135b15aa9c1f9e8e8a37c671e",
+      "bytes": 27318,
+      "original_pack": "pack1.txt"
+    },
+    "potion/mpPotion.webp": {
+      "id": "potion:mpPotion",
+      "sha256": "3230d006ce2396131b1ef76e2c1c01afec193b46feafc48c633bf53055a2ce9a",
+      "bytes": 27240,
+      "original_pack": "core-10.js"
+    },
+    "legacy-world/obj-pine.webp": {
+      "id": "legacy:obj-pine",
+      "sha256": "ccbdb8cc21199714296cb6fa111e67bdf8b62faa123959c2529514a6635afaab",
+      "bytes": 26998,
+      "original_pack": "pack1.txt"
+    },
+    "legacy-world/obj-temple-pillar.webp": {
+      "id": "legacy:obj-temple-pillar",
+      "sha256": "b2766209d35978acdc54c9a3a769682abf69479307d60853bf16417912e6538f",
+      "bytes": 26432,
+      "original_pack": "pack2.txt"
+    },
+    "bag-icon/pendant_cyan.webp": {
+      "id": "bag-icon:pendant_cyan",
+      "sha256": "44b214eb84e301dcbf318322fd562ed463eec1fee2adb9e130291f8f86affb23",
+      "bytes": 25924,
+      "original_pack": "core-9.js"
+    },
+    "bag-icon/pendant_violet.webp": {
+      "id": "bag-icon:pendant_violet",
+      "sha256": "6ca4a6c53989124cb8f1a5b322de226764fbb0d64f8f1a5541ede25933fcc588",
+      "bytes": 24400,
+      "original_pack": "core-9.js"
+    },
+    "bag-icon/weapon_ice_sword.webp": {
+      "id": "bag-icon:weapon_ice_sword",
+      "sha256": "a71f52e76ff89157feb8ced955f00046f491d17f1519333a796f1d636d2bf0da",
+      "bytes": 24220,
+      "original_pack": "core-9.js"
+    },
+    "legacy-world/obj-tree.webp": {
+      "id": "legacy:obj-tree",
+      "sha256": "964da1be989f659a372a005f86e2c299649b4fe6786fec407c581ded7f01d36f",
+      "bytes": 23636,
+      "original_pack": "pack2.txt"
+    },
+    "bag-icon/weapon_sprout_staff.webp": {
+      "id": "bag-icon:weapon_sprout_staff",
+      "sha256": "dca7d2066e1b0d5989610827f6cf594ae73a36a08d08b5ec839a8a11b6a038a5",
+      "bytes": 23280,
+      "original_pack": "core-11.js"
+    },
+    "title/obj-lighthouse.webp": {
+      "id": "legacy:obj-lighthouse",
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd",
+      "bytes": 21306,
+      "original_pack": "pack0.txt"
+    },
+    "legacy-world/obj-lighthouse.webp": {
+      "id": "legacy:obj-lighthouse",
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd",
+      "bytes": 21306,
+      "original_pack": "pack0.txt"
+    },
+    "legacy-world/obj-well.webp": {
+      "id": "legacy:obj-well",
+      "sha256": "9f1124ebe72ed094eb7cb84f0f25150dd138aaa3d548f725733cd110c08090e8",
+      "bytes": 21230,
+      "original_pack": "pack2.txt"
+    },
+    "hud-icon/nav_companions.webp": {
+      "id": "hud-icon:nav_companions",
+      "sha256": "f2c6c823168e2f3d6d433c37f774d57cfff9f7c3b9b71ed3318e27b37c60af56",
+      "bytes": 21002,
+      "original_pack": "core-5.js"
+    },
+    "hud-icon/nav_settings.webp": {
+      "id": "hud-icon:nav_settings",
+      "sha256": "e3a9f9d7eb29a6a4061651babd84a6b2f83c0e12a71128c1a31e74be124610d9",
+      "bytes": 19320,
+      "original_pack": "core-5.js"
+    },
+    "legacy-world/prop-statue.webp": {
+      "id": "legacy:prop-statue",
+      "sha256": "972421dd5902387c2aae983016670d17f10c050bcb0fe0375e665b016f1084c8",
+      "bytes": 19010,
+      "original_pack": "pack2.txt"
+    },
+    "hud-icon/nav_bag.webp": {
+      "id": "hud-icon:nav_bag",
+      "sha256": "d165740545dd589fa04f26d9f13ffdbe63da9ddeb5508e0ed0f23cf8f0059d7e",
+      "bytes": 18938,
+      "original_pack": "core-4.js"
+    },
+    "hud-icon/nav_quests.webp": {
+      "id": "hud-icon:nav_quests",
+      "sha256": "681d96c5df7847b7bae1766926741e7533069c7f256f4255648ae5592d1b0351",
+      "bytes": 18390,
+      "original_pack": "core-5.js"
+    },
+    "legacy-world/obj-rock.webp": {
+      "id": "legacy:obj-rock",
+      "sha256": "4150463150c3ca3f0c85b0ec88e90ec20e990de90a961b781feeeae9c50c8d46",
+      "bytes": 15572,
+      "original_pack": "pack1.txt"
+    },
+    "hud-icon/nav_adventure.webp": {
+      "id": "hud-icon:nav_adventure",
+      "sha256": "17f74c1fd3678fde825deec972afac4792ee2f625b4f68714700f86575a7bcb0",
+      "bytes": 15568,
+      "original_pack": "core-4.js"
+    },
+    "hud-icon/gold_coin.webp": {
+      "id": "hud-icon:gold_coin",
+      "sha256": "1d427d5fdfed0c830800eccdc712f62fcfd25d98a3cdaf1b8f0a3fa2c268deaf",
+      "bytes": 8942,
+      "original_pack": "core-4.js"
+    },
+    "hud-icon/essence_gem.webp": {
+      "id": "hud-icon:essence_gem",
+      "sha256": "33c6f2f2d45d811f9fc402476f1f91bedda916231f74e96d4adaed95978db8e0",
+      "bytes": 6862,
+      "original_pack": "core-3.js"
+    }
+  }
+}
