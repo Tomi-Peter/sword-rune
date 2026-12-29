@@ -108,3 +108,5 @@
 - PR #22 추가 사용자 지적: [하단 6메뉴 활성 금색 포커스 프레임](./qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md#추가-사용자-지적--하단-6메뉴-활성-금색-포커스-프레임-qa-021029-ui-005006)이 공통 내비 프레임 상단으로 돌출된 상태. QA-021/029, UI-005/006 재사용. 사용자 실기기 Visual FAIL; 6탭 각각 활성 시 외곽·중심축·아이콘/글자/터치 정렬과 공통 CSS 검증 필요. 수정·전수 검증 NOT_TESTED, 승인 HOLD.
 
 - 2026-12-30 v6 사용자 수정(기존 QA-010/029/033 및 동료 QA 연계): [공통 시안 규격 §11](https://github.com/Tomi-Peter/sword-rune/blob/984bda3e7ad75d6b278edfd2750313bd07b5b80a/docs/development-plan/UI_REDESIGN_EXECUTION_PLAN_20261229.md). 파티 상태 6종×9/가방 9/도전 9=72 시안 조합 검증, 최종 10개 일반 모달 원본 border-image/중복 spread 제거 검증. 시안 PASS와 실제 기능·실기기·117 회귀 NOT_TESTED 구분. 실제 후보 승인 전 병합·배포 금지.
+
+- 2026-12-30 사용자 v6 가방/모달·팝업 재지적 Visual FAIL → [v7 시안 수정 및 실측 §12](https://github.com/Tomi-Peter/sword-rune/blob/99bed466b4510856a7844e6307d95d910a6397df/docs/development-plan/UI_REDESIGN_EXECUTION_PLAN_20261229.md); 가방 9뷰포트, 모달 10종·팝업 4종 단일 프레임 확인. 기존 QA-010/029/033 연계, 실제 기능/실기기/117회귀 NOT_TESTED.
