@@ -1,6 +1,6 @@
 // 검과 룬 service worker: network-first for the game page (fresh updates),
 // cache fallback for offline play. Bump CACHE on each release.
-const CACHE = 'sword-rune-v139';
+const CACHE = 'sword-rune-v141';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

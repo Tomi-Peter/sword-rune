@@ -16,6 +16,16 @@ export interface PatchNote {
 // Newest first.
 export const PATCH_NOTES: PatchNote[] = [
   {
+    version: 'r141',
+    date: '2026-12-29',
+    changes: [
+      '스킬트리·공통 UI·타이틀 로딩 최적화를 올바른 배포 경로로 복구했습니다',
+      '설정 패치 내역 화면을 복구했습니다',
+      '타이틀 로딩 중 진행률을 표시하고, 눌러두면 준비 완료 시 자동 시작합니다',
+      '앱 설치를 설정 메뉴로 옮겨 화면 겹침을 없앴습니다',
+    ],
+  },
+  {
     version: 'r139',
     date: '2026-12-29',
     changes: [
