@@ -25,3 +25,6 @@
 
 ## 추가 목업 검토 / 안정화 우선
 - 사용자가 제출한 새로운 개선 시안은 기존 HUD/하단 메뉴 아트 변경, 중복 초상·카이 상세 가림 및 강화 문구 중복으로 승인 보류 권고. [공통 UI 안정화 우선 및 상세 검토](QA_B_UI_STABILIZATION_20261228.md). 이미지이므로 실제 기능 NOT_TESTED. 기존 동료 원본과 UI 외곽 유지, 가방 안정화 후 독립 프로토타입부터.
+
+## 2026-12-30 — 사용자 v6 정정 (기존 배치 설명보다 우선)
+[고정 v6 규격 §11](https://github.com/Tomi-Peter/sword-rune/blob/984bda3e7ad75d6b278edfd2750313bd07b5b80a/docs/development-plan/UI_REDESIGN_EXECUTION_PLAN_20261229.md) 및 [시안](https://raw.githack.com/Tomi-Peter/sword-rune/53e646ce953eea0c732bb8711ba2a620e8dc465d/docs/development-plan/references/ui-redesign-v1/review.html): 상단 4인 파티 영역을 컴팩트하게 유지, 하단 3개 동료를 항상 동일 폭의 독립적인 3행으로 표시(전원 해금 포함), 각 영입 동료별 배치·해제·강화. 강화 시 기존 공식의 HP/공격/방어 현재→다음 및 증가량·비용·잔액을 확인하는 팝업. 잠금 시 실루엣 및 조건, 이름 스포일러 금지. 54개 파티 시안 조합 무스크롤 확인; 실제 게임 QA·저장 및 밸런스 분석·실기기 NOT_TESTED. 시안 승인 대기, 강화 공식 변경 승인 아님.
