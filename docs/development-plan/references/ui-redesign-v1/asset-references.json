@@ -518,6 +518,42 @@
       "sha256": "33c6f2f2d45d811f9fc402476f1f91bedda916231f74e96d4adaed95978db8e0",
       "bytes": 6862,
       "original_pack": "core-3.js"
+    },
+    "hud-icon/filter_weapon.webp": {
+      "id": "hud-icon:filter_weapon",
+      "sha256": "33e2ecc188bd76abaa99426cc5d62385e220c86e9ca4c079bd200f1b4d890a4f",
+      "bytes": 18768,
+      "original_pack": "core-4.js"
+    },
+    "hud-icon/filter_helmet.webp": {
+      "id": "hud-icon:filter_helmet",
+      "sha256": "a0094a67ad670aa7a009e2fc11a8081ec0abc6e03240a783d63a114c4a187f3b",
+      "bytes": 22828,
+      "original_pack": "core-3.js"
+    },
+    "hud-icon/filter_armor.webp": {
+      "id": "hud-icon:filter_armor",
+      "sha256": "dffc4a8ec53f9589f37804e9828d6e495b1d3ed0de6bd10d2a7dbcb7ae8cd403",
+      "bytes": 28048,
+      "original_pack": "core-3.js"
+    },
+    "hud-icon/filter_boots.webp": {
+      "id": "hud-icon:filter_boots",
+      "sha256": "b8a55aca503194062b4ce5b541bf1a18291b15a9e90d3b1252e94c3673630a0b",
+      "bytes": 22434,
+      "original_pack": "core-3.js"
+    },
+    "hud-icon/filter_ring.webp": {
+      "id": "hud-icon:filter_ring",
+      "sha256": "aec0aeee22a9a6f11cac77be1b50814a9642b58bb841bb2ee4e4d1e7f7f3cd9f",
+      "bytes": 28426,
+      "original_pack": "core-4.js"
+    },
+    "hud-icon/filter_necklace.webp": {
+      "id": "hud-icon:filter_necklace",
+      "sha256": "132e2e13da4ba8ea4c48b47ba821ffe4d7162894595cc9f150325d86a5d0ebfd",
+      "bytes": 21404,
+      "original_pack": "core-3.js"
     }
   }
 }
