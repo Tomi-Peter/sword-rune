@@ -164,7 +164,10 @@ def boot(page,url):
     return (time.monotonic()-t)*1000
 
 def start(page):
-    page.locator("#titleStart").click(timeout=5000)
+    # Title button pulses (CSS animation) so Playwright actionability never
+    # sees it "stable"; tap its center like a real finger instead.
+    box=page.locator("#titleStart").bounding_box()
+    page.touchscreen.tap(box["x"]+box["width"]/2, box["y"]+box["height"]/2)
     page.wait_for_function("""() => {
       const t=document.querySelector('#titleScreen');
       return !t || t.classList.contains('hide') || getComputedStyle(t).display==='none';
