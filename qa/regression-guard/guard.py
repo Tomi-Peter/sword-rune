@@ -79,6 +79,8 @@ def validate_report(b,r,out,expected_sha,base=ROOT):
     errors=validate_baseline(b,base)
     if not SHA.fullmatch(expected_sha) or r.get("candidate_sha")!=expected_sha:
         errors.append("Candidate SHA mismatch.")
+    if r.get("served_sha") not in (expected_sha, r.get("runtime_sha")):
+        errors.append("Served build SHA mismatch (QA head != candidate): "+str(r.get("served_sha")))
     cases=r.get("cases",{})
     if not isinstance(cases,dict) or set(cases)!=set(case_ids()):
         errors.append("Incomplete scenario coverage.")
@@ -219,6 +221,9 @@ def route_assets_b(page):
         url = route.request.url
         rel = url.split("/assets-b/",1)[1].split("?",1)[0]
         try:
+            local=Path(os.environ.get("SR_ASSETS_B_LOCAL",""))/rel
+            if local.is_file():
+                route.fulfill(status=200, content_type="application/javascript", body=local.read_bytes()); return
             if rel not in _assets_b_cache:
                 with urllib.request.urlopen(ASSETS_B_ORIGIN+"assets-b/"+rel, timeout=30) as r:
                     _assets_b_cache[rel] = r.read()
@@ -227,24 +232,29 @@ def route_assets_b(page):
             route.fulfill(status=404, body="assets-b pack fetch failed: "+rel)
     page.route("**/assets-b/**", handler)
 
-def run_browser(url,out,sha):
+def run_browser(url,out,sha,published=False,runtime_sha=None):
     from playwright.sync_api import sync_playwright
-    report={"candidate_sha":sha,"served_sha":None,"url":url,"cases":{},"performance":{k:[] for k in PROFILES},"browser_errors":[],"service_worker":"NOT_TESTED (contexts block SW; manual item required)","assets_b_substituted":[]}
+    report={"candidate_sha":sha,"runtime_sha":runtime_sha or sha,"published":published,"served_sha":None,"url":url,"cases":{},"performance":{k:[] for k in PROFILES},"browser_errors":[],"service_worker":"NOT_TESTED (contexts block SW; manual item required)","assets_b_substituted":[]}
     out.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get('REGRESSION_CHROMIUM_EXECUTABLE'))
         for w,h in VIEWPORTS:
             prefix=f"{w}x{h}/"
-            context=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,is_mobile=True,has_touch=True,locale="ko-KR",reduced_motion="reduce",service_workers="block")
-            page=context.new_page(); route_assets_b(page)
+            context=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,is_mobile=True,has_touch=True,locale="ko-KR",reduced_motion="reduce",service_workers="allow" if published else "block")
+            page=context.new_page()
+            if not published: route_assets_b(page)
             page.on("pageerror",lambda e:report["browser_errors"].append(str(e)))
             page.on("response",lambda r: report["browser_errors"].append(f"HTTP {r.status}: {r.url}") if r.status>=400 else None)
             try:
                 boot(page,url)
                 served=page.evaluate("() => window.__SR_BUILD__?.commit || null")
                 if report["served_sha"] is None: report["served_sha"]=served
-                if sha and served!=sha:
-                    report["browser_errors"].append(f"served build SHA {served} != candidate {sha}")
+                if sha and served!=(runtime_sha or sha):
+                    report["browser_errors"].append(f"served build SHA {served} != candidate {runtime_sha or sha}")
+                if published:
+                    title=page.evaluate("() => document.body.innerText.slice(0,400)")
+                    if "QA ·" not in title or (runtime_sha or sha)[:7] not in title:
+                        report["browser_errors"].append("QA title fingerprint missing: "+title[:120])
                 errs=[]
                 for sel in ("#titleBg","#titleHero","#titleSomi","#titleLighthouse"): inspect_image(page,sel,1,errs)
                 report["cases"][prefix+"title"]=capture(page,out,prefix+"title",errs)
@@ -335,16 +345,18 @@ def run_browser(url,out,sha):
                 report["cases"].setdefault(prefix+s,{"status":"NOT_TESTED","errors":["scenario not reached"]})
         # Cold, throttled (4 Mbps, 100ms RTT simulation), and warm start. Three samples each.
         for _ in range(3):
-            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
+            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="allow" if published else "block")
             try:
-                page=ctx.new_page(); route_assets_b(page)
+                page=ctx.new_page()
+                if not published: route_assets_b(page)
                 report["performance"]["cold_start_ms"].append(boot(page,url))
                 report["performance"]["warm_start_ms"].append(boot(page,url))
             except Exception as e: report["browser_errors"].append("cold/warm: "+str(e).splitlines()[0])
             finally: ctx.close()
-            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
+            ctx=browser.new_context(viewport={"width":360,"height":674},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="allow" if published else "block")
             try:
-                page=ctx.new_page(); route_assets_b(page)
+                page=ctx.new_page()
+                if not published: route_assets_b(page)
                 cdp=ctx.new_cdp_session(page)
                 cdp.send("Network.enable")
                 cdp.send("Network.emulateNetworkConditions",{"offline":False,"latency":100,"downloadThroughput":500000,"uploadThroughput":500000})
