@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <title>검과 룬 — 새벽의 등대</title>
 <meta name="theme-color" content="#1a2b22" />
@@ -15,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="검과 룬" />
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { width:100%; height:100%; overflow:hidden; background:#1a2b22; font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#1a2b22; font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
   #game { position:fixed; inset:0; }
   #game canvas { display:block; margin:0 auto; }
   .hud { position:fixed; z-index:10; color:#fff; user-select:none; }
@@ -583,6 +584,15 @@
 .skillTreeCanvas .treeLine.off{stroke:rgba(233,223,200,.5);stroke-width:1.6;stroke-dasharray:4 4}
 @media (max-height:760px){.skillTreeCanvas{height:900px}}
 @media (max-width:360px){.skillTreeCanvas .treeNode2{width:48px}.skillTreeCanvas .treeNode2.capstone{width:54px}}
+</style>
+<style>
+/* PR22 Pretendard candidate: weight tokens 700/600/400, profile name shrink */
+:root{--sr-font:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;--sr-weight-title:700;--sr-weight-hud:600;--sr-weight-body:400;--sr-line-title:1.25;--sr-line-hud:1.3;--sr-line-body:1.45}
+body{font-family:var(--sr-font);font-weight:var(--sr-weight-body);line-height:var(--sr-line-body)}
+#heroName{font-size:12.5px!important;font-weight:var(--sr-weight-hud);line-height:1.25;letter-spacing:0}
+#power{font-weight:var(--sr-weight-hud)}
+.hud,button{font-family:var(--sr-font)}
+#atbTrack .atbIcon{margin-right:2px}
 </style>
 </head>
 <body class="title-on">
