@@ -2,21 +2,15 @@ name: Sword-Rune Regression Guard
 on:
   pull_request:
     branches: [develop]
-  workflow_dispatch:
-    inputs:
-      candidate_sha:
-        description: "Game candidate commit SHA (40 hex, required)"
-        required: true
-        type: string
 permissions:
   contents: read
 concurrency:
-  group: sword-rune-regression-${{ github.event_name }}-${{ inputs.candidate_sha || github.ref }}
+  group: sword-rune-regression-${{ github.event_name }}-${{ github.ref }}-33dac5e85a90103398e69a8fe8af27f886698017
   cancel-in-progress: false
 env:
-  GUARD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-  CANDIDATE_SHA: ${{ inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
-  RESULT_SCOPE: ${{ github.event_name == 'workflow_dispatch' && 'CANDIDATE_SHA_DISPATCH' || 'PULL_REQUEST_SELF_TREE_NOT_CANDIDATE' }}
+  GUARD_SHA: ${{ github.event.pull_request.head.sha }}
+  CANDIDATE_SHA: 33dac5e85a90103398e69a8fe8af27f886698017
+  RESULT_SCOPE: CANDIDATE_SHA_PULL_REQUEST
 jobs:
   regression-guard:
     name: Sword-Rune mobile regression gate
@@ -37,11 +31,10 @@ jobs:
             echo "- scope: $RESULT_SCOPE"
             echo "- guard_sha_input: $GUARD_SHA"
             echo "- candidate_sha_input: $CANDIDATE_SHA"
-            if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-              echo "- WARNING: pull_request checks the PR #25 self tree; this is not a PR #22 candidate result."
-            fi
+            echo "- PR #25 guard source and fixed PR #22 game candidate are checked out separately; the game under test is the fixed candidate, not the PR #25 tree."
           } >> "$GITHUB_STEP_SUMMARY"
           echo "event=$GITHUB_EVENT_NAME scope=$RESULT_SCOPE guard_sha=$GUARD_SHA candidate_sha=$CANDIDATE_SHA"
+          echo "scope_note=PR25 guard and fixed PR22 candidate checked out separately"
 
       - name: Checkout regression guard source
         uses: actions/checkout@v4
@@ -65,31 +58,32 @@ jobs:
           candidate_actual="$(git -C candidate rev-parse HEAD)"
           echo "guard_sha_actual=$guard_actual"
           echo "candidate_sha_actual=$candidate_actual"
+          test "$guard_actual" = "$GUARD_SHA"
           test "$candidate_actual" = "$CANDIDATE_SHA"
+          echo "guard_sha_verified=$guard_actual"
+          echo "candidate_sha_verified=$candidate_actual"
           {
             echo "- guard_sha_actual: $guard_actual"
             echo "- candidate_sha_actual: $candidate_actual"
             echo "- public_qa_url: https://tomi-peter.github.io/sword-rune/qa/"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          manifest="$(curl -fsSL 'https://tomi-peter.github.io/sword-rune/qa/manifest.json' || true)"
-          if [ -n "$manifest" ]; then
-            echo "public_qa_manifest=$manifest"
-            echo "- public_qa_manifest: \`$manifest\`" >> "$GITHUB_STEP_SUMMARY"
+          qa_manifest="$(curl -fsSL 'https://tomi-peter.github.io/sword-rune/qa/qa-manifest.json' || true)"
+          if [ -n "$qa_manifest" ]; then
+            echo "public_qa_qa_manifest=$qa_manifest"
+            echo "- public_qa_qa_manifest: \`$qa_manifest\`" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "::warning::public QA manifest could not be fetched; public QA identity is NOT_TESTED in this run"
-            echo "- public_qa_manifest: NOT_TESTED (fetch failed)" >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::public QA qa-manifest could not be fetched; public QA identity is NOT_TESTED in this run"
+            echo "- public_qa_qa_manifest: NOT_TESTED (fetch failed)" >> "$GITHUB_STEP_SUMMARY"
           fi
 
           qa_assets="$GITHUB_WORKSPACE/candidate/phase1/qa/integrated/assets-b"
           echo "SR_ASSETS_B_LOCAL=$qa_assets"
           echo "- qa_only_assets_source: candidate/phase1/qa/integrated/assets-b" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            test -f "$qa_assets/core-11.js"
-            test -f "$qa_assets/core-12.js"
-          fi
-          if [ -f "$qa_assets/core-11.js" ]; then sha256sum "$qa_assets/core-11.js"; fi
-          if [ -f "$qa_assets/core-12.js" ]; then sha256sum "$qa_assets/core-12.js"; fi
+          test -f "$qa_assets/core-11.js"
+          test -f "$qa_assets/core-12.js"
+          sha256sum "$qa_assets/core-11.js"
+          sha256sum "$qa_assets/core-12.js"
           echo "asset_source_note=core-11/core-12 use candidate QA packs via SR_ASSETS_B_LOCAL; any other assets-b pack fetched by guard.py from the production origin is listed in report.json assets_b_substituted and is not public-QA-rendering evidence."
           echo "- other_assets_b: guard.py production-origin fetches, if any, are listed in report.json and excluded from public QA PASS" >> "$GITHUB_STEP_SUMMARY"
 
@@ -148,31 +142,52 @@ jobs:
         shell: bash
         run: |
           python - <<'PY'
-          import json, os
+          import json, os, sys
           from pathlib import Path
           summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
           report_path = Path("regression-output/report.json")
+          ok = True
           with summary.open("a", encoding="utf-8") as f:
               f.write("\n## Capture result\n")
               f.write(f"- scope: {os.environ['RESULT_SCOPE']}\n")
               f.write(f"- candidate_sha: {os.environ['CANDIDATE_SHA']}\n")
               if not report_path.exists():
-                  f.write("- capture: FAIL/NOT_TESTED (report.json missing)\n")
+                  ok = False
+                  f.write("- capture: FAIL (report.json missing)\n")
+                  f.write("- completed/total: 0/117\n")
+                  f.write("- PASS: 0/117\n")
+                  f.write("- failed_cases: report.json missing (all 117 missing/not run)\n")
                   print("capture_report=missing")
+                  print("completed/total=0/117")
+                  print("PASS=0/117")
+                  print("failed_cases=report.json missing")
               else:
                   report = json.loads(report_path.read_text(encoding="utf-8"))
                   cases = report.get("cases", {})
-                  passed = [k for k, v in cases.items() if v.get("status") == "PASS"]
-                  failed = [k for k, v in cases.items() if v.get("status") != "PASS"]
+                  if not isinstance(cases, dict):
+                      cases = {}
+                  passed = [k for k, v in cases.items() if isinstance(v, dict) and v.get("status") == "PASS"]
+                  failed = [k for k, v in cases.items() if not (isinstance(v, dict) and v.get("status") == "PASS")]
+                  completed = len(cases)
+                  total = 117
+                  if completed != 117 or len(cases) != 117 or len(passed) != 117 or failed:
+                      ok = False
+                  f.write(f"- completed/total: {completed}/{total}\n")
                   f.write(f"- cases: {len(passed)}/{len(cases)} PASS\n")
+                  f.write(f"- PASS: {len(passed)}/117\n")
                   f.write(f"- failed_cases: {', '.join(failed) if failed else 'none'}\n")
                   f.write(f"- served_sha: {report.get('served_sha')}\n")
                   f.write(f"- browser_errors: {report.get('browser_errors', [])}\n")
                   f.write(f"- assets_b_substituted: {report.get('assets_b_substituted', [])}\n")
-                  print(f"capture_cases={len(passed)}/{len(cases)} failed={failed}")
+                  print(f"completed/total={completed}/{total}")
+                  print(f"capture_cases={len(passed)}/{len(cases)} PASS={len(passed)}/117 failed={failed}")
+                  print(f"failed_cases={failed}")
                   print(f"served_sha={report.get('served_sha')}")
                   print(f"browser_errors={report.get('browser_errors', [])}")
                   print(f"assets_b_substituted={report.get('assets_b_substituted', [])}")
+          if not ok:
+              print("::error::capture incomplete or failed: require exactly 117 cases, 117 PASS, no failed_cases")
+              sys.exit(1)
           PY
 
       - name: Compare with approved golden and performance budgets
