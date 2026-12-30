@@ -1,0 +1,145 @@
+[
+ {
+  "file": "stage2-compare-field-360x674.png",
+  "w": 360,
+  "h": 674,
+  "size": [
+   766,
+   766
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/360x674-ref-field.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x674-field.png"
+ },
+ {
+  "file": "stage2-compare-field-360x730.png",
+  "w": 360,
+  "h": 730,
+  "size": [
+   766,
+   822
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/360x730-ref-field.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x730-field.png"
+ },
+ {
+  "file": "stage2-compare-field-390x844.png",
+  "w": 390,
+  "h": 844,
+  "size": [
+   826,
+   936
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/390x844-ref-field.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/390x844-field.png"
+ },
+ {
+  "file": "stage2-compare-field-844x390.png",
+  "w": 844,
+  "h": 390,
+  "size": [
+   1734,
+   482
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/844x390-ref-field.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/844x390-field.png"
+ },
+ {
+  "file": "stage2-compare-battle-360x674.png",
+  "w": 360,
+  "h": 674,
+  "size": [
+   766,
+   766
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/360x674-ref-battle.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x674-battle.png"
+ },
+ {
+  "file": "stage2-compare-battle-390x844.png",
+  "w": 390,
+  "h": 844,
+  "size": [
+   826,
+   936
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/390x844-ref-battle.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/390x844-battle.png"
+ },
+ {
+  "file": "stage2-compare-modal-challenge-360x674.png",
+  "w": 360,
+  "h": 674,
+  "size": [
+   766,
+   766
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/360x674-ref-challenge.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x674-challenge.png"
+ },
+ {
+  "file": "stage2-compare-modal-challenge-390x844.png",
+  "w": 390,
+  "h": 844,
+  "size": [
+   826,
+   936
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/390x844-ref-challenge.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/390x844-challenge.png"
+ },
+ {
+  "file": "stage2-compare-modal-quest-360x674.png",
+  "w": 360,
+  "h": 674,
+  "size": [
+   766,
+   766
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/360x674-ref-bag.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x674-quest.png"
+ },
+ {
+  "file": "stage2-compare-modal-quest-390x844.png",
+  "w": 390,
+  "h": 844,
+  "size": [
+   826,
+   936
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/390x844-ref-bag.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/390x844-quest.png"
+ },
+ {
+  "file": "stage2-compare-modal-bag-shell-360x674.png",
+  "w": 360,
+  "h": 674,
+  "size": [
+   766,
+   766
+  ],
+  "left": "/workspace/.local/sr-stage2-qa/shots2/360x674-ref-bag.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x674-nav-bag.png"
+ },
+ {
+  "file": "stage2-compare-title-360x674.png",
+  "w": 360,
+  "h": 674,
+  "size": [
+   766,
+   766
+  ],
+  "left": "/workspace/.local/sr-stage1-ref/qa-shots/design-360x674.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x674-title.png"
+ },
+ {
+  "file": "stage2-compare-title-390x844.png",
+  "w": 390,
+  "h": 844,
+  "size": [
+   826,
+   936
+  ],
+  "left": "/workspace/.local/sr-stage1-ref/qa-shots/design-390x844.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/390x844-title.png"
+ }
+]
