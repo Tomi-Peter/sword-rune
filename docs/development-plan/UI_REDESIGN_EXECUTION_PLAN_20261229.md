@@ -299,3 +299,11 @@ Tomi 승인 요청 항목: 공통 규격 실측/확정, 6탭 모험→도전 IA,
 - 지도 승인 계약: 별도 권역/현재 지역/월드맵 탭 없이 드래그·확대·축소 가능한 단일 팝업, 월드→지역→필드 상세(캐릭터 실제 위치·주변 POI), 내 위치 복귀, 레벨별 순차 공개, 지도 밖 하단 조작 버튼, 전체 대륙 비율 및 라벨 가독성 유지. 모바일 핀치 실기기, 실제 필드 전체 좌표/엔진 및 타 지역 필드 데이터 연동은 NOT_TESTED. 시안 레벨과 POI는 fixture이며 실제 REGIONS 및 기존 travelTo/전직/해금/전투/저장 계약이 우선한다. 화면 탐색 드래그는 캐릭터 이동 명령과 구별한다.
 - 전직 아트 승인: 기본 검사/마법사/수호자/궁수 4종 원본 유지, 1차·2차 8개 WebP만 교체. 검사 쌍검→룬 대검, 마법사 비전 지팡이→태양 지팡이, 수호자 성기사→중갑 기사단장, 궁수 레인저→바람 명사수 외형. 브라우저에서 4직업×3단계 12/12 이미지 로딩 확인. 실제 전투 애니메이션/스프라이트 적용은 미검증이다.
 - Muse 구현 기준: 위 immutable SHA만 사용하며 승인된 UI/아트를 임의 재해석하거나 교체하지 않는다. 기존 게임 데이터/경제/전투/세이브 규칙 유지. 디자인 승인 ≠ 기능 구현 완료, 모바일 실기기/가로/117 회귀 QA 완료, PR 병합, 공개 QA 배포 또는 운영 배포 승인. IMPLEMENTATION_NOT_STARTED / FUNCTIONAL_QA_NOT_TESTED / PRODUCTION_DEPLOY_HOLD. 변경 또는 배포는 별도의 Tomi 승인 필요.
+
+## 19. 2026-12-30 — 최종 전체 디자인 승인 및 동결 (HUD 원형 버튼 최종 수정 포함)
+
+- 사용자 명시 승인: “승인 디자인 전체승인”. §18 이후 방치 보상 및 자동사냥 버튼 텍스트/색상만 개선한 최종 후보 전체를 **DESIGN_APPROVED / DESIGN_FREEZE**로 확정한다.
+- 유일한 최종 승인 기준 SHA: [`1e54bf84896d2bf5f59c791f955513679c2026a2`](https://github.com/Tomi-Peter/sword-rune/tree/1e54bf84896d2bf5f59c791f955513679c2026a2/docs/development-plan/references/ui-redesign-v1). [전체 인터랙티브 시안](https://raw.githack.com/Tomi-Peter/sword-rune/1e54bf84896d2bf5f59c791f955513679c2026a2/docs/development-plan/references/ui-redesign-v1/preview.html#field). §18의 SHA를 대체하며 이전 링크는 참고용이다.
+- 마지막 수정: 방치 보상·자동사냥 기존 44×44px 원형 버튼, 위치/아이콘 유지. 방치 보상은 두 줄 표기, 자동사냥은 남색 원형에 ON 금색/OFF 회색 글자. 사각형 중간 후보는 폐기. PC 브라우저에서 두 버튼 44×44px/원형, 버튼 외곽 overflow X/Y=0, ON/OFF 전환 확인. 모바일 실기기 검증은 NOT_TESTED.
+- §18 승인본 대비 Git compare 변경 파일은 preview.js 및 common-ui.css의 HUD 버튼 관련 부분만. 지도, 전직 캐릭터 8종/기본 4종, 세트/출석/설정 등 나머지 승인 화면 그대로 동결한다. Muse는 정확한 SHA의 외형/동작 계약을 구현하고 임의 변경·회귀를 금지한다.
+- 디자인 승인만 확정. 실제 게임 구현, 엔진 연동, 실기기와 기능/회귀 QA, 병합 및 공개 QA/운영 배포는 별개이며 본 승인으로 허용되지 않는다. IMPLEMENTATION_NOT_STARTED / FUNCTIONAL_QA_NOT_TESTED / PRODUCTION_DEPLOY_HOLD.
