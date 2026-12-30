@@ -1,0 +1,150 @@
+{
+  "status": "ART_DRAFT_NOT_APPROVED",
+  "generatedConcept": {
+    "file": "concept-sheet.png",
+    "sha256": "5492ec178eabff1395467bd3345d98e685b2b22a7c65f045071d4c3fe86a5e52",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "runtimeTotalBytes": 181068,
+  "rgbaTotalBytesEstimate": 1806848,
+  "items": [
+    {
+      "id": "story-rift-slime",
+      "name": "균열 슬라임",
+      "baseMonsterTemplateCandidate": "slime",
+      "sceneCandidate": "SC-001",
+      "sourceCrop": "405x372+43+91",
+      "master": {
+        "path": "masters/story-rift-slime.png",
+        "width": 405,
+        "height": 372,
+        "bytes": 260285,
+        "sha256": "45a891f9793910175fcca585f7a31b42a170e36807731605d614ce96503a1d0e",
+        "channels": "srgba 4.0"
+      },
+      "runtime": {
+        "path": "runtime/story-rift-slime.webp",
+        "width": 256,
+        "height": 235,
+        "bytes": 22700,
+        "sha256": "59cc6898f710f3f6882e6ae8336e65ca392d467139f3a674be29e7b704bf02ec",
+        "channels": "srgba 4.0",
+        "encoding": "lossy q90 (alpha quality 100 requested)",
+        "rgba_bytes_estimate": 240640
+      },
+      "targetBytes": 45000,
+      "sizeTargetMet": true
+    },
+    {
+      "id": "story-rune-ent",
+      "name": "룬에 잠식된 엔트",
+      "baseMonsterTemplateCandidate": "forestBoss",
+      "sceneCandidate": "SC-010",
+      "sourceCrop": "526x468+491+0",
+      "master": {
+        "path": "masters/story-rune-ent.png",
+        "width": 526,
+        "height": 468,
+        "bytes": 458612,
+        "sha256": "635231ff7d2301e676f54ad2752c3db0bbe1d1dfb2d33eacc09a2ef245abcbd7",
+        "channels": "srgba 4.0"
+      },
+      "runtime": {
+        "path": "runtime/story-rune-ent.webp",
+        "width": 384,
+        "height": 342,
+        "bytes": 56624,
+        "sha256": "fe3efeb8534c85e3be026fb9caa4053b4cbd5959553ee3ac48743199cb05fce8",
+        "channels": "srgba 4.0",
+        "encoding": "lossy q90 (alpha quality 100 requested)",
+        "rgba_bytes_estimate": 525312
+      },
+      "targetBytes": 80000,
+      "sizeTargetMet": true
+    },
+    {
+      "id": "story-forgotten-knight",
+      "name": "잊힌 룬 기사",
+      "baseMonsterTemplateCandidate": "desertSkeleton",
+      "sceneCandidate": "future-only",
+      "sourceCrop": "474x456+1048+23",
+      "master": {
+        "path": "masters/story-forgotten-knight.png",
+        "width": 474,
+        "height": 456,
+        "bytes": 369870,
+        "sha256": "58f085b680e3bb6e381f45d6ef737f638ec7b713dc30615c76cf00d828fd6475",
+        "channels": "srgba 4.0"
+      },
+      "runtime": {
+        "path": "runtime/story-forgotten-knight.webp",
+        "width": 256,
+        "height": 246,
+        "bytes": 23810,
+        "sha256": "513f1774f5a298f23d5896ed0d1bd34db3c4780b9f5538ef5c1d128dc6e90b4e",
+        "channels": "srgba 4.0",
+        "encoding": "lossy q90 (alpha quality 100 requested)",
+        "rgba_bytes_estimate": 251904
+      },
+      "targetBytes": 45000,
+      "sizeTargetMet": true
+    },
+    {
+      "id": "story-rift-tracker",
+      "name": "균열의 추적자",
+      "baseMonsterTemplateCandidate": "snowWolf",
+      "sceneCandidate": "future-only",
+      "sourceCrop": "475x381+22+615",
+      "master": {
+        "path": "masters/story-rift-tracker.png",
+        "width": 475,
+        "height": 381,
+        "bytes": 304599,
+        "sha256": "08764f4a9a8f21d522b7926e3acc4645716074214bff5ecba67b2c97882e3eaa",
+        "channels": "srgba 4.0"
+      },
+      "runtime": {
+        "path": "runtime/story-rift-tracker.webp",
+        "width": 256,
+        "height": 205,
+        "bytes": 23322,
+        "sha256": "bd890f79a2522966a6a03f1fd3bdc72149c68a8562fab3a61c8e186117bf704b",
+        "channels": "srgba 4.0",
+        "encoding": "lossy q90 (alpha quality 100 requested)",
+        "rgba_bytes_estimate": 209920
+      },
+      "targetBytes": 45000,
+      "sizeTargetMet": true
+    },
+    {
+      "id": "story-rift-watcher",
+      "name": "균열의 감시자",
+      "baseMonsterTemplateCandidate": "canyonBoss",
+      "sceneCandidate": "SC-050 canonical canyon encounter prior to post segment",
+      "sourceCrop": "532x542+500+465",
+      "master": {
+        "path": "masters/story-rift-watcher.png",
+        "width": 532,
+        "height": 542,
+        "bytes": 519697,
+        "sha256": "822428b18612ec3fabf9d64f9860a8a48a0dab4977a76900084e6fbe2b3bf467",
+        "channels": "srgba 4.0"
+      },
+      "runtime": {
+        "path": "runtime/story-rift-watcher.webp",
+        "width": 377,
+        "height": 384,
+        "bytes": 54612,
+        "sha256": "828ace14e6a008d8142428e54efab0d13115761a546eb10bbda8a2039abc770b",
+        "channels": "srgba 4.0",
+        "encoding": "lossy q90 (alpha quality 100 requested)",
+        "rgba_bytes_estimate": 579072
+      },
+      "targetBytes": 80000,
+      "sizeTargetMet": true
+    }
+  ]
+}
