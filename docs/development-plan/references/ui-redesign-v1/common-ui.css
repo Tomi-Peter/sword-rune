@@ -485,3 +485,12 @@
 .set-effect small{font-size:10px;text-align:right;white-space:nowrap}
 .set-effect.on{color:#236e4f;font-weight:750}
 @media(orientation:landscape){.pop.set-pop{max-width:420px;max-height:min(330px,82dvh)}}
+
+/* HUD label fit: only auto-hunt and idle reward controls; 52px keeps the
+   existing 63px objective clearance and 44px touch height. */
+.round.hud-auto,.round.hud-idle{width:52px;min-width:52px;height:44px;min-height:44px;flex:none;padding:4px 3px;gap:2px;line-height:12px;font-size:10px}
+.round.hud-auto::before,.round.hud-idle::before{inset:1px;border-radius:9px}
+.round.hud-auto .hud-action-name,.round.hud-idle .hud-action-name{display:block;max-width:100%;white-space:nowrap;font-size:10px;line-height:12px;text-align:center;letter-spacing:-.16px}
+.round.hud-auto .hud-auto-state{display:block;border-radius:4px;min-width:27px;padding:1px 4px;background:#2f674b;color:#fff6d7;font-size:9px;line-height:11px;font-weight:800;letter-spacing:.25px}
+.round.hud-auto.navy .hud-auto-state{background:#15243b;color:#d8dce4;box-shadow:inset 0 0 0 1px #8290a666}
+.round.hud-idle img{width:18px;height:18px;flex:none;object-fit:contain}
