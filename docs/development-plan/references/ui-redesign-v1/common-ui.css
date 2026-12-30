@@ -310,15 +310,24 @@
 .quest-card .tag,.quest-card .btn{flex-shrink:0}
 .map-fixed .map-current{height:clamp(64px,12dvh,112px)}
 .map-fixed .section-title{margin:0;padding:1px 2px}
-.settings-modal>.body{gap:4px;padding:0 1px 0;overflow:auto}
-.settings-core,.settings-links{padding:3px;display:grid;gap:2px;min-width:0}
-.settings-core{grid-template-columns:repeat(2,minmax(0,1fr))}
-.settings-modal .settings-row{min-height:44px;padding:0 3px;gap:3px}
-.settings-modal .settings-row strong{font-size:11px;line-height:13px;overflow-wrap:anywhere}
-.settings-modal .settings-row .small{font-size:10px;line-height:12px}
-.settings-modal .settings-row .btn{min-width:48px;min-height:44px;padding:2px 4px;flex:none}
-.settings-modal .settings-row:last-child{border-bottom:0}
-.settings-modal .settings-links>.settings-row{min-height:44px}
+/* Settings: seven options, shared header/footer and 44px touch targets.
+   Only the available row space stretches; control surfaces and font sizes remain fixed. */
+.settings-modal>.body{gap:6px;padding:0 1px;overflow:auto;overflow-x:hidden;align-items:stretch}
+.settings-group{min-width:0;min-height:min-content;display:flex;flex-direction:column;gap:3px}
+.settings-game{flex:4 1 0}
+.settings-info{flex:3 1 0}
+.settings-group-title{margin:0;padding:0 3px;font-size:var(--sr-ui-font-small);line-height:15px;font-weight:800;color:var(--sr-ui-muted)}
+.settings-core,.settings-links{flex:1 1 auto;min-width:0;min-height:min-content;display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:2px 5px}
+.settings-core{grid-template-rows:repeat(4,minmax(var(--sr-ui-touch),1fr))}
+.settings-links{grid-template-rows:repeat(3,minmax(var(--sr-ui-touch),1fr))}
+.settings-modal .settings-row{min-width:0;min-height:var(--sr-ui-touch);padding:0 4px;gap:4px;border:0;border-radius:0;box-shadow:inset 0 -1px #d6c6a7;text-align:left}
+.settings-modal .settings-row:last-child{box-shadow:none}
+.settings-modal .settings-row strong{font-size:var(--sr-ui-font-body);line-height:15px;overflow-wrap:anywhere}
+.settings-modal .settings-row .btn{min-width:56px;min-height:var(--sr-ui-touch);padding:2px 4px;flex:none}
+.settings-modal .settings-link{width:100%;background:none;font:inherit;color:inherit;cursor:pointer}
+.settings-modal .settings-link:active{background:#e8d7b370}
+.settings-modal .settings-link:focus-visible{outline-offset:-2px}
+.settings-chevron{color:#93743b;font-size:24px;line-height:1;font-weight:700;padding-right:4px}
 .pop{max-height:100%;display:flex;flex-direction:column;min-height:0}
 .pop>.mhead,.pop>.foot{flex:none}
 .pop>.pop-body,.build-pop>.pop-body{flex:1 1 auto;min-height:0;max-height:none;align-content:start;grid-auto-rows:max-content;padding:1px 0 3px;overflow:auto;overflow-x:hidden;margin-inline:0}
@@ -332,13 +341,11 @@
  .map-fixed .map-current{height:52px}
  .map-fixed .card{padding:3px}
  .region-list.scroll-rail{min-height:0;height:100%}
- .settings-modal>.body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:4px}
- .settings-core,.settings-links{align-content:start}
 }
 @media(orientation:portrait) and (max-height:620px){
- .settings-core,.settings-links{gap:0;padding:1px 3px}
- .settings-modal .mhead{margin-bottom:3px}
- .settings-modal>.body{gap:2px}
+ .settings-modal>.body{gap:4px}
+ .settings-core{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(var(--sr-ui-touch),1fr));column-gap:5px}
+ .settings-core>.settings-row:nth-last-child(2){box-shadow:none}
 }
 
 /* A dropdown has no scroll of its own and must not show the inactive list rail. */
@@ -351,14 +358,15 @@
  .map-fixed .map-marker{width:22px;height:22px}
  .map-fixed .map-marker img{width:18px;height:18px}
  .map-fixed>.section-title{display:none}
- .settings-modal>.body{grid-template-columns:minmax(0,56%) minmax(0,1fr)}
- .settings-core,.settings-links{padding:1px 2px;gap:1px}
- .settings-core{grid-template-columns:repeat(2,minmax(0,1fr))}
- .settings-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .settings-modal>.body{display:grid;grid-template-columns:minmax(0,56%) minmax(0,1fr);align-content:start;align-items:stretch;gap:5px}
+ .settings-game,.settings-info{min-height:min-content}
+ .settings-core,.settings-links{padding:1px 3px;column-gap:4px}
+ .settings-core{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(var(--sr-ui-touch),1fr))}
+ .settings-core>.settings-row:nth-last-child(2){box-shadow:none}
+ .settings-links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(var(--sr-ui-touch),1fr))}
  .settings-links>.settings-row:last-child{grid-column:1/-1}
  .settings-modal .settings-row{padding:0 2px;gap:2px}
- .settings-modal .settings-row .btn{min-width:44px}
- .settings-modal .settings-row .small{display:none}
+ .settings-modal .settings-row .btn{min-width:var(--sr-ui-touch)}
 }
 
 /* Short landscape: overlay the filter row instead of covering the footer. */
