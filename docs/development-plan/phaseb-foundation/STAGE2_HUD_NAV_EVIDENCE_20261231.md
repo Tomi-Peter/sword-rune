@@ -2,13 +2,129 @@
 
 - 기반: PR #35 최종 HEAD `e12a3ee9507d6649c0f6d9eb77d4b498fd899481` (1단계 타이틀 로고·단일 공통 CSS·세로 `모험 시작` 정중앙)
 - 브랜치: `feature/ui-stage2-hud-nav-20261231` (Draft PR #36, base `feature/ui-stage1-foundation-20261230`)
-- 소스 커밋: `067ef5ea` (구현) → `4c142e58` (CSS 정리) → `516995b2` (HOLD 1~3 이름표·HP 바·겹침 방지) → **`8951ccdaa6160ff2cb4feaf15756baa62d53665b`** (HOLD 3 필드 HP 바, 최종 소스)
-- 실행 패키지: `phase1/qa/stage2-8951ccda/` (dist 171파일 + `assets-b` 기존 blob 재사용 33종 + README + manifest = 206파일)
-- 증거 폴더: `docs/development-plan/phaseb-foundation/evidence-stage2-8951ccda/`
+- 소스 커밋: `067ef5ea` (구현) → `4c142e58` (CSS 정리) → `516995b2` (HOLD 1~3 이름표·HP 바·겹침 방지) → `8951ccdaa6160ff2cb4feaf15756baa62d53665b` (HOLD 3 필드 HP 바, 1차 HOLD) → `3fd5c432775afd9189d4de73baa695ac24d501fc` (1차 HOLD 패키지 커밋) → **`cef4146bd4985e2ba891c4e41b3780acd0b4c4c8`** (ChatGPT 최종 HOLD 3건 + P1 가방 회귀 수정, 최종 소스)
+- 실행 패키지: **`phase1/qa/stage2-cef4146b/`** (최종, 206파일) · 이전 `phase1/qa/stage2-8951ccda/` 유지(역사 기록)
+- 증거 폴더: **`docs/development-plan/phaseb-foundation/evidence-stage2-cef4146b/`** · 이전 `evidence-stage2-8951ccda/` 유지
+- PR #32/#34/#35(`2c390658`·`92886e1d`·`e12a3ee9`)·`phase1/qa/integrated/execution.html`·`phase1/qa/stage1-0f08402/` 무변경.
 - 승인 시안: `468b2222d69953c22df6fbd8d3ad9e19941a87f3` `docs/development-plan/references/ui-redesign-v1/` (`preview.html#field/#battle/#challenge/#bag`, `common-ui.css`)
 
 > 병합·`gh-pages` 배포·Actions 변경·지도 개편·게임 로직/세이브/밸런스/월드 변경·3단계(가방/캐릭터/동료/퀘스트/출석/설정 본문) 재설계 없음.
 > PR #32(`2c390658`)·PR #34(`92886e1d`)·PR #35(`e12a3ee9`)와 기존 `phase1/qa/integrated/execution.html`·`phase1/qa/stage1-0f08402/` 무변경.
+
+## 최신: ChatGPT 최종 HOLD 3건 + P1 가방 회귀 수정 (소스 `cef4146b`, 2026-12-31)
+
+이전 HEAD `3fd5c432775afd9189d4de73baa695ac24d501fc` 위에 새 소스 커밋 **`cef4146bd4985e2ba891c4e41b3780acd0b4c4c8`**(변경: `phase1/src/main.ts`, `phase1/src/design-common-ui.css` 2파일)으로 반영했다.
+정상 반영된 디자인·게임 로직·밸런스·세이브·지도·월드 구조는 변경하지 않았다(아래 §0의 1차 HOLD 기록은 그대로 유지).
+
+### 0-A. 판정표 (최종 HOLD 3건 + P1 가방 회귀 4건)
+
+| # | 항목 | 결함(이전 HEAD `3fd5c432` 실측) | 수정(최소) | 수정 후 실측(`cef4146b`) | 판정 |
+|---|---|---|---|---|---|
+| 1 | **HOLD 1** `320×568` 전투: ATB 패널 ↔ 보스 이름표·HP 바 | 보스 이름표 `(101.7, 106.2, 116.6×21.0)`·HP `(113.9, 129.1, 92.1×4.9)` 가 ATB `(8, 95, 134.4×73)` 와 **854.3 + 139.5px²** 겹침(이름표가 ATB 뒤에 가려짐). `360×674`도 이름표 `(123.4, 163.8)` 가 ATB 와 **138.6px²** 겹침 | `layoutBattleLabels()`: 행 후보 `[0,±30,…,±240]` 월드px 확장 + 화면 밖 후보 제외, 플레이어/동료 이름표+HP 바 실제 박스 금지 영역 추가, 다수 적 가로 후보(±24/±48). 후보 X는 `clampBattleLabelX()` 결과 기준으로 계산해 `refreshBattleUi` 실제 렌더와 일치(`labelLx`) | `320×568`: 이름표 `(101.7, 178.6, 116.6×21.0)`·HP `(113.9, 201.6, 92.1×4.9)` — ATB 하단(168) 아래, **충돌 0**(`labelDy +120`). `360×674`: 이름표 y 190.9, **충돌 0**(`labelDy +90`). 다른 7뷰포트 좌표·충돌 0 유지 | **PASS** |
+| 2 | **HOLD 2** `360×730` 필드·전투 비교 캡처가 출석창(`매일 출석`) 열린 채 촬영 | 기존 `stage2-matched-{field,battle}-360x730.png` 둘 다 `매일 출석` 모달이 `#modal`(open) 상태로 촬영됨. 원인: `hideModal()` 이 `attendanceQueued` 일 때 60ms 뒤 `maybeOpenAttendance()` 를 예약 — 캡처 스크립트가 모달이 잠깐 닫힌 순간 루프를 빠져나가 이후 다시 열린 채 촬영 | 소스 변경 없음 — 캡처 스크립트(`overlap_check.py`)가 모달·대화·출석 자동열림 큐가 **1.2초간 조용해질 때까지** 닫은 뒤 촬영, 촬영 직전 `#modal`·`#dialogue` none 확인 | 5뷰포트 × field/battle = **10장 전부** `modal=none · dialogue=none` 확인. `360×730` 2장 재촬영 완료(`browser/stage2-matched-{field,battle}-360x730.png`) | **PASS** |
+| 3 | **HOLD 3** `844×390` 필드: `리아와 대화하기` 버튼 ↔ 플레이어(토미) 이름표·HP 바 | 버튼 `(362.5, 212, 119×44)` 가 토미 이름표 `(405, 201, 34×21.4)` 와 **353.6px²**, HP 바 `(393, 224.4, 58×5)` 와 **290px²** 겹침. `field_npc_above/right` 에서는 리아 이름표 ↔ 퀘스트 바/버튼 겹침도 함께 | CSS `.sr-ui #interactBtn.avoid-plate{left:auto;right:63px;transform:none}` / `.avoid-plate-left{left:63px;right:auto}` + JS `placeInteractBtn()` 이 `heroPlateCssBox()`(이름표+HP 바 CSS 박스)와 겹칠 때만 클래스 부여(겹치면 우측→좌측 순 시도). 세로 배치·승인 버튼 모양 무변경 | `844×390`: 버튼 `(662, 212, 119×44)` `class=avoid-plate` — 토미 이름표·HP 바 겹침 **0**. 세로 8뷰포트는 중앙 배치 그대로(`320×568` x 100.5 / `360×674` x 120.5 / `360×730` x 120.5 / `390×844` x 135.5, class 없음) | **PASS** |
+| 4 | **P1 회귀** 가방 하단 3버튼(`자동 장착`·`잉여 일괄 분해`·`세트 자세히`) 잘림 | `390×844` 107개 장비: `.bag2` 높이 **1,934.4px**, `#bagGridWrap` 이 함께 늘어 스크롤 없음(1783/1783), 3버튼 y **1996.7** — 모달 bottom **762** 밖(`inModal=false`, `hit=false`). `360×674`: `.bag2` 1912.4, 버튼 bottom 1974.6 > 모달 592. `844×390`: 빈 가방도 버튼 bottom 388 > 모달 322 | `#modalBody>.bag2{flex:1 1 0;min-height:0;overflow:hidden}` — `.bag2` 만 남은 높이에 맞추고 목록(`#bagGridWrap`, 이미 `flex:1 1 auto;min-height:0;overflow-y:auto`)만 내부 스크롤, `.bagAutoRow{flex:0 0 auto}` 그대로 모달 안쪽 한 줄 고정. `fitItemSheetToBagRow()` 로 `#itemSheet` 오버레이가 `.bagAutoRow` 상단까지만 덮게 함(+`#shell>#itemSheet{overflow:hidden}`, `.popcard{max-height:100%}`), 하단 3버튼 클릭 시 `closeBagPopup()` 후 기존 동작. 가로 ≤480px 세트 상세 `max-height:36px` | **9뷰포트 × 3상태 = 27/27 통과** — 3버튼 표시·`bottom<=modal.bottom`(여유 8px)·한 줄(`sameRow=true`)·hit-test 5점 통과(선택 상태 포함). `390×844` 107개: `.bag2` 691.8px, `#bagGridWrap` 1783/541 내부 스크롤, 버튼 bottom 754 ≤ 762. 선택 상태 `#itemSheet` 높이 703(=버튼 줄 상단) / `.popcard` 181~522 | **PASS** |
+
+### 0-A-1. HOLD 1·3 전투·필드 실측 좌표 (수정 전 `3fd5c432` → 수정 후 `cef4146b`, CSS px)
+
+보스전(`등대 수호자 엔트 Lv.10`, ATB 다음 차례 토미, 적 HP 70%):
+
+| 뷰포트 | ATB `(x,y,w×h)` | 수정 전 이름표 `(x,y)`·HP `y` | 수정 전 충돌(HTML) | 수정 후 이름표 `(x,y)`·HP `y` | 수정 후 충돌 | 비고 |
+|---|---|---|---|---|---|---|
+| 320×568 | 8, 95, 134.4×73 | 101.7, 106.2 / 129.1 | 3 (atb 854.3·139.5, regionLabel 1.55) | 101.7, **178.6** / **201.6** | **0** | labelDy +120, ATB 하단 아래 |
+| 360×674 | 8, 95, 148×73 | 123.4, 163.8 / 186.7 | 1 (atb 138.6) | 123.4, **190.9** / **213.8** | **0** | labelDy +90 |
+| 360×730 | 8, 95, 148×73 | 123.4, 191.8 / 214.7 | 0 | 123.4, 191.8 / 214.7 | 0 | 좌표 동일(변경 없음) |
+| 390×844 | 8, 95, 148×73 | 137.2, 175.5 / 198.4 | 0 | 137.2, 175.5 / 198.4 | 0 | 좌표 동일 |
+| 844×390 | 8, 80, 148×73 | 341.5, 16.6 / 38.1 | 0 | 341.5, 16.6 / 38.1 | 0 | 좌표 동일 |
+
+추가(전투 다수 적, `320×568` 이끼 슬라임×3): 수정 전 이름표 #1×(atb) HTML 1건 + 이름표끼리 Canvas 2건(34.1+44.5px²). 수정 후 labelDy `[30, 90, 210]`, 가로 후보로 #1 경유 → HTML 0·Canvas 0. `battle_multi2` 도 360×674 `[30,0]`·360×730 `[0,0]`·320×568 `[60,60]` 전부 0.
+
+필드 `844×390` 대화 버튼(x 362.5→662, y 212, 119×44):
+
+| 시나리오 | 수정 전 충돌 | 수정 후 |
+|---|---|---|
+| `field_spawn` / `field_matched` | 토미 이름표×버튼 353.6, HP×버튼 290 (2건) | 0 (`avoid-plate`) |
+| `field_npc_below` | 토미 이름표×버튼 727.6, HP×버튼 290 (2건) | 0 (`avoid-plate`) |
+| `field_npc_above` | 토미 이름표×버튼 353.6, HP×버튼 290, 리아 이름표×퀘스트 바 727.6 (3건) | 0 |
+| `field_npc_right` | 토미 이름표×버튼 727.6, HP×버튼 290, 리아 이름표×버튼 339.5 (3건) | 0 |
+| `field_between_monsters` | (좌표 의존 없음) | 0 |
+
+### 0-A-2. Canvas ↔ HTML 겹침 검사 확대 — 9뷰포트 × 13시나리오 = 117 케이스, 충돌 0
+
+- 검사 대상: Canvas **이름표(`NamePlate`)**: 토미·NPC·필드 몬스터/보스·전투 적·전투 동료 + **HP 바**(플레이어·적·동료) + 상호작용 POI 라벨(포털·던전·채집·상자·비석·여신상·등대·이벤트) ↔ 표시 중인 **HTML HUD·조작 버튼**: `#profile`, `#currency`, `#minimapWrap`, `#regionLabel`, `#autoHuntHud`, `#speedBtn`, `#fleeBtn`, `#atbWrap`, `#questChip`, `#idleRewardBtn`, `#interactBtn`, `#nav`(패널+버튼 6), 전투 스킬 버튼 5종(`#battleBtns > *`), `#toast`, `#fpsMeter`, `#regionBanner`, `#modal`, `#dialogue`, `#itemSheet`(표시 중인 것만).
+- 시나리오(13/뷰포트): 필드 10 = `field_spawn`·`field_npc_below`·`field_npc_above`·`field_npc_right`·`field_on_monster`·`field_between_monsters`·`field_on_long_label`·`field_on_boss`·`field_near_boss`·`field_matched` / 전투 3 = `battle_boss`·`battle_multi3`·`battle_multi2`.
+- 구현 보강: `hudWorldBoxes()` 에 `questChip`·`interactBtn` 추가(`battleBtns` 중복 제거 — `quickRight` 가 동일 박스), `layoutFieldLabels()` 가 HUD 박스 + 토미 이름표+HP 바 전체를 금지 영역으로 사용하고 상호작용 POI 라벨도 겹치면 같은 행 오프셋으로 비킴(360×730 `초원 약초 채집` 이 자동사냥 버튼 밑에 깔리던 것 해소).
+
+| 뷰포트 | 시나리오 | HTML 충돌(`cef4146b`) | Canvas 충돌 | 콘솔/page 오류 | 모달·대화 열림 | 수정 전 `3fd5c432`(5뷰포트, 이름표+HP 기준) |
+|---|---:|---:|---:|---:|---:|---|
+| 320×568 | 13 | **0** | **0** | 0 | 0 | HTML 4 · Canvas 2 (battle_boss 3, multi3 1+2) |
+| 360×674 | 13 | **0** | **0** | 0 | 0 | HTML 3 · Canvas 0 (field_between_monsters 2, battle_boss 1) |
+| 360×730 | 13 | **0** | **0** | 0 | 0 | HTML 2 · Canvas 0 (field_between_monsters 2) |
+| 360×740 | 13 | **0** | **0** | 0 | 0 | — |
+| 390×720 | 13 | **0** | **0** | 0 | 0 | — |
+| 390×844 | 13 | **0** | **0** | 0 | 0 | HTML 0 · Canvas 0 |
+| 412×915 | 13 | **0** | **0** | 0 | 0 | — |
+| 430×932 | 13 | **0** | **0** | 0 | 0 | — |
+| 844×390 | 13 | **0** | **0** | 0 | 0 | HTML 12 · Canvas 0 (field_spawn/npc_*/matched) |
+| **합계** | **117** | **0** | **0** | **0** | **0** | 65케이스: HTML 21 · Canvas 2 |
+
+상세: `evidence-stage2-cef4146b/stage2-overlap-check.json`(수정 후) · `stage2-overlap-check-before.json`(수정 전).
+
+### 0-A-3. P1 가방 하단 3버튼 — 9뷰포트 × 3상태 실측 (`cef4146b`)
+
+상태: ① 빈 가방(장비 0) ② 107개 장비(QA 그랜트: 물약 2종 + 장비 25종 순환 107개, +0~+6) ③ 107개 장비 + 첫 아이템 선택(`#itemSheet .popcard` 열림).
+측정: 3버튼(`#autoEquipBtn`, `#autoDecomposeBtn`, `#setToggle`)의 `bottom <= #modal.bottom`(잘림 0), `sameRow`(같은 y 한 줄), `elementFromPoint` 5점(중심·가로 1/4·3/4·위/아래 중앙) 모두 해당 버튼 반환.
+
+| 뷰포트 | `.bag2` 높이 | `#bagGridWrap` scrollHeight/clientHeight (빈/107) | 3버튼 bottom vs 모달 bottom | 잘림 0 | 한 줄 | hit 5점 | 선택 상태 `#itemSheet` / `.popcard` | 3상태 판정 |
+|---|---:|---|---|---|---|---|---|---|
+| 320×568 | 415.8 | 277/265 · **1608/265** | 478 ≤ 486 | ✓ | ✓ | ✓ | 427 / popcard 표시 | PASS |
+| 360×674 | 521.8 | 371/371 · **1761/371** | 584 ≤ 592 | ✓ | ✓ | ✓ | 533 / 표시 | PASS |
+| 360×730 | 577.8 | 427/427 · **1761/427** | 640 ≤ 648 | ✓ | ✓ | ✓ | 589 / 표시 | PASS |
+| 360×740 | 587.8 | 437/437 · **1761/437** | 650 ≤ 658 | ✓ | ✓ | ✓ | 599 / 표시 | PASS |
+| 390×720 | 567.8 | 417/417 · **1783/417** | 630 ≤ 638 | ✓ | ✓ | ✓ | 579 / 표시 | PASS |
+| 390×844 | 691.8 | 541/541 · **1783/541** | 754 ≤ 762 | ✓ | ✓ | ✓ | 703 / 표시 | PASS |
+| 412×915 | 762.8 | 612/612 · **1880/612** | 825 ≤ 833 | ✓ | ✓ | ✓ | 774 / 표시 | PASS |
+| 430×932 | 779.8 | 629/629 · **1959/629** | 842 ≤ 850 | ✓ | ✓ | ✓ | 791 / 표시 | PASS |
+| 844×390 | 251.8 | 175/101 · **837/101** | 314 ≤ 322 | ✓ | ✓ | ✓ | 263 / 표시 | PASS |
+
+- 수정 전(`3fd5c432`) 재현(핵심 3뷰포트): `360×674` 107개 `.bag2` 1912.4 · 버튼 bottom 1974.6 > 모달 592 · `inModal=false`·`hit=false` / `390×844` `.bag2` 1934.4 · 버튼 1996.7 > 762 / `844×390` 빈 가방도 388 > 322. 선택 상태에서는 `#itemSheet` 가 844 전체를 덮어 버튼이 가려짐.
+- 실제 기능 동작(9뷰포트 모두 동일 결과, `stage2-bag-check.json` `functional`):
+  - 빈 가방: `자동 장착` → 토스트 `이미 최상의 장비다`·세이브 변화 없음 / `잉여 일괄 분해` → 토스트 `분해할 잉여 장비(+0, 미장착)가 없다`·확인창 없음·세이브 변화 없음 / `세트 자세히` → `.setDetail` 표시(`세트: 활성 세트 없음 … 골드 30 · 정수 10`) ↔ 재클릭 시 닫힘.
+  - 107개 장비: 목록 `scrollTop` 260→말단(`scrollHeight-clientHeight`) 이동, 마지막 셀 bottom ≤ 버튼 줄 top. `자동 장착` → 미리보기 다이얼로그(6행) → `교체 적용` → `equippedCount` 0→**6**, 아이템 107 유지. `잉여 일괄 분해`(골드 300,000) → 확인창 → 적용 → 아이템 **107→92**, 골드 **300,000→285,000**(-15,000), 정수 **10→308**, 패널 재렌더. `세트 자세히` → `.setDetail` 표시 상태에서도 3버튼 유지(목록만 줄어 내부 스크롤).
+  - 아이템 선택 상태: `#itemSheetClose` 로 닫힘(`selected` 0, `style.bottom` 초기화) → 다시 선택 → **`세트 자세히` 클릭** → 상세 닫힘 + `.setDetail` 열림·버튼 라벨 `세트 접기` → 다시 선택 → **`자동 장착` 클릭** → 상세 닫힘 + 기존 흐름(이미 최적이면 토스트 후 가방 패널) → 다시 선택 → **`잉여 일괄 분해` 클릭** → 상세 닫힘 + `#bagConfirm` 확인창(적용/취소) 노출.
+  - 세이브 무결성: 각 뷰포트 종료 시 `localStorage['sword-rune-qa-save-v1']` JSON 파싱 OK, `items` 107·`gold` 300,000·`equippedCount` 6 일치.
+
+### 0-A-4. 빌드·테스트·1단계 타이틀 회귀 (`cef4146b`)
+
+- `npx tsc --noEmit` → 0 오류 · `npm test` → **117/117 PASS**(7파일) · `npm run build` → **무경고**(vite 5.4.21, Node v22.24.0).
+- 빌드 재현성: 같은 소스로 2회 빌드 → dist **171파일 SHA-256 전부 동일**. 산출물 `assets/index-Qsc8LMPE.js`(1,937.50 kB) · `assets/index-95Ug0ZHs.css`(228.86 kB) · `assets/skill-icons-D9b5vMjF.js`(1,339.95 kB).
+- `verify_stage2.py` 9뷰포트(`evidence-stage2-cef4146b/stage2-check.json`): 전 뷰포트 타이틀 `모험 시작` 실클릭 입장·콘솔 오류 0·4xx 0·운영 origin 요청 0·가로 스크롤 0·필드 hit-test 11요소 전부 true·6탭/자동사냥 OFF→ON→OFF/도전/전투/도망 정상.
+- 1단계 타이틀 로고 `#titleLogo` SHA-256 `3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520`(111,868 B) **9/9 일치**.
+
+| 뷰포트 | 로고 SHA-256 | `모험 시작` 중심 오차 | 콘솔 오류 | 4xx | 운영 origin | 가로 스크롤 |
+|---|---|---:|---:|---:|---:|---:|
+| 320×568 | 일치 | 0.0px | 0 | 0 | 0 | 320/320 |
+| 360×674 | 일치 | 0.0px | 0 | 0 | 0 | 360/360 |
+| 360×730 | 일치 | 0.0px | 0 | 0 | 0 | 360/360 |
+| 360×740 | 일치 | 0.0px | 0 | 0 | 0 | 360/360 |
+| 390×720 | 일치 | 0.0px | 0 | 0 | 0 | 390/390 |
+| 390×844 | 일치 | 0.0px | 0 | 0 | 0 | 390/390 |
+| 412×915 | 일치 | 0.0px | 0 | 0 | 0 | 412/412 |
+| 430×932 | 일치 | 0.0px | 0 | 0 | 0 | 430/430 |
+| 844×390 | 일치 | -191.7px(1단계 2열 타이틀 그대로) | 0 | 0 | 0 | 844/844 |
+
+- PR #32(`2c390658`)·PR #34(`92886e1d`)·PR #35(`e12a3ee9`) head/merge 커밋은 푸시 전후 동일(무변경). 3단계 착수·병합·`gh-pages` 배포 없음.
+
+### 0-A-5. 별도 회귀 이슈: `evictFarEnemyTextures` 간헐 오류 (이번 범위 코드 수정 없음, `e12a3ee9`에서도 동일 재현)
+
+- **증상:** QA가 필드 이름표 겹침 실측 중 먼 지역으로 순간이동(QA 텔레포트 `window.__game.teleport`)할 때, 기존 `evictFarEnemyTextures` 경로에서 간헐적으로 `pageerror` 가 발생.
+- **재현 범위:** 1단계 베이스 빌드 `e12a3ee9`(PR #35 최종 HEAD)에서도 동일 재현 — 2단계(stage2) 변경과 무관한 기존 결함. 일반 입장·필드 이동·전투·탭·도망 흐름과 이번 라운드 9뷰포트 117 시나리오(근접 지역만 사용)에서는 콘솔/page 오류 **0**.
+- **이번 처리:** 범위 밖(기준 커밋 이전부터 존재)이므로 **코드 수정 금지** — 별도 회귀 이슈로 기록만 한다.
+- **기록 위치:** 이 항목(§0-A-5) · `evidence-stage2-cef4146b/README.md` · PR #36 코멘트. (1차 HOLD 때도 `§4 알려진 차이 / 3단계 이관` 및 `evidence-stage2-8951ccda/STAGE2_HUD_NAV_EVIDENCE` 에 동일 취지로 기재됨.)
+
+### 0-A-6. 고정 SHA `raw.githack.com` cold vs warm 캐시 분리 검증
+
+<!-- EXTERNAL_COLD_WARM -->
 
 ## 0. ChatGPT 독립 QA HOLD(6항목) 보완 결과
 
