@@ -175,3 +175,76 @@
 - **결정 필요 (영훈 님 / ChatGPT)**
   1. `#titleBg`·`.hero`·`.somi` 3종: 승인 목업의 축소본과 런타임 고해상 원본의 차이(`DIFF_MISMATCH`)를 1단계에서 어떻게 처리할지 — 유지(현행) / 축소본 등록 / 2단계 이후.
   2. 입장 후 lite 팩 33종이 `phase1/public/assets-b/`에 없는 구조를 공식 빌드/배포 파이프라인에서 다룰지(별도 PR·2단계 범위).
+
+## 8. 보완 (2026-12-30 추가) — 사용자 명시 승인 반영: 세로 `모험 시작` 버튼 정중앙 정렬
+
+- **승인·범위:** 영훈 님 명시 승인(2026-12-30) `세로 .title-actions justify-items:center 정중앙 정렬` 1건만 반영. 부모 커밋 `c33fc2d7061c9493a7bea47078d9eb4fc372a654` 위 단일 커밋.
+- 변경 대상: `phase1/src/design-common-ui.css` 1파일(3곳) + 재빌드 산출물 갱신(`phase1/qa/stage1-0f08402/`) + 이 증거 문서·캡처. 게임 로직·다른 디자인·에셋(`#titleBg`/`.hero`/`.somi`)·가로 `@media(orientation:landscape)` 블록·구 `phase1/qa/integrated/execution.html`·PR #32(`2c390658`)·PR #34(`92886e1d`) 무변경, 2단계 착수 0, 병합·배포 0.
+
+### 8-1. CSS 변경 3곳 (diff)
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| 상단 출처 주석 | (없음) | `사용자 명시 승인(2026-12-30): 세로 .title-actions justify-items:center 정중앙 정렬` 1줄 추가 |
+| `.sr-ui .title-actions` (172행) | `width:100%;display:grid;gap:9px;text-align:center` | `width:100%;display:grid;gap:9px;text-align:center;justify-items:center` |
+| `.sr-ui .title-actions .btn` (306행) | `height:44px;font-size:16px;line-height:20px;max-width:240px` | `height:44px;font-size:16px;line-height:20px;max-width:240px;justify-self:center;width:100%` |
+
+- 가로 `@media(orientation:landscape)` 블록(199~228행)은 변경 0.
+
+### 8-2. 재빌드 검증
+
+- 작업 디렉터리: `/workspace/.local/sr-stage1-work` (소스 파일 29/29가 `c33fc2d` 트리 blob SHA-1과 일치).
+- `npx tsc --noEmit`: exit 0, 오류 0.
+- `npm test`: **117/117 PASS** (7 test files; Node v22.24.0, `NODE_OPTIONS=--require /workspace/.local/localhost-fix.cjs`).
+- `npm run build`: `OK restored 159 originals (7488540 bytes), SHA-256 verified` → `tsc --noEmit && vite build` → `✓ built in 5.00s`. dist 170파일 **13,171,109 B** (이전 13,171,057 B, +52 B).
+- 바뀐 파일 3개(이전 해시 경로 2개 삭제):
+
+| 파일 | bytes | SHA-256 | 비고 |
+|---|---:|---|---|
+| `assets/index-DvIJfvEA.css` | 265,699 | `fa5488f1a751fa314cdab902c85141f7586147ad6456e3574db1bb3c576da7a5` | 이전 `index-CcpiyXy4.css` 265,647 B → +52 B |
+| `index.html` | 9,855 | `c5d766b45eb33a561aa9ae2f2eeea23e25d4c5d47bb28e4f04ce652b7bb637c5` | 새 CSS/JS 파일명 참조 |
+| `assets/index-BmbBkmX3.js` | 1,949,492 | `cd6d5ca65d81219354810c992390fada152760b7978532f98ddf3d1ffb340305` | 내용 SHA-256은 이전 `index-BwHuQYGR.js`와 동일 — 파일명만 변경 |
+
+- 나머지 167개 파일(webp 159 + `skill-icons-*.js` + dist `assets-b` 2 + manifest/webmanifest/icon/sw/qa-sw)은 `0f084023` 빌드와 바이트 동일.
+
+### 8-3. 세로 8뷰포트 실측 (Playwright headless Chromium, 로컬 패키지 서버 `/phase1/qa/stage1-0f08402/index.html`)
+
+판정 기준: `|(btnRect.left + btnRect.width/2) − viewportWidth/2| ≤ 1.0px`, 버튼 `240×44`, `elementFromPoint` hit-test OK, 콘솔 오류 0, 가로 스크롤 0, 로고 SHA-256 불변.
+
+| 뷰포트 | 수정 전(`0f084023`) 오차 | 수정 후 오차 | 버튼 rect (x..x+w / y) | 크기 | justify-items / justify-self | hit-test | 콘솔 오류 | 4xx | 가로 스크롤 | 로고 SHA-256 |
+|---|---:|---:|---|---|---|---|---:|---:|---:|---|
+| 320x568 | -24.0px | +0.0px | 40..280 / y 430 | 240×44 | center / center | OK(9/9점) | 0 | 0 | 0 | `3604a37f…d520` |
+| 360x674 | -44.0px | +0.0px | 60..300 / y 536 | 240×44 | center / center | OK(9/9점) | 0 | 0 | 0 | `3604a37f…d520` |
+| 360x730 | -44.0px | +0.0px | 60..300 / y 592 | 240×44 | center / center | OK(9/9점) | 0 | 0 | 0 | `3604a37f…d520` |
+| 360x740 | -44.0px | +0.0px | 60..300 / y 602 | 240×44 | center / center | OK(9/9점) | 0 | 0 | 0 | `3604a37f…d520` |
+| 390x720 | -59.0px | +0.0px | 75..315 / y 582 | 240×44 | center / center | OK(9/9점) | 0 | 0 | 0 | `3604a37f…d520` |
+| 390x844 | -59.0px | +0.0px | 75..315 / y 706 | 240×44 | center / center | OK(9/9점) | 0 | 0 | 0 | `3604a37f…d520` |
+| 412x915 | -70.0px | +0.0px | 86..326 / y 777 | 240×44 | center / center | OK(9/9점) | 0 | 0 | 0 | `3604a37f…d520` |
+| 430x932 | -79.0px | +0.0px | 95..335 / y 794 | 240×44 | center / center | OK(9/9점) | 0 | 0 | 0 | `3604a37f…d520` |
+
+- **세로 8/8 PASS**: 오차 0.00px (최대 0.00px), `justify-items:center`·`justify-self:center; width:240px; max-width:240px; height:44px` 확인. 320px에서도 240×44(viewport−32px=288 → max-width 240).
+- hit-test는 버튼 중앙·좌우·상하·4모서리 **안쪽 8px**(border-radius 12px 코너 밖을 피함) + 중앙 = 9점 모두 `#titleStart` 반환.
+- 수정 전(`0f084023`)은 `justify-self:auto`로 왼쪽 정렬(오차 −24.0px@320, −44.0px@360, −59.0px@390, −70.0px@412, −79.0px@430).
+
+### 8-4. 가로 `844×390` 상태 (기존 2열 레이아웃 무변경)
+
+- 수정 전·후 완전 동일: `.title-actions` `grid-column:1 / 3`, `grid-row:3`, grid 폭 808px(`left 18`), `grid-template-columns:424.594px 374.406px`; 버튼 rect `left 110.3 / top 345.89 / 240×44`, 뷰포트 중앙 대비 오차 **−191.7px은 가로 2열 레이아웃의 기존 값 그대로**(가로 미디어 규칙의 `justify-self:center`가 1열 안에서 중앙 정렬, `max-width:240px`).
+- computed 차이: `.title-actions justify-items` `normal` → `center`(기본 규칙에 추가한 값), 레이아웃·rect 변화 0. 콘솔 오류 0, 4xx 0, 가로 스크롤 0, 로고 SHA-256 동일.
+
+### 8-5. 갱신 비교 캡처 3종 (승인 시안 원본 좌 vs 수정 후보 우, 중앙선·오차 표기)
+
+| 뷰포트 | 파일 | PNG 픽셀 | bytes | SHA-256(앞 16) | 승인 시안 원본 오차 | 수정 후보 오차 | raw URL |
+|---|---|---|---:|---|---:|---:|---|
+| 360x674 | `stage1-centered-360x674.png` | 766×753 | 938,207 | `da38c768e16f61c8…` | -44.0px | +0.0px | [raw](https://raw.githubusercontent.com/Tomi-Peter/sword-rune/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-centered-360x674.png) |
+| 360x730 | `stage1-centered-360x730.png` | 766×809 | 992,419 | `946b4682e1332bcd…` | -44.0px | +0.0px | [raw](https://raw.githubusercontent.com/Tomi-Peter/sword-rune/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-centered-360x730.png) |
+| 390x844 | `stage1-centered-390x844.png` | 826×923 | 1,203,894 | `9e0935db5817a9e6…` | -59.0px | +0.0px | [raw](https://raw.githubusercontent.com/Tomi-Peter/sword-rune/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-centered-390x844.png) |
+
+- 워크스페이스 원본: `browser/stage1-centered-360x674.png`, `browser/stage1-centered-360x730.png`, `browser/stage1-centered-390x844.png`; 증거 폴더 사본: `evidence-stage1-0f08402/stage1-centered-*.png`.
+- 실측 JSON: `evidence-stage1-0f08402/stage1-centered-check.json`(수정 후 9뷰포트 전체), `evidence-stage1-0f08402/stage1-before-check.json`(수정 전 비교값).
+- 캡처 구성: 왼쪽 = 승인 시안 `preview.html#title`(468b2222, `justify-items:normal`, 오차 −44.0/−44.0/−59.0px), 오른쪽 = 수정 후보(오차 0.0px). 청록 점선=화면 중앙선, 주황=버튼 중심.
+
+### 8-6. 갱신 실행 패키지 (`phase1/qa/stage1-0f08402/`)
+
+- 최신 빌드로 `index.html`·`assets/`(이전 `index-BwHuQYGR.js`·`index-CcpiyXy4.css` 제거, `index-BmbBkmX3.js`·`index-DvIJfvEA.css` 추가)·`STAGE1_PACKAGE_MANIFEST.json`·`README.md` 갱신. 총 **205파일**(README 포함, manifest 자체 제외 38,276,013 B + manifest 66,283 B).
+- `assets-b/` 35종은 무변경(35/35 blob SHA-1이 `0f084023`의 `phase1/qa/integrated/assets-b/`와 동일, 기존 blob 재사용).
+- 고정 SHA 테스트 URL: `https://raw.githack.com/Tomi-Peter/sword-rune/<이 커밋 SHA>/phase1/qa/stage1-0f08402/index.html` — 이 커밋(PR #35 새 HEAD) SHA와 HTTP 200 검증 결과는 최종 보고에 기록.

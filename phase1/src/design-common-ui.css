@@ -10,6 +10,7 @@
    - 미사용(죽은) 클래스 규칙 제외 및 원본 CSS 에 없는 죽은 토큰(--panel-art 등) 미이식.
    - JS/인라인 주입 토큰(원본 그대로 참조): --nameplate, --nav-art, --frame, --modal-top, --atb-top, --fps-top,
      --sr-rail-margin, --sr-rail-padding  → 2단계 이후 화면에서 주입한다.
+   - 사용자 명시 승인(2026-12-30): 세로 .title-actions justify-items:center 정중앙 정렬
 */
 
 .sr-ui{--sr-ui-ink:#34291c;--sr-ui-muted:#766142;--sr-ui-navy:#243351;--sr-ui-navy-deep:#172542;--sr-ui-gold:#eac057;--sr-ui-gold-line:#a8792b;--sr-ui-paper:#fcf4dc;--sr-ui-line:#cdbb95;--sr-ui-header:44px;--sr-ui-touch:44px;--sr-ui-gap:6px;--sr-ui-panel-inset:8px;--sr-ui-nav:58px;--sr-ui-font-body:12px;--sr-ui-font-title:16px;--sr-ui-font-small:11px;--sr-ui-font-button:11px;--sr-control-hit:44px;--sr-control-surface:32px;--sr-control-inset:6px;--sr-control-radius:8px;position:relative;width:100%;max-width:540px;height:100dvh;min-height:0;margin:auto;overflow:hidden;isolation:isolate;color:var(--sr-ui-ink);font-size:var(--sr-ui-font-body);line-height:1.4;background:#92b457;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -169,7 +170,7 @@
 .sr-ui .title-scene .lighthouse{width:49%;height:93%;left:1%;top:3%}
 .sr-ui .title-scene .hero{width:34%;height:76%;right:17%;bottom:0}
 .sr-ui .title-scene .somi{width:22%;height:39%;right:1%;bottom:0}
-.sr-ui .title-actions{width:100%;display:grid;gap:9px;text-align:center}
+.sr-ui .title-actions{width:100%;display:grid;gap:9px;text-align:center;justify-items:center}
 .sr-ui .title-actions .btn{height:54px;font-size:19px;font-weight:800;box-shadow:0 3px 0 #573e0c;max-width:100%;border-radius:12px}
 .sr-ui .title-intro{line-height:18px;font-size:11.5px;color:#fff4db;text-shadow:0 1px 4px #0a2419}
 .sr-ui .version{font-size:10px;color:#eedbb1;margin-top:2px;letter-spacing:.02em}
@@ -303,7 +304,7 @@
 .sr-ui .modal .btn.navy::before,.sr-ui .modal .tab.selected::before,.sr-ui .pop .btn.navy::before{background:linear-gradient(#344b75,#20304f);border-color:#c29c4b;box-shadow:none}
 .sr-ui .modal .btn.danger,.sr-ui .pop .btn.danger{color:white}
 .sr-ui .modal .btn.danger::before,.sr-ui .pop .btn.danger::before{background:linear-gradient(#c85e4d,#a33b32);border-color:#8c302b;box-shadow:none}
-.sr-ui .title-actions .btn{height:44px;font-size:16px;line-height:20px;max-width:240px}
+.sr-ui .title-actions .btn{height:44px;font-size:16px;line-height:20px;max-width:240px;justify-self:center;width:100%}
 .sr-ui .modal .btn img,.sr-ui .pop .btn img{width:16px;height:16px}
 .sr-ui .close span{width:29px;height:29px;font-size:20px}
 .sr-ui .modal .tabs{gap:2px}

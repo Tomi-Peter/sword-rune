@@ -35,3 +35,18 @@
 |---|---:|---|---|---|
 | `stage1-5asset-check.json` | 79,914 | `0d4fa2de1e6f6ab9ed682affc10ecc6550e808f862af44816342e124a6f24641` | [blob](https://github.com/Tomi-Peter/sword-rune/blob/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-5asset-check.json) | [raw](https://raw.githubusercontent.com/Tomi-Peter/sword-rune/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-5asset-check.json) |
 | `png-index.json` | 1,890 | `c3eb7a9cca258acc880d5f48b49eacc4b9748a11fa17610a869f542cdc821240` | [blob](https://github.com/Tomi-Peter/sword-rune/blob/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/png-index.json) | [raw](https://raw.githubusercontent.com/Tomi-Peter/sword-rune/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/png-index.json) |
+
+## 3. `모험 시작` 세로 정중앙 정렬 보완 캡처 3종 (`stage1-centered-*.png`, 2026-12-30 추가)
+
+사용자 명시 승인(2026-12-30)으로 반영한 `phase1/src/design-common-ui.css` 수정(`.sr-ui .title-actions {justify-items:center}`, `.sr-ui .title-actions .btn {justify-self:center;width:100%}`) 후보(부모 `c33fc2d` + 승인 1건 재빌드)를 승인 시안 원본과 같은 뷰포트에서 좌우 비교한 캡처다.
+왼쪽 = 승인 시안 `preview.html#title`(468b2222), 오른쪽 = 수정 후보. 각 패널에 **청록 점선 = 화면 중앙선**, **주황 = 버튼 중심**을 표시하고, 중앙선 대비 버튼 중심 오차를 패널 안에 적었다.
+
+| 뷰포트 | 파일 | PNG 픽셀 | bytes | SHA-256(앞 16) | 승인 시안 원본 오차 | 수정 후보 오차 | blob URL | raw URL |
+|---|---|---|---:|---|---:|---:|---|---|
+| 360x674 | `stage1-centered-360x674.png` | 766×753 | 938,207 | `da38c768e16f61c8…` | -44.0px | +0.0px | [blob](https://github.com/Tomi-Peter/sword-rune/blob/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-centered-360x674.png) | [raw](https://raw.githubusercontent.com/Tomi-Peter/sword-rune/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-centered-360x674.png) |
+| 360x730 | `stage1-centered-360x730.png` | 766×809 | 992,419 | `946b4682e1332bcd…` | -44.0px | +0.0px | [blob](https://github.com/Tomi-Peter/sword-rune/blob/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-centered-360x730.png) | [raw](https://raw.githubusercontent.com/Tomi-Peter/sword-rune/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-centered-360x730.png) |
+| 390x844 | `stage1-centered-390x844.png` | 826×923 | 1,203,894 | `9e0935db5817a9e6…` | -59.0px | +0.0px | [blob](https://github.com/Tomi-Peter/sword-rune/blob/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-centered-390x844.png) | [raw](https://raw.githubusercontent.com/Tomi-Peter/sword-rune/feature/ui-stage1-foundation-20261230/docs/development-plan/phaseb-foundation/evidence-stage1-0f08402/stage1-centered-390x844.png) |
+
+- 실측 JSON: `stage1-centered-check.json`(수정 후 9뷰포트: 8세로 오차 0.00px·`240×44`·hit-test 9점 OK·콘솔 오류 0·가로 스크롤 0·로고 SHA-256 불변, 가로 844×390 무변화), `stage1-before-check.json`(수정 전 `0f084023` 빌드 비교값: −24.0/−44.0/−44.0/−44.0/−59.0/−59.0/−70.0/−79.0px).
+- 워크스페이스 원본: `browser/stage1-centered-360x674.png`, `browser/stage1-centered-360x730.png`, `browser/stage1-centered-390x844.png`.
+- 상세 표·diff·재빌드 결과: `docs/development-plan/phaseb-foundation/STAGE1_HOLD_EVIDENCE_20261230.md` §8.
