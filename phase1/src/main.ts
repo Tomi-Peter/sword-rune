@@ -572,15 +572,15 @@ interface Poi {
   kind: 'monster' | 'boss' | 'npc' | 'chest' | 'statue' | 'lighthouse' | 'portal' | 'event' | 'gather' | 'dungeon';
   id?: string; regionId?: RegionId; elite?: boolean; npcName?: string; affixes?: AffixId[];
   x: number; y: number; monsterId?: string; count?: number;
-  sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text;
+  sprite: Phaser.GameObjects.Sprite; label: NamePlate | Phaser.GameObjects.Text;
   shadow?: Phaser.GameObjects.Ellipse;
-  alive: boolean; respawnAt: number; cooldownUntil: number;
+  alive: boolean; respawnAt: number; cooldownUntil: number; labelBaseY?: number;
 }
 interface Ally {
   id: string; name: string; role: string; hp: number; maxHp: number; atk: number; def: number;
   spd: number; gauge: number; acts: number; dead: boolean;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
-  nameText: Phaser.GameObjects.Text; homeX: number; homeY: number;
+  nameText: NamePlate; homeX: number; homeY: number;
   shadow: Phaser.GameObjects.Ellipse;
 }
 interface Foe {
@@ -588,7 +588,7 @@ interface Foe {
   shield?: number; affixes?: AffixId[]; dmgTakenMult?: number; phaseIdx?: number;
   phaseAtkMult?: number; phaseSpdMult?: number; summoned?: boolean; firstStruck?: boolean;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
-  name: Phaser.GameObjects.Text; homeX: number; homeY: number; dead: boolean; labelDy?: number;
+  name: NamePlate; homeX: number; homeY: number; dead: boolean; labelDy?: number;
   shadow?: Phaser.GameObjects.Ellipse;
 }
 
@@ -646,6 +646,68 @@ const CHAR_KEYS = new Set(['foe-slime','foe-shroom','foe-wolf','foe-goblin','foe
 // falls back to the legacy -b sprite so the screen never breaks.
 const SPRITE_FALLBACK: Record<string, string> = { 'foe-moon-hound': 'foe-wolf-b', 'foe-citadel-knight': 'foe-skeleton-b', 'foe-silver-statue': 'boss-golem-b', 'foe-moon-weaver': 'foe-plant-b', 'boss-lunar-sovereign': 'boss-lich', 'foe-coral-beast': 'foe-plant-b', 'foe-star-jelly': 'foe-slime-b', 'foe-trench-crab': 'foe-goblin-b', 'foe-star-shark': 'foe-wolf-b', 'foe-trench-guide': 'foe-skeleton-b', 'boss-trench-nahar': 'boss-abyss-b', 'foe-desert-bandit': 'foe-goblin-b', 'foe-desert-sand-spirit': 'foe-shroom-b', 'foe-desert-mummy': 'foe-skeleton-b', 'foe-desert-scorpion': 'foe-wolf-b', 'foe-desert-scarab': 'foe-plant-b', 'boss-dune-lich': 'boss-sand-lich-b', 'foe-frost-fox': 'foe-wolf-b', 'foe-blizzard-wisp': 'foe-goblin-b', 'foe-snow-yeti': 'foe-skeleton-b', 'foe-glacier-bat': 'foe-shroom-b', 'foe-icicle-golem': 'foe-plant-b', 'boss-frost-giant': 'boss-ice-golem-b', 'foe-chain-knight': 'foe-skeleton-b', 'foe-bat-swarm': 'foe-shroom-b', 'foe-abyss-gargoyle': 'foe-goblin-b', 'foe-shadow-mage': 'foe-wolf-b', 'foe-abyss-leech': 'foe-slime-b', 'foe-gaze-horror': 'foe-plant-b', 'boss-abyss-lord': 'boss-abyss-b', 'foe-canyon-lizard': 'foe-goblin-b', 'foe-stone-golem': 'foe-shroom-b', 'foe-rock-harpy': 'foe-skeleton-b', 'foe-canyon-hawk': 'foe-wolf-b', 'foe-canyon-ibex': 'foe-slime-b', 'foe-magma-beetle': 'foe-plant-b', 'boss-canyon-titan': 'boss-golem-b', 'foe-armor-wraith': 'foe-skeleton-b', 'foe-ghost-butler': 'foe-shroom-b', 'foe-raven-knight': 'foe-goblin-b', 'foe-phantom-hound': 'foe-wolf-b', 'foe-candle-wisp': 'foe-slime-b', 'foe-broken-bell': 'foe-plant-b', 'foe-dusk-idol': 'boss-ent-b', 'boss-ruins-lord': 'boss-lich', 'foe-zodiac-lion': 'foe-skeleton-b', 'foe-star-wisp': 'foe-shroom-b', 'foe-sky-griffin': 'foe-goblin-b', 'foe-meteor-elemental': 'foe-wolf-b', 'foe-sky-whale': 'foe-slime-b', 'foe-crystal-wyvern': 'foe-plant-b', 'foe-constellation-keeper': 'boss-ent-b', 'foe-crystal-golem': 'boss-golem-b', 'boss-star-warden': 'boss-abyss-b', 'foe-meadow-fox': 'foe-wolf-b', 'foe-fog-owl': 'foe-wolf-b', 'foe-dune-jackal': 'foe-wolf-b', 'foe-snow-hare': 'foe-wolf-b', 'foe-abyss-moth': 'foe-wolf-b', 'foe-canyon-goat': 'foe-wolf-b', 'foe-ruins-cat': 'foe-wolf-b', 'foe-plateau-deer': 'foe-wolf-b', 'foe-moon-moth': 'foe-wolf-b', 'foe-trench-octopus': 'foe-wolf-b', 'foe-forge-salamander': 'foe-wolf-b', 'foe-storm-rabbit': 'foe-wolf-b', 'foe-temple-serpent': 'foe-wolf-b' };
 
+// 2단계(승인 468b2222) 이름표·HP 바 기준 — preview.html .actor .name / .hp 와 동일 값:
+// .name 11px/800 #fff8ed, bg rgba(36,49,68,.851), padding 2px 6px, border 1px rgba(183,162,117,.396), radius 4px, nowrap
+// .hp 58×5(적 94×5), bg #3b4a38, fill #39d28c(적 #f0715a), radius 3px, 이름표 아래 gap 2px
+const PLATE = {
+  font: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif',
+  padX: 6, padY: 2, radius: 4, border: 1,
+  fill: 0x243144, fillAlpha: 0.851, line: 0xb7a275, lineAlpha: 0.396,
+  hpH: 5, hpRadius: 3, hpBg: 0x3b4a38, hpHero: 0x39d28c, hpFoe: 0xf0715a,
+  hpW: 58, hpFoeW: 94, gap: 2,
+};
+class NamePlate extends Phaser.GameObjects.Container {
+  readonly isNamePlate = true; // 빌드 minify 후에도 QA/레이아웃에서 종류 판별용
+  private labelText: Phaser.GameObjects.Text;
+  private plateBg: Phaser.GameObjects.Graphics;
+  private plateK = 0;
+  constructor(scene: Phaser.Scene, x: number, y: number, text: string) {
+    super(scene, x, y);
+    this.plateBg = new Phaser.GameObjects.Graphics(scene);
+    this.labelText = new Phaser.GameObjects.Text(scene, 0, 0, text, {
+      fontFamily: PLATE.font, fontSize: '11px', fontStyle: '800', color: '#fff8ed',
+    });
+    this.labelText.setOrigin(0.5, 0);
+    this.add([this.plateBg, this.labelText]);
+    if (scene.children) scene.add.existing(this);
+    this.relayout();
+  }
+  get text(): string { return this.labelText.text; }
+  setText(t: string): this {
+    if (this.labelText.text !== t) { this.labelText.setText(t); this.relayout(); }
+    return this;
+  }
+  // 게임 캔버스는 논리 390px 폭을 FIT 스케일로 그린다 — 승인 시안의 CSS px 값(11px 폰트, 15.4px 줄높이,
+  // padding 2/6, border 1, radius 4)을 논리 단위로 환산(k = 논리px / CSS px)해 화면에서 1:1 크기로 보이게 한다.
+  private cssK(): number {
+    const sc = this.scene;
+    const canvas = sc?.game?.canvas as HTMLCanvasElement | undefined;
+    const cw = canvas?.clientWidth || 0;
+    if (sc && cw > 0 && sc.scale.width > 0) return sc.scale.width / cw;
+    const ds = sc?.scale?.displayScale?.x;
+    return ds && ds > 0 ? 1 / ds : 1;
+  }
+  relayout(): void {
+    const k = this.cssK();
+    if (Math.abs(this.plateK - k) > 0.001) {
+      this.plateK = k;
+      this.labelText.setFontSize(Math.round(11 * k * 100) / 100);
+    }
+    const tw = Math.ceil(this.labelText.width), th = Math.ceil(this.labelText.height);
+    const padX = PLATE.padX * k, padY = PLATE.padY * k, bd = PLATE.border * k, radius = PLATE.radius * k;
+    const lineH = Math.max(th, 15.4 * k); // 승인 .name line-height(1.4 × 11px) = 15.4 CSS px
+    const w = tw + (padX + bd) * 2;
+    const h = lineH + (padY + bd) * 2;
+    const g = this.plateBg;
+    g.clear();
+    g.fillStyle(PLATE.fill, PLATE.fillAlpha);
+    g.fillRoundedRect(-w / 2, 0, w, h, radius);
+    g.lineStyle(bd, PLATE.line, PLATE.lineAlpha);
+    g.strokeRoundedRect(-w / 2 + bd / 2, bd / 2, w - bd, h - bd, radius);
+    this.labelText.setPosition(0, (h - th) / 2);
+    this.setSize(w, h);
+  }
+}
 class GameScene extends Phaser.Scene {
   save!: SaveState;
   hero!: Phaser.GameObjects.Container;
@@ -676,6 +738,7 @@ class GameScene extends Phaser.Scene {
   queuedSkill: string | null = null;
   autoBattle = true;
   heroBar: Phaser.GameObjects.Graphics | null = null;
+  heroName: NamePlate | null = null;
   fadedDecor: Phaser.GameObjects.Image[] = [];
   battleSpeed = 1;
   battlePoi: Poi | null = null;
@@ -704,7 +767,7 @@ class GameScene extends Phaser.Scene {
   hitStopTimer: number | null = null;
   // Phase 5 online
   online!: OnlineClient;
-  remoteSprites = new Map<string, { img: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; tx: number; ty: number }>();
+  remoteSprites = new Map<string, { img: Phaser.GameObjects.Sprite; label: NamePlate; tx: number; ty: number }>();
   onlineTimer = 0; onlineMoveTimer = 0;
   isSaveLeader = true; leaderRetryTimer = 0;
   heroTab: 'stats'|'class'|'skill' = 'stats'; skillSel: string | null = null; openNav: string | null = null; bagFilter: string = 'all'; bagSort: string = 'score'; questTab: string = 'main';
@@ -1590,6 +1653,34 @@ class GameScene extends Phaser.Scene {
       color, stroke: '#1c2b1c', strokeThickness: 4,
     }).setOrigin(0.5, 0).setDepth(y + 500);
   }
+  relayoutNamePlates(): void {
+    this.heroName?.relayout();
+    for (const p of this.pois) if (p.label instanceof NamePlate) p.label.relayout();
+    for (const f of this.foes) f.name?.relayout();
+    for (const a of this.allies) a.nameText?.relayout();
+    for (const r of this.remoteSprites.values()) r.label?.relayout();
+  }
+  addNamePlate(x: number, y: number, text: string, depth?: number): NamePlate {
+    const p = new NamePlate(this, x, y, text);
+    p.setDepth(depth ?? (y + 500));
+    return p;
+  }
+  // 승인 .actor .hp 와 동일: 트랙 #3b4a38 5px radius 3, 채움 색만 캐릭터/적 구분.
+  cssK(): number {
+    const canvas = this.game?.canvas as HTMLCanvasElement | undefined;
+    const cw = canvas?.clientWidth || 0;
+    return cw > 0 && this.scale.width > 0 ? this.scale.width / cw : 1;
+  }
+  drawHpBar(g: Phaser.GameObjects.Graphics, cx: number, top: number, bwCss: number, ratio: number, fill: number): void {
+    const k = this.cssK();
+    const bw = bwCss * k, h = PLATE.hpH * k, rad = PLATE.hpRadius * k;
+    const r = Math.max(0, Math.min(1, ratio));
+    g.fillStyle(PLATE.hpBg, 1); g.fillRoundedRect(cx - bw / 2, top, bw, h, rad);
+    if (r > 0) {
+      const fw = bw * r;
+      g.fillStyle(fill, 1); g.fillRoundedRect(cx - bw / 2, top, fw, h, Math.min(rad, fw / 2));
+    }
+  }
   addPoi(kind: Poi['kind'], x: number, y: number, spriteKey: string, h: number,
          label: string, monsterId?: string, count = 1,
          opts: { id?: string; elite?: boolean; npcName?: string; tint?: number; affixes?: AffixId[] } = {}): Poi {
@@ -1611,13 +1702,12 @@ class GameScene extends Phaser.Scene {
     // sprite height h*0.88) so they never overlap the hero standing at
     // the feet; other POI labels stay below the object.
     const lblY = kind === 'monster' || kind === 'boss' ? y - Math.round(h * 0.88) - 28 : y + 4;
-    const lbl = this.addLabel(x, lblY, label, kind === 'monster' || kind === 'boss' ? '#ffb3a3' : '#ffe9b0');
-    if (kind === 'monster' || kind === 'boss') {
-      lbl.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
-    }
+    // 승인 468b2222 .name 플레이트: NPC·몬스터·보스 이름표. 상호작용 오브젝트 라벨은 기존 라벨 유지.
+    const isPlate = kind === 'monster' || kind === 'boss' || kind === 'npc';
+    const lbl: Poi['label'] = isPlate ? this.addNamePlate(x, lblY, label) : this.addLabel(x, lblY, label, '#ffe9b0');
     const poi: Poi = { kind, x, y, monsterId, count, sprite, label: lbl, shadow: poiShadow, alive: true, respawnAt: 0,
       cooldownUntil: this.time.now + 4000, id: opts.id, elite: opts.elite, npcName: opts.npcName, affixes: opts.affixes,
-      regionId: regionAtY(y).id };
+      regionId: regionAtY(y).id, labelBaseY: lblY };
     this.pois.push(poi);
     return poi;
   }
@@ -1916,10 +2006,8 @@ class GameScene extends Phaser.Scene {
     // ---- hero ----
     const shadow = this.add.ellipse(0, 2, 44, 14, 0x000000, 0.3);
     this.heroSprite = this.makeChar(this.classDef().sprite, 0, 0, 70);
-    const name = this.add.text(0, 6, '토미', {
-      fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '16px', fontStyle: '600',
-      color: '#ffffff', stroke: '#1c2b1c', strokeThickness: 4,
-    }).setOrigin(0.5, 0);
+    const name = new NamePlate(this, 0, 6, '토미');
+    this.heroName = name;
     this.heroBar = this.add.graphics();
     this.hero = this.add.container(this.save.x, this.save.y, [shadow, this.heroSprite, name, this.heroBar]);
     this.autoBattle = this.save.autoBattle ?? true;
@@ -1978,6 +2066,7 @@ class GameScene extends Phaser.Scene {
     this.scale.on('resize', () => {
       this.cameras.main.setViewport(0, 0, this.scale.width, this.scale.height);
       this.fitHeroName();
+      this.relayoutNamePlates();
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { this.hiddenAt = Date.now(); this.persist(); return; }
@@ -5207,10 +5296,8 @@ class GameScene extends Phaser.Scene {
       let rec = this.remoteSprites.get(w.accountId);
       if (!rec) {
         const img = this.makeChar(w.sprite, w.x, w.y, 74, ['idle', 'walk', 'run']);
-        const label = this.add.text(w.x, w.y + 4, `${w.name} Lv.${w.level}`, {
-          fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '14px', fontStyle: '600',
-          color: partyIds.has(w.accountId) ? '#7dff9a' : '#bfe3ff', stroke: '#1c2b1c', strokeThickness: 4,
-        }).setOrigin(0.5, 0);
+        const label = new NamePlate(this, w.x, w.y + 4, `${w.name} Lv.${w.level}`);
+        label.setDepth(w.y + 1);
         rec = { img, label, tx: w.x, ty: w.y };
         this.remoteSprites.set(w.accountId, rec);
       }
@@ -5631,8 +5718,7 @@ class GameScene extends Phaser.Scene {
       shadow.setAlpha(0);
       const labelDy = n > 1 ? (i % 2) * 30 : 0;
       const affixPrefix = battleAffixes.length ? `★ ${battleAffixes.map(a => AFFIXES[a].name).join(' ')} ` : (poi.elite || wave?.elite ? '★ 정예 ' : '');
-      const name = this.addLabel(fx, fy - (def.boss ? 132 : 72) + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(22000);
-      name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
+      const name = this.addNamePlate(fx, fy - (def.boss ? 132 : 72) + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, 22000);
       name.setAlpha(0);
       const bar = this.add.graphics().setDepth(22000);
       bar.setAlpha(0);
@@ -5655,7 +5741,7 @@ class GameScene extends Phaser.Scene {
       const shadow = this.add.ellipse(ax, ay + 2, 44, 13, 0x000000, 0.3).setDepth(4999 + ay);
       const sprite = this.makeChar(cdef.sprite, ax, ay, cdef.id === 'somi' ? 40 : 62,
         ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay);
-      const nameText = this.addLabel(ax, ay + 6, cdef.name, '#bfe3ff', 14).setDepth(22000);
+      const nameText = this.addNamePlate(ax, ay + 6, cdef.name, 22000);
       const bar = this.add.graphics().setDepth(22000);
       const hp = Math.min(Math.max(1, cst.hp), cs.maxHp);
       this.allies.push({ id: cdef.id, name: cdef.name, role: cdef.role, hp, maxHp: cs.maxHp,
@@ -5700,10 +5786,11 @@ class GameScene extends Phaser.Scene {
     const rows = [0, -30, 30, -60, 60];
     for (const f of this.foes) {
       if (f.dead || !f.name.active) continue;
-      const w = Math.max(f.name.width, 64);
+      const w = Math.max(f.name.width, PLATE.hpFoeW * this.cssK());
+      const bh = f.name.height + (PLATE.gap + PLATE.hpH) * this.cssK();
       let bestDy = 0, bestOverlap = Infinity;
       for (const dy of rows) {
-        const box: Box = { x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + dy, w, h: 41 };
+        const box: Box = { x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + dy, w, h: bh };
         let overlapArea = 0;
         for (const b of placed) {
           const ox = Math.min(box.x + box.w, b.x + b.w) - Math.max(box.x, b.x);
@@ -5714,7 +5801,7 @@ class GameScene extends Phaser.Scene {
         if (overlapArea === 0) break;
       }
       f.labelDy = bestDy;
-      placed.push({ x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + bestDy, w, h: 41 });
+      placed.push({ x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + bestDy, w, h: bh });
     }
   }
   buildAtbIcons(): void {
@@ -5746,11 +5833,10 @@ class GameScene extends Phaser.Scene {
   }
   refreshBattleUi(): void {
     if (this.heroBar) {
-      const st = this.stats(); const bw = 62;
+      const st = this.stats();
+      const top = 6 + (this.heroName?.height ?? 21) + PLATE.gap * this.cssK();
       this.heroBar.clear();
-      this.heroBar.fillStyle(0x000000, 0.55); this.heroBar.fillRect(-bw / 2, 29, bw, 8);
-      this.heroBar.fillStyle(0x3ddc6e, 1);
-      this.heroBar.fillRect(-bw / 2 + 1, 30, (bw - 2) * Math.max(0, Math.min(1, this.save.hp / st.maxHp)), 6);
+      this.drawHpBar(this.heroBar, 0, top, PLATE.hpW, this.save.hp / st.maxHp, PLATE.hpHero);
     }
     this.layoutBattleLabels();
     const track = $('atbTrack');
@@ -5779,12 +5865,11 @@ class GameScene extends Phaser.Scene {
       if (el) { el.style.left = `${12 + (f.gauge / 100) * (w - 24)}px`; el.style.opacity = f.dead ? '0.25' : '1'; }
       f.bar.clear();
       if (!f.dead && f.name.active) {
-        const bw = f.def.boss ? 120 : 64;
+        const bw = PLATE.hpFoeW;
         const lx = clampLabelX(f.homeX, Math.max(f.name.width, bw));
-        f.name.setPosition(lx, this.foeLabelY(f));
-        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(lx - bw / 2, this.foeLabelY(f) + 26, bw, 9);
-        f.bar.fillStyle(f.hp / f.maxHp > 0.3 ? 0xe23b2e : 0xff7a3d, 1);
-        f.bar.fillRect(lx - bw / 2 + 1, this.foeLabelY(f) + 27, (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
+        const ny = this.foeLabelY(f);
+        f.name.setPosition(lx, ny);
+        this.drawHpBar(f.bar, lx, ny + f.name.height + PLATE.gap * this.cssK(), bw, f.hp / f.maxHp, PLATE.hpFoe);
       }
     });
     this.allies.forEach((a, i) => {
@@ -5792,12 +5877,11 @@ class GameScene extends Phaser.Scene {
       if (el) { el.style.left = `${12 + (a.gauge / 100) * (w - 24)}px`; el.style.opacity = a.dead ? '0.25' : '1'; }
       a.bar.clear();
       if (!a.dead) {
-        const bw = 56;
+        const bw = PLATE.hpW;
         const lx = clampLabelX(a.homeX, Math.max(a.nameText.width, bw));
-        a.nameText.setPosition(lx, a.homeY + 6);
-        a.bar.fillStyle(0x000000, 0.55); a.bar.fillRect(lx - bw / 2, a.homeY + 29, bw, 8);
-        a.bar.fillStyle(0x3ddc6e, 1);
-        a.bar.fillRect(lx - bw / 2 + 1, a.homeY + 30, (bw - 2) * Math.max(0, a.hp / a.maxHp), 6);
+        const ny = a.homeY + 6;
+        a.nameText.setPosition(lx, ny);
+        this.drawHpBar(a.bar, lx, ny + a.nameText.height + PLATE.gap * this.cssK(), bw, a.hp / a.maxHp, PLATE.hpHero);
       }
     });
     for (const sk of this.equippedSkills()) {
@@ -6106,8 +6190,7 @@ class GameScene extends Phaser.Scene {
     shadow.setData('foeShadow', true);
     shadow.setAlpha(0);
     const labelDy = 0;
-    const name = this.addLabel(fx, fy - (def.boss ? 132 : 72) + labelDy, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
-    name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
+    const name = this.addNamePlate(fx, fy - (def.boss ? 132 : 72) + labelDy, `${def.name} Lv.${def.level}`, 5600);
     name.setAlpha(0);
     const bar = this.add.graphics().setDepth(22000);
     bar.setAlpha(0);
@@ -6683,6 +6766,51 @@ class GameScene extends Phaser.Scene {
     }
   }
 
+  // 2단계(승인 468b2222): 필드 이름표(토미·NPC·몬스터/보스) bounding box 충돌 0.
+  // 우선순위 토미(고정) > NPC > 몬스터/보스 > (고정 장애물) 기타 POI 라벨. 겹치면
+  // ±24px 행 오프셋으로 빈 자리를 찾는다 — 위치만 옮기고 로직·크기는 그대로.
+  layoutFieldLabels(): void {
+    if (!this.heroName || !this.hero) return;
+    type Box = { x: number; y: number; w: number; h: number };
+    const hw = this.heroName.width, hh = this.heroName.height;
+    const placed: Box[] = [{ x: this.hero.x - hw / 2, y: this.hero.y + 6, w: hw, h: hh }];
+    // 다른 상호작용 라벨(포털·채집 등)은 고정 장애물로 먼저 배치해 이름표가 덮지 않게 한다.
+    for (const p of this.pois) {
+      if (!p.alive || p.label.visible !== true || p.label instanceof NamePlate) continue;
+      if (p.kind === 'portal' || p.kind === 'dungeon' || p.kind === 'event' || p.kind === 'gather'
+        || p.kind === 'chest' || p.kind === 'statue' || p.kind === 'lighthouse') {
+        placed.push({ x: p.label.x - p.label.width / 2, y: p.label.y, w: p.label.width, h: p.label.height });
+      }
+    }
+    const prio: Record<string, number> = { npc: 0, monster: 1, boss: 1 };
+    const items = this.pois
+      .filter(p => p.alive && p.label instanceof NamePlate && p.label.visible && prio[p.kind] !== undefined)
+      .sort((a, b) => (prio[a.kind] - prio[b.kind])
+        || (Math.abs(a.x - this.hero.x) + Math.abs(a.y - this.hero.y)) - (Math.abs(b.x - this.hero.x) + Math.abs(b.y - this.hero.y)));
+    const step = Math.ceil(((this.heroName?.height ?? 23) + 2));
+    const rows = [0, -step, step, -2 * step, 2 * step, -3 * step, 3 * step, -4 * step, 4 * step];
+    for (const p of items) {
+      const lbl = p.label as NamePlate;
+      const w = lbl.width, h = lbl.height;
+      const bx = lbl.x;
+      const baseY = p.kind === 'boss' ? (p.labelBaseY ?? p.label.y) : p.sprite.y + 4;
+      let bestY = baseY, bestOv = Infinity;
+      for (const dy of rows) {
+        const y = baseY + dy;
+        let ov = 0;
+        for (const b of placed) {
+          const ox = Math.min(bx + w / 2, b.x + b.w) - Math.max(bx - w / 2, b.x);
+          const oy = Math.min(y + h, b.y + b.h) - Math.max(y, b.y);
+          if (ox > 0 && oy > 0) ov += ox * oy;
+        }
+        if (ov < bestOv) { bestOv = ov; bestY = y; }
+        if (ov === 0) break;
+      }
+      lbl.setPosition(bx, bestY);
+      placed.push({ x: bx - w / 2, y: bestY, w, h });
+    }
+  }
+
   // ---------- main loop ----------
 
   // r86: grid BFS path around obstacles for auto-move (portal/quest/hunt).
@@ -6752,6 +6880,7 @@ class GameScene extends Phaser.Scene {
         p.label.setPosition(lx, p.sprite.y + 4);
       }
     }
+    if (!this.inBattle) this.layoutFieldLabels();
 
     if (this.inBattle) {
       if (this.modalOpen() || this.dialogueOpen) return; // panel pauses battle
