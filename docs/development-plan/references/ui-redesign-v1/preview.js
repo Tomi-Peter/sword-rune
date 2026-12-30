@@ -101,51 +101,148 @@ const mapNodes=[
   {x:18,y:36,lv:60}, {x:49,y:34,lv:70}, {x:84,y:34,lv:80},
   {x:89,y:17,lv:90}, {x:65,y:17,lv:100}, {x:23,y:16,lv:110}, {x:47,y:8,lv:120}
 ];
+/* Three map design alternatives. Shared region data; review only, no game state or save. */
+const mapGroups=[
+  {name:'남부 권역',short:'남부',x:48,y:86,ids:[0,1,2]},
+  {name:'서부 권역',short:'서부',x:17,y:39,ids:[5,6,11]},
+  {name:'중앙 권역',short:'중앙',x:50,y:43,ids:[4,7]},
+  {name:'동부 권역',short:'동부',x:84,y:39,ids:[3,8,9]},
+  {name:'북부 권역',short:'북부',x:57,y:11,ids:[10,12]}
+];
+const mapModes={geo:'권역별',level:'레벨별',reveal:'순차 공개'};
+const mapMaxLevel=Math.max(...mapNodes.map(n=>n.lv));
+const mapTierDefs=Array.from({length:Math.floor(mapMaxLevel/50)+1},(_,i)=>({min:i?i*50:1,max:i*50+49,ids:mapNodes.map((n,j)=>n.lv>= (i?i*50:1)&&n.lv<=i*50+49?j:-1).filter(j=>j>=0)}));
 let mapDemoLevel=11,mapCurrentRegion=0;
-function mapPin(i){
-  const n=mapNodes[i],locked=mapDemoLevel<n.lv,here=mapCurrentRegion===i,selected=selectedRegion===i;
-  const label=here?'현재 위치':locked?'Lv.'+n.lv:selected?regions[i]:'';
-  return '<button type="button" class="wm-pin '+(locked?'locked':here?'here':'open')+'" style="left:'+n.x+'%;top:'+n.y+'%" data-action="map-select:'+i+'" aria-label="'+esc(regions[i]+', Lv.'+n.lv+(locked?', 잠김':here?', 현재 지역':', 이동 가능'))+'" aria-pressed="'+selected+'"><span class="wm-rune" aria-hidden="true">'+(locked?'<i class="wm-lock"></i>':here?'✦':'◇')+'</span>'+(label?'<span class="wm-tag">'+esc(label)+'</span>':'')+'</button>';
+let mapMode=Object.hasOwn(mapModes,fixtureParams.get('mapMode'))?fixtureParams.get('mapMode'):'geo';
+let mapTopTab=fixtureParams.get('mapView')==='local'||!fixtureParams.has('mapMode')&&fixtureParams.get('mapView')!=='world'?'local':'world';
+let mapGroupIndex=-1,mapTierIndex=0,mapRevealPage=null,localSelected=0;
+const localNames=[
+  [['룬 등대','등대와 룬 유적'],['마을 광장','마을의 주요 동선'],['해안길','해안을 따라 이어지는 길'],['숲길','안개숲 방향']],
+  [['숲 입구','지역 입구'],['고대 나무','숲의 주요 지형'],['숲 깊은 곳','탐험 구역']],
+  [['사막 입구','지역 입구'],['태양 유적','주요 유적'],['오아시스','탐험 구역']],
+  [['설원 입구','지역 입구'],['빙결 계곡','설원의 주요 지형'],['산길','탐험 구역']],
+  [['룬 균열','지역 입구'],['심연 관문','주요 유적'],['심연 깊은 곳','탐험 구역']],
+  [['협곡 입구','지역 입구'],['붉은 절벽','주요 지형'],['돌다리','탐험 구역']],
+  [['폐허 입구','지역 입구'],['황혼 관문','주요 유적'],['폐허 안쪽','탐험 구역']],
+  [['고원 입구','지역 입구'],['별빛 수정','주요 지형'],['수정 계곡','탐험 구역']],
+  [['성채 입구','지역 입구'],['성채 광장','주요 유적'],['성채 안쪽','탐험 구역']],
+  [['해구 입구','지역 입구'],['수중 유적','주요 지형'],['심해길','탐험 구역']],
+  [['화산 입구','지역 입구'],['용암 대장간','주요 유적'],['화산길','탐험 구역']],
+  [['유적 입구','지역 입구'],['폭풍의 탑','주요 유적'],['폭풍 계곡','탐험 구역']],
+  [['신전 입구','지역 입구'],['태초의 제단','주요 유적'],['신전 안쪽','탐험 구역']]
+];
+const localCoords=[[24,28],[61,45],[33,67],[83,20]];
+function mapCrop(x,y,span){
+  const s=Math.max(.29,Math.min(1,span)),left=Math.max(0,Math.min(1-s,x/100-s/2)),top=Math.max(0,Math.min(1-s,y/100-s/2));
+  return {s,left,top,bg:'background-size:'+(100/s)+'% '+(100/s)+'%;background-position:'+(s===1?50:100*left/(1-s))+'% '+(s===1?50:100*top/(1-s))+'%'};
+}
+const wholeMap=mapCrop(50,50,1);
+function mapProject(n,v){return {x:(n.x/100-v.left)/v.s*100,y:(n.y/100-v.top)/v.s*100}}
+function viewForGroup(group){
+  const a=group.ids.map(i=>mapNodes[i]),xs=a.map(n=>n.x),ys=a.map(n=>n.y);
+  const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
+  return mapCrop((l+r)/2,(t+b)/2,Math.min(1,Math.max(38,r-l+28,b-t+28)/100));
+}
+function mapRevealPages(){
+  const ordered=mapNodes.map((n,i)=>({i,lv:n.lv})).sort((a,b)=>a.lv-b.lv);
+  const unlocked=ordered.filter(n=>n.lv<=mapDemoLevel),next=ordered.find(n=>n.lv>mapDemoLevel);
+  const visible=unlocked.concat(next?[next]:[]).map(n=>n.i),pages=[];
+  for(let i=0;i<visible.length;i+=4)pages.push(visible.slice(i,i+4));
+  return pages.length?pages:[[0]];
+}
+function activeRevealPage(){const p=mapRevealPages();return Math.max(0,Math.min(p.length-1,mapRevealPage===null?p.length-1:mapRevealPage))}
+function mapVisibleIds(){
+  if(mapMode==='geo')return mapGroupIndex<0?[mapCurrentRegion]:mapGroups[mapGroupIndex].ids.slice();
+  if(mapMode==='level')return mapTierDefs[mapTierIndex].ids.slice();
+  return mapRevealPages()[activeRevealPage()].slice();
+}
+function mapNormalizeSelection(){
+  if(mapDemoLevel<mapNodes[mapCurrentRegion].lv){mapCurrentRegion=0;localSelected=0}
+  const ids=mapVisibleIds();
+  if(!ids.includes(selectedRegion)&&selectedRegion!==mapCurrentRegion)selectedRegion=ids[0]??mapCurrentRegion;
+}
+function mapPin(i,view=wholeMap){
+  const n=mapNodes[i],p=mapProject(n,view),locked=mapDemoLevel<n.lv,here=mapCurrentRegion===i,selected=selectedRegion===i;
+  if(p.x<0||p.x>100||p.y<0||p.y>100)return '';
+  const label=here?'현재 위치':locked?'Lv.'+n.lv:regions[i];
+  return '<button type="button" class="wm-pin '+(locked?'locked':here?'here':'open')+'" style="left:'+p.x+'%;top:'+p.y+'%" data-action="map-select:'+i+'" aria-label="'+esc(regions[i]+', Lv.'+n.lv+(locked?', 잠김':here?', 현재 지역':', 이동 가능'))+'" aria-pressed="'+selected+'"><span class="wm-rune" aria-hidden="true">'+(locked?'<i class="wm-lock"></i>':here?'✦':'◇')+'</span><span class="wm-tag">'+esc(label)+'</span></button>';
+}
+function mapGroupPin(g,i){
+  const need=Math.min(...g.ids.map(j=>mapNodes[j].lv)),locked=mapDemoLevel<need,cur=mapNodes[mapCurrentRegion];let gx=g.x;if(Math.hypot(g.x-cur.x,g.y-cur.y)<15)gx=g.x<65?g.x+18:g.x-18;
+  return '<button type="button" class="wm-pin wm-group '+(locked?'locked':'open')+'" style="left:'+gx+'%;top:'+g.y+'%" data-action="map-group:'+i+'" aria-label="'+esc(g.name+', '+g.ids.length+'개 지역'+(locked?', Lv.'+need+' 필요':''))+'"><span class="wm-rune" aria-hidden="true">'+(locked?'<i class="wm-lock"></i>':'◇')+'</span><span class="wm-tag">'+esc(g.short+(locked?' · Lv.'+need:''))+'</span></button>';
 }
 function mapDetails(){
   const locked=mapDemoLevel<mapNodes[selectedRegion].lv,here=selectedRegion===mapCurrentRegion;
   return '<div class="wm-info"><strong>'+esc(regions[selectedRegion])+'</strong><span>'+(locked?'Lv.'+mapNodes[selectedRegion].lv+' 필요 · 이동 불가':here?'현재 머무는 지역':'Lv.'+mapNodes[selectedRegion].lv+' · 이동 가능')+'</span></div>'+button(locked?'잠김':here?'현재 지역':'이동','map-travel',locked||here?'':'primary',locked||here?'disabled':'');
 }
-function mapCurrentMarkup(){
-  return '<div class="wm-current-icon">'+img(regionProps[mapCurrentRegion])+'</div><div class="wm-current-text"><span>현재 지역</span><strong>'+esc(regions[mapCurrentRegion])+'</strong></div>';
+function localMapDetails(){
+  const data=localNames[mapCurrentRegion]||[['탐험 지점','지역 상세 지형']],idx=Math.min(localSelected,data.length-1);
+  return '<div class="wm-info"><strong>'+esc(data[idx][0])+'</strong><span>'+esc(data[idx][1])+'</span></div>';
 }
-function syncMapState(){
-  const el=root.querySelector('.map-modal');if(!el)return;
-  if(mapDemoLevel<mapNodes[mapCurrentRegion].lv)mapCurrentRegion=0;
-  el.querySelector('.wm-pins').innerHTML=mapNodes.map((_,i)=>mapPin(i)).join('');
-  el.querySelector('.wm-detail').innerHTML=mapDetails();
-  el.querySelector('.wm-current').innerHTML=mapCurrentMarkup();
+function mapWorldStage(){
+  const view=mapMode==='geo'&&mapGroupIndex>=0?viewForGroup(mapGroups[mapGroupIndex]):wholeMap;
+  let ids=mapVisibleIds(),pins='';
+  if(mapMode==='geo'&&mapGroupIndex<0){pins=mapGroups.map(mapGroupPin).join('')+mapPin(mapCurrentRegion)}
+  else{if(!ids.includes(mapCurrentRegion))ids=ids.concat(mapCurrentRegion);pins=ids.map(i=>mapPin(i,view)).join('')}
+  const fog=mapMode==='reveal'?mapNodes.filter((n,i)=>!mapRevealPages().flat().includes(i)).map(n=>'<span class="wm-mist" style="left:'+n.x+'%;top:'+n.y+'%"></span>').join(''):'';
+  return '<div class="wm-stage" style="--wm-art:url('+mapArt+')"><div class="wm-board" style="'+view.bg+'" aria-label="아우렐리아 월드맵">'+fog+'<div class="wm-pins">'+pins+'</div></div></div>';
 }
+function mapLocalStage(){
+  const n=mapNodes[mapCurrentRegion],v=mapCrop(n.x,n.y,mapCurrentRegion===0?.34:.31),data=localNames[mapCurrentRegion]||[['탐험 지점','지역 상세 지형']];
+  const points=data.map((p,i)=>{
+    const [x,y]=localCoords[i%localCoords.length],assetKey=mapCurrentRegion===0?[W+'obj-lighthouse.webp',W+'obj-cottage.webp',W+'obj-well.webp',W+'obj-pine.webp'][i]:regionProps[mapCurrentRegion];
+    return '<button type="button" class="wm-pin wm-poi '+(localSelected===i?'poi-selected':'')+'" style="left:'+x+'%;top:'+y+'%" data-action="map-poi:'+i+'" aria-label="'+esc(p[0])+'" aria-pressed="'+(localSelected===i)+'"><span class="wm-rune">'+img(assetKey)+'</span><span class="wm-tag">'+esc(p[0])+'</span></button>';
+  }).join('');
+  return '<div class="wm-stage wm-local-stage" style="--wm-art:url('+mapArt+')"><div class="wm-board" style="'+v.bg+'" aria-label="'+esc(regions[mapCurrentRegion]+' 상세 지도')+'"><div class="wm-local-zone">'+esc(regions[mapCurrentRegion])+'</div><div class="wm-pins">'+points+'<div class="wm-pin here wm-player" style="left:51%;top:64%" aria-label="현재 위치"><span class="wm-rune">✦</span><span class="wm-tag">현재 위치</span></div></div></div></div>';
+}
+function mapSubnav(){
+  if(mapTopTab!=='world')return '';
+  if(mapMode==='geo'&&mapGroupIndex>=0)return '<div class="wm-sub"><button class="btn" data-action="map-group:-1">‹ 전체 지도</button><strong>'+esc(mapGroups[mapGroupIndex].name)+'</strong></div>';
+  if(mapMode==='level')return '<div class="wm-tiers">'+mapTierDefs.map((t,i)=>'<button type="button" class="tab '+(i===mapTierIndex?'selected':'')+'" data-action="map-tier:'+i+'" aria-pressed="'+(i===mapTierIndex)+'">'+t.min+'–'+t.max+'</button>').join('')+'</div>';
+  if(mapMode==='reveal'){
+    const p=mapRevealPages(),i=activeRevealPage();
+    if(p.length>1)return '<div class="wm-sub"><button class="btn" data-action="map-reveal-page:'+(i-1)+'" '+(i===0?'disabled':'')+'>‹ 이전</button><strong>공개 지역 '+(i+1)+' / '+p.length+'</strong><button class="btn" data-action="map-reveal-page:'+(i+1)+'" '+(i===p.length-1?'disabled':'')+'>다음 ›</button></div>';
+  }
+  return '';
+}
+function mapLevelSelect(){
+  const levels=[...new Set([1,11,...mapNodes.map(n=>n.lv)])].sort((a,b)=>a-b);
+  return '<div class="wm-test"><label for="wm-level-input" class="wm-test-label">해금</label><select id="wm-level-input" aria-label="해금 테스트 레벨">'+levels.map(n=>'<option value="'+n+'" '+(n===mapDemoLevel?'selected':'')+'>Lv.'+n+'</option>').join('')+'</select></div>';
+}
+function mapControls(){
+  return '<div class="wm-top"><div class="tabs wm-tabs"><button type="button" class="tab '+(mapTopTab==='local'?'selected':'')+'" data-action="map-tab:local" aria-pressed="'+(mapTopTab==='local')+'">현재 지역</button><button type="button" class="tab '+(mapTopTab==='world'?'selected':'')+'" data-action="map-tab:world" aria-pressed="'+(mapTopTab==='world')+'">월드맵</button></div>'+(mapTopTab==='world'?mapLevelSelect():'')+'</div>'+mapSubnav();
+}
+function syncMapState(){mapNormalizeSelection();render()}
 function map(){
-  const levelOptions=[1,10,11,20,30,40,50,60,70,80,90,100,110,120].map(n=>'<option value="'+n+'" '+(n===mapDemoLevel?'selected':'')+'>Lv.'+n+'</option>').join('');
+  mapNormalizeSelection();
+  const modeControl=mapTopTab==='world'?'<select class="wm-mode" id="wm-mode" aria-label="월드맵 시안 선택">'+Object.entries(mapModes).map(([key,name])=>'<option value="'+key+'" '+(mapMode===key?'selected':'')+'>'+name+'</option>').join('')+'</select>':'';
   const css='<style>'+
   '.map-modal>.body{display:flex!important;flex:1;min-height:0;overflow:hidden!important;padding:0;gap:0;scrollbar-gutter:auto}'+
-  '.map-modal .wm-pane{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:5px;width:100%;min-width:0}'+
-  '.map-modal .wm-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;flex:none;border-bottom:1px solid #cdbb95;padding:0 2px 3px}'+
-  '.map-modal .wm-current{display:flex;gap:6px;align-items:center;min-width:0;flex:1}.map-modal .wm-current-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid #b78a37;border-radius:8px;background:linear-gradient(#fff4ce,#e7cea0);box-shadow:inset 0 0 0 1px #fff7d9}.map-modal .wm-current-icon img{width:29px;height:29px}'+
-  '.map-modal .wm-current-text{display:flex;flex-direction:column;min-width:0;gap:0;line-height:1.2}.map-modal .wm-current-text span{font-size:10px;color:#80643a;font-weight:700}.map-modal .wm-current-text strong{font-size:13px;color:#3d2e1d;font-weight:800;word-break:keep-all}'+
-  '.map-modal .wm-test{display:flex;align-items:center;gap:4px;flex:none}.map-modal .wm-test label{font-size:10px;line-height:1.2;white-space:nowrap;color:#766142}.map-modal .wm-test select{height:44px;max-width:80px;min-width:65px;font-size:11px;color:#fff5da;background:#263a5c;border:1px solid #be9d58;border-radius:8px;padding:0 4px;font-weight:700}'+
+  '.map-modal .head-chip{border:0;padding:0;margin-left:auto}.map-modal .wm-mode{height:44px;min-width:83px;background:#243655;color:#fff5da;border:1px solid #c4a363;font-size:11px;border-radius:7px;padding:0 5px;font-weight:800}'+
+  '.map-modal .wm-pane{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:4px;width:100%;min-width:0}'+
+  '.map-modal .wm-top{display:flex;align-items:center;gap:4px;flex:none}.map-modal .wm-tabs{flex:1;min-width:0}.map-modal .wm-tabs .tab{min-width:0;min-height:44px;font-size:12px;padding-inline:3px}'+
+  '.map-modal .wm-test{display:flex;align-items:center;gap:3px;flex:none}.map-modal .wm-test-label{font-size:10px;color:#766142;white-space:nowrap}.map-modal .wm-test select{height:44px;min-width:61px;max-width:76px;font-size:11px;color:#fff5da;background:#263a5c;border:1px solid #be9d58;border-radius:8px;padding:0 4px;font-weight:700}'+
+  '.map-modal .wm-sub{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:none}.map-modal .wm-sub .btn{min-height:44px;line-height:1.1;padding:3px 8px;font-size:11px}.map-modal .wm-sub strong{flex:1;text-align:center;font-size:12px;color:#66502b}.map-modal .wm-tiers{display:flex;gap:3px;flex:none}.map-modal .wm-tiers .tab{flex:1;font-size:11px;min-height:44px;padding:2px;min-width:0}'+
   '.map-modal .wm-stage{position:relative;flex:1 1 0;min-height:0;display:grid;place-items:center;isolation:isolate;overflow:hidden;border:1px solid #b49a72;border-radius:8px;background:#4c6966;container-type:size}'+
   '.map-modal .wm-stage:before{content:"";position:absolute;inset:-12px;background:var(--wm-art) center/cover no-repeat;filter:blur(13px) brightness(.72);z-index:-1}'+
   '.map-modal .wm-board{position:relative;width:min(100%,100cqh);aspect-ratio:1;max-height:100%;background:var(--wm-art) center/100% 100% no-repeat;overflow:visible;box-shadow:0 0 12px #263b3980}'+
-  '.map-modal .wm-pins{position:absolute;inset:0}.map-modal .wm-board:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 12px #263d3d44}'+
+  '.map-modal .wm-pins{position:absolute;inset:0}.map-modal .wm-board:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 12px #263d3d44}.map-modal .wm-mist{position:absolute;transform:translate(-50%,-50%);width:30%;height:30%;background:radial-gradient(ellipse,#b3c2bb8c,#c2d0cf35 55%,transparent 73%);pointer-events:none;z-index:1}'+
   '.map-modal .wm-pin{position:absolute;z-index:3;transform:translate(-50%,-50%);width:44px;height:44px;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;border:0;background:transparent;color:#f5e3b9;white-space:nowrap;isolation:isolate;touch-action:manipulation}'+
   '.map-modal .wm-pin.here{z-index:6}.map-modal .wm-pin[aria-pressed="true"]{z-index:7}.map-modal .wm-rune{height:24px;width:24px;border:1px solid #e0c380;display:grid;place-items:center;border-radius:50%;background:#293b4ce9;color:#f8d887;font-size:16px;line-height:1;box-shadow:0 2px 5px #000b}'+
   '.map-modal .wm-pin.open .wm-rune{background:#344b3ce8;box-shadow:0 0 8px #f2cb7888}.map-modal .wm-pin.here .wm-rune{height:28px;width:28px;background:linear-gradient(#ffdd81,#c68b33);border:2px solid #fff0b1;color:#6c451b;font-size:20px;box-shadow:0 0 0 4px #fbd58085,0 0 17px 6px #ffdf7799}'+
-  '.map-modal .wm-pin[aria-pressed="true"] .wm-rune{outline:2px solid #fff5d6;outline-offset:2px}.map-modal .wm-tag{font-size:10px;line-height:1.1;font-weight:800;color:#fff3cd;background:#1f3350e6;text-shadow:0 1px 2px #000;padding:2px 3px;border-radius:4px;box-shadow:0 1px 3px #0004}'+
-  '.map-modal .wm-pin.locked .wm-tag{font-size:9px;color:#edf0ef;background:#25334ae3}.map-modal .wm-pin.here .wm-tag{font-size:10px;font-weight:900;background:#f7d17a;color:#543709;text-shadow:none;border:1px solid #a97525;box-shadow:0 2px 4px #0006}.map-modal .wm-pin.locked .wm-rune{border-color:#a5adba;background:#26364ad9}'+
+  '.map-modal .wm-pin[aria-pressed="true"] .wm-rune{outline:2px solid #fff5d6;outline-offset:2px}.map-modal .wm-tag{font-size:10px;line-height:1.1;font-weight:800;color:#fff3cd;background:#1f3350e6;text-shadow:0 1px 2px #000;padding:2px 3px;border-radius:4px;box-shadow:0 1px 3px #0004;max-width:95px;white-space:nowrap}'+
+  '.map-modal .wm-pin.locked .wm-tag{font-size:10px;color:#edf0ef;background:#25334ae3}.map-modal .wm-pin.here .wm-tag{font-size:10px;font-weight:900;background:#f7d17a;color:#543709;text-shadow:none;border:1px solid #a97525;box-shadow:0 2px 4px #0006}.map-modal .wm-pin.locked .wm-rune{border-color:#a5adba;background:#26364ad9}'+
+  '.map-modal .wm-group .wm-rune{border-radius:8px;width:30px;height:30px;font-size:18px;border:1px solid #e0c380;background:#263e54e8}.map-modal .wm-group.locked .wm-rune{background:#26364ad9}.map-modal .wm-group .wm-tag{font-size:11px}'+
   '.map-modal .wm-lock{width:10px;height:8px;border-radius:2px;background:#e2e4e6;position:relative;margin-top:4px}.map-modal .wm-lock:before{content:"";position:absolute;left:2px;top:-5px;width:6px;height:7px;border:1.5px solid #e2e4e6;border-radius:4px 4px 0 0}.map-modal .wm-lock:after{content:"";position:absolute;left:4px;top:2px;width:2px;height:4px;border-radius:2px;background:#30434b}'+
   '.map-modal .wm-detail{display:flex;align-items:center;gap:6px;width:100%;min-width:0}.map-modal .wm-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;padding:0 3px}.map-modal .wm-info strong{font-size:13px;color:#3b2c1c;line-height:1.25;font-weight:800;word-break:keep-all}.map-modal .wm-info span{font-size:10px;color:#766142;line-height:1.25}.map-modal .wm-detail .btn{flex:0 0 auto;min-width:92px;min-height:44px}'+
-  '@media(max-width:350px){.map-modal .wm-current-icon{width:32px;height:32px}.map-modal .wm-current-icon img{width:26px;height:26px}.map-modal .wm-test{gap:3px}.map-modal .wm-rune{width:21px;height:21px}.map-modal .wm-pin.here .wm-rune{width:26px;height:26px}.map-modal .wm-pin.locked .wm-tag{font-size:9px}.map-modal .wm-info strong{font-size:12px}}'+
-  '@media(orientation:landscape){.map-modal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,32%);grid-template-rows:44px minmax(0,1fr);column-gap:6px}.map-modal>.mhead{grid-column:1/3;grid-row:1;margin:0}.map-modal>.body{grid-column:1;grid-row:2;padding-top:3px}.map-modal>.foot{grid-column:2;grid-row:2;border-top:0;border-left:1px solid #cdbb95;margin:3px 0 0;padding:5px;align-items:center}.map-modal .wm-pane{gap:4px}.map-modal .wm-top{min-height:37px}.map-modal .wm-test select{height:36px}.map-modal .wm-detail{flex-direction:column;align-items:stretch;gap:10px}.map-modal .wm-info{padding:0}.map-modal .wm-detail .btn{width:100%}}'+
+  '.map-modal .wm-local-zone{position:absolute;left:5px;top:5px;z-index:4;color:#fff0ce;background:#25374ee5;border:1px solid #bba067;border-radius:5px;padding:4px 6px;font-weight:800;font-size:12px;max-width:calc(100% - 10px)}'+
+  '.map-modal .wm-poi .wm-rune{width:33px;height:33px;border-radius:8px;background:#f9e7b5df;border:1px solid #a87932;box-shadow:0 2px 5px #0008}.map-modal .wm-poi .wm-rune img{width:26px;height:26px}.map-modal .wm-poi.poi-selected .wm-rune{outline:2px solid #f8e2a6;outline-offset:2px}.map-modal .wm-poi .wm-tag{font-size:11px;background:#263b51e8}.map-modal .wm-player{pointer-events:none;z-index:7}.map-modal .wm-local-type{font-size:10px;color:#896f43;padding:4px 7px;border:1px solid #c5ac78;border-radius:5px;white-space:nowrap}'+
+  '@media(max-width:350px){.map-modal .wm-rune{width:22px;height:22px}.map-modal .wm-pin.here .wm-rune{width:26px;height:26px}.map-modal .wm-tag{font-size:9px}.map-modal .wm-group .wm-tag{font-size:10px}.map-modal .wm-group .wm-rune{width:28px;height:28px}.map-modal .wm-test-label{display:none}}'+
+  '@media(orientation:landscape){.map-modal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26%);grid-template-rows:44px minmax(0,1fr);column-gap:6px}.map-modal>.mhead{grid-column:1/3;grid-row:1;margin:0}.map-modal>.body{grid-column:1;grid-row:2;padding-top:3px}.map-modal>.foot{grid-column:2;grid-row:2;border-top:0;border-left:1px solid #cdbb95;margin:3px 0 0;padding:5px;align-items:center}.map-modal .wm-pane{gap:4px}.map-modal .wm-detail{flex-direction:column;align-items:stretch;gap:10px}.map-modal .wm-info{padding:0}.map-modal .wm-detail .btn{width:100%}}'+
   '</style>';
-  const body=css+'<div class="wm-pane"><div class="wm-top"><div class="wm-current" aria-live="polite">'+mapCurrentMarkup()+'</div><div class="wm-test"><label for="wm-level-input">해금 테스트</label><select id="wm-level-input" aria-label="해금 테스트 레벨">'+levelOptions+'</select></div></div><div class="wm-stage" style="--wm-art:url('+mapArt+')"><div class="wm-board" aria-label="아우렐리아 전체 지도"><div class="wm-pins">'+mapNodes.map((_,i)=>mapPin(i)).join('')+'</div></div></div></div>';
-  return shell('지도 · 지역 이동',H+'nav_adventure.webp',body,'<div class="wm-detail" aria-live="polite">'+mapDetails()+'</div>','',true);
+  const body=css+'<div class="wm-pane">'+mapControls()+(mapTopTab==='local'?mapLocalStage():mapWorldStage())+'</div>';
+  const footer='<div class="wm-detail" aria-live="polite">'+(mapTopTab==='local'?localMapDetails():mapDetails())+'</div>';
+  return shell('지도',H+'nav_adventure.webp',body,footer,modeControl,true);
 }
 
 function settingsScreen(){return shell('설정',H+'nav_settings.webp',`<div class="card settings-core">${[['소리','sound'],['자동사냥','auto'],['품질','quality'],['화면 흔들림','shake']].map(([n,k])=>`<div class="settings-row"><strong>${n}</strong>${button(typeof settings[k]==='boolean'?(settings[k]?'ON':'OFF'):settings[k],'setting:'+k,settings[k]?'navy':'')}</div>`).join('')}</div><div class="card settings-links"><div class="settings-row"><div><strong>패치 내역</strong><div class="small">현재 버전 · 시안</div></div>${button('보기','go:patch')}</div><div class="settings-row"><div><strong>앱 설치</strong><div class="small">설치 지원 안내</div></div>${button('설치','show:install')}</div><div class="settings-row"><strong>플레이 안내</strong>${button('보기','show:play-help')}</div></div>`,button('처음부터 초기화','show:reset','danger'))}
@@ -171,6 +268,6 @@ function render(){const listKey=page+':'+(page==='bag'?bagFilterState+':'+bagSor
  const sels=['.bag-grid','.quest-list','.region-list','.modal>.body','.pop-body'];
  const oldPositions=sels.map(sel=>root.querySelector(sel)?.scrollTop||0);
  root.innerHTML=page==='title'?title():`${img('world-bg/meadow.webp','world-bg')}<div class="field-shade"></div>${world()}${views[page]?views[page]():''}${popup?popupHtml(popup):''}`;if(page!=='title'){const h=root.querySelector('.hud');const bottom=Math.ceil(h.getBoundingClientRect().bottom-root.getBoundingClientRect().top);root.style.setProperty('--modal-top',Math.max(82,bottom+6)+'px');root.style.setProperty('--atb-top',Math.max(82,bottom+6)+'px');root.style.setProperty('--fps-top',(bottom+(page==='battle'?80:8))+'px');const mini=root.querySelector('.mini-map');if(mini){mini.querySelectorAll('img').forEach((e,i)=>{e.style.left=(i===0?'15%':'65%');e.style.top=(i===0?'15%':'52%')})}if(views[page]){root.querySelectorAll('.quick-left,.objective,.field-click,.idle-hud').forEach(e=>e.remove())}if(page==='skills')layoutTree();if(listKey===lastListKey)sels.forEach((sel,i)=>{if(sel!=='.pop-body'||popup===lastPopupKind){const el=root.querySelector(sel);if(el)el.scrollTop=oldPositions[i]}});lastListKey=listKey;lastPopupKind=popup}}
-function goto(p){bagFilterOpen=false;if(p==='skills'&&page!=='skills')treeScroll=null;page=p;popup=p==='popup'?'victory':null;if(p!=='title')location.hash=p;else location.hash='title';render()}
-function act(a){const [name,val]=a.split(':');if(name==='go')goto(val);else if(name==='nav')goto(activeNav()===val?'field':val);else if(name==='character-tab')goto(['character','jobs','skills'][+val]);else if(name==='class'){classTab=+val;stagePreview=classTab===0?1:0;render()}else if(name==='job-stage'){stagePreview=+val;render()}else if(name==='equip-detail'){selectedEquipSlot=+val;popup='equip-detail';render()}else if(name==='build-pick'){selectedBuild=val;render()}else if(name==='build-review'){const b=buildDefs.find(x=>x.id===selectedBuild);if(!b)return;const plan=makeBuildPlan(b);if(plan.sp>spDemo)return;buildPlanPending=plan;popup='build-confirm';render()}else if(name==='build-back'){popup='build';render()}else if(name==='build-apply'){let plan=buildPlanPending;if(!plan||plan.sp>spDemo)return;for(const c of plan.changes)demoSkillLevels[c.id]=Math.max(demoSkillLevels[c.id]||0,c.to);spDemo-=plan.sp;demoActive=plan.active.slice();demoPassive=plan.passive.slice();appliedBuild=plan.id;lastAppliedPlan=plan;buildPlanPending=null;popup='build-done';render()}else if(name==='quest-tab'){questTab=+val;render()}else if(name==='toggleauto'){auto=!auto;render()}else if(name==='speed'){speed=speed===3?1:3;render()}else if(name==='item'||name==='equip'){selectedItem=+val;popup='item';render()}else if(name==='show'){if(val==='build')selectedBuild=appliedBuild;popup=val;if(page==='skills')treeScroll=document.querySelector('#tree-body').scrollTop;render()}else if(name==='closepop'){popup=null;if(page==='popup')goto('battle');else render()}else if(name==='skill'){treeScroll=document.querySelector('#tree-body').scrollTop;selectedSkill=val;render()}else if(name==='jump'){popup=null;selectedSkill=val;render();document.querySelector(`[data-id="${val}"]`)?.scrollIntoView({block:'center'})}else if(name==='map-select'){const n=Number(val);if(Number.isInteger(n)&&mapNodes[n]){selectedRegion=n;syncMapState()}}else if(name==='map-travel'){if(mapDemoLevel>=mapNodes[selectedRegion].lv){mapCurrentRegion=selectedRegion;syncMapState()}}else if(name==='region'){selectedRegion=+val;render()}else if(name==='setting'){settings[val]=typeof settings[val]==='boolean'?!settings[val]:settings[val]==='자동'?'높음':settings[val]==='높음'?'낮음':'자동';if(val==='auto')auto=settings[val];render()}else if(name==='older'){older=!older;render()}else if(name==='ai'){partyAI=+val;render()}else if(name==='party-deploy'){let d=partyDemo.find(x=>x.id===val);if(d?.recruited){d.deployed=!d.deployed;render()}}else if(['party-detail','party-enhance','party-recruit'].includes(name)){partyChosen=val;partyOp=name.slice(6);popup='party-detail';render()}else if(name==='party-confirm'){let d=partyDemo.find(x=>x.id===partyChosen);if(d&&partyOp==='enhance'&&d.recruited&&partyGold>=partyCost(d)){partyGold-=partyCost(d);let next=partyNext(d);d.plus++;Object.assign(d,next);d.hp=d.max}else if(d&&partyOp==='recruit'&&!d.recruited&&partyUnlocked(d)&&partyGold>=d.fee){partyGold-=d.fee;d.recruited=true;d.deployed=true;d.hp=d.max}popup=null;render()}else if(name==='bag-filter-toggle'){bagFilterOpen=!bagFilterOpen;render()}else if(name==='bag-filter'){bagFilterState=val;bagFilterOpen=false;render()}else if(name==='sort'){bagSortIndex=(bagSortIndex+1)%bagSorts.length;bagFilterOpen=false;render()}}
-root.addEventListener('change',e=>{if(e.target.id==='wm-level-input'){mapDemoLevel=Math.max(1,Math.min(120,Number(e.target.value)||1));syncMapState()}});root.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(bagFilterOpen&&!e.target.closest('.bagChips2')){bagFilterOpen=false;render();return}if(b&&!b.disabled)act(b.dataset.action)});window.addEventListener('hashchange',()=>{let next=location.hash.slice(1);if(next!==page&&['title','field','battle','popup',...Object.keys(views)].includes(next))goto(next)});window.addEventListener('resize',()=>{if(page==='skills')treeScroll=document.querySelector('#tree-body')?.scrollTop??0;render()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(bagFilterOpen){bagFilterOpen=false;render()}else if(popup)act('closepop');else goto('field')}});goto(['title','field','battle','popup',...Object.keys(views)].includes(location.hash.slice(1))?location.hash.slice(1):'title');
+function goto(p){bagFilterOpen=false;if(p==='map'&&page!=='map'&&page!=='title')mapTopTab='local';if(p==='skills'&&page!=='skills')treeScroll=null;page=p;popup=p==='popup'?'victory':null;if(p!=='title')location.hash=p;else location.hash='title';render()}
+function act(a){const [name,val]=a.split(':');if(name==='go')goto(val);else if(name==='nav')goto(activeNav()===val?'field':val);else if(name==='character-tab')goto(['character','jobs','skills'][+val]);else if(name==='class'){classTab=+val;stagePreview=classTab===0?1:0;render()}else if(name==='job-stage'){stagePreview=+val;render()}else if(name==='equip-detail'){selectedEquipSlot=+val;popup='equip-detail';render()}else if(name==='build-pick'){selectedBuild=val;render()}else if(name==='build-review'){const b=buildDefs.find(x=>x.id===selectedBuild);if(!b)return;const plan=makeBuildPlan(b);if(plan.sp>spDemo)return;buildPlanPending=plan;popup='build-confirm';render()}else if(name==='build-back'){popup='build';render()}else if(name==='build-apply'){let plan=buildPlanPending;if(!plan||plan.sp>spDemo)return;for(const c of plan.changes)demoSkillLevels[c.id]=Math.max(demoSkillLevels[c.id]||0,c.to);spDemo-=plan.sp;demoActive=plan.active.slice();demoPassive=plan.passive.slice();appliedBuild=plan.id;lastAppliedPlan=plan;buildPlanPending=null;popup='build-done';render()}else if(name==='quest-tab'){questTab=+val;render()}else if(name==='toggleauto'){auto=!auto;render()}else if(name==='speed'){speed=speed===3?1:3;render()}else if(name==='item'||name==='equip'){selectedItem=+val;popup='item';render()}else if(name==='show'){if(val==='build')selectedBuild=appliedBuild;popup=val;if(page==='skills')treeScroll=document.querySelector('#tree-body').scrollTop;render()}else if(name==='closepop'){popup=null;if(page==='popup')goto('battle');else render()}else if(name==='skill'){treeScroll=document.querySelector('#tree-body').scrollTop;selectedSkill=val;render()}else if(name==='jump'){popup=null;selectedSkill=val;render();document.querySelector(`[data-id="${val}"]`)?.scrollIntoView({block:'center'})}else if(name==='map-tab'){if(['local','world'].includes(val)){mapTopTab=val;syncMapState()}}else if(name==='map-select'){const n=Number(val);if(Number.isInteger(n)&&mapNodes[n]){selectedRegion=n;syncMapState()}}else if(name==='map-group'){const n=Number(val);if(n===-1||mapGroups[n]){mapGroupIndex=n;const ids=n<0?[mapCurrentRegion]:mapGroups[n].ids;selectedRegion=ids.includes(mapCurrentRegion)?mapCurrentRegion:ids[0];syncMapState()}}else if(name==='map-tier'){const n=Number(val);if(mapTierDefs[n]){mapTierIndex=n;const ids=mapTierDefs[n].ids;selectedRegion=ids.includes(mapCurrentRegion)?mapCurrentRegion:ids[0]??mapCurrentRegion;syncMapState()}}else if(name==='map-reveal-page'){const n=Number(val),pages=mapRevealPages();if(pages[n]){mapRevealPage=n;selectedRegion=pages[n].includes(mapCurrentRegion)?mapCurrentRegion:pages[n][0];syncMapState()}}else if(name==='map-poi'){const n=Number(val);if(localNames[mapCurrentRegion]?.[n]){localSelected=n;syncMapState()}}else if(name==='map-travel'){if(mapDemoLevel>=mapNodes[selectedRegion].lv){mapCurrentRegion=selectedRegion;localSelected=0;syncMapState()}}else if(name==='region'){selectedRegion=+val;render()}else if(name==='setting'){settings[val]=typeof settings[val]==='boolean'?!settings[val]:settings[val]==='자동'?'높음':settings[val]==='높음'?'낮음':'자동';if(val==='auto')auto=settings[val];render()}else if(name==='older'){older=!older;render()}else if(name==='ai'){partyAI=+val;render()}else if(name==='party-deploy'){let d=partyDemo.find(x=>x.id===val);if(d?.recruited){d.deployed=!d.deployed;render()}}else if(['party-detail','party-enhance','party-recruit'].includes(name)){partyChosen=val;partyOp=name.slice(6);popup='party-detail';render()}else if(name==='party-confirm'){let d=partyDemo.find(x=>x.id===partyChosen);if(d&&partyOp==='enhance'&&d.recruited&&partyGold>=partyCost(d)){partyGold-=partyCost(d);let next=partyNext(d);d.plus++;Object.assign(d,next);d.hp=d.max}else if(d&&partyOp==='recruit'&&!d.recruited&&partyUnlocked(d)&&partyGold>=d.fee){partyGold-=d.fee;d.recruited=true;d.deployed=true;d.hp=d.max}popup=null;render()}else if(name==='bag-filter-toggle'){bagFilterOpen=!bagFilterOpen;render()}else if(name==='bag-filter'){bagFilterState=val;bagFilterOpen=false;render()}else if(name==='sort'){bagSortIndex=(bagSortIndex+1)%bagSorts.length;bagFilterOpen=false;render()}}
+root.addEventListener('change',e=>{if(e.target.id==='wm-level-input'){mapDemoLevel=Math.max(1,Math.min(mapMaxLevel,Number(e.target.value)||1));mapTierIndex=Math.min(mapTierDefs.length-1,Math.floor(mapDemoLevel/50));mapRevealPage=null;syncMapState()}else if(e.target.id==='wm-mode'&&Object.hasOwn(mapModes,e.target.value)){mapMode=e.target.value;mapGroupIndex=-1;mapTierIndex=Math.min(mapTierDefs.length-1,Math.floor(mapDemoLevel/50));mapRevealPage=null;selectedRegion=mapCurrentRegion;syncMapState()}});root.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(bagFilterOpen&&!e.target.closest('.bagChips2')){bagFilterOpen=false;render();return}if(b&&!b.disabled)act(b.dataset.action)});window.addEventListener('hashchange',()=>{let next=location.hash.slice(1);if(next!==page&&['title','field','battle','popup',...Object.keys(views)].includes(next))goto(next)});window.addEventListener('resize',()=>{if(page==='skills')treeScroll=document.querySelector('#tree-body')?.scrollTop??0;render()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(bagFilterOpen){bagFilterOpen=false;render()}else if(popup)act('closepop');else goto('field')}});goto(['title','field','battle','popup',...Object.keys(views)].includes(location.hash.slice(1))?location.hash.slice(1):'title');
