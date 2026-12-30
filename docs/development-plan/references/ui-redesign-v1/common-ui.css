@@ -454,6 +454,11 @@
 .att-rule{font-size:10.5px;line-height:15px;text-align:center;color:#6e542d;word-break:keep-all;margin:0}
 .att-receipt{font-size:11px;line-height:15px;color:#236e4f;font-weight:750;text-align:center;margin:0}
 .att-pop .foot .btn{min-height:44px;min-width:0;white-space:normal}
-.att-pop .foot .btn:disabled{opacity:1;background:linear-gradient(#344b75,#20304f);color:#fff6da;border-color:#b29b63}
+.att-pop .att-countdown{flex:1;min-width:0;min-height:44px;display:grid;place-items:center;padding:4px 7px;border:1px solid #cbb58a;border-radius:var(--sr-control-radius);background:#eee3c8;color:#34445d;font-size:12px;font-weight:800;line-height:16px;text-align:center;font-variant-numeric:tabular-nums}
+.att-pop .foot [data-action="attendance-next-demo"]{flex:0 0 auto;padding-inline:7px;font-size:11px;min-width:80px}
+.att-pop .att-cell,.att-pop .att-wide{appearance:none;cursor:pointer;font-family:inherit}
+.att-pop .att-wide{text-align:left}
+.att-pop .att-cell:active,.att-pop .att-wide:active{filter:brightness(.94)}
+.att-pop .att-notice{color:#6e542d}
 @media(max-height:620px) and (orientation:portrait){.att-cell{min-height:85px;gap:2px}.att-icon{width:28px;height:28px}.att-icon img{width:24px;height:24px}.att-pop .pop-body{gap:4px}}
 @media(orientation:landscape){.pop.att-pop{max-width:540px}.att-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.att-cell{min-height:85px;padding:4px 2px}.att-pop .pop-body{gap:4px}}
