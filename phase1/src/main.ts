@@ -588,7 +588,7 @@ interface Foe {
   shield?: number; affixes?: AffixId[]; dmgTakenMult?: number; phaseIdx?: number;
   phaseAtkMult?: number; phaseSpdMult?: number; summoned?: boolean; firstStruck?: boolean;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
-  name: NamePlate; homeX: number; homeY: number; dead: boolean; labelDy?: number;
+  name: NamePlate; homeX: number; homeY: number; dead: boolean; labelDy?: number; labelLx?: number;
   shadow?: Phaser.GameObjects.Ellipse;
 }
 
@@ -1674,6 +1674,31 @@ class GameScene extends Phaser.Scene {
     this.heroBar.clear();
     this.drawHpBar(this.heroBar, 0, top, PLATE.hpW, this.save.hp / st.maxHp, PLATE.hpHero);
   }
+  // HOLD 844×390: 상호작용 버튼("리아와 대화하기")이 플레이어 이름표·HP 바와 겹치면
+  // (가로 소형 화면) 같은 높이에서 안전한 좌/우 위치로 비킨다 — 이름표·HP 바는 그대로.
+  heroPlateCssBox(): { x: number; y: number; w: number; h: number } | null {
+    if (!this.heroName) return null;
+    const view = this.cameras.main.worldView;
+    if (!view.width || !window.innerWidth || !window.innerHeight) return null;
+    const sx = window.innerWidth / view.width, sy = window.innerHeight / view.height;
+    const k = this.cssK();
+    const w = Math.max(this.heroName.width, PLATE.hpW * k);
+    const h = this.heroName.height + (PLATE.gap + PLATE.hpH) * k;
+    return { x: (this.hero.x - w / 2 - view.x) * sx, y: (this.hero.y + 6 - view.y) * sy, w: w * sx, h: h * sy };
+  }
+  placeInteractBtn(btn: HTMLElement): void {
+    btn.classList.remove('avoid-plate', 'avoid-plate-left');
+    const p = this.heroPlateCssBox();
+    if (!p) return;
+    const hit = (r: DOMRect) => r.left < p.x + p.w && r.right > p.x && r.top < p.y + p.h && r.bottom > p.y;
+    if (!hit(btn.getBoundingClientRect())) return;
+    btn.classList.add('avoid-plate');
+    if (!hit(btn.getBoundingClientRect())) return;
+    btn.classList.remove('avoid-plate');
+    btn.classList.add('avoid-plate-left');
+    if (!hit(btn.getBoundingClientRect())) return;
+    btn.classList.remove('avoid-plate-left');
+  }
   // 승인 .actor .hp 와 동일: 트랙 #3b4a38 5px radius 3, 채움 색만 캐릭터/적 구분.
   cssK(): number {
     const canvas = this.game?.canvas as HTMLCanvasElement | undefined;
@@ -2077,6 +2102,10 @@ class GameScene extends Phaser.Scene {
       this.cameras.main.setViewport(0, 0, this.scale.width, this.scale.height);
       this.fitHeroName();
       this.relayoutNamePlates();
+    });
+    window.addEventListener('resize', () => {
+      const sheet = document.getElementById('itemSheet');
+      if (sheet && sheet.classList.contains('open')) this.fitItemSheetToBagRow();
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { this.hiddenAt = Date.now(); this.persist(); return; }
@@ -2635,6 +2664,7 @@ class GameScene extends Phaser.Scene {
       </div>
     </div>`;
     sheet.classList.add('open');
+    this.fitItemSheetToBagRow();
     sheet.onclick = (e) => { if (e.target === sheet) this.closeBagPopup(); };
     $('itemSheetClose').onclick = () => this.closeBagPopup();
     const use = document.getElementById('potionDetailUse');
@@ -2807,7 +2837,18 @@ class GameScene extends Phaser.Scene {
   }
   hideItemSheet(): void {
     const sheet = document.getElementById('itemSheet');
-    if (sheet) { sheet.classList.remove('open'); sheet.innerHTML = ''; }
+    if (sheet) { sheet.classList.remove('open'); sheet.innerHTML = ''; sheet.style.bottom = ''; }
+  }
+  // P1(가방 하단 버튼 잘림): 아이템 상세 오버레이(#itemSheet)는 가방 하단 3버튼 줄(.bagAutoRow)을
+  // 덮지 않고 그 위 영역만 덮는다 — 상세가 열려 있어도 3버튼은 항상 보이고 누를 수 있다.
+  fitItemSheetToBagRow(): void {
+    const sheet = document.getElementById('itemSheet');
+    if (!sheet) return;
+    const row = document.querySelector('#modalBody .bag2 .bagAutoRow') as HTMLElement | null;
+    if (!row) { sheet.style.bottom = ''; return; }
+    const r = row.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    sheet.style.bottom = `${Math.max(0, Math.round(vh - r.top))}px`;
   }
   // QA-034 (정책 변경 2026-12-27): equipment/skill changes are allowed in
   // battle and apply immediately (stats are computed live); party/class/
@@ -4913,6 +4954,7 @@ class GameScene extends Phaser.Scene {
       ${(it.tier ?? 0) >= 4 ? `<div class="pbtns" style="grid-template-columns:1fr"><button id="detailRefine">옵션 재련 (골드 ${refineCost(it.tier!).gold.toLocaleString()}·정수 ${refineCost(it.tier!).essence})</button></div>` : ''}
     </div>`;
     sheet.classList.add('open');
+    this.fitItemSheetToBagRow();
     sheet.onclick = (e) => { if (e.target === sheet) this.closeBagPopup(); };
     $('itemSheetClose').onclick = () => this.closeBagPopup();
     const eq = document.getElementById('detailEquip'); if (eq) eq.onclick = () => this.equipItem(uid);
@@ -5030,8 +5072,9 @@ class GameScene extends Phaser.Scene {
       this.bagSort = sorts[(i + 1) % sorts.length][0];
       this.showBagPanel(true);
     };
-    $('autoEquipBtn').onclick = () => this.autoEquipBest();
+    $('autoEquipBtn').onclick = () => { this.closeBagPopup(); this.autoEquipBest(); };
     $('autoDecomposeBtn').onclick = () => {
+      this.closeBagPopup();
       const equippedUids = new Set(Object.values(this.save.equipped));
       const surplus = this.save.items.filter(i => !equippedUids.has(i.uid) && i.plus === 0);
       if (!surplus.length) { this.toast('분해할 잉여 장비(+0, 미장착)가 없다'); return; }
@@ -5051,7 +5094,7 @@ class GameScene extends Phaser.Scene {
           this.toast(`잉여 ${alive.length}개 분해 · 정수 +${gain} · 수수료 골드 -${fee.toLocaleString()}`);
         });
     };
-    $('setToggle').onclick = () => { this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
+    $('setToggle').onclick = () => { this.closeBagPopup(); this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
   }
   showPartyPanel(): void {
     this.setNavActive('party');
@@ -5772,7 +5815,7 @@ class GameScene extends Phaser.Scene {
     const sx = view.width / window.innerWidth;
     const sy = view.height / Math.max(1, window.innerHeight);
     const boxes: Array<{ x: number; y: number; w: number; h: number }> = [];
-    for (const id of ['profile', 'atbWrap', 'currency', 'minimapWrap', 'regionLabel', 'battleBtns', 'quickLeft', 'quickRight', 'nav']) {
+    for (const id of ['profile', 'atbWrap', 'currency', 'minimapWrap', 'regionLabel', 'quickLeft', 'quickRight', 'nav', 'questChip', 'interactBtn']) {
       const el = document.getElementById(id);
       if (!el) continue;
       const r = el.getBoundingClientRect();
@@ -5783,35 +5826,71 @@ class GameScene extends Phaser.Scene {
     return boxes;
   }
   foeLabelY(f: Foe): number { return f.homeY - (f.def.boss ? 132 : 72) + (f.labelDy ?? 0); }
+  // R04/R08: 이름표/HP 바 중심 X는 카메라 뷰 안으로 클램프하고, 스프라이트 앵커에서 ±48 월드px 을 넘지 않는다.
+  // BTL-R134-04: 세로 화면의 오른쪽 스킬 버튼 열(46px+8px+8px)은 이름표 금지 영역.
+  clampBattleLabelX(x: number, width: number): number {
+    const view = this.cameras.main.worldView;
+    if (!view.width || view.width <= width + 4) return x;
+    const cssRatio = this.scale.width / Math.max(1, window.innerWidth);
+    const rightInset = this.scale.height > this.scale.width
+      ? 68 * cssRatio / Math.max(0.5, this.cameras.main.zoom) : 2;
+    const clamped = Phaser.Math.Clamp(x, view.x + width / 2 + 2,
+      view.right - rightInset - width / 2);
+    return Phaser.Math.Clamp(clamped, x - 48, x + 48);
+  }
   layoutBattleLabels(): void {
     type Box = { x: number; y: number; w: number; h: number };
+    const k = this.cssK();
+    const view = this.cameras.main.worldView;
+    const hw = Math.max(this.heroName?.width ?? 0, PLATE.hpW * k);
+    const hh = (this.heroName?.height ?? 21) + (PLATE.gap + PLATE.hpH) * k;
     const placed: Box[] = [
       { x: this.hero.x - 34, y: this.hero.y - 74, w: 68, h: 104 },
-      ...this.allies.map(a => ({ x: a.homeX - 30, y: a.homeY + 4, w: 60, h: 36 })),
+      // 승인 .actor .name/.hp 실제 박스(이름표+HP 바) — 적·동료 이름표가 플레이어 HP 바를 덮지 않게.
+      { x: this.hero.x - hw / 2, y: this.hero.y + 6, w: hw, h: hh },
+      ...this.allies.map(a => {
+        const aw = Math.max(a.nameText.width, PLATE.hpW * k);
+        const ah = a.nameText.height + (PLATE.gap + PLATE.hpH) * k;
+        return { x: a.homeX - aw / 2, y: a.homeY + 6, w: aw, h: ah };
+      }),
       // HUD no-entry zones: DOM rects (profile, attack-order panel,
-      // minimap/currency, battle buttons, bottom nav) converted to
-      // world coordinates so nameplates never slide under the HUD.
+      // minimap/currency, battle buttons, bottom nav, quest bar, interact button)
+      // converted to world coordinates so nameplates never slide under the HUD.
       ...this.hudWorldBoxes(),
     ];
-    const rows = [0, -30, 30, -60, 60];
+    // HOLD 320×568: ATB 패널(약 73 CSS px)이 보스 이름표 자리를 덮는 소형 화면에서는
+    // ATB 하단 아래까지 행 후보를 넓힌다(기존 ±60px 로는 빈 자리를 찾지 못했다).
+    // 다수 적 전투에서는 행만으로 좁은 화면에서 겹치므로 가로 후보도 함께 본다 — 후보 X는
+    // refreshBattleUi 와 동일한 clampBattleLabelX 결과를 기준으로 계산해 실제 렌더 위치와 일치시킨다.
+    const rows = [0, -30, 30, -60, 60, -90, 90, -120, 120, -150, 150, -180, 180, -210, 210, -240, 240];
+    const dxs = [0, -24, 24, -48, 48];
     for (const f of this.foes) {
       if (f.dead || !f.name.active) continue;
-      const w = Math.max(f.name.width, PLATE.hpFoeW * this.cssK());
-      const bh = f.name.height + (PLATE.gap + PLATE.hpH) * this.cssK();
-      let bestDy = 0, bestOverlap = Infinity;
+      const w = Math.max(f.name.width, PLATE.hpFoeW * k);
+      const bh = f.name.height + (PLATE.gap + PLATE.hpH) * k;
+      const baseY = f.homeY - (f.def.boss ? 132 : 72);
+      const baseLx = this.clampBattleLabelX(f.homeX, w);
+      let bestDy = 0, bestLx = baseLx, bestOverlap = Infinity;
       for (const dy of rows) {
-        const box: Box = { x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + dy, w, h: bh };
-        let overlapArea = 0;
-        for (const b of placed) {
-          const ox = Math.min(box.x + box.w, b.x + b.w) - Math.max(box.x, b.x);
-          const oy = Math.min(box.y + box.h, b.y + b.h) - Math.max(box.y, b.y);
-          if (ox > 0 && oy > 0) overlapArea += ox * oy;
+        for (const dx of dxs) {
+          const lx = view.width > 0 ? Phaser.Math.Clamp(baseLx + dx, view.x + w / 2 + 2, view.right - w / 2 - 2) : baseLx + dx;
+          const box: Box = { x: lx - w / 2, y: baseY + dy, w, h: bh };
+          // 화면 밖으로 나가는 후보는 제외(안 보이는 위치가 '무겹침'으로 선택되지 않게).
+          if (view.width > 0 && (box.y < view.y + 2 || box.y + box.h > view.bottom - 2
+            || box.x < view.x + 2 || box.x + box.w > view.right - 2)) continue;
+          let overlapArea = 0;
+          for (const b of placed) {
+            const ox = Math.min(box.x + box.w, b.x + b.w) - Math.max(box.x, b.x);
+            const oy = Math.min(box.y + box.h, b.y + b.h) - Math.max(box.y, b.y);
+            if (ox > 0 && oy > 0) overlapArea += ox * oy;
+          }
+          if (overlapArea < bestOverlap) { bestOverlap = overlapArea; bestDy = dy; bestLx = lx; }
+          if (overlapArea === 0) break;
         }
-        if (overlapArea < bestOverlap) { bestOverlap = overlapArea; bestDy = dy; }
-        if (overlapArea === 0) break;
+        if (bestOverlap === 0) break;
       }
-      f.labelDy = bestDy;
-      placed.push({ x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + bestDy, w, h: bh });
+      f.labelDy = bestDy; f.labelLx = bestLx;
+      placed.push({ x: bestLx - w / 2, y: baseY + bestDy, w, h: bh });
     }
   }
   buildAtbIcons(): void {
@@ -5852,26 +5931,14 @@ class GameScene extends Phaser.Scene {
     // lunging sprite position, and the label centre is clamped inside the
     // camera view so edge battles cannot clip it. The sprite and shadow
     // stay at home; only the label shifts, by at most half its width.
-    const view = this.cameras.main.worldView;
-    const clampLabelX = (x: number, width: number): number => {
-      if (!view.width || view.width <= width + 4) return x;
-      // BTL-R134-04: portrait right skill column (46px + 8px edge + 8px
-      // gap, in world units via zoom) is a no-entry zone for nameplates.
-      const cssRatio = this.scale.width / Math.max(1, window.innerWidth);
-      const rightInset = this.scale.height > this.scale.width
-        ? 68 * cssRatio / Math.max(0.5, this.cameras.main.zoom) : 2;
-      const clamped = Phaser.Math.Clamp(x, view.x + width / 2 + 2,
-        view.right - rightInset - width / 2);
-      // Never detach nameplate/HP from sprite+shadow anchor.
-      return Phaser.Math.Clamp(clamped, x - 48, x + 48);
-    };
     this.foes.forEach((f, i) => {
       const el = document.getElementById(`atb-foe-${i}`);
       if (el) { el.style.left = `${12 + (f.gauge / 100) * (w - 24)}px`; el.style.opacity = f.dead ? '0.25' : '1'; }
       f.bar.clear();
       if (!f.dead && f.name.active) {
         const bw = PLATE.hpFoeW;
-        const lx = clampLabelX(f.homeX, Math.max(f.name.width, bw));
+        const fw = Math.max(f.name.width, PLATE.hpFoeW * this.cssK());
+        const lx = f.labelLx ?? this.clampBattleLabelX(f.homeX, fw);
         const ny = this.foeLabelY(f);
         f.name.setPosition(lx, ny);
         this.drawHpBar(f.bar, lx, ny + f.name.height + PLATE.gap * this.cssK(), bw, f.hp / f.maxHp, PLATE.hpFoe);
@@ -5883,7 +5950,7 @@ class GameScene extends Phaser.Scene {
       a.bar.clear();
       if (!a.dead) {
         const bw = PLATE.hpW;
-        const lx = clampLabelX(a.homeX, Math.max(a.nameText.width, bw));
+        const lx = this.clampBattleLabelX(a.homeX, Math.max(a.nameText.width, PLATE.hpW * this.cssK()));
         const ny = a.homeY + 6;
         a.nameText.setPosition(lx, ny);
         this.drawHpBar(a.bar, lx, ny + a.nameText.height + PLATE.gap * this.cssK(), bw, a.hp / a.maxHp, PLATE.hpHero);
@@ -6777,23 +6844,21 @@ class GameScene extends Phaser.Scene {
   layoutFieldLabels(): void {
     if (!this.heroName || !this.hero) return;
     type Box = { x: number; y: number; w: number; h: number };
-    const hw = this.heroName.width, hh = this.heroName.height;
-    const placed: Box[] = [{ x: this.hero.x - hw / 2, y: this.hero.y + 6, w: hw, h: hh }];
-    // 다른 상호작용 라벨(포털·채집 등)은 고정 장애물로 먼저 배치해 이름표가 덮지 않게 한다.
-    for (const p of this.pois) {
-      if (!p.alive || p.label.visible !== true || p.label instanceof NamePlate) continue;
-      if (p.kind === 'portal' || p.kind === 'dungeon' || p.kind === 'event' || p.kind === 'gather'
-        || p.kind === 'chest' || p.kind === 'statue' || p.kind === 'lighthouse') {
-        placed.push({ x: p.label.x - p.label.width / 2, y: p.label.y, w: p.label.width, h: p.label.height });
-      }
-    }
+    const k = this.cssK();
+    const view = this.cameras.main.worldView;
+    // 토미 박스는 이름표+HP 바 전체(HP 바가 이름표보다 넓다).
+    const hw = Math.max(this.heroName.width, PLATE.hpW * k);
+    const hh = this.heroName.height + (PLATE.gap + PLATE.hpH) * k;
+    // HUD·조작 버튼도 이름표 금지 영역 — 소형/가로 화면에서 지역 라벨·퀘스트 바·
+    // 대화 버튼·자동사냥/방치 버튼·하단 nav 가 필드 이름표와 겹치지 않게 한다.
+    const placed: Box[] = [...this.hudWorldBoxes(), { x: this.hero.x - hw / 2, y: this.hero.y + 6, w: hw, h: hh }];
     const prio: Record<string, number> = { npc: 0, monster: 1, boss: 1 };
     const items = this.pois
       .filter(p => p.alive && p.label instanceof NamePlate && p.label.visible && prio[p.kind] !== undefined)
       .sort((a, b) => (prio[a.kind] - prio[b.kind])
         || (Math.abs(a.x - this.hero.x) + Math.abs(a.y - this.hero.y)) - (Math.abs(b.x - this.hero.x) + Math.abs(b.y - this.hero.y)));
     const step = Math.ceil(((this.heroName?.height ?? 23) + 2));
-    const rows = [0, -step, step, -2 * step, 2 * step, -3 * step, 3 * step, -4 * step, 4 * step];
+    const rows = [0, -step, step, -2 * step, 2 * step, -3 * step, 3 * step, -4 * step, 4 * step, -5 * step, 5 * step, -6 * step, 6 * step];
     for (const p of items) {
       const lbl = p.label as NamePlate;
       const w = lbl.width, h = lbl.height;
@@ -6802,6 +6867,37 @@ class GameScene extends Phaser.Scene {
       let bestY = baseY, bestOv = Infinity;
       for (const dy of rows) {
         const y = baseY + dy;
+        // 화면 밖으로 나가는 후보는 제외(안 보이는 위치가 '무겹침'으로 선택되지 않게).
+        if (view.width > 0 && (y < view.y + 2 || y + h > view.bottom - 2)) continue;
+        let ov = 0;
+        for (const b of placed) {
+          const ox = Math.min(bx + w / 2, b.x + b.w) - Math.max(bx - w / 2, b.x);
+          const oy = Math.min(y + h, b.y + b.h) - Math.max(y, b.y);
+          if (ox > 0 && oy > 0) ov += ox * oy;
+        }
+        if (ov < bestOv) { bestOv = ov; bestY = y; }
+        if (ov === 0) break;
+      }
+      lbl.setPosition(bx, bestY);
+      placed.push({ x: bx - w / 2, y: bestY, w, h });
+    }
+    // 상호작용 POI 라벨(포털·던전·채집·상자·비석·여신상·등대·이벤트)도 HUD·이름표와 겹치면
+    // 같은 행 오프셋으로 비킨다 — 360×730 '초원 약초 채집' 처럼 자동사냥/퀘스트 바 밑에
+    // 깔리던 라벨이 있었다. 기준 위치(labelBaseY)에서 매 프레임 재계산하므로 누적 이동은 없다.
+    for (const p of this.pois) {
+      if (!p.alive || p.label.visible !== true || p.label instanceof NamePlate) continue;
+      if (!(p.kind === 'portal' || p.kind === 'dungeon' || p.kind === 'event' || p.kind === 'gather'
+        || p.kind === 'chest' || p.kind === 'statue' || p.kind === 'lighthouse')) continue;
+      const lbl = p.label;
+      const w = lbl.width, h = lbl.height;
+      const moving = p.kind === 'portal' || p.kind === 'dungeon';
+      const bx = moving && view.width > w + 4 && p.x > view.x - 20 && p.x < view.right + 20
+        ? Phaser.Math.Clamp(p.x, view.x + w / 2 + 2, view.right - w / 2 - 2) : p.x;
+      const baseY = moving ? p.sprite.y + 4 : (p.labelBaseY ?? lbl.y);
+      let bestY = baseY, bestOv = Infinity;
+      for (const dy of rows) {
+        const y = baseY + dy;
+        if (view.width > 0 && (y < view.y + 2 || y + h > view.bottom - 2)) continue;
         let ov = 0;
         for (const b of placed) {
           const ox = Math.min(bx + w / 2, b.x + b.w) - Math.max(bx - w / 2, b.x);
@@ -7054,6 +7150,7 @@ class GameScene extends Phaser.Scene {
         : this.nearPoi.kind === 'event' ? '탐험 흔적 조사'
         : this.nearPoi.kind === 'gather' ? '채집하기'
         : this.nearPoi.kind === 'statue' ? '여신상 기도하기' : '룬 등대 살펴보기';
+      this.placeInteractBtn(btn);
     } else btn.style.display = 'none';
 
     this.syncRemotePlayers(dt);
