@@ -307,3 +307,11 @@ Tomi 승인 요청 항목: 공통 규격 실측/확정, 6탭 모험→도전 IA,
 - 마지막 수정: 방치 보상·자동사냥 기존 44×44px 원형 버튼, 위치/아이콘 유지. 방치 보상은 두 줄 표기, 자동사냥은 남색 원형에 ON 금색/OFF 회색 글자. 사각형 중간 후보는 폐기. PC 브라우저에서 두 버튼 44×44px/원형, 버튼 외곽 overflow X/Y=0, ON/OFF 전환 확인. 모바일 실기기 검증은 NOT_TESTED.
 - §18 승인본 대비 Git compare 변경 파일은 preview.js 및 common-ui.css의 HUD 버튼 관련 부분만. 지도, 전직 캐릭터 8종/기본 4종, 세트/출석/설정 등 나머지 승인 화면 그대로 동결한다. Muse는 정확한 SHA의 외형/동작 계약을 구현하고 임의 변경·회귀를 금지한다.
 - 디자인 승인만 확정. 실제 게임 구현, 엔진 연동, 실기기와 기능/회귀 QA, 병합 및 공개 QA/운영 배포는 별개이며 본 승인으로 허용되지 않는다. IMPLEMENTATION_NOT_STARTED / FUNCTIONAL_QA_NOT_TESTED / PRODUCTION_DEPLOY_HOLD.
+
+## 20. 2026-12-30 — Tomi 최종 디자인 재동결 (직업·전직 / 캐릭터 크기 보정 최종)
+
+- 사용자 명시 승인: “아니야ㅜ이대로 승인하고 뮤즈에 넘길 프럼프트 자세히줘ㅜ아까처럼”. 최종 합본 **DESIGN_APPROVED / DESIGN_FREEZE**. §19 이후의 유일한 승인 기준은 [`468b2222d69953c22df6fbd8d3ad9e19941a87f3`](https://github.com/Tomi-Peter/sword-rune/tree/468b2222d69953c22df6fbd8d3ad9e19941a87f3/docs/development-plan/references/ui-redesign-v1), [전체 인터랙티브 시안](https://raw.githack.com/Tomi-Peter/sword-rune/468b2222d69953c22df6fbd8d3ad9e19941a87f3/docs/development-plan/references/ui-redesign-v1/preview.html#field). 이전 SHA는 참고용이며 §20이 §19의 승인 기준을 대체한다.
+- §19 대비 Git compare: common-ui.css만 45행 추가; JS, 모든 승인 아트·아이콘 및 타 화면 불변. 직업·전직 본문 남는 세로 공간 활용, 4직업×3단계 동일 비율/표시 높이와 발/직업명 정렬, 세 카드 이미지 소폭 확대, 캐릭터 화면 기존 6장비 원형이 아닌 승인된 사각 프레임 확대(일반 portrait 최대 50 CSS px; 짧은 뷰포트는 수용 공간에 맞춤). 하단 버튼/공통 팝업 좌표의 계약 보존. 사용자의 최종 결정은 본 시안 그대로이며 성장 단계별 100/105/110% 재조정 제안은 채택되지 않음. 직업 변경 10,000 G, 1차 Lv.50/50,000 G, 2차 Lv.100/500,000 G는 이미 확정된 값 유지; 성장 예시 수치는 밸런스 승인 아님.
+- 이전 중간 후보 7887229 PC 브라우저 4직업×3개 이미지 로딩 및 표시 높이/하단 잔여 gap 0 확인. 최종 SHA PC 브라우저 검사 3장의 동일 높이 약151.5px 및 gap 0, 장비 슬롯 6개 38×38px(해당 가로 뷰포트), doll-layout overflow X=0 확인. 최종 전체 모바일 9뷰포트/실기기/117회귀 및 실제 기능 연동은 NOT_TESTED.
+- Muse 실행 규칙: immutable 승인 SHA의 원본 CSS·JS·HTML 및 승인 이미지 파일을 기준으로 구현. 아이콘/아트 임의 제작, 재압축/리컬러/AI 대체, emoji/SVG/placeholder 대체 금지. 고정된 원본 에셋 manifest(의미별 ID/소스 경로/바이트 SHA-256/규격/승인 허용 파생)와 실제 런타임 표시 매핑을 자동 검증하고, 불일치/누락 시 CI FAIL. 기존 보호 에셋과 검증기를 변경하여 PASS를 만들지 않는다. 기존 실제 기능·데이터·세이브·경량화·기존 QA 및 보호 정책 보존, 별도 승인된 안정화 후보에서만 실제 구현을 진행한다. 모형 fixture를 실제 게임 데이터로 쓰지 않는다.
+- 디자인 승인과 구현·통합·공개 QA/운영 배포 승인은 별개. IMPLEMENTATION_NOT_STARTED / FUNCTIONAL_QA_NOT_TESTED / PRODUCTION_DEPLOY_HOLD. 사용자 승인 없는 main/develop 병합, 기존 PR 범위 변경, gh-pages·운영 배포 또는 golden/성능 기준 변경 금지.
