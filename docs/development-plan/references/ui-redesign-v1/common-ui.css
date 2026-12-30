@@ -494,14 +494,25 @@
 .round.hud-idle .hud-action-name{display:block;width:24px;white-space:normal;word-break:keep-all;font-size:8px;line-height:8px;text-align:center;letter-spacing:0}
 .round.hud-idle img{width:18px;height:18px;flex:none;object-fit:contain}
 
-/* Jobs only: consume available vertical space without changing the shared modal.
-   Short screens retain the existing single scroll rail and fixed action footer. */
-.jobs-modal .jobs-content > .jobs-v2{flex:3 0 auto;grid-auto-rows:minmax(146px,1fr)}
+/* Jobs only: fill the panel while preserving equal-height, proportional character art.
+   Size all 12 sprites against the widest approved sprite, not each card's free height. */
+.jobs-modal .jobs-content > .jobs-v2{flex:3 0 auto;grid-auto-rows:minmax(146px,1fr);container-type:inline-size}
 .jobs-modal .jobs-content > .job-summary{flex:1 0 auto;align-content:space-between}
-.jobs-modal .jobs-v2 .job-stage{min-width:0;min-height:146px;justify-content:flex-start}
-.jobs-modal .jobs-v2 .job-stage .stage-head,
-.jobs-modal .jobs-v2 .job-stage strong,
-.jobs-modal .jobs-v2 .job-stage .stage-requirement{flex:0 0 auto}
+.jobs-modal .jobs-v2 .job-stage{
+  --job-art-height:clamp(56px,calc((100cqw - 40px) * .29),152px);
+  --job-requirement-height:16px;
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(var(--job-art-height),1fr) minmax(24px,auto) minmax(var(--job-requirement-height),auto);
+  align-items:center;justify-items:center;min-width:0;min-height:146px;gap:1px;padding:3px;
+}
+.jobs-modal .jobs-v2 .job-stage .stage-head{grid-row:1;align-self:start}
 .jobs-modal .jobs-v2 .job-stage img,
-.jobs-modal .jobs-v2 .job-stage img.promotion-sprite{flex:1 0 76px;min-height:76px;height:76px;width:100%;max-width:100%;object-fit:contain}
-.jobs-modal .jobs-v2 .job-stage img.promotion-sprite{flex-basis:83px;min-height:83px}
+.jobs-modal .jobs-v2 .job-stage img.promotion-sprite{
+  grid-row:2;align-self:center;width:100%;max-width:100%;height:var(--job-art-height);min-height:0;
+  object-fit:contain;object-position:center bottom;
+}
+.jobs-modal .jobs-v2 .job-stage strong{grid-row:3;min-height:24px}
+.jobs-modal .jobs-v2 .job-stage .stage-requirement{grid-row:4;align-self:center;min-width:0}
+@media(max-width:340px){
+  .jobs-modal .jobs-v2 .job-stage{--job-requirement-height:26px}
+}
