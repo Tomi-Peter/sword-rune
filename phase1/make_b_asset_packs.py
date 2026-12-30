@@ -23,6 +23,7 @@ HUD_COMMIT = 'c83c8440e1a597a66747befc836925c12dd1268a'
 ENEMY_COMMIT = '0bd1159e1a0a73d212dd2307a487a4b5322e319b'
 WORLD_COMMIT = 'be0e54449643a9ae356df59f9ccd3e391e76d302'
 POTION_COMMIT = 'b38b442e78d26873432bd8c6436cdaac2173f48d'
+WEAPON_ADD_COMMIT = '884b3657dd1d0046380a1694d4c3022d8998b6ad'
 
 
 def sha256(data: bytes) -> str:
@@ -125,8 +126,21 @@ def main() -> None:
         if e['sha256'] != item['sha256'] or e['bytes'] != item['bytes']:
             raise ValueError(f"potion SHA mismatch: {item['id']}")
         core.append(e)
-    if len(core) != 63:
-        raise ValueError(f'core asset count {len(core)} != 63')
+    # Weapon additions: staff1/bow1 registered originals, exact bytes,
+    # SHA/bytes verified against the additions manifest (2/2). The
+    # original bag 31/31 verification above is unchanged.
+    weapon_root = QA / 'bag-b-weapon-additions-v1'
+    weapon_manifest = json.loads((weapon_root / 'manifest.json').read_text())
+    if weapon_manifest['count'] != 2:
+        raise ValueError('weapon additions manifest count != 2')
+    for item in weapon_manifest['items']:
+        e = entry(f"bag-icon:{item['id']}", weapon_root / item['file'],
+                  f"art/bag-b-weapon-additions-v1/{item['file']}@{WEAPON_ADD_COMMIT}")
+        if e['sha256'] != item['sha256'] or e['bytes'] != item['bytes']:
+            raise ValueError(f"weapon addition SHA mismatch: {item['id']}")
+        core.append(e)
+    if len(core) != 65:
+        raise ValueError(f'core asset count {len(core)} != 65')
 
     enemies_by_region: dict[str, list[dict]] = {}
     for row in mapping['rows']:
@@ -171,8 +185,10 @@ def main() -> None:
         'encoding': 'exact original PNG bytes as base64 data URIs in text JS chunks',
         'sourceCommits': {'bag': BAG_COMMIT, 'hud': HUD_COMMIT,
                           'enemies': ENEMY_COMMIT, 'world': WORLD_COMMIT,
-                          'potions': POTION_COMMIT},
+                          'potions': POTION_COMMIT,
+                          'weaponAdditions': WEAPON_ADD_COMMIT},
         'counts': {'core': len(core), 'enemies': 96, 'world': world_total, 'potions': 4,
+                   'weaponAdditions': 2,
                    'total': len(core) + 96 + world_total},
         'packs': {},
         'assets': {},

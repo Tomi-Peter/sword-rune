@@ -1,0 +1,532 @@
+{
+ "menus": {
+  "hero": {
+   "images": 22,
+   "broken": [],
+   "placeholder": 0,
+   "hiddenArt": 0,
+   "white": 0,
+   "overflowX": 0
+  },
+  "bag": {
+   "images": 44,
+   "broken": [],
+   "placeholder": 0,
+   "hiddenArt": 0,
+   "white": 0,
+   "overflowX": 0
+  },
+  "party": {
+   "images": 20,
+   "broken": [],
+   "placeholder": 0,
+   "hiddenArt": 0,
+   "white": 0,
+   "overflowX": 0
+  },
+  "quest": {
+   "images": 15,
+   "broken": [],
+   "placeholder": 0,
+   "hiddenArt": 0,
+   "white": 0,
+   "overflowX": 0
+  },
+  "settings": {
+   "images": 15,
+   "broken": [],
+   "placeholder": 0,
+   "hiddenArt": 0,
+   "white": 0,
+   "overflowX": 0
+  }
+ },
+ "classes": {
+  "swordsman": [
+   {
+    "stage": "기본",
+    "name": "검사",
+    "img": true,
+    "natural": [
+     246,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   },
+   {
+    "stage": "1차",
+    "name": "듀얼리스트",
+    "img": true,
+    "natural": [
+     246,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   },
+   {
+    "stage": "2차",
+    "name": "룬 블레이드마스터",
+    "img": true,
+    "natural": [
+     246,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   }
+  ],
+  "mage": [
+   {
+    "stage": "기본",
+    "name": "마법사",
+    "img": true,
+    "natural": [
+     266,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   },
+   {
+    "stage": "1차",
+    "name": "아크메이지",
+    "img": true,
+    "natural": [
+     266,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   },
+   {
+    "stage": "2차",
+    "name": "새벽의 대현자",
+    "img": true,
+    "natural": [
+     266,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   }
+  ],
+  "guardian": [
+   {
+    "stage": "기본",
+    "name": "수호자",
+    "img": true,
+    "natural": [
+     293,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   },
+   {
+    "stage": "1차",
+    "name": "팔라딘",
+    "img": true,
+    "natural": [
+     293,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   },
+   {
+    "stage": "2차",
+    "name": "등대 성기사단장",
+    "img": true,
+    "natural": [
+     293,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   }
+  ],
+  "archer": [
+   {
+    "stage": "기본",
+    "name": "궁수",
+    "img": true,
+    "natural": [
+     235,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   },
+   {
+    "stage": "1차",
+    "name": "레인저",
+    "img": true,
+    "natural": [
+     235,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   },
+   {
+    "stage": "2차",
+    "name": "바람의 명사수",
+    "img": true,
+    "natural": [
+     235,
+     420
+    ],
+    "rect": [
+     40,
+     40
+    ],
+    "badgeMark": false
+   }
+  ]
+ },
+ "first": {
+  "imgs": [
+   [
+    "hud-component:portrait_frame",
+    284,
+    160882,
+    true
+   ],
+   [
+    "hud-component:character_nameplate",
+    496,
+    127846,
+    true
+   ],
+   [
+    "hud-component:meter_track",
+    495,
+    62826,
+    true
+   ],
+   [
+    "hud-component:hp_fill",
+    474,
+    44534,
+    true
+   ],
+   [
+    "hud-component:meter_track",
+    495,
+    62826,
+    true
+   ],
+   [
+    "hud-component:mp_fill",
+    440,
+    40250,
+    true
+   ],
+   [
+    "hud-icon:gold_coin",
+    256,
+    109378,
+    true
+   ],
+   [
+    "hud-icon:essence_gem",
+    256,
+    78250,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_adventure",
+    256,
+    93070,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_character",
+    256,
+    123594,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_bag",
+    256,
+    112862,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_companions",
+    256,
+    122322,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_quests",
+    256,
+    104430,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_settings",
+    256,
+    110090,
+    true
+   ]
+  ],
+  "readyMs": 2069,
+  "marks": {
+   "sr:boot": 250,
+   "sr:save-loaded": 279,
+   "sr:preload-start": 745,
+   "sr:essential-decode-kick": 850,
+   "sr:essential-decoded": 971,
+   "sr:create-start": 1183,
+   "sr:create-world-done": 1763,
+   "sr:create-ui-done": 1766,
+   "sr:essential-wait": 1867,
+   "sr:essential-loaded": 1868,
+   "sr:essential-decode-start": 1873,
+   "sr:essential-decode-done": 1873,
+   "sr:title-ready": 1873
+  },
+  "coreReqs": [
+   "core-1.js",
+   "core-10.js",
+   "core-2.js",
+   "core-3.js",
+   "core-4.js",
+   "core-5.js",
+   "core-6.js",
+   "core-7.js",
+   "core-8.js",
+   "core-9.js"
+  ],
+  "whiteFrames": 0,
+  "placeholderFrames": 0,
+  "pageErrors": []
+ },
+ "revisit": {
+  "imgs": [
+   [
+    "hud-component:portrait_frame",
+    284,
+    160882,
+    true
+   ],
+   [
+    "hud-component:character_nameplate",
+    496,
+    127846,
+    true
+   ],
+   [
+    "hud-component:meter_track",
+    495,
+    62826,
+    true
+   ],
+   [
+    "hud-component:hp_fill",
+    474,
+    44534,
+    true
+   ],
+   [
+    "hud-component:meter_track",
+    495,
+    62826,
+    true
+   ],
+   [
+    "hud-component:mp_fill",
+    440,
+    40250,
+    true
+   ],
+   [
+    "hud-icon:gold_coin",
+    256,
+    109378,
+    true
+   ],
+   [
+    "hud-icon:essence_gem",
+    256,
+    78250,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_adventure",
+    256,
+    93070,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_character",
+    256,
+    123594,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_bag",
+    256,
+    112862,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_companions",
+    256,
+    122322,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_quests",
+    256,
+    104430,
+    true
+   ],
+   [
+    "hud-component:nav_selected",
+    225,
+    74270,
+    true
+   ],
+   [
+    "hud-icon:nav_settings",
+    256,
+    110090,
+    true
+   ]
+  ],
+  "readyMs": 1895,
+  "marks": {
+   "sr:boot": 211,
+   "sr:save-loaded": 227,
+   "sr:preload-start": 592,
+   "sr:essential-decode-kick": 777,
+   "sr:essential-decoded": 882,
+   "sr:create-start": 1097,
+   "sr:create-world-done": 1575,
+   "sr:create-ui-done": 1578,
+   "sr:essential-wait": 1619,
+   "sr:essential-loaded": 1621,
+   "sr:essential-decode-start": 1677,
+   "sr:essential-decode-done": 1677,
+   "sr:title-ready": 1677
+  },
+  "coreReqs": [
+   "core-1.js",
+   "core-10.js",
+   "core-2.js",
+   "core-3.js",
+   "core-4.js",
+   "core-5.js",
+   "core-6.js",
+   "core-7.js",
+   "core-8.js",
+   "core-9.js"
+  ],
+  "whiteFrames": 0,
+  "placeholderFrames": 0,
+  "pageErrors": []
+ }
+}
