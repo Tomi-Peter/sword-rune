@@ -22,7 +22,12 @@
 | `stage2-fix-844x390-field-before-after.png` | HOLD 3: `리아와 대화하기` ↔ 플레이어 이름표·HP 바 수정 전 → 수정 후. |
 | `stage2-fix-bag-buttons-before-after.png` / `-360x674.png` / `-844x390.png` | P1: 가방 107개 장비 상태 하단 3버튼 잘림 수정 전 → 수정 후 (390×844·360×674·844×390). |
 | `stage2-fix-bag-buttons-selected-before-after*.png` | P1: 107개 장비 + 아이템 선택(상세 팝업) 상태 수정 전 → 수정 후 (390×844·360×674·844×390). |
-| `stage2-external-check.json` | 고정 SHA raw.githack **cold(새 브라우저·새 컨텍스트) vs warm(같은 컨텍스트 새로고침)** 분리 측정 결과. |
+| `stage2-external-check.json` | 고정 SHA raw.githack **cold(새 브라우저·새 컨텍스트, 캐시 없음) vs warm(같은 컨텍스트 새 탭 재방문) vs warm_after_sw_unregister(같은 캐시, qa-sw.js 등록만 해제)** 분리 측정 결과. cold PASS 3/3 · warm FAIL 3/3(SW×raw.githack 301 리다이렉트, 기존 결함·코드 무변경) · SW 해제 후 PASS 3/3. |
 
 같은 캡처 사본: `/workspace/browser/stage2-matched-*.png`, `/workspace/browser/stage2-fix-*.png`.
+
+## 기존 이슈(이번 범위 코드 수정 없음)
+
+- `qa-sw.js` 서비스워커 × raw.githack 리다이렉트: warm 재방문(같은 컨텍스트) 실패 — 상세는 `stage2-external-check.json` `summary.warm` 및 `STAGE2_HUD_NAV_EVIDENCE_20261231.md` §0-A-6.
+- `evictFarEnemyTextures` 간헐 오류(QA 장거리 텔레포트): `STAGE2_HUD_NAV_EVIDENCE_20261231.md` §0-A-5.
 상세 판정표·표: `docs/development-plan/phaseb-foundation/STAGE2_HUD_NAV_EVIDENCE_20261231.md` 의 「최종 HOLD 3건 + P1 가방 회귀」 절.

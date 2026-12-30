@@ -124,7 +124,22 @@
 
 ### 0-A-6. 고정 SHA `raw.githack.com` cold vs warm 캐시 분리 검증
 
-<!-- EXTERNAL_COLD_WARM -->
+측정 URL: `https://raw.githack.com/Tomi-Peter/sword-rune/c447695f0811e7f216608999edc2bd899a5a5a3c/phase1/qa/stage2-cef4146b/index.html`
+(패키지 `stage2-cef4146b`를 포함한 커밋 `c447695f0811e7f216608999edc2bd899a5a5a3c` 의 고정 SHA URL. 이후 이 문서·증거만 갱신하는 커밋에서는 패키지 트리가 동일.)
+하네스: `external_cold_warm.py` — **cold** = 새 chromium 프로세스 + 새 브라우저 컨텍스트(캐시·저장소·서비스워커 없음) 최초 로드(githack 안내 페이지 "Open the page" 클릭 통과), **warm** = 같은 브라우저·같은 컨텍스트에서 새 탭으로 같은 URL 재방문(HTTP 캐시·저장소·최초 방문에서 등록된 `qa-sw.js` 서비스워커 공유). 두 결과는 합산하지 않고 따로 기록한다.
+
+| 뷰포트 | cold 결과 | cold 콘솔 오류 / 4xx·5xx / 앱 실패 요청 / 운영 origin | `boss-forest-ent` HTTP 상태 (cold) | warm 결과 | warm 콘솔 오류 / 실패 요청 / 4xx·5xx | warm_after_sw_unregister(같은 캐시·SW 등록 해제) |
+|---|---|---|---|---|---|---|
+| 360×674 | **PASS** ready 14.4s, 타이틀·입장·필드·보스전·도전 정상, 로고 SHA 일치 | 0 / 0 / 0 / 0 | **200** `image/webp` (301→raw.githubusercontent 200, 앱 로더 3회 모두 200; 직접 fetch 200·59,940 B) | **FAIL** 42.2s 타임아웃, 타이틀 버튼 "다시 시도" | 12 / 12 / 0 | **PASS** 12.7s, 오류 0 |
+| 390×844 | **PASS** ready 14.2s, 동일 흐름 정상 | 0 / 0 / 0 / 0 (실패 1건은 githack 안내 페이지 광고 스크립트 `…/undefined` net::ERR_BLOCKED_BY_ORB — 앱 에셋 아님) | **200** `image/webp` (동일) | **FAIL** 42.0s 타임아웃, "다시 시도" | 12 / 12 / 0 | **PASS** 11.8s, 오류 0 |
+| 844×390 | **PASS** ready 13.3s, 동일 흐름 정상 | 0 / 0 / 0 / 0 | **200** `image/webp` (동일) | **FAIL** 42.0s 타임아웃, "다시 시도" | 12 / 12 / 0 | **PASS** 13.1s, 오류 0 |
+
+- **cold(시크릿 컨텍스트) 요약:** 3/3 PASS. 콘솔 오류 0, 4xx/5xx 0, 앱 에셋 실패 0, 운영 origin(`tomi-peter.github.io`) 요청 **0**, 필드 6탭 라벨 정상, 보스전 ATB 진입, 숲 보스 텍스처(`boss-forest-ent`) 로드 정상(1차 HOLD 때 기록한 "cold 에서 `boss-forest-ent` 간헐 `net::ERR_FAILED`" 는 이번 cold 측정에서 **재현되지 않음**). `raw.githubusercontent` 로의 301 리다이렉트는 브라우저가 직접 따라갔고(11~13건) 모두 200. 비-githack 외부 요청은 Pretendard 폰트(jsDelivr CDN, 기존)와 githack 안내 페이지의 광고(carbonads/cloudflareinsights)뿐.
+- **warm(재방문) 요약:** 3/3 FAIL — 브라우저 캐시는 데워져 있으나 **`qa-sw.js` 서비스워커가 제어하는 상태**의 재방문에서 4개 에셋 `assets/bg-field-hd-Ct_QzRuf.webp`, `assets/hero-knight-f-v3RRuPIz.webp`, `assets/comp-somi-Vx7LSxT-.webp`, `assets/obj-lighthouse-D8FZAzCZ.webp` 가 각 3회 재시도 = **12건 `net::ERR_FAILED`**(HTTP 응답 없음 → 4xx/5xx 0), 콘솔 오류 12, 화면은 "에셋 로딩에 실패했습니다 (4개). 네트워크를 확인한 뒤 다시 시도해 주세요." + 버튼 "다시 시도". 운영 origin 요청 0.
+- **원인(분리 실측):** 기존 `phase1/public/qa-sw.js`(`IS_QA` 전용 서비스워커, base `e12a3ee`부터 존재·이번 변경 아님)의 fetch 핸들러가 `respondWith(fetch(e.request))` 로 immutable 자산을 가로챈다. raw.githack 이 CDN 캐시 미스 파일을 `raw.githubusercontent.com` 으로 301 리다이렉트하면, SW 가 받은 redirected 응답을 `<img>`(no-cors) 요청에 그대로 돌려주는데 브라우저가 이를 거부해 `net::ERR_FAILED` 가 된다. 같은 컨텍스트·같은 캐시 상태에서 **SW 등록만 해제**하면 3/3 PASS(오류 0), 리다이렉트가 없는 로컬 정적 서버(`127.0.0.1`)에서 SW 제어 상태 재방문도 PASS(1.5s·실패 0). 이전 커밋 고정 URL `788511ea70194771091ea8b5afeb02bc1410266d`(stage2-8951ccda)에서도 같은 4개 에셋·같은 오류로 **동일 재현**(단 `3fd5c432` URL은 SW 가 아직 제어하기 전에 재방문해 통과 — 타이밍 의존).
+- **처리:** 최종 HOLD 3건·P1 범위 밖의 **기존 QA 서비스워커 × raw.githack 조합 문제**로, 이번 커밋에서 `qa-sw.js` 를 포함한 어떤 코드도 변경하지 않았다. (운영 `gh-pages` 는 동일 origin 이라 301 리다이렉트가 없어 해당 없음. QA 가 raw.githack 에서 재방문할 때는 "다시 시도" 전에 서비스워커를 해제하거나 시크릿 창으로 열면 된다.) 별도 이슈로 기록 필요.
+- 상세 원시 JSON: `evidence-stage2-cef4146b/stage2-external-check.json` (`viewports.*.{cold,warm,warm_after_sw_unregister}` + `summary`).
+
 
 ## 0. ChatGPT 독립 QA HOLD(6항목) 보완 결과
 
