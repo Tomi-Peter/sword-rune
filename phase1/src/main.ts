@@ -739,6 +739,7 @@ class GameScene extends Phaser.Scene {
   autoBattle = true;
   heroBar: Phaser.GameObjects.Graphics | null = null;
   heroName: NamePlate | null = null;
+  fieldUiTimer = 0;
   fadedDecor: Phaser.GameObjects.Image[] = [];
   battleSpeed = 1;
   battlePoi: Poi | null = null;
@@ -1665,6 +1666,14 @@ class GameScene extends Phaser.Scene {
     p.setDepth(depth ?? (y + 500));
     return p;
   }
+  // 승인 #field/#battle 모두 플레이어 HP 바(.actor.player .hp 58×5 green)를 표시한다.
+  drawHeroHpBar(): void {
+    if (!this.heroBar) return;
+    const st = this.stats();
+    const top = 6 + (this.heroName?.height ?? 21) + PLATE.gap * this.cssK();
+    this.heroBar.clear();
+    this.drawHpBar(this.heroBar, 0, top, PLATE.hpW, this.save.hp / st.maxHp, PLATE.hpHero);
+  }
   // 승인 .actor .hp 와 동일: 트랙 #3b4a38 5px radius 3, 채움 색만 캐릭터/적 구분.
   cssK(): number {
     const canvas = this.game?.canvas as HTMLCanvasElement | undefined;
@@ -2010,6 +2019,7 @@ class GameScene extends Phaser.Scene {
     this.heroName = name;
     this.heroBar = this.add.graphics();
     this.hero = this.add.container(this.save.x, this.save.y, [shadow, this.heroSprite, name, this.heroBar]);
+    this.drawHeroHpBar();
     this.autoBattle = this.save.autoBattle ?? true;
     this.hero.setDepth(this.hero.y);
     this.pet = this.makeChar('comp-somi', this.save.x - 46, this.save.y + 8, 34,
@@ -5832,12 +5842,7 @@ class GameScene extends Phaser.Scene {
     $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '공격 순서';
   }
   refreshBattleUi(): void {
-    if (this.heroBar) {
-      const st = this.stats();
-      const top = 6 + (this.heroName?.height ?? 21) + PLATE.gap * this.cssK();
-      this.heroBar.clear();
-      this.drawHpBar(this.heroBar, 0, top, PLATE.hpW, this.save.hp / st.maxHp, PLATE.hpHero);
-    }
+    this.drawHeroHpBar();
     this.layoutBattleLabels();
     const track = $('atbTrack');
     const w = track.clientWidth || 300;
@@ -6906,6 +6911,10 @@ class GameScene extends Phaser.Scene {
       this.updatePerf(dt);
       return;
     }
+
+    // 필드에서도 플레이어 HP 바를 유지(승인 #field .actor.player .hp) — 0.1s 주기로만 다시 그린다.
+    this.fieldUiTimer -= dt;
+    if (this.fieldUiTimer <= 0) { this.fieldUiTimer = 0.1; this.drawHeroHpBar(); }
 
     // ---- exploration movement ----
     let vx = 0, vy = 0;
