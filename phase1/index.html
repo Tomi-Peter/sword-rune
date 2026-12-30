@@ -19,22 +19,22 @@
 <div id="game"></div>
 <div id="vignette"></div>
 <div id="regionBanner"><div class="rbName"></div><div class="rbSub"></div></div>
-<div id="titleScreen" aria-label="검과 룬 — 새벽의 등대">
-  <img id="titleBg" alt="" fetchpriority="high" decoding="async" />
-  <div class="titleShade"></div>
-  <div class="titleGlow"></div>
-  <div class="titleRunes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <img id="titleLighthouse" alt="" fetchpriority="high" decoding="async" />
-  <img id="titleHero" alt="" fetchpriority="high" decoding="async" />
-  <img id="titleSomi" alt="" fetchpriority="high" decoding="async" />
-  <div id="titleLogo">
-    <div class="over">SWORD &amp; RUNE</div>
-    <h1>검과 룬</h1>
-    <div class="titleDivider"><i></i><b>◆</b><i></i></div>
-    <div class="sub">새벽의 등대</div>
-  </div>
-  <button class="bigBtn" id="titleStart" aria-live="polite">로딩 중… 0%</button>
-  <div id="titleError" role="alert" hidden></div>
+<div id="titleScreen" class="sr-ui" aria-label="검과 룬 — 새벽의 등대">
+  <section class="title-screen">
+    <img id="titleBg" class="title-bg" alt="" fetchpriority="high" decoding="async" />
+    <img id="titleLogo" class="title-logo" alt="검과 룬" fetchpriority="high" decoding="async" />
+    <p class="subtitle">새벽의 등대</p>
+    <div class="title-scene">
+      <img id="titleLighthouse" class="lighthouse" alt="" fetchpriority="high" decoding="async" />
+      <img id="titleHero" class="hero" alt="" fetchpriority="high" decoding="async" />
+      <img id="titleSomi" class="somi" alt="" fetchpriority="high" decoding="async" />
+    </div>
+    <div class="title-actions">
+      <button class="btn primary" id="titleStart" aria-live="polite">로딩 중… 0%</button>
+      <div id="titleError" role="alert" hidden></div>
+      <div class="title-intro" id="titleHint">안개에 잠긴 하늘섬 아우렐리아에서<br>꺼진 룬 등대를 다시 밝혀라</div>
+      <div class="version" id="titleVersion" aria-label="패치 버전"></div>
+    </div>
   <script>
   // Watchdog: if the JS bundle itself fails, progress never moves.
   // After 20s with no progress change, offer retry instead of hanging.
@@ -52,8 +52,7 @@
         b.onclick=function(){location.reload();};}
     },1000);})();
   </script>
-  <div id="titleVersion" aria-label="패치 버전"></div>
-  <div id="titleHint">안개에 잠긴 하늘섬 아우렐리아에서<br>꺼진 룬 등대를 다시 밝혀라</div>
+  </section>
 </div>
 
 <div id="loading"><div>검과 룬 — 새벽의 등대</div><div class="sub">아우렐리아로 이동 중…</div></div>
@@ -86,8 +85,7 @@
   <div id="regionLabel">새벽 마을</div>
 </div>
 
-<button id="autoHuntHud" class="round navy hud-auto" aria-label="자동사냥 OFF" aria-pressed="false"><span class="hud-action-name">자동사냥</span><span class="hud-auto-state">OFF</span></button>
-<button id="idleHud" class="round navy hud-idle" aria-label="방치 보상"><img id="idleChest" alt="" draggable="false" /><span class="hud-action-name">방치 보상</span></button>
+<button id="autoHuntHud" aria-pressed="false">자동사냥 OFF</button>
 <div class="hud" id="toast"></div>
 <div class="hud" id="fpsMeter">60 FPS</div>
 
@@ -107,8 +105,8 @@
 <div class="hud" id="interactBtn"><button class="bigBtn" id="interactLabel">대화하기</button></div>
 
 <nav class="hud" id="nav">
-  <button class="navBtn" data-nav="challenge" aria-label="도전"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_adventure" alt="" draggable="false" /><span class="nav-label">도전</span></button>
-  <button class="navBtn" data-nav="hero" aria-label="캐릭터"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="bag-icon:helmet_steel_round" alt="" draggable="false" /><span class="nav-label">캐릭터</span></button>
+  <button class="navBtn active" data-nav="explore" aria-label="모험"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_adventure" alt="" draggable="false" /><span class="nav-label">모험</span></button>
+  <button class="navBtn" data-nav="hero" aria-label="캐릭터"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_character" alt="" draggable="false" /><span class="nav-label">캐릭터</span></button>
   <button class="navBtn" data-nav="bag" aria-label="가방"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_bag" alt="" draggable="false" /><span class="nav-label">가방</span></button>
   <button class="navBtn" data-nav="party" aria-label="동료"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_companions" alt="" draggable="false" /><span class="nav-label">동료</span></button>
   <button class="navBtn" data-nav="quest" aria-label="퀘스트"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_quests" alt="" draggable="false" /><span class="nav-label">퀘스트</span></button>
@@ -123,7 +121,7 @@
 
 <div id="itemSheet" role="dialog" aria-label="장비 상세"></div>
 <div class="sheet" id="modal">
-  <div id="modalHead"><h2 id="modalTitle"></h2><button id="modalClose" aria-label="닫기"><span>×</span></button></div>
+  <div id="modalHead"><h2 id="modalTitle"></h2><button id="modalClose" aria-label="닫기">✕</button></div>
   <div id="modalBody"></div>
 </div>
 

@@ -3,7 +3,7 @@ import './app-base.css';
 import './character-g3.css';
 import './common-ui.css';
 import './app.css';
-import './phaseb-stage1.css';
+import './design-common-ui.css';
 import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
 // Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
 // idle after title ready / on first skill-panel open, not in the boot bundle.
@@ -39,6 +39,9 @@ const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
 const fmtTextNums = (t: string): string => t.replace(/\d{4,}/g, m => Number(m).toLocaleString('ko-KR'));
 
 import bgField from '../../assets/bg-field-hd.webp?url';
+// Stage 1: approved title logo (468b2222 title/sword-rune-logo.webp, sha256 3604a37f…d520, 111,868 bytes).
+// Raw bytes are bundled as an emitted asset (?url) and assigned to #titleLogo at module load below.
+import titleLogoApproved from './assets/title-logo-approved.webp?url';
 import { skillAtlas } from './skill-atlas';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
 import bgDesert from '../../assets/bg-desert-crop-hd.webp?url';
@@ -210,6 +213,7 @@ import propChestMoon from '../../assets/prop-chest-moon.webp?url';
   const art: Record<string, string> = {
     titleBg: bgField, titleHero: heroKnight,
     titleLighthouse: objLighthouse, titleSomi: compSomi,
+    titleLogo: titleLogoApproved,
   };
   for (const [id, url] of Object.entries(art)) {
     const img = document.getElementById(id) as HTMLImageElement | null;
@@ -2663,7 +2667,8 @@ class GameScene extends Phaser.Scene {
     this.openNav = null;
     $('modal').style.display = 'none'; $('modal').classList.remove('open');
     this.hideItemSheet();
-    document.querySelectorAll('.navBtn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.navBtn').forEach(b =>
+      b.classList.toggle('active', (b as HTMLElement).dataset.nav === 'explore'));
     // QA-035: a battle result that waited behind this menu shows now.
     if (this.pendingResult && !this.inBattle) {
       const pending = this.pendingResult; this.pendingResult = null;
@@ -2687,10 +2692,7 @@ class GameScene extends Phaser.Scene {
   syncAutoHuntHud(): void {
     this.autoBattle = this.save.autoBattle ?? true;
     const b = document.getElementById('autoHuntHud');
-    if (b) { const st = b.querySelector('.hud-auto-state');
-      if (st) st.textContent = this.save.autoHunt ? 'ON' : 'OFF';
-      else b.textContent = `자동사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}`;
-      b.setAttribute('aria-label', `자동사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}`);
+    if (b) { b.textContent = `자동사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}`;
       b.classList.toggle('on', this.save.autoHunt); b.setAttribute('aria-pressed', String(this.save.autoHunt)); }
   }
   toggleAutoHunt(): void {
@@ -3136,10 +3138,6 @@ class GameScene extends Phaser.Scene {
     }
     const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); }; }
     const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => { sfx.ensure(); this.toggleAutoHunt(); };
-    const idleBtn = document.getElementById('idleHud');
-    const idleChest = document.getElementById('idleChest') as HTMLImageElement | null;
-    if (idleChest) idleChest.src = propChestMoon;
-    if (idleBtn) idleBtn.onclick = () => { sfx.ensure(); this.openIdleReward(); };
     this.syncAutoHuntHud();
     $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.closeModal(); };
     window.addEventListener('keydown', (e) => {
@@ -3154,10 +3152,10 @@ class GameScene extends Phaser.Scene {
       (btn as HTMLButtonElement).onclick = () => {
         sfx.ensure(); sfx.tone(520, 0.08, 'sine', 0.06);
         const nav = (btn as HTMLElement).dataset.nav;
-        if (this.openNav === nav && this.modalOpen()) { this.hideModal(); return; }
-        this.openNav = nav ?? null;
+        if (nav !== 'explore' && this.openNav === nav && this.modalOpen()) { this.hideModal(); return; }
+        this.openNav = nav === 'explore' ? null : (nav ?? null);
         document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b === btn));
-        if (nav === 'challenge') this.showChallengePanel();
+        if (nav === 'explore') this.hideModal();
         else if (nav === 'hero') this.showHeroPanel();
         else if (nav === 'bag') { void loadBAssetPack('core').then(() => applyBAssetDom()); this.showBagPanel(); }
         else if (nav === 'party') this.showPartyPanel();
@@ -3799,26 +3797,6 @@ class GameScene extends Phaser.Scene {
     });
   }
 
-  openIdleReward(): void {
-    if (this.battleLocked('방치 보상 수령')) return;
-    const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
-    if (reward.minutes < 5 && !(this.save.pendingOfflineHunt || this.save.autoHunt)) {
-      this.toast(`방치 보상 누적 중 · ${reward.minutes}분 (5분부터 수령 가능)`);
-      return;
-    }
-    this.checkIdleSettlement();
-  }
-  showChallengePanel(): void {
-    this.setNavActive('challenge');
-    this.showModal('도전', `${this.battleNoticeHtml()}${this.endgamePanelHtml()}`);
-    const bind = (id: string, fn: () => void) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
-    bind('towerBtn', () => this.startTower());
-    bind('towerSweepBtn', () => this.sweepTower());
-    bind('rushBtn', () => this.startBossRush(0));
-    bind('bountyDailyBtn', () => this.startBounty('daily'));
-    bind('bountyWeeklyBtn', () => this.startBounty('weekly'));
-    bind('raidBtn', () => this.startRaid());
-  }
   showQuestPanel(): void {
     this.setNavActive('quest');
     const kindNames: Record<string, string> = { main: '메인', sub: '서브', explore: '탐험', daily: '일일', travel: '지역 이동' };

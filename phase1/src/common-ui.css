@@ -377,7 +377,7 @@ body #modal .patchList{margin:4px 0 0;padding-left:16px;font-size:var(--sr-body-
 body{font-family:var(--sr-font);font-weight:var(--sr-weight-body);line-height:var(--sr-line-body)}
 #modalTitle,.sr-ui .sr-menu__title,.sr-ui .sr-section-title,
 body #modal .sr-section-title,.heroG3 .secT,.heroG3 .skillHead .ttl,
-.heroG3 .detailTitle b,.heroG3 .v3PopHead,.rbName,#titleLogo h1{
+.heroG3 .detailTitle b,.heroG3 .v3PopHead,.rbName{
   font-weight:var(--sr-weight-title);line-height:var(--sr-line-title)}
 
 #power,#goldPill,#questTitle,.navBtn,button,.tabBtn,.smallBtn,.bigBtn{
