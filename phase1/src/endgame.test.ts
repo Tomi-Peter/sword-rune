@@ -181,12 +181,13 @@ describe('endless / tower / bounty / week', () => {
     expect(towerRecLevel(50)).toBe(200);
     expect(towerRecLevel(25)).toBeGreaterThan(towerRecLevel(24));
   });
-  it('week key resets Monday 05:00 KST', () => {
-    // 2026-12-28 is a Monday; 04:00 KST still previous week, 06:00 new week
-    const before = Date.UTC(2026, 11, 27, 19, 0); // Mon 04:00 KST
-    const after = Date.UTC(2026, 11, 27, 21, 0); // Mon 06:00 KST
-    expect(weekKeyKst(before)).not.toBe(weekKeyKst(after));
-    expect(weekKeyKst(after)).toBe(weekKeyKst(after + 86400000));
+  it('week key resets Monday 00:00 KST, no 05:00 reset', () => {
+    // 2026-12-27 is a Sunday, 2026-12-28 a Monday (KST).
+    const sun235959 = Date.UTC(2026, 11, 27, 14, 59, 59); // Sun 23:59:59 KST
+    const mon000000 = Date.UTC(2026, 11, 27, 15, 0, 0); // Mon 00:00:00 KST
+    expect(weekKeyKst(sun235959)).not.toBe(weekKeyKst(mon000000));
+    expect(weekKeyKst(mon000000)).toBe(weekKeyKst(mon000000 + 5 * 3600000)); // Mon 05:00 same week
+    expect(weekKeyKst(mon000000)).toBe(weekKeyKst(mon000000 + 86400000));
   });
   it('bounty target is deterministic', () => {
     const pool = { citadel: ['citadelKnight', 'citadelHound'], meadow: ['slime'] };
