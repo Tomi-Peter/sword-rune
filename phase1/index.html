@@ -86,7 +86,8 @@
   <div id="regionLabel">새벽 마을</div>
 </div>
 
-<button id="autoHuntHud" aria-pressed="false">자동사냥 OFF</button>
+<button id="autoHuntHud" class="round navy hud-auto" aria-label="자동사냥 OFF" aria-pressed="false"><span class="hud-action-name">자동사냥</span><span class="hud-auto-state">OFF</span></button>
+<button id="idleHud" class="round navy hud-idle" aria-label="방치 보상"><img id="idleChest" alt="" draggable="false" /><span class="hud-action-name">방치 보상</span></button>
 <div class="hud" id="toast"></div>
 <div class="hud" id="fpsMeter">60 FPS</div>
 
@@ -106,8 +107,8 @@
 <div class="hud" id="interactBtn"><button class="bigBtn" id="interactLabel">대화하기</button></div>
 
 <nav class="hud" id="nav">
-  <button class="navBtn active" data-nav="explore" aria-label="모험"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_adventure" alt="" draggable="false" /><span class="nav-label">모험</span></button>
-  <button class="navBtn" data-nav="hero" aria-label="캐릭터"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_character" alt="" draggable="false" /><span class="nav-label">캐릭터</span></button>
+  <button class="navBtn" data-nav="challenge" aria-label="도전"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_adventure" alt="" draggable="false" /><span class="nav-label">도전</span></button>
+  <button class="navBtn" data-nav="hero" aria-label="캐릭터"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="bag-icon:helmet_steel_round" alt="" draggable="false" /><span class="nav-label">캐릭터</span></button>
   <button class="navBtn" data-nav="bag" aria-label="가방"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_bag" alt="" draggable="false" /><span class="nav-label">가방</span></button>
   <button class="navBtn" data-nav="party" aria-label="동료"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_companions" alt="" draggable="false" /><span class="nav-label">동료</span></button>
   <button class="navBtn" data-nav="quest" aria-label="퀘스트"><img class="navSel" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-component:nav_selected" alt="" draggable="false" /><img class="navIc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b-asset="hud-icon:nav_quests" alt="" draggable="false" /><span class="nav-label">퀘스트</span></button>
@@ -122,7 +123,7 @@
 
 <div id="itemSheet" role="dialog" aria-label="장비 상세"></div>
 <div class="sheet" id="modal">
-  <div id="modalHead"><h2 id="modalTitle"></h2><button id="modalClose" aria-label="닫기">✕</button></div>
+  <div id="modalHead"><h2 id="modalTitle"></h2><button id="modalClose" aria-label="닫기"><span>×</span></button></div>
   <div id="modalBody"></div>
 </div>
 
