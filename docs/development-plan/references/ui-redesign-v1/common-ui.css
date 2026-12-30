@@ -462,3 +462,18 @@
 .att-pop .att-notice{color:#6e542d}
 @media(max-height:620px) and (orientation:portrait){.att-cell{min-height:85px;gap:2px}.att-icon{width:28px;height:28px}.att-icon img{width:24px;height:24px}.att-pop .pop-body{gap:4px}}
 @media(orientation:landscape){.pop.att-pop{max-width:540px}.att-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.att-cell{min-height:85px;padding:4px 2px}.att-pop .pop-body{gap:4px}}
+
+/* Set details: a compact, read-only popup; only the list can scroll. */
+.pop.set-pop{max-height:min(340px,68dvh);padding:10px}
+.set-pop>.mhead{margin:0 0 6px}
+.set-pop>.pop-body{display:flex;flex-direction:column;gap:4px;padding:0;margin:0;min-height:0;overflow:visible;scrollbar-gutter:auto}
+.set-summary{flex:none;min-height:25px;padding:0 4px;font-size:12px;color:#243351}
+.set-list{flex:1 1 auto;min-width:0;min-height:0;display:grid;grid-auto-rows:max-content;align-content:start;gap:4px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bda984 transparent}
+.set-card{padding:4px 6px;display:grid;gap:1px;min-width:0}
+.set-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;line-height:16px;font-size:12px;color:#243351}
+.set-count{font-size:10px;font-weight:750;color:#6e542d;white-space:nowrap}
+.set-effect{display:grid;grid-template-columns:35px minmax(0,1fr) 34px;align-items:start;gap:3px;font-size:10.5px;line-height:14px;color:#766142}
+.set-effect span{word-break:keep-all;overflow-wrap:anywhere}
+.set-effect small{font-size:10px;text-align:right;white-space:nowrap}
+.set-effect.on{color:#236e4f;font-weight:750}
+@media(orientation:landscape){.pop.set-pop{max-width:420px;max-height:min(330px,82dvh)}}

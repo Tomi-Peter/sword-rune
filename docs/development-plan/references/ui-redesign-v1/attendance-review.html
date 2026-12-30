@@ -8,12 +8,12 @@
 <section class="pane"><h2 id="rightTitle">7일 출석 · 받기 전</h2><div class="frame"><iframe id="right" title="7일 출석 원본 목업"></iframe></div><div class="links"><a id="rightOpen" target="_blank" rel="noopener">원본 전체 화면</a><a id="png" target="_blank" rel="noopener">390×844 원본 PNG</a></div></section></div>
 <footer>기존 디자인: v11 고정본 93dff117 · 출석 기준: main f844962. 새 후보는 공통 스크롤 대칭 및 인터랙티브 출석 시안만 변경합니다. 실제 게임 코드, 저장 및 배포에는 변경이 없습니다. 좁은 브라우저에서는 화면이 세로 배치되고 CSS 뷰포트는 유지한 채 비교용 표시 크기만 줄어듭니다.</footer></main>
 <script>
-const menus=[['title','타이틀'],['field','필드 HUD'],['battle','전투 HUD'],['bag','가방'],['character','캐릭터'],['jobs','직업·전직'],['skills','스킬트리'],['party','동료·파티'],['quest','퀘스트'],['challenge','도전'],['map','지도'],['settings','설정'],['patch','패치 내역'],['popup','결과 팝업']];
+const menus=[['title','타이틀'],['field','필드 HUD'],['battle','전투 HUD'],['bag','가방'],['set','세트 자세히'],['set-max','세트 자세히 (최대 6종)'],['set-active','세트 자세히 (2·4세트 활성)'],['character','캐릭터'],['jobs','직업·전직'],['skills','스킬트리'],['party','동료·파티'],['quest','퀘스트'],['challenge','도전'],['map','지도'],['settings','설정'],['patch','패치 내역'],['popup','결과 팝업']];
 const aBase='https://raw.githack.com/Tomi-Peter/sword-rune/f8449620d3ab9006057df00b8f9ae26a03d25000/docs/development-plan/attendance/mockup/';
 const $=id=>document.getElementById(id), menu=$('menu'), state=$('state'), size=$('size');
 menus.forEach(([v,t])=>menu.add(new Option(t,v)));menu.value='bag';
 function fit(){const [w,h]=size.value.split(',').map(Number);for(const id of ['left','right']){const f=$(id),box=f.parentElement,s=Math.min(1,box.clientWidth/w);f.style.width=w+'px';f.style.height=h+'px';f.style.transform='translateX(-50%) scale('+s+')';box.style.height=h*s+'px'}}
-function changeMenu(){const v=menu.value,url='preview.html?fixture=dense#'+v;$('left').src=url;$('leftOpen').href=url;$('leftTitle').textContent=menus.find(x=>x[0]===v)[1]}
+function changeMenu(){const v=menu.value,url=v==='set-max'?'preview.html?fixture=dense&setcase=max#set':v==='set-active'?'preview.html?fixture=dense&setcase=active#set':'preview.html?fixture=dense#'+v;$('left').src=url;$('leftOpen').href=url;$('leftTitle').textContent=menus.find(x=>x[0]===v)[1]}
 function changeState(){const claimed=state.value==='claimed',url='preview.html?fixture=dense&attendance='+state.value+'#attendance';$('right').src=url;$('rightOpen').href=url;$('png').href=aBase+(claimed?'02-attendance-claimed.png':'01-attendance-claimable.png');$('rightTitle').textContent='7일 출석 · 인터랙티브 시안'}
 $('nextDay').onclick=()=>$('right').contentWindow.postMessage({type:'sr-attendance-demo-next',skip:1},location.origin);$('skipDays').onclick=()=>$('right').contentWindow.postMessage({type:'sr-attendance-demo-next',skip:3},location.origin);menu.addEventListener('change',changeMenu);state.addEventListener('change',changeState);size.addEventListener('change',fit);window.addEventListener('resize',fit);changeMenu();changeState();fit();
 </script></body></html>
