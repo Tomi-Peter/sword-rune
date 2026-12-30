@@ -64,7 +64,7 @@
 
 ### 0-5. 고정 SHA 외부 URL 재검증 — PASS
 
-- URL: `https://raw.githack.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/index.html` (HEAD `05c13a1b`, 패키지를 포함한 커밋의 고정 SHA)
+- URL: `https://raw.githack.com/Tomi-Peter/sword-rune/788511ea70194771091ea8b5afeb02bc1410266d/phase1/qa/stage2-8951ccda/index.html` (최종 HEAD `788511ea`, 패키지 tree 는 `05c13a1b`와 동일 — 같은 tree/JSON을 최종 HEAD URL에서 재측정)
 - Playwright headless Chromium 3뷰포트(360×674, 390×844, 844×390), githack 안내 페이지("Open the page") 처리 후 측정 — 결과 JSON: `evidence-stage2-8951ccda/stage2-external-check.json`:
   - ready(타이틀 `모험 시작`) 3/3, 로고 SHA-256 `3604a37f…d520`·111,868 B 3/3, 콘솔 오류 **0**, HTTP 4xx/5xx **0**, 운영 origin(`tomi-peter.github.io`) 요청 **0**, githack에서 받은 패키지 파일 117~118개.
   - 필드: HUD `8,6,344×83`·nav `8,610,344×58`(가로 `101,326,641×58`)·nav 라벨 `도전·캐릭터·가방·동료·퀘스트·설정`·토미 플레이트 35.2×23.2(360×674)/34×21.4(390×844·가로) → 입장·에셋 적용 정상.
