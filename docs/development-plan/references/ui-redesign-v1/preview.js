@@ -139,7 +139,7 @@ function mapOpenCurrent(){
 }
 function mapGeometry(vp,zoom=mapCamera.zoom){
   const w=vp.clientWidth,h=vp.clientHeight,r=mapCamera.layer==='field'&&mapSnapshot?mapSnapshot.aspect:1;
-  const scale=Math.min(w/r,h),pw=scale*r*zoom,ph=scale*zoom;
+  const scale=(mapCamera.layer==='field'?Math.max(w/r,h):Math.min(w/r,h)),pw=scale*r*zoom,ph=scale*zoom;
   return {w,h,pw,ph,bw:scale*r,bh:scale};
 }
 function constrainMap(vp){
@@ -197,7 +197,7 @@ function paintMap(){
   if(mapCamera.pending&&mapSnapshot){mapCamera.x=mapSnapshot.player.x;mapCamera.y=mapSnapshot.player.y;mapCamera.pending=false}
   const g=constrainMap(vp),art=vp.querySelector('.zm-art'),field=mapCamera.layer==='field';
   const source=field?asset('world-bg/meadow.webp'):mapArt;
-  if(art.dataset.layer!==mapCamera.layer){art.style.backgroundImage='url("'+source+'")';art.dataset.layer=mapCamera.layer}
+  if(art.dataset.layer!==mapCamera.layer){art.style.backgroundImage='url("'+source+'")';art.dataset.layer=mapCamera.layer;vp.dataset.layer=mapCamera.layer}
   Object.assign(art.style,{left:g.left+'px',top:g.top+'px',width:g.pw+'px',height:g.ph+'px'});
   const visible=new Set(worldEligible());
   const fogBox=vp.querySelector('.zm-fog'),fogIds=field?[]:mapNodes.map((_,i)=>i).filter(i=>!visible.has(i)),fogSig=fogIds.join(',');
@@ -205,11 +205,15 @@ function paintMap(){
   const items=field?mapFieldItems():mapWorldItems(g);
   const pinBox=vp.querySelector('.zm-pins'),sig=items.map(o=>[o.type,o.id,o.label,o.here,o.locked,mapSelection.type===o.type&&String(mapSelection.index)===String(o.id)].join(':')).join('|');
   if(pinBox.dataset.signature!==sig){pinBox.innerHTML=items.map(o=>mapMarkerMarkup(o,g)).join('');pinBox.dataset.signature=sig}
-  const pins=[...pinBox.children];items.forEach((o,i)=>{const el=pins[i];if(!el)return;const x=g.left+o.x*g.pw,y=g.top+o.y*g.ph;el.style.left=x+'px';el.style.top=y+'px';el.style.display=x<10||x>g.w-10||y<10||y>g.h-10?'none':'flex'});
+  const pins=[...pinBox.children];items.forEach((o,i)=>{const el=pins[i];if(!el)return;const x=g.left+o.x*g.pw,y=g.top+o.y*g.ph;const visible=x>=0&&x<=g.w&&y>=0&&y<=g.h;el.style.display=visible?'flex':'none';if(!visible)return;
+    // Keep the anchor in the visible area; only shift the label near the edge so text is never cut.
+    const px=mapClamp(x,19,Math.max(19,g.w-19)),py=mapClamp(y,25,Math.max(25,g.h-25));el.style.left=px+'px';el.style.top=py+'px';
+    const tag=el.querySelector('.zm-tag');const half=tag.offsetWidth/2;const labelX=mapClamp(px,half+4,Math.max(half+4,g.w-half-4));tag.style.transform='translateX('+(labelX-px)+'px)';
+  });
   const context=field?regions[mapCurrentRegion]+' · 필드':mapCamera.zoom>=2.6?(()=>{let i=mapNodes.map((n,i)=>[i,Math.hypot(n.x/100-mapCamera.x,n.y/100-mapCamera.y)]).sort((a,b)=>a[1]-b[1])[0][0];return regions[i]})():'아우렐리아';
-  vp.querySelector('.zm-context').textContent=context;
+  root.querySelector('.zm-context').textContent=context;
   const scale=field?'필드':mapCamera.zoom>=2.6?'지역':'전체';
-  vp.querySelector('.zm-scale').textContent=scale+' · '+mapCamera.zoom.toFixed(1)+'×';
+  root.querySelector('.zm-scale').textContent=scale+' · '+mapCamera.zoom.toFixed(1)+'×';
   const minus=root.querySelector('[data-action="map-zoom:out"]'),plus=root.querySelector('[data-action="map-zoom:in"]');
   if(minus)minus.disabled=!field&&mapCamera.zoom<=1.001;
   if(plus)plus.disabled=field?mapCamera.zoom>=3.99:mapCamera.zoom>=7.99;
@@ -245,6 +249,8 @@ function mapChangeLevel(n){
 }
 function initMapViewport(){
   const vp=root.querySelector('.zm-viewport');if(!vp)return;
+  // Respond to orientation or viewport size changes without leaving stale pin positions.
+  if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(()=>{if(vp.isConnected)paintMap();else observer.disconnect()});observer.observe(vp)}
   const points=new Map();let candidate=null,dragged=false,start=null;
   function pt(e){const r=vp.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
   function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -280,20 +286,20 @@ function map(){
   const levels=[...new Set([1,11,...mapNodes.map(n=>n.lv)])].sort((a,b)=>a-b);
   const chip='<select class="zm-level" id="wm-level-input" aria-label="해금 테스트 레벨">'+levels.map(n=>'<option value="'+n+'" '+(n===mapDemoLevel?'selected':'')+'>Lv.'+n+'</option>').join('')+'</select>';
   const css='<style>'+
-  '.map-modal>.body{display:flex!important;flex:1;min-height:0;overflow:hidden!important;padding:0;gap:0;scrollbar-gutter:auto}.map-modal .head-chip{border:0;padding:0;margin-left:auto}.map-modal .zm-level{height:40px;min-width:73px;background:#263a5c;color:#fff5da;border:1px solid #c4a363;font-size:12px;border-radius:7px;padding:0 4px;font-weight:800}'+
-  '.map-modal .zm-viewport{position:relative;flex:1 1 0;width:100%;min-height:0;overflow:hidden;isolation:isolate;border:1px solid #b49a72;border-radius:9px;background:#244856;touch-action:none;user-select:none;cursor:grab}.map-modal .zm-viewport.dragging{cursor:grabbing}.map-modal .zm-art{position:absolute;transform-origin:0 0;background-position:center;background-size:cover;background-repeat:no-repeat;pointer-events:none;box-shadow:0 0 16px #172d3a64}'+
+  '.map-modal>.body{display:flex!important;flex:1;min-height:0;overflow:hidden!important;padding:0;gap:4px;scrollbar-gutter:auto;flex-direction:column}.map-modal .head-chip{border:0;padding:0;margin-left:auto}.map-modal .zm-level{height:40px;min-width:73px;background:#263a5c;color:#fff5da;border:1px solid #c4a363;font-size:12px;border-radius:7px;padding:0 4px;font-weight:800}'+
+  '.map-modal .zm-viewport{position:relative;flex:1 1 0;width:100%;min-height:0;overflow:hidden;isolation:isolate;border:1px solid #b49a72;border-radius:9px;background:linear-gradient(180deg,#528caf 0%,#2c8da6 46%,#1b6985 100%);touch-action:none;user-select:none;cursor:grab}.map-modal .zm-viewport[data-layer=field]{background:#86ad3e}.map-modal .zm-viewport.dragging{cursor:grabbing}.map-modal .zm-art{position:absolute;transform-origin:0 0;background-position:center;background-size:cover;background-repeat:no-repeat;pointer-events:none}'+
   '.map-modal .zm-fog,.map-modal .zm-pins{position:absolute;inset:0;pointer-events:none}.map-modal .zm-fog span{position:absolute;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#bdcbc98c,#bfcccc38 58%,transparent 75%);pointer-events:none}.map-modal .zm-pins{z-index:2}'+
   '.map-modal .zm-pin{position:absolute;transform:translate(-50%,-50%);width:48px;min-height:44px;height:48px;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;border:0;outline:none;background:none;color:#fff6dc;pointer-events:auto;touch-action:none;white-space:nowrap;overflow:visible;isolation:isolate}.map-modal .zm-pin.chosen{z-index:5}.map-modal .zm-pin.here{z-index:6}.map-modal .zm-pin:focus-visible{outline:1px dashed #ffe49b;outline-offset:2px}'+
   '.map-modal .zm-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex:none;pointer-events:none}.map-modal .zm-icon img{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain;filter:drop-shadow(0 2px 2px #132521c9)}'+
   '.map-modal .zm-tag{display:inline-flex;align-items:center;gap:3px;justify-content:center;min-height:15px;padding:1px 5px 2px;border:0;color:#fff6dc;font-weight:800;white-space:nowrap;border-radius:3px;background:linear-gradient(90deg,transparent,#1a2d3ce8 10%,#1a2d3ce8 90%,transparent);text-shadow:0 1px 2px #0b151c;font-size:11px;line-height:1.2}.map-modal .zm-pin.chosen .zm-tag{color:#ffdfa0;border-bottom:1px solid #efca72;border-radius:0}.map-modal .zm-pin.locked .zm-tag{color:#e3e5e6;font-size:10px;background:#26364bd9;border-radius:4px;padding:3px 5px}.map-modal .zm-lock{display:block;margin:2px 0 0;width:8px;height:7px;border-radius:1px;background:#e2e4e6;position:relative;flex:none}.map-modal .zm-lock:before{position:absolute;content:"";left:1px;top:-5px;width:6px;height:7px;border:1.5px solid #e2e4e6;border-radius:4px 4px 0 0}'+
   '.map-modal .zm-arrow{display:block;color:#ffdf84;font-size:24px;line-height:23px;transform:rotate(-45deg);filter:drop-shadow(0 1px 2px #5f4315) drop-shadow(0 0 3px #ffe196);text-shadow:0 1px #67461c}.map-modal .zm-pin.here .zm-tag{background:linear-gradient(#ffe9b6,#e9c16c);color:#553a1e;text-shadow:none;border:1px solid #c59544;border-radius:4px;font-size:10px;padding:2px 5px;box-shadow:0 1px 3px #0005}'+
-  '.map-modal .zm-context,.map-modal .zm-scale{position:absolute;z-index:7;pointer-events:none;color:#fff0cc;background:#24374be6;border:1px solid #b39861;border-radius:5px;padding:4px 7px;font-size:11px;font-weight:800}.map-modal .zm-context{left:7px;top:7px}.map-modal .zm-scale{left:7px;bottom:7px;font-size:10px;opacity:.95}'+
-  '.map-modal .zm-tools{position:absolute;z-index:9;right:6px;bottom:6px;display:flex;flex-direction:column;gap:4px;touch-action:manipulation}.map-modal .zm-tools button{width:44px;height:44px;padding:0;min-width:44px;min-height:44px;border:1px solid #b79958;border-radius:8px;background:linear-gradient(#fff4d7,#ecd7a1);color:#5d4423;font-size:23px;font-weight:800;box-shadow:0 2px 4px #20344275;touch-action:manipulation}.map-modal .zm-tools button:disabled{opacity:.60}.map-modal .zm-tools .zm-home{background:linear-gradient(#354e6f,#223553);color:#ffe5a0;font-size:24px}'+
+  '.map-modal .zm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px;width:100%;flex:0 0 auto}.map-modal .zm-status{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;padding:0 3px}.map-modal .zm-context{font-size:12px;line-height:1.2;color:#3b2c1c;font-weight:800;overflow-wrap:anywhere}.map-modal .zm-scale{font-size:10px;color:#766142;line-height:1.2;font-weight:700}'+
+  '.map-modal .zm-tools{display:flex;flex-direction:row;gap:4px;flex:none;touch-action:manipulation}.map-modal .zm-tools button{width:44px;height:44px;padding:0;min-width:44px;min-height:44px;border:1px solid #b79958;border-radius:8px;background:linear-gradient(#fff4d7,#ecd7a1);color:#5d4423;font-size:23px;font-weight:800;box-shadow:0 2px 4px #20344275;touch-action:manipulation}.map-modal .zm-tools button:disabled{opacity:.60}.map-modal .zm-tools .zm-home{background:linear-gradient(#354e6f,#223553);color:#ffe5a0;font-size:24px}'+
   '.map-modal .zm-footer{display:flex;align-items:center;gap:6px;width:100%;min-width:0}.map-modal .zm-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;padding:0 3px}.map-modal .zm-info strong{font-size:13px;color:#3b2c1c;line-height:1.25;font-weight:800}.map-modal .zm-info span{font-size:11px;color:#766142;line-height:1.3}.map-modal .zm-footer .btn{flex:0 0 auto;min-width:92px;min-height:44px}'+
   '@media(max-width:350px){.map-modal .zm-icon{width:28px;height:28px}.map-modal .zm-tag{font-size:10px}.map-modal .zm-pin.locked .zm-tag{font-size:9px}}'+
   '@media(orientation:landscape){.map-modal{display:flex}.map-modal>.mhead{margin-bottom:4px}.map-modal .zm-tools{flex-direction:row}.map-modal .zm-footer .btn{min-width:100px}}'+
   '</style>';
-  const body=css+'<div class="zm-viewport" tabindex="0" aria-label="확대 축소 및 드래그 가능한 지도"><div class="zm-art"></div><div class="zm-fog"></div><div class="zm-pins"></div><span class="zm-context"></span><span class="zm-scale"></span><div class="zm-tools" aria-label="지도 조작"><button type="button" class="zm-home" data-action="map-home" aria-label="내 위치로 이동">⌖</button><button type="button" data-action="map-zoom:in" aria-label="지도 확대">+</button><button type="button" data-action="map-zoom:out" aria-label="지도 축소">−</button></div></div>';
+  const body=css+'<div class="zm-viewport" tabindex="0" aria-label="확대 축소 및 드래그 가능한 지도"><div class="zm-art"></div><div class="zm-fog"></div><div class="zm-pins"></div></div><div class="zm-toolbar"><div class="zm-status"><span class="zm-context"></span><span class="zm-scale"></span></div><div class="zm-tools" aria-label="지도 조작"><button type="button" class="zm-home" data-action="map-home" aria-label="내 위치로 이동">⌖</button><button type="button" data-action="map-zoom:in" aria-label="지도 확대">+</button><button type="button" data-action="map-zoom:out" aria-label="지도 축소">−</button></div></div>';
   const foot='<div class="zm-footer" aria-live="polite">'+mapFooter()+'</div>';
   return shell('지도',H+'nav_adventure.webp',body,foot,chip,true);
 }
