@@ -20,14 +20,33 @@ export const B_POTION_ASSET_BASE =
 export { B_ASSET_PACKS };
 
 const PLACEHOLDER =
-  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=';
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 type BAssetRegistry = Record<string, string>;
 const registry = (): BAssetRegistry => {
   const w = window as unknown as { __SR_B_ASSETS__?: BAssetRegistry };
   w.__SR_B_ASSETS__ = w.__SR_B_ASSETS__ || {};
   return w.__SR_B_ASSETS__;
 };
-export const bAssetData = (key: string): string | undefined => registry()[key];
+// ChatGPT lightweight HUD pack (art/hud-b-lite-v1 @ f046c43): same asset
+// IDs/design, lossless WebP at display size. Lite data wins over the
+// original core packs so HUD art never swaps/flickers after entry.
+const LITE_KEYS = new Set([
+  'hud-icon:nav_adventure','hud-icon:nav_character','hud-icon:nav_bag',
+  'hud-icon:nav_companions','hud-icon:nav_quests','hud-icon:nav_settings',
+  'hud-icon:gold_coin','hud-icon:essence_gem',
+  'hud-component:portrait_frame','hud-component:character_nameplate',
+  'hud-component:currency_capsule','hud-component:level_badge',
+  'hud-component:meter_track','hud-component:hp_fill',
+  'hud-component:mp_fill','hud-component:nav_selected',
+  'hud-component:nav_bar',
+]);
+const liteRegistry = (): BAssetRegistry => {
+  const w = window as unknown as { __SR_B_LITE__?: BAssetRegistry };
+  w.__SR_B_LITE__ = w.__SR_B_LITE__ || {};
+  return w.__SR_B_LITE__;
+};
+export const bAssetData = (key: string): string | undefined =>
+  liteRegistry()[key] ?? registry()[key];
 export const bAssetUrl = (key: string): string => bAssetData(key) ?? PLACEHOLDER;
 export const bBagIconUrl = (id: string): string => bAssetUrl(`bag-icon:${id}`);
 export const bBagFrameUrl = (id: string): string => bAssetUrl(`bag-frame:${id}`);
@@ -38,21 +57,100 @@ export const bEnemySpriteUrl = (monsterId: string): string => bAssetUrl(`enemy:$
 export const bEnemyTextureKey = (monsterId: string): string => `enemy-b-${monsterId}`;
 
 const packPromises = new Map<string, Promise<boolean>>();
+// Pack location: production serves assets-b/ at the site root. The QA
+// build lives under /qa/, so approved production packs resolve via
+// ../assets-b/, while QA-only packs (core-11/12 staff/bow, not yet on
+// production) ship under qa/assets-b/ and are the retry candidate.
+export function bPackCandidates(file: string): string[] {
+  const qa = /(^|\/)qa(\/|$)/.test(location.pathname);
+  const local = new URL(`assets-b/${file}?v=130`, location.href).href;
+  if (!qa) return [local];
+  // Absolute URLs only: a relative ../assets-b resolves against the
+  // document <base> (production root) and escapes /sword-rune/ entirely.
+  const prod = new URL(`../assets-b/${file}?v=130`, location.href).href;
+  // QA-only packs (core-11/12 staff/bow) ship under qa/assets-b/.
+  // Lite packs ship with the candidate (qa/integrated/assets-b, qa/assets-b);
+  // never fall back to production originals (duplicate download / masking).
+  return /^(lite-|hud-).*\.js$/.test(file) ? [local] : [prod, local];
+}
+const loadedPackFiles = new Set<string>();
+let hudLitePromise: Promise<boolean> | null = null;
+export function loadHudLitePack(): Promise<boolean> {
+  if (hudLitePromise) return hudLitePromise;
+  // Perf: the execution loader starts the essential HUD fetch before the
+  // main bundle runs and publishes its promise; reuse it instead of
+  // downloading hud-essential-lite.js a second time via a script tag.
+  const shared = (window as unknown as {
+    __srHudLitePromise?: Promise<boolean>;
+  }).__srHudLitePromise;
+  if (shared) {
+    hudLitePromise = shared.then((ok) => {
+      const reg = registry(); const lite = liteRegistry();
+      for (const k of LITE_KEYS) if (reg[k]) lite[k] = reg[k];
+      applyBAssetDom();
+      return ok && Object.keys(lite).length === LITE_KEYS.size;
+    });
+    return hudLitePromise;
+  }
+  // Execution loader may have already fetched+executed the lite pack.
+  const pre = registry(); const lite0 = liteRegistry();
+  for (const k of LITE_KEYS) if (pre[k]) lite0[k] = pre[k];
+  if (Object.keys(lite0).length === LITE_KEYS.size) {
+    applyBAssetDom();
+    hudLitePromise = Promise.resolve(true);
+    return hudLitePromise;
+  }
+  hudLitePromise = new Promise<boolean>((resolve) => {
+    const script = document.createElement('script');
+    const timer = window.setTimeout(() => resolve(false), 30000);
+    const candidates = bPackCandidates('hud-essential-lite.js');
+    let attempt = 0;
+    script.src = candidates[0];
+    script.async = true;
+    script.onload = () => {
+      window.clearTimeout(timer);
+      const reg = registry(); const lite = liteRegistry();
+      for (const k of LITE_KEYS) if (reg[k]) lite[k] = reg[k];
+      applyBAssetDom();
+      resolve(Object.keys(lite).length === LITE_KEYS.size);
+    };
+    script.onerror = () => {
+      attempt += 1;
+      if (attempt < candidates.length) { script.src = candidates[attempt]; return; }
+      window.clearTimeout(timer); resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  return hudLitePromise;
+}
 export function loadBAssetPack(name: string): Promise<boolean> {
   const existing = packPromises.get(name);
   if (existing) return existing;
-  const files = B_ASSET_PACKS[name] ?? [];
+  // Essential-first: HUD/nav/currency art lives in core-1..5; bag icons
+  // (core-6..10) are non-essential and load lazily after entry.
+  const all = name === 'core-essential' ? []
+    : (B_ASSET_PACKS[name] ?? []);
+  const files = all.filter((f) => !loadedPackFiles.has(f));
   const promise = Promise.all(files.map((file) => new Promise<boolean>((resolve) => {
     const script = document.createElement('script');
     const timer = window.setTimeout(() => resolve(false), 30000);
-    script.src = `assets-b/${file}?v=130`;
+    const candidates = bPackCandidates(file);
+    let attempt = 0;
+    script.src = candidates[0];
     script.async = true;
-    script.onload = () => { window.clearTimeout(timer); resolve(true); };
-    script.onerror = () => { window.clearTimeout(timer); resolve(false); };
+    script.onload = () => { window.clearTimeout(timer); loadedPackFiles.add(file); resolve(true); };
+    script.onerror = () => {
+      attempt += 1;
+      if (attempt < candidates.length && candidates[attempt] !== candidates[attempt - 1]) {
+        script.src = candidates[attempt];
+        return;
+      }
+      window.clearTimeout(timer); resolve(false);
+    };
     document.head.appendChild(script);
   }))).then((results) => {
     const ok = results.every(Boolean);
-    if (name === 'core') applyBAssetDom();
+    if (name === 'core' || name === 'core-essential') applyBAssetDom();
     // R07: a failed pack must not be cached forever; next region entry
     // refetches it instead of keeping legacy background art permanently.
     if (!ok && packPromises.get(name) === promise) packPromises.delete(name);
@@ -74,10 +172,19 @@ export function loadBAssetPackHead(name: string): Promise<boolean> {
   const promise = new Promise<boolean>((resolve) => {
     const script = document.createElement('script');
     const timer = window.setTimeout(() => resolve(false), 30000);
-    script.src = `assets-b/${file}?v=130`;
+    const candidates = bPackCandidates(file);
+    let attempt = 0;
+    script.src = candidates[0];
     script.async = true;
-    script.onload = () => { window.clearTimeout(timer); resolve(true); };
-    script.onerror = () => { window.clearTimeout(timer); resolve(false); };
+    script.onload = () => { window.clearTimeout(timer); loadedPackFiles.add(file); resolve(true); };
+    script.onerror = () => {
+      attempt += 1;
+      if (attempt < candidates.length && candidates[attempt] !== candidates[attempt - 1]) {
+        script.src = candidates[attempt];
+        return;
+      }
+      window.clearTimeout(timer); resolve(false);
+    };
     document.head.appendChild(script);
   }).then((ok) => {
     if (!ok && packHeadPromises.get(name) === promise) packHeadPromises.delete(name);
@@ -90,7 +197,7 @@ export function loadBAssetPackHead(name: string): Promise<boolean> {
 export function applyBAssetDom(): void {
   document.querySelectorAll<HTMLImageElement>('[data-b-asset]').forEach((img) => {
     const data = bAssetData(img.dataset.bAsset ?? '');
-    if (data) img.src = data;
+    if (data) { if (img.src !== data) img.src = data; const done = () => img.classList.add('b-loaded'); if (img.complete && img.naturalWidth > 1) done(); else if (!img.classList.contains('b-loaded')) { img.addEventListener('load', done, { once: true }); img.addEventListener('error', () => img.classList.remove('b-loaded'), { once: true }); } }
   });
   const vars: Record<string, string> = {
     '--b-button-cream': 'hud-component:button_cream',
@@ -102,18 +209,20 @@ export function applyBAssetDom(): void {
   };
   for (const [cssVar, key] of Object.entries(vars)) {
     const data = bAssetData(key);
-    if (data) document.documentElement.style.setProperty(cssVar, `url("${data}")`);
+    if (data && document.documentElement.style.getPropertyValue(cssVar) !== `url("${data}")`) document.documentElement.style.setProperty(cssVar, `url("${data}")`);
   }
 }
 
 // The registered bag set has 25 equipment illustrations. Existing item IDs,
 // stats, grades, sets, saves, and economy are unchanged; this table only
 // chooses which original illustration represents each existing definition.
-// staff1/bow1 intentionally stay on their existing staff/bow SVG because the
-// registered set contains no staff or bow and a sword/tome would misrepresent
-// the item name and silhouette.
-export const ITEM_B_ICON: Record<string, string | null> = {
-  sword1: 'weapon_ice_sword', sword2: 'weapon_violet_sword', staff1: null, bow1: null,
+// staff1/bow1 use the registered additions pack (PR #18,
+// art/bag-b-weapon-additions-v1 @ 884b365): exact original PNG bytes in
+// core-11/12, display-fit only. Every equipment definition maps to a
+// registered PNG; the temporary staff/bow SVG must never reappear.
+export const ITEM_B_ICON: Record<string, string> = {
+  sword1: 'weapon_ice_sword', sword2: 'weapon_violet_sword',
+  staff1: 'weapon_sprout_staff', bow1: 'weapon_wind_bow',
   armor1: 'armor_red_leather', armor2: 'armor_silver_blue',
   helm1: 'helmet_blue_hood', helm2: 'helmet_silver_winged',
   boots1: 'boots_tan_leather', boots2: 'boots_bronze',

@@ -591,4 +591,4 @@ export const POTION_COOLDOWN_MS = 8000;
 export const AUTO_POTION_HP_RATIO = 0.35;
 // Recommended level shown as a band (1-10, 10-20, ... 60-70), not a single level.
 export const regionLevelRange = (recommendedLevel: number, rangeLabel?: string): string =>
-  rangeLabel ?? (recommendedLevel <= 1 ? '1-10' : `${recommendedLevel}-${recommendedLevel + 10}`);
+  (() => { const r = (rangeLabel ?? (recommendedLevel <= 1 ? '1-10' : `${recommendedLevel}-${recommendedLevel + 10}`)).replace('-', '–'); return `Lv.${r}`; })();

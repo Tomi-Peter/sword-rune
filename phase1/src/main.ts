@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
+import './app-base.css';
 import './character-g3.css';
 import './common-ui.css';
+import './app.css';
 import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
 // Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
 // idle after title ready / on first skill-panel open, not in the boot bundle.
@@ -29,7 +31,7 @@ import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter,
   browserStore, CharacterSnapshot, CommandResult } from './online';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
   bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, bPotionIconUrl, bWorldBgData, bWorldBgKey, bWorldObjData,
-  loadBAssetPack, loadBAssetPackHead, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
+  applyBAssetDom, loadBAssetPack, loadBAssetPackHead, loadHudLitePack, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
   WORLD_B_BG_LEGACY, WORLD_B_SHARED_KEYS } from './b-assets';
 // C-03/F-03: one number formatter for every screen (ko-KR commas).
 const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
@@ -224,9 +226,12 @@ function titleStartBtn(): HTMLButtonElement | null {
 function setTitleLoading(pct: number): void {
   const btn = titleStartBtn(); if (!btn || btn.dataset.ready) return;
   const v = Math.max(0, Math.min(100, Math.round(pct)));
-  btn.disabled = true;
+  // Progress is informational only: the button stays tappable during
+  // loading and a tap queues auto-entry the moment create() finishes
+  // (pre-PR19 immediate-entry behaviour). No forced wait on the button.
+  btn.disabled = false;
   btn.style.setProperty('--load-pct', `${v}%`);
-  btn.textContent = `로딩 중… ${v}%`;
+  btn.textContent = btn.dataset.queued ? '준비되면 자동 시작' : `로딩 중… ${v}%`;
 }
 function setTitleReady(): void {
   const btn = titleStartBtn(); if (!btn) return;
@@ -238,6 +243,12 @@ function setTitleReady(): void {
   btn.textContent = '모험 시작';
   const err = document.getElementById('titleError');
   if (err) err.hidden = true;
+  // Non-essential asset packs load sequentially only after this point,
+  // so they never compete with title/essential bandwidth.
+  const w = window as unknown as { __srTitleReady?: boolean };
+  w.__srTitleReady = true;
+  window.dispatchEvent(new Event('sr:title-ready'));
+  if (btn.dataset.queued) { delete btn.dataset.queued; btn.click(); }
 }
 function setTitleError(): void {
   const btn = titleStartBtn(); if (!btn) return;
@@ -252,9 +263,13 @@ function setTitleError(): void {
     err.textContent = `에셋 로딩에 실패했습니다 (${titleLoadFailures}개). 네트워크를 확인한 뒤 다시 시도해 주세요.`;
   }
 }
+// Candidate identity: when served from a pinned-commit URL (raw.githack
+// .../<40-hex>/phase1/qa/integrated/execution.html) the runtime commit is
+// that head SHA, so loader/runtime/head identity match exactly.
+const RUNTIME_COMMIT = location.pathname.match(/\/([0-9a-f]{40})\//)?.[1] ?? __BUILD_COMMIT__;
 {
   const ver = document.getElementById('titleVersion');
-  if (ver) ver.textContent = currentPatchVersion();
+  if (ver) ver.textContent = __QA_BUILD__ ? `QA · ${currentPatchVersion()} · ${RUNTIME_COMMIT.slice(0,7)}` : currentPatchVersion();
   setTitleLoading(0);
 }
 
@@ -428,13 +443,16 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
 // QA-001: saves carry revision/savedAt/writerId. Load picks the newest of the
 // two stores; a stale tab detects a newer revision before writing and adopts
 // it instead of overwriting (no rollback). IDB writes are transaction-tracked.
-const LS_KEY = 'sword-rune-save-v1';
+const IS_QA = __QA_BUILD__ || /(^|\/)qa(\/|$)/.test(location.pathname);
+(window as unknown as { __SR_BUILD__?: unknown }).__SR_BUILD__ =
+  { commit: RUNTIME_COMMIT, qa: IS_QA, patch: currentPatchVersion() };
+const LS_KEY = IS_QA ? 'sword-rune-qa-save-v1' : 'sword-rune-save-v1';
 const TAB_ID = `tab-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 let lastIdbWrite: Promise<boolean> = Promise.resolve(true);
 function idbOpen(): Promise<IDBDatabase | null> {
   return new Promise(resolve => {
     try {
-      const req = indexedDB.open('sword-rune', 1);
+      const req = indexedDB.open(IS_QA ? 'sword-rune-qa' : 'sword-rune', 1);
       req.onupgradeneeded = () => req.result.createObjectStore('kv');
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => resolve(null);
@@ -759,19 +777,17 @@ class GameScene extends Phaser.Scene {
       ruins: 'bg-ruins', plateau: 'bg-plateau', citadel: 'bg-citadel', trench: 'bg-trench',
       forge: 'bg-forge', storm: 'bg-storm', temple: 'bg-temple' };
     const critical = new Set<string>(['bg-field', regionBgKey[startRegionId0]]);
-    for (const m of Object.values(MONSTERS)) {
-      if ((m.regionId ?? 'meadow') !== startRegionId0) continue;
-      critical.add(m.sprite);
-      if (SPRITE_FALLBACK[m.sprite]) critical.add(SPRITE_FALLBACK[m.sprite]);
-    }
-    // Only the current class hero blocks ready; other heroes, decor and
-    // props arrive in the first deferred batches (seconds, behind title).
+    // Perf: start-region foe textures do not block title ready. They are
+    // deferred (alpha 0 until swap, never a white box) and load on entry
+    // via loadDeferredTextures(region) + the B enemy pack. Only the
+    // current class hero blocks ready; other heroes, decor and props
+    // arrive in the first deferred batches after entry.
     const heroKey: Record<string, string> = { swordsman: 'hero-knight', mage: 'hero-mage',
       guardian: 'hero-guardian', archer: 'hero-archer' };
     critical.add(heroKey[this.save.classId] ?? 'hero-knight');
     critical.add('obj-lighthouse');
     for (const [k, url] of Object.entries(imgs)) {
-      if (critical.has(k) || k === 'comp-ria' || k === 'comp-somi') {
+      if (critical.has(k) || k === 'comp-somi') {
         this.load.image(k, url);
       } else {
         this.deferredTextures.push([k, url]);
@@ -969,7 +985,7 @@ class GameScene extends Phaser.Scene {
       // The visible/active tab owns saving; a reloaded active tab steals
       // leadership back from an idle background tab.
       const steal = document.visibilityState === 'visible';
-      void locks.request('sword-rune-save-writer', steal ? { steal: true } : { ifAvailable: true }, async (lock) => {
+      void locks.request(IS_QA ? 'sword-rune-qa-save-writer' : 'sword-rune-save-writer', steal ? { steal: true } : { ifAvailable: true }, async (lock) => {
         if (!lock) {
           if (this.isSaveLeader) this.toast('다른 탭이 저장을 담당 중 — 이 탭은 최신 저장을 따라간다');
           this.isSaveLeader = false;
@@ -1150,11 +1166,30 @@ class GameScene extends Phaser.Scene {
   }
   // Perf: background-load deferred legacy textures in small batches after
   // title ready, swapping each batch into waiting POIs/foes/backgrounds.
-  loadDeferredTextures(): void {
-    const rank = (k: string) => /^(obj-|prop-)/.test(k) ? 0
-      : /^(foe-|boss-)/.test(k) ? 1 : k.startsWith('bg-') ? 2 : 3;
-    const queue = this.deferredTextures.splice(0)
-      .sort((a, b) => rank(a[0]) - rank(b[0]));
+  loadDeferredTextures(regionId: string = this.currentRegion().id): void {
+    // Perf: only the entered region's legacy textures (+ shared decor /
+    // hero / companion art) download now; other regions stay deferred
+    // until that region is entered (loadRegionEnemies calls this).
+    const regionBgKey: Record<string, string> = { meadow: 'bg-field', forest: 'bg-forest',
+      desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-canyon',
+      ruins: 'bg-ruins', plateau: 'bg-plateau', citadel: 'bg-citadel', trench: 'bg-trench',
+      forge: 'bg-forge', storm: 'bg-storm', temple: 'bg-temple' };
+    const wanted = new Set<string>([regionBgKey[regionId]]);
+    for (const m of Object.values(MONSTERS)) {
+      if ((m.regionId ?? 'meadow') !== regionId) continue;
+      wanted.add(m.sprite);
+      if (SPRITE_FALLBACK[m.sprite]) wanted.add(SPRITE_FALLBACK[m.sprite]);
+    }
+    const rank = (k: string) => /^(foe-|boss-)/.test(k) ? 0
+      : /^(obj-|prop-)/.test(k) ? 1 : k.startsWith('bg-') ? 2 : 3;
+    const queue: Array<[string, string]> = [];
+    this.deferredTextures = this.deferredTextures.filter(([k, url]) => {
+      if (wanted.has(k) || /^(obj-|prop-|hero-|comp-|npc-)/.test(k)) {
+        queue.push([k, url]); return false;
+      }
+      return true;
+    });
+    queue.sort((a, b) => rank(a[0]) - rank(b[0]));
     if (!queue.length) return;
     void (async () => {
       for (let i = 0; i < queue.length; i += 16) {
@@ -1323,6 +1358,7 @@ class GameScene extends Phaser.Scene {
   }
   loadRegionEnemies(regionId: string, neighbors = true): void {
     this.evictFarEnemyTextures(regionAtY(this.save.y).id);
+    this.loadDeferredTextures(regionId);
     this.loadWorldRegion(regionId);
     const ids = Object.values(MONSTERS)
       .filter(m => (m.regionId ?? 'meadow') === regionId).map(m => m.id);
@@ -1331,10 +1367,10 @@ class GameScene extends Phaser.Scene {
     const idx = REGIONS.findIndex(r => r.id === regionId);
     for (const next of [REGIONS[idx - 1], REGIONS[idx + 1]]) {
       if (!next) continue;
-      // R07: neighbour backgrounds prefetch immediately (priority
-      // queue), enemy packs keep the delayed prefetch.
-      this.loadWorldRegion(next.id);
-      window.setTimeout(() => this.loadRegionEnemies(next.id, false), 1200);
+      // Perf: neighbour world/enemy prefetch is delayed so it never
+      // competes with the entered region's packs or the HUD gate.
+      // Entering the neighbour loads it immediately via this method.
+      window.setTimeout(() => this.loadRegionEnemies(next.id, false), 8000);
     }
   }
   // r129: B안 world art per region. Legacy art shows first; when the
@@ -1538,7 +1574,7 @@ class GameScene extends Phaser.Scene {
   }
   addLabel(x: number, y: number, text: string, color = '#ffffff', size = 15): Phaser.GameObjects.Text {
     return this.add.text(x, y, text, {
-      fontFamily: 'Malgun Gothic, sans-serif', fontSize: `${size}px`, fontStyle: 'bold',
+      fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: `${size}px`, fontStyle: '600',
       color, stroke: '#1c2b1c', strokeThickness: 4,
     }).setOrigin(0.5, 0).setDepth(y + 500);
   }
@@ -1559,7 +1595,11 @@ class GameScene extends Phaser.Scene {
     sprite.setData('isPoi', true); sprite.setData('poiKind', kind);
     sprite.setData('poiId', opts.id); sprite.setData('poiH', h);
     if (!monsterDef && opts.tint) sprite.setTint(opts.tint);
-    const lbl = this.addLabel(x, y + 4, label, kind === 'monster' || kind === 'boss' ? '#ffb3a3' : '#ffe9b0');
+    // Monster/boss nameplates sit above the sprite head (feet anchor y,
+    // sprite height h*0.88) so they never overlap the hero standing at
+    // the feet; other POI labels stay below the object.
+    const lblY = kind === 'monster' || kind === 'boss' ? y - Math.round(h * 0.88) - 28 : y + 4;
+    const lbl = this.addLabel(x, lblY, label, kind === 'monster' || kind === 'boss' ? '#ffb3a3' : '#ffe9b0');
     if (kind === 'monster' || kind === 'boss') {
       lbl.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
     }
@@ -1865,7 +1905,7 @@ class GameScene extends Phaser.Scene {
     const shadow = this.add.ellipse(0, 2, 44, 14, 0x000000, 0.3);
     this.heroSprite = this.makeChar(this.classDef().sprite, 0, 0, 70);
     const name = this.add.text(0, 6, '토미', {
-      fontFamily: 'Malgun Gothic, sans-serif', fontSize: '16px', fontStyle: 'bold',
+      fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '16px', fontStyle: '600',
       color: '#ffffff', stroke: '#1c2b1c', strokeThickness: 4,
     }).setOrigin(0.5, 0);
     this.heroBar = this.add.graphics();
@@ -1960,19 +2000,50 @@ class GameScene extends Phaser.Scene {
     this.refreshClassVisual();
     this.checkIdleSettlement();
     $('loading').style.display = 'none';
-    performance.mark('sr:title-ready');
-    setTitleReady();
-    // Perf: B-asset packs start only now so they never compete with the
-    // critical title bundle/images for bandwidth or main-thread parse.
-    void loadBAssetPack('core');
-    this.loadRegionEnemies(this.lastRegionId);
-    this.loadDeferredTextures();
-    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
-    if (idle) idle(() => { void loadSkillIcons(); });
-    else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
+    // Essential-art gate: core HUD/menu B-assets must load AND decode
+    // before entry is offered, so no white placeholder boxes appear in
+    // the first seconds of play. Non-essential packs stay lazy below.
+    // A slow/failed core pack never hangs entry: placeholders remain
+    // opacity:0 (img[data-b-asset]:not(.b-loaded)) instead of white.
+    setTitleLoading(96);
+    const finishTitleReady = () => {
+      performance.mark('sr:title-ready');
+      setTitleReady();
+      // Perf: no non-essential download competes with the essential HUD
+      // decode gate. Region/menu/skill packs start on entry (or at once
+      // when QA hides the title), then load on demand per region/menu.
+      const startBackground = () => {
+        this.loadRegionEnemies(this.lastRegionId);
+        const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+        if (idle) idle(() => { void loadSkillIcons(); });
+        else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
+        window.setTimeout(() => { void loadBAssetPack('core'); }, 8000); // menu packs: on-demand first, idle prefetch later
+      };
+      const w = window as unknown as { __srEntered?: boolean };
+      if (w.__srEntered || document.getElementById('titleScreen')?.style.display === 'none') startBackground();
+      else {
+        window.addEventListener('sr:entered', startBackground, { once: true });
+        // Perf: the world renders behind the opaque title screen; its
+        // first WebGL frame (texture upload + full display list) blocked
+        // the main thread for seconds on slow GPUs, delaying the entry
+        // click itself. Sleep the loop until entry; DOM title/HUD and
+        // the entry gate are unaffected.
+        this.game.loop.sleep();
+      }
+    };
+    // Essential HUD art (core-1..5) started downloading at boot in
+    // parallel and swaps in on arrival (applyBAssetDom). Entry is NOT
+    // gated on its decode: the no-timeout essential gate added for the
+    // white-box fix made title ready wait for ~3MB of packs competing
+    // with background downloads (31s at 4Mbps). Placeholders are
+    // transparent (opacity:0), never white boxes.
+    void loadHudLitePack().then(() => {
+      this.refreshPotionBtn(); this.refreshHud();
+    });
+    finishTitleReady();
     if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
     // QA / debug handle: dev build, or localhost with ?qa=1 only (QA-005).
-    const qaEnabled = import.meta.env.DEV
+    const qaEnabled = import.meta.env.DEV || IS_QA
       || ((location.hostname === 'localhost' || location.hostname === '127.0.0.1')
         && new URLSearchParams(location.search).get('qa') === '1');
     if (qaEnabled) (window as unknown as { __game: unknown }).__game = {
@@ -2325,8 +2396,10 @@ class GameScene extends Phaser.Scene {
     if (!def) return this.bEmptyArt();
     const frame = frameOverride ?? GRADE_B_FRAME[def.grade] ?? 'slate';
     const icon = ITEM_B_ICON[defId];
+    const iconScale = defId === 'staff1' ? ' bAssetIcon--staff'
+      : defId === 'bow1' ? ' bAssetIcon--bow' : '';
     const inner = icon
-      ? `<img class="bAssetIcon" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
+      ? `<img class="bAssetIcon${iconScale}" data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
       : `<span class="bAssetIcon bAssetSvg">${this.itemIconSvg(def.slot, def.id)}</span>`;
     return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl(frame)}" alt="" draggable="false">${inner}</span>`;
   }
@@ -2367,7 +2440,11 @@ class GameScene extends Phaser.Scene {
     const b = document.getElementById('potionBtn') as HTMLButtonElement | null; if (!b) return;
     const id = this.bestHpPotionId(); const def = consumableById(id)!;
     const cd = Math.max(0, Math.ceil((this.potionCooldownUntil - Date.now()) / 1000));
-    b.innerHTML = `<span class="ic potionQuickIc"><img src="${bPotionIconUrl(id)}" alt="" draggable="false"></span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
+    const pUrl = bPotionIconUrl(id);
+    const pIcon = pUrl.length > 200 ? `<img src="${pUrl}" data-b-asset="potion:${id}" alt="" draggable="false">` : this.potionIconSvg(id);
+    b.innerHTML = `<span class="ic potionQuickIc">${pIcon}</span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
+    const pImg = b.querySelector<HTMLImageElement>('.potionQuickIc img');
+    if (pImg) pImg.onerror = () => { pImg.outerHTML = this.potionIconSvg(id); };
     b.disabled = this.potionCount(id) <= 0;
     b.setAttribute('aria-label', `${def.name} ${this.potionCount(id)}개 보유, 눌러서 사용`);
   }
@@ -2381,7 +2458,17 @@ class GameScene extends Phaser.Scene {
     $('hpFill').style.clipPath = `inset(0 ${100 - hpPct}% 0 0)`;
     $('mpFill').style.clipPath = `inset(0 ${100 - mpPct}% 0 0)`;
     $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
-    $('goldPill').innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" data-b-asset="hud-icon:gold_coin" alt="">${this.save.gold.toLocaleString()}</span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" data-b-asset="hud-icon:essence_gem" alt="">${Math.floor(this.save.essence).toLocaleString()}</span>`;
+    // Currency icons are built once and never recreated: refreshHud used to
+    // rebuild innerHTML every call, destroying the decoded <img> nodes so
+    // the new ones sat at opacity:0 (no .b-loaded) until re-decode — the
+    // recurring gold/essence disappearance. Update amount text only.
+    const pill = $('goldPill');
+    if (!pill.querySelector('.curIc')) {
+      pill.innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" data-b-asset="hud-icon:gold_coin" alt=""><span id="goldAmt"></span></span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" data-b-asset="hud-icon:essence_gem" alt=""><span id="essenceAmt"></span></span>`;
+      applyBAssetDom();
+    }
+    $('goldAmt').textContent = this.save.gold.toLocaleString();
+    $('essenceAmt').textContent = Math.floor(this.save.essence).toLocaleString();
     const q = this.save.quest;
     $('questText').innerHTML = this.currentObjectiveHtml();
     $('questTitle').textContent = q === 'done' ? '새벽의 등대 여정' : '무인도의 여정 (1)';
@@ -2452,7 +2539,7 @@ class GameScene extends Phaser.Scene {
     const localName = region.id === 'meadow'
       ? (this.hero.x > 1020 && this.hero.y < 1120 ? '등대 유적' : this.hero.y < 1080 ? '새벽 마을' : '새벽 초원')
       : region.name;
-    $('regionLabel').textContent = `${localName} · 권장 ${regionLevelRange(region.recommendedLevel, region.rangeLabel)}`;
+    $('regionLabel').textContent = `${localName} · ${regionLevelRange(region.recommendedLevel, region.rangeLabel)}`;
   }
   // QA-032: 'panel' = full-height management menu, 'dialog' = short
   // content-height result/confirm popup (never full screen).
@@ -2935,9 +3022,23 @@ class GameScene extends Phaser.Scene {
       // title art assigned at module load (r98)
       if (new URLSearchParams(location.search).get('qa') === '1') { title.style.display = 'none'; document.body.classList.remove('title-on'); }
       const start = document.getElementById('titleStart');
-      if (start) start.onclick = () => {
+      if (start) start.onclick = async () => {
+        performance.mark('sr:entry-click');
+        // Entry gate: essential HUD lite pack must be decoded so the first
+        // field frame has zero missing HUD/currency/nav art (no placeholder).
+        const ok = await loadHudLitePack();
+        performance.mark('sr:entry-hud-ok');
+        if (!ok) { setTitleError(); return; }
+        const imgs = [...document.querySelectorAll<HTMLImageElement>(
+          '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
+        await Promise.all(imgs.map(i => i.decode().catch(() => undefined)));
+        performance.mark('sr:entry-decoded');
+        const w = window as unknown as { __srEntered?: boolean };
+        w.__srEntered = true;
+        window.dispatchEvent(new Event('sr:entered'));
         sfx.ensure(); sfx.startBgm(); sfx.quest();
         title.classList.add('hide'); document.body.classList.remove('title-on');
+        this.game.loop.wake();
         window.setTimeout(() => { title.style.display = 'none'; }, 600);
         // idle settlement waits behind the title; show it after starting
         window.setTimeout(() => this.checkIdleSettlement(), 650);
@@ -2964,7 +3065,7 @@ class GameScene extends Phaser.Scene {
         document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b === btn));
         if (nav === 'explore') this.hideModal();
         else if (nav === 'hero') this.showHeroPanel();
-        else if (nav === 'bag') this.showBagPanel();
+        else if (nav === 'bag') { void loadBAssetPack('core').then(() => applyBAssetDom()); this.showBagPanel(); }
         else if (nav === 'party') this.showPartyPanel();
         else if (nav === 'quest') { if (this.questTab === 'travel') this.questTab = 'main'; this.showQuestPanel(); }
         else if (nav === 'settings') this.showSettingsPanel();
@@ -2995,7 +3096,9 @@ class GameScene extends Phaser.Scene {
     for (const sk of this.equippedSkills()) {
       const b = document.createElement('button');
       b.className = 'skillBtn'; b.id = `skill-${sk.id}`;
-      b.innerHTML = `<span class="ic">${this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
+      const idx = SKILLS.filter(k => k.classId === this.save.classId).indexOf(sk);
+      const png = this.skillIconPng('active', idx, sk.id);
+      b.innerHTML = `<span class="ic">${png ? `<img class="skillPng" src="${png}" alt="" draggable="false">` : this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
       b.onclick = () => this.queueSkill(sk.id);
       wrap.appendChild(b);
     }
@@ -3004,6 +3107,11 @@ class GameScene extends Phaser.Scene {
     pot.onclick = () => this.usePotion(this.bestHpPotionId());
     wrap.appendChild(pot);
     this.refreshPotionBtn();
+    // Perf: skill icons (1.34MB) never compete with title/HUD/entry;
+    // they load at idle after entry (finishTitleReady) or on skill tab.
+    const entered = (window as unknown as { __srEntered?: boolean }).__srEntered
+      || document.getElementById('titleScreen')?.style.display === 'none';
+    if (entered && !Object.keys(SKILL_ICON_DATA).length) void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
   }
   questTarget(): Poi | null {
     const q = this.save.quest;
@@ -4021,8 +4129,10 @@ class GameScene extends Phaser.Scene {
       const adv1 = !!this.save.advanced[selId], adv2 = !!this.save.advanced2[selId];
       const chips = Object.values(CLASSES).map(c =>
         `<button class="chip ${selId === c.id ? 'sel' : ''}" data-pick-class="${c.id}" aria-pressed="${selId === c.id}">${c.name}</button>`).join('');
+      // 4 jobs x 3 stages: approved job portrait per stage card (no
+      // stage-specific art exists; do not fabricate/recolor originals).
       const stage = (name: string, badge: string, cls: string, cond: string, icon: string) =>
-        `<button class="advCard" data-adv-card="${name}"><span class="stageMark">${icon}</span>
+        `<button class="advCard" data-adv-card="${name}" data-stage="${icon}"><img class="ic2" src="${portraits[selId]}" alt="${name} 캐릭터">
           <span class="nm">${name}</span><span class="badge ${cls}">${badge}</span><span class="cond">${cond}</span></button>`;
       const cards = [
         stage(sel.name, adv1 ? '완료' : isCurrent ? '현재 직업' : '기본 직업', adv1 ? 'ok' : 'cur', sel.role, '기본'),
@@ -4064,7 +4174,7 @@ class GameScene extends Phaser.Scene {
       }).join('');
       body = `<div class="chipRow" role="tablist" aria-label="기본 직업">${chips}</div>
         <div class="advGrid">${cards}</div>
-        <div class="card summary"><div style="font-size:13px;font-weight:900;white-space:nowrap">${isCurrent ? '현재' : '전환 대상'} ${this.stageNameOf(selId)} · ${sel.role} · 골드 ${fmtNum(this.save.gold)}</div>
+        <div class="card summary"><div style="font-size:13px;font-weight:var(--sr-weight-hud);white-space:nowrap">${isCurrent ? '현재' : '전환 대상'} ${this.stageNameOf(selId)} · ${sel.role} · 골드 ${fmtNum(this.save.gold)}</div>
           <div class="chunks" style="margin-top:4px">${summary}</div></div>
         <div class="secT">특화</div><div class="specList">${specs}</div>
         <div class="advBtnRow">
@@ -4913,7 +5023,7 @@ class GameScene extends Phaser.Scene {
       if (!rec) {
         const img = this.makeChar(w.sprite, w.x, w.y, 74, ['idle', 'walk', 'run']);
         const label = this.add.text(w.x, w.y + 4, `${w.name} Lv.${w.level}`, {
-          fontFamily: 'Malgun Gothic, sans-serif', fontSize: '14px', fontStyle: 'bold',
+          fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '14px', fontStyle: '600',
           color: partyIds.has(w.accountId) ? '#7dff9a' : '#bfe3ff', stroke: '#1c2b1c', strokeThickness: 4,
         }).setOrigin(0.5, 0);
         rec = { img, label, tx: w.x, ty: w.y };
@@ -5270,7 +5380,7 @@ class GameScene extends Phaser.Scene {
     this.pet.setVisible(false);
     this.cooldowns = {}; this.acting = false;
     this.heroStatsCache = this.stats();
-    $('battleUi').style.display = 'block';
+    $('battleUi').style.display = 'block'; document.body.classList.add('in-battle');
     $('questChip').style.display = 'none';
     $('interactBtn').style.display = 'none';
     this.heroAnimState = ''; this.heroAnim('idle');
@@ -5292,7 +5402,10 @@ class GameScene extends Phaser.Scene {
     for (let i = 0; i < n; i++) {
       const angle = -Math.PI / 2 + (i - (n - 1) / 2) * (n > 2 ? 0.92 : 1.5);
       const dist = landscape ? (def.boss ? 88 : 104) : (def.boss ? 100 : 132);
-      const view0 = this.cameras.main.worldView;
+      // Hero-centred view estimate: worldView lags after teleports/zoom
+      // transitions and pushed the boss under the ATB panel.
+      const vw = this.cameras.main.worldView.width || this.scale.width;
+      const view0 = { x: this.hero.x - vw / 2, right: this.hero.x + vw / 2 };
       homes.push({
         x: Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist,
           Math.max(78, view0.x + 72),
@@ -5333,7 +5446,7 @@ class GameScene extends Phaser.Scene {
       shadow.setAlpha(0);
       const labelDy = n > 1 ? (i % 2) * 30 : 0;
       const affixPrefix = battleAffixes.length ? `★ ${battleAffixes.map(a => AFFIXES[a].name).join(' ')} ` : (poi.elite || wave?.elite ? '★ 정예 ' : '');
-      const name = this.addLabel(fx, fy + 6 + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(22000);
+      const name = this.addLabel(fx, fy - (def.boss ? 132 : 72) + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(22000);
       name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
       name.setAlpha(0);
       const bar = this.add.graphics().setDepth(22000);
@@ -5372,19 +5485,40 @@ class GameScene extends Phaser.Scene {
   // R03: choose each foe nameplate row so its box overlaps neither the
   // hero, allies, nor another foe nameplate. Rows are offsets from the
   // feet anchor; the HP bar follows the chosen row in refreshBattleUi.
+  hudWorldBoxes(): Array<{ x: number; y: number; w: number; h: number }> {
+    const view = this.cameras.main.worldView;
+    if (!view.width || !window.innerWidth) return [];
+    const sx = view.width / window.innerWidth;
+    const sy = view.height / Math.max(1, window.innerHeight);
+    const boxes: Array<{ x: number; y: number; w: number; h: number }> = [];
+    for (const id of ['profile', 'atbWrap', 'topRight', 'battleBtns', 'battleLeft', 'nav']) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) continue;
+      boxes.push({ x: view.x + r.left * sx, y: view.y + r.top * sy,
+        w: r.width * sx, h: r.height * sy });
+    }
+    return boxes;
+  }
+  foeLabelY(f: Foe): number { return f.homeY - (f.def.boss ? 132 : 72) + (f.labelDy ?? 0); }
   layoutBattleLabels(): void {
     type Box = { x: number; y: number; w: number; h: number };
     const placed: Box[] = [
       { x: this.hero.x - 34, y: this.hero.y - 74, w: 68, h: 104 },
       ...this.allies.map(a => ({ x: a.homeX - 30, y: a.homeY + 4, w: 60, h: 36 })),
+      // HUD no-entry zones: DOM rects (profile, attack-order panel,
+      // minimap/currency, battle buttons, bottom nav) converted to
+      // world coordinates so nameplates never slide under the HUD.
+      ...this.hudWorldBoxes(),
     ];
-    const rows = [0, 30, -34, 62, -68, 94];
+    const rows = [0, -30, 30, -60, 60];
     for (const f of this.foes) {
       if (f.dead || !f.name.active) continue;
       const w = Math.max(f.name.width, 64);
       let bestDy = 0, bestOverlap = Infinity;
       for (const dy of rows) {
-        const box: Box = { x: f.homeX - w / 2, y: f.homeY + 6 + dy, w, h: 25 };
+        const box: Box = { x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + dy, w, h: 41 };
         let overlapArea = 0;
         for (const b of placed) {
           const ox = Math.min(box.x + box.w, b.x + b.w) - Math.max(box.x, b.x);
@@ -5395,7 +5529,7 @@ class GameScene extends Phaser.Scene {
         if (overlapArea === 0) break;
       }
       f.labelDy = bestDy;
-      placed.push({ x: f.homeX - w / 2, y: f.homeY + 6 + bestDy, w, h: 25 });
+      placed.push({ x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + bestDy, w, h: 41 });
     }
   }
   buildAtbIcons(): void {
@@ -5433,6 +5567,7 @@ class GameScene extends Phaser.Scene {
       this.heroBar.fillStyle(0x3ddc6e, 1);
       this.heroBar.fillRect(-bw / 2 + 1, 30, (bw - 2) * Math.max(0, Math.min(1, this.save.hp / st.maxHp)), 6);
     }
+    this.layoutBattleLabels();
     const track = $('atbTrack');
     const w = track.clientWidth || 300;
     const heroIcon = $('atb-hero');
@@ -5449,8 +5584,10 @@ class GameScene extends Phaser.Scene {
       const cssRatio = this.scale.width / Math.max(1, window.innerWidth);
       const rightInset = this.scale.height > this.scale.width
         ? 68 * cssRatio / Math.max(0.5, this.cameras.main.zoom) : 2;
-      return Phaser.Math.Clamp(x, view.x + width / 2 + 2,
+      const clamped = Phaser.Math.Clamp(x, view.x + width / 2 + 2,
         view.right - rightInset - width / 2);
+      // Never detach nameplate/HP from sprite+shadow anchor.
+      return Phaser.Math.Clamp(clamped, x - 48, x + 48);
     };
     this.foes.forEach((f, i) => {
       const el = document.getElementById(`atb-foe-${i}`);
@@ -5459,10 +5596,10 @@ class GameScene extends Phaser.Scene {
       if (!f.dead && f.name.active) {
         const bw = f.def.boss ? 120 : 64;
         const lx = clampLabelX(f.homeX, Math.max(f.name.width, bw));
-        f.name.setPosition(lx, f.homeY + 6 + (f.labelDy ?? 0));
-        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(lx - bw / 2, f.homeY + 32 + (f.labelDy ?? 0), bw, 9);
+        f.name.setPosition(lx, this.foeLabelY(f));
+        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(lx - bw / 2, this.foeLabelY(f) + 26, bw, 9);
         f.bar.fillStyle(f.hp / f.maxHp > 0.3 ? 0xe23b2e : 0xff7a3d, 1);
-        f.bar.fillRect(lx - bw / 2 + 1, f.homeY + 33 + (f.labelDy ?? 0), (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
+        f.bar.fillRect(lx - bw / 2 + 1, this.foeLabelY(f) + 27, (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
       }
     });
     this.allies.forEach((a, i) => {
@@ -5573,14 +5710,14 @@ class GameScene extends Phaser.Scene {
     }
     this.damageBoxes.push({ x: px, y: py, w: estW, h: estH, until: now + 780 });
     const t = this.add.text(px, py, text, {
-      fontFamily: 'Malgun Gothic, sans-serif', fontSize: big ? '30px' : '21px', fontStyle: 'bold',
+      fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: big ? '30px' : '21px', fontStyle: '600',
       color, stroke: '#20140a', strokeThickness: 5,
     }).setOrigin(0.5).setDepth(23000).setScale(big ? 1.35 : 1.15);
     this.tweens.add({ targets: t, scale: big ? 1.1 : 1, duration: 130, ease: 'Back.easeOut' });
     this.tweens.add({ targets: t, y: py - 68, alpha: 0, duration: 880, delay: 90, onComplete: () => t.destroy() });
     if (big && /^[\d,]+$/.test(text)) {
       const c = this.add.text(px, py - 34, '치명타!', {
-        fontFamily: 'Malgun Gothic, sans-serif', fontSize: '15px', fontStyle: 'bold',
+        fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '15px', fontStyle: '600',
         color: '#ffd93d', stroke: '#20140a', strokeThickness: 4,
       }).setOrigin(0.5).setDepth(23000);
       this.tweens.add({ targets: c, y: py - 92, alpha: 0, duration: 820, onComplete: () => c.destroy() });
@@ -5784,7 +5921,7 @@ class GameScene extends Phaser.Scene {
     shadow.setData('foeShadow', true);
     shadow.setAlpha(0);
     const labelDy = 0;
-    const name = this.addLabel(fx, fy + 6 + labelDy, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
+    const name = this.addLabel(fx, fy - (def.boss ? 132 : 72) + labelDy, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
     name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
     name.setAlpha(0);
     const bar = this.add.graphics().setDepth(22000);
@@ -6021,7 +6158,7 @@ class GameScene extends Phaser.Scene {
     this.foes = []; this.inBattle = false; this.acting = false;
     this.refreshFollowers(); // QA-034: field sprites rebuilt once from saved party
     this.pet.setVisible(this.petVisible());
-    $('battleUi').style.display = 'none';
+    $('battleUi').style.display = 'none'; document.body.classList.remove('in-battle');
     $('questChip').style.display = 'block';
     this.cameras.main.zoomTo(1, 450);
     this.cameras.main.setFollowOffset(0, 0);
@@ -6620,6 +6757,18 @@ function gameSize(): { width: number; height: number } {
 }
 async function boot(): Promise<void> {
   performance.mark('sr:boot');
+  // Perf: essential HUD/menu packs download+parse in parallel with save
+  // load, Phaser preload and create() instead of starting after create().
+  void loadHudLitePack().then(() => {
+    // Kick essential HUD decode immediately on pack arrival, in parallel
+    // with Phaser preload/create; the entry gate then reuses the result.
+    const imgs = [...document.querySelectorAll<HTMLImageElement>(
+      '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
+    performance.mark('sr:essential-decode-kick');
+    void Promise.all([...new Map(imgs.map(i => [i.src, i])).values()]
+      .map(i => i.decode().catch(() => undefined)))
+      .then(() => performance.mark('sr:essential-decoded'));
+  });
   const save = await loadSave();
   performance.mark('sr:save-loaded');
   // Perf: B-asset packs (~10.9MB for core+start region) no longer block
@@ -6658,7 +6807,25 @@ async function boot(): Promise<void> {
 // PWA: service worker (offline) + install prompt
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => { /* offline unsupported */ });
+    if (IS_QA) {
+      // QA separation: a production SW (scope /sword-rune/) registered from
+      // an earlier prod visit also controls /qa/. Unregister it and reload
+      // once so the QA SW (scope /qa/) is the only controller; the prod
+      // registration is recreated on the next production visit.
+      const ctrl = navigator.serviceWorker.controller;
+      if (ctrl && !new URL(ctrl.scriptURL).pathname.endsWith('/qa-sw.js')
+          && !sessionStorage.getItem('sr-qa-sw-handoff')) {
+        sessionStorage.setItem('sr-qa-sw-handoff', '1');
+        navigator.serviceWorker.getRegistrations()
+          .then(rs => Promise.all(rs.filter(r => !r.scope.endsWith('/qa/')).map(r => r.unregister())))
+          .then(() => location.reload()).catch(() => undefined);
+        return;
+      }
+      navigator.serviceWorker.register(`./qa-sw.js?v=${__BUILD_COMMIT__}`, { scope: './' })
+        .catch(() => { /* offline unsupported */ });
+    } else {
+      navigator.serviceWorker.register('./sw.js').catch(() => { /* offline unsupported */ });
+    }
   });
 }
 interface BeforeInstallPromptEvent extends Event {

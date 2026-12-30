@@ -1,0 +1,746 @@
+{
+ "360x674": {
+  "readySec": 12.05,
+  "adventure": {
+   "heroName": {
+    "rect": [
+     77,
+     16,
+     103,
+     13
+    ],
+    "display": "block",
+    "size": "11px",
+    "weight": "600"
+   },
+   "heroInside": true,
+   "profile": {
+    "rect": [
+     8,
+     8,
+     192,
+     74
+    ],
+    "display": "flex",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atb": {
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "display": "none",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atbBelowProfile": false,
+   "atbGap": -82,
+   "styleBlocks": 0,
+   "whitePlaceholders": 0,
+   "loadedB": 18,
+   "overflowX": 0,
+   "weights": [
+    "400",
+    "600",
+    "700"
+   ],
+   "navY": [
+    604,
+    604,
+    604,
+    604,
+    604,
+    604
+   ]
+  },
+  "battle": {
+   "heroName": {
+    "rect": [
+     77,
+     16,
+     103,
+     13
+    ],
+    "display": "block",
+    "size": "11px",
+    "weight": "600"
+   },
+   "heroInside": true,
+   "profile": {
+    "rect": [
+     8,
+     8,
+     192,
+     74
+    ],
+    "display": "flex",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atb": {
+    "rect": [
+     8,
+     89,
+     144,
+     62
+    ],
+    "display": "block",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atbBelowProfile": true,
+   "atbGap": 7,
+   "styleBlocks": 0,
+   "whitePlaceholders": 0,
+   "loadedB": 18,
+   "overflowX": 0,
+   "weights": [
+    "400",
+    "600",
+    "700"
+   ],
+   "navY": [
+    604,
+    604,
+    604,
+    604,
+    604,
+    604
+   ]
+  },
+  "bossSamples": [
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 60
+     }
+    ]
+   }
+  ],
+  "pageErrors": []
+ },
+ "360x730": {
+  "readySec": 8.7,
+  "adventure": {
+   "heroName": {
+    "rect": [
+     77,
+     16,
+     103,
+     13
+    ],
+    "display": "block",
+    "size": "11px",
+    "weight": "600"
+   },
+   "heroInside": true,
+   "profile": {
+    "rect": [
+     8,
+     8,
+     192,
+     74
+    ],
+    "display": "flex",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atb": {
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "display": "none",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atbBelowProfile": false,
+   "atbGap": -82,
+   "styleBlocks": 0,
+   "whitePlaceholders": 0,
+   "loadedB": 18,
+   "overflowX": 0,
+   "weights": [
+    "400",
+    "600",
+    "700"
+   ],
+   "navY": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ]
+  },
+  "battle": {
+   "heroName": {
+    "rect": [
+     77,
+     16,
+     103,
+     13
+    ],
+    "display": "block",
+    "size": "11px",
+    "weight": "600"
+   },
+   "heroInside": true,
+   "profile": {
+    "rect": [
+     8,
+     8,
+     192,
+     74
+    ],
+    "display": "flex",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atb": {
+    "rect": [
+     8,
+     89,
+     144,
+     62
+    ],
+    "display": "block",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atbBelowProfile": true,
+   "atbGap": 7,
+   "styleBlocks": 0,
+   "whitePlaceholders": 0,
+   "loadedB": 18,
+   "overflowX": 0,
+   "weights": [
+    "400",
+    "600",
+    "700"
+   ],
+   "navY": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ]
+  },
+  "bossSamples": [
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 30
+     }
+    ]
+   }
+  ],
+  "pageErrors": []
+ },
+ "390x844": {
+  "readySec": 8.88,
+  "adventure": {
+   "heroName": {
+    "rect": [
+     77,
+     16,
+     109,
+     13
+    ],
+    "display": "block",
+    "size": "11px",
+    "weight": "600"
+   },
+   "heroInside": true,
+   "profile": {
+    "rect": [
+     8,
+     8,
+     198,
+     74
+    ],
+    "display": "flex",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atb": {
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "display": "none",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atbBelowProfile": false,
+   "atbGap": -82,
+   "styleBlocks": 0,
+   "whitePlaceholders": 0,
+   "loadedB": 18,
+   "overflowX": 0,
+   "weights": [
+    "400",
+    "600",
+    "700"
+   ],
+   "navY": [
+    769,
+    769,
+    769,
+    769,
+    769,
+    769
+   ]
+  },
+  "battle": {
+   "heroName": {
+    "rect": [
+     77,
+     16,
+     109,
+     13
+    ],
+    "display": "block",
+    "size": "11px",
+    "weight": "600"
+   },
+   "heroInside": true,
+   "profile": {
+    "rect": [
+     8,
+     8,
+     198,
+     74
+    ],
+    "display": "flex",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atb": {
+    "rect": [
+     8,
+     89,
+     148,
+     62
+    ],
+    "display": "block",
+    "size": "16px",
+    "weight": "400"
+   },
+   "atbBelowProfile": true,
+   "atbGap": 7,
+   "styleBlocks": 0,
+   "whitePlaceholders": 0,
+   "loadedB": 18,
+   "overflowX": 0,
+   "weights": [
+    "400",
+    "600",
+    "700"
+   ],
+   "navY": [
+    769,
+    769,
+    769,
+    769,
+    769,
+    769
+   ]
+  },
+  "bossSamples": [
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   },
+   {
+    "inBattle": true,
+    "foes": [
+     {
+      "name": "등대 수호자 엔트",
+      "overlapHero": false,
+      "overlapHud": false,
+      "labelDy": 0
+     }
+    ]
+   }
+  ],
+  "pageErrors": []
+ }
+}

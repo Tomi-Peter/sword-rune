@@ -1,0 +1,116 @@
+{
+ "360x674": {
+  "modalTitle": {
+   "text": "가방 · 장비",
+   "size": "16px",
+   "weight": "700",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "bagTitle": {
+   "text": "가방",
+   "size": "16px",
+   "weight": "700",
+   "rect": [
+    27,
+    75,
+    29,
+    19
+   ]
+  },
+  "hero": {
+   "text": "토미 · 검사",
+   "size": "12.5px",
+   "weight": "600",
+   "rect": [
+    76,
+    14,
+    106,
+    14
+   ]
+  },
+  "overflowX": 0,
+  "badLocal": [],
+  "pageErrors": []
+ },
+ "360x730": {
+  "modalTitle": {
+   "text": "가방 · 장비",
+   "size": "16px",
+   "weight": "700",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "bagTitle": {
+   "text": "가방",
+   "size": "16px",
+   "weight": "700",
+   "rect": [
+    27,
+    75,
+    29,
+    19
+   ]
+  },
+  "hero": {
+   "text": "토미 · 검사",
+   "size": "12.5px",
+   "weight": "600",
+   "rect": [
+    76,
+    14,
+    106,
+    14
+   ]
+  },
+  "overflowX": 0,
+  "badLocal": [],
+  "pageErrors": []
+ },
+ "390x844": {
+  "modalTitle": {
+   "text": "가방 · 장비",
+   "size": "16px",
+   "weight": "700",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "bagTitle": {
+   "text": "가방",
+   "size": "16px",
+   "weight": "700",
+   "rect": [
+    27,
+    75,
+    29,
+    19
+   ]
+  },
+  "hero": {
+   "text": "토미 · 검사",
+   "size": "12.5px",
+   "weight": "600",
+   "rect": [
+    82,
+    14,
+    110,
+    14
+   ]
+  },
+  "overflowX": 0,
+  "badLocal": [],
+  "pageErrors": []
+ }
+}
