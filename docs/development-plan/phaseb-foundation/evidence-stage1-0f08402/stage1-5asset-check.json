@@ -1,0 +1,2068 @@
+{
+ "schema": "sword-rune-stage1-5asset-check-v1",
+ "generated_at": "2026-12-30T23:37:51+09:00",
+ "source_commit": "0f084023d9c3c3e9b0ff2be7800601381b34ed78",
+ "package_path": "phase1/qa/stage1-0f08402/",
+ "elements": [
+  {
+   "key": "titleBg",
+   "sel": "#titleBg",
+   "cls": "title-bg"
+  },
+  {
+   "key": "lighthouse",
+   "sel": "#titleLighthouse",
+   "cls": "lighthouse"
+  },
+  {
+   "key": "hero",
+   "sel": "#titleHero",
+   "cls": "hero"
+  },
+  {
+   "key": "somi",
+   "sel": "#titleSomi",
+   "cls": "somi"
+  },
+  {
+   "key": "logo",
+   "sel": "#titleLogo",
+   "cls": "title-logo"
+  }
+ ],
+ "mode": "local-package-server",
+ "base_url": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/",
+ "viewports": {
+  "320x568": {
+   "viewport": [
+    320,
+    568
+   ],
+   "ready": true,
+   "title_console_errors": [],
+   "title_bad_responses": [],
+   "title_nonlocal_requests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "title_operating_origin_requests": [],
+   "title_failed_requests": [],
+   "assets": {
+    "titleBg": {
+     "found": true,
+     "selector": "#titleBg",
+     "tag": "IMG",
+     "id": "titleBg",
+     "cls": "title-bg",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 780,
+     "naturalHeight": 1170,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/bg-field-hd-Ct_QzRuf.webp",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "h": 568
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 213174,
+      "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609"
+     },
+     "currentSrc_package_relative": "assets/bg-field-hd-Ct_QzRuf.webp"
+    },
+    "lighthouse": {
+     "found": true,
+     "selector": "#titleLighthouse",
+     "tag": "IMG",
+     "id": "titleLighthouse",
+     "cls": "lighthouse",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 243,
+     "naturalHeight": 434,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/obj-lighthouse-D8FZAzCZ.webp",
+     "rect": {
+      "x": 18.88,
+      "y": 255.38,
+      "w": 141.11,
+      "h": 167.41
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 21306,
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd"
+     },
+     "currentSrc_package_relative": "assets/obj-lighthouse-D8FZAzCZ.webp"
+    },
+    "hero": {
+     "found": true,
+     "selector": "#titleHero",
+     "tag": "IMG",
+     "id": "titleHero",
+     "cls": "hero",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 246,
+     "naturalHeight": 420,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/hero-knight-f-v3RRuPIz.webp",
+     "rect": {
+      "x": 157.14,
+      "y": 293.2,
+      "w": 97.91,
+      "h": 136.8
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 34978,
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+     },
+     "currentSrc_package_relative": "assets/hero-knight-f-v3RRuPIz.webp"
+    },
+    "somi": {
+     "found": true,
+     "selector": "#titleSomi",
+     "tag": "IMG",
+     "id": "titleSomi",
+     "cls": "somi",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 420,
+     "naturalHeight": 383,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/comp-somi-Vx7LSxT-.webp",
+     "rect": {
+      "x": 237.77,
+      "y": 359.8,
+      "w": 63.36,
+      "h": 70.2
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 44552,
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490"
+     },
+     "currentSrc_package_relative": "assets/comp-somi-Vx7LSxT-.webp"
+    },
+    "logo": {
+     "found": true,
+     "selector": "#titleLogo",
+     "tag": "IMG",
+     "id": "titleLogo",
+     "cls": "title-logo",
+     "alt": "검과 룬",
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "rect": {
+      "x": 47.69,
+      "y": 30,
+      "w": 224.63,
+      "h": 197.59
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     },
+     "currentSrc_package_relative": "assets/title-logo-approved-bm4kUAeK.webp"
+    }
+   }
+  },
+  "360x674": {
+   "viewport": [
+    360,
+    674
+   ],
+   "ready": true,
+   "title_console_errors": [],
+   "title_bad_responses": [],
+   "title_nonlocal_requests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "title_operating_origin_requests": [],
+   "title_failed_requests": [],
+   "assets": {
+    "titleBg": {
+     "found": true,
+     "selector": "#titleBg",
+     "tag": "IMG",
+     "id": "titleBg",
+     "cls": "title-bg",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 780,
+     "naturalHeight": 1170,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/bg-field-hd-Ct_QzRuf.webp",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 674
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 213174,
+      "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609"
+     },
+     "currentSrc_package_relative": "assets/bg-field-hd-Ct_QzRuf.webp"
+    },
+    "lighthouse": {
+     "found": true,
+     "selector": "#titleLighthouse",
+     "tag": "IMG",
+     "id": "titleLighthouse",
+     "cls": "lighthouse",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 243,
+     "naturalHeight": 434,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/obj-lighthouse-D8FZAzCZ.webp",
+     "rect": {
+      "x": 19.27,
+      "y": 285.19,
+      "w": 160.72,
+      "h": 240.45
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 21306,
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd"
+     },
+     "currentSrc_package_relative": "assets/obj-lighthouse-D8FZAzCZ.webp"
+    },
+    "hero": {
+     "found": true,
+     "selector": "#titleHero",
+     "tag": "IMG",
+     "id": "titleHero",
+     "cls": "hero",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 246,
+     "naturalHeight": 420,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/hero-knight-f-v3RRuPIz.webp",
+     "rect": {
+      "x": 176.73,
+      "y": 339.5,
+      "w": 111.52,
+      "h": 196.5
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 34978,
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+     },
+     "currentSrc_package_relative": "assets/hero-knight-f-v3RRuPIz.webp"
+    },
+    "somi": {
+     "found": true,
+     "selector": "#titleSomi",
+     "tag": "IMG",
+     "id": "titleSomi",
+     "cls": "somi",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 420,
+     "naturalHeight": 383,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/comp-somi-Vx7LSxT-.webp",
+     "rect": {
+      "x": 268.58,
+      "y": 435.17,
+      "w": 72.16,
+      "h": 100.83
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 44552,
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490"
+     },
+     "currentSrc_package_relative": "assets/comp-somi-Vx7LSxT-.webp"
+    },
+    "logo": {
+     "found": true,
+     "selector": "#titleLogo",
+     "tag": "IMG",
+     "id": "titleLogo",
+     "cls": "title-logo",
+     "alt": "검과 룬",
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "rect": {
+      "x": 52.08,
+      "y": 30,
+      "w": 255.83,
+      "h": 225.05
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     },
+     "currentSrc_package_relative": "assets/title-logo-approved-bm4kUAeK.webp"
+    }
+   }
+  },
+  "360x730": {
+   "viewport": [
+    360,
+    730
+   ],
+   "ready": true,
+   "title_console_errors": [],
+   "title_bad_responses": [],
+   "title_nonlocal_requests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "title_operating_origin_requests": [],
+   "title_failed_requests": [],
+   "assets": {
+    "titleBg": {
+     "found": true,
+     "selector": "#titleBg",
+     "tag": "IMG",
+     "id": "titleBg",
+     "cls": "title-bg",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 780,
+     "naturalHeight": 1170,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/bg-field-hd-Ct_QzRuf.webp",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 730
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 213174,
+      "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609"
+     },
+     "currentSrc_package_relative": "assets/bg-field-hd-Ct_QzRuf.webp"
+    },
+    "lighthouse": {
+     "found": true,
+     "selector": "#titleLighthouse",
+     "tag": "IMG",
+     "id": "titleLighthouse",
+     "cls": "lighthouse",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 243,
+     "naturalHeight": 434,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/obj-lighthouse-D8FZAzCZ.webp",
+     "rect": {
+      "x": 19.27,
+      "y": 286.86,
+      "w": 160.72,
+      "h": 292.53
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 21306,
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd"
+     },
+     "currentSrc_package_relative": "assets/obj-lighthouse-D8FZAzCZ.webp"
+    },
+    "hero": {
+     "found": true,
+     "selector": "#titleHero",
+     "tag": "IMG",
+     "id": "titleHero",
+     "cls": "hero",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 246,
+     "naturalHeight": 420,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/hero-knight-f-v3RRuPIz.webp",
+     "rect": {
+      "x": 176.73,
+      "y": 352.94,
+      "w": 111.52,
+      "h": 239.06
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 34978,
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+     },
+     "currentSrc_package_relative": "assets/hero-knight-f-v3RRuPIz.webp"
+    },
+    "somi": {
+     "found": true,
+     "selector": "#titleSomi",
+     "tag": "IMG",
+     "id": "titleSomi",
+     "cls": "somi",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 420,
+     "naturalHeight": 383,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/comp-somi-Vx7LSxT-.webp",
+     "rect": {
+      "x": 268.58,
+      "y": 469.33,
+      "w": 72.16,
+      "h": 122.67
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 44552,
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490"
+     },
+     "currentSrc_package_relative": "assets/comp-somi-Vx7LSxT-.webp"
+    },
+    "logo": {
+     "found": true,
+     "selector": "#titleLogo",
+     "tag": "IMG",
+     "id": "titleLogo",
+     "cls": "title-logo",
+     "alt": "검과 룬",
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "rect": {
+      "x": 52.08,
+      "y": 30,
+      "w": 255.83,
+      "h": 225.05
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     },
+     "currentSrc_package_relative": "assets/title-logo-approved-bm4kUAeK.webp"
+    }
+   }
+  },
+  "360x740": {
+   "viewport": [
+    360,
+    740
+   ],
+   "ready": true,
+   "title_console_errors": [],
+   "title_bad_responses": [],
+   "title_nonlocal_requests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "title_operating_origin_requests": [],
+   "title_failed_requests": [],
+   "assets": {
+    "titleBg": {
+     "found": true,
+     "selector": "#titleBg",
+     "tag": "IMG",
+     "id": "titleBg",
+     "cls": "title-bg",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 780,
+     "naturalHeight": 1170,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/bg-field-hd-Ct_QzRuf.webp",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 740
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 213174,
+      "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609"
+     },
+     "currentSrc_package_relative": "assets/bg-field-hd-Ct_QzRuf.webp"
+    },
+    "lighthouse": {
+     "found": true,
+     "selector": "#titleLighthouse",
+     "tag": "IMG",
+     "id": "titleLighthouse",
+     "cls": "lighthouse",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 243,
+     "naturalHeight": 434,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/obj-lighthouse-D8FZAzCZ.webp",
+     "rect": {
+      "x": 19.27,
+      "y": 287.17,
+      "w": 160.72,
+      "h": 301.83
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 21306,
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd"
+     },
+     "currentSrc_package_relative": "assets/obj-lighthouse-D8FZAzCZ.webp"
+    },
+    "hero": {
+     "found": true,
+     "selector": "#titleHero",
+     "tag": "IMG",
+     "id": "titleHero",
+     "cls": "hero",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 246,
+     "naturalHeight": 420,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/hero-knight-f-v3RRuPIz.webp",
+     "rect": {
+      "x": 176.73,
+      "y": 355.34,
+      "w": 111.52,
+      "h": 246.66
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 34978,
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+     },
+     "currentSrc_package_relative": "assets/hero-knight-f-v3RRuPIz.webp"
+    },
+    "somi": {
+     "found": true,
+     "selector": "#titleSomi",
+     "tag": "IMG",
+     "id": "titleSomi",
+     "cls": "somi",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 420,
+     "naturalHeight": 383,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/comp-somi-Vx7LSxT-.webp",
+     "rect": {
+      "x": 268.58,
+      "y": 475.42,
+      "w": 72.16,
+      "h": 126.58
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 44552,
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490"
+     },
+     "currentSrc_package_relative": "assets/comp-somi-Vx7LSxT-.webp"
+    },
+    "logo": {
+     "found": true,
+     "selector": "#titleLogo",
+     "tag": "IMG",
+     "id": "titleLogo",
+     "cls": "title-logo",
+     "alt": "검과 룬",
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "rect": {
+      "x": 52.08,
+      "y": 30,
+      "w": 255.83,
+      "h": 225.05
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     },
+     "currentSrc_package_relative": "assets/title-logo-approved-bm4kUAeK.webp"
+    }
+   }
+  },
+  "390x720": {
+   "viewport": [
+    390,
+    720
+   ],
+   "ready": true,
+   "title_console_errors": [],
+   "title_bad_responses": [],
+   "title_nonlocal_requests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "title_operating_origin_requests": [],
+   "title_failed_requests": [],
+   "assets": {
+    "titleBg": {
+     "found": true,
+     "selector": "#titleBg",
+     "tag": "IMG",
+     "id": "titleBg",
+     "cls": "title-bg",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 780,
+     "naturalHeight": 1170,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/bg-field-hd-Ct_QzRuf.webp",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 720
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 213174,
+      "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609"
+     },
+     "currentSrc_package_relative": "assets/bg-field-hd-Ct_QzRuf.webp"
+    },
+    "lighthouse": {
+     "found": true,
+     "selector": "#titleLighthouse",
+     "tag": "IMG",
+     "id": "titleLighthouse",
+     "cls": "lighthouse",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 243,
+     "naturalHeight": 434,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/obj-lighthouse-D8FZAzCZ.webp",
+     "rect": {
+      "x": 19.58,
+      "y": 306.53,
+      "w": 175.41,
+      "h": 264.09
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 21306,
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd"
+     },
+     "currentSrc_package_relative": "assets/obj-lighthouse-D8FZAzCZ.webp"
+    },
+    "hero": {
+     "found": true,
+     "selector": "#titleHero",
+     "tag": "IMG",
+     "id": "titleHero",
+     "cls": "hero",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 246,
+     "naturalHeight": 420,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/hero-knight-f-v3RRuPIz.webp",
+     "rect": {
+      "x": 191.42,
+      "y": 366.17,
+      "w": 121.72,
+      "h": 215.83
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 34978,
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+     },
+     "currentSrc_package_relative": "assets/hero-knight-f-v3RRuPIz.webp"
+    },
+    "somi": {
+     "found": true,
+     "selector": "#titleSomi",
+     "tag": "IMG",
+     "id": "titleSomi",
+     "cls": "somi",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 420,
+     "naturalHeight": 383,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/comp-somi-Vx7LSxT-.webp",
+     "rect": {
+      "x": 291.67,
+      "y": 471.25,
+      "w": 78.75,
+      "h": 110.75
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 44552,
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490"
+     },
+     "currentSrc_package_relative": "assets/comp-somi-Vx7LSxT-.webp"
+    },
+    "logo": {
+     "found": true,
+     "selector": "#titleLogo",
+     "tag": "IMG",
+     "id": "titleLogo",
+     "cls": "title-logo",
+     "alt": "검과 룬",
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "rect": {
+      "x": 55.38,
+      "y": 30,
+      "w": 279.23,
+      "h": 245.63
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     },
+     "currentSrc_package_relative": "assets/title-logo-approved-bm4kUAeK.webp"
+    }
+   }
+  },
+  "390x844": {
+   "viewport": [
+    390,
+    844
+   ],
+   "ready": true,
+   "title_console_errors": [],
+   "title_bad_responses": [],
+   "title_nonlocal_requests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "title_operating_origin_requests": [],
+   "title_failed_requests": [],
+   "assets": {
+    "titleBg": {
+     "found": true,
+     "selector": "#titleBg",
+     "tag": "IMG",
+     "id": "titleBg",
+     "cls": "title-bg",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 780,
+     "naturalHeight": 1170,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/bg-field-hd-Ct_QzRuf.webp",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 213174,
+      "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609"
+     },
+     "currentSrc_package_relative": "assets/bg-field-hd-Ct_QzRuf.webp"
+    },
+    "lighthouse": {
+     "found": true,
+     "selector": "#titleLighthouse",
+     "tag": "IMG",
+     "id": "titleLighthouse",
+     "cls": "lighthouse",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 243,
+     "naturalHeight": 434,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/obj-lighthouse-D8FZAzCZ.webp",
+     "rect": {
+      "x": 19.58,
+      "y": 310.25,
+      "w": 175.41,
+      "h": 379.42
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 21306,
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd"
+     },
+     "currentSrc_package_relative": "assets/obj-lighthouse-D8FZAzCZ.webp"
+    },
+    "hero": {
+     "found": true,
+     "selector": "#titleHero",
+     "tag": "IMG",
+     "id": "titleHero",
+     "cls": "hero",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 246,
+     "naturalHeight": 420,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/hero-knight-f-v3RRuPIz.webp",
+     "rect": {
+      "x": 191.42,
+      "y": 395.94,
+      "w": 121.72,
+      "h": 310.06
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 34978,
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+     },
+     "currentSrc_package_relative": "assets/hero-knight-f-v3RRuPIz.webp"
+    },
+    "somi": {
+     "found": true,
+     "selector": "#titleSomi",
+     "tag": "IMG",
+     "id": "titleSomi",
+     "cls": "somi",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 420,
+     "naturalHeight": 383,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/comp-somi-Vx7LSxT-.webp",
+     "rect": {
+      "x": 291.67,
+      "y": 546.89,
+      "w": 78.75,
+      "h": 159.11
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 44552,
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490"
+     },
+     "currentSrc_package_relative": "assets/comp-somi-Vx7LSxT-.webp"
+    },
+    "logo": {
+     "found": true,
+     "selector": "#titleLogo",
+     "tag": "IMG",
+     "id": "titleLogo",
+     "cls": "title-logo",
+     "alt": "검과 룬",
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "rect": {
+      "x": 55.38,
+      "y": 30,
+      "w": 279.23,
+      "h": 245.63
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     },
+     "currentSrc_package_relative": "assets/title-logo-approved-bm4kUAeK.webp"
+    }
+   }
+  },
+  "412x915": {
+   "viewport": [
+    412,
+    915
+   ],
+   "ready": true,
+   "title_console_errors": [],
+   "title_bad_responses": [],
+   "title_nonlocal_requests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "title_operating_origin_requests": [],
+   "title_failed_requests": [],
+   "assets": {
+    "titleBg": {
+     "found": true,
+     "selector": "#titleBg",
+     "tag": "IMG",
+     "id": "titleBg",
+     "cls": "title-bg",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 780,
+     "naturalHeight": 1170,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/bg-field-hd-Ct_QzRuf.webp",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 412,
+      "h": 915
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 213174,
+      "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609"
+     },
+     "currentSrc_package_relative": "assets/bg-field-hd-Ct_QzRuf.webp"
+    },
+    "lighthouse": {
+     "found": true,
+     "selector": "#titleLighthouse",
+     "tag": "IMG",
+     "id": "titleLighthouse",
+     "cls": "lighthouse",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 243,
+     "naturalHeight": 434,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/obj-lighthouse-D8FZAzCZ.webp",
+     "rect": {
+      "x": 19.8,
+      "y": 327.02,
+      "w": 186.19,
+      "h": 431.41
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 21306,
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd"
+     },
+     "currentSrc_package_relative": "assets/obj-lighthouse-D8FZAzCZ.webp"
+    },
+    "hero": {
+     "found": true,
+     "selector": "#titleHero",
+     "tag": "IMG",
+     "id": "titleHero",
+     "cls": "hero",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 246,
+     "naturalHeight": 420,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/hero-knight-f-v3RRuPIz.webp",
+     "rect": {
+      "x": 202.22,
+      "y": 424.45,
+      "w": 129.19,
+      "h": 352.55
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 34978,
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+     },
+     "currentSrc_package_relative": "assets/hero-knight-f-v3RRuPIz.webp"
+    },
+    "somi": {
+     "found": true,
+     "selector": "#titleSomi",
+     "tag": "IMG",
+     "id": "titleSomi",
+     "cls": "somi",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 420,
+     "naturalHeight": 383,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/comp-somi-Vx7LSxT-.webp",
+     "rect": {
+      "x": 308.61,
+      "y": 596.09,
+      "w": 83.59,
+      "h": 180.91
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 44552,
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490"
+     },
+     "currentSrc_package_relative": "assets/comp-somi-Vx7LSxT-.webp"
+    },
+    "logo": {
+     "found": true,
+     "selector": "#titleLogo",
+     "tag": "IMG",
+     "id": "titleLogo",
+     "cls": "title-logo",
+     "alt": "검과 룬",
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "rect": {
+      "x": 57.8,
+      "y": 30,
+      "w": 296.39,
+      "h": 260.72
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     },
+     "currentSrc_package_relative": "assets/title-logo-approved-bm4kUAeK.webp"
+    }
+   }
+  },
+  "430x932": {
+   "viewport": [
+    430,
+    932
+   ],
+   "ready": true,
+   "title_console_errors": [],
+   "title_bad_responses": [],
+   "title_nonlocal_requests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "title_operating_origin_requests": [],
+   "title_failed_requests": [],
+   "assets": {
+    "titleBg": {
+     "found": true,
+     "selector": "#titleBg",
+     "tag": "IMG",
+     "id": "titleBg",
+     "cls": "title-bg",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 780,
+     "naturalHeight": 1170,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/bg-field-hd-Ct_QzRuf.webp",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 430,
+      "h": 932
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 213174,
+      "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609"
+     },
+     "currentSrc_package_relative": "assets/bg-field-hd-Ct_QzRuf.webp"
+    },
+    "lighthouse": {
+     "found": true,
+     "selector": "#titleLighthouse",
+     "tag": "IMG",
+     "id": "titleLighthouse",
+     "cls": "lighthouse",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 243,
+     "naturalHeight": 434,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/obj-lighthouse-D8FZAzCZ.webp",
+     "rect": {
+      "x": 19.97,
+      "y": 339.52,
+      "w": 195.02,
+      "h": 435.72
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 21306,
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd"
+     },
+     "currentSrc_package_relative": "assets/obj-lighthouse-D8FZAzCZ.webp"
+    },
+    "hero": {
+     "found": true,
+     "selector": "#titleHero",
+     "tag": "IMG",
+     "id": "titleHero",
+     "cls": "hero",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 246,
+     "naturalHeight": 420,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/hero-knight-f-v3RRuPIz.webp",
+     "rect": {
+      "x": 211.03,
+      "y": 437.92,
+      "w": 135.31,
+      "h": 356.08
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 34978,
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+     },
+     "currentSrc_package_relative": "assets/hero-knight-f-v3RRuPIz.webp"
+    },
+    "somi": {
+     "found": true,
+     "selector": "#titleSomi",
+     "tag": "IMG",
+     "id": "titleSomi",
+     "cls": "somi",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 420,
+     "naturalHeight": 383,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/comp-somi-Vx7LSxT-.webp",
+     "rect": {
+      "x": 322.48,
+      "y": 611.28,
+      "w": 87.55,
+      "h": 182.72
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 44552,
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490"
+     },
+     "currentSrc_package_relative": "assets/comp-somi-Vx7LSxT-.webp"
+    },
+    "logo": {
+     "found": true,
+     "selector": "#titleLogo",
+     "tag": "IMG",
+     "id": "titleLogo",
+     "cls": "title-logo",
+     "alt": "검과 룬",
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "rect": {
+      "x": 59.78,
+      "y": 30,
+      "w": 310.44,
+      "h": 273.08
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     },
+     "currentSrc_package_relative": "assets/title-logo-approved-bm4kUAeK.webp"
+    }
+   }
+  },
+  "844x390": {
+   "viewport": [
+    844,
+    390
+   ],
+   "ready": true,
+   "title_console_errors": [],
+   "title_bad_responses": [],
+   "title_nonlocal_requests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "title_operating_origin_requests": [],
+   "title_failed_requests": [],
+   "assets": {
+    "titleBg": {
+     "found": true,
+     "selector": "#titleBg",
+     "tag": "IMG",
+     "id": "titleBg",
+     "cls": "title-bg",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 780,
+     "naturalHeight": 1170,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/bg-field-hd-Ct_QzRuf.webp",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 213174,
+      "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609"
+     },
+     "currentSrc_package_relative": "assets/bg-field-hd-Ct_QzRuf.webp"
+    },
+    "lighthouse": {
+     "found": true,
+     "selector": "#titleLighthouse",
+     "tag": "IMG",
+     "id": "titleLighthouse",
+     "cls": "lighthouse",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 243,
+     "naturalHeight": 434,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/obj-lighthouse-D8FZAzCZ.webp",
+     "rect": {
+      "x": 433.95,
+      "y": 20.06,
+      "w": 194.03,
+      "h": 312.38
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 21306,
+      "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd"
+     },
+     "currentSrc_package_relative": "assets/obj-lighthouse-D8FZAzCZ.webp"
+    },
+    "hero": {
+     "found": true,
+     "selector": "#titleHero",
+     "tag": "IMG",
+     "id": "titleHero",
+     "cls": "hero",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 246,
+     "naturalHeight": 420,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/hero-knight-f-v3RRuPIz.webp",
+     "rect": {
+      "x": 624.06,
+      "y": 90.63,
+      "w": 134.63,
+      "h": 255.27
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 34978,
+      "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+     },
+     "currentSrc_package_relative": "assets/hero-knight-f-v3RRuPIz.webp"
+    },
+    "somi": {
+     "found": true,
+     "selector": "#titleSomi",
+     "tag": "IMG",
+     "id": "titleSomi",
+     "cls": "somi",
+     "alt": "",
+     "complete": true,
+     "naturalWidth": 420,
+     "naturalHeight": 383,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/comp-somi-Vx7LSxT-.webp",
+     "rect": {
+      "x": 734.94,
+      "y": 214.91,
+      "w": 87.11,
+      "h": 130.98
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 44552,
+      "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490"
+     },
+     "currentSrc_package_relative": "assets/comp-somi-Vx7LSxT-.webp"
+    },
+    "logo": {
+     "found": true,
+     "selector": "#titleLogo",
+     "tag": "IMG",
+     "id": "titleLogo",
+     "cls": "title-logo",
+     "alt": "검과 룬",
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "rect": {
+      "x": 37.8,
+      "y": 10,
+      "w": 356.39,
+      "h": 313.5
+     },
+     "visible": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rendered": true,
+      "checkVisibility": true
+     },
+     "naturalOk": true,
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     },
+     "currentSrc_package_relative": "assets/title-logo-approved-bm4kUAeK.webp"
+    }
+   }
+  }
+ },
+ "post_entry_390x844": {
+  "viewport": [
+   390,
+   844
+  ],
+  "state_after_3.5s": {
+   "bodyClass": "",
+   "titleDisplay": "none",
+   "profileDisplay": "flex",
+   "entered": true
+  },
+  "post_click_console_errors": [],
+  "post_click_bad_responses": [],
+  "post_click_assets_b_responses": [
+   {
+    "url": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets-b/hud-essential-lite.js?v=130",
+    "status": 200
+   },
+   {
+    "url": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets-b/lite-enemies-meadow.js?v=130",
+    "status": 200
+   },
+   {
+    "url": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets-b/lite-world-meadow.js?v=130",
+    "status": 200
+   },
+   {
+    "url": "http://127.0.0.1:44531/phase1/qa/stage1-0f08402/assets-b/lite-world-shared.js?v=130",
+    "status": 200
+   }
+  ],
+  "post_click_nonlocal_requests": [
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.77.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+  ],
+  "post_click_operating_origin_requests": [],
+  "post_click_failed_requests": []
+ },
+ "approved_reference": {
+  "approval_sha": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+  "reference_dir": "docs/development-plan/references/ui-redesign-v1",
+  "decode": "SR_ASSETS data URL(base64)을 그대로 디코딩(재제작·재압축 없음). assets-02.js: bg-field-hd/comp-somi/hero-knight-f/obj-lighthouse, assets-03.js: sword-rune-logo.",
+  "assets": {
+   "title/bg-field-hd.webp": {
+    "sha256": "995386a8f2c2db419756a9fbbc5b737c9e92194d140afa19d03eef97bef863bc",
+    "bytes": 167576,
+    "width": 520,
+    "height": 780,
+    "source_js": "assets-02.js"
+   },
+   "title/obj-lighthouse.webp": {
+    "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd",
+    "bytes": 21306,
+    "width": 243,
+    "height": 434,
+    "source_js": "assets-02.js"
+   },
+   "title/hero-knight-f.webp": {
+    "sha256": "b14415cc6ad82f547a9441886213b6345647c298de6718a5a7b9faea2f75f160",
+    "bytes": 32434,
+    "width": 211,
+    "height": 360,
+    "source_js": "assets-02.js"
+   },
+   "title/comp-somi.webp": {
+    "sha256": "ef92247af0e7555bf40272eea56a6577b8364d0a27912a771835cce5d803c688",
+    "bytes": 35468,
+    "width": 300,
+    "height": 274,
+    "source_js": "assets-02.js"
+   },
+   "title/sword-rune-logo.webp": {
+    "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520",
+    "bytes": 111868,
+    "width": 640,
+    "height": 563,
+    "source_js": "assets-03.js"
+   }
+  }
+ },
+ "comparison": {
+  "method": "승인 468b2222 ui-redesign-v1 원본 바이트(SR_ASSETS)와 0f084023 dist/패키지 런타임 파일 바이트 + 브라우저 currentSrc 다운로드 바이트의 SHA-256·bytes·해상도 1:1 대조",
+  "rows": [
+   {
+    "element": "#titleBg.title-bg",
+    "runtime_id": "titleBg",
+    "approved_path": "title/bg-field-hd.webp",
+    "approved_source_js": "assets-02.js",
+    "approved": {
+     "sha256": "995386a8f2c2db419756a9fbbc5b737c9e92194d140afa19d03eef97bef863bc",
+     "bytes": 167576,
+     "width": 520,
+     "height": 780
+    },
+    "runtime": {
+     "dist_asset": "assets/bg-field-hd-Ct_QzRuf.webp",
+     "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609",
+     "bytes": 213174,
+     "width": 780,
+     "height": 1170
+    },
+    "verdict": "DIFF_MISMATCH",
+    "reason": "승인 목업은 축소본(title/bg-field-hd.webp, 520×780, 167,576 B)을 넣었으나, 게임 런타임은 기존 고해상 원본(assets/bg-field-hd.webp 780×1170, 213,174 B — r134 스냅샷에서 SHA-256 검증해 복원한 159개 원본 중 하나)을 빌드해 사용한다. 1단계에서 이 배경은 교체·재제작하지 않았다(기존 런타임 원본 그대로). 승인 목업과 해상도·바이트가 다르므로 BYTE_IDENTICAL 아님 → 승인 시안이 \"축소 목업용\"인지 \"게임도 이 해상도\"를 원하는지 영훈 님/ChatGPT 결정 필요.",
+    "decision_owner": "영훈 님 / ChatGPT 결정 필요"
+   },
+   {
+    "element": "#titleLighthouse.lighthouse",
+    "runtime_id": "lighthouse",
+    "approved_path": "title/obj-lighthouse.webp",
+    "approved_source_js": "assets-02.js",
+    "approved": {
+     "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd",
+     "bytes": 21306,
+     "width": 243,
+     "height": 434
+    },
+    "runtime": {
+     "dist_asset": "assets/obj-lighthouse-D8FZAzCZ.webp",
+     "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd",
+     "bytes": 21306,
+     "width": 243,
+     "height": 434
+    },
+    "verdict": "PASS (BYTE_IDENTICAL)",
+    "reason": "승인 목업 title/obj-lighthouse.webp와 게임 런타임 obj-lighthouse(D8FZAzCZ)가 SHA-256·bytes·해상도 모두 동일.",
+    "decision_owner": null
+   },
+   {
+    "element": "#titleHero.hero",
+    "runtime_id": "hero",
+    "approved_path": "title/hero-knight-f.webp",
+    "approved_source_js": "assets-02.js",
+    "approved": {
+     "sha256": "b14415cc6ad82f547a9441886213b6345647c298de6718a5a7b9faea2f75f160",
+     "bytes": 32434,
+     "width": 211,
+     "height": 360
+    },
+    "runtime": {
+     "dist_asset": "assets/hero-knight-f-v3RRuPIz.webp",
+     "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1",
+     "bytes": 34978,
+     "width": 246,
+     "height": 420
+    },
+    "verdict": "DIFF_MISMATCH",
+    "reason": "승인 목업은 축소본(title/hero-knight-f.webp, 211×360, 32,434 B)을 넣었으나, 게임 런타임은 기존 고해상 원본(assets/hero-knight-f.webp 246×420, 34,978 B — 159개 복원 원본)을 사용한다. 1단계에서 교체하지 않았다. 해상도·바이트 다름(비율 246×420 vs 211×360은 동일 0.586) → 결정 필요.",
+    "decision_owner": "영훈 님 / ChatGPT 결정 필요"
+   },
+   {
+    "element": "#titleSomi.somi",
+    "runtime_id": "somi",
+    "approved_path": "title/comp-somi.webp",
+    "approved_source_js": "assets-02.js",
+    "approved": {
+     "sha256": "ef92247af0e7555bf40272eea56a6577b8364d0a27912a771835cce5d803c688",
+     "bytes": 35468,
+     "width": 300,
+     "height": 274
+    },
+    "runtime": {
+     "dist_asset": "assets/comp-somi-Vx7LSxT-.webp",
+     "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490",
+     "bytes": 44552,
+     "width": 420,
+     "height": 383
+    },
+    "verdict": "DIFF_MISMATCH",
+    "reason": "승인 목업은 축소본(title/comp-somi.webp, 300×274, 35,468 B)을 넣었으나, 게임 런타임은 기존 고해상 원본(assets/comp-somi.webp 420×383, 44,552 B — 159개 복원 원본)을 사용한다. 1단계에서 교체하지 않았다. 목업에서 300×274로 줄여 배치한 것과 달리 런타임은 420×383 원본 비율 → 해상도·바이트 다름 → 결정 필요.",
+    "decision_owner": "영훈 님 / ChatGPT 결정 필요"
+   },
+   {
+    "element": "#titleLogo.title-logo",
+    "runtime_id": "logo",
+    "approved_path": "title/sword-rune-logo.webp",
+    "approved_source_js": "assets-03.js",
+    "approved": {
+     "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520",
+     "bytes": 111868,
+     "width": 640,
+     "height": 563
+    },
+    "runtime": {
+     "dist_asset": "assets/title-logo-approved-bm4kUAeK.webp",
+     "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520",
+     "bytes": 111868,
+     "width": 640,
+     "height": 563
+    },
+    "verdict": "PASS (BYTE_IDENTICAL)",
+    "reason": "승인 title/sword-rune-logo.webp 원본을 phase1/src/assets/title-logo-approved.webp로 추가해 빌드에 포함 — 런타임 currentSrc 다운로드 바이트 SHA-256·bytes·해상도 모두 승인 원본과 동일(1단계 유일한 실제 화면 교체 1종).",
+    "decision_owner": null
+   }
+  ],
+  "summary": {
+   "total": 5,
+   "pass_byte_identical": 2,
+   "diff_mismatch": 3,
+   "pass_elements": [
+    "lighthouse",
+    "logo"
+   ],
+   "diff_elements": [
+    "titleBg",
+    "hero",
+    "somi"
+   ]
+  },
+  "decision_items": [
+   "titleBg(.title-bg): 모형 승인본은 520×780 축소본, 런타임은 780×1170 게임 원본 — 목업 기준으로 맞출지(다운스케일 등록) 또는 게임 고해상 유지인지 결정 필요.",
+   "hero(.hero): 목업 축소본 211×360 vs 런타임 원본 246×420 — 동일 비율, 해상도만 다름.",
+   "somi(.somi): 목업 축소본 300×274 vs 런타임 원본 420×383 — 동일 비율, 해상도만 다름.",
+   "1단계 실제 화면 교체는 titleLogo 1종뿐이며, 나머지 4종은 기존 런타임 원본을 그대로 사용(변경 없음). 승인 목업과 바이트가 다른 3종을 \"승인대로 교체\"할 필요가 있는지 확정 필요."
+  ]
+ },
+ "integrity": {
+  "viewports_checked": 9,
+  "assets_checked": 45,
+  "mismatch": []
+ },
+ "rebuild_reproducibility": {
+  "snapshot_build": {
+   "inputs": "45-file snapshot(47 remote-matching source blobs) + 159 restored originals(SHA-256 159/159) + node_modules",
+   "command": "PATH=node22 npm run build (PATCH_VERSION unset, QA_BUILD unset)",
+   "result": "dist 170 files, 13,171,057 bytes — SHA-256 identical to original dist 170/170"
+  },
+  "full_repo_build": {
+   "inputs": "pinned commit tarball codeload.github.com/Tomi-Peter/sword-rune/tar.gz/0f084023 (517/517 files, Git blob SHA-1 517/517 match tree 0f084023) + prebuild restore of 159 originals from r134 gh-pages snapshot c88cf0b9 (SHA-256 159/159) + node_modules",
+   "command": "PATH=node22 npm run build (PATCH_VERSION unset, QA_BUILD unset; prebuild: node ../.github/ci/restore-assets.mjs --fetch ..)",
+   "result": "OK restored 159 originals (7488540 bytes), SHA-256 verified; tsc --noEmit 0; vite build; dist 170 files — SHA-256 identical to snapshot build dist 170/170"
+  }
+ }
+}
