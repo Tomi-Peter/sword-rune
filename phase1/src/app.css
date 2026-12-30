@@ -1103,18 +1103,6 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
    battleLeft bottom 92 + 46 + 9 + 46 = speed top 193; auto bottom 202. */
 /* 01/03/06 skill buttons: colour icon chip, name always visible,
    cooldown = translucent overlay + number above icon only. */
-#skill-basic .ic{background:radial-gradient(circle at 35% 30%,#ffd97a,#c97a1e 78%)}
-#skill-heal .ic{background:radial-gradient(circle at 35% 30%,#bff0d2,#2e7d4f 78%)}
-/* 01 potion: icon on top, count pill below, no label over the bottle */
-/* 05 attack order badges: smaller badge, no touching neighbours */
-.atbBadge{right:-3px;bottom:-3px;width:12px;height:12px;font-size:8.5px;border-width:1px}
-@
-@media (orientation:landscape) and (max-height:500px){
-  #battleLeft{gap:9px}
-  #battleBtns{gap:9px}
-  #autoHuntHud{bottom:calc(127px + env(safe-area-inset-bottom))}
-  #topRight{right:calc(14px + env(safe-area-inset-right))}
-}
 /* Loading failure state (existing behavior preserved): retry label class + #titleError message.
    Old title layout / animation rules removed — title design is the approved 468b2222 port (design-common-ui.css). */
 #titleStart.title-error{cursor:pointer}
@@ -1133,11 +1121,9 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
    Auto-hunt circle was clipped at the left screen edge and its label
    overflowed the 46px circle; pin left/right HUD to --sr-battle-edge
    (8px + safe-area) and fit the label inside the circle. */
-:root{--sr-battle-edge:8px}
 /* PR22 profile name inside plate: smaller name, clear top/bottom inner margins */
 /* PR22 single authority: profile + attack-order (duplicates removed above).
    Common tokens only; execution build must be regenerated from this source. */
-#atbTrack{position:relative;height:23px;margin-top:6px}
 /* ===== Structural authority block (PR #22 refactor) =====
    HUD left column is ONE relative flex layout: profile frame, then the
    attack-order panel directly below it. No fixed top coordinates for
