@@ -1,0 +1,668 @@
+{
+ "schema": "sword-rune-stage2-hold-githack-check-v1",
+ "checked_at": "2026-12-31 02:45:25",
+ "fixed_sha_url": "https://raw.githack.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/index.html",
+ "commit": "05c13a1bef0be5ee35d11bdbccd277f30a9fc0af",
+ "package": "stage2-8951ccda",
+ "viewports": {
+  "360x674": {
+   "ready": true,
+   "notice_handled": true,
+   "elapsed_s": 11.5,
+   "title": {
+    "btn": {
+     "w": 240,
+     "h": 44,
+     "off": 0,
+     "text": "모험 시작"
+    },
+    "logo": {
+     "nw": 640,
+     "nh": 563,
+     "complete": true
+    },
+    "logoDownload": {
+     "ok": true,
+     "status": 200,
+     "bytes": 111868,
+     "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+    }
+   },
+   "field": {
+    "hud": [
+     8,
+     6,
+     344,
+     83
+    ],
+    "profile": [
+     8,
+     6,
+     205,
+     83
+    ],
+    "currency": [
+     219,
+     6,
+     133,
+     34
+    ],
+    "minimap": [
+     275,
+     47,
+     76,
+     76
+    ],
+    "region": [
+     257,
+     126,
+     95,
+     44
+    ],
+    "nav": [
+     8,
+     610,
+     344,
+     58
+    ],
+    "obj": [
+     63,
+     548,
+     234,
+     44
+    ],
+    "navLabels": [
+     "도전",
+     "캐릭터",
+     "가방",
+     "동료",
+     "퀘스트",
+     "설정"
+    ],
+    "nameplate": "url(\"data:image/webp;base64,Uk",
+    "navArt": "url(\"data:image/webp;base64,Uk",
+    "gold": "30",
+    "lv": "Lv.1",
+    "entered": true,
+    "imgs": [
+     {
+      "c": "portrait",
+      "ok": true
+     },
+     {
+      "c": "portrait-frame b-loaded",
+      "ok": true
+     },
+     {
+      "c": "curIc b-loaded",
+      "ok": true
+     },
+     {
+      "c": "curIc b-loaded",
+      "ok": true
+     },
+     {
+      "c": "idleRewardIcon",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "navHeroIcon",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "head-icon",
+      "ok": false
+     }
+    ],
+    "heroPlate": {
+     "w": 35.2,
+     "h": 23.2
+    }
+   },
+   "challenge": {
+    "cls": "modal open challenge-modal",
+    "title": "도전",
+    "modal": [
+     8,
+     95,
+     344,
+     507
+    ],
+    "mheadH": 44,
+    "close": [
+     44,
+     44
+    ],
+    "cards": [
+     "시련의 탑",
+     "보스 러시",
+     "현상금",
+     "주간 레이드"
+    ]
+   },
+   "battle": {
+    "state": true,
+    "atb": [
+     8,
+     95,
+     148,
+     73
+    ],
+    "skills": [
+     "기본공격",
+     "회전 베기",
+     "룬 강타",
+     "새벽의 빛",
+     "물약"
+    ],
+    "next": "다음 차례: 토미"
+   },
+   "mapTitleAfterMinimap": "지도",
+   "warm_boss_forest_ent": {
+    "status": 200,
+    "len": 59940
+   },
+   "console_errors": [],
+   "bad_responses": [],
+   "operating_origin_requests": [],
+   "non_githack_requests": [
+    "https://cdn.carbonads.com/carbon.js",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.73.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.77.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2",
+    "https://cloudflareinsights.com/cdn-cgi/rum",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/bg-field-hd-Ct_QzRuf.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/comp-somi-Vx7LSxT-.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/hero-knight-f-v3RRuPIz.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/nav-character-approved-BzbFqEke.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/obj-lighthouse-D8FZAzCZ.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/prop-chest-moon-C-P4fjIH.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/title-logo-approved-bm4kUAeK.webp",
+    "https://srv.carbonads.net/ads/CEADPK3U.json",
+    "https://srv.carbonads.net/static/30242/bef3ad0a575bcdfb9330a5bfbf18c20cab876ad7",
+    "https://static.cloudflareinsights.com/beacon.min.js"
+   ],
+   "githack_file_requests": 118,
+   "failed_requests": [
+    {
+     "url": "https://srv.carbonads.net/static/30242/bef3ad0a575bcdfb9330a5bfbf18c20cab876ad7",
+     "err": "net::ERR_ABORTED"
+    }
+   ]
+  },
+  "390x844": {
+   "ready": true,
+   "notice_handled": true,
+   "elapsed_s": 11.3,
+   "title": {
+    "btn": {
+     "w": 240,
+     "h": 44,
+     "off": 0,
+     "text": "모험 시작"
+    },
+    "logo": {
+     "nw": 640,
+     "nh": 563,
+     "complete": true
+    },
+    "logoDownload": {
+     "ok": true,
+     "status": 200,
+     "bytes": 111868,
+     "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+    }
+   },
+   "field": {
+    "hud": [
+     8,
+     6,
+     374,
+     83
+    ],
+    "profile": [
+     8,
+     6,
+     224,
+     83
+    ],
+    "currency": [
+     238,
+     6,
+     144,
+     34
+    ],
+    "minimap": [
+     305,
+     47,
+     76,
+     76
+    ],
+    "region": [
+     287,
+     126,
+     95,
+     44
+    ],
+    "nav": [
+     8,
+     780,
+     374,
+     58
+    ],
+    "obj": [
+     63,
+     718,
+     264,
+     44
+    ],
+    "navLabels": [
+     "도전",
+     "캐릭터",
+     "가방",
+     "동료",
+     "퀘스트",
+     "설정"
+    ],
+    "nameplate": "url(\"data:image/webp;base64,Uk",
+    "navArt": "url(\"data:image/webp;base64,Uk",
+    "gold": "30",
+    "lv": "Lv.1",
+    "entered": true,
+    "imgs": [
+     {
+      "c": "portrait",
+      "ok": true
+     },
+     {
+      "c": "portrait-frame b-loaded",
+      "ok": true
+     },
+     {
+      "c": "curIc b-loaded",
+      "ok": true
+     },
+     {
+      "c": "curIc b-loaded",
+      "ok": true
+     },
+     {
+      "c": "idleRewardIcon",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "navHeroIcon",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "head-icon",
+      "ok": false
+     }
+    ],
+    "heroPlate": {
+     "w": 34,
+     "h": 21.4
+    }
+   },
+   "challenge": {
+    "cls": "modal open challenge-modal",
+    "title": "도전",
+    "modal": [
+     8,
+     95,
+     374,
+     677
+    ],
+    "mheadH": 44,
+    "close": [
+     44,
+     44
+    ],
+    "cards": [
+     "시련의 탑",
+     "보스 러시",
+     "현상금",
+     "주간 레이드"
+    ]
+   },
+   "battle": {
+    "state": true,
+    "atb": [
+     8,
+     95,
+     148,
+     73
+    ],
+    "skills": [
+     "기본공격",
+     "회전 베기",
+     "룬 강타",
+     "새벽의 빛",
+     "물약"
+    ],
+    "next": "다음 차례: 토미"
+   },
+   "mapTitleAfterMinimap": "지도",
+   "warm_boss_forest_ent": {
+    "status": 200,
+    "len": 59940
+   },
+   "console_errors": [],
+   "bad_responses": [],
+   "operating_origin_requests": [],
+   "non_githack_requests": [
+    "https://ad.doubleclick.net/ddm/trackimp/N5295.3091281BUYSELLADS/B34721851.453481133;dc_pre=CKuF9czX-5gDFe9CTAgd3ggpig;dc_trk_aid=650200766;dc_trk_cid=246706990;ord=179865274;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;gdpr=$;gdpr_consent=$;ltd=;dc_tdv=1",
+    "https://ad.doubleclick.net/ddm/trackimp/N5295.3091281BUYSELLADS/B34721851.453481133;dc_trk_aid=650200766;dc_trk_cid=246706990;ord=179865274;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;gdpr=$;gdpr_consent=$;ltd=;dc_tdv=1",
+    "https://cdn.carbonads.com/carbon.js",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.73.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.77.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2",
+    "https://cloudflareinsights.com/cdn-cgi/rum",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/bg-field-hd-Ct_QzRuf.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/comp-somi-Vx7LSxT-.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/hero-knight-f-v3RRuPIz.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/nav-character-approved-BzbFqEke.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/obj-lighthouse-D8FZAzCZ.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/prop-chest-moon-C-P4fjIH.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/title-logo-approved-bm4kUAeK.webp",
+    "https://srv.carbonads.net/ads/CEADPK3U.json",
+    "https://srv.carbonads.net/static/30242/3ecddb3996b17d3dd7b8e406a23c8d157d8921c5",
+    "https://srv.carbonads.net/static/30242/400c8e2093e72466a93a26b1de86feabbcd1a9e3",
+    "https://static.cloudflareinsights.com/beacon.min.js"
+   ],
+   "githack_file_requests": 118,
+   "failed_requests": []
+  },
+  "844x390": {
+   "ready": true,
+   "notice_handled": true,
+   "elapsed_s": 11.1,
+   "title": {
+    "btn": {
+     "w": 240,
+     "h": 44,
+     "off": -191.7,
+     "text": "모험 시작"
+    },
+    "logo": {
+     "nw": 640,
+     "nh": 563,
+     "complete": true
+    },
+    "logoDownload": {
+     "ok": true,
+     "status": 200,
+     "bytes": 111868,
+     "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+    }
+   },
+   "field": {
+    "hud": [
+     8,
+     6,
+     828,
+     83
+    ],
+    "profile": [
+     8,
+     6,
+     220,
+     83
+    ],
+    "currency": [
+     681,
+     6,
+     155,
+     34
+    ],
+    "minimap": [
+     772,
+     46,
+     62,
+     62
+    ],
+    "region": [
+     741,
+     111,
+     95,
+     44
+    ],
+    "nav": [
+     101,
+     326,
+     641,
+     58
+    ],
+    "obj": [
+     63,
+     264,
+     718,
+     44
+    ],
+    "navLabels": [
+     "도전",
+     "캐릭터",
+     "가방",
+     "동료",
+     "퀘스트",
+     "설정"
+    ],
+    "nameplate": "url(\"data:image/webp;base64,Uk",
+    "navArt": "url(\"data:image/webp;base64,Uk",
+    "gold": "30",
+    "lv": "Lv.1",
+    "entered": true,
+    "imgs": [
+     {
+      "c": "portrait",
+      "ok": true
+     },
+     {
+      "c": "portrait-frame b-loaded",
+      "ok": true
+     },
+     {
+      "c": "curIc b-loaded",
+      "ok": true
+     },
+     {
+      "c": "curIc b-loaded",
+      "ok": true
+     },
+     {
+      "c": "idleRewardIcon",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "navHeroIcon",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "b-loaded",
+      "ok": true
+     },
+     {
+      "c": "head-icon",
+      "ok": false
+     }
+    ],
+    "heroPlate": {
+     "w": 34,
+     "h": 21.4
+    }
+   },
+   "challenge": {
+    "cls": "modal open challenge-modal",
+    "title": "도전",
+    "modal": [
+     101,
+     95,
+     641,
+     225
+    ],
+    "mheadH": 44,
+    "close": [
+     44,
+     44
+    ],
+    "cards": [
+     "시련의 탑",
+     "보스 러시",
+     "현상금",
+     "주간 레이드"
+    ]
+   },
+   "battle": {
+    "state": true,
+    "atb": [
+     8,
+     80,
+     148,
+     73
+    ],
+    "skills": [
+     "기본공격",
+     "회전 베기",
+     "룬 강타",
+     "새벽의 빛",
+     "물약"
+    ],
+    "next": "다음 차례: 토미"
+   },
+   "mapTitleAfterMinimap": "지도",
+   "warm_boss_forest_ent": {
+    "status": 200,
+    "len": 59940
+   },
+   "console_errors": [],
+   "bad_responses": [],
+   "operating_origin_requests": [],
+   "non_githack_requests": [
+    "https://cdn.carbonads.com/carbon.js",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.73.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.77.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2",
+    "https://cloudflareinsights.com/cdn-cgi/rum",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/bg-field-hd-Ct_QzRuf.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/comp-somi-Vx7LSxT-.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/hero-knight-f-v3RRuPIz.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/nav-character-approved-BzbFqEke.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/obj-lighthouse-D8FZAzCZ.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/prop-chest-moon-C-P4fjIH.webp",
+    "https://raw.githubusercontent.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/assets/title-logo-approved-bm4kUAeK.webp",
+    "https://srv.carbonads.net/ads/CEADPK3U.json",
+    "https://srv.carbonads.net/static/30242/f2ee76d23c3ccf9e3c09cffedb656d4af208893f",
+    "https://static.cloudflareinsights.com/beacon.min.js"
+   ],
+   "githack_file_requests": 117,
+   "failed_requests": []
+  }
+ }
+}

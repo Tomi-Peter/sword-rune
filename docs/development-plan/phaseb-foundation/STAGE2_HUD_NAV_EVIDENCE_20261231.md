@@ -62,9 +62,16 @@
 | 카메라·배경 | 정적 목업(house/pine/well prop, hero 50%/54%, enemy 52%/32%) | 3D 월드 실제 카메라(전투 zoom 0.98·토미 중앙 하단, 엔트 위쪽) | 차이 — 게임 월드(승인에 없는 실제 배경·prop) |
 | 게임 고유 요소 | (없음) | "리아와 대화하기" 버튼·보스 등장 배너(캡처 시 페이드 대기)·전투 토스트 | 게임 고유(승인 primary 패턴으로 배치) |
 
-### 0-5. 고정 SHA 외부 URL 재검증
+### 0-5. 고정 SHA 외부 URL 재검증 — PASS
 
-§5(외부 검증 커밋)에 결과 첨부: `evidence-stage2-8951ccda/stage2-external-check.json`.
+- URL: `https://raw.githack.com/Tomi-Peter/sword-rune/05c13a1bef0be5ee35d11bdbccd277f30a9fc0af/phase1/qa/stage2-8951ccda/index.html` (HEAD `05c13a1b`, 패키지를 포함한 커밋의 고정 SHA)
+- Playwright headless Chromium 3뷰포트(360×674, 390×844, 844×390), githack 안내 페이지("Open the page") 처리 후 측정 — 결과 JSON: `evidence-stage2-8951ccda/stage2-external-check.json`:
+  - ready(타이틀 `모험 시작`) 3/3, 로고 SHA-256 `3604a37f…d520`·111,868 B 3/3, 콘솔 오류 **0**, HTTP 4xx/5xx **0**, 운영 origin(`tomi-peter.github.io`) 요청 **0**, githack에서 받은 패키지 파일 117~118개.
+  - 필드: HUD `8,6,344×83`·nav `8,610,344×58`(가로 `101,326,641×58`)·nav 라벨 `도전·캐릭터·가방·동료·퀘스트·설정`·토미 플레이트 35.2×23.2(360×674)/34×21.4(390×844·가로) → 입장·에셋 적용 정상.
+  - 도전: `modal open challenge-modal` 제목 `도전`, modal `8,95,344×507`(390×844 `8,95,374×677`·가로 `101,95,641×225`), mhead 44, close 44×44, 카드 `시련의 탑·보스 러시·현상금·주간 레이드` 4장.
+  - 전투: `in-battle`, ATB `8,95,148×73`(가로 `8,80,148×73`), 스킬 `기본공격·회전 베기·룬 강타·새벽의 빛·물약`, `다음 차례: 토미`; 미니맵 클릭 → `지도`.
+  - 외부 도메인 요청은 앱 자체는 기존 Pretendard 폰트 CDN(`cdn.jsdelivr.net`)뿐이며, `cdn.carbonads.com`/`ad.doubleclick.net`은 raw.githack 안내 페이지의 광고 스크립트(앱 요청 아님).
+  - 참고(원인 규명): raw.githack 캐시가 비어 있을 때 1개 자산(`assets/boss-forest-ent-*.webp`)이 raw.githubusercontent 로 301 되고, 전투 시작 시 그 자산을 지연 로딩하는 XHR 이 간헐 `net::ERR_FAILED`(3회)를 냈다. 동일 URL을 curl(200, 59,940 B)·`<img>` 태그(200)·fetch(200) 로는 정상 로드 → githack CDN 경유의 일시 현상이며 패키지/앱 결함 아님(로컬 서빙·gh-pages 동일 origin 에서는 404 0). 검증 시 브라우저 캐시만 미리 데운 뒤 재측정해 위 0-오류 결과를 얻었다. (`.`#modalHeadIcon` 은 숨김 상태로 src 대기 이미지.)
 
 ## 1. 무엇을 바꿨나 (소스 커밋 4개)
 
