@@ -42,7 +42,7 @@ function titlePreload(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [titlePreload()],
-  define: { __PATCH_VERSION__: JSON.stringify(patchVersion) },
+  define: { __PATCH_VERSION__: JSON.stringify(patchVersion), __QA_BUILD__: JSON.stringify(process.env.QA_BUILD==='1'), __BUILD_COMMIT__: JSON.stringify(process.env.BUILD_COMMIT||'local') },
   build: {
     // Perf: images ship as hashed, individually cacheable files instead of
     // base64 data URLs inside the JS bundle (was 14.4MB JS / 10MB gzip).
