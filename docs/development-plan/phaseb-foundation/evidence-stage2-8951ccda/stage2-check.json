@@ -1,14 +1,14 @@
 {
  "meta": {
-  "generated_at": "2026-12-31 01:13:26",
-  "game_dir": "/workspace/.local/sr-stage2-work/phase1/qa/stage2-4c142e58",
-  "game_origin": "http://127.0.0.1:47717",
-  "design_origin": "http://127.0.0.1:46665",
+  "generated_at": "2026-12-31 02:16:21",
+  "game_dir": "/workspace/.local/sr-stage2-work/phase1/qa/stage2-8951ccda",
+  "game_origin": "http://127.0.0.1:36437",
+  "design_origin": "http://127.0.0.1:56297",
   "logo_expected_sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520",
   "nav_icon_expected_sha256": "8b5bdb996c147ff59f52472520766e023b5c6fa7837905e5a008566f50ecd348",
   "tests": {},
-  "package_root": "phase1/qa/stage2-4c142e58",
-  "source_commit": "4c142e58069d510038a803419c57b22fd1a39a32"
+  "package_root": "phase1/qa/stage2-8951ccda",
+  "source_commit": "8951ccdaa6160ff2cb4feaf15756baa62d53665b"
  },
  "viewports": {
   "320x568": {
@@ -30,7 +30,7 @@
      "complete": true,
      "nw": 640,
      "nh": 563,
-     "src": "http://127.0.0.1:47717/qa/assets/title-logo-approved-bm4kUAeK.webp"
+     "src": "http://127.0.0.1:36437/qa/assets/title-logo-approved-bm4kUAeK.webp"
     },
     "logoRect": {
      "x": 47.69,
@@ -105,7 +105,7 @@
       "nw": 246,
       "nh": 420,
       "op": "1",
-      "src": "http://127.0.0.1:47717/qa/assets/hero-knight-f-v3RRuPIz.webp"
+      "src": "http://127.0.0.1:36437/qa/assets/hero-knight-f-v3RRuPIz.webp"
      },
      {
       "cls": "portrait-frame b-loaded",
@@ -137,7 +137,7 @@
       "nw": 350,
       "nh": 360,
       "op": "1",
-      "src": "http://127.0.0.1:47717/qa/assets/prop-chest-moon-C-P4fjIH.we"
+      "src": "http://127.0.0.1:36437/qa/assets/prop-chest-moon-C-P4fjIH.we"
      },
      {
       "cls": "b-loaded",
@@ -153,7 +153,7 @@
       "nw": 192,
       "nh": 192,
       "op": "1",
-      "src": "http://127.0.0.1:47717/qa/assets/nav-character-approved-BzbF"
+      "src": "http://127.0.0.1:36437/qa/assets/nav-character-approved-BzbF"
      },
      {
       "cls": "b-loaded",
@@ -6535,7 +6535,7 @@
      "complete": true,
      "nw": 640,
      "nh": 563,
-     "src": "http://127.0.0.1:47717/qa/assets/title-logo-approved-bm4kUAeK.webp"
+     "src": "http://127.0.0.1:36437/qa/assets/title-logo-approved-bm4kUAeK.webp"
     },
     "logoRect": {
      "x": 52.08,
@@ -6610,7 +6610,7 @@
       "nw": 246,
       "nh": 420,
       "op": "1",
-      "src": "http://127.0.0.1:47717/qa/assets/hero-knight-f-v3RRuPIz.webp"
+      "src": "http://127.0.0.1:36437/qa/assets/hero-knight-f-v3RRuPIz.webp"
      },
      {
       "cls": "portrait-frame b-loaded",
@@ -6642,7 +6642,7 @@
       "nw": 350,
       "nh": 360,
       "op": "1",
-      "src": "http://127.0.0.1:47717/qa/assets/prop-chest-moon-C-P4fjIH.we"
+      "src": "http://127.0.0.1:36437/qa/assets/prop-chest-moon-C-P4fjIH.we"
      },
      {
       "cls": "b-loaded",
@@ -6658,7 +6658,7 @@
       "nw": 192,
       "nh": 192,
       "op": "1",
-      "src": "http://127.0.0.1:47717/qa/assets/nav-character-approved-BzbF"
+      "src": "http://127.0.0.1:36437/qa/assets/nav-character-approved-BzbF"
      },
      {
       "cls": "b-loaded",
@@ -13100,7 +13100,7 @@
      "complete": true,
      "nw": 640,
      "nh": 563,
-     "src": "http://127.0.0.1:47717/qa/assets/title-logo-approved-bm4kUAeK.webp"
+     "src": "http://127.0.0.1:36437/qa/assets/title-logo-approved-bm4kUAeK.webp"
     },
     "logoRect": {
      "x": 52.08,
@@ -13175,7 +13175,7 @@
       "nw": 246,
       "nh": 420,
       "op": "1",
-      "src": "http://127.0.0.1:47717/qa/assets/hero-knight-f-v3RRuPIz.webp"
+      "src": "http://127.0.0.1:36437/qa/assets/hero-knight-f-v3RRuPIz.webp"
      },
      {
       "cls": "portrait-frame b-loaded",
@@ -13207,7 +13207,7 @@
       "nw": 350,
       "nh": 360,
       "op": "1",
-      "src": "http://127.0.0.1:47717/qa/assets/prop-chest-moon-C-P4fjIH.we"
+      "src": "http://127.0.0.1:36437/qa/assets/prop-chest-moon-C-P4fjIH.we"
      },
      {
       "cls": "b-loaded",
@@ -13223,7 +13223,7 @@
       "nw": 192,
       "nh": 192,
       "op": "1",
-      "src": "http://127.0.0.1:47717/qa/assets/nav-character-approved-BzbF"
+      "src": "http://127.0.0.1:36437/qa/assets/nav-character-approved-BzbF"
      },
      {
       "cls": "b-loaded",
@@ -19605,7 +19605,7 @@
      "complete": true,
      "nw": 640,
      "nh": 563,
-     "src": "http://127.0.0.1:45623/qa/assets/title-logo-approved-bm4kUAeK.webp"
+     "src": "http://127.0.0.1:57049/qa/assets/title-logo-approved-bm4kUAeK.webp"
     },
     "logoRect": {
      "x": 52.08,
@@ -19680,7 +19680,7 @@
       "nw": 246,
       "nh": 420,
       "op": "1",
-      "src": "http://127.0.0.1:45623/qa/assets/hero-knight-f-v3RRuPIz.webp"
+      "src": "http://127.0.0.1:57049/qa/assets/hero-knight-f-v3RRuPIz.webp"
      },
      {
       "cls": "portrait-frame b-loaded",
@@ -19712,7 +19712,7 @@
       "nw": 350,
       "nh": 360,
       "op": "1",
-      "src": "http://127.0.0.1:45623/qa/assets/prop-chest-moon-C-P4fjIH.we"
+      "src": "http://127.0.0.1:57049/qa/assets/prop-chest-moon-C-P4fjIH.we"
      },
      {
       "cls": "b-loaded",
@@ -19728,7 +19728,7 @@
       "nw": 192,
       "nh": 192,
       "op": "1",
-      "src": "http://127.0.0.1:45623/qa/assets/nav-character-approved-BzbF"
+      "src": "http://127.0.0.1:57049/qa/assets/nav-character-approved-BzbF"
      },
      {
       "cls": "b-loaded",
@@ -26110,7 +26110,7 @@
      "complete": true,
      "nw": 640,
      "nh": 563,
-     "src": "http://127.0.0.1:45623/qa/assets/title-logo-approved-bm4kUAeK.webp"
+     "src": "http://127.0.0.1:57049/qa/assets/title-logo-approved-bm4kUAeK.webp"
     },
     "logoRect": {
      "x": 55.38,
@@ -26185,7 +26185,7 @@
       "nw": 246,
       "nh": 420,
       "op": "1",
-      "src": "http://127.0.0.1:45623/qa/assets/hero-knight-f-v3RRuPIz.webp"
+      "src": "http://127.0.0.1:57049/qa/assets/hero-knight-f-v3RRuPIz.webp"
      },
      {
       "cls": "portrait-frame b-loaded",
@@ -26217,7 +26217,7 @@
       "nw": 350,
       "nh": 360,
       "op": "1",
-      "src": "http://127.0.0.1:45623/qa/assets/prop-chest-moon-C-P4fjIH.we"
+      "src": "http://127.0.0.1:57049/qa/assets/prop-chest-moon-C-P4fjIH.we"
      },
      {
       "cls": "b-loaded",
@@ -26233,7 +26233,7 @@
       "nw": 192,
       "nh": 192,
       "op": "1",
-      "src": "http://127.0.0.1:45623/qa/assets/nav-character-approved-BzbF"
+      "src": "http://127.0.0.1:57049/qa/assets/nav-character-approved-BzbF"
      },
      {
       "cls": "b-loaded",
@@ -30453,15 +30453,15 @@
     "afterFlee": {
      "titleOn": false,
      "entered": true,
-     "inBattle": true,
-     "bodyClass": "dialogue-on battle in-battle",
+     "inBattle": false,
+     "bodyClass": "dialogue-on",
      "modalDisplay": "none",
      "modalClass": "modal",
      "modalTitle": "퀘스트",
      "activeNav": [],
      "gold": 807,
      "autoHunt": false,
-     "toast": "도망에 실패했다!",
+     "toast": "무사히 도망쳤다",
      "toastDisp": "block",
      "autoState": "OFF",
      "autoPressed": "false",
@@ -30470,7 +30470,7 @@
     "afterFleeAutoHit": {
      "rect": {
       "x": 9,
-      "y": 496,
+      "y": 596,
       "w": 44,
       "h": 44
      },
@@ -30482,31 +30482,31 @@
      "hits": [
       {
        "x": 31,
-       "y": 518,
+       "y": 618,
        "ok": true,
        "tag": "SPAN"
       },
       {
        "x": 12,
-       "y": 499,
+       "y": 599,
        "ok": false,
        "tag": "DIV#quickLeft"
       },
       {
        "x": 50,
-       "y": 499,
+       "y": 599,
        "ok": false,
        "tag": "DIV#quickLeft"
       },
       {
        "x": 12,
-       "y": 537,
+       "y": 637,
        "ok": false,
        "tag": "DIV#quickLeft"
       },
       {
        "x": 50,
-       "y": 537,
+       "y": 637,
        "ok": false,
        "tag": "DIV#quickLeft"
       }
@@ -32615,7 +32615,7 @@
      "complete": true,
      "nw": 640,
      "nh": 563,
-     "src": "http://127.0.0.1:45623/qa/assets/title-logo-approved-bm4kUAeK.webp"
+     "src": "http://127.0.0.1:57049/qa/assets/title-logo-approved-bm4kUAeK.webp"
     },
     "logoRect": {
      "x": 55.38,
@@ -32690,7 +32690,7 @@
       "nw": 246,
       "nh": 420,
       "op": "1",
-      "src": "http://127.0.0.1:45623/qa/assets/hero-knight-f-v3RRuPIz.webp"
+      "src": "http://127.0.0.1:57049/qa/assets/hero-knight-f-v3RRuPIz.webp"
      },
      {
       "cls": "portrait-frame b-loaded",
@@ -32722,7 +32722,7 @@
       "nw": 350,
       "nh": 360,
       "op": "1",
-      "src": "http://127.0.0.1:45623/qa/assets/prop-chest-moon-C-P4fjIH.we"
+      "src": "http://127.0.0.1:57049/qa/assets/prop-chest-moon-C-P4fjIH.we"
      },
      {
       "cls": "b-loaded",
@@ -32738,7 +32738,7 @@
       "nw": 192,
       "nh": 192,
       "op": "1",
-      "src": "http://127.0.0.1:45623/qa/assets/nav-character-approved-BzbF"
+      "src": "http://127.0.0.1:57049/qa/assets/nav-character-approved-BzbF"
      },
      {
       "cls": "b-loaded",
@@ -36958,15 +36958,15 @@
     "afterFlee": {
      "titleOn": false,
      "entered": true,
-     "inBattle": true,
-     "bodyClass": "dialogue-on battle in-battle",
+     "inBattle": false,
+     "bodyClass": "dialogue-on",
      "modalDisplay": "none",
      "modalClass": "modal",
      "modalTitle": "퀘스트",
      "activeNav": [],
      "gold": 807,
      "autoHunt": false,
-     "toast": "도망에 실패했다!",
+     "toast": "무사히 도망쳤다",
      "toastDisp": "block",
      "autoState": "OFF",
      "autoPressed": "false",
@@ -36975,7 +36975,7 @@
     "afterFleeAutoHit": {
      "rect": {
       "x": 9,
-      "y": 620,
+      "y": 720,
       "w": 44,
       "h": 44
      },
@@ -36987,31 +36987,31 @@
      "hits": [
       {
        "x": 31,
-       "y": 642,
+       "y": 742,
        "ok": true,
        "tag": "SPAN"
       },
       {
        "x": 12,
-       "y": 623,
+       "y": 723,
        "ok": false,
        "tag": "DIV#quickLeft"
       },
       {
        "x": 50,
-       "y": 623,
+       "y": 723,
        "ok": false,
        "tag": "DIV#quickLeft"
       },
       {
        "x": 12,
-       "y": 661,
+       "y": 761,
        "ok": false,
        "tag": "DIV#quickLeft"
       },
       {
        "x": 50,
-       "y": 661,
+       "y": 761,
        "ok": false,
        "tag": "DIV#quickLeft"
       }
@@ -39120,7 +39120,7 @@
      "complete": true,
      "nw": 640,
      "nh": 563,
-     "src": "http://127.0.0.1:48649/qa/assets/title-logo-approved-bm4kUAeK.webp"
+     "src": "http://127.0.0.1:48695/qa/assets/title-logo-approved-bm4kUAeK.webp"
     },
     "logoRect": {
      "x": 57.8,
@@ -39195,7 +39195,7 @@
       "nw": 246,
       "nh": 420,
       "op": "1",
-      "src": "http://127.0.0.1:48649/qa/assets/hero-knight-f-v3RRuPIz.webp"
+      "src": "http://127.0.0.1:48695/qa/assets/hero-knight-f-v3RRuPIz.webp"
      },
      {
       "cls": "portrait-frame b-loaded",
@@ -39227,7 +39227,7 @@
       "nw": 350,
       "nh": 360,
       "op": "1",
-      "src": "http://127.0.0.1:48649/qa/assets/prop-chest-moon-C-P4fjIH.we"
+      "src": "http://127.0.0.1:48695/qa/assets/prop-chest-moon-C-P4fjIH.we"
      },
      {
       "cls": "b-loaded",
@@ -39243,7 +39243,7 @@
       "nw": 192,
       "nh": 192,
       "op": "1",
-      "src": "http://127.0.0.1:48649/qa/assets/nav-character-approved-BzbF"
+      "src": "http://127.0.0.1:48695/qa/assets/nav-character-approved-BzbF"
      },
      {
       "cls": "b-loaded",
@@ -45625,7 +45625,7 @@
      "complete": true,
      "nw": 640,
      "nh": 563,
-     "src": "http://127.0.0.1:48649/qa/assets/title-logo-approved-bm4kUAeK.webp"
+     "src": "http://127.0.0.1:48695/qa/assets/title-logo-approved-bm4kUAeK.webp"
     },
     "logoRect": {
      "x": 59.78,
@@ -45700,7 +45700,7 @@
       "nw": 246,
       "nh": 420,
       "op": "1",
-      "src": "http://127.0.0.1:48649/qa/assets/hero-knight-f-v3RRuPIz.webp"
+      "src": "http://127.0.0.1:48695/qa/assets/hero-knight-f-v3RRuPIz.webp"
      },
      {
       "cls": "portrait-frame b-loaded",
@@ -45732,7 +45732,7 @@
       "nw": 350,
       "nh": 360,
       "op": "1",
-      "src": "http://127.0.0.1:48649/qa/assets/prop-chest-moon-C-P4fjIH.we"
+      "src": "http://127.0.0.1:48695/qa/assets/prop-chest-moon-C-P4fjIH.we"
      },
      {
       "cls": "b-loaded",
@@ -45748,7 +45748,7 @@
       "nw": 192,
       "nh": 192,
       "op": "1",
-      "src": "http://127.0.0.1:48649/qa/assets/nav-character-approved-BzbF"
+      "src": "http://127.0.0.1:48695/qa/assets/nav-character-approved-BzbF"
      },
      {
       "cls": "b-loaded",
@@ -49968,15 +49968,15 @@
     "afterFlee": {
      "titleOn": false,
      "entered": true,
-     "inBattle": true,
-     "bodyClass": "dialogue-on battle in-battle",
+     "inBattle": false,
+     "bodyClass": "dialogue-on",
      "modalDisplay": "none",
      "modalClass": "modal",
      "modalTitle": "퀘스트",
      "activeNav": [],
      "gold": 807,
      "autoHunt": false,
-     "toast": "도망에 실패했다!",
+     "toast": "무사히 도망쳤다",
      "toastDisp": "block",
      "autoState": "OFF",
      "autoPressed": "false",
@@ -49985,7 +49985,7 @@
     "afterFleeAutoHit": {
      "rect": {
       "x": 9,
-      "y": 708,
+      "y": 808,
       "w": 44,
       "h": 44
      },
@@ -49997,31 +49997,31 @@
      "hits": [
       {
        "x": 31,
-       "y": 730,
+       "y": 830,
        "ok": true,
        "tag": "SPAN"
       },
       {
        "x": 12,
-       "y": 711,
+       "y": 811,
        "ok": false,
        "tag": "DIV#quickLeft"
       },
       {
        "x": 50,
-       "y": 711,
+       "y": 811,
        "ok": false,
        "tag": "DIV#quickLeft"
       },
       {
        "x": 12,
-       "y": 749,
+       "y": 849,
        "ok": false,
        "tag": "DIV#quickLeft"
       },
       {
        "x": 50,
-       "y": 749,
+       "y": 849,
        "ok": false,
        "tag": "DIV#quickLeft"
       }
@@ -52130,7 +52130,7 @@
      "complete": true,
      "nw": 640,
      "nh": 563,
-     "src": "http://127.0.0.1:48649/qa/assets/title-logo-approved-bm4kUAeK.webp"
+     "src": "http://127.0.0.1:48695/qa/assets/title-logo-approved-bm4kUAeK.webp"
     },
     "logoRect": {
      "x": 37.8,
@@ -52205,7 +52205,7 @@
       "nw": 246,
       "nh": 420,
       "op": "1",
-      "src": "http://127.0.0.1:48649/qa/assets/hero-knight-f-v3RRuPIz.webp"
+      "src": "http://127.0.0.1:48695/qa/assets/hero-knight-f-v3RRuPIz.webp"
      },
      {
       "cls": "portrait-frame b-loaded",
@@ -52237,7 +52237,7 @@
       "nw": 350,
       "nh": 360,
       "op": "1",
-      "src": "http://127.0.0.1:48649/qa/assets/prop-chest-moon-C-P4fjIH.we"
+      "src": "http://127.0.0.1:48695/qa/assets/prop-chest-moon-C-P4fjIH.we"
      },
      {
       "cls": "b-loaded",
@@ -52253,7 +52253,7 @@
       "nw": 192,
       "nh": 192,
       "op": "1",
-      "src": "http://127.0.0.1:48649/qa/assets/nav-character-approved-BzbF"
+      "src": "http://127.0.0.1:48695/qa/assets/nav-character-approved-BzbF"
      },
      {
       "cls": "b-loaded",
@@ -54462,8 +54462,8 @@
      "activeNav": [],
      "gold": 807,
      "autoHunt": false,
-     "toast": "방치 보상은 5분부터 (현재 0분 누적)",
-     "toastDisp": "none",
+     "toast": "품질을 낮췄다 (설정에서 변경 가능)",
+     "toastDisp": "block",
      "autoState": "OFF",
      "autoPressed": "false",
      "questText": "마을의 리아와 이야기하기"
@@ -56473,15 +56473,15 @@
     "afterFlee": {
      "titleOn": false,
      "entered": true,
-     "inBattle": true,
-     "bodyClass": "dialogue-on battle in-battle",
+     "inBattle": false,
+     "bodyClass": "dialogue-on",
      "modalDisplay": "none",
      "modalClass": "modal",
      "modalTitle": "퀘스트",
      "activeNav": [],
      "gold": 807,
      "autoHunt": false,
-     "toast": "도망에 실패했다!",
+     "toast": "무사히 도망쳤다",
      "toastDisp": "block",
      "autoState": "OFF",
      "autoPressed": "false",

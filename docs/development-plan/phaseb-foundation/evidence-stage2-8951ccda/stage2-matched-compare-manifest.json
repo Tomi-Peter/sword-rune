@@ -1,0 +1,72 @@
+[
+ {
+  "file": "stage2-matched-field-320x568.png",
+  "w": 320,
+  "h": 568,
+  "left": "/workspace/.local/sr-stage2-qa/shots2/320x568-ref-field.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/320x568-matched-field.png"
+ },
+ {
+  "file": "stage2-matched-field-360x674.png",
+  "w": 360,
+  "h": 674,
+  "left": "/workspace/.local/sr-stage2-qa/shots2/360x674-ref-field.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x674-matched-field.png"
+ },
+ {
+  "file": "stage2-matched-field-360x730.png",
+  "w": 360,
+  "h": 730,
+  "left": "/workspace/.local/sr-stage2-qa/shots2/360x730-ref-field.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x730-matched-field.png"
+ },
+ {
+  "file": "stage2-matched-field-390x844.png",
+  "w": 390,
+  "h": 844,
+  "left": "/workspace/.local/sr-stage2-qa/shots2/390x844-ref-field.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/390x844-matched-field.png"
+ },
+ {
+  "file": "stage2-matched-field-844x390.png",
+  "w": 844,
+  "h": 390,
+  "left": "/workspace/.local/sr-stage2-qa/shots2/844x390-ref-field.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/844x390-matched-field.png"
+ },
+ {
+  "file": "stage2-matched-battle-320x568.png",
+  "w": 320,
+  "h": 568,
+  "left": "/workspace/.local/sr-stage2-qa/shots2/320x568-ref-battle.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/320x568-matched-battle.png"
+ },
+ {
+  "file": "stage2-matched-battle-360x674.png",
+  "w": 360,
+  "h": 674,
+  "left": "/workspace/.local/sr-stage2-qa/shots2/360x674-ref-battle.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x674-matched-battle.png"
+ },
+ {
+  "file": "stage2-matched-battle-360x730.png",
+  "w": 360,
+  "h": 730,
+  "left": "/workspace/.local/sr-stage2-qa/shots2/360x730-ref-battle.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/360x730-matched-battle.png"
+ },
+ {
+  "file": "stage2-matched-battle-390x844.png",
+  "w": 390,
+  "h": 844,
+  "left": "/workspace/.local/sr-stage2-qa/shots2/390x844-ref-battle.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/390x844-matched-battle.png"
+ },
+ {
+  "file": "stage2-matched-battle-844x390.png",
+  "w": 844,
+  "h": 390,
+  "left": "/workspace/.local/sr-stage2-qa/shots2/844x390-ref-battle.png",
+  "right": "/workspace/.local/sr-stage2-qa/shots2/844x390-matched-battle.png"
+ }
+]

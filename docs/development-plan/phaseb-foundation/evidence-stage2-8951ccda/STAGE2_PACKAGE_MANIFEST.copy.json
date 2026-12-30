@@ -1,23 +1,28 @@
 {
- "schema": "sword-rune-stage2-4c142e58-package-manifest-v1",
- "stage": "2 — HUD·하단 6탭·공통 모달 (승인 468b2222)",
+ "schema": "sword-rune-stage2-8951ccda-package-manifest-v1",
+ "stage": "2 — HUD·하단 6탭·공통 모달 + 승인 이름표·HP 바 (승인 468b2222)",
  "branch": "feature/ui-stage2-hud-nav-20261231",
  "base_commit": "e12a3ee9507d6649c0f6d9eb77d4b498fd899481",
- "source_commit": "4c142e58069d510038a803419c57b22fd1a39a32",
- "source_commit_prev": "067ef5ea31dd8bf9c4655a981a4cc52c622cb9b7",
- "package_root": "phase1/qa/stage2-4c142e58",
+ "source_commit": "8951ccdaa6160ff2cb4feaf15756baa62d53665b",
+ "source_commits": [
+  "067ef5ea31dd8bf9c4655a981a4cc52c622cb9b7",
+  "4c142e58069d510038a803419c57b22fd1a39a32",
+  "516995b2a6aca6927cc6a3e6221439423b7aa832",
+  "8951ccdaa6160ff2cb4feaf15756baa62d53665b"
+ ],
+ "package_root": "phase1/qa/stage2-8951ccda",
  "build": {
   "command": "PATH=node22 npm run build (tsc --noEmit && vite build; PATCH_VERSION unset, QA_BUILD unset, BUILD_COMMIT unset)",
   "node": "v22.24.0",
   "vite": "5.4.21",
   "warnings": 0,
-  "reproducibility": "같은 소스 2회 빌드 dist 171파일 SHA-256 전부 동일. dist/index.html 원문 그대로(운영 <base> 없음)."
+  "reproducibility": "같은 소스 2회 빌드 dist 171파일 SHA-256 전부 동일(빌드 재현성). dist/index.html 원문 그대로(운영 <base> 없음)."
  },
  "summary": {
   "total_files": 206,
-  "total_bytes": 38275437,
+  "total_bytes": 38279344,
   "dist_files_total": 169,
-  "dist_bytes_total": 11212997,
+  "dist_bytes_total": 11216077,
   "assets_files": 164,
   "assets_b_files": 35,
   "assets_b_extra_files": 33,
@@ -32,21 +37,24 @@
   "전투 HUD(.atb/.round 스킬)",
   "공통 모달 셸(.modal/.mhead/.close/.body)",
   "공통 버튼·탭 44 hit/32 surface 패턴",
-  "CSS 4층 중복 정리(app-base/app/common-ui 구)"
+  "CSS 4층 중복 정리(app-base/app/common-ui 구)",
+  "HOLD 보완: 승인 .actor .name/.hp 월드 이름표·HP 바(NamePlate/drawHpBar/drawHeroHpBar)",
+  "HOLD 보완: 필드 이름표 bounding box 겹침 방지(layoutFieldLabels)"
  ],
  "preserved_not_redesigned": [
   "가방 bag2 본문(3단계)",
   "캐릭터 heroG3 본문(3단계)",
   "동료·퀘스트·출석·설정 본문(3단계)",
   "지도 팝업/지역 이동 개편(범위 밖)",
-  "타이틀(1단계 e12a3ee 그대로)"
+  "타이틀(1단계 e12a3ee 그대로)",
+  "게임 로직·세이브·밸런스·월드(변경 없음)"
  ],
  "files": [
   {
    "path": "README.md",
-   "bytes": 8820,
-   "sha256": "94532528cdc11707882f69f55e3a43b1d425fe94626b174d36ad7742fbdb041d",
-   "git_blob_sha1": "cac8a2e018b4780957b488b4c61173f8c0868d55",
+   "bytes": 9647,
+   "sha256": "2e338df760bc6784d7eb888037626b5deeb0a7edec7f17cddc08b4186eb6f85f",
+   "git_blob_sha1": "0f5b242d4288af12b8602de16cf8cb8fa710a826",
    "source": "package README (문서)"
   },
   {
@@ -1261,10 +1269,10 @@
    "source": "phase1/dist/assets (vite 해시 산출물)"
   },
   {
-   "path": "assets/index-BVpV1kpL.js",
-   "bytes": 1953504,
-   "sha256": "8e8fe231101bb44a4e3dd38679a3d2c1acee63024a71c88f40ba5279c39cb7cf",
-   "git_blob_sha1": "afc5a32fffff368b9ebabfbfa0a167c89f095890",
+   "path": "assets/index-BK4SYBY5.js",
+   "bytes": 1956584,
+   "sha256": "b32d7c899ac53933e542dca62a93a0b43b6b7351e98aad854b993da084348d9c",
+   "git_blob_sha1": "3ca04e8e53a6c33921b3a0a79693e7cbf845ed83",
    "source": "phase1/dist/assets (vite 해시 산출물)"
   },
   {
@@ -1452,8 +1460,8 @@
   {
    "path": "index.html",
    "bytes": 9837,
-   "sha256": "d0f1d93f3ae55ea39ed50bc47a1882c631c5d0d70e9a66fc6391439a1be9f5bb",
-   "git_blob_sha1": "2a9baceebc7de6121d6d91ebf4febb21b8fafdda",
+   "sha256": "cd552c49842717ea91aad7775dfcacaf39213110069b3c2b8e7134904950c36f",
+   "git_blob_sha1": "9403d277674e8e50aea81b7446f0dfd5748e65cc",
    "source": "phase1/dist/index.html"
   },
   {
