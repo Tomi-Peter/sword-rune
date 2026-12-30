@@ -211,6 +211,22 @@ export function applyBAssetDom(): void {
     const data = bAssetData(key);
     if (data && document.documentElement.style.getPropertyValue(cssVar) !== `url("${data}")`) document.documentElement.style.setProperty(cssVar, `url("${data}")`);
   }
+  // Stage 2: approved .sr-ui HUD/menu border-image art (468b2222 common-ui.css
+  // reads --nameplate / --nav-art from the .sr-ui root).
+  const shellVars: Record<string, string> = {
+    '--nameplate': 'hud-component:character_nameplate',
+    '--nav-art': 'hud-component:nav_bar',
+  };
+  const shells = document.querySelectorAll<HTMLElement>('.sr-ui');
+  if (shells.length) {
+    for (const [cssVar, key] of Object.entries(shellVars)) {
+      const data = bAssetData(key);
+      if (!data) continue;
+      for (const el of shells) {
+        if (el.style.getPropertyValue(cssVar) !== `url("${data}")`) el.style.setProperty(cssVar, `url("${data}")`);
+      }
+    }
+  }
 }
 
 // The registered bag set has 25 equipment illustrations. Existing item IDs,

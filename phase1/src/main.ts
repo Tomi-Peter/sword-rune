@@ -42,6 +42,10 @@ import bgField from '../../assets/bg-field-hd.webp?url';
 // Stage 1: approved title logo (468b2222 title/sword-rune-logo.webp, sha256 3604a37f…d520, 111,868 bytes).
 // Raw bytes are bundled as an emitted asset (?url) and assigned to #titleLogo at module load below.
 import titleLogoApproved from './assets/title-logo-approved.webp?url';
+// Stage 2: approved nav character icon (468b2222 bag-icon/helmet_steel_round.webp,
+// sha256 8b5bdb99…d348, 30,026 bytes) — exact approved bytes, bundled so the
+// entry gate does not wait for the core (bag) pack.
+import navCharacterApproved from './assets/nav-character-approved.webp?url';
 import { skillAtlas } from './skill-atlas';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
 import bgDesert from '../../assets/bg-desert-crop-hd.webp?url';
@@ -214,6 +218,8 @@ import propChestMoon from '../../assets/prop-chest-moon.webp?url';
     titleBg: bgField, titleHero: heroKnight,
     titleLighthouse: objLighthouse, titleSomi: compSomi,
     titleLogo: titleLogoApproved,
+    navHeroIcon: navCharacterApproved,
+    idleRewardIcon: propChestMoon,
   };
   for (const [id, url] of Object.entries(art)) {
     const img = document.getElementById(id) as HTMLImageElement | null;
@@ -2044,7 +2050,7 @@ class GameScene extends Phaser.Scene {
     // with background downloads (31s at 4Mbps). Placeholders are
     // transparent (opacity:0), never white boxes.
     void loadHudLitePack().then(() => {
-      this.refreshPotionBtn(); this.refreshHud();
+      this.refreshPotionBtn(); this.refreshHud(); syncShellVars();
     });
     finishTitleReady();
     if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
@@ -2158,6 +2164,25 @@ class GameScene extends Phaser.Scene {
     const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
     if (reward.minutes < 5) { this.maybeOpenAttendance(); return; }
     this.attendanceQueued = true;
+    this.showIdleRewardDialog();
+  }
+  // Stage 2: right round HUD button (방치 보상) opens the same settlement
+  // dialog on demand. Same guards/token as the automatic path, so a second
+  // tap after claiming yields nothing (idleSince reset → 0분 누적).
+  openIdleReward(): void {
+    if (document.body.classList.contains('title-on')) return;
+    if (this.modalOpen()) { this.hideModal(); }
+    if ((this.save.pendingOfflineHunt || this.save.autoHunt) && this.offlinePendingMs >= 5 * 60000) {
+      this.showOfflineHuntSettlement();
+      return;
+    }
+    const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
+    if (reward.minutes < 5) { this.toast(`방치 보상은 5분부터 (현재 ${reward.minutes}분 누적)`); return; }
+    this.showIdleRewardDialog();
+  }
+  showIdleRewardDialog(): void {
+    const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
+    if (reward.minutes < 5) return;
     const hours = Math.floor(reward.minutes / 60), mins = reward.minutes % 60;
     this.showModal('방치 보상 정산', `
       <p>자리를 비운 동안 등대지기들이 초원을 지켰다.<br>
@@ -2166,7 +2191,7 @@ class GameScene extends Phaser.Scene {
         <span>골드 <b>+${reward.gold}</b></span><span>경험치 <b>+${reward.exp}</b></span>
         <span>룬 정수 <b>+${reward.essence}</b></span><span>레벨 <b>${this.save.level}</b></span>
       </div>
-      <div class="row"><button class="bigBtn" id="idleClaim">보상 받기</button></div>`, 'dialog');
+      <div class="row"><button class="btn primary" id="idleClaim">보상 받기</button></div>`, 'dialog');
     const claimToken = this.save.idleSince;
     $('idleClaim').onclick = () => {
       if (this.save.idleSince !== claimToken) { this.hideModal(); this.toast('이미 정산된 보상이다'); return; }
@@ -2524,7 +2549,7 @@ class GameScene extends Phaser.Scene {
     const cd = Math.max(0, Math.ceil((this.potionCooldownUntil - Date.now()) / 1000));
     const pUrl = bPotionIconUrl(id);
     const pIcon = pUrl.length > 200 ? `<img src="${pUrl}" data-b-asset="potion:${id}" alt="" draggable="false">` : this.potionIconSvg(id);
-    b.innerHTML = `<span class="ic potionQuickIc">${pIcon}</span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
+    b.innerHTML = `<span class="ic potionQuickIc">${pIcon}</span><span class="nm">물약</span><span class="mp mp-cost">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
     const pImg = b.querySelector<HTMLImageElement>('.potionQuickIc img');
     if (pImg) pImg.onerror = () => { pImg.outerHTML = this.potionIconSvg(id); };
     b.disabled = this.potionCount(id) <= 0;
@@ -2540,15 +2565,9 @@ class GameScene extends Phaser.Scene {
     $('hpFill').style.clipPath = `inset(0 ${100 - hpPct}% 0 0)`;
     $('mpFill').style.clipPath = `inset(0 ${100 - mpPct}% 0 0)`;
     $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
-    // Currency icons are built once and never recreated: refreshHud used to
-    // rebuild innerHTML every call, destroying the decoded <img> nodes so
-    // the new ones sat at opacity:0 (no .b-loaded) until re-decode — the
-    // recurring gold/essence disappearance. Update amount text only.
-    const pill = $('goldPill');
-    if (!pill.querySelector('.curIc')) {
-      pill.innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" data-b-asset="hud-icon:gold_coin" alt=""><span id="goldAmt"></span></span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" data-b-asset="hud-icon:essence_gem" alt=""><span id="essenceAmt"></span></span>`;
-      applyBAssetDom();
-    }
+    // Stage 2: currency (.currency > .money ×2) is static markup with the
+    // approved hud-icon assets (data-b-asset → applyBAssetDom); only the
+    // amount text is updated so decoded <img> nodes are never recreated.
     $('goldAmt').textContent = this.save.gold.toLocaleString();
     $('essenceAmt').textContent = Math.floor(this.save.essence).toLocaleString();
     const q = this.save.quest;
@@ -2626,6 +2645,7 @@ class GameScene extends Phaser.Scene {
   // QA-032: 'panel' = full-height management menu, 'dialog' = short
   // content-height result/confirm popup (never full screen).
   showModal(title: string, html: string, kind: 'panel' | 'dialog' = 'panel'): void {
+    syncShellVars();
     this.clearAttendanceTimer();
     if (!['방치 보상 정산', '오프라인 자동사냥 정산', '매일 출석'].includes(title)) this.attendanceQueued = false;
     this.offlineSettlementOpen = false; // QA-042: only the settlement dialog sets this
@@ -2635,11 +2655,16 @@ class GameScene extends Phaser.Scene {
     const body = $('modalBody');
     const samePanel = kind === 'panel' && this.modalOpen() && $('modalTitle').textContent === title;
     const prevScroll = samePanel ? body.scrollTop : 0;
-    $('modal').classList.remove('mapModal');
+    const modal = $('modal');
+    modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'party-modal', 'quest-modal', 'settings-modal');
     $('modalTitle').textContent = title;
     $('modalHead').style.display = '';
+    const headIcon = document.getElementById('modalHeadIcon') as HTMLImageElement | null;
+    if (headIcon) {
+      const iconUrl = title === '도전' ? bHudIconUrl('nav_adventure') : '';
+      if (iconUrl) { headIcon.src = iconUrl; headIcon.hidden = false; } else { headIcon.hidden = true; headIcon.removeAttribute('src'); }
+    }
     body.innerHTML = html;
-    const modal = $('modal');
     modal.classList.toggle('modal-dialog', kind === 'dialog');
     modal.style.display = 'flex'; modal.classList.add('open'); // B-03 toast placement key
     body.scrollTop = prevScroll;
@@ -2667,8 +2692,7 @@ class GameScene extends Phaser.Scene {
     this.openNav = null;
     $('modal').style.display = 'none'; $('modal').classList.remove('open');
     this.hideItemSheet();
-    document.querySelectorAll('.navBtn').forEach(b =>
-      b.classList.toggle('active', (b as HTMLElement).dataset.nav === 'explore'));
+    document.querySelectorAll('.navBtn').forEach(b => b.classList.remove('active'));
     // QA-035: a battle result that waited behind this menu shows now.
     if (this.pendingResult && !this.inBattle) {
       const pending = this.pendingResult; this.pendingResult = null;
@@ -2692,8 +2716,14 @@ class GameScene extends Phaser.Scene {
   syncAutoHuntHud(): void {
     this.autoBattle = this.save.autoBattle ?? true;
     const b = document.getElementById('autoHuntHud');
-    if (b) { b.textContent = `자동사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}`;
-      b.classList.toggle('on', this.save.autoHunt); b.setAttribute('aria-pressed', String(this.save.autoHunt)); }
+    if (b) {
+      const on = !!this.save.autoHunt;
+      const st = b.querySelector('.hud-auto-state');
+      if (st) st.textContent = on ? 'ON' : 'OFF';
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', `자동사냥 ${on ? 'ON' : 'OFF'}`);
+    }
   }
   toggleAutoHunt(): void {
     // B-01: auto-hunt (field) and battle auto are separate; turning
@@ -3122,12 +3152,13 @@ class GameScene extends Phaser.Scene {
         performance.mark('sr:entry-hud-ok');
         if (!ok) { setTitleError(); return; }
         const imgs = [...document.querySelectorAll<HTMLImageElement>(
-          '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
+          '#profile img[data-b-asset], #currency img[data-b-asset], #nav img')];
         await Promise.all(imgs.map(i => i.decode().catch(() => undefined)));
         performance.mark('sr:entry-decoded');
         const w = window as unknown as { __srEntered?: boolean };
         w.__srEntered = true;
         window.dispatchEvent(new Event('sr:entered'));
+        syncShellVars();
         sfx.ensure(); sfx.startBgm(); sfx.quest();
         title.classList.add('hide'); document.body.classList.remove('title-on');
         this.game.loop.wake();
@@ -3136,8 +3167,11 @@ class GameScene extends Phaser.Scene {
         window.setTimeout(() => this.checkIdleSettlement(), 650);
       };
     }
-    const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); }; }
+    const openMap = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); };
+    const mm = document.getElementById('minimapWrap'); if (mm) { mm.onclick = openMap; }
+    const rl = document.getElementById('regionLabel'); if (rl) rl.onclick = openMap;
     const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => { sfx.ensure(); this.toggleAutoHunt(); };
+    const idleBtn = document.getElementById('idleRewardBtn'); if (idleBtn) idleBtn.onclick = () => { sfx.ensure(); this.openIdleReward(); };
     this.syncAutoHuntHud();
     $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.closeModal(); };
     window.addEventListener('keydown', (e) => {
@@ -3152,10 +3186,10 @@ class GameScene extends Phaser.Scene {
       (btn as HTMLButtonElement).onclick = () => {
         sfx.ensure(); sfx.tone(520, 0.08, 'sine', 0.06);
         const nav = (btn as HTMLElement).dataset.nav;
-        if (nav !== 'explore' && this.openNav === nav && this.modalOpen()) { this.hideModal(); return; }
-        this.openNav = nav === 'explore' ? null : (nav ?? null);
+        if (this.openNav === nav && this.modalOpen()) { this.hideModal(); return; }
+        this.openNav = nav ?? null;
         document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b === btn));
-        if (nav === 'explore') this.hideModal();
+        if (nav === 'challenge') this.showChallengePanel();
         else if (nav === 'hero') this.showHeroPanel();
         else if (nav === 'bag') { void loadBAssetPack('core').then(() => applyBAssetDom()); this.showBagPanel(); }
         else if (nav === 'party') this.showPartyPanel();
@@ -3178,24 +3212,28 @@ class GameScene extends Phaser.Scene {
     this.rebuildSkillButtons();
   }
   rebuildSkillButtons(): void {
+    // Stage 2: approved round action buttons (.round / .round.potion) with
+    // .nm name, .mp-cost badge and the existing .cd cooldown overlay.
     const wrap = $('battleBtns');
     wrap.innerHTML = '';
     const basic = document.createElement('button');
-    basic.className = 'skillBtn'; basic.id = 'skill-basic';
+    basic.type = 'button'; basic.className = 'round skillBtn'; basic.id = 'skill-basic';
+    basic.setAttribute('aria-label', '기본공격');
     basic.innerHTML = `<span class="ic">${this.skillIconSvg('basic')}</span><span class="nm">기본공격</span>`;
     basic.onclick = () => this.queueSkill('basic');
     wrap.appendChild(basic);
     for (const sk of this.equippedSkills()) {
       const b = document.createElement('button');
-      b.className = 'skillBtn'; b.id = `skill-${sk.id}`;
+      b.type = 'button'; b.className = 'round skillBtn'; b.id = `skill-${sk.id}`;
+      b.setAttribute('aria-label', `${sk.name} MP ${sk.mp}`);
       const idx = SKILLS.filter(k => k.classId === this.save.classId).indexOf(sk);
       const png = this.skillIconPng('active', idx, sk.id);
-      b.innerHTML = `<span class="ic">${png ? `<img class="skillPng" src="${png}" alt="" draggable="false">` : this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
+      b.innerHTML = `<span class="ic">${png ? `<img class="skillPng" src="${png}" alt="" draggable="false">` : this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp mp-cost">MP ${sk.mp}</span><span class="cd"></span>`;
       b.onclick = () => this.queueSkill(sk.id);
       wrap.appendChild(b);
     }
     const pot = document.createElement('button');
-    pot.className = 'skillBtn potionBtn'; pot.id = 'potionBtn';
+    pot.type = 'button'; pot.className = 'round potion skillBtn potionBtn'; pot.id = 'potionBtn';
     pot.onclick = () => this.usePotion(this.bestHpPotionId());
     wrap.appendChild(pot);
     this.refreshPotionBtn();
@@ -3728,7 +3766,7 @@ class GameScene extends Phaser.Scene {
         }).join('');
       const px = Math.min(93, Math.max(7, (this.hero.x / WORLD_W) * 100)), py = Math.min(94, Math.max(6, ((this.hero.y - region.y0) / rh) * 100));
       const deg = (this.heroAngle * 180) / Math.PI + 90;
-      mapHtml = `<div class="mapWrap region" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
+      mapHtml = `<div class="mapWrap regMap" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
         <canvas id="regionMap" width="1560" height="${Math.round(1560 * rh / WORLD_W)}"></canvas>${markers}
         <span class="mapEntrance" style="left:${(region.entrance.x / WORLD_W) * 100}%;top:${((region.entrance.y - region.y0) / rh) * 100}%" aria-label="지역 입구">⌂</span>
         <span class="mapPlayer" style="left:${px}%;top:${py}%" aria-label="현재 위치">
@@ -3858,6 +3896,9 @@ class GameScene extends Phaser.Scene {
     });
     const eb = document.getElementById('endlessBtn');
     if (eb) eb.onclick = () => this.startDungeon(0, true);
+    this.bindEndgameButtons();
+  }
+  bindEndgameButtons(): void {
     const bind = (id: string, fn: () => void) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
     bind('towerBtn', () => this.startTower());
     bind('towerSweepBtn', () => this.sweepTower());
@@ -3865,6 +3906,53 @@ class GameScene extends Phaser.Scene {
     bind('bountyDailyBtn', () => this.startBounty('daily'));
     bind('bountyWeeklyBtn', () => this.startBounty('weekly'));
     bind('raidBtn', () => this.startRaid());
+  }
+  // Stage 2: 하단 `도전` 탭 — 승인 challenge-modal 셸(.challenge-card 4장)에
+  // 기존 엔드게임 4콘텐츠(시련의 탑 · 보스 러시 · 현상금 · 주간 레이드)를
+  // 그대로 연결한다. 버튼 id/핸들러는 showQuestPanel 과 동일(bindEndgameButtons).
+  showChallengePanel(): void {
+    this.setNavActive('challenge');
+    this.syncEndgameResets();
+    const towerOk = !!this.save.clearedBosses.plateau && this.save.level >= 80;
+    const rushOk = !!this.save.clearedBosses.citadel && this.save.level >= 100;
+    const raidOk = !!this.save.clearedBosses.temple;
+    const t = this.save.tower!, r = this.save.bossRush!, b = this.save.bounty!;
+    const nextFloor = Math.min(50, t.highest + 1);
+    const tagHtml = (open: boolean) => `<span class="tag ${open ? 'blue' : ''}">${open ? '확인' : '잠김'}</span>`;
+    const card = (name: string, desc: string, icon: string, open: boolean, actions: string) => `
+      <article class="card challenge-card">
+        <img src="${icon}" alt="" draggable="false">
+        <div class="challenge-copy">
+          <div class="challenge-heading"><h3>${name}</h3>${tagHtml(open)}</div>
+          <div class="small">${desc}</div>
+        </div>
+        <div class="challenge-actions">${actions}</div>
+      </article>`;
+    const towerDesc = towerOk
+      ? `별빛 고원 보스 처치 · Lv.80<br>이번 주 ${t.highest}층 · 최고 ${t.best}층 · 다음 ${nextFloor}층 권장 Lv.${towerRecLevel(nextFloor)}`
+      : '별빛 고원 보스 처치 + Lv.80 필요';
+    const rushDesc = rushOk
+      ? `신규 보스 5연전 · ${r.cleared ? `이번 주 완주${r.bestMs ? ` · 최고 ${(r.bestMs / 1000).toFixed(1)}초` : ''}` : '이번 주 미완주'}`
+      : '달빛 성채 보스 처치 + Lv.100 필요';
+    const bountyDesc = `일일 ${b.dailyDone ? '완료 ✓' : '정예 x3'} · 주간 ${b.weeklyDone ? '완료 ✓' : '보스 변종 (접두사 2개)'}`;
+    const raidDesc = raidOk
+      ? `태초신의 그림자 아스텔 Lv.200 · 권장 전투력 520,000+<br>${this.save.raid!.cleared ? '이번 주 클리어 ✓' : '이번 주 미클리어 · 초월신 장비 확정'}`
+      : '태초의 신전 보스 처치 필요';
+    const html = [
+      card('시련의 탑', towerDesc, objLighthouse, towerOk,
+        `<button type="button" class="btn primary" id="towerBtn" ${towerOk ? '' : 'disabled'}>도전</button>`
+        + `<button type="button" class="btn navy" id="towerSweepBtn" ${towerOk && t.best > 10 ? '' : 'disabled'}>소탕</button>`),
+      card('보스 러시', rushDesc, bossAbyss, rushOk,
+        `<button type="button" class="btn primary" id="rushBtn" ${rushOk ? '' : 'disabled'}>시작</button>`),
+      card('현상금', bountyDesc, bHudIconUrl('nav_quests'), true,
+        `<button type="button" class="btn primary" id="bountyDailyBtn" ${b.dailyDone ? 'disabled' : ''}>일일</button>`
+        + `<button type="button" class="btn navy" id="bountyWeeklyBtn" ${b.weeklyDone ? 'disabled' : ''}>주간</button>`),
+      card('주간 레이드', raidDesc, bossForestEnt, raidOk,
+        `<button type="button" class="btn primary" id="raidBtn" ${raidOk && !this.save.raid!.cleared ? '' : 'disabled'}>도전</button>`),
+    ].join('');
+    this.showModal('도전', html);
+    $('modal').classList.add('challenge-modal');
+    this.bindEndgameButtons();
   }
   startDungeon(diff = 0, endless = false): void {
     if (this.battleLocked('던전 입장')) return;
@@ -4177,7 +4265,7 @@ class GameScene extends Phaser.Scene {
       }).join('');
       const stat = (label: string, value: string) =>
         `<div class="stat"><div class="lab">${label}</div><div class="val">${value}</div></div>`;
-      body = `<div class="card profile">
+      body = `<div class="card heroProfile">
           <div class="heroBox"><img src="${portraits[this.save.classId]}" alt="토미 전신"></div>
           <div><span class="pname2">토미</span><span class="pjob">${this.className()}</span><span class="plv">Lv.${this.save.level}</span>
             <div class="ppow">전투력 <b>${fmtNum(combatPower(s))}</b></div>
@@ -5477,7 +5565,7 @@ class GameScene extends Phaser.Scene {
     this.pet.setVisible(false);
     this.cooldowns = {}; this.acting = false;
     this.heroStatsCache = this.stats();
-    $('battleUi').style.display = 'block'; document.body.classList.add('in-battle');
+    document.body.classList.add('in-battle');
     $('questChip').style.display = 'none';
     $('interactBtn').style.display = 'none';
     this.heroAnimState = ''; this.heroAnim('idle');
@@ -5588,7 +5676,7 @@ class GameScene extends Phaser.Scene {
     const sx = view.width / window.innerWidth;
     const sy = view.height / Math.max(1, window.innerHeight);
     const boxes: Array<{ x: number; y: number; w: number; h: number }> = [];
-    for (const id of ['profile', 'atbWrap', 'topRight', 'battleBtns', 'battleLeft', 'nav']) {
+    for (const id of ['profile', 'atbWrap', 'currency', 'minimapWrap', 'regionLabel', 'battleBtns', 'quickLeft', 'quickRight', 'nav']) {
       const el = document.getElementById(id);
       if (!el) continue;
       const r = el.getBoundingClientRect();
@@ -6255,8 +6343,8 @@ class GameScene extends Phaser.Scene {
     this.foes = []; this.inBattle = false; this.acting = false;
     this.refreshFollowers(); // QA-034: field sprites rebuilt once from saved party
     this.pet.setVisible(this.petVisible());
-    $('battleUi').style.display = 'none'; document.body.classList.remove('in-battle');
-    $('questChip').style.display = 'block';
+    document.body.classList.remove('in-battle');
+    $('questChip').style.display = '';
     this.cameras.main.zoomTo(1, 450);
     this.cameras.main.setFollowOffset(0, 0);
   }
@@ -6846,6 +6934,16 @@ function viewportSize(): { width: number; height: number } {
     height: Math.max(1, Math.round(vv?.height ?? window.innerHeight)),
   };
 }
+// Stage 2: approved shell reads --modal-top / --atb-top from the live HUD
+// height (preview.js: max(82, hud.bottom + 6)); recomputed on resize/entry.
+function syncShellVars(): void {
+  const shell = document.getElementById('shell'); if (!shell) return;
+  const hud = shell.querySelector('.hud'); if (!hud) return;
+  const bottom = Math.ceil(hud.getBoundingClientRect().bottom - shell.getBoundingClientRect().top);
+  shell.style.setProperty('--modal-top', `${Math.max(82, bottom + 6)}px`);
+  shell.style.setProperty('--atb-top', `${Math.max(82, bottom + 6)}px`);
+  shell.style.setProperty('--fps-top', `${bottom + (document.body.classList.contains('in-battle') ? 80 : 8)}px`);
+}
 function gameSize(): { width: number; height: number } {
   const vp = viewportSize();
   const aspect = vp.width / vp.height;
@@ -6860,7 +6958,7 @@ async function boot(): Promise<void> {
     // Kick essential HUD decode immediately on pack arrival, in parallel
     // with Phaser preload/create; the entry gate then reuses the result.
     const imgs = [...document.querySelectorAll<HTMLImageElement>(
-      '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
+      '#profile img[data-b-asset], #currency img[data-b-asset], #nav img')];
     performance.mark('sr:essential-decode-kick');
     void Promise.all([...new Map(imgs.map(i => [i.src, i])).values()]
       .map(i => i.decode().catch(() => undefined)))
@@ -6900,6 +6998,10 @@ async function boot(): Promise<void> {
   window.addEventListener('resize', applyResize);
   window.addEventListener('orientationchange', applyResize);
   window.visualViewport?.addEventListener('resize', applyResize);
+  syncShellVars();
+  window.addEventListener('resize', syncShellVars);
+  window.addEventListener('orientationchange', syncShellVars);
+  document.fonts?.ready.then(() => syncShellVars()).catch(() => undefined);
 }
 // PWA: service worker (offline) + install prompt
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
