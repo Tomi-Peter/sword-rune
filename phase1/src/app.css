@@ -1,15 +1,4 @@
 /* Sword & Rune app CSS: formerly 64 inline <style> blocks after the body markup, consolidated in original cascade order (after character-g3.css and common-ui.css). Single source; do not add inline styles to index.html. */
-/* r98 title design: no feature chips, stronger logo/CTA */
-#titleLogo{margin-bottom:18px}
-#titleLogo h1{font-size:clamp(52px,15vw,84px);text-shadow:0 4px 0 #7a4d12,0 10px 34px rgba(0,0,0,.75),0 0 42px rgba(255,196,64,.45)}
-#titleLogo .sub{font-size:clamp(19px,5.4vw,27px);letter-spacing:9px;text-indent:9px}
-#titleStart{font-size:21px;padding:16px 58px;border-radius:999px;letter-spacing:3px;
-  background:linear-gradient(180deg,#ffe9a8,#f2b63c 55%,#d98a1d);color:#4a2c05;
-  box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 34px rgba(255,190,60,.5),inset 0 2px 0 #fff8dd;
-  animation:titlePulse 1.8s ease-in-out infinite}
-@keyframes titlePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-#titleHint{margin-top:14px;font-size:13.5px;line-height:1.55;color:#f5ecd2;text-shadow:0 2px 8px #000}
-#titleBg{filter:saturate(1.12) contrast(1.05)}
 /* H01-H07 battle HUD candidate */
 #atbWrap{width:min(148px,40vw);padding:3px 6px 2px}
 
@@ -228,111 +217,12 @@ body.battle #fpsMeter{bottom:calc(242px + env(safe-area-inset-bottom))}
   #itemSheet{height:min(300px,calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
   #dialogue{height:min(220px,calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 }
-/* r95 title / game-intro screen: layered key art from existing original
-   assets (field, rune lighthouse, hero, Somi), logo first, feature chips,
-   one clear start CTA. Reference pattern: mobile RPG title screens put
-   key art + logo + single CTA; no menu clutter, nothing overlaps text. */
-#titleScreen{overflow:hidden;padding:0 20px calc(26px + env(safe-area-inset-bottom));
-  background:linear-gradient(#9fd4e8 0%,#cfe8c9 34%,#3d6b45 72%,#12241a 100%)}
-#titleBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  object-position:50% 62%;filter:saturate(1.08) brightness(1.04)}
-.titleShade{position:absolute;inset:0;pointer-events:none;background:
-  linear-gradient(rgba(16,38,52,.34),transparent 30%,transparent 52%,rgba(8,22,16,.38) 76%,rgba(6,16,12,.86)),
-  radial-gradient(90% 55% at 50% 30%,rgba(255,240,190,.28),transparent 70%)}
-.titleGlow{position:absolute;right:2%;top:30%;width:46vw;height:46vw;max-width:300px;max-height:300px;
-  border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(120,240,225,.42),rgba(120,240,225,.12) 45%,transparent 70%)}
-#titleLighthouse{position:absolute;right:3%;bottom:21%;height:min(38dvh,340px);
-  filter:drop-shadow(0 14px 16px rgba(0,0,0,.45));pointer-events:none}
-#titleHero{position:absolute;left:4%;bottom:19.5%;height:min(40dvh,360px);
-  filter:drop-shadow(0 16px 14px rgba(0,0,0,.5));pointer-events:none;
-  animation:titleFloat 3.6s ease-in-out infinite}
-#titleSomi{position:absolute;left:34%;bottom:18.5%;height:min(15dvh,128px);
-  filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));pointer-events:none;
-  animation:titleFloat 3.6s ease-in-out .7s infinite}
-@keyframes titleFloat{50%{transform:translateY(-7px)}}
-@media (prefers-reduced-motion:reduce){#titleHero,#titleSomi,.titleRunes span{animation:none}}
-.titleRunes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.titleRunes span{position:absolute;width:7px;height:7px;transform:rotate(45deg);
-  background:#aef3e6;box-shadow:0 0 12px #5fe8d2,0 0 3px #fff;opacity:.85;
-  animation:titleRise 6s linear infinite}
-.titleRunes span:nth-child(1){left:12%;bottom:24%;animation-delay:0s}
-.titleRunes span:nth-child(2){left:24%;bottom:18%;animation-delay:1.4s;width:5px;height:5px}
-.titleRunes span:nth-child(3){left:46%;bottom:26%;animation-delay:2.6s}
-.titleRunes span:nth-child(4){left:60%;bottom:20%;animation-delay:.8s;width:5px;height:5px}
-.titleRunes span:nth-child(5){left:74%;bottom:30%;animation-delay:3.4s}
-.titleRunes span:nth-child(6){left:86%;bottom:22%;animation-delay:1.9s;width:5px;height:5px}
-.titleRunes span:nth-child(7){left:36%;bottom:34%;animation-delay:4.4s;width:4px;height:4px}
-.titleRunes span:nth-child(8){left:66%;bottom:38%;animation-delay:5s;width:4px;height:4px}
-@keyframes titleRise{0%{transform:translateY(0) rotate(45deg);opacity:0}
-  18%{opacity:.9}100%{transform:translateY(-34dvh) rotate(225deg);opacity:0}}
-#titleLogo{position:relative;z-index:2;margin-bottom:auto;
-  padding-top:calc(34px + env(safe-area-inset-top))}
-#titleLogo .over{font-size:12px;letter-spacing:6px;color:#ffe9b0}
-#titleLogo h1{letter-spacing:2px;font-size:clamp(48px,15vw,72px);letter-spacing:6px;margin-top:4px;
-  background:linear-gradient(#fffbe9 18%,#ffe9a8 52%,#e8a33d 88%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 3px 0 rgba(122,77,13,.9)) drop-shadow(0 10px 22px rgba(0,0,0,.65))}
-.titleDivider{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
-.titleDivider i{display:block;width:64px;height:2px;
-  background:linear-gradient(90deg,transparent,#ffd97a)}
-.titleDivider i:last-child{background:linear-gradient(90deg,#ffd97a,transparent)}
-.titleDivider b{color:#8ff0dd;font-size:11px;text-shadow:0 0 10px #5fe8d2}
-#titleLogo .sub{font-size:19px;letter-spacing:7px;margin-top:7px;color:#eaffef;
-  text-shadow:0 2px 10px rgba(0,0,0,.8)}
-#titleFeatures{position:relative;z-index:2;display:flex;gap:6px;justify-content:center;
-  flex-wrap:wrap;margin-bottom:14px;max-width:96vw}
-#titleFeatures span{font-size:12px;font-weight:var(--sr-weight-hud);color:#fff7dd;letter-spacing:.5px;
-  background:rgba(14,34,28,.62);border:1.5px solid rgba(255,217,122,.75);
-  border-radius:999px;padding:5px 11px;backdrop-filter:blur(3px);
-  box-shadow:0 4px 12px rgba(0,0,0,.35)}
-#titleStart{position:relative;z-index:2;width:min(320px,86vw);height:58px;min-height:58px;
-  font-size:21px;letter-spacing:3px;border-radius:29px;
-  background:linear-gradient(#ffc95e,#e8890c 58%,#c96a08);
-  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.55),
-  0 0 0 2px rgba(122,77,13,.65),0 0 26px rgba(255,190,70,.35)}
-#titleHint{position:relative;z-index:2;margin-top:12px;font-size:13.5px;line-height:1.5;
-  color:#f2f8ec}
-@media (max-height:700px){
-  #titleLogo{padding-top:calc(16px + env(safe-area-inset-top))}
-  #titleLogo h1{letter-spacing:2px;font-size:clamp(40px,12vw,54px)}
-  #titleLogo .sub{font-size:16px}
-  #titleHero{height:34dvh;bottom:22%}
-  #titleLighthouse{height:32dvh;bottom:23%}
-  #titleSomi{height:12dvh;bottom:21%}
-  #titleFeatures{margin-bottom:10px}
-  #titleStart{height:52px;min-height:52px;font-size:19px}
-  #titleHint{font-size:12.5px;margin-top:9px}
-}
-@media (orientation:landscape) and (max-height:500px){
-  #titleScreen{padding:0 24px calc(14px + env(safe-area-inset-bottom))}
-  #titleLogo{padding-top:calc(10px + env(safe-area-inset-top))}
-  #titleLogo .over{font-size:10px}
-  #titleLogo h1{letter-spacing:2px;font-size:42px}
-  #titleLogo .sub{font-size:14px;margin-top:4px}
-  .titleDivider{margin-top:4px}
-  #titleHero{left:16%;height:52dvh;bottom:20%}
-  #titleLighthouse{right:14%;height:50dvh;bottom:21%}
-  #titleSomi{left:38%;height:20dvh;bottom:19%}
-  .titleGlow{right:12%;top:22%}
-  #titleFeatures{margin-bottom:8px}
-  #titleFeatures span{font-size:11px;padding:4px 9px}
-  #titleStart{height:48px;min-height:48px;font-size:18px;width:min(280px,60vw)}
-  #titleHint{display:none}
-}
 /* r95 menu window height = 80% of screen; r102 reduced to 70% at user request, still fixed so it
    never jumps by tab/state; short dialogs stay content-fit. Centered in
    the area above the bottom nav (r92 rule). */
 #modal:not(.modal-dialog){height:70dvh;max-height:70dvh}
 @media (orientation:landscape) and (max-height:500px){
   #modal:not(.modal-dialog){height:70dvh;max-height:70dvh}
-}
-@media (max-width:340px){
-  #titleFeatures{gap:4px}
-  #titleFeatures span{font-size:11px;padding:4px 8px}
-  #titleHero{bottom:25%}
-  #titleLighthouse{bottom:26%}
-  #titleSomi{bottom:24%}
 }
 /* r96 dialogue = short content-fit dialog (was fixed 240px tall with empty
    space); toast above dialogue/modal; quest chip never under dialogue/nav. */
@@ -1511,41 +1401,12 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
   #autoHuntHud{bottom:calc(127px + env(safe-area-inset-bottom))}
   #topRight{right:calc(14px + env(safe-area-inset-right))}
 }
-/* Title improvement candidate: loading state, gold logo, patch version,
-   CSS-only ambient animation (no GIF; existing art untouched). */
-#titleLogo{padding:18px 26px 14px;border-radius:28px;
-  background:radial-gradient(120% 130% at 50% 0%,rgba(20,36,64,.42),rgba(10,22,38,.18) 55%,transparent 78%)}
-#titleLogo h1{
-  background:linear-gradient(100deg,#fffde0 0%,#fff3a6 30%,#ffd94d 52%,#fff8c9 64%,#ffcf3f 85%,#fff3a6 100%);
-  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  
-  filter:brightness(1.45) saturate(1.25) drop-shadow(2px 0 0 rgba(90,52,4,.9)) drop-shadow(-2px 0 0 rgba(90,52,4,.9)) drop-shadow(0 2px 0 rgba(90,52,4,.9)) drop-shadow(0 -2px 0 rgba(90,52,4,.9)) drop-shadow(0 8px 18px rgba(0,0,0,.72)) drop-shadow(0 0 26px rgba(255,190,60,.55));
-  animation:titleGoldShine 3.2s ease-in-out infinite}
-@keyframes titleGoldShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-#titleStart{--load-pct:0%}
-#titleStart:disabled{cursor:wait;opacity:.92;animation:none;color:#5b3a08;
-  background:linear-gradient(90deg,#ffe9a8 var(--load-pct),rgba(255,233,168,.45) var(--load-pct)),
-             linear-gradient(180deg,#f7d98a,#d9a441)}
-#titleStart.title-error{cursor:pointer;background:linear-gradient(180deg,#ffd9a8,#e08a3c)}
+/* Loading failure state (existing behavior preserved): retry label class + #titleError message.
+   Old title layout / animation rules removed — title design is the approved 468b2222 port (design-common-ui.css). */
+#titleStart.title-error{cursor:pointer}
+#titleScreen .title-actions .btn.title-error::before{background:linear-gradient(180deg,#ffd9a8,#e08a3c)}
 #titleError{position:relative;z-index:2;margin-top:10px;max-width:86vw;padding:8px 14px;border-radius:12px;
   background:rgba(60,18,10,.78);color:#ffe3c2;font-size:13px;font-weight:var(--sr-weight-hud);text-align:center;line-height:1.45}
-#titleVersion{position:absolute;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;
-  font-size:11px;line-height:1;color:rgba(255,244,214,.92);text-shadow:0 1px 4px rgba(0,0,0,.85);
-  font-weight:var(--sr-weight-hud);letter-spacing:.4px;pointer-events:none}
-/* Ambient animation: hero/Somi idle bob, lighthouse rune glow, particles,
-   slow background drift. Transform/opacity/filter only (compositor-friendly). */
-#titleBg{animation:titleBgDrift 18s ease-in-out infinite alternate;will-change:transform}
-@keyframes titleBgDrift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.09) translateY(-1.2%)}}
-#titleHero{animation:titleIdle 3.4s ease-in-out infinite}
-#titleSomi{animation:titleIdle 2.8s ease-in-out .6s infinite}
-@keyframes titleIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-#titleLighthouse{animation:titleLighthouseGlow 3.6s ease-in-out infinite}
-@keyframes titleLighthouseGlow{0%,100%{filter:drop-shadow(0 14px 16px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(120,240,225,.25))}
-  50%{filter:drop-shadow(0 14px 16px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(120,240,225,.75))}}
-.titleGlow{animation:titleGlowPulse 3.6s ease-in-out infinite}
-@keyframes titleGlowPulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
-@media (prefers-reduced-motion:reduce){
-  #titleBg,#titleHero,#titleSomi,#titleLighthouse,.titleGlow,#titleLogo h1{animation:none}}
 /* Real-device overlap fix: install prompt below top HUD; quest chip above POI labels */
 #installBtn{top:calc(146px + env(safe-area-inset-top));z-index:18;padding:3px}
 #interactBtn{bottom:calc(172px + env(safe-area-inset-bottom))}

@@ -3,6 +3,7 @@ import './app-base.css';
 import './character-g3.css';
 import './common-ui.css';
 import './app.css';
+import './design-common-ui.css';
 import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
 // Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
 // idle after title ready / on first skill-panel open, not in the boot bundle.
@@ -38,6 +39,9 @@ const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
 const fmtTextNums = (t: string): string => t.replace(/\d{4,}/g, m => Number(m).toLocaleString('ko-KR'));
 
 import bgField from '../../assets/bg-field-hd.webp?url';
+// Stage 1: approved title logo (468b2222 title/sword-rune-logo.webp, sha256 3604a37f…d520, 111,868 bytes).
+// Raw bytes are bundled as an emitted asset (?url) and assigned to #titleLogo at module load below.
+import titleLogoApproved from './assets/title-logo-approved.webp?url';
 import { skillAtlas } from './skill-atlas';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
 import bgDesert from '../../assets/bg-desert-crop-hd.webp?url';
@@ -209,6 +213,7 @@ import propChestMoon from '../../assets/prop-chest-moon.webp?url';
   const art: Record<string, string> = {
     titleBg: bgField, titleHero: heroKnight,
     titleLighthouse: objLighthouse, titleSomi: compSomi,
+    titleLogo: titleLogoApproved,
   };
   for (const [id, url] of Object.entries(art)) {
     const img = document.getElementById(id) as HTMLImageElement | null;
