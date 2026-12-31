@@ -1,0 +1,29 @@
+{
+ "id": "CH-M2-empty-footer-added",
+ "screen": "challenge",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "element added (empty <footer>)",
+ "desc": "도전 모달에 빈 footer(.foot) 추가",
+ "exit_code": 1,
+ "seconds": 4.9,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 2
+ },
+ "failed_checks": [
+  "geometry_within_tolerance",
+  "structure_matches_baseline"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 challenge: structure_matches_baseline",
+  "390x844 challenge: geometry_within_tolerance"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "QU-M5-tab2-height-geometry",
+ "screen": "quest",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "geometry (tab[1] height)",
+ "desc": "2번째 탭 높이 44→40px",
+ "exit_code": 1,
+ "seconds": 6.3,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 3
+ },
+ "failed_checks": [
+  "geometry_within_tolerance",
+  "tabs_match_baseline",
+  "touch_targets_44_and_hit"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 quest: geometry_within_tolerance",
+  "390x844 quest: tabs_match_baseline"
+ ]
+}

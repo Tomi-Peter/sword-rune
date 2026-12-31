@@ -1,0 +1,32 @@
+{
+ "parent": "f5d1efda9aa8ef81768e4fbe29cbdea17dc4a929",
+ "source_commit": "d97ccdfa351a6281b8ad5524e6e2a42ae26f08af",
+ "source_sha8": "d97ccdfa",
+ "branch": "feature/ui-stage5-remaining-menus-20261231",
+ "base_branch": "feature/ui-stage4-char-job-skill-20261231",
+ "files": {
+  "phase1/src/main.ts": {
+   "sha": "d93987856a0d1914a938ceaa7f65e66c65c07276",
+   "bytes": 526349,
+   "sha256": "dec820e9eac0c4e183576f30eecd6f3ee294412bee6003d919f1dec1c82e7969",
+   "old": "59237757caad435d077efb87105c984609b3d24f"
+  },
+  "phase1/src/design-common-ui.css": {
+   "sha": "72be58a7a0a79a704503135c206352cf350902ad",
+   "bytes": 109533,
+   "sha256": "e52e197305c22a95ec61904c82c3f8d235c0a20b826e35f5f56970ee917ae65b",
+   "old": "a8a31941a14d5800abcee5705409e31bcbfe4846"
+  },
+  "phase1/index.html": {
+   "sha": "96b3603847c4c07e10704614f35bc667be7d34b2",
+   "bytes": 10243,
+   "sha256": "4da7107ca0f41d550b91194f7fcf3454a13c6bb3f249b73215e551e8f9d4496c",
+   "old": "496cf02c2a438c2088b41ad679d9aa0e5bdace69"
+  }
+ },
+ "trees": {
+  "src": "25c092110526ded2dca02ee5f8264d74b8c4696c",
+  "phase1": "4e301bb2b63705da14c214260d1474e66239bd6e",
+  "root": "76382c788a4db5760a5a1410857875a1e68edee3"
+ }
+}

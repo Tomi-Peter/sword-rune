@@ -1,0 +1,27 @@
+{
+ "id": "PT-M2-ai-label-text",
+ "screen": "party",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "fixed label text change",
+ "desc": "AI 모드 버튼 '지원' → '서포트'",
+ "exit_code": 1,
+ "seconds": 4.1,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "fixed_labels_match"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 party: fixed_labels_match"
+ ]
+}
