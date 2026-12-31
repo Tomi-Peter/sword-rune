@@ -148,7 +148,41 @@
         "lineHeight"
       ],
       "style_note": "Option 2 카드 축소(157→107.7px)에 수반된 320×568 jobs 카드 내부 소형 타이포의 fontSize·lineHeight만 예외로 기록한다(예: .stage-label 10→9px, .job-stage .tag 9.5→8.5px, .job-stage strong 11→10px, .stage-condition/.stage-cost 9.5→8.5px, .job-power lineHeight 16.8→15px, .job-funds 10→10.5px/14→13px). 색·테두리·fontFamily·fontWeight와 다른 요소·다른 뷰포트는 그대로 엄격 비교한다.",
-      "expected": "candidate scrollables=[] (무스크롤), 위 fit_anchors 전부 jobs_content 내부(±2px), footer는 jobs_content 아래, 터치 44px 유지."
+      "expected": "candidate scrollables=[] (무스크롤), 위 fit_anchors 전부 jobs_content 내부(±2px), footer는 jobs_content 아래, 터치 44px 유지.",
+      "approval_provenance": {
+        "source": "memory/history/2026-12-31.md lines 5642–5650 (raw: memory/history/2026-12-31.jsonl seq 31992 / 31995 / 31997)",
+        "timezone": "Asia/Seoul (KST)",
+        "exchanges": [
+          {
+            "at": "2026-12-31 15:29:32",
+            "utc": "2026-12-31T06:29:32.263621Z",
+            "seq": 31992,
+            "speaker": "user_text",
+            "text": "아니 하단에 짤리잖아 스크롤은 없는데"
+          },
+          {
+            "at": "2026-12-31 15:29:36",
+            "utc": "2026-12-31T06:29:36.512059Z",
+            "seq": 31995,
+            "speaker": "assistant_text",
+            "text": "<bubble>아! 이제 정확히 이해했습니다! **모바일 브라우저 특성상 스크롤바 막대가 평소엔 숨겨져 있어서, 아래가 그냥 잘린 것처럼 보이는 겁니다.** (`320×568`·`844×390`에서 왼쪽 **승인 원본 `468b2222`**도 똑같이 숨은 내부 스크롤로 되어 있습니다.)\n\n아래 두 가지 중 원하시는 쪽으로 바로 손보겠습니다!\n1. **얇은 스크롤바가 항상 보이게** 표시 (카드 크기·승인 원본 유지)\n2. **`320×568`에서도 `단계별 성장`이 안 잘리게** 카드·간격을 줄여 한 화면에 수납</bubble>",
+            "options": [
+              "1. 얇은 스크롤바가 항상 보이게 표시 (카드 크기·승인 원본 유지)",
+              "2. 320×568에서도 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납"
+            ]
+          },
+          {
+            "at": "2026-12-31 15:29:43",
+            "utc": "2026-12-31T06:29:43.866565Z",
+            "seq": 31997,
+            "speaker": "user_text",
+            "text": "2"
+          }
+        ],
+        "approved": "사용자가 15:29:36에 제시된 두 선택지 중 2번(\"320×568에서도 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납\")을 15:29:43에 \"2\"로 직접 선택해 승인했다.",
+        "honest_note": "사용자는 옵션 2의 문장(320×568에서 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납)만 선택해 승인했고, 개별 글자 크기(9px·8.5px·10px 등)나 정확한 px 변화량을 따로 열거해 승인하지 않았다. 이 예외에 기록한 7개 타이포 역할(.stage-label·.job-stage .tag·.job-stage strong·.stage-condition·.stage-cost·.job-power·.job-funds)의 fontSize·lineHeight 차이는 옵션 2를 구현하기 위한 구현 측 선택이지, 사용자가 수치를 지정한 승인이 아니다. 색·테두리·fontFamily·fontWeight와 다른 요소·다른 뷰포트는 승인 목업 468b2222와 그대로 엄격 비교한다.",
+        "scope_note": "이 예외는 (screen=jobs, viewport=320×568) 한 쌍에만 적용된다. 전역 tolerance(±2px/±1.5%)와 다른 뷰포트·화면의 기준은 완화하지 않는다."
+      }
     }
   ],
   "excluded": [

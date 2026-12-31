@@ -435,16 +435,23 @@ SCREENS_MEASURE = r"""async (cfg) => {
   for (const [name, sel] of cfg.text_roles || []) texts[name] = all(sel, modal).filter(vis).map(txt);
 
   // --- computed style snapshot (colors / borders / typography) ---
+  // Element-by-element: capture EVERY element matched by each style role selector in DOM order
+  // (querySelectorAll, not querySelector's first match only) so non-first buttons/cards
+  // (.job-choice[1], .job-stage[2], .doll-slot[2], .foot .btn[1], ...) are compared too.
+  // Element counts are recorded and compared against the approved baseline as well.
   const STYLE_PROPS = ['color','backgroundColor','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor',
     'borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopLeftRadius','borderTopRightRadius',
     'borderBottomLeftRadius','borderBottomRightRadius','fontSize','fontWeight','lineHeight','letterSpacing','fontFamily'];
   const styles = {};
   for (const [name, sel] of cfg.style_roles || []) {
-    const e = q(sel, modal);
-    if (!e) { styles[name] = null; continue; }
-    const cs = getComputedStyle(e); const o = {};
-    for (const p of STYLE_PROPS) o[p] = cs.getPropertyValue(p.replace(/[A-Z]/g, m => '-' + m.toLowerCase()));
-    styles[name] = o;
+    const els = all(sel, modal);
+    if (!els.length) { styles[name] = {selector: sel, count: 0, elements: []}; continue; }
+    const elements = els.map(e => {
+      const cs = getComputedStyle(e); const o = {};
+      for (const p of STYLE_PROPS) o[p] = cs.getPropertyValue(p.replace(/[A-Z]/g, m => '-' + m.toLowerCase()));
+      return o;
+    });
+    styles[name] = {selector: sel, count: elements.length, elements};
   }
 
   // --- rendered asset usage & per-skill-node icon mapping ---
@@ -844,6 +851,12 @@ def _screens_text_compare(base_texts, cand_texts):
 def _screens_style_diff(base_styles, cand_styles):
     """Strict computed-style comparison against the approved mockup (same browser/viewport).
 
+    Element-by-element (querySelectorAll): for every style role selector the element COUNT and
+    EACH element index i (DOM order) are compared, so a change on a non-first button/card
+    (.job-choice[1], .job-stage[2], .foot .btn[1], .doll-slot[2], ...) is caught exactly like
+    a change on the first element. Every mismatch reports selector, index i, property,
+    approved value and candidate value.
+
     Colors/borders/fontWeight are exact; px lengths (fontSize/lineHeight/letterSpacing/border widths/radii)
     allow only 0.26px rounding; fontFamily compares the first family token with a fallback-safe
     normalization (e.g. 'Pretendard Variable' == 'Pretendard')."""
@@ -857,26 +870,47 @@ def _screens_style_diff(base_styles, cand_styles):
         m = _re.match(r"^(-?[\d.]+)px$", (v or "").strip())
         return float(m.group(1)) if m else None
 
+    def unpack(entry, role):
+        """(selector, [element style dict, ...]) — new {selector,count,elements} form or legacy single-object form."""
+        if entry is None:
+            return role, None
+        if isinstance(entry, dict) and "elements" in entry:
+            return entry.get("selector") or role, list(entry.get("elements") or [])
+        if isinstance(entry, list):
+            return role, list(entry)
+        return role, [entry]
+
     diffs = []
     for role, bs in base_styles.items():
-        cs = cand_styles.get(role)
-        if bs is None:
-            continue
-        if cs is None:
-            diffs.append({"role": role, "prop": "(element)", "baseline": "present", "candidate": "missing"})
-            continue
-        for prop, bv in bs.items():
-            cv = cs.get(prop)
-            if prop == "fontFamily":
-                if norm_font(bv) != norm_font(cv):
-                    diffs.append({"role": role, "prop": prop, "baseline": bv, "candidate": cv})
+        bsel, bel = unpack(bs, role)
+        csel, cel = unpack(cand_styles.get(role), role)
+        sel = bsel or csel or role
+        if bel is None:
+            continue  # legacy record with no baseline element: nothing approved to compare against
+        if cel is None:
+            cel = []
+        if len(bel) != len(cel):
+            diffs.append({"role": role, "selector": sel, "index": "(count)", "prop": "(element_count)",
+                          "baseline": len(bel), "candidate": len(cel)})
+        for i in range(min(len(bel), len(cel))):
+            be, ce = bel[i], cel[i]
+            if not isinstance(be, dict):
                 continue
-            bp, cp = px(bv), px(cv)
-            if bp is not None and cp is not None:
-                if abs(bp - cp) > 0.26:
-                    diffs.append({"role": role, "prop": prop, "baseline": bv, "candidate": cv})
-            elif bv != cv:
-                diffs.append({"role": role, "prop": prop, "baseline": bv, "candidate": cv})
+            for prop, bv in be.items():
+                cv = ce.get(prop)
+                if prop == "fontFamily":
+                    if norm_font(bv) != norm_font(cv):
+                        diffs.append({"role": role, "selector": sel, "index": i, "prop": prop,
+                                      "baseline": bv, "candidate": cv})
+                    continue
+                bp, cp = px(bv), px(cv)
+                if bp is not None and cp is not None:
+                    if abs(bp - cp) > 0.26:
+                        diffs.append({"role": role, "selector": sel, "index": i, "prop": prop,
+                                      "baseline": bv, "candidate": cv})
+                elif bv != cv:
+                    diffs.append({"role": role, "selector": sel, "index": i, "prop": prop,
+                                  "baseline": bv, "candidate": cv})
     return diffs
 
 
@@ -966,7 +1000,10 @@ def _screens_summarize_failures(rec):
     if not rec["checks"].get("image_integrity"):
         out.append("broken image(s): %s" % (rec.get("bad_images")))
     for d in rec.get("style_diffs", [])[:12]:
-        out.append("computed style %s %s: approved=%s candidate=%s" % (d.get("role"), d.get("prop"), d.get("baseline"), d.get("candidate")))
+        idx = d.get("index")
+        tag = "" if idx is None else "[%s]" % (idx,)
+        out.append("computed style %s%s (%s) %s: approved=%s candidate=%s" % (
+            d.get("role"), tag, d.get("selector") or d.get("role"), d.get("prop"), d.get("baseline"), d.get("candidate")))
     for d in rec.get("asset_usage_diffs", [])[:12]:
         out.append("rendered asset %s at %s: approved=%s candidate=%s" % (d.get("problem"), d.get("path"), d.get("baseline_hash") or d.get("baseline"), d.get("candidate_hash") or d.get("candidate")))
     for d in rec.get("node_mapping_diffs", [])[:30]:

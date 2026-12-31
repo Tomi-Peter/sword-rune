@@ -121,3 +121,39 @@ python3 docs/development-plan/qa/design-lock/verify_design_lock.py \
 - **ChatGPT 독립 QA 측 오판**: `d7dd9f38`/`61d82b24` 등 이전 Stage 4 빌드를 `체력/마나` 단일값 표기, 320×568 숨은 스크롤 잘림, 스킬 아이콘 매핑·4px rail 불일치를 잡지 못한 채 승인했고, 그 결과 구현 라운드가 반복됐다. 구조(섹션 유무)뿐 아니라 **값 표기 형식·스크롤 실동작·개별 노드 에셋 매핑·computed style**까지 실측 비교하지 않으면 승인하면 안 된다는 근거다. 이후로는 이 문서 7절의 자동 게이트(구조·기하·스크롤·고정UI·터치·computed style·렌더 에셋 사용·노드별 매핑·에셋 해시) PASS + 독립 QA + 사용자 승인 3박자가 모두 있어야 Stage 승인으로 본다.
 - **게이트 측 결함(자체 발견·수정)**: computed style 속성명을 camelCase로 읽어 다중 단어 속성이 빈 값으로 비교되던 버그(변이 5번 미탐지로 적발), `.modal`/`.nav` 앵커가 모달 내부에서만 조회돼 누락되던 버그(모달·내비 기하 비교 복원), `tree_canvas` y가 초기 스크롤 위치에 종속되던 문제(`relscroll:` 상대좌표로 수정), 데이터 상태(빈 장비 슬롯 내용)로 달라지는 내부 색 제외.
 
+
+### 7-1. 독립 소스 감사 반영 — `querySelectorAll()` 요소별 computed style 비교 (2026-12-31, 이 절은 기존 기록을 바꾸지 않고 덧붙인다)
+
+독립 소스 감사에서 ① computed style이 `querySelector()`(역할별 첫 1개 요소)만 표본으로 잡아 비-첫 요소의 변조를 놓친다는 지적, ② 2·3번째 버튼/카드 변이시험 누락, ③ 320×568 Jobs Option 2 승인 근거(원문) 미기록 지적을 받아 반영했다. 위 본문·표의 이전 기록(검사기 `2c6e8629…`, lock `a3dd873e…` 기준)은 그대로 보존한다.
+
+- **검사기 변경**(`verify_design_lock.py`): computed style 스냅샷을 역할마다 `modal.querySelectorAll(selector)`의 **모든 요소**(DOM 순서 인덱스 `i`)에 대해 캡처(`styles[role] = {selector, count, elements:[{prop: value}, …]}`)하고, `_screens_style_diff`가 (1) **요소 개수** 불일치 → `{role, selector, index:"(count)", prop:"(element_count)", baseline: 승인 개수, candidate: 후보 개수}`, (2) **각 인덱스 i의 모든 속성** 불일치 → `{role, selector, index:i, prop, baseline, candidate}`를 기록한다. 실패 메시지 형식: `computed style <role>[<index>] (<selector>) <prop>: approved=<승인값> candidate=<후보값>`. 픽셀 0.26px 반올림·`fontFamily` 첫 토큰 정규화·그 외 정확 일치, 전역 tolerance(±2px/±1.5%), 320×568 Jobs Option 2의 1쌍(역할 7개·`fontSize`/`lineHeight`만) 예외는 **그대로**다(예외도 이제 요소 인덱스별로 적용되어 320×568 jobs의 `override_style_diffs_exempted`가 13건→29건으로 늘었고 그대로 PASS).
+- **고정 해시(갱신)**: `verify_design_lock.py` sha256 `2e68d7934d09bf64c2b1e8f27bccb7ba51686ce37b5e24c22cfb7c43d04458a2`, `design-lock.stage4.json` sha256 `24b2154c28f87099b19ac1eb95a5f6d41de0acbe5fd82ced30951d9622543b8e` (가방 G1 `design-lock.json` `5f9daf51…` 변경 없음). 로컬 핸드오프 산출물 `/workspace/work/dl-gate/sword-rune-design-lock.yml`의 `VERIFY_SHA256`·`LOCK_STAGE4_SHA256`을 위 값으로 갱신했다(워크플로 파일은 이전과 같이 `workflows` 권한이 없어 커밋·푸시하지 않는다).
+
+| 대상 (새 `querySelectorAll()` 검사기) | 결과 | 근거 |
+|---|---|---|
+| 승인 원본 `468b2222` 자체검증 | **PASS (exit 0)** | 12/12 viewport·screen, 에셋 PASS |
+| 비-첫 요소 변이시험 7종(2번째 `.job-choice[1]` color/font/border, 3번째 `.job-stage[2]` color/font/border + 보너스 2번째 푸터 `.foot .btn[1]` color), 승인 원본 임시 사본에만 단일 변조 | **7/7 FAIL (exit 1)** | 모두 `computed_styles_match_baseline`만 실패, selector·index·property·approved·candidate 원문 기록 |
+| **PR #40 R5 `2bc4d678` / `c73502a9`** (패키지 `stage4-2bc4d678`) | **FAIL (exit 1)** — 8/12 PASS | skills 4개 뷰포트 전부 `computed_styles_match_baseline` 실패 (아래 R5 차이 참조). 검사기를 완화해 숨기지 않았다 |
+
+- **R5에서 새로 드러난 실제 요소별 차이(은폐 없음)**: selector `.node:not(.selected) .nodebox` (role `.nodebox`), 승인·후보 모두 29개 요소 중 **인덱스 2,3,4,5,6,10~28의 24개**가 불일치(인덱스 0,1,7,8,9는 일치). `backgroundColor` 승인 `rgb(41, 60, 92)`(#293c5c) → 후보 `rgb(29, 43, 69)`(#1d2b45); `border{Top,Right,Bottom,Left}Color` 승인 `rgb(128, 148, 177)`(#8094b1) → 후보 `rgb(93, 111, 138)`(#5d6f8a), 각성(awaken) 노드 인덱스 24~28은 승인 금색 `rgb(223, 185, 87)`(#dfb957) → 후보 회색 `rgb(93, 111, 138)`. skills 각 뷰포트당 style diff 120건(24요소×5속성).
+  - **원인**: R5 게임 CSS `assets/index-CIYzeOYh.css`의 `.sr-ui .skill-modal .node.locked .nodebox{border-color:#5d6f8a;background:#1d2b45}`(및 `.node.locked .nodeart{filter:grayscale(1);opacity:.5}`). 승인 목업 `468b2222`의 `common-ui.css`에는 `.node.locked .nodebox` 규칙이 없고(목업의 잠금 표시는 점선 edge `.tree-body .edge.locked-edge`뿐, 목업 노드 30개에 `locked` 클래스 없음) 모든 비선택 노드가 `#293c5c`/`#8094b1`(각성은 `#dfb957`)이다. R5에서는 30개 중 24개가 `locked`(잠긴 스킬) 상태다.
+  - **이전 검사기가 놓친 이유**: `querySelector()`가 `.node:not(.selected) .nodebox`의 첫 요소(인덱스 0)만 샘플링했고 R5의 인덱스 0은 해금된 `heavy` 노드라 일치했다 → 잠긴 24개 노드의 어두운 색 차이가 표본 밖이었다.
+  - **판단 보류**: 이 차이는 게임의 locked 상태 스타일이 승인 목업에 없는 상태 정의 차이다. 잠긴 노드 어둡게 표시를 승인 상태 예외로 인정할지, 게임 CSS를 승인 목업에 맞출지는 사용자·디자인 판단 사안이며, 검사기에는 어떤 예외도 추가하지 않았다.
+
+| 변이(승인 원본 468b2222 임시 사본 단일 변조) | exit / verdict | 검출된 요소·속성 (approved → mutated) |
+|---|---|---|
+| q1 2번째 버튼 `.job-choice[1]` `color:#ff0000` | 1 / FAIL | `.job-choice[1]` `color` `rgb(52, 41, 28)` → `rgb(255, 0, 0)` (4개 jobs 뷰포트) |
+| q2 2번째 버튼 `.job-choice[1]` `font-size:16px` | 1 / FAIL | `.job-choice[1]` `fontSize` `11px` → `16px`, `lineHeight` `15.4px` → `22.4px` |
+| q3 2번째 버튼 `.job-choice[1]` `border:2px solid #00ff00` | 1 / FAIL | `.job-choice[1]` `border*Color` `rgb(52, 41, 28)` → `rgb(0, 255, 0)`, `border*Width` `0px` → `2px` |
+| q4 3번째 카드 `.job-stage[2]` `color:#0000ff` | 1 / FAIL | `.job-stage[2]` `color` `rgb(52, 41, 28)` → `rgb(0, 0, 255)` (상속 `.job-stage strong[2]` 포함) |
+| q5 3번째 카드 `.job-stage[2]` `font-size:16px` | 1 / FAIL | `.job-stage[2]` `fontSize` `12px` → `16px`, `lineHeight` `16.8px` → `22.4px` |
+| q6 3번째 카드 `.job-stage[2]` `border:2px solid #ff00ff` | 1 / FAIL | `.job-stage[2]` `border*Color` `rgb(203, 181, 138)` → `rgb(255, 0, 255)`, `border*Width` `1px` → `2px` |
+| q7(보너스) 2번째 푸터 버튼 `.foot .btn[1]` `color:#ff0000` | 1 / FAIL | `.foot .btn[1]` `color` `rgb(91, 66, 28)` → `rgb(255, 0, 0)` (jobs·skills 8쌍) |
+
+  변이 7종의 상세(selector·index·property·approved·mutated·실패 사유 원문·결과 JSON 경로)는 [evidence-stage4-20261231.json](./evidence-stage4-20261231.json)의 `qsa_element_level_audit_20261231.proofs.3_nonfirst_element_mutation_tests`에, R5의 24개 인덱스 전수 diff는 같은 섹션의 `2_r5_2bc4d678_c73502a9_under_queryselectorall`에 있다.
+
+- **320×568 Jobs Option 2 사용자 승인 원문 근거(정직 기록)**: `memory/history/2026-12-31.md` 5642–5650행(원본 jsonl seq 31992/31995/31997), Asia/Seoul 기준
+  - `[2026-12-31 15:29:32 user_text]` `"아니 하단에 짤리잖아 스크롤은 없는데"`
+  - `[2026-12-31 15:29:36 assistant_text]` 두 선택지 제시: `1. 얇은 스크롤바가 항상 보이게 표시 (카드 크기·승인 원본 유지)` / `2. 320×568에서도 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납` (원문: "아래 두 가지 중 원하시는 쪽으로 바로 손보겠습니다! 1. **얇은 스크롤바가 항상 보이게** 표시 (카드 크기·승인 원본 유지) 2. **`320×568`에서도 `단계별 성장`이 안 잘리게** 카드·간격을 줄여 한 화면에 수납")
+  - `[2026-12-31 15:29:43 user_text]` `"2"` — 사용자가 선택지 2를 직접 선택해 승인했다.
+  - **정직한 한계**: 사용자는 "320×568에서도 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납"이라는 옵션 2 문장만 선택해 승인했고, 개별 글자 크기(9px·8.5px·10px 등)나 정확한 px 변화량을 따로 열거해 승인하지 않았다. 이 예외에 기록한 7개 타이포 역할(`.stage-label`·`.job-stage .tag`·`.job-stage strong`·`.stage-condition`·`.stage-cost`·`.job-power`·`.job-funds`)의 `fontSize`/`lineHeight` 차이는 옵션 2를 구현하기 위한 구현 측 선택이지, 사용자가 수치를 지정한 승인이 아니다. 같은 원문·한계를 `design-lock.stage4.json`의 `approved_viewport_overrides[0].approval_provenance`와 `evidence-stage4-20261231.json`에도 기록했다.

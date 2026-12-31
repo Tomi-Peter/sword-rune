@@ -1430,5 +1430,1185 @@
  "reproduce": {
   "baseline": "git fetch --depth=1 origin 468b2222d69953c22df6fbd8d3ad9e19941a87f3; python3 docs/development-plan/qa/design-lock/verify_design_lock.py --lock docs/development-plan/qa/design-lock/design-lock.stage4.json --repo . --candidate baseline --out proof1.json",
   "final": "python3 docs/development-plan/qa/design-lock/verify_design_lock.py --lock docs/development-plan/qa/design-lock/design-lock.stage4.json --repo . --candidate <pinned package URL or dist dir> --out proof-final.json"
+ },
+ "qsa_element_level_audit_20261231": {
+  "generated_at": "2026-12-31T16:48:01+0900",
+  "reason": "독립 소스 감사 지적 반영: computed style 표본을 querySelector()(첫 1개 요소만) → querySelectorAll()(요소 개수 + 모든 인덱스 i 전수 비교)로 수정, 비-첫 요소(2·3번째 버튼/카드) 격리 변이시험, 320×568 Jobs Option 2 사용자 승인 원문 근거 기록. 기존 항목은 삭제하지 않고 이 섹션을 덧붙임.",
+  "prior_evidence_note": "이 JSON의 최상위 verifier_sha256(2c6e8629…)/lock_sha256(a3dd873e…)과 proofs·mutation_tests 10종은 2026-12-31 16:20 이전 검사기·lock 기준 기록 그대로 보존. 갱신된 고정 해시와 결과는 이 섹션에 있음.",
+  "verifier_sha256": "2e68d7934d09bf64c2b1e8f27bccb7ba51686ce37b5e24c22cfb7c43d04458a2",
+  "lock_sha256": "24b2154c28f87099b19ac1eb95a5f6d41de0acbe5fd82ced30951d9622543b8e",
+  "verifier_sha256_previous": "2c6e86293433b50f16ee66be92e487edbc458d2e9ea6c18f95a8be8daa2da4e4",
+  "lock_sha256_previous": "a3dd873e050927501cdcc690ff494ac43c29368302c866afd2ee81836964c600",
+  "change": {
+   "file": "docs/development-plan/qa/design-lock/verify_design_lock.py",
+   "js_measure": "computed style 스냅샷을 role별 querySelector() 1개에서 modal.querySelectorAll(sel) 전수로 변경: styles[role] = {selector, count, elements:[{prop:value}, ...] } (DOM 순서 인덱스 i).",
+   "python_compare": "_screens_style_diff: 승인 baseline과 후보의 (1) 요소 개수(count) 불일치 → {selector, index:'(count)', prop:'(element_count)', baseline:len, candidate:len}, (2) 각 인덱스 i의 모든 속성 불일치 → {role, selector, index:i, prop, baseline, candidate}. 픽셀 0.26px 반올림·fontFamily 첫 토큰 정규화·그 외 정확 일치 규칙은 이전과 동일.",
+   "failure_message_format": "computed style <role>[<index>] (<selector>) <prop>: approved=<baseline> candidate=<candidate>",
+   "tolerance_unchanged": {
+    "abs_px": 2.0,
+    "rel_frac": 0.015,
+    "scroll_eps": 2,
+    "touch_min_px": 44,
+    "touch_eps": 0.1
+   },
+   "option2_override_unchanged_except_provenance": "approved_viewport_overrides의 (screen=jobs, viewport=320×568) 1쌍·style_exempt_roles 7개·style_exempt_props(fontSize/lineHeight)·geometry_exempt_anchors 8개·fit 검사는 이전 그대로. approval_provenance 필드만 추가. 다중 요소 역할(.stage-label 3개·.job-stage .tag 3개·.job-stage strong 3개·.stage-condition 2개·.stage-cost 2개 등)도 인덱스별로 같은 예외 규칙이 적용되어 320×568 jobs의 exempted 항목이 13→29건으로 늘었고 그대로 PASS."
+  },
+  "option2_approval_provenance": {
+   "source": "memory/history/2026-12-31.md lines 5642–5650 (raw: memory/history/2026-12-31.jsonl seq 31992 / 31995 / 31997)",
+   "timezone": "Asia/Seoul (KST)",
+   "exchanges": [
+    {
+     "at": "2026-12-31 15:29:32",
+     "utc": "2026-12-31T06:29:32.263621Z",
+     "seq": 31992,
+     "speaker": "user_text",
+     "text": "아니 하단에 짤리잖아 스크롤은 없는데"
+    },
+    {
+     "at": "2026-12-31 15:29:36",
+     "utc": "2026-12-31T06:29:36.512059Z",
+     "seq": 31995,
+     "speaker": "assistant_text",
+     "text": "<bubble>아! 이제 정확히 이해했습니다! **모바일 브라우저 특성상 스크롤바 막대가 평소엔 숨겨져 있어서, 아래가 그냥 잘린 것처럼 보이는 겁니다.** (`320×568`·`844×390`에서 왼쪽 **승인 원본 `468b2222`**도 똑같이 숨은 내부 스크롤로 되어 있습니다.)\n\n아래 두 가지 중 원하시는 쪽으로 바로 손보겠습니다!\n1. **얇은 스크롤바가 항상 보이게** 표시 (카드 크기·승인 원본 유지)\n2. **`320×568`에서도 `단계별 성장`이 안 잘리게** 카드·간격을 줄여 한 화면에 수납</bubble>",
+     "options": [
+      "1. 얇은 스크롤바가 항상 보이게 표시 (카드 크기·승인 원본 유지)",
+      "2. 320×568에서도 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납"
+     ]
+    },
+    {
+     "at": "2026-12-31 15:29:43",
+     "utc": "2026-12-31T06:29:43.866565Z",
+     "seq": 31997,
+     "speaker": "user_text",
+     "text": "2"
+    }
+   ],
+   "approved": "사용자가 15:29:36에 제시된 두 선택지 중 2번(\"320×568에서도 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납\")을 15:29:43에 \"2\"로 직접 선택해 승인했다.",
+   "honest_note": "사용자는 옵션 2의 문장(320×568에서 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납)만 선택해 승인했고, 개별 글자 크기(9px·8.5px·10px 등)나 정확한 px 변화량을 따로 열거해 승인하지 않았다. 이 예외에 기록한 7개 타이포 역할(.stage-label·.job-stage .tag·.job-stage strong·.stage-condition·.stage-cost·.job-power·.job-funds)의 fontSize·lineHeight 차이는 옵션 2를 구현하기 위한 구현 측 선택이지, 사용자가 수치를 지정한 승인이 아니다. 색·테두리·fontFamily·fontWeight와 다른 요소·다른 뷰포트는 승인 목업 468b2222와 그대로 엄격 비교한다.",
+   "scope_note": "이 예외는 (screen=jobs, viewport=320×568) 한 쌍에만 적용된다. 전역 tolerance(±2px/±1.5%)와 다른 뷰포트·화면의 기준은 완화하지 않는다."
+  },
+  "proofs": {
+   "1_approved_baseline_468b2222_qsa": {
+    "candidate": "baseline (468b2222 preview.html/preview.js/common-ui.css)",
+    "verdict": "PASS",
+    "exit_code": 0,
+    "summary": {
+     "viewport_screen_pairs": 12,
+     "passed_pairs": 12,
+     "failed_checks": 0
+    },
+    "assets_pass": true,
+    "verifier_sha256": "2e68d7934d09bf64c2b1e8f27bccb7ba51686ce37b5e24c22cfb7c43d04458a2",
+    "lock_sha256": "24b2154c28f87099b19ac1eb95a5f6d41de0acbe5fd82ced30951d9622543b8e",
+    "artifact": "/workspace/work/dl-gate/run2/proof1-baseline-qsa.json"
+   },
+   "2_r5_2bc4d678_c73502a9_under_queryselectorall": {
+    "pr": 40,
+    "pr_head_commit": "c73502a9c3eed36e59f83b8d06204229e9aa4f4c",
+    "source_commit": "2bc4d678ca78e0afe44c4560428aafd1895d19df",
+    "package_root": "phase1/qa/stage4-2bc4d678",
+    "candidate_dir": "/workspace/work/dl-gate/final-2bc4d678",
+    "verdict": "FAIL",
+    "exit_code": 1,
+    "summary": {
+     "viewport_screen_pairs": 12,
+     "passed_pairs": 8,
+     "failed_checks": 4
+    },
+    "verifier_sha256": "2e68d7934d09bf64c2b1e8f27bccb7ba51686ce37b5e24c22cfb7c43d04458a2",
+    "lock_sha256": "24b2154c28f87099b19ac1eb95a5f6d41de0acbe5fd82ced30951d9622543b8e",
+    "reasons": [
+     "320x568 skills: computed_styles_match_baseline",
+     "360x674 skills: computed_styles_match_baseline",
+     "390x844 skills: computed_styles_match_baseline",
+     "844x390 skills: computed_styles_match_baseline"
+    ],
+    "per_viewport_screen": [
+     {
+      "viewport": [
+       320,
+       568
+      ],
+      "screen": "character",
+      "status": "PASS",
+      "failed_checks": [],
+      "style_diff_count": 0,
+      "exempted_override_style_diffs": 0
+     },
+     {
+      "viewport": [
+       320,
+       568
+      ],
+      "screen": "jobs",
+      "status": "PASS",
+      "failed_checks": [],
+      "style_diff_count": 0,
+      "exempted_override_style_diffs": 29
+     },
+     {
+      "viewport": [
+       320,
+       568
+      ],
+      "screen": "skills",
+      "status": "FAIL",
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "style_diff_count": 120,
+      "exempted_override_style_diffs": 0
+     },
+     {
+      "viewport": [
+       360,
+       674
+      ],
+      "screen": "character",
+      "status": "PASS",
+      "failed_checks": [],
+      "style_diff_count": 0,
+      "exempted_override_style_diffs": 0
+     },
+     {
+      "viewport": [
+       360,
+       674
+      ],
+      "screen": "jobs",
+      "status": "PASS",
+      "failed_checks": [],
+      "style_diff_count": 0,
+      "exempted_override_style_diffs": 0
+     },
+     {
+      "viewport": [
+       360,
+       674
+      ],
+      "screen": "skills",
+      "status": "FAIL",
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "style_diff_count": 120,
+      "exempted_override_style_diffs": 0
+     },
+     {
+      "viewport": [
+       390,
+       844
+      ],
+      "screen": "character",
+      "status": "PASS",
+      "failed_checks": [],
+      "style_diff_count": 0,
+      "exempted_override_style_diffs": 0
+     },
+     {
+      "viewport": [
+       390,
+       844
+      ],
+      "screen": "jobs",
+      "status": "PASS",
+      "failed_checks": [],
+      "style_diff_count": 0,
+      "exempted_override_style_diffs": 0
+     },
+     {
+      "viewport": [
+       390,
+       844
+      ],
+      "screen": "skills",
+      "status": "FAIL",
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "style_diff_count": 120,
+      "exempted_override_style_diffs": 0
+     },
+     {
+      "viewport": [
+       844,
+       390
+      ],
+      "screen": "character",
+      "status": "PASS",
+      "failed_checks": [],
+      "style_diff_count": 0,
+      "exempted_override_style_diffs": 0
+     },
+     {
+      "viewport": [
+       844,
+       390
+      ],
+      "screen": "jobs",
+      "status": "PASS",
+      "failed_checks": [],
+      "style_diff_count": 0,
+      "exempted_override_style_diffs": 0
+     },
+     {
+      "viewport": [
+       844,
+       390
+      ],
+      "screen": "skills",
+      "status": "FAIL",
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "style_diff_count": 120,
+      "exempted_override_style_diffs": 0
+     }
+    ],
+    "honest_finding": "querySelector()→querySelectorAll()로 바꾸자 PR #40 R5가 실제로 FAIL(exit 1)한다. 8/12 PASS, skills 4개 뷰포트(320×568·360×674·390×844·844×390) 전부 computed_styles_match_baseline 1개 체크만 실패. 검사기를 완화·예외 처리해 숨기지 않았다.",
+    "diff_summary": {
+     "role": ".nodebox",
+     "selector": ".node:not(.selected) .nodebox",
+     "matched_elements_baseline": 29,
+     "matched_elements_candidate": 29,
+     "differing_indices": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+     ],
+     "differing_index_count": 24,
+     "matching_indices": [
+      0,
+      1,
+      7,
+      8,
+      9
+     ],
+     "properties": {
+      "backgroundColor": [
+       {
+        "approved": "rgb(41, 60, 92)",
+        "candidate": "rgb(29, 43, 69)",
+        "indices": [
+         2,
+         3,
+         4,
+         5,
+         6,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         17,
+         18,
+         19,
+         20,
+         21,
+         22,
+         23,
+         24,
+         25,
+         26,
+         27,
+         28
+        ]
+       }
+      ],
+      "borderBottomColor": [
+       {
+        "approved": "rgb(128, 148, 177)",
+        "candidate": "rgb(93, 111, 138)",
+        "indices": [
+         2,
+         3,
+         4,
+         5,
+         6,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         17,
+         18,
+         19,
+         20,
+         21,
+         22,
+         23
+        ]
+       },
+       {
+        "approved": "rgb(223, 185, 87)",
+        "candidate": "rgb(93, 111, 138)",
+        "indices": [
+         24,
+         25,
+         26,
+         27,
+         28
+        ]
+       }
+      ],
+      "borderLeftColor": [
+       {
+        "approved": "rgb(128, 148, 177)",
+        "candidate": "rgb(93, 111, 138)",
+        "indices": [
+         2,
+         3,
+         4,
+         5,
+         6,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         17,
+         18,
+         19,
+         20,
+         21,
+         22,
+         23
+        ]
+       },
+       {
+        "approved": "rgb(223, 185, 87)",
+        "candidate": "rgb(93, 111, 138)",
+        "indices": [
+         24,
+         25,
+         26,
+         27,
+         28
+        ]
+       }
+      ],
+      "borderRightColor": [
+       {
+        "approved": "rgb(128, 148, 177)",
+        "candidate": "rgb(93, 111, 138)",
+        "indices": [
+         2,
+         3,
+         4,
+         5,
+         6,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         17,
+         18,
+         19,
+         20,
+         21,
+         22,
+         23
+        ]
+       },
+       {
+        "approved": "rgb(223, 185, 87)",
+        "candidate": "rgb(93, 111, 138)",
+        "indices": [
+         24,
+         25,
+         26,
+         27,
+         28
+        ]
+       }
+      ],
+      "borderTopColor": [
+       {
+        "approved": "rgb(128, 148, 177)",
+        "candidate": "rgb(93, 111, 138)",
+        "indices": [
+         2,
+         3,
+         4,
+         5,
+         6,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         17,
+         18,
+         19,
+         20,
+         21,
+         22,
+         23
+        ]
+       },
+       {
+        "approved": "rgb(223, 185, 87)",
+        "candidate": "rgb(93, 111, 138)",
+        "indices": [
+         24,
+         25,
+         26,
+         27,
+         28
+        ]
+       }
+      ]
+     },
+     "style_diff_entries_per_skills_viewport": 120,
+     "style_diff_entries_all": 480,
+     "note": "인덱스 0,1,7,8,9(후보에서 해금 상태인 heavy·heal·p_blade·p_vital·p_runeedge)는 일치. 나머지 24개 인덱스(2~6, 10~28)는 후보에서 class에 locked가 붙은 잠긴 스킬 노드."
+    },
+    "root_cause": {
+     "candidate_css_rule": ".sr-ui .skill-modal .node.locked .nodebox{border-color:#5d6f8a;background:#1d2b45} (R5 assets/index-CIYzeOYh.css)",
+     "candidate_locked_nodeart_rule": ".sr-ui .skill-modal .node.locked .nodeart{filter:grayscale(1);opacity:.5}",
+     "approved_mockup_common_ui_css": ".node .nodebox{...border:1.5px solid #8094b1;...background:#293c5c...} / .node.awaken .nodebox{...border:2px solid #dfb957...} — .node.locked .nodebox 규칙 없음(승인 목업의 잠금 표시는 점선 edge .tree-body .edge.locked-edge 뿐, 목업 노드 30개에 locked 클래스 없음)",
+     "why_previous_verifier_passed": "이전 querySelector() 검사기는 역할 .nodebox에 대해 .node:not(.selected)의 첫 요소(index 0) 하나만 샘플링했고, R5 후보의 index 0은 해금된 heavy 노드라 승인과 일치했다 → 잠긴 24개 노드의 어두운 색 차이를 놓쳤다.",
+     "not_hidden": "이 차이는 게임의 locked 상태 스타일이 승인 목업 468b2222에 없는 디자인/상태 정의 차이다. 검사기 완화·예외 추가 없이 FAIL 그대로 보고하며, locked 노드 어둡게 표시를 승인 상태 예외로 인정할지는 사용자·디자인 판단 사안이다."
+    },
+    "artifact": "/workspace/work/dl-gate/run2/proof5-r5-qsa.json"
+   },
+   "3_nonfirst_element_mutation_tests": {
+    "isolated": "승인 원본 468b2222의 임시 사본(/workspace/work/dl-gate/mut2/<name>/candidate)에만 단일 스타일 변조 주입. 실제 저장소·승인 원본 무변경. baseline-dir=/workspace/.local/sr-stage1-ref/ref/ui-redesign-v1.",
+    "faults": 7,
+    "caught": 7,
+    "all_returned_FAIL_exit_1": true,
+    "verifier_sha256": "2e68d7934d09bf64c2b1e8f27bccb7ba51686ce37b5e24c22cfb7c43d04458a2",
+    "lock_sha256": "24b2154c28f87099b19ac1eb95a5f6d41de0acbe5fd82ced30951d9622543b8e",
+    "results": [
+     {
+      "index": 1,
+      "name": "q1-2nd-jobchoice-color",
+      "description": "2번째 버튼(.job-choice[1]) color 변경",
+      "mutation_css": ".job-picker .job-choice:nth-of-type(2){color:#ff0000!important}",
+      "target": {
+       "target_selector": ".job-choice",
+       "target_index": 1,
+       "mutated_property": "color",
+       "mutated_value": "#ff0000 (= rgb(255, 0, 0))"
+      },
+      "verifier_exit_code": 1,
+      "verdict": "FAIL",
+      "caught": true,
+      "expected": "FAIL (exit 1)",
+      "failed_viewport_screen_pairs": 4,
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "selector_index_property_diffs": [
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "color",
+        "approved": "rgb(52, 41, 28)",
+        "mutated": "rgb(255, 0, 0)"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderTopColor",
+        "approved": "rgb(52, 41, 28)",
+        "mutated": "rgb(255, 0, 0)"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderRightColor",
+        "approved": "rgb(52, 41, 28)",
+        "mutated": "rgb(255, 0, 0)"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderBottomColor",
+        "approved": "rgb(52, 41, 28)",
+        "mutated": "rgb(255, 0, 0)"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderLeftColor",
+        "approved": "rgb(52, 41, 28)",
+        "mutated": "rgb(255, 0, 0)"
+       }
+      ],
+      "failure_reasons": [
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-choice[1] (.job-choice) color: approved=rgb(52, 41, 28) candidate=rgb(255, 0, 0)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-choice[1] (.job-choice) borderTopColor: approved=rgb(52, 41, 28) candidate=rgb(255, 0, 0)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-choice[1] (.job-choice) borderRightColor: approved=rgb(52, 41, 28) candidate=rgb(255, 0, 0)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-choice[1] (.job-choice) borderBottomColor: approved=rgb(52, 41, 28) candidate=rgb(255, 0, 0)"
+       }
+      ],
+      "result_json": "/workspace/work/dl-gate/mut2/results/mutation-q1-2nd-jobchoice-color.json"
+     },
+     {
+      "index": 2,
+      "name": "q2-2nd-jobchoice-font",
+      "description": "2번째 버튼(.job-choice[1]) font 변경 (font-size)",
+      "mutation_css": ".job-picker .job-choice:nth-of-type(2){font-size:16px!important}",
+      "target": {
+       "target_selector": ".job-choice",
+       "target_index": 1,
+       "mutated_property": "fontSize",
+       "mutated_value": "16px"
+      },
+      "verifier_exit_code": 1,
+      "verdict": "FAIL",
+      "caught": true,
+      "expected": "FAIL (exit 1)",
+      "failed_viewport_screen_pairs": 4,
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "selector_index_property_diffs": [
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "fontSize",
+        "approved": "11px",
+        "mutated": "16px"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "lineHeight",
+        "approved": "15.4px",
+        "mutated": "22.4px"
+       }
+      ],
+      "failure_reasons": [
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-choice[1] (.job-choice) fontSize: approved=11px candidate=16px"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-choice[1] (.job-choice) lineHeight: approved=15.4px candidate=22.4px"
+       }
+      ],
+      "result_json": "/workspace/work/dl-gate/mut2/results/mutation-q2-2nd-jobchoice-font.json"
+     },
+     {
+      "index": 3,
+      "name": "q3-2nd-jobchoice-border",
+      "description": "2번째 버튼(.job-choice[1]) border 변경 (border: 2px solid #00ff00)",
+      "mutation_css": ".job-picker .job-choice:nth-of-type(2){border:2px solid #00ff00!important}",
+      "target": {
+       "target_selector": ".job-choice",
+       "target_index": 1,
+       "mutated_property": "border*Color + border*Width",
+       "mutated_value": "2px solid #00ff00 (= rgb(0, 255, 0))"
+      },
+      "verifier_exit_code": 1,
+      "verdict": "FAIL",
+      "caught": true,
+      "expected": "FAIL (exit 1)",
+      "failed_viewport_screen_pairs": 4,
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "selector_index_property_diffs": [
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderTopColor",
+        "approved": "rgb(52, 41, 28)",
+        "mutated": "rgb(0, 255, 0)"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderRightColor",
+        "approved": "rgb(52, 41, 28)",
+        "mutated": "rgb(0, 255, 0)"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderBottomColor",
+        "approved": "rgb(52, 41, 28)",
+        "mutated": "rgb(0, 255, 0)"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderLeftColor",
+        "approved": "rgb(52, 41, 28)",
+        "mutated": "rgb(0, 255, 0)"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderTopWidth",
+        "approved": "0px",
+        "mutated": "2px"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderRightWidth",
+        "approved": "0px",
+        "mutated": "2px"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderBottomWidth",
+        "approved": "0px",
+        "mutated": "2px"
+       },
+       {
+        "role": ".job-choice",
+        "selector": ".job-choice",
+        "index": 1,
+        "prop": "borderLeftWidth",
+        "approved": "0px",
+        "mutated": "2px"
+       }
+      ],
+      "failure_reasons": [
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-choice[1] (.job-choice) borderTopColor: approved=rgb(52, 41, 28) candidate=rgb(0, 255, 0)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-choice[1] (.job-choice) borderRightColor: approved=rgb(52, 41, 28) candidate=rgb(0, 255, 0)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-choice[1] (.job-choice) borderBottomColor: approved=rgb(52, 41, 28) candidate=rgb(0, 255, 0)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-choice[1] (.job-choice) borderLeftColor: approved=rgb(52, 41, 28) candidate=rgb(0, 255, 0)"
+       }
+      ],
+      "result_json": "/workspace/work/dl-gate/mut2/results/mutation-q3-2nd-jobchoice-border.json"
+     },
+     {
+      "index": 4,
+      "name": "q4-3rd-jobstage-color",
+      "description": "3번째 카드(.job-stage[2]) color 변경",
+      "mutation_css": ".class-grid .job-stage:nth-of-type(3){color:#0000ff!important}",
+      "target": {
+       "target_selector": ".job-stage",
+       "target_index": 2,
+       "mutated_property": "color",
+       "mutated_value": "#0000ff (= rgb(0, 0, 255))"
+      },
+      "verifier_exit_code": 1,
+      "verdict": "FAIL",
+      "caught": true,
+      "expected": "FAIL (exit 1)",
+      "failed_viewport_screen_pairs": 4,
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "selector_index_property_diffs": [
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "color",
+        "approved": "rgb(52, 41, 28)",
+        "mutated": "rgb(0, 0, 255)"
+       }
+      ],
+      "failure_reasons": [
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-stage[2] (.job-stage) color: approved=rgb(52, 41, 28) candidate=rgb(0, 0, 255)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-stage strong[2] (.job-stage strong) color: approved=rgb(52, 41, 28) candidate=rgb(0, 0, 255)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-stage strong[2] (.job-stage strong) borderTopColor: approved=rgb(52, 41, 28) candidate=rgb(0, 0, 255)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-stage strong[2] (.job-stage strong) borderRightColor: approved=rgb(52, 41, 28) candidate=rgb(0, 0, 255)"
+       }
+      ],
+      "result_json": "/workspace/work/dl-gate/mut2/results/mutation-q4-3rd-jobstage-color.json"
+     },
+     {
+      "index": 5,
+      "name": "q5-3rd-jobstage-font",
+      "description": "3번째 카드(.job-stage[2]) font 변경 (font-size)",
+      "mutation_css": ".class-grid .job-stage:nth-of-type(3){font-size:16px!important}",
+      "target": {
+       "target_selector": ".job-stage",
+       "target_index": 2,
+       "mutated_property": "fontSize",
+       "mutated_value": "16px"
+      },
+      "verifier_exit_code": 1,
+      "verdict": "FAIL",
+      "caught": true,
+      "expected": "FAIL (exit 1)",
+      "failed_viewport_screen_pairs": 4,
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "selector_index_property_diffs": [
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "fontSize",
+        "approved": "12px",
+        "mutated": "16px"
+       },
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "lineHeight",
+        "approved": "16.8px",
+        "mutated": "22.4px"
+       }
+      ],
+      "failure_reasons": [
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-stage[2] (.job-stage) fontSize: approved=12px candidate=16px"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-stage[2] (.job-stage) lineHeight: approved=16.8px candidate=22.4px"
+       }
+      ],
+      "result_json": "/workspace/work/dl-gate/mut2/results/mutation-q5-3rd-jobstage-font.json"
+     },
+     {
+      "index": 6,
+      "name": "q6-3rd-jobstage-border",
+      "description": "3번째 카드(.job-stage[2]) border 변경 (border: 2px solid #ff00ff)",
+      "mutation_css": ".class-grid .job-stage:nth-of-type(3){border:2px solid #ff00ff!important}",
+      "target": {
+       "target_selector": ".job-stage",
+       "target_index": 2,
+       "mutated_property": "border*Color + border*Width",
+       "mutated_value": "2px solid #ff00ff (= rgb(255, 0, 255))"
+      },
+      "verifier_exit_code": 1,
+      "verdict": "FAIL",
+      "caught": true,
+      "expected": "FAIL (exit 1)",
+      "failed_viewport_screen_pairs": 4,
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "selector_index_property_diffs": [
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "borderTopColor",
+        "approved": "rgb(203, 181, 138)",
+        "mutated": "rgb(255, 0, 255)"
+       },
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "borderRightColor",
+        "approved": "rgb(203, 181, 138)",
+        "mutated": "rgb(255, 0, 255)"
+       },
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "borderBottomColor",
+        "approved": "rgb(203, 181, 138)",
+        "mutated": "rgb(255, 0, 255)"
+       },
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "borderLeftColor",
+        "approved": "rgb(203, 181, 138)",
+        "mutated": "rgb(255, 0, 255)"
+       },
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "borderTopWidth",
+        "approved": "1px",
+        "mutated": "2px"
+       },
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "borderRightWidth",
+        "approved": "1px",
+        "mutated": "2px"
+       },
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "borderBottomWidth",
+        "approved": "1px",
+        "mutated": "2px"
+       },
+       {
+        "role": ".job-stage",
+        "selector": ".job-stage",
+        "index": 2,
+        "prop": "borderLeftWidth",
+        "approved": "1px",
+        "mutated": "2px"
+       }
+      ],
+      "failure_reasons": [
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-stage[2] (.job-stage) borderTopColor: approved=rgb(203, 181, 138) candidate=rgb(255, 0, 255)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-stage[2] (.job-stage) borderRightColor: approved=rgb(203, 181, 138) candidate=rgb(255, 0, 255)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-stage[2] (.job-stage) borderBottomColor: approved=rgb(203, 181, 138) candidate=rgb(255, 0, 255)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .job-stage[2] (.job-stage) borderLeftColor: approved=rgb(203, 181, 138) candidate=rgb(255, 0, 255)"
+       }
+      ],
+      "result_json": "/workspace/work/dl-gate/mut2/results/mutation-q6-3rd-jobstage-border.json"
+     },
+     {
+      "index": 7,
+      "name": "q7-bonus-2nd-footbtn-color",
+      "description": "[보너스] 2번째 푸터 버튼(.foot .btn[1], jobs/skills) color 변경",
+      "mutation_css": ".foot .btn:nth-of-type(2){color:#ff0000!important}",
+      "target": {
+       "target_selector": ".foot .btn",
+       "target_index": 1,
+       "mutated_property": "color",
+       "mutated_value": "#ff0000 (= rgb(255, 0, 0))"
+      },
+      "verifier_exit_code": 1,
+      "verdict": "FAIL",
+      "caught": true,
+      "expected": "FAIL (exit 1)",
+      "failed_viewport_screen_pairs": 8,
+      "failed_checks": [
+       "computed_styles_match_baseline"
+      ],
+      "selector_index_property_diffs": [
+       {
+        "role": ".foot .btn",
+        "selector": ".foot .btn",
+        "index": 1,
+        "prop": "color",
+        "approved": "rgb(91, 66, 28)",
+        "mutated": "rgb(255, 0, 0)"
+       },
+       {
+        "role": ".foot .btn",
+        "selector": ".foot .btn",
+        "index": 1,
+        "prop": "borderTopColor",
+        "approved": "rgb(91, 66, 28)",
+        "mutated": "rgb(255, 0, 0)"
+       },
+       {
+        "role": ".foot .btn",
+        "selector": ".foot .btn",
+        "index": 1,
+        "prop": "borderRightColor",
+        "approved": "rgb(91, 66, 28)",
+        "mutated": "rgb(255, 0, 0)"
+       },
+       {
+        "role": ".foot .btn",
+        "selector": ".foot .btn",
+        "index": 1,
+        "prop": "borderBottomColor",
+        "approved": "rgb(91, 66, 28)",
+        "mutated": "rgb(255, 0, 0)"
+       },
+       {
+        "role": ".foot .btn",
+        "selector": ".foot .btn",
+        "index": 1,
+        "prop": "borderLeftColor",
+        "approved": "rgb(91, 66, 28)",
+        "mutated": "rgb(255, 0, 0)"
+       }
+      ],
+      "failure_reasons": [
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .foot .btn[1] (.foot .btn) color: approved=rgb(91, 66, 28) candidate=rgb(255, 0, 0)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .foot .btn[1] (.foot .btn) borderTopColor: approved=rgb(91, 66, 28) candidate=rgb(255, 0, 0)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .foot .btn[1] (.foot .btn) borderRightColor: approved=rgb(91, 66, 28) candidate=rgb(255, 0, 0)"
+       },
+       {
+        "viewport": [
+         320,
+         568
+        ],
+        "screen": "jobs",
+        "check": [
+         "computed_styles_match_baseline"
+        ],
+        "reason": "computed style .foot .btn[1] (.foot .btn) borderBottomColor: approved=rgb(91, 66, 28) candidate=rgb(255, 0, 0)"
+       }
+      ],
+      "result_json": "/workspace/work/dl-gate/mut2/results/mutation-q7-bonus-2nd-footbtn-color.json"
+     }
+    ],
+    "artifact": "/workspace/work/dl-gate/mut2/results/mutation-qsa-results.json"
+   }
+  },
+  "artifacts": {
+   "baseline_self_check": "/workspace/work/dl-gate/run2/proof1-baseline-qsa.json",
+   "r5_qsa": "/workspace/work/dl-gate/run2/proof5-r5-qsa.json",
+   "mutation_harness": "/workspace/work/dl-gate/mut2/mutation_harness_qsa.py",
+   "mutation_results": "/workspace/work/dl-gate/mut2/results/mutation-qsa-results.json",
+   "workflow_pins_local_artifact": "/workspace/work/dl-gate/sword-rune-design-lock.yml"
+  }
  }
 }
