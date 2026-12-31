@@ -1,0 +1,1875 @@
+{
+ "version": "stage5-2-hold-20261231",
+ "mode": "screens",
+ "scope": "Stage 5 승인 디자인(도전·동료·퀘스트·출석·설정) 게이트 — 전체 승인 기준 468b2222 + 증분 승인 c89592b9(하단 전역 XP 바·하단 기준 앵커 14px 예약)를 적용한 단일 승인 기준. 지도(map) 제외, Stage 4(캐릭터·직업·전직·스킬) 게이트는 PR #41 동결 검증기 경로 그대로.",
+ "baseline": {
+  "ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+  "dir": "docs/development-plan/references/ui-redesign-v1",
+  "entry": "preview-character-xp-final.html",
+  "files": {
+   "preview.html": {
+    "sha256": "9150195ba74e0aa7f813813d606a5d056870ee68a01f0ccfc41d725e0e75fc3f",
+    "bytes": 593
+   },
+   "preview.js": {
+    "sha256": "37c26ff1568f9636f4abedbb3d3b314434e175f0e5b4fa093270c248d3d4243b",
+    "bytes": 377586
+   },
+   "common-ui.css": {
+    "sha256": "e142e297064abd886071664bff4d5e5de41cad2a2e3b1125364d56b8fad80dd1",
+    "bytes": 66853
+   },
+   "assets-01.js": {
+    "sha256": "fba2ade8445c8cd5bd743fc71d91ce285e040ac59d21219302fcda573e34d662",
+    "bytes": 958370
+   },
+   "assets-02.js": {
+    "sha256": "54aab3d2fc749caa0897a3599657f63b1c98815c13be9bdac8ee12632d195464",
+    "bytes": 958584
+   },
+   "assets-03.js": {
+    "sha256": "bfb6889138d1dc1122e3662fc1d82a138e6d71547327aaabfde376f9f0c360b9",
+    "bytes": 966543
+   },
+   "assets-04.js": {
+    "sha256": "33749b9020bdb6449b27c6889af3f7e2edfa3b904c842549ac9295efa3234c74",
+    "bytes": 957940
+   },
+   "assets-05.js": {
+    "sha256": "9867b236328eb5de9eb6cb9a32cd9b539e143a39e24a6deff7a052d5fe7d67c0",
+    "bytes": 969091
+   },
+   "assets-06.js": {
+    "sha256": "fa3646b93892d8a8ddf4155d7f8b97b04820430703764a6f70a1d27cbf429a8b",
+    "bytes": 189610
+   },
+   "promotion-art/archer-stage1.webp": {
+    "sha256": "7ade9f57b53080ba7dad066a4154739da8c87e599c936ac5d1f0ef498d4369eb",
+    "bytes": 62710
+   },
+   "promotion-art/archer-stage2.webp": {
+    "sha256": "22c3ed8424e68384973b586829f667220d618a4e65a811d30f2a9b3206029a85",
+    "bytes": 87418
+   },
+   "promotion-art/guardian-stage1.webp": {
+    "sha256": "8498301538a1c57d9e59b8405c0000251515a07c04577a0a9486e9b8e0b9a13c",
+    "bytes": 67414
+   },
+   "promotion-art/guardian-stage2.webp": {
+    "sha256": "6810f5a64d031a3cc030c34c3d4ecb12c9d8014014a1fad9d21e3792ba77a563",
+    "bytes": 85160
+   },
+   "promotion-art/knight-stage1.webp": {
+    "sha256": "103b9d5bc9d9ab24c50295015b76322723127340ffa941f20c6a914f4742f08a",
+    "bytes": 69104
+   },
+   "promotion-art/knight-stage2.webp": {
+    "sha256": "a3bad524040bfdc8e603187a85df25269f1af747f5f5e4e767e375a0e5a59f8f",
+    "bytes": 74200
+   },
+   "promotion-art/mage-stage1.webp": {
+    "sha256": "c454e775110da8b78e6bdd29dc224e420cdda63e20fcfaadd00abf79eac749a3",
+    "bytes": 78836
+   },
+   "promotion-art/mage-stage2.webp": {
+    "sha256": "ea082ce73552fc1261fb88fc2d6c58d1b609b8a3ab299e9ff1706d2b3c999fef",
+    "bytes": 85246
+   },
+   "promotion-art/manifest.json": {
+    "sha256": "ff16d76e13a27336aad81b9299eecb9a48d2703eb4235d2a8c58728fd1fb399f",
+    "bytes": 2418
+   },
+   "preview-character-xp-final.html": {
+    "sha256": "7e959f24b5694e9a9cc52fb2bddbbb560a6b1378ec51a9e82432be51a098c63b",
+    "bytes": 11105,
+    "ref": "c89592b9e35ae0870a81cfff714bcb7f4d304d25",
+    "git_blob": "c43fcff67544b9c4f6a34a98dea6c0243ba1041b",
+    "source": "incremental approval c89592b9 (approval record 344555ff)"
+   }
+  },
+  "incremental": {
+   "ref": "c89592b9e35ae0870a81cfff714bcb7f4d304d25",
+   "approval_record_ref": "344555ffa404439aec937173d7b49d9a30e1808b",
+   "approval_record_url": "https://github.com/Tomi-Peter/sword-rune/blob/344555ffa404439aec937173d7b49d9a30e1808b/docs/development-plan/references/ui-redesign-v1/README.md",
+   "entry": "preview-character-xp-final.html",
+   "entry_git_blob": "c43fcff67544b9c4f6a34a98dea6c0243ba1041b",
+   "entry_sha256": "7e959f24b5694e9a9cc52fb2bddbbb560a6b1378ec51a9e82432be51a098c63b",
+   "entry_bytes": 11105,
+   "prior_full_approval_ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+   "note": "승인 README(344555ff)는 c89592b9의 preview-character-xp-final.html을 증분 승인 원본으로 고정하고 common-ui.css·preview.js·assets-01~06.js는 468b2222 원본을 그대로 로드한다고 명시한다. 그래서 공용 파일은 468b2222 바이트, 증분 HTML 1개 파일만 c89592b9 바이트로 잠근다."
+  }
+ },
+ "candidate": {
+  "entry": "index.html",
+  "hero_nav": ".navBtn[data-nav=\"hero\"]",
+  "nav": {
+   "challenge": ".navBtn[data-nav=\"challenge\"]",
+   "party": ".navBtn[data-nav=\"party\"]",
+   "quest": ".navBtn[data-nav=\"quest\"]",
+   "attendance": ".navBtn[data-nav=\"quest\"]",
+   "settings": ".navBtn[data-nav=\"settings\"]"
+  },
+  "attendance_open": ".mhead #modalAttEntry"
+ },
+ "screens_order": [
+  "challenge",
+  "party",
+  "quest",
+  "attendance",
+  "settings"
+ ],
+ "excluded": [
+  "map"
+ ],
+ "excluded_reason": "지도·지역 이동 개편은 범위 제외(Stage 5 = 잔여 5메뉴).",
+ "viewports": [
+  [
+   390,
+   844
+  ],
+  [
+   844,
+   390
+  ]
+ ],
+ "tolerance": {
+  "abs_px": 2.0,
+  "rel_frac": 0.015,
+  "scroll_eps": 2,
+  "touch_min_px": 44,
+  "touch_eps": 0.1
+ },
+ "tolerance_note": "Stage 4 잠금과 동일한 전역 허용오차(위치 ±2px, 크기 ±2px 또는 ±1.5%, style 픽셀 0.26px 반올림). 완화 없음.",
+ "zero_tolerance_no_scroll": {
+  "policy": "지정 화면은 scrollHeight <= clientHeight 를 정확히 요구한다(1px 초과도 FAIL, scroll_eps 미적용). 의도된 스크롤 컨테이너(.quest-list 등)는 제외.",
+  "screens": [
+   "challenge",
+   "quest",
+   "attendance"
+  ],
+  "viewports": "all",
+  "note": "지정 화면은 scrollHeight <= clientHeight 를 정확히 요구한다. HOLD(2026-12-31)부터 challenge·quest·attendance 뿐 아니라 party·settings 도 후보 무넘침이면 fit 개선으로 인정한다(검증기 candidate_fit_improvement 기록)."
+ },
+ "structure_note": "승인 목업과 후보의 의미 구조(태그+디자인 클래스)를 비교한다. 상태 클래스(selected/open/locked/locked-edge/blue/green/hidden)는 양쪽 모두 생략. 데이터 의존 목록(퀘스트 카드)은 trim_children + list_templates 로 검증한다.",
+ "state_classes_ignored": [
+  "selected",
+  "open",
+  "locked",
+  "locked-edge",
+  "blue",
+  "green",
+  "hidden",
+  "sr-* utility classes"
+ ],
+ "ignored_classes": [],
+ "ignored_class_patterns": [],
+ "approved_exceptions": [],
+ "screens": {
+  "challenge": {
+   "root": ".modal",
+   "body_sel": ".body",
+   "modal_class": "challenge-modal",
+   "candidate_setup": "() => { const sc = window.__game.scene; const s = sc.save; s.level = 11; s.gold = 1619; s.essence = 232; s.exp = 2430; s.lighthouseLit = false; s.clearedBosses = {}; s.tower = { highest: 0, best: 0, week: '' }; s.bossRush = { cleared: false, bestMs: 0, week: '' }; s.bounty = { dailyDone: false, weeklyDone: false, dailyDate: '', weeklyWeek: '' }; s.raid = { cleared: false, week: '' }; sc.persist(); sc.refreshHud(); }",
+   "anchors": [
+    [
+     "modal",
+     ".modal",
+     "one"
+    ],
+    [
+     "head",
+     ".mhead",
+     "one"
+    ],
+    [
+     "body",
+     ".body",
+     "one"
+    ],
+    [
+     "close",
+     ".mhead .close",
+     "one"
+    ],
+    [
+     "head_icon",
+     ".mhead .head-icon",
+     "one"
+    ],
+    [
+     "nav",
+     ".nav",
+     "one"
+    ],
+    [
+     "card",
+     ".challenge-card",
+     "all"
+    ],
+    [
+     "card_img",
+     ".challenge-card>img",
+     "all"
+    ],
+    [
+     "copy",
+     ".challenge-copy",
+     "all"
+    ],
+    [
+     "heading",
+     ".challenge-heading",
+     "all"
+    ],
+    [
+     "btn_direct",
+     ".challenge-card>.btn",
+     "all"
+    ]
+   ],
+   "counts": [
+    [
+     "card",
+     ".challenge-card"
+    ],
+    [
+     "card_img",
+     ".challenge-card>img"
+    ],
+    [
+     "copy",
+     ".challenge-copy"
+    ],
+    [
+     "heading",
+     ".challenge-heading"
+    ],
+    [
+     "title",
+     ".challenge-heading h3"
+    ],
+    [
+     "tag",
+     ".challenge-heading .tag"
+    ],
+    [
+     "small",
+     ".challenge-copy .small"
+    ],
+    [
+     "btn_direct",
+     ".challenge-card>.btn"
+    ],
+    [
+     "challenge_actions",
+     ".challenge-actions"
+    ]
+   ],
+   "data_roles": [
+    [
+     "header_title",
+     ".mhead h2"
+    ],
+    [
+     "card_title",
+     ".challenge-heading h3"
+    ],
+    [
+     "card_tag",
+     ".challenge-heading .tag"
+    ],
+    [
+     "card_desc",
+     ".challenge-copy .small"
+    ],
+    [
+     "card_btn_direct",
+     ".challenge-card>.btn"
+    ]
+   ],
+   "fixed_labels": [
+    {
+     "name": "header_title"
+    }
+   ],
+   "style_roles": [
+    [
+     ".modal",
+     ".modal"
+    ],
+    [
+     ".mhead",
+     ".mhead"
+    ],
+    [
+     ".mhead h2",
+     ".mhead h2"
+    ],
+    [
+     ".mhead .close",
+     ".mhead .close"
+    ],
+    [
+     ".mhead .head-icon",
+     ".mhead .head-icon"
+    ],
+    [
+     ".body",
+     ".body"
+    ],
+    [
+     ".nav",
+     ".nav"
+    ],
+    [
+     ".nav button",
+     ".nav button"
+    ],
+    [
+     ".challenge-card",
+     ".challenge-card"
+    ],
+    [
+     ".challenge-card>img",
+     ".challenge-card>img"
+    ],
+    [
+     ".challenge-copy",
+     ".challenge-copy"
+    ],
+    [
+     ".challenge-heading",
+     ".challenge-heading"
+    ],
+    [
+     ".challenge-heading h3",
+     ".challenge-heading h3"
+    ],
+    [
+     ".challenge-heading .tag",
+     ".challenge-heading .tag"
+    ],
+    [
+     ".challenge-copy .small",
+     ".challenge-copy .small"
+    ],
+    [
+     ".challenge-card>.btn",
+     ".challenge-card>.btn"
+    ]
+   ],
+   "scroll_policy": {
+    "container": null,
+    "scroll_viewports": [],
+    "expected": "HOLD(2026-12-31): 승인 4뷰포트 body 무스크롤 유지 + 320×568 해금 상태(설명 4줄)의 2px 미세 스크롤도 0px 보정(HOLD-CH-01)."
+   }
+  },
+  "party": {
+   "root": ".modal",
+   "body_sel": ".body",
+   "modal_class": "party-modal",
+   "candidate_setup": "() => { const sc = window.__game.scene; const s = sc.save; s.level = 30; s.gold = 58372; s.essence = 232; s.exp = 2430; s.companionMode = 'balanced'; s.companions.ria = Object.assign({}, s.companions.ria, { recruited: true, deployed: true, plus: 5, hp: 476 }); s.companions.somi = Object.assign({}, s.companions.somi, { recruited: true, deployed: true, plus: 3, hp: 532 }); s.companions.kai = Object.assign({}, s.companions.kai, { recruited: true, deployed: true, plus: 2, hp: 612 }); sc.persist(); sc.refreshHud(); }",
+   "anchors": [
+    [
+     "modal",
+     ".modal",
+     "one"
+    ],
+    [
+     "head",
+     ".mhead",
+     "one"
+    ],
+    [
+     "body",
+     ".body",
+     "one"
+    ],
+    [
+     "close",
+     ".mhead .close",
+     "one"
+    ],
+    [
+     "head_icon",
+     ".mhead .head-icon",
+     "one"
+    ],
+    [
+     "nav",
+     ".nav",
+     "one"
+    ],
+    [
+     "party_line",
+     ".party-line",
+     "one"
+    ],
+    [
+     "person",
+     ".party-person",
+     "all"
+    ],
+    [
+     "person_art",
+     ".party-art",
+     "all"
+    ],
+    [
+     "person_tag",
+     ".party-person .tag",
+     "all"
+    ],
+    [
+     "actions",
+     ".party-actions",
+     "one"
+    ],
+    [
+     "list",
+     ".companion-list",
+     "one"
+    ],
+    [
+     "companion",
+     ".party-companion",
+     "all"
+    ],
+    [
+     "portrait",
+     ".companion-portrait",
+     "all"
+    ],
+    [
+     "portrait_img",
+     ".companion-portrait img",
+     "all"
+    ],
+    [
+     "info",
+     ".companion-info",
+     "all"
+    ],
+    [
+     "title",
+     ".companion-title",
+     "all"
+    ],
+    [
+     "stats",
+     ".companion-stats",
+     "all"
+    ],
+    [
+     "controls",
+     ".companion-controls",
+     "all"
+    ],
+    [
+     "control_btn",
+     ".companion-controls .btn",
+     "all"
+    ]
+   ],
+   "counts": [
+    [
+     "person",
+     ".party-person"
+    ],
+    [
+     "person_art",
+     ".party-art"
+    ],
+    [
+     "ai_btn",
+     ".party-actions .btn"
+    ],
+    [
+     "companion",
+     ".party-companion"
+    ],
+    [
+     "portrait",
+     ".companion-portrait"
+    ],
+    [
+     "companion_stats",
+     ".companion-stats"
+    ],
+    [
+     "companion_req",
+     ".companion-req"
+    ],
+    [
+     "control_btn",
+     ".companion-controls .btn"
+    ],
+    [
+     "companion_title_b",
+     ".companion-title>b"
+    ]
+   ],
+   "data_roles": [
+    [
+     "header_title",
+     ".mhead h2"
+    ],
+    [
+     "actions_b",
+     ".party-actions>b"
+    ],
+    [
+     "ai_btn",
+     ".party-actions .btn"
+    ],
+    [
+     "person_tag",
+     ".party-person .tag"
+    ],
+    [
+     "companion_name",
+     ".companion-title>b"
+    ],
+    [
+     "companion_role",
+     ".companion-title>span:not(.tag)"
+    ],
+    [
+     "state_tag",
+     ".companion-title .tag"
+    ],
+    [
+     "stats",
+     ".companion-stats"
+    ],
+    [
+     "control_btn",
+     ".companion-controls .btn"
+    ]
+   ],
+   "fixed_labels": [
+    {
+     "name": "header_title"
+    },
+    {
+     "name": "ai_btn"
+    }
+   ],
+   "style_roles": [
+    [
+     ".modal",
+     ".modal"
+    ],
+    [
+     ".mhead",
+     ".mhead"
+    ],
+    [
+     ".mhead h2",
+     ".mhead h2"
+    ],
+    [
+     ".mhead .close",
+     ".mhead .close"
+    ],
+    [
+     ".mhead .head-icon",
+     ".mhead .head-icon"
+    ],
+    [
+     ".body",
+     ".body"
+    ],
+    [
+     ".nav",
+     ".nav"
+    ],
+    [
+     ".nav button",
+     ".nav button"
+    ],
+    [
+     ".party-line",
+     ".party-line"
+    ],
+    [
+     ".party-person",
+     ".party-person"
+    ],
+    [
+     ".party-art img",
+     ".party-art img"
+    ],
+    [
+     ".party-person .tag",
+     ".party-person .tag"
+    ],
+    [
+     ".party-actions",
+     ".party-actions"
+    ],
+    [
+     ".party-actions>b",
+     ".party-actions>b"
+    ],
+    [
+     ".party-actions .btn",
+     ".party-actions .btn"
+    ],
+    [
+     ".party-actions .btn.navy",
+     ".party-actions .btn.navy"
+    ],
+    [
+     ".companion-list",
+     ".companion-list"
+    ],
+    [
+     ".companion-list .party-companion",
+     ".companion-list .party-companion"
+    ],
+    [
+     ".companion-portrait",
+     ".companion-portrait"
+    ],
+    [
+     ".companion-portrait img",
+     ".companion-portrait img"
+    ],
+    [
+     ".companion-info",
+     ".companion-info"
+    ],
+    [
+     ".companion-title",
+     ".companion-title"
+    ],
+    [
+     ".companion-title>b",
+     ".companion-title>b"
+    ],
+    [
+     ".companion-title .tag",
+     ".companion-title .tag"
+    ],
+    [
+     ".companion-stats",
+     ".companion-stats"
+    ],
+    [
+     ".companion-stats b",
+     ".companion-stats b"
+    ],
+    [
+     ".companion-controls",
+     ".companion-controls"
+    ],
+    [
+     ".companion-controls .btn",
+     ".companion-controls .btn"
+    ],
+    [
+     ".companion-controls .btn.primary",
+     ".companion-controls .btn.primary"
+    ]
+   ],
+   "scroll_policy": {
+    "container": ".body",
+    "signature": "div.body",
+    "scroll_viewports": [
+     [
+      360,
+      674
+     ],
+     [
+      844,
+      390
+     ]
+    ],
+    "expected": "HOLD(2026-12-31): 승인 기준은 320×568(2px)·360×674(9px)·844×390(6px)에서 body 미세 스크롤이었으나 HOLD 0px 요건에 따라 행 분배(1fr)로 0px 보정(HOLD-PT-02). 후보는 4개 게이트 뷰포트 모두 무스크롤."
+   }
+  },
+  "quest": {
+   "root": ".modal",
+   "body_sel": ".body",
+   "modal_class": "quest-modal",
+   "candidate_setup": "() => { const sc = window.__game.scene; const s = sc.save; s.level = 11; s.gold = 1619; s.essence = 232; s.exp = 2430; s.lighthouseLit = true; s.clearedBosses = { forest: true }; s.claimedQuests = []; s.counters = Object.assign({}, s.counters, { boss_forest: 1, kills: 20, gathered: 6, kills_forest: 3, elite_forest: 1, explore_forest: 1, kills_desert: 1, elite_desert: 1, explore_desert: 1 }); s.quest = 'hunt'; sc.questTab = 'sub'; sc.persist(); sc.refreshHud(); }",
+   "trim_children": [
+    ".quest-list"
+   ],
+   "list_templates": [
+    {
+     "name": "quest_cards",
+     "item_selector": ".quest-list .quest-card"
+    }
+   ],
+   "anchors": [
+    [
+     "modal",
+     ".modal",
+     "one"
+    ],
+    [
+     "head",
+     ".mhead",
+     "one"
+    ],
+    [
+     "body",
+     ".body",
+     "one"
+    ],
+    [
+     "foot",
+     ".foot",
+     "one"
+    ],
+    [
+     "close",
+     ".mhead .close",
+     "one"
+    ],
+    [
+     "head_icon",
+     ".mhead .head-icon",
+     "one"
+    ],
+    [
+     "nav",
+     ".nav",
+     "one"
+    ],
+    [
+     "att_entry",
+     ".mhead .att-entry",
+     "one"
+    ],
+    [
+     "att_entry_span",
+     ".mhead .att-entry>span",
+     "one"
+    ],
+    [
+     "tabs",
+     ".tabs",
+     "one"
+    ],
+    [
+     "tab",
+     ".tabs .tab",
+     "all"
+    ],
+    [
+     "quest_fixed",
+     ".quest-fixed",
+     "one"
+    ],
+    [
+     "goal",
+     ".goal",
+     "one"
+    ],
+    [
+     "quest_list",
+     ".quest-list",
+     "one"
+    ],
+    [
+     "first_card",
+     ".quest-list .quest-card:first-child",
+     "one"
+    ],
+    [
+     "first_heading",
+     ".quest-list .quest-card:first-child .quest-heading",
+     "one"
+    ],
+    [
+     "first_title",
+     ".quest-list .quest-card:first-child .quest-title",
+     "one"
+    ],
+    [
+     "first_btn",
+     ".quest-list .quest-card:first-child .quest-heading .btn",
+     "one"
+    ],
+    [
+     "first_progress",
+     ".quest-list .quest-card:first-child .quest-progress",
+     "one"
+    ],
+    [
+     "first_bar",
+     ".quest-list .quest-card:first-child .progress",
+     "one"
+    ],
+    [
+     "first_reward",
+     ".quest-list .quest-card:first-child .reward",
+     "one"
+    ],
+    [
+     "foot_btn",
+     ".foot .btn",
+     "all"
+    ]
+   ],
+   "counts": [
+    [
+     "tab",
+     ".tabs .tab"
+    ],
+    [
+     "att_entry",
+     ".mhead .att-entry"
+    ],
+    [
+     "goal",
+     ".goal"
+    ],
+    [
+     "quest_list",
+     ".quest-list"
+    ],
+    [
+     "foot_btn",
+     ".foot .btn"
+    ],
+    [
+     "att_dot",
+     ".mhead .att-dot"
+    ]
+   ],
+   "data_roles": [
+    [
+     "header_title",
+     ".mhead h2"
+    ],
+    [
+     "att_entry_text",
+     ".mhead .att-entry>span"
+    ],
+    [
+     "tabs_text",
+     ".tabs .tab"
+    ],
+    [
+     "goal_text",
+     ".goal"
+    ],
+    [
+     "goal_small",
+     ".goal .small"
+    ],
+    [
+     "quest_title",
+     ".quest-list .quest-title"
+    ],
+    [
+     "quest_desc",
+     ".quest-list .quest-progress .small"
+    ],
+    [
+     "quest_tag",
+     ".quest-list .quest-heading .tag"
+    ],
+    [
+     "quest_btn",
+     ".quest-list .quest-heading .btn"
+    ],
+    [
+     "reward_text",
+     ".quest-list .reward"
+    ],
+    [
+     "foot_text",
+     ".foot .btn"
+    ]
+   ],
+   "fixed_labels": [
+    {
+     "name": "header_title"
+    },
+    {
+     "name": "tabs_text"
+    },
+    {
+     "name": "foot_text"
+    }
+   ],
+   "style_roles": [
+    [
+     ".modal",
+     ".modal"
+    ],
+    [
+     ".mhead",
+     ".mhead"
+    ],
+    [
+     ".mhead h2",
+     ".mhead h2"
+    ],
+    [
+     ".mhead .close",
+     ".mhead .close"
+    ],
+    [
+     ".mhead .head-icon",
+     ".mhead .head-icon"
+    ],
+    [
+     ".mhead .att-entry",
+     ".mhead .att-entry"
+    ],
+    [
+     ".mhead .att-entry>span",
+     ".mhead .att-entry>span"
+    ],
+    [
+     ".mhead .att-dot",
+     ".mhead .att-dot"
+    ],
+    [
+     ".body",
+     ".body"
+    ],
+    [
+     ".foot",
+     ".foot"
+    ],
+    [
+     ".foot .btn",
+     ".foot .btn"
+    ],
+    [
+     ".foot .btn.primary",
+     ".foot .btn.primary"
+    ],
+    [
+     ".nav",
+     ".nav"
+    ],
+    [
+     ".nav button",
+     ".nav button"
+    ],
+    [
+     ".tabs",
+     ".tabs"
+    ],
+    [
+     ".tabs .tab",
+     ".tabs .tab"
+    ],
+    [
+     ".tabs .tab.selected",
+     ".tabs .tab.selected"
+    ],
+    [
+     ".quest-fixed",
+     ".quest-fixed"
+    ],
+    [
+     ".goal",
+     ".goal"
+    ],
+    [
+     ".goal .small",
+     ".goal .small"
+    ],
+    [
+     ".quest-list",
+     ".quest-list"
+    ],
+    [
+     ".quest-list .quest-card:first-child",
+     ".quest-list .quest-card:first-child"
+    ],
+    [
+     ".quest-list .quest-card:first-child .quest-heading",
+     ".quest-list .quest-card:first-child .quest-heading"
+    ],
+    [
+     ".quest-list .quest-card:first-child .quest-title",
+     ".quest-list .quest-card:first-child .quest-title"
+    ],
+    [
+     ".quest-list .quest-card:first-child .quest-heading .btn",
+     ".quest-list .quest-card:first-child .quest-heading .btn"
+    ],
+    [
+     ".quest-list .quest-card:first-child .quest-progress",
+     ".quest-list .quest-card:first-child .quest-progress"
+    ],
+    [
+     ".quest-list .quest-card:first-child .quest-progress .small",
+     ".quest-list .quest-card:first-child .quest-progress .small"
+    ],
+    [
+     ".quest-list .quest-card:first-child .progress",
+     ".quest-list .quest-card:first-child .progress"
+    ],
+    [
+     ".quest-list .quest-card:first-child .progress span",
+     ".quest-list .quest-card:first-child .progress span"
+    ],
+    [
+     ".quest-list .quest-card:first-child .reward",
+     ".quest-list .quest-card:first-child .reward"
+    ],
+    [
+     ".quest-list .quest-card:first-child .reward .money",
+     ".quest-list .quest-card:first-child .reward .money"
+    ],
+    [
+     ".quest-list .quest-card:nth-child(3)",
+     ".quest-list .quest-card:nth-child(3)"
+    ],
+    [
+     ".quest-list .quest-card:nth-child(3) .quest-heading .tag",
+     ".quest-list .quest-card:nth-child(3) .quest-heading .tag"
+    ],
+    [
+     ".quest-list .quest-card:nth-child(3) .quest-title",
+     ".quest-list .quest-card:nth-child(3) .quest-title"
+    ],
+    [
+     ".all_quest_cards",
+     ".quest-list .quest-card"
+    ]
+   ],
+   "scroll_policy": {
+    "container": ".quest-list",
+    "signature": "div.quest-list.scroll-rail",
+    "scroll_viewports": "all",
+    "expected": "승인 시안과 동일 — 퀘스트 목록(.quest-list)만 내부 스크롤, body 무스크롤."
+   },
+   "baseline_pre_actions": [
+    "[data-action='quest-tab:1']"
+   ],
+   "asset_usage_exclude_regexes": [
+    "article\\.card\\.quest-card\\[(?:[2-9]|1\\d)\\]"
+   ],
+   "note": "승인 목업은 서브 탭(두 번째 탭)에서 12개 카드(완료 카드 1 + 진행 중 카드 11)를 보여준다. 후보는 실제 게임 데이터(서브 탭: 수령 가능 1 + 진행 중 5 = 6장)로 같은 카드 템플릿(완료=보상받기 버튼 / 진행 중=태그)을 만들고 .quest-list 내부 스크롤을 동일하게 유지한다. 목록 개수 차이에 따른 카드[2..11] 자산 경로는 데이터 수 차이로 제외하고 카드[0..1] 자산 해시는 그대로 대조한다."
+  },
+  "attendance": {
+   "root": ".pop.att-pop",
+   "body_sel": ".pop-body",
+   "modal_class": "att-pop",
+   "candidate_setup": "() => { const sc = window.__game.scene; const s = sc.save; s.gold = 1619; s.essence = 232; const d = new Date(Date.now() + 9 * 3600 * 1000); const k = d.toISOString().slice(0, 10); s.attendance = { day: 0, lastClaimDate: '', cycle: 1, lastAutoOpenDate: k }; sc.persist(); sc.refreshHud(); }",
+   "anchors": [
+    [
+     "head",
+     ".mhead",
+     "one"
+    ],
+    [
+     "body",
+     ".pop-body",
+     "one"
+    ],
+    [
+     "foot",
+     ".foot",
+     "one"
+    ],
+    [
+     "close",
+     ".mhead .close",
+     "one"
+    ],
+    [
+     "progress",
+     ".att-progress",
+     "one"
+    ],
+    [
+     "progress_row",
+     ".att-progress .row",
+     "one"
+    ],
+    [
+     "segments",
+     ".att-segments",
+     "one"
+    ],
+    [
+     "seg",
+     ".att-segments i",
+     "all"
+    ],
+    [
+     "grid",
+     ".att-grid",
+     "one"
+    ],
+    [
+     "cell",
+     ".att-cell",
+     "all"
+    ],
+    [
+     "cell_icon",
+     ".att-cell .att-icon",
+     "all"
+    ],
+    [
+     "wide",
+     ".att-wide",
+     "one"
+    ],
+    [
+     "rule",
+     ".att-rule",
+     "one"
+    ],
+    [
+     "foot_btn",
+     ".foot .btn",
+     "all"
+    ]
+   ],
+   "counts": [
+    [
+     "currency_money",
+     ".att-currency .money"
+    ],
+    [
+     "seg",
+     ".att-segments i"
+    ],
+    [
+     "cell",
+     ".att-cell"
+    ],
+    [
+     "cell_icon",
+     ".att-cell .att-icon"
+    ],
+    [
+     "wide",
+     ".att-wide"
+    ],
+    [
+     "foot_btn",
+     ".foot .btn"
+    ],
+    [
+     "foot_countdown",
+     ".foot .att-countdown"
+    ]
+   ],
+   "data_roles": [
+    [
+     "header_title",
+     ".pop.att-pop .mhead h2"
+    ],
+    [
+     "currency",
+     ".att-currency"
+    ],
+    [
+     "progress_text",
+     ".att-progress .row"
+    ],
+    [
+     "segments_aria",
+     ".att-segments"
+    ],
+    [
+     "cell_text",
+     ".att-cell"
+    ],
+    [
+     "cell_state",
+     ".att-cell .att-state"
+    ],
+    [
+     "wide_text",
+     ".att-wide"
+    ],
+    [
+     "rule_text",
+     ".att-rule"
+    ],
+    [
+     "foot_btn",
+     ".foot .btn"
+    ],
+    [
+     "foot_countdown",
+     ".foot .att-countdown"
+    ]
+   ],
+   "fixed_labels": [
+    {
+     "name": "header_title"
+    },
+    {
+     "name": "rule_text"
+    }
+   ],
+   "style_roles": [
+    [
+     ".mhead",
+     ".mhead"
+    ],
+    [
+     ".mhead h2",
+     ".mhead h2"
+    ],
+    [
+     ".mhead .close",
+     ".mhead .close"
+    ],
+    [
+     ".att-currency",
+     ".att-currency"
+    ],
+    [
+     ".att-currency .money",
+     ".att-currency .money"
+    ],
+    [
+     ".att-progress",
+     ".att-progress"
+    ],
+    [
+     ".att-progress .row",
+     ".att-progress .row"
+    ],
+    [
+     ".att-progress strong",
+     ".att-progress strong"
+    ],
+    [
+     ".att-progress .tiny",
+     ".att-progress .tiny"
+    ],
+    [
+     ".att-segments",
+     ".att-segments"
+    ],
+    [
+     ".att-segments i",
+     ".att-segments i"
+    ],
+    [
+     ".att-segments i.on",
+     ".att-segments i.on"
+    ],
+    [
+     ".att-grid",
+     ".att-grid"
+    ],
+    [
+     ".att-cell",
+     ".att-cell"
+    ],
+    [
+     ".att-cell.claimable",
+     ".att-cell.claimable"
+    ],
+    [
+     ".att-cell.locked",
+     ".att-cell.locked"
+    ],
+    [
+     ".att-cell .att-day",
+     ".att-cell .att-day"
+    ],
+    [
+     ".att-cell .att-icon",
+     ".att-cell .att-icon"
+    ],
+    [
+     ".att-cell .att-icon img",
+     ".att-cell .att-icon img"
+    ],
+    [
+     ".att-cell .att-value",
+     ".att-cell .att-value"
+    ],
+    [
+     ".att-cell .att-state",
+     ".att-cell .att-state"
+    ],
+    [
+     ".att-wide",
+     ".att-wide"
+    ],
+    [
+     ".att-wide .att-icon",
+     ".att-wide .att-icon"
+    ],
+    [
+     ".att-wide .att-icon img",
+     ".att-wide .att-icon img"
+    ],
+    [
+     ".att-wide .att-day",
+     ".att-wide .att-day"
+    ],
+    [
+     ".att-wide .att-value",
+     ".att-wide .att-value"
+    ],
+    [
+     ".att-wide .att-state",
+     ".att-wide .att-state"
+    ],
+    [
+     ".att-rule",
+     ".att-rule"
+    ],
+    [
+     ".foot",
+     ".foot"
+    ],
+    [
+     ".foot .btn",
+     ".foot .btn"
+    ],
+    [
+     ".foot .btn.primary",
+     ".foot .btn.primary"
+    ]
+   ],
+   "scroll_policy": {
+    "container": ".pop-body",
+    "signature": "div.pop-body",
+    "scroll_viewports": [
+     [
+      844,
+      390
+     ]
+    ],
+    "expected": "승인 시안과 동일 — 320·360·390 무스크롤, 844×390 은 .pop-body 내부 스크롤(승인 시안 자체 252/229)."
+   }
+  },
+  "settings": {
+   "root": ".modal",
+   "body_sel": ".body",
+   "modal_class": "settings-modal",
+   "candidate_setup": "() => { const sc = window.__game.scene; const s = sc.save; s.level = 11; s.gold = 1619; s.essence = 232; s.exp = 2430; s.sound = true; s.autoHunt = true; s.quality = 'auto'; s.shakeFx = true; s.showFps = true; sc.persist(); sc.refreshHud(); }",
+   "anchors": [
+    [
+     "modal",
+     ".modal",
+     "one"
+    ],
+    [
+     "head",
+     ".mhead",
+     "one"
+    ],
+    [
+     "body",
+     ".body",
+     "one"
+    ],
+    [
+     "foot",
+     ".foot",
+     "one"
+    ],
+    [
+     "close",
+     ".mhead .close",
+     "one"
+    ],
+    [
+     "head_icon",
+     ".mhead .head-icon",
+     "one"
+    ],
+    [
+     "nav",
+     ".nav",
+     "one"
+    ],
+    [
+     "group_game",
+     ".settings-game",
+     "one"
+    ],
+    [
+     "title_game",
+     ".settings-game .settings-group-title",
+     "one"
+    ],
+    [
+     "core",
+     ".settings-core",
+     "one"
+    ],
+    [
+     "row",
+     ".settings-core .settings-row",
+     "all"
+    ],
+    [
+     "row_btn",
+     ".settings-core .settings-row .btn",
+     "all"
+    ],
+    [
+     "group_info",
+     ".settings-info",
+     "one"
+    ],
+    [
+     "title_info",
+     ".settings-info .settings-group-title",
+     "one"
+    ],
+    [
+     "links",
+     ".settings-links",
+     "one"
+    ],
+    [
+     "link",
+     ".settings-links .settings-link",
+     "all"
+    ],
+    [
+     "chevron",
+     ".settings-chevron",
+     "all"
+    ],
+    [
+     "foot_btn",
+     ".foot .btn",
+     "all"
+    ]
+   ],
+   "counts": [
+    [
+     "group",
+     ".settings-group"
+    ],
+    [
+     "group_title",
+     ".settings-group-title"
+    ],
+    [
+     "row",
+     ".settings-core .settings-row"
+    ],
+    [
+     "row_strong",
+     ".settings-core .settings-row strong"
+    ],
+    [
+     "row_btn",
+     ".settings-core .settings-row .btn"
+    ],
+    [
+     "link",
+     ".settings-links .settings-link"
+    ],
+    [
+     "chevron",
+     ".settings-chevron"
+    ],
+    [
+     "foot_btn",
+     ".foot .btn"
+    ]
+   ],
+   "data_roles": [
+    [
+     "header_title",
+     ".mhead h2"
+    ],
+    [
+     "group_title",
+     ".settings-group-title"
+    ],
+    [
+     "row_strong",
+     ".settings-core .settings-row strong"
+    ],
+    [
+     "row_btn",
+     ".settings-core .settings-row .btn"
+    ],
+    [
+     "link_strong",
+     ".settings-links .settings-link strong"
+    ],
+    [
+     "foot_btn",
+     ".foot .btn"
+    ]
+   ],
+   "fixed_labels": [
+    {
+     "name": "header_title"
+    },
+    {
+     "name": "group_title"
+    }
+   ],
+   "style_roles": [
+    [
+     ".modal",
+     ".modal"
+    ],
+    [
+     ".mhead",
+     ".mhead"
+    ],
+    [
+     ".mhead h2",
+     ".mhead h2"
+    ],
+    [
+     ".mhead .close",
+     ".mhead .close"
+    ],
+    [
+     ".mhead .head-icon",
+     ".mhead .head-icon"
+    ],
+    [
+     ".body",
+     ".body"
+    ],
+    [
+     ".foot",
+     ".foot"
+    ],
+    [
+     ".foot .btn",
+     ".foot .btn"
+    ],
+    [
+     ".foot .btn.danger",
+     ".foot .btn.danger"
+    ],
+    [
+     ".nav",
+     ".nav"
+    ],
+    [
+     ".nav button",
+     ".nav button"
+    ],
+    [
+     ".settings-group-title",
+     ".settings-group-title"
+    ],
+    [
+     ".settings-core",
+     ".settings-core"
+    ],
+    [
+     ".settings-links",
+     ".settings-links"
+    ],
+    [
+     ".settings-modal .settings-row",
+     ".settings-modal .settings-row"
+    ],
+    [
+     ".settings-core .settings-row strong",
+     ".settings-core .settings-row strong"
+    ],
+    [
+     ".settings-core .settings-row .btn",
+     ".settings-core .settings-row .btn"
+    ],
+    [
+     ".settings-core .settings-row .btn.navy",
+     ".settings-core .settings-row .btn.navy"
+    ],
+    [
+     ".settings-links .settings-link",
+     ".settings-links .settings-link"
+    ],
+    [
+     ".settings-links .settings-link strong",
+     ".settings-links .settings-link strong"
+    ],
+    [
+     ".settings-chevron",
+     ".settings-chevron"
+    ]
+   ],
+   "scroll_policy": {
+    "container": ".body",
+    "signature": "div.body",
+    "scroll_viewports": [
+     [
+      320,
+      568
+     ],
+     [
+      844,
+      390
+     ]
+    ],
+    "expected": "HOLD(2026-12-31): FPS 표시 행 제거 후 승인 4행과 동일 — 320×568·360×674·390×844 무스크롤(320 은 승인 기준의 3px 잔여 미세 스크롤을 HOLD 요건대로 0px 보정, HOLD-ST-03), 844×390 은 콘텐츠가 실제로 넘쳐(110/93) body 내부 스크롤(승인 기준과 동일)."
+   }
+  }
+ },
+ "functional_preservation_deviations": [
+  {
+   "id": "DEV-CH-01-two-action-cards",
+   "screen": "challenge",
+   "viewports": "all",
+   "status": "PENDING_USER_CONFIRMATION",
+   "title": "시련의 탑(도전+소탕)·현상금(일일+주간) 2버튼 카드",
+   "reason": "실제 게임에 두 기능(도전/소탕, 일일/주간)이 있어 승인 시안의 단일 직접 버튼(button.btn) 대신 같은 액션 열에 44px .btn 2개를 담은 div.challenge-actions 래퍼를 둔다(카드 0·2).",
+   "kinds": [
+    "structural"
+   ],
+   "patterns": [
+    {
+     "kind": "node_mismatch",
+     "candidate": "div.challenge-actions"
+    }
+   ]
+  },
+  {
+   "id": "DEV-CH-01b-two-action-counts",
+   "screen": "challenge",
+   "viewports": "all",
+   "status": "PENDING_USER_CONFIRMATION",
+   "title": "2버튼 카드 개수/스타일 차이",
+   "reason": "위 DEV-CH-01 원인: 직접 버튼 4→2개, .challenge-actions 0→2개, .challenge-card>.btn 개수 4→2.",
+   "kinds": [
+    "counts",
+    "style",
+    "geometry"
+   ],
+   "patterns": [
+    {
+     "key_regex": "^(btn_direct|challenge_actions)$"
+    },
+    {
+     "anchor": "btn_direct",
+     "problem": "count"
+    },
+    {
+     "role": ".challenge-card>.btn",
+     "index": "(count)",
+     "prop": "(element_count)"
+    }
+   ]
+  },
+  {
+   "id": "DEV-CH-01c-two-action-grid-width",
+   "screen": "challenge",
+   "viewports": [
+    [
+     320,
+     568
+    ],
+    [
+     844,
+     390
+    ]
+   ],
+   "status": "PENDING_USER_CONFIRMATION",
+   "title": "2버튼 카드의 좁아진 텍스트 열 폭(320·844)",
+   "reason": "위 DEV-CH-01 원인: 320×568·844×390 에서 2버튼 가로 배치로 카드 0·2 의 copy/heading 폭만 좁아진다(폭 w 필드만).",
+   "kinds": [
+    "geometry"
+   ],
+   "patterns": [
+    {
+     "anchor_regex": "^(copy\\[0\\]|copy\\[2\\]|heading\\[0\\]|heading\\[2\\])$",
+     "fields_regex": "^w$"
+    }
+   ]
+  },
+  {
+   "id": "DEV-CH-02-boss-art",
+   "screen": "challenge",
+   "viewports": "all",
+   "status": "PENDING_USER_CONFIRMATION",
+   "title": "보스 러시·주간 레이드 카드 이미지",
+   "reason": "승인 시안의 임시 enemy/boss.webp·enemy/forestBoss.webp 대신 게임의 기존 실제 보스 아트(boss-abyss.webp·boss-forest-ent.webp)를 보존한다(기존 에셋 보존, 신규 에셋 0).",
+   "kinds": [
+    "asset"
+   ],
+   "patterns": [
+    {
+     "problem": "asset_hash_mismatch",
+     "path_regex": "^div\\.body>article\\.card\\.challenge-card\\[(1|3)\\]>img$"
+    }
+   ]
+  },
+  {
+   "id": "DEV-PT-01-stats-wrap-320",
+   "screen": "party",
+   "viewports": [
+    [
+     320,
+     568
+    ]
+   ],
+   "status": "PENDING_USER_CONFIRMATION",
+   "title": "320×568 동료 능력치 실제 수치 2줄 접힘",
+   "reason": "승인 .companion-stats 는 flex-wrap:wrap. 실제 게임 Lv.30 수치(HP 476/1,061·공 129·방 90 등)가 승인 예시 수치보다 길어 320×568 120px 열에서 카드 0·2 만 2줄로 접힌다(세로 y/h 만 이동).",
+   "kinds": [
+    "geometry"
+   ],
+   "patterns": [
+    {
+     "anchor_regex": "^(info\\[(0|2)\\]|stats\\[(0|2)\\]|title\\[(0|2)\\])$",
+     "fields_regex": "^(y|y,h)$"
+    }
+   ]
+  },
+  {
+   "id": "DEV-ST-02-version-label",
+   "screen": "settings",
+   "viewports": "all",
+   "status": "PENDING_USER_CONFIRMATION",
+   "title": "패치 내역 행의 현재 버전 표기",
+   "reason": "기존 게임의 현재 버전 표기(현재 r138, #patchCurrentVersion)를 패치 내역 링크 strong 안에 span.settings-ver 로 유지한다(승인 시안에는 버전 텍스트 없음).",
+   "kinds": [
+    "structural"
+   ],
+   "patterns": [
+    {
+     "kind": "extra_candidate_node",
+     "candidate": "span.settings-ver"
+    }
+   ]
+  },
+  {
+   "id": "HOLD-CH-01-challenge-320-lineheight",
+   "screen": "challenge",
+   "viewports": [
+    [
+     320,
+     568
+    ]
+   ],
+   "status": "PENDING_USER_CONFIRMATION",
+   "title": "도전 320×568 미세 스크롤 0px — 작은 화면 문구 줄높이 압축(h3 16→15px, small 14→13px, copy gap 3→2px)",
+   "reason": "HOLD 지시: 한 화면에 표시 가능한 콘텐츠는 스크롤 이동량 0px. 320×568 해금 상태(주간 레이드 설명 4줄)에서 카드 내용이 3px 넘쳐 2px 미세 스크롤이 생기던 것을 340px 이하에서만 문구 줄높이를 압축해 0px로 맞췄다(승인 기준은 320×568 잠금 상태만 측정되어 이 상태의 넘침이 드러나지 않음).",
+   "kinds": [
+    "style"
+   ],
+   "patterns": [
+    {
+     "role": ".challenge-heading h3",
+     "prop": "lineHeight"
+    },
+    {
+     "role": ".challenge-copy .small",
+     "prop": "lineHeight"
+    }
+   ]
+  },
+  {
+   "id": "HOLD-PT-02-party-fit",
+   "screen": "party",
+   "viewports": [
+    [
+     320,
+     568
+    ],
+    [
+     360,
+     674
+    ],
+    [
+     844,
+     390
+    ]
+   ],
+   "status": "PENDING_USER_CONFIRMATION",
+   "title": "동료 320×568·360×674·844×390 미세 스크롤 0px — 목록 행 1fr 분배(2/9/6px 제거)와 body rail fit",
+   "reason": "HOLD 지시: 한 화면에 표시 가능한 콘텐츠는 스크롤 이동량 0px. 승인 기준은 이 3개 뷰포트에서 body 가 2/9/6px 넘쳐 스크롤(및 scroll rail 여백)이었다. 목록 최소 행 높이(64/89/48px)를 행 분배(1fr)로 바꿔 0px로 맞췄고, 그 결과 카드 행 높이·y 가 3~9px, 스크롤이 없어진 body 의 rail 여백(x·w 4/8px)만 달라진다.",
+   "kinds": [
+    "geometry"
+   ],
+   "patterns": [
+    {
+     "anchor": "body",
+     "fields_regex": "^(x,w|x|w)$"
+    },
+    {
+     "anchor_regex": "^(list|companion\\[\\d\\]|portrait\\[\\d\\]|portrait_img\\[\\d\\]|info\\[\\d\\]|title\\[\\d\\]|stats\\[\\d\\]|controls\\[\\d\\]|control_btn\\[\\d\\])$",
+     "fields_regex": "^(y|y,h|h)$"
+    }
+   ]
+  },
+  {
+   "id": "HOLD-ST-03-settings-320-fit",
+   "screen": "settings",
+   "viewports": [
+    [
+     320,
+     568
+    ]
+   ],
+   "status": "PENDING_USER_CONFIRMATION",
+   "title": "설정 320×568 미세 스크롤 0px — 그룹 간격 3→2px·body gap 4→3px 와 body rail fit",
+   "reason": "FPS 표시 행 제거로 승인 4행 레이아웃과 같아진 뒤에도 승인 기준 자체가 320×568에서 3px 넘쳐 body 가 스크롤했다(272/269). HOLD 0px 요건에 따라 620px 이하 세로에서 그룹 간격·body gap 만 1px 씩 줄여 0px로 맞췄다. 결과: 스크롤 소멸로 body rail 여백(x·w)만 승인 기준과 다르다.",
+   "kinds": [
+    "geometry"
+   ],
+   "patterns": [
+    {
+     "anchor": "body",
+     "fields_regex": "^(x,w|x|w)$"
+    },
+    {
+     "anchor_regex": "^(links|group_info|title_info|link\\[\\d\\]|chevron\\[\\d\\])$",
+     "fields_regex": "^y$"
+    }
+   ]
+  }
+ ],
+ "geometry_note": "텍스트 내용 폭에 따라 달라지는 상자(h3·tag·small·금액 표시 등)는 기하 앵커에서 제외하고 data_roles 로만 기록한다(승인 목업은 Pretendard 웹폰트를 로드하지 않아 대체 폰트로 렌더되어 글리프 폭이 몇 px 다름 — 디자인 상자 기준으로 비교). 컨테이너 상자·그리드 셀·버튼 등 디자인 박스는 그대로 ±2px 대조한다.",
+ "functional_preservation_note": "FUNCTIONAL_PRESERVATION_DEVIATION (PENDING_USER_CONFIRMATION): 승인 예외가 아니라 사용자 확인 대기 항목이다. 기본 모드에서는 이 선언에 정확히 일치하는 diff 만 별도 목록(deviations_observed)으로 분리한 뒤 나머지 전부를 검사하고, --strict-baseline 모드에서는 하나도 분리하지 않고 원형 그대로 FAIL 로 보고한다.",
+ "common_anchors": [
+  [
+   "xp_bar",
+   ".draft-global-xp",
+   "one"
+  ],
+  [
+   "xp_value",
+   ".draft-xp-value",
+   "one"
+  ]
+ ],
+ "chrome_styles": [
+  [
+   ".draft-global-xp",
+   ".draft-global-xp"
+  ],
+  [
+   ".draft-xp-fill",
+   ".draft-xp-fill"
+  ],
+  [
+   ".draft-xp-value",
+   ".draft-xp-value"
+  ],
+  [
+   ".nav",
+   ".nav"
+  ],
+  [
+   ".nav button",
+   ".nav button"
+  ]
+ ],
+ "common_note": "모든 Stage 5 화면 위에 떠 있는 공통 크롬(하단 12px 경험치 바 .draft-global-xp/.draft-xp-fill/.draft-xp-value, 하단 nav)도 문서 레벨 앵커·스타일로 함께 대조한다(Stage 1~4 회귀를 Stage 5 잠금에서도 잡기 위함).",
+ "style_roles_pair_min": [
+  ".all_quest_cards"
+ ],
+ "style_roles_pair_min_note": "퀘스트 카드처럼 개수가 실제 데이터에 따라 달라지는 목록의 스타일 역할은 쌍대 비교한다: 요소 수 차이는 개수 이슈로 따로 세지 않고, min(개수) 만큼 모든 인덱스 i 의 계산 스타일을 승인 시안과 대조한다(비-첫 카드 [i>0] 색·보더 변이도 잡힌다)."
+}

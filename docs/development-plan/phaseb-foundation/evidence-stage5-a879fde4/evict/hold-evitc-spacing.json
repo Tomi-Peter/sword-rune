@@ -1,0 +1,292 @@
+{
+ "after-800ms": {
+  "delay_ms": 800,
+  "fails": 8,
+  "errors": 2,
+  "steps": [
+   {
+    "to": "forest",
+    "res": "ok",
+    "errs": 0
+   },
+   {
+    "to": "desert",
+    "res": "ok",
+    "errs": 0
+   },
+   {
+    "to": "snow",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 0
+   },
+   {
+    "to": "dungeon",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 1
+   },
+   {
+    "to": "canyon",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 1
+   },
+   {
+    "to": "ruins",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 1
+   },
+   {
+    "to": "plateau",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 1
+   },
+   {
+    "to": "citadel",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 1
+   },
+   {
+    "to": "trench",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 1
+   },
+   {
+    "to": "forge",
+    "res": "ok",
+    "errs": 1
+   },
+   {
+    "to": "storm",
+    "res": "ok",
+    "errs": 1
+   },
+   {
+    "to": "temple",
+    "res": "ok",
+    "errs": 2
+   },
+   {
+    "to": "meadow",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 2
+   }
+  ],
+  "samples": [
+   {
+    "msg": "Cannot read properties of null (reading 'sourceSize')",
+    "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:37695/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:37695/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:37695/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.repeatAnimation (http://127.0.0.1:37695/qa/assets/index-BaT670i7.js:222:4085)\n    at initialize.nextFrame (http://127.0.0.1:37695/qa/assets/index-BaT670i7.js:222:2851)\n    at initialize.update (http://127.0.0.1:37695/qa/assets"
+   },
+   {
+    "msg": "Cannot read properties of null (reading 'key')",
+    "stack": "TypeError: Cannot read properties of null (reading 'key')\n    at http://127.0.0.1:37695/qa/assets/index-BaT670i7.js:6360:210607\n    at Array.some (<anonymous>)\n    at ih.evictFarWorldRegions (http://127.0.0.1:37695/qa/assets/index-BaT670i7.js:6360:210582)\n    at ih.loadWorldRegion (http://127.0.0.1:37695/qa/assets/index-BaT670i7.js:6360:210723)\n    at ih.loadRegionEnemies (http://127.0.0.1:37695/qa/assets/index-BaT670i7.js:6360:209262)\n    at http://127.0.0.1:37695/qa/assets/index-BaT670i7.js:6360:209493"
+   }
+  ],
+  "calls_tail": null
+ },
+ "after-1500ms": {
+  "delay_ms": 1500,
+  "fails": 7,
+  "errors": 9,
+  "steps": [
+   {
+    "to": "forest",
+    "res": "ok",
+    "errs": 0
+   },
+   {
+    "to": "desert",
+    "res": "ok",
+    "errs": 0
+   },
+   {
+    "to": "snow",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 0
+   },
+   {
+    "to": "dungeon",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 1
+   },
+   {
+    "to": "canyon",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 1
+   },
+   {
+    "to": "ruins",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 2
+   },
+   {
+    "to": "plateau",
+    "res": "ok",
+    "errs": 4
+   },
+   {
+    "to": "citadel",
+    "res": "ERR Cannot read properties of null (reading 'key')",
+    "errs": 7
+   },
+   {
+    "to": "trench",
+    "res": "ERR Cannot read properties of null (reading 'key')",
+    "errs": 7
+   },
+   {
+    "to": "forge",
+    "res": "ok",
+    "errs": 7
+   },
+   {
+    "to": "storm",
+    "res": "ok",
+    "errs": 7
+   },
+   {
+    "to": "temple",
+    "res": "ok",
+    "errs": 7
+   },
+   {
+    "to": "meadow",
+    "res": "ERR Cannot read properties of null (reading 'key')",
+    "errs": 9
+   }
+  ],
+  "samples": [
+   {
+    "msg": "Cannot read properties of null (reading 'sourceSize')",
+    "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.repeatAnimation (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:222:4085)\n    at initialize.nextFrame (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:222:2851)\n    at initialize.update (http://127.0.0.1:55933/qa/assets"
+   },
+   {
+    "msg": "Cannot read properties of null (reading 'sourceSize')",
+    "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.globalRemove (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:234:5336)\n    at n.emit (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.remove (http://127.0.0.1:55933/qa/assets/index-BaT670i7.js:"
+   }
+  ],
+  "calls_tail": null
+ },
+ "after-1500ms-instrumented": {
+  "delay_ms": 1500,
+  "fails": 7,
+  "errors": 9,
+  "steps": [
+   {
+    "to": "forest",
+    "res": "ok",
+    "errs": 0
+   },
+   {
+    "to": "desert",
+    "res": "ok",
+    "errs": 0
+   },
+   {
+    "to": "snow",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 0
+   },
+   {
+    "to": "dungeon",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 1
+   },
+   {
+    "to": "canyon",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 1
+   },
+   {
+    "to": "ruins",
+    "res": "ERR Cannot read properties of null (reading 'sourceSize')",
+    "errs": 2
+   },
+   {
+    "to": "plateau",
+    "res": "ok",
+    "errs": 4
+   },
+   {
+    "to": "citadel",
+    "res": "ERR Cannot read properties of null (reading 'key')",
+    "errs": 7
+   },
+   {
+    "to": "trench",
+    "res": "ERR Cannot read properties of null (reading 'key')",
+    "errs": 7
+   },
+   {
+    "to": "forge",
+    "res": "ok",
+    "errs": 7
+   },
+   {
+    "to": "storm",
+    "res": "ok",
+    "errs": 7
+   },
+   {
+    "to": "temple",
+    "res": "ok",
+    "errs": 7
+   },
+   {
+    "to": "meadow",
+    "res": "ERR Cannot read properties of null (reading 'key')",
+    "errs": 9
+   }
+  ],
+  "samples": [
+   {
+    "msg": "Cannot read properties of null (reading 'sourceSize')",
+    "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.updateAndGetNextTick (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:222:3605)\n    at initialize.nextFrame (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:222:2888)\n    at initialize.update (http://127.0.0.1:40285/qa/a"
+   },
+   {
+    "msg": "Cannot read properties of null (reading 'sourceSize')",
+    "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.globalRemove (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:234:5336)\n    at n.emit (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.remove (http://127.0.0.1:40285/qa/assets/index-BaT670i7.js:"
+   }
+  ],
+  "calls_tail": [
+   "evictCharFrames:foe-star-jelly",
+   "evictCharFrames:foe-trench-crab",
+   "evictCharFrames:foe-star-shark",
+   "evictCharFrames:foe-trench-guide",
+   "evictCharFrames:foe-ember-spirit",
+   "evictCharFrames:foe-molten-golem",
+   "evictCharFrames:foe-anvil-guardian",
+   "evictCharFrames:foe-spark-imp",
+   "evictCharFrames:foe-forge-foreman",
+   "evictCharFrames:foe-lightning-spirit",
+   "evictCharFrames:foe-lightning-rod-statue",
+   "evictCharFrames:foe-storm-falcon",
+   "evictCharFrames:foe-gale-titan",
+   "evictCharFrames:foe-thunder-drummer",
+   "evictCharFrames:foe-judgement-eye",
+   "evictCharFrames:foe-prime-hound",
+   "evictCharFrames:foe-rune-statue",
+   "evictCharFrames:foe-oath-knight",
+   "evictCharFrames:foe-star-priest",
+   "evictCharFrames:boss-trench-nahar",
+   "evictCharFrames:boss-forge-colossus",
+   "evictCharFrames:boss-eye-of-storm",
+   "evictCharFrames:boss-prime-rune-lord",
+   "evictCharFrames:boss-astel-shadow",
+   "evictCharFrames:boss-chaos-echo",
+   "evictCharFrames:foe-meadow-fox",
+   "evictCharFrames:foe-fog-owl",
+   "evictCharFrames:foe-dune-jackal",
+   "evictCharFrames:foe-snow-hare",
+   "evictCharFrames:foe-abyss-moth",
+   "evictCharFrames:foe-canyon-goat",
+   "evictCharFrames:foe-trench-octopus",
+   "evictCharFrames:foe-forge-salamander",
+   "evictCharFrames:foe-storm-rabbit",
+   "evictCharFrames:foe-temple-serpent",
+   "loadWorldRegion:meadow",
+   "evictFarWorldRegions:plateau",
+   "THROW@evictFarWorldRegions:Cannot read properties of null (reading 'key')",
+   "THROW@loadWorldRegion:Cannot read properties of null (reading 'key')",
+   "THROW@loadRegionEnemies:Cannot read properties of null (reading 'key')"
+  ]
+ }
+}
