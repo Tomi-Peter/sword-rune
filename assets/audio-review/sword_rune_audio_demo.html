@@ -102,7 +102,7 @@
         </table>
       </div>
       <p class="text-xs text-[var(--muted-foreground)]">
-        이 HTML에는 시연용 48kbps MP3(BGM)/64kbps MP3(SFX)가 내장되어 있습니다. 실제 게임 적용 시 프로젝트에 첨부된 <strong>OGG (Opus 88kbps)</strong> 우선 + <strong>MP3 (128kbps)</strong> 폴백을 권장합니다.
+        이 HTML에는 시연용 <strong>MP3 (BGM 48kbps/24kHz · SFX 64kbps/44.1kHz, 합계 2.52 MiB)</strong>가 내장되어 있습니다. 최종 음질 승인은 실제 배포용 <strong>OGG (Opus 88kbps/64kbps, 5.20 MiB)</strong> 우선 / <strong>MP3 (LAME 128kbps/96kbps, 6.57 MiB)</strong> 폴백 기준으로 진행하세요. (BGM 전체 동시 디코딩 금지 · 현재+다음 최대 2곡 유지, SFX 12종 Float32 PCM 약 5.6 MiB @48kHz, 스트리밍은 심리스 루프 검증 후 채택)
       </p>
     </section>
   </div>
@@ -127,7 +127,7 @@
       { id: 'sfx_heal',          title: '회복',        dur: 1.55, usage: '힐 스킬 · 회복 효과', wav: '267 KB', ogg: '17 KB', mp3: '19 KB' },
       { id: 'sfx_potion_use',    title: '물약 사용',   dur: 0.95, usage: 'HP/MP 물약 사용', wav: '163 KB', ogg: '11 KB', mp3: '11 KB' },
       { id: 'sfx_level_up',      title: '레벨업',      dur: 2.05, usage: '레벨 상승 축하', wav: '353 KB', ogg: '24 KB', mp3: '24 KB' },
-      { id: 'sfx_class_advance', title: '전직',        dur: 2.75, usage: '1·2차 전직 · 특화', wav: '473 KB', ogg: '25 KB', mp3: '33 KB' },
+      { id: 'sfx_class_advance', title: '전직',        dur: 2.75, usage: '1·2차 전직', wav: '473 KB', ogg: '25 KB', mp3: '33 KB' },
       { id: 'sfx_equip_enhance', title: '장비 강화',   dur: 1.25, usage: '강화 성공 연출', wav: '215 KB', ogg: '14 KB', mp3: '15 KB' },
       { id: 'sfx_item_pickup',   title: '아이템 획득', dur: 0.70, usage: '드랍·보물상자·채집', wav: '120 KB', ogg: '10 KB', mp3: '8 KB' },
       { id: 'sfx_ui_tap',        title: '버튼 터치',   dur: 0.20, usage: '메뉴·탭·확인 클릭', wav: '34 KB', ogg: '2 KB', mp3: '3 KB' },
