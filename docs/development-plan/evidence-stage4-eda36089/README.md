@@ -29,3 +29,10 @@
 - `stage4-final-verify-summary.json`, `stage4-final-verify-<vp>.json`: 4뷰포트 자동 판정(PASS, fails 0)
 - `stage4-final-func-final.json`: 실조작 회귀 결과
 - `stage4-final-{tsc,build1,build2,vitest}.log`, `stage4-final-distA/B.sha`, `stage4-final-dist-reproducibility.txt`
+
+## 고정 SHA raw.githack 실행 확인
+- URL: https://raw.githack.com/Tomi-Peter/sword-rune/aa044c93537b07d89a26f8906dfc42b52a745b7c/phase1/qa/stage4-eda36089/index.html
+- HTTP GET index.html: **200** (시도 1회차)
+- 4뷰포트 cold load(새 Chromium context): raw.githack 'External Content Notice' → `Open the page` 클릭 후 앱 로드, 콘솔 오류 0·4xx 0·webglcontextlost 0·깨진 이미지 0·가로 overflow 0.
+- 로드 후 측정값이 승인 c89592b9 목업과 동일: 320 캐릭터 modal [7,95,306,387]·hero 156.4×131.6·body 324/324, 360 [8,95,344,493]·178.7×225.6·430/430, 390 [8,95,374,663]·197.3×395.6·600/600, 844 [101.3,95,641.5,211]·129.8×97·148/148. XP 바 12px·`EXP 2,430 / 9,708 (25%)`·fill 25.0309%, 패시브 17 원형 클립/비패시브 0, 잠금 24(`#293c5c`/`#8094b1`, 각성 `#dfb957`), 노드 30·간선 37.
+- 상세: `stage4-final-rawgithack-check.json`

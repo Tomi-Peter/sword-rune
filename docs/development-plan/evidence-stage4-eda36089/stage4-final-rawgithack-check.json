@@ -1,0 +1,1416 @@
+{
+ "url": "https://raw.githack.com/Tomi-Peter/sword-rune/aa044c93537b07d89a26f8906dfc42b52a745b7c/phase1/qa/stage4-eda36089/index.html",
+ "package_commit": "aa044c93537b07d89a26f8906dfc42b52a745b7c",
+ "source_commit": "eda360893b4112df13fac29fd8b15e92c59f19fd",
+ "viewports": {
+  "320x568": {
+   "errors": [],
+   "bad": [],
+   "notice": true,
+   "cold_title_seconds": 1.98,
+   "title": {
+    "shellDisplay": "none",
+    "titleVisible": true
+   },
+   "field": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 12,
+      "y": 552,
+      "w": 296,
+      "h": 12,
+      "b": 564,
+      "r": 308
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "12px",
+     "right": "12px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 73.6,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 6,
+      "y": 490,
+      "w": 308,
+      "h": 58,
+      "b": 548,
+      "r": 314
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "b": 0,
+     "r": 0
+    },
+    "modalCls": "modal",
+    "paperdoll": null,
+    "dollLayout": null,
+    "fullHero": null,
+    "summary": null,
+    "power": null,
+    "stats": null,
+    "bodyScroll": {
+     "sh": 0,
+     "ch": 0
+    },
+    "lvl": null,
+    "pair": null,
+    "statCells": [],
+    "foot": {
+     "hidden": true,
+     "html": 0,
+     "vis": false
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 0,
+     "passiveClipped": 0,
+     "nonPassiveClipped": 0,
+     "locked": 0,
+     "lockedColors": [],
+     "edges": 0
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "character": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 12,
+      "y": 552,
+      "w": 296,
+      "h": 12,
+      "b": 564,
+      "r": 308
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "12px",
+     "right": "12px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 73.6,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 6,
+      "y": 490,
+      "w": 308,
+      "h": 58,
+      "b": 548,
+      "r": 314
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 7,
+     "y": 95,
+     "w": 306,
+     "h": 387,
+     "b": 482,
+     "r": 313
+    },
+    "modalCls": "modal open character-modal draft-character draft-outside",
+    "paperdoll": {
+     "x": 16,
+     "y": 197,
+     "w": 288,
+     "h": 147.6,
+     "b": 344.6,
+     "r": 304
+    },
+    "dollLayout": {
+     "x": 21,
+     "y": 202,
+     "w": 278,
+     "h": 137.6,
+     "b": 339.6,
+     "r": 299
+    },
+    "fullHero": {
+     "x": 81.8,
+     "y": 205,
+     "w": 156.4,
+     "h": 131.6,
+     "b": 336.6,
+     "r": 238.2
+    },
+    "summary": {
+     "x": 16,
+     "y": 347.6,
+     "w": 288,
+     "h": 126.4,
+     "b": 474,
+     "r": 304
+    },
+    "power": {
+     "x": 21,
+     "y": 352.6,
+     "w": 278,
+     "h": 24,
+     "b": 376.6,
+     "r": 299
+    },
+    "stats": {
+     "x": 21,
+     "y": 381.6,
+     "w": 278,
+     "h": 87.4,
+     "b": 469,
+     "r": 299
+    },
+    "bodyScroll": {
+     "sh": 324,
+     "ch": 324
+    },
+    "lvl": {
+     "t": "Lv.11",
+     "r": {
+      "x": 23,
+      "y": 353.1,
+      "w": 35,
+      "h": 21,
+      "b": 374.1,
+      "r": 58
+     },
+     "fs": "10px",
+     "fw": "700"
+    },
+    "pair": {
+     "r": {
+      "x": 212,
+      "y": 352.6,
+      "w": 85,
+      "h": 22,
+      "b": 374.6,
+      "r": 297
+     },
+     "spanT": "전투력",
+     "strongT": "2,258",
+     "spanFs": "11px",
+     "strongFs": "18px",
+     "align": "baseline"
+    },
+    "statCells": [
+     {
+      "t": "체력422",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "마나100",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "공격76",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "방어37",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "속도86",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "치명타20%",
+      "wrap": 1,
+      "clip": false
+     }
+    ],
+    "foot": {
+     "hidden": true,
+     "html": 0,
+     "vis": false
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 0,
+     "passiveClipped": 0,
+     "nonPassiveClipped": 0,
+     "locked": 0,
+     "lockedColors": [],
+     "edges": 0
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "skills": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 12,
+      "y": 552,
+      "w": 296,
+      "h": 12,
+      "b": 564,
+      "r": 308
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "12px",
+     "right": "12px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 73.6,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 6,
+      "y": 490,
+      "w": 308,
+      "h": 58,
+      "b": 548,
+      "r": 314
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 7,
+     "y": 95,
+     "w": 306,
+     "h": 387,
+     "b": 482,
+     "r": 313
+    },
+    "modalCls": "modal open skill-modal draft-passive-clip",
+    "paperdoll": null,
+    "dollLayout": null,
+    "fullHero": null,
+    "summary": null,
+    "power": null,
+    "stats": null,
+    "bodyScroll": {
+     "sh": 273,
+     "ch": 273
+    },
+    "lvl": null,
+    "pair": null,
+    "statCells": [],
+    "foot": {
+     "hidden": false,
+     "html": 208,
+     "vis": true
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 30,
+     "passiveClipped": 17,
+     "nonPassiveClipped": 0,
+     "locked": 24,
+     "lockedColors": [
+      "rgb(41, 60, 92)|rgb(128, 148, 177)",
+      "rgb(41, 60, 92)|rgb(223, 185, 87)"
+     ],
+     "edges": 37
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "ctxlost": 0,
+   "load_total_seconds": 9.74
+  },
+  "360x674": {
+   "errors": [],
+   "bad": [],
+   "notice": true,
+   "cold_title_seconds": 1.08,
+   "title": {
+    "shellDisplay": "none",
+    "titleVisible": true
+   },
+   "field": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 14,
+      "y": 658,
+      "w": 332,
+      "h": 12,
+      "b": 670,
+      "r": 346
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "14px",
+     "right": "14px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 82.6,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 8,
+      "y": 596,
+      "w": 344,
+      "h": 58,
+      "b": 654,
+      "r": 352
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "b": 0,
+     "r": 0
+    },
+    "modalCls": "modal",
+    "paperdoll": null,
+    "dollLayout": null,
+    "fullHero": null,
+    "summary": null,
+    "power": null,
+    "stats": null,
+    "bodyScroll": {
+     "sh": 0,
+     "ch": 0
+    },
+    "lvl": null,
+    "pair": null,
+    "statCells": [],
+    "foot": {
+     "hidden": true,
+     "html": 0,
+     "vis": false
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 0,
+     "passiveClipped": 0,
+     "nonPassiveClipped": 0,
+     "locked": 0,
+     "lockedColors": [],
+     "edges": 0
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "character": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 14,
+      "y": 658,
+      "w": 332,
+      "h": 12,
+      "b": 670,
+      "r": 346
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "14px",
+     "right": "14px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 82.6,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 8,
+      "y": 596,
+      "w": 344,
+      "h": 58,
+      "b": 654,
+      "r": 352
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 8,
+     "y": 95,
+     "w": 344,
+     "h": 493,
+     "b": 588,
+     "r": 352
+    },
+    "modalCls": "modal open character-modal draft-character draft-outside",
+    "paperdoll": {
+     "x": 17,
+     "y": 197,
+     "w": 326,
+     "h": 243.6,
+     "b": 440.6,
+     "r": 343
+    },
+    "dollLayout": {
+     "x": 23,
+     "y": 203,
+     "w": 314,
+     "h": 231.6,
+     "b": 434.6,
+     "r": 337
+    },
+    "fullHero": {
+     "x": 90.7,
+     "y": 206,
+     "w": 178.7,
+     "h": 225.6,
+     "b": 431.6,
+     "r": 269.3
+    },
+    "summary": {
+     "x": 17,
+     "y": 443.6,
+     "w": 326,
+     "h": 136.4,
+     "b": 580,
+     "r": 343
+    },
+    "power": {
+     "x": 24,
+     "y": 450.6,
+     "w": 312,
+     "h": 24,
+     "b": 474.6,
+     "r": 336
+    },
+    "stats": {
+     "x": 24,
+     "y": 479.6,
+     "w": 312,
+     "h": 93.4,
+     "b": 573,
+     "r": 336
+    },
+    "bodyScroll": {
+     "sh": 430,
+     "ch": 430
+    },
+    "lvl": {
+     "t": "Lv.11",
+     "r": {
+      "x": 26,
+      "y": 451.1,
+      "w": 39,
+      "h": 21,
+      "b": 472.1,
+      "r": 65
+     },
+     "fs": "11px",
+     "fw": "700"
+    },
+    "pair": {
+     "r": {
+      "x": 240,
+      "y": 450.6,
+      "w": 94,
+      "h": 22,
+      "b": 472.6,
+      "r": 334
+     },
+     "spanT": "전투력",
+     "strongT": "2,258",
+     "spanFs": "11px",
+     "strongFs": "20px",
+     "align": "baseline"
+    },
+    "statCells": [
+     {
+      "t": "체력422",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "마나100",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "공격76",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "방어37",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "속도86",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "치명타20%",
+      "wrap": 1,
+      "clip": false
+     }
+    ],
+    "foot": {
+     "hidden": true,
+     "html": 0,
+     "vis": false
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 0,
+     "passiveClipped": 0,
+     "nonPassiveClipped": 0,
+     "locked": 0,
+     "lockedColors": [],
+     "edges": 0
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "skills": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 14,
+      "y": 658,
+      "w": 332,
+      "h": 12,
+      "b": 670,
+      "r": 346
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "14px",
+     "right": "14px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 82.6,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 8,
+      "y": 596,
+      "w": 344,
+      "h": 58,
+      "b": 654,
+      "r": 352
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 8,
+     "y": 95,
+     "w": 344,
+     "h": 493,
+     "b": 588,
+     "r": 352
+    },
+    "modalCls": "modal open skill-modal draft-passive-clip",
+    "paperdoll": null,
+    "dollLayout": null,
+    "fullHero": null,
+    "summary": null,
+    "power": null,
+    "stats": null,
+    "bodyScroll": {
+     "sh": 379,
+     "ch": 379
+    },
+    "lvl": null,
+    "pair": null,
+    "statCells": [],
+    "foot": {
+     "hidden": false,
+     "html": 208,
+     "vis": true
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 30,
+     "passiveClipped": 17,
+     "nonPassiveClipped": 0,
+     "locked": 24,
+     "lockedColors": [
+      "rgb(41, 60, 92)|rgb(128, 148, 177)",
+      "rgb(41, 60, 92)|rgb(223, 185, 87)"
+     ],
+     "edges": 37
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "ctxlost": 0,
+   "load_total_seconds": 9.5
+  },
+  "390x844": {
+   "errors": [],
+   "bad": [],
+   "notice": true,
+   "cold_title_seconds": 1.28,
+   "title": {
+    "shellDisplay": "none",
+    "titleVisible": true
+   },
+   "field": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 14,
+      "y": 828,
+      "w": 362,
+      "h": 12,
+      "b": 840,
+      "r": 376
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "14px",
+     "right": "14px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 90.1,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 8,
+      "y": 766,
+      "w": 374,
+      "h": 58,
+      "b": 824,
+      "r": 382
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "b": 0,
+     "r": 0
+    },
+    "modalCls": "modal",
+    "paperdoll": null,
+    "dollLayout": null,
+    "fullHero": null,
+    "summary": null,
+    "power": null,
+    "stats": null,
+    "bodyScroll": {
+     "sh": 0,
+     "ch": 0
+    },
+    "lvl": null,
+    "pair": null,
+    "statCells": [],
+    "foot": {
+     "hidden": true,
+     "html": 0,
+     "vis": false
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 0,
+     "passiveClipped": 0,
+     "nonPassiveClipped": 0,
+     "locked": 0,
+     "lockedColors": [],
+     "edges": 0
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "character": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 14,
+      "y": 828,
+      "w": 362,
+      "h": 12,
+      "b": 840,
+      "r": 376
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "14px",
+     "right": "14px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 90.1,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 8,
+      "y": 766,
+      "w": 374,
+      "h": 58,
+      "b": 824,
+      "r": 382
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 8,
+     "y": 95,
+     "w": 374,
+     "h": 663,
+     "b": 758,
+     "r": 382
+    },
+    "modalCls": "modal open character-modal draft-character draft-outside",
+    "paperdoll": {
+     "x": 17,
+     "y": 197,
+     "w": 356,
+     "h": 413.6,
+     "b": 610.6,
+     "r": 373
+    },
+    "dollLayout": {
+     "x": 23,
+     "y": 203,
+     "w": 344,
+     "h": 401.6,
+     "b": 604.6,
+     "r": 367
+    },
+    "fullHero": {
+     "x": 96.4,
+     "y": 206,
+     "w": 197.3,
+     "h": 395.6,
+     "b": 601.6,
+     "r": 293.6
+    },
+    "summary": {
+     "x": 17,
+     "y": 613.6,
+     "w": 356,
+     "h": 136.4,
+     "b": 750,
+     "r": 373
+    },
+    "power": {
+     "x": 24,
+     "y": 620.6,
+     "w": 342,
+     "h": 24,
+     "b": 644.6,
+     "r": 366
+    },
+    "stats": {
+     "x": 24,
+     "y": 649.6,
+     "w": 342,
+     "h": 93.4,
+     "b": 743,
+     "r": 366
+    },
+    "bodyScroll": {
+     "sh": 600,
+     "ch": 600
+    },
+    "lvl": {
+     "t": "Lv.11",
+     "r": {
+      "x": 26,
+      "y": 621.1,
+      "w": 39,
+      "h": 21,
+      "b": 642.1,
+      "r": 65
+     },
+     "fs": "11px",
+     "fw": "700"
+    },
+    "pair": {
+     "r": {
+      "x": 270,
+      "y": 620.6,
+      "w": 94,
+      "h": 22,
+      "b": 642.6,
+      "r": 364
+     },
+     "spanT": "전투력",
+     "strongT": "2,258",
+     "spanFs": "11px",
+     "strongFs": "20px",
+     "align": "baseline"
+    },
+    "statCells": [
+     {
+      "t": "체력422",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "마나100",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "공격76",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "방어37",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "속도86",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "치명타20%",
+      "wrap": 1,
+      "clip": false
+     }
+    ],
+    "foot": {
+     "hidden": true,
+     "html": 0,
+     "vis": false
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 0,
+     "passiveClipped": 0,
+     "nonPassiveClipped": 0,
+     "locked": 0,
+     "lockedColors": [],
+     "edges": 0
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "skills": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 14,
+      "y": 828,
+      "w": 362,
+      "h": 12,
+      "b": 840,
+      "r": 376
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "14px",
+     "right": "14px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 90.1,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 8,
+      "y": 766,
+      "w": 374,
+      "h": 58,
+      "b": 824,
+      "r": 382
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 8,
+     "y": 95,
+     "w": 374,
+     "h": 663,
+     "b": 758,
+     "r": 382
+    },
+    "modalCls": "modal open skill-modal draft-passive-clip",
+    "paperdoll": null,
+    "dollLayout": null,
+    "fullHero": null,
+    "summary": null,
+    "power": null,
+    "stats": null,
+    "bodyScroll": {
+     "sh": 549,
+     "ch": 549
+    },
+    "lvl": null,
+    "pair": null,
+    "statCells": [],
+    "foot": {
+     "hidden": false,
+     "html": 208,
+     "vis": true
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 30,
+     "passiveClipped": 17,
+     "nonPassiveClipped": 0,
+     "locked": 24,
+     "lockedColors": [
+      "rgb(41, 60, 92)|rgb(128, 148, 177)",
+      "rgb(41, 60, 92)|rgb(223, 185, 87)"
+     ],
+     "edges": 37
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "ctxlost": 0,
+   "load_total_seconds": 12.94
+  },
+  "844x390": {
+   "errors": [],
+   "bad": [],
+   "notice": true,
+   "cold_title_seconds": 1.11,
+   "title": {
+    "shellDisplay": "none",
+    "titleVisible": true
+   },
+   "field": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 107.3,
+      "y": 374,
+      "w": 629.5,
+      "h": 12,
+      "b": 386,
+      "r": 736.7
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "107.266px",
+     "right": "107.266px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 157,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 101.3,
+      "y": 312,
+      "w": 641.5,
+      "h": 58,
+      "b": 370,
+      "r": 742.7
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "b": 0,
+     "r": 0
+    },
+    "modalCls": "modal",
+    "paperdoll": null,
+    "dollLayout": null,
+    "fullHero": null,
+    "summary": null,
+    "power": null,
+    "stats": null,
+    "bodyScroll": {
+     "sh": 0,
+     "ch": 0
+    },
+    "lvl": null,
+    "pair": null,
+    "statCells": [],
+    "foot": {
+     "hidden": true,
+     "html": 0,
+     "vis": false
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 0,
+     "passiveClipped": 0,
+     "nonPassiveClipped": 0,
+     "locked": 0,
+     "lockedColors": [],
+     "edges": 0
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "character": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 107.3,
+      "y": 374,
+      "w": 629.5,
+      "h": 12,
+      "b": 386,
+      "r": 736.7
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "107.266px",
+     "right": "107.266px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 157,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 101.3,
+      "y": 312,
+      "w": 641.5,
+      "h": 58,
+      "b": 370,
+      "r": 742.7
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 101.3,
+     "y": 95,
+     "w": 641.5,
+     "h": 211,
+     "b": 306,
+     "r": 742.7
+    },
+    "modalCls": "modal open character-modal draft-character draft-outside",
+    "paperdoll": {
+     "x": 110.3,
+     "y": 150,
+     "w": 327.8,
+     "h": 148,
+     "b": 298,
+     "r": 438
+    },
+    "dollLayout": {
+     "x": 114.3,
+     "y": 172.5,
+     "w": 319.8,
+     "h": 103,
+     "b": 275.5,
+     "r": 434
+    },
+    "fullHero": {
+     "x": 209.3,
+     "y": 175.5,
+     "w": 129.8,
+     "h": 97,
+     "b": 272.5,
+     "r": 339
+    },
+    "summary": {
+     "x": 441,
+     "y": 197,
+     "w": 292.7,
+     "h": 101,
+     "b": 298,
+     "r": 733.7
+    },
+    "power": {
+     "x": 446,
+     "y": 202,
+     "w": 282.7,
+     "h": 23,
+     "b": 225,
+     "r": 728.7
+    },
+    "stats": {
+     "x": 446,
+     "y": 230,
+     "w": 282.7,
+     "h": 63,
+     "b": 293,
+     "r": 728.7
+    },
+    "bodyScroll": {
+     "sh": 148,
+     "ch": 148
+    },
+    "lvl": {
+     "t": "Lv.11",
+     "r": {
+      "x": 448,
+      "y": 202,
+      "w": 39,
+      "h": 21,
+      "b": 223,
+      "r": 487
+     },
+     "fs": "11px",
+     "fw": "700"
+    },
+    "pair": {
+     "r": {
+      "x": 641.7,
+      "y": 203,
+      "w": 85,
+      "h": 19,
+      "b": 222,
+      "r": 726.7
+     },
+     "spanT": "전투력",
+     "strongT": "2,258",
+     "spanFs": "11px",
+     "strongFs": "17px",
+     "align": "baseline"
+    },
+    "statCells": [
+     {
+      "t": "체력422",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "마나100",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "공격76",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "방어37",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "속도86",
+      "wrap": 1,
+      "clip": false
+     },
+     {
+      "t": "치명타20%",
+      "wrap": 1,
+      "clip": false
+     }
+    ],
+    "foot": {
+     "hidden": true,
+     "html": 0,
+     "vis": false
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 0,
+     "passiveClipped": 0,
+     "nonPassiveClipped": 0,
+     "locked": 0,
+     "lockedColors": [],
+     "edges": 0
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "skills": {
+    "title": {
+     "shellDisplay": "flex",
+     "titleVisible": false
+    },
+    "xp": {
+     "r": {
+      "x": 107.3,
+      "y": 374,
+      "w": 629.5,
+      "h": 12,
+      "b": 386,
+      "r": 736.7
+     },
+     "h": 12,
+     "bottom": "4px",
+     "left": "107.266px",
+     "right": "107.266px",
+     "bg": "rgb(32, 49, 78)",
+     "border": "rgb(189, 167, 121)",
+     "radius": "6px",
+     "text": "EXP 2,430 / 9,708 (25%)",
+     "fs": "9px",
+     "fillW": 157,
+     "fillStyle": "25.0309%"
+    },
+    "nav": {
+     "r": {
+      "x": 101.3,
+      "y": 312,
+      "w": 641.5,
+      "h": 58,
+      "b": 370,
+      "r": 742.7
+     },
+     "h": 58,
+     "bottom": "20px",
+     "vis": true
+    },
+    "modal": {
+     "x": 101.3,
+     "y": 95,
+     "w": 641.5,
+     "h": 211,
+     "b": 306,
+     "r": 742.7
+    },
+    "modalCls": "modal open skill-modal draft-passive-clip",
+    "paperdoll": null,
+    "dollLayout": null,
+    "fullHero": null,
+    "summary": null,
+    "power": null,
+    "stats": null,
+    "bodyScroll": {
+     "sh": 97,
+     "ch": 97
+    },
+    "lvl": null,
+    "pair": null,
+    "statCells": [],
+    "foot": {
+     "hidden": false,
+     "html": 208,
+     "vis": true
+    },
+    "modalHasPowerXp": false,
+    "skills": {
+     "nodes": 30,
+     "passiveClipped": 17,
+     "nonPassiveClipped": 0,
+     "locked": 24,
+     "lockedColors": [
+      "rgb(41, 60, 92)|rgb(128, 148, 177)",
+      "rgb(41, 60, 92)|rgb(223, 185, 87)"
+     ],
+     "edges": 37
+    },
+    "jobsContent": null,
+    "brokenImgs": 0,
+    "docOverflow": 0
+   },
+   "ctxlost": 0,
+   "load_total_seconds": 12.18
+  }
+ },
+ "http_index": [
+  200,
+  400,
+  0
+ ]
+}
