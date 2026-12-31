@@ -1,0 +1,103 @@
+{
+  "pack": "Sword & Rune P1 Additional SFX",
+  "branch": "audio/review-v2-p1-sfx",
+  "specs": {
+    "wav": "PCM 44.1kHz / 16-bit / Stereo",
+    "ogg": "Opus 48kHz / 64kbps / Stereo (배포 권장)",
+    "mp3": "LAME 44.1kHz / 96kbps / Stereo (호환 폴백)"
+  },
+  "required_p1": [
+    {
+      "id": "sfx_boss_victory",
+      "duration_sec": 3.4,
+      "rms_db": -17.7,
+      "peak_db": -2.8,
+      "wav_bytes": 599804,
+      "ogg_bytes": 30767,
+      "mp3_bytes": 41735,
+      "wav_path": "wav/sfx_boss_victory.wav",
+      "ogg_path": "ogg/sfx_boss_victory.ogg",
+      "mp3_path": "mp3/sfx_boss_victory.mp3",
+      "kind": "sfx_p1",
+      "title": "보스 승리 팡파레",
+      "usage": "보스 격파 연출 · 성취감 (D Major, 2~4s)"
+    },
+    {
+      "id": "sfx_battle_defeat",
+      "duration_sec": 1.85,
+      "rms_db": -17.4,
+      "peak_db": -5.0,
+      "wav_bytes": 326384,
+      "ogg_bytes": 15570,
+      "mp3_bytes": 22927,
+      "wav_path": "wav/sfx_battle_defeat.wav",
+      "ogg_path": "ogg/sfx_battle_defeat.ogg",
+      "mp3_path": "mp3/sfx_battle_defeat.mp3",
+      "kind": "sfx_p1",
+      "title": "전투 패배 징글",
+      "usage": "패배/귀환 연출 · 절제된 아쉬움 (Dm, 1~2s)"
+    },
+    {
+      "id": "sfx_bow_attack",
+      "duration_sec": 0.46,
+      "rms_db": -22.3,
+      "peak_db": -4.8,
+      "wav_bytes": 81188,
+      "ogg_bytes": 3377,
+      "mp3_bytes": 6313,
+      "wav_path": "wav/sfx_bow_attack.wav",
+      "ogg_path": "ogg/sfx_bow_attack.ogg",
+      "mp3_path": "mp3/sfx_bow_attack.mp3",
+      "kind": "sfx_p1",
+      "title": "궁수 공격",
+      "usage": "활시위 튕김 + 화살 비행 (0.3~0.6s)"
+    },
+    {
+      "id": "sfx_guard_evade",
+      "duration_sec": 0.44,
+      "rms_db": -21.4,
+      "peak_db": -5.5,
+      "wav_bytes": 77660,
+      "ogg_bytes": 3502,
+      "mp3_bytes": 5999,
+      "wav_path": "wav/sfx_guard_evade.wav",
+      "ogg_path": "ogg/sfx_guard_evade.ogg",
+      "mp3_path": "mp3/sfx_guard_evade.mp3",
+      "kind": "sfx_p1",
+      "title": "방어·회피 (통합)",
+      "usage": "방어/회피 공용 가벼운 판정음 (0.3~0.6s)"
+    }
+  ],
+  "optional_split_guard_evade": [
+    {
+      "id": "sfx_guard_block",
+      "duration_sec": 0.42,
+      "rms_db": -22.6,
+      "peak_db": -4.8,
+      "wav_bytes": 74132,
+      "ogg_bytes": 4730,
+      "mp3_bytes": 5999,
+      "wav_path": "split_candidates/wav/sfx_guard_block.wav",
+      "ogg_path": "split_candidates/ogg/sfx_guard_block.ogg",
+      "mp3_path": "split_candidates/mp3/sfx_guard_block.mp3",
+      "kind": "sfx_p1_split_candidate",
+      "title": "방어 막기 (분리안 A)",
+      "usage": "둥근 방패/무기 패링 공명 — 회피와 청각 구분 강화"
+    },
+    {
+      "id": "sfx_evade_dodge",
+      "duration_sec": 0.36,
+      "rms_db": -21.4,
+      "peak_db": -6.2,
+      "wav_bytes": 63548,
+      "ogg_bytes": 3094,
+      "mp3_bytes": 5059,
+      "wav_path": "split_candidates/wav/sfx_evade_dodge.wav",
+      "ogg_path": "split_candidates/ogg/sfx_evade_dodge.ogg",
+      "mp3_path": "split_candidates/mp3/sfx_evade_dodge.mp3",
+      "kind": "sfx_p1_split_candidate",
+      "title": "회피 이동 (분리안 B)",
+      "usage": "가벼운 바람 스침·발놀림 — 방어와 청각 구분 강화"
+    }
+  ]
+}
