@@ -2684,6 +2684,7 @@ class GameScene extends Phaser.Scene {
     const pData = bAssetData(`potion:${id}`);
     const pIcon = pData ? `<img src="${pData}" data-b-asset="potion:${id}" alt="" draggable="false">` : this.potionIconSvg(id);
     b.innerHTML = `<span class="ic potionQuickIc">${pIcon}</span><span class="nm">물약</span><span class="mp mp-cost">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
+    applyBAssetDom();
     const pImg = b.querySelector<HTMLImageElement>('.potionQuickIc img');
     if (pImg) pImg.onerror = () => { pImg.outerHTML = this.potionIconSvg(id); };
     b.disabled = this.potionCount(id) <= 0;
@@ -3386,6 +3387,9 @@ class GameScene extends Phaser.Scene {
     pot.onclick = () => this.usePotion(this.bestHpPotionId());
     wrap.appendChild(pot);
     this.refreshPotionBtn();
+    // HOLD: img[data-b-asset] stays opacity:0 until applyBAssetDom() adds
+    // .b-loaded; the buttons above are fresh nodes, so run it after rebuild.
+    applyBAssetDom();
     // Perf: skill icons (1.34MB) never compete with title/HUD/entry;
     // they load at idle after entry (finishTitleReady) or on skill tab.
     const entered = (window as unknown as { __srEntered?: boolean }).__srEntered
