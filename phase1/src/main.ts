@@ -46,6 +46,25 @@ import titleLogoApproved from './assets/title-logo-approved.webp?url';
 // sha256 8b5bdb99…d348, 30,026 bytes) — exact approved bytes, bundled so the
 // entry gate does not wait for the core (bag) pack.
 import navCharacterApproved from './assets/nav-character-approved.webp?url';
+// Stage 4: approved promotion art 8종 (468b2222 docs/development-plan/references/ui-redesign-v1/promotion-art/*.webp)
+// — git blob SHA 원문 그대로(재제작·재해석 없음). 전직 1차/2차 카드에만 사용한다.
+import promoKnight1 from './assets/promotion-art/knight-stage1.webp?url';
+import promoKnight2 from './assets/promotion-art/knight-stage2.webp?url';
+import promoMage1 from './assets/promotion-art/mage-stage1.webp?url';
+import promoMage2 from './assets/promotion-art/mage-stage2.webp?url';
+import promoGuardian1 from './assets/promotion-art/guardian-stage1.webp?url';
+import promoGuardian2 from './assets/promotion-art/guardian-stage2.webp?url';
+import promoArcher1 from './assets/promotion-art/archer-stage1.webp?url';
+import promoArcher2 from './assets/promotion-art/archer-stage2.webp?url';
+const PROMO_ART: Record<ClassId, [string, string]> = {
+  swordsman: [promoKnight1, promoKnight2], mage: [promoMage1, promoMage2],
+  guardian: [promoGuardian1, promoGuardian2], archer: [promoArcher1, promoArcher2],
+};
+// Approved 468b2222 preview.js atMap: skill-atlas/atlas.webp (동일 SHA 이미지) 좌표(%) 10종.
+const DESIGN_ATLAS: Record<string, [number, number]> = {
+  heavy: [50, 100], whirl: [100, 0], p_blade: [25, 0], p_guardstance: [50, 0], p_runeedge: [75, 0],
+  p_vital: [0, 100], p_warriorheart: [0, 0], awn_atk: [75, 100], awn_def: [50, 100], awn_reso: [100, 100],
+};
 import { skillAtlas } from './skill-atlas';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
 import bgDesert from '../../assets/bg-desert-crop-hd.webp?url';
@@ -2119,6 +2138,7 @@ class GameScene extends Phaser.Scene {
     window.addEventListener('resize', () => {
       const sheet = document.getElementById('itemSheet');
       if (sheet && sheet.classList.contains('open')) this.fitItemSheetToBagRow();
+      if (this.openNav === 'hero' && this.heroTab === 'skill') this.layoutHeroSkillTree();
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { this.hiddenAt = Date.now(); this.persist(); return; }
@@ -2815,7 +2835,7 @@ class GameScene extends Phaser.Scene {
     const samePanel = kind === 'panel' && this.modalOpen() && $('modalTitle').textContent === title;
     const prevScroll = samePanel ? body.scrollTop : 0;
     const modal = $('modal');
-    modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'party-modal', 'quest-modal', 'settings-modal');
+    modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'jobs-modal', 'skill-modal', 'party-modal', 'quest-modal', 'settings-modal');
     $('modalTitle').textContent = title;
     $('modalHead').style.display = '';
     // Stage 3: 헤더 chip·하단 footer 는 가방(승인 bag-modal)에서만 사용한다.
@@ -2823,6 +2843,9 @@ class GameScene extends Phaser.Scene {
     if (headChip) { headChip.hidden = true; headChip.textContent = ''; }
     const modalFoot = document.getElementById('modalFoot');
     if (modalFoot) { modalFoot.hidden = true; modalFoot.innerHTML = ''; }
+    const skillSp = document.getElementById('modalSkillSp');
+    if (skillSp) { skillSp.hidden = true; skillSp.innerHTML = ''; }
+    body.classList.remove('fit');
     const headIcon = document.getElementById('modalHeadIcon') as HTMLImageElement | null;
     if (headIcon) {
       const iconUrl = title === '도전' ? bHudIconUrl('nav_adventure') : title === '가방' ? bHudIconUrl('nav_bag') : '';
@@ -3383,7 +3406,7 @@ class GameScene extends Phaser.Scene {
         this.openNav = nav ?? null;
         document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b === btn));
         if (nav === 'challenge') this.showChallengePanel();
-        else if (nav === 'hero') this.showHeroPanel();
+        else if (nav === 'hero') { void loadBAssetPack('core').then(() => { applyBAssetDom(); if (this.openNav === 'hero') this.showHeroPanel(); }); this.showHeroPanel(); }
         else if (nav === 'bag') { void loadBAssetPack('core').then(() => applyBAssetDom()); this.showBagPanel(); }
         else if (nav === 'party') this.showPartyPanel();
         else if (nav === 'quest') { if (this.questTab === 'travel') this.questTab = 'main'; this.showQuestPanel(); }
@@ -4325,6 +4348,7 @@ class GameScene extends Phaser.Scene {
     this.save.advanced2[this.save.classId] = true;
     const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
     sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xc9a7ff);
+    this.heroJobStage = null;
     this.persist(); this.refreshHud(); this.refreshClassVisual(); this.showHeroPanel();
     this.toast(`2차 전직 완료! ${this.className()}`);
   }
@@ -4344,6 +4368,7 @@ class GameScene extends Phaser.Scene {
     const after = this.stats();
     this.save.hp = Math.max(1, Math.round(after.maxHp * hpRatio));
     this.save.mp = Math.round(after.maxMp * mpRatio);
+    this.heroJobStage = null;
     sfx.quest(); this.persist(); this.refreshHud(); this.refreshClassVisual(); this.rebuildSkillButtons();
     this.toast(`${this.className()}(으)로 전환!`);
     this.showHeroPanel();
@@ -4403,6 +4428,7 @@ class GameScene extends Phaser.Scene {
     this.save.gold -= ADVANCE_GOLD;
     this.save.advanced[this.save.classId] = true;
     const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
+    this.heroJobStage = null;
     sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d);
     this.persist(); this.refreshHud(); this.refreshClassVisual();
     this.toast(`전직 완료! ${this.className()}`);
@@ -4448,265 +4474,126 @@ class GameScene extends Phaser.Scene {
     document.querySelectorAll('.navBtn').forEach(b =>
       b.classList.toggle('active', (b as HTMLElement).dataset.nav === nav));
   }
+  // Stage 4 — 승인 468b2222 캐릭터·직업·전직·스킬(character-modal · jobs-modal · skill-modal).
+  // 기존 기능·데이터·로직(장비 상세, 성장/자동사냥, 직업 전환·전직·특화·자동빌드,
+  // 스킬 강화·초기화)은 그대로 두고 표시 DOM/CSS 만 승인 시안 구조로 바꾼다.
+  heroJobStage: number | null = null;
+  heroTreeNodes: Array<{ id: string; lv: number; row: number; col: number; prereqIds: string[] }> = [];
+  heroSelInfo: { name: string; kind: string; prereqs: Array<{ id: string; name: string; lv: number }>; unlockLevel?: number } | null = null;
+  heroBuildPick: BuildPresetId | null = null;
   showHeroPanel(): void {
     this.setNavActive('hero');
+    this.hideItemSheet();
     if (this.heroTab === 'skill' && !Object.keys(SKILL_ICON_DATA).length) {
       void loadSkillIcons().then(() => {
         if (this.openNav === 'hero' && this.heroTab === 'skill') this.showHeroPanel();
       });
     }
-    const s = this.stats();
     const pts = this.skillPoints();
-    const tabs = this.tabsHtml(this.heroTab, [['stats', '능력치'], ['class', '직업·전직'], ['skill', '스킬']]);
+    const tabList: Array<[typeof this.heroTab, string]> = [['stats', '캐릭터'], ['class', '직업·전직'], ['skill', '스킬']];
+    const tabs = `<div class="tabs" role="tablist" aria-label="캐릭터 메뉴">${tabList.map(([id, label]) =>
+      `<button type="button" class="tab${this.heroTab === id ? ' selected' : ''}" data-hero-tab="${id}" aria-pressed="${this.heroTab === id}">${label}</button>`).join('')}</div>`;
+    let body = '', foot = '';
+    if (this.heroTab === 'stats') { body = this.heroStatsHtml(pts); foot = '<button type="button" class="btn primary" id="openBagFromHero">가방 열기</button>'; }
+    else if (this.heroTab === 'class') { const j = this.heroJobsHtml(); body = j.body; foot = j.foot; }
+    else { const k = this.heroSkillsHtml(pts); body = k.body; foot = k.foot; }
+    const modalCls = this.heroTab === 'stats' ? 'character-modal' : this.heroTab === 'class' ? 'jobs-modal' : 'skill-modal';
+    this.showModal(`토미 · ${this.className()}`, tabs + body);
+    const modal = $('modal');
+    modal.classList.add(modalCls);
+    const bodyEl = $('modalBody');
+    bodyEl.classList.toggle('fit', this.heroTab === 'skill');
+    const headIcon = document.getElementById('modalHeadIcon') as HTMLImageElement | null;
+    if (headIcon) { headIcon.src = navCharacterApproved; headIcon.alt = ''; headIcon.hidden = false; }
+    const footEl = document.getElementById('modalFoot');
+    if (footEl) { footEl.innerHTML = foot; footEl.hidden = !foot; }
+    const spBtn = document.getElementById('modalSkillSp') as HTMLButtonElement | null;
+    if (spBtn) {
+      spBtn.hidden = this.heroTab !== 'skill';
+      if (this.heroTab === 'skill') {
+        spBtn.innerHTML = `<b>SP ${pts.available}</b><span>교환 ›</span>`;
+        spBtn.setAttribute('aria-label', `보유 SP ${pts.available}, SP 교환`);
+        spBtn.onclick = () => this.showSpExchangePopup();
+      }
+    }
+    document.querySelectorAll('[data-hero-tab]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.heroTab = (b as HTMLElement).dataset.heroTab as typeof this.heroTab;
+        this.heroJobStage = null; this.classDetail = null; this.hideItemSheet();
+        this.showHeroPanel();
+      };
+    });
+    if (this.heroTab === 'skill') this.bindHeroSkills();
+    else if (this.heroTab === 'class') this.bindHeroJobs();
+    else this.bindHeroStats();
+  }
+  // ① 캐릭터 — 승인 character(): 전신 중앙 paperdoll(좌 3·우 3 장비 슬롯) + character-summary(전투력·6능력치) + 경험치.
+  // 경험치·성장/자동사냥은 승인 시안에 없는 기존 게임 요소라 같은 승인 컴포넌트(.card/.bar/.btn)로 아래에 이어 붙인다.
+  heroStatsHtml(pts: { available: number; total: number }): string {
+    const s = this.stats();
+    const idle = this.idleRewardNow(Date.now() - this.save.idleSince);
+    const expNeed = this.save.level >= MAX_LEVEL ? 0 : expForLevel(this.save.level);
+    const expPct = expNeed ? Math.min(100, this.save.exp / expNeed * 100) : 100;
+    const awnRank = AWAKEN_NODES.reduce((a, n) =>
+      a + Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), 0);
     const portraits: Record<ClassId, string> = {
       swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher,
     };
-    let body = '';
-    if (this.heroTab === 'stats') {
-      const idle = this.idleRewardNow(Date.now() - this.save.idleSince);
-      const expNeed = this.save.level >= MAX_LEVEL ? 0 : expForLevel(this.save.level);
-      const expPct = expNeed ? Math.min(100, this.save.exp / expNeed * 100) : 100;
-      const awnRank = AWAKEN_NODES.reduce((a, n) =>
-        a + Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), 0);
-      const gear = (Object.keys(SLOT_NAMES) as SlotId[]).map(slot => {
-        const inst = this.itemByUid(this.save.equipped[slot]);
-        return `<button class="gear g3-gear" data-gear-uid="${inst?.uid ?? ''}" ${inst ? '' : 'disabled'}
-          aria-label="${SLOT_NAMES[slot]} ${inst ? ITEMS[inst.defId].name : '비어 있음'}">
-          <span class="slotIc">${inst ? this.bItemArt(inst.defId, 'gold') : this.bEmptyArt()}${inst?.plus ? `<span class="plus">+${inst.plus}</span>` : ''}</span>
-          <span class="slotName">${SLOT_NAMES[slot]}</span>
-          <span class="nm">${inst ? ITEMS[inst.defId].name : '비어 있음'}</span></button>`;
-      }).join('');
-      const stat = (label: string, value: string) =>
-        `<div class="stat"><div class="lab">${label}</div><div class="val">${value}</div></div>`;
-      body = `<div class="card heroProfile">
-          <div class="heroBox"><img src="${portraits[this.save.classId]}" alt="토미 전신"></div>
-          <div><span class="pname2">토미</span><span class="pjob">${this.className()}</span><span class="plv">Lv.${this.save.level}</span>
-            <div class="ppow">전투력 <b>${fmtNum(combatPower(s))}</b></div>
-            <div class="expbar"><i style="width:${expPct.toFixed(1)}%"></i></div>
-            <div class="expTxt">경험치 ${this.save.level >= MAX_LEVEL ? 'MAX' : `${fmtNum(this.save.exp)} / ${fmtNum(expNeed)}`}</div>
-          </div></div>
-        <div class="statGrid6" style="margin-top:5px">
-          ${stat('HP', `${fmtNum(this.save.hp)}/${fmtNum(s.maxHp)}`)}${stat('MP', `${fmtNum(this.save.mp)}/${fmtNum(s.maxMp)}`)}${stat('공격', fmtNum(s.atk))}
+    const slotOrder: SlotId[] = ['helmet', 'weapon', 'boots', 'necklace', 'armor', 'ring'];
+    const doll = (slot: SlotId) => {
+      const inst = this.itemByUid(this.save.equipped[slot]);
+      const it = inst ? ITEMS[inst.defId] : null;
+      const frame = it ? (GRADE_B_FRAME[it.grade] ?? 'slate') : 'slate';
+      const icon = inst ? ITEM_B_ICON[inst.defId] : '';
+      const iconCls = inst && inst.defId === 'staff1' ? ' class="bAssetIcon--staff"'
+        : inst && inst.defId === 'bow1' ? ' class="bAssetIcon--bow"' : '';
+      const art = inst && icon
+        ? `<img${iconCls} data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">${inst.plus ? `<span class="slotbadge">+${inst.plus}</span>` : ''}`
+        : '<span class="emptySlotMark">·</span>';
+      return `<button type="button" class="doll-slot" data-gear-uid="${inst?.uid ?? ''}" ${inst ? '' : 'disabled'}
+        aria-label="${SLOT_NAMES[slot]} ${it ? it.name : '비어 있음'}">
+        <span class="doll-label">${SLOT_NAMES[slot]}</span>
+        <span class="slot" style="--frame:url('${bBagFrameUrl(frame)}')">${art}</span></button>`;
+    };
+    const stat = (label: string, value: string) =>
+      `<div class="stat"><span>${label}</span><b>${value}</b></div>`;
+    return `<section class="card paperdoll">
+        <div class="doll-layout">
+          <div class="doll-side">${slotOrder.slice(0, 3).map(doll).join('')}</div>
+          <div class="doll-hero"><img class="full-hero" src="${portraits[this.save.classId]}" alt="토미 전신"></div>
+          <div class="doll-side">${slotOrder.slice(3).map(doll).join('')}</div>
+        </div></section>
+      <section class="card character-summary">
+        <div class="power-card"><span>전투력 <span class="tag blue">Lv.${this.save.level}</span></span><strong>${fmtNum(combatPower(s))}</strong></div>
+        <div class="stats" aria-label="능력치">
+          ${stat('체력', `${fmtNum(this.save.hp)}/${fmtNum(s.maxHp)}`)}${stat('마나', `${fmtNum(this.save.mp)}/${fmtNum(s.maxMp)}`)}${stat('공격', fmtNum(s.atk))}
           ${stat('방어', fmtNum(s.def))}${stat('속도', fmtNum(s.spd))}${stat('치명타', `${Math.round(s.critRate * 100)}%`)}
         </div>
-        <div class="secT">장착 장비</div><div class="gearGrid">${gear}</div>
-        <div class="secT">성장 · 자동사냥</div>
+        <div class="exp-row" aria-label="경험치">
+          <span class="exp-lab">경험치</span>
+          <div class="bar"><div class="fill" style="width:${expPct.toFixed(1)}%"></div></div>
+          <b class="exp-val">${this.save.level >= MAX_LEVEL ? 'MAX' : `${fmtNum(this.save.exp)} / ${fmtNum(expNeed)}`}</b>
+        </div>
+      </section>
+      <section class="growth-section" aria-label="성장 · 자동사냥">
+        <div class="growth-head">성장 · 자동사냥</div>
         <div class="growthGrid">
-          <div class="card wideRow"><div><div class="t">별빛 각성 ${awnRank}랭크</div>
-            <div class="d">SP ${pts.available}/${pts.total} · Lv.100부터</div></div>
-            <button class="g3Btn gold" id="awakenEntry" ${this.save.level >= 100 ? '' : 'disabled'}>${this.save.level >= 100 ? '각성' : 'Lv.100 필요'}</button></div>
-          <div class="card wideRow"><div><div class="t">SP 교환</div>
-            <div class="d">1SP → 정수 300 · 보유 ${pts.available}</div></div>
-            <button class="g3Btn" id="spExchangeBtn" ${pts.available > 0 ? '' : 'disabled'}>교환</button></div>
-          <div class="card wideRow"><div><div class="t">방치 보상</div>
-            <div class="d">${fmtNum(idle.minutes)}분 · 골드 +${fmtNum(idle.gold)}</div></div>
-            <button class="g3Btn gold" id="idleClaim2">수령</button></div>
-          <div class="card wideRow"><div><div class="t">자동사냥</div>
-            <div class="d">${this.save.autoHunt ? '켜짐 · 가까운 몬스터 우선' : '꺼짐'}</div></div>
-            <button class="g3Btn" id="autoHuntBtn">${this.save.autoHunt ? '끄기' : '켜기'}</button></div>
-        </div>`;
-    } else if (this.heroTab === 'class' && this.classDetail === 'preset') {
-      const skillName = (id: string) => SKILLS.find(k => k.id === id)?.name ?? PASSIVES.find(k => k.id === id)?.name ?? id;
-      const rows = (Object.keys(BUILD_PRESETS) as BuildPresetId[]).map(id => {
-        const plan = this.presetPlan(id);
-        const invests = plan.changes.length
-          ? plan.changes.map(c => `${skillName(c.id)} Lv.${c.from}→${c.to}`).join(', ')
-          : '추가 투자 없음';
-        return `<div class="itemRow" data-preset-plan="${id}" data-sp="${plan.spCost}"><span>
-          <b>${BUILD_PRESETS[id].name}</b>${this.save.buildPreset === id ? ' · 현재' : ''}<br>${BUILD_PRESETS[id].desc}<br>
-          SP <b>${plan.spCost}개</b> 사용 (보유 ${pts.available}) · 투자: ${invests}<br>
-          장착 액티브: ${plan.equippedActive.map(skillName).join(', ') || '없음'} · 패시브: ${plan.equippedPassive.map(skillName).join(', ') || '없음'}</span>
-          <button class="equipBtn" data-preset-apply="${id}">적용</button></div>`;
-      }).join('');
-      body = `<p><b>자동빌드</b> · SP ${pts.available}</p>${rows}
-        <div class="row"><button class="bigBtn" id="detailBack">직업·전직으로</button></div>`;
-    } else if (this.heroTab === 'class') {
-      const selId = this.classPreview ?? this.save.classId;
-      const sel = CLASSES[selId];
-      const isCurrent = selId === this.save.classId;
-      const adv1 = !!this.save.advanced[selId], adv2 = !!this.save.advanced2[selId];
-      const chips = Object.values(CLASSES).map(c =>
-        `<button class="chip ${selId === c.id ? 'sel' : ''}" data-pick-class="${c.id}" aria-pressed="${selId === c.id}">${c.name}</button>`).join('');
-      // 4 jobs x 3 stages: approved job portrait per stage card (no
-      // stage-specific art exists; do not fabricate/recolor originals).
-      const stage = (name: string, badge: string, cls: string, cond: string, icon: string) =>
-        `<button class="advCard" data-adv-card="${name}" data-stage="${icon}"><img class="ic2" src="${portraits[selId]}" alt="${name} 캐릭터">
-          <span class="nm">${name}</span><span class="badge ${cls}">${badge}</span><span class="cond">${cond}</span></button>`;
-      const cards = [
-        stage(sel.name, adv1 ? '완료' : isCurrent ? '현재 직업' : '기본 직업', adv1 ? 'ok' : 'cur', sel.role, '기본'),
-        stage(sel.advancedName, adv1 ? (adv2 ? '완료' : '현재') : '잠금', adv1 ? (adv2 ? 'ok' : 'cur') : 'lock',
-          `Lv.${ADVANCE_LEVEL} · 골드 ${ADVANCE_GOLD.toLocaleString()}`, '1차'),
-        stage(sel.secondName, adv2 ? '현재' : '잠금', adv2 ? 'cur' : 'lock',
-          `Lv.${SECOND_ADVANCE_LEVEL} · 골드 ${SECOND_ADVANCE_GOLD.toLocaleString()}`, '2차'),
-      ].join('');
-      let summary = '', cta = '';
-      if (!isCurrent) {
-        const plan = this.switchPlan(selId);
-        summary = `<span>전투력 ${fmtNum(combatPower(s))}→${fmtNum(combatPower(plan.after))}</span>
-          <span>공 ${fmtNum(s.atk)}→${fmtNum(plan.after.atk)}</span><span>방 ${fmtNum(s.def)}→${fmtNum(plan.after.def)}</span>
-          <span>체 ${fmtNum(s.maxHp)}→${fmtNum(plan.after.maxHp)}</span>
-          <span>${plan.actives.map(k => k.name).join(', ') || '기본공격'}${plan.autoLearn ? ' · SP 1 사용' : ''}</span>`;
-        cta = `<button class="g3Btn gold" id="classCta">${sel.name}(으)로 전환</button>`;
-      } else if (!adv1 || !adv2) {
-        const second = adv1;
-        const lv = second ? SECOND_ADVANCE_LEVEL : ADVANCE_LEVEL;
-        const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
-        const ready = this.save.level >= lv && this.save.gold >= gold;
-        const after = this.statsFor(selId, true, second, this.save.equippedPassive);
-        summary = `<span>전투력 ${fmtNum(combatPower(s))}→${fmtNum(combatPower(after))}</span>
-          <span>공 ${fmtNum(s.atk)}→${fmtNum(after.atk)}</span><span>방 ${fmtNum(s.def)}→${fmtNum(after.def)}</span>
-          <span>체 ${fmtNum(s.maxHp)}→${fmtNum(after.maxHp)}</span><span>골드 ${gold.toLocaleString()}</span>`;
-        cta = `<button class="g3Btn gold" id="classCta" ${ready ? '' : 'disabled'}>전직하기${ready ? '' : ' · 조건 부족'}</button>`;
-      } else {
-        summary = `<span>전직 완료</span><span>전투력 ${fmtNum(combatPower(s))}</span>
-          <span>공 ${fmtNum(s.atk)}</span><span>방 ${fmtNum(s.def)}</span><span>체 ${fmtNum(s.maxHp)}</span>`;
-        cta = `<button class="g3Btn" id="classCta" disabled>전직 완료</button>`;
-      }
-      const specLocked = this.save.level < SPECIALIZE_LEVEL;
-      const specs = (Object.keys(SPECIALIZATIONS) as SpecializationId[]).map(id => {
-        const cur = this.save.specialization === id;
-        return `<button class="specRow ${cur ? 'sel' : ''}" data-spec-pick="${id}" ${specLocked ? 'disabled' : ''}>
-          <span class="nm">${SPECIALIZATIONS[id].name}</span><span class="cond">${SPECIALIZATIONS[id].desc}</span>
-          ${cur ? '<span class="badge cur">장착 중</span>' : specLocked ? `<span class="badge lock">Lv.${SPECIALIZE_LEVEL} 잠금</span>` : '<span class="badge ok">선택 가능</span>'}
-        </button>`;
-      }).join('');
-      body = `<div class="chipRow" role="tablist" aria-label="기본 직업">${chips}</div>
-        <div class="advGrid">${cards}</div>
-        <div class="card summary"><div style="font-size:13px;font-weight:var(--sr-weight-hud);white-space:nowrap">${isCurrent ? '현재' : '전환 대상'} ${this.stageNameOf(selId)} · ${sel.role} · 골드 ${fmtNum(this.save.gold)}</div>
-          <div class="chunks" style="margin-top:4px">${summary}</div></div>
-        <div class="secT">특화</div><div class="specList">${specs}</div>
-        <div class="advBtnRow">
-          <button class="g3Btn" id="presetEntry">자동빌드${this.save.buildPreset ? ` · ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</button>
-          ${cta}</div>`;
-    } else {
-      const actives = SKILLS.filter(k => k.classId === this.save.classId);
-      const passives = PASSIVES.filter(k => k.classId === this.save.classId);
-      type Node = { id: string; name: string; kind: 'active' | 'passive' | 'awaken';
-        index: number; lv: number; max: number; locked: boolean; desc: string; meta: string; prereqText: string; prereqs: {kind:'active'|'passive';id:string;name:string;lv:number}[]; effect: (lv: number) => string };
-      const prereqMissing = (kind: 'active' | 'passive', index: number) =>
-        skillTreePrereqs(kind, index).some(pre => {
-          const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
-          return def && (this.save.skillLevels[def.id] ?? 0) < 1;
-        });
-      const prereqText = (kind: 'active' | 'passive', index: number) =>
-        skillTreePrereqs(kind, index).map(pre => {
-          const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
-          return def ? `${def.name} Lv.1 (현재 ${this.save.skillLevels[def.id] ?? 0})` : '';
-        }).filter(Boolean).join(' · ');
-      const prereqList = (kind: 'active' | 'passive', index: number) =>
-        skillTreePrereqs(kind, index).map(pre => {
-          const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
-          return def ? { kind: pre.kind, id: def.id, name: def.name, lv: this.save.skillLevels[def.id] ?? 0 } : null;
-        }).filter((x): x is {kind:'active'|'passive';id:string;name:string;lv:number} => !!x);
-      const activeEffect = (i: number) => (lv: number) => {
-        if (lv <= 0) return '미습득';
-        const k = actives[i]; const scale = 1 + 0.18 * (lv - 1);
-        if (k.heal) return `체력 ${Math.round(k.heal * scale * 100)}% 회복`;
-        if (k.shield) return `보호막 ${Math.round(k.shield * scale * 100)}%`;
-        const aw = i === 3 ? (this.save.advanced2[this.save.classId] ? 1.6
-          : this.save.advanced[this.save.classId] ? 1.3 : 1) : 1;
-        return `${k.aoe ? '광역' : '단일'} ×${(k.mult * scale * aw).toFixed(2)}`;
-      };
-      const passiveEffect = (i: number) => (lv: number) => {
-        if (lv <= 0) return '미습득';
-        const d = passives[i]; const parts: string[] = [];
-        if (d.atkPct) parts.push(`공격 +${Math.round(d.atkPct * lv * 100)}%`);
-        if (d.hpPct) parts.push(`체력 +${Math.round(d.hpPct * lv * 100)}%`);
-        if (d.defPct) parts.push(`방어 +${Math.round(d.defPct * lv * 100)}%`);
-        if (d.critAdd) parts.push(`치명타 +${Math.round(d.critAdd * lv * 100)}%`);
-        if (d.spdAdd) parts.push(`속도 +${d.spdAdd * lv}`);
-        return parts.join(' · ');
-      };
-      const nodes: Node[] = [
-        ...actives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'active', index: i,
-            lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
-            locked: prereqMissing('active', i) || (i === 3 && !this.save.advanced[this.save.classId]),
-            desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, prereqText: [prereqText('active', i), i === 3 && !this.save.advanced[this.save.classId] ? '1차 전직 필요' : ''].filter(Boolean).join(' · '), prereqs: prereqList('active', i), effect: activeEffect(i) })),
-        ...passives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'passive', index: i,
-            lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
-            locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', prereqText: prereqText('passive', i), prereqs: prereqList('passive', i), effect: passiveEffect(i) })),
-        ...AWAKEN_NODES.map((n, i): Node => ({ id: n.id, name: n.name, kind: 'awaken', index: i,
-            lv: Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), max: n.maxRank,
-            locked: this.save.level < n.unlockLevel, desc: '별빛 각성 노드', meta: `각성 · Lv.${n.unlockLevel}+ 해금`, prereqText: `캐릭터 Lv.${n.unlockLevel} 필요 (현재 Lv.${this.save.level})`, prereqs: [],
-            effect: (lv: number) => lv <= 0 ? `Lv.${n.unlockLevel} 해금`
-              : [n.hpPct ? `체력 +${Math.round(n.hpPct * lv * 100)}%` : '',
-                 n.atkPct ? `공격 +${(n.atkPct * lv * 100).toFixed(1)}%` : '',
-                 n.defPct ? `방어 +${Math.round(n.defPct * lv * 100)}%` : '',
-                 n.critAdd ? `치명타 +${Math.round(n.critAdd * lv * 100)}%p` : '']
-                .filter(Boolean).join(' · ') })),
-      ];
-      if (!this.skillSel || !nodes.some(n => n.id === this.skillSel))
-        this.skillSel = (nodes.find(n => !n.locked && n.lv < n.max) ?? nodes[0]).id;
-      const sel = nodes.find(n => n.id === this.skillSel)!;
-      // layout-v3: one graph, 12 general rows (82px) + awaken 2 rows (94px)
-      const canvasH = 12 * 82 + 2 * 94 + 58;
-      const pos = new Map<string, { x: number; y: number }>();
-      for (const n of nodes) {
-        let row: number, col: number;
-        if (n.kind === 'awaken') { row = n.index < 3 ? 12 : 13; col = [-1, 0, 1, -0.5, 0.5][n.index]; }
-        else { const c = skillTreeCell(n.kind, n.index); row = c.row; col = c.col; }
-        const y = row < 12 ? canvasH - 18 - (row + 1) * 82 : (13 - row) * 94 + 22;
-        pos.set(n.id, { x: 50 + col * 32, y });
-      }
-      const byKindIndex = new Map(nodes.map(n => [`${n.kind}-${n.index}`, n]));
-      const edgePairs: Array<[Node, Node, boolean]> = [];
-      for (const n of nodes) {
-        if (n.kind === 'awaken') continue;
-        for (const pre of skillTreePrereqs(n.kind, n.index)) {
-          const from = byKindIndex.get(`${pre.kind}-${pre.index}`);
-          if (from) edgePairs.push([from, n, n.lv < 1]);
-        }
-      }
-      const edges = edgePairs.map(([a2, b2, dashed]) => {
-        const p1 = pos.get(a2.id)!, p2 = pos.get(b2.id)!;
-        const cy1 = p1.y + (a2.kind === 'awaken' ? 29 : 24), cy2 = p2.y + (b2.kind === 'awaken' ? 29 : 24);
-        return `<line x1="${p1.x}" y1="${cy1}" x2="${p2.x}" y2="${cy2}" class="${dashed ? 'dash' : 'solid'}${sel.id === b2.id ? ' hl' : ''}"/>`;
-      }).join('');
-      const atlasMap: Record<string,string> = {heavy:'burst',whirl:'rush',p_blade:'strike',p_guardstance:'guard',p_runeedge:'rune',p_vital:'fort',p_warriorheart:'origin',awn_atk:'blade',awn_def:'warden',awn_reso:'arcane'};
-      const nodeHtml = nodes.map(n => {
-        const p = pos.get(n.id)!;
-        return `<button class="snode conceptNode ${n.kind} ${n.locked && n.lv < 1 ? 'locked' : n.lv >= n.max ? 'maxed' : n.lv > 0 ? 'learned' : 'available'} ${sel.id === n.id ? 'sel' : ''}"
-          style="left:${p.x}%;top:${p.y}px" data-skill-node="${n.id}" data-kind="${n.kind}" aria-label="${n.name} ${n.lv}/${n.max}">
-          <span class="iconBox">${n.lv >= n.max ? '<span class="maxRibbon">MAX</span>' : ''}
-            ${atlasMap[n.id] ? `<span class="srArt" data-atlas="${atlasMap[n.id]}" style="background-image:url(${skillAtlas})" role="img" aria-label="${n.name} 아이콘"></span>` : `<img src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">`}
-            <span class="rank">${n.lv}/${n.max}</span></span>
-          <span class="nodeName">${n.name}</span></button>`;
-      }).join('');
-      const awn = sel.kind === 'awaken' ? AWAKEN_NODES[sel.index] : null;
-      const cost = awn ? awn.spPerRank : 1;
-      const ctaOff = (sel.locked && sel.lv < 1) || sel.lv >= sel.max || pts.available < cost;
-      const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
-        : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
-        : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
-      const prereqRows = sel.prereqs.length
-        ? sel.prereqs.map(pre => `<button class="prereqRow ${pre.lv >= 1 ? 'met' : 'unmet'}" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}"><span class="prereqMark">${pre.lv >= 1 ? '✓' : '🔒'}</span><span class="prereqName">${pre.kind === 'active' ? '액티브' : '패시브'} · ${pre.name}</span><span class="prereqLv">${pre.lv}/1</span></button>`).join('')
-        : sel.prereqText ? `<div class="prereqRow static ${sel.locked && sel.lv < 1 ? 'unmet' : 'met'}"><span class="prereqMark">${sel.locked && sel.lv < 1 ? '🔒' : '✓'}</span><span class="prereqName">${sel.prereqText}</span></div>` : '';
-      const metCount = sel.prereqs.filter(x => x.lv >= 1).length;
-      const condLabel = sel.kind === 'awaken' ? '해금 조건 ▴'
-        : sel.prereqs.length ? `조건 ${metCount}/${sel.prereqs.length} ▴` : '선행 없음';
-      body = `<div class="v3Toolbar"><span class="treeLegend"><span><i class="lg active"></i>액티브</span><span><i class="lg passive"></i>패시브</span><span><i class="lg awaken"></i>각성</span></span><span class="spChip v3Sp">SP ${pts.available} / ${pts.total}</span></div>
-        <div class="treeWrap conceptTree growthTree unified" id="treeWrap"><div class="treeCanvas" style="height:${canvasH}px">
-          <span class="v3Zone" style="top:3px">각성</span>
-          <span class="v3Zone" style="top:${canvasH - 18 - 12 * 82 - 20}px">일반 스킬</span>
-          <svg class="treeEdges" viewBox="0 0 100 ${canvasH}" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
-          ${nodeHtml}</div></div>
-        <div class="skillDetailV2"><div class="sdHead"><div class="sdMain"><b>${sel.name}</b><span>${sel.lv}/${sel.max} · ${sel.meta}</span></div>
-          <button class="v3CondBtn" id="prereqTrigger" ${sel.prereqs.length || sel.kind === 'awaken' ? '' : 'disabled'}><span>${condLabel}</span></button></div>
-          <div class="sdEffect"><span><em>현재</em>${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}</span><span class="sdArrow">→</span><span><em>다음</em>${sel.lv < sel.max ? sel.effect(sel.lv + 1) : '최대 강화'}</span></div>
+          <div class="card wideRow"><div class="grow-txt"><div class="t">별빛 각성 ${awnRank}랭크</div>
+            <div class="small">SP ${pts.available}/${pts.total} · Lv.100부터</div></div>
+            <button type="button" class="btn" id="awakenEntry" ${this.save.level >= 100 ? '' : 'disabled'}>${this.save.level >= 100 ? '각성' : 'Lv.100 필요'}</button></div>
+          <div class="card wideRow"><div class="grow-txt"><div class="t">SP 교환</div>
+            <div class="small">1SP → 정수 300 · 보유 ${pts.available}</div></div>
+            <button type="button" class="btn" id="spExchangeBtn" ${pts.available > 0 ? '' : 'disabled'}>교환</button></div>
+          <div class="card wideRow"><div class="grow-txt"><div class="t">방치 보상</div>
+            <div class="small">${fmtNum(idle.minutes)}분 · 골드 +${fmtNum(idle.gold)}</div></div>
+            <button type="button" class="btn" id="idleClaim2">수령</button></div>
+          <div class="card wideRow"><div class="grow-txt"><div class="t">자동사냥</div>
+            <div class="small">${this.save.autoHunt ? '켜짐 · 가까운 몬스터 우선' : '꺼짐'}</div></div>
+            <button type="button" class="btn" id="autoHuntBtn">${this.save.autoHunt ? '끄기' : '켜기'}</button></div>
         </div>
-        <div class="skillBottom conceptBottom">
-          <button class="g3Btn" id="skillPresetEntry">자동빌드</button>
-          <button class="g3Btn" id="skillReset">초기화</button>
-          <button class="g3Btn gold skillCta" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>
-        </div>
-        <div class="v3Overlay" id="prereqOverlay" hidden><div class="v3Pop" role="dialog" aria-label="선행 조건">
-          <div class="v3PopHead"><span>${sel.name} · ${sel.kind === 'awaken' ? '해금 조건' : `선행 조건${sel.prereqs.length > 1 ? ' (모두 필요)' : ''}`}</span><button class="v3PopClose" id="prereqClose" aria-label="닫기">✕</button></div>
-          <div class="v3PopList">${prereqRows || '<div class="prereqRow static met"><span class="prereqMark">✓</span><span class="prereqName">선행 조건 없음</span></div>'}</div>
-        </div></div>`;
-    }
-    this.showModal(`토미 · ${this.className()}`,
-      `<div class="heroG3">${this.battleNoticeHtml()}${tabs}<div class="g3Body">${body}</div></div>`);
-    this.bindTabs(id => { this.heroTab = id as typeof this.heroTab; this.classDetail = null; this.showHeroPanel(); });
+      </section>`;
+  }
+  bindHeroStats(): void {
     document.querySelectorAll('[data-gear-uid]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
         const uid = (b as HTMLElement).dataset.gearUid;
@@ -4714,8 +4601,11 @@ class GameScene extends Phaser.Scene {
       };
     });
     const awakenEntry = document.getElementById('awakenEntry');
-    if (awakenEntry) awakenEntry.onclick = () => { if (this.save.level < 100) { this.toast('별빛 각성은 Lv.100부터 가능합니다'); return; }
-      this.heroTab = 'skill'; this.skillKind = 'awaken'; this.skillSel = null; this.showHeroPanel();
+    if (awakenEntry) awakenEntry.onclick = () => {
+      if (this.save.level < 100) { this.toast('별빛 각성은 Lv.100부터 가능합니다'); return; }
+      this.heroTab = 'skill';
+      this.skillSel = (AWAKEN_NODES.find(n => this.save.level >= n.unlockLevel) ?? AWAKEN_NODES[0]).id;
+      this.showHeroPanel();
     };
     const spBtn = document.getElementById('spExchangeBtn');
     if (spBtn) spBtn.onclick = () => {
@@ -4725,121 +4615,285 @@ class GameScene extends Phaser.Scene {
       sfx.coin(); this.persist(); this.refreshHud(); this.showHeroPanel();
       this.toast('SP 1 → 룬 정수 +300');
     };
-    document.querySelectorAll('[data-skill-kind]').forEach(b => {
+    const idleBtn = document.getElementById('idleClaim2');
+    if (idleBtn) idleBtn.onclick = () => {
+      const elapsedMin = Math.floor((Date.now() - this.save.idleSince) / 60000);
+      if (elapsedMin < 5) { this.toast(`방치 보상은 5분부터 (현재 ${elapsedMin}분 누적)`); return; }
+      this.checkIdleSettlement();
+    };
+    const huntBtn = document.getElementById('autoHuntBtn');
+    if (huntBtn) huntBtn.onclick = () => { this.toggleAutoHunt(); this.showHeroPanel(); };
+    const bagBtn = document.getElementById('openBagFromHero');
+    if (bagBtn) bagBtn.onclick = () => {
+      void loadBAssetPack('core').then(() => applyBAssetDom());
+      this.showBagPanel();
+    };
+  }
+  // ② 직업·전직 — 승인 jobs: job-picker(4직업) + jobs-v2(기본/1차/2차 승인 전직 아트) + job-summary
+  // + 기존 특화·자동빌드(보존, jobs-content 내부 스크롤) / foot = [직업 변경][1차·2차 전직].
+  heroJobsHtml(): { body: string; foot: string } {
+    const s = this.stats();
+    const selId = this.classPreview ?? this.save.classId;
+    const sel = CLASSES[selId];
+    const isCurrent = selId === this.save.classId;
+    const adv1 = !!this.save.advanced[selId], adv2 = !!this.save.advanced2[selId];
+    const achieved = adv2 ? 2 : adv1 ? 1 : 0;
+    const nextStage: 1 | 2 | null = achieved === 0 ? 1 : achieved === 1 ? 2 : null;
+    const defaultStage = isCurrent && nextStage ? nextStage : achieved;
+    const stage = Math.max(this.heroJobStage ?? defaultStage, achieved, 0);
+    const portraits: Record<ClassId, string> = {
+      swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher,
+    };
+    const classIds: ClassId[] = ['swordsman', 'mage', 'guardian', 'archer'];
+    const classIconIds: Record<ClassId, string> = {
+      swordsman: 'weapon_ice_sword', mage: 'weapon_sprout_staff', guardian: 'armor_cobalt_plate', archer: 'weapon_wind_bow',
+    };
+    const jobPicker = classIds.map(cid => {
+      const isSel = cid === selId; const curClass = cid === this.save.classId;
+      return `<button type="button" class="job-choice${isSel ? ' selected' : ''}" data-pick-class="${cid}" aria-pressed="${isSel}" aria-label="${CLASSES[cid].name} ${curClass ? '현재' : '미리보기'}"><img src="${bBagIconUrl(classIconIds[cid])}" alt="" draggable="false"><span><b>${CLASSES[cid].name}</b>${curClass ? '<small>현재</small>' : ''}</span></button>`;
+    }).join('');
+    const stageName = (i: number) => i === 0 ? sel.name : i === 1 ? sel.advancedName : sel.secondName;
+    const stageTag = (i: number): { text: string; cls: string } => {
+      if (i === 0) return adv1 || adv2 ? { text: '완료', cls: ' green' } : isCurrent ? { text: '현재 직업', cls: ' blue' } : { text: '기본 직업', cls: '' };
+      if (i === 1) return adv2 ? { text: '완료', cls: ' green' } : adv1 ? { text: '현재', cls: ' blue' } : { text: '잠금', cls: '' };
+      return adv2 ? { text: '현재', cls: ' blue' } : { text: '잠금', cls: '' };
+    };
+    const cards = [0, 1, 2].map(i => {
+      const tg = stageTag(i);
+      const art = i === 0
+        ? `<img src="${portraits[selId]}" alt="${stageName(0)} 캐릭터">`
+        : `<img class="promotion-sprite" src="${PROMO_ART[selId][i - 1]}" alt="${stageName(i)} 캐릭터">`;
+      const req = i === 0 ? '' : `<div class="stage-requirement"><span class="stage-condition">Lv.${i === 1 ? ADVANCE_LEVEL : SECOND_ADVANCE_LEVEL}</span><b class="stage-cost">${fmtNum(i === 1 ? ADVANCE_GOLD : SECOND_ADVANCE_GOLD)} G</b></div>`;
+      return `<button type="button" class="card job job-stage${stage === i ? ' selected' : ''}" data-job-stage="${i}" aria-pressed="${stage === i}">
+        <div class="stage-head"><span class="stage-label">${['기본', '1차', '2차'][i]}</span><span class="tag${tg.cls}">${tg.text}</span></div>
+        ${art}<strong>${stageName(i)}</strong>${req}</button>`;
+    }).join('');
+    // 실제 수치 미리보기: 현재(현재 직업·현재 단계) → 선택 직업·선택 단계.
+    const passivesAfter = isCurrent ? this.save.equippedPassive : this.switchPlan(selId).passives.map(k => k.id);
+    const after = this.statsFor(selId, stage >= 1, stage >= 2, passivesAfter);
+    const delta = (label: string, a: number, b: number, pct = false) =>
+      `<span><small>${label}</small><b>${pct ? `${Math.round(a * 100)}%` : fmtNum(a)}→${pct ? `${Math.round(b * 100)}%` : fmtNum(b)}</b></span>`;
+    const deltas = delta('공격', s.atk, after.atk) + delta('방어', s.def, after.def)
+      + delta('HP', s.maxHp, after.maxHp) + delta('MP', s.maxMp, after.maxMp)
+      + delta('속도', s.spd, after.spd) + delta('치명', s.critRate, after.critRate, true);
+    const gold = this.save.gold;
+    const nextLv = nextStage === 1 ? ADVANCE_LEVEL : nextStage === 2 ? SECOND_ADVANCE_LEVEL : 0;
+    const nextGold = nextStage === 1 ? ADVANCE_GOLD : nextStage === 2 ? SECOND_ADVANCE_GOLD : 0;
+    const ready = isCurrent && nextStage !== null && this.save.level >= nextLv && gold >= nextGold;
+    const plan = isCurrent ? null : this.switchPlan(selId);
+    let fundsLeft = '';
+    if (!isCurrent) fundsLeft = `직업 변경 · ${plan!.autoLearn ? 'SP 1 자동 학습' : '골드 없음'}`;
+    else if (nextStage === null) fundsLeft = '전직 완료';
+    else fundsLeft = this.save.level < nextLv ? `Lv.${nextLv} 필요`
+      : gold < nextGold ? `골드 ${fmtNum(nextGold)} 부족` : `Lv.${nextLv} · 골드 ${fmtNum(nextGold)}`;
+    const money = `<span class="money"><img src="${bHudIconUrl('gold_coin')}" alt="" draggable="false"><span>${fmtNum(gold)} G</span></span>`;
+    const jobSummary = `<div class="card job-summary">
+        <div class="row spread"><b>단계별 성장</b><span class="small">${['기본', '1차 전직', '2차 전직'][stage]} 미리보기</span></div>
+        <div class="job-power"><span>전투력 ${fmtNum(combatPower(s))}</span><b>→ ${fmtNum(combatPower(after))}</b></div>
+        <div class="job-deltas">${deltas}</div>
+        <div class="row spread job-funds"><span>${fundsLeft}</span><b>보유 ${money}</b></div>
+      </div>`;
+    const specLocked = this.save.level < SPECIALIZE_LEVEL;
+    const specs = (Object.keys(SPECIALIZATIONS) as SpecializationId[]).map(id => {
+      const cur = this.save.specialization === id;
+      const tg = cur ? '<span class="tag blue">장착 중</span>'
+        : specLocked ? `<span class="tag">Lv.${SPECIALIZE_LEVEL} 잠금</span>` : '<span class="tag green">선택 가능</span>';
+      return `<button type="button" class="card specRow${cur ? ' sel' : ''}" data-spec-pick="${id}" ${specLocked ? 'disabled' : ''}>
+        <span class="nm">${SPECIALIZATIONS[id].name}</span><span class="small">${SPECIALIZATIONS[id].desc}</span>${tg}</button>`;
+    }).join('');
+    const specCard = `<div class="card spec-card"><div class="row spread"><b>특화</b><span class="small">${specLocked ? `Lv.${SPECIALIZE_LEVEL} 해금` : '1개 선택 · 전투 적용'}</span></div><div class="specList">${specs}</div></div>`;
+    const autoBuild = `<button type="button" class="btn auto-build" id="presetEntry">자동빌드${this.save.buildPreset ? ` · ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</button>`;
+    const body = `<div class="job-picker">${jobPicker}</div>
+      <div class="jobs-content">
+        <div class="class-grid jobs-v2">${cards}</div>
+        ${jobSummary}
+        ${specCard}
+        ${autoBuild}
+      </div>`;
+    const switchBtn = `<button type="button" class="btn${!isCurrent ? ' primary' : ''}" id="classSwitchBtn" ${isCurrent ? 'disabled' : ''}>직업 변경</button>`;
+    const advLabel = isCurrent
+      ? (nextStage === 2 ? '2차 전직' : nextStage === 1 ? '1차 전직' : '전직 완료')
+      : (stage === 2 ? '2차 전직' : '1차 전직');
+    const advBtn = `<button type="button" class="btn primary" id="classAdvBtn" ${isCurrent && ready ? '' : 'disabled'}>${advLabel}</button>`;
+    return { body, foot: switchBtn + advBtn };
+  }
+  bindHeroJobs(): void {
+    document.querySelectorAll('[data-pick-class]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
-        this.skillKind = (b as HTMLElement).dataset.skillKind as typeof this.skillKind;
-        this.skillSel = null; this.showHeroPanel();
+        this.classPreview = (b as HTMLElement).dataset.pickClass as ClassId;
+        this.heroJobStage = null; this.showHeroPanel();
       };
     });
+    document.querySelectorAll('[data-job-stage]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.heroJobStage = Number((b as HTMLElement).dataset.jobStage); this.showHeroPanel();
+      };
+    });
+    document.querySelectorAll('[data-spec-pick]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => this.chooseSpecialization((b as HTMLElement).dataset.specPick as SpecializationId);
+    });
+    const presetEntry = document.getElementById('presetEntry');
+    if (presetEntry) presetEntry.onclick = () => this.showBuildPopup();
+    const switchBtn = document.getElementById('classSwitchBtn') as HTMLButtonElement | null;
+    if (switchBtn && !switchBtn.disabled) switchBtn.onclick = () => {
+      const selId = this.classPreview ?? this.save.classId;
+      const plan = this.switchPlan(selId);
+      const cur = this.stats();
+      this.showModal('직업 전환 확인', `<p><b>${this.classDef().name} · ${this.className()}</b> → <b>${CLASSES[selId].name} · ${this.stageNameOf(selId)}</b><br>
+        전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(plan.after).toLocaleString()} · 공격 ${cur.atk}→${plan.after.atk} · 방어 ${cur.def}→${plan.after.def} · 체력 ${cur.maxHp}→${plan.after.maxHp}<br>
+        장착 액티브: ${plan.actives.map(k => k.name).join(', ') || '기본 공격만'}<br>
+        장착 패시브: ${plan.passives.map(k => k.name).join(', ') || '없음'}<br>
+        SP 소비: <b>${plan.spCost}개</b>${plan.autoLearn ? ` (${plan.autoLearn.name} 자동 학습)` : ''} · 골드 소비 없음<br>
+        HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋/특화 유지</p>
+        <div class="row"><button class="bigBtn" id="confirmYes">전환 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
+      document.getElementById('confirmYes')!.onclick = (e) => { (e.target as HTMLButtonElement).disabled = true; this.switchClass(selId); };
+      document.getElementById('confirmNo')!.onclick = () => this.showHeroPanel();
+    };
+    const advBtn = document.getElementById('classAdvBtn') as HTMLButtonElement | null;
+    if (advBtn && !advBtn.disabled) advBtn.onclick = () => {
+      const selId = this.save.classId;
+      const second = !!this.save.advanced[selId];
+      const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
+      const cur = this.stats();
+      const after = this.statsFor(selId, true, second, this.save.equippedPassive);
+      const advSkill = SKILLS.filter(k => k.classId === selId)[3];
+      this.showModal('전직 확인', `<p><b>${this.className()}</b> → <b>${second ? CLASSES[selId].secondName : CLASSES[selId].advancedName}</b><br>
+        전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(after).toLocaleString()} · 공격 ${cur.atk}→${after.atk} · 방어 ${cur.def}→${after.def} · 체력 ${cur.maxHp}→${after.maxHp} · 속도 ${cur.spd}→${after.spd}<br>
+        ${second ? '신규 스킬 없음 · 능력치 강화' : `해금 스킬: ${advSkill.name} (스킬 탭에서 SP로 학습)`}<br>
+        골드 <b>${gold.toLocaleString()}</b> 소비 (잔여 ${(this.save.gold - gold).toLocaleString()}) · HP/MP 전회복</p>
+        <div class="row"><button class="bigBtn" id="confirmYes">전직 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
+      document.getElementById('confirmYes')!.onclick = (e) => {
+        (e.target as HTMLButtonElement).disabled = true;
+        if (second) this.secondAdvance(); else this.advanceClass();
+      };
+      document.getElementById('confirmNo')!.onclick = () => this.showHeroPanel();
+    };
+  }
+  // ③ 스킬 — 승인 skill-modal: 통합 트리(30노드: 액티브 8·패시브 17·각성 5) + skill-info + foot 3버튼 + 헤더 SP 교환.
+  heroSkillsHtml(pts: { available: number; total: number }): { body: string; foot: string } {
+    const actives = SKILLS.filter(k => k.classId === this.save.classId);
+    const passives = PASSIVES.filter(k => k.classId === this.save.classId);
+    type Node = { id: string; name: string; kind: 'active' | 'passive' | 'awaken';
+      index: number; lv: number; max: number; locked: boolean; desc: string; meta: string; prereqText: string; prereqs: {kind:'active'|'passive';id:string;name:string;lv:number}[]; effect: (lv: number) => string };
+    const prereqMissing = (kind: 'active' | 'passive', index: number) =>
+      skillTreePrereqs(kind, index).some(pre => {
+        const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
+        return def && (this.save.skillLevels[def.id] ?? 0) < 1;
+      });
+    const prereqText = (kind: 'active' | 'passive', index: number) =>
+      skillTreePrereqs(kind, index).map(pre => {
+        const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
+        return def ? `${def.name} Lv.1 (현재 ${this.save.skillLevels[def.id] ?? 0})` : '';
+      }).filter(Boolean).join(' · ');
+    const prereqList = (kind: 'active' | 'passive', index: number) =>
+      skillTreePrereqs(kind, index).map(pre => {
+        const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
+        return def ? { kind: pre.kind, id: def.id, name: def.name, lv: this.save.skillLevels[def.id] ?? 0 } : null;
+      }).filter((x): x is {kind:'active'|'passive';id:string;name:string;lv:number} => !!x);
+    const activeEffect = (i: number) => (lv: number) => {
+      if (lv <= 0) return '미습득';
+      const k = actives[i]; const scale = 1 + 0.18 * (lv - 1);
+      if (k.heal) return `체력 ${Math.round(k.heal * scale * 100)}% 회복`;
+      if (k.shield) return `보호막 ${Math.round(k.shield * scale * 100)}%`;
+      const aw = i === 3 ? (this.save.advanced2[this.save.classId] ? 1.6
+        : this.save.advanced[this.save.classId] ? 1.3 : 1) : 1;
+      return `${k.aoe ? '광역' : '단일'} ×${(k.mult * scale * aw).toFixed(2)}`;
+    };
+    const passiveEffect = (i: number) => (lv: number) => {
+      if (lv <= 0) return '미습득';
+      const d = passives[i]; const parts: string[] = [];
+      if (d.atkPct) parts.push(`공격 +${Math.round(d.atkPct * lv * 100)}%`);
+      if (d.hpPct) parts.push(`체력 +${Math.round(d.hpPct * lv * 100)}%`);
+      if (d.defPct) parts.push(`방어 +${Math.round(d.defPct * lv * 100)}%`);
+      if (d.critAdd) parts.push(`치명타 +${Math.round(d.critAdd * lv * 100)}%`);
+      if (d.spdAdd) parts.push(`속도 +${d.spdAdd * lv}`);
+      return parts.join(' · ');
+    };
+    const nodes: Node[] = [
+      ...actives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'active', index: i,
+          lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
+          locked: prereqMissing('active', i) || (i === 3 && !this.save.advanced[this.save.classId]),
+          desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, prereqText: [prereqText('active', i), i === 3 && !this.save.advanced[this.save.classId] ? '1차 전직 필요' : ''].filter(Boolean).join(' · '), prereqs: prereqList('active', i), effect: activeEffect(i) })),
+      ...passives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'passive', index: i,
+          lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
+          locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', prereqText: prereqText('passive', i), prereqs: prereqList('passive', i), effect: passiveEffect(i) })),
+      ...AWAKEN_NODES.map((n, i): Node => ({ id: n.id, name: n.name, kind: 'awaken', index: i,
+          lv: Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), max: n.maxRank,
+          locked: this.save.level < n.unlockLevel, desc: '별빛 각성 노드', meta: `각성 · Lv.${n.unlockLevel}+ 해금`, prereqText: `캐릭터 Lv.${n.unlockLevel} 필요 (현재 Lv.${this.save.level})`, prereqs: [],
+          effect: (lv: number) => lv <= 0 ? `Lv.${n.unlockLevel} 해금`
+            : [n.hpPct ? `체력 +${Math.round(n.hpPct * lv * 100)}%` : '',
+               n.atkPct ? `공격 +${(n.atkPct * lv * 100).toFixed(1)}%` : '',
+               n.defPct ? `방어 +${Math.round(n.defPct * lv * 100)}%` : '',
+               n.critAdd ? `치명타 +${Math.round(n.critAdd * lv * 100)}%p` : '']
+              .filter(Boolean).join(' · ') })),
+    ];
+    if (!this.skillSel || !nodes.some(n => n.id === this.skillSel))
+      this.skillSel = (nodes.find(n => !n.locked && n.lv < n.max) ?? nodes[0]).id;
+    const sel = nodes.find(n => n.id === this.skillSel)!;
+    // 승인 layoutTree(): 12 일반행(82px) + 2 각성행(94px) + 58.
+    const canvasH = 12 * 82 + 2 * 94 + 58;
+    const cells = nodes.map(n => {
+      let row: number, col: number;
+      if (n.kind === 'awaken') { row = n.index < 3 ? 12 : 13; col = [-1, 0, 1, -0.5, 0.5][n.index]; }
+      else { const c = skillTreeCell(n.kind, n.index); row = c.row; col = c.col; }
+      return { id: n.id, lv: n.lv, row, col, prereqIds: n.prereqs.map(p => p.id) };
+    });
+    this.heroTreeNodes = cells;
+    const nodeHtml = nodes.map(n =>
+      `<button type="button" class="node ${n.kind}${n.lv >= n.max ? ' maxed' : ''}${n.locked && n.lv < 1 ? ' locked' : ''}${sel.id === n.id ? ' selected' : ''}" data-skill-node="${n.id}" data-kind="${n.kind}" aria-label="${n.name} ${n.lv}/${n.max}" aria-pressed="${sel.id === n.id}">
+        <span class="nodebox">${this.heroNodeArt(n)}<span class="rank">${n.lv}/${n.max}</span>${n.lv >= n.max ? '<span class="maxRibbon">MAX</span>' : ''}</span>
+        <span class="node-name">${n.name}</span></button>`).join('');
+    const awn = sel.kind === 'awaken' ? AWAKEN_NODES[sel.index] : null;
+    const spCost = awn ? awn.spPerRank : 1;
+    const meta = `SP ${spCost} · ${sel.kind === 'active' ? `액티브 · MP ${actives[sel.index].mp}` : sel.kind === 'passive' ? '패시브' : '각성'}`;
+    const effNow = sel.lv > 0 ? sel.effect(sel.lv) : '미습득';
+    const effNext = sel.effect(sel.lv + 1);
+    const desc = `${sel.desc} · ${effNow}${sel.lv < sel.max ? ` → ${effNext}` : ' (최대)'}`;
+    const prereqBtn = sel.kind === 'awaken'
+      ? '<button type="button" class="prereq-link" id="prereqTrigger" aria-label="해금 조건 보기">해금 조건 ›</button>'
+      : sel.prereqs.length
+        ? `<button type="button" class="prereq-link" id="prereqTrigger" aria-label="선행 조건 ${sel.prereqs.length}개 보기">선행 ${sel.prereqs.length} ›</button>`
+        : '<span class="prereq-none">선행 없음</span>';
+    this.heroSelInfo = {
+      name: sel.name, kind: sel.kind,
+      prereqs: sel.prereqs.map(p => ({ id: p.id, name: p.name, lv: p.lv })),
+      unlockLevel: awn ? awn.unlockLevel : undefined,
+    };
+    const body = `<div class="tree-body" id="tree-body"><div class="tree-canvas" id="tree-canvas" style="min-height:${canvasH}px">${nodeHtml}</div></div>
+      <div class="skill-info" aria-label="선택한 스킬 정보">
+        <div class="skill-info-copy">
+          <div class="skill-info-name"><b>${sel.name}</b><span class="skill-meta">${meta}</span></div>
+          <div class="skill-info-desc">${desc}</div>
+        </div>
+        ${prereqBtn}
+      </div>`;
+    const cost = awn ? awn.spPerRank : 1;
+    const ctaOff = (sel.locked && sel.lv < 1) || sel.lv >= sel.max || pts.available < cost;
+    const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
+      : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
+      : pts.available < cost ? 'SP가 부족해요' : '강화';
+    const foot = `<button type="button" class="btn" id="skillPresetEntry">추천 스킬 빌드</button><button type="button" class="btn" id="skillReset">초기화</button><button type="button" class="btn primary" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>`;
+    return { body, foot };
+  }
+  // 승인 nodeArt: 468b2222 atMap(10종)은 승인 스킬 아틀라스(동일 SHA 이미지) 좌표, 나머지는 기존 승인 아이콘 25종.
+  heroNodeArt(n: { kind: string; index: number; id: string; name: string }): string {
+    const pos = DESIGN_ATLAS[n.id];
+    if (pos) return `<span class="nodeart" style="background-image:url(${skillAtlas});background-position:${pos[0]}% ${pos[1]}%;background-size:500% 200%" role="img" aria-label="${n.name} 아이콘"></span>`;
+    return `<img class="nodeart" src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">`;
+  }
+  bindHeroSkills(): void {
     document.querySelectorAll('[data-skill-node]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
         this.skillSel = (b as HTMLElement).dataset.skillNode!;
         this.showHeroPanel();
       };
     });
-    if (true) {
-      const tree = document.getElementById('treeWrap');
-      const selNode = document.querySelector<HTMLElement>('.conceptNode.sel');
-      if (tree && selNode) {
-        const top = selNode.offsetTop, bottom = top + selNode.offsetHeight;
-        if (top < tree.scrollTop + 4 || bottom > tree.scrollTop + tree.clientHeight - 4)
-          tree.scrollTop = Math.max(0, top - (tree.clientHeight - selNode.offsetHeight) / 2);
-      }
-    }
     const skillReset = document.getElementById('skillReset');
     if (skillReset) skillReset.onclick = () => this.resetSkills();
-    document.querySelectorAll('[data-prereq-id]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        const el = b as HTMLElement;
-        this.skillSel = el.dataset.prereqId ?? null;
-        this.showHeroPanel();
-      };
-    });
-    const prereqOverlay = document.getElementById('prereqOverlay');
+    const preset = document.getElementById('skillPresetEntry');
+    if (preset) preset.onclick = () => this.showBuildPopup();
     const prereqTrigger = document.getElementById('prereqTrigger');
-    if (prereqTrigger && prereqOverlay) prereqTrigger.onclick = () => { prereqOverlay.hidden = false; };
-    const prereqClose = document.getElementById('prereqClose');
-    if (prereqClose && prereqOverlay) prereqClose.onclick = () => { prereqOverlay.hidden = true; };
-    if (prereqOverlay) prereqOverlay.onclick = (e) => { if (e.target === prereqOverlay) prereqOverlay.hidden = true; };
-    const skillDetail = document.getElementById('skillDetailBtn');
-    if (skillDetail) skillDetail.onclick = () => {
-      const actives2 = SKILLS.filter(k => k.classId === this.save.classId);
-      const passives2 = PASSIVES.filter(k => k.classId === this.save.classId);
-      const id = this.skillSel ?? '';
-      const aIdx = actives2.findIndex(k => k.id === id);
-      const pIdx = passives2.findIndex(k => k.id === id);
-      const awn2 = AWAKEN_NODES.find(n => n.id === id);
-      const def = aIdx >= 0 ? actives2[aIdx] : pIdx >= 0 ? passives2[pIdx] : null;
-      const lv = this.save.skillLevels[id] ?? 0;
-      const pre = aIdx >= 0 ? skillTreePrereqs('active', aIdx)
-        : pIdx >= 0 ? skillTreePrereqs('passive', pIdx) : [];
-      const preNames = pre.map(x => { const d = x.kind === 'active' ? actives2[x.index] : passives2[x.index]; return d ? `${d.name} Lv.1 필요 (현재 ${this.save.skillLevels[d.id] ?? 0})` : ''; }).filter(Boolean).join(' · ');
-      this.showModal(def?.name ?? awn2?.name ?? '스킬 상세',
-        `<div class="heroG3"><div class="card summary"><div class="chunks">
-          <span>현재 ${lv}레벨</span><span>${def?.desc ?? '별빛 각성 노드'}</span>
-          ${awn2 ? `<span>Lv.${awn2.unlockLevel} 해금 · SP ${awn2.spPerRank}/랭크</span>` : ''}
-          ${preNames ? `<span>선행 필요: ${preNames}</span>` : ''}
-          </div></div>
-          <div class="advBtnRow"><button class="g3Btn" id="skillDetailBack">스킬트리로</button></div></div>`);
-      document.getElementById('skillDetailBack')!.onclick = () => this.showHeroPanel();
-    };
-    const skillPreset = document.getElementById('skillPresetEntry');
-    if (skillPreset) skillPreset.onclick = () => {
-      this.heroTab = 'class'; this.classDetail = 'preset'; this.showHeroPanel();
-    };
-    document.querySelectorAll('[data-pick-class]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        this.classPreview = (b as HTMLElement).dataset.pickClass as ClassId;
-        this.showHeroPanel();
-      };
-    });
-    const ctaBtn = document.getElementById('classCta') as HTMLButtonElement | null;
-    if (ctaBtn && !ctaBtn.disabled) ctaBtn.onclick = () => {
-      const selId = this.classPreview ?? this.save.classId;
-      const back = () => this.showHeroPanel();
-      if (selId !== this.save.classId) {
-        const plan = this.switchPlan(selId);
-        const cur = this.stats();
-        this.showModal('직업 전환 확인', `<p><b>${this.classDef().name} · ${this.className()}</b> → <b>${CLASSES[selId].name} · ${this.stageNameOf(selId)}</b><br>
-          전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(plan.after).toLocaleString()} · 공격 ${cur.atk}→${plan.after.atk} · 방어 ${cur.def}→${plan.after.def} · 체력 ${cur.maxHp}→${plan.after.maxHp}<br>
-          장착 액티브: ${plan.actives.map(k => k.name).join(', ') || '기본 공격만'}<br>
-          장착 패시브: ${plan.passives.map(k => k.name).join(', ') || '없음'}<br>
-          SP 소비: <b>${plan.spCost}개</b>${plan.autoLearn ? ` (${plan.autoLearn.name} 자동 학습)` : ''} · 골드 소비 없음<br>
-          HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋/특화 유지</p>
-          <div class="row"><button class="bigBtn" id="confirmYes">전환 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
-        document.getElementById('confirmYes')!.onclick = (e) => { (e.target as HTMLButtonElement).disabled = true; this.switchClass(selId); };
-        document.getElementById('confirmNo')!.onclick = back;
-      } else {
-        const second = !!this.save.advanced[selId];
-        const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
-        const cur = this.stats();
-        const after = this.statsFor(selId, true, second, this.save.equippedPassive);
-        const advSkill = SKILLS.filter(k => k.classId === selId)[3];
-        this.showModal('전직 확인', `<p><b>${this.className()}</b> → <b>${second ? CLASSES[selId].secondName : CLASSES[selId].advancedName}</b><br>
-          전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(after).toLocaleString()} · 공격 ${cur.atk}→${after.atk} · 방어 ${cur.def}→${after.def} · 체력 ${cur.maxHp}→${after.maxHp} · 속도 ${cur.spd}→${after.spd}<br>
-          ${second ? '신규 스킬 없음 · 능력치 강화' : `해금 스킬: ${advSkill.name} (스킬 탭에서 SP로 학습)`}<br>
-          골드 <b>${gold.toLocaleString()}</b> 소비 (잔여 ${(this.save.gold - gold).toLocaleString()}) · HP/MP 전회복</p>
-          <div class="row"><button class="bigBtn" id="confirmYes">전직 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
-        document.getElementById('confirmYes')!.onclick = (e) => {
-          (e.target as HTMLButtonElement).disabled = true;
-          if (second) this.secondAdvance(); else this.advanceClass();
-        };
-        document.getElementById('confirmNo')!.onclick = back;
-      }
-    };
-    const presetEntry = document.getElementById('presetEntry');
-    if (presetEntry) presetEntry.onclick = () => { this.classDetail = 'preset'; this.showHeroPanel(); };
-    const detailBack = document.getElementById('detailBack');
-    if (detailBack) detailBack.onclick = () => { this.classDetail = null; this.showHeroPanel(); };
-    document.querySelectorAll('[data-preset-apply]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        (b as HTMLButtonElement).disabled = true;
-        this.applyBuildPreset((b as HTMLElement).dataset.presetApply as BuildPresetId);
-      };
-    });
-    document.querySelectorAll('[data-spec-pick]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.chooseSpecialization((b as HTMLElement).dataset.specPick as SpecializationId);
-    });
+    if (prereqTrigger) prereqTrigger.onclick = () => this.showPrereqPopup();
     document.querySelectorAll('[data-invest]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
         const btn = b as HTMLButtonElement;
@@ -4861,14 +4915,145 @@ class GameScene extends Phaser.Scene {
         } else this.investSkill(id);
       };
     });
-    const idleBtn = document.getElementById('idleClaim2');
-    if (idleBtn) idleBtn.onclick = () => {
-      const elapsedMin = Math.floor((Date.now() - this.save.idleSince) / 60000);
-      if (elapsedMin < 5) { this.toast(`방치 보상은 5분부터 (현재 ${elapsedMin}분 누적)`); return; }
-      this.checkIdleSettlement();
+    this.layoutHeroSkillTree();
+  }
+  // 승인 layoutTree(): nodes left/top px(x = w/2 + col·min(w·.32,(w-80)/2)) + span.edge 선행 연결선.
+  layoutHeroSkillTree(): void {
+    const c = document.getElementById('tree-canvas');
+    const bodyEl = document.getElementById('tree-body');
+    if (!c || !bodyEl) return;
+    const w = c.clientWidth;
+    const canvasH = 12 * 82 + 2 * 94 + 58;
+    c.style.minHeight = `${canvasH}px`;
+    const coords = new Map<string, [number, number]>();
+    for (const n of this.heroTreeNodes) {
+      const x = w / 2 + n.col * Math.min(w * .32, (w - 80) / 2);
+      const y = n.row < 12 ? canvasH - 18 - (n.row + 1) * 82 : (13 - n.row) * 94 + 22;
+      coords.set(n.id, [x, y]);
+      const el = c.querySelector<HTMLElement>(`[data-skill-node="${n.id}"]`);
+      if (el) { el.style.left = `${x}px`; el.style.top = `${y}px`; }
+    }
+    c.querySelectorAll('.edge').forEach(e => e.remove());
+    for (const n of this.heroTreeNodes) {
+      for (const pid of n.prereqIds) {
+        const a = coords.get(pid), b = coords.get(n.id);
+        if (!a || !b) continue;
+        const x1 = a[0], y1 = a[1], x2 = b[0], y2 = b[1] + 48;
+        const dx = x2 - x1, dy = y2 - y1;
+        const e = document.createElement('span');
+        e.className = `edge${n.lv ? '' : ' locked-edge'}`;
+        e.dataset.edge = `${pid}>${n.id}`;
+        e.style.cssText = `left:${x1}px;top:${y1}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)`;
+        c.prepend(e);
+      }
+    }
+    const selEl = c.querySelector<HTMLElement>('.node.selected');
+    if (selEl) {
+      const top = selEl.offsetTop, bottom = top + selEl.offsetHeight;
+      if (top < bodyEl.scrollTop + 4 || bottom > bodyEl.scrollTop + bodyEl.clientHeight - 4)
+        bodyEl.scrollTop = Math.max(0, top - (bodyEl.clientHeight - selEl.offsetHeight) / 2);
+    } else bodyEl.scrollTop = bodyEl.scrollHeight;
+  }
+  heroSheetOpen(html: string): void {
+    const sheet = $('itemSheet');
+    sheet.innerHTML = html;
+    sheet.style.bottom = '';
+    sheet.classList.add('open');
+    this.bagPopup = null;
+    sheet.onclick = (e) => { if (e.target === sheet) this.hideItemSheet(); };
+  }
+  // 승인 buildPicker(): 추천 스킬 빌드(.pop.build-pop) — 3빌드 카드 + 실제 presetPlan SP/변경 요약.
+  showBuildPopup(): void {
+    const pts = this.skillPoints();
+    const ids = Object.keys(BUILD_PRESETS) as BuildPresetId[];
+    const actives = SKILLS.filter(k => k.classId === this.save.classId);
+    const icons: Record<BuildPresetId, string> = {
+      single: bBagIconUrl('weapon_ice_sword'), aoe: this.skillIconPng('active', 0, actives[0]?.id ?? ''),
+      survival: bBagIconUrl('armor_cobalt_plate'),
     };
-    const huntBtn = document.getElementById('autoHuntBtn');
-    if (huntBtn) huntBtn.onclick = () => { this.toggleAutoHunt(); this.showHeroPanel(); };
+    const skillName = (id: string) => SKILLS.find(k => k.id === id)?.name ?? PASSIVES.find(k => k.id === id)?.name ?? id;
+    const paint = () => {
+      const picked = this.heroBuildPick && ids.includes(this.heroBuildPick) ? this.heroBuildPick : null;
+      const plan = picked ? this.presetPlan(picked) : null;
+      const options = ids.map(id => `<button type="button" class="build-option${picked === id ? ' selected' : ''}" data-build-pick="${id}" aria-pressed="${picked === id}"><img src="${icons[id]}" alt="" draggable="false"><span><b>${BUILD_PRESETS[id].name}</b><small>${BUILD_PRESETS[id].desc}</small></span>${picked === id ? '<span class="selected-tick">✓</span>' : ''}</button>`).join('');
+      const summary = plan ? `<div class="build-summary card">
+          <div class="row spread"><b>SP 소모</b><b class="sp-value">${plan.spCost} / ${pts.available}</b></div>
+          <div class="small">보유 SP ${pts.available} → ${Math.max(0, pts.available - plan.spCost)}</div>
+          <div class="build-change-list">${plan.changes.length ? plan.changes.map(c => `<div class="row spread"><span>${skillName(c.id)}</span><b>Lv.${c.from} → ${c.to}</b></div>`).join('') : '<div class="small">추가 투자 없음</div>'}</div>
+          <div class="small"><b>장착 액티브</b> · ${plan.equippedActive.map(skillName).join(' · ') || '없음'}<br><b>장착 패시브</b> · ${plan.equippedPassive.map(skillName).join(' · ') || '없음'}</div>
+        </div>` : '<p class="small">카드를 선택하면 예상 SP와 변경 스킬이 표시됩니다.</p>';
+      this.heroSheetOpen(`<section class="pop build-pop" role="dialog" aria-modal="true" aria-label="추천 스킬 빌드">
+        <div class="mhead"><h2>추천 스킬 빌드</h2><button type="button" class="close" id="buildClose" aria-label="닫기"><span>×</span></button></div>
+        <div class="pop-body">
+          <div class="row spread"><span>빌드 선택</span><b>보유 SP ${pts.available}</b></div>
+          <div class="build-options">${options}</div>
+          ${summary}
+        </div>
+        <div class="foot">
+          <button type="button" class="btn" id="buildCancel">취소</button>
+          <button type="button" class="btn primary" id="buildApply" ${plan && plan.spCost <= pts.available ? '' : 'disabled'}>선택한 빌드 적용</button>
+        </div></section>`);
+      $('buildClose').onclick = () => this.hideItemSheet();
+      $('buildCancel').onclick = () => this.hideItemSheet();
+      document.querySelectorAll('[data-build-pick]').forEach(b => {
+        (b as HTMLButtonElement).onclick = () => { this.heroBuildPick = (b as HTMLElement).dataset.buildPick as BuildPresetId; paint(); };
+      });
+      const apply = document.getElementById('buildApply') as HTMLButtonElement | null;
+      if (apply && !apply.disabled) apply.onclick = () => {
+        const pick = this.heroBuildPick;
+        if (!pick) return;
+        const cur = this.presetPlan(pick);
+        if (cur.spCost > this.skillPoints().available) { this.toast('SP가 부족하다'); return; }
+        this.heroBuildPick = null; this.hideItemSheet(); this.applyBuildPreset(pick);
+      };
+    };
+    paint();
+  }
+  // 승인 선행 조건 팝업: 선행 스킬별 현재 Lv·충족 여부 + 탭하면 해당 노드로 이동(기존 동작 유지).
+  showPrereqPopup(): void {
+    const info = this.heroSelInfo;
+    if (!info) return;
+    const rows = info.kind === 'awaken'
+      ? `<div class="card row spread prereq-item static"><b>캐릭터 Lv.${info.unlockLevel ?? 100} 필요</b><span class="small">현재 Lv.${this.save.level}${this.save.level >= (info.unlockLevel ?? 100) ? ' · ✓ 충족' : ' · 미충족'}</span></div>`
+      : info.prereqs.length
+        ? info.prereqs.map(p => `<button type="button" class="card row spread prereq-item" data-prereq-id="${p.id}"><b>${p.name}</b><span class="small">${p.lv >= 1 ? '✓ 충족' : '미충족 · 필요 Lv.1'} · 현재 Lv.${p.lv} ›</span></button>`).join('')
+        : '<div class="card small">선행 조건 없음</div>';
+    this.heroSheetOpen(`<section class="pop prereq-pop" role="dialog" aria-modal="true" aria-label="${info.kind === 'awaken' ? '해금 조건' : '선행 조건'}">
+      <div class="mhead"><h2>${info.kind === 'awaken' ? '해금 조건' : '선행 조건'}</h2><button type="button" class="close" id="prereqClose" aria-label="닫기"><span>×</span></button></div>
+      <div class="pop-body">${rows}</div>
+      <div class="foot"><button type="button" class="btn primary" id="prereqCloseFoot">닫기</button></div></section>`);
+    $('prereqClose').onclick = () => this.hideItemSheet();
+    $('prereqCloseFoot').onclick = () => this.hideItemSheet();
+    document.querySelectorAll('[data-prereq-id]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.skillSel = (b as HTMLElement).dataset.prereqId ?? null;
+        this.hideItemSheet(); this.showHeroPanel();
+      };
+    });
+  }
+  // 승인 skill-sp(SP N 교환 ›) 확인 팝업 — 교환 로직은 기존 spExchangeBtn 과 동일(1 SP → 룬 정수 +300).
+  showSpExchangePopup(): void {
+    const pts = this.skillPoints();
+    this.heroSheetOpen(`<section class="pop sp-pop" role="dialog" aria-modal="true" aria-label="SP 교환">
+      <div class="mhead"><h2>SP 교환</h2><button type="button" class="close" id="spExClose" aria-label="닫기"><span>×</span></button></div>
+      <div class="pop-body">
+        <div class="card">
+          <div class="row spread"><b>보유 SP</b><b>${pts.available}</b></div>
+          <div class="row spread"><span>교환 1회</span><b>1 SP → 룬 정수 +300</b></div>
+          <div class="small">교환 후 SP ${Math.max(0, pts.available - 1)} · 룬 정수 ${fmtNum(this.save.essence + 300)}</div>
+        </div>
+      </div>
+      <div class="foot"><button type="button" class="btn" id="spExNo">취소</button><button type="button" class="btn primary" id="spExYes" ${pts.available > 0 ? '' : 'disabled'}>교환</button></div></section>`);
+    $('spExClose').onclick = () => this.hideItemSheet();
+    $('spExNo').onclick = () => this.hideItemSheet();
+    const yes = document.getElementById('spExYes') as HTMLButtonElement | null;
+    if (yes && !yes.disabled) yes.onclick = () => {
+      if (this.skillPoints().available <= 0) { this.toast('교환할 SP가 없다'); return; }
+      this.save.spExchanged = (this.save.spExchanged ?? 0) + 1;
+      this.save.essence += 300;
+      sfx.coin(); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showHeroPanel();
+      this.toast('SP 1 → 룬 정수 +300');
+    };
   }
   bestItemForSlot(slot: SlotId): ItemInst | null {
     const candidates = this.save.items.filter(i => ITEMS[i.defId].slot === slot);
@@ -7467,6 +7652,7 @@ function syncShellVars(): void {
   const hud = shell.querySelector('.hud'); if (!hud) return;
   const bottom = Math.ceil(hud.getBoundingClientRect().bottom - shell.getBoundingClientRect().top);
   shell.style.setProperty('--modal-top', `${Math.max(82, bottom + 6)}px`);
+  document.body.style.setProperty('--modal-top', `${Math.max(82, bottom + 6)}px`);
   shell.style.setProperty('--atb-top', `${Math.max(82, bottom + 6)}px`);
   shell.style.setProperty('--fps-top', `${bottom + (document.body.classList.contains('in-battle') ? 80 : 8)}px`);
 }

@@ -840,7 +840,7 @@ body.in-battle .sr-ui #interactBtn{display:none!important}
 /* ==========================================================================
    Stage 3 — 가방 승인 디자인(468b2222 bag-modal) 실제 게임 연결.
    승인 규칙(.sr-ui 스코프: .bag-filter/.bag-grid/.bag-cell/.slot/.slotbadge/
-   .check/.foot/.pop/.set-*/.bulk-*/.btn)은 값 변경 없이 그대로 두고, 구형 가방
+   .check/.foot/.pop/.set- · .bulk- · .btn)은 값 변경 없이 그대로 두고, 구형 가방
    레거시(.slot 등)와 게임 전용 요소만 최소 보완한다.
    ========================================================================== */
 /* 가방 전용 footer(#modalFoot)는 hidden 일 때 표시하지 않는다 (다른 메뉴에는 없음). */
@@ -889,3 +889,88 @@ body.in-battle .sr-ui #interactBtn{display:none!important}
 #titleScreen .title-bg,#titleScreen .title-logo,#titleScreen .title-scene img{opacity:0;visibility:hidden}
 #titleScreen img.t-ready{opacity:1;visibility:visible}
 #titleScreen .title-logo{aspect-ratio:640/563}
+
+/* ==========================================================================
+   Stage 4 — 캐릭터·직업·전직·스킬 승인 디자인(468b2222 character-modal ·
+   jobs-modal · skill-modal) 실제 게임 연결. 승인 규칙(.sr-ui 스코프) 값은 그대로
+   두고, 승인 시안에 없는 기존 게임 요소(경험치·성장/자동사냥·특화·자동빌드)와
+   노드 상태(잠금·최대)·게임 팝업(.build-pop/.prereq-pop/.sp-pop)만 최소 보완한다.
+   구형 전역 .heroG3 패널(character-g3.css)은 이 3화면 DOM 에서 더 이상 쓰지 않는다.
+   ========================================================================== */
+/* skill-sp(SP 교환) 는 스킬 탭에서만: display:flex 가 hidden 을 덮지 않게 */
+.sr-ui .mhead .skill-sp[hidden]{display:none}
+/* 승인 .tabs(3등분·height 44, 이중 테두리 없음): Stage 2 #modalBody .tabs(flex) 를 이 화면에서만 되돌린다 */
+.sr-ui #modal:is(.character-modal,.jobs-modal,.skill-modal) #modalBody>.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;height:44px;margin:0;padding:0}
+.sr-ui #modal:is(.character-modal,.jobs-modal,.skill-modal) #modalBody>.tabs>.tab{min-height:44px}
+/* Stage 2 #modalBody .row(flex-wrap:wrap;center) 가 승인 .row/.spread 를 덮지 않게 */
+.sr-ui #modal:is(.character-modal,.jobs-modal,.skill-modal) #modalBody .row{flex-wrap:nowrap;justify-content:flex-start;gap:6px}
+.sr-ui #modal:is(.character-modal,.jobs-modal,.skill-modal) #modalBody .row.spread{justify-content:space-between}
+/* 토스트가 승인 모달 헤더(제목·닫기)를 덮지 않게 — 이 3화면 모달이 열려 있을 때만 헤더 아래 본문 상단에 띄운다 */
+body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:calc(var(--modal-top, 95px) + 54px + env(safe-area-inset-top)) !important}
+/* 승인 팝업 내부 .row — 구형 #itemSheet .row(margin-top:9px;wrap) 무력화 */
+.sr-ui #itemSheet :is(.build-pop,.prereq-pop,.sp-pop) .row{margin-top:0;gap:6px;flex-wrap:nowrap;align-items:center}
+.sr-ui #itemSheet :is(.build-pop,.prereq-pop,.sp-pop) .row.spread{justify-content:space-between}
+
+/* ① 캐릭터: 경험치 행 · 성장/자동사냥(승인 시안에 없는 기존 기능) */
+.sr-ui .character-modal .exp-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px;padding:3px 2px 0;font-size:10.5px;font-weight:700;color:#5a4310;line-height:13px}
+.sr-ui .character-modal .exp-row .bar{height:6px;border-radius:3px;background:#13263c;border:1px solid #9eacc0;overflow:hidden}
+.sr-ui .character-modal .exp-row .fill{height:100%;border-radius:2px;background:linear-gradient(#ffe08a,#e9b949 60%,#b8862a)}
+.sr-ui .character-modal .exp-val{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sr-ui .character-modal .character-summary .stat b{font-size:12px;white-space:nowrap}
+.sr-ui .character-modal .character-summary .stat span{white-space:nowrap}
+.sr-ui .character-modal .growth-section{flex:0 0 auto;display:grid;gap:4px;margin-top:4px;min-width:0}
+.sr-ui .character-modal .growth-head{font-size:12px;font-weight:800;color:#5a4310;line-height:16px;padding:0 2px}
+.sr-ui .character-modal .growthGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
+.sr-ui .character-modal .wideRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;padding:5px 6px;min-width:0}
+.sr-ui .character-modal .wideRow .grow-txt{min-width:0}
+.sr-ui .character-modal .wideRow .t{font-size:11.5px;font-weight:800;line-height:14px;color:var(--sr-ui-ink);word-break:keep-all;overflow-wrap:anywhere}
+.sr-ui .character-modal .wideRow .small{font-size:10px;line-height:13px;overflow-wrap:anywhere}
+.sr-ui .character-modal .wideRow .btn{min-width:52px;min-height:44px;padding:3px 5px;font-size:10.5px;line-height:12px;flex:none}
+@media (orientation:landscape){
+  /* 가로(높이 작음): 승인 2열(paperdoll 좌 / tabs·summary 우) 유지 + 경험치·성장은 아래 스크롤 행 */
+  .sr-ui #modal.character-modal #modalBody{grid-template-rows:44px auto auto;align-content:start}
+  .sr-ui .character-modal #modalBody>.growth-section{grid-column:1 / -1;grid-row:3}
+  .sr-ui .character-modal #modalBody>.character-summary{grid-column:2;grid-row:2;align-self:start}
+  .sr-ui .character-modal .character-summary{padding:0 4px}
+  .sr-ui .character-modal .power-card{padding-bottom:0;line-height:1.1}
+  .sr-ui .character-modal .power-card strong{font-size:15px;line-height:16px}
+  .sr-ui .character-modal .character-summary .stats{gap:2px}
+  .sr-ui .character-modal .character-summary .stat{padding:0 4px;font-size:10px;line-height:1.05}
+  .sr-ui .character-modal .character-summary .stat b{font-size:10.5px;line-height:1.05}
+  .sr-ui .character-modal .exp-row{padding-top:0;font-size:9px;line-height:10px}
+  .sr-ui .character-modal .growthGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sr-ui .character-modal .wideRow{gap:3px;padding:3px 4px}
+  .sr-ui .character-modal .wideRow .t{font-size:10px;line-height:12px}
+  .sr-ui .character-modal .wideRow .small{font-size:9px;line-height:11px}
+  .sr-ui .character-modal .wideRow .btn{min-width:44px;padding:2px 3px;font-size:9.5px;line-height:11px}
+}
+@media (max-width:340px){
+  .sr-ui .character-modal .growthGrid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ② 직업·전직: 기존 특화·자동빌드 보존(jobs-content 내부 스크롤) */
+.sr-ui .jobs-modal .spec-card{display:grid;gap:3px;padding:5px 6px}
+.sr-ui .jobs-modal .spec-card .row b{font-size:12px}
+.sr-ui .jobs-modal .specList{display:grid;gap:3px;min-width:0}
+.sr-ui .jobs-modal .specRow{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm tag" "desc tag";align-items:center;gap:1px 6px;min-height:44px;padding:4px 6px;text-align:left;font-family:inherit;color:var(--sr-ui-ink);font-size:11.5px;font-weight:400}
+.sr-ui .jobs-modal .specRow .nm{grid-area:nm;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-ui .jobs-modal .specRow .small{grid-area:desc;font-size:10px;line-height:12px;text-align:left;overflow-wrap:anywhere}
+.sr-ui .jobs-modal .specRow .tag{grid-area:tag;justify-self:end}
+.sr-ui .jobs-modal .specRow.sel{border-color:#d6a336;box-shadow:inset 0 0 0 1px #fff3b0;background:linear-gradient(#fff5d5,#ebd6a0)}
+.sr-ui .jobs-modal .specRow:disabled{opacity:.62}
+.sr-ui .jobs-modal .auto-build{width:100%;min-height:44px}
+
+/* ③ 스킬: 노드 잠금·최대 상태(승인 무대 위 최소 표시) */
+.sr-ui .skill-modal .node.locked .nodeart{filter:grayscale(1);opacity:.5}
+.sr-ui .skill-modal .node.locked .nodebox{border-color:#5d6f8a;background:#1d2b45}
+.sr-ui .skill-modal .node.maxed .nodebox{border-color:#f0c95a}
+.sr-ui .skill-modal .node .maxRibbon{position:absolute;top:-7px;right:-7px;z-index:3;background:linear-gradient(#ffe89a,#f5b93e);color:#5a3d08;border:1px solid #8a5f10;border-radius:5px;font-size:8.5px;font-weight:800;line-height:12px;padding:0 4px;pointer-events:none;white-space:nowrap}
+.sr-ui .skill-modal .node.selected .node-name{color:#ffe2a0}
+.sr-ui .skill-modal .node:focus-visible{outline:2px solid #ffd277;outline-offset:1px;border-radius:8px}
+/* 선행 조건 팝업 행 */
+.sr-ui #itemSheet .prereq-pop .prereq-item{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;font-family:inherit;font-size:11.5px;font-weight:400;color:var(--sr-ui-ink)}
+.sr-ui #itemSheet .prereq-pop .prereq-item b{font-weight:800;overflow-wrap:anywhere}
+.sr-ui #itemSheet .prereq-pop .prereq-item .small{white-space:nowrap}
+.sr-ui #itemSheet .prereq-pop .prereq-item.static{background:linear-gradient(#fffbec,#f6edd5)}
+/* 빌드 선택 요약의 SP 표기 */
+.sr-ui .build-pop .build-summary .small b{color:#243351}

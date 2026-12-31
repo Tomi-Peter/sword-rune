@@ -33,7 +33,7 @@
 body #modal:has(.heroG3) #modalBody{padding:6px 8px 2px}
 /* Tabs: one visual height/size everywhere; ::after keeps 44px touch. */
 /* Cards and primary buttons share radius/padding/type. */
-body #modal .card:not(.wideRow):not(.stat){
+body #modal:not(.character-modal):not(.jobs-modal):not(.skill-modal) .card:not(.wideRow):not(.stat){
   border:1.5px solid var(--sr-line);border-radius:var(--sr-radius-card);
   background:rgba(255,250,235,.72);padding:7px 8px;
 }
@@ -162,7 +162,7 @@ body #modal .heroG3 .conceptBottom .g3Btn{
 body #modal .heroG3 .prereqRow{font-size:var(--sr-action-size);min-height:var(--sr-touch)}
 /* Cards / rows: one radius, border, padding, body type (was radius
    10/12/20, border 1.5/2.5, padding 3-10px, font 12-14px). */
-body #modal .card,body #modal .itemRow,body #modal .questCard,
+body #modal:not(.character-modal):not(.jobs-modal):not(.skill-modal) .card,body #modal .itemRow,body #modal .questCard,
 body #modal .compCard,body #modal .mapDetail{
   border:1.5px solid var(--sr-line);border-radius:var(--sr-radius-card);
   padding:7px 8px;font-size:var(--sr-body-size);
