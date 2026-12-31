@@ -962,3 +962,34 @@ body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:c
 .sr-ui #itemSheet .prereq-pop .prereq-item.static{background:linear-gradient(#fffbec,#f6edd5)}
 /* 빌드 선택 요약의 SP 표기 */
 .sr-ui .build-pop .build-summary .small b{color:#243351}
+
+/* ④ 스킬: 승인 syncScrollRails() 는 스크롤 중인 .tree-body 에 .sr-scroll-live(--sr-scroll-side 4px)를 적용한다.
+   우리 스킬 트리는 항상 스크롤 상태이므로 전 뷰포트에서 좌우 패딩 4px (tree-canvas x=5·폭=body-8, 승인과 동일). */
+.sr-ui .skill-modal .tree-body{padding-inline:4px}
+
+/* ⑤ 직업·전직 320×568(폭 ≤340px 또는 세로 높이 ≤620px): 3전직 카드 + 단계별 성장(전투력·6능력치·요건·골드)을
+   .jobs-content 안에 스크롤·잘림 없이 한 화면에. 360×674·390×844·844×390 에는 적용되지 않는다. */
+@media (max-width:340px), (max-height:620px) and (orientation:portrait){
+  .sr-ui .jobs-modal .jobs-content{gap:2px}
+  .sr-ui .jobs-modal .jobs-content > .jobs-v2{grid-auto-rows:minmax(96px,1fr)}
+  .sr-ui .jobs-modal .jobs-v2 .job-stage{--job-art-height:56px;--job-requirement-height:11px;
+    grid-template-rows:auto minmax(var(--job-art-height),1fr) minmax(12px,auto) minmax(var(--job-requirement-height),auto);
+    min-height:96px;padding:2px;gap:1px}
+  .sr-ui .jobs-modal .jobs-v2 .job-stage .stage-label{font-size:9px;line-height:11px}
+  .sr-ui .jobs-modal .jobs-v2 .job-stage .stage-head .tag{font-size:8.5px;line-height:1.15;padding:1px 4px}
+  .sr-ui .jobs-modal .jobs-v2 .job-stage strong{min-height:12px;font-size:10px;line-height:11px}
+  .sr-ui .jobs-modal .jobs-v2 .job-stage .stage-requirement{flex-direction:row;gap:2px;line-height:11px;margin:0}
+  .sr-ui .jobs-modal .jobs-v2 .stage-condition,.sr-ui .jobs-modal .jobs-v2 .stage-cost{font-size:8.5px;line-height:11px}
+  .sr-ui .jobs-modal .job-summary{padding:3px 5px;gap:1px}
+  .sr-ui .jobs-modal .job-summary>.row{font-size:10.5px;line-height:13px}
+  .sr-ui .jobs-modal .job-summary>.row .small{font-size:9px;line-height:13px}
+  .sr-ui .jobs-modal .job-power{line-height:15px}
+  .sr-ui .jobs-modal .job-power b{font-size:12.5px;line-height:15px}
+  .sr-ui .jobs-modal .job-deltas{gap:2px}
+  .sr-ui .jobs-modal .job-deltas span{flex-direction:row;align-items:center;gap:2px;padding:1px 0;line-height:12px}
+  .sr-ui .jobs-modal .job-deltas small{font-size:9px;line-height:12px}
+  .sr-ui .jobs-modal .job-deltas b{font-size:10px;line-height:12px}
+  .sr-ui .jobs-modal .job-funds{font-size:10px;line-height:13px}
+  .sr-ui .jobs-modal .job-funds b{font-size:10px}
+  .sr-ui .jobs-modal .job-funds .money img{width:11px;height:11px}
+}

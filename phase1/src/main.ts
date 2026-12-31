@@ -4562,7 +4562,7 @@ class GameScene extends Phaser.Scene {
       <section class="card character-summary">
         <div class="power-card${expText.length > 17 ? ' long' : ''}"><span>전투력 <span class="tag blue">Lv.${this.save.level}</span></span><div class="power-xp${expText.length > 17 ? ' long' : ''}" role="img" aria-label="경험치 ${expText}"><div class="bar"><div class="fill" style="width:${expPct.toFixed(1)}%"></div></div><b class="exp-val">${expText}</b></div><strong>${fmtNum(combatPower(s))}</strong></div>
         <div class="stats" aria-label="능력치">
-          ${stat('체력', `${fmtNum(this.save.hp)}/${fmtNum(s.maxHp)}`)}${stat('마나', `${fmtNum(this.save.mp)}/${fmtNum(s.maxMp)}`)}${stat('공격', fmtNum(s.atk))}
+          ${stat('체력', fmtNum(s.maxHp))}${stat('마나', fmtNum(s.maxMp))}${stat('공격', fmtNum(s.atk))}
           ${stat('방어', fmtNum(s.def))}${stat('속도', fmtNum(s.spd))}${stat('치명타', `${Math.round(s.critRate * 100)}%`)}
         </div>
       </section>`;
@@ -4810,11 +4810,14 @@ class GameScene extends Phaser.Scene {
     const foot = `<button type="button" class="btn" id="skillPresetEntry">추천 스킬 빌드</button><button type="button" class="btn" id="skillReset">초기화</button><button type="button" class="btn primary" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>`;
     return { body, foot };
   }
-  // 승인 nodeArt: 468b2222 atMap(10종)은 승인 스킬 아틀라스(동일 SHA 이미지) 좌표, 나머지는 기존 승인 아이콘 25종.
+  // 승인 nodeArt: 468b2222 preview.js atMap(10종)은 승인 스킬 아틀라스(동일 SHA 이미지) 좌표,
+  // 나머지는 승인 nodeArt(n,i) 그대로 스킬 트리 30노드 순서 i 의 skill/((i%25)+1).webp.
+  // (아틀라스 10종 외 노드는 승인도 id 가 아니라 트리 배열 위치로 아이콘을 고른다.)
   heroNodeArt(n: { kind: string; index: number; id: string; name: string }): string {
     const pos = DESIGN_ATLAS[n.id];
     if (pos) return `<span class="nodeart" style="background-image:url(${skillAtlas});background-position:${pos[0]}% ${pos[1]}%;background-size:500% 200%" role="img" aria-label="${n.name} 아이콘"></span>`;
-    return `<img class="nodeart" src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">`;
+    const gi = n.kind === 'active' ? n.index : n.kind === 'passive' ? 8 + n.index : 25 + n.index;
+    return `<img class="nodeart" src="${SKILL_ICON_DATA[(gi % 25) + 1] ?? ''}" alt="">`;
   }
   bindHeroSkills(): void {
     document.querySelectorAll('[data-skill-node]').forEach(b => {
