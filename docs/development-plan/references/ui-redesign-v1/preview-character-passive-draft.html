@@ -11,12 +11,13 @@
   flex:1 0 0;min-height:0;padding:6px;
 }
 .character-modal.draft-character .power-card{
-  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
-  align-items:center;gap:8px;padding:0 2px 5px;
-  border-bottom:1px solid #d4c19d;min-height:34px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto;grid-template-areas:'level power' 'xp xp';
+  align-items:center;gap:3px 8px;padding:0 2px 4px;
+  border-bottom:1px solid #d4c19d;min-height:0;
 }
-.character-modal.draft-character .draft-level{justify-self:start;font-size:11px}
-.character-modal.draft-character .draft-xp{min-width:0;display:grid;gap:4px}
+.character-modal.draft-character .draft-level{grid-area:level;justify-self:start;font-size:11px}
+.character-modal.draft-character .draft-xp{grid-area:xp;min-width:0;display:grid;gap:3px}
 .character-modal.draft-character .draft-xp-text{
   display:flex;align-items:center;justify-content:space-between;gap:3px;
   color:var(--sr-ui-muted);font-size:10px;line-height:12px;white-space:nowrap;
@@ -29,16 +30,16 @@
   display:block;height:100%;background:linear-gradient(#ffdf87,#edaf36);border-radius:2px;
 }
 .character-modal.draft-character .draft-power{
-  text-align:right;white-space:nowrap;display:grid;gap:0;line-height:1.1;color:#253e62;
+  grid-area:power;justify-self:end;text-align:right;white-space:nowrap;display:flex;align-items:baseline;gap:6px;line-height:1.1;color:#253e62;
 }
-.character-modal.draft-character .draft-power>span{font-size:10px;line-height:12px;font-weight:700}
+.character-modal.draft-character .draft-power>span{font-size:11px;line-height:12px;font-weight:700}
 .character-modal.draft-character .draft-power>strong{font-size:20px;line-height:22px}
 .character-modal.draft-character .stats{grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;min-height:0}
 .character-modal.draft-character .stat{white-space:nowrap;align-items:center;min-width:0}
 .character-modal.draft-character .stat span,.character-modal.draft-character .stat b{white-space:nowrap}
 @media(max-width:340px){
   .character-modal.draft-character .character-summary{padding:4px}
-  .character-modal.draft-character .power-card{gap:4px;padding-inline:0}
+  .character-modal.draft-character .power-card{gap:3px 4px;padding-inline:0}
   .character-modal.draft-character .draft-level{font-size:10px;padding:2px 4px}
   .character-modal.draft-character .draft-xp-text{font-size:9px;gap:2px}
   .character-modal.draft-character .draft-power>strong{font-size:18px}
@@ -47,7 +48,7 @@
 @media(orientation:landscape){
   .character-modal.draft-character .paperdoll{height:auto;align-self:stretch;justify-content:center}
   .character-modal.draft-character .character-summary{align-self:stretch;padding:4px}
-  .character-modal.draft-character .power-card{gap:5px;padding-bottom:3px;min-height:30px}
+  .character-modal.draft-character .power-card{gap:2px 5px;padding-bottom:3px;min-height:0}
   .character-modal.draft-character .draft-power>strong{font-size:17px;line-height:19px}
 }
 /* Separate passive-skill icon proposal. Clip art only; preserve frame, badge, node position and links. */
