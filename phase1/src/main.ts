@@ -223,7 +223,17 @@ import propChestMoon from '../../assets/prop-chest-moon.webp?url';
   };
   for (const [id, url] of Object.entries(art)) {
     const img = document.getElementById(id) as HTMLImageElement | null;
-    if (img && !img.src) { img.decoding = 'async'; img.src = url; }
+    if (img && !img.src) {
+      img.decoding = 'async'; img.src = url;
+      // Stage 3 P2: 타이틀 이미지는 CSS 가 opacity:0/visibility:hidden 으로 숨겨 두고,
+      // load→decode() 완료 + complete·naturalWidth>0 을 확인한 뒤에만 .t-ready 로 공개한다
+      // (디코드 전 깨진 로고·빈 이미지 박스가 약 0.1초 노출되던 문제).
+      if (img.closest('#titleScreen')) {
+        const reveal = () => { if (img.complete && img.naturalWidth > 0) img.classList.add('t-ready'); };
+        img.addEventListener('load', () => { img.decode().then(reveal, reveal); }, { once: true });
+        if (img.complete) img.decode().then(reveal, reveal);
+      }
+    }
   }
 }
 
