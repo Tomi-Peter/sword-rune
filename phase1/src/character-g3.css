@@ -7,7 +7,7 @@
 .heroG3 .g3Body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .heroG3 .secT{font-size:12.5px;font-weight:var(--sr-weight-hud);color:#5a4310;margin:6px 2px 3px;white-space:nowrap}
 .heroG3 .card{background:rgba(255,250,235,.72);border:1.5px solid rgba(138,109,47,.35);border-radius:12px;padding:7px 8px}
-.heroG3 .profile{display:grid;grid-template-columns:80px minmax(0,1fr);gap:9px;align-items:center}
+.heroG3 .heroProfile{display:grid;grid-template-columns:80px minmax(0,1fr);gap:9px;align-items:center}
 .heroG3 .heroBox{position:relative;height:76px;border-radius:12px;background:linear-gradient(180deg,#bfe3f5,#eaf6d8);border:1.5px solid rgba(138,109,47,.35);overflow:hidden}
 .heroG3 .heroBox img{position:absolute;left:50%;bottom:0;height:76px;transform:translateX(-50%);object-fit:contain}
 .heroG3 .pname2{font-size:17px;font-weight:var(--sr-weight-hud);white-space:nowrap;display:inline}
@@ -235,7 +235,7 @@
 .heroG3 .g3Body>.conceptTree{flex:1 1 auto;min-height:0}
 .heroG3 .secT{font-size:12px;margin:5px 2px 2px}
 .heroG3 .card{padding:5px 7px}
-.heroG3 .profile{grid-template-columns:68px minmax(0,1fr);gap:8px}
+.heroG3 .heroProfile{grid-template-columns:68px minmax(0,1fr);gap:8px}
 .heroG3 .heroBox{height:62px}.heroG3 .heroBox img{height:62px}
 .heroG3 .pname2{font-size:16px}.heroG3 .ppow{margin-top:2px;font-size:12px}
 .heroG3 .ppow b{font-size:17px}.heroG3 .expbar{margin-top:3px;height:8px}

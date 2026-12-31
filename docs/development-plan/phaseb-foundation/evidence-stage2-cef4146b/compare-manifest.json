@@ -1,0 +1,132 @@
+{
+ "schema": "sword-rune-stage2-compare-manifest-final-v1",
+ "source_commit": "cef4146bd4985e2ba891c4e41b3780acd0b4c4c8",
+ "items": [
+  {
+   "file": "stage2-matched-field-320x568.png",
+   "w": 320,
+   "h": 568,
+   "left": "/workspace/.local/sr-stage2-qa/shots2/320x568-ref-field.png",
+   "right": "/workspace/.local/sr-pr36-qa/after_shots/320x568-field-matched.png"
+  },
+  {
+   "file": "stage2-matched-field-360x674.png",
+   "w": 360,
+   "h": 674,
+   "left": "/workspace/.local/sr-stage2-qa/shots2/360x674-ref-field.png",
+   "right": "/workspace/.local/sr-pr36-qa/after_shots/360x674-field-matched.png"
+  },
+  {
+   "file": "stage2-matched-field-360x730.png",
+   "w": 360,
+   "h": 730,
+   "left": "/workspace/.local/sr-stage2-qa/shots2/360x730-ref-field.png",
+   "right": "/workspace/.local/sr-pr36-qa/after_shots/360x730-field-matched.png"
+  },
+  {
+   "file": "stage2-matched-field-390x844.png",
+   "w": 390,
+   "h": 844,
+   "left": "/workspace/.local/sr-stage2-qa/shots2/390x844-ref-field.png",
+   "right": "/workspace/.local/sr-pr36-qa/after_shots/390x844-field-matched.png"
+  },
+  {
+   "file": "stage2-matched-field-844x390.png",
+   "w": 844,
+   "h": 390,
+   "left": "/workspace/.local/sr-stage2-qa/shots2/844x390-ref-field.png",
+   "right": "/workspace/.local/sr-pr36-qa/after_shots/844x390-field-matched.png"
+  },
+  {
+   "file": "stage2-matched-battle-320x568.png",
+   "w": 320,
+   "h": 568,
+   "left": "/workspace/.local/sr-stage2-qa/shots2/320x568-ref-battle.png",
+   "right": "/workspace/.local/sr-pr36-qa/after_shots/320x568-battle-boss.png"
+  },
+  {
+   "file": "stage2-matched-battle-360x674.png",
+   "w": 360,
+   "h": 674,
+   "left": "/workspace/.local/sr-stage2-qa/shots2/360x674-ref-battle.png",
+   "right": "/workspace/.local/sr-pr36-qa/after_shots/360x674-battle-boss.png"
+  },
+  {
+   "file": "stage2-matched-battle-360x730.png",
+   "w": 360,
+   "h": 730,
+   "left": "/workspace/.local/sr-stage2-qa/shots2/360x730-ref-battle.png",
+   "right": "/workspace/.local/sr-pr36-qa/after_shots/360x730-battle-boss.png"
+  },
+  {
+   "file": "stage2-matched-battle-390x844.png",
+   "w": 390,
+   "h": 844,
+   "left": "/workspace/.local/sr-stage2-qa/shots2/390x844-ref-battle.png",
+   "right": "/workspace/.local/sr-pr36-qa/after_shots/390x844-battle-boss.png"
+  },
+  {
+   "file": "stage2-matched-battle-844x390.png",
+   "w": 844,
+   "h": 390,
+   "left": "/workspace/.local/sr-stage2-qa/shots2/844x390-ref-battle.png",
+   "right": "/workspace/.local/sr-pr36-qa/after_shots/844x390-battle-boss.png"
+  },
+  {
+   "file": "stage2-fix-320x568-battle-before-after.png",
+   "w": 320,
+   "h": 568,
+   "left": "before_shots/320x568-battle-boss.png",
+   "right": "after_shots/320x568-battle-boss.png"
+  },
+  {
+   "file": "stage2-fix-844x390-field-before-after.png",
+   "w": 844,
+   "h": 390,
+   "left": "before_shots/844x390-field-matched.png",
+   "right": "after_shots/844x390-field-matched.png"
+  },
+  {
+   "file": "stage2-fix-bag-buttons-before-after-360x674.png",
+   "w": 360,
+   "h": 674,
+   "left": "/workspace/.local/sr-pr36-qa/bag_shots_before/360x674-bag-107.png",
+   "right": "/workspace/.local/sr-pr36-qa/bag_shots_after/360x674-bag-107.png"
+  },
+  {
+   "file": "stage2-fix-bag-buttons-selected-before-after-360x674.png",
+   "w": 360,
+   "h": 674,
+   "left": "/workspace/.local/sr-pr36-qa/bag_shots_before/360x674-bag-selected.png",
+   "right": "/workspace/.local/sr-pr36-qa/bag_shots_after/360x674-bag-selected.png"
+  },
+  {
+   "file": "stage2-fix-bag-buttons-before-after.png",
+   "w": 390,
+   "h": 844,
+   "left": "/workspace/.local/sr-pr36-qa/bag_shots_before/390x844-bag-107.png",
+   "right": "/workspace/.local/sr-pr36-qa/bag_shots_after/390x844-bag-107.png"
+  },
+  {
+   "file": "stage2-fix-bag-buttons-selected-before-after.png",
+   "w": 390,
+   "h": 844,
+   "left": "/workspace/.local/sr-pr36-qa/bag_shots_before/390x844-bag-selected.png",
+   "right": "/workspace/.local/sr-pr36-qa/bag_shots_after/390x844-bag-selected.png"
+  },
+  {
+   "file": "stage2-fix-bag-buttons-before-after-844x390.png",
+   "w": 844,
+   "h": 390,
+   "left": "/workspace/.local/sr-pr36-qa/bag_shots_before/844x390-bag-107.png",
+   "right": "/workspace/.local/sr-pr36-qa/bag_shots_after/844x390-bag-107.png"
+  },
+  {
+   "file": "stage2-fix-bag-buttons-selected-before-after-844x390.png",
+   "w": 844,
+   "h": 390,
+   "left": "/workspace/.local/sr-pr36-qa/bag_shots_before/844x390-bag-selected.png",
+   "right": "/workspace/.local/sr-pr36-qa/bag_shots_after/844x390-bag-selected.png"
+  }
+ ]
+}

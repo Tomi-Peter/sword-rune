@@ -1,82 +1,48 @@
 /* Sword & Rune app CSS: formerly 64 inline <style> blocks after the body markup, consolidated in original cascade order (after character-g3.css and common-ui.css). Single source; do not add inline styles to index.html. */
 /* H01-H07 battle HUD candidate */
-#atbWrap{width:min(148px,40vw);padding:3px 6px 2px}
-
-#atbLabel{font-size:9.5px}
-
-.skillBtn .ic .skillPng{width:18px;height:18px;object-fit:contain;display:block;border-radius:50%}
-.skillBtn.potionBtn .ic svg{width:20px;height:20px;display:block}
-#battleBtns{gap:8px}#battleLeft{gap:8px}
-#battleLeft .smallBtn{width:56px;height:48px;min-width:56px;border-radius:50%;padding:0 4px;font-size:11px;white-space:nowrap}
-#autoHuntHud{min-width:56px;min-height:48px}
-@media (orientation:landscape) and (max-height:500px){.skillBtn{width:48px;height:48px}#battleLeft .smallBtn{height:48px}}
 /* PR22 boss follow-up: alignment tokens */
 :root{--sr-battle-round:46px;--sr-battle-gap:8px;--sr-battle-edge:8px;--sr-battle-border:2px solid rgba(233,185,73,.7);--sr-battle-shadow:0 4px 12px rgba(10,16,34,.4)}
-
-#heroName,
-#battleLeft{left:calc(var(--sr-battle-edge) + env(safe-area-inset-left));gap:var(--sr-battle-gap);align-items:center}
-#autoHuntHud{left:calc(var(--sr-battle-edge) + env(safe-area-inset-left));width:var(--sr-battle-round);height:var(--sr-battle-round);min-width:var(--sr-battle-round);min-height:var(--sr-battle-round);border-radius:50%;display:grid;place-items:center;text-align:center}
-#battleLeft .smallBtn,.skillBtn{width:var(--sr-battle-round);height:var(--sr-battle-round);min-width:var(--sr-battle-round);min-height:var(--sr-battle-round);border:var(--sr-battle-border);box-shadow:var(--sr-battle-shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-#battleBtns{right:calc(var(--sr-battle-edge) + env(safe-area-inset-right));gap:var(--sr-battle-gap);align-items:center}
-#atbWrap{padding:3px 6px 2px}
 /* RUN-008 residuals (Phase 7.1) */
 .emptyBag{grid-column:1/-1;text-align:center;padding:22px 10px;font-size:13px;font-weight:var(--sr-weight-hud);color:#6b5836;background:rgba(255,255,255,.45);border:1.5px dashed rgba(138,109,47,.55);border-radius:12px;line-height:1.6}
 .dangerBtn{background:linear-gradient(#b23a2e,#7e241b)!important;border-color:#5c1710!important;color:#fff!important}
-.skillBtn .ic svg,.invCard .itemIc svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.invCard .itemIc svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body.battle #toast{top:auto;bottom:calc(70px + env(safe-area-inset-bottom));max-width:min(230px,52vw);font-size:12px;padding:4px 10px;background:rgba(12,22,17,.82);white-space:normal;word-break:keep-all;line-height:1.25}
-@media (orientation:landscape) and (max-height:500px){body.battle #toast{bottom:calc(58px + env(safe-area-inset-bottom));max-width:40vw}}
+@media (orientation:landscape) and (max-height:500px){body.battle #toast{bottom:calc(58px + env(safe-area-inset-bottom));max-width:40vw}
+}
 button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
-
 /* Progressive reveal + compact buttons (visual shrink, 44px touch via ::after) */
 .lockedHint{font-size:12px;color:#7a6234;font-weight:var(--sr-weight-hud);margin:8px 2px 0}
 .doneCard{padding:5px 9px;opacity:.75;font-size:12.5px}
 .questCard{border-left-width:4px}
 .prog{height:6px;margin:3px 0}
-.equipBtn,.tabBtn,#modal .bigBtn,.sortBtn,.setLine button,.mapMoveBtn,#modalClose,#itemSheetClose{position:relative}
-.equipBtn::after,.tabBtn::after,#modal .bigBtn::after,.sortBtn::after,.setLine button::after,.mapMoveBtn::after{content:"";position:absolute;inset:-5px -2px}
-#modalClose::after,#itemSheetClose::after{content:"";position:absolute;inset:-5px}
-.equipBtn{min-height:34px;min-width:44px;padding:2px 10px;font-size:12.5px;border-radius:9px;border-width:1.5px}
-.diffGrid .equipBtn{min-height:36px;font-size:12.5px}
-.tabBtn{min-height:34px;font-size:12.5px;border-radius:9px;border-width:1.5px}
+.setLine button,.mapMoveBtn,#itemSheetClose{position:relative}
+.setLine button::after,.mapMoveBtn::after{content:"";position:absolute;inset:-5px -2px}
+#itemSheetClose::after{content:"";position:absolute;inset:-5px}
 .mapTabs .tabBtn{min-height:36px;font-size:13px}
-#modal .bigBtn{min-height:38px;font-size:13.5px;padding:5px 12px;border-radius:11px;border-width:2px}
-.bigBtn{min-height:44px;height:44px;padding:0 20px;font-size:15px;border-radius:22px;border-width:2px}
-.sheet .row .bigBtn{flex:1 1 120px}
-#modalClose,#itemSheetClose{width:34px;height:34px;font-size:15px;border-width:1.5px}
-.navBtn{height:44px;font-size:11px;border-radius:12px 12px 9px 9px;border-width:1.5px}
-.navBtn svg{width:16px;height:16px}
-.skillBtn{width:54px;height:54px;border-radius:50%;border-width:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 0}
-.skillBtn .nm{font-size:9px;line-height:1.15;white-space:nowrap;letter-spacing:-.5px;margin-top:0}
-.skillBtn .mp{font-size:8.5px;line-height:1.1;white-space:nowrap}
-.skillBtn .ic svg{width:16px;height:16px;display:block}
-.smallBtn{min-width:48px;height:38px;padding:0 8px;font-size:12px;border-radius:10px;position:relative}
-.smallBtn::after{content:"";position:absolute;inset:-3px -1px}
-.sortBtn{min-height:28px;padding:2px 9px;font-size:11.5px}
+#itemSheetClose{width:34px;height:34px;font-size:15px;border-width:1.5px}
 .setLine button{min-height:28px;padding:0 9px;font-size:11.5px}
 .bagControls select{height:38px;font-size:12.5px}
 .bagControls .autoBtn{min-height:38px;font-size:13px;position:relative}
 .bagControls .autoBtn::after{content:"";position:absolute;inset:-3px 0}
 .mapMoveBtn{min-height:38px;font-size:13px;padding:5px 14px}
 .itemRow{padding:6px 8px;margin-top:5px;font-size:12.5px;line-height:1.35;border-radius:10px}
-#modalBody{font-size:13px;padding:7px 9px 10px}
-#modalHead{padding:5px 9px 4px}#modalTitle{font-size:15px}
-.tabs{gap:4px;margin-bottom:6px;padding:6px 0 5px}
 .classPick{min-height:70px;padding:4px 2px 3px}
-.classPick img{height:32px}.classPick b{font-size:12px}
+.classPick img{height:32px}
+.classPick b{font-size:12px}
 .equipMini{min-height:48px}
-.charStage{min-height:118px}.charStage img.heroFull{height:108px}
-@media (max-height:700px){.charStage{min-height:92px}.charStage img.heroFull{height:84px}.classPick{min-height:64px}.classPick img{height:26px}}
+.charStage{min-height:118px}
+.charStage img.heroFull{height:108px}
+@media (max-height:700px){.charStage{min-height:92px}
+.charStage img.heroFull{height:84px}
+.classPick{min-height:64px}
+.classPick img{height:26px}
+}
 .compCard{grid-template-columns:44px 1fr;gap:7px}
 .compCard img{width:42px;height:50px}
 .skillNode .itemRow{padding:5px 7px;margin-top:4px}
 .skillTree p{margin:6px 0 2px}
 .classPick img{height:28px}
 .equipMini{min-height:44px;padding:2px 1px}
-@media (orientation:landscape) and (max-height:500px){
-  .navBtn{height:40px}.skillBtn{width:52px;height:52px}
-  .equipBtn{min-height:32px}#modal .bigBtn{min-height:36px}
-}
-
 /* character screen: character left, level/info right (reference layout) */
 .split{grid-template-columns:128px minmax(0,1fr);gap:9px;align-items:stretch}
 .charStage{min-height:100%;height:100%}
@@ -87,33 +53,17 @@ button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
 .split .slot{min-height:44px;padding:5px;font-size:10.5px;overflow:hidden}
 .split .slot b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .split .row{flex-direction:column;gap:6px}
-.split .row .bigBtn{width:100%;height:42px;min-height:42px;font-size:14px;padding:6px 10px}
-@media (max-width:340px){.split{grid-template-columns:104px minmax(0,1fr)}.split .statGrid{grid-template-columns:1fr}}
-@media (orientation:landscape) and (max-height:500px){.split{grid-template-columns:170px minmax(0,1fr)}.charStage img.heroFull{height:min(220px,58vh)}}
-
-/* MOBILE_UI_UX_REFERENCE 8.2/8.5 token alignment (all screens) */
-#modalTitle{font-size:18px;line-height:24px}
-#modalHead{min-height:48px;padding:6px 10px 5px}
-#modal{border-radius:16px}
-#modal.mapModal{top:calc(8px + env(safe-area-inset-top));bottom:calc(76px + env(safe-area-inset-bottom));max-height:calc(100dvh - 84px - env(safe-area-inset-top))}
-.split .row .bigBtn{flex:none;height:44px;min-height:44px}
-.charStage img.heroFull{height:min(340px,66vh)}
-
-/* auto-hunt: round button above speed button, left side */
-#autoHuntHud{left:calc(8px + env(safe-area-inset-left));top:auto;bottom:calc(206px + env(safe-area-inset-bottom));
-  width:54px;height:54px;min-width:54px;min-height:54px;border-radius:50%;padding:2px;
-  font-size:11px;line-height:1.15;white-space:normal;word-break:keep-all}
-#autoHuntHud::after{inset:-5px}
-#modal.modal-dialog #modalTitle{font-size:18px}
-@media (orientation:landscape) and (max-height:500px){
-  #autoHuntHud{top:auto;bottom:calc(118px + env(safe-area-inset-bottom))}
+@media (max-width:340px){.split{grid-template-columns:104px minmax(0,1fr)}
+.split .statGrid{grid-template-columns:1fr}
 }
-
+@media (orientation:landscape) and (max-height:500px){.split{grid-template-columns:170px minmax(0,1fr)}
+.charStage img.heroFull{height:min(220px,58vh)}
+}
+/* MOBILE_UI_UX_REFERENCE 8.2/8.5 token alignment (all screens) */
+#modal.mapModal{top:calc(8px + env(safe-area-inset-top));bottom:calc(76px + env(safe-area-inset-bottom));max-height:calc(100dvh - 84px - env(safe-area-inset-top))}
+.charStage img.heroFull{height:min(340px,66vh)}
+/* auto-hunt: round button above speed button, left side */
 /* r86: left buttons all round, unified with auto-hunt */
-#battleLeft .smallBtn{width:54px;height:54px;min-width:54px;min-height:54px;border-radius:50%;
-  padding:2px;font-size:11px;line-height:1.15;white-space:normal;word-break:keep-all}
-#battleLeft .smallBtn::after{inset:-5px}
-
 /* r87: character stage proportion — fixed height, no tall empty stage;
    equipment names wrap instead of truncating */
 .split{align-items:start}
@@ -122,36 +72,28 @@ button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
 .split .slot{min-height:52px;overflow:visible;align-items:start}
 .split .slot b{white-space:normal;overflow:visible;text-overflow:clip;
   word-break:keep-all;overflow-wrap:anywhere;line-height:1.25;font-size:10.5px}
-@media (orientation:landscape) and (max-height:500px){
-  .charStage{height:176px;min-height:176px;max-height:176px}
-  .charStage img.heroFull{height:140px}}
-
+@media (orientation:landscape) and (max-height:500px){.charStage{height:176px;min-height:176px;max-height:176px}
+.charStage img.heroFull{height:140px}
+}
 /* quest guidance: simple one-line chip */
-#questChip{border-radius:16px;padding:7px 12px;max-width:min(72vw,320px);display:flex;align-items:center;gap:6px}
-#questTitle{display:none}
-#questText{margin:0;font-size:12.5px;line-height:1.3;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere}
-#questText::before{content:"◆ ";color:#ffd97a;font-size:10px}
 /* Potions (ROADMAP 2.6): compact consumable row in bag, round quick-slot in battle */
 .potionRow{display:flex;flex-direction:column;gap:6px;margin:2px 0 8px}
 .potionCell{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.5);border:1.5px solid rgba(138,109,47,.45);border-radius:12px;padding:6px 8px}
-.potionIc{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}.potionIc svg{width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}.potionQuickIc svg{width:30px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}.potionQuickIc img{width:32px;height:32px;object-fit:contain}
+.potionIc{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}
+.potionIc svg{width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .potionNm{flex:1;font-size:13px;font-weight:var(--sr-weight-hud);color:#4a3517;line-height:1.25;min-width:0}
 .potionNm small{display:block;font-size:11px;font-weight:var(--sr-weight-hud);color:#7a6234}
 .potionUse,.potionBuy{position:relative;flex:none;border-radius:10px;border:1.5px solid #8a6d2f;background:linear-gradient(#fff6df,#f3dfae);color:#5a3d12;font-size:12px;font-weight:var(--sr-weight-hud);padding:7px 10px;cursor:pointer}
 .potionUse::after,.potionBuy::after{content:"";position:absolute;inset:-6px -2px}
 .potionBuy{background:linear-gradient(#ffd97a,#e8a83e)}
-.skillBtn.potionBtn{border-color:#ffb3b3}
 /* r92: all menu windows vertically centered in the area above the bottom nav */
-#modal,#modal.mapModal,#dialogue,#itemSheet{
+#modal.mapModal,#dialogue,#itemSheet{
   top:calc((100dvh - 62px - env(safe-area-inset-bottom)) / 2);
   bottom:auto;transform:translateY(-50%);
   max-height:calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
 }
-#modal.modal-dialog{top:calc((100dvh - 62px - env(safe-area-inset-bottom)) / 2);
-  transform:translate(-50%,-50%)}
 #dialogue,#itemSheet{overflow-y:auto}
-@media (orientation:landscape) and (max-height:500px){
-  #modal,#modal.mapModal,#dialogue,#itemSheet,#modal.modal-dialog{
+@media (orientation:landscape) and (max-height:500px){#modal.mapModal,#dialogue,#itemSheet{
     top:calc((100dvh - 51px - env(safe-area-inset-bottom)) / 2);
     max-height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   }
@@ -162,68 +104,27 @@ button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
    guidance; visual size may shrink while touch area stays >=44px).
    Right skill/potion buttons 54->46px portrait, 44px landscape;
    left auto/speed/flee balanced to the same size. */
-.skillBtn{width:46px;height:46px}
-.skillBtn .ic svg{width:14px;height:14px}
-.skillBtn .nm{font-size:8.5px}
-.skillBtn .mp{font-size:8px}
-#battleBtns{gap:6px}
-#battleLeft{gap:6px}
-#battleLeft .smallBtn{width:46px;height:46px;min-width:46px;min-height:46px;font-size:10.5px}
-#autoHuntHud{width:46px;height:46px;min-width:46px;min-height:46px;font-size:10.5px;
-  bottom:calc(188px + env(safe-area-inset-bottom))}
 body.battle #fpsMeter{bottom:calc(242px + env(safe-area-inset-bottom))}
-@media (orientation:landscape) and (max-height:500px){
-  /* profile compact so attack-order panel sits below it without overlap */
-  #profile{top:calc(6px + env(safe-area-inset-top));padding:4px 12px 5px 5px}
-  #portraitWrap{width:38px;height:38px}
-  
-  .bar{width:84px;height:8px;margin-top:2px}
-  
-  #topRight{top:calc(6px + env(safe-area-inset-top));gap:4px}
-  #goldPill{font-size:11.5px;padding:1px 9px}
-  #minimap{width:54px;height:54px}
-  #regionLabel{font-size:10.5px;padding:1px 7px}
-  /* attack order below profile (profile bottom ~88px), narrower + shorter */
-  #atbWrap{top:calc(94px + env(safe-area-inset-top));width:min(190px,28vw);padding:3px 7px 2px}
-  #atbLabel{font-size:9.5px;line-height:1.2}
-  
-  .atbUnit,.atbUnit .atbIcon{width:18px;height:18px}
-  
-  /* left/right round buttons balanced 44px, aligned bottom row */
-  .skillBtn{width:44px;height:44px}
-  #battleBtns{bottom:calc(60px + env(safe-area-inset-bottom));gap:6px;
-    right:calc(8px + env(safe-area-inset-right))}
-  #battleLeft{bottom:calc(60px + env(safe-area-inset-bottom));gap:6px;flex-direction:row;
-    left:calc(8px + env(safe-area-inset-left))}
-  #battleLeft .smallBtn{width:44px;height:44px;min-width:44px;min-height:44px;font-size:10px}
-  #autoHuntHud{width:44px;height:44px;min-width:44px;min-height:44px;font-size:10px;
-    bottom:calc(110px + env(safe-area-inset-bottom))}
-  body.battle #toast{bottom:calc(112px + env(safe-area-inset-bottom));max-width:38vw}
-  body.battle #fpsMeter{bottom:calc(162px + env(safe-area-inset-bottom))}
-  #questChip{bottom:calc(60px + env(safe-area-inset-bottom));max-width:200px;padding:5px 10px}
+@media (orientation:landscape) and (max-height:500px){/* profile compact so attack-order panel sits below it without overlap */
+/* attack order below profile (profile bottom ~88px), narrower + shorter */
+.atbUnit,.atbUnit .atbIcon{width:18px;height:18px}
+/* left/right round buttons balanced 44px, aligned bottom row */
+body.battle #toast{bottom:calc(112px + env(safe-area-inset-bottom));max-width:38vw}
+body.battle #fpsMeter{bottom:calc(162px + env(safe-area-inset-bottom))}
 }
 /* r93 close buttons: all top-right (item sheet close was overridden to
    position:relative by the compact-button block and flowed to the left) */
-#modalTitle{flex:1;min-width:0}
-#modalClose{margin-left:auto;flex:none}
 #itemSheetClose{position:absolute;right:8px;top:8px;left:auto;margin:0;z-index:2}
 /* r94 fixed menu window height: no jumping by tab/state (quest claim,
    tab switch, empty/full lists). Short confirm dialogs stay content-fit. */
-#modal:not(.modal-dialog){height:min(660px,calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 #itemSheet{height:min(340px,calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 #dialogue{height:min(240px,calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
-@media (orientation:landscape) and (max-height:500px){
-  #modal:not(.modal-dialog){height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-  #itemSheet{height:min(300px,calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
-  #dialogue{height:min(220px,calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+@media (orientation:landscape) and (max-height:500px){#itemSheet{height:min(300px,calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+#dialogue{height:min(220px,calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 }
 /* r95 menu window height = 80% of screen; r102 reduced to 70% at user request, still fixed so it
    never jumps by tab/state; short dialogs stay content-fit. Centered in
    the area above the bottom nav (r92 rule). */
-#modal:not(.modal-dialog){height:70dvh;max-height:70dvh}
-@media (orientation:landscape) and (max-height:500px){
-  #modal:not(.modal-dialog){height:70dvh;max-height:70dvh}
-}
 /* r96 dialogue = short content-fit dialog (was fixed 240px tall with empty
    space); toast above dialogue/modal; quest chip never under dialogue/nav. */
 #dialogue{left:50%;right:auto;width:min(340px,calc(100vw - 32px));
@@ -234,25 +135,22 @@ body.battle #fpsMeter{bottom:calc(242px + env(safe-area-inset-bottom))}
 #dialogue .row{margin-top:11px;justify-content:flex-end}
 #dlgNext{flex:none;min-width:96px;height:40px;padding:0 22px;font-size:15px;border-radius:20px}
 #toast{z-index:80;pointer-events:none}
-#questChip{z-index:15;bottom:calc(76px + env(safe-area-inset-bottom))}
-body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !important}
-@media (orientation:landscape) and (max-height:500px){
-  #dialogue{width:min(420px,calc(100vw - 48px));padding:11px 14px 10px}
-  #dlgText{font-size:13.5px;line-height:1.4}
-  #dialogue .row{margin-top:8px}
-  #dlgNext{height:36px;min-width:88px;font-size:14px}
-  #questChip{bottom:calc(60px + env(safe-area-inset-bottom))}
+@media (orientation:landscape) and (max-height:500px){#dialogue{width:min(420px,calc(100vw - 48px));padding:11px 14px 10px}
+#dlgText{font-size:13.5px;line-height:1.4}
+#dialogue .row{margin-top:8px}
+#dlgNext{height:36px;min-width:88px;font-size:14px}
 }
 /* r97 skill tree: 3 branches, connectors, node states, rank dots,
    capstone bigger, detail panel below. Mobile portrait first. */
 .skillTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.skillTop .equipBtn{margin-left:auto}
 .skillTreeGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
 .treeBranch{display:flex;flex-direction:column;align-items:center;gap:0;
   background:rgba(255,255,255,.35);border:1.5px solid rgba(138,109,47,.4);
   border-radius:14px;padding:8px 4px 10px}
 .treeBranchName{font-size:12px;font-weight:var(--sr-weight-hud);letter-spacing:2px;margin-top:8px;color:#5a3d12}
-.branch0 .treeBranchName{color:#b3541e}.branch1 .treeBranchName{color:#27616f}.branch2 .treeBranchName{color:#3d7a3a}
+.branch0 .treeBranchName{color:#b3541e}
+.branch1 .treeBranchName{color:#27616f}
+.branch2 .treeBranchName{color:#3d7a3a}
 .treeLink{position:relative;width:4px;height:22px;border-radius:2px;background:rgba(138,109,47,.35)}
 .treeArrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9px;color:#8a6d2f;background:transparent}
 .treeLink.on{background:linear-gradient(to top,#e8a33d,#ffd97a);box-shadow:0 0 6px rgba(255,190,70,.8)}
@@ -284,64 +182,70 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 .skillReq{font-size:12px;font-weight:var(--sr-weight-hud);color:#7a6234;margin-top:7px}
 .skillDetail .row{display:flex;gap:8px;margin-top:9px}
 .skillDetail .bigBtn{flex:1;height:42px;font-size:14px;border-radius:21px;padding:0 10px}
-@media (max-width:340px){}
-
-  /* r105 bag: equipment first, compact potion strip, bigger icons */
-  .invGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px}
-  .invCell{aspect-ratio:auto;padding:3px 1px 2px;border-radius:10px}
-  .invCell .itemIc,.invCell .itemIc svg{width:42px;height:42px}
-  .invCell .nm{font-size:9px}
-  .equipMini{min-height:52px}.equipMini .itemIc,.equipMini .itemIc svg{width:34px;height:34px}
-  .bagControls{margin-top:5px}.bagControls select{height:38px}.bagControls .autoBtn{min-height:38px}
-  .setLine{margin-top:4px;padding:2px 8px}.setLine button{min-height:30px}
-  .potionStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}
-  .potionMini{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.5);border:1.5px solid rgba(138,109,47,.45);border-radius:10px;padding:3px 5px;min-width:0}
-  .potionMini .potionIc svg{width:26px;height:26px;display:block}
-  .potionMini .potionNm{font-size:10.5px;font-weight:var(--sr-weight-hud);line-height:1.15;display:flex;flex-direction:column;min-width:0}
-  .potionMini .potionNm small{font-size:9.5px;font-weight:var(--sr-weight-hud);color:#6d5a34}
-  .potionBtns{display:flex;flex-direction:column;gap:2px;margin-left:auto}
-  .potionBtns button{min-height:22px;padding:0 6px;font-size:10px;font-weight:var(--sr-weight-hud);border-radius:7px;border:1.5px solid var(--brass2);background:rgba(255,255,255,.75);color:var(--ink);cursor:pointer}
-  .potionBtns button:disabled{opacity:.45}
-  @media (max-width:340px){.invGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-
-  /* r106 all menus fit 70dvh: compress scroll */
-  #modalBody{padding:6px 9px 8px}
-  .tabs{margin-bottom:4px;padding:4px 0 4px}
-  .tabBtn{min-height:32px}
-  .itemRow{padding:5px 8px;margin-top:4px;line-height:1.3}
-  .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 235px) * var(--ar,0.75)))}
-  .mapObjective{margin-bottom:4px}
-  .treeNode{padding:3px 2px}
-  .skillTree p{margin:3px 0 1px;font-size:11.5px}
-  @media (max-height:760px){
-    .split .slot{min-height:38px;padding:3px 5px}
-    .split .statGrid{font-size:11.5px;gap:3px 7px}
-    .classPick{min-height:58px}.classPick img{height:24px}
-    .growthNode{padding:3px 5px;font-size:10.5px}
-    .invCell .itemIc,.invCell .itemIc svg{width:36px;height:36px}
-    .equipMini{min-height:44px}.equipMini .itemIc,.equipMini .itemIc svg{width:28px;height:28px}
-    .compCard img{width:36px;height:42px}
-    .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 215px) * var(--ar,0.75)))}
-  }
-
-  .treeIc{width:40px;height:40px}.treeNode.capstone .treeIc{width:46px;height:46px}
-  .treeConnector{height:12px}
-  @media (max-height:760px){.treeIc{width:34px;height:34px}.treeNode.capstone .treeIc{width:40px;height:40px}.treeConnector{height:8px}.treeNode b{font-size:11px}}
-
-  .treeLink{height:12px}.treeBranch{padding:5px 3px 6px}.treeBranchName{margin-top:4px}
-  .skillDetail{margin-top:6px;padding:7px 9px}.skillDetail .row{margin-top:6px}.skillDetail .bigBtn{height:36px}
-  .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 265px) * var(--ar,0.75)))}
-  @media (max-height:760px){
-    .treeLink{height:8px}.skillTop{font-size:12px}
-    .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 245px) * var(--ar,0.75)))}
-    .split{gap:6px}.split .slotGrid{gap:4px;margin-top:3px}
-    .classEntries .equipBtn{min-height:30px}
-  }
-
-  @media (max-height:760px){
-    .invCell .itemIc,.invCell .itemIc svg{width:32px;height:32px}.rankDots i{width:6px;height:6px}
-    .split .row{gap:4px}
-  }
+/* r105 bag: equipment first, compact potion strip, bigger icons */
+.invGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px}
+.invCell{aspect-ratio:auto;padding:3px 1px 2px;border-radius:10px}
+.invCell .itemIc,.invCell .itemIc svg{width:42px;height:42px}
+.invCell .nm{font-size:9px}
+.equipMini{min-height:52px}
+.equipMini .itemIc,.equipMini .itemIc svg{width:34px;height:34px}
+.bagControls{margin-top:5px}
+.bagControls select{height:38px}
+.bagControls .autoBtn{min-height:38px}
+.setLine{margin-top:4px;padding:2px 8px}
+.setLine button{min-height:30px}
+.potionStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}
+.potionMini{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.5);border:1.5px solid rgba(138,109,47,.45);border-radius:10px;padding:3px 5px;min-width:0}
+.potionMini .potionIc svg{width:26px;height:26px;display:block}
+.potionMini .potionNm{font-size:10.5px;font-weight:var(--sr-weight-hud);line-height:1.15;display:flex;flex-direction:column;min-width:0}
+.potionMini .potionNm small{font-size:9.5px;font-weight:var(--sr-weight-hud);color:#6d5a34}
+.potionBtns{display:flex;flex-direction:column;gap:2px;margin-left:auto}
+.potionBtns button{min-height:22px;padding:0 6px;font-size:10px;font-weight:var(--sr-weight-hud);border-radius:7px;border:1.5px solid var(--brass2);background:rgba(255,255,255,.75);color:var(--ink);cursor:pointer}
+.potionBtns button:disabled{opacity:.45}
+@media (max-width:340px){.invGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+/* r106 all menus fit 70dvh: compress scroll */
+.itemRow{padding:5px 8px;margin-top:4px;line-height:1.3}
+.mapWrap.world,.mapWrap.regMap{width:min(100%,calc((70dvh - 235px) * var(--ar,0.75)))}
+.mapObjective{margin-bottom:4px}
+.treeNode{padding:3px 2px}
+.skillTree p{margin:3px 0 1px;font-size:11.5px}
+@media (max-height:760px){.split .slot{min-height:38px;padding:3px 5px}
+.split .statGrid{font-size:11.5px;gap:3px 7px}
+.classPick{min-height:58px}
+.classPick img{height:24px}
+.growthNode{padding:3px 5px;font-size:10.5px}
+.invCell .itemIc,.invCell .itemIc svg{width:36px;height:36px}
+.equipMini{min-height:44px}
+.equipMini .itemIc,.equipMini .itemIc svg{width:28px;height:28px}
+.compCard img{width:36px;height:42px}
+.mapWrap.world,.mapWrap.regMap{width:min(100%,calc((70dvh - 215px) * var(--ar,0.75)))}
+}
+.treeIc{width:40px;height:40px}
+.treeNode.capstone .treeIc{width:46px;height:46px}
+.treeConnector{height:12px}
+@media (max-height:760px){.treeIc{width:34px;height:34px}
+.treeNode.capstone .treeIc{width:40px;height:40px}
+.treeConnector{height:8px}
+.treeNode b{font-size:11px}
+}
+.treeLink{height:12px}
+.treeBranch{padding:5px 3px 6px}
+.treeBranchName{margin-top:4px}
+.skillDetail{margin-top:6px;padding:7px 9px}
+.skillDetail .row{margin-top:6px}
+.skillDetail .bigBtn{height:36px}
+.mapWrap.world,.mapWrap.regMap{width:min(100%,calc((70dvh - 265px) * var(--ar,0.75)))}
+@media (max-height:760px){.treeLink{height:8px}
+.skillTop{font-size:12px}
+.mapWrap.world,.mapWrap.regMap{width:min(100%,calc((70dvh - 245px) * var(--ar,0.75)))}
+.split{gap:6px}
+.split .slotGrid{gap:4px;margin-top:3px}
+}
+@media (max-height:760px){.invCell .itemIc,.invCell .itemIc svg{width:32px;height:32px}
+.rankDots i{width:6px;height:6px}
+.split .row{gap:4px}
+}
 /* r107 QA fix (user screenshots 2026-12-27): world-map nodes overlapped and
    clipped because pin+2-line label (~72px) exceeded node spacing (~34px at
    device height); potion names broke vertically in the 3-col strip.
@@ -360,15 +264,11 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 .mapNode.label-left .mapNodeLabel{right:16px}
 .mapNodeLabel small{font-size:9.5px;white-space:nowrap}
 .mapLegend{display:none}
-.mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 228px) * var(--ar,0.75)))}
-@media (max-height:760px){
-  .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 208px) * var(--ar,0.75)))}
+.mapWrap.world,.mapWrap.regMap{width:min(100%,calc((70dvh - 228px) * var(--ar,0.75)))}
+@media (max-height:760px){.mapWrap.world,.mapWrap.regMap{width:min(100%,calc((70dvh - 208px) * var(--ar,0.75)))}
 }
-@media (orientation:landscape) and (max-height:500px){
-  #modal:not(.modal-dialog){height:calc(100dvh - 67px - env(safe-area-inset-bottom));
-    max-height:calc(100dvh - 67px - env(safe-area-inset-bottom))}
-  .mapWrap.world,.mapWrap.region{width:min(54vw,calc((100dvh - 158px) * var(--ar,0.75)))}
-  .mapNodePin{width:24px;height:24px}
+@media (orientation:landscape) and (max-height:500px){.mapWrap.world,.mapWrap.regMap{width:min(54vw,calc((100dvh - 158px) * var(--ar,0.75)))}
+.mapNodePin{width:24px;height:24px}
 }
 /* potions in the inventory grid, same cell as equipment */
 .invCell.potionInv{border-color:var(--pc)}
@@ -380,45 +280,35 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 /* skill header: one line, never clipped by the preset button */
 .skillTop{flex-wrap:nowrap}
 .skillTopText{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
-.skillTop .equipBtn{flex:none;min-height:32px;padding:4px 10px;font-size:12px}
 /* stats/skill fit the 70dvh window at device height (~780px) */
-@media (max-height:840px){
-  .charStage{height:178px;min-height:178px;max-height:178px}
-  .charStage img.heroFull{height:min(280px,58vh)}
-  .treeIc{width:36px;height:36px}.treeNode.capstone .treeIc{width:42px;height:42px}
-  .skillDetail{padding:6px 9px}
+@media (max-height:840px){.charStage{height:178px;min-height:178px;max-height:178px}
+.charStage img.heroFull{height:min(280px,58vh)}
+.treeIc{width:36px;height:36px}
+.treeNode.capstone .treeIc{width:42px;height:42px}
+.skillDetail{padding:6px 9px}
 }
 /* r107b: narrow maps show region name only (range is in the detail card),
    stats/skill/map fit without scroll at device height. */
-@media (max-width:380px){
-  .mapNodeLabel{font-size:10.5px;padding:1px 5px}
+@media (max-width:380px){.mapNodeLabel{font-size:10.5px;padding:1px 5px}
 }
-@media (orientation:landscape) and (max-height:500px){
-  .mapNodeLabel small{display:none}
+@media (orientation:landscape) and (max-height:500px){.mapNodeLabel small{display:none}
 }
 .mapWrap.world{width:min(100%,calc((70dvh - 236px) * var(--ar,0.75)))}
-.mapWrap.region{width:min(100%,calc((70dvh - 248px) * var(--ar,1.333)))}
-@media (max-height:760px){
-  .mapWrap.world{width:min(100%,calc((70dvh - 216px) * var(--ar,0.75)))}
-  .mapWrap.region{width:min(100%,calc((70dvh - 228px) * var(--ar,1.333)))}
+.mapWrap.regMap{width:min(100%,calc((70dvh - 248px) * var(--ar,1.333)))}
+@media (max-height:760px){.mapWrap.world{width:min(100%,calc((70dvh - 216px) * var(--ar,0.75)))}
+.mapWrap.regMap{width:min(100%,calc((70dvh - 228px) * var(--ar,1.333)))}
 }
-@media (max-height:840px){
-  .charStage{height:168px;min-height:168px;max-height:168px}
-  .split .slot{min-height:40px;padding:3px 5px}
-  .split .statGrid{gap:3px 8px;font-size:11.5px;margin:2px 0 4px}
-  .split .row .bigBtn{height:36px;min-height:36px;font-size:13px}
-  .treeNode{padding:2px 1px}
-  .skillDetail .row .bigBtn{height:34px;min-height:34px}
+@media (max-height:840px){.charStage{height:168px;min-height:168px;max-height:168px}
+.split .slot{min-height:40px;padding:3px 5px}
+.split .statGrid{gap:3px 8px;font-size:11.5px;margin:2px 0 4px}
+.treeNode{padding:2px 1px}
+.skillDetail .row .bigBtn{height:34px;min-height:34px}
 }
 /* r107c: landscape map sizing must come after the portrait formulas. */
-@media (orientation:landscape) and (max-height:500px){
-  .mapWrap.world,.mapWrap.region{width:min(54vw,calc((100dvh - 183px) * var(--ar,0.75)))}
+@media (orientation:landscape) and (max-height:500px){.mapWrap.world,.mapWrap.regMap{width:min(54vw,calc((100dvh - 183px) * var(--ar,0.75)))}
 }
-@media (max-height:840px){
-  #modalBody{padding-top:4px}
-  .tabs{margin-bottom:2px}
-  .battleNotice{margin-bottom:4px}
-  .charStage{height:160px;min-height:160px;max-height:160px}
+@media (max-height:840px){.battleNotice{margin-bottom:4px}
+.charStage{height:160px;min-height:160px;max-height:160px}
 }
 /* r108 map design: state by shape+text, not color alone */
 .mapNode.is-current .mapNodePin{box-shadow:0 0 0 3px #fff7dd,0 0 0 6px rgba(46,160,90,.85),0 3px 8px rgba(0,0,0,.45)}
@@ -428,7 +318,8 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
   width:24px;height:24px;border-radius:50%;background:#f4ead2;border:2px solid #8a6d2f;
   color:#5f3d1c;font-size:13px;font-weight:var(--sr-weight-hud);display:flex;align-items:center;justify-content:center;
   box-shadow:0 2px 6px rgba(0,0,0,.45)}
-.mapPoi.poi-boss{z-index:5}.mapPoi.isTarget{z-index:6}
+.mapPoi.poi-boss{z-index:5}
+.mapPoi.isTarget{z-index:6}
 /* r108 skill tree design: dark rune panel, branch-colored medallion nodes,
    glowing bottom-up connectors. States by shape+text, not color alone. */
 .skillTreeGrid{gap:7px;padding:9px 7px 7px;border-radius:16px;border:1.5px solid rgba(138,109,47,.6);
@@ -440,7 +331,9 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
     linear-gradient(180deg,#24382f,#182620 70%,#121e18);
   background-size:auto,auto,auto,18px 18px,auto}
 .treeBranch{background:transparent;border:none;padding:2px 1px 4px}
-.branch0{--bc:#e8a33d}.branch1{--bc:#4fa8c8}.branch2{--bc:#6fbf5a}
+.branch0{--bc:#e8a33d}
+.branch1{--bc:#4fa8c8}
+.branch2{--bc:#6fbf5a}
 .treeBranchName{margin-top:7px;padding:2px 14px;border-radius:999px;font-size:12px;letter-spacing:3px;
   color:#fff7dd;background:rgba(10,18,14,.55);border:1.5px solid var(--bc)}
 .branch0 .treeBranchName,.branch1 .treeBranchName,.branch2 .treeBranchName{color:#fff7dd}
@@ -467,41 +360,42 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 .treeArrow{color:#ffe9b0;font-size:10px;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .rankDots i{background:rgba(255,255,255,.18);border-color:rgba(255,233,176,.55)}
 .rankDots i.on{background:#ffd93d;border-color:#b3541e;box-shadow:0 0 5px rgba(255,217,61,.8)}
-@media (max-height:760px){.skillTreeGrid{padding:7px 6px 5px}.treeLink{height:11px}}
+@media (max-height:760px){.skillTreeGrid{padding:7px 6px 5px}
+.treeLink{height:11px}
+}
 /* r108b skill tree fit: keep the new look inside the 70dvh window */
 .skillTreeGrid{padding:6px 6px 5px}
 .treeNode{padding:4px 2px 4px}
 .treeLink{height:10px}
 .treeBranchName{margin-top:5px;padding:1px 12px}
-@media (max-height:840px){.treeIc{width:33px;height:33px}.treeNode.capstone .treeIc{width:38px;height:38px}}
-@media (max-height:840px){
-  .skillDetail{margin-top:5px;padding:5px 8px}
-  .skillDetail .row{margin-top:5px}
-  .skillReq{margin-top:4px}
-  .treeBranch{padding-bottom:2px}
+@media (max-height:840px){.treeIc{width:33px;height:33px}
+.treeNode.capstone .treeIc{width:38px;height:38px}
+}
+@media (max-height:840px){.skillDetail{margin-top:5px;padding:5px 8px}
+.skillDetail .row{margin-top:5px}
+.skillReq{margin-top:4px}
+.treeBranch{padding-bottom:2px}
 }
 /* r109 QA-042 + ISS-04 + map bottom simplification: shrink residual
    390x720 menu scroll without touching the 844 layout or 70dvh height.
    Region map width must use its real aspect (--ar); a fixed 1.333 made
    the tall meadow map overflow and clipped the detail/buttons below. */
-@media (max-height:760px){
-  .charStage{height:144px;min-height:144px;max-height:144px}
-  .split .slot{min-height:30px;padding:2px 5px}
-  .split .statGrid{gap:2px 8px;font-size:11px;margin:1px 0 3px}
-  .split .slotGrid{gap:3px}
-  .split .row .bigBtn{height:32px;min-height:32px}
-  .classPick{min-height:52px}
-  .growthPath{margin:3px 0}
-  .skillDetail{padding:5px 8px}
-  .skillDetail .bigBtn{height:32px;min-height:32px}
-  .treeNode{padding:1px}
-  .mapWrap.world,.mapWrap.region{width:min(100%,calc((70dvh - 252px) * var(--ar,.75)))}
-  .mapObjective{font-size:11.5px}
-  .mapDetail{flex-wrap:wrap;padding:6px 8px}
-  .mapDetailText{flex:1 1 100%;font-size:12px;line-height:1.35}
-  .mapDetail .bigBtn,.mapDetail .equipBtn{flex:1;min-height:38px}
-  .mapNodeLabel{font-size:10px;padding:1px 5px;max-width:118px}
-  .mapNodeLabel small{font-size:9px}
+@media (max-height:760px){.charStage{height:144px;min-height:144px;max-height:144px}
+.split .slot{min-height:30px;padding:2px 5px}
+.split .statGrid{gap:2px 8px;font-size:11px;margin:1px 0 3px}
+.split .slotGrid{gap:3px}
+.classPick{min-height:52px}
+.growthPath{margin:3px 0}
+.skillDetail{padding:5px 8px}
+.skillDetail .bigBtn{height:32px;min-height:32px}
+.treeNode{padding:1px}
+.mapWrap.world,.mapWrap.regMap{width:min(100%,calc((70dvh - 252px) * var(--ar,.75)))}
+.mapObjective{font-size:11.5px}
+.mapDetail{flex-wrap:wrap;padding:6px 8px}
+.mapDetailText{flex:1 1 100%;font-size:12px;line-height:1.35}
+.mapDetail .bigBtn,.mapDetail .equipBtn{flex:1;min-height:38px}
+.mapNodeLabel{font-size:10px;padding:1px 5px;max-width:118px}
+.mapNodeLabel small{font-size:9px}
 }
 /* r110 B hybrid 9-node skill tree: square nodes, dashed locked / solid
    unlocked connectors, orange selected border, MAX ribbon, detail on top
@@ -535,7 +429,9 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
   border-radius:10px;border:2.5px solid rgba(233,223,200,.5);cursor:pointer;font:inherit;
   color:#efe6cf;background:linear-gradient(180deg,rgba(255,248,230,.16),rgba(255,248,230,.05));
   box-shadow:0 3px 8px rgba(0,0,0,.4)}
-.treeNode2.branch0{--bc:#e8a33d}.treeNode2.branch1{--bc:#4fa8c8}.treeNode2.branch2{--bc:#6fbf5a}
+.treeNode2.branch0{--bc:#e8a33d}
+.treeNode2.branch1{--bc:#4fa8c8}
+.treeNode2.branch2{--bc:#6fbf5a}
 .treeNode2 b{font-size:10px;line-height:1.15;color:#fff7dd;text-shadow:0 1px 2px rgba(0,0,0,.7);
   max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .treeIc2{display:flex;align-items:center;justify-content:center;width:30px;height:30px;color:#ffe9b0}
@@ -557,8 +453,12 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 .eqBadge{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);z-index:2;
   background:#3d7a3a;color:#fff;font-size:9.5px;font-weight:var(--sr-weight-hud);padding:1px 7px;border-radius:999px;white-space:nowrap}
 .treeNode2.detailNode{position:relative;transform:none;flex:none;width:58px;min-height:64px;cursor:default;background:linear-gradient(180deg,#2a4034,#182620)}
-@media (max-height:760px){.skillTreeScroll{height:min(31dvh,260px)}.skillTreeCanvas{height:660px}}
-@media (max-width:360px){.treeNode2{width:56px}.treeNode2.capstone{width:64px}}
+@media (max-height:760px){.skillTreeScroll{height:min(31dvh,260px)}
+.skillTreeCanvas{height:660px}
+}
+@media (max-width:360px){.treeNode2{width:56px}
+.treeNode2.capstone{width:64px}
+}
 /* r110 ISS-07/08/09 + D-05: label clamp, CTA 44px, next-invest glow */
 .mapNodeLabel{max-width:98px;overflow:hidden;text-overflow:ellipsis}
 .skillDetailBtns .bigBtn{min-height:44px;height:44px}
@@ -570,12 +470,14 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
    (one box height), long straight diagonals, scroll to climb. This
    block is last so it wins over the earlier 700/660px canvas rules. */
 .skillTreeCanvas{height:1020px}
-@media (max-height:760px){.skillTreeCanvas{height:1020px}}
+@media (max-height:760px){.skillTreeCanvas{height:1020px}
+}
 /* r115 reference action button: detail panel on top has NO buttons;
    the single level-up action is the big pill below the tree (like the
    reference bottom button). No equip button: learning auto-applies. */
 .skillTreeScroll{height:min(29dvh,262px)}
-@media (max-height:760px){.skillTreeScroll{height:min(26dvh,212px)}}
+@media (max-height:760px){.skillTreeScroll{height:min(26dvh,212px)}
+}
 .skillActionBar{display:flex;justify-content:center;margin-top:8px}
 .skillActionBtn{display:flex;flex-direction:column;align-items:center;gap:1px;
   min-width:190px;min-height:52px;padding:6px 26px;border-radius:26px;cursor:pointer;
@@ -605,14 +507,12 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
    Spec wins over r114 measurements: row 88 / col 71 / tile 50,
    3 fixed bands, 4 node states, 2 connector kinds, no lock emoji,
    gold double glow ring. Menu window 70dvh -> 80dvh. */
-#modal:not(.modal-dialog){height:80dvh;max-height:80dvh}
-.mapWrap.world,.mapWrap.region{width:min(100%,calc((80dvh - 228px) * var(--ar,.75)))}
+.mapWrap.world,.mapWrap.regMap{width:min(100%,calc((80dvh - 228px) * var(--ar,.75)))}
 /* 3 fixed bands: only the tree canvas scrolls */
 #modalBody:has(.skillTabLayout){display:flex;flex-direction:column;overflow:hidden}
 .skillTabLayout{display:flex;flex-direction:column;flex:1;min-height:0}
 .skillTop{flex:none;margin:2px 0 0}
 .skillTopText{font-size:12.5px;font-weight:var(--sr-weight-hud);color:#3d2c10;letter-spacing:-.4px}
-.skillTop .equipBtn{font-size:12px;padding:4px 9px;min-height:34px}
 /* band 1: detail panel 75px, badge tab, thumbnail 50, compare pills */
 .skillDetail2{position:relative;flex:none;height:75px;box-sizing:border-box;
   width:min(100%,304px);margin:12px auto 0;padding:12px;gap:12px;align-items:center;
@@ -635,7 +535,8 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
   background:radial-gradient(rgba(255,240,200,.13) 1px,transparent 1.4px),
     linear-gradient(180deg,#2c4634,#1e3325 70%,#16261c);background-size:18px 18px,auto;
   scrollbar-width:thin}
-@media (max-height:760px){.skillTreeScroll{height:auto;min-height:200px}}
+@media (max-height:760px){.skillTreeScroll{height:auto;min-height:200px}
+}
 .skillTreeCanvas{width:320px;margin:0 auto}
 .treeLines{position:absolute;inset:0;width:320px;height:100%;z-index:0}
 /* connectors: 2 kinds, straight, behind nodes */
@@ -701,15 +602,12 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 .skillActionBtn .skillActionCost{background:transparent;color:inherit;padding:0;
   font-size:15px;font-weight:var(--sr-weight-hud);line-height:1.15}
 .skillActionBtn.dangerBtn{background:linear-gradient(180deg,#d96a4a,#b03a1e);color:#fff;border-color:#ffd9c4}
-@media (max-height:700px){
-  .skillDetail2{height:72px;padding:10px 12px}
-  .skillCompare span{font-size:12.5px}
+@media (max-height:700px){.skillDetail2{height:72px;padding:10px 12px}
+.skillCompare span{font-size:12.5px}
 }
 /* r116 fit fixes from QA: canvas 320 must fit inside bordered card */
 .skillTreeScroll{width:min(100%,322px);box-sizing:border-box}
-@media (max-width:380px){
-  .skillTopText{font-size:11px;letter-spacing:-.6px}
-  .skillTop .equipBtn{font-size:11px;padding:4px 7px}
+@media (max-width:380px){.skillTopText{font-size:11px;letter-spacing:-.6px}
 }
 .skillTreeCanvas{width:min(320px,100%)}
 /* r116 world map wide (user screenshot): full modal width, flex height,
@@ -720,16 +618,14 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 #modalBody:has(.mapWrap.world) .mapWrap.world{flex:1;width:100%;height:100%;
   aspect-ratio:auto;margin:0}
 #modalBody:has(.mapWrap.world) .mapDetail{flex:none}
-@media (orientation:landscape) and (max-height:500px){
-  #modalBody:has(.mapWrap.world) .mapLayout{flex-direction:row}
-  #modalBody:has(.mapWrap.world) .mapDetail{flex:0 0 210px}
+@media (orientation:landscape) and (max-height:500px){#modalBody:has(.mapWrap.world) .mapLayout{flex-direction:row}
+#modalBody:has(.mapWrap.world) .mapDetail{flex:0 0 210px}
 }
 /* r117 skill tree visibility pass (user: 지도 OK, 스킬트리는 더 손봐야).
    Spec structure kept (3 bands, 4 states, 2 line kinds, no lock emoji);
    sizes/contrast raised: tile 56, wider columns, skill name in detail,
    brighter locked tiles/lines, larger rank/icon/text. No deploy yet. */
 .skillTopText{font-size:13.5px}
-.skillTop .equipBtn{font-size:13px;min-height:36px}
 .skillDetail2{height:94px;width:min(100%,348px);margin-top:14px;padding:12px 14px;gap:14px}
 .skillBadgeTab{height:20px;line-height:18px;font-size:12px;padding:0 11px;top:-10px}
 .skillName{font-size:16px;font-weight:var(--sr-weight-hud);color:#2a1c0e;line-height:1.2;margin-bottom:5px;
@@ -754,16 +650,17 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
 .skillTreeCanvas .treeLine.on{stroke-width:3.6}
 .maxRibbon{width:31px;height:14px;line-height:14px;font-size:11px;top:-7px;right:-7px}
 .skillCta.off{font-size:14.5px}
-@media (max-width:380px){.skillName{font-size:15px}}
-@media (max-height:700px){.skillDetail2{height:90px}}
+@media (max-width:380px){.skillName{font-size:15px}
+}
+@media (max-height:700px){.skillDetail2{height:90px}
+}
 /* r117 QA fixes: header cut, 360px overflow/CTA */
 .skillTopText{font-size:12.5px;letter-spacing:-.5px}
-.skillTop .equipBtn{padding:4px 8px}
-@media (max-width:380px){.skillTopText{font-size:11px}}
-@media (max-height:700px){
-  .skillDetail2{height:84px;padding:10px 12px}
-  .skillTreeScroll{min-height:140px}
-  .skillName{font-size:15px;margin-bottom:3px}
+@media (max-width:380px){.skillTopText{font-size:11px}
+}
+@media (max-height:700px){.skillDetail2{height:84px;padding:10px 12px}
+.skillTreeScroll{min-height:140px}
+.skillName{font-size:15px;margin-bottom:3px}
 }
 /* r117 DESIGN_SYSTEM integration: semantic aliases on existing tokens,
    shared states across 7 fields (nav/background/object/character/item/
@@ -774,20 +671,19 @@ body.dialogue-on #questChip,body.dialogue-on #interactBtn{display:none !importan
   --text-ivory:#ffe9b0;--semantic-success:#245b3d;--semantic-danger:#9b352e}
 button:focus-visible,[tabindex]:focus-visible{
   outline:3px solid var(--accent-brass);outline-offset:2px}
-#modalTitle,.modalTitle{color:var(--text-ink)}
-.tabBtn.active,.equipBtn.active{background:linear-gradient(180deg,var(--surface-teal-raised),var(--surface-teal));
-  color:var(--text-ivory);border-color:var(--accent-brass)}
-#nav button.active{border-color:var(--accent-brass);color:var(--text-ivory);
-  box-shadow:inset 0 0 0 1px rgba(255,233,176,.45),0 0 10px rgba(201,162,77,.35)}
-.bigBtn,.skillCta.on{color:var(--text-ink)}
+.modalTitle{color:var(--text-ink)}
+.skillCta.on{color:var(--text-ink)}
 .dangerBtn{background:linear-gradient(180deg,#b84a3e,var(--semantic-danger))!important;color:#fff!important}
 #toast{border:1.5px solid var(--accent-brass);color:var(--text-ivory)}
 .bagCell.selected,.equipSlot.selected{outline:3px solid var(--accent-brass);outline-offset:-1px}
 .skillTreeScroll{box-sizing:border-box}
-@media (max-width:380px){.skillTreeScroll{width:min(100%,324px)}}
-@media (max-width:380px){.skillTreeCanvas{width:316px}}
+@media (max-width:380px){.skillTreeScroll{width:min(100%,324px)}
+}
+@media (max-width:380px){.skillTreeCanvas{width:316px}
+}
 .skillTreeScroll{overflow-x:hidden}
-@media (max-width:380px){.treeLines{width:100%}}
+@media (max-width:380px){.treeLines{width:100%}
+}
 /* r119 world map aspect fix (user: 그냥 늘린거잖아): r118 forced the
    3:4 artwork into a fixed 980px-tall box, stretching it ~2.1x vertically.
    The inner canvas now owns the ratio: width 100% + aspect-ratio 5/14
@@ -802,15 +698,14 @@ button:focus-visible,[tabindex]:focus-visible{
    chrome; landscape keeps the scroll map at portrait-like width so
    landmarks stay miniature instead of ballooning across the row layout. */
 #modal.mapModal{border-color:var(--accent-brass,#c9a24d)}
-.mapWrap.world,.mapWrap.region{border-color:#8a6d2f;
+.mapWrap.world,.mapWrap.regMap{border-color:#8a6d2f;
   box-shadow:inset 0 0 0 2px rgba(255,247,221,.55),0 4px 14px rgba(58,44,20,.28)}
 .mapDetail{background:linear-gradient(180deg,#fff7dd,#f3e3b8)}
-@media (orientation:landscape) and (max-height:500px){
-  #modalBody:has(.mapWrap.world) .mapLayout{min-height:0}
-  #modalBody:has(.mapWrap.world) .mapCol{flex:0 1 340px;margin:0 auto;
+@media (orientation:landscape) and (max-height:500px){#modalBody:has(.mapWrap.world) .mapLayout{min-height:0}
+#modalBody:has(.mapWrap.world) .mapCol{flex:0 1 340px;margin:0 auto;
     height:100%;min-height:0}
-  #modalBody:has(.mapWrap.world) .mapWrap.world{width:100%;flex:1;min-height:0}
-  #modalBody:has(.mapWrap.world) .mapDetail{flex:1 1 240px}
+#modalBody:has(.mapWrap.world) .mapWrap.world{width:100%;flex:1;min-height:0}
+#modalBody:has(.mapWrap.world) .mapDetail{flex:1 1 240px}
 }
 /* r121 B안 2단계 공통 기반 시범: cream/navy/gold 토큰(대비 실측
    ink/cream 14.24, ivory/navy 13.35, ink/gold 8.62, white/danger 7.14),
@@ -818,28 +713,6 @@ button:focus-visible,[tabindex]:focus-visible{
    기하/측정값/로직/세이브 무변경. */
 :root{--b-cream:#fbf3df;--b-cream2:#f3e3b8;--b-navy:#1e2a4a;--b-navy2:#2c3d66;
   --b-gold:#e9b949;--b-gold-dark:#8a6d2f;--b-ink:#2b2118;--b-danger:#9b352e}
-#nav{background:linear-gradient(180deg,rgba(30,42,74,.92),rgba(22,32,58,.96));
-  border-top:2px solid var(--b-gold-dark);border-radius:18px 18px 0 0;
-  box-shadow:0 -4px 18px rgba(10,16,34,.45)}
-.navBtn{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));
-  color:#fff8e6;border-color:rgba(233,185,73,.55)}
-.navBtn svg{stroke:#ffe9b0}
-.navBtn.active{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));
-  color:var(--b-ink);border-color:#fff3cf}
-.navBtn.active svg{stroke:var(--b-ink)}
-#modal{background:linear-gradient(180deg,var(--b-cream),var(--b-cream2));
-  border:2px solid var(--b-gold-dark);color:var(--b-ink)}
-#modalHead{background:linear-gradient(180deg,#fffaf0,rgba(255,250,240,.25));
-  border-bottom:2px solid rgba(138,109,47,.5)}
-#modalTitle{color:var(--b-navy)}
-#modalClose{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));
-  color:var(--b-ink);border-color:var(--b-gold-dark)}
-.tabBtn{background:rgba(255,250,240,.75);color:var(--b-ink);
-  border-color:rgba(138,109,47,.65)}
-.tabBtn.active{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));
-  color:#fff8e6;border-color:var(--b-gold)}
-.bigBtn{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));
-  color:var(--b-ink);border-color:#fff3cf;text-shadow:none}
 .dangerBtn{background:linear-gradient(180deg,#b84a3e,var(--b-danger))!important;
   color:#fff!important;border-color:#e8a49c!important}
 #toast{background:rgba(30,42,74,.94);border:1.5px solid var(--b-gold);
@@ -849,10 +722,6 @@ button:focus-visible,[tabindex]:focus-visible{
    스킬 25노드/12행/37직선·타일/간격 유지, 지도 종횡비/스크롤 유지. */
 .itemRow,.questCard,.compCard{background:linear-gradient(180deg,rgba(255,250,240,.92),rgba(251,243,223,.78));border-color:rgba(138,109,47,.55);color:var(--b-ink);box-shadow:0 2px 7px rgba(58,44,20,.13)}
 .questCard{border-left-color:var(--b-gold)}
-.equipBtn{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));color:#fff8e6;border-color:rgba(233,185,73,.65)}
-.equipBtn.active{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));color:var(--b-ink);border-color:#fff3cf}
-.sortBtn{background:rgba(255,250,240,.85);color:var(--b-ink);border-color:rgba(138,109,47,.55)}
-.sortBtn.on{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));color:#fff8e6;border-color:var(--b-gold)}
 .bagControls select,.onlineInput{background:rgba(255,250,240,.92);color:var(--b-ink);border-color:rgba(138,109,47,.65)}
 .setLine{background:rgba(255,250,240,.55);border-color:rgba(138,109,47,.45);color:var(--b-ink)}
 .setLine button{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));color:var(--b-ink);border-color:var(--b-gold-dark)}
@@ -876,56 +745,20 @@ button:focus-visible,[tabindex]:focus-visible{
 #dialogue{background:linear-gradient(180deg,var(--b-cream),var(--b-cream2));border:2px solid var(--b-gold-dark);color:var(--b-ink)}
 /* r123 B안 4단계 필드 HUD·전투 통일: navy HUD + ivory text + gold action.
    기하/위치/터치영역/전투 로직 무변경, 색·테두리·그림자만 통일. */
-#profile{background:linear-gradient(90deg,rgba(30,42,74,.88),rgba(30,42,74,.45) 78%,transparent);border:1.5px solid rgba(233,185,73,.65);border-left:none;color:#fff8e6}
-#portraitWrap{border-color:var(--b-gold);background:var(--b-navy);box-shadow:0 0 0 2px rgba(30,42,74,.85),0 4px 12px rgba(10,16,34,.5)}
-#lvBadge{background:var(--b-navy2);border-color:var(--b-gold);color:#fff8e6}
-
-.bar{border-color:rgba(255,248,230,.9);background:rgba(22,32,58,.72)}
-#goldPill{background:linear-gradient(180deg,rgba(44,61,102,.94),rgba(30,42,74,.94));border-color:var(--b-gold);color:#fff8e6;box-shadow:0 3px 10px rgba(10,16,34,.45)}
-#minimap{border-color:var(--b-gold);box-shadow:0 0 0 2px rgba(30,42,74,.9),0 4px 12px rgba(10,16,34,.5)}
-#regionLabel{background:rgba(30,42,74,.88);border:1px solid rgba(233,185,73,.55);color:#fff8e6}
-#questChip{background:linear-gradient(160deg,rgba(44,61,102,.94),rgba(30,42,74,.92));border-color:var(--b-gold);color:#fff8e6;box-shadow:0 6px 18px rgba(10,16,34,.45)}
-#questText::before{color:var(--b-gold)}
-#questText b{color:#ffb3a7}
-#atbWrap{background:rgba(30,42,74,.72);border:1.5px solid rgba(233,185,73,.7);color:#fff8e6;box-shadow:0 4px 14px rgba(10,16,34,.4);backdrop-filter:blur(2px)}
-#atbLabel{color:#ffe9b0}
-
 .atbIcon{border-color:#fff8e6;background:var(--b-navy)}
 .atbIcon.foe{border-color:#ff9a8a}
 .atbBadge{background:var(--b-navy2);border-color:var(--b-gold)}
 .atbUnit.next .atbIcon{border-color:var(--b-gold);box-shadow:0 0 10px rgba(233,185,73,.9)}
 .atbUnit.next .atbBadge{background:var(--b-gold);color:var(--b-ink)}
 .atbUnit.next:before{color:var(--b-gold)}
-.skillBtn{background:radial-gradient(circle at 35% 28%,#f4cd6b,#c98f2e 78%);border-color:#fff3cf;color:var(--b-ink);box-shadow:0 4px 12px rgba(10,16,34,.45),inset 0 1px 0 rgba(255,255,255,.55)}
-.skillBtn .ic svg{stroke:var(--b-navy)}
-.skillBtn .nm{color:var(--b-ink)}
-.skillBtn .mp{color:#245b8f}
-.skillBtn.potionBtn{background:radial-gradient(circle at 35% 28%,#fffaf0,#f3e3b8 78%);border-color:#e8a49c}
-.skillBtn.queued{border-color:#7dff9a;box-shadow:0 0 14px rgba(125,255,154,.85)}
-#battleLeft .smallBtn,.smallBtn{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));border-color:rgba(233,185,73,.7);color:#fff8e6;box-shadow:0 4px 12px rgba(10,16,34,.4)}
-#autoHuntHud{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));border-color:rgba(233,185,73,.7);color:#ffe9b0;box-shadow:0 4px 12px rgba(10,16,34,.4)}
-#autoHuntHud.on{background:linear-gradient(180deg,#f4cd6b,var(--b-gold));color:var(--b-ink);border-color:#fff3cf;box-shadow:0 0 12px rgba(233,185,73,.65)}
 #fpsMeter{background:rgba(30,42,74,.78);border:1px solid rgba(233,185,73,.45);color:#fff8e6}
 #vignette{background:radial-gradient(115% 80% at 50% 42%,transparent 58%,rgba(22,32,58,.38) 100%),linear-gradient(rgba(255,243,207,.10),transparent 22%)}
 /* r124 B안 전면 재설계 (지적: r122 색만 바꿔 시안 미반영).
    컴포넌트/프리뷰/슬롯/아이콘/버튼/패널을 미니어처 디오라마 언어로 교체.
    로직/세이브/측정값(스킬 25노드·지도 비율·메뉴 80%·6탭) 무변경. */
 /* 패널: 아이보리 카드 + 네이비 외곽 + 골드 인너 프레임 + 토이 그림자 */
-#modal{background:linear-gradient(180deg,#fffaf0,#fbf3df 55%,#f3e3b8);border:3px solid var(--b-navy);border-radius:26px;box-shadow:0 18px 44px rgba(10,16,34,.55),inset 0 0 0 2px #fff8e6,inset 0 0 0 5px rgba(233,185,73,.55)}
-#modalHead{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));border-bottom:3px solid var(--b-gold);border-radius:22px 22px 0 0;padding:10px 14px}
-#modalTitle{color:#fff8e6;text-shadow:0 2px 0 rgba(10,16,34,.45);letter-spacing:-.5px}
-#modalClose{background:radial-gradient(circle at 35% 28%,#f4cd6b,var(--b-gold) 75%);border:2.5px solid #fff3cf;box-shadow:0 3px 0 var(--b-gold-dark),0 5px 10px rgba(10,16,34,.35)}
-#modalBody{background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.65),transparent 60%)}
 /* 탭/버튼: 청키 토이 버튼 (하단 입체 그림자) */
-.tabBtn{border:2.5px solid rgba(138,109,47,.65);border-radius:16px;background:linear-gradient(180deg,#fffaf0,#f3e3b8);box-shadow:0 3px 0 rgba(138,109,47,.55)}
-.tabBtn.active{background:linear-gradient(180deg,var(--b-navy2),var(--b-navy));border-color:var(--b-gold);box-shadow:0 3px 0 #101a33,0 0 0 2px rgba(233,185,73,.5)}
-.bigBtn{border-radius:999px;border:2.5px solid #fff3cf;box-shadow:0 4px 0 var(--b-gold-dark),0 8px 16px rgba(58,44,20,.3)}
-.bigBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--b-gold-dark)}
-.equipBtn{border-radius:999px;border:2.5px solid rgba(233,185,73,.8);box-shadow:0 3px 0 #101a33}
-.equipBtn.active{box-shadow:0 3px 0 var(--b-gold-dark)}
-.sortBtn,.bagControls select{border-radius:999px;border:2.5px solid rgba(138,109,47,.6);box-shadow:0 2px 0 rgba(138,109,47,.45)}
-.navBtn{border-radius:18px;border-width:2.5px;box-shadow:0 3px 0 rgba(10,16,34,.65),inset 0 1px 0 rgba(255,255,255,.3)}
-.navBtn.active{box-shadow:0 3px 0 var(--b-gold-dark),0 0 12px rgba(233,185,73,.55)}
+.bagControls select{border-radius:999px;border:2.5px solid rgba(138,109,47,.6);box-shadow:0 2px 0 rgba(138,109,47,.45)}
 /* 프리뷰: 디오라마 스테이지 (하늘→초원, 지면 타원, 골드 프레임) */
 .charStage{border:3px solid var(--b-navy);border-radius:24px;background:linear-gradient(180deg,#bfe0f2 0%,#e8f3d8 46%,#9ccb7a 72%,#6fa855 100%);box-shadow:inset 0 0 0 2px rgba(255,248,230,.8),inset 0 -26px 30px rgba(58,90,40,.35),0 6px 16px rgba(58,44,20,.28)}
 .charStage::after{content:"";position:absolute;left:12%;right:12%;bottom:8px;height:26px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(58,90,40,.5),transparent 70%)}
@@ -961,11 +794,12 @@ button:focus-visible,[tabindex]:focus-visible{
 .treeNode2{border-radius:16px;box-shadow:0 3px 0 rgba(10,16,34,.55),inset 0 1px 0 rgba(255,255,255,.5)}
 .treeNode2.selected{box-shadow:0 0 0 3px var(--b-gold),0 0 16px rgba(233,185,73,.9),0 3px 0 rgba(10,16,34,.55)}
 /* 지도/대화 */
-.mapWrap.world,.mapWrap.region{border:3px solid var(--b-navy);border-radius:22px;box-shadow:inset 0 0 0 2px rgba(233,185,73,.6),0 6px 16px rgba(58,44,20,.28)}
+.mapWrap.world,.mapWrap.regMap{border:3px solid var(--b-navy);border-radius:22px;box-shadow:inset 0 0 0 2px rgba(233,185,73,.6),0 6px 16px rgba(58,44,20,.28)}
 .mapDetail{border:2.5px solid rgba(138,109,47,.6);border-radius:20px;box-shadow:0 3px 0 rgba(138,109,47,.4)}
 #dialogue{border:3px solid var(--b-navy);border-radius:24px;box-shadow:0 14px 36px rgba(10,16,34,.5),inset 0 0 0 2px #fff8e6,inset 0 0 0 5px rgba(233,185,73,.5)}
 .rewardGrid>*,.diffGrid>*{border:2px solid rgba(138,109,47,.5);border-radius:16px;background:linear-gradient(180deg,#fffaf0,#fbf3df)}
-.equipMini.empty{border-style:solid!important;background:linear-gradient(180deg,#fffaf0,#f3e3b8)}.equipMini .emptySlotMark{font-size:22px;line-height:1;color:rgba(138,109,47,.8)}
+.equipMini.empty{border-style:solid!important;background:linear-gradient(180deg,#fffaf0,#f3e3b8)}
+.equipMini .emptySlotMark{font-size:22px;line-height:1;color:rgba(138,109,47,.8)}
 /* r125 B안 구조 2차: 빈 공간 채우기 + 목표 카드 + 편성 디오라마 + 토스트 겹침 해소 */
 #toast{top:auto;bottom:calc(138px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(180deg,var(--b-navy2,#2c3d66),var(--b-navy,#1e2a4a));border:2px solid var(--b-gold,#e9b949);border-radius:999px;color:#fff8e6;box-shadow:0 4px 0 rgba(10,16,34,.6),0 10px 22px rgba(10,16,34,.45)}
 body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
@@ -981,7 +815,6 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .objectiveCard span:last-child{font-size:12px;color:#f4cd6b;font-weight:var(--sr-weight-hud)}
 .objectiveBadge{align-self:flex-start;padding:2px 10px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#f2b63c);color:#4a2c05;font-size:11px;font-weight:var(--sr-weight-hud);box-shadow:0 2px 0 var(--b-gold-dark,#a87b1e)}
 /* 설정/퀘스트/동료 행을 카드 스택으로, 빈 패널 하단 여백에 디오라마 그라데이션 */
-#modalBody{background:radial-gradient(120% 55% at 50% 0%,rgba(255,255,255,.65),transparent 60%),linear-gradient(180deg,transparent 72%,rgba(156,203,122,.28))}
 .setLine,.itemRow{margin-bottom:8px}
 /* r127 bag-only redesign to B concept panel 3 (no other screen touched) */
 .bag2{display:flex;flex-direction:column;gap:9px}
@@ -991,7 +824,8 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .bag2Count{margin-left:auto;padding:7px 14px;border-radius:999px;background:linear-gradient(180deg,#2c3d66,#1e2a4a);border:2px solid #e9b949;color:#fff8e6;font-size:14px;font-weight:var(--sr-weight-hud)}
 .bag2Equip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:9px;border-radius:20px;background:linear-gradient(180deg,#fffdf4,#fdf3d8);border:2px solid #e3cf9e;box-shadow:inset 0 2px 0 #fff,0 4px 10px rgba(90,64,20,.14)}
 .bag2Equip .equipMini{min-height:56px;border-radius:14px;border:2.5px solid #d9a83c;background:linear-gradient(180deg,#fff8e0,#f7e3ac);box-shadow:inset 0 2px 0 #fff,0 3px 0 #b98a2e}
-.bag2Equip .equipMini .itemIc{width:42px;height:42px}.bag2Equip .equipMini .itemIc svg{width:40px;height:40px}
+.bag2Equip .equipMini .itemIc{width:42px;height:42px}
+.bag2Equip .equipMini .itemIc svg{width:40px;height:40px}
 .bag2Equip .equipMini span:last-child{font-size:10px;font-weight:var(--sr-weight-hud);color:#6b4d12}
 .bag2Chips{display:flex;gap:5px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
 .bag2Chips::-webkit-scrollbar{display:none}
@@ -1000,7 +834,8 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .bag2Sort{margin-left:auto;flex:0 0 auto;height:38px;border-radius:999px;border:2px solid #d8c493;background:linear-gradient(180deg,#fffdf4,#f6ead0);color:#5a4310;font-size:13px;font-weight:var(--sr-weight-hud);padding:0 10px}
 .bag2 .invGrid{grid-template-columns:repeat(5,1fr);gap:7px;margin-top:0}
 .bag2 .invCell{min-height:64px;border-radius:16px;border-width:2.5px;padding:5px 2px 4px;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 3px 0 rgba(90,64,20,.35)}
-.bag2 .invCell .itemIc{width:52px;height:52px}.bag2 .invCell .itemIc svg{width:50px;height:50px}
+.bag2 .invCell .itemIc{width:52px;height:52px}
+.bag2 .invCell .itemIc svg{width:50px;height:50px}
 .bag2 .invCell .nm{display:none}
 .bag2 .invCell.grade-일반{background:linear-gradient(180deg,#f4f1e8,#ddd6c4)}
 .bag2 .invCell.grade-희귀{background:linear-gradient(180deg,#bfe2ff,#6db6f2)}
@@ -1024,7 +859,10 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .bag2Set{font-size:12px;font-weight:var(--sr-weight-hud);color:#6b4d12;display:flex;gap:8px;align-items:center}
 .bag2Set button{margin-left:auto;min-height:32px;padding:3px 12px;border-radius:999px;border:2px solid #d8c493;background:#fffdf4;font-weight:var(--sr-weight-hud);color:#5a4310}
 .bag2Auto{width:100%;min-height:44px;border-radius:999px;border:2px solid #a87b1e;background:linear-gradient(180deg,#ffd76a,#f2b63c);color:#4a2c05;font-size:15px;font-weight:var(--sr-weight-hud);box-shadow:0 3px 0 #a87b1e}
-@media (max-width:360px){.bag2 .invCell{min-height:56px}.bag2 .invCell .itemIc{width:36px;height:36px}.bag2 .invCell .itemIc svg{width:32px;height:32px}}
+@media (max-width:360px){.bag2 .invCell{min-height:56px}
+.bag2 .invCell .itemIc{width:36px;height:36px}
+.bag2 .invCell .itemIc svg{width:32px;height:32px}
+}
 /* r128 B안 원본 에셋 운영 통합: 가방 31 + HUD/메뉴 28 + 적군 96.
    원본 PNG 무변경, 표시 크기/레이어/게이지 클리핑만 적용. */
 .srOnly{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
@@ -1038,43 +876,8 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .bBtnCream{background-image:var(--b-button-cream)}
 .bBtnGold{background-image:var(--b-button-gold);color:#4a2c05!important}
 .bBtnCream:disabled,.bBtnGold:disabled{opacity:.45}
-
 /* HUD */
-#profile{top:calc(6px + env(safe-area-inset-top));left:calc(6px + env(safe-area-inset-left));gap:0;padding:0;background:none!important;border:0!important;box-shadow:none!important;align-items:flex-start}
-#portraitWrap{width:56px;height:56px;flex:0 0 56px;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;border-radius:0;z-index:2}
-#portrait{position:absolute;inset:7px;width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 12%;transform:none}
-#portraitFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-#profileInfo{position:relative;margin-left:-10px;width:190px;max-width:52vw;height:58px;padding:0;text-shadow:none;color:#fff}
-.nameplateArt{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
-
-
-.profileMeters{display:flex;align-items:center;gap:5px;margin-top:2px}
-#lvBadge{position:relative;left:auto;bottom:auto;transform:none;width:42px;height:20px;flex:0 0 42px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--b-level-badge) center/100% 100% no-repeat;font-size:10px;line-height:1;font-weight:var(--sr-weight-hud);color:#fff}
-.meterStack{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:2px}
-#profileInfo .bar{position:relative;width:auto;min-width:34px;height:10px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
-.meterTrack,.meterFill{position:absolute;inset:0;width:100%;height:100%}
-.meterTrack{object-fit:fill}
-.meterFill{overflow:hidden}
-.meterFill img{width:100%;height:100%;object-fit:fill;display:block}
-
-#topRight{top:calc(6px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));gap:4px}
-#goldPill{position:relative;min-width:118px;height:42px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:7px;border:0!important;border-radius:0;background:var(--b-currency) center/100% 100% no-repeat!important;box-shadow:none!important;color:#fff;font-size:14px;font-weight:var(--sr-weight-hud)}
-#goldPill .cur{display:inline-flex;align-items:center;gap:4px}
-#goldPill .curIc{width:24px;height:24px;object-fit:contain}
-
 /* Bottom menu */
-#nav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(6px + env(safe-area-inset-bottom));width:min(430px,calc(100% - 12px));height:76px;padding:7px 10px 5px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;border:0;border-radius:0;background:var(--b-nav-bar) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 8px 12px rgba(10,16,34,.4))}
-.navBtn{position:relative;min-width:0;height:62px;padding:2px 0 3px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:#fff;font-size:12.5px;font-weight:var(--sr-weight-hud);line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.55);overflow:visible}
-.navBtn .navSel{position:absolute;inset:-3px 1px 0;width:calc(100% - 2px);height:62px;object-fit:fill;opacity:0;pointer-events:none;z-index:0}
-.navBtn.active .navSel{opacity:1}
-.navBtn .navIc{position:relative;z-index:1;width:min(38px,90%);height:38px;object-fit:contain;display:block;pointer-events:none}
-.navBtn .nav-label{position:relative;z-index:2;display:block;line-height:1.15;pointer-events:none}
-.navBtn.active{color:#fff;transform:translateY(-2px)}
-.navBtn:active{transform:translateY(1px)}
-#battleBtns{bottom:calc(92px + env(safe-area-inset-bottom))}
-#battleLeft{bottom:calc(92px + env(safe-area-inset-bottom))}
-#modal{bottom:calc(88px + env(safe-area-inset-bottom))}
-
 /* Bag */
 .bag2{border:14px solid transparent;border-image:var(--b-panel-cream) 62 fill / 14px / 0 stretch;padding:0 2px 2px;gap:8px}
 .bag2Title img{width:26px;height:26px;object-fit:contain}
@@ -1089,7 +892,8 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .bag2Chip.iconChip{width:100%;max-width:34px;aspect-ratio:1/1;height:auto;min-height:0;justify-self:center;border-radius:50%;padding:0}
 .bag2Chip.iconChip img{width:88%;height:88%}
 .bag2ChipPotion{display:grid;place-items:center;width:30px;height:30px}
-.bag2ChipPotion svg{width:28px;height:28px}.bag2ChipPotion img{width:28px;height:28px;object-fit:contain}
+.bag2ChipPotion svg{width:28px;height:28px}
+.bag2ChipPotion img{width:28px;height:28px;object-fit:contain}
 .bag2Chip.on{background:linear-gradient(180deg,#ffe89a,#f5b93e);border-color:#8a5f10;color:#5a4310}
 .bag2Chip.allChip.on{background:linear-gradient(180deg,#31497c,#16233f);border-color:#e9b949;color:#fff8e6}
 .bag2Sort{width:66px;height:34px;margin:0;padding:0 4px;font-size:12px}
@@ -1110,97 +914,39 @@ body.battle #toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .bag2Set button{min-height:38px;border:0;border-radius:0;background-image:var(--b-button-cream);background-position:center;background-size:100% 100%;background-repeat:no-repeat;box-shadow:none}
 .bDetailArt{width:62px;height:62px;flex:0 0 62px;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;display:block}
 .slot .slotIc{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:0;background:transparent;box-shadow:none;display:block;margin-right:6px}
-@media (max-width:380px){
-  #profileInfo{width:172px;height:54px}
-  
-  
-  #goldPill{min-width:104px;height:38px;font-size:13px;padding:0 7px;gap:5px}
-  .bag2{border-width:16px;border-image-width:16px}
-  .bag2Chips{grid-template-columns:52px repeat(7,minmax(0,1fr)) 66px;gap:2px}
-  .bag2Sort{width:66px;font-size:11.5px}
-  .bag2Title,.bag2Count{font-size:13.5px;padding-left:8px;padding-right:8px}
-  #nav{height:70px;padding:6px 7px 4px}
-  .navBtn{height:56px;font-size:12px}
-  .navBtn .navIc{height:34px}
-  .navBtn .navSel{height:56px}
-}
-@media (orientation:landscape) and (max-height:500px){
-  #profileInfo{width:176px;height:54px}
-  #portraitWrap{width:50px;height:50px;flex-basis:50px}
-  #portrait{inset:6px;width:38px;height:38px}
-  
-  #goldPill{height:38px}
-  #nav{width:min(520px,calc(100% - 12px));height:64px;padding:5px 10px 3px}
-  .navBtn{height:52px}
-  .navBtn .navIc{height:30px}
-  .navBtn .navSel{height:52px}
-  #modal{bottom:calc(72px + env(safe-area-inset-bottom))}
-  #questChip{bottom:calc(74px + env(safe-area-inset-bottom))}
-  #battleBtns,#battleLeft{bottom:calc(74px + env(safe-area-inset-bottom))}
+@media (max-width:380px){.bag2{border-width:16px;border-image-width:16px}
+.bag2Chips{grid-template-columns:52px repeat(7,minmax(0,1fr)) 66px;gap:2px}
+.bag2Sort{width:66px;font-size:11.5px}
+.bag2Title,.bag2Count{font-size:13.5px;padding-left:8px;padding-right:8px}
 }
 /* QA_FIELD_BATTLE_RENDERING_20261228 R01/R09/R10.
    R01: profile plate and currency capsule share the top row without
    overlap at every width; both shrink instead of covering each other.
    Original HUD art is unchanged, only display size/position. */
-#profile{max-width:calc(100vw - 168px)}
-#profileInfo{width:min(190px,calc(100vw - 238px));min-width:104px}
-
-#goldPill{min-width:0;max-width:48vw;height:40px;padding:0 8px;gap:5px;font-size:12.5px;white-space:nowrap}
-#goldPill .cur{gap:3px}
-#goldPill .curIc{width:20px;height:20px}
-@media (max-width:380px){
-  #profileInfo{width:min(172px,calc(100vw - 212px));min-width:100px}
-  #lvBadge{width:38px;flex-basis:38px}
-  #goldPill{height:37px;padding:0 7px;gap:4px;font-size:11.5px}
-  #goldPill .curIc{width:18px;height:18px}
-}
-@media (max-width:340px){
-  #profile{max-width:calc(100vw - 150px)}
-  #profileInfo{width:calc(100vw - 196px);min-width:92px}
-  
-  #lvBadge{width:34px;flex-basis:34px;font-size:9.5px}
-  
-  #goldPill{height:35px;padding:0 6px;gap:3px;font-size:10.5px}
-  #goldPill .curIc{width:15px;height:15px}
-}
 /* R09: field toast sits right of the quest chip on the same row instead
    of centred over it; battle toast stays centred above the nav. */
-#questChip{max-width:min(46vw,250px)}
 #toast{left:auto;right:8px;transform:none;bottom:calc(92px + env(safe-area-inset-bottom));
   max-width:min(48vw,240px);white-space:normal;word-break:keep-all;line-height:1.3}
 body.battle #toast{left:50%;right:auto;transform:translateX(-50%);
   bottom:calc(132px + env(safe-area-inset-bottom));max-width:min(64vw,300px)}
-@media (orientation:landscape) and (max-height:500px){
-  #questChip{max-width:min(34vw,220px)}
-  #toast{bottom:calc(74px + env(safe-area-inset-bottom));max-width:min(40vw,300px)}
-  body.battle #toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+@media (orientation:landscape) and (max-height:500px){#toast{bottom:calc(74px + env(safe-area-inset-bottom));max-width:min(40vw,300px)}
+body.battle #toast{bottom:calc(118px + env(safe-area-inset-bottom))}
 }
 /* R10: disabled (MP-short) skill buttons stay readable: no 0.45 opacity
    washout, darker name/MP text, MP value flagged on a light chip. */
-.skillBtn:disabled{opacity:.94;filter:grayscale(.45) brightness(1.06);border-color:#8a7a5a;cursor:not-allowed}
-.skillBtn:disabled .nm{color:#33240d}
-.skillBtn:disabled .mp{color:#7a1f14;font-weight:var(--sr-weight-hud)}
-.skillBtn:disabled .ic svg{stroke:#4a3a20}
-.skillBtn.noMp .mp{background:rgba(255,250,235,.75);border-radius:6px;padding:0 4px}
 /* Cooldown vs MP-short distinction: cooldown = dark overlay + remaining
    seconds (above the disabled grayscale), MP-short = red MP chip.
    Both can show together when MP is short during cooldown. */
-.skillBtn.onCooldown .cd{background:rgba(16,24,48,.72);color:#ffe9b0;text-shadow:0 1px 3px #000}
-.skillBtn.noMp:not(.onCooldown){border-color:#b0413e}
-.skillBtn.noMp .mp{color:#a01c10}
-.skillBtn.potionBtn:disabled{opacity:.94;filter:grayscale(.4) brightness(1.05)}
-
 /* Balance 20261228 B-03 / ISS-01 */
 .bag2 .invCell .nm{display:block;font-size:9px;font-weight:var(--sr-weight-hud);line-height:1.1;color:#4a2c05;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bag2 .invCell{min-height:76px}
 .bag2 .invCell .itemIc{width:46px;height:46px}
 body:has(#modal.open) #toast{bottom:auto;top:calc(58px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%)}
-@media (orientation:landscape) and (max-height:500px){
-  #modalBody:has(.mapWrap.region){display:flex;flex-direction:column;overflow:hidden}
-  #modalBody:has(.mapWrap.region) .mapLayout{flex:1;min-height:0;display:flex;flex-direction:row;gap:10px}
-  #modalBody:has(.mapWrap.region) .mapCol{flex:0 1 auto;display:flex;min-width:0}
-  #modalBody:has(.mapWrap.region) .mapWrap.region{width:min(52vw,calc((100dvh - 150px) * var(--ar,.75)));height:auto;max-height:100%}
-  #modalBody:has(.mapWrap.region) .mapDetail{flex:1 1 220px;min-width:0;overflow-y:auto}
+@media (orientation:landscape) and (max-height:500px){#modalBody:has(.mapWrap.regMap){display:flex;flex-direction:column;overflow:hidden}
+#modalBody:has(.mapWrap.regMap) .mapLayout{flex:1;min-height:0;display:flex;flex-direction:row;gap:10px}
+#modalBody:has(.mapWrap.regMap) .mapCol{flex:0 1 auto;display:flex;min-width:0}
+#modalBody:has(.mapWrap.regMap) .mapWrap.regMap{width:min(52vw,calc((100dvh - 150px) * var(--ar,.75)));height:auto;max-height:100%}
+#modalBody:has(.mapWrap.regMap) .mapDetail{flex:1 1 220px;min-width:0;overflow-y:auto}
 }
 /* Mobile text/UI C01-C05 B01-B05 F04/F06/F09/F10 (candidate, no deploy) */
 .statGrid .statCard{display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -1211,21 +957,12 @@ body:has(#modal.open) #toast{bottom:auto;top:calc(58px + env(safe-area-inset-top
 .split .slot b{word-break:keep-all;line-height:1.25}
 .bag2 .bag2Chips{grid-template-columns:36px repeat(7,minmax(0,1fr)) 98px !important;gap:1px !important}
 .bag2 .bag2Sort{width:98px !important;min-width:98px !important;padding:0 16px 0 7px !important;font-size:12px !important;text-align:left}
-@media (max-width:380px){.bag2 .bag2Chips{grid-template-columns:34px repeat(7,minmax(0,1fr)) 96px !important}.bag2 .bag2Sort{width:96px !important;min-width:96px !important;font-size:11.5px !important}}
-#modalBody{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+@media (max-width:380px){.bag2 .bag2Chips{grid-template-columns:34px repeat(7,minmax(0,1fr)) 96px !important}
+.bag2 .bag2Sort{width:96px !important;min-width:96px !important;font-size:11.5px !important}
+}
 .bag2{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
 .bag2Auto{margin-bottom:2px}
 body:has(#modal.open) #toast{top:calc(112px + env(safe-area-inset-top)) !important;bottom:auto !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;z-index:90 !important;max-width:min(86vw,340px)}
-
-.skillBtn.onCooldown .nm,.skillBtn.onCooldown .mp{visibility:hidden}
-.skillBtn .cd{z-index:3;border-radius:50%}
-.skillBtn.potionBtn .mp{font-size:10px;line-height:1.05;padding:0 3px}
-.skillBtn.potionBtn .ic{width:20px;height:20px}
-.skillBtn.potionBtn{gap:0;padding:2px}
-.skillBtn.potionBtn .nm{font-size:11px;line-height:1.05}
-#battleLeft{gap:10px}
-#autoHuntHud{font-size:10px;line-height:1.15;padding:3px 5px;border-width:2px;box-shadow:0 3px 0 rgba(10,16,34,.55),0 6px 14px rgba(10,16,34,.4)}
-#autoHuntHud.on{border-color:#8a5a00;box-shadow:0 3px 0 rgba(90,58,0,.65),0 0 14px rgba(233,185,73,.8)}
 .bAssetSvg svg{background:transparent}
 /* G1 approved bag popup modal integration (candidate cd6edf7 design, real game) */
 #modalBody:has(.bag2){overflow:hidden;display:flex;flex-direction:column}
@@ -1286,7 +1023,9 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 .pstats .lab{color:#7a5c1e;white-space:nowrap;word-break:keep-all}
 .pstats .val{text-align:right;white-space:nowrap}
 .pstats .dif{text-align:right;min-width:48px;white-space:nowrap;font-weight:var(--sr-weight-hud)}
-.pstats .pos{color:#2e7d4f}.pstats .neg{color:#b03a2e}.pstats .neu{color:#8a7244}
+.pstats .pos{color:#2e7d4f}
+.pstats .neg{color:#b03a2e}
+.pstats .neu{color:#8a7244}
 .pstats .sep{grid-column:1/-1;height:1px;background:rgba(138,109,47,.25);margin:1px 0}
 .pnote{background:rgba(30,42,74,.06);border:1px dashed rgba(138,109,47,.45);border-radius:8px;padding:4px 8px;font-size:10.5px;font-weight:var(--sr-weight-hud);color:#5a4310;line-height:1.4;word-break:keep-all}
 .pbtns{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:6px;margin-top:2px}
@@ -1300,19 +1039,21 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 .bagConfirm .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .bagConfirm .btns button{min-height:48px;border:0;background:var(--b-button-cream) center/100% 100% no-repeat;font-size:14px;font-weight:var(--sr-weight-hud);color:#5a4310;cursor:pointer;font-family:inherit}
 .bagConfirm .btns button.gold{background-image:var(--b-button-gold);color:#4a2c05}
-@media (max-height:480px){
-  .popcard{max-width:380px}.pthumb{flex-basis:40px;width:40px;height:40px}
-  .pstats{gap:2px 10px;font-size:11px;padding:5px 8px}.popcard{gap:4px}
-  .bag2 .invGrid{grid-template-columns:repeat(5,minmax(0,84px));justify-content:center}
-  .bagChips2 .fmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(520px,calc(100vw - 24px));max-height:96px}
+@media (max-height:480px){.popcard{max-width:380px}
+.pthumb{flex-basis:40px;width:40px;height:40px}
+.pstats{gap:2px 10px;font-size:11px;padding:5px 8px}
+.popcard{gap:4px}
+.bag2 .invGrid{grid-template-columns:repeat(5,minmax(0,84px));justify-content:center}
+.bagChips2 .fmenu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(520px,calc(100vw - 24px));max-height:96px}
 }
-@media (max-width:340px){.bagAutoRow button{font-size:12px;padding:2px}.bag2 .invCell .nm{font-size:10px}}
+@media (max-width:340px){.bagAutoRow button{font-size:12px;padding:2px}
+.bag2 .invCell .nm{font-size:10px}
+}
 /* G3 QA fixes: popup dim full height, cell name not overlapped, landscape rows */
 #itemSheet{height:auto;max-height:none;overflow:visible}
 .bag2 .invCell{aspect-ratio:auto}
-@media (max-height:480px){
-  .bag2Head{display:none}
-  .bag2 .invGrid{grid-template-columns:repeat(10,minmax(0,72px));justify-content:center}
+@media (max-height:480px){.bag2Head{display:none}
+.bag2 .invGrid{grid-template-columns:repeat(10,minmax(0,72px));justify-content:center}
 }
 /* G3 QA fixes 2: dim transform, badge stretch, bag modal height, bag header close */
 #itemSheet{transform:none;top:0}
@@ -1321,10 +1062,14 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 .bag2Head .bagX{position:relative;flex:0 0 auto;width:44px;height:44px;border:0;background:none;color:#5a3d08;font-size:15px;font-weight:var(--sr-weight-hud);cursor:pointer;font-family:inherit}
 .bag2Head .bagX::before{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #c9932b;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e9b949 60%,#c9932b)}
 .bag2Head .bagX span{position:relative;z-index:1}
-@media (max-height:480px){.bag2Head{display:flex}#modal:has(.bag2){height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
+@media (max-height:480px){.bag2Head{display:flex}
+#modal:has(.bag2){height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
 #itemSheet{bottom:0}
-@media (max-height:480px){.bag2 .invGrid{grid-template-columns:repeat(10,minmax(0,68px))}}
-@media (min-height:481px){#modal:has(.bag2){height:calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
+@media (max-height:480px){.bag2 .invGrid{grid-template-columns:repeat(10,minmax(0,68px))}
+}
+@media (min-height:481px){#modal:has(.bag2){height:calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
 /* BAG-R134-01/02: popup close legacy ID isolation + bag modal offset/bottom gap.
    Scoped to the bag popup/modal only; header close and other modals unchanged. */
 .popcard #itemSheetClose{position:relative;right:auto;top:auto;left:auto;margin:0;z-index:auto;
@@ -1342,65 +1087,22 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 .bag2{border-width:8px;border-image-width:8px;padding-bottom:0;gap:3px}
 .bag2Head{height:44px;box-sizing:border-box;padding:0 10px}
 .bag2 .battleNotice{display:none}
-@media (max-height:480px){
-  #modal:has(.bag2){top:calc(53.25px + env(safe-area-inset-top));bottom:calc(68px + env(safe-area-inset-bottom));
+@media (max-height:480px){#modal:has(.bag2){top:calc(53.25px + env(safe-area-inset-top));bottom:calc(68px + env(safe-area-inset-bottom));
     height:auto;max-height:none}
-  .bag2Head{padding:0 8px}
-  .bag2 .invGrid{grid-template-columns:repeat(10,minmax(0,52px))}
-  .bagGridWrap{padding:0 2px}
-  .bag2 .invCell .nm{min-height:2.2em;font-size:10px}
+.bag2Head{padding:0 8px}
+.bag2 .invGrid{grid-template-columns:repeat(10,minmax(0,52px))}
+.bagGridWrap{padding:0 2px}
+.bag2 .invCell .nm{min-height:2.2em;font-size:10px}
 }
 /* BTL-R134-01~06 battle HUD alignment candidate (no deploy).
    Geometry/text only: B art, HUD assets, combat logic, numbers, save unchanged. */
 /* 06-1 nameplate: name/Lv/power share one left baseline inside the curve,
    uniform vertical rhythm, Lv badge clear of the plate bottom edge. */
-
-
-.profileMeters{margin-top:3px;gap:5px}
-#lvBadge{height:19px}
-.meterStack{gap:3px}
-
 /* 06-4 region label safe padding aligned with minimap right edge */
-#topRight{right:calc(14px + env(safe-area-inset-right))}
-#regionLabel{max-width:min(168px,44vw);padding:2px 9px;white-space:nowrap}
 /* 02 left column: uniform 9px gaps, flee aligns with potion bottom.
    battleLeft bottom 92 + 46 + 9 + 46 = speed top 193; auto bottom 202. */
-#battleLeft{gap:9px}
-#autoHuntHud{bottom:calc(202px + env(safe-area-inset-bottom));padding:3px 7px}
-#autoHuntHud{word-break:keep-all}
 /* 01/03/06 skill buttons: colour icon chip, name always visible,
    cooldown = translucent overlay + number above icon only. */
-.skillBtn{gap:1px;padding:3px 1px 2px;justify-content:center}
-.skillBtn .ic{width:18px;height:18px;flex:0 0 18px;display:grid;place-items:center;
-  border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd4ff,#245b8f 78%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 1px 3px rgba(10,16,34,.45)}
-.skillBtn .ic svg{width:13px;height:13px;stroke:#fff8e6;stroke-width:2.2}
-#skill-basic .ic{background:radial-gradient(circle at 35% 30%,#ffd97a,#c97a1e 78%)}
-#skill-heal .ic{background:radial-gradient(circle at 35% 30%,#bff0d2,#2e7d4f 78%)}
-.skillBtn .nm{font-size:8.5px;line-height:1.12;white-space:nowrap;word-break:keep-all;letter-spacing:-.4px}
-.skillBtn .mp{font-size:8px;line-height:1.1}
-.skillBtn.onCooldown .nm,.skillBtn.onCooldown .mp{visibility:visible}
-.skillBtn .cd{inset:2px 2px auto 2px;height:20px;border-radius:999px;
-  background:rgba(16,24,48,.58);font-size:13px;line-height:1;z-index:3;
-  text-shadow:0 1px 3px #000;pointer-events:none}
-.skillBtn.onCooldown{filter:none}
-.skillBtn.onCooldown .ic{filter:grayscale(.35) brightness(.82)}
-/* 01 potion: icon on top, count pill below, no label over the bottle */
-.skillBtn.potionBtn{gap:1px;padding:3px 1px 2px}
-.skillBtn.potionBtn .ic{width:20px;height:20px;flex-basis:20px;background:none;box-shadow:none}
-.skillBtn.potionBtn .ic img{width:20px;height:20px;object-fit:contain;display:block}
-.skillBtn.potionBtn .nm{font-size:9px;line-height:1.05}
-.skillBtn.potionBtn .mp{font-size:9px;line-height:1.15;padding:0 5px;border-radius:999px;
-  background:rgba(30,42,74,.88);color:#ffe9b0;font-weight:var(--sr-weight-hud);white-space:nowrap}
-/* 05 attack order badges: smaller badge, no touching neighbours */
-.atbBadge{right:-3px;bottom:-3px;width:12px;height:12px;font-size:8.5px;border-width:1px}
-@
-@media (orientation:landscape) and (max-height:500px){
-  #battleLeft{gap:9px}
-  #battleBtns{gap:9px}
-  #autoHuntHud{bottom:calc(127px + env(safe-area-inset-bottom))}
-  #topRight{right:calc(14px + env(safe-area-inset-right))}
-}
 /* Loading failure state (existing behavior preserved): retry label class + #titleError message.
    Old title layout / animation rules removed — title design is the approved 468b2222 port (design-common-ui.css). */
 #titleStart.title-error{cursor:pointer}
@@ -1409,66 +1111,28 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
   background:rgba(60,18,10,.78);color:#ffe3c2;font-size:13px;font-weight:var(--sr-weight-hud);text-align:center;line-height:1.45}
 /* Real-device overlap fix: install prompt below top HUD; quest chip above POI labels */
 #installBtn{top:calc(146px + env(safe-area-inset-top));z-index:18;padding:3px}
-#interactBtn{bottom:calc(172px + env(safe-area-inset-bottom))}
 #installLabel{min-height:38px;height:38px;padding:0 12px;font-size:12.5px;border-radius:19px}
-#questChip{bottom:calc(112px + env(safe-area-inset-bottom))}
 #toast{bottom:calc(112px + env(safe-area-inset-bottom))}
-@media (orientation:landscape) and (max-height:500px){
-  #installBtn{top:calc(118px + env(safe-area-inset-top))}
-  #questChip{bottom:calc(92px + env(safe-area-inset-bottom))}
-  #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+@media (orientation:landscape) and (max-height:500px){#installBtn{top:calc(118px + env(safe-area-inset-top))}
+#toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 /* H03: combat power lives inside the profile HUD plate (no floating capsule). */
-#profileInfo{height:74px}
-
-
-@media (max-width:380px){}
-@media (orientation:landscape) and (max-height:500px){#profileInfo{height:70px}}
 /* PR22 real-device FAIL fix: edge margin guaranteed by common token.
    Auto-hunt circle was clipped at the left screen edge and its label
    overflowed the 46px circle; pin left/right HUD to --sr-battle-edge
    (8px + safe-area) and fit the label inside the circle. */
-:root{--sr-battle-edge:8px}
-#autoHuntHud{left:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-left)));
-  right:auto;margin:0;box-sizing:border-box;padding:0 2px;
-  font-size:10px;line-height:1.15;letter-spacing:-.5px;word-break:keep-all;overflow:visible}
-#battleLeft{left:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-left)))}
-#battleBtns{right:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-right)))}
-#profile{left:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-left)))}
-#topRight{right:max(var(--sr-battle-edge),calc(var(--sr-battle-edge) + env(safe-area-inset-right)))}
 /* PR22 profile name inside plate: smaller name, clear top/bottom inner margins */
-
-
-.profileMeters{margin-top:2px}
-
-@media (max-width:380px){}
 /* PR22 single authority: profile + attack-order (duplicates removed above).
    Common tokens only; execution build must be regenerated from this source. */
-.profileInner{position:relative;z-index:1;padding:9px 8px 3px 20px;color:#fff8e6}
-#heroName{color:#fff8e6;font-size:11px;font-weight:var(--sr-weight-hud);line-height:1.15;margin:0 0 1px 1px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
-.profileMeters{margin-top:2px}
-#lvBadge{height:17px}
-#power{position:static;display:block;margin:1px 0 0 1px;padding:0;border:0;background:none;box-shadow:none;font-size:10.5px;line-height:1.15;font-weight:var(--sr-weight-hud);color:#ffe9b0;white-space:nowrap;text-align:left}
-#atbTrack{position:relative;height:23px;margin-top:6px}
-#atbNext{font-size:9.5px;font-weight:var(--sr-weight-hud);color:var(--b-gold,#ffd97a);text-align:center;white-space:nowrap;overflow:hidden;margin-top:1px;line-height:1.15}
-@media (max-width:380px){.profileInner{padding:8px 8px 3px 19px}}
-
 /* ===== Structural authority block (PR #22 refactor) =====
    HUD left column is ONE relative flex layout: profile frame, then the
    attack-order panel directly below it. No fixed top coordinates for
    either; safe-area lives on the column only. Profile inner safe area
    keeps name/meters/power inside the frame art. */
-#hudLeft{position:fixed;z-index:10;top:calc(var(--sr-hud-edge) + env(safe-area-inset-top));left:calc(var(--sr-hud-edge) + env(safe-area-inset-left));display:flex;flex-direction:column;align-items:flex-start;gap:var(--sr-hud-gap);pointer-events:none}
-body #hudLeft>#profile{position:relative;top:auto;left:auto}
-body #hudLeft>#atbWrap{position:relative;top:auto;left:auto;display:none;width:var(--sr-atb-w)}
-body.in-battle #hudLeft>#atbWrap{display:block}
-#profileInfo .profileInner{padding:var(--sr-hud-safe-y) var(--sr-hud-safe-x) var(--sr-hud-safe-y) calc(var(--sr-hud-safe-x) + 2px);box-sizing:border-box}
-#heroName{font-size:var(--sr-profile-name-size);font-weight:var(--sr-weight-hud);max-width:100%}
 /* White-box guard: B-asset placeholders stay invisible until the real
    art is applied and decoded (applyBAssetDom adds .b-loaded). */
 img[data-b-asset]:not(.b-loaded){opacity:0}
 img[data-b-asset].b-loaded{opacity:1;transition:opacity .15s}
-
 /* PR #18 staff/bow display-fit (transparent margins): original PNG bytes
    unchanged, rendering scale only, no slot clipping (PR18 scale QA). */
 .bAssetIcon--staff{transform:scale(1.15)}

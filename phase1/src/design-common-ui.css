@@ -712,3 +712,127 @@
   .sr-ui .character-modal .doll-slot{min-height:49px;grid-template-rows:11px 38px}
   .sr-ui .character-modal .doll-slot .slot{width:38px;height:38px}
 }
+
+/* ==========================================================================
+   Stage 2 — 승인 468b2222 HUD·하단 메뉴·공통 모달을 실제 게임 DOM 에 연결.
+   위 승인 규칙(.sr-ui 스코프: 토큰·컴포넌트·@media)은 값·조건 변경 없이 그대로
+   두고, 실제 게임 고유 요소(#shell·#modal·#atbTrack·스킬 버튼·본문 버튼)만
+   승인 컴포넌트 위에 얇게 연결한다. 3단계 본문 패널(가방 bag2·캐릭터 heroG3·
+   지도 mapWrap·출석 att*)은 위에서 보호했고 이 블록에서도 건드리지 않는다.
+   ========================================================================== */
+
+/* 승인 루트를 viewport 고정 오버레이로 (max-width 540 / height 100dvh / margin auto 유지) */
+#shell{position:fixed;inset:0;z-index:20;background:transparent;pointer-events:none}
+body.title-on #shell{display:none}
+#shell .hud,#shell .mini-map,#shell .region,#shell .quick-left,#shell .quick-right,#shell .objective,
+#shell .atb,#shell #interactBtn,#shell .nav,#shell > .modal{pointer-events:auto}
+#shell .field-shade{pointer-events:none}
+.sr-ui .mini-map{padding:0}
+.sr-ui .mini-map canvas{width:100%;height:100%;display:block;border-radius:50%}
+.sr-ui .region{text-align:center}
+.sr-ui .objective{white-space:normal;word-break:keep-all}
+
+/* 필드/전투 전환: 승인 fieldTools·battleTools 구조 그대로 */
+.sr-ui .quick-right #battleBtns{display:none}
+body.in-battle .sr-ui .quick-right #battleBtns{display:flex;flex-direction:column;align-items:center;gap:6px}
+body:not(.in-battle) .sr-ui .battle-only{display:none}
+body.in-battle .sr-ui #idleRewardBtn{display:none}
+@media(orientation:landscape){body.in-battle .sr-ui .quick-right #battleBtns{flex-direction:row;gap:4px}}
+body.in-battle .sr-ui #questChip{display:none}
+.sr-ui .atb{display:none}
+body.in-battle .sr-ui .atb{display:block}
+.sr-ui .atb b{display:block;font-size:11px;font-weight:800;line-height:15px}
+.sr-ui #atbTrack{position:relative;height:25px;margin:3px 2px}
+.sr-ui #atbTrack .atbUnit{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.sr-ui #atbTrack .atbUnit.next{transform:translate(-50%,-50%)}
+.sr-ui #atbTrack .atbIcon{border:1.5px solid #eac368;background:#435373;border-radius:50%;object-fit:cover;object-position:top}
+.sr-ui #atbTrack .atbIcon.foe{border-color:#ffb3a3}
+.sr-ui #atbTrack .atbBadge{right:-5px!important;bottom:-5px!important;width:12px;height:12px;font-size:8px;background:#274b8f;border:1px solid #ffe9b0;color:#fff;border-radius:50%}
+.sr-ui #atbTrack .atbUnit.next .atbIcon{border-color:#ffd93d;box-shadow:0 0 10px #ffd93d;transform:scale(1.18)}
+.sr-ui #atbTrack .atbUnit.next .atbBadge{background:#e8a33d;color:#3a2c14}
+.sr-ui #atbTrack .atbUnit.next:before{color:#ffd93d}
+.sr-ui .atb .next{display:block;min-height:15px}
+
+/* 전투 액션 버튼: 승인 .round 위에 게임 아이콘·이름·MP·쿨다운 */
+.sr-ui .round.skillBtn{gap:0}
+.sr-ui .round.skillBtn .ic{display:grid;place-items:center;width:18px;height:18px;flex:none}
+.sr-ui .round.skillBtn .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr-ui .round.skillBtn .ic .skillPng{width:18px;height:18px;object-fit:contain;display:block;border-radius:50%}
+.sr-ui .round.skillBtn .nm{max-width:100%;font-size:8.5px;line-height:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.25px}
+.sr-ui .round.skillBtn .mp-cost{display:block;flex:none}
+.sr-ui .round.skillBtn .cd{position:absolute;inset:2px;z-index:3;display:none;align-items:center;justify-content:center;border-radius:50%;background:rgba(16,24,48,.72);color:#ffe9b0;font-size:12px;font-weight:800;text-shadow:0 1px 3px #000}
+.sr-ui .round.skillBtn.queued{box-shadow:0 0 0 2px #7dff9a}
+.sr-ui .round.skillBtn.onCooldown .ic{filter:grayscale(.35) brightness(.82)}
+.sr-ui .round.skillBtn.noMp .mp-cost{color:#a01c10}
+.sr-ui .round.potionBtn .ic{width:18px;height:18px}
+.sr-ui .round.potionBtn .ic img{width:18px;height:18px;object-fit:contain;display:block}
+.sr-ui .round.potionBtn .mp-cost{color:#203c60}
+
+/* 상호작용 버튼(대화하기 등) — 승인 primary 버튼 패턴, 퀘스트 바 위 중앙 */
+.sr-ui #interactBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--sr-ui-nav) + 76px + env(safe-area-inset-bottom));z-index:6;display:none}
+.sr-ui #interactBtn .bigBtn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:44px;height:44px;padding:3px 16px;border:0;border-radius:12px;background:none;box-shadow:none;color:#543709;font-size:14px;font-weight:800;line-height:18px;text-shadow:none;white-space:nowrap}
+.sr-ui #interactBtn .bigBtn::before{content:"";position:absolute;z-index:-1;inset:5px 0;border:1.4px solid #ab7824;border-radius:12px;background:linear-gradient(#ffdf87,#edaf36);box-shadow:inset 0 1px 0 #ffefa6}
+/* HOLD 844×390: 플레이어 이름표·HP 바와 겹칠 때만 JS(placeInteractBtn)가 클래스를 붙여
+   같은 높이에서 퀘스트 바 우/좌 끝(63px)에 맞춰 비킨다. 세로 배치·승인 버튼 모양은 그대로. */
+.sr-ui #interactBtn.avoid-plate{left:auto;right:63px;transform:none}
+.sr-ui #interactBtn.avoid-plate-left{left:63px;right:auto;transform:none}
+body.in-battle .sr-ui #interactBtn{display:none!important}
+
+/* 공통 모달 셸: 승인 .modal/.mhead/.close/.body (+ 게임 dialog·지도 변형) */
+#shell>.modal{display:none}
+.sr-ui .modal{font-weight:var(--sr-weight-body)}
+.sr-ui .mhead .head-icon[hidden]{display:none}
+#shell>.modal.modal-dialog{top:50%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-50%);width:min(364px,calc(100% - 28px));height:auto;max-height:calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#shell>.modal.modal-dialog>.body{flex:none}
+.sr-ui .modal.challenge-modal>.body{gap:4px}
+
+/* 대화 시트·장비 상세 시트도 승인 루트 안에서 absolute 로 */
+.sr-ui .sheet{position:absolute}
+.sr-ui #itemSheet{pointer-events:auto}
+
+/* P1 회귀(가방 하단 3버튼 잘림 수정): .bag2 가 목록 높이만큼 커져 모달 밖으로 넘치지 않고
+   남은 높이를 그대로 채우게 한다 — 목록(#bagGridWrap)만 내부 스크롤, 하단 3버튼(.bagAutoRow)은
+   flex:0 0 auto 로 모달 안쪽 한 줄에 항상 표시된다. (.sr-ui .body>*{flex-shrink:0} 보다 우선) */
+.sr-ui #modalBody>.bag2{flex:1 1 0;min-height:0;overflow:hidden}
+/* 아이템 상세 오버레이(#itemSheet)는 가방 하단 3버튼 줄 위 영역만 덮는다
+   (하단·bottom 은 fitItemSheetToBagRow 가 .bagAutoRow 상단에 맞춰 설정). */
+#shell>#itemSheet{overflow:hidden}
+#shell>#itemSheet>.popcard{max-height:100%}
+/* 가로 소형(높이 ≤480): 세트 상세가 목록을 다 먹지 않도록 높이를 줄인다. */
+@media (max-height:480px){.sr-ui .bag2 .setDetail{max-height:36px}}
+
+/* 승인 공통 버튼·탭 패턴 (hit 44 / 표면 32, 비활성, 활성 탭 네이비+금테) —
+   게임 본문 버튼 클래스(.bigBtn/.equipBtn/.tabBtn/.sortBtn)에 그대로 적용 */
+.sr-ui #modalBody .bigBtn,.sr-ui #modalBody .equipBtn,.sr-ui #modalBody .sortBtn,.sr-ui #modalBody .tabBtn,
+.sr-ui #dialogue .bigBtn,.sr-ui #itemSheet .equipBtn,.sr-ui #itemSheet .bigBtn{
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:var(--sr-control-hit);min-width:var(--sr-control-hit);padding:3px 6px;
+  border:0;border-radius:0;background:none;box-shadow:none;text-shadow:none;
+  color:#5b421c;font-size:var(--sr-ui-font-button);font-weight:750;line-height:13px;
+  text-align:center;word-break:keep-all;overflow-wrap:anywhere;white-space:normal}
+.sr-ui #modalBody .bigBtn::before,.sr-ui #modalBody .equipBtn::before,.sr-ui #modalBody .sortBtn::before,.sr-ui #modalBody .tabBtn::before,
+.sr-ui #dialogue .bigBtn::before,.sr-ui #itemSheet .equipBtn::before,.sr-ui #itemSheet .bigBtn::before{
+  content:"";position:absolute;z-index:-1;inset:var(--sr-control-inset) 2px;pointer-events:none;
+  border:1.4px solid #b7974f;border-radius:var(--sr-control-radius);
+  background:linear-gradient(#fffaf0,#efdfb6);box-shadow:inset 0 1px 0 #fff}
+.sr-ui #modalBody .bigBtn,.sr-ui #dialogue .bigBtn,.sr-ui #itemSheet .bigBtn{color:#543709;font-weight:800}
+.sr-ui #modalBody .bigBtn::before,.sr-ui #dialogue .bigBtn::before,.sr-ui #itemSheet .bigBtn::before{
+  background:linear-gradient(#ffdf87,#edaf36);border-color:#ab7824;box-shadow:inset 0 1px 0 #ffefa6}
+.sr-ui #modalBody .equipBtn.gold::before,.sr-ui #modalBody .sortBtn.on::before{background:linear-gradient(#ffdf87,#edaf36);border-color:#ab7824;box-shadow:inset 0 1px 0 #ffefa6}
+.sr-ui #modalBody .equipBtn.active,.sr-ui #modalBody .equipBtn[aria-pressed="true"],.sr-ui #modalBody .sortBtn.on{color:#543709}
+.sr-ui #modalBody .equipBtn.dangerBtn,.sr-ui #modalBody .bigBtn.dangerBtn{background:none!important;border:0!important;color:#fff}
+.sr-ui #modalBody .equipBtn.dangerBtn::before,.sr-ui #modalBody .bigBtn.dangerBtn::before{background:linear-gradient(#c85e4d,#a33b32);border-color:#8c302b;box-shadow:none}
+.sr-ui #modalBody .equipBtn[data-aimode],.sr-ui #modalBody .equipBtn[data-recruit],.sr-ui #modalBody .equipBtn.setBtn{min-width:72px;padding:3px 10px;border-radius:var(--sr-control-radius)}
+.sr-ui #modalBody .bigBtn:disabled,.sr-ui #modalBody .equipBtn:disabled,.sr-ui #modalBody .sortBtn:disabled,.sr-ui #modalBody .tabBtn:disabled,
+.sr-ui #itemSheet .equipBtn:disabled,.sr-ui #itemSheet .bigBtn:disabled{opacity:.52;filter:grayscale(.35);cursor:default}
+.sr-ui #modalBody .tabs{display:flex;gap:4px;flex:none;min-width:0;margin:0;padding:0}
+.sr-ui #modalBody .tabs .tabBtn{flex:1;min-width:0;padding:4px 3px}
+.sr-ui #modalBody .tabBtn.active{color:#fff6da}
+.sr-ui #modalBody .tabBtn.active::before{background:linear-gradient(#344b75,#20304f);border-color:#c29c4b;box-shadow:none}
+
+/* 3단계 본문 보존 가드: 승인 일반 프리미티브(.card/.stat/.row)가 캐릭터 패널
+   (heroG3, character-g3.css)의 본문 스타일을 덮지 않게 원래 값을 고정한다. */
+.sr-ui .heroG3 .card{background:rgba(255,250,235,.72);border:1.5px solid rgba(138,109,47,.35);border-radius:12px;padding:7px 8px}
+.sr-ui .heroG3 .stat{min-width:0;background:rgba(255,250,235,.72);border:1.5px solid rgba(138,109,47,.35);border-radius:10px;padding:3px 8px}
+.sr-ui .heroG3 .row{gap:8px}
+.sr-ui #modalBody .row{flex-wrap:wrap;justify-content:center;gap:6px}

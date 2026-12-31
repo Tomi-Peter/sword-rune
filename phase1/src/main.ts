@@ -42,6 +42,10 @@ import bgField from '../../assets/bg-field-hd.webp?url';
 // Stage 1: approved title logo (468b2222 title/sword-rune-logo.webp, sha256 3604a37f…d520, 111,868 bytes).
 // Raw bytes are bundled as an emitted asset (?url) and assigned to #titleLogo at module load below.
 import titleLogoApproved from './assets/title-logo-approved.webp?url';
+// Stage 2: approved nav character icon (468b2222 bag-icon/helmet_steel_round.webp,
+// sha256 8b5bdb99…d348, 30,026 bytes) — exact approved bytes, bundled so the
+// entry gate does not wait for the core (bag) pack.
+import navCharacterApproved from './assets/nav-character-approved.webp?url';
 import { skillAtlas } from './skill-atlas';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
 import bgDesert from '../../assets/bg-desert-crop-hd.webp?url';
@@ -214,6 +218,8 @@ import propChestMoon from '../../assets/prop-chest-moon.webp?url';
     titleBg: bgField, titleHero: heroKnight,
     titleLighthouse: objLighthouse, titleSomi: compSomi,
     titleLogo: titleLogoApproved,
+    navHeroIcon: navCharacterApproved,
+    idleRewardIcon: propChestMoon,
   };
   for (const [id, url] of Object.entries(art)) {
     const img = document.getElementById(id) as HTMLImageElement | null;
@@ -566,15 +572,16 @@ interface Poi {
   kind: 'monster' | 'boss' | 'npc' | 'chest' | 'statue' | 'lighthouse' | 'portal' | 'event' | 'gather' | 'dungeon';
   id?: string; regionId?: RegionId; elite?: boolean; npcName?: string; affixes?: AffixId[];
   x: number; y: number; monsterId?: string; count?: number;
-  sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text;
+  sprite: Phaser.GameObjects.Sprite; label: NamePlate | Phaser.GameObjects.Text;
   shadow?: Phaser.GameObjects.Ellipse;
-  alive: boolean; respawnAt: number; cooldownUntil: number;
+  alive: boolean; respawnAt: number; cooldownUntil: number; labelBaseY?: number;
 }
 interface Ally {
   id: string; name: string; role: string; hp: number; maxHp: number; atk: number; def: number;
   spd: number; gauge: number; acts: number; dead: boolean;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
-  nameText: Phaser.GameObjects.Text; homeX: number; homeY: number;
+  nameText: NamePlate; homeX: number; homeY: number;
+  baseX?: number; baseY?: number;
   shadow: Phaser.GameObjects.Ellipse;
 }
 interface Foe {
@@ -582,7 +589,8 @@ interface Foe {
   shield?: number; affixes?: AffixId[]; dmgTakenMult?: number; phaseIdx?: number;
   phaseAtkMult?: number; phaseSpdMult?: number; summoned?: boolean; firstStruck?: boolean;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
-  name: Phaser.GameObjects.Text; homeX: number; homeY: number; dead: boolean; labelDy?: number;
+  name: NamePlate; homeX: number; homeY: number; dead: boolean; labelDy?: number; labelLx?: number;
+  baseX?: number; baseY?: number;
   shadow?: Phaser.GameObjects.Ellipse;
 }
 
@@ -640,6 +648,68 @@ const CHAR_KEYS = new Set(['foe-slime','foe-shroom','foe-wolf','foe-goblin','foe
 // falls back to the legacy -b sprite so the screen never breaks.
 const SPRITE_FALLBACK: Record<string, string> = { 'foe-moon-hound': 'foe-wolf-b', 'foe-citadel-knight': 'foe-skeleton-b', 'foe-silver-statue': 'boss-golem-b', 'foe-moon-weaver': 'foe-plant-b', 'boss-lunar-sovereign': 'boss-lich', 'foe-coral-beast': 'foe-plant-b', 'foe-star-jelly': 'foe-slime-b', 'foe-trench-crab': 'foe-goblin-b', 'foe-star-shark': 'foe-wolf-b', 'foe-trench-guide': 'foe-skeleton-b', 'boss-trench-nahar': 'boss-abyss-b', 'foe-desert-bandit': 'foe-goblin-b', 'foe-desert-sand-spirit': 'foe-shroom-b', 'foe-desert-mummy': 'foe-skeleton-b', 'foe-desert-scorpion': 'foe-wolf-b', 'foe-desert-scarab': 'foe-plant-b', 'boss-dune-lich': 'boss-sand-lich-b', 'foe-frost-fox': 'foe-wolf-b', 'foe-blizzard-wisp': 'foe-goblin-b', 'foe-snow-yeti': 'foe-skeleton-b', 'foe-glacier-bat': 'foe-shroom-b', 'foe-icicle-golem': 'foe-plant-b', 'boss-frost-giant': 'boss-ice-golem-b', 'foe-chain-knight': 'foe-skeleton-b', 'foe-bat-swarm': 'foe-shroom-b', 'foe-abyss-gargoyle': 'foe-goblin-b', 'foe-shadow-mage': 'foe-wolf-b', 'foe-abyss-leech': 'foe-slime-b', 'foe-gaze-horror': 'foe-plant-b', 'boss-abyss-lord': 'boss-abyss-b', 'foe-canyon-lizard': 'foe-goblin-b', 'foe-stone-golem': 'foe-shroom-b', 'foe-rock-harpy': 'foe-skeleton-b', 'foe-canyon-hawk': 'foe-wolf-b', 'foe-canyon-ibex': 'foe-slime-b', 'foe-magma-beetle': 'foe-plant-b', 'boss-canyon-titan': 'boss-golem-b', 'foe-armor-wraith': 'foe-skeleton-b', 'foe-ghost-butler': 'foe-shroom-b', 'foe-raven-knight': 'foe-goblin-b', 'foe-phantom-hound': 'foe-wolf-b', 'foe-candle-wisp': 'foe-slime-b', 'foe-broken-bell': 'foe-plant-b', 'foe-dusk-idol': 'boss-ent-b', 'boss-ruins-lord': 'boss-lich', 'foe-zodiac-lion': 'foe-skeleton-b', 'foe-star-wisp': 'foe-shroom-b', 'foe-sky-griffin': 'foe-goblin-b', 'foe-meteor-elemental': 'foe-wolf-b', 'foe-sky-whale': 'foe-slime-b', 'foe-crystal-wyvern': 'foe-plant-b', 'foe-constellation-keeper': 'boss-ent-b', 'foe-crystal-golem': 'boss-golem-b', 'boss-star-warden': 'boss-abyss-b', 'foe-meadow-fox': 'foe-wolf-b', 'foe-fog-owl': 'foe-wolf-b', 'foe-dune-jackal': 'foe-wolf-b', 'foe-snow-hare': 'foe-wolf-b', 'foe-abyss-moth': 'foe-wolf-b', 'foe-canyon-goat': 'foe-wolf-b', 'foe-ruins-cat': 'foe-wolf-b', 'foe-plateau-deer': 'foe-wolf-b', 'foe-moon-moth': 'foe-wolf-b', 'foe-trench-octopus': 'foe-wolf-b', 'foe-forge-salamander': 'foe-wolf-b', 'foe-storm-rabbit': 'foe-wolf-b', 'foe-temple-serpent': 'foe-wolf-b' };
 
+// 2단계(승인 468b2222) 이름표·HP 바 기준 — preview.html .actor .name / .hp 와 동일 값:
+// .name 11px/800 #fff8ed, bg rgba(36,49,68,.851), padding 2px 6px, border 1px rgba(183,162,117,.396), radius 4px, nowrap
+// .hp 58×5(적 94×5), bg #3b4a38, fill #39d28c(적 #f0715a), radius 3px, 이름표 아래 gap 2px
+const PLATE = {
+  font: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif',
+  padX: 6, padY: 2, radius: 4, border: 1,
+  fill: 0x243144, fillAlpha: 0.851, line: 0xb7a275, lineAlpha: 0.396,
+  hpH: 5, hpRadius: 3, hpBg: 0x3b4a38, hpHero: 0x39d28c, hpFoe: 0xf0715a,
+  hpW: 58, hpFoeW: 94, gap: 2,
+};
+class NamePlate extends Phaser.GameObjects.Container {
+  readonly isNamePlate = true; // 빌드 minify 후에도 QA/레이아웃에서 종류 판별용
+  private labelText: Phaser.GameObjects.Text;
+  private plateBg: Phaser.GameObjects.Graphics;
+  private plateK = 0;
+  constructor(scene: Phaser.Scene, x: number, y: number, text: string) {
+    super(scene, x, y);
+    this.plateBg = new Phaser.GameObjects.Graphics(scene);
+    this.labelText = new Phaser.GameObjects.Text(scene, 0, 0, text, {
+      fontFamily: PLATE.font, fontSize: '11px', fontStyle: '800', color: '#fff8ed',
+    });
+    this.labelText.setOrigin(0.5, 0);
+    this.add([this.plateBg, this.labelText]);
+    if (scene.children) scene.add.existing(this);
+    this.relayout();
+  }
+  get text(): string { return this.labelText.text; }
+  setText(t: string): this {
+    if (this.labelText.text !== t) { this.labelText.setText(t); this.relayout(); }
+    return this;
+  }
+  // 게임 캔버스는 논리 390px 폭을 FIT 스케일로 그린다 — 승인 시안의 CSS px 값(11px 폰트, 15.4px 줄높이,
+  // padding 2/6, border 1, radius 4)을 논리 단위로 환산(k = 논리px / CSS px)해 화면에서 1:1 크기로 보이게 한다.
+  private cssK(): number {
+    const sc = this.scene;
+    const canvas = sc?.game?.canvas as HTMLCanvasElement | undefined;
+    const cw = canvas?.clientWidth || 0;
+    if (sc && cw > 0 && sc.scale.width > 0) return sc.scale.width / cw;
+    const ds = sc?.scale?.displayScale?.x;
+    return ds && ds > 0 ? 1 / ds : 1;
+  }
+  relayout(): void {
+    const k = this.cssK();
+    if (Math.abs(this.plateK - k) > 0.001) {
+      this.plateK = k;
+      this.labelText.setFontSize(Math.round(11 * k * 100) / 100);
+    }
+    const tw = Math.ceil(this.labelText.width), th = Math.ceil(this.labelText.height);
+    const padX = PLATE.padX * k, padY = PLATE.padY * k, bd = PLATE.border * k, radius = PLATE.radius * k;
+    const lineH = Math.max(th, 15.4 * k); // 승인 .name line-height(1.4 × 11px) = 15.4 CSS px
+    const w = tw + (padX + bd) * 2;
+    const h = lineH + (padY + bd) * 2;
+    const g = this.plateBg;
+    g.clear();
+    g.fillStyle(PLATE.fill, PLATE.fillAlpha);
+    g.fillRoundedRect(-w / 2, 0, w, h, radius);
+    g.lineStyle(bd, PLATE.line, PLATE.lineAlpha);
+    g.strokeRoundedRect(-w / 2 + bd / 2, bd / 2, w - bd, h - bd, radius);
+    this.labelText.setPosition(0, (h - th) / 2);
+    this.setSize(w, h);
+  }
+}
 class GameScene extends Phaser.Scene {
   save!: SaveState;
   hero!: Phaser.GameObjects.Container;
@@ -670,6 +740,8 @@ class GameScene extends Phaser.Scene {
   queuedSkill: string | null = null;
   autoBattle = true;
   heroBar: Phaser.GameObjects.Graphics | null = null;
+  heroName: NamePlate | null = null;
+  fieldUiTimer = 0;
   fadedDecor: Phaser.GameObjects.Image[] = [];
   battleSpeed = 1;
   battlePoi: Poi | null = null;
@@ -698,7 +770,7 @@ class GameScene extends Phaser.Scene {
   hitStopTimer: number | null = null;
   // Phase 5 online
   online!: OnlineClient;
-  remoteSprites = new Map<string, { img: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; tx: number; ty: number }>();
+  remoteSprites = new Map<string, { img: Phaser.GameObjects.Sprite; label: NamePlate; tx: number; ty: number }>();
   onlineTimer = 0; onlineMoveTimer = 0;
   isSaveLeader = true; leaderRetryTimer = 0;
   heroTab: 'stats'|'class'|'skill' = 'stats'; skillSel: string | null = null; openNav: string | null = null; bagFilter: string = 'all'; bagSort: string = 'score'; questTab: string = 'main';
@@ -1584,6 +1656,67 @@ class GameScene extends Phaser.Scene {
       color, stroke: '#1c2b1c', strokeThickness: 4,
     }).setOrigin(0.5, 0).setDepth(y + 500);
   }
+  relayoutNamePlates(): void {
+    this.heroName?.relayout();
+    for (const p of this.pois) if (p.label instanceof NamePlate) p.label.relayout();
+    for (const f of this.foes) f.name?.relayout();
+    for (const a of this.allies) a.nameText?.relayout();
+    for (const r of this.remoteSprites.values()) r.label?.relayout();
+  }
+  addNamePlate(x: number, y: number, text: string, depth?: number): NamePlate {
+    const p = new NamePlate(this, x, y, text);
+    p.setDepth(depth ?? (y + 500));
+    return p;
+  }
+  // 승인 #field/#battle 모두 플레이어 HP 바(.actor.player .hp 58×5 green)를 표시한다.
+  drawHeroHpBar(): void {
+    if (!this.heroBar) return;
+    const st = this.stats();
+    const top = 6 + (this.heroName?.height ?? 21) + PLATE.gap * this.cssK();
+    this.heroBar.clear();
+    this.drawHpBar(this.heroBar, 0, top, PLATE.hpW, this.save.hp / st.maxHp, PLATE.hpHero);
+  }
+  // HOLD 844×390: 상호작용 버튼("리아와 대화하기")이 플레이어 이름표·HP 바와 겹치면
+  // (가로 소형 화면) 같은 높이에서 안전한 좌/우 위치로 비킨다 — 이름표·HP 바는 그대로.
+  heroPlateCssBox(): { x: number; y: number; w: number; h: number } | null {
+    if (!this.heroName) return null;
+    const view = this.cameras.main.worldView;
+    if (!view.width || !window.innerWidth || !window.innerHeight) return null;
+    const sx = window.innerWidth / view.width, sy = window.innerHeight / view.height;
+    const k = this.cssK();
+    const w = Math.max(this.heroName.width, PLATE.hpW * k);
+    const h = this.heroName.height + (PLATE.gap + PLATE.hpH) * k;
+    return { x: (this.hero.x - w / 2 - view.x) * sx, y: (this.hero.y + 6 - view.y) * sy, w: w * sx, h: h * sy };
+  }
+  placeInteractBtn(btn: HTMLElement): void {
+    btn.classList.remove('avoid-plate', 'avoid-plate-left');
+    const p = this.heroPlateCssBox();
+    if (!p) return;
+    const hit = (r: DOMRect) => r.left < p.x + p.w && r.right > p.x && r.top < p.y + p.h && r.bottom > p.y;
+    if (!hit(btn.getBoundingClientRect())) return;
+    btn.classList.add('avoid-plate');
+    if (!hit(btn.getBoundingClientRect())) return;
+    btn.classList.remove('avoid-plate');
+    btn.classList.add('avoid-plate-left');
+    if (!hit(btn.getBoundingClientRect())) return;
+    btn.classList.remove('avoid-plate-left');
+  }
+  // 승인 .actor .hp 와 동일: 트랙 #3b4a38 5px radius 3, 채움 색만 캐릭터/적 구분.
+  cssK(): number {
+    const canvas = this.game?.canvas as HTMLCanvasElement | undefined;
+    const cw = canvas?.clientWidth || 0;
+    return cw > 0 && this.scale.width > 0 ? this.scale.width / cw : 1;
+  }
+  drawHpBar(g: Phaser.GameObjects.Graphics, cx: number, top: number, bwCss: number, ratio: number, fill: number): void {
+    const k = this.cssK();
+    const bw = bwCss * k, h = PLATE.hpH * k, rad = PLATE.hpRadius * k;
+    const r = Math.max(0, Math.min(1, ratio));
+    g.fillStyle(PLATE.hpBg, 1); g.fillRoundedRect(cx - bw / 2, top, bw, h, rad);
+    if (r > 0) {
+      const fw = bw * r;
+      g.fillStyle(fill, 1); g.fillRoundedRect(cx - bw / 2, top, fw, h, Math.min(rad, fw / 2));
+    }
+  }
   addPoi(kind: Poi['kind'], x: number, y: number, spriteKey: string, h: number,
          label: string, monsterId?: string, count = 1,
          opts: { id?: string; elite?: boolean; npcName?: string; tint?: number; affixes?: AffixId[] } = {}): Poi {
@@ -1605,13 +1738,12 @@ class GameScene extends Phaser.Scene {
     // sprite height h*0.88) so they never overlap the hero standing at
     // the feet; other POI labels stay below the object.
     const lblY = kind === 'monster' || kind === 'boss' ? y - Math.round(h * 0.88) - 28 : y + 4;
-    const lbl = this.addLabel(x, lblY, label, kind === 'monster' || kind === 'boss' ? '#ffb3a3' : '#ffe9b0');
-    if (kind === 'monster' || kind === 'boss') {
-      lbl.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
-    }
+    // 승인 468b2222 .name 플레이트: NPC·몬스터·보스 이름표. 상호작용 오브젝트 라벨은 기존 라벨 유지.
+    const isPlate = kind === 'monster' || kind === 'boss' || kind === 'npc';
+    const lbl: Poi['label'] = isPlate ? this.addNamePlate(x, lblY, label) : this.addLabel(x, lblY, label, '#ffe9b0');
     const poi: Poi = { kind, x, y, monsterId, count, sprite, label: lbl, shadow: poiShadow, alive: true, respawnAt: 0,
       cooldownUntil: this.time.now + 4000, id: opts.id, elite: opts.elite, npcName: opts.npcName, affixes: opts.affixes,
-      regionId: regionAtY(y).id };
+      regionId: regionAtY(y).id, labelBaseY: lblY };
     this.pois.push(poi);
     return poi;
   }
@@ -1910,12 +2042,11 @@ class GameScene extends Phaser.Scene {
     // ---- hero ----
     const shadow = this.add.ellipse(0, 2, 44, 14, 0x000000, 0.3);
     this.heroSprite = this.makeChar(this.classDef().sprite, 0, 0, 70);
-    const name = this.add.text(0, 6, '토미', {
-      fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '16px', fontStyle: '600',
-      color: '#ffffff', stroke: '#1c2b1c', strokeThickness: 4,
-    }).setOrigin(0.5, 0);
+    const name = new NamePlate(this, 0, 6, '토미');
+    this.heroName = name;
     this.heroBar = this.add.graphics();
     this.hero = this.add.container(this.save.x, this.save.y, [shadow, this.heroSprite, name, this.heroBar]);
+    this.drawHeroHpBar();
     this.autoBattle = this.save.autoBattle ?? true;
     this.hero.setDepth(this.hero.y);
     this.pet = this.makeChar('comp-somi', this.save.x - 46, this.save.y + 8, 34,
@@ -1972,6 +2103,11 @@ class GameScene extends Phaser.Scene {
     this.scale.on('resize', () => {
       this.cameras.main.setViewport(0, 0, this.scale.width, this.scale.height);
       this.fitHeroName();
+      this.relayoutNamePlates();
+    });
+    window.addEventListener('resize', () => {
+      const sheet = document.getElementById('itemSheet');
+      if (sheet && sheet.classList.contains('open')) this.fitItemSheetToBagRow();
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { this.hiddenAt = Date.now(); this.persist(); return; }
@@ -2021,8 +2157,11 @@ class GameScene extends Phaser.Scene {
       const startBackground = () => {
         this.loadRegionEnemies(this.lastRegionId);
         const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
-        if (idle) idle(() => { void loadSkillIcons(); });
-        else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
+        const loadIconsAndRebuild = () => {
+          void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
+        };
+        if (idle) idle(loadIconsAndRebuild);
+        window.setTimeout(loadIconsAndRebuild, 1200); // idle 이 렌더 부하로 굶어도 승인 스킬 아이콘이 늦지 않게
         window.setTimeout(() => { void loadBAssetPack('core'); }, 8000); // menu packs: on-demand first, idle prefetch later
       };
       const w = window as unknown as { __srEntered?: boolean };
@@ -2044,7 +2183,7 @@ class GameScene extends Phaser.Scene {
     // with background downloads (31s at 4Mbps). Placeholders are
     // transparent (opacity:0), never white boxes.
     void loadHudLitePack().then(() => {
-      this.refreshPotionBtn(); this.refreshHud();
+      this.refreshPotionBtn(); this.refreshHud(); syncShellVars();
     });
     finishTitleReady();
     if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
@@ -2158,6 +2297,25 @@ class GameScene extends Phaser.Scene {
     const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
     if (reward.minutes < 5) { this.maybeOpenAttendance(); return; }
     this.attendanceQueued = true;
+    this.showIdleRewardDialog();
+  }
+  // Stage 2: right round HUD button (방치 보상) opens the same settlement
+  // dialog on demand. Same guards/token as the automatic path, so a second
+  // tap after claiming yields nothing (idleSince reset → 0분 누적).
+  openIdleReward(): void {
+    if (document.body.classList.contains('title-on')) return;
+    if (this.modalOpen()) { this.hideModal(); }
+    if ((this.save.pendingOfflineHunt || this.save.autoHunt) && this.offlinePendingMs >= 5 * 60000) {
+      this.showOfflineHuntSettlement();
+      return;
+    }
+    const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
+    if (reward.minutes < 5) { this.toast(`방치 보상은 5분부터 (현재 ${reward.minutes}분 누적)`); return; }
+    this.showIdleRewardDialog();
+  }
+  showIdleRewardDialog(): void {
+    const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
+    if (reward.minutes < 5) return;
     const hours = Math.floor(reward.minutes / 60), mins = reward.minutes % 60;
     this.showModal('방치 보상 정산', `
       <p>자리를 비운 동안 등대지기들이 초원을 지켰다.<br>
@@ -2166,7 +2324,7 @@ class GameScene extends Phaser.Scene {
         <span>골드 <b>+${reward.gold}</b></span><span>경험치 <b>+${reward.exp}</b></span>
         <span>룬 정수 <b>+${reward.essence}</b></span><span>레벨 <b>${this.save.level}</b></span>
       </div>
-      <div class="row"><button class="bigBtn" id="idleClaim">보상 받기</button></div>`, 'dialog');
+      <div class="row"><button class="btn primary" id="idleClaim">보상 받기</button></div>`, 'dialog');
     const claimToken = this.save.idleSince;
     $('idleClaim').onclick = () => {
       if (this.save.idleSince !== claimToken) { this.hideModal(); this.toast('이미 정산된 보상이다'); return; }
@@ -2511,6 +2669,7 @@ class GameScene extends Phaser.Scene {
       </div>
     </div>`;
     sheet.classList.add('open');
+    this.fitItemSheetToBagRow();
     sheet.onclick = (e) => { if (e.target === sheet) this.closeBagPopup(); };
     $('itemSheetClose').onclick = () => this.closeBagPopup();
     const use = document.getElementById('potionDetailUse');
@@ -2522,9 +2681,10 @@ class GameScene extends Phaser.Scene {
     const b = document.getElementById('potionBtn') as HTMLButtonElement | null; if (!b) return;
     const id = this.bestHpPotionId(); const def = consumableById(id)!;
     const cd = Math.max(0, Math.ceil((this.potionCooldownUntil - Date.now()) / 1000));
-    const pUrl = bPotionIconUrl(id);
-    const pIcon = pUrl.length > 200 ? `<img src="${pUrl}" data-b-asset="potion:${id}" alt="" draggable="false">` : this.potionIconSvg(id);
-    b.innerHTML = `<span class="ic potionQuickIc">${pIcon}</span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
+    const pData = bAssetData(`potion:${id}`);
+    const pIcon = pData ? `<img src="${pData}" data-b-asset="potion:${id}" alt="" draggable="false">` : this.potionIconSvg(id);
+    b.innerHTML = `<span class="ic potionQuickIc">${pIcon}</span><span class="nm">물약</span><span class="mp mp-cost">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
+    applyBAssetDom();
     const pImg = b.querySelector<HTMLImageElement>('.potionQuickIc img');
     if (pImg) pImg.onerror = () => { pImg.outerHTML = this.potionIconSvg(id); };
     b.disabled = this.potionCount(id) <= 0;
@@ -2540,15 +2700,9 @@ class GameScene extends Phaser.Scene {
     $('hpFill').style.clipPath = `inset(0 ${100 - hpPct}% 0 0)`;
     $('mpFill').style.clipPath = `inset(0 ${100 - mpPct}% 0 0)`;
     $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
-    // Currency icons are built once and never recreated: refreshHud used to
-    // rebuild innerHTML every call, destroying the decoded <img> nodes so
-    // the new ones sat at opacity:0 (no .b-loaded) until re-decode — the
-    // recurring gold/essence disappearance. Update amount text only.
-    const pill = $('goldPill');
-    if (!pill.querySelector('.curIc')) {
-      pill.innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" data-b-asset="hud-icon:gold_coin" alt=""><span id="goldAmt"></span></span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" data-b-asset="hud-icon:essence_gem" alt=""><span id="essenceAmt"></span></span>`;
-      applyBAssetDom();
-    }
+    // Stage 2: currency (.currency > .money ×2) is static markup with the
+    // approved hud-icon assets (data-b-asset → applyBAssetDom); only the
+    // amount text is updated so decoded <img> nodes are never recreated.
     $('goldAmt').textContent = this.save.gold.toLocaleString();
     $('essenceAmt').textContent = Math.floor(this.save.essence).toLocaleString();
     const q = this.save.quest;
@@ -2626,6 +2780,7 @@ class GameScene extends Phaser.Scene {
   // QA-032: 'panel' = full-height management menu, 'dialog' = short
   // content-height result/confirm popup (never full screen).
   showModal(title: string, html: string, kind: 'panel' | 'dialog' = 'panel'): void {
+    syncShellVars();
     this.clearAttendanceTimer();
     if (!['방치 보상 정산', '오프라인 자동사냥 정산', '매일 출석'].includes(title)) this.attendanceQueued = false;
     this.offlineSettlementOpen = false; // QA-042: only the settlement dialog sets this
@@ -2635,11 +2790,16 @@ class GameScene extends Phaser.Scene {
     const body = $('modalBody');
     const samePanel = kind === 'panel' && this.modalOpen() && $('modalTitle').textContent === title;
     const prevScroll = samePanel ? body.scrollTop : 0;
-    $('modal').classList.remove('mapModal');
+    const modal = $('modal');
+    modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'party-modal', 'quest-modal', 'settings-modal');
     $('modalTitle').textContent = title;
     $('modalHead').style.display = '';
+    const headIcon = document.getElementById('modalHeadIcon') as HTMLImageElement | null;
+    if (headIcon) {
+      const iconUrl = title === '도전' ? bHudIconUrl('nav_adventure') : '';
+      if (iconUrl) { headIcon.src = iconUrl; headIcon.hidden = false; } else { headIcon.hidden = true; headIcon.removeAttribute('src'); }
+    }
     body.innerHTML = html;
-    const modal = $('modal');
     modal.classList.toggle('modal-dialog', kind === 'dialog');
     modal.style.display = 'flex'; modal.classList.add('open'); // B-03 toast placement key
     body.scrollTop = prevScroll;
@@ -2667,8 +2827,7 @@ class GameScene extends Phaser.Scene {
     this.openNav = null;
     $('modal').style.display = 'none'; $('modal').classList.remove('open');
     this.hideItemSheet();
-    document.querySelectorAll('.navBtn').forEach(b =>
-      b.classList.toggle('active', (b as HTMLElement).dataset.nav === 'explore'));
+    document.querySelectorAll('.navBtn').forEach(b => b.classList.remove('active'));
     // QA-035: a battle result that waited behind this menu shows now.
     if (this.pendingResult && !this.inBattle) {
       const pending = this.pendingResult; this.pendingResult = null;
@@ -2684,7 +2843,18 @@ class GameScene extends Phaser.Scene {
   }
   hideItemSheet(): void {
     const sheet = document.getElementById('itemSheet');
-    if (sheet) { sheet.classList.remove('open'); sheet.innerHTML = ''; }
+    if (sheet) { sheet.classList.remove('open'); sheet.innerHTML = ''; sheet.style.bottom = ''; }
+  }
+  // P1(가방 하단 버튼 잘림): 아이템 상세 오버레이(#itemSheet)는 가방 하단 3버튼 줄(.bagAutoRow)을
+  // 덮지 않고 그 위 영역만 덮는다 — 상세가 열려 있어도 3버튼은 항상 보이고 누를 수 있다.
+  fitItemSheetToBagRow(): void {
+    const sheet = document.getElementById('itemSheet');
+    if (!sheet) return;
+    const row = document.querySelector('#modalBody .bag2 .bagAutoRow') as HTMLElement | null;
+    if (!row) { sheet.style.bottom = ''; return; }
+    const r = row.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    sheet.style.bottom = `${Math.max(0, Math.round(vh - r.top))}px`;
   }
   // QA-034 (정책 변경 2026-12-27): equipment/skill changes are allowed in
   // battle and apply immediately (stats are computed live); party/class/
@@ -2692,8 +2862,14 @@ class GameScene extends Phaser.Scene {
   syncAutoHuntHud(): void {
     this.autoBattle = this.save.autoBattle ?? true;
     const b = document.getElementById('autoHuntHud');
-    if (b) { b.textContent = `자동사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}`;
-      b.classList.toggle('on', this.save.autoHunt); b.setAttribute('aria-pressed', String(this.save.autoHunt)); }
+    if (b) {
+      const on = !!this.save.autoHunt;
+      const st = b.querySelector('.hud-auto-state');
+      if (st) st.textContent = on ? 'ON' : 'OFF';
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', `자동사냥 ${on ? 'ON' : 'OFF'}`);
+    }
   }
   toggleAutoHunt(): void {
     // B-01: auto-hunt (field) and battle auto are separate; turning
@@ -3122,12 +3298,13 @@ class GameScene extends Phaser.Scene {
         performance.mark('sr:entry-hud-ok');
         if (!ok) { setTitleError(); return; }
         const imgs = [...document.querySelectorAll<HTMLImageElement>(
-          '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
+          '#profile img[data-b-asset], #currency img[data-b-asset], #nav img')];
         await Promise.all(imgs.map(i => i.decode().catch(() => undefined)));
         performance.mark('sr:entry-decoded');
         const w = window as unknown as { __srEntered?: boolean };
         w.__srEntered = true;
         window.dispatchEvent(new Event('sr:entered'));
+        syncShellVars();
         sfx.ensure(); sfx.startBgm(); sfx.quest();
         title.classList.add('hide'); document.body.classList.remove('title-on');
         this.game.loop.wake();
@@ -3136,8 +3313,11 @@ class GameScene extends Phaser.Scene {
         window.setTimeout(() => this.checkIdleSettlement(), 650);
       };
     }
-    const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); }; }
+    const openMap = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); };
+    const mm = document.getElementById('minimapWrap'); if (mm) { mm.onclick = openMap; }
+    const rl = document.getElementById('regionLabel'); if (rl) rl.onclick = openMap;
     const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => { sfx.ensure(); this.toggleAutoHunt(); };
+    const idleBtn = document.getElementById('idleRewardBtn'); if (idleBtn) idleBtn.onclick = () => { sfx.ensure(); this.openIdleReward(); };
     this.syncAutoHuntHud();
     $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.closeModal(); };
     window.addEventListener('keydown', (e) => {
@@ -3152,10 +3332,10 @@ class GameScene extends Phaser.Scene {
       (btn as HTMLButtonElement).onclick = () => {
         sfx.ensure(); sfx.tone(520, 0.08, 'sine', 0.06);
         const nav = (btn as HTMLElement).dataset.nav;
-        if (nav !== 'explore' && this.openNav === nav && this.modalOpen()) { this.hideModal(); return; }
-        this.openNav = nav === 'explore' ? null : (nav ?? null);
+        if (this.openNav === nav && this.modalOpen()) { this.hideModal(); return; }
+        this.openNav = nav ?? null;
         document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b === btn));
-        if (nav === 'explore') this.hideModal();
+        if (nav === 'challenge') this.showChallengePanel();
         else if (nav === 'hero') this.showHeroPanel();
         else if (nav === 'bag') { void loadBAssetPack('core').then(() => applyBAssetDom()); this.showBagPanel(); }
         else if (nav === 'party') this.showPartyPanel();
@@ -3178,32 +3358,55 @@ class GameScene extends Phaser.Scene {
     this.rebuildSkillButtons();
   }
   rebuildSkillButtons(): void {
+    // Stage 2: approved round action buttons (.round / .round.potion) with
+    // .nm name, .mp-cost badge and the existing .cd cooldown overlay.
     const wrap = $('battleBtns');
     wrap.innerHTML = '';
     const basic = document.createElement('button');
-    basic.className = 'skillBtn'; basic.id = 'skill-basic';
-    basic.innerHTML = `<span class="ic">${this.skillIconSvg('basic')}</span><span class="nm">기본공격</span>`;
+    basic.type = 'button'; basic.className = 'round skillBtn'; basic.id = 'skill-basic';
+    basic.setAttribute('aria-label', '기본공격');
+    // 승인 468b2222 전투 시안: 기본 공격 = bag-icon/weapon_ice_sword.webp (원본 바이트, core 팩).
+    const basicIcon = bAssetData('bag-icon:weapon_ice_sword');
+    basic.innerHTML = `<span class="ic">${basicIcon
+      ? `<img class="skillPng" src="${basicIcon}" data-b-asset="bag-icon:weapon_ice_sword" alt="" draggable="false">`
+      : this.skillIconSvg('basic')}</span><span class="nm">기본공격</span>`;
     basic.onclick = () => this.queueSkill('basic');
     wrap.appendChild(basic);
     for (const sk of this.equippedSkills()) {
       const b = document.createElement('button');
-      b.className = 'skillBtn'; b.id = `skill-${sk.id}`;
+      b.type = 'button'; b.className = 'round skillBtn'; b.id = `skill-${sk.id}`;
+      b.setAttribute('aria-label', `${sk.name} MP ${sk.mp}`);
       const idx = SKILLS.filter(k => k.classId === this.save.classId).indexOf(sk);
       const png = this.skillIconPng('active', idx, sk.id);
-      b.innerHTML = `<span class="ic">${png ? `<img class="skillPng" src="${png}" alt="" draggable="false">` : this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
+      b.innerHTML = `<span class="ic">${png ? `<img class="skillPng" src="${png}" alt="" draggable="false">` : this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp mp-cost">MP ${sk.mp}</span><span class="cd"></span>`;
       b.onclick = () => this.queueSkill(sk.id);
       wrap.appendChild(b);
     }
     const pot = document.createElement('button');
-    pot.className = 'skillBtn potionBtn'; pot.id = 'potionBtn';
+    pot.type = 'button'; pot.className = 'round potion skillBtn potionBtn'; pot.id = 'potionBtn';
     pot.onclick = () => this.usePotion(this.bestHpPotionId());
     wrap.appendChild(pot);
     this.refreshPotionBtn();
+    // HOLD: img[data-b-asset] stays opacity:0 until applyBAssetDom() adds
+    // .b-loaded; the buttons above are fresh nodes, so run it after rebuild.
+    applyBAssetDom();
     // Perf: skill icons (1.34MB) never compete with title/HUD/entry;
     // they load at idle after entry (finishTitleReady) or on skill tab.
     const entered = (window as unknown as { __srEntered?: boolean }).__srEntered
       || document.getElementById('titleScreen')?.style.display === 'none';
     if (entered && !Object.keys(SKILL_ICON_DATA).length) void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
+    // 승인 전투 아이콘 원본(기본공격 weapon_ice_sword·물약 hpPotion)은 core(lite-menu) 팩에 있다.
+    // 아직 도착 전이면 위 SVG 대체로 표시되고, 팩이 오면 원본으로 다시 그린다.
+    if (!basicIcon || !bAssetData(`potion:${this.bestHpPotionId()}`)) this.ensureCoreBattleIcons();
+  }
+  coreBattleIconReq = false;
+  ensureCoreBattleIcons(): void {
+    if (this.coreBattleIconReq) return;
+    this.coreBattleIconReq = true;
+    void loadBAssetPack('core').then(() => {
+      this.coreBattleIconReq = false;
+      if (bAssetData('bag-icon:weapon_ice_sword')) { applyBAssetDom(); this.rebuildSkillButtons(); }
+    });
   }
   questTarget(): Poi | null {
     const q = this.save.quest;
@@ -3728,7 +3931,7 @@ class GameScene extends Phaser.Scene {
         }).join('');
       const px = Math.min(93, Math.max(7, (this.hero.x / WORLD_W) * 100)), py = Math.min(94, Math.max(6, ((this.hero.y - region.y0) / rh) * 100));
       const deg = (this.heroAngle * 180) / Math.PI + 90;
-      mapHtml = `<div class="mapWrap region" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
+      mapHtml = `<div class="mapWrap regMap" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
         <canvas id="regionMap" width="1560" height="${Math.round(1560 * rh / WORLD_W)}"></canvas>${markers}
         <span class="mapEntrance" style="left:${(region.entrance.x / WORLD_W) * 100}%;top:${((region.entrance.y - region.y0) / rh) * 100}%" aria-label="지역 입구">⌂</span>
         <span class="mapPlayer" style="left:${px}%;top:${py}%" aria-label="현재 위치">
@@ -3858,6 +4061,9 @@ class GameScene extends Phaser.Scene {
     });
     const eb = document.getElementById('endlessBtn');
     if (eb) eb.onclick = () => this.startDungeon(0, true);
+    this.bindEndgameButtons();
+  }
+  bindEndgameButtons(): void {
     const bind = (id: string, fn: () => void) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
     bind('towerBtn', () => this.startTower());
     bind('towerSweepBtn', () => this.sweepTower());
@@ -3865,6 +4071,53 @@ class GameScene extends Phaser.Scene {
     bind('bountyDailyBtn', () => this.startBounty('daily'));
     bind('bountyWeeklyBtn', () => this.startBounty('weekly'));
     bind('raidBtn', () => this.startRaid());
+  }
+  // Stage 2: 하단 `도전` 탭 — 승인 challenge-modal 셸(.challenge-card 4장)에
+  // 기존 엔드게임 4콘텐츠(시련의 탑 · 보스 러시 · 현상금 · 주간 레이드)를
+  // 그대로 연결한다. 버튼 id/핸들러는 showQuestPanel 과 동일(bindEndgameButtons).
+  showChallengePanel(): void {
+    this.setNavActive('challenge');
+    this.syncEndgameResets();
+    const towerOk = !!this.save.clearedBosses.plateau && this.save.level >= 80;
+    const rushOk = !!this.save.clearedBosses.citadel && this.save.level >= 100;
+    const raidOk = !!this.save.clearedBosses.temple;
+    const t = this.save.tower!, r = this.save.bossRush!, b = this.save.bounty!;
+    const nextFloor = Math.min(50, t.highest + 1);
+    const tagHtml = (open: boolean) => `<span class="tag ${open ? 'blue' : ''}">${open ? '확인' : '잠김'}</span>`;
+    const card = (name: string, desc: string, icon: string, open: boolean, actions: string) => `
+      <article class="card challenge-card">
+        <img src="${icon}" alt="" draggable="false">
+        <div class="challenge-copy">
+          <div class="challenge-heading"><h3>${name}</h3>${tagHtml(open)}</div>
+          <div class="small">${desc}</div>
+        </div>
+        <div class="challenge-actions">${actions}</div>
+      </article>`;
+    const towerDesc = towerOk
+      ? `별빛 고원 보스 처치 · Lv.80<br>이번 주 ${t.highest}층 · 최고 ${t.best}층 · 다음 ${nextFloor}층 권장 Lv.${towerRecLevel(nextFloor)}`
+      : '별빛 고원 보스 처치 + Lv.80 필요';
+    const rushDesc = rushOk
+      ? `신규 보스 5연전 · ${r.cleared ? `이번 주 완주${r.bestMs ? ` · 최고 ${(r.bestMs / 1000).toFixed(1)}초` : ''}` : '이번 주 미완주'}`
+      : '달빛 성채 보스 처치 + Lv.100 필요';
+    const bountyDesc = `일일 ${b.dailyDone ? '완료 ✓' : '정예 x3'} · 주간 ${b.weeklyDone ? '완료 ✓' : '보스 변종 (접두사 2개)'}`;
+    const raidDesc = raidOk
+      ? `태초신의 그림자 아스텔 Lv.200 · 권장 전투력 520,000+<br>${this.save.raid!.cleared ? '이번 주 클리어 ✓' : '이번 주 미클리어 · 초월신 장비 확정'}`
+      : '태초의 신전 보스 처치 필요';
+    const html = [
+      card('시련의 탑', towerDesc, objLighthouse, towerOk,
+        `<button type="button" class="btn primary" id="towerBtn" ${towerOk ? '' : 'disabled'}>도전</button>`
+        + `<button type="button" class="btn navy" id="towerSweepBtn" ${towerOk && t.best > 10 ? '' : 'disabled'}>소탕</button>`),
+      card('보스 러시', rushDesc, bossAbyss, rushOk,
+        `<button type="button" class="btn primary" id="rushBtn" ${rushOk ? '' : 'disabled'}>시작</button>`),
+      card('현상금', bountyDesc, bHudIconUrl('nav_quests'), true,
+        `<button type="button" class="btn primary" id="bountyDailyBtn" ${b.dailyDone ? 'disabled' : ''}>일일</button>`
+        + `<button type="button" class="btn navy" id="bountyWeeklyBtn" ${b.weeklyDone ? 'disabled' : ''}>주간</button>`),
+      card('주간 레이드', raidDesc, bossForestEnt, raidOk,
+        `<button type="button" class="btn primary" id="raidBtn" ${raidOk && !this.save.raid!.cleared ? '' : 'disabled'}>도전</button>`),
+    ].join('');
+    this.showModal('도전', html);
+    $('modal').classList.add('challenge-modal');
+    this.bindEndgameButtons();
   }
   startDungeon(diff = 0, endless = false): void {
     if (this.battleLocked('던전 입장')) return;
@@ -4115,7 +4368,8 @@ class GameScene extends Phaser.Scene {
   skillIconPng(kind: string, index: number, id = ''): string {
     // manifest name mapping for swordsman actives; other classes reuse the
     // approved 25-icon set by index (no new art invented).
-    const byId: Record<string, number> = { heavy: 1, whirl: 2, heal: 3, chargeblade: 4,
+    // 승인 468b2222 전투 시안 매핑(preview.js battleTools): 회전 베기=skill/1, 룬 강타=skill/2, 새벽의 빛=skill/3.
+    const byId: Record<string, number> = { whirl: 1, heavy: 2, heal: 3, chargeblade: 4,
       swordwave: 5, dawnblade: 6, bloodoath: 22, heavensword: 23 };
     const n = byId[id] ?? (kind === 'active' ? index + 1
       : kind === 'passive' ? 7 + index : 21 + index);
@@ -4177,7 +4431,7 @@ class GameScene extends Phaser.Scene {
       }).join('');
       const stat = (label: string, value: string) =>
         `<div class="stat"><div class="lab">${label}</div><div class="val">${value}</div></div>`;
-      body = `<div class="card profile">
+      body = `<div class="card heroProfile">
           <div class="heroBox"><img src="${portraits[this.save.classId]}" alt="토미 전신"></div>
           <div><span class="pname2">토미</span><span class="pjob">${this.className()}</span><span class="plv">Lv.${this.save.level}</span>
             <div class="ppow">전투력 <b>${fmtNum(combatPower(s))}</b></div>
@@ -4726,6 +4980,7 @@ class GameScene extends Phaser.Scene {
       ${(it.tier ?? 0) >= 4 ? `<div class="pbtns" style="grid-template-columns:1fr"><button id="detailRefine">옵션 재련 (골드 ${refineCost(it.tier!).gold.toLocaleString()}·정수 ${refineCost(it.tier!).essence})</button></div>` : ''}
     </div>`;
     sheet.classList.add('open');
+    this.fitItemSheetToBagRow();
     sheet.onclick = (e) => { if (e.target === sheet) this.closeBagPopup(); };
     $('itemSheetClose').onclick = () => this.closeBagPopup();
     const eq = document.getElementById('detailEquip'); if (eq) eq.onclick = () => this.equipItem(uid);
@@ -4843,8 +5098,9 @@ class GameScene extends Phaser.Scene {
       this.bagSort = sorts[(i + 1) % sorts.length][0];
       this.showBagPanel(true);
     };
-    $('autoEquipBtn').onclick = () => this.autoEquipBest();
+    $('autoEquipBtn').onclick = () => { this.closeBagPopup(); this.autoEquipBest(); };
     $('autoDecomposeBtn').onclick = () => {
+      this.closeBagPopup();
       const equippedUids = new Set(Object.values(this.save.equipped));
       const surplus = this.save.items.filter(i => !equippedUids.has(i.uid) && i.plus === 0);
       if (!surplus.length) { this.toast('분해할 잉여 장비(+0, 미장착)가 없다'); return; }
@@ -4864,7 +5120,7 @@ class GameScene extends Phaser.Scene {
           this.toast(`잉여 ${alive.length}개 분해 · 정수 +${gain} · 수수료 골드 -${fee.toLocaleString()}`);
         });
     };
-    $('setToggle').onclick = () => { this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
+    $('setToggle').onclick = () => { this.closeBagPopup(); this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
   }
   showPartyPanel(): void {
     this.setNavActive('party');
@@ -5119,10 +5375,8 @@ class GameScene extends Phaser.Scene {
       let rec = this.remoteSprites.get(w.accountId);
       if (!rec) {
         const img = this.makeChar(w.sprite, w.x, w.y, 74, ['idle', 'walk', 'run']);
-        const label = this.add.text(w.x, w.y + 4, `${w.name} Lv.${w.level}`, {
-          fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '14px', fontStyle: '600',
-          color: partyIds.has(w.accountId) ? '#7dff9a' : '#bfe3ff', stroke: '#1c2b1c', strokeThickness: 4,
-        }).setOrigin(0.5, 0);
+        const label = new NamePlate(this, w.x, w.y + 4, `${w.name} Lv.${w.level}`);
+        label.setDepth(w.y + 1);
         rec = { img, label, tx: w.x, ty: w.y };
         this.remoteSprites.set(w.accountId, rec);
       }
@@ -5477,14 +5731,18 @@ class GameScene extends Phaser.Scene {
     this.pet.setVisible(false);
     this.cooldowns = {}; this.acting = false;
     this.heroStatsCache = this.stats();
-    $('battleUi').style.display = 'block'; document.body.classList.add('in-battle');
+    document.body.classList.add('in-battle');
     $('questChip').style.display = 'none';
     $('interactBtn').style.display = 'none';
     this.heroAnimState = ''; this.heroAnim('idle');
     const landscape = this.scale.width > this.scale.height;
     // QA-002: landscape height is short; pull foes closer and zoom out so
     // every ally and foe stays inside the view.
-    this.cameras.main.zoomTo(landscape ? 0.92 : 0.98, 450);
+    // 2단계 P1: 좁은 세로 화면(320·360 CSS px)에서는 전투 HUD(좌상단 ATB·프로필, 우측 미니맵·지역 라벨)에
+    // 보스·몬스터 본체가 가리지 않도록 전투 카메라만 최소 축소한다(필드 카메라·이동 구조 불변).
+    const battleZoom = landscape ? 0.92
+      : window.innerWidth <= 340 ? 0.78 : window.innerWidth <= 370 ? 0.86 : 0.98;
+    this.cameras.main.zoomTo(battleZoom, 450);
     this.cameras.main.setFollowOffset(0, landscape ? 30 : -18);
     sfx.skill();
     if (!def.boss) this.toast(ctx.label ? `${ctx.label} · ${def.name}` : this.dungeonEndless && wave ? `무한 심연 ${floor}층 · ${def.name}` : wave ? wave.label : `${poi.elite ? '정예 ' : ''}${def.name} 무리와 전투!`);
@@ -5531,24 +5789,35 @@ class GameScene extends Phaser.Scene {
         }
       }
     }
+    const placedBodies: Array<{ x: number; y: number; w: number; h: number }> = [];
+    const heroBodyBox = this.charContentWorldBox(this.heroSprite, this.hero.x + this.heroSprite.x, this.hero.y + this.heroSprite.y);
     for (let i = 0; i < n; i++) {
-      const fx = homes[i].x, fy = homes[i].y;
+      let fx = homes[i].x, fy = homes[i].y;
       // R02/R04: short drop-in at the home anchor; body, nameplate, HP bar
       // and shadow share one alpha lifecycle so none is visible alone.
       const sprite = this.makeMonsterChar(def, fx, fy - 44, def.boss ? 118 : poi.elite || wave?.elite ? 76 : 64,
         ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
+      // 2단계 P1: 본체(아트 박스)가 전투 HUD·플레이어·다른 적 몸체에 가리지 않도록 최소 이동.
+      // 이름표/HP 바(layoutBattleLabels)와 공격 연출은 바뀐 homeX/homeY 를 따른다.
+      {
+        const spot = this.avoidBodyHud(sprite, fx, fy, placedBodies, heroBodyBox, battleRegion);
+        if (spot.x !== fx || spot.y !== fy) {
+          fx = spot.x; fy = spot.y;
+          sprite.setPosition(fx, fy - 44); sprite.setDepth(5000 + fy);
+        }
+        placedBodies.push(this.charContentWorldBox(sprite, fx, fy));
+      }
       sprite.setAlpha(0);
       const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999 + fy);
       shadow.setData('foeShadow', true);
       shadow.setAlpha(0);
       const labelDy = n > 1 ? (i % 2) * 30 : 0;
       const affixPrefix = battleAffixes.length ? `★ ${battleAffixes.map(a => AFFIXES[a].name).join(' ')} ` : (poi.elite || wave?.elite ? '★ 정예 ' : '');
-      const name = this.addLabel(fx, fy - (def.boss ? 132 : 72) + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(22000);
-      name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
+      const name = this.addNamePlate(fx, fy - (def.boss ? 132 : 72) + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, 22000);
       name.setAlpha(0);
       const bar = this.add.graphics().setDepth(22000);
       bar.setAlpha(0);
-      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false, labelDy, shield: 0, affixes: battleAffixes, dmgTakenMult: (def as MonsterDef & { dmgTakenMult?: number }).dmgTakenMult ?? 1, phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1, shadow };
+      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, baseX: homes[i].x, baseY: homes[i].y, dead: false, labelDy, shield: 0, affixes: battleAffixes, dmgTakenMult: (def as MonsterDef & { dmgTakenMult?: number }).dmgTakenMult ?? 1, phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1, shadow };
       this.foes.push(foe);
       sprite.setInteractive({ useHandCursor: true });
       sprite.on('pointerdown', () => { this.focusFoe = this.foes.indexOf(foe); this.toast(`집중 대상: ${foe.def.name} (피해 +15%)`); });
@@ -5562,22 +5831,130 @@ class GameScene extends Phaser.Scene {
       const cst = this.save.companions[cdef.id];
       const cs = companionStats(this.save.level, cdef.hpMult, cdef.atkMult, cdef.defMult, cdef.spd, cst.plus);
       const offsets: Array<[number, number]> = landscape ? [[-86, 8], [86, 8], [0, 48]] : [[-80, 16], [80, 16], [0, 82]];
-      const ax = Phaser.Math.Clamp(this.hero.x + offsets[i][0], 64, WORLD_W - 64);
-      const ay = Phaser.Math.Clamp(this.hero.y + offsets[i][1], battleRegion.y0 + 72, battleRegion.y1 - 60);
+      const ax0 = Phaser.Math.Clamp(this.hero.x + offsets[i][0], 64, WORLD_W - 64);
+      const ay0 = Phaser.Math.Clamp(this.hero.y + offsets[i][1], battleRegion.y0 + 72, battleRegion.y1 - 60);
+      const allySprite = this.makeChar(cdef.sprite, ax0, ay0, cdef.id === 'somi' ? 40 : 62,
+        ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay0);
+      let ax = ax0, ay = ay0;
+      {
+        const spot = this.avoidBodyHud(allySprite, ax0, ay0, placedBodies, heroBodyBox, battleRegion);
+        if (spot.x !== ax || spot.y !== ay) {
+          ax = spot.x; ay = spot.y; allySprite.setPosition(ax, ay); allySprite.setDepth(5000 + ay);
+        }
+        placedBodies.push(this.charContentWorldBox(allySprite, ax, ay));
+      }
       const shadow = this.add.ellipse(ax, ay + 2, 44, 13, 0x000000, 0.3).setDepth(4999 + ay);
-      const sprite = this.makeChar(cdef.sprite, ax, ay, cdef.id === 'somi' ? 40 : 62,
-        ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay);
-      const nameText = this.addLabel(ax, ay + 6, cdef.name, '#bfe3ff', 14).setDepth(22000);
+      const sprite = allySprite;
+      const nameText = this.addNamePlate(ax, ay + 6, cdef.name, 22000);
       const bar = this.add.graphics().setDepth(22000);
       const hp = Math.min(Math.max(1, cst.hp), cs.maxHp);
       this.allies.push({ id: cdef.id, name: cdef.name, role: cdef.role, hp, maxHp: cs.maxHp,
         atk: cs.atk, def: cs.def, spd: cs.spd, gauge: 15 + i * 10, acts: 0, dead: false,
-        sprite, bar, nameText, homeX: ax, homeY: ay, shadow });
+        sprite, bar, nameText, homeX: ax, homeY: ay, baseX: ax0, baseY: ay0, shadow });
     });
     if (def.boss) { this.shakeFx(350, 0.006); this.shockwave(this.hero.x, this.hero.y - 40, 0xff7a6b, 130); }
+    // 승인 468b2222 전투 아이콘(스킬 skill/1~3 등)은 lazy 청크다 — 전투 시작 시 아직 없으면 받아서 버튼을 다시 그린다.
+    if (!Object.keys(SKILL_ICON_DATA).length) {
+      void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
+    }
     this.layoutBattleLabels();
     this.buildAtbIcons();
     this.refreshBattleUi();
+    // 전투 카메라 zoomTo(450ms) 완료 후 도착한 시야 기준으로 본체 배치를 한 번 더 확정한다.
+    const token = this.battleId;
+    this.time.delayedCall(480, () => { if (this.inBattle && this.battleId === token) this.relayoutBattleBodies(); });
+    // 카메라 follow lerp 가 시야를 마저 맞춘 뒤(≈1.3s) 한 번 더 확정 — 늦게 남은 ±2px 접촉까지 제거.
+    this.time.delayedCall(1300, () => { if (this.inBattle && this.battleId === token) this.relayoutBattleBodies(); });
+  }
+  // 2단계 P1: 본체(아트) 박스 계산 — 프레임의 투명 패딩(좌우 34%씩, 위 30%·아래 6%)을 뺀 실제 그림 영역(월드 좌표).
+  charContentWorldBox(sprite: Phaser.GameObjects.Sprite, wx: number, wy: number): { x: number; y: number; w: number; h: number } {
+    const frac = this.charFrac.get(sprite.getData('charKey') as string) ?? 0.74;
+    const w = sprite.displayWidth / 1.68;
+    const h = sprite.displayHeight * frac;
+    const bottom = wy - 0.06 * h;
+    return { x: wx - w / 2, y: bottom - h, w, h };
+  }
+  // 2단계 P1: 몬스터·보스·동료 본체가 전투 HUD(프로필·화폐·미니맵·지역 라벨·조작/스킬 버튼·ATB·nav)나
+  // 플레이어·다른 몬스터 몸체에 가리지 않도록, 가까운 후보 오프셋 중 처음 겹치지 않는 자리를 고른다.
+  // 전투 화면 안에서만 최소 이동하고(필드 이동·월드 구조 불변), 자리를 못 찾으면 원래 위치를 유지한다.
+  avoidBodyHud(sprite: Phaser.GameObjects.Sprite, homeX: number, homeY: number,
+               placed: Array<{ x: number; y: number; w: number; h: number }>, heroBox: { x: number; y: number; w: number; h: number },
+               region: { y0: number; y1: number }): { x: number; y: number } {
+    const view = this.cameras.main.worldView;
+    const iw = window.innerWidth, ih = window.innerHeight;
+    if (!view.width || !iw || !ih) return { x: homeX, y: homeY };
+    const sx = iw / view.width, sy = ih / Math.max(1, view.height);
+    const blockers: Array<{ x: number; y: number; w: number; h: number }> = [heroBox, ...placed];
+    for (const id of ['profile', 'currency', 'minimapWrap', 'regionLabel', 'quickLeft', 'quickRight', 'atbWrap', 'questChip', 'interactBtn', 'nav']) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      blockers.push({ x: view.x + r.left / sx, y: view.y + r.top / sy, w: r.width / sx, h: r.height / sy });
+    }
+    const frac = this.charFrac.get(sprite.getData('charKey') as string) ?? 0.74;
+    const w = sprite.displayWidth / 1.68, h = sprite.displayHeight * frac;
+    const boxAt = (wx: number, wy: number) => ({ x: wx - w / 2, y: wy - 0.06 * h - h, w, h });
+    // 3 CSS px 여유(PAD)를 두고 검사해 카메라 lerp 잔차(±2px)·반올림 접촉까지 피한다.
+    const padX = 3 / sx, padY = 3 / sy;
+    const ovl = (a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }) =>
+      Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > -padX && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > -padY;
+    const ok = (wx: number, wy: number) => {
+      const b = boxAt(wx, wy);
+      if (b.x < view.x + 2 || b.x + b.w > view.right - 2 || b.y < view.y + 2 || b.y + b.h > view.bottom - 2) return false;
+      if (b.y < region.y0 + 8 || wy > region.y1 - 40) return false;
+      for (const o of blockers) if (ovl(b, o)) return false;
+      return true;
+    };
+    if (ok(homeX, homeY)) return { x: homeX, y: homeY };
+    const steps = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96];
+    const cands: Array<[number, number, number]> = [];
+    for (const ay of [0, ...steps, ...steps.map(v => -v)])
+      for (const ax of [0, ...steps, ...steps.map(v => -v)])
+        cands.push([Math.abs(ax) + Math.abs(ay) + (ax < 0 ? 0.5 : 0), ax, ay]);
+    cands.sort((a, b) => a[0] - b[0]);
+    for (const [, ax, ay] of cands) {
+      if (ax === 0 && ay === 0) continue;
+      const nx = homeX + ax / sx, ny = homeY + ay / sy;
+      if (ok(nx, ny)) return { x: nx, y: ny };
+    }
+    return { x: homeX, y: homeY };
+  }
+  // 전투 카메라 zoomTo 완료 뒤 본체 배치를 기준 위치(baseX/baseY)에서 다시 계산해 확정한다.
+  relayoutBattleBodies(): void {
+    const view = this.cameras.main.worldView;
+    if (!view.width || !window.innerWidth || !window.innerHeight) return;
+    const battleRegion = this.currentRegion();
+    const heroBox = this.charContentWorldBox(this.heroSprite, this.hero.x + this.heroSprite.x, this.hero.y + this.heroSprite.y);
+    const placed: Array<{ x: number; y: number; w: number; h: number }> = [];
+    let changed = false;
+    for (const f of this.foes) {
+      if (f.dead || !f.sprite || !f.sprite.active) continue;
+      const bx = f.baseX ?? f.homeX, by = f.baseY ?? f.homeY;
+      const spot = this.avoidBodyHud(f.sprite, bx, by, placed, heroBox, battleRegion);
+      if (Math.abs(f.homeX - spot.x) > 0.01 || Math.abs(f.homeY - spot.y) > 0.01) {
+        f.homeX = spot.x; f.homeY = spot.y;
+        f.sprite.setPosition(spot.x, spot.y); f.sprite.setDepth(5000 + spot.y);
+        f.shadow?.setPosition(spot.x, spot.y + 2); f.shadow?.setDepth(4999 + spot.y);
+        changed = true;
+      }
+      placed.push(this.charContentWorldBox(f.sprite, spot.x, spot.y));
+    }
+    for (const a of this.allies) {
+      if (a.dead || !a.sprite || !a.sprite.active) continue;
+      const bx = a.baseX ?? a.homeX, by = a.baseY ?? a.homeY;
+      const spot = this.avoidBodyHud(a.sprite, bx, by, placed, heroBox, battleRegion);
+      if (Math.abs(a.homeX - spot.x) > 0.01 || Math.abs(a.homeY - spot.y) > 0.01) {
+        a.homeX = spot.x; a.homeY = spot.y;
+        a.sprite.setPosition(spot.x, spot.y); a.sprite.setDepth(5000 + spot.y);
+        a.shadow?.setPosition(spot.x, spot.y + 2); a.shadow?.setDepth(4999 + spot.y);
+        changed = true;
+      }
+      placed.push(this.charContentWorldBox(a.sprite, spot.x, spot.y));
+    }
+    if (changed) { this.layoutBattleLabels(); this.refreshBattleUi(); }
   }
   // R03: choose each foe nameplate row so its box overlaps neither the
   // hero, allies, nor another foe nameplate. Rows are offsets from the
@@ -5588,7 +5965,7 @@ class GameScene extends Phaser.Scene {
     const sx = view.width / window.innerWidth;
     const sy = view.height / Math.max(1, window.innerHeight);
     const boxes: Array<{ x: number; y: number; w: number; h: number }> = [];
-    for (const id of ['profile', 'atbWrap', 'topRight', 'battleBtns', 'battleLeft', 'nav']) {
+    for (const id of ['profile', 'atbWrap', 'currency', 'minimapWrap', 'regionLabel', 'quickLeft', 'quickRight', 'nav', 'questChip', 'interactBtn']) {
       const el = document.getElementById(id);
       if (!el) continue;
       const r = el.getBoundingClientRect();
@@ -5599,34 +5976,71 @@ class GameScene extends Phaser.Scene {
     return boxes;
   }
   foeLabelY(f: Foe): number { return f.homeY - (f.def.boss ? 132 : 72) + (f.labelDy ?? 0); }
+  // R04/R08: 이름표/HP 바 중심 X는 카메라 뷰 안으로 클램프하고, 스프라이트 앵커에서 ±48 월드px 을 넘지 않는다.
+  // BTL-R134-04: 세로 화면의 오른쪽 스킬 버튼 열(46px+8px+8px)은 이름표 금지 영역.
+  clampBattleLabelX(x: number, width: number): number {
+    const view = this.cameras.main.worldView;
+    if (!view.width || view.width <= width + 4) return x;
+    const cssRatio = this.scale.width / Math.max(1, window.innerWidth);
+    const rightInset = this.scale.height > this.scale.width
+      ? 68 * cssRatio / Math.max(0.5, this.cameras.main.zoom) : 2;
+    const clamped = Phaser.Math.Clamp(x, view.x + width / 2 + 2,
+      view.right - rightInset - width / 2);
+    return Phaser.Math.Clamp(clamped, x - 48, x + 48);
+  }
   layoutBattleLabels(): void {
     type Box = { x: number; y: number; w: number; h: number };
+    const k = this.cssK();
+    const view = this.cameras.main.worldView;
+    const hw = Math.max(this.heroName?.width ?? 0, PLATE.hpW * k);
+    const hh = (this.heroName?.height ?? 21) + (PLATE.gap + PLATE.hpH) * k;
     const placed: Box[] = [
       { x: this.hero.x - 34, y: this.hero.y - 74, w: 68, h: 104 },
-      ...this.allies.map(a => ({ x: a.homeX - 30, y: a.homeY + 4, w: 60, h: 36 })),
+      // 승인 .actor .name/.hp 실제 박스(이름표+HP 바) — 적·동료 이름표가 플레이어 HP 바를 덮지 않게.
+      { x: this.hero.x - hw / 2, y: this.hero.y + 6, w: hw, h: hh },
+      ...this.allies.map(a => {
+        const aw = Math.max(a.nameText.width, PLATE.hpW * k);
+        const ah = a.nameText.height + (PLATE.gap + PLATE.hpH) * k;
+        return { x: a.homeX - aw / 2, y: a.homeY + 6, w: aw, h: ah };
+      }),
       // HUD no-entry zones: DOM rects (profile, attack-order panel,
-      // minimap/currency, battle buttons, bottom nav) converted to
-      // world coordinates so nameplates never slide under the HUD.
+      // minimap/currency, battle buttons, bottom nav, quest bar, interact button)
+      // converted to world coordinates so nameplates never slide under the HUD.
       ...this.hudWorldBoxes(),
     ];
-    const rows = [0, -30, 30, -60, 60];
+    // HOLD 320×568: ATB 패널(약 73 CSS px)이 보스 이름표 자리를 덮는 소형 화면에서는
+    // ATB 하단 아래까지 행 후보를 넓힌다(기존 ±60px 로는 빈 자리를 찾지 못했다).
+    // 다수 적 전투에서는 행만으로 좁은 화면에서 겹치므로 가로 후보도 함께 본다 — 후보 X는
+    // refreshBattleUi 와 동일한 clampBattleLabelX 결과를 기준으로 계산해 실제 렌더 위치와 일치시킨다.
+    const rows = [0, -30, 30, -60, 60, -90, 90, -120, 120, -150, 150, -180, 180, -210, 210, -240, 240];
+    const dxs = [0, -24, 24, -48, 48];
     for (const f of this.foes) {
       if (f.dead || !f.name.active) continue;
-      const w = Math.max(f.name.width, 64);
-      let bestDy = 0, bestOverlap = Infinity;
+      const w = Math.max(f.name.width, PLATE.hpFoeW * k);
+      const bh = f.name.height + (PLATE.gap + PLATE.hpH) * k;
+      const baseY = f.homeY - (f.def.boss ? 132 : 72);
+      const baseLx = this.clampBattleLabelX(f.homeX, w);
+      let bestDy = 0, bestLx = baseLx, bestOverlap = Infinity;
       for (const dy of rows) {
-        const box: Box = { x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + dy, w, h: 41 };
-        let overlapArea = 0;
-        for (const b of placed) {
-          const ox = Math.min(box.x + box.w, b.x + b.w) - Math.max(box.x, b.x);
-          const oy = Math.min(box.y + box.h, b.y + b.h) - Math.max(box.y, b.y);
-          if (ox > 0 && oy > 0) overlapArea += ox * oy;
+        for (const dx of dxs) {
+          const lx = view.width > 0 ? Phaser.Math.Clamp(baseLx + dx, view.x + w / 2 + 2, view.right - w / 2 - 2) : baseLx + dx;
+          const box: Box = { x: lx - w / 2, y: baseY + dy, w, h: bh };
+          // 화면 밖으로 나가는 후보는 제외(안 보이는 위치가 '무겹침'으로 선택되지 않게).
+          if (view.width > 0 && (box.y < view.y + 2 || box.y + box.h > view.bottom - 2
+            || box.x < view.x + 2 || box.x + box.w > view.right - 2)) continue;
+          let overlapArea = 0;
+          for (const b of placed) {
+            const ox = Math.min(box.x + box.w, b.x + b.w) - Math.max(box.x, b.x);
+            const oy = Math.min(box.y + box.h, b.y + b.h) - Math.max(box.y, b.y);
+            if (ox > 0 && oy > 0) overlapArea += ox * oy;
+          }
+          if (overlapArea < bestOverlap) { bestOverlap = overlapArea; bestDy = dy; bestLx = lx; }
+          if (overlapArea === 0) break;
         }
-        if (overlapArea < bestOverlap) { bestOverlap = overlapArea; bestDy = dy; }
-        if (overlapArea === 0) break;
+        if (bestOverlap === 0) break;
       }
-      f.labelDy = bestDy;
-      placed.push({ x: f.homeX - w / 2, y: f.homeY - (f.def.boss ? 132 : 72) + bestDy, w, h: 41 });
+      f.labelDy = bestDy; f.labelLx = bestLx;
+      placed.push({ x: bestLx - w / 2, y: baseY + bestDy, w, h: bh });
     }
   }
   buildAtbIcons(): void {
@@ -5657,13 +6071,7 @@ class GameScene extends Phaser.Scene {
     $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '공격 순서';
   }
   refreshBattleUi(): void {
-    if (this.heroBar) {
-      const st = this.stats(); const bw = 62;
-      this.heroBar.clear();
-      this.heroBar.fillStyle(0x000000, 0.55); this.heroBar.fillRect(-bw / 2, 29, bw, 8);
-      this.heroBar.fillStyle(0x3ddc6e, 1);
-      this.heroBar.fillRect(-bw / 2 + 1, 30, (bw - 2) * Math.max(0, Math.min(1, this.save.hp / st.maxHp)), 6);
-    }
+    this.drawHeroHpBar();
     this.layoutBattleLabels();
     const track = $('atbTrack');
     const w = track.clientWidth || 300;
@@ -5673,30 +6081,17 @@ class GameScene extends Phaser.Scene {
     // lunging sprite position, and the label centre is clamped inside the
     // camera view so edge battles cannot clip it. The sprite and shadow
     // stay at home; only the label shifts, by at most half its width.
-    const view = this.cameras.main.worldView;
-    const clampLabelX = (x: number, width: number): number => {
-      if (!view.width || view.width <= width + 4) return x;
-      // BTL-R134-04: portrait right skill column (46px + 8px edge + 8px
-      // gap, in world units via zoom) is a no-entry zone for nameplates.
-      const cssRatio = this.scale.width / Math.max(1, window.innerWidth);
-      const rightInset = this.scale.height > this.scale.width
-        ? 68 * cssRatio / Math.max(0.5, this.cameras.main.zoom) : 2;
-      const clamped = Phaser.Math.Clamp(x, view.x + width / 2 + 2,
-        view.right - rightInset - width / 2);
-      // Never detach nameplate/HP from sprite+shadow anchor.
-      return Phaser.Math.Clamp(clamped, x - 48, x + 48);
-    };
     this.foes.forEach((f, i) => {
       const el = document.getElementById(`atb-foe-${i}`);
       if (el) { el.style.left = `${12 + (f.gauge / 100) * (w - 24)}px`; el.style.opacity = f.dead ? '0.25' : '1'; }
       f.bar.clear();
       if (!f.dead && f.name.active) {
-        const bw = f.def.boss ? 120 : 64;
-        const lx = clampLabelX(f.homeX, Math.max(f.name.width, bw));
-        f.name.setPosition(lx, this.foeLabelY(f));
-        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(lx - bw / 2, this.foeLabelY(f) + 26, bw, 9);
-        f.bar.fillStyle(f.hp / f.maxHp > 0.3 ? 0xe23b2e : 0xff7a3d, 1);
-        f.bar.fillRect(lx - bw / 2 + 1, this.foeLabelY(f) + 27, (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
+        const bw = PLATE.hpFoeW;
+        const fw = Math.max(f.name.width, PLATE.hpFoeW * this.cssK());
+        const lx = f.labelLx ?? this.clampBattleLabelX(f.homeX, fw);
+        const ny = this.foeLabelY(f);
+        f.name.setPosition(lx, ny);
+        this.drawHpBar(f.bar, lx, ny + f.name.height + PLATE.gap * this.cssK(), bw, f.hp / f.maxHp, PLATE.hpFoe);
       }
     });
     this.allies.forEach((a, i) => {
@@ -5704,12 +6099,11 @@ class GameScene extends Phaser.Scene {
       if (el) { el.style.left = `${12 + (a.gauge / 100) * (w - 24)}px`; el.style.opacity = a.dead ? '0.25' : '1'; }
       a.bar.clear();
       if (!a.dead) {
-        const bw = 56;
-        const lx = clampLabelX(a.homeX, Math.max(a.nameText.width, bw));
-        a.nameText.setPosition(lx, a.homeY + 6);
-        a.bar.fillStyle(0x000000, 0.55); a.bar.fillRect(lx - bw / 2, a.homeY + 29, bw, 8);
-        a.bar.fillStyle(0x3ddc6e, 1);
-        a.bar.fillRect(lx - bw / 2 + 1, a.homeY + 30, (bw - 2) * Math.max(0, a.hp / a.maxHp), 6);
+        const bw = PLATE.hpW;
+        const lx = this.clampBattleLabelX(a.homeX, Math.max(a.nameText.width, PLATE.hpW * this.cssK()));
+        const ny = a.homeY + 6;
+        a.nameText.setPosition(lx, ny);
+        this.drawHpBar(a.bar, lx, ny + a.nameText.height + PLATE.gap * this.cssK(), bw, a.hp / a.maxHp, PLATE.hpHero);
       }
     });
     for (const sk of this.equippedSkills()) {
@@ -6018,8 +6412,7 @@ class GameScene extends Phaser.Scene {
     shadow.setData('foeShadow', true);
     shadow.setAlpha(0);
     const labelDy = 0;
-    const name = this.addLabel(fx, fy - (def.boss ? 132 : 72) + labelDy, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
-    name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
+    const name = this.addNamePlate(fx, fy - (def.boss ? 132 : 72) + labelDy, `${def.name} Lv.${def.level}`, 5600);
     name.setAlpha(0);
     const bar = this.add.graphics().setDepth(22000);
     bar.setAlpha(0);
@@ -6255,8 +6648,8 @@ class GameScene extends Phaser.Scene {
     this.foes = []; this.inBattle = false; this.acting = false;
     this.refreshFollowers(); // QA-034: field sprites rebuilt once from saved party
     this.pet.setVisible(this.petVisible());
-    $('battleUi').style.display = 'none'; document.body.classList.remove('in-battle');
-    $('questChip').style.display = 'block';
+    document.body.classList.remove('in-battle');
+    $('questChip').style.display = '';
     this.cameras.main.zoomTo(1, 450);
     this.cameras.main.setFollowOffset(0, 0);
   }
@@ -6595,6 +6988,80 @@ class GameScene extends Phaser.Scene {
     }
   }
 
+  // 2단계(승인 468b2222): 필드 이름표(토미·NPC·몬스터/보스) bounding box 충돌 0.
+  // 우선순위 토미(고정) > NPC > 몬스터/보스 > (고정 장애물) 기타 POI 라벨. 겹치면
+  // ±24px 행 오프셋으로 빈 자리를 찾는다 — 위치만 옮기고 로직·크기는 그대로.
+  layoutFieldLabels(): void {
+    if (!this.heroName || !this.hero) return;
+    type Box = { x: number; y: number; w: number; h: number };
+    const k = this.cssK();
+    const view = this.cameras.main.worldView;
+    // 토미 박스는 이름표+HP 바 전체(HP 바가 이름표보다 넓다).
+    const hw = Math.max(this.heroName.width, PLATE.hpW * k);
+    const hh = this.heroName.height + (PLATE.gap + PLATE.hpH) * k;
+    // HUD·조작 버튼도 이름표 금지 영역 — 소형/가로 화면에서 지역 라벨·퀘스트 바·
+    // 대화 버튼·자동사냥/방치 버튼·하단 nav 가 필드 이름표와 겹치지 않게 한다.
+    const placed: Box[] = [...this.hudWorldBoxes(), { x: this.hero.x - hw / 2, y: this.hero.y + 6, w: hw, h: hh }];
+    const prio: Record<string, number> = { npc: 0, monster: 1, boss: 1 };
+    const items = this.pois
+      .filter(p => p.alive && p.label instanceof NamePlate && p.label.visible && prio[p.kind] !== undefined)
+      .sort((a, b) => (prio[a.kind] - prio[b.kind])
+        || (Math.abs(a.x - this.hero.x) + Math.abs(a.y - this.hero.y)) - (Math.abs(b.x - this.hero.x) + Math.abs(b.y - this.hero.y)));
+    const step = Math.ceil(((this.heroName?.height ?? 23) + 2));
+    const rows = [0, -step, step, -2 * step, 2 * step, -3 * step, 3 * step, -4 * step, 4 * step, -5 * step, 5 * step, -6 * step, 6 * step];
+    for (const p of items) {
+      const lbl = p.label as NamePlate;
+      const w = lbl.width, h = lbl.height;
+      const bx = lbl.x;
+      const baseY = p.kind === 'boss' ? (p.labelBaseY ?? p.label.y) : p.sprite.y + 4;
+      let bestY = baseY, bestOv = Infinity;
+      for (const dy of rows) {
+        const y = baseY + dy;
+        // 화면 밖으로 나가는 후보는 제외(안 보이는 위치가 '무겹침'으로 선택되지 않게).
+        if (view.width > 0 && (y < view.y + 2 || y + h > view.bottom - 2)) continue;
+        let ov = 0;
+        for (const b of placed) {
+          const ox = Math.min(bx + w / 2, b.x + b.w) - Math.max(bx - w / 2, b.x);
+          const oy = Math.min(y + h, b.y + b.h) - Math.max(y, b.y);
+          if (ox > 0 && oy > 0) ov += ox * oy;
+        }
+        if (ov < bestOv) { bestOv = ov; bestY = y; }
+        if (ov === 0) break;
+      }
+      lbl.setPosition(bx, bestY);
+      placed.push({ x: bx - w / 2, y: bestY, w, h });
+    }
+    // 상호작용 POI 라벨(포털·던전·채집·상자·비석·여신상·등대·이벤트)도 HUD·이름표와 겹치면
+    // 같은 행 오프셋으로 비킨다 — 360×730 '초원 약초 채집' 처럼 자동사냥/퀘스트 바 밑에
+    // 깔리던 라벨이 있었다. 기준 위치(labelBaseY)에서 매 프레임 재계산하므로 누적 이동은 없다.
+    for (const p of this.pois) {
+      if (!p.alive || p.label.visible !== true || p.label instanceof NamePlate) continue;
+      if (!(p.kind === 'portal' || p.kind === 'dungeon' || p.kind === 'event' || p.kind === 'gather'
+        || p.kind === 'chest' || p.kind === 'statue' || p.kind === 'lighthouse')) continue;
+      const lbl = p.label;
+      const w = lbl.width, h = lbl.height;
+      const moving = p.kind === 'portal' || p.kind === 'dungeon';
+      const bx = moving && view.width > w + 4 && p.x > view.x - 20 && p.x < view.right + 20
+        ? Phaser.Math.Clamp(p.x, view.x + w / 2 + 2, view.right - w / 2 - 2) : p.x;
+      const baseY = moving ? p.sprite.y + 4 : (p.labelBaseY ?? lbl.y);
+      let bestY = baseY, bestOv = Infinity;
+      for (const dy of rows) {
+        const y = baseY + dy;
+        if (view.width > 0 && (y < view.y + 2 || y + h > view.bottom - 2)) continue;
+        let ov = 0;
+        for (const b of placed) {
+          const ox = Math.min(bx + w / 2, b.x + b.w) - Math.max(bx - w / 2, b.x);
+          const oy = Math.min(y + h, b.y + b.h) - Math.max(y, b.y);
+          if (ox > 0 && oy > 0) ov += ox * oy;
+        }
+        if (ov < bestOv) { bestOv = ov; bestY = y; }
+        if (ov === 0) break;
+      }
+      lbl.setPosition(bx, bestY);
+      placed.push({ x: bx - w / 2, y: bestY, w, h });
+    }
+  }
+
   // ---------- main loop ----------
 
   // r86: grid BFS path around obstacles for auto-move (portal/quest/hunt).
@@ -6664,6 +7131,7 @@ class GameScene extends Phaser.Scene {
         p.label.setPosition(lx, p.sprite.y + 4);
       }
     }
+    if (!this.inBattle) this.layoutFieldLabels();
 
     if (this.inBattle) {
       if (this.modalOpen() || this.dialogueOpen) return; // panel pauses battle
@@ -6689,6 +7157,10 @@ class GameScene extends Phaser.Scene {
       this.updatePerf(dt);
       return;
     }
+
+    // 필드에서도 플레이어 HP 바를 유지(승인 #field .actor.player .hp) — 0.1s 주기로만 다시 그린다.
+    this.fieldUiTimer -= dt;
+    if (this.fieldUiTimer <= 0) { this.fieldUiTimer = 0.1; this.drawHeroHpBar(); }
 
     // ---- exploration movement ----
     let vx = 0, vy = 0;
@@ -6828,6 +7300,7 @@ class GameScene extends Phaser.Scene {
         : this.nearPoi.kind === 'event' ? '탐험 흔적 조사'
         : this.nearPoi.kind === 'gather' ? '채집하기'
         : this.nearPoi.kind === 'statue' ? '여신상 기도하기' : '룬 등대 살펴보기';
+      this.placeInteractBtn(btn);
     } else btn.style.display = 'none';
 
     this.syncRemotePlayers(dt);
@@ -6846,6 +7319,16 @@ function viewportSize(): { width: number; height: number } {
     height: Math.max(1, Math.round(vv?.height ?? window.innerHeight)),
   };
 }
+// Stage 2: approved shell reads --modal-top / --atb-top from the live HUD
+// height (preview.js: max(82, hud.bottom + 6)); recomputed on resize/entry.
+function syncShellVars(): void {
+  const shell = document.getElementById('shell'); if (!shell) return;
+  const hud = shell.querySelector('.hud'); if (!hud) return;
+  const bottom = Math.ceil(hud.getBoundingClientRect().bottom - shell.getBoundingClientRect().top);
+  shell.style.setProperty('--modal-top', `${Math.max(82, bottom + 6)}px`);
+  shell.style.setProperty('--atb-top', `${Math.max(82, bottom + 6)}px`);
+  shell.style.setProperty('--fps-top', `${bottom + (document.body.classList.contains('in-battle') ? 80 : 8)}px`);
+}
 function gameSize(): { width: number; height: number } {
   const vp = viewportSize();
   const aspect = vp.width / vp.height;
@@ -6860,7 +7343,7 @@ async function boot(): Promise<void> {
     // Kick essential HUD decode immediately on pack arrival, in parallel
     // with Phaser preload/create; the entry gate then reuses the result.
     const imgs = [...document.querySelectorAll<HTMLImageElement>(
-      '#profile img[data-b-asset], #topRight img[data-b-asset], #nav img[data-b-asset]')];
+      '#profile img[data-b-asset], #currency img[data-b-asset], #nav img')];
     performance.mark('sr:essential-decode-kick');
     void Promise.all([...new Map(imgs.map(i => [i.src, i])).values()]
       .map(i => i.decode().catch(() => undefined)))
@@ -6900,6 +7383,10 @@ async function boot(): Promise<void> {
   window.addEventListener('resize', applyResize);
   window.addEventListener('orientationchange', applyResize);
   window.visualViewport?.addEventListener('resize', applyResize);
+  syncShellVars();
+  window.addEventListener('resize', syncShellVars);
+  window.addEventListener('orientationchange', syncShellVars);
+  document.fonts?.ready.then(() => syncShellVars()).catch(() => undefined);
 }
 // PWA: service worker (offline) + install prompt
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
