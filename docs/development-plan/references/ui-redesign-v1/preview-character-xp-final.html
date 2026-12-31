@@ -74,18 +74,39 @@
 @media(max-width:340px){.sr-ui .draft-xp-row{gap:3px;font-size:9px}.sr-ui .draft-xp-track b{font-size:9px}.character-modal.draft-character .power-card strong{font-size:18px}}
 @media(orientation:landscape){.character-modal.draft-character .power-card strong{font-size:17px;line-height:19px}.character-modal.draft-character.draft-inside .draft-xp-track{height:16px}.character-modal.draft-character.draft-inside .draft-xp-row{padding-bottom:1px}}
 
-/* Quiet global XP rail: neutral text, matte gold 5px progress, no duplicated level chip. */
-.sr-ui .draft-global-xp{height:14px;bottom:max(4px,env(safe-area-inset-bottom));grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:0 7px;border-radius:3px;background:rgba(32,48,73,.88);color:#d8dfda;font-size:10px;font-weight:600;line-height:12px;box-shadow:none}
-.sr-ui .draft-global-xp .draft-xp-track{height:5px;min-width:0;border:0;border-radius:2.5px;box-shadow:none;background:#142239}
-.sr-ui .draft-global-xp .draft-xp-track i{background:#b8a16d;border-radius:2.5px;box-shadow:none}
-.sr-ui .draft-global-xp .draft-xp-value{font-size:10px;font-weight:600;font-variant-numeric:tabular-nums;color:#e1e4dd}
-@media(max-width:340px){.sr-ui .draft-global-xp{gap:4px;padding-inline:5px;font-size:9px}.sr-ui .draft-global-xp .draft-xp-value{font-size:9px}}
+/* User-selected slim XP rail: centered exact value, low-profile matte gold. */
+.sr-ui .draft-global-xp{
+ position:absolute;z-index:10;height:12px;bottom:max(4px,env(safe-area-inset-bottom));
+ display:block;overflow:hidden;min-width:0;box-sizing:border-box;
+ padding:0;border:1px solid #bda779;border-radius:6px;background:#20314e;
+ box-shadow:none;color:#fff8e5;white-space:nowrap;text-align:center;
+}
+.sr-ui .draft-global-xp .draft-xp-fill{
+ position:absolute;left:0;top:0;bottom:0;width:25.0309%;border-radius:5px;
+ background:linear-gradient(#d8bd83,#c8a65c);box-shadow:none;
+}
+.sr-ui .draft-global-xp .draft-xp-value{
+ position:relative;display:block;font-size:9px;font-weight:500;line-height:10px;
+ font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #111b2c;color:#fff8e5;
+}
+.character-modal.draft-character .power-card{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 2px;
+}
+.character-modal.draft-character .power-card .draft-level-badge{
+ flex:none;font-size:11px;font-weight:700;line-height:15px;white-space:nowrap;
+}
+.character-modal.draft-character .power-card .draft-power-pair{
+ display:flex;align-items:baseline;justify-content:flex-end;gap:6px;min-width:0;white-space:nowrap;
+}
+.character-modal.draft-character .power-card .draft-power-pair span{font-size:11px;font-weight:700;line-height:14px;color:#253e62}
+.character-modal.draft-character .power-card .draft-power-pair strong{font-variant-numeric:tabular-nums}
+@media(max-width:340px){.character-modal.draft-character .power-card .draft-power-pair{gap:4px}.character-modal.draft-character .power-card .draft-level-badge{font-size:10px}}
 </style></head><body><main id="preview" class="sr-ui" aria-label="검과 룬 디자인 시안"></main><script src="assets-01.js"></script><script src="assets-02.js"></script><script src="assets-03.js"></script><script src="assets-04.js"></script><script src="assets-05.js"></script><script src="assets-06.js"></script><script src="preview.js"></script><script>
 
 // Final review: quiet global XP rail below navigation, no gameplay changes.
-// User confirmed passive skill circular clipping; XP choice is not approved.
+// User confirmed passive skill circular clipping and slim bottom XP placement; character power-row alignment is for final review.
 const xpPlacement='bottom';
-function draftXP(extra=''){if(extra==='draft-global-xp')return '<div class="draft-xp-row draft-global-xp" aria-label="경험치 2,430 / 9,708"><span>EXP</span><div class="draft-xp-track" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="9708" aria-valuenow="2430"><i></i></div><span class="draft-xp-value">2,430 / 9,708</span></div>';return '<div class="draft-xp-row '+extra+'" aria-label="경험치 2,430 / 9,708"><span>Lv.11</span><div class="draft-xp-track" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="9708" aria-valuenow="2430"><i></i><b>2,430 / 9,708</b></div><span>Lv.12</span></div>'}
+function draftXP(){return '<div class="draft-global-xp" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="9708" aria-valuenow="2430" aria-valuetext="2,430 / 9,708 (25%)"><i class="draft-xp-fill"></i><span class="draft-xp-value">EXP 2,430 / 9,708 (25%)</span></div>'}
 function applyCharacterDraft(){
   const modal=root.querySelector('.character-modal'),body=modal?.querySelector('.body');
   const paper=body?.querySelector('.paperdoll'),layout=paper?.querySelector('.doll-layout');
@@ -94,20 +115,18 @@ function applyCharacterDraft(){
   if(paper&&layout&&summary&&power&&footer){
     const oldPaper=paper.getBoundingClientRect(),oldLayout=layout.getBoundingClientRect(),oldHero=layout.querySelector('.full-hero').getBoundingClientRect();
     const value=power.querySelector('strong').textContent;
+    const lvl=power.querySelector('.tag').textContent;
     modal.classList.add('draft-character',xpPlacement==='inside'?'draft-inside':'draft-outside');
     modal.style.setProperty('--draft-paper-h',oldPaper.height+'px');
     modal.style.setProperty('--draft-layout-h',oldLayout.height+'px');
-    if(xpPlacement==='inside'){
-      power.innerHTML='<span class="draft-power-label">전투력</span><strong>'+value+'</strong>';
-      power.insertAdjacentHTML('beforebegin',draftXP());
-    }
+    power.innerHTML='<span class="tag blue draft-level-badge">'+lvl+'</span><div class="draft-power-pair"><span>전투력</span><strong>'+value+'</strong></div>';
     footer.remove();
     window.SR_DRAFT_LAYOUT={beforeHero:[oldHero.width,oldHero.height]};
   }
   if(xpPlacement==='bottom'&&page!=='title'){
     const nav=root.querySelector('.nav');
     if(nav){
-      const style=getComputedStyle(nav),left=style.left,right=style.right;
+      const style=getComputedStyle(nav),left=parseFloat(style.left),right=parseFloat(style.right);
       // A real 14px reserve, not a hidden overlay over the existing controls.
       for(const el of root.querySelectorAll('.nav,.modal,.quick-left,.quick-right,.objective,.toast')){
         const bottom=parseFloat(getComputedStyle(el).bottom);
@@ -115,7 +134,7 @@ function applyCharacterDraft(){
       }
       nav.insertAdjacentHTML('afterend',draftXP('draft-global-xp'));
       const bar=root.querySelector('.draft-global-xp');
-      bar.style.left=left;bar.style.right=right;
+      bar.style.left=(left+6)+'px';bar.style.right=(right+6)+'px';
     }
   }
   if(page==='skills'){
