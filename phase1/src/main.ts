@@ -2139,6 +2139,8 @@ class GameScene extends Phaser.Scene {
       const sheet = document.getElementById('itemSheet');
       if (sheet && sheet.classList.contains('open')) this.fitItemSheetToBagRow();
       if (this.openNav === 'hero' && this.heroTab === 'skill') this.layoutHeroSkillTree();
+      else if (this.openNav === 'hero' && this.heroTab === 'stats'
+        && $('modal').classList.contains('open') && $('modal').classList.contains('character-modal')) this.showHeroPanel();
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { this.hiddenAt = Date.now(); this.persist(); return; }
@@ -2752,7 +2754,29 @@ class GameScene extends Phaser.Scene {
     const q = this.save.quest;
     $('questText').innerHTML = this.currentObjectiveHtml();
     $('questTitle').textContent = q === 'done' ? '새벽의 등대 여정' : '무인도의 여정 (1)';
+    this.refreshGlobalXp();
     this.drawMinimap();
+  }
+  // Stage 4 Final(승인 c89592b9): 타이틀 제외 전 화면 공통 하단 경험치 바 — 실데이터 표시.
+  // 승인 표기 `EXP 2,430 / 9,708 (25%)`: 현재/필요 실제 값 + 정수 %, fill = clamp(current/required,0,1) × 고정 트랙.
+  // 만렙(MAX_LEVEL)은 `EXP MAX`·100%, 0/Infinity 분모 방어.
+  refreshGlobalXp(): void {
+    const el = document.getElementById('globalXp');
+    if (!el) return;
+    const fill = el.querySelector<HTMLElement>('.draft-xp-fill');
+    const val = document.getElementById('globalXpValue');
+    const maxed = this.save.level >= MAX_LEVEL;
+    const need = maxed ? 0 : expForLevel(this.save.level);
+    const cur = Math.max(0, Math.floor(this.save.exp));
+    const ratio = need > 0 ? Math.max(0, Math.min(1, cur / need)) : 0;
+    const pct = maxed ? 100 : need > 0 ? Math.floor(ratio * 100) : 0;
+    const text = maxed ? 'EXP MAX' : `EXP ${fmtNum(cur)} / ${fmtNum(need)} (${pct}%)`;
+    if (val) val.textContent = text;
+    if (fill) fill.style.width = maxed ? '100%' : `${(ratio * 100).toFixed(4)}%`;
+    el.setAttribute('aria-valuemin', '0');
+    el.setAttribute('aria-valuemax', maxed ? '100' : String(need));
+    el.setAttribute('aria-valuenow', maxed ? '100' : String(cur));
+    el.setAttribute('aria-valuetext', maxed ? 'MAX' : `${fmtNum(cur)} / ${fmtNum(need)} (${pct}%)`);
   }
   drawMinimap(): void {
     const cv = $('minimap') as HTMLCanvasElement;
@@ -2835,7 +2859,8 @@ class GameScene extends Phaser.Scene {
     const samePanel = kind === 'panel' && this.modalOpen() && $('modalTitle').textContent === title;
     const prevScroll = samePanel ? body.scrollTop : 0;
     const modal = $('modal');
-    modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'jobs-modal', 'skill-modal', 'party-modal', 'quest-modal', 'settings-modal');
+    modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'jobs-modal', 'skill-modal', 'party-modal', 'quest-modal', 'settings-modal',
+      'draft-character', 'draft-outside', 'draft-passive-clip'); // Stage 4 Final c89592b9 상태 클래스 초기화
     $('modalTitle').textContent = title;
     $('modalHead').style.display = '';
     // Stage 3: 헤더 chip·하단 footer 는 가방(승인 bag-modal)에서만 사용한다.
@@ -4487,6 +4512,8 @@ class GameScene extends Phaser.Scene {
     const tabs = `<div class="tabs" role="tablist" aria-label="캐릭터 메뉴">${tabList.map(([id, label]) =>
       `<button type="button" class="tab${this.heroTab === id ? ' selected' : ''}" data-hero-tab="${id}" aria-pressed="${this.heroTab === id}">${label}</button>`).join('')}</div>`;
     let body = '', foot = '';
+    // Stage 4 Final(승인 c89592b9): 캐릭터는 먼저 승인 468b2222 레이아웃(가방 열기 footer 포함)으로 렌더해
+    // paperdoll·doll-layout 높이를 실측한 뒤 applyCharacterDraft() 에서 XP·footer 없는 최종 구조로 바꾼다(목업과 동일 절차).
     if (this.heroTab === 'stats') { body = this.heroStatsHtml(); foot = '<button type="button" class="btn primary" id="openBagFromHero">가방 열기</button>'; }
     else if (this.heroTab === 'class') { const j = this.heroJobsHtml(); body = j.body; foot = j.foot; }
     else { const k = this.heroSkillsHtml(pts); body = k.body; foot = k.foot; }
@@ -4494,12 +4521,14 @@ class GameScene extends Phaser.Scene {
     this.showModal(`토미 · ${this.className()}`, tabs + body);
     const modal = $('modal');
     modal.classList.add(modalCls);
+    if (this.heroTab === 'skill') modal.classList.add('draft-passive-clip'); // 승인 c89592b9: 패시브 아트만 원형 클리핑
     const bodyEl = $('modalBody');
     bodyEl.classList.toggle('fit', this.heroTab === 'skill');
     const headIcon = document.getElementById('modalHeadIcon') as HTMLImageElement | null;
     if (headIcon) { headIcon.src = navCharacterApproved; headIcon.alt = ''; headIcon.hidden = false; }
     const footEl = document.getElementById('modalFoot');
     if (footEl) { footEl.innerHTML = foot; footEl.hidden = !foot; }
+    if (this.heroTab === 'stats') this.applyCharacterDraft();
     const spBtn = document.getElementById('modalSkillSp') as HTMLButtonElement | null;
     if (spBtn) {
       spBtn.hidden = this.heroTab !== 'skill';
@@ -4520,8 +4549,32 @@ class GameScene extends Phaser.Scene {
     else if (this.heroTab === 'class') { this.bindHeroJobs(); this.syncHeroJobsRail(); }
     else this.bindHeroStats();
   }
-  // ① 캐릭터 — 승인 character(): 전신 중앙 paperdoll(좌 3·우 3 장비 슬롯) + character-summary(전투력·경험치·6능력치).
-  // 경험치는 승인 power-card 행 가운데에 미니 바 + 수치로 통합한다(세로 추가 0 → 승인 paperdoll·스크롤 구조 그대로).
+  // Stage 4 Final(승인 c89592b9 preview-character-xp-final.html applyCharacterDraft() 그대로):
+  // 468b2222 승인 레이아웃에서 paperdoll·doll-layout 높이를 실측(--xp-reserve:0 기준선)해 --draft-paper-h /
+  // --draft-layout-h 로 고정한 뒤 draft-character 로 전환한다. 전신 아트·6슬롯 크기는 승인 그대로 보존되고,
+  // 캐릭터 모달의 XP 행·`가방 열기` footer 는 제거되며 남는 높이는 능력치 6칸(2행)에 배분된다.
+  applyCharacterDraft(): void {
+    const modal = $('modal');
+    const paper = modal.querySelector<HTMLElement>('.paperdoll');
+    const layout = modal.querySelector<HTMLElement>('.doll-layout');
+    const summary = modal.querySelector<HTMLElement>('.character-summary');
+    const power = modal.querySelector<HTMLElement>('.power-card');
+    if (!paper || !layout || !summary || !power) return;
+    modal.style.setProperty('--xp-reserve', '0px');
+    const paperH = paper.getBoundingClientRect().height;
+    const layoutH = layout.getBoundingClientRect().height;
+    modal.style.setProperty('--draft-paper-h', `${paperH}px`);
+    modal.style.setProperty('--draft-layout-h', `${layoutH}px`);
+    modal.classList.add('draft-character', 'draft-outside');
+    const lvl = power.querySelector('.tag')?.textContent ?? `Lv.${this.save.level}`;
+    const value = power.querySelector('strong')?.textContent ?? fmtNum(combatPower(this.stats()));
+    power.innerHTML = `<span class="tag blue draft-level-badge">${lvl}</span><div class="draft-power-pair"><span>전투력</span><strong>${value}</strong></div>`;
+    const footEl = document.getElementById('modalFoot');
+    if (footEl) { footEl.innerHTML = ''; footEl.hidden = true; }
+    modal.style.removeProperty('--xp-reserve');
+  }
+  // ① 캐릭터 — 승인 character(): 전신 중앙 paperdoll(좌 3·우 3 장비 슬롯) + character-summary(전투력·Lv·6능력치).
+  // 경험치는 공통 하단 경험치 바(전 화면)에만 표시하고 모달 안에는 두지 않는다(c89592b9).
   // 성장·자동사냥 4행은 승인 시안에 없는 중복 UI라 제거 — 기능은 스킬 탭(별빛 각성·SP 교환)·필드 HUD(방치 보상·자동사냥)에 그대로 있다.
   heroStatsHtml(): string {
     const s = this.stats();
@@ -4574,11 +4627,6 @@ class GameScene extends Phaser.Scene {
         if (uid) this.showItemDetail(uid);
       };
     });
-    const bagBtn = document.getElementById('openBagFromHero');
-    if (bagBtn) bagBtn.onclick = () => {
-      void loadBAssetPack('core').then(() => applyBAssetDom());
-      this.showBagPanel();
-    };
   }
   // ② 직업·전직 — 승인 jobs: job-picker(4직업) + jobs-v2(기본/1차/2차 승인 전직 아트) + job-summary
   // / foot = [직업 변경][1차·2차 전직]. 특화 메뉴·자동빌드 중복 버튼은 2026-12-29 확정에 따라 제거

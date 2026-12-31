@@ -122,6 +122,12 @@
     <button type="button" class="navBtn" data-nav="settings" aria-label="설정"><img data-b-asset="hud-icon:nav_settings" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" draggable="false" /><span>설정</span></button>
   </nav>
 
+  <!-- Stage 4 Final(승인 c89592b9 · 비준 344555ff): 타이틀 제외 전 화면 공통 하단 경험치 바.
+       nav 바로 아래 12px 슬림 레일, 중앙 `EXP 현재 / 필요 (정수%)`, fill 은 고정 트랙 비율. #shell 안에 있어 title-on 에서 자동 숨김. -->
+  <div class="draft-global-xp" id="globalXp" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0 / 0 (0%)">
+    <i class="draft-xp-fill"></i><span class="draft-xp-value" id="globalXpValue">EXP 0 / 0 (0%)</span>
+  </div>
+
   <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <header class="mhead" id="modalHead">
       <img class="head-icon" id="modalHeadIcon" alt="" hidden />

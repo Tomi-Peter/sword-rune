@@ -948,9 +948,10 @@ body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:c
 /* 승인 syncScrollRails(): 가로에서 jobs-content 가 실제 스크롤될 때만 승인 레일 패딩(4px) 적용 */
 .sr-ui .jobs-modal .jobs-content.rail-split{padding-inline:4px}
 
-/* ③ 스킬: 노드 잠금·최대 상태(승인 무대 위 최소 표시) */
-.sr-ui .skill-modal .node.locked .nodeart{filter:grayscale(1);opacity:.5}
-.sr-ui .skill-modal .node.locked .nodebox{border-color:#5d6f8a;background:#1d2b45}
+/* ③ 스킬: 노드 최대 상태(승인 무대 위 최소 표시).
+   잠금 노드는 승인 c89592b9/468b2222 에 별도 규칙이 없다 — 승인 기본 색
+   (.node .nodebox #293c5c/#8094b1, .node.awaken .nodebox #dfb957)과 전체 컬러 아트를 그대로 쓰고,
+   미습득 연결선만 .edge.locked-edge 점선을 유지한다. (잠금 어둡게/흑백 처리 제거: 344555ff 승인 범위) */
 .sr-ui .skill-modal .node.maxed .nodebox{border-color:#f0c95a}
 .sr-ui .skill-modal .node .maxRibbon{position:absolute;top:-7px;right:-7px;z-index:3;background:linear-gradient(#ffe89a,#f5b93e);color:#5a3d08;border:1px solid #8a5f10;border-radius:5px;font-size:8.5px;font-weight:800;line-height:12px;padding:0 4px;pointer-events:none;white-space:nowrap}
 .sr-ui .skill-modal .node.selected .node-name{color:#ffe2a0}
@@ -1011,3 +1012,138 @@ body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:c
 .sr-ui .jobs-v2 .job-stage strong{font-weight:700}
 .sr-ui .jobs-v2 .stage-condition{font-weight:400}
 .sr-ui .jobs-v2 .stage-cost{font-weight:700}
+
+
+/* ==========================================================================
+   Stage 4 Final — 승인 증분 시안 c89592b9e35ae0870a81cfff714bcb7f4d304d25
+   (승인 기록 344555ffa404439aec937173d7b49d9a30e1808b). 범위: ① 타이틀 제외
+   전 화면 공통 하단 경험치 바(12px, nav 바로 아래) ② 캐릭터 모달 XP·`가방 열기`
+   footer 제거, Lv 좌측·전투력 우측 그룹 정렬, 무스크롤 ③ 패시브 아트만 원형
+   클리핑 + 잠금 노드 승인 색상 복원.
+   아래 ~ 규칙은 c89592b9 preview-character-xp-final.html <style> 을 .sr-ui
+   스코프로 값·순서 그대로 이식한 것이다(문서화용 주석 포함). 게임 DOM 연결
+   (바 좌우 위치·하단 기준 앵커 14px 예약 이동·타이틀 숨김)만 그 아래에 덧붙인다.
+   ========================================================================== */
+/* Proposed character-only revision — no repository changes. */
+.sr-ui .character-modal.draft-character .paperdoll{
+  flex:0 0 var(--draft-paper-h);height:var(--draft-paper-h);min-height:0;
+}
+.sr-ui .character-modal.draft-character .doll-layout{
+  flex:0 0 var(--draft-layout-h);height:var(--draft-layout-h);min-height:0;
+}
+.sr-ui .character-modal.draft-character .character-summary{
+  display:grid;grid-template-rows:auto minmax(0,1fr);gap:5px;
+  flex:1 0 0;min-height:0;padding:6px;
+}
+.sr-ui .character-modal.draft-character .power-card{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto;grid-template-areas:'level power' 'xp xp';
+  align-items:center;gap:3px 8px;padding:0 2px 4px;
+  border-bottom:1px solid #d4c19d;min-height:0;
+}
+.sr-ui .character-modal.draft-character .draft-level{grid-area:level;justify-self:start;font-size:11px}
+.sr-ui .character-modal.draft-character .draft-xp{grid-area:xp;min-width:0;display:grid;gap:3px}
+.sr-ui .character-modal.draft-character .draft-xp-text{
+  display:flex;align-items:center;justify-content:space-between;gap:3px;
+  color:var(--sr-ui-muted);font-size:10px;line-height:12px;white-space:nowrap;
+}
+.sr-ui .character-modal.draft-character .draft-xp-text b{font-weight:700;font-variant-numeric:tabular-nums}
+.sr-ui .character-modal.draft-character .draft-progress{
+  height:6px;border-radius:3px;background:#263a58;border:1px solid #b8aa8d;overflow:hidden;
+}
+.sr-ui .character-modal.draft-character .draft-progress span{
+  display:block;height:100%;background:linear-gradient(#ffdf87,#edaf36);border-radius:2px;
+}
+.sr-ui .character-modal.draft-character .draft-power{
+  grid-area:power;justify-self:end;text-align:right;white-space:nowrap;display:flex;align-items:baseline;gap:6px;line-height:1.1;color:#253e62;
+}
+.sr-ui .character-modal.draft-character .draft-power>span{font-size:11px;line-height:12px;font-weight:700}
+.sr-ui .character-modal.draft-character .draft-power>strong{font-size:20px;line-height:22px}
+.sr-ui .character-modal.draft-character .stats{grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;min-height:0}
+.sr-ui .character-modal.draft-character .stat{white-space:nowrap;align-items:center;min-width:0}
+.sr-ui .character-modal.draft-character .stat span,.sr-ui .character-modal.draft-character .stat b{white-space:nowrap}
+@media(max-width:340px){
+  .sr-ui .character-modal.draft-character .character-summary{padding:4px}
+  .sr-ui .character-modal.draft-character .power-card{gap:3px 4px;padding-inline:0}
+  .sr-ui .character-modal.draft-character .draft-level{font-size:10px;padding:2px 4px}
+  .sr-ui .character-modal.draft-character .draft-xp-text{font-size:9px;gap:2px}
+  .sr-ui .character-modal.draft-character .draft-power>strong{font-size:18px}
+  .sr-ui .character-modal.draft-character .stat{padding-inline:3px}
+}
+@media(orientation:landscape){
+  .sr-ui .character-modal.draft-character .paperdoll{height:auto;align-self:stretch;justify-content:center}
+  .sr-ui .character-modal.draft-character .character-summary{align-self:stretch;padding:4px}
+  .sr-ui .character-modal.draft-character .power-card{gap:2px 5px;padding-bottom:3px;min-height:0}
+  .sr-ui .character-modal.draft-character .draft-power>strong{font-size:17px;line-height:19px}
+}
+/* Separate passive-skill icon proposal. Clip art only; preserve frame, badge, node position and links. */
+.sr-ui .skill-modal.draft-passive-clip .node.passive .nodeart{
+  border-radius:50%;clip-path:circle(50% at 50% 50%);
+}
+
+/* XP placement alternatives, preview only; approved passive clipping retained. */
+.sr-ui .draft-xp-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px;min-width:0;color:#263c60;font-weight:800;font-size:10px;line-height:14px;white-space:nowrap}
+.sr-ui .draft-xp-track{position:relative;height:20px;min-width:0;border:1px solid #bba166;border-radius:6px;overflow:hidden;background:#20344f;box-shadow:inset 0 1px 2px #11182766;display:grid;place-items:center}
+.sr-ui .draft-xp-track i{position:absolute;left:0;top:0;bottom:0;width:25.03%;background:linear-gradient(#ffdf87,#d99d32);border-radius:4px}
+.sr-ui .draft-xp-track b{position:relative;z-index:1;font-size:10px;line-height:12px;color:#fff8df;text-shadow:0 1px 2px #0e1d32,0 0 2px #0e1d32;font-variant-numeric:tabular-nums}
+.sr-ui .draft-global-xp{position:absolute;z-index:10;height:16px;bottom:max(4px,env(safe-area-inset-bottom));padding:0 4px;border-radius:5px;background:#253b58;color:#f5e1a8;gap:5px}
+.sr-ui .draft-global-xp .draft-xp-track{height:12px;border-radius:4px}
+.sr-ui .draft-global-xp .draft-xp-track b{font-size:9px;line-height:10px}
+.sr-ui .character-modal.draft-character .power-card{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;grid-template-areas:'label amount';gap:3px;padding:0 1px 2px;border-bottom:0;font-size:12px}
+.sr-ui .character-modal.draft-character .power-card .draft-power-label{grid-area:label;font-weight:800;white-space:nowrap}
+.sr-ui .character-modal.draft-character .power-card strong{grid-area:amount;justify-self:end;font-size:20px;line-height:22px;white-space:nowrap}
+.sr-ui .character-modal.draft-character.draft-inside .character-summary{grid-template-rows:auto auto minmax(0,1fr)}
+.sr-ui .character-modal.draft-character.draft-inside .draft-xp-row{grid-row:1;order:-1;padding-bottom:3px;border-bottom:1px solid #d4c19d}
+.sr-ui .character-modal.draft-character.draft-inside .power-card{grid-row:2}
+.sr-ui .character-modal.draft-character.draft-inside .stats{grid-row:3}
+@media(max-width:340px){.sr-ui .draft-xp-row{gap:3px;font-size:9px}.sr-ui .draft-xp-track b{font-size:9px}.sr-ui .character-modal.draft-character .power-card strong{font-size:18px}}
+@media(orientation:landscape){.sr-ui .character-modal.draft-character .power-card strong{font-size:17px;line-height:19px}.sr-ui .character-modal.draft-character.draft-inside .draft-xp-track{height:16px}.sr-ui .character-modal.draft-character.draft-inside .draft-xp-row{padding-bottom:1px}}
+
+/* User-selected slim XP rail: centered exact value, low-profile matte gold. */
+.sr-ui .draft-global-xp{
+ position:absolute;z-index:10;height:12px;bottom:max(4px,env(safe-area-inset-bottom));
+ display:block;overflow:hidden;min-width:0;box-sizing:border-box;
+ padding:0;border:1px solid #bda779;border-radius:6px;background:#20314e;
+ box-shadow:none;color:#fff8e5;white-space:nowrap;text-align:center;
+}
+.sr-ui .draft-global-xp .draft-xp-fill{
+ position:absolute;left:0;top:0;bottom:0;width:25.0309%;border-radius:5px;
+ background:linear-gradient(#d8bd83,#c8a65c);box-shadow:none;
+}
+.sr-ui .draft-global-xp .draft-xp-value{
+ position:relative;display:block;font-size:9px;font-weight:500;line-height:10px;
+ font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #111b2c;color:#fff8e5;
+}
+.sr-ui .character-modal.draft-character .power-card{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 2px;
+}
+.sr-ui .character-modal.draft-character .power-card .draft-level-badge{
+ flex:none;font-size:11px;font-weight:700;line-height:15px;white-space:nowrap;
+}
+.sr-ui .character-modal.draft-character .power-card .draft-power-pair{
+ display:flex;align-items:baseline;justify-content:flex-end;gap:6px;min-width:0;white-space:nowrap;
+}
+.sr-ui .character-modal.draft-character .power-card .draft-power-pair span{font-size:11px;font-weight:700;line-height:14px;color:#253e62}
+.sr-ui .character-modal.draft-character .power-card .draft-power-pair strong{font-variant-numeric:tabular-nums}
+@media(max-width:340px){.sr-ui .character-modal.draft-character .power-card .draft-power-pair{gap:4px}.sr-ui .character-modal.draft-character .power-card .draft-level-badge{font-size:10px}}
+
+/* 공통 하단 경험치 바 좌우 위치 — 승인 목업 JS(left=nav.left+6, right=nav.right+6)와 동일:
+   nav 좌우 각 6px 안쪽(기본 nav 8px → 14px, ≤340 nav 6px → 12px, 가로 nav 12% → 12% + 6px). */
+.sr-ui .draft-global-xp{left:14px;right:14px}
+@media(max-width:340px){.sr-ui .draft-global-xp{left:12px;right:12px}}
+@media(orientation:landscape){.sr-ui .draft-global-xp{left:calc(12% + 6px);right:calc(12% + 6px)}}
+
+/* 하단 기준 앵커 14px 예약 이동 — 승인 기록: "기존 nav 및 필요한 하단 기준 앵커만 14px 위로 이동".
+   승인 목업 JS 는 `.nav,.modal,.quick-left,.quick-right,.objective,.toast` 의 computed bottom 에 +14 했다.
+   게임의 해당 앵커(모달은 dialog·지도 제외, 상호작용 버튼 포함)에 같은 14px 만 더한다.
+   --xp-reserve 는 캐릭터 실측(applyCharacterDraft) 중에만 0px 로 잠시 낮춘다. */
+#shell{--xp-reserve:14px}
+#shell .nav{bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--xp-reserve))}
+#shell>.modal:not(.mapModal):not(.modal-dialog){bottom:calc(var(--sr-ui-nav) + 14px + env(safe-area-inset-bottom) + var(--xp-reserve))}
+#shell .quick-left,#shell .quick-right{bottom:calc(var(--sr-ui-nav) + 22px + var(--xp-reserve))}
+#shell .objective{bottom:calc(var(--sr-ui-nav) + 24px + var(--xp-reserve))}
+#shell #interactBtn{bottom:calc(var(--sr-ui-nav) + 76px + env(safe-area-inset-bottom) + var(--xp-reserve))}
+@media(orientation:landscape){
+  #shell>.modal:not(.mapModal):not(.modal-dialog){bottom:calc(var(--sr-ui-nav) + 12px + var(--xp-reserve))}
+  #shell .quick-left,#shell .quick-right,#shell .quick-right{bottom:calc(var(--sr-ui-nav) + 8px + var(--xp-reserve))}
+}
