@@ -1,6 +1,6 @@
 # Sword & Rune — 스토리보드 v2 충돌 최소화 및 구현 전 QA 보고서
 **기준일:** 2026-12-31 KST  
-**판정:** **설계 조건부 PASS / 실제 구현·독립 QA NOT_TESTED**  
+**판정:** **설계 조건부 PASS / 실제 구현·독립 QA NOT_TESTED** (A6 사용자 추가 해금 요구 반영)  
 **동봉 원문:** `STORY_EARLY_STORYBOARD_V2_20261231.md`  
 **작업:** 대본과 기술 설계를 동시에 개정. 기존 v1 유지. 코드/에셋/워크플로 수정 0건, GitHub 쓰기·병합·배포 0건. Production Freeze(30698300)는 변경하지 않았다.
 
@@ -56,6 +56,21 @@ v1의 정적 분석에서 확인된 대본과 현행 콘텐츠 간의 불일치�
 | A5 — 저장 | tutorialDone 신규 시작 판정 + 최소 scene progress 및 일회성 보상 영수증을 기존 save에 추가. | 별도의 저장 백엔드나 마이그레이션 시스템은 만들지 않음. 이 기록을 허용하지 않으면 일회성/새로고침 안전 보장은 불가. 저장·온라인 권위 보존 필수. |
 
 사용자 신규 요구(동료 순서)는 유지하면서 비용과 게임 상수의 변경을 최소화한 권고안이다. 특히 A1, A2는 v2 구현에 필요한 계획된 경제 변화로, 본 보고서 자체가 무상 영입·신규 보상 적용 또는 출시 승인이라는 뜻이 아니다.
+
+### A6 — 사용자 추가 확정: 초반 오토·배속·방치 기능 해금 (2026-12-31)
+
+기존 C01/C02 분기와 사용자 추가 요구의 충돌을 방지하는 별도 계약이다. 기존 A1~A5 승인 상태는 변경하지 않는다. 상세 규칙은 스토리보드 v2 §1.1을 권위 원문으로 삼는다.
+
+| 항목 | 설계·충돌 방어 |
+|---|---|
+| 신규 시작 | 수동 전투, `autoHunt=false`, ×1. 소스에서 `autoBattle=true`가 별도로 초기화되어 첫 전투가 자동 진행될 위험이 있으므로 초기 수동 체험에서 자동 전투 결정을 억제한다. 자동사냥과 자동 전투 설정을 서로 혼동하지 않는다. |
+| SC-004 | 장면 진입 시 기존 자동사냥 조작 가능. C01 실제 ON 확인과 C02 스킬 상세 확인 모두 진행 가능. 정상 완료·전체 skip에서 조작 권한 유지, 사용자 의도 없이 ON 금지. 새 저장 필드는 기존 storyProgress/설정과 중복하지 않게 최소화. |
+| Lv.3 / Lv.10 | 기존 ×1/×2/×3 순환의 해금 상한 적용. ×1(1~2), ×1/×2(3~9), ×1/×2/×3(10+). 튜토리얼 수동 체험 동안 ×1 유지. 정상 종료/skip·레벨 점프·재접속 후 경계 재평가, 사용자 선택 저장 및 복원. 잠긴 값으로 직접 핸들러/저장값 우회 금지. |
+| Lv.5 | 기존 방치 상자 보상 해금. UI·자동 오픈·수령·직접 호출의 일관된 조건 적용. 해금 전 누적의 기산 정책은 권장안(최초 해금 시각부터 계산)과 기존 경제 흐름을 대조 후 확정. 미수령/보류 스냅샷을 삭제하거나 중복 지급하지 말 것. 기존 오프라인 자동사냥 정산과 혼동 금지. |
+| 시간 분리 | ×2/×3은 기존 전투 처리에만 적용. 출석 KST, 방치/오프라인 실제 경과, 스토리 탭·CSS 타이밍, 저장 타임스탬프에는 확대된 전투 dt 사용 금지. |
+| 일정 | Phase B 디자인 적용 및 독립 QA 완료 이후 스토리 1차 러너·기능 해금 구현에서 함께 검증. 현재 PR #36 및 이전 후보, 운영 Freeze 변경 금지. |
+
+읽기 전용 대조 기준: PR #36 HEAD `193a08cee56d7d9308b1e37795a46878062db710`, [main.ts](https://github.com/Tomi-Peter/sword-rune/blob/193a08cee56d7d9308b1e37795a46878062db710/phase1/src/main.ts). freshSave L367(`autoHunt:false, autoBattle:true`), battleSpeed L744(1), 배속 클릭 L3347–3349(이미 1→2→3→1), 전투 dt L6988, 방치 L2274–2327. 구현 시 최신 승인 SHA에서 재확인한다. 새 배속 엔진을 만들 필요는 없으며 기존 경로에 일관된 자격 검사를 추가하는 최소 변경 설계다.
 
 ## 5. 최신 소스 기준 재사용 목록
 
@@ -146,6 +161,7 @@ skipPolicy: tutorial_whole_skip_once
 ### 7.2 스토리와 기존 모달/오토
 - 타이틀/로그인/서비스워커 업데이트/방치 정산/출석/기존 NPC/전투 결과/아이템 상세 모달의 처리 순서를 빼앗지 않는다. dialogueOpen과 modalOpen의 배타 소유권, 실제 행동 단계만 허용.
 - 스토리 대화의 자동사냥 일시 중지 자체는 세이브의 autoHunt 값을 수정하지 않음. C01은 실제 유저의 ON 의도를 영속 저장, 이미 ON이면 다시 끄지 않음. C02는 기존 환경설정 유지. 전투 autoBattle은 사용자 기존 설정 유지, 수동 스킬 튜토리얼 단일 동작에서만 자동 결정을 일시적으로 억제.
+- A6의 신규 첫 수동 전투 및 SC-004 해금 가드는 위의 기존 사용자 설정 보존 계약에 대한 명시적 신규 시작 규칙이다. Lv.3/5/10 검사 및 미해금 상태는 재접속·다중 레벨업·정상/skip에서 일관되어야 하며 컷씬의 일시 중지와 분리한다. 사용자 선택은 해금 범위 내에서 복원하고 미해금 값은 실제 적용하지 않는다.
 - 결과 콜백은 현재 sceneId/battleId/저장 generation을 확인. 전투 중 대화로 ATB가 멈춘 상태에서 실제 skill 버튼을 눌러도 진행되지 않는 회귀 방지. click/queueSkill 수락과 실제 스킬 발동을 분리.
 
 ### 7.3 위치/레벨/보스/지역
@@ -158,7 +174,7 @@ skipPolicy: tutorial_whole_skip_once
 
 | 단계 | 주요 작업 | 예상 코드 영향 | QA |
 |---|---|---|---|
-| 1차: SC001~004 | v2 대사·씬 매니페스트, 기존 대화 시트/스포트라이트/분기/스킵, NPC 퀘스트 시작, 실제 필드·스킬·가방 이벤트, starter 보상/솜이 | 신규 story data/runner/view CSS, main.ts 이벤트·저장·기존 NPC 텍스트 연결, index.html 최소 확장, data/domain 동료 승인 gate 필요 시, 기존 테스트 추가 | Level 1·2, 저장·보상·동료 관련 Level 3 교차 회귀 |
+| 1차: SC001~004 | v2 대사·씬 매니페스트, 기존 대화 시트/스포트라이트/분기/스킵, NPC 퀘스트 시작, 실제 필드·스킬·가방 이벤트, starter 보상/솜이 | 신규 story data/runner/view CSS, main.ts 이벤트·저장·기존 NPC 텍스트 연결, index.html 최소 확장, data/domain 동료 승인 gate 필요 시, 기존 오토·배속·방치 자격/설정 경로 최소 연결(A6), 기존 테스트 추가 | Level 1·2, 저장·보상·동료 관련 Level 3 교차 회귀 |
 | 2차: SC010~050 | 레벨·지역·최초 필드 보스 pre/post, 리아·카이, 전직 안내와 제1장 결말 | 1차 러너/스키마 재사용, 데이터 추가, 레벨/지역/전직/영입 성공 이벤트 최소 연결, data.ts unlockHint/gate 통일 | Level 1·2 및 전체 Level 3 |
 | 통합 검증 | 기존 Phase B와 안정화 후보 회귀, 실기기·독립 QA, 증거 제출 | 기준/승인 검증 문서 외 임의 변경 금지 | 최종 Tomi 통합·별도 운영 승인 필요 |
 
@@ -176,6 +192,10 @@ skipPolicy: tutorial_whole_skip_once
 - [ ] field boss 권위 기록 vs 타워/도전 템플릿 구별, Lv49/50 299/300G, Lv99/100 1499/1500G, 탑 Lv79/80·plateau 선행, 지역 진입 제약 보존.
 - [ ] 기존 동료 능력 및 파티 배치·HP·강화·AI 규칙 그대로, 초기 솜이/리아/카이 해금 문구 및 실제 행위 일치.
 
+- [ ] A6: 새 캐릭터 자동사냥 OFF/수동 전투/×1, SC-004 C01 실제 ON 및 C02/전체 skip 비강제 ON; 재접속 중 SC-004 진행 복구.
+- [ ] A6: 레벨 2→3, 4→5, 9→10 및 다중 레벨 점프에서 허용되는 배속/방치 보상만 액션·버튼·직접 호출로 접근. 정상/skip 후 레벨 기준 복구, 잠긴 값 우회 불가, 배속 선택 재접속 복원.
+- [ ] A6: ×1/×2/×3에서 동일 실제 경과 시간·레벨·보상 fixture의 출석/방치 계산 일치, 기산 정책 승인 확인, 미수령/보류 보상 보존, 실제 수령 중복 0.
+
 ### Level 2 — 모바일 실제 조작/컷 흐름
 - [ ] **360×674/360×730 우선 필수**, 추가 320×568, 360×740, 390×720, 390×844, 412×915, 430×932, 844×390. 동일 fixture·실제 렌더·touch hit-test. 첫 두 실제 주소창 상태는 다른 해상도로 대체하지 않음.
 - [ ] 시작→리아 상호작용→실제 슬라임 전투→실제 수동 스킬 발동→초원의 검 또는 유효 무기 장착 확인→두 선택 분기 각각 정상 완료.
@@ -185,6 +205,8 @@ skipPolicy: tutorial_whole_skip_once
 - [ ] 출석/방치 정산/기존 NPC/결과/가방 모달 지연·연타·뒤로·화면 회전·리로드·가로/세로·주소창 접힘/펼침·200% 글꼴·5~30초 대기/복귀. 기존 실제 보상 사라짐 0.
 - [ ] 44×44 CSS px 이상 실제 터치, 중심점 elementFromPoint와 실제 탭, 대상 변경 시 rect 갱신, 겹침/overflow/텍스트 잘림/콘솔 error/깨진 이미지/잔류 overlay 0. 승인 에셋 실제 currentSrc/해시 대조.
 - [ ] 실제 동료 전투 참여, 솜이 support/리아 heal/카이 dps, 기존 역할/장비/스킬·버프 계산 주체 일치. 파티 수와 NPC 가시성 저장값 일치.
+
+- [ ] A6: 동일 9뷰포트에서 초기 잠금 표시·실제 클릭 차단, SC-004 자동사냥 실제 입력, Lv.3 ×1↔×2, Lv.10 ×1→×2→×3→×1 순환과 버튼·실제 상태 일치. Lv.5 전 방치 자동 오픈/수령 제한, 해금 후 정상 정산과 보류/복원. 컷씬 동안 배속/오토가 대사·수동 체험을 방해하지 않음.
 
 ### Level 3 — 기존 전체 회귀/독립 QA/최종 승인
 - [ ] 기존 117개 단위 테스트 및 guard 14개 자기 테스트/117개 기존 캡처 세트는 기존 기준 그대로(새 스토리 케이스 별도 집계). T01~66 전체 기존 계약 보존.
@@ -203,7 +225,7 @@ skipPolicy: tutorial_whole_skip_once
 | 에셋 계획 | 신규 이미지·영상·음원·맵 없음 |
 | 실제 기능/빌드/에셋 렌더/실기기/Actions | NOT_TESTED |
 | 기존 PR/Production Freeze/운영 배포 | 변경 없음 |
-| 다음 단계 | v2 원문 및 A1~A5 확정 → 승인된 구현 기준 SHA 확인 → 1차 구현 → 독립 QA → 2차/최종 회귀 |
+| 다음 단계 | v2 원문 및 A1~A5 확정, 추가 A6 해금 규칙 및 방치 기산 상세 확인 → Phase B 완료·승인된 구현 기준 SHA 확인 → 1차 구현 → 독립 QA → 2차/최종 회귀 |
 
 ### QA 상세 링크
 [모바일 플레이 QA](https://github.com/Tomi-Peter/sword-rune/blob/main/docs/development-plan/qa/reports/QA_MOBILE_PLAYTEST_20261227.md) · [모바일 회귀 QA](https://github.com/Tomi-Peter/sword-rune/blob/main/docs/development-plan/qa/reports/QA_MOBILE_REGRESSION_20261227.md) · [전직 QA](https://github.com/Tomi-Peter/sword-rune/blob/main/docs/development-plan/qa/reports/QA_CLASS_ADVANCEMENT_20261227.md) · [밸런스 QA](https://github.com/Tomi-Peter/sword-rune/blob/main/docs/development-plan/qa/reports/QA_GAMEPLAY_BALANCE_20261227.md) · [필드·전투 QA](https://github.com/Tomi-Peter/sword-rune/blob/main/docs/development-plan/qa/reports/QA_FIELD_BATTLE_RENDERING_20261228.md) · [전체 감사](https://github.com/Tomi-Peter/sword-rune/blob/main/docs/development-plan/qa/reports/QA_FULL_AUDIT_20261227_R105.md)
