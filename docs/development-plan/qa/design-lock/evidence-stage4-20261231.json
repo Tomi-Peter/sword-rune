@@ -2612,10 +2612,10 @@
   }
  },
  "c89592b9_incremental_approval_20261231": {
-  "generated_at": "2026-12-31T18:08:43+0900",
-  "reason": "증분 승인 c89592b9(승인 기록 344555ff) 반영 — design-lock.stage4.json stage4-2 / verify_design_lock.py 갱신 후 승인 원본 자체검증, 이전 회귀 빌드 2종, 변이 28종, 타이틀 숨김 결함 주입 증명, 최종 PR #40 빌드 검증을 기록한다.",
+  "generated_at": "2026-12-31T18:51:52+0900",
+  "reason": "증분 승인 c89592b9(승인 기록 344555ff) 반영 — design-lock.stage4.json stage4-2 / verify_design_lock.py 갱신 후 승인 원본 자체검증, 이전 회귀 빌드 2종, 변이 28종, 타이틀 숨김·320×568 Jobs 0px(1px) 초과 결함 주입 증명, PR #40 최종 빌드(패키지 stage4-eda36089·stage4-a6948cd4) 검증을 기록한다.",
   "prior_evidence_note": "이 파일의 기존 섹션(§proofs, qsa_element_level_audit_20261231 등)은 삭제·수정하지 않고 그대로 보존했다. 이 섹션만 덧붙였다.",
-  "prior_evidence_sha256_before_append": "88f3e00d1198a9fb46c674d0d0d2bda18ace85afdf77c097e84b4c9f8b4a7bb9",
+  "prior_evidence_sha256_before_append": "15710f26f02dc278d56f9a98e2a910740c548ca0029edd633388f32d44ecd402",
   "prior_section_keys": [
    "schema",
    "generated_at",
@@ -2630,10 +2630,15 @@
    "reproduce",
    "qsa_element_level_audit_20261231"
   ],
-  "verifier_sha256": "130e92ee4efbb6750f767788abef1a9159ec68175f746d138dd5afd7577f7a9d",
-  "lock_sha256": "21c5ef93d0dcae02bee2842e1afb5c4232edf9d2ccd8f8b0222bffb9be73a124",
+  "verifier_sha256": "0d2e9e1dcad5e862901580eaa09806682e84291fad74ffee330124890d58c72f",
+  "lock_sha256": "5f436ea8518f9b88e9dd8e02eab5802798e5ee9b35a7abaef8c3dca6ee6a9be8",
   "verifier_sha256_previous": "2e68d7934d09bf64c2b1e8f27bccb7ba51686ce37b5e24c22cfb7c43d04458a2",
   "lock_sha256_previous": "24b2154c28f87099b19ac1eb95a5f6d41de0acbe5fd82ced30951d9622543b8e",
+  "intermediate_hashes_during_this_update": {
+   "note": "이번 갱신 도중 커밋 057dfc7에 들어간 중간 버전(verifier 130e92ee…, lock 21c5ef93…)이 있었고, 뒤이어 텍스트 기반 전투력 행 기하 계약(x·w는 데이터, y·h만 대조)과 320×568 Jobs 0px 초과 무관용 검사를 반영해 최종 해시가 바뀌었다. 최종 판정은 위 verifier_sha256/lock_sha256 기준이다.",
+   "intermediate_verifier_sha256": "130e92ee4efbb6750f767788abef1a9159ec68175f746d138dd5afd7577f7a9d",
+   "intermediate_lock_sha256": "21c5ef93d0dcae02bee2842e1afb5c4232edf9d2ccd8f8b0222bffb9be73a124"
+  },
   "g1_lock_sha256_unchanged": "5f9daf518a878dd1127cdec2675ad7e0c4108f3f4e189c789e0902e1ecc478f2",
   "tolerance_unchanged": {
    "abs_px": 2.0,
@@ -2662,6 +2667,8 @@
     "approved_exceptions[character-xp-mini-bar] 철회 -> withdrawn_approvals에 원문 보존; forbidden.character/.foot .power-xp [role=progressbar] [aria-label^=경험치], forbidden_text 가방 열기·경험치 추가",
     "data_variants에 전투력 행 의미 역할 4종(power-level-badge/label/value/pair; within_cls+text_regex) 추가; ignored_class_patterns ^draft-",
     "anchors: 전 화면 global_xp_bar(의미), 캐릭터 inc_level_badge/inc_power_pair/inc_power_label/inc_power_value(의미) 추가; 없어진 선택자 역할 정리",
+    "incremental_contract.character.power_row_geometry: Lv.N 배지·전투력 명칭/수치/그룹은 텍스트 기반 데이터 역할 → 기하 비교에서 x·w 제외, y·h만 ±2px 비교; 좌측/우측 정렬·기준선 정렬은 별도 검사(데이터 무관)",
+    "approved_viewport_overrides[0].fit.must_not_scroll_tolerance=zero (320×568 Jobs Option 2: scrollHeight <= clientHeight 정확히, 1px 초과도 FAIL)",
     "lock_change_history append"
    ],
    "verifier": [
@@ -2669,12 +2676,52 @@
     "global bottom XP bar detection outside modal by text (class-agnostic): count/format/height 12px/below nav/6px inset/nav 58px/geometry vs baseline",
     "title screen probe for game candidates (SCREENS_TITLE_PROBE) before #titleStart",
     "character: modal XP-like count 0, footer absent, power-row semantic roles (left Lv badge / right 전투력 group / text baseline via canvas font metrics), stats single-line via Range line rects",
+    "power-row text boxes: geometry compare y/h only (x/w data-flexible recorded in power_row_geometry_data_flexible); edge alignment & baseline alignment enforced explicitly",
     "skills: node kind order equal baseline, passive .nodeart circular clip required, active/awaken circular clip forbidden",
     "fix: anchors \"one\" lookup falls back to document for .modal/.nav (previously null==null silently skipped)",
     "foot-less approved structure: null-safe tree diff / foot buttons / pinned scroll comparison; empty anchor list compare",
-    "mockup harness artifact: duplicate geometrically identical .edge collapsed to approved 37 edges (raw count recorded)"
+    "mockup harness artifact: duplicate geometrically identical .edge collapsed to approved 37 edges (raw count recorded)",
+    "ZERO-TOLERANCE 320×568 Jobs Option 2: new scroll_overflow_any (raw scrollHeight > clientHeight, no scroll_eps) — approved_override_fit_valid and scroll_regions_match_baseline fail on any overflow, even 1px"
    ],
    "workflow_local_only": "/workspace/work/dl-gate/sword-rune-design-lock.yml pins updated (VERIFY_SHA256, LOCK_STAGE4_SHA256, INCREMENTAL_REF fetch); not committed (App lacks workflows permission)"
+  },
+  "verifier_defect_audit_20261231": {
+   "user_instruction": "\"320×568 직업·전직은 이미 무스크롤 방식인 Option 2를 승인했으므로 9px 스크롤도 허용하지 않는다.\" / \"검증기가 무스크롤 위반 상태에서도 PASS를 반환한다면 검증기 결함으로 기록하라.\"",
+   "pr40_aa044c93_9px_scroll_check": {
+    "candidate": "PR #40 source eda36089 / package commit aa044c93 (phase1/qa/stage4-eda36089/), 320×568 jobs .jobs-content scrollHeight=188 clientHeight=179 (9px)",
+    "verifier_before_zero_tolerance_fix_result": "FAIL (exit 1) — NOT a false negative",
+    "failed_checks": [
+     "scroll_regions_match_baseline",
+     "scroll_input_and_pinned",
+     "approved_override_fit_valid"
+    ],
+    "artifact": "/workspace/work/dl-gate/run3/proof-final-pr40-eda36089.json"
+   },
+   "latent_tolerance_hole_found_and_fixed": {
+    "problem": "무관용 지시 전의 approved_override_fit_valid(must_not_scroll)는 scroll_eps=2로 계산한 scrollables 목록만 봤다. 따라 1~2px 내부 초과는 scrollables에 잡히지 않아 통과할 수 있는 잠재 결함이 있었다(9px는 잡혔으나 1px는 빠져나감).",
+    "fix": "SCREENS_MEASURE에 scroll_overflow_any(overflowY auto/scroll 이면서 scrollHeight > clientHeight, EPS 없음)를 추가하고 override(320×568 Jobs)의 must_not_scroll에서 이를 검사해 1px 초과도 approved_override_fit_valid=False, scroll_regions_match_baseline=False로 FAIL 처리한다. 전역 tolerance 값은 변경하지 않았고, 이 쌍의 무관용만 명시했다.",
+    "proof_1px_overflow_mutant": {
+     "description": "PR #40 최종 패키지(stage4-eda36089) 사본에 @media(max-width:340px){.jobs-content>.job-summary{margin-top:-8px!important}} 주입 → .jobs-content scrollHeight=180 / clientHeight=179 (1px 초과)",
+     "verdict": "FAIL",
+     "exit_code": 1,
+     "jobs_320_failed_checks": [
+      "scroll_regions_match_baseline",
+      "approved_override_fit_valid"
+     ],
+     "override_scroll_overflow_any": [
+      {
+       "element": "div.jobs-content",
+       "scrollHeight": 180,
+       "clientHeight": 179,
+       "delta": 1
+      }
+     ],
+     "override_fit_violations": [
+      "must_not_scroll violated (zero tolerance: scrollHeight must be <= clientHeight, any overflow fails): [{'element': 'div.jobs-content', 'scrollHeight': 180, 'clientHeight': 179, 'delta': 1}]"
+     ],
+     "artifact": "/workspace/work/dl-gate/run3/proof-override-1px-mut.json"
+    }
+   }
   },
   "proofs": {
    "1_approved_baseline_468b2222_plus_c89592b9": {
@@ -2696,7 +2743,7 @@
       ],
       "screen": "character",
       "status": "PASS",
-      "checks": 35,
+      "checks_total": 35,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -2720,10 +2767,101 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": "NOT_APPLICABLE (approved mockup entry redirects #title to #character; title-hidden enforced on game candidates)",
       "edge_raw": [
        0,
        0
-      ]
+      ],
+      "power_row_geometry_data_flexible": {
+       "inc_level_badge": {
+        "baseline": [
+         23,
+         353.13,
+         38,
+         21
+        ],
+        "candidate": [
+         23,
+         353.13,
+         38,
+         21
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_pair": {
+        "baseline": [
+         219,
+         352.63,
+         78,
+         22
+        ],
+        "candidate": [
+         219,
+         352.63,
+         78,
+         22
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_label": {
+        "baseline": [
+         219,
+         358.63,
+         33,
+         14
+        ],
+        "candidate": [
+         219,
+         358.63,
+         33,
+         14
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_value": {
+        "baseline": [
+         256,
+         352.63,
+         41,
+         22
+        ],
+        "candidate": [
+         256,
+         352.63,
+         41,
+         22
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       }
+      }
      },
      {
       "viewport": [
@@ -2732,7 +2870,7 @@
       ],
       "screen": "jobs",
       "status": "PASS",
-      "checks": 29,
+      "checks_total": 29,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -2756,10 +2894,12 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": null,
       "edge_raw": [
        0,
        0
-      ]
+      ],
+      "power_row_geometry_data_flexible": null
      },
      {
       "viewport": [
@@ -2768,7 +2908,7 @@
       ],
       "screen": "skills",
       "status": "PASS",
-      "checks": 33,
+      "checks_total": 33,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -2792,10 +2932,12 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": null,
       "edge_raw": [
        74,
        74
-      ]
+      ],
+      "power_row_geometry_data_flexible": null
      },
      {
       "viewport": [
@@ -2804,7 +2946,7 @@
       ],
       "screen": "character",
       "status": "PASS",
-      "checks": 35,
+      "checks_total": 35,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -2828,10 +2970,101 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": "NOT_APPLICABLE (approved mockup entry redirects #title to #character; title-hidden enforced on game candidates)",
       "edge_raw": [
        0,
        0
-      ]
+      ],
+      "power_row_geometry_data_flexible": {
+       "inc_level_badge": {
+        "baseline": [
+         26,
+         451.13,
+         41,
+         21
+        ],
+        "candidate": [
+         26,
+         451.13,
+         41,
+         21
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_pair": {
+        "baseline": [
+         250,
+         450.63,
+         84,
+         22
+        ],
+        "candidate": [
+         250,
+         450.63,
+         84,
+         22
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_label": {
+        "baseline": [
+         250,
+         457.63,
+         33,
+         14
+        ],
+        "candidate": [
+         250,
+         457.63,
+         33,
+         14
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_value": {
+        "baseline": [
+         289,
+         450.63,
+         45,
+         22
+        ],
+        "candidate": [
+         289,
+         450.63,
+         45,
+         22
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       }
+      }
      },
      {
       "viewport": [
@@ -2840,7 +3073,7 @@
       ],
       "screen": "jobs",
       "status": "PASS",
-      "checks": 29,
+      "checks_total": 29,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -2864,10 +3097,12 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": null,
       "edge_raw": [
        0,
        0
-      ]
+      ],
+      "power_row_geometry_data_flexible": null
      },
      {
       "viewport": [
@@ -2876,7 +3111,7 @@
       ],
       "screen": "skills",
       "status": "PASS",
-      "checks": 33,
+      "checks_total": 33,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -2900,10 +3135,12 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": null,
       "edge_raw": [
        74,
        74
-      ]
+      ],
+      "power_row_geometry_data_flexible": null
      },
      {
       "viewport": [
@@ -2912,7 +3149,7 @@
       ],
       "screen": "character",
       "status": "PASS",
-      "checks": 35,
+      "checks_total": 35,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -2936,10 +3173,101 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": "NOT_APPLICABLE (approved mockup entry redirects #title to #character; title-hidden enforced on game candidates)",
       "edge_raw": [
        0,
        0
-      ]
+      ],
+      "power_row_geometry_data_flexible": {
+       "inc_level_badge": {
+        "baseline": [
+         26,
+         621.13,
+         41,
+         21
+        ],
+        "candidate": [
+         26,
+         621.13,
+         41,
+         21
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_pair": {
+        "baseline": [
+         280,
+         620.63,
+         84,
+         22
+        ],
+        "candidate": [
+         280,
+         620.63,
+         84,
+         22
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_label": {
+        "baseline": [
+         280,
+         627.63,
+         33,
+         14
+        ],
+        "candidate": [
+         280,
+         627.63,
+         33,
+         14
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_value": {
+        "baseline": [
+         319,
+         620.63,
+         45,
+         22
+        ],
+        "candidate": [
+         319,
+         620.63,
+         45,
+         22
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       }
+      }
      },
      {
       "viewport": [
@@ -2948,7 +3276,7 @@
       ],
       "screen": "jobs",
       "status": "PASS",
-      "checks": 29,
+      "checks_total": 29,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -2972,10 +3300,12 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": null,
       "edge_raw": [
        0,
        0
-      ]
+      ],
+      "power_row_geometry_data_flexible": null
      },
      {
       "viewport": [
@@ -2984,7 +3314,7 @@
       ],
       "screen": "skills",
       "status": "PASS",
-      "checks": 33,
+      "checks_total": 33,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -3008,10 +3338,12 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": null,
       "edge_raw": [
        74,
        74
-      ]
+      ],
+      "power_row_geometry_data_flexible": null
      },
      {
       "viewport": [
@@ -3020,7 +3352,7 @@
       ],
       "screen": "character",
       "status": "PASS",
-      "checks": 35,
+      "checks_total": 35,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -3044,10 +3376,101 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": "NOT_APPLICABLE (approved mockup entry redirects #title to #character; title-hidden enforced on game candidates)",
       "edge_raw": [
        0,
        0
-      ]
+      ],
+      "power_row_geometry_data_flexible": {
+       "inc_level_badge": {
+        "baseline": [
+         448.05,
+         202,
+         41,
+         21
+        ],
+        "candidate": [
+         448.05,
+         202,
+         41,
+         21
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_pair": {
+        "baseline": [
+         647.73,
+         203,
+         79,
+         19
+        ],
+        "candidate": [
+         647.73,
+         203,
+         79,
+         19
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_label": {
+        "baseline": [
+         647.73,
+         208,
+         33,
+         14
+        ],
+        "candidate": [
+         647.73,
+         208,
+         33,
+         14
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       },
+       "inc_power_value": {
+        "baseline": [
+         686.73,
+         203,
+         40,
+         19
+        ],
+        "candidate": [
+         686.73,
+         203,
+         40,
+         19
+        ],
+        "compared_fields": [
+         "y",
+         "h"
+        ],
+        "data_flexible_fields_not_enforced": [
+         "x",
+         "w"
+        ]
+       }
+      }
      },
      {
       "viewport": [
@@ -3056,7 +3479,7 @@
       ],
       "screen": "jobs",
       "status": "PASS",
-      "checks": 29,
+      "checks_total": 29,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -3080,10 +3503,12 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": null,
       "edge_raw": [
        0,
        0
-      ]
+      ],
+      "power_row_geometry_data_flexible": null
      },
      {
       "viewport": [
@@ -3092,7 +3517,7 @@
       ],
       "screen": "skills",
       "status": "PASS",
-      "checks": 33,
+      "checks_total": 33,
       "failed_checks": [],
       "approved_exceptions_used": [],
       "approved_override_applied": null,
@@ -3116,10 +3541,12 @@
        "bar_role": "progressbar",
        "bar_aria": "경험치"
       },
+      "title_xp_probe": null,
       "edge_raw": [
        74,
        74
-      ]
+      ],
+      "power_row_geometry_data_flexible": null
      }
     ],
     "artifact": "/workspace/work/dl-gate/run3/proof1-baseline-c895.json"
@@ -3169,7 +3596,27 @@
         "unapproved extra element footer.foot at root foot (approved has no such section)",
         "geometry modal: approved=[7, 95, 306, 387] candidate=[7, 95, 306, 401] [{'field': 'h', 'baseline': 387, 'candidate': 401, 'delta': 14, 'limit': 5.8}]",
         "geometry body: approved=[15, 150, 290, 324] candidate=[15, 150, 290, 287] [{'field': 'h', 'baseline': 324, 'candidate': 287, 'delta': 37, 'limit': 4.86}]"
-       ]
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 287,
+         "clientHeight": 287
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 287,
+         "clientHeight": 287
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
       },
       {
        "viewport": [
@@ -3194,7 +3641,36 @@
         "geometry nav: approved=[6, 490, 308, 58] candidate=[6, 504, 308, 58] [{'field': 'y', 'baseline': 490, 'candidate': 504, 'delta': 14, 'limit': 2.0}]",
         "geometry foot_btn[0]: approved=[15, 429, 143.5, 44] candidate=[15, 443, 143.5, 44] [{'field': 'y', 'baseline': 429, 'candidate': 443, 'delta': 14, 'limit': 2.0}]",
         "geometry foot_btn[1]: approved=[161.5, 429, 143.5, 44] candidate=[161.5, 443, 143.5, 44] [{'field': 'y', 'baseline': 429, 'candidate': 443, 'delta': 14, 'limit': 2.0}]"
-       ]
+       ],
+       "override_scroll_overflow_any": [],
+       "override_fit": {
+        "ok": true,
+        "violations": [],
+        "container": [
+         16,
+         244,
+         288,
+         193
+        ]
+       },
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": ".jobs-content",
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 193,
+         "clientHeight": 193
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 193,
+         "clientHeight": 193
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
       },
       {
        "viewport": [
@@ -3221,7 +3697,29 @@
         "geometry nav: approved=[6, 490, 308, 58] candidate=[6, 504, 308, 58] [{'field': 'y', 'baseline': 490, 'candidate': 504, 'delta': 14, 'limit': 2.0}]",
         "geometry tree_body: approved=[16, 197, 288, 179] candidate=[16, 197, 288, 193] [{'field': 'h', 'baseline': 179, 'candidate': 193, 'delta': 14, 'limit': 2.69}]",
         "geometry skill_info: approved=[16, 379, 288, 44] candidate=[16, 393, 288, 44] [{'field': 'y', 'baseline': 379, 'candidate': 393, 'delta': 14, 'limit': 2.0}]"
-       ]
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [
+        "div.tree-body"
+       ],
+       "scroll_behavior": {
+        "container": ".tree-body",
+        "scrolled": true,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 990,
+         "scrollHeight": 1230,
+         "clientHeight": 191
+        },
+        "after": {
+         "scrollTop": 1039,
+         "scrollHeight": 1230,
+         "clientHeight": 191
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
       },
       {
        "viewport": [
@@ -3256,7 +3754,27 @@
         "unapproved extra element footer.foot at root foot (approved has no such section)",
         "geometry modal: approved=[8, 95, 344, 493] candidate=[8, 95, 344, 507] [{'field': 'h', 'baseline': 493, 'candidate': 507, 'delta': 14, 'limit': 7.39}]",
         "geometry body: approved=[16, 150, 328, 430] candidate=[16, 150, 328, 393] [{'field': 'h', 'baseline': 430, 'candidate': 393, 'delta': 37, 'limit': 6.45}]"
-       ]
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 393,
+         "clientHeight": 393
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 393,
+         "clientHeight": 393
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
       },
       {
        "viewport": [
@@ -3281,7 +3799,27 @@
         "geometry nav: approved=[8, 596, 344, 58] candidate=[8, 610, 344, 58] [{'field': 'y', 'baseline': 596, 'candidate': 610, 'delta': 14, 'limit': 2.0}]",
         "geometry jobs_content: approved=[17, 244, 326, 285] candidate=[17, 244, 326, 299] [{'field': 'h', 'baseline': 285, 'candidate': 299, 'delta': 14, 'limit': 4.27}]",
         "geometry class_grid: approved=[17, 244, 326, 170.75] candidate=[17, 244, 326, 181.25] [{'field': 'h', 'baseline': 170.75, 'candidate': 181.25, 'delta': 10.5, 'limit': 2.56}]"
-       ]
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": ".jobs-content",
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 299,
+         "clientHeight": 299
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 299,
+         "clientHeight": 299
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
       },
       {
        "viewport": [
@@ -3308,7 +3846,29 @@
         "geometry nav: approved=[8, 596, 344, 58] candidate=[8, 610, 344, 58] [{'field': 'y', 'baseline': 596, 'candidate': 610, 'delta': 14, 'limit': 2.0}]",
         "geometry tree_body: approved=[17, 197, 326, 285] candidate=[17, 197, 326, 299] [{'field': 'h', 'baseline': 285, 'candidate': 299, 'delta': 14, 'limit': 4.27}]",
         "geometry skill_info: approved=[17, 485, 326, 44] candidate=[17, 499, 326, 44] [{'field': 'y', 'baseline': 485, 'candidate': 499, 'delta': 14, 'limit': 2.0}]"
-       ]
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [
+        "div.tree-body"
+       ],
+       "scroll_behavior": {
+        "container": ".tree-body",
+        "scrolled": true,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 933,
+         "scrollHeight": 1230,
+         "clientHeight": 297
+        },
+        "after": {
+         "scrollTop": 633,
+         "scrollHeight": 1230,
+         "clientHeight": 297
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
       }
      ],
      "artifact": "/workspace/work/dl-gate/run3/proof-reg-2bc4d678-c895.json"
@@ -3359,7 +3919,29 @@
         "unapproved extra element div.exp-row in body > section.card.character-summary",
         "unapproved extra element section.growth-section in body",
         "unapproved extra element footer.foot at root foot (approved has no such section)"
-       ]
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [
+        "div.body"
+       ],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": true,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 566,
+         "clientHeight": 287
+        },
+        "after": {
+         "scrollTop": 279,
+         "scrollHeight": 566,
+         "clientHeight": 287
+        },
+        "body_scroll_unchanged": false,
+        "window_scroll_unchanged": true
+       }
       },
       {
        "viewport": [
@@ -3389,7 +3971,52 @@
         "geometry modal: approved=[7, 95, 306, 387] candidate=[7, 95, 306, 401] [{'field': 'h', 'baseline': 387, 'candidate': 401, 'delta': 14, 'limit': 5.8}]",
         "geometry body: approved=[15, 150, 290, 273] candidate=[15, 150, 290, 287] [{'field': 'h', 'baseline': 273, 'candidate': 287, 'delta': 14, 'limit': 4.09}]",
         "geometry foot: approved=[15, 426, 290, 48] candidate=[15, 440, 290, 48] [{'field': 'y', 'baseline': 426, 'candidate': 440, 'delta': 14, 'limit': 2.0}]"
-       ]
+       ],
+       "override_scroll_overflow_any": [
+        {
+         "element": "div.jobs-content",
+         "scrollHeight": 510,
+         "clientHeight": 193,
+         "delta": 317
+        }
+       ],
+       "override_fit": {
+        "ok": false,
+        "violations": [
+         "job_summary outside jobs_content: [16, 401.81, 288, 132.8] vs [16, 244, 288, 193]",
+         "job_power outside jobs_content: [23, 425.61, 274, 21] vs [16, 244, 288, 193]",
+         "job_deltas outside jobs_content: [23, 448.61, 274, 65] vs [16, 244, 288, 193]",
+         "job_funds outside jobs_content: [23, 515.61, 274, 14] vs [16, 244, 288, 193]",
+         "expected no scroll but scrollables=['div.jobs-content']",
+         "must_not_scroll violated (zero tolerance: scrollHeight must be <= clientHeight, any overflow fails): [{'element': 'div.jobs-content', 'scrollHeight': 510, 'clientHeight': 193, 'delta': 317}]"
+        ],
+        "container": [
+         16,
+         244,
+         288,
+         193
+        ]
+       },
+       "candidate_scrollables": [
+        "div.jobs-content"
+       ],
+       "scroll_behavior": {
+        "container": ".jobs-content",
+        "scrolled": true,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 510,
+         "clientHeight": 193
+        },
+        "after": {
+         "scrollTop": 300,
+         "scrollHeight": 510,
+         "clientHeight": 193
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
       },
       {
        "viewport": [
@@ -3417,7 +4044,29 @@
         "geometry foot: approved=[15, 426, 290, 48] candidate=[15, 440, 290, 48] [{'field': 'y', 'baseline': 426, 'candidate': 440, 'delta': 14, 'limit': 2.0}]",
         "geometry nav: approved=[6, 490, 308, 58] candidate=[6, 504, 308, 58] [{'field': 'y', 'baseline': 490, 'candidate': 504, 'delta': 14, 'limit': 2.0}]",
         "geometry tree_body: approved=[16, 197, 288, 179] candidate=[16, 197, 288, 193] [{'field': 'h', 'baseline': 179, 'candidate': 193, 'delta': 14, 'limit': 2.69}]"
-       ]
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [
+        "div.tree-body"
+       ],
+       "scroll_behavior": {
+        "container": ".tree-body",
+        "scrolled": true,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 990,
+         "scrollHeight": 1230,
+         "clientHeight": 191
+        },
+        "after": {
+         "scrollTop": 1039,
+         "scrollHeight": 1230,
+         "clientHeight": 191
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
       },
       {
        "viewport": [
@@ -3454,7 +4103,29 @@
         "unapproved extra element div.exp-row in body > section.card.character-summary",
         "unapproved extra element section.growth-section in body",
         "unapproved extra element footer.foot at root foot (approved has no such section)"
-       ]
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [
+        "div.body"
+       ],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": true,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 550,
+         "clientHeight": 393
+        },
+        "after": {
+         "scrollTop": 157,
+         "scrollHeight": 550,
+         "clientHeight": 393
+        },
+        "body_scroll_unchanged": false,
+        "window_scroll_unchanged": true
+       }
       }
      ],
      "artifact": "/workspace/work/dl-gate/run3/proof-reg-c7b534e2-c895.json"
@@ -3464,8 +4135,8 @@
     "faults": 28,
     "caught": 28,
     "all_faults_returned_FAIL_exit_1": true,
-    "verifier_sha256": "130e92ee4efbb6750f767788abef1a9159ec68175f746d138dd5afd7577f7a9d",
-    "lock_sha256": "21c5ef93d0dcae02bee2842e1afb5c4232edf9d2ccd8f8b0222bffb9be73a124",
+    "verifier_sha256": "0d2e9e1dcad5e862901580eaa09806682e84291fad74ffee330124890d58c72f",
+    "lock_sha256": "5f436ea8518f9b88e9dd8e02eab5802798e5ee9b35a7abaef8c3dca6ee6a9be8",
     "groups": {
      "existing_10": [
       "m01-full-hero-size-position",
@@ -3866,22 +4537,21 @@
       "summary": {
        "viewport_screen_pairs": 12,
        "passed_pairs": 8,
-       "failed_checks": 8
+       "failed_checks": 4
       },
       "failed_checks_first_pair": {
        "320x568-character": [
-        "geometry_within_tolerance",
         "character_power_row_left_right_group_alignment"
        ]
       },
       "example_citations": [
        {
         "viewport_screen": "320x568-character",
-        "citation": "geometry inc_power_pair: approved=[219, 352.63, 78, 22] candidate=[67, 352.63, 78, 22] [{'field': 'x', 'baseline': 219, 'candidate': 67, 'delta': 152, 'limit': 2.0}]"
+        "citation": "Lv.N left / 전투력 right group alignment invalid: {'card_rect': [21, 352.63, 278, 24], 'card_padding': '0px 2px 2px', 'card_padding_left': 2, 'card_padding_right': 2, 'badge': {'rect': [23, 353.13, 38, 21], 'text': 'Lv.11', 'style': {'color': 'rgb(244, 215, 142)', 'backgroundColor': 'rgb(38, 60, 96)', 'borderTopColor': 'rgb(202, 172, 87)', 'borderRightColor': 'rgb(202, 172, 87)', 'borderBottomColor':"
        },
        {
-        "viewport_screen": "320x568-character",
-        "citation": "geometry inc_power_label: approved=[219, 358.63, 33, 14] candidate=[67, 358.63, 33, 14] [{'field': 'x', 'baseline': 219, 'candidate': 67, 'delta': 152, 'limit': 2.0}]"
+        "viewport_screen": "360x674-character",
+        "citation": "Lv.N left / 전투력 right group alignment invalid: {'card_rect': [24, 450.63, 312, 24], 'card_padding': '0px 2px 2px', 'card_padding_left': 2, 'card_padding_right': 2, 'badge': {'rect': [26, 451.13, 41, 21], 'text': 'Lv.11', 'style': {'color': 'rgb(244, 215, 142)', 'backgroundColor': 'rgb(38, 60, 96)', 'borderTopColor': 'rgb(202, 172, 87)', 'borderRightColor': 'rgb(202, 172, 87)', 'borderBottomColor':"
        }
       ],
       "result_json": "/workspace/work/dl-gate/mut3/results/mutation-n4a-power-group-alignment.json"
@@ -3905,7 +4575,7 @@
       "example_citations": [
        {
         "viewport_screen": "360x674-character",
-        "citation": "geometry inc_power_label: approved=[250, 457.63, 33, 14] candidate=[250, 454.63, 33, 14] [{'field': 'y', 'baseline': 457.63, 'candidate': 454.63, 'delta': 3.0, 'limit': 2.0}]"
+        "citation": "geometry inc_power_label: approved=[250, 457.63, 33, 14] candidate=[250, 454.63, 33, 14] None"
        },
        {
         "viewport_screen": "360x674-character",
@@ -4357,7 +5027,1292 @@
     ],
     "artifact": "/workspace/work/dl-gate/run3/proof-title-xp-mut.json"
    },
-   "5_final_pr40_build": null
+   "5_final_pr40_builds": {
+    "note": "PR #40가 같은 날 3개 상태로 갱신됐다. 세 상태 모두 같은 최종 검증기(0d2e9e1d…)·lock(5f436ea8…)으로 검증했다. 패키지 파일은 raw.githubusercontent.com에서 정확한 커밋 SHA로 내려받았고, stage4-eda36089 패키지 214개 중 179개(빌드 산출물)가 로컬 결정적 빌드 해시(distA==distB)와 일치함을 확인했다.",
+    "pr40_aa044c93_pkg_stage4-eda36089_source_eda36089": {
+     "verdict": "FAIL",
+     "exit_code": 1,
+     "summary": {
+      "viewport_screen_pairs": 12,
+      "passed_pairs": 7,
+      "failed_checks": 23
+     },
+     "assets_pass": true,
+     "failed_pairs": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "citations": [
+        "unapproved extra element footer.foot at root foot (approved has no such section)",
+        "geometry foot: approved=None candidate=[0, 0, 0, 0] [{'problem': 'unexpected_anchor'}]",
+        "forbidden UI present: .foot (하단 가방 열기 중복 버튼과 빈 footer 제거(c89592b9 증분 승인 2항).)",
+        "computed style .foot[(count)] (.foot) (element_count): approved=0 candidate=1",
+        "character modal still has a footer / 가방 열기 button"
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 324,
+         "clientHeight": 324
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 324,
+         "clientHeight": 324
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "failed_checks": [
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned",
+        "approved_override_fit_valid"
+       ],
+       "citations": [
+        "scroll regions differ: approved=['div.jobs-content'] candidate=['div.jobs-content']",
+        "scroll input/pinned check failed: {'container': '.jobs-content', 'scrolled': True, 'pinned_unchanged': True, 'before': {'scrollTop': 0, 'scrollHeight': 188, 'clientHeight': 179}, 'after': {'scrollTop': 9, 'scrollHeight': 188, 'clientHeight': 179}, 'body_scroll_unchanged': True, 'window_scroll_unchanged': True}",
+        "approved override fit invalid: {'ok': False, 'violations': ['job_summary outside jobs_content: [16, 349.77, 288, 82] vs [16, 244, 288, 179]', 'job_funds outside jobs_content: [22, 414.77, 276, 13] vs [16, 244, 288, 179]', \"expected no scroll but scrollables=['div.jobs-content']\", \"must_not_scroll violated (zero tolerance: scrollHeight must be <= clientHeight, any overflow fails): [{'element': 'div.jobs-content', 'scrollHeight': 188, 'clientHeight': 179, 'delta': 9}]\"], 'container': [16, 244, 288, 179]}",
+        "must_not_scroll zero-tolerance overflow: [{'element': 'div.jobs-content', 'scrollHeight': 188, 'clientHeight': 179, 'delta': 9}]"
+       ],
+       "override_scroll_overflow_any": [
+        {
+         "element": "div.jobs-content",
+         "scrollHeight": 188,
+         "clientHeight": 179,
+         "delta": 9
+        }
+       ],
+       "override_fit": {
+        "ok": false,
+        "violations": [
+         "job_summary outside jobs_content: [16, 349.77, 288, 82] vs [16, 244, 288, 179]",
+         "job_funds outside jobs_content: [22, 414.77, 276, 13] vs [16, 244, 288, 179]",
+         "expected no scroll but scrollables=['div.jobs-content']",
+         "must_not_scroll violated (zero tolerance: scrollHeight must be <= clientHeight, any overflow fails): [{'element': 'div.jobs-content', 'scrollHeight': 188, 'clientHeight': 179, 'delta': 9}]"
+        ],
+        "container": [
+         16,
+         244,
+         288,
+         179
+        ]
+       },
+       "candidate_scrollables": [
+        "div.jobs-content"
+       ],
+       "scroll_behavior": {
+        "container": ".jobs-content",
+        "scrolled": true,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 188,
+         "clientHeight": 179
+        },
+        "after": {
+         "scrollTop": 9,
+         "scrollHeight": 188,
+         "clientHeight": 179
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "citations": [
+        "unapproved extra element footer.foot at root foot (approved has no such section)",
+        "geometry foot: approved=None candidate=[0, 0, 0, 0] [{'problem': 'unexpected_anchor'}]",
+        "forbidden UI present: .foot (하단 가방 열기 중복 버튼과 빈 footer 제거(c89592b9 증분 승인 2항).)",
+        "computed style .foot[(count)] (.foot) (element_count): approved=0 candidate=1",
+        "character modal still has a footer / 가방 열기 button"
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 430,
+         "clientHeight": 430
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 430,
+         "clientHeight": 430
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "character",
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "citations": [
+        "unapproved extra element footer.foot at root foot (approved has no such section)",
+        "geometry foot: approved=None candidate=[0, 0, 0, 0] [{'problem': 'unexpected_anchor'}]",
+        "forbidden UI present: .foot (하단 가방 열기 중복 버튼과 빈 footer 제거(c89592b9 증분 승인 2항).)",
+        "computed style .foot[(count)] (.foot) (element_count): approved=0 candidate=1",
+        "character modal still has a footer / 가방 열기 button"
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 600,
+         "clientHeight": 600
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 600,
+         "clientHeight": 600
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
+      },
+      {
+       "viewport": [
+        844,
+        390
+       ],
+       "screen": "character",
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "citations": [
+        "unapproved extra element footer.foot at root foot (approved has no such section)",
+        "geometry foot: approved=None candidate=[0, 0, 0, 0] [{'problem': 'unexpected_anchor'}]",
+        "forbidden UI present: .foot (하단 가방 열기 중복 버튼과 빈 footer 제거(c89592b9 증분 승인 2항).)",
+        "computed style .foot[(count)] (.foot) (element_count): approved=0 candidate=1",
+        "character modal still has a footer / 가방 열기 button"
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 148,
+         "clientHeight": 148
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 148,
+         "clientHeight": 148
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
+      }
+     ],
+     "artifact": "/workspace/work/dl-gate/run3/proof-final-pr40-eda36089.json"
+    },
+    "pr40_62da1cec_note": "62da1cec는 증거 폴더 경로 이동만(패키지·코드 동일, phase1/qa/stage4-eda36089 트리 sha 동일).",
+    "pr40_final_6be1489d_pkg_stage4-a6948cd4_source_a6948cd4": {
+     "pr_head_commit": "6be1489d3a7b5edfe76b5622bbbbff8e9441f9f1",
+     "source_commit": "a6948cd416f468ba71882886a04de5afa494e21e",
+     "package_commit": "fd264f767c905a7fff0a6fcfd5f0a00a5969af98",
+     "package_path": "phase1/qa/stage4-a6948cd4/",
+     "verdict": "FAIL",
+     "exit_code": 1,
+     "summary": {
+      "viewport_screen_pairs": 12,
+      "passed_pairs": 8,
+      "failed_checks": 20
+     },
+     "assets_pass": true,
+     "per_viewport_screen": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "status": "FAIL",
+       "checks_total": 36,
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         12,
+         552,
+         296,
+         12
+        ],
+        "nav": [
+         6,
+         490,
+         308,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6,
+        "right_inset": 6,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": {
+        "title_visible": true,
+        "visible_xp_bars": 0,
+        "bars": []
+       },
+       "edge_raw": [
+        0,
+        0
+       ],
+       "power_row_geometry_data_flexible": {
+        "inc_level_badge": {
+         "baseline": [
+          23,
+          353.13,
+          38,
+          21
+         ],
+         "candidate": [
+          23,
+          353.13,
+          31,
+          21
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_pair": {
+         "baseline": [
+          219,
+          352.63,
+          78,
+          22
+         ],
+         "candidate": [
+          228,
+          352.63,
+          69,
+          22
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_label": {
+         "baseline": [
+          219,
+          358.63,
+          33,
+          14
+         ],
+         "candidate": [
+          228,
+          359.63,
+          30,
+          14
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_value": {
+         "baseline": [
+          256,
+          352.63,
+          41,
+          22
+         ],
+         "candidate": [
+          262,
+          352.63,
+          35,
+          22
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        }
+       }
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "status": "PASS",
+       "checks_total": 30,
+       "failed_checks": [],
+       "approved_exceptions_used": [],
+       "approved_override_applied": "jobs-320x568-option2-fit",
+       "global_xp_bar_metrics": {
+        "bar": [
+         12,
+         552,
+         296,
+         12
+        ],
+        "nav": [
+         6,
+         490,
+         308,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6,
+        "right_inset": 6,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": null,
+       "edge_raw": [
+        0,
+        0
+       ],
+       "power_row_geometry_data_flexible": null
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "skills",
+       "status": "PASS",
+       "checks_total": 33,
+       "failed_checks": [],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         12,
+         552,
+         296,
+         12
+        ],
+        "nav": [
+         6,
+         490,
+         308,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6,
+        "right_inset": 6,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": null,
+       "edge_raw": [
+        74,
+        37
+       ],
+       "power_row_geometry_data_flexible": null
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "status": "FAIL",
+       "checks_total": 36,
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         14,
+         658,
+         332,
+         12
+        ],
+        "nav": [
+         8,
+         596,
+         344,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6,
+        "right_inset": 6,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": {
+        "title_visible": true,
+        "visible_xp_bars": 0,
+        "bars": []
+       },
+       "edge_raw": [
+        0,
+        0
+       ],
+       "power_row_geometry_data_flexible": {
+        "inc_level_badge": {
+         "baseline": [
+          26,
+          451.13,
+          41,
+          21
+         ],
+         "candidate": [
+          26,
+          451.13,
+          33,
+          21
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_pair": {
+         "baseline": [
+          250,
+          450.63,
+          84,
+          22
+         ],
+         "candidate": [
+          256,
+          450.63,
+          78,
+          22
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_label": {
+         "baseline": [
+          250,
+          457.63,
+          33,
+          14
+         ],
+         "candidate": [
+          256,
+          458.63,
+          30,
+          14
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_value": {
+         "baseline": [
+          289,
+          450.63,
+          45,
+          22
+         ],
+         "candidate": [
+          292,
+          450.63,
+          42,
+          22
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        }
+       }
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "jobs",
+       "status": "PASS",
+       "checks_total": 29,
+       "failed_checks": [],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         14,
+         658,
+         332,
+         12
+        ],
+        "nav": [
+         8,
+         596,
+         344,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6,
+        "right_inset": 6,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": null,
+       "edge_raw": [
+        0,
+        0
+       ],
+       "power_row_geometry_data_flexible": null
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "skills",
+       "status": "PASS",
+       "checks_total": 33,
+       "failed_checks": [],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         14,
+         658,
+         332,
+         12
+        ],
+        "nav": [
+         8,
+         596,
+         344,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6,
+        "right_inset": 6,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": null,
+       "edge_raw": [
+        74,
+        37
+       ],
+       "power_row_geometry_data_flexible": null
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "character",
+       "status": "FAIL",
+       "checks_total": 36,
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         14,
+         828,
+         362,
+         12
+        ],
+        "nav": [
+         8,
+         766,
+         374,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6,
+        "right_inset": 6,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": {
+        "title_visible": true,
+        "visible_xp_bars": 0,
+        "bars": []
+       },
+       "edge_raw": [
+        0,
+        0
+       ],
+       "power_row_geometry_data_flexible": {
+        "inc_level_badge": {
+         "baseline": [
+          26,
+          621.13,
+          41,
+          21
+         ],
+         "candidate": [
+          26,
+          621.13,
+          33,
+          21
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_pair": {
+         "baseline": [
+          280,
+          620.63,
+          84,
+          22
+         ],
+         "candidate": [
+          286,
+          620.63,
+          78,
+          22
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_label": {
+         "baseline": [
+          280,
+          627.63,
+          33,
+          14
+         ],
+         "candidate": [
+          286,
+          628.63,
+          30,
+          14
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_value": {
+         "baseline": [
+          319,
+          620.63,
+          45,
+          22
+         ],
+         "candidate": [
+          322,
+          620.63,
+          42,
+          22
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        }
+       }
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "jobs",
+       "status": "PASS",
+       "checks_total": 29,
+       "failed_checks": [],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         14,
+         828,
+         362,
+         12
+        ],
+        "nav": [
+         8,
+         766,
+         374,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6,
+        "right_inset": 6,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": null,
+       "edge_raw": [
+        0,
+        0
+       ],
+       "power_row_geometry_data_flexible": null
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "skills",
+       "status": "PASS",
+       "checks_total": 33,
+       "failed_checks": [],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         14,
+         828,
+         362,
+         12
+        ],
+        "nav": [
+         8,
+         766,
+         374,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6,
+        "right_inset": 6,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": null,
+       "edge_raw": [
+        74,
+        37
+       ],
+       "power_row_geometry_data_flexible": null
+      },
+      {
+       "viewport": [
+        844,
+        390
+       ],
+       "screen": "character",
+       "status": "FAIL",
+       "checks_total": 36,
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         107.27,
+         374,
+         629.47,
+         12
+        ],
+        "nav": [
+         101.27,
+         312,
+         641.47,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6.0,
+        "right_inset": 6.0,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": {
+        "title_visible": true,
+        "visible_xp_bars": 0,
+        "bars": []
+       },
+       "edge_raw": [
+        0,
+        0
+       ],
+       "power_row_geometry_data_flexible": {
+        "inc_level_badge": {
+         "baseline": [
+          448.05,
+          202,
+          41,
+          21
+         ],
+         "candidate": [
+          448.05,
+          202,
+          33,
+          21
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_pair": {
+         "baseline": [
+          647.73,
+          203,
+          79,
+          19
+         ],
+         "candidate": [
+          655.73,
+          203,
+          71,
+          19
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_label": {
+         "baseline": [
+          647.73,
+          208,
+          33,
+          14
+         ],
+         "candidate": [
+          655.73,
+          208,
+          30,
+          14
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        },
+        "inc_power_value": {
+         "baseline": [
+          686.73,
+          203,
+          40,
+          19
+         ],
+         "candidate": [
+          691.73,
+          203,
+          35,
+          19
+         ],
+         "compared_fields": [
+          "y",
+          "h"
+         ],
+         "data_flexible_fields_not_enforced": [
+          "x",
+          "w"
+         ]
+        }
+       }
+      },
+      {
+       "viewport": [
+        844,
+        390
+       ],
+       "screen": "jobs",
+       "status": "PASS",
+       "checks_total": 29,
+       "failed_checks": [],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         107.27,
+         374,
+         629.47,
+         12
+        ],
+        "nav": [
+         101.27,
+         312,
+         641.47,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6.0,
+        "right_inset": 6.0,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": null,
+       "edge_raw": [
+        0,
+        0
+       ],
+       "power_row_geometry_data_flexible": null
+      },
+      {
+       "viewport": [
+        844,
+        390
+       ],
+       "screen": "skills",
+       "status": "PASS",
+       "checks_total": 33,
+       "failed_checks": [],
+       "approved_exceptions_used": [],
+       "approved_override_applied": null,
+       "global_xp_bar_metrics": {
+        "bar": [
+         107.27,
+         374,
+         629.47,
+         12
+        ],
+        "nav": [
+         101.27,
+         312,
+         641.47,
+         58
+        ],
+        "gap_nav_bottom_to_bar_top": 4,
+        "left_inset": 6.0,
+        "right_inset": 6.0,
+        "bar_text": "EXP 0 / 300 (0%)",
+        "bar_role": "progressbar",
+        "bar_aria": "경험치"
+       },
+       "title_xp_probe": null,
+       "edge_raw": [
+        74,
+        37
+       ],
+       "power_row_geometry_data_flexible": null
+      }
+     ],
+     "failed_pairs": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "citations": [
+        "unapproved extra element footer.foot at root foot (approved has no such section)",
+        "geometry foot: approved=None candidate=[0, 0, 0, 0] [{'problem': 'unexpected_anchor'}]",
+        "forbidden UI present: .foot (하단 가방 열기 중복 버튼과 빈 footer 제거(c89592b9 증분 승인 2항).)",
+        "computed style .foot[(count)] (.foot) (element_count): approved=0 candidate=1",
+        "character modal still has a footer / 가방 열기 button"
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 324,
+         "clientHeight": 324
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 324,
+         "clientHeight": 324
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "citations": [
+        "unapproved extra element footer.foot at root foot (approved has no such section)",
+        "geometry foot: approved=None candidate=[0, 0, 0, 0] [{'problem': 'unexpected_anchor'}]",
+        "forbidden UI present: .foot (하단 가방 열기 중복 버튼과 빈 footer 제거(c89592b9 증분 승인 2항).)",
+        "computed style .foot[(count)] (.foot) (element_count): approved=0 candidate=1",
+        "character modal still has a footer / 가방 열기 button"
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 430,
+         "clientHeight": 430
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 430,
+         "clientHeight": 430
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "character",
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "citations": [
+        "unapproved extra element footer.foot at root foot (approved has no such section)",
+        "geometry foot: approved=None candidate=[0, 0, 0, 0] [{'problem': 'unexpected_anchor'}]",
+        "forbidden UI present: .foot (하단 가방 열기 중복 버튼과 빈 footer 제거(c89592b9 증분 승인 2항).)",
+        "computed style .foot[(count)] (.foot) (element_count): approved=0 candidate=1",
+        "character modal still has a footer / 가방 열기 button"
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 600,
+         "clientHeight": 600
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 600,
+         "clientHeight": 600
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
+      },
+      {
+       "viewport": [
+        844,
+        390
+       ],
+       "screen": "character",
+       "failed_checks": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent",
+        "computed_styles_match_baseline",
+        "character_footer_absent"
+       ],
+       "citations": [
+        "unapproved extra element footer.foot at root foot (approved has no such section)",
+        "geometry foot: approved=None candidate=[0, 0, 0, 0] [{'problem': 'unexpected_anchor'}]",
+        "forbidden UI present: .foot (하단 가방 열기 중복 버튼과 빈 footer 제거(c89592b9 증분 승인 2항).)",
+        "computed style .foot[(count)] (.foot) (element_count): approved=0 candidate=1",
+        "character modal still has a footer / 가방 열기 button"
+       ],
+       "override_scroll_overflow_any": null,
+       "override_fit": null,
+       "candidate_scrollables": [],
+       "scroll_behavior": {
+        "container": null,
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+         "scrollTop": 0,
+         "scrollHeight": 148,
+         "clientHeight": 148
+        },
+        "after": {
+         "scrollTop": 0,
+         "scrollHeight": 148,
+         "clientHeight": 148
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+       }
+      }
+     ],
+     "artifact": "/workspace/work/dl-gate/run3/proof-final-pr40-a6948cd4.json"
+    }
+   },
+   "6_final_pr40_verdict_summary": {
+    "final_pr40_head": "6be1489d3a7b5edfe76b5622bbbbff8e9441f9f1",
+    "verdict": "FAIL",
+    "exit_code": 1,
+    "passed_pairs": "8/12 (jobs 4/4 PASS, skills 4/4 PASS, character 0/4 PASS)",
+    "failed_checks_total": 20,
+    "root_cause": "character 모달에 승인 목업에 없는 빈 footer 요소가 DOM에 남아 있다: <footer class=\"foot\" id=\"modalFoot\" hidden=\"\"></footer> (display:none, 0×0, 자식 0, 가방 열기 버튼 없음). 승인 기록 344555ff 2항은 \"하단 가방 열기 중복 버튼과 빈 footer 제거\"를 명시하고 승인 목업 c89592b9은 footer를 DOM에서 remove()한다. 검증기는 이를 4개 뷰포트에서 structure/geometry(foot anchor unexpected)/forbidden(.foot)/computed style(.foot count)/character_footer_absent 5개 체크로 FAIL 처리했다. 예외·완화 없음.",
+    "other_checks_all_pass": "전역 하단 XP 바(4뷰포트×3화면: 개수 1, 12px, nav 58px, nav 바로 아래 4px 간격, 좌우 6px, EXP 형식, 기하 ±2px), 타이틀 숨김(visible_xp_bars=0), 모달 내 XP 0, 6능력치 한 줄, 무스크롤, 전투력 행 좌우 정렬·기준선 정렬·스타일, 패시브 17개만 원형 클리핑(액티브 8·각성 5 미적용), 노드 30·간선 37·아틀라스 매핑, locked 노드 색 복원(24개 일치), 320×568 jobs 179/179(0px), 에셋 해시 8종+아틀라스 PASS."
+   }
   },
   "artifacts": {
    "verifier": "/workspace/sword-rune-qa/repo/docs/development-plan/qa/design-lock/verify_design_lock.py",
@@ -4368,6 +6323,9 @@
    "mutation_harness": "/workspace/work/dl-gate/mutation_harness_c895.py",
    "mutation_results": "/workspace/work/dl-gate/run3/mutation-c895-results.json",
    "title_fault_injection_proof": "/workspace/work/dl-gate/run3/proof-title-xp-mut.json",
+   "override_1px_mutant_proof": "/workspace/work/dl-gate/run3/proof-override-1px-mut.json",
+   "final_pr40_aa044c93_proof": "/workspace/work/dl-gate/run3/proof-final-pr40-eda36089.json",
+   "final_pr40_6be1489d_proof": "/workspace/work/dl-gate/run3/proof-final-pr40-a6948cd4.json",
    "g1_assets_only_sanity": "/workspace/work/dl-gate/run3/g1-assets-only.json",
    "workflow_pins_local_artifact": "/workspace/work/dl-gate/sword-rune-design-lock.yml"
   }

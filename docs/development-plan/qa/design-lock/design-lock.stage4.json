@@ -151,7 +151,8 @@
           "job_funds"
         ],
         "follow_anchor": "foot",
-        "must_not_scroll": true
+        "must_not_scroll": true,
+        "must_not_scroll_tolerance": "zero: scrollHeight <= clientHeight exactly (even 1px internal scroll is FAIL; approved_override_fit_valid checks scroll_overflow_any without the global scroll_eps=2 tolerance)"
       },
       "style_exempt_roles": [
         ".stage-label",
@@ -201,7 +202,8 @@
         "approved": "사용자가 15:29:36에 제시된 두 선택지 중 2번(\"320×568에서도 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납\")을 15:29:43에 \"2\"로 직접 선택해 승인했다.",
         "honest_note": "사용자는 옵션 2의 문장(320×568에서 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납)만 선택해 승인했고, 개별 글자 크기(9px·8.5px·10px 등)나 정확한 px 변화량을 따로 열거해 승인하지 않았다. 이 예외에 기록한 7개 타이포 역할(.stage-label·.job-stage .tag·.job-stage strong·.stage-condition·.stage-cost·.job-power·.job-funds)의 fontSize·lineHeight 차이는 옵션 2를 구현하기 위한 구현 측 선택이지, 사용자가 수치를 지정한 승인이 아니다. 색·테두리·fontFamily·fontWeight와 다른 요소·다른 뷰포트는 승인 목업 468b2222와 그대로 엄격 비교한다.",
         "scope_note": "이 예외는 (screen=jobs, viewport=320×568) 한 쌍에만 적용된다. 전역 tolerance(±2px/±1.5%)와 다른 뷰포트·화면의 기준은 완화하지 않는다."
-      }
+      },
+      "zero_tolerance_note": "2026-12-31 사용자 지시: \"320×568 직업·전직은 이미 무스크롤 방식인 Option 2를 승인했으므로 9px 스크롤도 허용하지 않는다.\" 따라 (jobs, 320×568) 쌍의 must_not_scroll은 scroll_eps와 무관하게 0px 초과만 허용한다. 전역 tolerance는 변경 없음."
     }
   ],
   "excluded": [
@@ -1482,7 +1484,24 @@
       "edge_alignment_tolerance_px": 1.5,
       "baseline_tolerance_px": 1.5,
       "stats_single_line": true,
-      "no_scroll": true
+      "no_scroll": true,
+      "power_row_geometry": {
+        "text_boxes": [
+          "inc_level_badge",
+          "inc_power_pair",
+          "inc_power_label",
+          "inc_power_value"
+        ],
+        "data_flexible_fields": [
+          "x",
+          "w"
+        ],
+        "compared_fields": [
+          "y",
+          "h"
+        ],
+        "reason": "승인 README 2항: \"레벨/전투력 숫자는 실데이터\". Lv.N 배지 폭·전투력 숫자 폭·우측 정렬 그룹의 x는 실제 세이브 숫자와 로드된 폰트 메트릭에 따라 달라지는 데이터 역할이므로 기존 lock의 \"geometry anchors (design boxes only; text-driven boxes are data roles)\" 원칙대로 기하 비교에서 x·w를 제외하고 y·h(±2px)만 대조한다. 좌측 정렬(배지 left = 카드 content-left ±1.5px), 우측 그룹 정렬(pair right = 카드 content-right ±1.5px), 명칭·수치 텍스트 기준선(±1.5px)은 character_power_row_left_right_group_alignment / character_power_label_value_baseline_aligned 검사가 데이터와 무관하게 요구한다. x·w 실측값은 power_row_geometry_data_flexible에 그대로 기록한다."
+      }
     },
     "skills": {
       "passive_selector": ".node.passive .nodeart",

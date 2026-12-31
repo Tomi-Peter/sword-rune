@@ -423,6 +423,17 @@ SCREENS_MEASURE = r"""async (cfg) => {
       scrollables.push(e.tagName.toLowerCase() + (cl ? '.' + cl : ''));
     }
   }
+  // Any overflow at all (even 1px, no EPS) inside the modal — used for the zero-tolerance
+  // must_not_scroll check of the approved 320×568 Jobs Option 2 fit exception.
+  const scrollOverflowAny = [];
+  for (const e of [modal, ...all('*', modal)]) {
+    const s = getComputedStyle(e);
+    if ((s.overflowY === 'auto' || s.overflowY === 'scroll') && e.scrollHeight > e.clientHeight) {
+      const cl = designClasses(e).slice(0, 3).join('.');
+      scrollOverflowAny.push({element: e.tagName.toLowerCase() + (cl ? '.' + cl : ''), scrollHeight: e.scrollHeight,
+        clientHeight: e.clientHeight, delta: e.scrollHeight - e.clientHeight});
+    }
+  }
 
   const exceptions = exc.map(x => {
     const nodes = all(x.selector, modal).filter(vis);
@@ -640,6 +651,7 @@ SCREENS_MEASURE = r"""async (cfg) => {
     skill_sp: (skillSp && vis(skillSp)) ? {r: rect(skillSp), text: txt(skillSp), hit: hit(skillSp), touch: touchOk(skillSp)} : null,
     head_icon: headIcon ? {present: true, visible: vis(headIcon), loaded: headIcon.complete && headIcon.naturalWidth > 0, r: rect(headIcon)} : {present: false},
     anchors, counts, scrollables, interactive, exceptions, forbidden,
+    scroll_overflow_any: scrollOverflowAny,
     forbidden_text: forbiddenText, texts, imgs, styles, rendered_assets: renderedAssets, nodes,
     global_xp: globalXp, nav_global: navGlobal, modal_xp_like: modalXpLike, stat_lines: statLines, power_row: powerRow,
     edge_raw_count: edgeRaw,
@@ -1152,6 +1164,8 @@ def _screens_summarize_failures(rec):
         out.append("label mismatch: %s" % (p,))
     if rec["checks"].get("approved_override_fit_valid") is False:
         out.append("approved override fit invalid: %s" % (rec.get("override_fit"),))
+        if rec.get("override_scroll_overflow_any"):
+            out.append("must_not_scroll zero-tolerance overflow: %s" % (rec.get("override_scroll_overflow_any"),))
     if not rec["checks"].get("approved_exceptions_valid"):
         out.append("approved exception malformed: %s" % (rec.get("approved_exceptions_used"),))
     if not rec["checks"].get("image_integrity"):
@@ -1370,7 +1384,33 @@ def run_screens_gate(args, lock):
                             anchor_names = [n for n in anchor_names if n not in exempt]
                             rec["approved_override_applied"] = {"id": ovr.get("id"), "reason": ovr.get("reason"),
                                                                  "geometry_exempt_anchors": sorted(exempt)}
-                        rec["geometry_diffs"] = _screens_compare_anchors(base["anchors"], candm["anchors"], anchor_names, tol)
+                        # text-driven power-row boxes (Lv.N badge, 전투력 label/value/group) are DATA roles:
+                        # their x/width follow the real level digits / power number and the loaded font metrics,
+                        # so only the data-independent fields (y, height) are compared as geometry; left/right
+                        # edges and text baseline alignment are enforced by the explicit character_power_* checks.
+                        pr_cfg = ((inc or {}).get("character", {}) or {}).get("power_row_geometry", {}) if inc else {}
+                        power_boxes = set(pr_cfg.get("text_boxes", []))
+                        main_anchor_names = [n for n in anchor_names if n not in power_boxes]
+                        rec["geometry_diffs"] = _screens_compare_anchors(base["anchors"], candm["anchors"], main_anchor_names, tol)
+                        pr_flexible = {}
+                        for n in anchor_names:
+                            if n not in power_boxes:
+                                continue
+                            b_anc, c_anc = base["anchors"].get(n), candm["anchors"].get(n)
+                            if b_anc is None and c_anc is None:
+                                continue
+                            if b_anc is None or c_anc is None:
+                                rec["geometry_diffs"].append({"anchor": n, "problem": "missing_anchor" if c_anc is None else "unexpected_anchor",
+                                                              "baseline": b_anc, "candidate": c_anc})
+                                continue
+                            for idx, fld in ((1, "y"), (3, "h")):
+                                delta = abs(b_anc[idx] - c_anc[idx])
+                                if delta > tol["abs_px"] + 1e-9:
+                                    rec["geometry_diffs"].append({"anchor": n, "field": fld, "baseline": b_anc, "candidate": c_anc,
+                                                                  "delta": round(delta, 2), "limit": tol["abs_px"]})
+                            pr_flexible[n] = {"baseline": b_anc, "candidate": c_anc,
+                                              "compared_fields": ["y", "h"], "data_flexible_fields_not_enforced": ["x", "w"]}
+                        rec["power_row_geometry_data_flexible"] = pr_flexible
                         checks["geometry_within_tolerance"] = not rec["geometry_diffs"]
                         checks["counts_match_baseline"] = base["counts"] == candm["counts"]
                         # fixed design labels
@@ -1437,6 +1477,9 @@ def run_screens_gate(args, lock):
                             # approved exception replaces only the scroll/layout expectation of this one pair
                             exp_cand_scroll = list(ovr.get("candidate_scrollables", []))
                             checks["scroll_regions_match_baseline"] = sorted(candm["scrollables"]) == sorted(exp_cand_scroll)
+                            if not exp_cand_scroll and (candm.get("scroll_overflow_any") or []):
+                                # zero tolerance when the approved override expects NO scroll at all
+                                checks["scroll_regions_match_baseline"] = False
                             want_scroll = bool(exp_cand_scroll)
                             base_policy_ok = (sorted(base["scrollables"]) == sorted(ovr.get("baseline_scrollables", base["scrollables"])))
                             if not base_policy_ok:
@@ -1485,6 +1528,14 @@ def run_screens_gate(args, lock):
                                         viol.append("%s overlaps %s: %s vs %s" % (fa, fit["container_anchor"], fr, cont))
                             if fit.get("must_not_scroll") and candm["scrollables"]:
                                 viol.append("expected no scroll but scrollables=%s" % candm["scrollables"])
+                            # ZERO TOLERANCE for the approved 320×568 Jobs Option 2 fit (must_not_scroll):
+                            # scrollHeight must be <= clientHeight exactly; even a 1px internal scroll is FAIL
+                            # (not hidden behind the global scroll_eps=2 tolerance).
+                            if fit.get("must_not_scroll"):
+                                strict_ov = candm.get("scroll_overflow_any") or []
+                                rec["override_scroll_overflow_any"] = strict_ov
+                                if strict_ov:
+                                    viol.append("must_not_scroll violated (zero tolerance: scrollHeight must be <= clientHeight, any overflow fails): %s" % (strict_ov,))
                             rec["override_fit"] = {"ok": not viol, "violations": viol, "container": cont}
                             checks["approved_override_fit_valid"] = not viol
                         # 4. touch targets & header/footer hit
