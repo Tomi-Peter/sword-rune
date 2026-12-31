@@ -1,0 +1,788 @@
+{
+ "generated_at": "2026-12-31T18:44:25+09:00",
+ "branch": "feature/ui-stage4-char-job-skill-20261231",
+ "pr": 40,
+ "parent_commit": "62da1cec1fb708e4f8acdfdaad6b90677ba9ec97",
+ "previous_source_commit": "eda360893b4112df13fac29fd8b15e92c59f19fd",
+ "source_commit": "a6948cd416f468ba71882886a04de5afa494e21e",
+ "changed_files": [
+  "phase1/src/design-common-ui.css"
+ ],
+ "item1_320x568_jobs": {
+  "rule_scope": "existing @media (max-width:340px), (max-height:620px) and (orientation:portrait) Option 2 block in design-common-ui.css",
+  "css_changes": {
+   ".jobs-content gap": "2px -> 0",
+   ".job-stage padding (block)": "2px -> 1px (padding:1px 2px)",
+   ".job-stage gap": "1px -> 0",
+   ".job-summary padding (block)": "3px -> 2px (padding:2px 5px)",
+   ".job-summary gap": "1px -> 0"
+  },
+  "before": {
+   "Lv50_g300": {
+    "jobsScrollHeight": 188,
+    "jobsClientHeight": 179,
+    "scrollTop": 0,
+    "scrollTopAfterSetMax": 9,
+    "clippedCount": 7,
+    "overflowers": 0,
+    "minFontPx": 8.5,
+    "textsOutside": 2,
+    "footBtns": [
+     {
+      "label": "직업 변경",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     },
+     {
+      "label": "1차 전직",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     }
+    ],
+    "footInsideModal": true
+   },
+   "Lv50_g1619": {
+    "jobsScrollHeight": 188,
+    "jobsClientHeight": 179,
+    "scrollTop": 0,
+    "scrollTopAfterSetMax": 9,
+    "clippedCount": 7,
+    "overflowers": 0,
+    "minFontPx": 8.5,
+    "textsOutside": 2,
+    "footBtns": [
+     {
+      "label": "직업 변경",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     },
+     {
+      "label": "1차 전직",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     }
+    ],
+    "footInsideModal": true
+   },
+   "Lv11_g1619": {
+    "jobsScrollHeight": 188,
+    "jobsClientHeight": 179,
+    "scrollTop": 0,
+    "scrollTopAfterSetMax": 9,
+    "clippedCount": 7,
+    "overflowers": 0,
+    "minFontPx": 8.5,
+    "textsOutside": 2,
+    "footBtns": [
+     {
+      "label": "직업 변경",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     },
+     {
+      "label": "1차 전직",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     }
+    ],
+    "footInsideModal": true
+   },
+   "Lv199_g999999": {
+    "jobsScrollHeight": 188,
+    "jobsClientHeight": 179,
+    "scrollTop": 0,
+    "scrollTopAfterSetMax": 9,
+    "clippedCount": 7,
+    "overflowers": 0,
+    "minFontPx": 8.5,
+    "textsOutside": 2,
+    "footBtns": [
+     {
+      "label": "직업 변경",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     },
+     {
+      "label": "1차 전직",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     }
+    ],
+    "footInsideModal": true
+   },
+   "Lv200_g999999": {
+    "jobsScrollHeight": 188,
+    "jobsClientHeight": 179,
+    "scrollTop": 0,
+    "scrollTopAfterSetMax": 9,
+    "clippedCount": 7,
+    "overflowers": 0,
+    "minFontPx": 8.5,
+    "textsOutside": 2,
+    "footBtns": [
+     {
+      "label": "직업 변경",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     },
+     {
+      "label": "1차 전직",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     }
+    ],
+    "footInsideModal": true
+   }
+  },
+  "after": {
+   "Lv50_g300": {
+    "jobsScrollHeight": 179,
+    "jobsClientHeight": 179,
+    "scrollTop": 0,
+    "scrollTopAfterSetMax": 0,
+    "clippedCount": 0,
+    "overflowers": 0,
+    "minFontPx": 8.5,
+    "textsOutside": 0,
+    "footBtns": [
+     {
+      "label": "직업 변경",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     },
+     {
+      "label": "1차 전직",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     }
+    ],
+    "footInsideModal": true
+   },
+   "Lv50_g1619": {
+    "jobsScrollHeight": 179,
+    "jobsClientHeight": 179,
+    "scrollTop": 0,
+    "scrollTopAfterSetMax": 0,
+    "clippedCount": 0,
+    "overflowers": 0,
+    "minFontPx": 8.5,
+    "textsOutside": 0,
+    "footBtns": [
+     {
+      "label": "직업 변경",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     },
+     {
+      "label": "1차 전직",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     }
+    ],
+    "footInsideModal": true
+   },
+   "Lv11_g1619": {
+    "jobsScrollHeight": 179,
+    "jobsClientHeight": 179,
+    "scrollTop": 0,
+    "scrollTopAfterSetMax": 0,
+    "clippedCount": 0,
+    "overflowers": 0,
+    "minFontPx": 8.5,
+    "textsOutside": 0,
+    "footBtns": [
+     {
+      "label": "직업 변경",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     },
+     {
+      "label": "1차 전직",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     }
+    ],
+    "footInsideModal": true
+   },
+   "Lv199_g999999": {
+    "jobsScrollHeight": 179,
+    "jobsClientHeight": 179,
+    "scrollTop": 0,
+    "scrollTopAfterSetMax": 0,
+    "clippedCount": 0,
+    "overflowers": 0,
+    "minFontPx": 8.5,
+    "textsOutside": 0,
+    "footBtns": [
+     {
+      "label": "직업 변경",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     },
+     {
+      "label": "1차 전직",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     }
+    ],
+    "footInsideModal": true
+   },
+   "Lv200_g999999": {
+    "jobsScrollHeight": 179,
+    "jobsClientHeight": 179,
+    "scrollTop": 0,
+    "scrollTopAfterSetMax": 0,
+    "clippedCount": 0,
+    "overflowers": 0,
+    "minFontPx": 8.5,
+    "textsOutside": 0,
+    "footBtns": [
+     {
+      "label": "직업 변경",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     },
+     {
+      "label": "1차 전직",
+      "h": 44,
+      "w": 143.5,
+      "minH": "44px"
+     }
+    ],
+    "footInsideModal": true
+   }
+  },
+  "capture_before": "compare-320x568-jobs-before-after.png (left)",
+  "capture_after": "compare-320x568-jobs-before-after.png (right)"
+ },
+ "item2_map_844x390": {
+  "rule_scope": "landscape & max-height:500px #modal.mapModal only (centered r92 rule clearance) + --xp-reserve",
+  "r5_source": "2bc4d678",
+  "r5_pkg_commit": "c73502a9c3eed36e59f83b8d06204229e9aa4f4c",
+  "current_source": "eda360893b4112df13fac29fd8b15e92c59f19fd",
+  "after_source": "a6948cd416f468ba71882886a04de5afa494e21e",
+  "overlap_matrix": {
+   "320x568": {
+    "r5": {
+     "build": "R5 source 2bc4d678 / package c73502a9",
+     "modalRect": {
+      "y": 55.06,
+      "bottom": 450.94,
+      "h": 395.88
+     },
+     "navRect": {
+      "y": 504,
+      "bottom": 562
+     },
+     "overlapModalNavContainerY": 0,
+     "overlapModalXpBarY": null,
+     "xpBarRect": null,
+     "bodyScroll": {
+      "sh": 329,
+      "ch": 329,
+      "st": 0,
+      "ow": "auto"
+     }
+    },
+    "cur": {
+     "build": "eda36089 (before)",
+     "modalRect": {
+      "y": 55.06,
+      "bottom": 450.94,
+      "h": 395.88
+     },
+     "navRect": {
+      "y": 490,
+      "bottom": 548
+     },
+     "overlapModalNavContainerY": 0,
+     "overlapModalXpBarY": 0,
+     "xpBarRect": {
+      "y": 552,
+      "bottom": 564
+     },
+     "bodyScroll": {
+      "sh": 329,
+      "ch": 329,
+      "st": 0,
+      "ow": "auto"
+     }
+    },
+    "after": {
+     "build": "a6948cd4 (after)",
+     "modalRect": {
+      "y": 55.06,
+      "bottom": 450.94,
+      "h": 395.88
+     },
+     "navRect": {
+      "y": 490,
+      "bottom": 548
+     },
+     "overlapModalNavContainerY": 0,
+     "overlapModalXpBarY": 0,
+     "xpBarRect": {
+      "y": 552,
+      "bottom": 564
+     },
+     "bodyScroll": {
+      "sh": 329,
+      "ch": 329,
+      "st": 0,
+      "ow": "auto"
+     }
+    }
+   },
+   "360x674": {
+    "r5": {
+     "build": "R5 source 2bc4d678 / package c73502a9",
+     "modalRect": {
+      "y": 65.64,
+      "bottom": 546.36,
+      "h": 480.72
+     },
+     "navRect": {
+      "y": 610,
+      "bottom": 668
+     },
+     "overlapModalNavContainerY": 0,
+     "overlapModalXpBarY": null,
+     "xpBarRect": null,
+     "bodyScroll": {
+      "sh": 414,
+      "ch": 414,
+      "st": 0,
+      "ow": "auto"
+     }
+    },
+    "cur": {
+     "build": "eda36089 (before)",
+     "modalRect": {
+      "y": 65.64,
+      "bottom": 546.36,
+      "h": 480.72
+     },
+     "navRect": {
+      "y": 596,
+      "bottom": 654
+     },
+     "overlapModalNavContainerY": 0,
+     "overlapModalXpBarY": 0,
+     "xpBarRect": {
+      "y": 658,
+      "bottom": 670
+     },
+     "bodyScroll": {
+      "sh": 414,
+      "ch": 414,
+      "st": 0,
+      "ow": "auto"
+     }
+    },
+    "after": {
+     "build": "a6948cd4 (after)",
+     "modalRect": {
+      "y": 65.64,
+      "bottom": 546.36,
+      "h": 480.72
+     },
+     "navRect": {
+      "y": 596,
+      "bottom": 654
+     },
+     "overlapModalNavContainerY": 0,
+     "overlapModalXpBarY": 0,
+     "xpBarRect": {
+      "y": 658,
+      "bottom": 670
+     },
+     "bodyScroll": {
+      "sh": 414,
+      "ch": 414,
+      "st": 0,
+      "ow": "auto"
+     }
+    }
+   },
+   "390x844": {
+    "r5": {
+     "build": "R5 source 2bc4d678 / package c73502a9",
+     "modalRect": {
+      "y": 65.33,
+      "bottom": 716.67,
+      "h": 651.34
+     },
+     "navRect": {
+      "y": 780,
+      "bottom": 838
+     },
+     "overlapModalNavContainerY": 0,
+     "overlapModalXpBarY": null,
+     "xpBarRect": null,
+     "bodyScroll": {
+      "sh": 584,
+      "ch": 584,
+      "st": 0,
+      "ow": "auto"
+     }
+    },
+    "cur": {
+     "build": "eda36089 (before)",
+     "modalRect": {
+      "y": 65.33,
+      "bottom": 716.67,
+      "h": 651.34
+     },
+     "navRect": {
+      "y": 766,
+      "bottom": 824
+     },
+     "overlapModalNavContainerY": 0,
+     "overlapModalXpBarY": 0,
+     "xpBarRect": {
+      "y": 828,
+      "bottom": 840
+     },
+     "bodyScroll": {
+      "sh": 584,
+      "ch": 584,
+      "st": 0,
+      "ow": "auto"
+     }
+    },
+    "after": {
+     "build": "a6948cd4 (after)",
+     "modalRect": {
+      "y": 65.33,
+      "bottom": 716.67,
+      "h": 651.34
+     },
+     "navRect": {
+      "y": 766,
+      "bottom": 824
+     },
+     "overlapModalNavContainerY": 0,
+     "overlapModalXpBarY": 0,
+     "xpBarRect": {
+      "y": 828,
+      "bottom": 840
+     },
+     "bodyScroll": {
+      "sh": 584,
+      "ch": 584,
+      "st": 0,
+      "ow": "auto"
+     }
+    }
+   },
+   "844x390": {
+    "r5": {
+     "build": "R5 source 2bc4d678 / package c73502a9",
+     "modalRect": {
+      "y": 8,
+      "bottom": 331,
+      "h": 323
+     },
+     "navRect": {
+      "y": 326,
+      "bottom": 384
+     },
+     "overlapModalNavContainerY": 5,
+     "overlapModalXpBarY": null,
+     "xpBarRect": null,
+     "bodyScroll": {
+      "sh": 284,
+      "ch": 256,
+      "st": 0,
+      "ow": "hidden"
+     }
+    },
+    "cur": {
+     "build": "eda36089 (before)",
+     "modalRect": {
+      "y": 8,
+      "bottom": 331,
+      "h": 323
+     },
+     "navRect": {
+      "y": 312,
+      "bottom": 370
+     },
+     "overlapModalNavContainerY": 19,
+     "overlapModalXpBarY": 0,
+     "xpBarRect": {
+      "y": 374,
+      "bottom": 386
+     },
+     "bodyScroll": {
+      "sh": 284,
+      "ch": 256,
+      "st": 0,
+      "ow": "hidden"
+     }
+    },
+    "after": {
+     "build": "a6948cd4 (after)",
+     "modalRect": {
+      "y": 8,
+      "bottom": 317,
+      "h": 309
+     },
+     "navRect": {
+      "y": 312,
+      "bottom": 370
+     },
+     "overlapModalNavContainerY": 5,
+     "overlapModalXpBarY": 0,
+     "xpBarRect": {
+      "y": 374,
+      "bottom": 386
+     },
+     "bodyScroll": {
+      "sh": 284,
+      "ch": 242,
+      "st": 0,
+      "ow": "hidden"
+     }
+    }
+   }
+  },
+  "modal_vs_nav_buttons_844x390": {
+   "r5": {
+    "modalBottom": 331,
+    "navBtnTop": 333,
+    "overlapModalNavButtonsY": 0
+   },
+   "cur": {
+    "modalBottom": 331,
+    "navBtnTop": 319,
+    "overlapModalNavButtonsY": 12
+   },
+   "after": {
+    "modalBottom": 317,
+    "navBtnTop": 319,
+    "overlapModalNavButtonsY": 0
+   }
+  },
+  "summary_844x390": "R5 5px (legacy, container only; 0px buttons) -> eda36089 19px (+14px regression; 12px buttons) -> after 5px (R5 legacy identical; 0px buttons, 0px XP bar)",
+  "portrait_summary": "320x568 / 360x674 / 390x844 modal+nav rects identical to R5 and eda36089; overlap 0 at all three builds"
+ },
+ "verification": {
+  "tsc": "exit 0",
+  "vite_build_1": "exit 0, 0 warnings",
+  "vite_build_2": "exit 0, 0 warnings",
+  "dist_sha256_match": "179/179 files identical (distA.sha == distB.sha)",
+  "vitest": "7 files / 117 tests passed (117/117)",
+  "verify_after_vs_eda36089_diffs": {
+   "320x568": [
+    {
+     "path": ".jobs.jobsContent.sh",
+     "before": "179",
+     "after": "188"
+    },
+    {
+     "path": ".jobs.toast.b",
+     "before": "0",
+     "after": "198.8"
+    },
+    {
+     "path": ".jobs.toast.bottom",
+     "before": "auto",
+     "after": "369.219px"
+    },
+    {
+     "path": ".jobs.toast.display",
+     "before": "none",
+     "after": "block"
+    },
+    {
+     "path": ".jobs.toast.h",
+     "before": "0",
+     "after": "49.8"
+    },
+    {
+     "path": ".jobs.toast.left",
+     "before": "50%",
+     "after": "160px"
+    },
+    {
+     "path": ".jobs.toast.right",
+     "before": "auto",
+     "after": "0px"
+    },
+    {
+     "path": ".jobs.toast.visible",
+     "before": "False",
+     "after": "True"
+    },
+    {
+     "path": ".jobs.toast.w",
+     "before": "0",
+     "after": "160"
+    },
+    {
+     "path": ".jobs.toast.x",
+     "before": "0",
+     "after": "80"
+    },
+    {
+     "path": ".jobs.toast.y",
+     "before": "0",
+     "after": "149"
+    },
+    {
+     "path": ".jobs_lv50.jobsContent.sh",
+     "before": "179",
+     "after": "188"
+    }
+   ],
+   "360x674": [
+    {
+     "path": ".character.toast.b",
+     "before": "0",
+     "after": "198.8"
+    },
+    {
+     "path": ".character.toast.bottom",
+     "before": "auto",
+     "after": "475.219px"
+    },
+    {
+     "path": ".character.toast.display",
+     "before": "none",
+     "after": "block"
+    },
+    {
+     "path": ".character.toast.h",
+     "before": "0",
+     "after": "49.8"
+    },
+    {
+     "path": ".character.toast.left",
+     "before": "50%",
+     "after": "180px"
+    },
+    {
+     "path": ".character.toast.right",
+     "before": "auto",
+     "after": "0px"
+    },
+    {
+     "path": ".character.toast.visible",
+     "before": "False",
+     "after": "True"
+    },
+    {
+     "path": ".character.toast.w",
+     "before": "0",
+     "after": "180"
+    },
+    {
+     "path": ".character.toast.x",
+     "before": "0",
+     "after": "90"
+    },
+    {
+     "path": ".character.toast.y",
+     "before": "0",
+     "after": "149"
+    }
+   ],
+   "390x844": [],
+   "844x390": [
+    {
+     "path": ".character.toast.b",
+     "before": "181.9",
+     "after": "0"
+    },
+    {
+     "path": ".character.toast.bottom",
+     "before": "208.109px",
+     "after": "auto"
+    },
+    {
+     "path": ".character.toast.display",
+     "before": "block",
+     "after": "none"
+    },
+    {
+     "path": ".character.toast.h",
+     "before": "32.9",
+     "after": "0"
+    },
+    {
+     "path": ".character.toast.left",
+     "before": "422px",
+     "after": "50%"
+    },
+    {
+     "path": ".character.toast.right",
+     "before": "214px",
+     "after": "auto"
+    },
+    {
+     "path": ".character.toast.visible",
+     "before": "True",
+     "after": "False"
+    },
+    {
+     "path": ".character.toast.w",
+     "before": "208",
+     "after": "0"
+    },
+    {
+     "path": ".character.toast.x",
+     "before": "318",
+     "after": "0"
+    },
+    {
+     "path": ".character.toast.y",
+     "before": "149",
+     "after": "0"
+    }
+   ]
+  },
+  "verify_after_consoleErrors": {
+   "320x568": 0,
+   "360x674": 0,
+   "390x844": 0,
+   "844x390": 0
+  },
+  "verify_after_reqfail": {
+   "320x568": 0,
+   "360x674": 0,
+   "390x844": 0,
+   "844x390": 0
+  },
+  "verify_after_ctxlost": {
+   "320x568": 0,
+   "360x674": 0,
+   "390x844": 0,
+   "844x390": 0
+  }
+ },
+ "not_tested": [
+  "실기기(iPhone/Android)",
+  "성능/FPS/메모리",
+  "독립 QA 게이트(PR #41 verify_design_lock.py)"
+ ]
+}

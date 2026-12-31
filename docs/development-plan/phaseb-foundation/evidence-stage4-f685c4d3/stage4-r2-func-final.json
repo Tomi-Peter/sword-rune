@@ -1,0 +1,183 @@
+{
+ "autoHunt": {
+  "before": {
+   "save": false,
+   "pressed": "false"
+  },
+  "afterTap": {
+   "save": true,
+   "pressed": "true",
+   "state": "ON"
+  },
+  "afterTap2": {
+   "save": false,
+   "pressed": "false"
+  }
+ },
+ "idle": {
+  "modal": {
+   "open": true,
+   "title": "방치 보상 정산",
+   "claim": true
+  },
+  "goldBefore": 1619,
+  "goldAfter": 1962,
+  "modalAfter": false
+ },
+ "char": {
+  "growth": false,
+  "expRow": false,
+  "powerXp": true,
+  "exp": "1,279/9,708",
+  "foot": [
+   "가방 열기"
+  ],
+  "xpFill": "13.2%"
+ },
+ "jobsUi": {
+  "specCard": false,
+  "specPick": 0,
+  "autoBuild": false,
+  "hasText특화": false,
+  "hasText자동빌드": false,
+  "foot": [
+   {
+    "id": "classSwitchBtn",
+    "text": "직업 변경",
+    "disabled": true
+   },
+   {
+    "id": "classAdvBtn",
+    "text": "1차 전직",
+    "disabled": true
+   }
+  ],
+  "cards": 3,
+  "picker": 4
+ },
+ "promotion": {
+  "advBtn": {
+   "text": "1차 전직",
+   "disabled": false
+  },
+  "dialog": {
+   "title": "전직 확인",
+   "hasYes": true
+  },
+  "after": {
+   "gold": 0,
+   "advanced": {
+    "swordsman": true
+   },
+   "advanced2": {},
+   "stage": "듀얼리스트",
+   "heroTab": "class"
+  }
+ },
+ "switchDialog": {
+  "title": "직업 전환 확인",
+  "text": "직업 전환 확인 | × |  | 검사 · 듀얼리스트 → 마법사 · 마법사 | 전투력 7,849 → 6,568 · 공격 295→275 · 방어 132→94 · 체력 1571→1169 | 장착 액티브: 화염 고리 | 장착 패시브: 없음 | SP 소비: 1개 (화염 고리 자동 학습) · 골드 소비 없음 | HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋 유지 |  | 전환 확정 | 취소",
+  "has특화": false
+ },
+ "recommendedBuild": {
+  "applyBtn": {
+   "disabled": false,
+   "text": "선택한 빌드 적용"
+  },
+  "after": {
+   "preset": "single",
+   "sp": 90,
+   "levels": {
+    "whirl": 3,
+    "heavy": 3,
+    "heal": 3,
+    "p_blade": 1,
+    "p_vital": 1,
+    "p_runeedge": 1,
+    "p_dawnedge": 1,
+    "p_warriorheart": 1
+   },
+   "sheetOpen": false,
+   "toast": "단일 집중 빌드 적용! (SP 11 사용)"
+  }
+ },
+ "spExchange": {
+  "before": {
+   "sp": 90,
+   "essence": 23
+  },
+  "after": {
+   "sp": 89,
+   "essence": 323
+  }
+ },
+ "awaken": {
+  "before": {
+   "lv": 0,
+   "sp": 249,
+   "btn": "강화",
+   "disabled": false
+  },
+  "after": {
+   "lv": 1,
+   "sp": 247,
+   "rank": "1/8",
+   "toast": "품질을 낮췄다 (설정에서 변경 가능)"
+  }
+ },
+ "specBonus": {
+  "equalNullAssault": true,
+  "equalNullGuard": true,
+  "equalNullSwift": true,
+  "stats": {
+   "level": 130,
+   "hp": 1571,
+   "maxHp": 4074,
+   "mp": 384,
+   "maxMp": 936,
+   "atk": 772,
+   "def": 316,
+   "spd": 329,
+   "critRate": 0.25,
+   "critDmg": 1.8
+  }
+ },
+ "saveCompat": {
+  "afterReload": {
+   "loaded": true,
+   "level": 130,
+   "specField": "assault",
+   "skillLevels": {
+    "whirl": 2,
+    "heavy": 1,
+    "heal": 1
+   },
+   "equippedActive": [
+    "whirl",
+    "heavy",
+    "heal"
+   ],
+   "advanced": {
+    "swordsman": true
+   },
+   "preset": "single",
+   "statsEqualNoBonus": true,
+   "stats": {
+    "level": 130,
+    "hp": 1571,
+    "maxHp": 3798,
+    "mp": 384,
+    "maxMp": 936,
+    "atk": 720,
+    "def": 316,
+    "spd": 329,
+    "critRate": 0.25,
+    "critDmg": 1.8
+   }
+  },
+  "oldSaveHadSpec": "assault",
+  "oldSaveSpecKey": "assault"
+ },
+ "consoleErrors": [],
+ "ctxlost": 0
+}

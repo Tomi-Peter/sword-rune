@@ -1,0 +1,733 @@
+{
+ "fix": "Stage 4 P1 — 캐릭터 전신·6 장비 슬롯 크기 승인(468b2222) 수준 복원",
+ "pr": 40,
+ "branch": "feature/ui-stage4-char-job-skill-20261231",
+ "approved_sha": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+ "parent_head": "d7dd9f38ba8019fa8f30302510b77dcb63b6c4c0",
+ "source_commit": "c7b534e2ffd4484bd49c0cce651a738fbf2e2d68",
+ "package_commit": "ce5bcd04b6d7d474f35d9860c0578545e250c571",
+ "package_root": "phase1/qa/stage4-c7b534e2",
+ "changed_files": [
+  "phase1/src/design-common-ui.css"
+ ],
+ "changed_blob": {
+  "old": "f43328fd380c9f506a0e421eccb5db04544eec1c",
+  "new": "b8179e92ad650ef306ad5e422f396fb7367df109",
+  "bytes": 88637,
+  "sha256": "7a7f3ee0e3c674e243bad88a83c5e9feb5c303ac259a920298382da123fd7ead"
+ },
+ "root_cause": "승인 .character-modal .paperdoll 은 flex:1 0 0 으로 본문 여유 높이를 채우는데, Stage 4 가 아래에 붙인 .exp-row(+13.2px in .character-summary) 와 .growth-section(137px 세로 / 72px 가로) 이 그 여유를 먹어 paperdoll 이 min-height(182/143/105px)까지 줄고 본문이 스크롤되지 않았다. 가로형은 grid 2행(auto)이 축소 summary(57.6px)에 맞춰져 paperdoll 105px(승인 111px).",
+ "css_fix": {
+  "portrait_ge_341": ".sr-ui .character-modal .paperdoll{min-height:max(182px,calc(100dvh - 430.5px))}",
+  "portrait_le_340": ".sr-ui .character-modal .paperdoll{min-height:max(143px,calc(100dvh - 420.5px))}",
+  "landscape": ".sr-ui .character-modal .paperdoll{min-height:max(105px,calc(100dvh - 279px))}",
+  "note": "승인 규칙 값·로직·DOM 변경 없음, Stage 4 보완 섹션에 3개 미디어 규칙만 추가. 경험치·성장/자동사냥은 본문 내부 세로 스크롤로 도달, footer [가방 열기] 고정 유지."
+ },
+ "measurements_px": {
+  "320x568": {
+   "paperdoll_h": {
+    "approved": 147.6,
+    "before": 143,
+    "after": 147.5,
+    "before_vs_approved_pct": -3.1,
+    "after_vs_approved_pct": -0.1
+   },
+   "doll_hero_w": {
+    "approved": 162.4,
+    "before": 162.4,
+    "after": 162.4,
+    "before_vs_approved_pct": 0.0,
+    "after_vs_approved_pct": 0.0
+   },
+   "doll_hero_h": {
+    "approved": 137.6,
+    "before": 133,
+    "after": 137.5,
+    "before_vs_approved_pct": -3.3,
+    "after_vs_approved_pct": -0.1
+   },
+   "full_hero_w": {
+    "approved": 156.4,
+    "before": 156.4,
+    "after": 156.4,
+    "before_vs_approved_pct": 0.0,
+    "after_vs_approved_pct": 0.0
+   },
+   "full_hero_h": {
+    "approved": 131.6,
+    "before": 127,
+    "after": 131.5,
+    "before_vs_approved_pct": -3.5,
+    "after_vs_approved_pct": -0.1
+   },
+   "equip_slot_6_w": {
+    "approved": [
+     33.5,
+     33.5,
+     33.5,
+     33.5,
+     33.5,
+     33.5
+    ],
+    "before": [
+     33,
+     33,
+     33,
+     33,
+     33,
+     33
+    ],
+    "after": [
+     33.5,
+     33.5,
+     33.5,
+     33.5,
+     33.5,
+     33.5
+    ],
+    "before_vs_approved_pct": -1.5,
+    "after_vs_approved_pct": 0.0
+   },
+   "equip_slot_6_h": {
+    "approved": [
+     33.5,
+     33.5,
+     33.5,
+     33.5,
+     33.5,
+     33.5
+    ],
+    "before": [
+     33,
+     33,
+     33,
+     33,
+     33,
+     33
+    ],
+    "after": [
+     33.5,
+     33.5,
+     33.5,
+     33.5,
+     33.5,
+     33.5
+    ]
+   },
+   "summary_h": {
+    "approved": 89.4,
+    "before": 102.6,
+    "after": 102.6,
+    "before_vs_approved_pct": 14.8,
+    "after_vs_approved_pct": 14.8
+   },
+   "body_scroll": {
+    "approved": {
+     "sh": 287,
+     "ch": 287,
+     "st": 0
+    },
+    "before": {
+     "sh": 562,
+     "ch": 287,
+     "st": 0
+    },
+    "after": {
+     "sh": 566,
+     "ch": 287,
+     "st": 0
+    }
+   },
+   "jobs_stage_card_h": {
+    "approved": [
+     157.1,
+     157.1,
+     157.1
+    ],
+    "before": [
+     154.8,
+     154.8,
+     154.8
+    ],
+    "before_vs_approved_pct": -1.5
+   },
+   "jobs_stage_img": {
+    "approved": [
+     [
+      89.3,
+      77.8
+     ],
+     [
+      87.3,
+      77.8
+     ],
+     [
+      89.3,
+      77.8
+     ]
+    ],
+    "before": [
+     [
+      89.3,
+      77.8
+     ],
+     [
+      87.3,
+      77.8
+     ],
+     [
+      89.3,
+      77.8
+     ]
+    ]
+   },
+   "jobs_img_vs_approved_pct": {
+    "w": 0.0,
+    "h": 0.0
+   }
+  },
+  "360x674": {
+   "paperdoll_h": {
+    "approved": 243.6,
+    "before": 182,
+    "after": 243.5,
+    "before_vs_approved_pct": -25.3,
+    "after_vs_approved_pct": -0.0
+   },
+   "doll_hero_w": {
+    "approved": 184.7,
+    "before": 184.7,
+    "after": 184.7,
+    "before_vs_approved_pct": 0.0,
+    "after_vs_approved_pct": 0.0
+   },
+   "doll_hero_h": {
+    "approved": 231.6,
+    "before": 170,
+    "after": 231.5,
+    "before_vs_approved_pct": -26.6,
+    "after_vs_approved_pct": -0.0
+   },
+   "full_hero_w": {
+    "approved": 178.7,
+    "before": 178.7,
+    "after": 178.7,
+    "before_vs_approved_pct": 0.0,
+    "after_vs_approved_pct": 0.0
+   },
+   "full_hero_h": {
+    "approved": 225.6,
+    "before": 164,
+    "after": 225.5,
+    "before_vs_approved_pct": -27.3,
+    "after_vs_approved_pct": -0.0
+   },
+   "equip_slot_6_w": {
+    "approved": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "before": [
+     43.3,
+     43.3,
+     43.3,
+     43.3,
+     43.3,
+     43.3
+    ],
+    "after": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "before_vs_approved_pct": -13.4,
+    "after_vs_approved_pct": 0.0
+   },
+   "equip_slot_6_h": {
+    "approved": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "before": [
+     43.3,
+     43.3,
+     43.3,
+     43.3,
+     43.3,
+     43.3
+    ],
+    "after": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ]
+   },
+   "summary_h": {
+    "approved": 99.4,
+    "before": 112.6,
+    "after": 112.6,
+    "before_vs_approved_pct": 13.3,
+    "after_vs_approved_pct": 13.3
+   },
+   "body_scroll": {
+    "approved": {
+     "sh": 393,
+     "ch": 393,
+     "st": 0
+    },
+    "before": {
+     "sh": 489,
+     "ch": 393,
+     "st": 0
+    },
+    "after": {
+     "sh": 550,
+     "ch": 393,
+     "st": 0
+    }
+   },
+   "jobs_stage_card_h": {
+    "approved": [
+     181.3,
+     181.3,
+     181.3
+    ],
+    "before": [
+     155.1,
+     155.1,
+     155.1
+    ],
+    "before_vs_approved_pct": -14.5
+   },
+   "jobs_stage_img": {
+    "approved": [
+     [
+      102,
+      89.1
+     ],
+     [
+      100,
+      89.1
+     ],
+     [
+      102,
+      89.1
+     ]
+    ],
+    "before": [
+     [
+      102,
+      89.1
+     ],
+     [
+      100,
+      89.1
+     ],
+     [
+      102,
+      89.1
+     ]
+    ]
+   },
+   "jobs_img_vs_approved_pct": {
+    "w": 0.0,
+    "h": 0.0
+   }
+  },
+  "390x844": {
+   "paperdoll_h": {
+    "approved": 413.6,
+    "before": 256.4,
+    "after": 413.5,
+    "before_vs_approved_pct": -38.0,
+    "after_vs_approved_pct": -0.0
+   },
+   "doll_hero_w": {
+    "approved": 203.3,
+    "before": 203.3,
+    "after": 203.3,
+    "before_vs_approved_pct": 0.0,
+    "after_vs_approved_pct": 0.0
+   },
+   "doll_hero_h": {
+    "approved": 401.6,
+    "before": 244.4,
+    "after": 401.5,
+    "before_vs_approved_pct": -39.1,
+    "after_vs_approved_pct": -0.0
+   },
+   "full_hero_w": {
+    "approved": 197.3,
+    "before": 197.3,
+    "after": 197.3,
+    "before_vs_approved_pct": 0.0,
+    "after_vs_approved_pct": 0.0
+   },
+   "full_hero_h": {
+    "approved": 395.6,
+    "before": 238.4,
+    "after": 395.5,
+    "before_vs_approved_pct": -39.7,
+    "after_vs_approved_pct": -0.0
+   },
+   "equip_slot_6_w": {
+    "approved": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "before": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "after": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "before_vs_approved_pct": 0.0,
+    "after_vs_approved_pct": 0.0
+   },
+   "equip_slot_6_h": {
+    "approved": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "before": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "after": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ]
+   },
+   "summary_h": {
+    "approved": 99.4,
+    "before": 112.6,
+    "after": 112.6,
+    "before_vs_approved_pct": 13.3,
+    "after_vs_approved_pct": 13.3
+   },
+   "body_scroll": {
+    "approved": {
+     "sh": 563,
+     "ch": 563,
+     "st": 0
+    },
+    "before": {
+     "sh": 563,
+     "ch": 563,
+     "st": 0
+    },
+    "after": {
+     "sh": 720,
+     "ch": 563,
+     "st": 0
+    }
+   },
+   "jobs_stage_card_h": {
+    "approved": [
+     311,
+     311,
+     311
+    ],
+    "before": [
+     164,
+     164,
+     164
+    ],
+    "before_vs_approved_pct": -47.3
+   },
+   "jobs_stage_img": {
+    "approved": [
+     [
+      112,
+      98
+     ],
+     [
+      110,
+      98
+     ],
+     [
+      112,
+      98
+     ]
+    ],
+    "before": [
+     [
+      112,
+      98
+     ],
+     [
+      110,
+      98
+     ],
+     [
+      112,
+      98
+     ]
+    ]
+   },
+   "jobs_img_vs_approved_pct": {
+    "w": 0.0,
+    "h": 0.0
+   }
+  },
+  "844x390": {
+   "paperdoll_h": {
+    "approved": 111,
+    "before": 105,
+    "after": 111,
+    "before_vs_approved_pct": -5.4,
+    "after_vs_approved_pct": 0.0
+   },
+   "doll_hero_w": {
+    "approved": 135.8,
+    "before": 135.8,
+    "after": 135.8,
+    "before_vs_approved_pct": 0.0,
+    "after_vs_approved_pct": 0.0
+   },
+   "doll_hero_h": {
+    "approved": 103,
+    "before": 97,
+    "after": 103,
+    "before_vs_approved_pct": -5.8,
+    "after_vs_approved_pct": 0.0
+   },
+   "full_hero_w": {
+    "approved": 129.8,
+    "before": 129.8,
+    "after": 129.8,
+    "before_vs_approved_pct": 0.0,
+    "after_vs_approved_pct": 0.0
+   },
+   "full_hero_h": {
+    "approved": 97,
+    "before": 91,
+    "after": 97,
+    "before_vs_approved_pct": -6.2,
+    "after_vs_approved_pct": 0.0
+   },
+   "equip_slot_6_w": {
+    "approved": [
+     33,
+     33,
+     33,
+     33,
+     33,
+     33
+    ],
+    "before": [
+     33,
+     33,
+     33,
+     33,
+     33,
+     33
+    ],
+    "after": [
+     33,
+     33,
+     33,
+     33,
+     33,
+     33
+    ],
+    "before_vs_approved_pct": 0.0,
+    "after_vs_approved_pct": 0.0
+   },
+   "equip_slot_6_h": {
+    "approved": [
+     33,
+     33,
+     33,
+     33,
+     33,
+     33
+    ],
+    "before": [
+     33,
+     33,
+     33,
+     33,
+     33,
+     33
+    ],
+    "after": [
+     33,
+     33,
+     33,
+     33,
+     33,
+     33
+    ]
+   },
+   "summary_h": {
+    "approved": 79.2,
+    "before": 57.6,
+    "after": 57.6,
+    "before_vs_approved_pct": -27.3,
+    "after_vs_approved_pct": -27.3
+   },
+   "body_scroll": {
+    "approved": {
+     "sh": 111,
+     "ch": 111,
+     "st": 0
+    },
+    "before": {
+     "sh": 184,
+     "ch": 111,
+     "st": 0
+    },
+    "after": {
+     "sh": 190,
+     "ch": 111,
+     "st": 0
+    }
+   },
+   "jobs_stage_card_h": {
+    "approved": [
+     155.5,
+     155.5,
+     155.5
+    ],
+    "before": [
+     155.6,
+     155.6,
+     155.6
+    ],
+    "before_vs_approved_pct": 0.1
+   },
+   "jobs_stage_img": {
+    "approved": [
+     [
+      99.9,
+      87.3
+     ],
+     [
+      97.9,
+      87.3
+     ],
+     [
+      99.9,
+      87.3
+     ]
+    ],
+    "before": [
+     [
+      102.6,
+      89.6
+     ],
+     [
+      100.6,
+      89.6
+     ],
+     [
+      102.6,
+      89.6
+     ]
+    ]
+   },
+   "jobs_img_vs_approved_pct": {
+    "w": 2.7,
+    "h": 2.6
+   }
+  }
+ },
+ "jobs_check": "미수정. 카드 이미지 px 는 4뷰포트 모두 승인과 동일(320 89.3×77.8 / 360 102×89.1 / 390 112×98 / 844×390 102.6×89.6 vs 승인 99.9×87.3, +2.7%/+2.6%). 카드 박스 높이만 360 −14.5%·390 −47.3% 작은데 이는 승인이 빈 세로 공간을 카드로 늘린 것이고 게임은 그 자리에 기존 특화·자동빌드를 보존해 넣기 때문(390×844 기준 특화 카드·자동빌드가 아래에 스크롤로 존재). 카드 이미지 크기는 축소 아님 → 무수정.",
+ "build": {
+  "tsc_noEmit_errors": 0,
+  "vite_build_warnings": 0,
+  "reproducibility": "2회 연속 빌드 dist 179파일 SHA-256 동일",
+  "log": "/workspace/.local/sr-stage4-build-p1b.log, p1c.log"
+ },
+ "verification": {
+  "320x568": {
+   "all_pass": true,
+   "failed": []
+  },
+  "360x674": {
+   "all_pass": true,
+   "failed": []
+  },
+  "390x844": {
+   "all_pass": true,
+   "failed": []
+  },
+  "844x390": {
+   "all_pass": true,
+   "failed": []
+  }
+ },
+ "rawgithack": {
+  "url": "https://raw.githack.com/Tomi-Peter/sword-rune/ce5bcd04b6d7d474f35d9860c0578545e250c571/phase1/qa/stage4-c7b534e2/index.html",
+  "http_index": [
+   200,
+   200
+  ],
+  "cold_loadSec": 9.7,
+  "warm_loadSec": 7.7,
+  "cold_errors": [],
+  "cold_http4xx": [],
+  "slots": 6,
+  "heroOk": true,
+  "nodes": 30,
+  "edges": 37
+ },
+ "images": [
+  "/workspace/browser/stage4-p1-char-<vp>-before-after.png (4)",
+  "/workspace/browser/stage4-p1-char-<vp>-scroll-bottom.png (4)",
+  "/workspace/browser/stage4-p1-jobs-360x674-check.png",
+  "/workspace/browser/stage4-p1-jobs-390x844-check.png"
+ ],
+ "untouched": [
+  "게임 로직·밸런스·전투력/스탯",
+  "전직 레벨/비용(Lv.50 300 G·Lv.100 1,500 G)",
+  "스킬트리 30노드·37간선",
+  "승인 전직 아트 8종",
+  "세이브·자동사냥 로직",
+  "Stage 1~3 디자인",
+  "BGM/SFX",
+  "ROADMAP/Stage 5/gh-pages/Freeze 30698300",
+  "PR #32~#39"
+ ]
+}
