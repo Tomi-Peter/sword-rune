@@ -997,3 +997,17 @@ body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:c
 /* ⑥ 직업·전직 카드 버튼 글자색: 승인 common-ui.css 의 전역 `button,select{color:inherit}`(미이식)을
    이 버튼에만 한정 적용 — .sr-ui 색(--sr-ui-ink #34291c = rgb(52,41,28)) 상속. 다른 버튼 무영향. */
 .sr-ui .jobs-v2 .job-stage{color:inherit}
+
+/* ⑦ 버튼 타이포그래피 상속: 승인 common-ui.css 의 전역 `button,select{font:inherit;color:inherit;cursor:pointer}` 를
+   이식하지 않아 생긴 Stage 4 모달 버튼·버튼 자식의 computed 타이포 차이를 승인 468b2222 값과 맞춘다.
+   - 게임 전역 `button{font-weight:var(--sr-weight-hud)}`(600), UA button 기본 font-size(13.3333px)/line-height(normal),
+     b/strong 의 UA bolder(600→900)가 버튼·자식으로 새던 것을 Stage 4 선택자에만 한정해 되돌린다.
+   - 320×568 Option 2 압축 규칙(@media, 더 높은 특이도)은 그대로 우선 적용된다 — 다른 메뉴·화면 무영향. */
+.sr-ui .character-modal .mhead .close,.sr-ui .jobs-modal .mhead .close,.sr-ui .skill-modal .mhead .close{line-height:30.8px}
+.sr-ui .character-modal .doll-slot{line-height:14px}
+.sr-ui .jobs-modal .job-choice,.sr-ui .jobs-modal .job-choice.selected{line-height:15.4px}
+.sr-ui .jobs-v2 .job-stage,.sr-ui .jobs-v2 .job-stage.selected{font-size:12px;font-weight:400;line-height:16.8px}
+.sr-ui .jobs-v2 .stage-label{line-height:14px}
+.sr-ui .jobs-v2 .job-stage strong{font-weight:700}
+.sr-ui .jobs-v2 .stage-condition{font-weight:400}
+.sr-ui .jobs-v2 .stage-cost{font-weight:700}
