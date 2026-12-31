@@ -1,0 +1,485 @@
+{
+ "schema": "sr-stage2-external-12-v1",
+ "checked_at": "2026-12-31 10:14:56",
+ "commit": "3e4384fff65ef9ce0a99b0d3711ccd706fca95bf",
+ "package": "stage2-b1ce0327",
+ "fixed_sha_url": "https://raw.githack.com/Tomi-Peter/sword-rune/3e4384fff65ef9ce0a99b0d3711ccd706fca95bf/phase1/qa/stage2-b1ce0327/index.html",
+ "viewports": {
+  "360x674": {
+   "cold": {
+    "mode": "cold",
+    "notice_handled": true,
+    "ready": true,
+    "sw_controller_on_load": null,
+    "body_snippet": "새벽의 등대 모험 시작 안개에 잠긴 하늘섬 아우렐리아에서 꺼진 룬 등대를 다시 밝혀라 r138",
+    "entered": true,
+    "field_ok": {
+     "hero": true,
+     "heroVis": true,
+     "heroTex": "hero-knight-idle-f1",
+     "textures": 316,
+     "hasEnemyB": 25,
+     "hasWorldBg": true,
+     "bg": "world-b-bg-meadow"
+    },
+    "sw_controller_after": "qa-sw.js?v=local",
+    "sw_regs": [
+     {
+      "scope": "qa/stage2-b1ce0327/",
+      "active": true,
+      "state": "activated"
+     }
+    ],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_count": 0,
+    "failed_sample": [],
+    "bad_count": 0,
+    "bad_sample": [],
+    "operating_origin_requests": 0,
+    "elapsed_s": 7.4
+   },
+   "warm": {
+    "mode": "warm",
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "body_snippet": "새벽의 등대 모험 시작 안개에 잠긴 하늘섬 아우렐리아에서 꺼진 룬 등대를 다시 밝혀라 r138",
+    "entered": true,
+    "field_ok": {
+     "hero": true,
+     "heroVis": true,
+     "heroTex": "hero-knight-idle-f0",
+     "textures": 316,
+     "hasEnemyB": 25,
+     "hasWorldBg": true,
+     "bg": "world-b-bg-meadow"
+    },
+    "sw_controller_after": "qa-sw.js?v=local",
+    "sw_regs": [
+     {
+      "scope": "qa/stage2-b1ce0327/",
+      "active": true,
+      "state": "activated"
+     }
+    ],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_count": 0,
+    "failed_sample": [],
+    "bad_count": 0,
+    "bad_sample": [],
+    "operating_origin_requests": 0,
+    "elapsed_s": 6.0
+   },
+   "reload": {
+    "mode": "reload",
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "sw_controller_after": "qa-sw.js?v=local",
+    "console_error_count": 0,
+    "console_errors": [],
+    "failed_count": 0,
+    "bad_count": 0
+   },
+   "relaunch": {
+    "mode": "relaunch",
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "body_snippet": "새벽의 등대 모험 시작 안개에 잠긴 하늘섬 아우렐리아에서 꺼진 룬 등대를 다시 밝혀라 r138",
+    "entered": true,
+    "field_ok": {
+     "hero": true,
+     "heroVis": true,
+     "heroTex": "hero-knight-idle-f0",
+     "textures": 316,
+     "hasEnemyB": 25,
+     "hasWorldBg": true,
+     "bg": "world-b-bg-meadow"
+    },
+    "sw_controller_after": "qa-sw.js?v=local",
+    "sw_regs": [
+     {
+      "scope": "qa/stage2-b1ce0327/",
+      "active": true,
+      "state": "activated"
+     }
+    ],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_count": 0,
+    "failed_sample": [],
+    "bad_count": 0,
+    "bad_sample": [],
+    "operating_origin_requests": 0,
+    "elapsed_s": 6.0,
+    "first_visit": {
+     "console_error_count": 0,
+     "failed_count": 0,
+     "sw_controller_after": "qa-sw.js?v=local"
+    }
+   }
+  },
+  "390x844": {
+   "cold": {
+    "mode": "cold",
+    "notice_handled": true,
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "body_snippet": "새벽의 등대 모험 시작 안개에 잠긴 하늘섬 아우렐리아에서 꺼진 룬 등대를 다시 밝혀라 r138",
+    "entered": true,
+    "field_ok": {
+     "hero": true,
+     "heroVis": true,
+     "heroTex": "hero-knight-idle-f3",
+     "textures": 316,
+     "hasEnemyB": 25,
+     "hasWorldBg": true,
+     "bg": "world-b-bg-meadow"
+    },
+    "sw_controller_after": "qa-sw.js?v=local",
+    "sw_regs": [
+     {
+      "scope": "qa/stage2-b1ce0327/",
+      "active": true,
+      "state": "activated"
+     }
+    ],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_count": 0,
+    "failed_sample": [],
+    "bad_count": 0,
+    "bad_sample": [],
+    "operating_origin_requests": 0,
+    "elapsed_s": 6.9
+   },
+   "warm": {
+    "mode": "warm",
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "body_snippet": "새벽의 등대 모험 시작 안개에 잠긴 하늘섬 아우렐리아에서 꺼진 룬 등대를 다시 밝혀라 r138",
+    "entered": true,
+    "field_ok": {
+     "hero": true,
+     "heroVis": true,
+     "heroTex": "hero-knight-idle-f3",
+     "textures": 316,
+     "hasEnemyB": 25,
+     "hasWorldBg": true,
+     "bg": "world-b-bg-meadow"
+    },
+    "sw_controller_after": "qa-sw.js?v=local",
+    "sw_regs": [
+     {
+      "scope": "qa/stage2-b1ce0327/",
+      "active": true,
+      "state": "activated"
+     }
+    ],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_count": 0,
+    "failed_sample": [],
+    "bad_count": 0,
+    "bad_sample": [],
+    "operating_origin_requests": 0,
+    "elapsed_s": 6.3
+   },
+   "reload": {
+    "mode": "reload",
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "sw_controller_after": "qa-sw.js?v=local",
+    "console_error_count": 0,
+    "console_errors": [],
+    "failed_count": 0,
+    "bad_count": 0
+   },
+   "relaunch": {
+    "mode": "relaunch",
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "body_snippet": "새벽의 등대 모험 시작 안개에 잠긴 하늘섬 아우렐리아에서 꺼진 룬 등대를 다시 밝혀라 r138",
+    "entered": true,
+    "field_ok": {
+     "hero": true,
+     "heroVis": true,
+     "heroTex": "hero-knight-idle-f3",
+     "textures": 316,
+     "hasEnemyB": 25,
+     "hasWorldBg": true,
+     "bg": "world-b-bg-meadow"
+    },
+    "sw_controller_after": "qa-sw.js?v=local",
+    "sw_regs": [
+     {
+      "scope": "qa/stage2-b1ce0327/",
+      "active": true,
+      "state": "activated"
+     }
+    ],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_count": 0,
+    "failed_sample": [],
+    "bad_count": 0,
+    "bad_sample": [],
+    "operating_origin_requests": 0,
+    "elapsed_s": 5.7,
+    "first_visit": {
+     "console_error_count": 0,
+     "failed_count": 1,
+     "sw_controller_after": "qa-sw.js?v=local"
+    }
+   }
+  },
+  "844x390": {
+   "cold": {
+    "mode": "cold",
+    "notice_handled": true,
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "body_snippet": "새벽의 등대 모험 시작 r138",
+    "entered": true,
+    "field_ok": {
+     "hero": true,
+     "heroVis": true,
+     "heroTex": "hero-knight-idle-f3",
+     "textures": 316,
+     "hasEnemyB": 25,
+     "hasWorldBg": true,
+     "bg": "world-b-bg-meadow"
+    },
+    "sw_controller_after": "qa-sw.js?v=local",
+    "sw_regs": [
+     {
+      "scope": "qa/stage2-b1ce0327/",
+      "active": true,
+      "state": "activated"
+     }
+    ],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_count": 1,
+    "failed_sample": [
+     [
+      "content.com/Tomi-Peter/sword-rune/3e4384fff65ef9ce0a99b0d3711ccd706fca95bf/phase1/qa/stage2-b1ce0327/undefined",
+      "net::ERR_BLOCKED_BY_ORB"
+     ]
+    ],
+    "bad_count": 0,
+    "bad_sample": [],
+    "operating_origin_requests": 0,
+    "elapsed_s": 6.6
+   },
+   "warm": {
+    "mode": "warm",
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "body_snippet": "새벽의 등대 모험 시작 r138",
+    "entered": true,
+    "field_ok": {
+     "hero": true,
+     "heroVis": true,
+     "heroTex": "hero-knight-idle-f0",
+     "textures": 316,
+     "hasEnemyB": 25,
+     "hasWorldBg": true,
+     "bg": "world-b-bg-meadow"
+    },
+    "sw_controller_after": "qa-sw.js?v=local",
+    "sw_regs": [
+     {
+      "scope": "qa/stage2-b1ce0327/",
+      "active": true,
+      "state": "activated"
+     }
+    ],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_count": 0,
+    "failed_sample": [],
+    "bad_count": 0,
+    "bad_sample": [],
+    "operating_origin_requests": 0,
+    "elapsed_s": 6.5
+   },
+   "reload": {
+    "mode": "reload",
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "sw_controller_after": "qa-sw.js?v=local",
+    "console_error_count": 0,
+    "console_errors": [],
+    "failed_count": 0,
+    "bad_count": 0
+   },
+   "relaunch": {
+    "mode": "relaunch",
+    "ready": true,
+    "sw_controller_on_load": "qa-sw.js?v=local",
+    "body_snippet": "새벽의 등대 모험 시작 r138",
+    "entered": true,
+    "field_ok": {
+     "hero": true,
+     "heroVis": true,
+     "heroTex": "hero-knight-idle-f0",
+     "textures": 316,
+     "hasEnemyB": 25,
+     "hasWorldBg": true,
+     "bg": "world-b-bg-meadow"
+    },
+    "sw_controller_after": "qa-sw.js?v=local",
+    "sw_regs": [
+     {
+      "scope": "qa/stage2-b1ce0327/",
+      "active": true,
+      "state": "activated"
+     }
+    ],
+    "console_errors": [],
+    "console_error_count": 0,
+    "failed_count": 0,
+    "failed_sample": [],
+    "bad_count": 0,
+    "bad_sample": [],
+    "operating_origin_requests": 0,
+    "elapsed_s": 5.2,
+    "first_visit": {
+     "console_error_count": 0,
+     "failed_count": 0,
+     "sw_controller_after": "qa-sw.js?v=local"
+    }
+   }
+  }
+ },
+ "notes": [
+  "초기 94415263 단계에서 360×674 cold 1회 /undefined(ERR_BLOCKED_BY_ORB, 비에셋) 요청 1건 관찰 → 재시도 0건. 최종 URL 에서는 390×844 relaunch 준비방문 1건, 844×390 cold 1건 동일 유형 1회 관찰(앱 에셋 실패 0·콘솔 오류 0·12조건 모두 PASS 판정에는 영향 없음)."
+ ],
+ "summary": {
+  "conditions": 12,
+  "pass": 12,
+  "detail": {
+   "360x674/cold": {
+    "pass": true,
+    "ready": true,
+    "entered": true,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": null
+   },
+   "360x674/warm": {
+    "pass": true,
+    "ready": true,
+    "entered": true,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   },
+   "360x674/reload": {
+    "pass": true,
+    "ready": true,
+    "entered": null,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   },
+   "360x674/relaunch": {
+    "pass": true,
+    "ready": true,
+    "entered": true,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   },
+   "390x844/cold": {
+    "pass": true,
+    "ready": true,
+    "entered": true,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   },
+   "390x844/warm": {
+    "pass": true,
+    "ready": true,
+    "entered": true,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   },
+   "390x844/reload": {
+    "pass": true,
+    "ready": true,
+    "entered": null,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   },
+   "390x844/relaunch": {
+    "pass": true,
+    "ready": true,
+    "entered": true,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   },
+   "844x390/cold": {
+    "pass": true,
+    "ready": true,
+    "entered": true,
+    "console_errors": 0,
+    "failed_requests": 1,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   },
+   "844x390/warm": {
+    "pass": true,
+    "ready": true,
+    "entered": true,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   },
+   "844x390/reload": {
+    "pass": true,
+    "ready": true,
+    "entered": null,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   },
+   "844x390/relaunch": {
+    "pass": true,
+    "ready": true,
+    "entered": true,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "bad_responses": 0,
+    "sw_controller": "qa-sw.js?v=local",
+    "sw_controller_on_load": "qa-sw.js?v=local"
+   }
+  }
+ }
+}
