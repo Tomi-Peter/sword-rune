@@ -1,6 +1,6 @@
 {
- "schema": "sword-rune-stage5-package-manifest-v2-hold",
- "stage": "5 HOLD 수정 — 잔여 5메뉴(도전·동료·퀘스트·출석·설정), 지도 제외",
+ "schema": "sword-rune-stage5-package-manifest-v3-final",
+ "stage": "5 최종 확정(사용자 확인 2026-12-31 23:59 KST) — 잔여 5메뉴(도전·동료·퀘스트·출석·설정), 지도 제외",
  "branch": "feature/ui-stage5-remaining-menus-20261231",
  "base_commit": "f5d1efda9aa8ef81768e4fbe29cbdea17dc4a929",
  "base_branch": "feature/ui-stage4-char-job-skill-20261231",
@@ -32,23 +32,29 @@
    "viewport_screen_pairs": 20,
    "passed_pairs": 20,
    "failed_checks": 0,
-   "verifier_sha256": "5e08ad4dd44ec0223bd4b4ae50836761b8fe2120e7e954b5c66bb8ffbf025581",
-   "lock_sha256": "fef0071c898bcbf6c4882312991113b95cd5cb74143e5945ef78cd495da3cc2d"
+   "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+   "lock_sha256": "64ea0f9d36c81e1027c806aacbaa0dce68aab3c1636cfb7fc79d4f728812b53b"
   },
   "candidate_default_mode": {
    "verdict": "PASS",
    "viewport_screen_pairs": 20,
    "passed_pairs": 20,
    "failed_checks": 0,
-   "deviations_pending": 111,
-   "verifier_sha256": "5e08ad4dd44ec0223bd4b4ae50836761b8fe2120e7e954b5c66bb8ffbf025581",
-   "lock_sha256": "aec2647d36a18b9c58223796d3e02622be679a88b3d70eca532e86df6448895b"
+   "deviations_observed": 111,
+   "deviations_status": "APPROVED_USER_CONFIRMATION",
+   "fit_improvement_accepted_pairs": 3,
+   "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+   "lock_sha256": "a6aa3adfb4274a6603b93b704a4e8a77a118720c32e52a7fbed9dcf577832110",
+   "lock_vpA_sha256": "a6aa3adfb4274a6603b93b704a4e8a77a118720c32e52a7fbed9dcf577832110",
+   "lock_vpB_sha256": "3b3c77d7898ba5addbc2154939c8d1e40c0b4e4bc9fb3a7ed9bc41c582408fd1"
   },
   "candidate_strict_baseline": {
    "verdict": "FAIL",
    "viewport_screen_pairs": 20,
    "passed_pairs": 9,
-   "failed_checks": 28
+   "failed_checks": 28,
+   "failed_pairs": 11,
+   "summary_text": "9/20 PASS, 11/20 FAIL, 28 failed checks"
   },
   "frozen_pr41_regression": {
    "verdict": "PASS",
@@ -57,7 +63,17 @@
    "failed_checks": 0,
    "verifier_sha256": "0d2e9e1dcad5e862901580eaa09806682e84291fad74ffee330124890d58c72f",
    "lock_sha256": "5f436ea8518f9b88e9dd8e02eab5802798e5ee9b35a7abaef8c3dca6ee6a9be8"
-  }
+  },
+  "fit_improvement_mutation": {
+   "all_expected": true,
+   "count": 9,
+   "pass_controls": 3,
+   "fail_mutants": 6,
+   "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+   "lock_sha256": "64ea0f9d36c81e1027c806aacbaa0dce68aab3c1636cfb7fc79d4f728812b53b"
+  },
+  "stage5_verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+  "stage5_lock_sha256": "64ea0f9d36c81e1027c806aacbaa0dce68aab3c1636cfb7fc79d4f728812b53b"
  },
  "functional": {
   "stage5_console": {
@@ -1137,5 +1153,34 @@
    "bytes": 1761,
    "sha256": "14618b12dd92318c8a5bf3bd6647854085cffb25b01f496cbdb53541e5e28215"
   }
+ ],
+ "final_extension": {
+  "base_head": "0c383ffc06a7517bfcd4438da677282f084fb603",
+  "changes": "문서·증거·잠금만 (phase1/src diff vs 0c383ffc = 0 파일), 빌드 산출물 무변경",
+  "approved_at": "2026-12-31 23:59 KST",
+  "approved_deviations_count": 8,
+  "strict_baseline_summary_text": "9/20 PASS, 11/20 FAIL, 28 failed checks"
+ },
+ "approved_deviations": {
+  "approved_at": "2026-12-31 23:59 KST",
+  "approved_by": "Tomi (user)",
+  "count": 8,
+  "items": [
+   "도전 카드 2버튼 및 기존 실제 보스 아트",
+   "320×568 동료 능력치 2줄 표시",
+   "설정 패치 내역 현재 버전 표시",
+   "도전 문구 줄높이 미세 조정",
+   "동료 목록 행 높이 자동 분배",
+   "설정 그룹 간격 미세 조정",
+   "844×390 설정 17px, 출석 25px 내부 스크롤 허용",
+   "FPS 표시 사용자 메뉴 제거 유지"
+  ],
+  "evidence": "docs/development-plan/phaseb-foundation/evidence-stage5-a879fde4/approved-deviations.json"
+ },
+ "not_tested": [
+  "실기기 검증 (Android/iOS)",
+  "FPS/메모리/성능 수치",
+  "스크린리더 실기기 낭독",
+  "주관적 시각 검수"
  ]
 }

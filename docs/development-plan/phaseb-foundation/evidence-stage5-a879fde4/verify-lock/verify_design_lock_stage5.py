@@ -437,6 +437,32 @@ SCREENS_MEASURE = r"""async (cfg) => {
         clientHeight: e.clientHeight, delta: e.scrollHeight - e.clientHeight});
     }
   }
+  // HOLD(2026-12-31) fit-improvement guard (hardened 2027-01-01): vertical overflow clipped by
+  // overflow-y:hidden/clip is masking, not fitting. Measured with no EPS (same as scrollOverflowAny).
+  const scrollOverflowClipped = [];
+  for (const e of [modal, ...all('*', modal)]) {
+    const s = getComputedStyle(e);
+    if (s.overflowY === 'hidden' || s.overflowY === 'clip') {
+      const delta = e.scrollHeight - e.clientHeight;
+      if (delta > 0) {
+        const cl = designClasses(e).slice(0, 3).join('.');
+        scrollOverflowClipped.push({element: e.tagName.toLowerCase() + (cl ? '.' + cl : ''), overflowY: s.overflowY,
+          scrollHeight: e.scrollHeight, clientHeight: e.clientHeight, delta});
+      }
+    }
+  }
+  // HOLD(2026-12-31) fit-improvement guard (hardened 2027-01-01): ALL auto/scroll vertical overflow inside
+  // the root, including the declared scroll container itself (no isExcludedScroll filter, no EPS).
+  // Used by the fit-improvement rule (overflow <= 1px) and the baseline-regression check.
+  const scrollOverflowAll = [];
+  for (const e of [modal, ...all('*', modal)]) {
+    const s = getComputedStyle(e);
+    if ((s.overflowY === 'auto' || s.overflowY === 'scroll') && e.scrollHeight > e.clientHeight) {
+      const cl = designClasses(e).slice(0, 3).join('.');
+      scrollOverflowAll.push({element: e.tagName.toLowerCase() + (cl ? '.' + cl : ''), overflowY: s.overflowY,
+        scrollHeight: e.scrollHeight, clientHeight: e.clientHeight, delta: e.scrollHeight - e.clientHeight});
+    }
+  }
 
   const exceptions = exc.map(x => {
     const nodes = all(x.selector, modal).filter(vis);
@@ -671,6 +697,8 @@ SCREENS_MEASURE = r"""async (cfg) => {
     head_icon: headIcon ? {present: true, visible: vis(headIcon), loaded: headIcon.complete && headIcon.naturalWidth > 0, r: rect(headIcon)} : {present: false},
     anchors, counts, scrollables, interactive, exceptions, forbidden,
     scroll_overflow_any: scrollOverflowAny,
+    scroll_overflow_clipped: scrollOverflowClipped,
+    scroll_overflow_all: scrollOverflowAll,
     forbidden_text: forbiddenText, texts, imgs, styles, rendered_assets: renderedAssets, nodes,
     global_xp: globalXp, nav_global: navGlobal, modal_xp_like: modalXpLike, stat_lines: statLines, power_row: powerRow,
     edge_raw_count: edgeRaw,
@@ -1285,6 +1313,10 @@ def _screens_summarize_failures(rec):
     for key, msg in inc_msgs.items():
         if rec["checks"].get(key) is False:
             out.append(msg)
+    if rec.get("candidate_fit_improvement_rejected"):
+        out.append("candidate fit improvement rejected: %s" % ("; ".join(rec["candidate_fit_improvement_rejected"].get("reasons") or [])))
+    if rec["checks"].get("scroll_not_regressed_from_baseline") is False:
+        out.append("scroll regression vs approved baseline: %s" % (rec.get("scroll_regression"),))
     return out
 
 
@@ -1608,18 +1640,62 @@ def run_screens_gate(args, lock):
                             if not base_policy_ok:
                                 baseline_failures.append("baseline scroll policy mismatch %s %s: baseline=%s policy=%s" % (vp_tag, screen, base["scrollables"], exp_scroll))
                             checks["scroll_policy_calibrated"] = bool(base_policy_ok)
-                        # HOLD(2026-12-31) fit improvement: 승인 기준이 스크롤로 넘치던 화면을 후보가 더 적은 스크롤(예: 0px)로
-                        # 맞춘 경우만 '개선'으로 인정한다 — 후보 scrollables 가 기준의 진부분집합이고, 후보에 auto/scroll 컨테이너의
-                        # 1px 초과 overflow(scroll_overflow_any)가 하나도 없을 때만. 허용오차 완화가 아니며 rec 에 기록한다.
+                        # HOLD(2026-12-31) fit improvement / regression rule (hardened 2027-01-01):
+                        # 승인 기준이 스크롤로 넘치던 화면을 후보가 더 적은 스크롤(예: 0px)로 맞춘 경우만 '개선'으로 인정한다.
+                        # 통과 조건(모두 만족): (a) 후보 scrollables 가 기준의 진부분집합(스크롤 감소),
+                        # (b) 후보 auto/scroll 컨테이너의 세로 overflow <= 1px, (c) overflow-y:hidden/clip 마스킹 없음(>1px),
+                        # (d) 기준 대비 스크롤 증가(회귀) 없음. >1px overflow·hidden/clip 마스킹·기준 대비 스크롤 증가는 FAIL.
+                        # 허용오차 완화가 아니며 모든 판정을 rec 에 기록한다(승인 8건 2026-12-31 23:59 KST 범위).
+                        fit_max_px = int((lock.get("fit_improvement_policy") or {}).get("max_overflow_px", 1))
+                        base_ov = base.get("scroll_overflow_all") or []
+                        cand_ov = candm.get("scroll_overflow_all") or []
+                        cand_clip_all = candm.get("scroll_overflow_clipped") or []
+                        rec["baseline_scroll_overflow_any"] = base_ov
+                        rec["candidate_scroll_overflow_any"] = cand_ov
+                        rec["candidate_scroll_overflow_clipped"] = cand_clip_all
+                        b_max = max((x.get("delta", 0) for x in base_ov), default=0)
+                        c_max = max((x.get("delta", 0) for x in cand_ov), default=0)
+                        c_clip = [x for x in cand_clip_all if x.get("delta", 0) > fit_max_px]
+
+                        def _ov_by_element(lst):
+                            out = {}
+                            for x in lst or []:
+                                out[x.get("element")] = max(out.get(x.get("element"), 0), x.get("delta", 0))
+                            return out
+                        b_el, c_el = _ov_by_element(base_ov), _ov_by_element(cand_ov)
+                        scroll_regressions = [{"element": k, "baseline_delta": b_el.get(k, 0), "candidate_delta": d}
+                                              for k, d in sorted(c_el.items()) if d > b_el.get(k, 0)]
+                        checks["scroll_not_regressed_from_baseline"] = not scroll_regressions
+                        if scroll_regressions:
+                            rec["scroll_regression"] = {"regressions": scroll_regressions,
+                                "baseline_scroll_overflow_any": base_ov, "candidate_scroll_overflow_any": cand_ov}
+
                         if (not checks["scroll_regions_match_baseline"]) and cand["kind"] == "game" and not ovr:
                             bset, cset = sorted(base["scrollables"]), sorted(candm["scrollables"])
-                            if len(cset) < len(bset) and all(c in bset for c in cset) and not (candm.get("scroll_overflow_any") or []):
-                                checks["scroll_regions_match_baseline"] = True
-                                want_scroll = False
-                                rec["candidate_fit_improvement"] = {
+                            fit_shape = len(cset) < len(bset) and all(c in bset for c in cset)
+                            if fit_shape:
+                                fit_base = {
                                     "baseline_scrollables": bset, "candidate_scrollables": cset,
-                                    "candidate_scroll_overflow_any": [],
-                                    "note": "candidate fits with less/no scroll where approved baseline overflowed (zero-tolerance fit; recorded, not an approved exception)"}
+                                    "baseline_max_overflow_px": b_max, "candidate_max_overflow_px": c_max,
+                                    "allowed_overflow_px": fit_max_px,
+                                    "candidate_scroll_overflow_any": cand_ov,
+                                    "candidate_scroll_overflow_clipped": c_clip,
+                                    "scroll_regressions": scroll_regressions,
+                                }
+                                reject = []
+                                if c_max > fit_max_px:
+                                    reject.append("candidate overflow %dpx > %dpx (scroll_overflow_any=%s)" % (c_max, fit_max_px, cand_ov))
+                                if c_clip:
+                                    reject.append("hidden/clip overflow masking detected (overflow-y:hidden/clip, delta > %dpx): %s" % (fit_max_px, c_clip))
+                                if scroll_regressions:
+                                    reject.append("scroll regression vs approved baseline (candidate scrolls more): %s" % scroll_regressions)
+                                if not reject:
+                                    checks["scroll_regions_match_baseline"] = True
+                                    want_scroll = False
+                                    rec["candidate_fit_improvement"] = dict(fit_base, accepted=True,
+                                        note="candidate fits with less/no scroll where approved baseline overflowed (overflow <= %dpx, no hidden/clip masking, no scroll regression; recorded, not an approved exception)" % fit_max_px)
+                                else:
+                                    rec["candidate_fit_improvement_rejected"] = dict(fit_base, accepted=False, reasons=reject)
                         checks["no_page_scroll"] = candm["doc"]["sh"] <= candm["doc"]["ch"] + tol["scroll_eps"] and candm["doc"]["scrollY"] == 0
                         checks["no_horizontal_overflow"] = candm["doc"]["sw"] <= candm["doc"]["iw"] + tol["scroll_eps"]
                         sb = _screens_scroll_behavior(pc, sc, tol)
@@ -1911,14 +1987,20 @@ def run_screens_gate(args, lock):
             for o in rec.get("deviations_observed", []):
                 observed_all.append({"viewport": rec["viewport"], "screen": rec["screen"], "deviation_id": o["deviation_id"],
                                      "kind": o["kind"], "status": o["status"], "diff": o["diff"]})
+        dev_approval = lock.get("deviation_approval") or {}
         report["functional_preservation_deviations"] = {
-            "policy": "FUNCTIONAL_PRESERVATION_DEVIATION (PENDING_USER_CONFIRMATION) - NOT user-approved exceptions.",
+            "policy": dev_approval.get("policy") or "FUNCTIONAL_PRESERVATION_DEVIATION — see declared statuses.",
+            "approval": ({"approved_by": dev_approval.get("approved_by"), "approved_at": dev_approval.get("approved_at"),
+                           "source": dev_approval.get("source"), "approved_count": dev_approval.get("approved_count")}
+                          if dev_approval else None),
             "strict_baseline_run": bool(getattr(args, "strict_baseline", False)),
             "declared": [{"id": d["id"], "screen": d["screen"], "status": d.get("status", "PENDING_USER_CONFIRMATION"),
+                          "approved_item": d.get("approved_item"), "approved_at": d.get("approved_at"),
                           "reason": d.get("reason")} for d in lock.get("functional_preservation_deviations", [])],
             "observed": observed_all,
             "observed_count": len(observed_all),
         }
+        report["fit_improvement_policy"] = lock.get("fit_improvement_policy")
         report["failed_checks"] = failed
         report["summary"] = {
             "viewport_screen_pairs": len(viewport_results),
@@ -1971,11 +2053,12 @@ def _dev_match(d, dev):
 
 
 def _apply_deviations(rec, lock, screen, vp):
-    """Stage 5: FUNCTIONAL_PRESERVATION_DEVIATION (PENDING_USER_CONFIRMATION) partition.
+    """Stage 5: FUNCTIONAL_PRESERVATION_DEVIATION partition.
 
     Only diffs that match a declared, narrow deviation pattern are moved out of the failure lists into
-    rec["deviations_observed"]. They are never called approved exceptions; the report records them as
-    pending user confirmation and --strict-baseline leaves them as failures.
+    rec["deviations_observed"]. Each entry carries the lock's approval status (approved by the user on
+    2026-12-31 23:59 KST for the 8 items listed in lock["approved_deviations"]; anything else stays
+    PENDING_USER_CONFIRMATION). --strict-baseline leaves every one of them as a raw failure.
     """
     devs = [d for d in lock.get("functional_preservation_deviations", [])
             if d.get("screen") == screen and (d.get("viewports", "all") == "all" or vp in d.get("viewports", []))]

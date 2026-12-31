@@ -1,10 +1,10 @@
 {
   "mode": "screens",
-  "generated_at": "2026-12-31T22:27:52+0900",
+  "generated_at": "2027-01-01T07:01:51+0900",
   "verdict": "PASS",
   "lock_version": "stage5-2-hold-20261231",
-  "lock_sha256": "fef0071c898bcbf6c4882312991113b95cd5cb74143e5945ef78cd495da3cc2d",
-  "verifier_sha256": "5e08ad4dd44ec0223bd4b4ae50836761b8fe2120e7e954b5c66bb8ffbf025581",
+  "lock_sha256": "64ea0f9d36c81e1027c806aacbaa0dce68aab3c1636cfb7fc79d4f728812b53b",
+  "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
   "baseline": {
     "ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
     "dir": "docs/development-plan/references/ui-redesign-v1",
@@ -53,8 +53,8 @@
   "screenshots_local": "out/hold-baseline-screens",
   "candidate": {
     "kind": "mockup",
-    "source": "http://127.0.0.1:46095/preview-character-xp-final.html",
-    "url": "http://127.0.0.1:46095/preview-character-xp-final.html"
+    "source": "http://127.0.0.1:44425/preview-character-xp-final.html",
+    "url": "http://127.0.0.1:44425/preview-character-xp-final.html"
   },
   "viewport_results": [
     {
@@ -77,6 +77,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -103,6 +104,9 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": null,
         "scrolled": false,
@@ -612,6 +616,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -637,6 +642,25 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 322,
+          "clientHeight": 320,
+          "delta": 2
+        }
+      ],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 322,
+          "clientHeight": 320,
+          "delta": 2
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".body",
         "scrolled": false,
@@ -1433,6 +1457,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -1465,6 +1490,25 @@
         }
       },
       "label_problems": [],
+      "baseline_scroll_overflow_any": [
+        {
+          "element": "div.quest-list.scroll-rail",
+          "overflowY": "auto",
+          "scrollHeight": 1337,
+          "clientHeight": 221,
+          "delta": 1116
+        }
+      ],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.quest-list.scroll-rail",
+          "overflowY": "auto",
+          "scrollHeight": 1337,
+          "clientHeight": 221,
+          "delta": 1116
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".quest-list",
         "scrolled": true,
@@ -1951,6 +1995,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -1977,6 +2022,9 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".pop-body",
         "scrolled": false,
@@ -2526,6 +2574,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -2551,6 +2600,25 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 272,
+          "clientHeight": 269,
+          "delta": 3
+        }
+      ],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 272,
+          "clientHeight": 269,
+          "delta": 3
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".body",
         "scrolled": true,
@@ -3085,6 +3153,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -3111,6 +3180,9 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": null,
         "scrolled": false,
@@ -3620,6 +3692,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -3645,6 +3718,25 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 435,
+          "clientHeight": 426,
+          "delta": 9
+        }
+      ],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 435,
+          "clientHeight": 426,
+          "delta": 9
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".body",
         "scrolled": true,
@@ -4445,6 +4537,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -4477,6 +4570,25 @@
         }
       },
       "label_problems": [],
+      "baseline_scroll_overflow_any": [
+        {
+          "element": "div.quest-list.scroll-rail",
+          "overflowY": "auto",
+          "scrollHeight": 1337,
+          "clientHeight": 327,
+          "delta": 1010
+        }
+      ],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.quest-list.scroll-rail",
+          "overflowY": "auto",
+          "scrollHeight": 1337,
+          "clientHeight": 327,
+          "delta": 1010
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".quest-list",
         "scrolled": true,
@@ -4963,6 +5075,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -4989,6 +5102,9 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".pop-body",
         "scrolled": false,
@@ -5538,6 +5654,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -5563,6 +5680,9 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".body",
         "scrolled": false,
@@ -6093,6 +6213,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -6119,6 +6240,9 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": null,
         "scrolled": false,
@@ -6628,6 +6752,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -6653,6 +6778,9 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".body",
         "scrolled": false,
@@ -7449,6 +7577,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -7481,6 +7610,25 @@
         }
       },
       "label_problems": [],
+      "baseline_scroll_overflow_any": [
+        {
+          "element": "div.quest-list.scroll-rail",
+          "overflowY": "auto",
+          "scrollHeight": 1337,
+          "clientHeight": 497,
+          "delta": 840
+        }
+      ],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.quest-list.scroll-rail",
+          "overflowY": "auto",
+          "scrollHeight": 1337,
+          "clientHeight": 497,
+          "delta": 840
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".quest-list",
         "scrolled": true,
@@ -7967,6 +8115,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -7993,6 +8142,9 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".pop-body",
         "scrolled": false,
@@ -8542,6 +8694,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -8567,6 +8720,9 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".body",
         "scrolled": false,
@@ -9097,6 +9253,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -9123,6 +9280,9 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": null,
         "scrolled": false,
@@ -9632,6 +9792,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -9657,6 +9818,25 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 150,
+          "clientHeight": 144,
+          "delta": 6
+        }
+      ],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 150,
+          "clientHeight": 144,
+          "delta": 6
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".body",
         "scrolled": true,
@@ -10457,6 +10637,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -10489,6 +10670,25 @@
         }
       },
       "label_problems": [],
+      "baseline_scroll_overflow_any": [
+        {
+          "element": "div.quest-list.scroll-rail",
+          "overflowY": "auto",
+          "scrollHeight": 1337,
+          "clientHeight": 45,
+          "delta": 1292
+        }
+      ],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.quest-list.scroll-rail",
+          "overflowY": "auto",
+          "scrollHeight": 1337,
+          "clientHeight": 45,
+          "delta": 1292
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".quest-list",
         "scrolled": true,
@@ -10975,6 +11175,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -11001,6 +11202,25 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [
+        {
+          "element": "div.pop-body",
+          "overflowY": "auto",
+          "scrollHeight": 254,
+          "clientHeight": 229,
+          "delta": 25
+        }
+      ],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.pop-body",
+          "overflowY": "auto",
+          "scrollHeight": 254,
+          "clientHeight": 229,
+          "delta": 25
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".pop-body",
         "scrolled": true,
@@ -11554,6 +11774,7 @@
         "skill_sp_screen_presence": true,
         "scroll_regions_match_baseline": true,
         "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": true,
         "no_page_scroll": true,
         "no_horizontal_overflow": true,
         "scroll_input_and_pinned": true,
@@ -11579,6 +11800,25 @@
       "list_template_diffs": [],
       "list_templates_seen": {},
       "label_problems": [],
+      "baseline_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 110,
+          "clientHeight": 93,
+          "delta": 17
+        }
+      ],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 110,
+          "clientHeight": 93,
+          "delta": 17
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
       "scroll_behavior": {
         "container": ".body",
         "scrolled": true,
@@ -12100,66 +12340,101 @@
     "skipped": "Stage 5 lock declares no new approved asset set; rendered <img>/background hashes are compared per screen (rendered_assets_match_baseline)."
   },
   "functional_preservation_deviations": {
-    "policy": "FUNCTIONAL_PRESERVATION_DEVIATION (PENDING_USER_CONFIRMATION) - NOT user-approved exceptions.",
+    "policy": "FUNCTIONAL_PRESERVATION_DEVIATION (APPROVED_USER_CONFIRMATION 2026-12-31 23:59 KST) — only the 8 user-confirmed items are approved; every other diff stays a failure. Default mode partitions only declared patterns into deviations_observed; --strict-baseline partitions nothing and reports the raw diff as FAIL.",
+    "approval": {
+      "approved_by": "Tomi (user)",
+      "approved_at": "2026-12-31 23:59 KST",
+      "source": "PR #42 Stage 5 최종 확정 지시 (user confirmation 2026-12-31 23:59 KST)",
+      "approved_count": 8
+    },
     "strict_baseline_run": false,
     "declared": [
       {
         "id": "DEV-CH-01-two-action-cards",
         "screen": "challenge",
-        "status": "PENDING_USER_CONFIRMATION",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+        "approved_at": "2026-12-31 23:59 KST",
         "reason": "실제 게임에 두 기능(도전/소탕, 일일/주간)이 있어 승인 시안의 단일 직접 버튼(button.btn) 대신 같은 액션 열에 44px .btn 2개를 담은 div.challenge-actions 래퍼를 둔다(카드 0·2)."
       },
       {
         "id": "DEV-CH-01b-two-action-counts",
         "screen": "challenge",
-        "status": "PENDING_USER_CONFIRMATION",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+        "approved_at": "2026-12-31 23:59 KST",
         "reason": "위 DEV-CH-01 원인: 직접 버튼 4→2개, .challenge-actions 0→2개, .challenge-card>.btn 개수 4→2."
       },
       {
         "id": "DEV-CH-01c-two-action-grid-width",
         "screen": "challenge",
-        "status": "PENDING_USER_CONFIRMATION",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+        "approved_at": "2026-12-31 23:59 KST",
         "reason": "위 DEV-CH-01 원인: 320×568·844×390 에서 2버튼 가로 배치로 카드 0·2 의 copy/heading 폭만 좁아진다(폭 w 필드만)."
       },
       {
         "id": "DEV-CH-02-boss-art",
         "screen": "challenge",
-        "status": "PENDING_USER_CONFIRMATION",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+        "approved_at": "2026-12-31 23:59 KST",
         "reason": "승인 시안의 임시 enemy/boss.webp·enemy/forestBoss.webp 대신 게임의 기존 실제 보스 아트(boss-abyss.webp·boss-forest-ent.webp)를 보존한다(기존 에셋 보존, 신규 에셋 0)."
       },
       {
         "id": "DEV-PT-01-stats-wrap-320",
         "screen": "party",
-        "status": "PENDING_USER_CONFIRMATION",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "320×568 동료 능력치 2줄 표시",
+        "approved_at": "2026-12-31 23:59 KST",
         "reason": "승인 .companion-stats 는 flex-wrap:wrap. 실제 게임 Lv.30 수치(HP 476/1,061·공 129·방 90 등)가 승인 예시 수치보다 길어 320×568 120px 열에서 카드 0·2 만 2줄로 접힌다(세로 y/h 만 이동)."
       },
       {
         "id": "DEV-ST-02-version-label",
         "screen": "settings",
-        "status": "PENDING_USER_CONFIRMATION",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "설정 패치 내역 현재 버전 표시",
+        "approved_at": "2026-12-31 23:59 KST",
         "reason": "기존 게임의 현재 버전 표기(현재 r138, #patchCurrentVersion)를 패치 내역 링크 strong 안에 span.settings-ver 로 유지한다(승인 시안에는 버전 텍스트 없음)."
       },
       {
         "id": "HOLD-CH-01-challenge-320-lineheight",
         "screen": "challenge",
-        "status": "PENDING_USER_CONFIRMATION",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "도전 문구 줄높이 미세 조정",
+        "approved_at": "2026-12-31 23:59 KST",
         "reason": "HOLD 지시: 한 화면에 표시 가능한 콘텐츠는 스크롤 이동량 0px. 320×568 해금 상태(주간 레이드 설명 4줄)에서 카드 내용이 3px 넘쳐 2px 미세 스크롤이 생기던 것을 340px 이하에서만 문구 줄높이를 압축해 0px로 맞췄다(승인 기준은 320×568 잠금 상태만 측정되어 이 상태의 넘침이 드러나지 않음)."
       },
       {
         "id": "HOLD-PT-02-party-fit",
         "screen": "party",
-        "status": "PENDING_USER_CONFIRMATION",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "동료 목록 행 높이 자동 분배",
+        "approved_at": "2026-12-31 23:59 KST",
         "reason": "HOLD 지시: 한 화면에 표시 가능한 콘텐츠는 스크롤 이동량 0px. 승인 기준은 이 3개 뷰포트에서 body 가 2/9/6px 넘쳐 스크롤(및 scroll rail 여백)이었다. 목록 최소 행 높이(64/89/48px)를 행 분배(1fr)로 바꿔 0px로 맞췄고, 그 결과 카드 행 높이·y 가 3~9px, 스크롤이 없어진 body 의 rail 여백(x·w 4/8px)만 달라진다."
       },
       {
         "id": "HOLD-ST-03-settings-320-fit",
         "screen": "settings",
-        "status": "PENDING_USER_CONFIRMATION",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "설정 그룹 간격 미세 조정",
+        "approved_at": "2026-12-31 23:59 KST",
         "reason": "FPS 표시 행 제거로 승인 4행 레이아웃과 같아진 뒤에도 승인 기준 자체가 320×568에서 3px 넘쳐 body 가 스크롤했다(272/269). HOLD 0px 요건에 따라 620px 이하 세로에서 그룹 간격·body gap 만 1px 씩 줄여 0px로 맞췄다. 결과: 스크롤 소멸로 body rail 여백(x·w)만 승인 기준과 다르다."
       }
     ],
     "observed": [],
     "observed_count": 0
+  },
+  "fit_improvement_policy": {
+    "rule": "candidate_fit_improvement",
+    "max_overflow_px": 1,
+    "requires_scroll_reduced_vs_baseline": true,
+    "rejects": [
+      "overflow > 1px in auto/scroll containers",
+      "overflow-y:hidden/clip masking (> 1px)",
+      "baseline-regression scroll increase (candidate scrolls more than approved baseline)"
+    ],
+    "note": "HOLD(2026-12-31) 규칙, 2027-01-01 변이 시험으로 강화: 승인 기준이 스크롤로 넘치던 화면에서 후보가 더 적은 스크롤로 맞추고(진부분집합) 후보 세로 overflow <= 1px + hidden/clip 마스킹 없음 + 기준 대비 스크롤 증가 없음일 때만 fit 개선으로 인정한다(허용오차 완화 아님, rec 에 기록)."
   },
   "failed_checks": [],
   "summary": {

@@ -1,0 +1,212 @@
+{
+ "note": "candidate_fit_improvement 규칙 변이·회귀 시험. 각 변이는 후보 빌드(serve/qa) 사본 index.html 에 <style> 1개를 주입한 것 외 무변경이며, 단일 (screen, viewport) 잠금(lock-<id>.json)으로 최종 검증기(c33a739e…)를 실행했다. pre-hardening-5e08ad4d-*.json 은 강화 전 검증기(5e08ad4d…)가 hidden-masking 변이를 PASS(exit 0)로 통과시켰음을 재현한 기록이다.",
+ "final_verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+ "final_lock_sha256": "64ea0f9d36c81e1027c806aacbaa0dce68aab3c1636cfb7fc79d4f728812b53b",
+ "cases": [
+  {
+   "id": "FIT-M0-valid-fit-0px-settings-320x568",
+   "screen": "settings",
+   "viewport": [
+    320,
+    568
+   ],
+   "kind": "control (valid 0px fit improvement)",
+   "expect": "PASS",
+   "verdict": "PASS",
+   "passed": true,
+   "failed_checks": [],
+   "failure_summary": [],
+   "mutation_css": "/* unmodified candidate */"
+  },
+  {
+   "id": "FIT-M0b-valid-fit-0px-party-360x674",
+   "screen": "party",
+   "viewport": [
+    360,
+    674
+   ],
+   "kind": "control (valid 0px fit improvement)",
+   "expect": "PASS",
+   "verdict": "PASS",
+   "passed": true,
+   "failed_checks": [],
+   "failure_summary": [],
+   "mutation_css": "/* unmodified candidate */"
+  },
+  {
+   "id": "FIT-M1-boundary-1px-allowed-settings-320x568",
+   "screen": "settings",
+   "viewport": [
+    320,
+    568
+   ],
+   "kind": "boundary: overflow == 1px (allowed)",
+   "expect": "PASS",
+   "verdict": "PASS",
+   "passed": true,
+   "failed_checks": [],
+   "failure_summary": [],
+   "mutation_css": ".sr-ui .settings-modal>.body{padding-bottom:1px}"
+  },
+  {
+   "id": "FIT-M2-overflow-2px-rejected-settings-320x568",
+   "screen": "settings",
+   "viewport": [
+    320,
+    568
+   ],
+   "kind": "mutation: overflow > 1px (2px)",
+   "expect": "FAIL",
+   "verdict": "FAIL",
+   "passed": true,
+   "failed_checks": [
+    "scroll_regions_match_baseline",
+    "scroll_input_and_pinned"
+   ],
+   "failure_summary": [
+    "scroll regions differ: approved=['div.body'] candidate=[]",
+    "scroll input/pinned check failed: {'container': '.body', 'scrolled': False, 'pinned_unchanged': True, 'before': {'scrollTop': 0, 'scrollHeight': 271, 'clientHeight': 269}, 'after': {'scrollTop': 0, 'scrollHeight': 271, 'clientHeight': 269}, 'body_scroll_unchanged': True, 'window_scroll_unchanged': True}",
+    "candidate fit improvement rejected: candidate overflow 2px > 1px (scroll_overflow_any=[{'element': 'div.body', 'overflowY': 'auto', 'scrollHeight': 271, 'clientHeight': 269, 'delta': 2}])"
+   ],
+   "mutation_css": ".sr-ui .settings-modal>.body{padding-bottom:2px}"
+  },
+  {
+   "id": "FIT-M2b-partial-group-gap-2px-rejected-settings-320x568",
+   "screen": "settings",
+   "viewport": [
+    320,
+    568
+   ],
+   "kind": "mutation: partial revert (group gap) leaves 2px overflow",
+   "expect": "FAIL",
+   "verdict": "FAIL",
+   "passed": true,
+   "failed_checks": [
+    "scroll_regions_match_baseline",
+    "scroll_input_and_pinned"
+   ],
+   "failure_summary": [
+    "scroll regions differ: approved=['div.body'] candidate=[]",
+    "scroll input/pinned check failed: {'container': '.body', 'scrolled': False, 'pinned_unchanged': True, 'before': {'scrollTop': 0, 'scrollHeight': 271, 'clientHeight': 269}, 'after': {'scrollTop': 0, 'scrollHeight': 271, 'clientHeight': 269}, 'body_scroll_unchanged': True, 'window_scroll_unchanged': True}",
+    "candidate fit improvement rejected: candidate overflow 2px > 1px (scroll_overflow_any=[{'element': 'div.body', 'overflowY': 'auto', 'scrollHeight': 271, 'clientHeight': 269, 'delta': 2}])"
+   ],
+   "mutation_css": ".sr-ui .settings-modal .settings-group{gap:3px}"
+  },
+  {
+   "id": "FIT-M3-hidden-masking-rejected-party-360x674",
+   "screen": "party",
+   "viewport": [
+    360,
+    674
+   ],
+   "kind": "mutation: hidden-overflow masking (overflow-y:hidden)",
+   "expect": "FAIL",
+   "verdict": "FAIL",
+   "passed": true,
+   "failed_checks": [
+    "scroll_regions_match_baseline",
+    "scroll_input_and_pinned"
+   ],
+   "failure_summary": [
+    "scroll regions differ: approved=['div.body'] candidate=[]",
+    "scroll input/pinned check failed: {'container': '.body', 'scrolled': False, 'pinned_unchanged': True, 'before': {'scrollTop': 0, 'scrollHeight': 435, 'clientHeight': 426}, 'after': {'scrollTop': 0, 'scrollHeight': 435, 'clientHeight': 426}, 'body_scroll_unchanged': True, 'window_scroll_unchanged': True}",
+    "candidate fit improvement rejected: hidden/clip overflow masking detected (overflow-y:hidden/clip, delta > 1px): [{'element': 'div.body', 'overflowY': 'hidden', 'scrollHeight': 435, 'clientHeight': 426, 'delta': 9}]"
+   ],
+   "mutation_css": "@media (orientation:portrait) and (max-height:700px){\n  .sr-ui .party-modal .companion-list{flex:1 0 auto;grid-template-rows:repeat(3,minmax(89px,1fr))}\n  .sr-ui .party-modal .companion-list .party-companion{min-height:89px}\n}\n\n.sr-ui .party-modal>.body{overflow-y:hidden}"
+  },
+  {
+   "id": "FIT-M3b-clip-masking-rejected-party-360x674",
+   "screen": "party",
+   "viewport": [
+    360,
+    674
+   ],
+   "kind": "mutation: hidden/clip overflow masking (overflow-y:clip)",
+   "expect": "FAIL",
+   "verdict": "FAIL",
+   "passed": true,
+   "failed_checks": [
+    "scroll_regions_match_baseline",
+    "scroll_input_and_pinned"
+   ],
+   "failure_summary": [
+    "scroll regions differ: approved=['div.body'] candidate=[]",
+    "scroll input/pinned check failed: {'container': '.body', 'scrolled': False, 'pinned_unchanged': True, 'before': {'scrollTop': 0, 'scrollHeight': 435, 'clientHeight': 426}, 'after': {'scrollTop': 0, 'scrollHeight': 435, 'clientHeight': 426}, 'body_scroll_unchanged': True, 'window_scroll_unchanged': True}",
+    "candidate fit improvement rejected: hidden/clip overflow masking detected (overflow-y:hidden/clip, delta > 1px): [{'element': 'div.body', 'overflowY': 'hidden', 'scrollHeight': 435, 'clientHeight': 426, 'delta': 9}]"
+   ],
+   "mutation_css": "@media (orientation:portrait) and (max-height:700px){\n  .sr-ui .party-modal .companion-list{flex:1 0 auto;grid-template-rows:repeat(3,minmax(89px,1fr))}\n  .sr-ui .party-modal .companion-list .party-companion{min-height:89px}\n}\n\n.sr-ui .party-modal>.body{overflow-y:clip}"
+  },
+  {
+   "id": "FIT-M4-scroll-regression-same-container-rejected-party-360x674",
+   "screen": "party",
+   "viewport": [
+    360,
+    674
+   ],
+   "kind": "mutation: baseline-regression scroll increase (same container 9px -> 21px)",
+   "expect": "FAIL",
+   "verdict": "FAIL",
+   "passed": true,
+   "failed_checks": [
+    "scroll_not_regressed_from_baseline"
+   ],
+   "failure_summary": [
+    "scroll regression vs approved baseline: {'regressions': [{'element': 'div.body', 'baseline_delta': 9, 'candidate_delta': 21}], 'baseline_scroll_overflow_any': [{'element': 'div.body', 'overflowY': 'auto', 'scrollHeight': 435, 'clientHeight': 426, 'delta': 9}], 'candidate_scroll_overflow_any': [{'element': 'div.body', 'overflowY': 'auto', 'scrollHeight': 447, 'clientHeight': 426, 'delta': 21}]}"
+   ],
+   "mutation_css": "@media (orientation:portrait) and (max-height:700px){\n  .sr-ui .party-modal .companion-list{flex:1 0 auto;grid-template-rows:repeat(3,minmax(89px,1fr));gap:10px}\n  .sr-ui .party-modal .companion-list .party-companion{min-height:89px}\n}"
+  },
+  {
+   "id": "FIT-M4b-new-scroll-regression-rejected-party-390x844",
+   "screen": "party",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "mutation: baseline-regression scroll where baseline had none (0 -> new scroll)",
+   "expect": "FAIL",
+   "verdict": "FAIL",
+   "passed": true,
+   "failed_checks": [
+    "geometry_within_tolerance",
+    "scroll_regions_match_baseline",
+    "scroll_not_regressed_from_baseline",
+    "scroll_input_and_pinned"
+   ],
+   "failure_summary": [
+    "geometry body: approved=[16, 154, 358, 596] candidate=[12, 154, 366, 596] [{'field': 'x', 'baseline': 16, 'candidate': 12, 'delta': 4, 'limit': 2.0}, {'field': 'w', 'baseline': 358, 'candidate': 366, 'delta': 8, 'limit': 5.37}]",
+    "geometry list: approved=[17, 314, 356, 436] candidate=[16, 314, 358, 548] [{'field': 'h', 'baseline': 436, 'candidate': 548, 'delta': 112, 'limit': 6.54}]",
+    "geometry companion[0]: approved=[17, 314, 356, 142.66] candidate=[16, 314, 358, 180] [{'field': 'h', 'baseline': 142.66, 'candidate': 180, 'delta': 37.34, 'limit': 2.14}]",
+    "geometry companion[1]: approved=[17, 460.66, 356, 142.67] candidate=[16, 498, 358, 180] [{'field': 'y', 'baseline': 460.66, 'candidate': 498, 'delta': 37.34, 'limit': 2.0}, {'field': 'h', 'baseline': 142.67, 'candidate': 180, 'delta': 37.33, 'limit': 2.14}]",
+    "geometry companion[2]: approved=[17, 607.33, 356, 142.67] candidate=[16, 682, 358, 180] [{'field': 'y', 'baseline': 607.33, 'candidate': 682, 'delta': 74.67, 'limit': 2.0}, {'field': 'h', 'baseline': 142.67, 'candidate': 180, 'delta': 37.33, 'limit': 2.14}]",
+    "geometry portrait[0]: approved=[23, 317, 54, 136.66] candidate=[22, 317, 54, 174] [{'field': 'h', 'baseline': 136.66, 'candidate': 174, 'delta': 37.34, 'limit': 2.05}]",
+    "geometry portrait[1]: approved=[23, 463.66, 54, 136.67] candidate=[22, 501, 54, 174] [{'field': 'y', 'baseline': 463.66, 'candidate': 501, 'delta': 37.34, 'limit': 2.0}, {'field': 'h', 'baseline': 136.67, 'candidate': 174, 'delta': 37.33, 'limit': 2.05}]",
+    "geometry portrait[2]: approved=[23, 610.33, 54, 136.67] candidate=[22, 685, 54, 174] [{'field': 'y', 'baseline': 610.33, 'candidate': 685, 'delta': 74.67, 'limit': 2.0}, {'field': 'h', 'baseline': 136.67, 'candidate': 174, 'delta': 37.33, 'limit': 2.05}]",
+    "geometry portrait_img[0]: approved=[27, 321, 46, 128.66] candidate=[26, 321, 46, 166] [{'field': 'h', 'baseline': 128.66, 'candidate': 166, 'delta': 37.34, 'limit': 2.0}]",
+    "geometry portrait_img[1]: approved=[27, 467.66, 46, 128.67] candidate=[26, 505, 46, 166] [{'field': 'y', 'baseline': 467.66, 'candidate': 505, 'delta': 37.34, 'limit': 2.0}, {'field': 'h', 'baseline': 128.67, 'candidate': 166, 'delta': 37.33, 'limit': 2.0}]",
+    "geometry portrait_img[2]: approved=[27, 614.33, 46, 128.67] candidate=[26, 689, 46, 166] [{'field': 'y', 'baseline': 614.33, 'candidate': 689, 'delta': 74.67, 'limit': 2.0}, {'field': 'h', 'baseline': 128.67, 'candidate': 166, 'delta': 37.33, 'limit': 2.0}]",
+    "geometry info[0]: approved=[82, 346.83, 285, 31] candidate=[81, 365.5, 287, 31] [{'field': 'y', 'baseline': 346.83, 'candidate': 365.5, 'delta': 18.67, 'limit': 2.0}]",
+    "geometry info[1]: approved=[82, 493.48, 285, 31] candidate=[81, 549.5, 287, 31] [{'field': 'y', 'baseline': 493.48, 'candidate': 549.5, 'delta': 56.02, 'limit': 2.0}]",
+    "geometry info[2]: approved=[82, 640.16, 285, 31] candidate=[81, 733.5, 287, 31] [{'field': 'y', 'baseline': 640.16, 'candidate': 733.5, 'delta': 93.34, 'limit': 2.0}]",
+    "geometry title[0]: approved=[82, 346.83, 285, 16] candidate=[81, 365.5, 287, 16] [{'field': 'y', 'baseline': 346.83, 'candidate': 365.5, 'delta': 18.67, 'limit': 2.0}]",
+    "geometry title[1]: approved=[82, 493.48, 285, 16] candidate=[81, 549.5, 287, 16] [{'field': 'y', 'baseline': 493.48, 'candidate': 549.5, 'delta': 56.02, 'limit': 2.0}]",
+    "geometry title[2]: approved=[82, 640.16, 285, 16] candidate=[81, 733.5, 287, 16] [{'field': 'y', 'baseline': 640.16, 'candidate': 733.5, 'delta': 93.34, 'limit': 2.0}]",
+    "geometry stats[0]: approved=[82, 364.83, 285, 13] candidate=[81, 383.5, 287, 13] [{'field': 'y', 'baseline': 364.83, 'candidate': 383.5, 'delta': 18.67, 'limit': 2.0}]",
+    "geometry stats[1]: approved=[82, 511.48, 285, 13] candidate=[81, 567.5, 287, 13] [{'field': 'y', 'baseline': 511.48, 'candidate': 567.5, 'delta': 56.02, 'limit': 2.0}]",
+    "geometry stats[2]: approved=[82, 658.16, 285, 13] candidate=[81, 751.5, 287, 13] [{'field': 'y', 'baseline': 658.16, 'candidate': 751.5, 'delta': 93.34, 'limit': 2.0}]",
+    "geometry controls[0]: approved=[82, 409.66, 285, 44] candidate=[81, 447, 287, 44] [{'field': 'y', 'baseline': 409.66, 'candidate': 447, 'delta': 37.34, 'limit': 2.0}]",
+    "geometry controls[1]: approved=[82, 556.33, 285, 44] candidate=[81, 631, 287, 44] [{'field': 'y', 'baseline': 556.33, 'candidate': 631, 'delta': 74.67, 'limit': 2.0}]",
+    "geometry controls[2]: approved=[82, 703, 285, 44] candidate=[81, 815, 287, 44] [{'field': 'y', 'baseline': 703, 'candidate': 815, 'delta': 112, 'limit': 2.0}]",
+    "geometry control_btn[0]: approved=[82, 409.66, 140.5, 44] candidate=[81, 447, 141.5, 44] [{'field': 'y', 'baseline': 409.66, 'candidate': 447, 'delta': 37.34, 'limit': 2.0}]",
+    "geometry control_btn[1]: approved=[226.5, 409.66, 140.5, 44] candidate=[226.5, 447, 141.5, 44] [{'field': 'y', 'baseline': 409.66, 'candidate': 447, 'delta': 37.34, 'limit': 2.0}]",
+    "geometry control_btn[2]: approved=[82, 556.33, 140.5, 44] candidate=[81, 631, 141.5, 44] [{'field': 'y', 'baseline': 556.33, 'candidate': 631, 'delta': 74.67, 'limit': 2.0}]",
+    "geometry control_btn[3]: approved=[226.5, 556.33, 140.5, 44] candidate=[226.5, 631, 141.5, 44] [{'field': 'y', 'baseline': 556.33, 'candidate': 631, 'delta': 74.67, 'limit': 2.0}]",
+    "geometry control_btn[4]: approved=[82, 703, 140.5, 44] candidate=[81, 815, 141.5, 44] [{'field': 'y', 'baseline': 703, 'candidate': 815, 'delta': 112, 'limit': 2.0}]",
+    "geometry control_btn[5]: approved=[226.5, 703, 140.5, 44] candidate=[226.5, 815, 141.5, 44] [{'field': 'y', 'baseline': 703, 'candidate': 815, 'delta': 112, 'limit': 2.0}]",
+    "scroll regions differ: approved=[] candidate=['div.body']",
+    "scroll input/pinned check failed: {'container': '.body', 'scrolled': True, 'pinned_unchanged': True, 'before': {'scrollTop': 0, 'scrollHeight': 708, 'clientHeight': 596}, 'after': {'scrollTop': 112, 'scrollHeight': 708, 'clientHeight': 596}, 'body_scroll_unchanged': False, 'window_scroll_unchanged': True}",
+    "scroll regression vs approved baseline: {'regressions': [{'element': 'div.body', 'baseline_delta': 0, 'candidate_delta': 112}], 'baseline_scroll_overflow_any': [], 'candidate_scroll_overflow_any': [{'element': 'div.body', 'overflowY': 'auto', 'scrollHeight': 708, 'clientHeight': 596, 'delta': 112}]}"
+   ],
+   "mutation_css": ".sr-ui .party-modal .companion-list{grid-template-rows:repeat(3,minmax(180px,1fr))!important}"
+  }
+ ]
+}

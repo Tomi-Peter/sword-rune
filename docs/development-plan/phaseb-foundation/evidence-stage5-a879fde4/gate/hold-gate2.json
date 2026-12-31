@@ -1,10 +1,10 @@
 {
  "mode": "screens",
- "generated_at": "2026-12-31T22:37:38+0900",
+ "generated_at": "2027-01-01T07:02:44+0900",
  "verdict": "PASS",
  "lock_version": "stage5-2-hold-20261231",
- "lock_sha256": "aec2647d36a18b9c58223796d3e02622be679a88b3d70eca532e86df6448895b",
- "verifier_sha256": "5e08ad4dd44ec0223bd4b4ae50836761b8fe2120e7e954b5c66bb8ffbf025581",
+ "lock_sha256": "a6aa3adfb4274a6603b93b704a4e8a77a118720c32e52a7fbed9dcf577832110",
+ "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
  "baseline": {
   "ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
   "dir": "docs/development-plan/references/ui-redesign-v1",
@@ -45,8 +45,8 @@
  "screenshots_local": "out/hold-gate2A-screens",
  "candidate": {
   "kind": "game",
-  "source": "http://127.0.0.1:55387/qa/index.html",
-  "url": "http://127.0.0.1:55387/qa/index.html"
+  "source": "http://127.0.0.1:34505/qa/index.html",
+  "url": "http://127.0.0.1:34505/qa/index.html"
  },
  "viewport_results": [
   {
@@ -69,6 +69,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -124,6 +125,9 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": null,
     "scrolled": false,
@@ -610,7 +614,7 @@
       "baseline": "button.btn",
       "candidate": "div.challenge-actions"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01-two-action-cards",
@@ -621,7 +625,7 @@
       "baseline": "button.btn",
       "candidate": "div.challenge-actions"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01c-two-action-grid-width",
@@ -650,7 +654,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01c-two-action-grid-width",
@@ -679,7 +683,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01c-two-action-grid-width",
@@ -708,7 +712,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01c-two-action-grid-width",
@@ -737,7 +741,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -748,7 +752,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -758,7 +762,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -768,7 +772,7 @@
       "baseline": 0,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
@@ -781,7 +785,7 @@
       "baseline": "16px",
       "candidate": "15px"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
@@ -794,7 +798,7 @@
       "baseline": "16px",
       "candidate": "15px"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
@@ -807,7 +811,7 @@
       "baseline": "16px",
       "candidate": "15px"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
@@ -820,7 +824,7 @@
       "baseline": "16px",
       "candidate": "15px"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
@@ -833,7 +837,7 @@
       "baseline": "14px",
       "candidate": "13px"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
@@ -846,7 +850,7 @@
       "baseline": "14px",
       "candidate": "13px"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
@@ -859,7 +863,7 @@
       "baseline": "14px",
       "candidate": "13px"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
@@ -872,7 +876,7 @@
       "baseline": "14px",
       "candidate": "13px"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -885,7 +889,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-02-boss-art",
@@ -896,7 +900,7 @@
       "baseline_hash": "9762c7bba83df6d48a7e5ac0444278368a05ba7f9e47d39dae7e364fcfcfc054",
       "candidate_hash": "9e606ceeffde9ecd281f29258073c530f6496a3d7920b85c7bb4589b9c9a64aa"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-02-boss-art",
@@ -907,7 +911,7 @@
       "baseline_hash": "1152cb017f3e0635270311b822a62c6cafe8bc6dca5526162ad6754d1608c96d",
       "candidate_hash": "4938d4f6dd5f56c482c2b11d7c14a04ef34392490d32ea56a355682cdc13c470"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -934,6 +938,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -973,6 +978,17 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [
+    {
+     "element": "div.body",
+     "overflowY": "auto",
+     "scrollHeight": 322,
+     "clientHeight": 320,
+     "delta": 2
+    }
+   ],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".body",
     "scrolled": false,
@@ -1783,7 +1799,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-PT-01-stats-wrap-320",
@@ -1819,7 +1835,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-PT-01-stats-wrap-320",
@@ -1855,7 +1871,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-PT-01-stats-wrap-320",
@@ -1884,7 +1900,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-PT-01-stats-wrap-320",
@@ -1913,7 +1929,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-PT-01-stats-wrap-320",
@@ -1949,7 +1965,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-PT-01-stats-wrap-320",
@@ -1985,7 +2001,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -2012,6 +2028,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -2149,6 +2166,25 @@
     }
    },
    "label_problems": [],
+   "baseline_scroll_overflow_any": [
+    {
+     "element": "div.quest-list.scroll-rail",
+     "overflowY": "auto",
+     "scrollHeight": 1337,
+     "clientHeight": 221,
+     "delta": 1116
+    }
+   ],
+   "candidate_scroll_overflow_any": [
+    {
+     "element": "div.quest-list.scroll-rail",
+     "overflowY": "auto",
+     "scrollHeight": 1174,
+     "clientHeight": 221,
+     "delta": 953
+    }
+   ],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".quest-list",
     "scrolled": true,
@@ -2660,6 +2696,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -2686,6 +2723,9 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".pop-body",
     "scrolled": false,
@@ -3229,6 +3269,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -3268,13 +3309,30 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [
+    {
+     "element": "div.body",
+     "overflowY": "auto",
+     "scrollHeight": 272,
+     "clientHeight": 269,
+     "delta": 3
+    }
+   ],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "candidate_fit_improvement": {
     "baseline_scrollables": [
      "div.body"
     ],
     "candidate_scrollables": [],
+    "baseline_max_overflow_px": 3,
+    "candidate_max_overflow_px": 0,
+    "allowed_overflow_px": 1,
     "candidate_scroll_overflow_any": [],
-    "note": "candidate fits with less/no scroll where approved baseline overflowed (zero-tolerance fit; recorded, not an approved exception)"
+    "candidate_scroll_overflow_clipped": [],
+    "scroll_regressions": [],
+    "accepted": true,
+    "note": "candidate fits with less/no scroll where approved baseline overflowed (overflow <= 1px, no hidden/clip masking, no scroll regression; recorded, not an approved exception)"
    },
    "scroll_behavior": {
     "container": ".body",
@@ -3796,7 +3854,7 @@
       "path": "body > section.settings-group.settings-info > div.card.settings-links > button.settings-row.settings-link > strong",
       "candidate": "span.settings-ver"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-ST-03-settings-320-fit",
@@ -3832,7 +3890,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-ST-03-settings-320-fit",
@@ -3861,7 +3919,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-ST-03-settings-320-fit",
@@ -3890,7 +3948,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-ST-03-settings-320-fit",
@@ -3919,7 +3977,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-ST-03-settings-320-fit",
@@ -3948,7 +4006,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-ST-03-settings-320-fit",
@@ -3977,7 +4035,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-ST-03-settings-320-fit",
@@ -4006,7 +4064,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-ST-03-settings-320-fit",
@@ -4035,7 +4093,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -4062,6 +4120,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -4117,6 +4176,9 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": null,
     "scrolled": false,
@@ -4603,7 +4665,7 @@
       "baseline": "button.btn",
       "candidate": "div.challenge-actions"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01-two-action-cards",
@@ -4614,7 +4676,7 @@
       "baseline": "button.btn",
       "candidate": "div.challenge-actions"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -4625,7 +4687,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -4635,7 +4697,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -4645,7 +4707,7 @@
       "baseline": 0,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -4658,7 +4720,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-02-boss-art",
@@ -4669,7 +4731,7 @@
       "baseline_hash": "9762c7bba83df6d48a7e5ac0444278368a05ba7f9e47d39dae7e364fcfcfc054",
       "candidate_hash": "9e606ceeffde9ecd281f29258073c530f6496a3d7920b85c7bb4589b9c9a64aa"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-02-boss-art",
@@ -4680,7 +4742,7 @@
       "baseline_hash": "1152cb017f3e0635270311b822a62c6cafe8bc6dca5526162ad6754d1608c96d",
       "candidate_hash": "4938d4f6dd5f56c482c2b11d7c14a04ef34392490d32ea56a355682cdc13c470"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -4707,6 +4769,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -4746,13 +4809,30 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [
+    {
+     "element": "div.body",
+     "overflowY": "auto",
+     "scrollHeight": 435,
+     "clientHeight": 426,
+     "delta": 9
+    }
+   ],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "candidate_fit_improvement": {
     "baseline_scrollables": [
      "div.body"
     ],
     "candidate_scrollables": [],
+    "baseline_max_overflow_px": 9,
+    "candidate_max_overflow_px": 0,
+    "allowed_overflow_px": 1,
     "candidate_scroll_overflow_any": [],
-    "note": "candidate fits with less/no scroll where approved baseline overflowed (zero-tolerance fit; recorded, not an approved exception)"
+    "candidate_scroll_overflow_clipped": [],
+    "scroll_regressions": [],
+    "accepted": true,
+    "note": "candidate fits with less/no scroll where approved baseline overflowed (overflow <= 1px, no hidden/clip masking, no scroll regression; recorded, not an approved exception)"
    },
    "scroll_behavior": {
     "container": ".body",
@@ -5566,7 +5646,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5595,7 +5675,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5624,7 +5704,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5660,7 +5740,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5696,7 +5776,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5725,7 +5805,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5761,7 +5841,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5797,7 +5877,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5826,7 +5906,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5862,7 +5942,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5898,7 +5978,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5927,7 +6007,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5956,7 +6036,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -5985,7 +6065,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6014,7 +6094,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6043,7 +6123,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6072,7 +6152,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6101,7 +6181,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6130,7 +6210,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6159,7 +6239,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6188,7 +6268,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6217,7 +6297,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6246,7 +6326,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6275,7 +6355,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6304,7 +6384,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -6333,7 +6413,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -6360,6 +6440,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -6497,6 +6578,25 @@
     }
    },
    "label_problems": [],
+   "baseline_scroll_overflow_any": [
+    {
+     "element": "div.quest-list.scroll-rail",
+     "overflowY": "auto",
+     "scrollHeight": 1337,
+     "clientHeight": 327,
+     "delta": 1010
+    }
+   ],
+   "candidate_scroll_overflow_any": [
+    {
+     "element": "div.quest-list.scroll-rail",
+     "overflowY": "auto",
+     "scrollHeight": 1159,
+     "clientHeight": 327,
+     "delta": 832
+    }
+   ],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".quest-list",
     "scrolled": true,
@@ -7008,6 +7108,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -7034,6 +7135,9 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".pop-body",
     "scrolled": false,
@@ -7577,6 +7681,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -7616,6 +7721,9 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".body",
     "scrolled": false,
@@ -8134,7 +8242,7 @@
       "path": "body > section.settings-group.settings-info > div.card.settings-links > button.settings-row.settings-link > strong",
       "candidate": "span.settings-ver"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -8161,6 +8269,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -8216,6 +8325,9 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": null,
     "scrolled": false,
@@ -8702,7 +8814,7 @@
       "baseline": "button.btn",
       "candidate": "div.challenge-actions"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01-two-action-cards",
@@ -8713,7 +8825,7 @@
       "baseline": "button.btn",
       "candidate": "div.challenge-actions"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -8724,7 +8836,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -8734,7 +8846,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -8744,7 +8856,7 @@
       "baseline": 0,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -8757,7 +8869,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-02-boss-art",
@@ -8768,7 +8880,7 @@
       "baseline_hash": "9762c7bba83df6d48a7e5ac0444278368a05ba7f9e47d39dae7e364fcfcfc054",
       "candidate_hash": "9e606ceeffde9ecd281f29258073c530f6496a3d7920b85c7bb4589b9c9a64aa"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-02-boss-art",
@@ -8779,7 +8891,7 @@
       "baseline_hash": "1152cb017f3e0635270311b822a62c6cafe8bc6dca5526162ad6754d1608c96d",
       "candidate_hash": "4938d4f6dd5f56c482c2b11d7c14a04ef34392490d32ea56a355682cdc13c470"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -8806,6 +8918,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -8845,6 +8958,9 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".body",
     "scrolled": false,
@@ -9645,6 +9761,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -9782,6 +9899,25 @@
     }
    },
    "label_problems": [],
+   "baseline_scroll_overflow_any": [
+    {
+     "element": "div.quest-list.scroll-rail",
+     "overflowY": "auto",
+     "scrollHeight": 1337,
+     "clientHeight": 497,
+     "delta": 840
+    }
+   ],
+   "candidate_scroll_overflow_any": [
+    {
+     "element": "div.quest-list.scroll-rail",
+     "overflowY": "auto",
+     "scrollHeight": 1129,
+     "clientHeight": 497,
+     "delta": 632
+    }
+   ],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".quest-list",
     "scrolled": true,
@@ -10293,6 +10429,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -10319,6 +10456,9 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".pop-body",
     "scrolled": false,
@@ -10862,6 +11002,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -10901,6 +11042,9 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".body",
     "scrolled": false,
@@ -11419,7 +11563,7 @@
       "path": "body > section.settings-group.settings-info > div.card.settings-links > button.settings-row.settings-link > strong",
       "candidate": "span.settings-ver"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -11446,6 +11590,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -11501,6 +11646,9 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": null,
     "scrolled": false,
@@ -11987,7 +12135,7 @@
       "baseline": "button.btn",
       "candidate": "div.challenge-actions"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01-two-action-cards",
@@ -11998,7 +12146,7 @@
       "baseline": "button.btn",
       "candidate": "div.challenge-actions"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01c-two-action-grid-width",
@@ -12027,7 +12175,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01c-two-action-grid-width",
@@ -12056,7 +12204,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01c-two-action-grid-width",
@@ -12085,7 +12233,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01c-two-action-grid-width",
@@ -12114,7 +12262,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -12125,7 +12273,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -12135,7 +12283,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -12145,7 +12293,7 @@
       "baseline": 0,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-01b-two-action-counts",
@@ -12158,7 +12306,7 @@
       "baseline": 4,
       "candidate": 2
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-02-boss-art",
@@ -12169,7 +12317,7 @@
       "baseline_hash": "9762c7bba83df6d48a7e5ac0444278368a05ba7f9e47d39dae7e364fcfcfc054",
       "candidate_hash": "9e606ceeffde9ecd281f29258073c530f6496a3d7920b85c7bb4589b9c9a64aa"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "DEV-CH-02-boss-art",
@@ -12180,7 +12328,7 @@
       "baseline_hash": "1152cb017f3e0635270311b822a62c6cafe8bc6dca5526162ad6754d1608c96d",
       "candidate_hash": "4938d4f6dd5f56c482c2b11d7c14a04ef34392490d32ea56a355682cdc13c470"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -12207,6 +12355,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -12246,13 +12395,30 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [
+    {
+     "element": "div.body",
+     "overflowY": "auto",
+     "scrollHeight": 150,
+     "clientHeight": 144,
+     "delta": 6
+    }
+   ],
+   "candidate_scroll_overflow_any": [],
+   "candidate_scroll_overflow_clipped": [],
    "candidate_fit_improvement": {
     "baseline_scrollables": [
      "div.body"
     ],
     "candidate_scrollables": [],
+    "baseline_max_overflow_px": 6,
+    "candidate_max_overflow_px": 0,
+    "allowed_overflow_px": 1,
     "candidate_scroll_overflow_any": [],
-    "note": "candidate fits with less/no scroll where approved baseline overflowed (zero-tolerance fit; recorded, not an approved exception)"
+    "candidate_scroll_overflow_clipped": [],
+    "scroll_regressions": [],
+    "accepted": true,
+    "note": "candidate fits with less/no scroll where approved baseline overflowed (overflow <= 1px, no hidden/clip masking, no scroll regression; recorded, not an approved exception)"
    },
    "scroll_behavior": {
     "container": ".body",
@@ -13059,7 +13225,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13088,7 +13254,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13117,7 +13283,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13146,7 +13312,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13175,7 +13341,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13204,7 +13370,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13233,7 +13399,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13262,7 +13428,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13291,7 +13457,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13320,7 +13486,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13349,7 +13515,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13378,7 +13544,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13407,7 +13573,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13436,7 +13602,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13465,7 +13631,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13494,7 +13660,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13523,7 +13689,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     },
     {
      "deviation_id": "HOLD-PT-02-party-fit",
@@ -13552,7 +13718,7 @@
        }
       ]
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -13579,6 +13745,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -13716,6 +13883,25 @@
     }
    },
    "label_problems": [],
+   "baseline_scroll_overflow_any": [
+    {
+     "element": "div.quest-list.scroll-rail",
+     "overflowY": "auto",
+     "scrollHeight": 1337,
+     "clientHeight": 45,
+     "delta": 1292
+    }
+   ],
+   "candidate_scroll_overflow_any": [
+    {
+     "element": "div.quest-list.scroll-rail",
+     "overflowY": "auto",
+     "scrollHeight": 1114,
+     "clientHeight": 45,
+     "delta": 1069
+    }
+   ],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".quest-list",
     "scrolled": true,
@@ -14227,6 +14413,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -14253,6 +14440,25 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [
+    {
+     "element": "div.pop-body",
+     "overflowY": "auto",
+     "scrollHeight": 254,
+     "clientHeight": 229,
+     "delta": 25
+    }
+   ],
+   "candidate_scroll_overflow_any": [
+    {
+     "element": "div.pop-body",
+     "overflowY": "auto",
+     "scrollHeight": 254,
+     "clientHeight": 229,
+     "delta": 25
+    }
+   ],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".pop-body",
     "scrolled": true,
@@ -14800,6 +15006,7 @@
     "skill_sp_screen_presence": true,
     "scroll_regions_match_baseline": true,
     "scroll_policy_calibrated": true,
+    "scroll_not_regressed_from_baseline": true,
     "no_page_scroll": true,
     "no_horizontal_overflow": true,
     "scroll_input_and_pinned": true,
@@ -14839,6 +15046,25 @@
    "list_template_diffs": [],
    "list_templates_seen": {},
    "label_problems": [],
+   "baseline_scroll_overflow_any": [
+    {
+     "element": "div.body",
+     "overflowY": "auto",
+     "scrollHeight": 110,
+     "clientHeight": 93,
+     "delta": 17
+    }
+   ],
+   "candidate_scroll_overflow_any": [
+    {
+     "element": "div.body",
+     "overflowY": "auto",
+     "scrollHeight": 110,
+     "clientHeight": 93,
+     "delta": 17
+    }
+   ],
+   "candidate_scroll_overflow_clipped": [],
    "scroll_behavior": {
     "container": ".body",
     "scrolled": true,
@@ -15361,7 +15587,7 @@
       "path": "body > section.settings-group.settings-info > div.card.settings-links > button.settings-row.settings-link > strong",
       "candidate": "span.settings-ver"
      },
-     "status": "PENDING_USER_CONFIRMATION"
+     "status": "APPROVED_USER_CONFIRMATION"
     }
    ],
    "status": "PASS",
@@ -15375,61 +15601,85 @@
   "skipped": "Stage 5 lock declares no new approved asset set; rendered <img>/background hashes are compared per screen (rendered_assets_match_baseline)."
  },
  "functional_preservation_deviations": {
-  "policy": "FUNCTIONAL_PRESERVATION_DEVIATION (PENDING_USER_CONFIRMATION) - NOT user-approved exceptions.",
+  "policy": "FUNCTIONAL_PRESERVATION_DEVIATION (APPROVED_USER_CONFIRMATION 2026-12-31 23:59 KST) — only the 8 user-confirmed items are approved; every other diff stays a failure. Default mode partitions only declared patterns into deviations_observed; --strict-baseline partitions nothing and reports the raw diff as FAIL.",
+  "approval": {
+   "approved_by": "Tomi (user)",
+   "approved_at": "2026-12-31 23:59 KST",
+   "source": "PR #42 Stage 5 최종 확정 지시 (user confirmation 2026-12-31 23:59 KST)",
+   "approved_count": 8
+  },
   "strict_baseline_run": false,
   "declared": [
    {
     "id": "DEV-CH-01-two-action-cards",
     "screen": "challenge",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
+    "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+    "approved_at": "2026-12-31 23:59 KST",
     "reason": "실제 게임에 두 기능(도전/소탕, 일일/주간)이 있어 승인 시안의 단일 직접 버튼(button.btn) 대신 같은 액션 열에 44px .btn 2개를 담은 div.challenge-actions 래퍼를 둔다(카드 0·2)."
    },
    {
     "id": "DEV-CH-01b-two-action-counts",
     "screen": "challenge",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
+    "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+    "approved_at": "2026-12-31 23:59 KST",
     "reason": "위 DEV-CH-01 원인: 직접 버튼 4→2개, .challenge-actions 0→2개, .challenge-card>.btn 개수 4→2."
    },
    {
     "id": "DEV-CH-01c-two-action-grid-width",
     "screen": "challenge",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
+    "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+    "approved_at": "2026-12-31 23:59 KST",
     "reason": "위 DEV-CH-01 원인: 320×568·844×390 에서 2버튼 가로 배치로 카드 0·2 의 copy/heading 폭만 좁아진다(폭 w 필드만)."
    },
    {
     "id": "DEV-CH-02-boss-art",
     "screen": "challenge",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
+    "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+    "approved_at": "2026-12-31 23:59 KST",
     "reason": "승인 시안의 임시 enemy/boss.webp·enemy/forestBoss.webp 대신 게임의 기존 실제 보스 아트(boss-abyss.webp·boss-forest-ent.webp)를 보존한다(기존 에셋 보존, 신규 에셋 0)."
    },
    {
     "id": "DEV-PT-01-stats-wrap-320",
     "screen": "party",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
+    "approved_item": "320×568 동료 능력치 2줄 표시",
+    "approved_at": "2026-12-31 23:59 KST",
     "reason": "승인 .companion-stats 는 flex-wrap:wrap. 실제 게임 Lv.30 수치(HP 476/1,061·공 129·방 90 등)가 승인 예시 수치보다 길어 320×568 120px 열에서 카드 0·2 만 2줄로 접힌다(세로 y/h 만 이동)."
    },
    {
     "id": "DEV-ST-02-version-label",
     "screen": "settings",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
+    "approved_item": "설정 패치 내역 현재 버전 표시",
+    "approved_at": "2026-12-31 23:59 KST",
     "reason": "기존 게임의 현재 버전 표기(현재 r138, #patchCurrentVersion)를 패치 내역 링크 strong 안에 span.settings-ver 로 유지한다(승인 시안에는 버전 텍스트 없음)."
    },
    {
     "id": "HOLD-CH-01-challenge-320-lineheight",
     "screen": "challenge",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
+    "approved_item": "도전 문구 줄높이 미세 조정",
+    "approved_at": "2026-12-31 23:59 KST",
     "reason": "HOLD 지시: 한 화면에 표시 가능한 콘텐츠는 스크롤 이동량 0px. 320×568 해금 상태(주간 레이드 설명 4줄)에서 카드 내용이 3px 넘쳐 2px 미세 스크롤이 생기던 것을 340px 이하에서만 문구 줄높이를 압축해 0px로 맞췄다(승인 기준은 320×568 잠금 상태만 측정되어 이 상태의 넘침이 드러나지 않음)."
    },
    {
     "id": "HOLD-PT-02-party-fit",
     "screen": "party",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
+    "approved_item": "동료 목록 행 높이 자동 분배",
+    "approved_at": "2026-12-31 23:59 KST",
     "reason": "HOLD 지시: 한 화면에 표시 가능한 콘텐츠는 스크롤 이동량 0px. 승인 기준은 이 3개 뷰포트에서 body 가 2/9/6px 넘쳐 스크롤(및 scroll rail 여백)이었다. 목록 최소 행 높이(64/89/48px)를 행 분배(1fr)로 바꿔 0px로 맞췄고, 그 결과 카드 행 높이·y 가 3~9px, 스크롤이 없어진 body 의 rail 여백(x·w 4/8px)만 달라진다."
    },
    {
     "id": "HOLD-ST-03-settings-320-fit",
     "screen": "settings",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
+    "approved_item": "설정 그룹 간격 미세 조정",
+    "approved_at": "2026-12-31 23:59 KST",
     "reason": "FPS 표시 행 제거로 승인 4행 레이아웃과 같아진 뒤에도 승인 기준 자체가 320×568에서 3px 넘쳐 body 가 스크롤했다(272/269). HOLD 0px 요건에 따라 620px 이하 세로에서 그룹 간격·body gap 만 1px 씩 줄여 0px로 맞췄다. 결과: 스크롤 소멸로 body rail 여백(x·w)만 승인 기준과 다르다."
    }
   ],
@@ -15442,7 +15692,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01-two-action-cards",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "node_mismatch",
      "path": "body > article.card.challenge-card > button.btn",
@@ -15458,7 +15708,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01-two-action-cards",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "node_mismatch",
      "path": "body > article.card.challenge-card > button.btn",
@@ -15474,7 +15724,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01c-two-action-grid-width",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "copy[0]",
      "baseline": [
@@ -15508,7 +15758,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01c-two-action-grid-width",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "copy[2]",
      "baseline": [
@@ -15542,7 +15792,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01c-two-action-grid-width",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "heading[0]",
      "baseline": [
@@ -15576,7 +15826,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01c-two-action-grid-width",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "heading[2]",
      "baseline": [
@@ -15610,7 +15860,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "btn_direct",
      "problem": "count",
@@ -15626,7 +15876,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "counts",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "key": "btn_direct",
      "baseline": 4,
@@ -15641,7 +15891,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "counts",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "key": "challenge_actions",
      "baseline": 0,
@@ -15656,7 +15906,7 @@
     "screen": "challenge",
     "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-heading h3",
      "selector": ".challenge-heading h3",
@@ -15674,7 +15924,7 @@
     "screen": "challenge",
     "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-heading h3",
      "selector": ".challenge-heading h3",
@@ -15692,7 +15942,7 @@
     "screen": "challenge",
     "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-heading h3",
      "selector": ".challenge-heading h3",
@@ -15710,7 +15960,7 @@
     "screen": "challenge",
     "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-heading h3",
      "selector": ".challenge-heading h3",
@@ -15728,7 +15978,7 @@
     "screen": "challenge",
     "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-copy .small",
      "selector": ".challenge-copy .small",
@@ -15746,7 +15996,7 @@
     "screen": "challenge",
     "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-copy .small",
      "selector": ".challenge-copy .small",
@@ -15764,7 +16014,7 @@
     "screen": "challenge",
     "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-copy .small",
      "selector": ".challenge-copy .small",
@@ -15782,7 +16032,7 @@
     "screen": "challenge",
     "deviation_id": "HOLD-CH-01-challenge-320-lineheight",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-copy .small",
      "selector": ".challenge-copy .small",
@@ -15800,7 +16050,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-card>.btn",
      "selector": ".challenge-card>.btn",
@@ -15818,7 +16068,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-02-boss-art",
     "kind": "asset",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "path": "div.body>article.card.challenge-card[1]>img",
      "problem": "asset_hash_mismatch",
@@ -15834,7 +16084,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-02-boss-art",
     "kind": "asset",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "path": "div.body>article.card.challenge-card[3]>img",
      "problem": "asset_hash_mismatch",
@@ -15850,7 +16100,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "body",
      "baseline": [
@@ -15891,7 +16141,7 @@
     "screen": "party",
     "deviation_id": "DEV-PT-01-stats-wrap-320",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "info[0]",
      "baseline": [
@@ -15932,7 +16182,7 @@
     "screen": "party",
     "deviation_id": "DEV-PT-01-stats-wrap-320",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "info[2]",
      "baseline": [
@@ -15973,7 +16223,7 @@
     "screen": "party",
     "deviation_id": "DEV-PT-01-stats-wrap-320",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "title[0]",
      "baseline": [
@@ -16007,7 +16257,7 @@
     "screen": "party",
     "deviation_id": "DEV-PT-01-stats-wrap-320",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "title[2]",
      "baseline": [
@@ -16041,7 +16291,7 @@
     "screen": "party",
     "deviation_id": "DEV-PT-01-stats-wrap-320",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "stats[0]",
      "baseline": [
@@ -16082,7 +16332,7 @@
     "screen": "party",
     "deviation_id": "DEV-PT-01-stats-wrap-320",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "stats[2]",
      "baseline": [
@@ -16123,7 +16373,7 @@
     "screen": "settings",
     "deviation_id": "DEV-ST-02-version-label",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "extra_candidate_node",
      "path": "body > section.settings-group.settings-info > div.card.settings-links > button.settings-row.settings-link > strong",
@@ -16138,7 +16388,7 @@
     "screen": "settings",
     "deviation_id": "HOLD-ST-03-settings-320-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "body",
      "baseline": [
@@ -16179,7 +16429,7 @@
     "screen": "settings",
     "deviation_id": "HOLD-ST-03-settings-320-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "links",
      "baseline": [
@@ -16213,7 +16463,7 @@
     "screen": "settings",
     "deviation_id": "HOLD-ST-03-settings-320-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "link[0]",
      "baseline": [
@@ -16247,7 +16497,7 @@
     "screen": "settings",
     "deviation_id": "HOLD-ST-03-settings-320-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "link[1]",
      "baseline": [
@@ -16281,7 +16531,7 @@
     "screen": "settings",
     "deviation_id": "HOLD-ST-03-settings-320-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "link[2]",
      "baseline": [
@@ -16315,7 +16565,7 @@
     "screen": "settings",
     "deviation_id": "HOLD-ST-03-settings-320-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "chevron[0]",
      "baseline": [
@@ -16349,7 +16599,7 @@
     "screen": "settings",
     "deviation_id": "HOLD-ST-03-settings-320-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "chevron[1]",
      "baseline": [
@@ -16383,7 +16633,7 @@
     "screen": "settings",
     "deviation_id": "HOLD-ST-03-settings-320-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "chevron[2]",
      "baseline": [
@@ -16417,7 +16667,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01-two-action-cards",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "node_mismatch",
      "path": "body > article.card.challenge-card > button.btn",
@@ -16433,7 +16683,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01-two-action-cards",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "node_mismatch",
      "path": "body > article.card.challenge-card > button.btn",
@@ -16449,7 +16699,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "btn_direct",
      "problem": "count",
@@ -16465,7 +16715,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "counts",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "key": "btn_direct",
      "baseline": 4,
@@ -16480,7 +16730,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "counts",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "key": "challenge_actions",
      "baseline": 0,
@@ -16495,7 +16745,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-card>.btn",
      "selector": ".challenge-card>.btn",
@@ -16513,7 +16763,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-02-boss-art",
     "kind": "asset",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "path": "div.body>article.card.challenge-card[1]>img",
      "problem": "asset_hash_mismatch",
@@ -16529,7 +16779,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-02-boss-art",
     "kind": "asset",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "path": "div.body>article.card.challenge-card[3]>img",
      "problem": "asset_hash_mismatch",
@@ -16545,7 +16795,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "body",
      "baseline": [
@@ -16586,7 +16836,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "list",
      "baseline": [
@@ -16620,7 +16870,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "companion[0]",
      "baseline": [
@@ -16654,7 +16904,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "companion[1]",
      "baseline": [
@@ -16695,7 +16945,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "companion[2]",
      "baseline": [
@@ -16736,7 +16986,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "portrait[0]",
      "baseline": [
@@ -16770,7 +17020,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "portrait[1]",
      "baseline": [
@@ -16811,7 +17061,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "portrait[2]",
      "baseline": [
@@ -16852,7 +17102,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "portrait_img[0]",
      "baseline": [
@@ -16886,7 +17136,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "portrait_img[1]",
      "baseline": [
@@ -16927,7 +17177,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "portrait_img[2]",
      "baseline": [
@@ -16968,7 +17218,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "info[1]",
      "baseline": [
@@ -17002,7 +17252,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "info[2]",
      "baseline": [
@@ -17036,7 +17286,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "title[1]",
      "baseline": [
@@ -17070,7 +17320,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "title[2]",
      "baseline": [
@@ -17104,7 +17354,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "stats[1]",
      "baseline": [
@@ -17138,7 +17388,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "stats[2]",
      "baseline": [
@@ -17172,7 +17422,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "controls[0]",
      "baseline": [
@@ -17206,7 +17456,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "controls[1]",
      "baseline": [
@@ -17240,7 +17490,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "controls[2]",
      "baseline": [
@@ -17274,7 +17524,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "control_btn[0]",
      "baseline": [
@@ -17308,7 +17558,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "control_btn[1]",
      "baseline": [
@@ -17342,7 +17592,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "control_btn[2]",
      "baseline": [
@@ -17376,7 +17626,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "control_btn[3]",
      "baseline": [
@@ -17410,7 +17660,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "control_btn[4]",
      "baseline": [
@@ -17444,7 +17694,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "control_btn[5]",
      "baseline": [
@@ -17478,7 +17728,7 @@
     "screen": "settings",
     "deviation_id": "DEV-ST-02-version-label",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "extra_candidate_node",
      "path": "body > section.settings-group.settings-info > div.card.settings-links > button.settings-row.settings-link > strong",
@@ -17493,7 +17743,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01-two-action-cards",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "node_mismatch",
      "path": "body > article.card.challenge-card > button.btn",
@@ -17509,7 +17759,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01-two-action-cards",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "node_mismatch",
      "path": "body > article.card.challenge-card > button.btn",
@@ -17525,7 +17775,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "btn_direct",
      "problem": "count",
@@ -17541,7 +17791,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "counts",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "key": "btn_direct",
      "baseline": 4,
@@ -17556,7 +17806,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "counts",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "key": "challenge_actions",
      "baseline": 0,
@@ -17571,7 +17821,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-card>.btn",
      "selector": ".challenge-card>.btn",
@@ -17589,7 +17839,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-02-boss-art",
     "kind": "asset",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "path": "div.body>article.card.challenge-card[1]>img",
      "problem": "asset_hash_mismatch",
@@ -17605,7 +17855,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-02-boss-art",
     "kind": "asset",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "path": "div.body>article.card.challenge-card[3]>img",
      "problem": "asset_hash_mismatch",
@@ -17621,7 +17871,7 @@
     "screen": "settings",
     "deviation_id": "DEV-ST-02-version-label",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "extra_candidate_node",
      "path": "body > section.settings-group.settings-info > div.card.settings-links > button.settings-row.settings-link > strong",
@@ -17636,7 +17886,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01-two-action-cards",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "node_mismatch",
      "path": "body > article.card.challenge-card > button.btn",
@@ -17652,7 +17902,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01-two-action-cards",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "node_mismatch",
      "path": "body > article.card.challenge-card > button.btn",
@@ -17668,7 +17918,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01c-two-action-grid-width",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "copy[0]",
      "baseline": [
@@ -17702,7 +17952,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01c-two-action-grid-width",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "copy[2]",
      "baseline": [
@@ -17736,7 +17986,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01c-two-action-grid-width",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "heading[0]",
      "baseline": [
@@ -17770,7 +18020,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01c-two-action-grid-width",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "heading[2]",
      "baseline": [
@@ -17804,7 +18054,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "btn_direct",
      "problem": "count",
@@ -17820,7 +18070,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "counts",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "key": "btn_direct",
      "baseline": 4,
@@ -17835,7 +18085,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "counts",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "key": "challenge_actions",
      "baseline": 0,
@@ -17850,7 +18100,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-01b-two-action-counts",
     "kind": "style",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "role": ".challenge-card>.btn",
      "selector": ".challenge-card>.btn",
@@ -17868,7 +18118,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-02-boss-art",
     "kind": "asset",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "path": "div.body>article.card.challenge-card[1]>img",
      "problem": "asset_hash_mismatch",
@@ -17884,7 +18134,7 @@
     "screen": "challenge",
     "deviation_id": "DEV-CH-02-boss-art",
     "kind": "asset",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "path": "div.body>article.card.challenge-card[3]>img",
      "problem": "asset_hash_mismatch",
@@ -17900,7 +18150,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "body",
      "baseline": [
@@ -17934,7 +18184,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "companion[2]",
      "baseline": [
@@ -17968,7 +18218,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "portrait[1]",
      "baseline": [
@@ -18002,7 +18252,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "portrait[2]",
      "baseline": [
@@ -18036,7 +18286,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "portrait_img[1]",
      "baseline": [
@@ -18070,7 +18320,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "portrait_img[2]",
      "baseline": [
@@ -18104,7 +18354,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "info[1]",
      "baseline": [
@@ -18138,7 +18388,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "info[2]",
      "baseline": [
@@ -18172,7 +18422,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "title[1]",
      "baseline": [
@@ -18206,7 +18456,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "title[2]",
      "baseline": [
@@ -18240,7 +18490,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "stats[1]",
      "baseline": [
@@ -18274,7 +18524,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "stats[2]",
      "baseline": [
@@ -18308,7 +18558,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "controls[1]",
      "baseline": [
@@ -18342,7 +18592,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "controls[2]",
      "baseline": [
@@ -18376,7 +18626,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "control_btn[2]",
      "baseline": [
@@ -18410,7 +18660,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "control_btn[3]",
      "baseline": [
@@ -18444,7 +18694,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "control_btn[4]",
      "baseline": [
@@ -18478,7 +18728,7 @@
     "screen": "party",
     "deviation_id": "HOLD-PT-02-party-fit",
     "kind": "geometry",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "anchor": "control_btn[5]",
      "baseline": [
@@ -18512,7 +18762,7 @@
     "screen": "settings",
     "deviation_id": "DEV-ST-02-version-label",
     "kind": "structural",
-    "status": "PENDING_USER_CONFIRMATION",
+    "status": "APPROVED_USER_CONFIRMATION",
     "diff": {
      "kind": "extra_candidate_node",
      "path": "body > section.settings-group.settings-info > div.card.settings-links > button.settings-row.settings-link > strong",
@@ -18521,6 +18771,17 @@
    }
   ],
   "observed_count": 111
+ },
+ "fit_improvement_policy": {
+  "rule": "candidate_fit_improvement",
+  "max_overflow_px": 1,
+  "requires_scroll_reduced_vs_baseline": true,
+  "rejects": [
+   "overflow > 1px in auto/scroll containers",
+   "overflow-y:hidden/clip masking (> 1px)",
+   "baseline-regression scroll increase (candidate scrolls more than approved baseline)"
+  ],
+  "note": "HOLD(2026-12-31) 규칙, 2027-01-01 변이 시험으로 강화: 승인 기준이 스크롤로 넘치던 화면에서 후보가 더 적은 스크롤로 맞추고(진부분집합) 후보 세로 overflow <= 1px + hidden/clip 마스킹 없음 + 기준 대비 스크롤 증가 없음일 때만 fit 개선으로 인정한다(허용오차 완화 아님, rec 에 기록)."
  },
  "failed_checks": [],
  "summary": {

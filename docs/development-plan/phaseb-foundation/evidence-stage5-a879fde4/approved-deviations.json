@@ -1,0 +1,289 @@
+{
+ "source": "PR #42 Stage 5 최종 확정 지시 — 사용자 확인",
+ "approved_at": "2026-12-31 23:59 KST",
+ "approved_by": "Tomi (user)",
+ "base_head": "0c383ffc06a7517bfcd4438da677282f084fb603",
+ "source_commit": "a879fde4a71f18486996c2c40b7ee3c1f900d50a",
+ "scope_rule": "이 8개 항목만 유지 확정. 범위 외 추가 디자인 변경·에셋 재제작·UI 재설계 없음. P1/P2 결함은 PR #42에 혼합하지 않고 별도 Issue로 등록.",
+ "items": [
+  {
+   "item": 1,
+   "id": "APPROVED-DEV-01",
+   "type": "deviation",
+   "title": "도전 카드 2버튼 및 기존 실제 보스 아트",
+   "recorded_in": "functional_preservation_deviations",
+   "lock_deviation_ids": [
+    "DEV-CH-01-two-action-cards",
+    "DEV-CH-01b-two-action-counts",
+    "DEV-CH-01c-two-action-grid-width",
+    "DEV-CH-02-boss-art"
+   ],
+   "detail": "시련의 탑(도전+소탕)·현상금(일일+주간) 2버튼 카드(div.challenge-actions + 44px .btn 2개, 직접 버튼 4→2) 및 보스 러시·주간 레이드 카드에 게임 기존 실제 보스 아트(boss-abyss.webp·boss-forest-ent.webp) 유지. 신규 에셋 0, 승인 시안 임시 이미지(enemy/boss.webp·enemy/forestBoss.webp)로 교체하지 않음.",
+   "evidence": [
+    "gate/hold-gate2.json deviations_observed (DEV-CH-01*/DEV-CH-02)",
+    "gate/hold-strict2.json 28 failed checks"
+   ],
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  {
+   "item": 2,
+   "id": "APPROVED-DEV-02",
+   "type": "deviation",
+   "title": "320×568 동료 능력치 2줄 표시",
+   "recorded_in": "functional_preservation_deviations",
+   "lock_deviation_ids": [
+    "DEV-PT-01-stats-wrap-320"
+   ],
+   "detail": "320×568 동료 능력치 실제 수치(Lv.30 등)가 길어 승인 .companion-stats(flex-wrap:wrap)에서 카드 0·2 만 2줄로 접힘 — 구현으로 텍스트를 자르거나 줄이지 않고 잘림 0·겹침 0 유지(360 이상 1줄).",
+   "evidence": [
+    "gate/hold-gate2.json deviations_observed (DEV-PT-01-stats-wrap-320)",
+    "functional/verify-after.json 8뷰포트 잘림 0"
+   ],
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  {
+   "item": 3,
+   "id": "APPROVED-DEV-03",
+   "type": "deviation",
+   "title": "설정 패치 내역 현재 버전 표시",
+   "recorded_in": "functional_preservation_deviations",
+   "lock_deviation_ids": [
+    "DEV-ST-02-version-label"
+   ],
+   "detail": "설정 패치 내역 링크 strong 안에 현재 버전 표기 span.settings-ver(현재 r138, #patchCurrentVersion) 유지(승인 시안에는 버전 텍스트 없음).",
+   "evidence": [
+    "gate/hold-gate2.json deviations_observed (DEV-ST-02-version-label)",
+    "gate/hold-strict2.json settings structure_matches_baseline FAIL"
+   ],
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  {
+   "item": 4,
+   "id": "APPROVED-DEV-04",
+   "type": "deviation",
+   "title": "도전 문구 줄높이 미세 조정",
+   "recorded_in": "functional_preservation_deviations",
+   "lock_deviation_ids": [
+    "HOLD-CH-01-challenge-320-lineheight"
+   ],
+   "detail": "도전 320×568(≤340px 세로)에서 해금 상태 문구 4줄 넘침 3px→0px 보정용 줄높이 미세 조정: h3 line-height 16→15px, .small 14→13px, .challenge-copy gap 3→2px. 다른 뷰포트·화면 무영향.",
+   "evidence": [
+    "gate/hold-gate2.json candidate_fit_improvement/deviations (HOLD-CH-01)",
+    "gate/hold-scroll-delta-table.json challenge 320x568 0px"
+   ],
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  {
+   "item": 5,
+   "id": "APPROVED-DEV-05",
+   "type": "deviation",
+   "title": "동료 목록 행 높이 자동 분배",
+   "recorded_in": "functional_preservation_deviations",
+   "lock_deviation_ids": [
+    "HOLD-PT-02-party-fit"
+   ],
+   "detail": "동료 목록 행 높이 자동 분배(companion-list grid-template-rows repeat(3,minmax(0,1fr)), .party-companion min-height:0)로 320×568(2px)·360×674(9px)·844×390(6px) 미세 스크롤을 0px로 맞춤. 결과 행 높이·y 가 3~9px 변하고 body rail 여백(x·w)만 승인 기준과 다름.",
+   "evidence": [
+    "gate/hold-gate2.json candidate_fit_improvement (360x674·844x390 party, accepted)",
+    "gate/hold-scroll-delta-table.json party 0px"
+   ],
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  {
+   "item": 6,
+   "id": "APPROVED-DEV-06",
+   "type": "deviation",
+   "title": "설정 그룹 간격 미세 조정",
+   "recorded_in": "functional_preservation_deviations",
+   "lock_deviation_ids": [
+    "HOLD-ST-03-settings-320-fit"
+   ],
+   "detail": "설정 그룹 간격 미세 조정(320×568 ≤620px 세로: .settings-modal>.body gap 4→3px, .settings-group gap 3→2px)으로 승인 기준 잔여 3px 미세 스크롤을 0px로 맞춤. 결과 body rail 여백(x·w)과 링크 y 만 승인 기준과 다름.",
+   "evidence": [
+    "gate/hold-gate2.json candidate_fit_improvement (320x568 settings, accepted)",
+    "gate/hold-scroll-delta-table.json settings 320x568 0px"
+   ],
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  {
+   "item": 7,
+   "id": "APPROVED-DEV-07",
+   "type": "allowance",
+   "title": "844×390 설정 17px, 출석 25px 내부 스크롤 허용",
+   "recorded_in": "approved_deviations (allowance; 승인 기준과 동일한 내부 스크롤이라 deviation 항목 없음)",
+   "lock_deviation_ids": [],
+   "detail": "844×390 가로에서 콘텐츠가 실제로 넘치는 두 내부 스크롤만 허용한다: 설정 .body scrollHeight 110 / clientHeight 93 = 17px, 출석 .pop-body scrollHeight 254 / clientHeight 229 = 25px. 둘 다 승인 기준(468b2222+c89592b9 목업)과 동일한 값·동일 컨테이너(overflow-y:auto)이며 overflow hidden/clip 마스킹 없음. 다른 7개 뷰포트·다른 화면은 0px 유지.",
+   "evidence": [
+    "functional/verify-after.json vps.844x390.settings.body (sh 110 / ch 93 / delta 17)",
+    "functional/verify-after.json vps.844x390.attendance.scrollers pop-body (sh 254 / ch 229 / delta 25)",
+    "gate/hold-gate2.json 844x390 settings scrollables [div.body] = baseline, attendance [div.pop-body] = baseline"
+   ],
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  {
+   "item": 8,
+   "id": "APPROVED-DEV-08",
+   "type": "decision",
+   "title": "FPS 표시 사용자 메뉴 제거 유지",
+   "recorded_in": "approved_deviations (decision; FPS 행 제거로 편차 항목 없음 — functional_preservation_deviations 에 FPS 행 항목 없음)",
+   "lock_deviation_ids": [],
+   "detail": "설정 메뉴에서 사용자 노출 FPS 표시 토글 행을 제거한 상태를 유지한다(승인 4행 레이아웃과 동일, #fpsToggle 미렌더). 내부 성능 측정 코드·세이브 필드는 보존: phase1/src/main.ts 의 save.showFps(343·395·413행), fpsMeter 표시 로직(2639-2640·7563-7570행), 토글 행 제거 주석(6026-6027행).",
+   "evidence": [
+    "gate/hold-gate2.json settings declared deviations: no FPS-row entry (only DEV-ST-02 span.settings-ver)",
+    "phase1/src/main.ts (source a879fde4, unchanged in 0c383ffc) lines 343/395/413/2639-2640/6026-6027/7563-7570",
+    "gate/hold-strict2.json settings failed checks: structure_matches_baseline(span.settings-ver) + 320 geometry(HOLD-ST-03) only"
+   ],
+   "approved_at": "2026-12-31 23:59 KST"
+  }
+ ],
+ "deviation_status_map": {
+  "DEV-CH-01-two-action-cards": {
+   "status": "APPROVED_USER_CONFIRMATION",
+   "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  "DEV-CH-01b-two-action-counts": {
+   "status": "APPROVED_USER_CONFIRMATION",
+   "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  "DEV-CH-01c-two-action-grid-width": {
+   "status": "APPROVED_USER_CONFIRMATION",
+   "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  "DEV-CH-02-boss-art": {
+   "status": "APPROVED_USER_CONFIRMATION",
+   "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  "DEV-PT-01-stats-wrap-320": {
+   "status": "APPROVED_USER_CONFIRMATION",
+   "approved_item": "320×568 동료 능력치 2줄 표시",
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  "DEV-ST-02-version-label": {
+   "status": "APPROVED_USER_CONFIRMATION",
+   "approved_item": "설정 패치 내역 현재 버전 표시",
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  "HOLD-CH-01-challenge-320-lineheight": {
+   "status": "APPROVED_USER_CONFIRMATION",
+   "approved_item": "도전 문구 줄높이 미세 조정",
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  "HOLD-PT-02-party-fit": {
+   "status": "APPROVED_USER_CONFIRMATION",
+   "approved_item": "동료 목록 행 높이 자동 분배",
+   "approved_at": "2026-12-31 23:59 KST"
+  },
+  "HOLD-ST-03-settings-320-fit": {
+   "status": "APPROVED_USER_CONFIRMATION",
+   "approved_item": "설정 그룹 간격 미세 조정",
+   "approved_at": "2026-12-31 23:59 KST"
+  }
+ },
+ "strict_baseline": {
+  "verdict": "FAIL",
+  "summary_text": "9/20 PASS, 11/20 FAIL, 28 failed checks",
+  "viewport_screen_pairs": 20,
+  "passed_pairs": 9,
+  "failed_pairs": 11,
+  "failed_checks": 28,
+  "evidence": "gate/hold-strict2.json"
+ },
+ "candidate_default_mode": {
+  "verdict": "PASS",
+  "viewport_screen_pairs": 20,
+  "passed_pairs": 20,
+  "failed_checks": 0,
+  "deviations_observed": 111,
+  "deviations_status": "APPROVED_USER_CONFIRMATION",
+  "fit_improvement_accepted": [
+   {
+    "viewport": [
+     320,
+     568
+    ],
+    "screen": "settings",
+    "baseline_scrollables": [
+     "div.body"
+    ],
+    "candidate_scrollables": [],
+    "baseline_max_overflow_px": 3,
+    "candidate_max_overflow_px": 0,
+    "accepted": true
+   },
+   {
+    "viewport": [
+     360,
+     674
+    ],
+    "screen": "party",
+    "baseline_scrollables": [
+     "div.body"
+    ],
+    "candidate_scrollables": [],
+    "baseline_max_overflow_px": 9,
+    "candidate_max_overflow_px": 0,
+    "accepted": true
+   },
+   {
+    "viewport": [
+     844,
+     390
+    ],
+    "screen": "party",
+    "baseline_scrollables": [
+     "div.body"
+    ],
+    "candidate_scrollables": [],
+    "baseline_max_overflow_px": 6,
+    "candidate_max_overflow_px": 0,
+    "accepted": true
+   }
+  ],
+  "evidence": "gate/hold-gate2.json"
+ },
+ "baseline_self_check": {
+  "verdict": "PASS",
+  "viewport_screen_pairs": 20,
+  "passed_pairs": 20,
+  "failed_checks": 0,
+  "lock_sha256": "64ea0f9d36c81e1027c806aacbaa0dce68aab3c1636cfb7fc79d4f728812b53b",
+  "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+  "evidence": "gate/hold-baseline.json"
+ },
+ "fit_improvement_mutation": {
+  "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+  "lock_sha256": "64ea0f9d36c81e1027c806aacbaa0dce68aab3c1636cfb7fc79d4f728812b53b",
+  "all_expected": true,
+  "count": 9,
+  "pass_controls": 3,
+  "fail_mutants": 6,
+  "evidence": "mutation-fit/FIT_MUTATION_SUMMARY.json"
+ },
+ "frozen_pr41_pristine": {
+  "pr": 41,
+  "branch": "qa/design-lock-stage4-gate-20261231",
+  "branch_head": "0d714f9a489d42052cb57c75bc8e8c786180e5d7",
+  "verify_design_lock_py_sha256": "0d2e9e1dcad5e862901580eaa09806682e84291fad74ffee330124890d58c72f",
+  "design_lock_stage4_json_sha256": "5f436ea8518f9b88e9dd8e02eab5802798e5ee9b35a7abaef8c3dca6ee6a9be8",
+  "regression_result": {
+   "verdict": "PASS",
+   "summary": {
+    "viewport_screen_pairs": 12,
+    "passed_pairs": 12,
+    "failed_checks": 0
+   }
+  },
+  "evidence": "gate/hold-pr41.json"
+ },
+ "not_tested": [
+  "실기기 검증 (Android/iOS)",
+  "FPS/메모리/성능 수치",
+  "스크린리더 실기기 낭독",
+  "주관적 시각 검수(기계 대조만 수행)"
+ ],
+ "no_merge_no_deploy": true
+}
