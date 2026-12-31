@@ -223,7 +223,17 @@ import propChestMoon from '../../assets/prop-chest-moon.webp?url';
   };
   for (const [id, url] of Object.entries(art)) {
     const img = document.getElementById(id) as HTMLImageElement | null;
-    if (img && !img.src) { img.decoding = 'async'; img.src = url; }
+    if (img && !img.src) {
+      img.decoding = 'async'; img.src = url;
+      // Stage 3 P2: 타이틀 이미지는 CSS 가 opacity:0/visibility:hidden 으로 숨겨 두고,
+      // load→decode() 완료 + complete·naturalWidth>0 을 확인한 뒤에만 .t-ready 로 공개한다
+      // (디코드 전 깨진 로고·빈 이미지 박스가 약 0.1초 노출되던 문제).
+      if (img.closest('#titleScreen')) {
+        const reveal = () => { if (img.complete && img.naturalWidth > 0) img.classList.add('t-ready'); };
+        img.addEventListener('load', () => { img.decode().then(reveal, reveal); }, { once: true });
+        if (img.complete) img.decode().then(reveal, reveal);
+      }
+    }
   }
 }
 
@@ -781,6 +791,7 @@ class GameScene extends Phaser.Scene {
   classDetail: 'preset' | 'spec' | null = null;
   panelScroll = 0;
   bagSetOpen = false; bagFilterOpen = false; bagScroll = 0; potionCooldownUntil = 0;
+  bagPopup: 'item' | 'potion' | 'set' | 'bulk' | null = null;
   mapTab: 'region' | 'world' = 'region'; mapSelRegion: RegionId | null = null;
   heroAngle = -Math.PI / 2; decorPts: Array<{ key: string; x: number; y: number }> = [];
   // QA-035: delayed battle-result callbacks are tokenised; a newer battle,
@@ -2651,24 +2662,37 @@ class GameScene extends Phaser.Scene {
       : id === 'cleansePotion' ? 'gold' : 'green';
     return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl(frame)}" alt="" draggable="false"><img class="bAssetIcon" src="${bPotionIconUrl(id)}" alt="" draggable="false"></span>`;
   }
+  potionFrame(id: string): string {
+    return id === 'mpPotion' ? 'blue' : id === 'hpPotionL' ? 'purple'
+      : id === 'cleansePotion' ? 'gold' : 'green';
+  }
   showPotionDetail(id: string): void {
     const def = consumableById(id); if (!def) { this.hideItemSheet(); return; }
     const count = this.potionCount(id);
     const locked = this.save.level < def.unlockLevel;
     const sheet = $('itemSheet');
+    const tile = `<span class="slot" style="--frame:url('${bBagFrameUrl(this.potionFrame(id))}')"><img src="${bPotionIconUrl(id)}" alt="" draggable="false"><span class="slotbadge">×${count}</span></span>`;
     sheet.innerHTML = `
-    <div class="popcard" role="dialog" aria-modal="true" aria-label="${def.name} 상세">
-      <div class="phead"><span class="pthumb">${this.bPotionArt(def.id)}</span>
-        <div class="pmeta"><div class="pname">${def.name} <em>×${count}</em></div>
-        <div class="psub">물약 · 보유 ${count}개${locked ? ` · Lv.${def.unlockLevel} 해금` : ''}</div></div>
-        <button class="dx" id="itemSheetClose" aria-label="상세 닫기"><span>✕</span></button></div>
-      <div class="pnote">${def.desc}<br>구매 비용: ${def.price.toLocaleString()}G</div>
-      <div class="pbtns" style="grid-template-columns:1fr 1.2fr">
-        <button id="potionDetailBuy" ${locked || this.save.gold < def.price ? 'disabled' : ''}>구매 (${def.price.toLocaleString()}G)</button>
-        <button class="gold" id="potionDetailUse" ${count > 0 && !locked ? '' : 'disabled'}>사용</button>
+    <section class="pop item-pop" role="dialog" aria-modal="true" aria-label="${def.name} 상세">
+      <div class="mhead"><h2>${def.name}</h2><button type="button" class="close" id="itemSheetClose" aria-label="상세 닫기"><span>×</span></button></div>
+      <div class="pop-body">
+        <div class="row item-head">
+          <div class="item-tile">${tile}<span>${def.name}</span></div>
+          <div class="grow"><h3>${def.name} <em>×${count}</em></h3>
+            <div class="small">물약 · 보유 ${count}개${locked ? ` · Lv.${def.unlockLevel} 해금` : ''}</div>
+            ${locked ? `<span class="tag">Lv.${def.unlockLevel} 해금</span>` : '<span class="tag green">사용 가능</span>'}
+          </div>
+        </div>
+        <div class="pnote">${def.desc}<br>구매 비용: ${def.price.toLocaleString()}G</div>
+        ${this.inBattle ? '<div class="battleNotice">전투 중 — 장비 변경은 즉시 전투 수치에 반영된다.</div>' : ''}
       </div>
-    </div>`;
+      <div class="foot">
+        <button type="button" class="btn" id="potionDetailBuy" ${locked || this.save.gold < def.price ? 'disabled' : ''}>구매 (${def.price.toLocaleString()}G)</button>
+        <button type="button" class="btn primary" id="potionDetailUse" ${count > 0 && !locked ? '' : 'disabled'}>사용</button>
+      </div>
+    </section>`;
     sheet.classList.add('open');
+    this.bagPopup = 'potion';
     this.fitItemSheetToBagRow();
     sheet.onclick = (e) => { if (e.target === sheet) this.closeBagPopup(); };
     $('itemSheetClose').onclick = () => this.closeBagPopup();
@@ -2794,9 +2818,14 @@ class GameScene extends Phaser.Scene {
     modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'party-modal', 'quest-modal', 'settings-modal');
     $('modalTitle').textContent = title;
     $('modalHead').style.display = '';
+    // Stage 3: 헤더 chip·하단 footer 는 가방(승인 bag-modal)에서만 사용한다.
+    const headChip = document.getElementById('modalHeadChip');
+    if (headChip) { headChip.hidden = true; headChip.textContent = ''; }
+    const modalFoot = document.getElementById('modalFoot');
+    if (modalFoot) { modalFoot.hidden = true; modalFoot.innerHTML = ''; }
     const headIcon = document.getElementById('modalHeadIcon') as HTMLImageElement | null;
     if (headIcon) {
-      const iconUrl = title === '도전' ? bHudIconUrl('nav_adventure') : '';
+      const iconUrl = title === '도전' ? bHudIconUrl('nav_adventure') : title === '가방' ? bHudIconUrl('nav_bag') : '';
       if (iconUrl) { headIcon.src = iconUrl; headIcon.hidden = false; } else { headIcon.hidden = true; headIcon.removeAttribute('src'); }
     }
     body.innerHTML = html;
@@ -2818,6 +2847,7 @@ class GameScene extends Phaser.Scene {
   hideModal(): void {
     this.clearAttendanceTimer();
     this.patchNotesOpen = false;
+    this.bagFilterOpen = false;
     // QA-042: closing the settlement dialog defers it; the snapshot stays
     // in the save and is re-presented on next entry, reward intact.
     if (this.offlineSettlementOpen && this.save.pendingOfflineHunt) {
@@ -2844,14 +2874,16 @@ class GameScene extends Phaser.Scene {
   hideItemSheet(): void {
     const sheet = document.getElementById('itemSheet');
     if (sheet) { sheet.classList.remove('open'); sheet.innerHTML = ''; sheet.style.bottom = ''; }
+    this.bagPopup = null;
   }
-  // P1(가방 하단 버튼 잘림): 아이템 상세 오버레이(#itemSheet)는 가방 하단 3버튼 줄(.bagAutoRow)을
+  // P1(가방 하단 버튼 잘림): 아이템 상세 팝업(#itemSheet)은 가방 하단 3버튼 줄(#modalFoot)을
   // 덮지 않고 그 위 영역만 덮는다 — 상세가 열려 있어도 3버튼은 항상 보이고 누를 수 있다.
+  // (1-B 결정: 승인 468b2222 팝업 모양은 그대로, overlay 하단만 footer 상단에 맞춤)
   fitItemSheetToBagRow(): void {
     const sheet = document.getElementById('itemSheet');
     if (!sheet) return;
-    const row = document.querySelector('#modalBody .bag2 .bagAutoRow') as HTMLElement | null;
-    if (!row) { sheet.style.bottom = ''; return; }
+    const row = document.getElementById('modalFoot') as HTMLElement | null;
+    if (!row || row.hidden) { sheet.style.bottom = ''; return; }
     const r = row.getBoundingClientRect();
     const vh = window.innerHeight || document.documentElement.clientHeight;
     sheet.style.bottom = `${Math.max(0, Math.round(vh - r.top))}px`;
@@ -3324,10 +3356,25 @@ class GameScene extends Phaser.Scene {
       if (e.key !== 'Escape') return;
       const confirm = document.getElementById('bagConfirm');
       if (confirm) { confirm.remove(); return; }
+      // Stage 3: 분류 메뉴가 열려 있으면 메뉴만 먼저 닫는다 (G1-07-B 키보드 접근).
+      if (this.bagFilterOpen) {
+        this.bagFilterOpen = false;
+        if ($('modal').classList.contains('bag-modal')) this.showBagPanel();
+        return;
+      }
       const sheet = document.getElementById('itemSheet');
       if (sheet?.classList.contains('open')) { this.closeBagPopup(); return; }
       if (this.modalOpen()) this.closeModal();
     });
+    // Stage 3: 분류 메뉴 바깥 터치/클릭 시 메뉴만 닫는다 (승인 preview.js 와 동일, G1-07-B).
+    document.addEventListener('click', (e) => {
+      if (!this.bagFilterOpen) return;
+      const t = e.target as Element | null;
+      if (t && t.closest && t.closest('.bagChips2')) return;
+      e.preventDefault(); e.stopPropagation();
+      this.bagFilterOpen = false;
+      if ($('modal').classList.contains('bag-modal')) this.showBagPanel();
+    }, true);
     document.querySelectorAll('.navBtn').forEach(btn => {
       (btn as HTMLButtonElement).onclick = () => {
         sfx.ensure(); sfx.tone(520, 0.08, 'sine', 0.06);
@@ -4897,7 +4944,7 @@ class GameScene extends Phaser.Scene {
   closeBagPopup(): void {
     this.selectedItemUid = null;
     this.hideItemSheet();
-    document.querySelectorAll('.invCell.selected').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.bag-cell.selected').forEach(c => c.classList.remove('selected'));
   }
   decomposeItem(uid: string): void {
     const inst = this.itemByUid(uid); if (!inst) return;
@@ -4921,11 +4968,11 @@ class GameScene extends Phaser.Scene {
     sfx.coin(); this.persist(); this.refreshHud(); this.selectedItemUid = uid; this.showBagPanel(); this.showItemDetail(uid);
     this.toast(`${ITEMS[inst.defId].name} 장착!`);
   }
-  // G1 approved popup modal detail (compact card, dim backdrop).
+  // 승인 468b2222 팝업(.pop + mhead + pop-body + foot)으로 상세 표시. 내용은 기존 G1·V2 상세 정보 유지.
   showItemDetail(uid: string): void {
     const inst = this.itemByUid(uid); if (!inst) { this.hideItemSheet(); return; }
     this.selectedItemUid = uid;
-    document.querySelectorAll('.invCell').forEach(c =>
+    document.querySelectorAll('.bag-cell').forEach(c =>
       c.classList.toggle('selected', (c as HTMLElement).dataset.item === uid));
     const it = ITEMS[inst.defId];
     const st = this.instStats(inst);
@@ -4953,33 +5000,49 @@ class GameScene extends Phaser.Scene {
     const setText = it.setId
       ? `${SETS[it.setId].name} ${setCount}/6<br>2세트: ${SETS[it.setId].two} · 4세트: ${SETS[it.setId].four}`
       : '세트 없음';
+    const frame = GRADE_B_FRAME[it.grade] ?? 'slate';
+    const icon = ITEM_B_ICON[inst.defId];
+    const iconCls = inst.defId === 'staff1' ? ' class="bAssetIcon--staff"' : inst.defId === 'bow1' ? ' class="bAssetIcon--bow"' : '';
+    const art = icon
+      ? `<img${iconCls} data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
+      : `<span class="bAssetSvg">${this.itemIconSvg(it.slot, it.id)}</span>`;
+    const tile = `<span class="slot" style="--frame:url('${bBagFrameUrl(frame)}')">${art}${inst.plus ? `<span class="slotbadge">+${inst.plus}</span>` : ''}</span>`;
+    const gradeTag = it.grade === '일반' ? '' : ' blue';
     const sheet = $('itemSheet');
     sheet.innerHTML = `
-    <div class="popcard" role="dialog" aria-modal="true" aria-label="${it.name} 상세">
-      <div class="phead"><span class="pthumb">${this.bItemArt(it.id, 'selected_gold')}</span>
-        <div class="pmeta"><div class="pname">${it.name}${inst.plus ? ` <em>+${inst.plus}</em>` : ''} · ${it.grade}</div>
-        <div class="psub">${SLOT_NAMES[it.slot]}${it.setId ? ` · ${SETS[it.setId].name}` : ''}</div>
-        <span class="pbadge">${equipped ? '✓ 현재 장착 중' : cur ? `비교 ${ITEMS[cur.defId].name}${cur.plus ? ` +${cur.plus}` : ''}` : '비교 장착품 없음'}</span></div>
-        <button class="dx" id="itemSheetClose" aria-label="상세 닫기"><span>✕</span></button></div>
-      <div class="pstats">
-        ${row('공격력', st.atk, st.atk - curSt.atk)}
-        ${row('방어력', st.def, st.def - curSt.def)}
-        ${row('HP', st.hp, st.hp - curSt.hp)}
-        <span class="sep"></span>
-        ${row('전투력', score, score - curScore)}
-        ${row('잠재(강화 제외)', pot, pot - curPot)}
-        <span class="lab">강화 비용</span><span class="val" style="grid-column:2/4">${maxed ? '최대 강화' : `${fmt(cost.gold)}G · 정수 ${fmt(cost.essence)}`}</span>
+    <section class="pop item-pop" role="dialog" aria-modal="true" aria-label="${it.name} 상세">
+      <div class="mhead"><h2>${it.name}${inst.plus ? ` +${inst.plus}` : ''}</h2>
+        <button type="button" class="close" id="itemSheetClose" aria-label="상세 닫기"><span>×</span></button></div>
+      <div class="pop-body">
+        <div class="row item-head">
+          <div class="item-tile">${tile}<span>${it.name}</span></div>
+          <div class="grow"><h3>${it.name}${inst.plus ? ` <em>+${inst.plus}</em>` : ''}</h3>
+            <div class="small">${SLOT_NAMES[it.slot]}${it.setId ? ` · ${SETS[it.setId].name}` : ''}</div>
+            <span class="tag${gradeTag}">${it.grade}</span>
+          </div>
+        </div>
+        <div class="card row spread item-compare"><span>전투력 비교</span><b>${equipped ? '✓ 현재 장착 중' : cur ? `${ITEMS[cur.defId].name}${cur.plus ? ` +${cur.plus}` : ''} 대비` : '비교 장착품 없음'}</b></div>
+        <div class="pstats">
+          ${row('공격력', st.atk, st.atk - curSt.atk)}
+          ${row('방어력', st.def, st.def - curSt.def)}
+          ${row('HP', st.hp, st.hp - curSt.hp)}
+          <span class="sep"></span>
+          ${row('전투력', score, score - curScore)}
+          ${row('잠재(강화 제외)', pot, pot - curPot)}
+          <span class="lab">강화 비용</span><span class="val" style="grid-column:2/4">${maxed ? '최대 강화' : `${fmt(cost.gold)}G · 정수 ${fmt(cost.essence)}`}</span>
+        </div>
+        <div class="pnote">${optText} · <b>${setText}</b></div>
+        ${this.inBattle ? '<div class="battleNotice">전투 중 — 장비 변경은 즉시 전투 수치에 반영된다.</div>' : ''}
+        ${(it.tier ?? 0) >= 4 ? `<button type="button" class="btn refineBtn" id="detailRefine">옵션 재련 (골드 ${refineCost(it.tier!).gold.toLocaleString()}·정수 ${refineCost(it.tier!).essence})</button>` : ''}
       </div>
-      <div class="pnote">${optText} · <b>${setText}</b></div>
-      ${this.inBattle ? '<div class="battleNotice">전투 중 — 장비 변경은 즉시 전투 수치에 반영된다.</div>' : ''}
-      <div class="pbtns">
-        <button id="detailEnhance" ${maxed || lack ? 'disabled' : ''}>${maxed ? '최대 강화' : lack ? '강화 · 부족' : '강화'}</button>
-        <button class="gold" id="detailEquip" ${equipped ? 'disabled' : ''}>${equipped ? '장착 중' : '장착'}</button>
-        <button id="detailDecompose" ${equipped ? 'disabled' : ''}>${equipped ? '분해 불가' : `분해 (+${yieldEssence})`}</button>
+      <div class="foot">
+        <button type="button" class="btn" id="detailEnhance" ${maxed || lack ? 'disabled' : ''}>${maxed ? '최대 강화' : lack ? '강화 · 부족' : '강화'}</button>
+        <button type="button" class="btn primary" id="detailEquip" ${equipped ? 'disabled' : ''}>${equipped ? '장착 중' : '장착'}</button>
+        <button type="button" class="btn" id="detailDecompose" ${equipped ? 'disabled' : ''}>${equipped ? '분해 불가' : `분해 (+${yieldEssence})`}</button>
       </div>
-      ${(it.tier ?? 0) >= 4 ? `<div class="pbtns" style="grid-template-columns:1fr"><button id="detailRefine">옵션 재련 (골드 ${refineCost(it.tier!).gold.toLocaleString()}·정수 ${refineCost(it.tier!).essence})</button></div>` : ''}
-    </div>`;
+    </section>`;
     sheet.classList.add('open');
+    this.bagPopup = 'item';
     this.fitItemSheetToBagRow();
     sheet.onclick = (e) => { if (e.target === sheet) this.closeBagPopup(); };
     $('itemSheetClose').onclick = () => this.closeBagPopup();
@@ -4988,6 +5051,96 @@ class GameScene extends Phaser.Scene {
     const de = document.getElementById('detailDecompose'); if (de) de.onclick = () => this.decomposeItem(uid);
     const rf = document.getElementById('detailRefine'); if (rf) rf.onclick = () => this.refineItem(uid);
   }
+  // 2-A: 세트 자세히 = 승인 468b2222 .pop.set-pop 팝업
+  showSetPopup(): void {
+    const counts = this.setCounts();
+    const entries = Object.entries(counts).filter(([id]) => !!SETS[id]).sort((a, b) => b[1] - a[1]);
+    const active = entries.filter(([, n]) => n >= 2).length;
+    const cards = entries.map(([id, n]) => `
+      <div class="card set-card">
+        <div class="set-heading"><b>${SETS[id].name}</b><span class="set-count">${n}개 장착</span></div>
+        <div class="set-effect ${n >= 2 ? 'on' : ''}"><b>2세트</b><span>${SETS[id].two}</span><small>${n >= 2 ? '적용' : '미적용'}</small></div>
+        <div class="set-effect ${n >= 4 ? 'on' : ''}"><b>4세트</b><span>${SETS[id].four}</span><small>${n >= 4 ? '적용' : '미적용'}</small></div>
+      </div>`).join('');
+    const sheet = $('itemSheet');
+    sheet.innerHTML = `
+    <section class="pop set-pop" role="dialog" aria-modal="true" aria-label="세트 자세히">
+      <div class="mhead"><h2>세트 자세히</h2><button type="button" class="close" id="setPopClose" aria-label="닫기"><span>×</span></button></div>
+      <div class="pop-body">
+        <div class="set-summary row spread"><b>장착 세트 ${entries.length}종</b><span class="tag${active ? ' green' : ''}">효과 적용 ${active}종</span></div>
+        <div class="set-list" aria-label="장착 세트별 효과">${cards || '<div class="card small">현재 장착 중인 세트가 없습니다.</div>'}</div>
+      </div>
+      <div class="foot"><button type="button" class="btn primary" id="setPopCloseFoot">닫기</button></div>
+    </section>`;
+    sheet.classList.add('open');
+    this.bagPopup = 'set';
+    this.fitItemSheetToBagRow();
+    sheet.onclick = (e) => { if (e.target === sheet) this.closeBagPopup(); };
+    $('setPopClose').onclick = () => this.closeBagPopup();
+    $('setPopCloseFoot').onclick = () => this.closeBagPopup();
+  }
+  // 3-A: 잉여 일괄 분해 = 승인 468b2222 .pop.bulk-pop 팝업 (전체 화면 덮음 + 중복 실행 가드)
+  bulkSurplus(): { surplus: ItemInst[]; fee: number; gain: number } {
+    const equippedUids = new Set(Object.values(this.save.equipped));
+    const surplus = this.save.items.filter(i => !equippedUids.has(i.uid) && i.plus === 0);
+    const fee = surplus.length * 1000;
+    const gain = surplus.reduce((a, i) => a + decomposeYield(ITEMS[i.defId].grade, i.plus), 0);
+    return { surplus, fee, gain };
+  }
+  showBulkPopup(): void {
+    const { surplus, fee, gain } = this.bulkSurplus();
+    if (!surplus.length) { this.toast('분해할 잉여 장비(+0, 미장착)가 없다'); return; }
+    const shortGold = this.save.gold < fee;
+    const groups = new Map<string, number>();
+    for (const i of surplus) groups.set(i.defId, (groups.get(i.defId) ?? 0) + 1);
+    const list = [...groups.entries()].map(([defId, count]) => {
+      const it = ITEMS[defId];
+      const frame = GRADE_B_FRAME[it.grade] ?? 'slate';
+      const icon = ITEM_B_ICON[defId];
+      return `<div class="bulk-item" data-count="${count}"><span class="bulk-icon" style="background-image:url('${bBagFrameUrl(frame)}')">${icon ? `<img class="${defId === 'staff1' ? 'bAssetIcon--staff' : defId === 'bow1' ? 'bAssetIcon--bow' : ''}" data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">` : ''}</span><span class="bulk-name">${it.name}</span><b>×${count.toLocaleString()}</b></div>`;
+    }).join('');
+    const sheet = $('itemSheet');
+    sheet.innerHTML = `
+    <section class="pop bulk-pop" role="dialog" aria-modal="true" aria-label="잉여 일괄 분해">
+      <div class="mhead"><h2>잉여 일괄 분해</h2><button type="button" class="close" id="bulkClose" aria-label="닫기"><span>×</span></button></div>
+      <div class="pop-body">
+        <div class="bulk-summary">
+          <div class="row spread"><b>분해 대상 <small class="bulk-note">+0 · 미장착</small></b><strong>${surplus.length.toLocaleString()}개 <small>· ${groups.size}종</small></strong></div>
+          <div class="row spread bulk-fee"><span>수수료 골드</span><b>-${fee.toLocaleString()}</b></div>
+          <div class="row spread bulk-fee"><span>룬 정수</span><b>+${gain.toLocaleString()}</b></div>
+          ${shortGold ? '<div class="row spread bulk-short">골드가 부족합니다</div>' : ''}
+        </div>
+        <div class="bulk-list" aria-label="분해 대상별 수량">${list}</div>
+      </div>
+      <div class="foot"><button type="button" class="btn" id="bulkNo">취소</button><button type="button" class="btn primary" id="bulkYes" ${shortGold ? 'disabled' : ''}>분해 확인</button></div>
+    </section>`;
+    sheet.classList.add('open');
+    this.bagPopup = 'bulk';
+    sheet.style.bottom = '0px';
+    let applied = false;
+    sheet.onclick = (e) => { if (e.target === sheet && !applied) this.closeBagPopup(); };
+    $('bulkClose').onclick = () => { if (!applied) this.closeBagPopup(); };
+    $('bulkNo').onclick = () => { if (!applied) this.closeBagPopup(); };
+    const yes = $('bulkYes') as HTMLButtonElement;
+    yes.onclick = () => {
+      if (applied) return;
+      const cur = this.bulkSurplus();
+      if (!cur.surplus.length) { applied = true; this.closeBagPopup(); return; }
+      if (this.save.gold < cur.fee) { this.toast(`분해 수수료 골드 ${cur.fee.toLocaleString()} 필요`); return; }
+      applied = true;
+      const ids = new Set(cur.surplus.map(i => i.uid));
+      this.save.gold -= cur.fee; this.save.essence += cur.gain;
+      this.save.items = this.save.items.filter(i => !ids.has(i.uid));
+      if (this.selectedItemUid && ids.has(this.selectedItemUid)) this.selectedItemUid = null;
+      sfx.coin(); this.persist(); this.refreshHud();
+      this.closeBagPopup();
+      this.showBagPanel();
+      this.toast(`잉여 ${cur.surplus.length}개 분해 · 정수 +${cur.gain} · 수수료 골드 -${cur.fee.toLocaleString()}`);
+    };
+  }
+  // Stage 3 (ROADMAP 03): 가방 = 승인 468b2222 bag-modal DOM/CSS
+  // (공통 mhead + chip + .bag-filter.bagChips2 + .bag-grid>.bag-cell>.slot + .foot 3버튼).
+  // 기존 G1·V2 기능(필터·정렬·선택 상세·자동 장착·잉여 일괄 분해·세트 자세히·물약) 유지.
   showBagPanel(resetScroll = false): void {
     this.setNavActive('bag');
     const prevWrap = document.getElementById('bagGridWrap');
@@ -4999,8 +5152,6 @@ class GameScene extends Phaser.Scene {
     const setSummary = activeSets.length
       ? activeSets.map(([id, n]) => `${SETS[id].name} ${n}개 보너스 적용 중`).join(' · ')
       : '활성 세트 없음 (같은 세트 2개부터 보너스)';
-    const setDetail = setEntries.map(([id, n]) =>
-      `${SETS[id].name} ${n}개 — ${n >= 4 ? `${SETS[id].two}, ${SETS[id].four}` : n >= 2 ? SETS[id].two : '2개부터 보너스'}`).join('<br>');
     const items = this.save.items.filter(inst => this.bagFilter === 'all' || ITEMS[inst.defId].slot === this.bagFilter)
       .sort((a, b) => {
         const gradeRank: Record<string, number> = { '일반': 0, '희귀': 1, '영웅': 2, '전설': 3, '신화': 4, '초월': 5 };
@@ -5017,15 +5168,13 @@ class GameScene extends Phaser.Scene {
     const potionCells = potionList.map(c => {
           const locked = this.save.level < c.unlockLevel;
           const count = this.potionCount(c.id);
-          return `<button class="invCell potionInv ${locked ? 'isLocked' : ''}" data-potion-cell="${c.id}"
-            style="--pc:${c.color}" aria-label="${c.name} ${count}개 보유${locked ? `, Lv.${c.unlockLevel} 해금` : ', 눌러서 사용·구매'}">
-            ${locked ? `<span class="eqBadge lockBadge" aria-hidden="true"><img src="${bHudIconUrl('lock')}" alt=""></span>` : ''}
-            <span class="itemIc">${this.bPotionArt(c.id)}</span>
-            <i class="plusBadge countBadge">${locked ? `Lv.${c.unlockLevel}` : `×${count}`}</i>
-            <span class="nm">${c.name}</span>
+          return `<button type="button" class="bag-cell potionCell${locked ? ' isLocked' : ''}" data-potion-cell="${c.id}"
+            aria-label="${c.name} ${count}개 보유${locked ? `, Lv.${c.unlockLevel} 해금` : ', 눌러서 사용·구매'}">
+            <span class="slot" style="--frame:url('${bBagFrameUrl(this.potionFrame(c.id))}')"><img src="${bPotionIconUrl(c.id)}" alt="" draggable="false"><span class="slotbadge">${locked ? `Lv.${c.unlockLevel}` : `×${count}`}</span></span>
+            <span>${c.name}</span>
           </button>`;
         }).join('');
-    const cells = items.length ? items.map(inst => {
+    const cells = items.map(inst => {
       const it = ITEMS[inst.defId];
       const st = this.instStats(inst);
       const equipped = this.save.equipped[it.slot] === inst.uid;
@@ -5033,14 +5182,24 @@ class GameScene extends Phaser.Scene {
       const curSt = cur ? this.instStats(cur) : { atk: 0, def: 0, hp: 0 };
       const delta = Math.round(potentialScore(st.atk, st.def, st.hp, inst.plus, it.grade)
         - (cur ? potentialScore(curSt.atk, curSt.def, curSt.hp, cur.plus, ITEMS[cur.defId].grade) : 0));
-      return `<button class="invCell grade-${it.grade} ${equipped ? 'isEquipped' : ''} ${this.selectedItemUid === inst.uid ? 'selected' : ''}"
+      const frame = GRADE_B_FRAME[it.grade] ?? 'slate';
+      const icon = ITEM_B_ICON[inst.defId];
+      const iconCls = inst.defId === 'staff1' ? ' class="bAssetIcon--staff"' : inst.defId === 'bow1' ? ' class="bAssetIcon--bow"' : '';
+      const art = icon
+        ? `<img${iconCls} data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
+        : `<span class="bAssetSvg">${this.itemIconSvg(it.slot, it.id)}</span>`;
+      const upBetter = !equipped && delta > 0;
+      // 승인 tile(): 장착 ✓ = .check(금), 텍스트 배지(+N/↑) = .slotbadge. 강화 수치(+N)가 있으면
+      // 슬롯badge 는 +N, "더 좋음 ↑"은 왼쪽 원형 배지(check up)로 유지한다.
+      const checkHtml = equipped ? '<span class="check">✓</span>' : (upBetter && inst.plus ? '<span class="check up">↑</span>' : '');
+      const badge = inst.plus ? `+${inst.plus}` : (upBetter ? '↑' : '');
+      return `<button type="button" class="bag-cell${equipped ? ' isEquipped' : ''}${this.selectedItemUid === inst.uid ? ' selected' : ''}"
         data-item="${inst.uid}" aria-label="${it.name}${inst.plus ? ` +${inst.plus}` : ''} ${it.grade} ${SLOT_NAMES[it.slot]}${equipped ? ' 장착 중' : delta > 0 ? ` 장착품보다 잠재 점수 ${delta} 높음` : ''}">
-        ${equipped ? '<span class="eqBadge" aria-hidden="true">✓</span>' : delta > 0 ? '<span class="upBadge" aria-hidden="true">↑</span>' : ''}
-        <span class="itemIc">${this.bItemArt(it.id, this.selectedItemUid === inst.uid ? 'selected_gold' : undefined)}</span>
-        ${inst.plus ? `<i class="plusBadge">+${inst.plus}</i>` : ''}
-        <span class="nm">${it.name}</span>
+        <span class="slot" style="--frame:url('${bBagFrameUrl(frame)}')">${art}${checkHtml}${badge ? `<span class="slotbadge">${badge}</span>` : ''}</span>
+        <span>${it.name}</span>
       </button>`;
-    }).join('') : (potionCells ? '' : '<p class="emptyBag">해당 종류의 장비가 없다.<br>몬스터를 처치하면 장비를 얻을 수 있다.</p>');
+    }).join('');
+    const emptyMsg = (!items.length && !potionList.length) ? '<p class="emptyBag">해당 종류의 장비가 없다.<br>몬스터를 처치하면 장비를 얻을 수 있다.</p>' : '';
     const filters: Array<[string, string]> = [['all', '전체'],
       ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string]),
       ['consumable', '물약']];
@@ -5052,75 +5211,57 @@ class GameScene extends Phaser.Scene {
       : `<img src="${bHudIconUrl(FILTER_B_ICON[id])}" alt="" draggable="false">`;
     const fmenu = this.bagFilterOpen
       ? `<div class="fmenu" id="bagFilterMenu" role="listbox" aria-label="분류">${filters.map(([id, label]) =>
-          `<button data-bag-filter="${id}" role="option" aria-selected="${this.bagFilter === id}" class="${this.bagFilter === id ? 'sel' : ''}">${filterIcon(id)}${label}${this.bagFilter === id ? '<span class="chk">✓</span>' : ''}</button>`).join('')}</div>`
+          `<button type="button" data-bag-filter="${id}" role="option" aria-selected="${this.bagFilter === id}" class="${this.bagFilter === id ? 'sel' : ''}">${filterIcon(id)}${label}${this.bagFilter === id ? '<span class="chk">✓</span>' : ''}</button>`).join('')}</div>`
       : '';
-    this.showModal('가방 · 장비', `
-      <div class="bag2">
+    const totalPotions = CONSUMABLES.reduce((a, c) => a + this.potionCount(c.id), 0);
+    this.showModal('가방', `
       ${this.battleNoticeHtml()}
-      <div class="bag2Head"><span class="bag2Title"><img src="${bHudIconUrl('nav_bag')}" alt="" draggable="false">가방</span>
-        <span class="bag2Count">장비 <b>${this.save.items.length}</b> · 물약 <b>${CONSUMABLES.reduce((a, c) => a + this.potionCount(c.id), 0)}</b></span>
-        <button class="bagX" id="bagCloseBtn" aria-label="가방 닫기"><span>✕</span></button></div>
-      <div class="bagChips2">
-        <button class="bagChip2" id="bagFilterBtn" aria-haspopup="listbox" aria-expanded="${this.bagFilterOpen}" aria-label="분류 선택, 현재 ${curFilter[1]}">${filterIcon(curFilter[0])}<span>${curFilter[1]}</span><span class="caret">▾</span></button>
-        <button class="bagChip2" id="bagSortBtn" aria-label="정렬 변경, 현재 ${curSort[1]}"><span>${curSort[1]}</span><span class="caret">⇅</span></button>
+      <div class="bag-filter bagChips2">
+        <button type="button" class="btn filter bagChip2" id="bagFilterBtn" aria-haspopup="listbox" aria-expanded="${this.bagFilterOpen}" aria-label="분류 선택, 현재 ${curFilter[1]}">${filterIcon(curFilter[0])}<span>${curFilter[1]}</span><span class="caret">▾</span></button>
+        <button type="button" class="btn bagChip2" id="bagSortBtn" aria-label="정렬 변경, 현재 ${curSort[1]}"><span>${curSort[1]}</span><span class="caret">⇅</span></button>
         ${fmenu}
       </div>
-      <div class="bagGridWrap" id="bagGridWrap" aria-label="아이템 목록 스크롤 영역">
-        <div class="invGrid">${potionCells}${cells}${`<div class="invCell invEmpty" aria-hidden="true"><span class="itemIc">${this.bEmptyArt()}</span><span class="nm"></span></div>`.repeat(Math.max(0, 25 - items.length - potionList.length))}</div>
-      </div>
-      <div class="bagAutoRow">
-        <button class="gold" id="autoEquipBtn" aria-label="자동 장착 (잠재 점수 기준)">자동 장착</button>
-        <button id="autoDecomposeBtn">잉여 일괄 분해</button>
-        <button id="setToggle" aria-label="세트 ${setSummary}">${this.bagSetOpen ? '세트 접기' : '세트 자세히'}</button>
-      </div>
-      ${this.bagSetOpen ? `<div class="setDetail">세트: ${setSummary} · 골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence.toLocaleString()}${setDetail ? `<br>${setDetail}` : ''}</div>` : ''}
-      </div>`);
-    $('modalHead').style.display = 'none';
-    $('bagCloseBtn').onclick = () => this.hideModal();
+      <div class="bag-grid" id="bagGridWrap" aria-label="아이템 목록 스크롤 영역">${potionCells}${cells}${emptyMsg}</div>`);
+    const modal = $('modal');
+    modal.classList.add('bag-modal');
+    const headChip = document.getElementById('modalHeadChip');
+    if (headChip) { headChip.textContent = `장비 ${this.save.items.length} · 물약 ${totalPotions}`; headChip.hidden = false; }
+    const foot = document.getElementById('modalFoot');
+    if (foot) {
+      foot.innerHTML = `
+        <button type="button" class="btn primary" id="autoEquipBtn" aria-label="자동 장착 (잠재 점수 기준)">자동 장착</button>
+        <button type="button" class="btn" id="autoDecomposeBtn">잉여 일괄 분해</button>
+        <button type="button" class="btn" id="setToggle" aria-label="세트 ${setSummary}">세트 자세히</button>`;
+      foot.hidden = false;
+    }
     const wrap = document.getElementById('bagGridWrap');
     if (wrap) wrap.scrollTop = this.bagScroll;
+    const bulkOpen = () => this.bagPopup === 'bulk';
     document.querySelectorAll('[data-potion-cell]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.showPotionDetail((b as HTMLElement).dataset.potionCell!);
+      (b as HTMLButtonElement).onclick = () => { if (bulkOpen()) return; this.showPotionDetail((b as HTMLElement).dataset.potionCell!); };
     });
     document.querySelectorAll('[data-item]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.showItemDetail((b as HTMLElement).dataset.item!);
+      (b as HTMLButtonElement).onclick = () => { if (bulkOpen()) return; this.showItemDetail((b as HTMLElement).dataset.item!); };
     });
-    $('bagFilterBtn').onclick = (e) => { e.stopPropagation(); this.bagFilterOpen = !this.bagFilterOpen; this.showBagPanel(); };
+    $('bagFilterBtn').onclick = (e) => { if (bulkOpen()) return; e.stopPropagation(); this.bagFilterOpen = !this.bagFilterOpen; this.showBagPanel(); };
     document.querySelectorAll('[data-bag-filter]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
+        if (bulkOpen()) return;
         this.bagFilter = (b as HTMLElement).dataset.bagFilter!;
         this.bagFilterOpen = false; this.hideItemSheet(); this.selectedItemUid = null;
         this.showBagPanel(true);
       };
     });
     $('bagSortBtn').onclick = () => {
+      if (bulkOpen()) return;
       const i = sorts.findIndex(([id]) => id === this.bagSort);
       this.bagSort = sorts[(i + 1) % sorts.length][0];
+      this.bagFilterOpen = false;
       this.showBagPanel(true);
     };
-    $('autoEquipBtn').onclick = () => { this.closeBagPopup(); this.autoEquipBest(); };
-    $('autoDecomposeBtn').onclick = () => {
-      this.closeBagPopup();
-      const equippedUids = new Set(Object.values(this.save.equipped));
-      const surplus = this.save.items.filter(i => !equippedUids.has(i.uid) && i.plus === 0);
-      if (!surplus.length) { this.toast('분해할 잉여 장비(+0, 미장착)가 없다'); return; }
-      const fee = surplus.length * 1000;
-      const gain = surplus.reduce((a, i) => a + decomposeYield(ITEMS[i.defId].grade, i.plus), 0);
-      this.bagConfirm('잉여 장비 일괄 분해',
-        `<div>+0 미장착 장비 ${surplus.length}개 분해</div><div>수수료 골드 -${fee.toLocaleString()} (개당 1,000)</div><div>룬 정수 +${gain.toLocaleString()}</div>${this.save.gold < fee ? '<div>골드가 부족합니다.</div>' : ''}`,
-        () => {
-          if (this.save.gold < fee) { this.toast(`분해 수수료 골드 ${fee.toLocaleString()} 필요`); return; }
-          const ids = new Set(surplus.map(i => i.uid));
-          const alive = this.save.items.filter(i => ids.has(i.uid));
-          if (!alive.length) return;
-          this.save.gold -= fee; this.save.essence += gain;
-          this.save.items = this.save.items.filter(i => !ids.has(i.uid));
-          if (this.selectedItemUid && ids.has(this.selectedItemUid)) { this.selectedItemUid = null; this.hideItemSheet(); }
-          sfx.coin(); this.persist(); this.refreshHud(); this.showBagPanel();
-          this.toast(`잉여 ${alive.length}개 분해 · 정수 +${gain} · 수수료 골드 -${fee.toLocaleString()}`);
-        });
-    };
-    $('setToggle').onclick = () => { this.closeBagPopup(); this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
+    $('autoEquipBtn').onclick = () => { if (bulkOpen()) return; this.closeBagPopup(); this.autoEquipBest(); };
+    $('autoDecomposeBtn').onclick = () => { if (bulkOpen()) return; this.closeBagPopup(); this.showBulkPopup(); };
+    $('setToggle').onclick = () => { if (bulkOpen()) return; this.closeBagPopup(); this.showSetPopup(); };
   }
   showPartyPanel(): void {
     this.setNavActive('party');

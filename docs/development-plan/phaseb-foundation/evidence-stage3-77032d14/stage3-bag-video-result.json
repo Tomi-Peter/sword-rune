@@ -1,0 +1,80 @@
+{
+ "s0_empty": {
+  "items": 0,
+  "gold": 30,
+  "essence": 10,
+  "equipped": 0
+ },
+ "s1_107": {
+  "items": 107,
+  "gold": 300000,
+  "essence": 10,
+  "equipped": 0
+ },
+ "s2_filter_weapon": {
+  "cur": "무기▾",
+  "cells": 48
+ },
+ "s3_sort": "강화순⇅",
+ "s4_detail": {
+  "title": "별빛 룬검 +6",
+  "overlayOverFoot": false
+ },
+ "s5_set_from_detail": {
+  "sheet": true,
+  "itemPop": false
+ },
+ "s6_equip": {
+  "state": {
+   "items": 107,
+   "gold": 300000,
+   "essence": 10,
+   "equipped": 1
+  },
+  "btn": "장착 중"
+ },
+ "s7_bulk_text": "분해 대상 +0 · 미장착 | 16개 · 16종 | 수수료 골드 | -16,000 | 룬 정수 | +324",
+ "s7_guard": {
+  "stillBulk": true,
+  "dialog": false
+ },
+ "s7_bulk_delta": {
+  "before": {
+   "items": 107,
+   "gold": 300000,
+   "essence": 10,
+   "equipped": 1
+  },
+  "after": {
+   "items": 91,
+   "gold": 284000,
+   "essence": 334,
+   "equipped": 1
+  },
+  "dItems": 16,
+  "dGold": 16000,
+  "dEssence": 324
+ },
+ "s8_autoDialog": {
+  "dialog": true,
+  "yes": true
+ },
+ "s8_after": {
+  "items": 91,
+  "gold": 284000,
+  "essence": 334,
+  "equipped": 6
+ },
+ "s9_set": {
+  "summary": "장착 세트 4종 효과 적용 0종",
+  "cards": 4
+ },
+ "s10_potion": {
+  "items": 91,
+  "gold": 284000,
+  "essence": 334,
+  "equipped": 6
+ },
+ "s11_closed": "none",
+ "errors": []
+}
