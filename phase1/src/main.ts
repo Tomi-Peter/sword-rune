@@ -756,6 +756,9 @@ class GameScene extends Phaser.Scene {
   explored = new Set<string>();
   nearPoi: Poi | null = null;
   dialogueOpen = false;
+  dialogueSuspended = false;
+  dlgShow: (() => void) | null = null;
+  dlgShown = false;
   // battle
   inBattle = false;
   battleId = 0;
@@ -2449,17 +2452,11 @@ class GameScene extends Phaser.Scene {
     sheet.classList.add('open', 'menu-pop');
     this.bagPopup = 'attendance';
     this.syncMenuScrollRails();
+    this.syncDialogueLayer();
+    this.reanchorToast();
     const ov = sheet.querySelector('.pop-overlay') as HTMLElement | null;
     if (ov) ov.onclick = (e) => { if (e.target === ov) this.closeBagPopup(); };
     const closeBtn = document.getElementById('attPopClose'); if (closeBtn) closeBtn.onclick = () => this.closeBagPopup();
-    // 바깥(팝업 카드 밖) 탭 → 팝업 닫힘. 오버레이는 pointer-events:none 이라 아래 화면의 탭도 함께 동작한다(승인 목업과 동일한 바깥 탭 닫힘).
-    if (this._attOutsideClick) document.removeEventListener('click', this._attOutsideClick, true);
-    this._attOutsideClick = (ev: MouseEvent) => {
-      const t = ev.target as Element | null;
-      if (!t || t.closest('.pop.att-pop')) return;
-      if (this.bagPopup === 'attendance') this.hideItemSheet();
-    };
-    setTimeout(() => { if (this.bagPopup === 'attendance' && this._attOutsideClick) document.addEventListener('click', this._attOutsideClick, true); }, 0);
     sheet.querySelectorAll<HTMLButtonElement>('[data-att-day]').forEach(b => {
       b.onclick = () => {
         const d = Number(b.dataset.attDay);
@@ -2499,7 +2496,7 @@ class GameScene extends Phaser.Scene {
     // QA 빌드(/qa/·QA_BUILD)에서는 자동 팝업을 건너뛴다: 자동 열림 검증은 운영 경로(루트 index.html)에서 따로 확인하고,
     // QA 게이트·고정 검증기(PR #41)는 메뉴 진입을 팝업이 가리지 않게 한다(수동 출석 버튼·수령·카운트다운은 QA에서도 동일).
     if (IS_QA) return;
-    if (document.body.classList.contains('title-on') || this.dialogueOpen || this.modalOpen()) return;
+    if (document.body.classList.contains('title-on') || this.dialogueOpen || this.modalOpen() || this.menuPopOpen()) return;
     const todayKey = kstDateKey(Date.now());
     const state = normalizeAttendance(this.save.attendance);
     if (state.lastAutoOpenDate === todayKey) return;
@@ -2662,6 +2659,7 @@ class GameScene extends Phaser.Scene {
   showToast(msg: string): void {
     this.lastToast = msg;
     const el = $('toast'); el.textContent = msg; el.style.display = 'block';
+    this.anchorToast(el);
     window.clearTimeout(this.toastTimer);
     this.toastTimer = window.setTimeout(() => {
       el.style.display = 'none'; this.lastToast = '';
@@ -2942,6 +2940,8 @@ class GameScene extends Phaser.Scene {
     modal.style.display = 'flex'; modal.classList.add('open'); // B-03 toast placement key
     body.scrollTop = prevScroll;
     if (prevScroll > 0) requestAnimationFrame(() => { body.scrollTop = prevScroll; });
+    this.syncDialogueLayer();
+    this.reanchorToast();
   }
   // X / Escape: the patch-notes panel is a child of settings, so closing
   // it returns to the settings panel; every other panel closes outright.
@@ -2979,6 +2979,8 @@ class GameScene extends Phaser.Scene {
       this.attendanceQueued = false;
       window.setTimeout(() => this.maybeOpenAttendance(), 60);
     }
+    this.syncDialogueLayer();
+    this.reanchorToast();
   }
   hideItemSheet(): void {
     if (this._attOutsideClick) { document.removeEventListener('click', this._attOutsideClick, true); this._attOutsideClick = null; }
@@ -2986,6 +2988,13 @@ class GameScene extends Phaser.Scene {
     const sheet = document.getElementById('itemSheet');
     if (sheet) { sheet.classList.remove('open', 'menu-pop'); sheet.innerHTML = ''; sheet.style.bottom = ''; }
     this.bagPopup = null;
+    this.syncDialogueLayer();
+    this.reanchorToast();
+    // QA-035/Stage 5 HOLD: 팝업 뒤에 대기하던 전투 결과는 팝업이 닫히고 메뉴도 없을 때 표시한다.
+    if (!this.modalOpen() && this.pendingResult && !this.inBattle) {
+      const pending = this.pendingResult; this.pendingResult = null;
+      if (pending.token === this.resultToken) pending.show();
+    }
   }
   // P1(가방 하단 버튼 잘림): 아이템 상세 팝업(#itemSheet)은 가방 하단 3버튼 줄(#modalFoot)을
   // 덮지 않고 그 위 영역만 덮는다 — 상세가 열려 있어도 3버튼은 항상 보이고 누를 수 있다.
@@ -3036,7 +3045,7 @@ class GameScene extends Phaser.Scene {
     const token = ++this.resultToken;
     window.setTimeout(() => {
       if (token !== this.resultToken) return; // superseded by newer state
-      if (this.inBattle || this.modalOpen()) {
+      if (this.inBattle || this.modalOpen() || this.menuPopOpen()) {
         this.pendingResult = { token, show };
         this.toast('전투 결과 대기 중 — 메뉴를 닫으면 표시된다 (보상은 이미 지급됨)');
         return;
@@ -5670,6 +5679,8 @@ class GameScene extends Phaser.Scene {
     const ov = sheet.querySelector('.pop-overlay') as HTMLElement | null;
     if (ov) ov.onclick = (e) => { if (e.target === ov) this.closeBagPopup(); };
     sheet.querySelectorAll<HTMLButtonElement>('[data-pop-close]').forEach(b => { b.onclick = () => this.closeBagPopup(); });
+    this.syncDialogueLayer();
+    this.reanchorToast();
     return sheet;
   }
   showPartyDetailPopup(id: string): void {
@@ -6012,10 +6023,11 @@ class GameScene extends Phaser.Scene {
       return `<div class="settings-row"><strong>${label}</strong><button type="button" class="btn${v ? ' navy' : ''}" id="${id}" aria-label="${label}: ${v ? 'ON' : 'OFF'}" aria-pressed="${v}">${v ? 'ON' : 'OFF'}</button></div>`;
     };
     const quality = this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음';
-    // FUNCTIONAL_PRESERVATION_DEVIATION (사용자 확인 대기): 게임 고유 `FPS 표시` 토글을 게임 환경 5번째 행으로 유지.
+    // Stage 5 HOLD: v9 디자인 요구에 따라 사용자 노출 'FPS 표시' 행을 제거한다(승인 4행 레이아웃).
+    // 내부 성능 측정 코드·세이브 showFps 필드·fpsMeter 표시 로직은 그대로 보존한다(UI 토글만 없음).
     const core = toggle('소리', 'soundToggle', 'sound') + toggle('자동사냥', 'autoHuntToggle', 'autoHunt')
       + `<div class="settings-row"><strong>그래픽 품질</strong><button type="button" class="btn navy" id="qualityToggle" aria-label="그래픽 품질: ${quality}">${quality}</button></div>`
-      + toggle('화면 흔들림', 'shakeToggle', 'shakeFx') + toggle('FPS 표시', 'fpsToggle', 'showFps');
+      + toggle('화면 흔들림', 'shakeToggle', 'shakeFx');
     // FUNCTIONAL_PRESERVATION_DEVIATION (사용자 확인 대기): 패치 내역 행의 현재 버전 표기 유지.
     const links = `<button type="button" class="settings-row settings-link" id="patchNotesOpen" aria-label="패치 내역 보기, 현재 버전 ${currentPatchVersion()}"><strong>패치 내역 <span class="settings-ver" id="patchCurrentVersion">현재 ${currentPatchVersion()}</span></strong><span class="settings-chevron" aria-hidden="true">›</span></button>`
       + `<button type="button" class="settings-row settings-link" id="installSettingsBtn"><strong>앱 설치</strong><span class="settings-chevron" aria-hidden="true">›</span></button>`
@@ -6036,9 +6048,6 @@ class GameScene extends Phaser.Scene {
     };
     $('shakeToggle').onclick = () => {
       this.save.shakeFx = !this.save.shakeFx; this.persist(); this.showSettingsPanel();
-    };
-    $('fpsToggle').onclick = () => {
-      this.save.showFps = !this.save.showFps; this.applyQuality(); this.persist(); this.showSettingsPanel();
     };
     $('saveReset').onclick = () => { if (!this.battleLocked('초기화')) this.confirmReset(); };
     $('patchNotesOpen').onclick = () => this.showPatchNotesPanel();
@@ -6085,16 +6094,57 @@ class GameScene extends Phaser.Scene {
       $('dialogue').style.display = 'block';
       ($('dlgNext') as HTMLButtonElement).textContent = i === lines.length - 1 ? '확인' : '다음';
     };
+    this.dlgShow = show; this.dlgShown = false; this.dialogueSuspended = false;
     ($('dlgNext') as HTMLButtonElement).onclick = () => {
+      if (!this.dialogueOpen) return; // Stage 5 HOLD: 완료된 대화의 재클릭으로 onDone(퀘스트 진행·보상)이 중복 실행되지 않게
       sfx.tone(560, 0.07, 'sine', 0.05);
       i++;
       if (i >= lines.length) {
         $('dialogue').style.display = 'none'; this.dialogueOpen = false;
+        this.dlgShow = null; this.dialogueSuspended = false; this.dlgShown = false;
         document.body.classList.remove('dialogue-on');
         onDone?.();
       } else show();
     };
-    show();
+    // Stage 5 HOLD 표시 우선순위: 메뉴 모달·팝업이 열려 있으면 NPC 대화는 보이기만 지연(숨김)하고 닫히면 같은 줄에서 복원한다.
+    this.syncDialogueLayer();
+  }
+  // Stage 5 HOLD: 우선순위 체인 — 확인 팝업 > 출석/방치/전투결과 > 메뉴 모달 > NPC 대화 > 필드/전투.
+  // 대화는 상태(현재 줄·onDone 콜백)를 그대로 보존한 채 표시만 지연하므로 대사·퀘스트 진행·보상 누락/중복이 없다.
+  menuPopOpen(): boolean {
+    return !!document.getElementById('itemSheet')?.classList.contains('menu-pop');
+  }
+  dialogueBlocked(): boolean {
+    const sheet = document.getElementById('itemSheet');
+    return this.modalOpen() || !!sheet?.classList.contains('open');
+  }
+  syncDialogueLayer(): void {
+    const el = $('dialogue'); if (!el || !this.dlgShow) return;
+    if (this.dialogueBlocked()) {
+      if (el.style.display !== 'none') el.style.display = 'none';
+      this.dialogueSuspended = true; this.dlgShown = false;
+      return;
+    }
+    if (this.dialogueOpen && !this.dlgShown) {
+      this.dialogueSuspended = false; this.dlgShown = true;
+      this.dlgShow();
+    }
+  }
+  // Stage 5 HOLD: 팝업(#itemSheet.menu-pop)이 열려 있으면 토스트를 팝업 헤더(제목·닫기) 아래에 띄운다.
+  anchorToast(el: HTMLElement): void {
+    const head = document.querySelector('#itemSheet.menu-pop .pop .mhead') as HTMLElement | null;
+    const r = head ? head.getBoundingClientRect() : null;
+    if (head && r && r.height > 0) {
+      el.style.setProperty('--toast-top', `${Math.round(r.bottom + 4)}px`);
+      el.classList.add('toast-under-pop');
+    } else {
+      el.classList.remove('toast-under-pop');
+      el.style.removeProperty('--toast-top');
+    }
+  }
+  reanchorToast(): void {
+    const t = $('toast');
+    if (t && t.style.display === 'block') this.anchorToast(t);
   }
   interact(poi: Poi): void {
     sfx.ensure();

@@ -1194,18 +1194,8 @@ body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:c
 .sr-ui #modal.quest-modal #modalBody>.quest-fixed>.tabs{display:flex;gap:2px;height:44px;margin:0;padding:0}
 .sr-ui #modal.quest-modal #modalBody>.quest-fixed>.tabs>.tab{min-height:44px}
 
-/* 설정: 게임 고유 FPS 표시 행 포함 5행(게임 환경) / 현재 버전 표기(패치 내역).
-   두 항목 모두 FUNCTIONAL_PRESERVATION_DEVIATION(사용자 확인 대기)이다. */
+/* 설정: FPS 표시 행 제거(Stage 5 HOLD) → 승인 4행 레이아웃 그대로. 패치 내역 현재 버전 표기는 유지(RECOMMENDED_KEEP · 확인 대기). */
 .sr-ui .settings-modal .settings-ver{font-size:10px;font-weight:700;color:var(--sr-ui-muted);margin-left:4px;white-space:nowrap}
-.sr-ui .settings-modal .settings-core:has(>.settings-row:nth-child(5)){grid-template-rows:repeat(5,minmax(var(--sr-ui-touch),1fr))}
-@media(orientation:portrait) and (max-height:620px){
-  .sr-ui .settings-modal .settings-core:has(>.settings-row:nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(var(--sr-ui-touch),1fr))}
-  .sr-ui .settings-modal .settings-core:has(>.settings-row:nth-child(5))>.settings-row:last-child{grid-column:1/-1}
-}
-@media(orientation:landscape){
-  .sr-ui .settings-modal .settings-core:has(>.settings-row:nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(var(--sr-ui-touch),1fr))}
-  .sr-ui .settings-modal .settings-core:has(>.settings-row:nth-child(5))>.settings-row:last-child{grid-column:1/-1}
-}
 
 /* 팝업(#itemSheet.menu-pop): 승인 .pop-overlay + .pop (동료 상세/강화/영입, 7일 출석, 플레이 안내).
    기존 가방 아이템 상세(#itemSheet.open:not(.menu-pop))와 분리해 전체 셸을 덮는 승인 오버레이로 만든다. */
@@ -1249,9 +1239,46 @@ body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:c
   .sr-ui #modal.quest-modal #modalBody>.quest-fixed>.goal{flex:0 1 47%}
 }
 
-/* Stage 5: 7일 출석 팝업(.att-pop)은 승인 .pop-overlay 뒤로 바깥 영역 클릭이 막히지 않게 한다.
-   (팝업 카드 .pop 은 그대로 상호작용; 바깥 탭은 아래 화면으로 전달되고 document 리스너가 팝업을 닫는다 = 승인 목업의
-   "바깥 탭으로 닫힘"과 같되, 하단 nav 등 바로 이어서 누른 동작도 한 번에 처리되게 한다.) */
-.sr-ui #itemSheet.menu-pop:has(.pop.att-pop){pointer-events:none}
-.sr-ui #itemSheet.menu-pop:has(.pop.att-pop)>.pop-overlay{pointer-events:none}
+/* Stage 5 HOLD: 팝업(.pop-overlay)은 열려 있는 동안 바깥 화면 탭을 막는다(터치 관통 0).
+   바깥 탭은 오버레이가 받아 팝업만 닫고, 아래 버튼은 눌리지 않는다. */
+.sr-ui #itemSheet.menu-pop{pointer-events:auto}
+.sr-ui #itemSheet.menu-pop>.pop-overlay{pointer-events:auto}
 .sr-ui #itemSheet.menu-pop .pop-overlay>.pop{pointer-events:auto}
+
+/* ==========================================================================
+   Stage 5 HOLD (2026-12-31) — 미세 스크롤 0px · 팝업/토스트 우선순위 · FPS 표시 행 제거.
+   승인 규칙 값은 그대로 두고 HOLD 결함 수정에 필요한 것만 이 블록에 둔다.
+   ========================================================================== */
+/* 표시 우선순위: 메뉴 모달(#modal z7) > NPC 대화(#dialogue). 모달·팝업이 열려 있으면 JS(syncDialogueLayer)가
+   대화를 숨겼다가 닫을 때 같은 줄에서 복원한다. 필드 HUD(z4~5) 위, 모달 아래. */
+.sr-ui #dialogue{z-index:6}
+/* 토스트: Stage 5 모달이 열려 있을 때 헤더(제목·출석·닫기) 아래 본문 상단에 띄운다(Stage 4 3화면 규칙과 동일). */
+body:has(#modal.open:is(.challenge-modal,.party-modal,.quest-modal,.settings-modal)) #toast{top:calc(var(--modal-top, 95px) + 54px + env(safe-area-inset-top)) !important}
+/* 팝업(#itemSheet.menu-pop)이 열려 있으면 JS가 계산한 팝업 헤더 아래(--toast-top)에 띄운다. */
+body:has(#modal.open) #toast.toast-under-pop,body #toast.toast-under-pop{top:var(--toast-top,112px) !important;bottom:auto !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;z-index:90 !important;max-width:min(86vw,340px)}
+
+/* 미세 스크롤 제거: 콘텐츠가 실제로 넘치지 않는 화면은 scrollHeight <= clientHeight(0px)로 맞춘다. */
+/* 도전: 320×568 해금 상태(주간 레이드 설명 4줄)에서 카드 내용이 3px 넘치던 문제 — 340px 이하에서만 문구 줄높이를 압축. */
+@media (max-width:340px) and (orientation:portrait){
+  .sr-ui .challenge-modal .challenge-copy{gap:2px}
+  .sr-ui .challenge-modal .challenge-heading h3{line-height:15px}
+  .sr-ui .challenge-modal .challenge-copy .small{line-height:13px}
+}
+/* 동료: 320×568·360×674·844×390 에서 목록 최소 행 높이(64/89/48px) 때문에 2/9/6px 넘치던 것을 행 분배(1fr)로 맞춘다. */
+@media (orientation:portrait) and (max-height:700px){
+  .sr-ui .party-modal .companion-list{flex:1 1 0;grid-template-rows:repeat(3,minmax(0,1fr))}
+  .sr-ui .party-modal .companion-list .party-companion{min-height:0}
+}
+@media (orientation:landscape){
+  .sr-ui .party-modal .companion-list{grid-template-rows:repeat(3,minmax(0,1fr))}
+  .sr-ui .party-modal .companion-list .party-companion{min-height:0}
+}
+/* 설정: FPS 표시 행 제거(승인 4행) 후에도 320×568 에서 3px 넘치던 승인 시안 자체의 잔여 미세 스크롤 — 그룹 간격만 3→2px. */
+@media (orientation:portrait) and (max-height:620px){
+  .sr-ui .settings-modal>.body{gap:3px}
+  .sr-ui .settings-modal .settings-group{gap:2px}
+}
+/* 출석(가로, 높이 391px 이상): 412×915 회전(915×412)에서 3px 만 넘치던 잔여 미세 스크롤 — 목록 간격 4→3px. 844×390(높이 390)은 승인 기준 그대로. */
+@media (orientation:landscape) and (min-height:391px){
+  .sr-ui .att-pop .pop-body{gap:3px}
+}
