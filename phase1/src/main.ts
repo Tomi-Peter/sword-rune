@@ -810,7 +810,8 @@ class GameScene extends Phaser.Scene {
   classDetail: 'preset' | 'spec' | null = null;
   panelScroll = 0;
   bagSetOpen = false; bagFilterOpen = false; bagScroll = 0; potionCooldownUntil = 0;
-  bagPopup: 'item' | 'potion' | 'set' | 'bulk' | null = null;
+  bagPopup: 'item' | 'potion' | 'set' | 'bulk' | 'attendance' | 'party-detail' | 'party-enhance' | 'party-recruit' | 'play-help' | null = null;
+  _attOutsideClick: ((ev: MouseEvent) => void) | null = null;
   // Stage 4 Final(c89592b9 `footer.remove()`): 캐릭터 모달은 #modalFoot 를 DOM 에서 떼어내고,
   // 다른 모달(직업·스킬·가방·확인 등)을 열 때 #modalBody 뒤 원래 자리에 다시 붙인다.
   modalFootRef: HTMLElement | null = null;
@@ -828,7 +829,7 @@ class GameScene extends Phaser.Scene {
   // is still unclaimed queues behind it instead of overwriting it.
   deferredOfflineMs = 0; deferredOfflineToken = 0;
   offlineSettlementOpen = false;
-  attendanceTimer = 0; attendanceQueued = false;
+  attendanceTimer = 0; attendanceQueued = false; attNotice = ''; attReceipt = ''; attPackTried = false;
   // Patch notes are an independent panel opened from settings; closing
   // it (X/Escape) returns to settings instead of closing the menu.
   patchNotesOpen = false;
@@ -2144,6 +2145,7 @@ class GameScene extends Phaser.Scene {
       if (this.openNav === 'hero' && this.heroTab === 'skill') this.layoutHeroSkillTree();
       else if (this.openNav === 'hero' && this.heroTab === 'stats'
         && $('modal').classList.contains('open') && $('modal').classList.contains('character-modal')) this.showHeroPanel();
+      if ($('modal').classList.contains('open')) this.syncMenuScrollRails();
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { this.hiddenAt = Date.now(); this.persist(); return; }
@@ -2406,51 +2408,97 @@ class GameScene extends Phaser.Scene {
     return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
   }
   showAttendancePanel(): void {
+    // 승인 .att-pop 아이콘(물약)은 core 팩(potion:*)에서 온다 — 아직 없으면 한 번만 로드 후 다시 그린다.
+    if (!bAssetData('potion:hpPotion') && !this.attPackTried) {
+      this.attPackTried = true;
+      void loadBAssetPack('core').then(ok => { if (ok && this.bagPopup === 'attendance') this.showAttendancePanel(); });
+    }
     const state = normalizeAttendance(this.save.attendance);
     const nextDay = this.attendanceClaimableDay();
     // After Day 7 claimed, the next cycle starts unclaimed (progress 0/7).
     const claimedUpTo = nextDay === 1 && state.day >= 7 ? 0 : state.day;
-    const cell = (day: number) => {
-      const claimed = day <= claimedUpTo;
-      const claimable = day === nextDay;
-      const cls = claimed ? 'claimed' : claimable ? 'claimable' : 'locked';
-      const mark = claimed ? '수령 완료 ✓' : claimable ? '오늘 받기 가능' : '잠김';
-      return `<div class="attCell ${cls}" data-att-day="${day}"><span class="attDay">Day ${day}</span>
-        <span class="attReward">${this.attendanceRewardText(day)}</span><span class="attMark">${mark}</span></div>`;
+    const status = (d: number) => d <= claimedUpTo ? 'claimed' : d === nextDay ? 'claimable' : 'locked';
+    const mark = (d: number) => status(d) === 'claimed' ? '✓ 받음' : status(d) === 'claimable' ? '오늘 받기' : '대기';
+    const info = (d: number) => {
+      const r = ATTENDANCE_REWARDS[d - 1];
+      // 출석 보상 표시 라벨: 승인 시안 문구('상급 물약') — 지급 아이템 자체는 hpPotionL(상급 체력 물약) 그대로.
+      const potName = r.consumableId === 'hpPotionL' ? '상급 물약' : (r.consumableId ? (consumableById(r.consumableId)?.name ?? r.consumableId) : '');
+      const pot = r.consumableId ? `<span>${potName} ×${r.consumableQty}</span>` : '';
+      return `<span>${r.gold.toLocaleString()}G · 정수 ${r.essence.toLocaleString()}</span>${pot}`;
     };
-    const wide = `<div class="attCell attWide ${7 <= claimedUpTo ? 'claimed' : nextDay === 7 ? 'claimable' : 'locked'}" data-att-day="7">
-      <span class="attDay">Day 7 · 주간 보상</span><span class="attReward">${this.attendanceRewardText(7)}</span>
-      <span class="attMark">${7 <= claimedUpTo ? '수령 완료 ✓' : nextDay === 7 ? '오늘 받기 가능' : '잠김'}</span></div>`;
-    this.showModal('매일 출석', `
-      <p class="attHead">7일 누적 출석 · ${claimedUpTo}/7일 · ${state.cycle}주차</p>
-      <div class="attGrid">${[1, 2, 3, 4, 5, 6].map(cell).join('')}</div>
-      ${wide}
-      <p class="attRule">하루를 빠져도 리셋되지 않는다 · 매일 00:00(KST) 초기화</p>
-      <div class="attFooter"><button class="bigBtn attClaim" id="attClaimBtn" ${nextDay ? '' : 'disabled'}>${
-        nextDay ? `Day ${nextDay} 보상 받기` : `다음 출석까지 ${this.attendanceCountdownText()}`}</button></div>`);
-    const btn = document.getElementById('attClaimBtn') as HTMLButtonElement | null;
-    if (btn && nextDay) btn.onclick = () => {
-      btn.disabled = true; // duplicate-click guard; claim re-checks the date
-      const goldBefore = this.save.gold;
-      if (this.claimAttendanceReward()) {
-        sfx.coin();
-        this.toast(`출석 보상 수령! 골드 +${(this.save.gold - goldBefore).toLocaleString()}`);
-      }
-      this.showAttendancePanel(); // re-render: claimed mark + countdown button
+    const icon = (d: number) => {
+      const r = ATTENDANCE_REWARDS[d - 1];
+      return r.consumableId ? bPotionIconUrl(r.consumableId) : d === 3 ? bHudIconUrl('essence_gem') : bHudIconUrl('gold_coin');
     };
+    const money = (src: string, n: number) => `<span class="money"><img src="${src}" alt="" draggable="false"><span>${n.toLocaleString()}</span></span>`;
+    const cell = (d: number) => `<button type="button" class="card att-cell ${status(d)}" data-att-day="${d}" aria-label="Day ${d} · ${mark(d)}"><b class="att-day">DAY ${d}</b><span class="att-icon"><img src="${icon(d)}" alt="" draggable="false"></span><span class="att-value">${info(d)}</span><span class="att-state">${mark(d)}</span></button>`;
+    const segments = Array.from({ length: 7 }, (_, i) => `<i class="${i < claimedUpTo ? 'on' : ''}"></i>`).join('');
+    const notice = this.attNotice ? `<p class="att-receipt att-notice" role="status">${this.attNotice}</p>`
+      : this.attReceipt ? `<p class="att-receipt" role="status">${this.attReceipt}</p>` : '';
+    const body = `<div class="card att-progress"><div class="row spread"><strong>누적 ${state.day} / 7일 · ${state.cycle}주차</strong><span class="tiny">${state.day === 7 ? '주기 완료' : `${7 - state.day}일 남음`}</span></div><div class="att-segments" aria-label="${state.day}/7">${segments}</div></div>`
+      + `<div class="att-grid">${[1, 2, 3, 4, 5, 6].map(cell).join('')}</div>`
+      + `<button type="button" class="att-wide ${status(7)}" data-att-day="7" aria-label="Day 7 · ${mark(7)}"><span class="att-icon"><img src="${propChestMoon}" alt="" draggable="false"></span><span><b class="att-day">DAY 7 · 룬 보급 상자</b><span class="att-value">${info(7)}</span></span><span class="att-state">${mark(7)}</span></button>`
+      + `<p class="att-rule">하루 빠져도 이어서 받아요 · 매일 00:00(KST) 초기화</p>${notice}`;
+    const foot = nextDay
+      ? `<button type="button" class="btn primary" id="attClaimBtn">Day ${nextDay} 보상 받기</button>`
+      : `<div class="att-countdown" id="attCountdown" role="timer" aria-live="off">다음 출석까지 ${this.attendanceCountdownText()}</div>`;
+    const overlay = `<div class="pop-overlay" role="dialog" aria-modal="true" aria-label="7일 출석"><section class="pop att-pop"><div class="mhead"><h2>7일 출석</h2><div class="att-currency">${money(bHudIconUrl('gold_coin'), this.save.gold)}${money(bHudIconUrl('essence_gem'), Math.floor(this.save.essence))}</div><button type="button" class="close" id="attPopClose" aria-label="닫기"><span>×</span></button></div><div class="pop-body">${body}</div><div class="foot">${foot}</div></section></div>`;
+    const sheet = $('itemSheet');
+    this.attNotice = '';
+    sheet.innerHTML = overlay;
+    sheet.classList.add('open', 'menu-pop');
+    this.bagPopup = 'attendance';
+    this.syncMenuScrollRails();
+    const ov = sheet.querySelector('.pop-overlay') as HTMLElement | null;
+    if (ov) ov.onclick = (e) => { if (e.target === ov) this.closeBagPopup(); };
+    const closeBtn = document.getElementById('attPopClose'); if (closeBtn) closeBtn.onclick = () => this.closeBagPopup();
+    // 바깥(팝업 카드 밖) 탭 → 팝업 닫힘. 오버레이는 pointer-events:none 이라 아래 화면의 탭도 함께 동작한다(승인 목업과 동일한 바깥 탭 닫힘).
+    if (this._attOutsideClick) document.removeEventListener('click', this._attOutsideClick, true);
+    this._attOutsideClick = (ev: MouseEvent) => {
+      const t = ev.target as Element | null;
+      if (!t || t.closest('.pop.att-pop')) return;
+      if (this.bagPopup === 'attendance') this.hideItemSheet();
+    };
+    setTimeout(() => { if (this.bagPopup === 'attendance' && this._attOutsideClick) document.addEventListener('click', this._attOutsideClick, true); }, 0);
+    sheet.querySelectorAll<HTMLButtonElement>('[data-att-day]').forEach(b => {
+      b.onclick = () => {
+        const d = Number(b.dataset.attDay);
+        if (d === this.attendanceClaimableDay()) { this.claimAttendanceFromPopup(d); return; }
+        this.attReceipt = '';
+        this.attNotice = `Day ${d} · ${d <= claimedUpTo ? '이미 받은 보상입니다.' : '아직 받을 수 없습니다.'}`;
+        this.showAttendancePanel();
+      };
+    });
+    const claimBtn = document.getElementById('attClaimBtn') as HTMLButtonElement | null;
+    if (claimBtn && nextDay) claimBtn.onclick = () => { claimBtn.disabled = true; this.claimAttendanceFromPopup(nextDay); };
     if (!nextDay) {
       this.clearAttendanceTimer();
       this.attendanceTimer = window.setInterval(() => {
-        const b = document.getElementById('attClaimBtn');
-        if (!b || !this.modalOpen()) { this.clearAttendanceTimer(); return; }
+        const el = document.getElementById('attCountdown');
+        if (!el || this.bagPopup !== 'attendance') { this.clearAttendanceTimer(); return; }
         if (this.attendanceClaimableDay()) { this.clearAttendanceTimer(); this.showAttendancePanel(); return; }
-        b.textContent = `다음 출석까지 ${this.attendanceCountdownText()}`;
+        el.textContent = `다음 출석까지 ${this.attendanceCountdownText()}`;
       }, 1000);
     }
+  }
+  claimAttendanceFromPopup(day: number): void {
+    const goldBefore = this.save.gold;
+    if (this.claimAttendanceReward()) {
+      sfx.coin();
+      const r = ATTENDANCE_REWARDS[day - 1];
+      const pot = r.consumableId ? ` · ${consumableById(r.consumableId)?.name ?? r.consumableId} ×${r.consumableQty}` : '';
+      this.attNotice = '';
+      this.attReceipt = `+${(this.save.gold - goldBefore).toLocaleString()}G · 정수 +${r.essence.toLocaleString()}${pot}`;
+      this.toast(`출석 보상 수령! 골드 +${(this.save.gold - goldBefore).toLocaleString()}`);
+    }
+    this.showAttendancePanel();
   }
   // Auto-open once per KST day, only when claimable, behind
   // dialogue/tutorial and settlement (queued by checkIdleSettlement).
   maybeOpenAttendance(): void {
+    // QA 빌드(/qa/·QA_BUILD)에서는 자동 팝업을 건너뛴다: 자동 열림 검증은 운영 경로(루트 index.html)에서 따로 확인하고,
+    // QA 게이트·고정 검증기(PR #41)는 메뉴 진입을 팝업이 가리지 않게 한다(수동 출석 버튼·수령·카운트다운은 QA에서도 동일).
+    if (IS_QA) return;
     if (document.body.classList.contains('title-on') || this.dialogueOpen || this.modalOpen()) return;
     const todayKey = kstDateKey(Date.now());
     const state = normalizeAttendance(this.save.attendance);
@@ -2853,6 +2901,8 @@ class GameScene extends Phaser.Scene {
   showModal(title: string, html: string, kind: 'panel' | 'dialog' = 'panel'): void {
     syncShellVars();
     this.clearAttendanceTimer();
+    // Stage 5: 메뉴 팝업(#itemSheet.menu-pop: 7일 출석·동료 팝업·플레이 안내)이 떠 있을 때 모달을 열면 팝업을 먼저 닫는다.
+    if (document.getElementById('itemSheet')?.classList.contains('menu-pop')) this.hideItemSheet();
     if (!['방치 보상 정산', '오프라인 자동사냥 정산', '매일 출석'].includes(title)) this.attendanceQueued = false;
     this.offlineSettlementOpen = false; // QA-042: only the settlement dialog sets this
     if (title !== '패치 내역') this.patchNotesOpen = false;
@@ -2877,10 +2927,14 @@ class GameScene extends Phaser.Scene {
     }
     const skillSp = document.getElementById('modalSkillSp');
     if (skillSp) { skillSp.hidden = true; skillSp.innerHTML = ''; }
+    const attEntryBtn = document.getElementById('modalAttEntry') as HTMLButtonElement | null;
+    if (attEntryBtn) { attEntryBtn.hidden = true; attEntryBtn.onclick = null; }
     body.classList.remove('fit');
     const headIcon = document.getElementById('modalHeadIcon') as HTMLImageElement | null;
     if (headIcon) {
-      const iconUrl = title === '도전' ? bHudIconUrl('nav_adventure') : title === '가방' ? bHudIconUrl('nav_bag') : '';
+      const iconUrl = title === '도전' ? bHudIconUrl('nav_adventure') : title === '가방' ? bHudIconUrl('nav_bag')
+        : title === '동료 · 파티' ? bHudIconUrl('nav_companions') : title === '퀘스트' ? bHudIconUrl('nav_quests')
+        : title === '설정' || title === '패치 내역' ? bHudIconUrl('nav_settings') : '';
       if (iconUrl) { headIcon.src = iconUrl; headIcon.hidden = false; } else { headIcon.hidden = true; headIcon.removeAttribute('src'); }
     }
     body.innerHTML = html;
@@ -2927,8 +2981,10 @@ class GameScene extends Phaser.Scene {
     }
   }
   hideItemSheet(): void {
+    if (this._attOutsideClick) { document.removeEventListener('click', this._attOutsideClick, true); this._attOutsideClick = null; }
+    if (this.bagPopup === 'attendance') { this.clearAttendanceTimer(); this.attNotice = ''; this.attReceipt = ''; this.attPackTried = false; }
     const sheet = document.getElementById('itemSheet');
-    if (sheet) { sheet.classList.remove('open'); sheet.innerHTML = ''; sheet.style.bottom = ''; }
+    if (sheet) { sheet.classList.remove('open', 'menu-pop'); sheet.innerHTML = ''; sheet.style.bottom = ''; }
     this.bagPopup = null;
   }
   // P1(가방 하단 버튼 잘림): 아이템 상세 팝업(#itemSheet)은 가방 하단 3버튼 줄(#modalFoot)을
@@ -3666,7 +3722,7 @@ class GameScene extends Phaser.Scene {
     sfx.coin(); this.persist(); this.refreshHud(); this.showQuestPanel();
     this.toast(`퀘스트 보상 수령! 골드 +${quest.gold}`);
   }
-  showMapPanel(): void { this.questTab = 'travel'; this.showQuestPanel(); }
+  showMapPanel(): void { this.showTravelPanel(); }
   // ===== QA-028 / Phase 7.1-C: world map, region map, minimap =====
   // Data-driven art metadata: adding a Phase 8 region = one REGIONS entry
   // plus one MAP_ART entry; no map code changes. World map is a schematic
@@ -4102,61 +4158,96 @@ class GameScene extends Phaser.Scene {
     });
   }
 
-  showQuestPanel(): void {
-    this.setNavActive('quest');
-    const kindNames: Record<string, string> = { main: '메인', sub: '서브', explore: '탐험', daily: '일일', travel: '지역 이동' };
-    const tabs = this.tabsHtml(this.questTab, Object.entries(kindNames) as Array<[string, string]>);
-    let body = '';
-    if (this.questTab === 'travel') {
-      body = visibleWithNextLocked(REGIONS, r => this.unlocked().includes(r.id)).map(r => {
-        const unlocked = this.unlocked().includes(r.id);
-        const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
-        const levelOk = regionEntryAllowed(this.save.level, r.recommendedLevel);
-        const isCur = r.id === this.currentRegion().id;
-        return `<div class="itemRow questCard"><span><b>${r.name}</b> · 권장 ${regionLevelRange(r.recommendedLevel, r.rangeLabel)} ${cleared ? '· 클리어' : ''}<br>${!unlocked ? `잠김: ${r.unlockText}` : !levelOk && !isCur ? `입장 불가: ${this.levelGateText(r)}` : `보스 ${MONSTERS[r.bossId].name}`}</span>
-          <button class="equipBtn" data-travel="${r.id}" ${unlocked && (levelOk || isCur) ? '' : 'disabled'}>${!unlocked ? '잠김' : !levelOk && !isCur ? `Lv.${r.recommendedLevel} 필요` : '이동'}</button></div>`;
-      }).join('') + (this.unlocked().includes('dungeon') ? `<div class="itemRow questCard"><span><b>룬 심연 던전</b> 5층 · 최고 ${this.save.dungeonBestFloor}층 · 클리어 ${this.save.dungeonClears}회<br>무한 심연 최고 ${this.save.endlessBest}층</span></div>
-        <div class="diffGrid">${DUNGEON_DIFF_NAMES.filter((n, i) => i <= this.save.dungeonUnlockedDiff + 1).map((n, i) => `<button class="equipBtn" data-dungeon-diff="${i}" ${this.unlocked().includes('dungeon') && i <= this.save.dungeonUnlockedDiff ? '' : 'disabled'}>${n}${i > this.save.dungeonUnlockedDiff ? ' (잠김)' : ''}</button>`).join('')}
-        ${this.save.dungeonClears > 0 ? '<button class="equipBtn" id="endlessBtn">무한 심연</button>' : ''}</div>` : '')
-        + this.endgamePanelHtml();
-    } else {
-      const kind = this.questTab as 'main' | 'sub' | 'explore' | 'daily';
-      const allKind = QUESTS.filter(q => q.kind === kind).sort((a, b) => a.unlockLevel - b.unlockLevel);
-      const shown = allKind.filter(q => questVisible(q.regionId ? 1 : q.unlockLevel, this.save.level,
+  questKindVisible(kind: 'main' | 'sub' | 'explore' | 'daily') {
+    return QUESTS.filter(q => q.kind === kind).sort((a, b) => a.unlockLevel - b.unlockLevel)
+      .filter(q => questVisible(q.regionId ? 1 : q.unlockLevel, this.save.level,
         this.save.claimedQuests.includes(q.id), this.questProgress(q.counter),
         !q.regionId || this.unlocked().includes(q.regionId)));
-      const hiddenCount = allKind.length - shown.length;
-      body = shown.map(q => {
-        const progress = Math.min(this.questProgress(q.counter), q.goal);
-        const claimed = this.save.claimedQuests.includes(q.id);
-        const ready = questReady(progress, q.goal, claimed);
-        const pct = Math.round((progress / q.goal) * 100);
-        if (claimed) return `<div class="itemRow questCard doneCard"><span style="flex:1;min-width:180px"><b>${q.title}</b> · 완료 ✓<br>${q.desc} <b>${q.goal}/${q.goal}</b>
-          <span class="prog"><div style="width:100%"></div></span>
-          보상 수령 완료</span>
-          <button class="equipBtn" disabled>완료</button></div>`;
-        return `<div class="itemRow questCard"><span style="flex:1;min-width:180px"><b>${q.title}</b>${ready ? ' · 수령 가능' : ''}<br>${q.desc} <b>${progress}/${q.goal}</b>
-          <span class="prog"><div style="width:${pct}%"></div></span>
-          보상 골드 ${q.gold.toLocaleString()} · 경험치 ${q.exp.toLocaleString()} · 정수 ${q.essence}</span>
-          <button class="equipBtn" data-claim="${q.id}" ${ready ? '' : 'disabled'}>보상 받기</button></div>`;
-      }).join('') + (hiddenCount > 0 ? `<p class="lockedHint">🔒 다음 퀘스트 ${hiddenCount}개는 진행하면 하나씩 해금된다.</p>` : '')
-        || '<p>퀘스트가 없다.</p>';
-      if (kind === 'daily') body = `<p>오늘 날짜 ${this.save.dailyDate} · 매일 00:00(KST)에 초기화된다.</p>` + body;
+  }
+  showQuestPanel(): void {
+    this.setNavActive('quest');
+    this.hideItemSheet();
+    if (!['main', 'sub', 'explore', 'daily'].includes(this.questTab)) this.questTab = 'main';
+    const kinds: Array<['main' | 'sub' | 'explore' | 'daily', string]> = [['main', '메인'], ['sub', '서브'], ['explore', '탐험'], ['daily', '일일']];
+    const tabs = `<div class="tabs">${kinds.map(([id, label]) =>
+      `<button type="button" class="tab${this.questTab === id ? ' selected' : ''}" data-quest-tab="${id}" aria-pressed="${this.questTab === id}">${label}</button>`).join('')}</div>`;
+    const kind = this.questTab as 'main' | 'sub' | 'explore' | 'daily';
+    const shown = this.questKindVisible(kind);
+    const cards = shown.map(q => {
+      const progress = Math.min(this.questProgress(q.counter), q.goal);
+      const claimed = this.save.claimedQuests.includes(q.id);
+      const ready = questReady(progress, q.goal, claimed);
+      const pct = claimed ? 100 : Math.round((progress / q.goal) * 100);
+      const action = ready
+        ? `<button type="button" class="btn primary" data-claim="${q.id}">보상 받기</button>`
+        : claimed ? `<button type="button" class="btn" disabled>완료</button>` : `<span class="tag">진행 중</span>`;
+      return `<article class="card quest-card"><div class="quest-heading"><span class="quest-title">${q.title}</span>${action}</div><div class="quest-progress"><div class="small">${q.desc} <b>${progress}/${q.goal}</b></div><div class="progress"><span style="width:${pct}%"></span></div></div><div class="reward"><span class="money"><img src="${bHudIconUrl('gold_coin')}" alt="" draggable="false"><span>${q.gold.toLocaleString()}</span></span><span>EXP ${q.exp.toLocaleString()}</span><span class="money"><img src="${bHudIconUrl('essence_gem')}" alt="" draggable="false"><span>${q.essence.toLocaleString()}</span></span></div></article>`;
+    }).join('');
+    const nextLocked = REGIONS.find(r => !this.unlocked().includes(r.id));
+    const objectiveText = this.currentObjectiveHtml().replace(/<[^>]*>/g, '');
+    const goal = kind === 'main'
+      ? `<div class="goal"><span class="small">현재 목표</span>　${objectiveText}<br><span class="small">다음 지역 · ${nextLocked ? nextLocked.name : '없음'}</span></div>` : '';
+    const body = `<div class="quest-fixed">${tabs}${goal}</div><div class="quest-list scroll-rail" aria-label="퀘스트 목록">${cards || '<div class="card small">표시할 퀘스트가 없다.</div>'}</div>`;
+    this.showModal('퀘스트', body);
+    const modal = $('modal');
+    modal.classList.add('quest-modal');
+    // 승인 퀘스트 헤더: 출석 att-entry (claimable 일 때만 빨간 점)
+    const attEntry = document.getElementById('modalAttEntry') as HTMLButtonElement | null;
+    if (attEntry) {
+      attEntry.hidden = false;
+      const dot = attEntry.querySelector('.att-dot') as HTMLElement | null;
+      if (dot) dot.hidden = !this.attendanceClaimableDay();
+      attEntry.onclick = () => this.showAttendancePanel();
     }
-    this.showModal(this.questTab === 'travel' ? '지도 · 지역 이동' : '퀘스트', `
-      ${this.battleNoticeHtml()}<div class="objectiveCard"><span class="objectiveBadge">현재 목표</span><b>${this.currentObjectiveHtml()}</b><span>${this.currentRegion().name} · 권장 ${regionLevelRange(this.currentRegion().recommendedLevel, this.currentRegion().rangeLabel)}</span></div>
-      <button class="attendanceBadge" id="attendanceBadgeBtn">매일 출석 ${this.attendanceClaimableDay()
-        ? `<span class="attDot"></span>Day ${this.attendanceClaimableDay()} 보상 받기 가능`
-        : `${normalizeAttendance(this.save.attendance).day}/7일 · 다음 초기화 ${this.attendanceCountdownText()}`}</button>
-      ${tabs}${body}`);
-    this.bindTabs(id => { this.questTab = id; this.showQuestPanel(); });
-    const attBtn = document.getElementById('attendanceBadgeBtn');
-    if (attBtn) attBtn.onclick = () => this.showAttendancePanel();
+    const footEl = this.attachFooter(`<button type="button" class="btn primary" id="questClaimAll">보상 일괄 받기</button><button type="button" class="btn" id="questOpenMap">지도 보기</button>`);
+    const claimAll = document.getElementById('questClaimAll');
+    if (claimAll) claimAll.onclick = () => this.claimAllReadyQuests();
+    const openMap = document.getElementById('questOpenMap');
+    if (openMap) openMap.onclick = () => this.showFullMap();
+    modal.querySelectorAll<HTMLButtonElement>('[data-quest-tab]').forEach(b => {
+      b.onclick = () => { this.questTab = b.dataset.questTab!; this.showQuestPanel(); };
+    });
+    modal.querySelectorAll<HTMLButtonElement>('[data-claim]').forEach(b => {
+      b.onclick = () => this.claimQuest(b.dataset.claim!);
+    });
+    this.syncMenuScrollRails();
+    void footEl;
+  }
+  claimAllReadyQuests(): void {
+    const kinds: Array<'main' | 'sub' | 'explore' | 'daily'> = ['main', 'sub', 'explore', 'daily'];
+    const ready = kinds.flatMap(k => this.questKindVisible(k))
+      .filter(q => questReady(this.questProgress(q.counter), q.goal, this.save.claimedQuests.includes(q.id)));
+    if (!ready.length) { this.toast('받을 수 있는 퀘스트 보상이 없다'); return; }
+    let gold = 0, essence = 0, levelled = 0;
+    for (const q of ready) {
+      this.save.claimedQuests.push(q.id);
+      this.save.gold += q.gold; this.save.essence += q.essence; gold += q.gold; essence += q.essence;
+      const lv = gainExp(this.save.level, this.save.exp, q.exp);
+      this.save.level = lv.level; this.save.exp = lv.exp; levelled += lv.levelsGained;
+    }
+    if (levelled > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; sfx.levelUp(); }
+    sfx.coin(); this.persist(); this.refreshHud(); this.showQuestPanel();
+    this.toast(`퀘스트 보상 ${ready.length}건 수령! 골드 +${gold.toLocaleString()}`);
+  }
+  // 레거시 지역 이동·던전 난이도·무한 심연 패널 (승인 5메뉴 밖 — 지도 모달의 던전 메뉴에서만 진입).
+  showTravelPanel(): void {
+    this.setNavActive('quest');
+    this.hideItemSheet();
+    const tabs = '';
+    const body = visibleWithNextLocked(REGIONS, r => this.unlocked().includes(r.id)).map(r => {
+      const unlocked = this.unlocked().includes(r.id);
+      const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
+      const levelOk = regionEntryAllowed(this.save.level, r.recommendedLevel);
+      const isCur = r.id === this.currentRegion().id;
+      return `<div class="itemRow questCard"><span><b>${r.name}</b> · 권장 ${regionLevelRange(r.recommendedLevel, r.rangeLabel)} ${cleared ? '· 클리어' : ''}<br>${!unlocked ? `잠김: ${r.unlockText}` : !levelOk && !isCur ? `입장 불가: ${this.levelGateText(r)}` : `보스 ${MONSTERS[r.bossId].name}`}</span>
+        <button class="equipBtn" data-travel="${r.id}" ${unlocked && (levelOk || isCur) ? '' : 'disabled'}>${!unlocked ? '잠김' : !levelOk && !isCur ? `Lv.${r.recommendedLevel} 필요` : '이동'}</button></div>`;
+    }).join('') + (this.unlocked().includes('dungeon') ? `<div class="itemRow questCard"><span><b>룬 심연 던전</b> 5층 · 최고 ${this.save.dungeonBestFloor}층 · 클리어 ${this.save.dungeonClears}회<br>무한 심연 최고 ${this.save.endlessBest}층</span></div>
+      <div class="diffGrid">${DUNGEON_DIFF_NAMES.filter((n, i) => i <= this.save.dungeonUnlockedDiff + 1).map((n, i) => `<button class="equipBtn" data-dungeon-diff="${i}" ${this.unlocked().includes('dungeon') && i <= this.save.dungeonUnlockedDiff ? '' : 'disabled'}>${n}${i > this.save.dungeonUnlockedDiff ? ' (잠김)' : ''}</button>`).join('')}
+      ${this.save.dungeonClears > 0 ? '<button class="equipBtn" id="endlessBtn">무한 심연</button>' : ''}</div>` : '')
+      + this.endgamePanelHtml();
+    this.showModal('지도 · 지역 이동', `${tabs}${body}`);
     document.querySelectorAll('[data-travel]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => this.travelTo((b as HTMLElement).dataset.travel as RegionId);
-    });
-    document.querySelectorAll('[data-claim]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.claimQuest((b as HTMLElement).dataset.claim!);
     });
     document.querySelectorAll('[data-dungeon-diff]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => this.startDungeon(Number((b as HTMLElement).dataset.dungeonDiff), false);
@@ -4177,15 +4268,62 @@ class GameScene extends Phaser.Scene {
   // Stage 2: 하단 `도전` 탭 — 승인 challenge-modal 셸(.challenge-card 4장)에
   // 기존 엔드게임 4콘텐츠(시련의 탑 · 보스 러시 · 현상금 · 주간 레이드)를
   // 그대로 연결한다. 버튼 id/핸들러는 showQuestPanel 과 동일(bindEndgameButtons).
+  // Stage 5: 승인 목업에 footer 가 없는 화면(도전·동료)은 빈 <footer id="modalFoot"> 자체를 DOM 에서 분리한다.
+  // 다른 모달(가방·캐릭터·퀘스트·설정 등)을 열 때 showModal 이 참조를 같은 위치(#modalBody 뒤)로 재부착한다.
+  detachFooter(): HTMLElement | null {
+    const f = this.modalFootRef ?? document.getElementById('modalFoot');
+    if (f) { this.modalFootRef = f; if (f.isConnected) f.remove(); }
+    return f;
+  }
+  attachFooter(html: string): HTMLElement | null {
+    const body = $('modalBody');
+    let f = this.modalFootRef ?? document.getElementById('modalFoot');
+    if (!f) return null;
+    this.modalFootRef = f;
+    if (!f.isConnected) body.insertAdjacentElement('afterend', f);
+    f.innerHTML = html; f.hidden = false;
+    return f;
+  }
+  // 승인 preview.js syncScrollRails(): 스크롤되는 .body/.quest-list/.pop-body 에 승인 레일(--sr-rail-margin/padding) 적용.
+  // 승인 목업의 목록 폭(x·w)과 동일하게 맞추는 용도 — DOM 구조·색·폰트는 건드리지 않는다.
+  applyScrollRail(el: HTMLElement): void {
+    el.classList.remove('sr-scroll-live', 'sr-scroll-fit');
+    el.style.removeProperty('--sr-rail-margin'); el.style.removeProperty('--sr-rail-padding');
+    const before = getComputedStyle(el);
+    if (!['auto', 'scroll'].includes(before.overflowY) || el.scrollHeight <= el.clientHeight + 1) { el.classList.add('sr-scroll-fit'); return; }
+    el.classList.add('sr-scroll-live');
+    const cs = getComputedStyle(el);
+    const border = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+    const nativeHalf = Math.max(0, (el.offsetWidth - el.clientWidth - border) / 2);
+    const clearance = Math.max(4, nativeHalf);
+    const split = matchMedia('(orientation:landscape)').matches;
+    const mayExtend = !el.matches('.tree-body,.bulk-list') && !(split && el.matches('.region-list,.jobs-content')) && !el.closest('.att-pop,.set-pop');
+    const shell = el.closest('.modal,.pop') as HTMLElement | null;
+    const outerPad = shell ? Math.min(parseFloat(getComputedStyle(shell).paddingLeft) || 0, parseFloat(getComputedStyle(shell).paddingRight) || 0) : 0;
+    const borrow = mayExtend ? Math.min(clearance, Math.max(0, outerPad - 1)) : 0;
+    el.style.setProperty('--sr-rail-margin', `${-borrow}px`);
+    el.style.setProperty('--sr-rail-padding', `${Math.max(0, clearance - nativeHalf)}px`);
+  }
+  syncMenuScrollRails(): void {
+    const modal = $('modal');
+    if (modal && modal.classList.contains('open') && modal.matches('.challenge-modal,.party-modal,.quest-modal,.settings-modal')) {
+      const body = modal.querySelector('.body') as HTMLElement | null;
+      if (body) this.applyScrollRail(body);
+      modal.querySelectorAll<HTMLElement>('.quest-list').forEach(el => this.applyScrollRail(el));
+    }
+    const sheet = $('itemSheet');
+    sheet?.querySelectorAll<HTMLElement>('.pop-body').forEach(el => this.applyScrollRail(el));
+  }
   showChallengePanel(): void {
     this.setNavActive('challenge');
+    this.hideItemSheet();
     this.syncEndgameResets();
     const towerOk = !!this.save.clearedBosses.plateau && this.save.level >= 80;
     const rushOk = !!this.save.clearedBosses.citadel && this.save.level >= 100;
     const raidOk = !!this.save.clearedBosses.temple;
     const t = this.save.tower!, r = this.save.bossRush!, b = this.save.bounty!;
     const nextFloor = Math.min(50, t.highest + 1);
-    const tagHtml = (open: boolean) => `<span class="tag ${open ? 'blue' : ''}">${open ? '확인' : '잠김'}</span>`;
+    const tagHtml = (open: boolean) => `<span class="tag${open ? ' blue' : ''}">${open ? '확인' : '잠김'}</span>`;
     const card = (name: string, desc: string, icon: string, open: boolean, actions: string) => `
       <article class="card challenge-card">
         <img src="${icon}" alt="" draggable="false">
@@ -4193,32 +4331,37 @@ class GameScene extends Phaser.Scene {
           <div class="challenge-heading"><h3>${name}</h3>${tagHtml(open)}</div>
           <div class="small">${desc}</div>
         </div>
-        <div class="challenge-actions">${actions}</div>
+        ${actions}
       </article>`;
     const towerDesc = towerOk
       ? `별빛 고원 보스 처치 · Lv.80<br>이번 주 ${t.highest}층 · 최고 ${t.best}층 · 다음 ${nextFloor}층 권장 Lv.${towerRecLevel(nextFloor)}`
-      : '별빛 고원 보스 처치 + Lv.80 필요';
+      : '별빛 고원 보스 처치 · Lv.80';
     const rushDesc = rushOk
       ? `신규 보스 5연전 · ${r.cleared ? `이번 주 완주${r.bestMs ? ` · 최고 ${(r.bestMs / 1000).toFixed(1)}초` : ''}` : '이번 주 미완주'}`
-      : '달빛 성채 보스 처치 + Lv.100 필요';
-    const bountyDesc = `일일 ${b.dailyDone ? '완료 ✓' : '정예 x3'} · 주간 ${b.weeklyDone ? '완료 ✓' : '보스 변종 (접두사 2개)'}`;
+      : 'Lv.100 필요';
+    const bountyDesc = b.dailyDone && b.weeklyDone ? '일일 완료 ✓ · 주간 완료 ✓'
+      : `일일 ${b.dailyDone ? '완료 ✓' : '정예 x3'} · 주간 ${b.weeklyDone ? '완료 ✓' : '변종'}`;
     const raidDesc = raidOk
       ? `태초신의 그림자 아스텔 Lv.200 · 권장 전투력 520,000+<br>${this.save.raid!.cleared ? '이번 주 클리어 ✓' : '이번 주 미클리어 · 초월신 장비 확정'}`
-      : '태초의 신전 보스 처치 필요';
+      : '기존 주간 해금 조건 적용';
+    // FUNCTIONAL_PRESERVATION_DEVIATION (사용자 확인 대기): 시련의 탑(도전+소탕)·현상금(일일+주간)은
+    // 실제 게임에 두 기능이 있어 승인 시안의 단일 버튼 대신 같은 액션 열에 44px 버튼 2개를 둔다.
     const html = [
       card('시련의 탑', towerDesc, objLighthouse, towerOk,
-        `<button type="button" class="btn primary" id="towerBtn" ${towerOk ? '' : 'disabled'}>도전</button>`
-        + `<button type="button" class="btn navy" id="towerSweepBtn" ${towerOk && t.best > 10 ? '' : 'disabled'}>소탕</button>`),
+        `<div class="challenge-actions"><button type="button" class="btn" id="towerBtn" ${towerOk ? '' : 'disabled'}>도전</button>`
+        + `<button type="button" class="btn" id="towerSweepBtn" ${towerOk && t.best > 10 ? '' : 'disabled'}>소탕</button></div>`),
       card('보스 러시', rushDesc, bossAbyss, rushOk,
-        `<button type="button" class="btn primary" id="rushBtn" ${rushOk ? '' : 'disabled'}>시작</button>`),
+        `<button type="button" class="btn" id="rushBtn" ${rushOk ? '' : 'disabled'}>시작</button>`),
       card('현상금', bountyDesc, bHudIconUrl('nav_quests'), true,
-        `<button type="button" class="btn primary" id="bountyDailyBtn" ${b.dailyDone ? 'disabled' : ''}>일일</button>`
-        + `<button type="button" class="btn navy" id="bountyWeeklyBtn" ${b.weeklyDone ? 'disabled' : ''}>주간</button>`),
+        `<div class="challenge-actions"><button type="button" class="btn" id="bountyDailyBtn" ${b.dailyDone ? 'disabled' : ''}>일일</button>`
+        + `<button type="button" class="btn" id="bountyWeeklyBtn" ${b.weeklyDone ? 'disabled' : ''}>주간</button></div>`),
       card('주간 레이드', raidDesc, bossForestEnt, raidOk,
-        `<button type="button" class="btn primary" id="raidBtn" ${raidOk && !this.save.raid!.cleared ? '' : 'disabled'}>도전</button>`),
+        `<button type="button" class="btn" id="raidBtn" ${raidOk && !this.save.raid!.cleared ? '' : 'disabled'}>도전</button>`),
     ].join('');
     this.showModal('도전', html);
     $('modal').classList.add('challenge-modal');
+    this.detachFooter();
+    this.syncMenuScrollRails();
     this.bindEndgameButtons();
   }
   startDungeon(diff = 0, endless = false): void {
@@ -5456,77 +5599,154 @@ class GameScene extends Phaser.Scene {
   }
   showPartyPanel(): void {
     this.setNavActive('party');
+    this.hideItemSheet();
     const deployedCount = COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed).length;
     const sprites: Record<string, string> = { ria: compRia, kai: compKai, somi: compSomi };
     const ordered = [...COMPANIONS].sort((a, b) => a.unlockLevel - b.unlockLevel);
-    const rows = visibleWithNextLocked(ordered,
-      def => companionUnlocked(this.save.level, def.unlockLevel, this.save.companions[def.id].recruited)).map(def => {
+    const heroPortrait = { swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher }[this.save.classId];
+    const coin = bHudIconUrl('gold_coin');
+    const money = (n: number) => `<span class="money"><img src="${coin}" alt="" draggable="false"><span>${n.toLocaleString()}</span></span>`;
+    const person = (src: string, name: string, locked: boolean, off: boolean) =>
+      `<div class="party-person${locked ? ' locked' : ''}${off && !locked ? ' on-bench' : ''}"><div class="party-art"><img src="${src}" alt="${locked ? '잠긴 동료' : name}" draggable="false"></div><span class="tag blue">${name}</span></div>`;
+    const line = `<div class="party-line" aria-label="파티 4자리">${person(heroPortrait, '토미', false, false)}${ordered.map(def => {
       const st = this.save.companions[def.id];
+      const unlocked = companionUnlocked(this.save.level, def.unlockLevel, st.recruited);
+      return person(sprites[def.id], unlocked ? def.name : `Lv.${def.unlockLevel}`, !unlocked, !(st.recruited && st.deployed));
+    }).join('')}</div>`;
+    const aiModes: Array<[string, string]> = [['balanced', '균형'], ['attack', '공격'], ['support', '지원']];
+    const actions = `<div class="party-actions"><b>파티 ${1 + deployedCount}/4</b>${aiModes.map(([id, n]) =>
+      `<button type="button" class="btn${this.save.companionMode === id ? ' navy' : ''}" data-aimode="${id}" aria-pressed="${this.save.companionMode === id}">${n}</button>`).join('')}</div>`;
+    const cards = ordered.map(def => {
+      const st = this.save.companions[def.id];
+      const unlocked = companionUnlocked(this.save.level, def.unlockLevel, st.recruited);
+      const locked = !unlocked;
       const cs = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0);
       const hp = Math.min(st.hp, cs.maxHp);
       const cost = companionEnhanceCost(st.plus);
-      const unlocked = companionUnlocked(this.save.level, def.unlockLevel, st.recruited);
-      return `<div class="itemRow compCard">
-        <img src="${sprites[def.id]}" alt="" ${unlocked ? '' : 'style="filter:brightness(0) opacity(.55)"'}>
-        <span><b>${unlocked ? def.name : '???'}</b> · ${def.roleName}${st.plus ? ` +${st.plus}` : ''}${st.recruited && st.deployed ? ' · 파티 중' : ''}<br>${unlocked ? def.desc : `Lv.${def.unlockLevel} 해금 · ${def.unlockHint}`}<br>
-        ${st.recruited ? `체력 ${Math.ceil(hp)}/${cs.maxHp} · 공격 ${cs.atk} · 방어 ${cs.def}` : unlocked ? `영입 비용 골드 ${def.cost}` : `현재 Lv.${this.save.level} · ${def.unlockLevel - this.save.level}레벨 부족`}<br>
-        ${st.recruited
-          ? `<button class="equipBtn" data-deploy="${def.id}">${st.deployed ? '배치 해제' : '파티 배치'}</button>
-             <button class="equipBtn" data-cenhance="${def.id}">강화 ${cost}</button>`
-          : `<button class="equipBtn" data-recruit="${def.id}" ${!unlocked ? 'disabled' : ''}>${unlocked ? '영입' : `Lv.${def.unlockLevel} 해금`}</button>`}</span></div>`;
+      const state = locked ? '잠김' : !st.recruited ? '영입 가능' : st.deployed ? '파티 중' : '대기 중';
+      const title = locked ? '???' : def.name;
+      const tagCls = st.recruited && st.deployed ? 'green' : locked ? '' : 'blue';
+      const info = st.recruited
+        ? `<div class="companion-stats"><span>HP <b>${Math.ceil(hp).toLocaleString()}/${cs.maxHp.toLocaleString()}</b></span><span>공 <b>${cs.atk.toLocaleString()}</b></span><span>방 <b>${cs.def.toLocaleString()}</b></span></div>`
+        : `<div class="companion-req">${locked ? `Lv.${def.unlockLevel} · ${this.companionReqHint(def.id)}` : `영입 비용 ${money(def.cost)}`}</div>`;
+      const controls = locked
+        ? `<button type="button" class="btn" data-pdetail="${def.id}" aria-label="${title} ${def.roleName} 해금 조건 보기">해금 조건 ›</button>`
+        : !st.recruited
+          ? `<button type="button" class="btn primary" data-precruit="${def.id}" aria-label="${def.name} 영입 ${def.cost.toLocaleString()} 골드" ${this.save.gold < def.cost ? 'disabled' : ''}>영입 ${money(def.cost)}</button>`
+          : `<button type="button" class="btn" data-deploy="${def.id}" aria-label="${def.name} ${st.deployed ? '배치 해제' : '파티 배치'}">${st.deployed ? '배치 해제' : '파티 배치'}</button>`
+            + `<button type="button" class="btn primary" data-penhance="${def.id}" aria-label="${def.name} 강화 ${cost.toLocaleString()} 골드${this.save.gold < cost ? ' · 골드 부족, 예상 능력치 보기' : ''}"><span>강화</span>${money(cost)}</button>`;
+      return `<article class="card party-companion${locked ? ' is-locked' : ''}" data-companion="${def.id}" aria-label="${title} ${def.roleName} ${state}"><button type="button" class="companion-portrait" data-pdetail="${def.id}" aria-label="${title} ${def.roleName} ${locked ? '해금 조건' : '상세 정보'}"><img${locked ? ' class="locked-art"' : ''} alt="${locked ? '잠긴 동료' : def.name}" src="${sprites[def.id]}" draggable="false"></button><div class="companion-info"><div class="companion-title"><b>${title}</b><span>${def.roleName}${st.recruited ? ` +${st.plus ?? 0}` : ''}</span><span class="tag${tagCls ? ' ' + tagCls : ''}">${state}</span></div>${info}</div><div class="companion-controls">${controls}</div></article>`;
     }).join('');
-    const heroPortrait = { swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher }[this.save.classId];
-    const formation = `<div class="formationStage">${[heroPortrait, ...ordered.map(d => sprites[d.id])].map((src, i) => {
-      const def = ordered[i - 1];
-      const on = i === 0 || (this.save.companions[def.id].recruited && this.save.companions[def.id].deployed);
-      const label = i === 0 ? '토미' : (companionUnlocked(this.save.level, def.unlockLevel, this.save.companions[def.id].recruited) ? def.name : `Lv.${def.unlockLevel}`);
-      return `<figure class="${on ? 'on' : 'off'}"><img src="${src}" alt=""><figcaption>${label}</figcaption></figure>`;
-    }).join('')}</div>`;
-    this.showModal('동료 · 파티', `
-      ${this.battleNoticeHtml()}${formation}
-      <p>파티 <b>${1 + deployedCount}/4</b> · AI ${[['balanced','균형'],['attack','공격'],['support','지원']].map(([id,n]) => `<button class="equipBtn" data-aimode="${id}">${this.save.companionMode===id?'● ':''}${n}</button>`).join(' ')}</p>${rows}`);
-    document.querySelectorAll('[data-aimode]').forEach(b => { (b as HTMLButtonElement).onclick = () => { if (this.battleLocked('AI 모드')) return; this.save.companionMode = (b as HTMLElement).dataset.aimode!; this.persist(); this.showPartyPanel(); }; });
-    document.querySelectorAll('[data-recruit]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        if (this.battleLocked('동료 영입')) return;
-        const def = COMPANIONS.find(c => c.id === (b as HTMLElement).dataset.recruit)!;
-        if (!companionUnlocked(this.save.level, def.unlockLevel, this.save.companions[def.id].recruited)) { this.toast(`Lv.${def.unlockLevel} 해금 · ${def.unlockHint}`); return; }
-        if (def.id === 'ria' && this.save.quest === 'talk') { this.toast('먼저 리아와 이야기하자'); return; }
-        if (this.save.gold < def.cost) { this.toast(`골드 ${def.cost} 필요`); return; }
-        this.save.gold -= def.cost;
-        const st = this.save.companions[def.id];
-        st.recruited = true; st.deployed = true;
-        st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
-        sfx.levelUp(); this.persist(); this.refreshHud(); this.refreshFollowers(); this.showPartyPanel();
-        this.toast(`${def.name} 영입! 파티에 합류했다`);
-      };
+    this.showModal('동료 · 파티', `${line}${actions}<div class="companion-list" aria-label="동료 3명 관리">${cards}</div>`);
+    $('modal').classList.add('party-modal');
+    this.detachFooter();
+    this.syncMenuScrollRails();
+    const modalEl = $('modal');
+    modalEl.querySelectorAll<HTMLButtonElement>('[data-aimode]').forEach(b => {
+      b.onclick = () => { if (this.battleLocked('AI 모드')) return; this.save.companionMode = b.dataset.aimode!; this.persist(); this.showPartyPanel(); };
     });
-    document.querySelectorAll('[data-deploy]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
+    modalEl.querySelectorAll<HTMLButtonElement>('[data-pdetail]').forEach(b => { b.onclick = () => this.showPartyDetailPopup(b.dataset.pdetail!); });
+    modalEl.querySelectorAll<HTMLButtonElement>('[data-penhance]').forEach(b => { b.onclick = () => this.showPartyEnhancePopup(b.dataset.penhance!); });
+    modalEl.querySelectorAll<HTMLButtonElement>('[data-precruit]').forEach(b => { b.onclick = () => this.showPartyRecruitPopup(b.dataset.precruit!); });
+    modalEl.querySelectorAll<HTMLButtonElement>('[data-deploy]').forEach(b => {
+      b.onclick = () => {
         if (this.battleLocked('파티 배치')) return;
-        const id = (b as HTMLElement).dataset.deploy!;
+        const id = b.dataset.deploy!;
         const st = this.save.companions[id];
         if (!st.deployed && deployedCount >= 3) { this.toast('파티는 최대 4인이다'); return; }
         st.deployed = !st.deployed;
         this.persist(); this.refreshFollowers(); this.showPartyPanel();
       };
     });
-    document.querySelectorAll('[data-cenhance]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        if (this.battleLocked('동료 강화')) return;
-        const id = (b as HTMLElement).dataset.cenhance!;
-        const st = this.save.companions[id];
-        const cost = companionEnhanceCost(st.plus);
-        if (this.save.gold < cost) { this.toast(`골드 ${cost} 필요`); return; }
-        this.save.gold -= cost; st.plus++;
-        const def = COMPANIONS.find(c => c.id === id)!;
-        st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
-        sfx.coin(); this.persist(); this.showPartyPanel();
-        this.toast(`${def.name} +${st.plus} 강화!`);
-      };
-    });
   }
-
+  // 승인 시안의 동료 카드 짧은 해금 문구(전체 게임 해금 조건은 상세 팝업 def.unlockHint 에 그대로 표시).
+  companionReqHint(id: string): string { return ({ ria: '등대 재점화', somi: '사막에서 구출', kai: '설원에서 구조' } as Record<string, string>)[id] ?? ''; }
+  companionSprite(id: string): string { return ({ ria: compRia, kai: compKai, somi: compSomi } as Record<string, string>)[id] ?? compRia; }
+  showMenuPop(overlayHtml: string, popup: 'party-detail' | 'party-enhance' | 'party-recruit' | 'play-help'): HTMLElement {
+    const sheet = $('itemSheet');
+    sheet.innerHTML = overlayHtml;
+    sheet.classList.add('open', 'menu-pop');
+    this.bagPopup = popup;
+    const ov = sheet.querySelector('.pop-overlay') as HTMLElement | null;
+    if (ov) ov.onclick = (e) => { if (e.target === ov) this.closeBagPopup(); };
+    sheet.querySelectorAll<HTMLButtonElement>('[data-pop-close]').forEach(b => { b.onclick = () => this.closeBagPopup(); });
+    return sheet;
+  }
+  showPartyDetailPopup(id: string): void {
+    const def = COMPANIONS.find(c => c.id === id); if (!def) return;
+    const st = this.save.companions[id];
+    const locked = !companionUnlocked(this.save.level, def.unlockLevel, st.recruited);
+    const sprite = this.companionSprite(id);
+    const title = locked ? '동료 해금 조건' : `${def.name} · ${def.roleName}`;
+    let body = '';
+    if (locked) {
+      body = `<div class="card"><div class="row"><img class="pop-icon locked-art" alt="잠긴 동료" src="${sprite}" draggable="false"><div><b>??? · ${def.roleName}</b><div class="small">Lv.${def.unlockLevel} 해금 · 현재 Lv.${this.save.level}</div></div></div><p class="small">${def.unlockHint}</p></div>`;
+    } else if (st.recruited) {
+      const cs = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0);
+      const hp = Math.min(st.hp, cs.maxHp);
+      const cost = companionEnhanceCost(st.plus);
+      body = `<div class="card"><div class="row"><img class="pop-icon" alt="${def.name}" src="${sprite}" draggable="false"><div><b>${def.name} · ${def.roleName}</b><div class="small">${def.desc}</div></div></div><p class="small">HP ${Math.ceil(hp).toLocaleString()}/${cs.maxHp.toLocaleString()} · 공격 ${cs.atk.toLocaleString()} · 방어 ${cs.def.toLocaleString()} · 강화 비용 ${cost.toLocaleString()} G</p></div>`;
+    } else {
+      body = `<div class="card"><div class="row"><img class="pop-icon" alt="${def.name}" src="${sprite}" draggable="false"><div><b>${def.name} · ${def.roleName}</b><div class="small">${def.desc}</div></div></div><p class="small">영입 비용 ${def.cost.toLocaleString()} G</p></div>`;
+    }
+    const overlay = `<div class="pop-overlay" role="dialog" aria-modal="true" aria-label="${title}"><section class="pop"><div class="mhead"><h2>${title}</h2><button type="button" class="close" data-pop-close aria-label="닫기"><span>×</span></button></div><div class="pop-body">${body}</div><div class="foot"><button type="button" class="btn primary" data-pop-close>닫기</button></div></section></div>`;
+    this.showMenuPop(overlay, 'party-detail');
+  }
+  showPartyEnhancePopup(id: string): void {
+    const def = COMPANIONS.find(c => c.id === id); if (!def) return;
+    const st = this.save.companions[id]; if (!st.recruited) return;
+    const plus = st.plus ?? 0;
+    const cost = companionEnhanceCost(plus);
+    const gold = this.save.gold;
+    const coin = bHudIconUrl('gold_coin');
+    const money = (n: number) => `<span class="money"><img src="${coin}" alt="" draggable="false"><span>${n.toLocaleString()}</span></span>`;
+    const cs = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, plus);
+    const nx = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, plus + 1);
+    const rows: Array<[string, number, number]> = [['최대 HP', cs.maxHp, nx.maxHp], ['공격', cs.atk, nx.atk], ['방어', cs.def, nx.def]];
+    const title = `${def.name} 강화`;
+    const body = `<div class="card companion-upgrade-card"><div class="row spread"><b>강화 단계</b><b>+${plus} → +${plus + 1}</b></div><div class="companion-upgrade-stats"><div class="upgrade-label">능력치</div><div class="upgrade-label">현재</div><div class="upgrade-label">강화 후</div><div class="upgrade-label">증가</div>${rows.map(([n, a, b]) => `<span>${n}</span><b>${a.toLocaleString()}</b><b>${b.toLocaleString()}</b><b class="upgrade-gain">+${(b - a).toLocaleString()}</b>`).join('')}</div><div class="small">강화 시 체력 전부 회복 · 속도/치명타 변경 없음</div><div class="row spread"><span>강화 비용</span><b>${money(cost)}</b></div><div class="row spread"><span>보유 골드</span><b>${money(gold)}</b></div>${gold < cost ? `<div class="upgrade-shortfall">골드 ${(cost - gold).toLocaleString()} 부족</div>` : `<div class="small">강화 후 보유 골드 ${(gold - cost).toLocaleString()}</div>`}</div><p class="small">강화 확인 시 골드가 차감되고 체력이 가득 회복된다.</p>`;
+    const overlay = `<div class="pop-overlay" role="dialog" aria-modal="true" aria-label="${title}"><section class="pop"><div class="mhead"><h2>${title}</h2><button type="button" class="close" data-pop-close aria-label="닫기"><span>×</span></button></div><div class="pop-body">${body}</div><div class="foot"><button type="button" class="btn" data-pop-close>취소</button><button type="button" class="btn primary" id="partyEnhOk" ${gold < cost ? 'disabled' : ''}>강화 확인</button></div></section></div>`;
+    this.showMenuPop(overlay, 'party-enhance');
+    const ok = document.getElementById('partyEnhOk') as HTMLButtonElement | null;
+    if (ok) ok.onclick = () => {
+      if (this.battleLocked('동료 강화')) return;
+      const cur = this.save.companions[id];
+      const c = companionEnhanceCost(cur.plus ?? 0);
+      if (this.save.gold < c) { this.toast(`골드 ${c} 필요`); return; }
+      this.save.gold -= c; cur.plus = (cur.plus ?? 0) + 1;
+      cur.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, cur.plus).maxHp;
+      sfx.coin(); this.persist();
+      this.hideItemSheet();
+      this.showPartyPanel();
+      this.toast(`${def.name} +${cur.plus} 강화!`);
+    };
+  }
+  showPartyRecruitPopup(id: string): void {
+    const def = COMPANIONS.find(c => c.id === id); if (!def) return;
+    const st = this.save.companions[id]; if (st.recruited) return;
+    const gold = this.save.gold;
+    const coin = bHudIconUrl('gold_coin');
+    const title = `${def.name} 영입`;
+    const m = (n: number) => `<span class="money"><img src="${coin}" alt="" draggable="false"><span>${n.toLocaleString()}</span></span>`;
+    const body = `<div class="card"><b>${def.name} · ${def.roleName}</b><div class="row spread"><span>영입 비용</span><b>${m(def.cost)}</b></div><div class="small">보유 골드 ${gold.toLocaleString()}</div></div><p class="small">영입 확인 시 골드가 차감되고 파티에 합류한다.</p>`;
+    const overlay = `<div class="pop-overlay" role="dialog" aria-modal="true" aria-label="${title}"><section class="pop"><div class="mhead"><h2>${title}</h2><button type="button" class="close" data-pop-close aria-label="닫기"><span>×</span></button></div><div class="pop-body">${body}</div><div class="foot"><button type="button" class="btn" data-pop-close>취소</button><button type="button" class="btn primary" id="partyRecruitOk" ${gold < def.cost ? 'disabled' : ''}>영입 확인</button></div></section></div>`;
+    this.showMenuPop(overlay, 'party-recruit');
+    const ok = document.getElementById('partyRecruitOk') as HTMLButtonElement | null;
+    if (ok) ok.onclick = () => {
+      if (this.battleLocked('동료 영입')) return;
+      if (!companionUnlocked(this.save.level, def.unlockLevel, this.save.companions[def.id].recruited)) { this.toast(`Lv.${def.unlockLevel} 해금 · ${def.unlockHint}`); return; }
+      if (def.id === 'ria' && this.save.quest === 'talk') { this.toast('먼저 리아와 이야기하자'); return; }
+      if (this.save.gold < def.cost) { this.toast(`골드 ${def.cost} 필요`); return; }
+      this.save.gold -= def.cost;
+      const s = this.save.companions[def.id];
+      s.recruited = true; s.deployed = true;
+      s.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, s.plus ?? 0).maxHp;
+      sfx.levelUp(); this.persist(); this.refreshHud(); this.refreshFollowers();
+      this.hideItemSheet();
+      this.showPartyPanel();
+      this.toast(`${def.name} 영입! 파티에 합류했다`);
+    };
+  }
   // ---------- Phase 5: online (account / friends / party / shared world / co-op) ----------
   characterSnapshot(): CharacterSnapshot {
     return { ...this.save, saveVersion: this.save.v, x: Math.round(this.hero.x), y: Math.round(this.hero.y) } as unknown as CharacterSnapshot;
@@ -5786,21 +6006,25 @@ class GameScene extends Phaser.Scene {
   }
   showSettingsPanel(): void {
     this.setNavActive('settings');
-    const row = (label: string, id: string, val: string) =>
-      `<div class="setRow"><span>${label}</span><button class="equipBtn setBtn" id="${id}">${val}</button></div>`;
-    this.showModal('설정', `
-      ${this.battleNoticeHtml()}
-      <div class="setGrid">
-        ${row('소리', 'soundToggle', this.save.sound ? 'ON' : 'OFF')}
-        ${row('자동사냥', 'autoHuntToggle', this.save.autoHunt ? 'ON' : 'OFF')}
-        ${row('품질', 'qualityToggle', this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음')}
-        ${row('화면 흔들림', 'shakeToggle', this.save.shakeFx ? 'ON' : 'OFF')}
-        ${row('FPS 표시', 'fpsToggle', this.save.showFps ? 'ON' : 'OFF')}
-        <div class="setRow"><span>패치 내역 <span class="patchCurrentVersion" id="patchCurrentVersion">현재 ${currentPatchVersion()}</span></span><button class="equipBtn setBtn patchOpenBtn" id="patchNotesOpen" aria-label="패치 내역 보기, 현재 버전 ${currentPatchVersion()}">보기</button></div>
-        ${row('앱 설치', 'installSettingsBtn', '설치')}
-      </div>
-      <p class="setHelp">이동 터치/WASD · 퀘스트 칩 자동 이동 · 자동사냥 ON이면 종료 후에도 최대 12시간 오프라인 사냥 정산 · 방치 보상 최대 36시간</p>
-      <div class="row"><button class="equipBtn dangerBtn setReset" id="saveReset">처음부터 초기화</button></div>`);
+    this.hideItemSheet();
+    const toggle = (label: string, id: string, key: 'sound' | 'autoHunt' | 'shakeFx' | 'showFps') => {
+      const v = !!this.save[key];
+      return `<div class="settings-row"><strong>${label}</strong><button type="button" class="btn${v ? ' navy' : ''}" id="${id}" aria-label="${label}: ${v ? 'ON' : 'OFF'}" aria-pressed="${v}">${v ? 'ON' : 'OFF'}</button></div>`;
+    };
+    const quality = this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음';
+    // FUNCTIONAL_PRESERVATION_DEVIATION (사용자 확인 대기): 게임 고유 `FPS 표시` 토글을 게임 환경 5번째 행으로 유지.
+    const core = toggle('소리', 'soundToggle', 'sound') + toggle('자동사냥', 'autoHuntToggle', 'autoHunt')
+      + `<div class="settings-row"><strong>그래픽 품질</strong><button type="button" class="btn navy" id="qualityToggle" aria-label="그래픽 품질: ${quality}">${quality}</button></div>`
+      + toggle('화면 흔들림', 'shakeToggle', 'shakeFx') + toggle('FPS 표시', 'fpsToggle', 'showFps');
+    // FUNCTIONAL_PRESERVATION_DEVIATION (사용자 확인 대기): 패치 내역 행의 현재 버전 표기 유지.
+    const links = `<button type="button" class="settings-row settings-link" id="patchNotesOpen" aria-label="패치 내역 보기, 현재 버전 ${currentPatchVersion()}"><strong>패치 내역 <span class="settings-ver" id="patchCurrentVersion">현재 ${currentPatchVersion()}</span></strong><span class="settings-chevron" aria-hidden="true">›</span></button>`
+      + `<button type="button" class="settings-row settings-link" id="installSettingsBtn"><strong>앱 설치</strong><span class="settings-chevron" aria-hidden="true">›</span></button>`
+      + `<button type="button" class="settings-row settings-link" id="playHelpBtn"><strong>플레이 안내</strong><span class="settings-chevron" aria-hidden="true">›</span></button>`;
+    const body = `<section class="settings-group settings-game" aria-label="게임 환경"><h3 class="settings-group-title">게임 환경</h3><div class="card settings-core">${core}</div></section>`
+      + `<section class="settings-group settings-info" aria-label="게임 정보"><h3 class="settings-group-title">게임 정보</h3><div class="card settings-links">${links}</div></section>`;
+    this.showModal('설정', body);
+    $('modal').classList.add('settings-modal');
+    this.attachFooter(`<button type="button" class="btn danger" id="saveReset">처음부터 초기화</button>`);
     $('soundToggle').onclick = () => {
       this.save.sound = !this.save.sound; sfx.enabled = this.save.sound;
       this.persist(); this.showSettingsPanel();
@@ -5819,8 +6043,15 @@ class GameScene extends Phaser.Scene {
     $('saveReset').onclick = () => { if (!this.battleLocked('초기화')) this.confirmReset(); };
     $('patchNotesOpen').onclick = () => this.showPatchNotesPanel();
     $('installSettingsBtn').onclick = () => { void (window as unknown as { __srInstall?: () => Promise<void> }).__srInstall?.(); };
+    $('playHelpBtn').onclick = () => this.showPlayHelpPopup();
+    this.syncMenuScrollRails();
   }
-
+  showPlayHelpPopup(): void {
+    const title = '플레이 안내';
+    const body = `<div class="card"><b>조작</b><div class="small">이동 탭 · 키보드 WASD · 퀘스트 칩을 누르면 목표까지 자동으로 이동한다.</div></div><div class="card"><b>자동사냥 · 방치 보상</b><div class="small">자동사냥 ON이면 게임을 종료해도 최대 12시간까지 오프라인 사냥을 정산한다. 방치 보상은 최대 36시간까지 쌓인다.</div></div>`;
+    const overlay = `<div class="pop-overlay" role="dialog" aria-modal="true" aria-label="${title}"><section class="pop"><div class="mhead"><h2>${title}</h2><button type="button" class="close" data-pop-close aria-label="닫기"><span>×</span></button></div><div class="pop-body">${body}</div><div class="foot"><button type="button" class="btn primary" data-pop-close>닫기</button></div></section></div>`;
+    this.showMenuPop(overlay, 'play-help');
+  }
   // Independent patch-notes menu opened from settings (settings itself
   // shows only the button + current version). Same 'panel' modal shell as
   // the bag standard (height/position/header/close via common-ui.css);

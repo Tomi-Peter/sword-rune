@@ -1159,3 +1159,99 @@ body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:c
   #modal.mapModal{top:calc((100dvh - 51px - env(safe-area-inset-bottom) - var(--xp-reserve)) / 2);
     max-height:calc(100dvh - 67px - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--xp-reserve))}
 }
+
+/* ==========================================================================
+   Stage 5 — 잔여 5메뉴(도전·동료·퀘스트·출석·설정) 승인 디자인(468b2222 + 증분
+   c89592b9) 실제 게임 연결. 승인 규칙(.sr-ui 스코프) 값은 그대로 두고, 게임 DOM
+   연결에 필요한 최소 보완만 이 블록에 둔다. 지도(mapModal)는 범위 밖(무변경).
+   ========================================================================== */
+/* 퀘스트 헤더 출석 att-entry + 점: hidden 이 display 를 덮지 않게 */
+.sr-ui .mhead .att-entry[hidden]{display:none}
+.sr-ui .att-dot[hidden]{display:none}
+
+/* 도전: 기능 보존(도전+소탕 / 일일+주간) 2버튼 카드는 같은 액션 열에 세로 2버튼.
+   단일 버튼 카드(보스 러시·주간 레이드)는 승인 시안과 동일하게 버튼이 article 직계다. */
+.sr-ui .challenge-modal .challenge-actions{display:grid;gap:3px;min-width:0}
+.sr-ui .challenge-modal .challenge-actions>.btn{width:100%}
+@media(orientation:landscape),(max-height:620px) and (orientation:portrait){
+  .sr-ui .challenge-modal .challenge-card:has(>.challenge-actions){grid-template-columns:44px minmax(0,1fr) auto}
+  .sr-ui .challenge-modal .challenge-actions{grid-auto-flow:column;grid-auto-columns:44px}
+}
+/* Stage 5: 레거시 common-ui.css `body #modal:not(.character-modal):not(.jobs-modal):not(.skill-modal) .card`
+   규칙이 Stage 5 4개 모달의 승인 .card 를 덮지 않게 승인 기본값으로 되돌린다(특이도 #modal + #modalBody). */
+.sr-ui #modal:is(.challenge-modal,.party-modal,.quest-modal,.settings-modal) #modalBody .card{
+  border:1px solid #cbb58a;border-radius:9px;background:linear-gradient(#fffbec,#f6edd5);padding:8px;font-size:inherit}
+/* 동료 카드 승인 패딩(승인 contextual 규칙 값 그대로, 2-id 로 레거시를 이김) */
+.sr-ui #modal.party-modal #modalBody .companion-list .party-companion{padding:2px 5px}
+@media(orientation:portrait) and (max-height:620px){
+  .sr-ui #modal.party-modal #modalBody .companion-list .party-companion{padding:2px 3px}
+}
+@media(orientation:landscape){
+  .sr-ui #modal.party-modal #modalBody .companion-list .party-companion{padding:1px 3px}
+}
+
+/* 퀘스트: 승인 .quest-fixed 안 4탭 (Stage 2 #modalBody .tabs gap 4px 보정 → 승인 gap 2px) */
+.sr-ui #modal.quest-modal #modalBody>.quest-fixed>.tabs{display:flex;gap:2px;height:44px;margin:0;padding:0}
+.sr-ui #modal.quest-modal #modalBody>.quest-fixed>.tabs>.tab{min-height:44px}
+
+/* 설정: 게임 고유 FPS 표시 행 포함 5행(게임 환경) / 현재 버전 표기(패치 내역).
+   두 항목 모두 FUNCTIONAL_PRESERVATION_DEVIATION(사용자 확인 대기)이다. */
+.sr-ui .settings-modal .settings-ver{font-size:10px;font-weight:700;color:var(--sr-ui-muted);margin-left:4px;white-space:nowrap}
+.sr-ui .settings-modal .settings-core:has(>.settings-row:nth-child(5)){grid-template-rows:repeat(5,minmax(var(--sr-ui-touch),1fr))}
+@media(orientation:portrait) and (max-height:620px){
+  .sr-ui .settings-modal .settings-core:has(>.settings-row:nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(var(--sr-ui-touch),1fr))}
+  .sr-ui .settings-modal .settings-core:has(>.settings-row:nth-child(5))>.settings-row:last-child{grid-column:1/-1}
+}
+@media(orientation:landscape){
+  .sr-ui .settings-modal .settings-core:has(>.settings-row:nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(var(--sr-ui-touch),1fr))}
+  .sr-ui .settings-modal .settings-core:has(>.settings-row:nth-child(5))>.settings-row:last-child{grid-column:1/-1}
+}
+
+/* 팝업(#itemSheet.menu-pop): 승인 .pop-overlay + .pop (동료 상세/강화/영입, 7일 출석, 플레이 안내).
+   기존 가방 아이템 상세(#itemSheet.open:not(.menu-pop))와 분리해 전체 셸을 덮는 승인 오버레이로 만든다. */
+#shell>#itemSheet.menu-pop{position:absolute;inset:0;left:0;right:0;top:0;bottom:0;transform:none;width:auto;height:auto;max-height:none;
+  border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;padding:0;z-index:46;display:block}
+.sr-ui #itemSheet.menu-pop .row{margin-top:0;gap:6px;flex-wrap:nowrap;align-items:center}
+.sr-ui #itemSheet.menu-pop .row.spread{justify-content:space-between}
+.sr-ui #itemSheet.menu-pop .pop-body>.card{min-width:0}
+.sr-ui #itemSheet.menu-pop .pop-icon{flex:none;object-fit:contain}
+
+/* Stage 5: 스크롤 레일(sr-scroll-live)은 승인 preview.js syncScrollRails() 와 같은 규칙을 JS(syncMenuScrollRails)가
+   실제 overflow 여부에 따라 .sr-scroll-live/.sr-scroll-fit + --sr-rail-margin/padding 으로 적용한다(승인 CSS 604행 그대로). */
+/* 승인 .card 기본값 위에 화면별 승인 패딩(2-id 로 레거시·기본 override 보다 우선) */
+.sr-ui #modal.challenge-modal #modalBody .challenge-card{padding:4px 5px}
+.sr-ui #modal.quest-modal #modalBody .quest-card{padding:4px 8px 8px}
+.sr-ui #modal.settings-modal #modalBody .settings-core,.sr-ui #modal.settings-modal #modalBody .settings-links{padding:2px 5px}
+@media(max-height:620px) and (orientation:portrait){
+  .sr-ui #modal.challenge-modal #modalBody .challenge-card{padding:3px 4px}
+}
+@media(orientation:landscape){
+  .sr-ui #modal.challenge-modal #modalBody .challenge-card{padding:3px 4px}
+  .sr-ui #modal.settings-modal #modalBody .settings-core,.sr-ui #modal.settings-modal #modalBody .settings-links{padding:1px 3px}
+}
+/* 승인 모달 .close line-height(30.8px) — Stage 4 3화면과 동일하게 Stage 5 4개 모달에도 적용 */
+.sr-ui #modal:is(.challenge-modal,.party-modal,.quest-modal,.settings-modal)>.mhead .close{line-height:30.8px}
+
+/* 승인 전역 `button,select{font:inherit;color:inherit;cursor:pointer}` 중 button 부분을
+   Stage 5 4개 모달과 menu-pop 안에만 :where() 로 0 특이도 이식한다(승인 .btn/.tab/.close/.att-entry 규칙이 그대로 우선). */
+.sr-ui :where(#modal:is(.challenge-modal,.party-modal,.quest-modal,.settings-modal)) :where(button){font:inherit;color:inherit;cursor:pointer}
+.sr-ui :where(#itemSheet.menu-pop) :where(button){font:inherit;color:inherit;cursor:pointer}
+/* 승인 .sr-ui 색 상속이 #itemSheet 레거시 색(--b-ink) 위에 오도록 */
+.sr-ui #itemSheet.menu-pop{color:var(--sr-ui-ink);font-size:12px;line-height:1.4}
+
+/* 승인 syncScrollRails 가 .body/.pop-body 에 sr-scroll-live 를 붙인 뒤 승인 CSS의 padding-inline(--sr-rail-padding)이
+   화면별 .body padding 보다 이기도록(승인 목업 실측: 스크롤 시 body padding-inline 4px) 특이도만 보강한다. */
+.sr-ui .modal>.body.sr-scroll-live,.sr-ui .pop>.pop-body.sr-scroll-live{padding-inline:var(--sr-rail-padding,var(--sr-scroll-side,4px))}
+/* 퀘스트 가로(landscape): Stage 2 #modalBody .tabs{flex:none} 이 승인 `.quest-fixed>.tabs{flex:1 1 auto}` 를 덮어
+   탭이 44px×4 로 줄지 않도록 승인 값을 2-id 로 복원한다(승인 목업 실측 tabs 폭 623.47). */
+@media(orientation:landscape){
+  .sr-ui #modal.quest-modal #modalBody>.quest-fixed>.tabs{flex:1 1 auto}
+  .sr-ui #modal.quest-modal #modalBody>.quest-fixed>.goal{flex:0 1 47%}
+}
+
+/* Stage 5: 7일 출석 팝업(.att-pop)은 승인 .pop-overlay 뒤로 바깥 영역 클릭이 막히지 않게 한다.
+   (팝업 카드 .pop 은 그대로 상호작용; 바깥 탭은 아래 화면으로 전달되고 document 리스너가 팝업을 닫는다 = 승인 목업의
+   "바깥 탭으로 닫힘"과 같되, 하단 nav 등 바로 이어서 누른 동작도 한 번에 처리되게 한다.) */
+.sr-ui #itemSheet.menu-pop:has(.pop.att-pop){pointer-events:none}
+.sr-ui #itemSheet.menu-pop:has(.pop.att-pop)>.pop-overlay{pointer-events:none}
+.sr-ui #itemSheet.menu-pop .pop-overlay>.pop{pointer-events:auto}
