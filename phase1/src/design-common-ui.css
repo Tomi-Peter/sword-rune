@@ -947,6 +947,22 @@ body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:c
 @media (max-width:340px){
   .sr-ui .character-modal .growthGrid{grid-template-columns:minmax(0,1fr)}
 }
+/* Stage 4 P1 복원: 승인 character-modal 의 .paperdoll 은 본문 여유 높이를 flex:1 0 0 으로
+   채운다. Stage 4 가 아래에 붙인 경험치 행·성장/자동사냥(.growth-section)이 그 여유를
+   먹으면 전신·6슬롯이 작아지므로, 승인 mockup 의 paperdoll 높이(본문 − tabs − summary,
+   100dvh 기준)를 min-height 로 고정하고 경험치·성장은 본문 내부 세로 스크롤로 보여 준다.
+   100dvh−430.5 = 본문(100dvh−281) − tabs 44 − gap 6 − 승인 summary 99.5 (폭 341~)
+   100dvh−420.5 = 같은 값, 승인 ≤340px summary 89.5
+   100dvh−279   = 가로형: 승인 paperdoll 은 본문 높이 전체(탭 행 44 + 간격 3 + 2행 64) */
+@media (orientation:portrait){
+  .sr-ui .character-modal .paperdoll{min-height:max(182px,calc(100dvh - 430.5px))}
+}
+@media (orientation:portrait) and (max-width:340px){
+  .sr-ui .character-modal .paperdoll{min-height:max(143px,calc(100dvh - 420.5px))}
+}
+@media (orientation:landscape){
+  .sr-ui .character-modal .paperdoll{min-height:max(105px,calc(100dvh - 279px))}
+}
 
 /* ② 직업·전직: 기존 특화·자동빌드 보존(jobs-content 내부 스크롤) */
 .sr-ui .jobs-modal .spec-card{display:grid;gap:3px;padding:5px 6px}
