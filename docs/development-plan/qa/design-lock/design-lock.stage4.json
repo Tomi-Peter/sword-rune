@@ -1,0 +1,1302 @@
+{
+  "version": "stage4-1",
+  "mode": "screens",
+  "scope": "Stage 4 승인 디자인(캐릭터·직업·전직·스킬) 게이트 — 승인 기준 468b2222, 지도(map) 제외. 가방 G1은 design-lock.json 경로 그대로 유지.",
+  "baseline": {
+    "ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+    "dir": "docs/development-plan/references/ui-redesign-v1",
+    "entry": "preview.html",
+    "files": {
+      "preview.html": {
+        "sha256": "9150195ba74e0aa7f813813d606a5d056870ee68a01f0ccfc41d725e0e75fc3f",
+        "bytes": 593
+      },
+      "preview.js": {
+        "sha256": "37c26ff1568f9636f4abedbb3d3b314434e175f0e5b4fa093270c248d3d4243b",
+        "bytes": 377586
+      },
+      "common-ui.css": {
+        "sha256": "e142e297064abd886071664bff4d5e5de41cad2a2e3b1125364d56b8fad80dd1",
+        "bytes": 66853
+      },
+      "assets-01.js": {
+        "sha256": "fba2ade8445c8cd5bd743fc71d91ce285e040ac59d21219302fcda573e34d662",
+        "bytes": 958370
+      },
+      "assets-02.js": {
+        "sha256": "54aab3d2fc749caa0897a3599657f63b1c98815c13be9bdac8ee12632d195464",
+        "bytes": 958584
+      },
+      "assets-03.js": {
+        "sha256": "bfb6889138d1dc1122e3662fc1d82a138e6d71547327aaabfde376f9f0c360b9",
+        "bytes": 966543
+      },
+      "assets-04.js": {
+        "sha256": "33749b9020bdb6449b27c6889af3f7e2edfa3b904c842549ac9295efa3234c74",
+        "bytes": 957940
+      },
+      "assets-05.js": {
+        "sha256": "9867b236328eb5de9eb6cb9a32cd9b539e143a39e24a6deff7a052d5fe7d67c0",
+        "bytes": 969091
+      },
+      "assets-06.js": {
+        "sha256": "fa3646b93892d8a8ddf4155d7f8b97b04820430703764a6f70a1d27cbf429a8b",
+        "bytes": 189610
+      },
+      "promotion-art/archer-stage1.webp": {
+        "sha256": "7ade9f57b53080ba7dad066a4154739da8c87e599c936ac5d1f0ef498d4369eb",
+        "bytes": 62710
+      },
+      "promotion-art/archer-stage2.webp": {
+        "sha256": "22c3ed8424e68384973b586829f667220d618a4e65a811d30f2a9b3206029a85",
+        "bytes": 87418
+      },
+      "promotion-art/guardian-stage1.webp": {
+        "sha256": "8498301538a1c57d9e59b8405c0000251515a07c04577a0a9486e9b8e0b9a13c",
+        "bytes": 67414
+      },
+      "promotion-art/guardian-stage2.webp": {
+        "sha256": "6810f5a64d031a3cc030c34c3d4ecb12c9d8014014a1fad9d21e3792ba77a563",
+        "bytes": 85160
+      },
+      "promotion-art/knight-stage1.webp": {
+        "sha256": "103b9d5bc9d9ab24c50295015b76322723127340ffa941f20c6a914f4742f08a",
+        "bytes": 69104
+      },
+      "promotion-art/knight-stage2.webp": {
+        "sha256": "a3bad524040bfdc8e603187a85df25269f1af747f5f5e4e767e375a0e5a59f8f",
+        "bytes": 74200
+      },
+      "promotion-art/mage-stage1.webp": {
+        "sha256": "c454e775110da8b78e6bdd29dc224e420cdda63e20fcfaadd00abf79eac749a3",
+        "bytes": 78836
+      },
+      "promotion-art/mage-stage2.webp": {
+        "sha256": "ea082ce73552fc1261fb88fc2d6c58d1b609b8a3ab299e9ff1706d2b3c999fef",
+        "bytes": 85246
+      },
+      "promotion-art/manifest.json": {
+        "sha256": "ff16d76e13a27336aad81b9299eecb9a48d2703eb4235d2a8c58728fd1fb399f",
+        "bytes": 2418
+      }
+    },
+    "atlas_sha256": "8bd59618b3646dbecebcf3ffabe598943fa97c75b333fae35197403eb3e97d40",
+    "atlas_bytes": 41230
+  },
+  "candidate": {
+    "entry": "index.html",
+    "hero_nav": ".navBtn[data-nav=\"hero\"]",
+    "tabs": {
+      "character": "[data-hero-tab=\"stats\"]",
+      "jobs": "[data-hero-tab=\"class\"]",
+      "skills": "[data-hero-tab=\"skill\"]"
+    }
+  },
+  "screens_order": [
+    "character",
+    "jobs",
+    "skills"
+  ],
+  "approved_viewport_overrides": [
+    {
+      "id": "jobs-320x568-option2-fit",
+      "screen": "jobs",
+      "viewport": [
+        320,
+        568
+      ],
+      "decided": "2026-12-31 사용자 결정 Option 2 — 320×568 직업·전직 화면을 카드 축소로 한 화면에 맞춰 무스크롤로 표시. 승인 468b2222는 이 뷰포트에서 .jobs-content 내부 스크롤(293/193)이지만 사용자가 320×568 한정 fit을 명시 승인했다.",
+      "reason": "전역 허용오차 완화가 아니라 (screen=jobs, viewport=320×568) 한 쌍에만 적용하는 명시적 승인 예외다. 다른 뷰포트(360×674·390×844·844×390)의 Jobs 지오메트리·스크롤 기준과 모든 전역 tolerance는 그대로 유지한다.",
+      "baseline_scrollables": [
+        "div.jobs-content"
+      ],
+      "candidate_scrollables": [],
+      "geometry_exempt_anchors": [
+        "jobs_content",
+        "class_grid",
+        "job_stage",
+        "job_art",
+        "job_summary",
+        "job_power",
+        "job_deltas",
+        "job_funds"
+      ],
+      "fit": {
+        "container_anchor": "jobs_content",
+        "fit_anchors": [
+          "job_stage",
+          "job_art",
+          "job_summary",
+          "job_power",
+          "job_deltas",
+          "job_funds"
+        ],
+        "follow_anchor": "foot",
+        "must_not_scroll": true
+      },
+      "expected": "candidate scrollables=[] (무스크롤), 위 fit_anchors 전부 jobs_content 내부(±2px), footer는 jobs_content 아래, 터치 44px 유지."
+    }
+  ],
+  "excluded": [
+    "map"
+  ],
+  "excluded_reason": "지도·세계지도 개편은 사용자 지시 5항 '지도 제외'로 검사 대상에서 제외한다.",
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      674
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ]
+  ],
+  "tolerance": {
+    "abs_px": 2.0,
+    "rel_frac": 0.015,
+    "scroll_eps": 2,
+    "touch_min_px": 44,
+    "touch_eps": 0.1
+  },
+  "style_check_note": "computed style(color/backgroundColor/borderColor×4/borderWidth×4/borderRadius×4/fontSize/fontWeight/lineHeight/letterSpacing/fontFamily)을 승인 목업과 같은 브라우저·뷰포트에서 실측 대조한다. px 값은 0.26px 반올림만 허용, fontWeight는 정확, fontFamily는 첫 패밀리 토큰을 정규화(Pretendard Variable==Pretendard)해 비교한다. 색·폰트·테두리 변경은 FAIL. 데이터 상태(빈 장비 슬롯 내용 등)에 따른 내부 색은 제외한다.",
+  "asset_usage_note": "화면에 실제 렌더된 모든 <img>와 CSS background-image를 요소 경로별로 승인 목업의 같은 요소와 대조한다: SHA-256 동일, background-position/size 동일, 로드 완료, 누락·교체·깨짐 없음. 스킬 화면은 추가로 30개 노드의 skill_id별 아틀라스 위치/아이콘 바이트를 대조한다.",
+  "tolerance_note": "위치 x/y는 절대 ±2px, 크기 w/h는 절대 ±2px 또는 승인값의 ±1.5% 중 큰 값. 구현에 맞춰 완화하지 않는다(변경은 사용자 승인 필요).",
+  "ignored_classes": [
+    "rail-split"
+  ],
+  "ignored_classes_note": "게임 내부 유틸 클래스(스크롤 레일 패딩용). 승인 목업의 sr-scroll-live/sr-scroll-fit 유틸 클래스와 같은 구현 세부로 구조 비교에서 제외한다.",
+  "state_classes_ignored": [
+    "selected",
+    "open",
+    "locked",
+    "locked-edge",
+    "blue",
+    "green",
+    "hidden",
+    "sr-* utility classes"
+  ],
+  "structure_note": "승인 목업과 실제 게임의 내부 DOM 구현 차이(속성·aria·텍스트·상태 클래스·유틸 클래스)만으로는 FAIL하지 않는다. 의미 구조(태그+디자인 클래스)와 잠금에 선언한 실제 데이터 변형만 비교한다.",
+  "data_variants": [
+    {
+      "id": "slot-equipped-img",
+      "tag": "img",
+      "parent_cls": "slot",
+      "canonical": "slot-item",
+      "reason": "장착 장비 유무(실제 게임 데이터)"
+    },
+    {
+      "id": "slot-empty-mark",
+      "cls": "emptySlotMark",
+      "canonical": "slot-item",
+      "reason": "빈 장비 슬롯 표시(실제 게임 데이터)"
+    },
+    {
+      "id": "prereq-none",
+      "cls": "prereq-none",
+      "canonical": "prereq-indicator",
+      "reason": "선택 스킬의 선행 조건 유무(실제 게임 데이터·선택 상태)"
+    },
+    {
+      "id": "prereq-link",
+      "cls": "prereq-link",
+      "canonical": "prereq-indicator",
+      "reason": "선택 스킬의 선행 조건 유무(실제 게임 데이터·선택 상태)"
+    }
+  ],
+  "approved_exceptions": [
+    {
+      "id": "character-xp-mini-bar",
+      "screen": "character",
+      "container": ".power-card",
+      "selector": ".power-card .power-xp, .power-card [aria-label^=\"경험치\"]",
+      "max_count": 1,
+      "aria_prefix": "경험치",
+      "requires": [
+        ".bar",
+        ".fill"
+      ],
+      "role": "경험치 미니 바(전투력 행 중앙 통합) — 2026-12-31 사용자 지시 2항(B-A 방식)으로 승인된 명시 예외. 승인 468b2222에는 없는 요소이며, presence 자체를 FAIL하지 않고 .power-card 내부·형제 비겹침·구성요소(.bar/.fill)만 검증한다."
+    }
+  ],
+  "forbidden": {
+    "character": [
+      {
+        "selector": ".growth-section",
+        "reason": "성장·자동사냥 4행 중복 UI 제거(2026-12-31 지시 2항). 승인 시안 468b2222에 없는 요소."
+      },
+      {
+        "selector": ".exp-row",
+        "reason": "별도 경험치 행 제거 — 경험치는 .power-card 내 미니 바로만(승인 예외)."
+      }
+    ],
+    "jobs": [
+      {
+        "selector": ".spec-card",
+        "reason": "특화 메뉴 전체 제거(2026-12-29 확정, 지시 3항)."
+      },
+      {
+        "selector": ".specList",
+        "reason": "특화 목록 제거."
+      },
+      {
+        "selector": "[data-spec-pick]",
+        "reason": "특화 버튼/팝업 제거."
+      },
+      {
+        "selector": ".auto-build",
+        "reason": "자동빌드 중복 버튼 제거 — 스킬 탭 [추천 스킬 빌드]로 통합(지시 3항)."
+      },
+      {
+        "selector": "#presetEntry",
+        "reason": "자동빌드 중복 진입점 제거."
+      }
+    ],
+    "skills": []
+  },
+  "forbidden_text": [
+    {
+      "screen": "jobs",
+      "text": "특화",
+      "reason": "직업·전직 화면 내 특화 UI·문구 금지(지시 3항)."
+    }
+  ],
+  "label_variants": [
+    {
+      "screen": "jobs",
+      "role": "foot_btn",
+      "index": 1,
+      "allowed": [
+        "1차 전직",
+        "2차 전직",
+        "전직 완료"
+      ],
+      "reason": "세이브 진행도에 따른 전직 버튼 라벨 상태값(실제 게임 데이터)"
+    }
+  ],
+  "screens": {
+    "character": {
+      "modal_class": "character-modal",
+      "anchors": [
+        [
+          "modal",
+          ".modal",
+          "one"
+        ],
+        [
+          "head",
+          ".mhead",
+          "one"
+        ],
+        [
+          "body",
+          ".body",
+          "one"
+        ],
+        [
+          "foot",
+          ".foot",
+          "one"
+        ],
+        [
+          "tabs",
+          ".tabs",
+          "one"
+        ],
+        [
+          "tab",
+          ".tabs .tab",
+          "all"
+        ],
+        [
+          "close",
+          ".mhead .close",
+          "one"
+        ],
+        [
+          "head_icon",
+          ".mhead .head-icon",
+          "one"
+        ],
+        [
+          "nav",
+          ".nav",
+          "one"
+        ],
+        [
+          "paperdoll",
+          ".paperdoll",
+          "one"
+        ],
+        [
+          "doll_layout",
+          ".doll-layout",
+          "one"
+        ],
+        [
+          "doll_side",
+          ".doll-side",
+          "all"
+        ],
+        [
+          "doll_hero",
+          ".doll-hero",
+          "one"
+        ],
+        [
+          "full_hero",
+          ".full-hero",
+          "one"
+        ],
+        [
+          "doll_slot",
+          ".doll-slot",
+          "all"
+        ],
+        [
+          "slot_box",
+          ".doll-slot .slot",
+          "all"
+        ],
+        [
+          "summary",
+          ".character-summary",
+          "one"
+        ],
+        [
+          "power_card",
+          ".power-card",
+          "one"
+        ],
+        [
+          "stats",
+          ".stats",
+          "one"
+        ],
+        [
+          "stat",
+          ".stats .stat",
+          "all"
+        ],
+        [
+          "foot_btn",
+          ".foot .btn",
+          "all"
+        ]
+      ],
+      "counts": [
+        [
+          "tab",
+          ".tabs .tab"
+        ],
+        [
+          "doll_slot",
+          ".doll-slot"
+        ],
+        [
+          "doll_label",
+          ".doll-label"
+        ],
+        [
+          "slot_box",
+          ".doll-slot .slot"
+        ],
+        [
+          "full_hero",
+          ".full-hero"
+        ],
+        [
+          "stat",
+          ".stats .stat"
+        ],
+        [
+          "foot_btn",
+          ".foot .btn"
+        ]
+      ],
+      "scroll_policy": {
+        "container": null,
+        "scroll_viewports": [],
+        "expected": "승인 468b2222와 동일 — 4개 뷰포트 모두 Character 무스크롤(body scrollHeight<=clientHeight)."
+      },
+      "data_roles": [
+        [
+          "header_title",
+          ".mhead h2"
+        ],
+        [
+          "tabs_text",
+          ".tabs .tab"
+        ],
+        [
+          "foot_text",
+          ".foot .btn"
+        ],
+        [
+          "stat_label",
+          ".stats .stat span"
+        ],
+        [
+          "stat_value",
+          ".stats .stat b"
+        ],
+        [
+          "power_label",
+          ".power-card > span"
+        ],
+        [
+          "power_value",
+          ".power-card > strong"
+        ],
+        [
+          "xp_value",
+          ".power-card .power-xp .exp-val, .power-card [aria-label^=\"경험치\"] .exp-val"
+        ],
+        [
+          "slot_label",
+          ".doll-label"
+        ],
+        [
+          "slot_inner_text",
+          ".doll-slot .slot"
+        ]
+      ],
+      "fixed_labels": [
+        {
+          "name": "tabs_text"
+        },
+        {
+          "name": "foot_text"
+        },
+        {
+          "name": "stat_label"
+        },
+        {
+          "name": "slot_label"
+        },
+        {
+          "name": "power_label",
+          "pattern": "^전투력\\s"
+        }
+      ],
+      "style_roles": [
+        [
+          ".modal",
+          ".modal"
+        ],
+        [
+          ".mhead",
+          ".mhead"
+        ],
+        [
+          ".mhead h2",
+          ".mhead h2"
+        ],
+        [
+          ".mhead .close",
+          ".mhead .close"
+        ],
+        [
+          ".tabs",
+          ".tabs"
+        ],
+        [
+          ".tabs .tab",
+          ".tabs .tab"
+        ],
+        [
+          ".tabs .tab.selected",
+          ".tabs .tab.selected"
+        ],
+        [
+          ".body",
+          ".body"
+        ],
+        [
+          ".foot",
+          ".foot"
+        ],
+        [
+          ".foot .btn",
+          ".foot .btn"
+        ],
+        [
+          ".foot .btn.primary",
+          ".foot .btn.primary"
+        ],
+        [
+          ".nav",
+          ".nav"
+        ],
+        [
+          ".nav button",
+          ".nav button"
+        ],
+        [
+          ".paperdoll",
+          ".paperdoll"
+        ],
+        [
+          ".doll-layout",
+          ".doll-layout"
+        ],
+        [
+          ".doll-slot",
+          ".doll-slot"
+        ],
+        [
+          ".doll-label",
+          ".doll-label"
+        ],
+        [
+          ".full-hero",
+          ".full-hero"
+        ],
+        [
+          ".character-summary",
+          ".character-summary"
+        ],
+        [
+          ".power-card",
+          ".power-card"
+        ],
+        [
+          ".power-card > strong",
+          ".power-card > strong"
+        ],
+        [
+          ".stats",
+          ".stats"
+        ],
+        [
+          ".stats .stat",
+          ".stats .stat"
+        ],
+        [
+          ".stats .stat span",
+          ".stats .stat span"
+        ],
+        [
+          ".stats .stat b",
+          ".stats .stat b"
+        ]
+      ],
+      "asset_usage_exclude": [
+        "span.slot"
+      ]
+    },
+    "jobs": {
+      "modal_class": "jobs-modal",
+      "anchors": [
+        [
+          "modal",
+          ".modal",
+          "one"
+        ],
+        [
+          "head",
+          ".mhead",
+          "one"
+        ],
+        [
+          "body",
+          ".body",
+          "one"
+        ],
+        [
+          "foot",
+          ".foot",
+          "one"
+        ],
+        [
+          "tabs",
+          ".tabs",
+          "one"
+        ],
+        [
+          "tab",
+          ".tabs .tab",
+          "all"
+        ],
+        [
+          "close",
+          ".mhead .close",
+          "one"
+        ],
+        [
+          "head_icon",
+          ".mhead .head-icon",
+          "one"
+        ],
+        [
+          "nav",
+          ".nav",
+          "one"
+        ],
+        [
+          "job_picker",
+          ".job-picker",
+          "one"
+        ],
+        [
+          "job_choice",
+          ".job-choice",
+          "all"
+        ],
+        [
+          "jobs_content",
+          ".jobs-content",
+          "one"
+        ],
+        [
+          "class_grid",
+          ".class-grid",
+          "one"
+        ],
+        [
+          "job_stage",
+          ".job-stage",
+          "all"
+        ],
+        [
+          "job_art",
+          ".job-stage img",
+          "all"
+        ],
+        [
+          "job_summary",
+          ".job-summary",
+          "one"
+        ],
+        [
+          "job_power",
+          ".job-power",
+          "one"
+        ],
+        [
+          "job_deltas",
+          ".job-deltas",
+          "one"
+        ],
+        [
+          "job_funds",
+          ".job-funds",
+          "one"
+        ],
+        [
+          "foot_btn",
+          ".foot .btn",
+          "all"
+        ]
+      ],
+      "counts": [
+        [
+          "tab",
+          ".tabs .tab"
+        ],
+        [
+          "job_choice",
+          ".job-choice"
+        ],
+        [
+          "job_stage",
+          ".job-stage"
+        ],
+        [
+          "job_art",
+          ".job-stage img"
+        ],
+        [
+          "stage_head",
+          ".job-stage .stage-head"
+        ],
+        [
+          "stage_req",
+          ".stage-requirement"
+        ],
+        [
+          "job_delta",
+          ".job-deltas span"
+        ],
+        [
+          "foot_btn",
+          ".foot .btn"
+        ]
+      ],
+      "scroll_policy": {
+        "container": ".jobs-content",
+        "signature": "div.jobs-content",
+        "scroll_viewports": [
+          [
+            320,
+            568
+          ],
+          [
+            844,
+            390
+          ]
+        ],
+        "expected": "승인 468b2222와 동일 — 360×674·390×844 무스크롤, 320×568·844×390 .jobs-content 내부 스크롤."
+      },
+      "data_roles": [
+        [
+          "header_title",
+          ".mhead h2"
+        ],
+        [
+          "tabs_text",
+          ".tabs .tab"
+        ],
+        [
+          "foot_text",
+          ".foot .btn"
+        ],
+        [
+          "job_choice_name",
+          ".job-choice b"
+        ],
+        [
+          "job_stage_name",
+          ".job-stage strong"
+        ],
+        [
+          "stage_label",
+          ".stage-label"
+        ],
+        [
+          "stage_tag",
+          ".job-stage .tag"
+        ],
+        [
+          "stage_condition",
+          ".stage-condition"
+        ],
+        [
+          "stage_cost",
+          ".stage-cost"
+        ],
+        [
+          "summary_label",
+          ".job-summary > .row.spread:first-child > b"
+        ],
+        [
+          "summary_small",
+          ".job-summary .row.spread .small"
+        ],
+        [
+          "job_power_label",
+          ".job-power span"
+        ],
+        [
+          "job_power_after",
+          ".job-power b"
+        ],
+        [
+          "job_deltas_label",
+          ".job-deltas small"
+        ],
+        [
+          "job_deltas_value",
+          ".job-deltas b"
+        ],
+        [
+          "funds_left",
+          ".job-funds > span"
+        ],
+        [
+          "funds_money",
+          ".job-funds .money"
+        ]
+      ],
+      "fixed_labels": [
+        {
+          "name": "tabs_text"
+        },
+        {
+          "name": "stage_label"
+        },
+        {
+          "name": "summary_label"
+        },
+        {
+          "name": "job_deltas_label"
+        }
+      ],
+      "style_roles": [
+        [
+          ".modal",
+          ".modal"
+        ],
+        [
+          ".mhead",
+          ".mhead"
+        ],
+        [
+          ".mhead h2",
+          ".mhead h2"
+        ],
+        [
+          ".mhead .close",
+          ".mhead .close"
+        ],
+        [
+          ".tabs",
+          ".tabs"
+        ],
+        [
+          ".tabs .tab",
+          ".tabs .tab"
+        ],
+        [
+          ".tabs .tab.selected",
+          ".tabs .tab.selected"
+        ],
+        [
+          ".body",
+          ".body"
+        ],
+        [
+          ".foot",
+          ".foot"
+        ],
+        [
+          ".foot .btn",
+          ".foot .btn"
+        ],
+        [
+          ".foot .btn.primary",
+          ".foot .btn.primary"
+        ],
+        [
+          ".nav",
+          ".nav"
+        ],
+        [
+          ".nav button",
+          ".nav button"
+        ],
+        [
+          ".job-picker",
+          ".job-picker"
+        ],
+        [
+          ".job-choice",
+          ".job-choice"
+        ],
+        [
+          ".job-choice.selected",
+          ".job-choice.selected"
+        ],
+        [
+          ".jobs-content",
+          ".jobs-content"
+        ],
+        [
+          ".class-grid",
+          ".class-grid"
+        ],
+        [
+          ".job-stage",
+          ".job-stage"
+        ],
+        [
+          ".job-stage.selected",
+          ".job-stage.selected"
+        ],
+        [
+          ".stage-label",
+          ".stage-label"
+        ],
+        [
+          ".job-stage .tag",
+          ".job-stage .tag"
+        ],
+        [
+          ".job-stage strong",
+          ".job-stage strong"
+        ],
+        [
+          ".stage-condition",
+          ".stage-condition"
+        ],
+        [
+          ".stage-cost",
+          ".stage-cost"
+        ],
+        [
+          ".job-summary",
+          ".job-summary"
+        ],
+        [
+          ".job-power",
+          ".job-power"
+        ],
+        [
+          ".job-deltas span",
+          ".job-deltas span"
+        ],
+        [
+          ".job-deltas b",
+          ".job-deltas b"
+        ],
+        [
+          ".job-funds",
+          ".job-funds"
+        ]
+      ],
+      "asset_usage_exclude": []
+    },
+    "skills": {
+      "modal_class": "skill-modal",
+      "anchors": [
+        [
+          "modal",
+          ".modal",
+          "one"
+        ],
+        [
+          "head",
+          ".mhead",
+          "one"
+        ],
+        [
+          "body",
+          ".body",
+          "one"
+        ],
+        [
+          "foot",
+          ".foot",
+          "one"
+        ],
+        [
+          "tabs",
+          ".tabs",
+          "one"
+        ],
+        [
+          "tab",
+          ".tabs .tab",
+          "all"
+        ],
+        [
+          "close",
+          ".mhead .close",
+          "one"
+        ],
+        [
+          "head_icon",
+          ".mhead .head-icon",
+          "one"
+        ],
+        [
+          "nav",
+          ".nav",
+          "one"
+        ],
+        [
+          "skill_sp",
+          ".mhead .skill-sp",
+          "one"
+        ],
+        [
+          "tree_body",
+          ".tree-body",
+          "one"
+        ],
+        [
+          "tree_canvas",
+          ".tree-canvas",
+          "relscroll:.tree-body"
+        ],
+        [
+          "node",
+          ".node",
+          "rel:.tree-canvas"
+        ],
+        [
+          "skill_info",
+          ".skill-info",
+          "one"
+        ],
+        [
+          "foot_btn",
+          ".foot .btn",
+          "all"
+        ]
+      ],
+      "counts": [
+        [
+          "tab",
+          ".tabs .tab"
+        ],
+        [
+          "node",
+          ".node"
+        ],
+        [
+          "edge",
+          ".edge"
+        ],
+        [
+          "node_name",
+          ".node-name"
+        ],
+        [
+          "nodeart",
+          ".nodeart"
+        ],
+        [
+          "foot_btn",
+          ".foot .btn"
+        ]
+      ],
+      "scroll_policy": {
+        "container": ".tree-body",
+        "signature": "div.tree-body",
+        "scroll_viewports": "all",
+        "expected": "승인 468b2222와 동일 — .tree-body 내부 스크롤(스킬 트리), body 무스크롤."
+      },
+      "data_roles": [
+        [
+          "header_title",
+          ".mhead h2"
+        ],
+        [
+          "tabs_text",
+          ".tabs .tab"
+        ],
+        [
+          "foot_text",
+          ".foot .btn"
+        ],
+        [
+          "skill_sp_text",
+          ".mhead .skill-sp"
+        ],
+        [
+          "skill_name",
+          ".skill-info-name b"
+        ],
+        [
+          "skill_meta",
+          ".skill-meta"
+        ],
+        [
+          "skill_desc",
+          ".skill-info-desc"
+        ],
+        [
+          "prereq_text",
+          ".skill-info .prereq-link, .skill-info .prereq-none"
+        ],
+        [
+          "node_name",
+          ".node-name"
+        ],
+        [
+          "node_rank",
+          ".node .rank"
+        ]
+      ],
+      "fixed_labels": [
+        {
+          "name": "tabs_text"
+        },
+        {
+          "name": "foot_text"
+        },
+        {
+          "name": "skill_sp_text",
+          "pattern": "^SP\\s*\\d+.*교환"
+        }
+      ],
+      "style_roles": [
+        [
+          ".modal",
+          ".modal"
+        ],
+        [
+          ".mhead",
+          ".mhead"
+        ],
+        [
+          ".mhead h2",
+          ".mhead h2"
+        ],
+        [
+          ".mhead .close",
+          ".mhead .close"
+        ],
+        [
+          ".tabs",
+          ".tabs"
+        ],
+        [
+          ".tabs .tab",
+          ".tabs .tab"
+        ],
+        [
+          ".tabs .tab.selected",
+          ".tabs .tab.selected"
+        ],
+        [
+          ".body",
+          ".body"
+        ],
+        [
+          ".foot",
+          ".foot"
+        ],
+        [
+          ".foot .btn",
+          ".foot .btn"
+        ],
+        [
+          ".foot .btn.primary",
+          ".foot .btn.primary"
+        ],
+        [
+          ".nav",
+          ".nav"
+        ],
+        [
+          ".nav button",
+          ".nav button"
+        ],
+        [
+          ".tree-body",
+          ".tree-body"
+        ],
+        [
+          ".tree-canvas",
+          ".tree-canvas"
+        ],
+        [
+          ".node (non-selected)",
+          ".node:not(.selected)"
+        ],
+        [
+          ".node.selected",
+          ".node.selected"
+        ],
+        [
+          ".nodebox",
+          ".node:not(.selected) .nodebox"
+        ],
+        [
+          ".nodeart",
+          ".node:not(.selected) .nodeart"
+        ],
+        [
+          ".node-name",
+          ".node:not(.selected) .node-name"
+        ],
+        [
+          ".rank",
+          ".node:not(.selected) .rank"
+        ],
+        [
+          ".skill-info",
+          ".skill-info"
+        ],
+        [
+          ".skill-info-name b",
+          ".skill-info-name b"
+        ],
+        [
+          ".skill-meta",
+          ".skill-meta"
+        ],
+        [
+          ".skill-info-desc",
+          ".skill-info-desc"
+        ],
+        [
+          ".skill-sp",
+          ".mhead .skill-sp"
+        ]
+      ],
+      "asset_usage_exclude": []
+    }
+  },
+  "assets": {
+    "promotion_art_order": [
+      "knight",
+      "mage",
+      "guardian",
+      "archer"
+    ],
+    "promotion_art": {
+      "knight": [
+        {
+          "stage": 1,
+          "path": "promotion-art/knight-stage1.webp",
+          "sha256": "103b9d5bc9d9ab24c50295015b76322723127340ffa941f20c6a914f4742f08a",
+          "bytes": 69104
+        },
+        {
+          "stage": 2,
+          "path": "promotion-art/knight-stage2.webp",
+          "sha256": "a3bad524040bfdc8e603187a85df25269f1af747f5f5e4e767e375a0e5a59f8f",
+          "bytes": 74200
+        }
+      ],
+      "mage": [
+        {
+          "stage": 1,
+          "path": "promotion-art/mage-stage1.webp",
+          "sha256": "c454e775110da8b78e6bdd29dc224e420cdda63e20fcfaadd00abf79eac749a3",
+          "bytes": 78836
+        },
+        {
+          "stage": 2,
+          "path": "promotion-art/mage-stage2.webp",
+          "sha256": "ea082ce73552fc1261fb88fc2d6c58d1b609b8a3ab299e9ff1706d2b3c999fef",
+          "bytes": 85246
+        }
+      ],
+      "guardian": [
+        {
+          "stage": 1,
+          "path": "promotion-art/guardian-stage1.webp",
+          "sha256": "8498301538a1c57d9e59b8405c0000251515a07c04577a0a9486e9b8e0b9a13c",
+          "bytes": 67414
+        },
+        {
+          "stage": 2,
+          "path": "promotion-art/guardian-stage2.webp",
+          "sha256": "6810f5a64d031a3cc030c34c3d4ecb12c9d8014014a1fad9d21e3792ba77a563",
+          "bytes": 85160
+        }
+      ],
+      "archer": [
+        {
+          "stage": 1,
+          "path": "promotion-art/archer-stage1.webp",
+          "sha256": "7ade9f57b53080ba7dad066a4154739da8c87e599c936ac5d1f0ef498d4369eb",
+          "bytes": 62710
+        },
+        {
+          "stage": 2,
+          "path": "promotion-art/archer-stage2.webp",
+          "sha256": "22c3ed8424e68384973b586829f667220d618a4e65a811d30f2a9b3206029a85",
+          "bytes": 87418
+        }
+      ]
+    },
+    "skill_atlas": {
+      "sha256": "8bd59618b3646dbecebcf3ffabe598943fa97c75b333fae35197403eb3e97d40",
+      "bytes": 41230,
+      "source": "468b2222 assets-03.js SR_ASSETS['skill-atlas/atlas.webp']"
+    },
+    "note": "승인 전직 아트 8종과 스킬 아틀라스는 468b2222 원본 바이트와 SHA-256이 일치해야 한다. 후보 빌드의 런타임 DOM에서 읽은 실제 바이트로 검증한다."
+  }
+}

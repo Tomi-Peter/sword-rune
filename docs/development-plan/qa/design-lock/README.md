@@ -67,3 +67,57 @@ python <trusted-dir>/verify_design_lock.py \
 - 시각 방향만 고정: 프로필 9-slice, 이름/직업 11px 기본 시안, 이름·전투력 및 HP/MP 안쪽 여백, 프로필과 재화 분리, 다음 차례 패널 상단 배치, 적 이름/HP를 몸통 위로 분리, 원형 액션과 일관된 간격 및 가독성, 하단 활성 라벨+밑줄. 기존 6탭의 구성/새 아이콘 및 도전 IA는 별도 승인 대기. 예시 전투 수치·지역·적·직업·배경 이미지 배치를 실제 게임 데이터로 덮어쓰지 않는다.
 - 이전 동일 SHA 정적 목업 구조 검사 필드 9/9, 전투 9/9; 위 지정 rect/이미지/overflow 검사 결과만 인정한다. 실제 장직업명·실제 nameplate 에셋 비율·폰트/MP 대비·FPS/자동사냥·동적 이름표와 HP·공격순서·일반/정예/보스 전환·터치·실기기·성능·세이브 검증 NOT_TESTED. 기존 H01~H07, DEF-03/04/06, N-02~05/11/16, r135/r138 기준 및 기존 검사기는 유지한다.
 - 런타임 수치/에셋 매핑은 실제 기준 대조, 별도 승인 필요 시 요청. 모달 및 가방 시각 승인과 마찬가지로 구현/통합/공개 QA/운영 배포/golden/성능 예산 승인이 아니다. 다음 D06 캐릭터 능력치·직업/전직, D07 스킬트리 시안 확인. Muse 전면 구현은 보류.
+
+## 7. Stage 4 화면 게이트 — `design-lock.stage4.json` (`"mode": "screens"`, 2026-12-31)
+
+사용자 지시 「Stage 4 최종 회귀 수정 및 디자인 QA 게이트 보완」과 후속 「검증기 자체 신뢰성(변이 시험)」 지시에 따른 **기존 `verify_design_lock.py`의 일반화**다. 새 검사기·새 문서를 만들지 않으며, 기존 가방 G1 경로(`design-lock.json`, 기본 `--lock`, `--candidate <HTML>`)는 무변경(동일 입력에서 기존 스크립트와 출력 JSON 바이트 동일 확인).
+
+- **승인 기준**: `468b2222d69953c22df6fbd8d3ad9e19941a87f3`의 `docs/development-plan/references/ui-redesign-v1/` (`preview.html`·`preview.js`·`common-ui.css`·`assets-01~06.js`·`promotion-art` 8종). `design-lock.stage4.json`의 `baseline.files`(사용 파일 SHA-256·bytes)으로 468b2222 원문 바이트를 먼저 확인한 뒤, **그 목업과 실제 게임을 같은 브라우저·같은 뷰포트에서 렌더해 실측 대조**한다. 수치 golden을 손으로 적지 않는다.
+- **범위**: `character`(캐릭터)·`jobs`(직업·전직)·`skills`(스킬) × `320×568·360×674·390×844·844×390`. **지도(map)는 제외**(`excluded`).
+- **판정 항목(전부 PASS여야 PASS)**
+  1. **의미 구조** — 태그+디자인 클래스 트리. 상태 클래스(`selected`·`locked`·`blue`·`green` 등)·유틸 클래스(`sr-*`, `rail-split`)·aria/data 속성·텍스트는 제외하고, 잠금에 선언한 실제 데이터 변형(`data_variants`: 빈 장비 슬롯, 선행 표시 유무)만 같은 역할로 접는다. 내부 DOM 구현 차이만으로 FAIL하지 않는다.
+  2. **요소 크기·위치** — 승인 목업에서 같은 실행 중 실측한 앵커 박스와 대조. 위치 ±2px, 크기 ±2px 또는 승인값의 ±1.5% 중 큰 값. **구현에 맞춰 완화하지 않으며 변경은 별도 승인 대상**이다.
+  3. **스크롤 유·무와 영역** — 승인 실측과 동일해야 한다: Character 4개 뷰포트 모두 무스크롤, Jobs `360×674·390×844` 무스크롤·`844×390` `.jobs-content` 내부 스크롤, Skills `.tree-body` 내부 스크롤. 실제 wheel 입력과 고정 헤더·푸터·모달 위치 불변을 확인한다.
+  4. **고정 헤더·푸터와 터치 영역** — 모달 내 보이는 인터랙션 ≥44 CSS px·히트테스트, 헤더(아이콘·제목·닫기·SP 교환 표시)·푸터 버튼 라벨·위치.
+  5. **Computed style** — 승인 목업과 같은 브라우저·뷰포트에서 `color`·`backgroundColor`·`border*Color`×4·`border*Width`×4·`border*Radius`×4·`fontSize`·`fontWeight`·`lineHeight`·`letterSpacing`·`fontFamily`를 53개 역할에서 대조한다. px는 0.26px 반올림만 허용, `fontWeight`·색·테두리는 정확 일치, `fontFamily`는 첫 패밀리 토큰 정규화(`Pretendard Variable`≡`Pretendard`). 색·폰트·테두리 변경은 FAIL.
+  6. **실제 렌더 에셋 사용** — 화면에 렌더된 모든 `<img>`와 CSS `background-image`를 요소 경로별로 승인 목업의 같은 요소와 대조: SHA-256 동일, `background-position/size` 동일, 로드 완료, 누락·교체·깨짐 없음. 스킬 화면은 추가로 **30개 노드의 `skill_id`별 아틀라스 위치/아이콘 바이트**를 대조하며 불일치 시 해당 `skill_id`를 명시해 FAIL한다.
+  7. **에셋 해시** — 승인 전직 아트 8종 + 스킬 아틀라스(bytes/SHA-256)를 후보 런타임 바이트와 대조.
+  8. **데이터 vs 디자인 분리** — 실제 게임 데이터(수치·이름·레벨·골드·스탯·선택 스킬) 차이는 `data_diffs`로 별도 기록하며 FAIL 사유가 아니다.
+- **명시 규칙**: 승인 예외는 `character-xp-mini-bar`(`.power-card` 내부 경험치 미니 바 — 내부·형제 비겹침·`.bar`/`.fill`/경험치 라벨 검증) 하나뿐이다. Jobs의 특화(`.spec-card`·`.specList`·`[data-spec-pick]`·문구 '특화')와 자동빌드 중복 버튼(`.auto-build`·`#presetEntry`)은 금지(스킬 탭 `[추천 스킬 빌드]`로 통합), Character의 `.growth-section`·`.exp-row`는 금지.
+- **320×568 Jobs Option 2(사용자 승인 예외)** — 2026-12-31 사용자 결정으로 320×568 직업 화면만 카드를 줄여 무스크롤로 맞췄다(승인 468b2222는 이 뷰포트에서 `.jobs-content` 내부 스크롤 293/193). 전역 허용오차를 완화하지 않고 `design-lock.stage4.json`의 `approved_viewport_overrides`에 `(screen=jobs, viewport=320×568)` 한 쌍만 명시한다: 스크롤 기대값 `[]`, Option 2로 달라진 레이아웃 앵커 8개만 기하 제외, 대신 `approved_override_fit_valid`(무스크롤·컨테이너 내부 fit·푸터 비겹침 ±2px) 검사를 수행한다. 다른 뷰포트·전역 tolerance는 그대로다.
+- **실행**
+
+```bash
+# 승인 원본 468b2222 자체 (자기검증 → PASS)
+python3 docs/development-plan/qa/design-lock/verify_design_lock.py \
+  --lock docs/development-plan/qa/design-lock/design-lock.stage4.json \
+  --repo . --candidate baseline --out proof1-baseline.json
+# 게임 빌드 고정 패키지 URL (또는 로컬 dist 디렉터리)
+python3 docs/development-plan/qa/design-lock/verify_design_lock.py \
+  --lock docs/development-plan/qa/design-lock/design-lock.stage4.json --repo . \
+  --candidate https://raw.githack.com/Tomi-Peter/sword-rune/<pkg_sha>/phase1/qa/stage4-<src8>/index.html \
+  --out proof3-final.json
+```
+
+  `--repo`는 `git show 468b2222:<path>`로 승인 원본을 읽는다(작업 트리 무관). `--baseline-dir <468b2222 추출 폴더>`로 로컬 사본을 줄 수 있으며, 파일 SHA-256이 lock과 다르면 `NOT_TESTED`다.
+- **종료코드**: `0`=PASS(자동 검증 통과이며 승인 아님), `1`=FAIL(승인 기준 불일치), `2`=NOT_TESTED(브라우저·승인 원본·fixture·렌더/타임아웃 등 미실행). **FAIL과 NOT_TESTED 모두 승인 불가**이며 워크플로는 둘 다 `exit 1`로 차단한다.
+- **GitHub Actions**: `.github/workflows/sword-rune-design-lock.yml`이 `pull_request`(`develop`, `feature/ui-stage*`, `integration/*`)에서 `main`의 신뢰된 검사기·lock(워크플로에 SHA-256 고정)을 별도 폴더로 꺼내 실행하고 `phase1`을 빌드해 `phase1/dist`를 검사한다. `workflow_dispatch`의 `candidate_url`로 고정 패키지 URL을 직접 검사할 수 있다. **ruleset 필수 체크 등록은 검증기 정상 작동 확인 및 승인 이후**이며 아직 등록하지 않았다.
+- **검증기 신뢰성 — 3종 증명 + 변이 시험(2026-12-31)**
+
+| 대상 | 결과 | 근거 |
+|---|---|---|
+| 승인 원본 `468b2222` (candidate=baseline) | **PASS (exit 0)** | 12/12 viewport·screen, 에셋 PASS |
+| 기존 불일치 빌드 `c7b534e2` (raw.githack `ce5bcd04`) | **FAIL (exit 1)** | `section.growth-section`·`div.exp-row`·`div.card.spec-card`·`button.btn.auto-build` 추가, Character body 스크롤 추가, Jobs `360×674·390×844` 스크롤 추가, 카드 축소, 스킬 노드 19/30 아이콘 불일치 등 |
+| 변이 시험 9종(+보너스 1종), 격리 사본에 단일 결함 주입 | **10/10 FAIL (exit 1)** | ①`.full-hero` 크기·위치 ②`.doll-slot` 크기 ③Character body 스크롤 추가 ④`heavy` 스킬 아틀라스 위치 교체 ⑤버튼 색·폰트·테두리 ⑥푸터 버튼 위치 ⑦`.spec-card` 복원 ⑧`.auto-build` 중복 ⑨전직 아트 교체 ⑩아트 삭제(404) |
+| 최종 PR #40 R5 `8497fd33`/`a5e4d710` 실제 결과 | [FINAL_RESULT] | [FINAL_DETAIL] |
+
+  변이 결과 상세는 [evidence-stage4-20261231.json](./evidence-stage4-20261231.json)의 `mutation_tests`(결함별 `verifier_exit_code`·`verdict`·실패 사유 원문)에 있다. 변이 시험은 실제 저장소·승인 원본을 건드리지 않고 승인 원본의 임시 사본에만 주입했다.
+
+### 회귀 사고 기록 (구현 잔여물 + 독립 QA 오판)
+
+이번 Stage 4에서 승인 디자인 대비 회귀가 여러 라운드에 걸쳐 v=1~R5처럼 반복됐고, 일부는 **ChatGPT 독립 QA가 이전 라운드를 승인한 뒤에야** 발견됐다. 같은 실수를 반복하지 않기 위한 기록이다.
+
+- **구현 측 잔여물(검증기·실측에서 적발)**: ① 캐릭터에 승인에 없는 `.growth-section`(성장·자동사냥 4행)·`.exp-row` 추가와 본문 스크롤 → 무스크롤 승인 구조 훼손 ② 직업에 삭제 결정된 `.spec-card`(특화)·`.auto-build` 중복 버튼 잔존과 360×674·390×844 스크롤 추가 ③ `.paperdoll`/`.full-hero` 축소(-25% 수준) ④ 경험치 표기를 `현재/최대`(`120/120`)로 표시(승인 468b2222는 `체력`·`마나` 단일 수치) ⑤ 320×568 직업 화면의 숨은 스크롤·잘림 ⑥ `.tree-body` 좌우 rail 4px 패딩 누락(스킬 캔버스·노드 x 2.7~6.6px 이동) ⑦ 스킬 노드 아이콘 매핑 19/30 불일치 ⑧ `.job-stage` 버튼 텍스트 색 `rgb(0,0,0)`(승인 ink `rgb(52,41,28)`) ⑨ 버튼 `font:inherit` 누락에 따른 타이포 상속 불일치(close/doll-slot/job-choice lineHeight, job-stage fontSize·fontWeight 등).
+- **ChatGPT 독립 QA 측 오판**: `d7dd9f38`/`61d82b24` 등 이전 Stage 4 빌드를 `체력/마나` 단일값 표기, 320×568 숨은 스크롤 잘림, 스킬 아이콘 매핑·4px rail 불일치를 잡지 못한 채 승인했고, 그 결과 구현 라운드가 반복됐다. 구조(섹션 유무)뿐 아니라 **값 표기 형식·스크롤 실동작·개별 노드 에셋 매핑·computed style**까지 실측 비교하지 않으면 승인하면 안 된다는 근거다. 이후로는 이 문서 7절의 자동 게이트(구조·기하·스크롤·고정UI·터치·computed style·렌더 에셋 사용·노드별 매핑·에셋 해시) PASS + 독립 QA + 사용자 승인 3박자가 모두 있어야 Stage 승인으로 본다.
+- **게이트 측 결함(자체 발견·수정)**: computed style 속성명을 camelCase로 읽어 다중 단어 속성이 빈 값으로 비교되던 버그(변이 5번 미탐지로 적발), `.modal`/`.nav` 앵커가 모달 내부에서만 조회돼 누락되던 버그(모달·내비 기하 비교 복원), `tree_canvas` y가 초기 스크롤 위치에 종속되던 문제(`relscroll:` 상대좌표로 수정), 데이터 상태(빈 장비 슬롯 내용)로 달라지는 내부 색 제외.
+
