@@ -1,0 +1,338 @@
+[
+ {
+  "vp": "320x568",
+  "screen": "character",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-320x568-character.png",
+  "size": [
+   652,
+   598
+  ],
+  "left": "design-320x568-character",
+  "right": "cand-320x568-character"
+ },
+ {
+  "vp": "320x568",
+  "screen": "skills",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-320x568-skills.png",
+  "size": [
+   652,
+   598
+  ],
+  "left": "design-320x568-skills-matched",
+  "right": "cand-320x568-skills"
+ },
+ {
+  "vp": "320x568",
+  "screen": "jobs",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-320x568-jobs.png",
+  "size": [
+   652,
+   598
+  ],
+  "left": "design-320x568-jobs",
+  "right": "cand-320x568-jobs"
+ },
+ {
+  "vp": "320x568",
+  "screen": "field",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-320x568-field.png",
+  "size": [
+   652,
+   598
+  ],
+  "left": "design-320x568-field",
+  "right": "cand-320x568-field"
+ },
+ {
+  "vp": "320x568",
+  "screen": "battle",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-320x568-battle.png",
+  "size": [
+   652,
+   598
+  ],
+  "left": "design-320x568-battle",
+  "right": "cand-320x568-battle"
+ },
+ {
+  "vp": "320x568",
+  "screen": "xp-edge-cases",
+  "file": "/workspace/.local/sr-stage4-final/compare/edge-320x568.png",
+  "size": [
+   972,
+   1208
+  ]
+ },
+ {
+  "vp": "320x568",
+  "screen": "other-nav-tabs",
+  "file": "/workspace/.local/sr-stage4-final/compare/navedges-320x568.png",
+  "size": [
+   1624,
+   598
+  ]
+ },
+ {
+  "vp": "320x568",
+  "screen": "title",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-320x568-title.png",
+  "size": [
+   652,
+   598
+  ],
+  "left": "design-320x568-title",
+  "right": "cand-320x568-title"
+ },
+ {
+  "vp": "360x674",
+  "screen": "character",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-360x674-character.png",
+  "size": [
+   732,
+   704
+  ],
+  "left": "design-360x674-character",
+  "right": "cand-360x674-character"
+ },
+ {
+  "vp": "360x674",
+  "screen": "skills",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-360x674-skills.png",
+  "size": [
+   732,
+   704
+  ],
+  "left": "design-360x674-skills-matched",
+  "right": "cand-360x674-skills"
+ },
+ {
+  "vp": "360x674",
+  "screen": "jobs",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-360x674-jobs.png",
+  "size": [
+   732,
+   704
+  ],
+  "left": "design-360x674-jobs",
+  "right": "cand-360x674-jobs"
+ },
+ {
+  "vp": "360x674",
+  "screen": "field",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-360x674-field.png",
+  "size": [
+   732,
+   704
+  ],
+  "left": "design-360x674-field",
+  "right": "cand-360x674-field"
+ },
+ {
+  "vp": "360x674",
+  "screen": "battle",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-360x674-battle.png",
+  "size": [
+   732,
+   704
+  ],
+  "left": "design-360x674-battle",
+  "right": "cand-360x674-battle"
+ },
+ {
+  "vp": "360x674",
+  "screen": "xp-edge-cases",
+  "file": "/workspace/.local/sr-stage4-final/compare/edge-360x674.png",
+  "size": [
+   1092,
+   1420
+  ]
+ },
+ {
+  "vp": "360x674",
+  "screen": "other-nav-tabs",
+  "file": "/workspace/.local/sr-stage4-final/compare/navedges-360x674.png",
+  "size": [
+   1824,
+   704
+  ]
+ },
+ {
+  "vp": "360x674",
+  "screen": "title",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-360x674-title.png",
+  "size": [
+   732,
+   704
+  ],
+  "left": "design-360x674-title",
+  "right": "cand-360x674-title"
+ },
+ {
+  "vp": "390x844",
+  "screen": "character",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-390x844-character.png",
+  "size": [
+   792,
+   874
+  ],
+  "left": "design-390x844-character",
+  "right": "cand-390x844-character"
+ },
+ {
+  "vp": "390x844",
+  "screen": "skills",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-390x844-skills.png",
+  "size": [
+   792,
+   874
+  ],
+  "left": "design-390x844-skills-matched",
+  "right": "cand-390x844-skills"
+ },
+ {
+  "vp": "390x844",
+  "screen": "jobs",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-390x844-jobs.png",
+  "size": [
+   792,
+   874
+  ],
+  "left": "design-390x844-jobs",
+  "right": "cand-390x844-jobs"
+ },
+ {
+  "vp": "390x844",
+  "screen": "field",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-390x844-field.png",
+  "size": [
+   792,
+   874
+  ],
+  "left": "design-390x844-field",
+  "right": "cand-390x844-field"
+ },
+ {
+  "vp": "390x844",
+  "screen": "battle",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-390x844-battle.png",
+  "size": [
+   792,
+   874
+  ],
+  "left": "design-390x844-battle",
+  "right": "cand-390x844-battle"
+ },
+ {
+  "vp": "390x844",
+  "screen": "xp-edge-cases",
+  "file": "/workspace/.local/sr-stage4-final/compare/edge-390x844.png",
+  "size": [
+   1182,
+   1760
+  ]
+ },
+ {
+  "vp": "390x844",
+  "screen": "other-nav-tabs",
+  "file": "/workspace/.local/sr-stage4-final/compare/navedges-390x844.png",
+  "size": [
+   1974,
+   874
+  ]
+ },
+ {
+  "vp": "390x844",
+  "screen": "title",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-390x844-title.png",
+  "size": [
+   792,
+   874
+  ],
+  "left": "design-390x844-title",
+  "right": "cand-390x844-title"
+ },
+ {
+  "vp": "844x390",
+  "screen": "character",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-844x390-character.png",
+  "size": [
+   1700,
+   420
+  ],
+  "left": "design-844x390-character",
+  "right": "cand-844x390-character"
+ },
+ {
+  "vp": "844x390",
+  "screen": "skills",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-844x390-skills.png",
+  "size": [
+   1700,
+   420
+  ],
+  "left": "design-844x390-skills-matched",
+  "right": "cand-844x390-skills"
+ },
+ {
+  "vp": "844x390",
+  "screen": "jobs",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-844x390-jobs.png",
+  "size": [
+   1700,
+   420
+  ],
+  "left": "design-844x390-jobs",
+  "right": "cand-844x390-jobs"
+ },
+ {
+  "vp": "844x390",
+  "screen": "field",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-844x390-field.png",
+  "size": [
+   1700,
+   420
+  ],
+  "left": "design-844x390-field",
+  "right": "cand-844x390-field"
+ },
+ {
+  "vp": "844x390",
+  "screen": "battle",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-844x390-battle.png",
+  "size": [
+   1700,
+   420
+  ],
+  "left": "design-844x390-battle",
+  "right": "cand-844x390-battle"
+ },
+ {
+  "vp": "844x390",
+  "screen": "xp-edge-cases",
+  "file": "/workspace/.local/sr-stage4-final/compare/edge-844x390.png",
+  "size": [
+   2544,
+   852
+  ]
+ },
+ {
+  "vp": "844x390",
+  "screen": "other-nav-tabs",
+  "file": "/workspace/.local/sr-stage4-final/compare/navedges-844x390.png",
+  "size": [
+   4244,
+   420
+  ]
+ },
+ {
+  "vp": "844x390",
+  "screen": "title",
+  "file": "/workspace/.local/sr-stage4-final/compare/compare-844x390-title.png",
+  "size": [
+   1700,
+   420
+  ],
+  "left": "design-844x390-title",
+  "right": "cand-844x390-title"
+ }
+]
