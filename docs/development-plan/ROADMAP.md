@@ -38,7 +38,7 @@
 | 01 | 타이틀·로딩·공통 CSS | `APPROVED` |
 | 02 | HUD·전투·하단 메뉴 | `APPROVED` |
 | 03 | 가방·장비·분해·세트 | `APPROVED` |
-| 04 | 캐릭터·직업·전직·스킬 | `IN_PROGRESS` |
+| 04 | 캐릭터·직업·전직·스킬 | `APPROVED` (Stage 4 독립 QA 결과 `PASS`, 고정 HEAD `f5d1efda9aa8ef81768e4fbe29cbdea17dc4a929`; 독립 QA 증거 감사 PASS; 병합·운영 배포 별도 승인 전 금지; Stage 5는 사용자 승인 후 착수) |
 | 05 | 동료·퀘스트 | `PENDING` |
 | 06 | 출석·도전 | `PENDING` |
 | 07 | 설정·타이틀 최종 검증 및 계정 연동 UI 설계 | `PENDING` |
