@@ -1,0 +1,42 @@
+--- /workspace/.local/sr-stage4-fix3/main.ts.orig	2026-12-31 18:58:00.717186714 +0900
++++ /workspace/.local/sr-stage4-work/phase1/src/main.ts	2026-12-31 18:58:00.745186715 +0900
+@@ -811,6 +811,9 @@
+   panelScroll = 0;
+   bagSetOpen = false; bagFilterOpen = false; bagScroll = 0; potionCooldownUntil = 0;
+   bagPopup: 'item' | 'potion' | 'set' | 'bulk' | null = null;
++  // Stage 4 Final(c89592b9 `footer.remove()`): 캐릭터 모달은 #modalFoot 를 DOM 에서 떼어내고,
++  // 다른 모달(직업·스킬·가방·확인 등)을 열 때 #modalBody 뒤 원래 자리에 다시 붙인다.
++  modalFootRef: HTMLElement | null = null;
+   mapTab: 'region' | 'world' = 'region'; mapSelRegion: RegionId | null = null;
+   heroAngle = -Math.PI / 2; decorPts: Array<{ key: string; x: number; y: number }> = [];
+   // QA-035: delayed battle-result callbacks are tokenised; a newer battle,
+@@ -2866,8 +2869,12 @@
+     // Stage 3: 헤더 chip·하단 footer 는 가방(승인 bag-modal)에서만 사용한다.
+     const headChip = document.getElementById('modalHeadChip');
+     if (headChip) { headChip.hidden = true; headChip.textContent = ''; }
+-    const modalFoot = document.getElementById('modalFoot');
+-    if (modalFoot) { modalFoot.hidden = true; modalFoot.innerHTML = ''; }
++    const modalFoot = this.modalFootRef ?? document.getElementById('modalFoot');
++    if (modalFoot) {
++      this.modalFootRef = modalFoot;
++      if (!modalFoot.isConnected) body.insertAdjacentElement('afterend', modalFoot);
++      modalFoot.hidden = true; modalFoot.innerHTML = '';
++    }
+     const skillSp = document.getElementById('modalSkillSp');
+     if (skillSp) { skillSp.hidden = true; skillSp.innerHTML = ''; }
+     body.classList.remove('fit');
+@@ -4569,8 +4576,12 @@
+     const lvl = power.querySelector('.tag')?.textContent ?? `Lv.${this.save.level}`;
+     const value = power.querySelector('strong')?.textContent ?? fmtNum(combatPower(this.stats()));
+     power.innerHTML = `<span class="tag blue draft-level-badge">${lvl}</span><div class="draft-power-pair"><span>전투력</span><strong>${value}</strong></div>`;
+-    const footEl = document.getElementById('modalFoot');
+-    if (footEl) { footEl.innerHTML = ''; footEl.hidden = true; }
++    const footEl = this.modalFootRef ?? document.getElementById('modalFoot');
++    if (footEl) {
++      this.modalFootRef = footEl;
++      footEl.innerHTML = ''; footEl.hidden = true;
++      footEl.remove(); // c89592b9 `footer.remove()`: 캐릭터 모달에서는 footer 요소 자체를 DOM 에서 제거
++    }
+     modal.style.removeProperty('--xp-reserve');
+   }
+   // ① 캐릭터 — 승인 character(): 전신 중앙 paperdoll(좌 3·우 3 장비 슬롯) + character-summary(전투력·Lv·6능력치).

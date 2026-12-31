@@ -1,0 +1,136 @@
+{
+ "source_commit": "8e45aefb569d9a0aea932aaedf4c268e61b8a37c",
+ "parent_head": "6be1489d3a7b5edfe76b5622bbbbff8e9441f9f1",
+ "changed_files": [
+  "phase1/src/main.ts"
+ ],
+ "diff_lines": {
+  "added": 15,
+  "removed": 4
+ },
+ "tsc": {
+  "exit": 0
+ },
+ "vite_build": {
+  "exit": 0,
+  "warnings": 0,
+  "runs": 2,
+  "dist_files": 179,
+  "dist_sha_match": true
+ },
+ "vitest": {
+  "passed": 117,
+  "total": 117,
+  "files": 7
+ },
+ "frozen_verifier": {
+  "verifier_sha256": "0d2e9e1dcad5e862901580eaa09806682e84291fad74ffee330124890d58c72f",
+  "lock_sha256": "5f436ea8518f9b88e9dd8e02eab5802798e5ee9b35a7abaef8c3dca6ee6a9be8",
+  "verdict": "PASS",
+  "exit": 0,
+  "pairs_passed": 12,
+  "pairs_total": 12,
+  "failed_checks": 0,
+  "before": {
+   "verdict": "FAIL",
+   "pairs_passed": 8,
+   "failed_checks": 20,
+   "failed_pairs": [
+    "320x568 character",
+    "360x674 character",
+    "390x844 character",
+    "844x390 character"
+   ]
+  }
+ },
+ "modal_switch": {
+  "390x844": {
+   "console_errors": 0,
+   "character_foot_absent_all": true,
+   "jobs_foot": [
+    "직업 변경",
+    "1차 전직"
+   ],
+   "skills_foot": [
+    "추천 스킬 빌드",
+    "초기화",
+    "강화"
+   ],
+   "bag_foot": [
+    "자동 장착",
+    "잉여 일괄 분해",
+    "세트 자세히"
+   ],
+   "dialog_foot_hidden": [
+    true
+   ],
+   "foot_prev_sibling": "modalBody"
+  },
+  "320x568": {
+   "console_errors": 0,
+   "character_foot_absent_all": true,
+   "jobs_foot": [
+    "직업 변경",
+    "1차 전직"
+   ],
+   "skills_foot": [
+    "추천 스킬 빌드",
+    "초기화",
+    "강화"
+   ],
+   "bag_foot": [
+    "자동 장착",
+    "잉여 일괄 분해",
+    "세트 자세히"
+   ],
+   "dialog_foot_hidden": [
+    true
+   ],
+   "foot_prev_sibling": "modalBody"
+  },
+  "360x674": {
+   "console_errors": 0,
+   "character_foot_absent_all": true,
+   "jobs_foot": [
+    "직업 변경",
+    "1차 전직"
+   ],
+   "skills_foot": [
+    "추천 스킬 빌드",
+    "초기화",
+    "강화"
+   ],
+   "bag_foot": [
+    "자동 장착",
+    "잉여 일괄 분해",
+    "세트 자세히"
+   ],
+   "dialog_foot_hidden": [
+    true
+   ],
+   "foot_prev_sibling": "modalBody"
+  },
+  "844x390": {
+   "console_errors": 0,
+   "character_foot_absent_all": true,
+   "jobs_foot": [
+    "직업 변경",
+    "1차 전직"
+   ],
+   "skills_foot": [
+    "추천 스킬 빌드",
+    "초기화",
+    "강화"
+   ],
+   "bag_foot": [
+    "자동 장착",
+    "잉여 일괄 분해",
+    "세트 자세히"
+   ],
+   "dialog_foot_hidden": [
+    true
+   ],
+   "foot_prev_sibling": "modalBody"
+  }
+ }
+}
