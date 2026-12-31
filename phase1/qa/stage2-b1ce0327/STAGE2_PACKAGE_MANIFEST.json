@@ -1,19 +1,20 @@
 {
- "schema": "sword-rune-stage2-94415263-package-manifest-v1",
+ "schema": "sword-rune-stage2-b1ce0327-package-manifest-v1",
  "stage": "2 — HUD·하단 6탭·공통 모달 + 승인 이름표·HP 바 + 최종 HOLD 3건·P1 가방 회귀 + 전투 아이콘 5종 승인 원본·ATB↔본체 가시성·QA SW 리다이렉트 수정 (승인 468b2222)",
  "branch": "feature/ui-stage2-hud-nav-20261231",
  "base_commit": "e12a3ee9507d6649c0f6d9eb77d4b498fd899481",
  "previous_hud_nav_head": "cef4146bd4985e2ba891c4e41b3780acd0b4c4c8",
- "source_commit": "94415263a05596a3a1d61c3c7abfd0430e7ed48d",
+ "source_commit": "b1ce0327043d04a5e0f1e9efb307a48464a947d9",
  "source_commits": [
   "067ef5ea31dd8bf9c4655a981a4cc52c622cb9b7",
   "4c142e58069d510038a803419c57b22fd1a39a32",
   "516995b2a6aca6927cc6a3e6221439423b7aa832",
   "8951ccdaa6160ff2cb4feaf15756baa62d53665b",
   "cef4146bd4985e2ba891c4e41b3780acd0b4c4c8",
-  "94415263a05596a3a1d61c3c7abfd0430e7ed48d"
+  "94415263a05596a3a1d61c3c7abfd0430e7ed48d",
+  "b1ce0327043d04a5e0f1e9efb307a48464a947d9"
  ],
- "package_root": "phase1/qa/stage2-94415263",
+ "package_root": "phase1/qa/stage2-b1ce0327",
  "build": {
   "command": "PATH=node22 npm run build (tsc --noEmit && vite build; PATCH_VERSION unset, QA_BUILD unset, BUILD_COMMIT unset)",
   "node": "v22.24.0",
@@ -21,7 +22,7 @@
   "warnings": 0,
   "reproducibility": "같은 소스 2회 빌드 dist 171파일 SHA-256 전부 동일(빌드 재현성). dist/index.html 원문 그대로(운영 <base> 없음).",
   "dist_index_js": [
-   "index-Hw593S81.js"
+   "index-C4UqFbcY.js"
   ],
   "dist_index_css": [
    "index-95Ug0ZHs.css"
@@ -32,7 +33,7 @@
  },
  "summary": {
   "total_files": 206,
-  "total_bytes": 38286416,
+  "total_bytes": 38287221,
   "dist_files_total": 204,
   "assets_files": 164,
   "assets_b_files": 35,
@@ -42,9 +43,9 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 7398,
-   "sha256": "bf6534d045a47671352bd19478318f3b4a88823e828463a742eabb9836f7276f",
-   "git_blob_sha1": "2b82a6d8f733448e1750c12d4a9e0897fb213630"
+   "bytes": 8095,
+   "sha256": "a296e0c8658f1d5065219816b5560fb59372cb1097805f4ac7b6d83150c3b671",
+   "git_blob_sha1": "7d21704217a7d339fe0db95b97935cf6d6bffa83"
   },
   {
    "path": "assets-b/core-11.js",
@@ -1091,10 +1092,10 @@
    "git_blob_sha1": "41ef94c29e4b83c36e24006ed8fd0137221db054"
   },
   {
-   "path": "assets/index-Hw593S81.js",
-   "bytes": 1963315,
-   "sha256": "c1a0d99426a950c038d2ff3006fe8f30f2796bc8c464de884e2ecb36bddd11df",
-   "git_blob_sha1": "6060ca7a1cbe4b8be97976f3e507340db44729ba"
+   "path": "assets/index-C4UqFbcY.js",
+   "bytes": 1963423,
+   "sha256": "2fd90941dcd1d2d75c0364a3cc292d23894e5c759a2afae61206965a07b5a073",
+   "git_blob_sha1": "0a261ed3274dea68242df3ca3466e85ba7f4103d"
   },
   {
    "path": "assets/nav-character-approved-BzbFqEke.webp",
@@ -1249,8 +1250,8 @@
   {
    "path": "index.html",
    "bytes": 9837,
-   "sha256": "3e0dfb1ef9cfcb41b2490191f6daa95136edf2fc086d7b3e8599722cc88ac22f",
-   "git_blob_sha1": "1ed491c3d729a7eb07c6d963fe802cbb8ae303c4"
+   "sha256": "5eaa061d99bdc488d24f18ee50e5b79b70dbf3f5731e30fe5f3fec98424096a8",
+   "git_blob_sha1": "1dae48d6e6db19d9e29ffc7fa8cb2c7cc4769561"
   },
   {
    "path": "manifest.webmanifest",

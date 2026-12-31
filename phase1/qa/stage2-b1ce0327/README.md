@@ -1,14 +1,19 @@
-# Stage 2 실행 패키지 — 소스 `94415263` (PR #36 Stage 2 최종: 전투 아이콘 5종 승인 원본 · ATB↔본체 가시성 · QA SW 리다이렉트)
+# Stage 2 실행 패키지 — 소스 `b1ce0327` (PR #36 Stage 2 최종: 전투 아이콘 5종 승인 원본 · ATB↔본체 가시성 · QA SW 리다이렉트)
 
 모바일 웹 RPG 「검과 룬」 2단계 실제 게임 UI 구현(승인 디자인 `468b2222d69953c22df6fbd8d3ad9e19941a87f3`)의
 `phase1/dist/` 산출물을 고정 경로에서 독립 실행하기 위한 QA·검증용 정적 패키지다.
-기반은 PR #35 최종 HEAD `e12a3ee9507d6649c0f6d9eb77d4b498fd899481`, 직전 소스 `cef4146b` →
-이번 최종 소스 커밋 **`94415263a05596a3a1d61c3c7abfd0430e7ed48d`** (브랜치 `feature/ui-stage2-hud-nav-20261231`, Draft PR #36)을
+기반은 PR #35 최종 HEAD `e12a3ee9507d6649c0f6d9eb77d4b498fd899481`, 직전 소스 `cef4146b` → `94415263` →
+이번 최종 소스 커밋 **`b1ce0327043d04a5e0f1e9efb307a48464a947d9`** (브랜치 `feature/ui-stage2-hud-nav-20261231`, Draft PR #36)을
 `npm run build`(tsc --noEmit && vite build; Node v22.24.0, vite 5.4.21, `PATCH_VERSION`·`QA_BUILD`·`BUILD_COMMIT` 미설정)으로 빌드한 결과다.
-기존 `phase1/qa/integrated/execution.html`·`phase1/qa/stage1-0f08402/`·이전 패키지 `stage2-cef4146b/`·PR #32/#34/#35/#37 무변경.
+기존 `phase1/qa/integrated/execution.html`·`phase1/qa/stage1-0f08402/`·이전 패키지 `stage2-cef4146b/`·PR #32/#34/#35/#37/#38 무변경. (이번 라운드 중간 패키지 `stage2-94415263/` 는 최종 패키지로 대체·제거.)
 병합·`gh-pages` 배포·3단계 착수·지도 개편·게임 로직/세이브/밸런스/월드 구조 변경 없음.
 
-## 이번 소스 커밋(`94415263`)에서 바뀐 것 (변경 2파일: `phase1/src/main.ts`, `phase1/public/qa-sw.js`)
+## 이번 최종 소스 커밋(`b1ce0327`, 부모 `94415263`)
+
+- `94415263` + `b1ce0327` 두 커밋의 합이 이번 Stage 2 최종 수정분이다(변경 2파일: `phase1/src/main.ts`, `phase1/public/qa-sw.js`).
+- `b1ce0327`(1파일 main.ts): `avoidBodyHud()` 충돌 판정에 3 CSS px 여유 + `zoomTo` 뒤 480ms 에 더해 카메라 follow lerp 종료(1.3s) 후 `relayoutBattleBodies()` 재확정
+  → 직전 94415263 에서 320×568 `battle_multi2` 슬라임 발끝 ↔ ATB 하단 1.9px 접촉 1건 → **9뷰포트 × 4시나리오 = 36/36 케이스 충돌 0**.
+- `94415263`(2파일): 아래 1~3번(전투 아이콘 5종 승인 원본, ATB↔본체 HUD 회피, qa-sw.js 리다이렉트 수정).
 
 1. **전투 아이콘 5종 — 승인 468b2222 시안(preview.js `battleTools`)과 대조해 원본 바이트 그대로 적용**
 
@@ -44,12 +49,12 @@
 - 수정: CORS 로 읽을 수 있는 `fetch(u.href, {mode:'cors', credentials:'omit', redirect:'follow'})` 결과를 새 `Response` 로 재구성해
   redirected 플래그를 지우고(Content-Encoding/Length 제거) 캐시·반환. 캐시에 남은 예전 redirected 응답도 `unredirect()` 로 정리.
 - SW 비활성화·캐시 삭제·운영 에셋 fallback 없음. 3뷰포트(`360×674, 390×844, 844×390`) × 4조건(Cold·Warm·Reload·브라우저 종료 후 재실행) **12/12 PASS**
-  (증거: `docs/development-plan/phaseb-foundation/evidence-stage2-94415263/stage2-external-check.json`).
+  (증거: `docs/development-plan/phaseb-foundation/evidence-stage2-b1ce0327/stage2-external-check.json`).
 
 ## 고정 SHA 실행 URL (raw.githack)
 
-- `https://raw.githack.com/Tomi-Peter/sword-rune/<이 패키지를 포함한 커밋 SHA>/phase1/qa/stage2-94415263/index.html`
-- 로컬 정적 서버: 저장소 루트를 서빙하고 `http://127.0.0.1:<port>/phase1/qa/stage2-94415263/index.html` 접속.
+- `https://raw.githack.com/Tomi-Peter/sword-rune/<이 패키지를 포함한 커밋 SHA>/phase1/qa/stage2-b1ce0327/index.html`
+- 로컬 정적 서버: 저장소 루트를 서빙하고 `http://127.0.0.1:<port>/phase1/qa/stage2-b1ce0327/index.html` 접속.
 - 이 패키지 `index.html` 은 `phase1/dist/index.html` 원문 그대로이며 `<base href="https://tomi-peter.github.io/sword-rune/">` 가 없다.
   경로에 `/qa/` 가 있으므로 빌드 코드의 `IS_QA` 가 true(운영 세이브와 분리, `window.__game` QA 핸들 사용 가능).
 
@@ -73,5 +78,5 @@
 - 5종 전투 아이콘 DOM `img.src` 바이트 SHA-256 = 승인 에셋과 일치(위 표).
 - 콘솔 오류 0 · 4xx 0 · 운영 origin 요청 0 · 가로 스크롤 0.
 
-상세 실측 JSON·비교 캡처: `docs/development-plan/phaseb-foundation/evidence-stage2-94415263/`,
+상세 실측 JSON·비교 캡처: `docs/development-plan/phaseb-foundation/evidence-stage2-b1ce0327/`,
 `docs/development-plan/phaseb-foundation/STAGE2_HUD_NAV_EVIDENCE_20261231.md`, `browser/stage2-*`.
