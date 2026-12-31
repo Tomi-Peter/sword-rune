@@ -1,0 +1,88 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>검과 룬 · 캐릭터 및 패시브 스킬 수정 시안 (승인 전)</title><link rel="stylesheet" href="common-ui.css"><style>
+/* Proposed character-only revision — no repository changes. */
+.character-modal.draft-character .paperdoll{
+  flex:0 0 var(--draft-paper-h);height:var(--draft-paper-h);min-height:0;
+}
+.character-modal.draft-character .doll-layout{
+  flex:0 0 var(--draft-layout-h);height:var(--draft-layout-h);min-height:0;
+}
+.character-modal.draft-character .character-summary{
+  display:grid;grid-template-rows:auto minmax(0,1fr);gap:5px;
+  flex:1 0 0;min-height:0;padding:6px;
+}
+.character-modal.draft-character .power-card{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:8px;padding:0 2px 5px;
+  border-bottom:1px solid #d4c19d;min-height:34px;
+}
+.character-modal.draft-character .draft-level{justify-self:start;font-size:11px}
+.character-modal.draft-character .draft-xp{min-width:0;display:grid;gap:4px}
+.character-modal.draft-character .draft-xp-text{
+  display:flex;align-items:center;justify-content:space-between;gap:3px;
+  color:var(--sr-ui-muted);font-size:10px;line-height:12px;white-space:nowrap;
+}
+.character-modal.draft-character .draft-xp-text b{font-weight:700;font-variant-numeric:tabular-nums}
+.character-modal.draft-character .draft-progress{
+  height:6px;border-radius:3px;background:#263a58;border:1px solid #b8aa8d;overflow:hidden;
+}
+.character-modal.draft-character .draft-progress span{
+  display:block;height:100%;background:linear-gradient(#ffdf87,#edaf36);border-radius:2px;
+}
+.character-modal.draft-character .draft-power{
+  text-align:right;white-space:nowrap;display:grid;gap:0;line-height:1.1;color:#253e62;
+}
+.character-modal.draft-character .draft-power>span{font-size:10px;line-height:12px;font-weight:700}
+.character-modal.draft-character .draft-power>strong{font-size:20px;line-height:22px}
+.character-modal.draft-character .stats{grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;min-height:0}
+.character-modal.draft-character .stat{white-space:nowrap;align-items:center;min-width:0}
+.character-modal.draft-character .stat span,.character-modal.draft-character .stat b{white-space:nowrap}
+@media(max-width:340px){
+  .character-modal.draft-character .character-summary{padding:4px}
+  .character-modal.draft-character .power-card{gap:4px;padding-inline:0}
+  .character-modal.draft-character .draft-level{font-size:10px;padding:2px 4px}
+  .character-modal.draft-character .draft-xp-text{font-size:9px;gap:2px}
+  .character-modal.draft-character .draft-power>strong{font-size:18px}
+  .character-modal.draft-character .stat{padding-inline:3px}
+}
+@media(orientation:landscape){
+  .character-modal.draft-character .paperdoll{height:auto;align-self:stretch;justify-content:center}
+  .character-modal.draft-character .character-summary{align-self:stretch;padding:4px}
+  .character-modal.draft-character .power-card{gap:5px;padding-bottom:3px;min-height:30px}
+  .character-modal.draft-character .draft-power>strong{font-size:17px;line-height:19px}
+}
+/* Separate passive-skill icon proposal. Clip art only; preserve frame, badge, node position and links. */
+.skill-modal.draft-passive-clip .node.passive .nodeart{
+  border-radius:50%;clip-path:circle(50% at 50% 50%);
+}
+</style></head><body><main id="preview" class="sr-ui" aria-label="검과 룬 디자인 시안"></main><script src="assets-01.js"></script><script src="assets-02.js"></script><script src="assets-03.js"></script><script src="assets-04.js"></script><script src="assets-05.js"></script><script src="assets-06.js"></script><script src="preview.js"></script><script>
+// Proposed design only; no gameplay or save changes. Original artwork and prototype are reused.
+function applyCharacterDraft(){
+  if(new URLSearchParams(location.search).get('original')==='1') return;
+  if(page==='skills'){
+    const skills=root.querySelector('.modal.skill-modal');
+    if(skills) skills.classList.add('draft-passive-clip');
+    return;
+  }
+  if(page!=='character')return;
+  const modal=root.querySelector('.character-modal'), body=modal?.querySelector('.body');
+  const paper=body?.querySelector('.paperdoll'), layout=paper?.querySelector('.doll-layout');
+  const summary=body?.querySelector('.character-summary'), power=summary?.querySelector('.power-card');
+  const footer=modal?.querySelector('.foot');
+  if(!paper||!layout||!summary||!power||!footer)return;
+  // Measure approved layout before changing it, so extra footer room is not taken by the character sprite.
+  const oldPaper=paper.getBoundingClientRect(), oldLayout=layout.getBoundingClientRect();
+  const oldHero=layout.querySelector('.full-hero').getBoundingClientRect();
+  const value=power.querySelector('strong').textContent;
+  const lvl=power.querySelector('.tag').textContent;
+  const exp='0/9,708';
+  modal.classList.add('draft-character');
+  modal.style.setProperty('--draft-paper-h',oldPaper.height+'px');
+  modal.style.setProperty('--draft-layout-h',oldLayout.height+'px');
+  power.innerHTML='<span class="tag blue draft-level">'+lvl+'</span><div class="draft-xp" aria-label="경험치 '+exp+'"><div class="draft-xp-text"><span>경험치</span><b>'+exp+'</b></div><div class="draft-progress" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="9708" aria-valuenow="0"><span style="width:0%"></span></div></div><div class="draft-power"><span>전투력</span><strong>'+value+'</strong></div>';
+  footer.remove();
+  syncScrollRails();
+  window.SR_DRAFT_LAYOUT={beforeHero:[oldHero.width,oldHero.height],afterHero:[layout.querySelector('.full-hero').getBoundingClientRect().width,layout.querySelector('.full-hero').getBoundingClientRect().height],body:[body.clientHeight,body.scrollHeight]};
+}
+
+const srApprovedRender=render;render=function(){srApprovedRender();applyCharacterDraft()};if(!location.hash||location.hash==='#title')goto('character');else render();</script></body></html>
+
