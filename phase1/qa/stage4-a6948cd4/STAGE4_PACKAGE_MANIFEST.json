@@ -1,0 +1,1091 @@
+{
+ "schema": "sword-rune-stage4-package-manifest-v1",
+ "stage": "4 P1 보정 — 320×568 직업·전직 0 스크롤 · 844×390 지도 모달 14px 추가 겹침 제거",
+ "branch": "feature/ui-stage4-char-job-skill-20261231",
+ "base_branch": "feature/ui-stage3-bag-20261231",
+ "previous_head": "62da1cec1fb708e4f8acdfdaad6b90677ba9ec97",
+ "previous_source_commit": "eda360893b4112df13fac29fd8b15e92c59f19fd",
+ "source_commit": "a6948cd416f468ba71882886a04de5afa494e21e",
+ "approval_increment_ref": "c89592b9e35ae0870a81cfff714bcb7f4d304d25",
+ "approval_record_ref": "344555ffa404439aec937173d7b49d9a30e1808b",
+ "retained_full_approval_ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+ "package_root": "phase1/qa/stage4-a6948cd4",
+ "build": {
+  "command": "PATH=node22 npx tsc --noEmit && npx vite build (Node v22.24.0, vite 5.4.21)",
+  "warnings": 0,
+  "tsc_errors": 0,
+  "vitest": "7 files / 117 tests passed (localhost DNS shim only)",
+  "reproducibility": "같은 소스 2회 빌드 dist 179파일 SHA-256 전부 동일"
+ },
+ "changed_files": [
+  "phase1/src/design-common-ui.css"
+ ],
+ "summary": {
+  "total_files": 214,
+  "assets_files": 172,
+  "assets_b_files": 35,
+  "readme_included": true
+ },
+ "files": [
+  {
+   "path": "assets-b/core-11.js",
+   "bytes": 558411,
+   "sha256": "6d60270196bd8a4417317a60315252332965ecf67af254ea2e3a7c745e8fc0d1"
+  },
+  {
+   "path": "assets-b/core-12.js",
+   "bytes": 774239,
+   "sha256": "a06c46ce8408bac99db05dbcce93e964ce6ade7fb5ed48f146833f98bdca8544"
+  },
+  {
+   "path": "assets-b/hud-essential-lite.js",
+   "bytes": 614799,
+   "sha256": "7ef9cf57b276f35a6969a722f5b3ecf30d0e94e84a32f73de88da2eeadd22796"
+  },
+  {
+   "path": "assets-b/hud-lite-manifest.json",
+   "bytes": 10247,
+   "sha256": "d482f7682ff3e406e9025c37cb168a4cc65a14fff34ca0a925608e8eade35e99"
+  },
+  {
+   "path": "assets-b/hud-menu-extra.js",
+   "bytes": 1340262,
+   "sha256": "f8e821622215f698e3ba88d9451402c0552ba478d41844162d43eca45dbf1919"
+  },
+  {
+   "path": "assets-b/lite-enemies-canyon.js",
+   "bytes": 830628,
+   "sha256": "780974e15406b32082f95431cc5534a4cdcbe2baeb1ede4e812bd3b025aa34a4"
+  },
+  {
+   "path": "assets-b/lite-enemies-citadel.js",
+   "bytes": 607177,
+   "sha256": "beb628fec7ac9f3d115ff8f11b3ab3287e965623870701c080e64cfd3bb17109"
+  },
+  {
+   "path": "assets-b/lite-enemies-desert.js",
+   "bytes": 804136,
+   "sha256": "0f28494c8be59cd8d8c27f6178cf328f62b273ea42b5ad4a156867b3a0c5d8ef"
+  },
+  {
+   "path": "assets-b/lite-enemies-dungeon.js",
+   "bytes": 751200,
+   "sha256": "7bd5d8f935d7a00a073732d0462a860b086a9c2374c93bde8bb438b4a94005e9"
+  },
+  {
+   "path": "assets-b/lite-enemies-forest.js",
+   "bytes": 666284,
+   "sha256": "e90f7a5659c29091a139a7a99010203875975d9a3bb4e549458206eb8d13b371"
+  },
+  {
+   "path": "assets-b/lite-enemies-forge.js",
+   "bytes": 751998,
+   "sha256": "c8f725b9c27b908f52619ac42d966f9403b63365028a6b101ac09409706100c9"
+  },
+  {
+   "path": "assets-b/lite-enemies-meadow.js",
+   "bytes": 476945,
+   "sha256": "6bab99e15c48c605608406dde0de939554b0312e0ef3a93121a30a5721e1db5f"
+  },
+  {
+   "path": "assets-b/lite-enemies-plateau.js",
+   "bytes": 1133924,
+   "sha256": "6543a80fcbfd33fc9b7490848fcf1af6b123a45101c9477fb9acd0a84c24ad66"
+  },
+  {
+   "path": "assets-b/lite-enemies-ruins.js",
+   "bytes": 1024554,
+   "sha256": "3321e7ffb87bfaf192959f32ba1720241b7235ca710f2f87a208bac8d235ec33"
+  },
+  {
+   "path": "assets-b/lite-enemies-snow.js",
+   "bytes": 704112,
+   "sha256": "03a4ab831485aa13806b60747e2e2ce850f5ffb98e74a563a34e8998e11b4d95"
+  },
+  {
+   "path": "assets-b/lite-enemies-storm.js",
+   "bytes": 829433,
+   "sha256": "77d5a4e11c5720b316f72afc114a1169e484fed621216d5f72af13d806af5260"
+  },
+  {
+   "path": "assets-b/lite-enemies-temple.js",
+   "bytes": 1041388,
+   "sha256": "2c046d318ff069172ca900dd75e8ada778b98a34e9043cd29bc0d0096de02334"
+  },
+  {
+   "path": "assets-b/lite-enemies-trench.js",
+   "bytes": 783485,
+   "sha256": "75677a587aeb726161f17b811c6b06d67a2d8af86d8a9af2b3eec52156bfbe21"
+  },
+  {
+   "path": "assets-b/lite-menu-1.js",
+   "bytes": 866537,
+   "sha256": "199605d39de669954c93d42664ca5c16ccc9bf3c6123809e336875afa9f189c2"
+  },
+  {
+   "path": "assets-b/lite-menu-2.js",
+   "bytes": 951314,
+   "sha256": "739bd248eeef79ddbc472bce635d06024b591e25780aaa50b4c4ed860805d908"
+  },
+  {
+   "path": "assets-b/lite-menu-3.js",
+   "bytes": 288639,
+   "sha256": "583229ba70e90b8b1e6bc90f1be9f208ff8c01ab783224361cda7f4f0b1f92ac"
+  },
+  {
+   "path": "assets-b/lite-world-canyon.js",
+   "bytes": 899461,
+   "sha256": "a62d3d4e18ce04b1bf62f020385093091d51a9a21514b4420d3d9cd9bd0f9c74"
+  },
+  {
+   "path": "assets-b/lite-world-citadel.js",
+   "bytes": 767966,
+   "sha256": "bb925fe5c2765f6758c7b3ecd5956ce4160406bc7b34073de7a01f5bdf4b322b"
+  },
+  {
+   "path": "assets-b/lite-world-desert.js",
+   "bytes": 742753,
+   "sha256": "4d27741b987cbdc1a44576a98c12c1e0fcdb3c4902ec5db822f231d66c9b2d5d"
+  },
+  {
+   "path": "assets-b/lite-world-dungeon.js",
+   "bytes": 757654,
+   "sha256": "8fc1d015d51e5798222b0b7552e586a19abb05c2d44538923d1fda5ec5a12bb5"
+  },
+  {
+   "path": "assets-b/lite-world-forest.js",
+   "bytes": 1017604,
+   "sha256": "576e8aec92431b067e0001478a9e64731fb9e47d0076d0ae9e674581e98aca80"
+  },
+  {
+   "path": "assets-b/lite-world-forge.js",
+   "bytes": 619218,
+   "sha256": "59d8018c0e289294bfa7839b922b6e5cf30a81712dc79d837fd17301fe252235"
+  },
+  {
+   "path": "assets-b/lite-world-meadow.js",
+   "bytes": 1173804,
+   "sha256": "d807b9cde9b369ceb710c7be4ab1f978144538edd861af18f3204c63c76f587d"
+  },
+  {
+   "path": "assets-b/lite-world-plateau.js",
+   "bytes": 815731,
+   "sha256": "38527eed8d5d4afc122cb880764273159e76f98077c63dae13a213d1d8d8c050"
+  },
+  {
+   "path": "assets-b/lite-world-ruins.js",
+   "bytes": 872575,
+   "sha256": "cbc41337c75de05b844d874e18fed197ef4aab1a53ff0523290a482b121d0247"
+  },
+  {
+   "path": "assets-b/lite-world-shared.js",
+   "bytes": 284269,
+   "sha256": "26f33429ba38be1e06f06a5516e5ffc595507d0326e7e150cab692d968c38a9b"
+  },
+  {
+   "path": "assets-b/lite-world-snow.js",
+   "bytes": 799304,
+   "sha256": "5fb96321a6059b22634e5986f1ccbaca0d9472eaf88ed8edf2e44459c141c848"
+  },
+  {
+   "path": "assets-b/lite-world-storm.js",
+   "bytes": 709858,
+   "sha256": "73d810cc824a395489385d03b67a2c01e14a95ae18824a4c52e95a991996724a"
+  },
+  {
+   "path": "assets-b/lite-world-temple.js",
+   "bytes": 902513,
+   "sha256": "8b5bf290e7d0281c0a8a52a751cb5d10aa04b1b8e5d6ba539f1201369cf323f3"
+  },
+  {
+   "path": "assets-b/lite-world-trench.js",
+   "bytes": 881198,
+   "sha256": "9460fe22f1754d2d50499b8a581f7839d75087d27bc8d0b0284a503fd3605671"
+  },
+  {
+   "path": "assets/archer-stage1-BHwzynGR.webp",
+   "bytes": 62710,
+   "sha256": "7ade9f57b53080ba7dad066a4154739da8c87e599c936ac5d1f0ef498d4369eb"
+  },
+  {
+   "path": "assets/archer-stage2-ZgVKP92R.webp",
+   "bytes": 87418,
+   "sha256": "22c3ed8424e68384973b586829f667220d618a4e65a811d30f2a9b3206029a85"
+  },
+  {
+   "path": "assets/bg-canyon-B36_Uu42.webp",
+   "bytes": 168004,
+   "sha256": "ba903761bf673dc37f08a453050b91df3cda2c5ebebfa3cc80d2de22edb80120"
+  },
+  {
+   "path": "assets/bg-citadel-DHWqSsnj.webp",
+   "bytes": 135020,
+   "sha256": "86e62c2a7d19890e641f1fe789266b8585adf9e2b9ec826c459ffd0472a10241"
+  },
+  {
+   "path": "assets/bg-desert-crop-hd-3ok194dc.webp",
+   "bytes": 71588,
+   "sha256": "344386ffe4b0431f9fe2a5fd5daf3a29d023263d91191d8ae0deb572797a3722"
+  },
+  {
+   "path": "assets/bg-dungeon-crop-hd-Dj5tEaB6.webp",
+   "bytes": 68692,
+   "sha256": "c9884b770b245bfd2a07195a2c37a80851eba1bcb890697990569b837b2e23ad"
+  },
+  {
+   "path": "assets/bg-field-hd-Ct_QzRuf.webp",
+   "bytes": 213174,
+   "sha256": "c47cf7106759d421710fbd5dfc97a0eb8ac64676917cf3d0205dc91037e60609"
+  },
+  {
+   "path": "assets/bg-forest-crop-hd-DchXvg-M.webp",
+   "bytes": 103728,
+   "sha256": "c4aecc98543aa638dc5bcfdc945d7c0a91937dc0b6f50d77446aa40d92039280"
+  },
+  {
+   "path": "assets/bg-forge-5BaSahVN.webp",
+   "bytes": 110620,
+   "sha256": "410275a08a04c3b999a7c3417522c0e17f1414a81699b983d0c62fec16e74955"
+  },
+  {
+   "path": "assets/bg-plateau-_oacx764.webp",
+   "bytes": 139056,
+   "sha256": "6918a424eb1583dba5f5c5f670cdce6264c8d0694537aa72caf58dcbaf8fc1a5"
+  },
+  {
+   "path": "assets/bg-ruins-BL_YVnUx.webp",
+   "bytes": 128918,
+   "sha256": "1aa4ffd1ef2d5b13bdfd5bd3f402e064634e7a92452a6140146d3f06091d2b5c"
+  },
+  {
+   "path": "assets/bg-snow-crop-hd-b2IiAFrx.webp",
+   "bytes": 88104,
+   "sha256": "e7aa71b76909561a7d3ef94c9df54edf86118669c2ac46d1ec8aaa7bfb21c413"
+  },
+  {
+   "path": "assets/bg-storm-CpxLmI0e.webp",
+   "bytes": 86420,
+   "sha256": "4a95593b9e39d90765328ccf820396672b2c3afebea259ba6d979c4e1988209f"
+  },
+  {
+   "path": "assets/bg-temple-sMEzUImD.webp",
+   "bytes": 100184,
+   "sha256": "389d6e7bd174783d55a87e8948701e5a8abed66a5e7cb7ff00772f2425fd8f1f"
+  },
+  {
+   "path": "assets/bg-trench-C-aKQuRJ.webp",
+   "bytes": 128406,
+   "sha256": "70cfb7a9e4be4a6a7f24b8eeb68c1f634377e389951a9b864cd9e626ac0c8997"
+  },
+  {
+   "path": "assets/boss-abyss-QEqqFcur.webp",
+   "bytes": 37008,
+   "sha256": "9e606ceeffde9ecd281f29258073c530f6496a3d7920b85c7bb4589b9c9a64aa"
+  },
+  {
+   "path": "assets/boss-abyss-b-Dl5SBpph.webp",
+   "bytes": 59710,
+   "sha256": "bb7ebf51fb2f38d71c469e8fb0fe7cb40d8e2a3f6a579163bbaa15df4370f270"
+  },
+  {
+   "path": "assets/boss-abyss-lord-D9CIR-Np.webp",
+   "bytes": 65206,
+   "sha256": "3bb3156ed7130a8158a695b139dcabceeef689a632e36e5252c3915281837d89"
+  },
+  {
+   "path": "assets/boss-astel-shadow-C9Cl6y17.webp",
+   "bytes": 38776,
+   "sha256": "85bf303fed27026f638f9f39d2bf668cb20e672f8fb863829b1dd95e9e57239c"
+  },
+  {
+   "path": "assets/boss-canyon-titan-D2aez6iO.webp",
+   "bytes": 41378,
+   "sha256": "937e574232fd0aa0ad72b7ee33b036685d33158b2b16cac706d90f1d32775c84"
+  },
+  {
+   "path": "assets/boss-chaos-echo-_q1DnIix.webp",
+   "bytes": 59064,
+   "sha256": "57165bd874f8759a279f55bd58714c6ebdc15964127a0d1ef21c786eb02602f5"
+  },
+  {
+   "path": "assets/boss-dune-lich-BZ0hxCn7.webp",
+   "bytes": 71720,
+   "sha256": "efa6f1e7f2db1acc0b95c69a076623d81405792878abba580f1267b07f9f7445"
+  },
+  {
+   "path": "assets/boss-ent-B3vvrk7O.webp",
+   "bytes": 46964,
+   "sha256": "3bbfb0927f774d5140b1adba8cce31f5b4556dfc24a6d40338939f7d525b6b83"
+  },
+  {
+   "path": "assets/boss-ent-b-CHEX-SSq.webp",
+   "bytes": 58708,
+   "sha256": "6d4a5c0aed56db5a3f7979588eabdeb6133867891e3b7586a651d4c85f24449a"
+  },
+  {
+   "path": "assets/boss-eye-of-storm-2DUaqF2f.webp",
+   "bytes": 38154,
+   "sha256": "742e253b9e24aa09873e6076565e48577ed2e2e3a9e8a60811954892969a4905"
+  },
+  {
+   "path": "assets/boss-forest-ent-CySP-r3R.webp",
+   "bytes": 59940,
+   "sha256": "4938d4f6dd5f56c482c2b11d7c14a04ef34392490d32ea56a355682cdc13c470"
+  },
+  {
+   "path": "assets/boss-forge-colossus-cwuO9umc.webp",
+   "bytes": 36114,
+   "sha256": "132a687052eb6834a8e42a0b3e6c9eea98d337551af24d78a6693f951d17f3b2"
+  },
+  {
+   "path": "assets/boss-frost-giant-DyNnbwRG.webp",
+   "bytes": 52858,
+   "sha256": "ae1aa408a544411caeef785be02dcc0990014df496b49eb9dbc2f393165ddd40"
+  },
+  {
+   "path": "assets/boss-golem-Bco9ryd2.webp",
+   "bytes": 28718,
+   "sha256": "b662973545f43568a9e5d0271dffd99e6a3d73783ca0d7400d9ac07719a81308"
+  },
+  {
+   "path": "assets/boss-golem-b-CJzC3iig.webp",
+   "bytes": 55964,
+   "sha256": "ebaf2f05b5ae5d8dd3e506bc8e959fdaaee664a657a43694b2e1b2aa0c5c986c"
+  },
+  {
+   "path": "assets/boss-ice-golem-CW7b09MS.webp",
+   "bytes": 48026,
+   "sha256": "0b073b8e933e4359033bc7fbda0513ef9a049c67fdf9412900ae6ccde4d2a51d"
+  },
+  {
+   "path": "assets/boss-ice-golem-b-BKuPl09p.webp",
+   "bytes": 62746,
+   "sha256": "cfeaf1d5c40b91b6fee0c579b9bfaa4eb6e3eebd3d92e1dbaf1855383eb4885b"
+  },
+  {
+   "path": "assets/boss-lich-sBcHCUEX.webp",
+   "bytes": 46642,
+   "sha256": "e8bcce07920e3f90031c30d9cd5fec35c7f5dbb3db5d97da3caa58b4ebe6a4e8"
+  },
+  {
+   "path": "assets/boss-lunar-sovereign-DmQdVv5P.webp",
+   "bytes": 56784,
+   "sha256": "839687549aa8de587bbb83b56438fb58876690af3bf4d77e19e26d82ce2cfe1a"
+  },
+  {
+   "path": "assets/boss-prime-rune-lord-Dknwv13T.webp",
+   "bytes": 53380,
+   "sha256": "ee3e412da4ba38312dd226bd26c1985a88f6af1c020178dfb715c0c4091b3cc2"
+  },
+  {
+   "path": "assets/boss-ruins-lord-Bz1sKkFO.webp",
+   "bytes": 53934,
+   "sha256": "bfee296d8c453b73e6b58e75d2245344894bd97bc09358f73ad5a3a7bb225a66"
+  },
+  {
+   "path": "assets/boss-sand-lich-BUgKX43k.webp",
+   "bytes": 45536,
+   "sha256": "4c7dedbb5911f38e4353e62d7682805dd0fc25316b6fd1b01b51b4d0ceda7b6e"
+  },
+  {
+   "path": "assets/boss-sand-lich-b-DC9-BaNr.webp",
+   "bytes": 62268,
+   "sha256": "d709385605882079ff46a48955f073bc1cc12cd52f509bdce87dc5158658eb22"
+  },
+  {
+   "path": "assets/boss-star-warden-Bu5yYNUZ.webp",
+   "bytes": 60254,
+   "sha256": "e8beb8a2aa62d0cae34db186e0db23c10f232023956dfd4ee7252191babab6c0"
+  },
+  {
+   "path": "assets/boss-trench-nahar-CjLGCqMN.webp",
+   "bytes": 31706,
+   "sha256": "f0ad17eb73574e4ca5bfa51944b697701183e73525a9d16ab7a90b6b9fe3728a"
+  },
+  {
+   "path": "assets/comp-kai-0ei-MyCf.webp",
+   "bytes": 43378,
+   "sha256": "65eb3475df7ac3a6d289cf3bace79c776e704164b4a0d495a0bb36ce665f21a0"
+  },
+  {
+   "path": "assets/comp-ria-g9kLHiKR.webp",
+   "bytes": 53176,
+   "sha256": "75c23aa486ce605425ae50d0f6b08938a31f11ab5a3f7026464ce32e43880a27"
+  },
+  {
+   "path": "assets/comp-somi-Vx7LSxT-.webp",
+   "bytes": 44552,
+   "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490"
+  },
+  {
+   "path": "assets/foe-abyss-gargoyle-7Hv3ROni.webp",
+   "bytes": 49080,
+   "sha256": "b62e4a31a99931f72f2bb2c4d30374cc6bef0ac18f0cd30baf9ad802e886eefb"
+  },
+  {
+   "path": "assets/foe-abyss-leech-CRiEAbMb.webp",
+   "bytes": 28372,
+   "sha256": "44b18ad3d227e5066ddcc68652fa19811c5a5e5e56aa5aaccb9fafd428ac9b27"
+  },
+  {
+   "path": "assets/foe-abyss-moth-DhLuLoXo.webp",
+   "bytes": 55204,
+   "sha256": "bd63f4ea3a7aab3806b99c70165b334ef1729244b55a66057296fc2a5fda8402"
+  },
+  {
+   "path": "assets/foe-anvil-guardian-BES4pWYR.webp",
+   "bytes": 42974,
+   "sha256": "20733aad481c354a32a8a64051528f669cdc377d427f31dc1fb79f0937455f38"
+  },
+  {
+   "path": "assets/foe-armor-wraith-bXsAjx0-.webp",
+   "bytes": 48966,
+   "sha256": "c398dc1b6b837a50512dc5a94b2a39fd5097034d3cf228d08f88c6a9f66a8f37"
+  },
+  {
+   "path": "assets/foe-bat-swarm-B2XrMDkA.webp",
+   "bytes": 40340,
+   "sha256": "844b27e9b95b3bae2ae6c36f1edc642b628f9d2d15a72f4c4c0dcd5d29ac3a80"
+  },
+  {
+   "path": "assets/foe-blizzard-wisp-Io7eIFGf.webp",
+   "bytes": 54530,
+   "sha256": "62837d9359b03582977526eea794bf081f1243d5db2f244ca5d53a5fac3de9df"
+  },
+  {
+   "path": "assets/foe-broken-bell-BtRWwVT6.webp",
+   "bytes": 50932,
+   "sha256": "ba9ebd68b02b02b9f06803c4a0fd477c67cb6b05fbb0c509099b74879ba1451a"
+  },
+  {
+   "path": "assets/foe-candle-wisp-DCl1shEn.webp",
+   "bytes": 23240,
+   "sha256": "9e921b7ce8809c10e04460294520baabe014ca452605a5e2b45d0915e8c4227a"
+  },
+  {
+   "path": "assets/foe-canyon-goat-DKc3hmi5.webp",
+   "bytes": 47628,
+   "sha256": "48e80eefc8466c82aa706afb589388bac9e82c87de79934a607e2dac27f2d1f1"
+  },
+  {
+   "path": "assets/foe-canyon-hawk-BOG21bdS.webp",
+   "bytes": 35428,
+   "sha256": "47ff9f79ca87e059690238d16398d143dd224fcd36b3abc03cbca20cc835afc1"
+  },
+  {
+   "path": "assets/foe-canyon-ibex-Y80g5rW8.webp",
+   "bytes": 34302,
+   "sha256": "3969e96d5d4df98a4886a068fe70e7878fa589db687fe3948ef4050c235c4d40"
+  },
+  {
+   "path": "assets/foe-canyon-lizard-DdsxNf-1.webp",
+   "bytes": 44468,
+   "sha256": "eb81bdf52a83172cc7f4b703661f2c256e160a1012f6071a1ee0b2295a2a1c16"
+  },
+  {
+   "path": "assets/foe-chain-knight-DVRntQHU.webp",
+   "bytes": 45706,
+   "sha256": "c3d930157b693054e88c3f3118c53cb869bae05d5cab202c6898ddd0c20b5971"
+  },
+  {
+   "path": "assets/foe-citadel-knight-CBdrxdL0.webp",
+   "bytes": 38084,
+   "sha256": "aeebc7e763d5a41dda150497ec607477d117a631809f53951d755391e556600c"
+  },
+  {
+   "path": "assets/foe-constellation-keeper-B8T1_jUs.webp",
+   "bytes": 58004,
+   "sha256": "ecb36a4b3b12aa2bd3d2c38daaa23df0e8dcca3a1bf04272a28f82b177013cf9"
+  },
+  {
+   "path": "assets/foe-coral-beast-DMN3RliV.webp",
+   "bytes": 44928,
+   "sha256": "98d7e3640e0a93fd365ca4767cbd2e52bcbf03bd953b51b54fb067a409430ac9"
+  },
+  {
+   "path": "assets/foe-crystal-golem-BL66hwVC.webp",
+   "bytes": 46154,
+   "sha256": "5a73d42d62945e54d82e78163670da585e9030b1cd73889171c814f64915f52f"
+  },
+  {
+   "path": "assets/foe-crystal-wyvern-KIVIYdoS.webp",
+   "bytes": 51424,
+   "sha256": "68871bab228908c9bfe9a761e0d448d6c7e502d6a5204873813b226de9a8bb54"
+  },
+  {
+   "path": "assets/foe-desert-bandit-COxwN_Q4.webp",
+   "bytes": 41798,
+   "sha256": "80ddbf2bddaf3ac04a58a5877aedd9593ea4cfa67f014b3966774b86c0d62faf"
+  },
+  {
+   "path": "assets/foe-desert-mummy-Ba5ynCnt.webp",
+   "bytes": 37162,
+   "sha256": "0f311e6baa60b9b64c832b1983667c9f12db4da431cd5972bb3482a490204043"
+  },
+  {
+   "path": "assets/foe-desert-sand-spirit-BzDeclrY.webp",
+   "bytes": 50156,
+   "sha256": "f4e9918365fb539cce3899c67aa0f9a4ce2b284ed7b708aa4d7702925a03a8a2"
+  },
+  {
+   "path": "assets/foe-desert-scarab-8W5vGarZ.webp",
+   "bytes": 39824,
+   "sha256": "80f44fe69e343d19c906f041b58d89fbd9690fb6a37366687666005d5b200d60"
+  },
+  {
+   "path": "assets/foe-desert-scorpion-DqVJoj7A.webp",
+   "bytes": 31614,
+   "sha256": "c1507836071fdb9848c6440d5394cae9f36da245460ed2c6be9ee5a2fdc1bd48"
+  },
+  {
+   "path": "assets/foe-dune-jackal--x7o6qc9.webp",
+   "bytes": 43672,
+   "sha256": "67bb30258c8f987ea18d8e27f67924157fe651ef6c9a87ffddff81fa9e11212b"
+  },
+  {
+   "path": "assets/foe-dusk-idol-Clro6yX9.webp",
+   "bytes": 27956,
+   "sha256": "8f4f1f782a32583ceab799e7c6ba86b1b7d45d4d01fd18e0b598f1c695d4cbb9"
+  },
+  {
+   "path": "assets/foe-ember-spirit-BOwOp6sb.webp",
+   "bytes": 28530,
+   "sha256": "e46c4fc620ce638f033f1094d8573bd255ed37aeca782083578770ff87ad9361"
+  },
+  {
+   "path": "assets/foe-fog-owl-D4Bzarwz.webp",
+   "bytes": 52648,
+   "sha256": "18fe3b83e8bf4823d70658d271625337322b5a03c4b27d6da2720e2db24b4a0d"
+  },
+  {
+   "path": "assets/foe-forest-plant-BeEhEX2g.webp",
+   "bytes": 42424,
+   "sha256": "a8ff2180f942df28226d0604492ae15d7b226c4867bc76b4536d9fd38c5362b6"
+  },
+  {
+   "path": "assets/foe-forest-shroom-DCw9l4GT.webp",
+   "bytes": 42416,
+   "sha256": "c0b82e6fc1a2888c6970144c30217b3221cb7727bf020183b846b5c6a5c744f1"
+  },
+  {
+   "path": "assets/foe-forest-wolf-C_4ZJmgu.webp",
+   "bytes": 47312,
+   "sha256": "03b2bad0ba45e980496fe24ad727c9603d5b9d3f00cd705e374e9b444393746a"
+  },
+  {
+   "path": "assets/foe-forge-foreman-BKtJ6chp.webp",
+   "bytes": 39108,
+   "sha256": "b017e45906f6cc93389016e21522e193d7ef768bbcd2b632641dddea5830dc28"
+  },
+  {
+   "path": "assets/foe-forge-salamander-Dw2Lr03_.webp",
+   "bytes": 45060,
+   "sha256": "272e2ae8055621769fcb81418646547f6eec5953c6acdea04c79582e737a3297"
+  },
+  {
+   "path": "assets/foe-frost-fox-C9ZhwH84.webp",
+   "bytes": 35754,
+   "sha256": "69630ead70b25240988d10424df2e4a28e5390c03c45ae4d9e3aba31c77dcec4"
+  },
+  {
+   "path": "assets/foe-gale-titan-DcPsakPr.webp",
+   "bytes": 41378,
+   "sha256": "9bb394ea432c9bff75b9b0ae9d5700fb4922580c2e4204d0ef0b7a680c84a6e7"
+  },
+  {
+   "path": "assets/foe-gaze-horror-CI7GBp3e.webp",
+   "bytes": 46420,
+   "sha256": "8ff2e92ebae3880e71ab2607d9db1b249408d3d329fbc9f71f1c5abcd08d5267"
+  },
+  {
+   "path": "assets/foe-ghost-butler-D7WVkmk2.webp",
+   "bytes": 29146,
+   "sha256": "5f1463dcb2a3ae3ebabcacff214bfb8edbf344dcde29d5640e22798f0479cb5f"
+  },
+  {
+   "path": "assets/foe-glacier-bat-C6HeSxd4.webp",
+   "bytes": 30948,
+   "sha256": "6c523db9b0f1cc9676bccf92084710dbc292bb0cbb15c402b78d5bbf86bec402"
+  },
+  {
+   "path": "assets/foe-goblin-3Xg2yCHu.webp",
+   "bytes": 22096,
+   "sha256": "7b88c88ad6d44813e9261a315ebb93879f1b1da7ccf9564502e1aaf9e4a201f1"
+  },
+  {
+   "path": "assets/foe-goblin-b-CXoL5aJv.webp",
+   "bytes": 44800,
+   "sha256": "75c565c6e0789a572d7d3acd12656ddda2984fef57cd869c41cb1021cd880bdf"
+  },
+  {
+   "path": "assets/foe-icicle-golem-T5jRRLde.webp",
+   "bytes": 34500,
+   "sha256": "44fc22bdc513cb307e0d8c6a4dead029c880c6ce1e9d485b32ea2736e5ce9eaa"
+  },
+  {
+   "path": "assets/foe-judgement-eye-DaruEQGP.webp",
+   "bytes": 42574,
+   "sha256": "99129fb123be83ca0cc961942449ae3202981b2a5d26766bc0f3112b02761ad1"
+  },
+  {
+   "path": "assets/foe-lightning-rod-statue-jvU2PPh_.webp",
+   "bytes": 35416,
+   "sha256": "4629e6796bdfc695f121c5832e894847ef569467f9f7e44247c782e03d81dae1"
+  },
+  {
+   "path": "assets/foe-lightning-spirit-DIiKq7Xr.webp",
+   "bytes": 46204,
+   "sha256": "b54363017e86add9d2596d9e697d48d5f6505b7397b5437b5b2d03eb3a039f3d"
+  },
+  {
+   "path": "assets/foe-magma-beetle-hSOwj9zR.webp",
+   "bytes": 37050,
+   "sha256": "6ec279f0a95b8839b7dbe5ab2591669127cdf6ec707475c0445ccfe8f4c13b61"
+  },
+  {
+   "path": "assets/foe-meadow-fox-BMJzaFBu.webp",
+   "bytes": 47364,
+   "sha256": "2c72d49038e0b524165201365247299b4a50d43641cebd17de0fb702e8c26291"
+  },
+  {
+   "path": "assets/foe-meteor-elemental-DTT-CZT4.webp",
+   "bytes": 55328,
+   "sha256": "73f3bfcace14111092c47ee3c12690fe180811e6ff6bd0d7e8fc4ba8b5c2e080"
+  },
+  {
+   "path": "assets/foe-molten-golem-BORBFUpD.webp",
+   "bytes": 33676,
+   "sha256": "07cfa2daecddb0537e564a13e555fb668e77e3c04b61c5b203b226e73237f593"
+  },
+  {
+   "path": "assets/foe-moon-hound-DIrCu4Lc.webp",
+   "bytes": 35170,
+   "sha256": "a85849901be99ac708bb245f2014a5b5a3f534584efb3bc61433186e8ba3796e"
+  },
+  {
+   "path": "assets/foe-moon-moth-h-LVNmHr.webp",
+   "bytes": 45480,
+   "sha256": "589aa468db807773882c7dac5f2106aa0574604c7ad8719bcaa6afc901b43683"
+  },
+  {
+   "path": "assets/foe-moon-weaver-CfOW4-rs.webp",
+   "bytes": 43214,
+   "sha256": "b61486360954fc2cb6b3bdd4b2cd3ea897ac8fc977761e2274b6d1c4576c3c49"
+  },
+  {
+   "path": "assets/foe-oath-knight-CtP9WQbX.webp",
+   "bytes": 32938,
+   "sha256": "192d35dca599ccfaf3755d70ea95c0c82fd1ed6c6c31c418e9ed8711629c9922"
+  },
+  {
+   "path": "assets/foe-phantom-hound-CRWXOVDt.webp",
+   "bytes": 44032,
+   "sha256": "e3dafca8ae5a587f92c3f6b1be13e798d15d1f49fdfff9dbd77391dfb5c09897"
+  },
+  {
+   "path": "assets/foe-plant-CdOX68I0.webp",
+   "bytes": 60328,
+   "sha256": "940947ac1bbd134893258267a074a75994b3e2ee93c09ae105c007ea7fa6d0f8"
+  },
+  {
+   "path": "assets/foe-plant-b-ClVDqnMO.webp",
+   "bytes": 54242,
+   "sha256": "d120ba396b5e95970f05cd2d8c4b9cc1ccabe21103071d4ebd04d1d077e9d6db"
+  },
+  {
+   "path": "assets/foe-plateau-deer-iIJLvPy6.webp",
+   "bytes": 47278,
+   "sha256": "b99e34e378c93e849fd9b675ef95441d1b28cecdfb461a7976eebb3c4fc7aa7c"
+  },
+  {
+   "path": "assets/foe-prime-hound-Dgsq9Wtq.webp",
+   "bytes": 36198,
+   "sha256": "4b3856016de7497d148e19434622903136c976d73222d4e47aa105bbd4155d04"
+  },
+  {
+   "path": "assets/foe-raven-knight-DjlI1U5t.webp",
+   "bytes": 40632,
+   "sha256": "6b682a5967e773ca2070ae1b480ac182f79a222734576a1176f3d2b5076468b5"
+  },
+  {
+   "path": "assets/foe-rock-harpy-DgIqyChV.webp",
+   "bytes": 43898,
+   "sha256": "fe3a584dd4ee52b9d3f482b2be090b9c5f743d5ea5489f78233df8f31c4a1d7c"
+  },
+  {
+   "path": "assets/foe-ruins-cat-DlzIqU6g.webp",
+   "bytes": 41690,
+   "sha256": "7e6c950aaee9b4be774741bc7e440f99c515a35581d56359e5488cfbe553e73c"
+  },
+  {
+   "path": "assets/foe-rune-statue-CsfhJWkq.webp",
+   "bytes": 37538,
+   "sha256": "d0bbc8a9de99ab5ded87e2504a9bdfe3c2c8842f323131989babe29c4a55f13f"
+  },
+  {
+   "path": "assets/foe-shadow-mage-Cg4Q3e9b.webp",
+   "bytes": 60260,
+   "sha256": "f73cec6ee046a989a4c5a83c6767ece5d47656831e323aeba3c7897888bd9a02"
+  },
+  {
+   "path": "assets/foe-shroom-Do747vLL.webp",
+   "bytes": 35114,
+   "sha256": "cc175124f8693f2e36d6a4a6ae73faea6c2c6c8464d301fe66356b8bb36d2545"
+  },
+  {
+   "path": "assets/foe-shroom-b-CYKJn1hW.webp",
+   "bytes": 40210,
+   "sha256": "33a36e2ea189da2a10e6c34565f8d350eb65adba7fecd4565ba976e960d5a1d6"
+  },
+  {
+   "path": "assets/foe-silver-statue-VpDZ_0MC.webp",
+   "bytes": 37586,
+   "sha256": "1fdc86b643aa91f408cb8491ede9f85bfa3440dbe858ab15e28d23cde1475ffb"
+  },
+  {
+   "path": "assets/foe-skeleton-CNccMLQ9.webp",
+   "bytes": 25778,
+   "sha256": "a6be3a6b7ef7ce6407b99036fc614f0c06f83e2bb124fb450855bdbc34bb8c11"
+  },
+  {
+   "path": "assets/foe-skeleton-b-B0fLTGRW.webp",
+   "bytes": 43006,
+   "sha256": "bb45ad52bdb180caaf9fe2f124d4a4cbb35b680577b53dd08ef62c2352875314"
+  },
+  {
+   "path": "assets/foe-sky-griffin-DEl8G1XZ.webp",
+   "bytes": 46464,
+   "sha256": "81e4c544741856e628731a6380054ff7a8c7020bdb0498ada12fcf0ec26c1069"
+  },
+  {
+   "path": "assets/foe-sky-whale-DA54vNXW.webp",
+   "bytes": 42096,
+   "sha256": "d600e4d0047ff43f6c03c598e42261c82164f860aaee67f2fc9f3a0806341269"
+  },
+  {
+   "path": "assets/foe-slime-b-CJTt2Wlq.webp",
+   "bytes": 36926,
+   "sha256": "87d1ddf8ecda9a0fd6338b512760850c037408128e324cc8c8f73107600ed0c9"
+  },
+  {
+   "path": "assets/foe-slime-ssnGjEFU.webp",
+   "bytes": 19662,
+   "sha256": "bb00faa2abaf647fb704a2d97aac966062e530c7ef3e41fc98f065fbd2c2aac3"
+  },
+  {
+   "path": "assets/foe-snow-hare-DRLmQewi.webp",
+   "bytes": 32584,
+   "sha256": "82110a657a798fcc5a0a2b7a2d9a04e55289bb646ad02e7e4616971ad4399b88"
+  },
+  {
+   "path": "assets/foe-snow-yeti-SbU3gbmW.webp",
+   "bytes": 31594,
+   "sha256": "9d5c6e8835c7d2a63299440dd39b1aef56b7aabe20aa490dd8261ec2e629d2e9"
+  },
+  {
+   "path": "assets/foe-spark-imp-krW7ynRN.webp",
+   "bytes": 44506,
+   "sha256": "24e879ee60982220febd5e464b0dc519f6ec2a2fd61acaa0666ac95f6b3bc155"
+  },
+  {
+   "path": "assets/foe-star-jelly-CdQUbOzn.webp",
+   "bytes": 54712,
+   "sha256": "affa5e6d38f83f40a3f5bfc81c36520c02050f443c3b63d95d7573a0d7e2d1e2"
+  },
+  {
+   "path": "assets/foe-star-priest-tgXGllSD.webp",
+   "bytes": 46380,
+   "sha256": "4c4dcabba5a46af097b5bd01d20a9f1164573a7b8468e4eb243973c0e37dda5a"
+  },
+  {
+   "path": "assets/foe-star-shark-QnuxkgEF.webp",
+   "bytes": 30058,
+   "sha256": "a7d17eb4957232800dcd3ffb44230f6775c1a67c9f303519aadb75e4ecb135ed"
+  },
+  {
+   "path": "assets/foe-star-wisp-D2wHdpjH.webp",
+   "bytes": 31444,
+   "sha256": "46acdc6747cbea35b55000fb55ca375ca69c9cdb5ee64cb4f2fa95524f13cd74"
+  },
+  {
+   "path": "assets/foe-stone-golem-BXJydm_S.webp",
+   "bytes": 40126,
+   "sha256": "2a3f851dacc6a7abc0a256d5ed0a5abd6c8045dcf1f583bc395ad70666d9075f"
+  },
+  {
+   "path": "assets/foe-storm-falcon-DUFYCEeG.webp",
+   "bytes": 38048,
+   "sha256": "f11ebff7513723931c3a457be66edc4fc60aec429afbda41e76e923b21f97b80"
+  },
+  {
+   "path": "assets/foe-storm-rabbit-7CjyQInc.webp",
+   "bytes": 39232,
+   "sha256": "d8dce742222237c39a080bf302f4b5739ff5ac1de3969454eba57a1b47c62817"
+  },
+  {
+   "path": "assets/foe-temple-serpent-DW-Rarv9.webp",
+   "bytes": 41420,
+   "sha256": "97703e721237c0d2653f32210b4848f11a5cf6a0cc240673f338819b4be9d3dc"
+  },
+  {
+   "path": "assets/foe-thunder-drummer-Ci372OlL.webp",
+   "bytes": 51564,
+   "sha256": "a567195a840b597bcb59885946c5a5109e8f8b2aaef5a5c631bd90882bcc95a5"
+  },
+  {
+   "path": "assets/foe-trench-crab-DLclUpnt.webp",
+   "bytes": 41990,
+   "sha256": "9f3fa81998d5d4b6259abe0fa69ed7917f328130e4432bf478c20e040e53258f"
+  },
+  {
+   "path": "assets/foe-trench-guide-BqeGCb7n.webp",
+   "bytes": 35390,
+   "sha256": "b9ba754caddd214ebf517902ba3801d8488e31351f7126ec57ad0398b944cb85"
+  },
+  {
+   "path": "assets/foe-trench-octopus-BUeJL16y.webp",
+   "bytes": 41598,
+   "sha256": "a28999495b1aaff15025c7703f6cad09d27f8caeff46b1d13c908a1c857cb10d"
+  },
+  {
+   "path": "assets/foe-wolf-BwQpOsMX.webp",
+   "bytes": 31064,
+   "sha256": "1ffb3c712d496a013fae6a382d7f8c8076ace8033f16b8284a1cd20815773858"
+  },
+  {
+   "path": "assets/foe-wolf-b-NDLMJwXg.webp",
+   "bytes": 42616,
+   "sha256": "74d02d8156a78e9dd4fab8d7899928ec38207fd5cbb650d82e312a73badb40aa"
+  },
+  {
+   "path": "assets/foe-zodiac-lion-DZAoyBX9.webp",
+   "bytes": 50248,
+   "sha256": "e46a90ca0d4b5128d3a3af206a3256da0c6420800dc69d8509f8d7f4f9e2525b"
+  },
+  {
+   "path": "assets/guardian-stage1-BwF1EAUP.webp",
+   "bytes": 67414,
+   "sha256": "8498301538a1c57d9e59b8405c0000251515a07c04577a0a9486e9b8e0b9a13c"
+  },
+  {
+   "path": "assets/guardian-stage2-Cn6LTv8e.webp",
+   "bytes": 85160,
+   "sha256": "6810f5a64d031a3cc030c34c3d4ecb12c9d8014014a1fad9d21e3792ba77a563"
+  },
+  {
+   "path": "assets/hero-archer-f-BoWJBR1z.webp",
+   "bytes": 37606,
+   "sha256": "85bd2e3b98809a32a6a87dea4420a21859748c130e5426486238a497d7938c84"
+  },
+  {
+   "path": "assets/hero-archer-m-Bix7_Aui.webp",
+   "bytes": 38056,
+   "sha256": "7e1b9cde897df606ddb8e320e8ba4b5a9969557a1b8d6b53bc97ec3fc43913c6"
+  },
+  {
+   "path": "assets/hero-guardian-f-Dg3KiHA-.webp",
+   "bytes": 40884,
+   "sha256": "1257c1a928e5009367e2a8ffcc6156eb60bfb22c7dc37013f9e801225ae54b02"
+  },
+  {
+   "path": "assets/hero-guardian-m-BHzyVe8Q.webp",
+   "bytes": 39452,
+   "sha256": "b6bb81a7056a428a781dc68ba69045f4acd5cdfa59743139fb78ff8584f6d129"
+  },
+  {
+   "path": "assets/hero-knight-f-v3RRuPIz.webp",
+   "bytes": 34978,
+   "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+  },
+  {
+   "path": "assets/hero-knight-m-C_emDB3e.webp",
+   "bytes": 33720,
+   "sha256": "cb8b8ab6fc66966182c871a53121a2bbbad4e6ce6bd44155a8d3e792d3528275"
+  },
+  {
+   "path": "assets/hero-mage-f-Cv273a9c.webp",
+   "bytes": 43078,
+   "sha256": "74e461d370e456041646b0f4d8c8a90fdf7f9b2b6cd18b9e2705b7952e3772c5"
+  },
+  {
+   "path": "assets/hero-mage-m-CDQHebao.webp",
+   "bytes": 38386,
+   "sha256": "920da936bb6770da44bedc36c38960e8f1bd061bba7d24e82c4fe9792c0deda9"
+  },
+  {
+   "path": "assets/index-C5oskzS0.css",
+   "bytes": 245875,
+   "sha256": "64de7e952e3a942cbd7c568720d645cfc25968375597956f0f3ae67ca3c0317e"
+  },
+  {
+   "path": "assets/index-DIYksdeW.js",
+   "bytes": 1973027,
+   "sha256": "1e12c193d50b850707791a18d9e22f1d04823d237abf2d9096de90f626528c1a"
+  },
+  {
+   "path": "assets/knight-stage1-CRdK5uoY.webp",
+   "bytes": 69104,
+   "sha256": "103b9d5bc9d9ab24c50295015b76322723127340ffa941f20c6a914f4742f08a"
+  },
+  {
+   "path": "assets/knight-stage2-RvRw677G.webp",
+   "bytes": 74200,
+   "sha256": "a3bad524040bfdc8e603187a85df25269f1af747f5f5e4e767e375a0e5a59f8f"
+  },
+  {
+   "path": "assets/mage-stage1-3M4AtZ0K.webp",
+   "bytes": 78836,
+   "sha256": "c454e775110da8b78e6bdd29dc224e420cdda63e20fcfaadd00abf79eac749a3"
+  },
+  {
+   "path": "assets/mage-stage2-PWYJPlOb.webp",
+   "bytes": 85246,
+   "sha256": "ea082ce73552fc1261fb88fc2d6c58d1b609b8a3ab299e9ff1706d2b3c999fef"
+  },
+  {
+   "path": "assets/nav-character-approved-BzbFqEke.webp",
+   "bytes": 30026,
+   "sha256": "8b5bdb996c147ff59f52472520766e023b5c6fa7837905e5a008566f50ecd348"
+  },
+  {
+   "path": "assets/npc-girl-B5q16RRS.webp",
+   "bytes": 28704,
+   "sha256": "83aeda1acb0c6e5acc8c2d4d80f3abcf872eeed3783cb6b8e07273f45ed11bf4"
+  },
+  {
+   "path": "assets/obj-anvil-BfyVLAw8.webp",
+   "bytes": 28448,
+   "sha256": "833572feee36536dbee8a2eb4de32e00474ab93d393a58ddc78e7e0f007d7ac5"
+  },
+  {
+   "path": "assets/obj-bush-DGEk3ZJj.webp",
+   "bytes": 15130,
+   "sha256": "84da3fc44e4e0c79686541ceaa41b3d6aef5794516d18887d45c31dd7b0bd634"
+  },
+  {
+   "path": "assets/obj-coral-pearl-i_vBh9-0.webp",
+   "bytes": 37370,
+   "sha256": "bf6508fb774235069bf6f62a4be46dfd1863584ce3511072aeb3cb3b09c00171"
+  },
+  {
+   "path": "assets/obj-cottage-D6HbXdkc.webp",
+   "bytes": 31818,
+   "sha256": "717f4b24f1918886c2dd0ddf72b9991488fa8b67d2f29b3bf4bd495872607847"
+  },
+  {
+   "path": "assets/obj-flowers-BSReJPsH.webp",
+   "bytes": 36724,
+   "sha256": "701cd4827d80aa03e2c13cc016527ebd7272a7c05bd718d0e474e5b3c31c8f4b"
+  },
+  {
+   "path": "assets/obj-lighthouse-D8FZAzCZ.webp",
+   "bytes": 21306,
+   "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd"
+  },
+  {
+   "path": "assets/obj-moon-crystal-IFSonNZN.webp",
+   "bytes": 27318,
+   "sha256": "0001accc072135190d3b7ebe3e1e1c92a9c3847135b15aa9c1f9e8e8a37c671e"
+  },
+  {
+   "path": "assets/obj-mushroom-Dt5Wwexr.webp",
+   "bytes": 20614,
+   "sha256": "4207345be87167e41f9301fcb3c8d540f1ae697b8faacc8b291c52683fd48aac"
+  },
+  {
+   "path": "assets/obj-pine-BVKS1t9h.webp",
+   "bytes": 26998,
+   "sha256": "ccbdb8cc21199714296cb6fa111e67bdf8b62faa123959c2529514a6635afaab"
+  },
+  {
+   "path": "assets/obj-rock-Q6JvF4Yn.webp",
+   "bytes": 15572,
+   "sha256": "4150463150c3ca3f0c85b0ec88e90ec20e990de90a961b781feeeae9c50c8d46"
+  },
+  {
+   "path": "assets/obj-signpost-CW-H2Cip.webp",
+   "bytes": 19408,
+   "sha256": "863a2ae61e9bac29c668841c92e83cfeb221e616f5a4f5a21e9b2487d98a2e15"
+  },
+  {
+   "path": "assets/obj-storm-rod-DRBt0SJq.webp",
+   "bytes": 29732,
+   "sha256": "96d242dc828ca2793ad5b621c1672367e8e784b94600107cb10b69afd9a12d37"
+  },
+  {
+   "path": "assets/obj-stump-CgNyqtlG.webp",
+   "bytes": 33940,
+   "sha256": "dbb9e9ea8173bf1e347aaad11a4bc5548d6ba38af1c153968a1786f961541982"
+  },
+  {
+   "path": "assets/obj-temple-pillar-CdxvQ0hN.webp",
+   "bytes": 26432,
+   "sha256": "b2766209d35978acdc54c9a3a769682abf69479307d60853bf16417912e6538f"
+  },
+  {
+   "path": "assets/obj-tree-B5rTsIYJ.webp",
+   "bytes": 23636,
+   "sha256": "964da1be989f659a372a005f86e2c299649b4fe6786fec407c581ded7f01d36f"
+  },
+  {
+   "path": "assets/obj-well-CIoGp8C7.webp",
+   "bytes": 21230,
+   "sha256": "9f1124ebe72ed094eb7cb84f0f25150dd138aaa3d548f725733cd110c08090e8"
+  },
+  {
+   "path": "assets/prop-chest-CljIuBNI.webp",
+   "bytes": 23346,
+   "sha256": "b52d17f65d1ec495df0f7c99ab6f2e6713a73cacc54c9a9d8f62539ffe53179b"
+  },
+  {
+   "path": "assets/prop-chest-moon-C-P4fjIH.webp",
+   "bytes": 34536,
+   "sha256": "e726cdc18cca6c163d69bd5987a7d921a6b49da1af96e807497324649e9bb98f"
+  },
+  {
+   "path": "assets/prop-portal-Cq8G45WO.webp",
+   "bytes": 40118,
+   "sha256": "d8de42c5eb4be8b879786e1c2f2e38ff1d2bfca629f45da8918fdad8099974b6"
+  },
+  {
+   "path": "assets/prop-statue-CYueystl.webp",
+   "bytes": 19010,
+   "sha256": "972421dd5902387c2aae983016670d17f10c050bcb0fe0375e665b016f1084c8"
+  },
+  {
+   "path": "assets/skill-icons-D9b5vMjF.js",
+   "bytes": 1339948,
+   "sha256": "8c3deef3faef7387d778f789bf243e227a5d979b7ac2c173a98ae8a82e227a76"
+  },
+  {
+   "path": "assets/title-logo-approved-bm4kUAeK.webp",
+   "bytes": 111868,
+   "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+  },
+  {
+   "path": "icon.svg",
+   "bytes": 1410,
+   "sha256": "14c2c63f2bf01b0b1314002ad4be8fbcbb2be155a8d93052984e3089a88827d3"
+  },
+  {
+   "path": "index.html",
+   "bytes": 10631,
+   "sha256": "d978ac93763902fdc823f9a0f3c546e666328f116084f841750c9050e1130565"
+  },
+  {
+   "path": "manifest.webmanifest",
+   "bytes": 46567,
+   "sha256": "8593925cf2a13687c110a81ecf0fabea50a881290408482f602ac7c8fbfca17d"
+  },
+  {
+   "path": "qa-sw.js",
+   "bytes": 3149,
+   "sha256": "6db9ddef0805911894a720031e61df7146042a20f5a8e960f9940c8c8391ee6a"
+  },
+  {
+   "path": "sw.js",
+   "bytes": 1761,
+   "sha256": "14618b12dd92318c8a5bf3bd6647854085cffb25b01f496cbdb53541e5e28215"
+  }
+ ]
+}
