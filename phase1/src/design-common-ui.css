@@ -993,3 +993,7 @@ body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:c
   .sr-ui .jobs-modal .job-funds b{font-size:10px}
   .sr-ui .jobs-modal .job-funds .money img{width:11px;height:11px}
 }
+
+/* ⑥ 직업·전직 카드 버튼 글자색: 승인 common-ui.css 의 전역 `button,select{color:inherit}`(미이식)을
+   이 버튼에만 한정 적용 — .sr-ui 색(--sr-ui-ink #34291c = rgb(52,41,28)) 상속. 다른 버튼 무영향. */
+.sr-ui .jobs-v2 .job-stage{color:inherit}
