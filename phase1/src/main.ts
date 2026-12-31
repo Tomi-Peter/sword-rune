@@ -5859,6 +5859,8 @@ class GameScene extends Phaser.Scene {
     // 전투 카메라 zoomTo(450ms) 완료 후 도착한 시야 기준으로 본체 배치를 한 번 더 확정한다.
     const token = this.battleId;
     this.time.delayedCall(480, () => { if (this.inBattle && this.battleId === token) this.relayoutBattleBodies(); });
+    // 카메라 follow lerp 가 시야를 마저 맞춘 뒤(≈1.3s) 한 번 더 확정 — 늦게 남은 ±2px 접촉까지 제거.
+    this.time.delayedCall(1300, () => { if (this.inBattle && this.battleId === token) this.relayoutBattleBodies(); });
   }
   // 2단계 P1: 본체(아트) 박스 계산 — 프레임의 투명 패딩(좌우 34%씩, 위 30%·아래 6%)을 뺀 실제 그림 영역(월드 좌표).
   charContentWorldBox(sprite: Phaser.GameObjects.Sprite, wx: number, wy: number): { x: number; y: number; w: number; h: number } {
@@ -5891,8 +5893,10 @@ class GameScene extends Phaser.Scene {
     const frac = this.charFrac.get(sprite.getData('charKey') as string) ?? 0.74;
     const w = sprite.displayWidth / 1.68, h = sprite.displayHeight * frac;
     const boxAt = (wx: number, wy: number) => ({ x: wx - w / 2, y: wy - 0.06 * h - h, w, h });
+    // 3 CSS px 여유(PAD)를 두고 검사해 카메라 lerp 잔차(±2px)·반올림 접촉까지 피한다.
+    const padX = 3 / sx, padY = 3 / sy;
     const ovl = (a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }) =>
-      Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 0.5 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 0.5;
+      Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > -padX && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > -padY;
     const ok = (wx: number, wy: number) => {
       const b = boxAt(wx, wy);
       if (b.x < view.x + 2 || b.x + b.w > view.right - 2 || b.y < view.y + 2 || b.y + b.h > view.bottom - 2) return false;
