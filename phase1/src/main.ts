@@ -581,6 +581,7 @@ interface Ally {
   spd: number; gauge: number; acts: number; dead: boolean;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
   nameText: NamePlate; homeX: number; homeY: number;
+  baseX?: number; baseY?: number;
   shadow: Phaser.GameObjects.Ellipse;
 }
 interface Foe {
@@ -589,6 +590,7 @@ interface Foe {
   phaseAtkMult?: number; phaseSpdMult?: number; summoned?: boolean; firstStruck?: boolean;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
   name: NamePlate; homeX: number; homeY: number; dead: boolean; labelDy?: number; labelLx?: number;
+  baseX?: number; baseY?: number;
   shadow?: Phaser.GameObjects.Ellipse;
 }
 
@@ -2155,8 +2157,11 @@ class GameScene extends Phaser.Scene {
       const startBackground = () => {
         this.loadRegionEnemies(this.lastRegionId);
         const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
-        if (idle) idle(() => { void loadSkillIcons(); });
-        else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
+        const loadIconsAndRebuild = () => {
+          void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
+        };
+        if (idle) idle(loadIconsAndRebuild);
+        window.setTimeout(loadIconsAndRebuild, 1200); // idle 이 렌더 부하로 굶어도 승인 스킬 아이콘이 늦지 않게
         window.setTimeout(() => { void loadBAssetPack('core'); }, 8000); // menu packs: on-demand first, idle prefetch later
       };
       const w = window as unknown as { __srEntered?: boolean };
@@ -2676,8 +2681,8 @@ class GameScene extends Phaser.Scene {
     const b = document.getElementById('potionBtn') as HTMLButtonElement | null; if (!b) return;
     const id = this.bestHpPotionId(); const def = consumableById(id)!;
     const cd = Math.max(0, Math.ceil((this.potionCooldownUntil - Date.now()) / 1000));
-    const pUrl = bPotionIconUrl(id);
-    const pIcon = pUrl.length > 200 ? `<img src="${pUrl}" data-b-asset="potion:${id}" alt="" draggable="false">` : this.potionIconSvg(id);
+    const pData = bAssetData(`potion:${id}`);
+    const pIcon = pData ? `<img src="${pData}" data-b-asset="potion:${id}" alt="" draggable="false">` : this.potionIconSvg(id);
     b.innerHTML = `<span class="ic potionQuickIc">${pIcon}</span><span class="nm">물약</span><span class="mp mp-cost">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
     const pImg = b.querySelector<HTMLImageElement>('.potionQuickIc img');
     if (pImg) pImg.onerror = () => { pImg.outerHTML = this.potionIconSvg(id); };
@@ -3359,7 +3364,11 @@ class GameScene extends Phaser.Scene {
     const basic = document.createElement('button');
     basic.type = 'button'; basic.className = 'round skillBtn'; basic.id = 'skill-basic';
     basic.setAttribute('aria-label', '기본공격');
-    basic.innerHTML = `<span class="ic">${this.skillIconSvg('basic')}</span><span class="nm">기본공격</span>`;
+    // 승인 468b2222 전투 시안: 기본 공격 = bag-icon/weapon_ice_sword.webp (원본 바이트, core 팩).
+    const basicIcon = bAssetData('bag-icon:weapon_ice_sword');
+    basic.innerHTML = `<span class="ic">${basicIcon
+      ? `<img class="skillPng" src="${basicIcon}" data-b-asset="bag-icon:weapon_ice_sword" alt="" draggable="false">`
+      : this.skillIconSvg('basic')}</span><span class="nm">기본공격</span>`;
     basic.onclick = () => this.queueSkill('basic');
     wrap.appendChild(basic);
     for (const sk of this.equippedSkills()) {
@@ -3382,6 +3391,18 @@ class GameScene extends Phaser.Scene {
     const entered = (window as unknown as { __srEntered?: boolean }).__srEntered
       || document.getElementById('titleScreen')?.style.display === 'none';
     if (entered && !Object.keys(SKILL_ICON_DATA).length) void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
+    // 승인 전투 아이콘 원본(기본공격 weapon_ice_sword·물약 hpPotion)은 core(lite-menu) 팩에 있다.
+    // 아직 도착 전이면 위 SVG 대체로 표시되고, 팩이 오면 원본으로 다시 그린다.
+    if (!basicIcon || !bAssetData(`potion:${this.bestHpPotionId()}`)) this.ensureCoreBattleIcons();
+  }
+  coreBattleIconReq = false;
+  ensureCoreBattleIcons(): void {
+    if (this.coreBattleIconReq) return;
+    this.coreBattleIconReq = true;
+    void loadBAssetPack('core').then(() => {
+      this.coreBattleIconReq = false;
+      if (bAssetData('bag-icon:weapon_ice_sword')) { applyBAssetDom(); this.rebuildSkillButtons(); }
+    });
   }
   questTarget(): Poi | null {
     const q = this.save.quest;
@@ -4343,7 +4364,8 @@ class GameScene extends Phaser.Scene {
   skillIconPng(kind: string, index: number, id = ''): string {
     // manifest name mapping for swordsman actives; other classes reuse the
     // approved 25-icon set by index (no new art invented).
-    const byId: Record<string, number> = { heavy: 1, whirl: 2, heal: 3, chargeblade: 4,
+    // 승인 468b2222 전투 시안 매핑(preview.js battleTools): 회전 베기=skill/1, 룬 강타=skill/2, 새벽의 빛=skill/3.
+    const byId: Record<string, number> = { whirl: 1, heavy: 2, heal: 3, chargeblade: 4,
       swordwave: 5, dawnblade: 6, bloodoath: 22, heavensword: 23 };
     const n = byId[id] ?? (kind === 'active' ? index + 1
       : kind === 'passive' ? 7 + index : 21 + index);
@@ -5712,7 +5734,11 @@ class GameScene extends Phaser.Scene {
     const landscape = this.scale.width > this.scale.height;
     // QA-002: landscape height is short; pull foes closer and zoom out so
     // every ally and foe stays inside the view.
-    this.cameras.main.zoomTo(landscape ? 0.92 : 0.98, 450);
+    // 2단계 P1: 좁은 세로 화면(320·360 CSS px)에서는 전투 HUD(좌상단 ATB·프로필, 우측 미니맵·지역 라벨)에
+    // 보스·몬스터 본체가 가리지 않도록 전투 카메라만 최소 축소한다(필드 카메라·이동 구조 불변).
+    const battleZoom = landscape ? 0.92
+      : window.innerWidth <= 340 ? 0.78 : window.innerWidth <= 370 ? 0.86 : 0.98;
+    this.cameras.main.zoomTo(battleZoom, 450);
     this.cameras.main.setFollowOffset(0, landscape ? 30 : -18);
     sfx.skill();
     if (!def.boss) this.toast(ctx.label ? `${ctx.label} · ${def.name}` : this.dungeonEndless && wave ? `무한 심연 ${floor}층 · ${def.name}` : wave ? wave.label : `${poi.elite ? '정예 ' : ''}${def.name} 무리와 전투!`);
@@ -5759,12 +5785,24 @@ class GameScene extends Phaser.Scene {
         }
       }
     }
+    const placedBodies: Array<{ x: number; y: number; w: number; h: number }> = [];
+    const heroBodyBox = this.charContentWorldBox(this.heroSprite, this.hero.x + this.heroSprite.x, this.hero.y + this.heroSprite.y);
     for (let i = 0; i < n; i++) {
-      const fx = homes[i].x, fy = homes[i].y;
+      let fx = homes[i].x, fy = homes[i].y;
       // R02/R04: short drop-in at the home anchor; body, nameplate, HP bar
       // and shadow share one alpha lifecycle so none is visible alone.
       const sprite = this.makeMonsterChar(def, fx, fy - 44, def.boss ? 118 : poi.elite || wave?.elite ? 76 : 64,
         ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
+      // 2단계 P1: 본체(아트 박스)가 전투 HUD·플레이어·다른 적 몸체에 가리지 않도록 최소 이동.
+      // 이름표/HP 바(layoutBattleLabels)와 공격 연출은 바뀐 homeX/homeY 를 따른다.
+      {
+        const spot = this.avoidBodyHud(sprite, fx, fy, placedBodies, heroBodyBox, battleRegion);
+        if (spot.x !== fx || spot.y !== fy) {
+          fx = spot.x; fy = spot.y;
+          sprite.setPosition(fx, fy - 44); sprite.setDepth(5000 + fy);
+        }
+        placedBodies.push(this.charContentWorldBox(sprite, fx, fy));
+      }
       sprite.setAlpha(0);
       const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999 + fy);
       shadow.setData('foeShadow', true);
@@ -5775,7 +5813,7 @@ class GameScene extends Phaser.Scene {
       name.setAlpha(0);
       const bar = this.add.graphics().setDepth(22000);
       bar.setAlpha(0);
-      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false, labelDy, shield: 0, affixes: battleAffixes, dmgTakenMult: (def as MonsterDef & { dmgTakenMult?: number }).dmgTakenMult ?? 1, phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1, shadow };
+      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, baseX: homes[i].x, baseY: homes[i].y, dead: false, labelDy, shield: 0, affixes: battleAffixes, dmgTakenMult: (def as MonsterDef & { dmgTakenMult?: number }).dmgTakenMult ?? 1, phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1, shadow };
       this.foes.push(foe);
       sprite.setInteractive({ useHandCursor: true });
       sprite.on('pointerdown', () => { this.focusFoe = this.foes.indexOf(foe); this.toast(`집중 대상: ${foe.def.name} (피해 +15%)`); });
@@ -5789,22 +5827,126 @@ class GameScene extends Phaser.Scene {
       const cst = this.save.companions[cdef.id];
       const cs = companionStats(this.save.level, cdef.hpMult, cdef.atkMult, cdef.defMult, cdef.spd, cst.plus);
       const offsets: Array<[number, number]> = landscape ? [[-86, 8], [86, 8], [0, 48]] : [[-80, 16], [80, 16], [0, 82]];
-      const ax = Phaser.Math.Clamp(this.hero.x + offsets[i][0], 64, WORLD_W - 64);
-      const ay = Phaser.Math.Clamp(this.hero.y + offsets[i][1], battleRegion.y0 + 72, battleRegion.y1 - 60);
+      const ax0 = Phaser.Math.Clamp(this.hero.x + offsets[i][0], 64, WORLD_W - 64);
+      const ay0 = Phaser.Math.Clamp(this.hero.y + offsets[i][1], battleRegion.y0 + 72, battleRegion.y1 - 60);
+      const allySprite = this.makeChar(cdef.sprite, ax0, ay0, cdef.id === 'somi' ? 40 : 62,
+        ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay0);
+      let ax = ax0, ay = ay0;
+      {
+        const spot = this.avoidBodyHud(allySprite, ax0, ay0, placedBodies, heroBodyBox, battleRegion);
+        if (spot.x !== ax || spot.y !== ay) {
+          ax = spot.x; ay = spot.y; allySprite.setPosition(ax, ay); allySprite.setDepth(5000 + ay);
+        }
+        placedBodies.push(this.charContentWorldBox(allySprite, ax, ay));
+      }
       const shadow = this.add.ellipse(ax, ay + 2, 44, 13, 0x000000, 0.3).setDepth(4999 + ay);
-      const sprite = this.makeChar(cdef.sprite, ax, ay, cdef.id === 'somi' ? 40 : 62,
-        ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay);
+      const sprite = allySprite;
       const nameText = this.addNamePlate(ax, ay + 6, cdef.name, 22000);
       const bar = this.add.graphics().setDepth(22000);
       const hp = Math.min(Math.max(1, cst.hp), cs.maxHp);
       this.allies.push({ id: cdef.id, name: cdef.name, role: cdef.role, hp, maxHp: cs.maxHp,
         atk: cs.atk, def: cs.def, spd: cs.spd, gauge: 15 + i * 10, acts: 0, dead: false,
-        sprite, bar, nameText, homeX: ax, homeY: ay, shadow });
+        sprite, bar, nameText, homeX: ax, homeY: ay, baseX: ax0, baseY: ay0, shadow });
     });
     if (def.boss) { this.shakeFx(350, 0.006); this.shockwave(this.hero.x, this.hero.y - 40, 0xff7a6b, 130); }
+    // 승인 468b2222 전투 아이콘(스킬 skill/1~3 등)은 lazy 청크다 — 전투 시작 시 아직 없으면 받아서 버튼을 다시 그린다.
+    if (!Object.keys(SKILL_ICON_DATA).length) {
+      void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
+    }
     this.layoutBattleLabels();
     this.buildAtbIcons();
     this.refreshBattleUi();
+    // 전투 카메라 zoomTo(450ms) 완료 후 도착한 시야 기준으로 본체 배치를 한 번 더 확정한다.
+    const token = this.battleId;
+    this.time.delayedCall(480, () => { if (this.inBattle && this.battleId === token) this.relayoutBattleBodies(); });
+  }
+  // 2단계 P1: 본체(아트) 박스 계산 — 프레임의 투명 패딩(좌우 34%씩, 위 30%·아래 6%)을 뺀 실제 그림 영역(월드 좌표).
+  charContentWorldBox(sprite: Phaser.GameObjects.Sprite, wx: number, wy: number): { x: number; y: number; w: number; h: number } {
+    const frac = this.charFrac.get(sprite.getData('charKey') as string) ?? 0.74;
+    const w = sprite.displayWidth / 1.68;
+    const h = sprite.displayHeight * frac;
+    const bottom = wy - 0.06 * h;
+    return { x: wx - w / 2, y: bottom - h, w, h };
+  }
+  // 2단계 P1: 몬스터·보스·동료 본체가 전투 HUD(프로필·화폐·미니맵·지역 라벨·조작/스킬 버튼·ATB·nav)나
+  // 플레이어·다른 몬스터 몸체에 가리지 않도록, 가까운 후보 오프셋 중 처음 겹치지 않는 자리를 고른다.
+  // 전투 화면 안에서만 최소 이동하고(필드 이동·월드 구조 불변), 자리를 못 찾으면 원래 위치를 유지한다.
+  avoidBodyHud(sprite: Phaser.GameObjects.Sprite, homeX: number, homeY: number,
+               placed: Array<{ x: number; y: number; w: number; h: number }>, heroBox: { x: number; y: number; w: number; h: number },
+               region: { y0: number; y1: number }): { x: number; y: number } {
+    const view = this.cameras.main.worldView;
+    const iw = window.innerWidth, ih = window.innerHeight;
+    if (!view.width || !iw || !ih) return { x: homeX, y: homeY };
+    const sx = iw / view.width, sy = ih / Math.max(1, view.height);
+    const blockers: Array<{ x: number; y: number; w: number; h: number }> = [heroBox, ...placed];
+    for (const id of ['profile', 'currency', 'minimapWrap', 'regionLabel', 'quickLeft', 'quickRight', 'atbWrap', 'questChip', 'interactBtn', 'nav']) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      blockers.push({ x: view.x + r.left / sx, y: view.y + r.top / sy, w: r.width / sx, h: r.height / sy });
+    }
+    const frac = this.charFrac.get(sprite.getData('charKey') as string) ?? 0.74;
+    const w = sprite.displayWidth / 1.68, h = sprite.displayHeight * frac;
+    const boxAt = (wx: number, wy: number) => ({ x: wx - w / 2, y: wy - 0.06 * h - h, w, h });
+    const ovl = (a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }) =>
+      Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 0.5 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 0.5;
+    const ok = (wx: number, wy: number) => {
+      const b = boxAt(wx, wy);
+      if (b.x < view.x + 2 || b.x + b.w > view.right - 2 || b.y < view.y + 2 || b.y + b.h > view.bottom - 2) return false;
+      if (b.y < region.y0 + 8 || wy > region.y1 - 40) return false;
+      for (const o of blockers) if (ovl(b, o)) return false;
+      return true;
+    };
+    if (ok(homeX, homeY)) return { x: homeX, y: homeY };
+    const steps = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96];
+    const cands: Array<[number, number, number]> = [];
+    for (const ay of [0, ...steps, ...steps.map(v => -v)])
+      for (const ax of [0, ...steps, ...steps.map(v => -v)])
+        cands.push([Math.abs(ax) + Math.abs(ay) + (ax < 0 ? 0.5 : 0), ax, ay]);
+    cands.sort((a, b) => a[0] - b[0]);
+    for (const [, ax, ay] of cands) {
+      if (ax === 0 && ay === 0) continue;
+      const nx = homeX + ax / sx, ny = homeY + ay / sy;
+      if (ok(nx, ny)) return { x: nx, y: ny };
+    }
+    return { x: homeX, y: homeY };
+  }
+  // 전투 카메라 zoomTo 완료 뒤 본체 배치를 기준 위치(baseX/baseY)에서 다시 계산해 확정한다.
+  relayoutBattleBodies(): void {
+    const view = this.cameras.main.worldView;
+    if (!view.width || !window.innerWidth || !window.innerHeight) return;
+    const battleRegion = this.currentRegion();
+    const heroBox = this.charContentWorldBox(this.heroSprite, this.hero.x + this.heroSprite.x, this.hero.y + this.heroSprite.y);
+    const placed: Array<{ x: number; y: number; w: number; h: number }> = [];
+    let changed = false;
+    for (const f of this.foes) {
+      if (f.dead || !f.sprite || !f.sprite.active) continue;
+      const bx = f.baseX ?? f.homeX, by = f.baseY ?? f.homeY;
+      const spot = this.avoidBodyHud(f.sprite, bx, by, placed, heroBox, battleRegion);
+      if (Math.abs(f.homeX - spot.x) > 0.01 || Math.abs(f.homeY - spot.y) > 0.01) {
+        f.homeX = spot.x; f.homeY = spot.y;
+        f.sprite.setPosition(spot.x, spot.y); f.sprite.setDepth(5000 + spot.y);
+        f.shadow?.setPosition(spot.x, spot.y + 2); f.shadow?.setDepth(4999 + spot.y);
+        changed = true;
+      }
+      placed.push(this.charContentWorldBox(f.sprite, spot.x, spot.y));
+    }
+    for (const a of this.allies) {
+      if (a.dead || !a.sprite || !a.sprite.active) continue;
+      const bx = a.baseX ?? a.homeX, by = a.baseY ?? a.homeY;
+      const spot = this.avoidBodyHud(a.sprite, bx, by, placed, heroBox, battleRegion);
+      if (Math.abs(a.homeX - spot.x) > 0.01 || Math.abs(a.homeY - spot.y) > 0.01) {
+        a.homeX = spot.x; a.homeY = spot.y;
+        a.sprite.setPosition(spot.x, spot.y); a.sprite.setDepth(5000 + spot.y);
+        a.shadow?.setPosition(spot.x, spot.y + 2); a.shadow?.setDepth(4999 + spot.y);
+        changed = true;
+      }
+      placed.push(this.charContentWorldBox(a.sprite, spot.x, spot.y));
+    }
+    if (changed) { this.layoutBattleLabels(); this.refreshBattleUi(); }
   }
   // R03: choose each foe nameplate row so its box overlaps neither the
   // hero, allies, nor another foe nameplate. Rows are offsets from the
