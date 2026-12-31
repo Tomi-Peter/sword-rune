@@ -84,7 +84,7 @@ python <trusted-dir>/verify_design_lock.py \
   7. **에셋 해시** — 승인 전직 아트 8종 + 스킬 아틀라스(bytes/SHA-256)를 후보 런타임 바이트와 대조.
   8. **데이터 vs 디자인 분리** — 실제 게임 데이터(수치·이름·레벨·골드·스탯·선택 스킬) 차이는 `data_diffs`로 별도 기록하며 FAIL 사유가 아니다.
 - **명시 규칙**: 승인 예외는 `character-xp-mini-bar`(`.power-card` 내부 경험치 미니 바 — 내부·형제 비겹침·`.bar`/`.fill`/경험치 라벨 검증) 하나뿐이다. Jobs의 특화(`.spec-card`·`.specList`·`[data-spec-pick]`·문구 '특화')와 자동빌드 중복 버튼(`.auto-build`·`#presetEntry`)은 금지(스킬 탭 `[추천 스킬 빌드]`로 통합), Character의 `.growth-section`·`.exp-row`는 금지.
-- **320×568 Jobs Option 2(사용자 승인 예외)** — 2026-12-31 사용자 결정으로 320×568 직업 화면만 카드를 줄여 무스크롤로 맞췄다(승인 468b2222는 이 뷰포트에서 `.jobs-content` 내부 스크롤 293/193). 전역 허용오차를 완화하지 않고 `design-lock.stage4.json`의 `approved_viewport_overrides`에 `(screen=jobs, viewport=320×568)` 한 쌍만 명시한다: 스크롤 기대값 `[]`, Option 2로 달라진 레이아웃 앵커 8개만 기하 제외, 대신 `approved_override_fit_valid`(무스크롤·컨테이너 내부 fit·푸터 비겹침 ±2px) 검사를 수행한다. 다른 뷰포트·전역 tolerance는 그대로다.
+- **320×568 Jobs Option 2(사용자 승인 예외)** — 2026-12-31 사용자 결정으로 320×568 직업 화면만 카드를 줄여 무스크롤로 맞췄다(승인 468b2222는 이 뷰포트에서 `.jobs-content` 내부 스크롤 293/193). 전역 허용오차를 완화하지 않고 `design-lock.stage4.json`의 `approved_viewport_overrides`에 `(screen=jobs, viewport=320×568)` 한 쌍만 명시한다: 스크롤 기대값 `[]`, Option 2로 달라진 레이아웃 앵커 8개만 기하 제외, 대신 `approved_override_fit_valid`(무스크롤·컨테이너 내부 fit·푸터 비겹침 ±2px) 검사를 수행한다. 카드 축소에 수반된 카드 내부 소형 타이포 7개 역할(`.stage-label`·`.job-stage .tag`·`.job-stage strong`·`.stage-condition`·`.stage-cost`·`.job-power`·`.job-funds`)의 `fontSize`/`lineHeight` 차이 13건만 같은 예외에 나열해 `override_style_diffs_exempted`로 따로 기록한다(색·테두리·fontFamily·fontWeight와 다른 요소·다른 뷰포트는 그대로 엄격 비교). 다른 뷰포트·전역 tolerance는 그대로다.
 - **실행**
 
 ```bash
@@ -101,7 +101,7 @@ python3 docs/development-plan/qa/design-lock/verify_design_lock.py \
 
   `--repo`는 `git show 468b2222:<path>`로 승인 원본을 읽는다(작업 트리 무관). `--baseline-dir <468b2222 추출 폴더>`로 로컬 사본을 줄 수 있으며, 파일 SHA-256이 lock과 다르면 `NOT_TESTED`다.
 - **종료코드**: `0`=PASS(자동 검증 통과이며 승인 아님), `1`=FAIL(승인 기준 불일치), `2`=NOT_TESTED(브라우저·승인 원본·fixture·렌더/타임아웃 등 미실행). **FAIL과 NOT_TESTED 모두 승인 불가**이며 워크플로는 둘 다 `exit 1`로 차단한다.
-- **GitHub Actions**: `.github/workflows/sword-rune-design-lock.yml`이 `pull_request`(`develop`, `feature/ui-stage*`, `integration/*`)에서 `main`의 신뢰된 검사기·lock(워크플로에 SHA-256 고정)을 별도 폴더로 꺼내 실행하고 `phase1`을 빌드해 `phase1/dist`를 검사한다. `workflow_dispatch`의 `candidate_url`로 고정 패키지 URL을 직접 검사할 수 있다. **ruleset 필수 체크 등록은 검증기 정상 작동 확인 및 승인 이후**이며 아직 등록하지 않았다.
+- **GitHub Actions(초안 준비 완료, 커밋은 권한 대기)**: `.github/workflows/sword-rune-design-lock.yml` 초안을 작성했다. `pull_request`(`develop`, `feature/ui-stage*`, `integration/*`)에서 `main`의 신뢰된 검사기·lock(워크플로 상수 SHA-256 고정)을 별도 폴더로 꺼내 실행하고 `phase1`을 빌드해 `phase1/dist`를 검사하며, `workflow_dispatch`의 `candidate_url`로 고정 패키지 URL을 직접 검사한다. FAIL·NOT_TESTED 모두 `exit 1` 차단. 이 브랜치 푸시는 GitHub 연결 App에 `workflows` 권한이 없어 거부(`refusing to allow a GitHub App to create or update workflow ... without workflows permission`, Contents API 403)됐으므로 파일은 핸드오프 산출물로 전달하고 권한 부여 후 추가한다. **ruleset 필수 체크 등록은 검증기 정상 작동 확인 및 승인 이후**이며 아직 등록하지 않았다.
 - **검증기 신뢰성 — 3종 증명 + 변이 시험(2026-12-31)**
 
 | 대상 | 결과 | 근거 |
@@ -109,7 +109,7 @@ python3 docs/development-plan/qa/design-lock/verify_design_lock.py \
 | 승인 원본 `468b2222` (candidate=baseline) | **PASS (exit 0)** | 12/12 viewport·screen, 에셋 PASS |
 | 기존 불일치 빌드 `c7b534e2` (raw.githack `ce5bcd04`) | **FAIL (exit 1)** | `section.growth-section`·`div.exp-row`·`div.card.spec-card`·`button.btn.auto-build` 추가, Character body 스크롤 추가, Jobs `360×674·390×844` 스크롤 추가, 카드 축소, 스킬 노드 19/30 아이콘 불일치 등 |
 | 변이 시험 9종(+보너스 1종), 격리 사본에 단일 결함 주입 | **10/10 FAIL (exit 1)** | ①`.full-hero` 크기·위치 ②`.doll-slot` 크기 ③Character body 스크롤 추가 ④`heavy` 스킬 아틀라스 위치 교체 ⑤버튼 색·폰트·테두리 ⑥푸터 버튼 위치 ⑦`.spec-card` 복원 ⑧`.auto-build` 중복 ⑨전직 아트 교체 ⑩아트 삭제(404) |
-| 최종 PR #40 R5 `8497fd33`/`a5e4d710` 실제 결과 | [FINAL_RESULT] | [FINAL_DETAIL] |
+| **최종 PR #40 R5 `2bc4d678` / `c73502a9` (패키지 `stage4-2bc4d678`)** | **PASS (exit 0)** | 12/12 viewport·screen, 21~22개 체크 전부 PASS, 에셋 PASS, 스킬 노드 30/30 매핑 일치. 320×568 Jobs만 승인 예외(Option 2 fit) 적용 |
 
   변이 결과 상세는 [evidence-stage4-20261231.json](./evidence-stage4-20261231.json)의 `mutation_tests`(결함별 `verifier_exit_code`·`verdict`·실패 사유 원문)에 있다. 변이 시험은 실제 저장소·승인 원본을 건드리지 않고 승인 원본의 임시 사본에만 주입했다.
 

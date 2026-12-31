@@ -1,0 +1,1434 @@
+{
+ "schema": "sword-rune-design-lock-evidence-stage4-v1",
+ "generated_at": "2026-12-31T16:20:28+0900",
+ "approved_baseline": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+ "scope": "character / jobs / skills x 320x568, 360x674, 390x844, 844x390 — map excluded",
+ "lock_version": "stage4-1",
+ "verifier_sha256": "2c6e86293433b50f16ee66be92e487edbc458d2e9ea6c18f95a8be8daa2da4e4",
+ "lock_sha256": "a3dd873e050927501cdcc690ff494ac43c29368302c866afd2ee81836964c600",
+ "tolerance": {
+  "abs_px": 2.0,
+  "rel_frac": 0.015,
+  "scroll_eps": 2,
+  "touch_min_px": 44,
+  "touch_eps": 0.1
+ },
+ "note": "실제 저장소/승인 원본 무변경. 변이 시험은 승인 원본 468b2222의 임시 사본에만 단일 결함을 주입했고, 변이 결과 JSON의 verifier_sha256/lock_sha256은 위 값과 동일하다.",
+ "proofs": {
+  "1_approved_baseline_468b2222": {
+   "candidate": "baseline (468b2222 preview.html/preview.js/common-ui.css)",
+   "verdict": "PASS",
+   "exit_code": 0,
+   "summary": {
+    "viewport_screen_pairs": 12,
+    "passed_pairs": 12,
+    "failed_checks": 0
+   },
+   "assets_pass": true,
+   "artifact": "/workspace/work/dl-gate/run1/proof1-baseline.json"
+  },
+  "2_prior_regression_c7b534e2": {
+   "candidate": "stage4-c7b534e2 (raw.githack ce5bcd04 package)",
+   "verdict": "FAIL",
+   "exit_code": 1,
+   "summary": {
+    "viewport_screen_pairs": 12,
+    "passed_pairs": 0,
+    "failed_checks": 62
+   },
+   "key_citations": [
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "character",
+     "citation": "unapproved extra element div.exp-row in body > section.card.character-summary"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "character",
+     "citation": "unapproved extra element section.growth-section in body"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "character",
+     "citation": "forbidden UI present: .growth-section"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "character",
+     "citation": "forbidden UI present: .exp-row"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "character",
+     "citation": "scroll regions differ: approved=[] candidate=['div.body']"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "jobs",
+     "citation": "unapproved extra element div.card.spec-card in body > div.jobs-content"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "jobs",
+     "citation": "unapproved extra element button.btn.auto-build in body > div.jobs-content"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "jobs",
+     "citation": "forbidden UI present: .spec-card"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "jobs",
+     "citation": "forbidden UI present: .specList"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "jobs",
+     "citation": "forbidden UI present: [data-spec-pick]"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "jobs",
+     "citation": "forbidden UI present: .auto-build"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "jobs",
+     "citation": "forbidden UI present: #presetEntry"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "jobs",
+     "citation": "forbidden UI present: (text) 특화"
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "skills",
+     "citation": "skill node dawnblade: icon_hash_mismatch"
+    }
+   ],
+   "per_viewport_screen_failed_checks": [
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "character",
+     "failed_checks": [
+      "structure_matches_baseline",
+      "geometry_within_tolerance",
+      "scroll_regions_match_baseline",
+      "scroll_input_and_pinned",
+      "forbidden_absent",
+      "computed_styles_match_baseline"
+     ],
+     "failed": 6
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "jobs",
+     "failed_checks": [
+      "structure_matches_baseline",
+      "scroll_regions_match_baseline",
+      "scroll_input_and_pinned",
+      "approved_override_fit_valid",
+      "forbidden_absent",
+      "computed_styles_match_baseline"
+     ],
+     "failed": 6
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "skills",
+     "failed_checks": [
+      "geometry_within_tolerance",
+      "computed_styles_match_baseline",
+      "rendered_assets_match_baseline",
+      "skill_node_icon_mapping"
+     ],
+     "failed": 4
+    },
+    {
+     "viewport": [
+      360,
+      674
+     ],
+     "screen": "character",
+     "failed_checks": [
+      "structure_matches_baseline",
+      "geometry_within_tolerance",
+      "scroll_regions_match_baseline",
+      "scroll_input_and_pinned",
+      "forbidden_absent",
+      "computed_styles_match_baseline"
+     ],
+     "failed": 6
+    },
+    {
+     "viewport": [
+      360,
+      674
+     ],
+     "screen": "jobs",
+     "failed_checks": [
+      "structure_matches_baseline",
+      "geometry_within_tolerance",
+      "scroll_regions_match_baseline",
+      "scroll_input_and_pinned",
+      "forbidden_absent",
+      "computed_styles_match_baseline"
+     ],
+     "failed": 6
+    },
+    {
+     "viewport": [
+      360,
+      674
+     ],
+     "screen": "skills",
+     "failed_checks": [
+      "geometry_within_tolerance",
+      "computed_styles_match_baseline",
+      "rendered_assets_match_baseline",
+      "skill_node_icon_mapping"
+     ],
+     "failed": 4
+    },
+    {
+     "viewport": [
+      390,
+      844
+     ],
+     "screen": "character",
+     "failed_checks": [
+      "structure_matches_baseline",
+      "geometry_within_tolerance",
+      "scroll_regions_match_baseline",
+      "scroll_input_and_pinned",
+      "forbidden_absent",
+      "computed_styles_match_baseline"
+     ],
+     "failed": 6
+    },
+    {
+     "viewport": [
+      390,
+      844
+     ],
+     "screen": "jobs",
+     "failed_checks": [
+      "structure_matches_baseline",
+      "geometry_within_tolerance",
+      "scroll_regions_match_baseline",
+      "scroll_input_and_pinned",
+      "forbidden_absent",
+      "computed_styles_match_baseline"
+     ],
+     "failed": 6
+    },
+    {
+     "viewport": [
+      390,
+      844
+     ],
+     "screen": "skills",
+     "failed_checks": [
+      "geometry_within_tolerance",
+      "computed_styles_match_baseline",
+      "rendered_assets_match_baseline",
+      "skill_node_icon_mapping"
+     ],
+     "failed": 4
+    },
+    {
+     "viewport": [
+      844,
+      390
+     ],
+     "screen": "character",
+     "failed_checks": [
+      "structure_matches_baseline",
+      "geometry_within_tolerance",
+      "scroll_regions_match_baseline",
+      "scroll_input_and_pinned",
+      "forbidden_absent",
+      "computed_styles_match_baseline"
+     ],
+     "failed": 6
+    },
+    {
+     "viewport": [
+      844,
+      390
+     ],
+     "screen": "jobs",
+     "failed_checks": [
+      "structure_matches_baseline",
+      "geometry_within_tolerance",
+      "forbidden_absent",
+      "computed_styles_match_baseline"
+     ],
+     "failed": 4
+    },
+    {
+     "viewport": [
+      844,
+      390
+     ],
+     "screen": "skills",
+     "failed_checks": [
+      "geometry_within_tolerance",
+      "computed_styles_match_baseline",
+      "rendered_assets_match_baseline",
+      "skill_node_icon_mapping"
+     ],
+     "failed": 4
+    }
+   ],
+   "artifact": "/workspace/work/dl-gate/run1/proof2-old.json"
+  },
+  "3_mutation_tests": {
+   "faults_required": 9,
+   "bonus_faults": 1,
+   "caught": 10,
+   "total": 10,
+   "all_faults_returned_FAIL_exit_1": true,
+   "results": [
+    {
+     "index": 1,
+     "name": "01-full-hero-size-position",
+     "description": "캐릭터 크기 및 위치 변경 (.full-hero)",
+     "expected": "FAIL (exit 1)",
+     "verifier_exit_code": 1,
+     "verdict": "FAIL",
+     "caught": true,
+     "failed_viewport_screen_pairs": 4,
+     "verifier_failed_checks": [
+      "320x568 character: geometry_within_tolerance",
+      "360x674 character: geometry_within_tolerance",
+      "390x844 character: geometry_within_tolerance",
+      "844x390 character: geometry_within_tolerance"
+     ],
+     "failure_reasons": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry full_hero: approved=[81.81, 205, 156.38, 131.63] candidate=[101.81, 205, 150, 137.63] [{'field': 'x', 'baseline': 81.81, 'candidate': 101.81, 'delta': 20.0, 'limit': 2.0}, {'field': 'w', 'baseline': 156.38, 'candidate': 150, 'delta': 6.38, 'limit': 2.35}, {'field': 'h', 'baseline': 131.63, 'candidate': 137.63, 'delta': 6.0, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry full_hero: approved=[90.66, 206, 178.69, 225.63] candidate=[110.66, 206, 150, 190] [{'field': 'x', 'baseline': 90.66, 'candidate': 110.66, 'delta': 20.0, 'limit': 2.0}, {'field': 'w', 'baseline': 178.69, 'candidate': 150, 'delta': 28.69, 'limit': 2.68}, {'field': 'h', 'baseline': 225.63, 'candidate': 190, 'delta': 35.63, 'limit': 3.38}]"
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry full_hero: approved=[96.36, 206, 197.28, 395.63] candidate=[116.36, 206, 150, 190] [{'field': 'x', 'baseline': 96.36, 'candidate': 116.36, 'delta': 20.0, 'limit': 2.0}, {'field': 'w', 'baseline': 197.28, 'candidate': 150, 'delta': 47.28, 'limit': 2.96}, {'field': 'h', 'baseline': 395.63, 'candidate': 190, 'delta': 205.63, 'limit': 5.93}]"
+      },
+      {
+       "viewport": [
+        844,
+        390
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry full_hero: approved=[209.27, 157, 129.78, 97] candidate=[229.27, 157, 135.78, 103] [{'field': 'x', 'baseline': 209.27, 'candidate': 229.27, 'delta': 20.0, 'limit': 2.0}, {'field': 'w', 'baseline': 129.78, 'candidate': 135.78, 'delta': 6.0, 'limit': 2.0}, {'field': 'h', 'baseline': 97, 'candidate': 103, 'delta': 6, 'limit': 2.0}]"
+      }
+     ],
+     "result_json": "/workspace/work/dl-gate/mut/results/mutation-01-full-hero-size-position.json"
+    },
+    {
+     "index": 2,
+     "name": "02-doll-slot-size",
+     "description": "장비 슬롯 크기 변경 (.doll-slot)",
+     "expected": "FAIL (exit 1)",
+     "verifier_exit_code": 1,
+     "verdict": "FAIL",
+     "caught": true,
+     "failed_viewport_screen_pairs": 4,
+     "verifier_failed_checks": [
+      "320x568 character: geometry_within_tolerance",
+      "320x568 character: touch_targets_44_and_hit",
+      "360x674 character: geometry_within_tolerance",
+      "360x674 character: touch_targets_44_and_hit",
+      "390x844 character: geometry_within_tolerance",
+      "390x844 character: touch_targets_44_and_hit",
+      "844x390 character: geometry_within_tolerance",
+      "844x390 character: touch_targets_44_and_hit"
+     ],
+     "failure_reasons": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "touch_targets_44_and_hit"
+       ],
+       "reason": "geometry doll_slot[0]: approved=[21, 202, 52.81, 44.53] candidate=[21, 204.27, 52.81, 40] [{'field': 'y', 'baseline': 202, 'candidate': 204.27, 'delta': 2.27, 'limit': 2.0}, {'field': 'h', 'baseline': 44.53, 'candidate': 40, 'delta': 4.53, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "touch_targets_44_and_hit"
+       ],
+       "reason": "geometry doll_slot[1]: approved=[21, 248.53, 52.81, 44.53] candidate=[21, 250.8, 52.81, 40] [{'field': 'y', 'baseline': 248.53, 'candidate': 250.8, 'delta': 2.27, 'limit': 2.0}, {'field': 'h', 'baseline': 44.53, 'candidate': 40, 'delta': 4.53, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "touch_targets_44_and_hit"
+       ],
+       "reason": "geometry doll_slot[2]: approved=[21, 295.08, 52.81, 44.53] candidate=[21, 297.34, 52.81, 40] [{'field': 'y', 'baseline': 295.08, 'candidate': 297.34, 'delta': 2.26, 'limit': 2.0}, {'field': 'h', 'baseline': 44.53, 'candidate': 40, 'delta': 4.53, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "touch_targets_44_and_hit"
+       ],
+       "reason": "geometry doll_slot[0]: approved=[23, 209.94, 59.66, 62] candidate=[23, 220.94, 59.66, 40] [{'field': 'y', 'baseline': 209.94, 'candidate': 220.94, 'delta': 11.0, 'limit': 2.0}, {'field': 'h', 'baseline': 62, 'candidate': 40, 'delta': 22, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "touch_targets_44_and_hit"
+       ],
+       "reason": "geometry doll_slot[1]: approved=[23, 287.81, 59.66, 62] candidate=[23, 298.81, 59.66, 40] [{'field': 'y', 'baseline': 287.81, 'candidate': 298.81, 'delta': 11.0, 'limit': 2.0}, {'field': 'h', 'baseline': 62, 'candidate': 40, 'delta': 22, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "touch_targets_44_and_hit"
+       ],
+       "reason": "geometry doll_slot[2]: approved=[23, 365.69, 59.66, 62] candidate=[23, 376.69, 59.66, 40] [{'field': 'y', 'baseline': 365.69, 'candidate': 376.69, 'delta': 11.0, 'limit': 2.0}, {'field': 'h', 'baseline': 62, 'candidate': 40, 'delta': 22, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "touch_targets_44_and_hit"
+       ],
+       "reason": "geometry doll_slot[0]: approved=[23, 238.27, 65.36, 62] candidate=[23, 249.27, 65.36, 40] [{'field': 'y', 'baseline': 238.27, 'candidate': 249.27, 'delta': 11.0, 'limit': 2.0}, {'field': 'h', 'baseline': 62, 'candidate': 40, 'delta': 22, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "touch_targets_44_and_hit"
+       ],
+       "reason": "geometry doll_slot[1]: approved=[23, 372.8, 65.36, 62] candidate=[23, 383.8, 65.36, 40] [{'field': 'y', 'baseline': 372.8, 'candidate': 383.8, 'delta': 11.0, 'limit': 2.0}, {'field': 'h', 'baseline': 62, 'candidate': 40, 'delta': 22, 'limit': 2.0}]"
+      }
+     ],
+     "result_json": "/workspace/work/dl-gate/mut/results/mutation-02-doll-slot-size.json"
+    },
+    {
+     "index": 3,
+     "name": "03-extra-character-scroll",
+     "description": "미승인 스크롤 추가 (Character body)",
+     "expected": "FAIL (exit 1)",
+     "verifier_exit_code": 1,
+     "verdict": "FAIL",
+     "caught": true,
+     "failed_viewport_screen_pairs": 4,
+     "verifier_failed_checks": [
+      "320x568 character: geometry_within_tolerance",
+      "320x568 character: scroll_regions_match_baseline",
+      "320x568 character: scroll_input_and_pinned",
+      "360x674 character: geometry_within_tolerance",
+      "360x674 character: scroll_regions_match_baseline",
+      "360x674 character: scroll_input_and_pinned",
+      "390x844 character: geometry_within_tolerance",
+      "390x844 character: scroll_regions_match_baseline",
+      "390x844 character: scroll_input_and_pinned",
+      "844x390 character: geometry_within_tolerance",
+      "844x390 character: scroll_regions_match_baseline",
+      "844x390 character: scroll_input_and_pinned"
+     ],
+     "failure_reasons": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned"
+       ],
+       "reason": "geometry body: approved=[15, 150, 290, 287] candidate=[11, 150, 294, 287] [{'field': 'x', 'baseline': 15, 'candidate': 11, 'delta': 4, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned"
+       ],
+       "reason": "geometry tabs: approved=[16, 150, 288, 44] candidate=[12, 150, 292, 44] [{'field': 'x', 'baseline': 16, 'candidate': 12, 'delta': 4, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned"
+       ],
+       "reason": "geometry tab[0]: approved=[16, 150, 94.66, 44] candidate=[12, 150, 96, 44] [{'field': 'x', 'baseline': 16, 'candidate': 12, 'delta': 4, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned"
+       ],
+       "reason": "geometry body: approved=[16, 150, 328, 393] candidate=[12, 150, 332, 393] [{'field': 'x', 'baseline': 16, 'candidate': 12, 'delta': 4, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned"
+       ],
+       "reason": "geometry tabs: approved=[17, 150, 326, 44] candidate=[13, 150, 330, 44] [{'field': 'x', 'baseline': 17, 'candidate': 13, 'delta': 4, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned"
+       ],
+       "reason": "geometry tab[0]: approved=[17, 150, 107.33, 44] candidate=[13, 150, 108.66, 44] [{'field': 'x', 'baseline': 17, 'candidate': 13, 'delta': 4, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned"
+       ],
+       "reason": "geometry body: approved=[16, 150, 358, 563] candidate=[12, 150, 362, 563] [{'field': 'x', 'baseline': 16, 'candidate': 12, 'delta': 4, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned"
+       ],
+       "reason": "geometry tabs: approved=[17, 150, 356, 44] candidate=[13, 150, 360, 44] [{'field': 'x', 'baseline': 17, 'candidate': 13, 'delta': 4, 'limit': 2.0}]"
+      }
+     ],
+     "result_json": "/workspace/work/dl-gate/mut/results/mutation-03-extra-character-scroll.json"
+    },
+    {
+     "index": 4,
+     "name": "04-skill-icon-mapping",
+     "description": "스킬 아이콘 교체·매핑 오류 (heavy atlas pos)",
+     "expected": "FAIL (exit 1)",
+     "verifier_exit_code": 1,
+     "verdict": "FAIL",
+     "caught": true,
+     "failed_viewport_screen_pairs": 4,
+     "verifier_failed_checks": [
+      "320x568 skills: rendered_assets_match_baseline",
+      "320x568 skills: skill_node_icon_mapping",
+      "360x674 skills: rendered_assets_match_baseline",
+      "360x674 skills: skill_node_icon_mapping",
+      "390x844 skills: rendered_assets_match_baseline",
+      "390x844 skills: skill_node_icon_mapping",
+      "844x390 skills: rendered_assets_match_baseline",
+      "844x390 skills: skill_node_icon_mapping"
+     ],
+     "failure_reasons": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "skills",
+       "check": [
+        "rendered_assets_match_baseline",
+        "skill_node_icon_mapping"
+       ],
+       "reason": "rendered asset background_geometry at div.body.fit>div.tree-body>div.tree-canvas>button.node.active#heavy>span.nodebox>span.nodeart: approved=['50% 100%', '500% 200%'] candidate=['0% 0%', '500% 200%']"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "skills",
+       "check": [
+        "rendered_assets_match_baseline",
+        "skill_node_icon_mapping"
+       ],
+       "reason": "skill node heavy: atlas_position_mismatch (approved=['50% 100%', '500% 200%'] candidate=['0% 0%', '500% 200%'])"
+      }
+     ],
+     "result_json": "/workspace/work/dl-gate/mut/results/mutation-04-skill-icon-mapping.json"
+    },
+    {
+     "index": 5,
+     "name": "05-color-font-border",
+     "description": "색상·폰트·테두리 변경 (.foot .btn.primary)",
+     "expected": "FAIL (exit 1)",
+     "verifier_exit_code": 1,
+     "verdict": "FAIL",
+     "caught": true,
+     "failed_viewport_screen_pairs": 4,
+     "verifier_failed_checks": [
+      "320x568 character: computed_styles_match_baseline",
+      "360x674 character: computed_styles_match_baseline",
+      "390x844 character: computed_styles_match_baseline",
+      "844x390 character: computed_styles_match_baseline"
+     ],
+     "failure_reasons": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "computed_styles_match_baseline"
+       ],
+       "reason": "computed style .foot .btn backgroundColor: approved=rgba(0, 0, 0, 0) candidate=rgb(255, 0, 0)"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "computed_styles_match_baseline"
+       ],
+       "reason": "computed style .foot .btn borderTopColor: approved=rgb(91, 66, 28) candidate=rgb(0, 255, 0)"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "computed_styles_match_baseline"
+       ],
+       "reason": "computed style .foot .btn borderRightColor: approved=rgb(91, 66, 28) candidate=rgb(0, 255, 0)"
+      }
+     ],
+     "result_json": "/workspace/work/dl-gate/mut/results/mutation-05-color-font-border.json"
+    },
+    {
+     "index": 6,
+     "name": "06-button-position",
+     "description": "버튼 위치 변경 (footer primary btn shift)",
+     "expected": "FAIL (exit 1)",
+     "verifier_exit_code": 1,
+     "verdict": "FAIL",
+     "caught": true,
+     "failed_viewport_screen_pairs": 12,
+     "verifier_failed_checks": [
+      "320x568 character: geometry_within_tolerance",
+      "320x568 jobs: geometry_within_tolerance",
+      "320x568 skills: geometry_within_tolerance",
+      "360x674 character: geometry_within_tolerance",
+      "360x674 jobs: geometry_within_tolerance",
+      "360x674 skills: geometry_within_tolerance",
+      "390x844 character: geometry_within_tolerance",
+      "390x844 jobs: geometry_within_tolerance",
+      "390x844 skills: geometry_within_tolerance",
+      "844x390 character: geometry_within_tolerance",
+      "844x390 jobs: geometry_within_tolerance",
+      "844x390 skills: geometry_within_tolerance"
+     ],
+     "failure_reasons": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry foot_btn[0]: approved=[15, 443, 290, 44] candidate=[39, 443, 242, 44] [{'field': 'x', 'baseline': 15, 'candidate': 39, 'delta': 24, 'limit': 2.0}, {'field': 'w', 'baseline': 290, 'candidate': 242, 'delta': 48, 'limit': 4.35}]"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry foot_btn[0]: approved=[15, 443, 143.5, 44] candidate=[15, 443, 119.5, 44] [{'field': 'w', 'baseline': 143.5, 'candidate': 119.5, 'delta': 24.0, 'limit': 2.15}]"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry foot_btn[1]: approved=[161.5, 443, 143.5, 44] candidate=[161.5, 443, 119.5, 44] [{'field': 'w', 'baseline': 143.5, 'candidate': 119.5, 'delta': 24.0, 'limit': 2.15}]"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "skills",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry foot_btn[0]: approved=[15, 443, 94.66, 44] candidate=[15, 443, 78.66, 44] [{'field': 'w', 'baseline': 94.66, 'candidate': 78.66, 'delta': 16.0, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "skills",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry foot_btn[1]: approved=[112.66, 443, 94.67, 44] candidate=[96.66, 443, 78.67, 44] [{'field': 'x', 'baseline': 112.66, 'candidate': 96.66, 'delta': 16.0, 'limit': 2.0}, {'field': 'w', 'baseline': 94.67, 'candidate': 78.67, 'delta': 16.0, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "skills",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry foot_btn[2]: approved=[210.33, 443, 94.67, 44] candidate=[202.33, 443, 78.67, 44] [{'field': 'x', 'baseline': 210.33, 'candidate': 202.33, 'delta': 8.0, 'limit': 2.0}, {'field': 'w', 'baseline': 94.67, 'candidate': 78.67, 'delta': 16.0, 'limit': 2.0}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "character",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry foot_btn[0]: approved=[16, 549, 328, 44] candidate=[40, 549, 280, 44] [{'field': 'x', 'baseline': 16, 'candidate': 40, 'delta': 24, 'limit': 2.0}, {'field': 'w', 'baseline': 328, 'candidate': 280, 'delta': 48, 'limit': 4.92}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "jobs",
+       "check": [
+        "geometry_within_tolerance"
+       ],
+       "reason": "geometry foot_btn[0]: approved=[16, 549, 162.5, 44] candidate=[16, 549, 138.5, 44] [{'field': 'w', 'baseline': 162.5, 'candidate': 138.5, 'delta': 24.0, 'limit': 2.44}]"
+      }
+     ],
+     "result_json": "/workspace/work/dl-gate/mut/results/mutation-06-button-position.json"
+    },
+    {
+     "index": 7,
+     "name": "07-spec-card-restored",
+     "description": "삭제된 특화 기능 복원 (.spec-card)",
+     "expected": "FAIL (exit 1)",
+     "verifier_exit_code": 1,
+     "verdict": "FAIL",
+     "caught": true,
+     "failed_viewport_screen_pairs": 4,
+     "verifier_failed_checks": [
+      "320x568 jobs: structure_matches_baseline",
+      "320x568 jobs: forbidden_absent",
+      "360x674 jobs: structure_matches_baseline",
+      "360x674 jobs: geometry_within_tolerance",
+      "360x674 jobs: scroll_regions_match_baseline",
+      "360x674 jobs: scroll_input_and_pinned",
+      "360x674 jobs: forbidden_absent",
+      "390x844 jobs: structure_matches_baseline",
+      "390x844 jobs: geometry_within_tolerance",
+      "390x844 jobs: forbidden_absent",
+      "844x390 jobs: structure_matches_baseline",
+      "844x390 jobs: forbidden_absent"
+     ],
+     "failure_reasons": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "forbidden_absent"
+       ],
+       "reason": "unapproved extra element div.card.spec-card in body > div.jobs-content"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "forbidden_absent"
+       ],
+       "reason": "forbidden UI present: .spec-card (특화 메뉴 전체 제거(2026-12-29 확정, 지시 3항).)"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "forbidden_absent"
+       ],
+       "reason": "forbidden UI present: (text) 특화 (직업·전직 화면 내 특화 UI·문구 금지(지시 3항).)"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned",
+        "forbidden_absent"
+       ],
+       "reason": "geometry class_grid: approved=[17, 244, 326, 181.25] candidate=[17, 244, 326, 157.39] [{'field': 'h', 'baseline': 181.25, 'candidate': 157.39, 'delta': 23.86, 'limit': 2.72}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned",
+        "forbidden_absent"
+       ],
+       "reason": "geometry job_stage[0]: approved=[17, 244, 106, 181.25] candidate=[17, 244, 106, 157.39] [{'field': 'h', 'baseline': 181.25, 'candidate': 157.39, 'delta': 23.86, 'limit': 2.72}]"
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent"
+       ],
+       "reason": "geometry class_grid: approved=[17, 244, 356, 310.97] candidate=[17, 244, 356, 282.63] [{'field': 'h', 'baseline': 310.97, 'candidate': 282.63, 'delta': 28.34, 'limit': 4.66}]"
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent"
+       ],
+       "reason": "geometry job_stage[0]: approved=[17, 244, 116, 310.97] candidate=[17, 244, 116, 282.63] [{'field': 'h', 'baseline': 310.97, 'candidate': 282.63, 'delta': 28.34, 'limit': 4.66}]"
+      }
+     ],
+     "result_json": "/workspace/work/dl-gate/mut/results/mutation-07-spec-card-restored.json"
+    },
+    {
+     "index": 8,
+     "name": "08-auto-build-duplicate",
+     "description": "자동빌드 중복 생성 (.auto-build)",
+     "expected": "FAIL (exit 1)",
+     "verifier_exit_code": 1,
+     "verdict": "FAIL",
+     "caught": true,
+     "failed_viewport_screen_pairs": 4,
+     "verifier_failed_checks": [
+      "320x568 jobs: structure_matches_baseline",
+      "320x568 jobs: forbidden_absent",
+      "360x674 jobs: structure_matches_baseline",
+      "360x674 jobs: geometry_within_tolerance",
+      "360x674 jobs: scroll_regions_match_baseline",
+      "360x674 jobs: scroll_input_and_pinned",
+      "360x674 jobs: forbidden_absent",
+      "390x844 jobs: structure_matches_baseline",
+      "390x844 jobs: geometry_within_tolerance",
+      "390x844 jobs: forbidden_absent",
+      "844x390 jobs: structure_matches_baseline",
+      "844x390 jobs: forbidden_absent"
+     ],
+     "failure_reasons": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "forbidden_absent"
+       ],
+       "reason": "unapproved extra element button.btn.auto-build in body > div.jobs-content"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "forbidden_absent"
+       ],
+       "reason": "forbidden UI present: .auto-build (자동빌드 중복 버튼 제거 — 스킬 탭 [추천 스킬 빌드]로 통합(지시 3항).)"
+      },
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "forbidden_absent"
+       ],
+       "reason": "forbidden UI present: #presetEntry (자동빌드 중복 진입점 제거.)"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned",
+        "forbidden_absent"
+       ],
+       "reason": "geometry class_grid: approved=[17, 244, 326, 181.25] candidate=[17, 244, 326, 157.39] [{'field': 'h', 'baseline': 181.25, 'candidate': 157.39, 'delta': 23.86, 'limit': 2.72}]"
+      },
+      {
+       "viewport": [
+        360,
+        674
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_input_and_pinned",
+        "forbidden_absent"
+       ],
+       "reason": "geometry job_stage[0]: approved=[17, 244, 106, 181.25] candidate=[17, 244, 106, 157.39] [{'field': 'h', 'baseline': 181.25, 'candidate': 157.39, 'delta': 23.86, 'limit': 2.72}]"
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent"
+       ],
+       "reason": "geometry class_grid: approved=[17, 244, 356, 310.97] candidate=[17, 244, 356, 275.72] [{'field': 'h', 'baseline': 310.97, 'candidate': 275.72, 'delta': 35.25, 'limit': 4.66}]"
+      },
+      {
+       "viewport": [
+        390,
+        844
+       ],
+       "screen": "jobs",
+       "check": [
+        "structure_matches_baseline",
+        "geometry_within_tolerance",
+        "forbidden_absent"
+       ],
+       "reason": "geometry job_stage[0]: approved=[17, 244, 116, 310.97] candidate=[17, 244, 116, 275.72] [{'field': 'h', 'baseline': 310.97, 'candidate': 275.72, 'delta': 35.25, 'limit': 4.66}]"
+      }
+     ],
+     "result_json": "/workspace/work/dl-gate/mut/results/mutation-08-auto-build-duplicate.json"
+    },
+    {
+     "index": 9,
+     "name": "09-asset-swapped",
+     "description": "승인 에셋 대체 (knight-stage1 → stage2)",
+     "expected": "FAIL (exit 1)",
+     "verifier_exit_code": 1,
+     "verdict": "FAIL",
+     "caught": true,
+     "failed_viewport_screen_pairs": 4,
+     "verifier_failed_checks": [
+      "320x568 jobs: rendered_assets_match_baseline",
+      "360x674 jobs: rendered_assets_match_baseline",
+      "390x844 jobs: rendered_assets_match_baseline",
+      "844x390 jobs: rendered_assets_match_baseline",
+      "promotion art mismatch: knight",
+      "promotion art distinct hashes=7 (expected 8)"
+     ],
+     "failure_reasons": [
+      {
+       "viewport": [
+        320,
+        568
+       ],
+       "screen": "jobs",
+       "check": [
+        "rendered_assets_match_baseline"
+       ],
+       "reason": "rendered asset asset_hash_mismatch at div.body>div.jobs-content>div.class-grid.jobs-v2>button.card.job[1]>img.promotion-sprite: approved=103b9d5bc9d9ab24c50295015b76322723127340ffa941f20c6a914f4742f08a candidate=a3bad524040bfdc8e603187a85df25269f1af747f5f5e4e767e375a0e5a59f8f"
+      },
+      {
+       "asset_problem": "promotion art mismatch: knight"
+      },
+      {
+       "asset_problem": "promotion art distinct hashes=7 (expected 8)"
+      }
+     ],
+     "result_json": "/workspace/work/dl-gate/mut/results/mutation-09-asset-swapped.json"
+    },
+    {
+     "index": 10,
+     "name": "10-asset-missing-404",
+     "description": "승인 에셋 누락/404 (archer-stage2 삭제)",
+     "expected": "FAIL (exit 1)",
+     "verifier_exit_code": 1,
+     "verdict": "FAIL",
+     "caught": true,
+     "failed_viewport_screen_pairs": 0,
+     "verifier_failed_checks": [
+      "promotion art mismatch: archer"
+     ],
+     "failure_reasons": [
+      {
+       "asset_problem": "promotion art mismatch: archer"
+      }
+     ],
+     "result_json": "/workspace/work/dl-gate/mut/results/mutation-10-asset-missing-404.json"
+    }
+   ],
+   "artifact": "/workspace/work/dl-gate/mut/results/mutation-results.json"
+  },
+  "4_final_pr40_r5": {
+   "pr": 40,
+   "pr_head_commit": "c73502a9c3eed36e59f83b8d06204229e9aa4f4c",
+   "source_commit": "2bc4d678ca78e0afe44c4560428aafd1895d19df",
+   "package_root": "phase1/qa/stage4-2bc4d678",
+   "pinned_url": "https://raw.githack.com/Tomi-Peter/sword-rune/c73502a9c3eed36e59f83b8d06204229e9aa4f4c/phase1/qa/stage4-2bc4d678/index.html",
+   "verdict": "PASS",
+   "exit_code": 0,
+   "summary": {
+    "viewport_screen_pairs": 12,
+    "passed_pairs": 12,
+    "failed_checks": 0
+   },
+   "assets_pass": true,
+   "per_viewport_screen": [
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "character",
+     "status": "PASS",
+     "checks_passed": 21,
+     "checks_total": 21,
+     "approved_exceptions_used": [
+      "character-xp-mini-bar"
+     ],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "jobs",
+     "status": "PASS",
+     "checks_passed": 22,
+     "checks_total": 22,
+     "approved_exceptions_used": [],
+     "approved_override_applied": "jobs-320x568-option2-fit",
+     "override_fit": true,
+     "override_style_diffs_exempted": 13,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      320,
+      568
+     ],
+     "screen": "skills",
+     "status": "PASS",
+     "checks_passed": 22,
+     "checks_total": 22,
+     "approved_exceptions_used": [],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      360,
+      674
+     ],
+     "screen": "character",
+     "status": "PASS",
+     "checks_passed": 21,
+     "checks_total": 21,
+     "approved_exceptions_used": [
+      "character-xp-mini-bar"
+     ],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      360,
+      674
+     ],
+     "screen": "jobs",
+     "status": "PASS",
+     "checks_passed": 21,
+     "checks_total": 21,
+     "approved_exceptions_used": [],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      360,
+      674
+     ],
+     "screen": "skills",
+     "status": "PASS",
+     "checks_passed": 22,
+     "checks_total": 22,
+     "approved_exceptions_used": [],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      390,
+      844
+     ],
+     "screen": "character",
+     "status": "PASS",
+     "checks_passed": 21,
+     "checks_total": 21,
+     "approved_exceptions_used": [
+      "character-xp-mini-bar"
+     ],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      390,
+      844
+     ],
+     "screen": "jobs",
+     "status": "PASS",
+     "checks_passed": 21,
+     "checks_total": 21,
+     "approved_exceptions_used": [],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      390,
+      844
+     ],
+     "screen": "skills",
+     "status": "PASS",
+     "checks_passed": 22,
+     "checks_total": 22,
+     "approved_exceptions_used": [],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      844,
+      390
+     ],
+     "screen": "character",
+     "status": "PASS",
+     "checks_passed": 21,
+     "checks_total": 21,
+     "approved_exceptions_used": [
+      "character-xp-mini-bar"
+     ],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      844,
+      390
+     ],
+     "screen": "jobs",
+     "status": "PASS",
+     "checks_passed": 21,
+     "checks_total": 21,
+     "approved_exceptions_used": [],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    },
+    {
+     "viewport": [
+      844,
+      390
+     ],
+     "screen": "skills",
+     "status": "PASS",
+     "checks_passed": 22,
+     "checks_total": 22,
+     "approved_exceptions_used": [],
+     "approved_override_applied": null,
+     "override_fit": null,
+     "override_style_diffs_exempted": 0,
+     "skill_node_icon_mapping_diffs": 0,
+     "rendered_asset_diffs": 0,
+     "style_diffs": 0,
+     "geometry_diffs": 0,
+     "structural_diffs": 0
+    }
+   ],
+   "approved_exceptions": {
+    "character_xp_mini_bar": "3/4 viewports used? (see per viewport) — .power-card 내부 경험치 미니 바 1개 검증",
+    "jobs_320x568_option2_fit": "스크롤 []·fit 검증 ok·카드 축소에 수반된 소형 타이포 7역할 fontSize/lineHeight 13건만 명시 예외"
+   },
+   "artifact": "/workspace/work/dl-gate/run1/proof5-r5.json"
+  }
+ },
+ "reproduce": {
+  "baseline": "git fetch --depth=1 origin 468b2222d69953c22df6fbd8d3ad9e19941a87f3; python3 docs/development-plan/qa/design-lock/verify_design_lock.py --lock docs/development-plan/qa/design-lock/design-lock.stage4.json --repo . --candidate baseline --out proof1.json",
+  "final": "python3 docs/development-plan/qa/design-lock/verify_design_lock.py --lock docs/development-plan/qa/design-lock/design-lock.stage4.json --repo . --candidate <pinned package URL or dist dir> --out proof-final.json"
+ }
+}

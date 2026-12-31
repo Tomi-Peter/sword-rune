@@ -694,6 +694,15 @@ def _screens_open_mockup(page, root, screen, timeout_ms=30000):
 
 def _screens_enter_game(page, url, contract, timeout_ms=60000):
     page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+    # raw.githack can show an "External Content Notice" gate before the real page; open it if present.
+    try:
+        gate = page.get_by_role("button", name="Open the page")
+        if gate.count() > 0 and not page.evaluate("() => !!document.getElementById('titleScreen')"):
+            gate.first.click(timeout=5000)
+            page.wait_for_function("() => !!document.getElementById('titleScreen')", timeout=timeout_ms)
+            page.wait_for_timeout(1200)
+    except Exception:
+        pass
     try:
         page.wait_for_function("() => { const b = document.getElementById('titleStart'); if (!b) return false; const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && b.textContent.trim() === '모험 시작'; }", timeout=timeout_ms)
         page.click("#titleStart", timeout=10000)
@@ -1295,7 +1304,12 @@ def run_screens_gate(args, lock):
                         rec["bad_images"] = bad_imgs
                         checks["image_integrity"] = not bad_imgs
                         # 4b. computed styles (colors / borders / typography) vs approved 468b2222
-                        rec["style_diffs"] = _screens_style_diff(base.get("styles", {}), candm.get("styles", {}))
+                        all_style_diffs = _screens_style_diff(base.get("styles", {}), candm.get("styles", {}))
+                        exempt_roles = set(ovr.get("style_exempt_roles", [])) if ovr else set()
+                        exempt_props = set(ovr.get("style_exempt_props", ["fontSize", "lineHeight"])) if ovr else set()
+                        rec["override_style_diffs_exempted"] = [d for d in all_style_diffs
+                                                                if d.get("role") in exempt_roles and d.get("prop") in exempt_props]
+                        rec["style_diffs"] = [d for d in all_style_diffs if d not in rec["override_style_diffs_exempted"]]
                         checks["computed_styles_match_baseline"] = not rec["style_diffs"]
                         # 4c. rendered asset usage (every visible <img> / background-image on screen)
                         rec["asset_usage_diffs"] = _screens_asset_usage_diff(
