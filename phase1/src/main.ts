@@ -21,11 +21,11 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, regionLevelCapOf, scaledMonsterStats, MAX_LEVEL, AFFIXES, applyAffixes, affixHooks, nextPhase, dotTick, thornDamage, infiniteContentLevel, endlessAtkMult, endlessMilestoneReward, towerRecLevel, weekKeyKst, kstDateKey, normalizeAttendance, claimAttendance, AttendanceState, ATTENDANCE_REWARDS, attendanceNextDay, nextKstResetMs, bountyTarget, rollItemOptions, refineCost, recommendedCpForRegion, AWAKEN_NODES, awakenBonus, awakenSpSpent, maxEnhancePlus, AffixId, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward, deathGoldLoss, potentialScore, MILESTONE_LEVELS, milestoneReward } from './domain';
+  buildPresetOrder, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, regionLevelCapOf, scaledMonsterStats, MAX_LEVEL, AFFIXES, applyAffixes, affixHooks, nextPhase, dotTick, thornDamage, infiniteContentLevel, endlessAtkMult, endlessMilestoneReward, towerRecLevel, weekKeyKst, kstDateKey, normalizeAttendance, claimAttendance, AttendanceState, ATTENDANCE_REWARDS, attendanceNextDay, nextKstResetMs, bountyTarget, rollItemOptions, refineCost, recommendedCpForRegion, AWAKEN_NODES, awakenBonus, awakenSpSpent, maxEnhancePlus, AffixId, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward, deathGoldLoss, potentialScore, MILESTONE_LEVELS, milestoneReward } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
-  SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
-  REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, SPECIALIZATIONS, regionById, regionAtY,
+  MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
+  REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, regionById, regionAtY,
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
@@ -977,7 +977,7 @@ class GameScene extends Phaser.Scene {
   statsFor(classId: ClassId, adv: boolean, adv2: boolean, equippedPassive: string[]): Stats {
     return classStats(this.save.level, CLASSES[classId], this.equipBonus(),
       this.passiveBonusFor(classId, equippedPassive), adv, setBonusFor(this.setCounts()),
-      adv2, specializationBonus(this.save.specialization));
+      adv2);
   }
   // QA-038/040: exact switch outcome, computed before any mutation.
   switchPlan(classId: ClassId) {
@@ -1053,7 +1053,7 @@ class GameScene extends Phaser.Scene {
   stats(): Stats {
     const st = classStats(this.save.level, this.classDef(), this.equipBonus(), this.passiveBonus(),
       !!this.save.advanced[this.save.classId], setBonusFor(this.setCounts()),
-      !!this.save.advanced2[this.save.classId], specializationBonus(this.save.specialization));
+      !!this.save.advanced2[this.save.classId]);
     this.save.hp = Math.min(this.save.hp, st.maxHp); this.save.mp = Math.min(this.save.mp, st.maxMp);
     st.hp = this.save.hp; st.mp = this.save.mp;
     return st;
@@ -4330,14 +4330,6 @@ class GameScene extends Phaser.Scene {
     sfx.quest(); this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
     this.toast(`${BUILD_PRESETS[preset].name} 빌드 적용! (SP ${plan.spCost} 사용)`);
   }
-  chooseSpecialization(id: SpecializationId): void {
-    if (this.battleLocked('특화')) return;
-    if (this.save.level < SPECIALIZE_LEVEL) { this.toast(`특화는 Lv.${SPECIALIZE_LEVEL}부터 선택 가능`); return; }
-    this.save.specialization = id; this.classDetail = null;
-    const st = this.stats(); this.save.hp = Math.min(st.maxHp, this.save.hp); this.save.mp = Math.min(st.maxMp, this.save.mp);
-    sfx.levelUp(); this.persist(); this.refreshHud(); this.showHeroPanel();
-    this.toast(`${SPECIALIZATIONS[id].name} 선택!`);
-  }
   secondAdvance(): void {
     // advancement allowed during battle, like equipment/skill changes
     if (this.save.advanced2[this.save.classId]) return;
@@ -4475,8 +4467,9 @@ class GameScene extends Phaser.Scene {
       b.classList.toggle('active', (b as HTMLElement).dataset.nav === nav));
   }
   // Stage 4 — 승인 468b2222 캐릭터·직업·전직·스킬(character-modal · jobs-modal · skill-modal).
-  // 기존 기능·데이터·로직(장비 상세, 성장/자동사냥, 직업 전환·전직·특화·자동빌드,
-  // 스킬 강화·초기화)은 그대로 두고 표시 DOM/CSS 만 승인 시안 구조로 바꾼다.
+  // 기존 기능·데이터·로직(장비 상세, 직업 전환·전직, 스킬 강화·초기화·추천 빌드)은 그대로 두고
+  // 표시 DOM/CSS 만 승인 시안 구조로 복원한다. 특화 메뉴·특화 보너스·자동빌드 중복 버튼·
+  // 캐릭터 성장/자동사냥 4행은 2026-12-29 확정에 따라 제거(세이브 필드는 호환용으로 유지).
   heroJobStage: number | null = null;
   heroTreeNodes: Array<{ id: string; lv: number; row: number; col: number; prereqIds: string[] }> = [];
   heroSelInfo: { name: string; kind: string; prereqs: Array<{ id: string; name: string; lv: number }>; unlockLevel?: number } | null = null;
@@ -4494,7 +4487,7 @@ class GameScene extends Phaser.Scene {
     const tabs = `<div class="tabs" role="tablist" aria-label="캐릭터 메뉴">${tabList.map(([id, label]) =>
       `<button type="button" class="tab${this.heroTab === id ? ' selected' : ''}" data-hero-tab="${id}" aria-pressed="${this.heroTab === id}">${label}</button>`).join('')}</div>`;
     let body = '', foot = '';
-    if (this.heroTab === 'stats') { body = this.heroStatsHtml(pts); foot = '<button type="button" class="btn primary" id="openBagFromHero">가방 열기</button>'; }
+    if (this.heroTab === 'stats') { body = this.heroStatsHtml(); foot = '<button type="button" class="btn primary" id="openBagFromHero">가방 열기</button>'; }
     else if (this.heroTab === 'class') { const j = this.heroJobsHtml(); body = j.body; foot = j.foot; }
     else { const k = this.heroSkillsHtml(pts); body = k.body; foot = k.foot; }
     const modalCls = this.heroTab === 'stats' ? 'character-modal' : this.heroTab === 'class' ? 'jobs-modal' : 'skill-modal';
@@ -4524,18 +4517,18 @@ class GameScene extends Phaser.Scene {
       };
     });
     if (this.heroTab === 'skill') this.bindHeroSkills();
-    else if (this.heroTab === 'class') this.bindHeroJobs();
+    else if (this.heroTab === 'class') { this.bindHeroJobs(); this.syncHeroJobsRail(); }
     else this.bindHeroStats();
   }
-  // ① 캐릭터 — 승인 character(): 전신 중앙 paperdoll(좌 3·우 3 장비 슬롯) + character-summary(전투력·6능력치) + 경험치.
-  // 경험치·성장/자동사냥은 승인 시안에 없는 기존 게임 요소라 같은 승인 컴포넌트(.card/.bar/.btn)로 아래에 이어 붙인다.
-  heroStatsHtml(pts: { available: number; total: number }): string {
+  // ① 캐릭터 — 승인 character(): 전신 중앙 paperdoll(좌 3·우 3 장비 슬롯) + character-summary(전투력·경험치·6능력치).
+  // 경험치는 승인 power-card 행 가운데에 미니 바 + 수치로 통합한다(세로 추가 0 → 승인 paperdoll·스크롤 구조 그대로).
+  // 성장·자동사냥 4행은 승인 시안에 없는 중복 UI라 제거 — 기능은 스킬 탭(별빛 각성·SP 교환)·필드 HUD(방치 보상·자동사냥)에 그대로 있다.
+  heroStatsHtml(): string {
     const s = this.stats();
-    const idle = this.idleRewardNow(Date.now() - this.save.idleSince);
-    const expNeed = this.save.level >= MAX_LEVEL ? 0 : expForLevel(this.save.level);
+    const expMax = this.save.level >= MAX_LEVEL;
+    const expNeed = expMax ? 0 : expForLevel(this.save.level);
     const expPct = expNeed ? Math.min(100, this.save.exp / expNeed * 100) : 100;
-    const awnRank = AWAKEN_NODES.reduce((a, n) =>
-      a + Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), 0);
+    const expText = expMax ? 'MAX' : `${fmtNum(this.save.exp)}/${fmtNum(expNeed)}`;
     const portraits: Record<ClassId, string> = {
       swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher,
     };
@@ -4555,8 +4548,11 @@ class GameScene extends Phaser.Scene {
         <span class="doll-label">${SLOT_NAMES[slot]}</span>
         <span class="slot" style="--frame:url('${bBagFrameUrl(frame)}')">${art}</span></button>`;
     };
-    const stat = (label: string, value: string) =>
-      `<div class="stat"><span>${label}</span><b>${value}</b></div>`;
+    // 6능력치: 승인 .stat 그대로. 게임 수치가 길어질 때(예: "1,234/6,074")만 줄임표 대신 글자만 살짝 줄여 한 줄 유지.
+    const stat = (label: string, value: string) => {
+      const cls = value.length >= 12 ? ' stat--xl' : value.length >= 10 ? ' stat--l' : value.length >= 8 ? ' stat--m' : '';
+      return `<div class="stat${cls}"><span>${label}</span><b>${value}</b></div>`;
+    };
     return `<section class="card paperdoll">
         <div class="doll-layout">
           <div class="doll-side">${slotOrder.slice(0, 3).map(doll).join('')}</div>
@@ -4564,32 +4560,10 @@ class GameScene extends Phaser.Scene {
           <div class="doll-side">${slotOrder.slice(3).map(doll).join('')}</div>
         </div></section>
       <section class="card character-summary">
-        <div class="power-card"><span>전투력 <span class="tag blue">Lv.${this.save.level}</span></span><strong>${fmtNum(combatPower(s))}</strong></div>
+        <div class="power-card${expText.length > 17 ? ' long' : ''}"><span>전투력 <span class="tag blue">Lv.${this.save.level}</span></span><div class="power-xp${expText.length > 17 ? ' long' : ''}" role="img" aria-label="경험치 ${expText}"><div class="bar"><div class="fill" style="width:${expPct.toFixed(1)}%"></div></div><b class="exp-val">${expText}</b></div><strong>${fmtNum(combatPower(s))}</strong></div>
         <div class="stats" aria-label="능력치">
           ${stat('체력', `${fmtNum(this.save.hp)}/${fmtNum(s.maxHp)}`)}${stat('마나', `${fmtNum(this.save.mp)}/${fmtNum(s.maxMp)}`)}${stat('공격', fmtNum(s.atk))}
           ${stat('방어', fmtNum(s.def))}${stat('속도', fmtNum(s.spd))}${stat('치명타', `${Math.round(s.critRate * 100)}%`)}
-        </div>
-        <div class="exp-row" aria-label="경험치">
-          <span class="exp-lab">경험치</span>
-          <div class="bar"><div class="fill" style="width:${expPct.toFixed(1)}%"></div></div>
-          <b class="exp-val">${this.save.level >= MAX_LEVEL ? 'MAX' : `${fmtNum(this.save.exp)} / ${fmtNum(expNeed)}`}</b>
-        </div>
-      </section>
-      <section class="growth-section" aria-label="성장 · 자동사냥">
-        <div class="growth-head">성장 · 자동사냥</div>
-        <div class="growthGrid">
-          <div class="card wideRow"><div class="grow-txt"><div class="t">별빛 각성 ${awnRank}랭크</div>
-            <div class="small">SP ${pts.available}/${pts.total} · Lv.100부터</div></div>
-            <button type="button" class="btn" id="awakenEntry" ${this.save.level >= 100 ? '' : 'disabled'}>${this.save.level >= 100 ? '각성' : 'Lv.100 필요'}</button></div>
-          <div class="card wideRow"><div class="grow-txt"><div class="t">SP 교환</div>
-            <div class="small">1SP → 정수 300 · 보유 ${pts.available}</div></div>
-            <button type="button" class="btn" id="spExchangeBtn" ${pts.available > 0 ? '' : 'disabled'}>교환</button></div>
-          <div class="card wideRow"><div class="grow-txt"><div class="t">방치 보상</div>
-            <div class="small">${fmtNum(idle.minutes)}분 · 골드 +${fmtNum(idle.gold)}</div></div>
-            <button type="button" class="btn" id="idleClaim2">수령</button></div>
-          <div class="card wideRow"><div class="grow-txt"><div class="t">자동사냥</div>
-            <div class="small">${this.save.autoHunt ? '켜짐 · 가까운 몬스터 우선' : '꺼짐'}</div></div>
-            <button type="button" class="btn" id="autoHuntBtn">${this.save.autoHunt ? '끄기' : '켜기'}</button></div>
         </div>
       </section>`;
   }
@@ -4600,29 +4574,6 @@ class GameScene extends Phaser.Scene {
         if (uid) this.showItemDetail(uid);
       };
     });
-    const awakenEntry = document.getElementById('awakenEntry');
-    if (awakenEntry) awakenEntry.onclick = () => {
-      if (this.save.level < 100) { this.toast('별빛 각성은 Lv.100부터 가능합니다'); return; }
-      this.heroTab = 'skill';
-      this.skillSel = (AWAKEN_NODES.find(n => this.save.level >= n.unlockLevel) ?? AWAKEN_NODES[0]).id;
-      this.showHeroPanel();
-    };
-    const spBtn = document.getElementById('spExchangeBtn');
-    if (spBtn) spBtn.onclick = () => {
-      if (this.skillPoints().available <= 0) { this.toast('교환할 SP가 없다'); return; }
-      this.save.spExchanged = (this.save.spExchanged ?? 0) + 1;
-      this.save.essence += 300;
-      sfx.coin(); this.persist(); this.refreshHud(); this.showHeroPanel();
-      this.toast('SP 1 → 룬 정수 +300');
-    };
-    const idleBtn = document.getElementById('idleClaim2');
-    if (idleBtn) idleBtn.onclick = () => {
-      const elapsedMin = Math.floor((Date.now() - this.save.idleSince) / 60000);
-      if (elapsedMin < 5) { this.toast(`방치 보상은 5분부터 (현재 ${elapsedMin}분 누적)`); return; }
-      this.checkIdleSettlement();
-    };
-    const huntBtn = document.getElementById('autoHuntBtn');
-    if (huntBtn) huntBtn.onclick = () => { this.toggleAutoHunt(); this.showHeroPanel(); };
     const bagBtn = document.getElementById('openBagFromHero');
     if (bagBtn) bagBtn.onclick = () => {
       void loadBAssetPack('core').then(() => applyBAssetDom());
@@ -4630,7 +4581,8 @@ class GameScene extends Phaser.Scene {
     };
   }
   // ② 직업·전직 — 승인 jobs: job-picker(4직업) + jobs-v2(기본/1차/2차 승인 전직 아트) + job-summary
-  // + 기존 특화·자동빌드(보존, jobs-content 내부 스크롤) / foot = [직업 변경][1차·2차 전직].
+  // / foot = [직업 변경][1차·2차 전직]. 특화 메뉴·자동빌드 중복 버튼은 2026-12-29 확정에 따라 제거
+  // (자동빌드는 스킬 탭 [추천 스킬 빌드]로 통합).
   heroJobsHtml(): { body: string; foot: string } {
     const s = this.stats();
     const selId = this.classPreview ?? this.save.classId;
@@ -4693,22 +4645,10 @@ class GameScene extends Phaser.Scene {
         <div class="job-deltas">${deltas}</div>
         <div class="row spread job-funds"><span>${fundsLeft}</span><b>보유 ${money}</b></div>
       </div>`;
-    const specLocked = this.save.level < SPECIALIZE_LEVEL;
-    const specs = (Object.keys(SPECIALIZATIONS) as SpecializationId[]).map(id => {
-      const cur = this.save.specialization === id;
-      const tg = cur ? '<span class="tag blue">장착 중</span>'
-        : specLocked ? `<span class="tag">Lv.${SPECIALIZE_LEVEL} 잠금</span>` : '<span class="tag green">선택 가능</span>';
-      return `<button type="button" class="card specRow${cur ? ' sel' : ''}" data-spec-pick="${id}" ${specLocked ? 'disabled' : ''}>
-        <span class="nm">${SPECIALIZATIONS[id].name}</span><span class="small">${SPECIALIZATIONS[id].desc}</span>${tg}</button>`;
-    }).join('');
-    const specCard = `<div class="card spec-card"><div class="row spread"><b>특화</b><span class="small">${specLocked ? `Lv.${SPECIALIZE_LEVEL} 해금` : '1개 선택 · 전투 적용'}</span></div><div class="specList">${specs}</div></div>`;
-    const autoBuild = `<button type="button" class="btn auto-build" id="presetEntry">자동빌드${this.save.buildPreset ? ` · ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</button>`;
     const body = `<div class="job-picker">${jobPicker}</div>
       <div class="jobs-content">
         <div class="class-grid jobs-v2">${cards}</div>
         ${jobSummary}
-        ${specCard}
-        ${autoBuild}
       </div>`;
     const switchBtn = `<button type="button" class="btn${!isCurrent ? ' primary' : ''}" id="classSwitchBtn" ${isCurrent ? 'disabled' : ''}>직업 변경</button>`;
     const advLabel = isCurrent
@@ -4729,11 +4669,6 @@ class GameScene extends Phaser.Scene {
         this.heroJobStage = Number((b as HTMLElement).dataset.jobStage); this.showHeroPanel();
       };
     });
-    document.querySelectorAll('[data-spec-pick]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.chooseSpecialization((b as HTMLElement).dataset.specPick as SpecializationId);
-    });
-    const presetEntry = document.getElementById('presetEntry');
-    if (presetEntry) presetEntry.onclick = () => this.showBuildPopup();
     const switchBtn = document.getElementById('classSwitchBtn') as HTMLButtonElement | null;
     if (switchBtn && !switchBtn.disabled) switchBtn.onclick = () => {
       const selId = this.classPreview ?? this.save.classId;
@@ -4744,7 +4679,7 @@ class GameScene extends Phaser.Scene {
         장착 액티브: ${plan.actives.map(k => k.name).join(', ') || '기본 공격만'}<br>
         장착 패시브: ${plan.passives.map(k => k.name).join(', ') || '없음'}<br>
         SP 소비: <b>${plan.spCost}개</b>${plan.autoLearn ? ` (${plan.autoLearn.name} 자동 학습)` : ''} · 골드 소비 없음<br>
-        HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋/특화 유지</p>
+        HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋 유지</p>
         <div class="row"><button class="bigBtn" id="confirmYes">전환 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
       document.getElementById('confirmYes')!.onclick = (e) => { (e.target as HTMLButtonElement).disabled = true; this.switchClass(selId); };
       document.getElementById('confirmNo')!.onclick = () => this.showHeroPanel();
@@ -4917,6 +4852,15 @@ class GameScene extends Phaser.Scene {
     });
     this.layoutHeroSkillTree();
   }
+  // 승인 mockup 의 syncScrollRails(): 가로 분할(jobs-content)에서 실제로 스크롤될 때만
+  // 승인 레일 여백(--sr-scroll-side 4px)만큼 좌우 안쪽 여백을 둔다(스크롤 없으면 0).
+  syncHeroJobsRail(): void {
+    const jc = document.querySelector<HTMLElement>('.jobs-content');
+    if (!jc) return;
+    const live = jc.scrollHeight > jc.clientHeight + 1;
+    const split = window.matchMedia('(orientation:landscape)').matches;
+    jc.classList.toggle('rail-split', live && split);
+  }
   // 승인 layoutTree(): nodes left/top px(x = w/2 + col·min(w·.32,(w-80)/2)) + span.edge 선행 연결선.
   layoutHeroSkillTree(): void {
     const c = document.getElementById('tree-canvas');
@@ -5031,7 +4975,7 @@ class GameScene extends Phaser.Scene {
       };
     });
   }
-  // 승인 skill-sp(SP N 교환 ›) 확인 팝업 — 교환 로직은 기존 spExchangeBtn 과 동일(1 SP → 룬 정수 +300).
+  // 승인 skill-sp(SP N 교환 ›) 확인 팝업 — 교환 로직은 기존 SP 교환과 동일(1 SP → 룬 정수 +300).
   showSpExchangePopup(): void {
     const pts = this.skillPoints();
     this.heroSheetOpen(`<section class="pop sp-pop" role="dialog" aria-modal="true" aria-label="SP 교환">
