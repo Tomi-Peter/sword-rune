@@ -59,6 +59,7 @@
 
 ### 현재 작업 경계
 - 승인 디자인 고정 SHA: `468b2222d69953c22df6fbd8d3ad9e19941a87f3`, [승인 원본](https://github.com/Tomi-Peter/sword-rune/tree/468b2222d69953c22df6fbd8d3ad9e19941a87f3/docs/development-plan/references/ui-redesign-v1).
+- **DESIGN FREEZE 참조:** 지도 제외 모든 승인 화면은 [AGENTS.md](../../AGENTS.md)와 [QA.md](./QA.md)의 「DESIGN FREEZE — 강제 운영 규칙 (Tomi 지시, 2026-12-31)」 절을 적용한다. 승인 디자인 SHA는 `468b2222d69953c22df6fbd8d3ad9e19941a87f3`로 영구 고정한다.
 - 기준 후보(v2 갱신 시점의 원격 HEAD이며 최신 독립 QA 결과가 아님): [PR #32](https://github.com/Tomi-Peter/sword-rune/pull/32) `2c3906588da1093b7d850cb7c9c1f52a1a392208`, [PR #34](https://github.com/Tomi-Peter/sword-rune/pull/34) `92886e1dbca999f16a097b865bb24d3843b8d73c`, [PR #35](https://github.com/Tomi-Peter/sword-rune/pull/35) `e12a3ee9507d6649c0f6d9eb77d4b498fd899481`, [PR #36](https://github.com/Tomi-Peter/sword-rune/pull/36) `7469384d8d32ccd7b8bcc11718824f19862b725c`, [PR #37](https://github.com/Tomi-Peter/sword-rune/pull/37) `70ab08cb2f5f6b097fbf13f4ecb8e874ac5f918a`. 모두 Draft 상태. 매 작업 시작 전 실제 최신 HEAD/실행 패키지/증거를 다시 확인한다. 이 로드맵 갱신은 위 PR들을 변경하지 않는다.
 - 현재는 `03` 가방·장비·분해·세트(Stage 3)를 계속 진행한다. `01`·`02`(Stage 1·2)는 APPROVED이므로 재구현·불필요한 반복 검증을 금지한다. `03` 완료 후 ChatGPT 독립 QA 승인 후에만 `04`에 착수하며, `03~08`은 한 번에 구현하지 않고 단계별 비교·수정·검증한다.
 - 이번 지시는 이 로드맵 문서 갱신만 승인한다. 카카오 로그인·Supabase 서버 저장 코드는 선행 구현하지 않으며 `14.5` 단계에서만 구현한다(계정 연동 UI 설계는 `07` 범위).
