@@ -1,0 +1,112 @@
+{
+ "url": "https://raw.githack.com/Tomi-Peter/sword-rune/86320144ba643d6eacf74eebb4feb45b58aba6d2/phase1/qa/stage4-10406a71/index.html",
+ "package_commit": "86320144ba643d6eacf74eebb4feb45b58aba6d2",
+ "http_index": [
+  200,
+  200
+ ],
+ "cold": {
+  "notice": true,
+  "character": {
+   "cls": "modal open character-modal",
+   "title": "토미 · 검사",
+   "power": "전투력 Lv.112,308",
+   "slots": 6,
+   "heroOk": true,
+   "imgsBroken": 0,
+   "modal": [
+    8,
+    95,
+    374,
+    677
+   ]
+  },
+  "jobs": {
+   "cls": "modal open jobs-modal",
+   "cards": [
+    {
+     "src": "hero-knight-f-v3RRuPIz",
+     "ok": true,
+     "sprite": false
+    },
+    {
+     "src": "knight-stage1-CRdK5uoY",
+     "ok": true,
+     "sprite": true
+    },
+    {
+     "src": "knight-stage2-RvRw677G",
+     "ok": true,
+     "sprite": true
+    }
+   ],
+   "foot": [
+    "직업 변경",
+    "1차 전직"
+   ]
+  },
+  "skills": {
+   "cls": "modal open skill-modal",
+   "nodes": 30,
+   "edges": 37,
+   "sp": "SP 23교환 ›",
+   "imgsBroken": 0,
+   "info": "회전 베기SP 1 · 액티브 · MP 8 모든 적에게 광역 피해 · 광역 ×1.25 → 광역 ×1.47 선행"
+  },
+  "loadSec": 10.4,
+  "errors": [],
+  "http4xx": []
+ },
+ "warm": {
+  "notice": true,
+  "character": {
+   "cls": "modal open character-modal",
+   "title": "토미 · 검사",
+   "power": "전투력 Lv.112,308",
+   "slots": 6,
+   "heroOk": true,
+   "imgsBroken": 0,
+   "modal": [
+    8,
+    95,
+    374,
+    677
+   ]
+  },
+  "jobs": {
+   "cls": "modal open jobs-modal",
+   "cards": [
+    {
+     "src": "hero-knight-f-v3RRuPIz",
+     "ok": true,
+     "sprite": false
+    },
+    {
+     "src": "knight-stage1-CRdK5uoY",
+     "ok": true,
+     "sprite": true
+    },
+    {
+     "src": "knight-stage2-RvRw677G",
+     "ok": true,
+     "sprite": true
+    }
+   ],
+   "foot": [
+    "직업 변경",
+    "1차 전직"
+   ]
+  },
+  "skills": {
+   "cls": "modal open skill-modal",
+   "nodes": 30,
+   "edges": 37,
+   "sp": "SP 23교환 ›",
+   "imgsBroken": 0,
+   "info": "회전 베기SP 1 · 액티브 · MP 8 모든 적에게 광역 피해 · 광역 ×1.25 → 광역 ×1.47 선행"
+  },
+  "loadSec": 8.4,
+  "errors": [],
+  "http4xx": []
+ }
+}
