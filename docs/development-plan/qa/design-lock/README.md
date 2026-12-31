@@ -157,3 +157,68 @@ python3 docs/development-plan/qa/design-lock/verify_design_lock.py \
   - `[2026-12-31 15:29:36 assistant_text]` 두 선택지 제시: `1. 얇은 스크롤바가 항상 보이게 표시 (카드 크기·승인 원본 유지)` / `2. 320×568에서도 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납` (원문: "아래 두 가지 중 원하시는 쪽으로 바로 손보겠습니다! 1. **얇은 스크롤바가 항상 보이게** 표시 (카드 크기·승인 원본 유지) 2. **`320×568`에서도 `단계별 성장`이 안 잘리게** 카드·간격을 줄여 한 화면에 수납")
   - `[2026-12-31 15:29:43 user_text]` `"2"` — 사용자가 선택지 2를 직접 선택해 승인했다.
   - **정직한 한계**: 사용자는 "320×568에서도 단계별 성장이 안 잘리게 카드·간격을 줄여 한 화면에 수납"이라는 옵션 2 문장만 선택해 승인했고, 개별 글자 크기(9px·8.5px·10px 등)나 정확한 px 변화량을 따로 열거해 승인하지 않았다. 이 예외에 기록한 7개 타이포 역할(`.stage-label`·`.job-stage .tag`·`.job-stage strong`·`.stage-condition`·`.stage-cost`·`.job-power`·`.job-funds`)의 `fontSize`/`lineHeight` 차이는 옵션 2를 구현하기 위한 구현 측 선택이지, 사용자가 수치를 지정한 승인이 아니다. 같은 원문·한계를 `design-lock.stage4.json`의 `approved_viewport_overrides[0].approval_provenance`와 `evidence-stage4-20261231.json`에도 기록했다.
+
+
+### 7-2. 증분 승인 c89592b9 반영 — 전역 하단 XP 바 · 캐릭터 전투력 행 · 패시브 원형 클리핑 (2026-12-31, 기존 기록 보존·덧붙임)
+
+위 §7·§7-1의 이전 기록(검증기 `2e68d793…`, lock `24b2154c…`, 468b2222 단일 기준)은 그대로 보존한다. 이 절은 2026-12-31 17:21(KST) 승인 기록으로 추가된 **증분 승인**을 게이트에 반영한 결과만 덧붙인다.
+
+- **승인 원본(고정 SHA)**
+  - 기존 전체 승인: `468b2222d69953c22df6fbd8d3ad9e19941a87f3` — 그대로 보존.
+  - 증분 승인 목업: `c89592b9e35ae0870a81cfff714bcb7f4d304d25` — `docs/development-plan/references/ui-redesign-v1/preview-character-xp-final.html`, Git blob `c43fcff67544b9c4f6a34a98dea6c0243ba1041b`, sha256 `7e959f24b5694e9a9cc52fb2bddbbb560a6b1378ec51a9e82432be51a098c63b`, 11,105 bytes. 공용 `common-ui.css`·`preview.js`·`assets-01~06.js`·`promotion-art`는 468b2222와 바이트 동일함을 `git diff --stat 468b2222 c89592b9`로 확인했다(추가 파일 4개뿐).
+  - 승인 기록: `344555ffa404439aec937173d7b49d9a30e1808b` [README.md](https://github.com/Tomi-Peter/sword-rune/blob/344555ffa404439aec937173d7b49d9a30e1808b/docs/development-plan/references/ui-redesign-v1/README.md) — “시안 최종 컨펌. 깃헙에 올리고 업데이트 된 시안을 참고하도록 프롬프트줘”. 상태 `DESIGN_APPROVED / IMPLEMENTATION_AND_INDEPENDENT_QA_PENDING / STAGE_4_HOLD / NO_MERGE_NO_DEPLOY`.
+  - 실행 URL: `https://raw.githack.com/Tomi-Peter/sword-rune/c89592b9e35ae0870a81cfff714bcb7f4d304d25/docs/development-plan/references/ui-redesign-v1/preview-character-xp-final.html#character`
+- **승인 변경 범위(원문 요지, `design-lock.stage4.json`의 `incremental_approval.approval_text_quotes`에 원문 보존)**
+  1. 전역 하단 XP 바: 타이틀 제외 공통 하단 nav **바로 아래** 단일 바, 높이 **12 CSS px**, nav 좌우 **6px 안쪽**, 중앙 `EXP 현재 / 필요 (정수%)`, `fill = clamp(cur/req,0,1) × 고정 트랙 너비`, nav 높이 **58px**, 기존 nav·하단 기준 앵커만 **14px** 위로 이동. 만렙/0 분모 방어는 구현 요구(게이트는 현재 세이브 상태만 검증, 만렙 상태 NOT_TESTED).
+  2. 캐릭터: `가방 열기` 중복 버튼·빈 footer 제거, XP는 전역 bar에만(캐릭터 창 경험치 재추가 금지). 전투력 행 = 좌측 `Lv.N` 레벨 배지 + 우측 `전투력 N` 한 그룹, 명칭·수치 기준선 정렬. 6능력치 한 줄씩(치명타 포함), 4뷰포트 무스크롤.
+  3. 스킬: 승인된 **패시브 내부 그림만** `.node.passive .nodeart` 원형 클리핑(`border-radius:50%;clip-path:circle(50% at 50% 50%)`). 액티브/각성 아이콘에 일괄 적용 금지. 노드 30·간선 37·아틀라스 ID/해시 보존.
+  4. `.node.locked .nodebox`: 344555ff 승인 README에 이 상태 스타일을 승인 예외로 인정하는 문구가 **없다**. 사용자 결정(**②번, 예외 없음**)에 따라 예외를 추가하지 않았고, 468b2222의 비선택 노드 색(`#293c5c` bg, `#8094b1` border, 각성 `#dfb957`)을 그대로 요구한다. R5의 24개 locked 노드 어두운 색은 그대로 `FAIL`이다(검증기·lock에 어떤 예외도 넣지 않음).
+- **`design-lock.stage4.json` 변경(`version: stage4-2`, sha256 `21c5ef93d0dcae02bee2842e1afb5c4232edf9d2ccd8f8b0222bffb9be73a124`)**
+  - `baseline.entry = preview-character-xp-final.html`, `baseline.files["preview-character-xp-final.html"]`에 `ref: c89592b9…`·blob·sha256·bytes 추가(파일별 ref 오버라이드; 공용 파일은 468b2222 바이트 그대로). `baseline.prior_full_approval_entry = preview.html` 보존.
+  - `incremental_approval`(두 SHA·승인 기록 링크·원문 인용·이전 lock/검증기 해시)과 `incremental_contract`(12px/6px/58px/`^EXP <cur> / <max> (<pct>%)$`/타이틀 숨김/캐릭터 XP 0·footer 0·`전투력`·`^Lv\.\d+$`/기준선 ±1.5px/치명타 무줄바꿈/패시브만 원형 클리핑/노드 30) 추가.
+  - `approved_exceptions`의 `character-xp-mini-bar` **철회**(증분 승인이 “XP는 전역 bar에만” 명시) — 철회 사유와 이전 예외 원문은 `withdrawn_approvals`에 보존했고, `forbidden.character`에 `.foot`·`.power-xp`·`[role=progressbar]`·`[aria-label^="경험치"]`, `forbidden_text`에 `가방 열기`·`경험치`를 추가했다.
+  - `data_variants`에 전투력 행 의미 역할 4개(`power-level-badge`·`power-label`·`power-value`·`power-pair`; `within_cls`·`text_regex`로 클래스명이 아니라 텍스트 역할로 접음), `ignored_class_patterns: ["^draft-"]`(목업 preview 전용 `draft-*` 클래스만 구조 비교에서 무시; 그 요소의 기하·스타일·역할은 의미 역할로 그대로 엄격 비교). 전 화면 `anchors`에 `global_xp_bar`(의미), 캐릭터에 `inc_level_badge`·`inc_power_pair`·`inc_power_label`·`inc_power_value`(의미) 추가, 없어진 선택자 역할(`.power-card > span`/`> strong`/`.power-xp`) 정리, 변경 내역은 `lock_change_history`에 append.
+  - 전역 허용오차(`abs_px 2.0`·`rel_frac 0.015`·`scroll_eps 2`·`touch_min 44`)는 **그대로**이며 후보에 맞춘 완화·예외는 없다. 320×568 Jobs Option 2 승인 예외 1쌍도 그대로다.
+- **`verify_design_lock.py` 변경(sha256 `130e92ee4efbb6750f767788abef1a9159ec68175f746d138dd5afd7577f7a9d`; G1 `design-lock.json` 경로 무변경, `design-lock.json` `5f9daf51…` 변경 없음)**
+  - 승인 목업 baseline을 `baseline.entry`(증분 HTML)로 열고, 후보 목업 판별도 entry 기준(URL·디렉터리). 캐릭터 footer가 없는 승인 구조를 위해 `foot`가 null일 때 트리·footer 버튼·스크롤 고정 비교가 정상 동작하도록 수정.
+  - **전역 하단 XP 바(문서 레벨, `.modal` 밖)**: 후보 클래스명을 가정하지 않고 “자신의 텍스트가 `EXP … (n%)`인 보이는 요소(최외곽)”로 탐지해 정확히 1개·형식·높이 12px·nav 바로 아래(겹침 0, 뷰포트 안)·nav 좌우 6px 안쪽·nav 높이 58px·승인 목업 실측 대비 기하(±2px)를 검사한다. 타이틀 화면은 게임 후보에 한해 `#titleStart` 클릭 전에 프로브해 XP 바 0개를 요구한다(승인 목업은 `#title`을 `#character`로 리다이렉트해 타이틀 상태가 없으므로 목업 자체검증에서는 `NOT_APPLICABLE`로 정직 기록).
+  - **캐릭터**: 모달 내 XP 유사 요소(`role=progressbar`·`aria-label 경험치`·`EXP …`·`경험치` 텍스트·`.power-xp`/`.exp-row`) 0개, footer/버튼/`가방 열기` 0개, 무스크롤, `Lv.N` 배지 좌측 정렬(카드 content-left ±1.5px)·`전투력` 그룹 우측 정렬(content-right ±1.5px)·배지가 그룹보다 왼쪽, `전투력` 명칭 텍스트 고정, 명칭·수치 **텍스트 기준선** 정렬(같은 폰트로 캔버스 `fontBoundingBoxAscent`를 재 계산, 차이 ≤1.5px — 승인 목업 실측 차 0.5px), 통계 6개 각각 Range 줄 수 1줄·가로 넘침 0. 전투력 행의 크기·폰트·색·테두리는 승인 목업 실측 computed style을 요소별로 엄격 비교(`styles inc.*`).
+  - **스킬**: 노드 30개의 kind 순서가 승인 목업과 동일해야 하고, 패시브 17개 `.nodeart`는 `border-radius:50%`(또는 원형 px·`clip-path: circle(...)`) 중 하나 이상, 액티브 8·각성 5(선택 노드 포함)는 원형 클리핑이 **없어야** 한다(`skills_passive_art_circular_clipped`, `skills_active_awaken_art_not_circularly_clipped`).
+  - **이전 검증기 버그 수정**: `anchors`의 `one` 조회가 `modal` 내부에서만 찾아 `.modal`·`.nav`가 승인·후보 모두 `null`로 “조용히 통과”하던 결함(§7-1의 R5 기록에서도 `modal`/`nav`: null)을 문서 레벨 fallback으로 고쳐 실측 대조하게 했다. 이제 nav 14px 이동·모달 14px 이동·nav 높이 58px이 실제로 비교된다. `_screens_tree_diff`의 null 루트·빈 앵커 목록도 안전 처리.
+  - **목업 하네스 잔재(정직 기록)**: 증분 목업은 `applyCharacterDraft()`에서 `layoutTree()`를 한 번 더 호출해 동일한 `.edge` span 37개가 DOM에 두 번 들어간다(원시 74개, 같은 좌표·스타일로 시각적 중복 없음). 승인 README의 “스킬 30노드/37간선 보존”과 468b2222의 37간선을 기준으로, 기하학적으로 동일한 중복 `.edge`만 1개로 접어 37간선으로 비교하고 원시 개수는 결과 JSON `edge_raw_count`(승인 74 / 후보)에 따로 기록한다.
+  - **치명타 줄바꿈 탐지**: `getClientRects()`는 블록 박스 1개를 돌려줘 줄바꿈을 놓치므로 텍스트 `Range.getClientRects()`의 줄 수로 판정한다(n9 변이로 적발·수정).
+- **검증기 신뢰성 — 증분 기준 3종 증명 + 변이 28종(2026-12-31, 최종 검증기 `130e92ee…`·lock `21c5ef93…` 기준)**
+
+| 대상 | 결과 | 근거 |
+|---|---|---|
+| 승인 원본 `468b2222 + c89592b9` 자체검증 (`--candidate baseline`) | **PASS (exit 0)** | 12/12 viewport·screen, 캐릭터 35체크·잡/스킬 30체크 전부 PASS, 에셋 PASS, 타이틀 숨김 `NOT_APPLICABLE`(목업) 기록 |
+| 이전 R5 빌드 `2bc4d678`(PR #40 `c73502a9` 패키지) | **FAIL (exit 1)** | 0/12 PASS, 144 failed — 캐릭터 footer(`가방 열기`) 잔존·모달 `.power-xp` 잔존·nav 14px 미이동(모달 y·fb 위치 14px 차)·전역 XP 바 0개·전투력 행 구조 불일치·패시브 원형 클리핑 없음·치명타 줄바꿈·`locked .nodebox` 24개 색 불일치(예외 없음) 등 |
+| 이전 회귀 빌드 `c7b534e2` | **FAIL (exit 1)** | 0/12 PASS, 183 failed — `.growth-section`·`.exp-row`·`.spec-card`·`.auto-build` 추가, 스크롤 추가, 아이콘 매핑 불일치 등(§7 표의 기존 근거 유지) |
+| 변이 28종(승인 원본 임시 사본에 단일 결함 주입) | **28/28 FAIL (exit 1)** | 아래 표 |
+
+| 구분 | 변이 | exit/verdict | 검출 체크(320×568 기준, 일부 360×674) |
+|---|---|---|---|
+| 기존 10종 | m01 `.full-hero` 크기·위치 | 1/FAIL | `geometry_within_tolerance` |
+| | m02 `.doll-slot` 크기 | 1/FAIL | `geometry_within_tolerance`, `touch_targets_44_and_hit` |
+| | m03 Character body 스크롤 추가 | 1/FAIL | `structure_matches_baseline`, `scroll_regions_match_baseline`, `character_no_scroll` |
+| | m04 `heavy` 스킬 아틀라스 위치 교체 | 1/FAIL | `skill_node_icon_mapping`, `rendered_assets_match_baseline` |
+| | m05 색·폰트·테두리 변경 | 1/FAIL | `computed_styles_match_baseline` |
+| | m06 푸터 버튼 위치 | 1/FAIL | `geometry_within_tolerance` |
+| | m07 `.spec-card` 복원 | 1/FAIL | `structure_matches_baseline`, `forbidden_absent` |
+| | m08 `.auto-build` 중복 | 1/FAIL | `structure_matches_baseline`, `forbidden_absent` |
+| | m09 전직 아트 교체 | 1/FAIL | `rendered_assets_match_baseline` |
+| | m10 아트 삭제(404) | 1/FAIL | 에셋 단계 실패(asset_report) |
+| 비-첫 요소 7종 | q1~q6 2번째 `.job-choice[1]`·3번째 `.job-stage[2]` color/font/border, q7 2번째 `.foot .btn[1]` color | 1/FAIL ×7 | `computed_styles_match_baseline` (selector·index·approved·candidate 원문 기록) |
+| **신규 ①** | n1 하단 XP 바 위치 이동(left/right 40px, bottom 30px) | 1/FAIL | `global_xp_bar_geometry_matches_baseline`, `global_xp_bar_directly_below_nav_no_overlap`, `global_xp_bar_inset_from_nav_matches_approval` (12쌍 전부) |
+| **신규 ②** | n2 캐릭터 모달에 XP 바 중복 복제 | 1/FAIL | `character_modal_xp_bar_absent`, `forbidden_absent`, `structure_matches_baseline` |
+| **신규 ③** | n3 하단 XP 바 높이 12→20px | 1/FAIL | `global_xp_bar_height_matches_approval`, `global_xp_bar_geometry_matches_baseline` (12쌍) |
+| **신규 ④a** | n4a 전투력 그룹 우측 정렬 파괴(`justify-content:flex-start`) | 1/FAIL | `character_power_row_left_right_group_alignment`, `geometry_within_tolerance` |
+| **신규 ④b** | n4b `전투력` 명칭·수치 기준선 정렬 파괴(`align-items:center`, 360×674 포함) | 1/FAIL | `character_power_label_value_baseline_aligned`, `geometry_within_tolerance` |
+| **신규 ⑤a** | n5a 패시브 원형 클리핑 제거 | 1/FAIL | `skills_passive_art_circular_clipped`, `computed_styles_match_baseline` |
+| **신규 ⑤b** | n5b 액티브·각성까지 원형 클리핑 적용 | 1/FAIL | `skills_active_awaken_art_not_circularly_clipped`, `computed_styles_match_baseline` |
+| 보너스 | n6 nav 14px 이동 취소 / n7 nav 높이 70px / n8 캐릭터 `가방 열기` footer 복원 / n9 치명타 라벨 줄바꿈 | 1/FAIL ×4 | `nav_geometry_matches_baseline` / `nav_height_matches_approval` / `forbidden_absent`·`character_footer_absent` / `character_stats_single_line_no_wrap` |
+| 타이틀 숨김 | 게임 빌드(R5 사본)에 타이틀 화면 고정 XP 바 주입 | 1/FAIL | `global_xp_bar_hidden_on_title` 4뷰포트 모두 검출(`title_xp_probe.visible_xp_bars=1`) |
+
+  변이 상세(실패 체크 목록·인용 원문·결과 JSON 경로)는 [evidence-stage4-20261231.json](./evidence-stage4-20261231.json)의 `c89592b9_incremental_approval_20261231`에 있다. 변이 ⑤(m05)는 승인 증분으로 캐릭터 footer가 제거되어 `.modal .foot .btn.primary`(잡/스킬 푸터)로 대상 선택자만 조정했고, 나머지 기존 변이는 동일하다. 변이 주입은 모두 승인 원본의 임시 사본에만 했다.
+- **한계·NOT_TESTED(정직 기록)**: 이 게이트는 승인 목업 대비 자동 비교이며 승인이 아니다. 만렙/0 경험치·긴 수치·화면 회전 시 XP 바, 필드·전투 화면의 전역 XP 바 표시, 스크롤·터치 전수, 실기기·성능·세이브 회귀는 이 게이트 범위 밖이다. 타이틀 숨김은 게임 후보에서만 검사한다.
+- **로컬 워크플로 초안**(`/workspace/work/dl-gate/sword-rune-design-lock.yml`, 커밋 안 함 — App에 `workflows` 권한 없음): `VERIFY_SHA256`·`LOCK_STAGE4_SHA256`을 위 값으로, `INCREMENTAL_REF=c89592b9…` fetch 추가로 갱신했다. `BASELINE_REF`(468b2222)는 공용 파일용으로 유지한다.

@@ -1,11 +1,11 @@
 {
-  "version": "stage4-1",
+  "version": "stage4-2",
   "mode": "screens",
-  "scope": "Stage 4 승인 디자인(캐릭터·직업·전직·스킬) 게이트 — 승인 기준 468b2222, 지도(map) 제외. 가방 G1은 design-lock.json 경로 그대로 유지.",
+  "scope": "Stage 4 승인 디자인(캐릭터·직업·전직·스킬) 게이트 — 전체 승인 기준 468b2222에 증분 승인 c89592b9(승인 기록 344555ff; 하단 전역 XP 바·캐릭터 전투력 행·패시브 원형 클리핑)를 적용한 단일 승인 기준, 지도(map) 제외. 가방 G1은 design-lock.json 경로 그대로 유지.",
   "baseline": {
     "ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
     "dir": "docs/development-plan/references/ui-redesign-v1",
-    "entry": "preview.html",
+    "entry": "preview-character-xp-final.html",
     "files": {
       "preview.html": {
         "sha256": "9150195ba74e0aa7f813813d606a5d056870ee68a01f0ccfc41d725e0e75fc3f",
@@ -78,10 +78,29 @@
       "promotion-art/manifest.json": {
         "sha256": "ff16d76e13a27336aad81b9299eecb9a48d2703eb4235d2a8c58728fd1fb399f",
         "bytes": 2418
+      },
+      "preview-character-xp-final.html": {
+        "sha256": "7e959f24b5694e9a9cc52fb2bddbbb560a6b1378ec51a9e82432be51a098c63b",
+        "bytes": 11105,
+        "ref": "c89592b9e35ae0870a81cfff714bcb7f4d304d25",
+        "git_blob": "c43fcff67544b9c4f6a34a98dea6c0243ba1041b",
+        "source": "incremental approval c89592b9 (approval record 344555ff)"
       }
     },
     "atlas_sha256": "8bd59618b3646dbecebcf3ffabe598943fa97c75b333fae35197403eb3e97d40",
-    "atlas_bytes": 41230
+    "atlas_bytes": 41230,
+    "prior_full_approval_entry": "preview.html",
+    "incremental": {
+      "ref": "c89592b9e35ae0870a81cfff714bcb7f4d304d25",
+      "approval_record_ref": "344555ffa404439aec937173d7b49d9a30e1808b",
+      "approval_record_url": "https://github.com/Tomi-Peter/sword-rune/blob/344555ffa404439aec937173d7b49d9a30e1808b/docs/development-plan/references/ui-redesign-v1/README.md",
+      "entry": "preview-character-xp-final.html",
+      "entry_git_blob": "c43fcff67544b9c4f6a34a98dea6c0243ba1041b",
+      "entry_sha256": "7e959f24b5694e9a9cc52fb2bddbbb560a6b1378ec51a9e82432be51a098c63b",
+      "entry_bytes": 11105,
+      "prior_full_approval_ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+      "note": "승인 README(344555ff)는 c89592b9의 preview-character-xp-final.html을 증분 승인 원본으로 고정하고 common-ui.css·preview.js·assets-01~06.js는 468b2222 원본을 그대로 로드한다고 명시한다. 그래서 공용 파일은 468b2222 바이트, 증분 HTML 1개 파일만 c89592b9 바이트로 잠근다."
+    }
   },
   "candidate": {
     "entry": "index.html",
@@ -257,23 +276,37 @@
       "cls": "prereq-link",
       "canonical": "prereq-indicator",
       "reason": "선택 스킬의 선행 조건 유무(실제 게임 데이터·선택 상태)"
-    }
-  ],
-  "approved_exceptions": [
+    },
     {
-      "id": "character-xp-mini-bar",
-      "screen": "character",
-      "container": ".power-card",
-      "selector": ".power-card .power-xp, .power-card [aria-label^=\"경험치\"]",
-      "max_count": 1,
-      "aria_prefix": "경험치",
-      "requires": [
-        ".bar",
-        ".fill"
-      ],
-      "role": "경험치 미니 바(전투력 행 중앙 통합) — 2026-12-31 사용자 지시 2항(B-A 방식)으로 승인된 명시 예외. 승인 468b2222에는 없는 요소이며, presence 자체를 FAIL하지 않고 .power-card 내부·형제 비겹침·구성요소(.bar/.fill)만 검증한다."
+      "id": "power-row-level-badge",
+      "within_cls": "power-card",
+      "text_regex": "^Lv\\.\\d+$",
+      "canonical": "power-level-badge",
+      "reason": "c89592b9 증분 승인: 전투력 행 좌측 Lv.N 레벨 배지. 클래스명이 아니라 텍스트 역할로 접음"
+    },
+    {
+      "id": "power-row-label",
+      "within_cls": "power-card",
+      "text_regex": "^전투력$",
+      "canonical": "power-label",
+      "reason": "c89592b9 증분 승인: 전투력 명칭(우측 그룹 좌측 텍스트)"
+    },
+    {
+      "id": "power-row-value",
+      "within_cls": "power-card",
+      "text_regex": "^[\\d,]+$",
+      "canonical": "power-value",
+      "reason": "c89592b9 증분 승인: 전투력 수치(실게임 데이터)"
+    },
+    {
+      "id": "power-row-pair",
+      "within_cls": "power-card",
+      "text_regex": "^전투력\\s*[\\d,]+\\s*$",
+      "canonical": "power-pair",
+      "reason": "c89592b9 증분 승인: 명칭·수치를 한 그룹으로 묶는 우측 컨테이너"
     }
   ],
+  "approved_exceptions": [],
   "forbidden": {
     "character": [
       {
@@ -283,6 +316,22 @@
       {
         "selector": ".exp-row",
         "reason": "별도 경험치 행 제거 — 경험치는 .power-card 내 미니 바로만(승인 예외)."
+      },
+      {
+        "selector": ".foot",
+        "reason": "하단 가방 열기 중복 버튼과 빈 footer 제거(c89592b9 증분 승인 2항)."
+      },
+      {
+        "selector": ".power-xp",
+        "reason": "캐릭터 모달 내 경험치 미니 바 금지 — XP는 전역 하단 bar에만(c89592b9 증분 승인 2항). 이전 character-xp-mini-bar 예외 철회."
+      },
+      {
+        "selector": "[role=progressbar]",
+        "reason": "캐릭터 모달 내 진행 바(경험치 중복) 금지."
+      },
+      {
+        "selector": "[aria-label^=\"경험치\"]",
+        "reason": "캐릭터 모달 내 경험치 라벨 요소 금지 — XP는 전역 bar에만."
       }
     ],
     "jobs": [
@@ -314,6 +363,16 @@
       "screen": "jobs",
       "text": "특화",
       "reason": "직업·전직 화면 내 특화 UI·문구 금지(지시 3항)."
+    },
+    {
+      "screen": "character",
+      "text": "가방 열기",
+      "reason": "하단 가방 열기 중복 버튼 제거(c89592b9 증분 승인 2항)."
+    },
+    {
+      "screen": "character",
+      "text": "경험치",
+      "reason": "캐릭터 창 내 경험치 표기 재추가 금지(c89592b9 증분 승인 2항)."
     }
   ],
   "label_variants": [
@@ -437,6 +496,31 @@
           "foot_btn",
           ".foot .btn",
           "all"
+        ],
+        [
+          "inc_level_badge",
+          "(semantic) .power-card role",
+          "semantic"
+        ],
+        [
+          "inc_power_pair",
+          "(semantic) .power-card role",
+          "semantic"
+        ],
+        [
+          "inc_power_label",
+          "(semantic) .power-card role",
+          "semantic"
+        ],
+        [
+          "inc_power_value",
+          "(semantic) .power-card role",
+          "semantic"
+        ],
+        [
+          "global_xp_bar",
+          "(semantic) bottom global XP bar",
+          "semantic"
         ]
       ],
       "counts": [
@@ -496,18 +580,6 @@
           ".stats .stat b"
         ],
         [
-          "power_label",
-          ".power-card > span"
-        ],
-        [
-          "power_value",
-          ".power-card > strong"
-        ],
-        [
-          "xp_value",
-          ".power-card .power-xp .exp-val, .power-card [aria-label^=\"경험치\"] .exp-val"
-        ],
-        [
           "slot_label",
           ".doll-label"
         ],
@@ -528,10 +600,6 @@
         },
         {
           "name": "slot_label"
-        },
-        {
-          "name": "power_label",
-          "pattern": "^전투력\\s"
         }
       ],
       "style_roles": [
@@ -614,10 +682,6 @@
         [
           ".power-card",
           ".power-card"
-        ],
-        [
-          ".power-card > strong",
-          ".power-card > strong"
         ],
         [
           ".stats",
@@ -742,6 +806,11 @@
           "foot_btn",
           ".foot .btn",
           "all"
+        ],
+        [
+          "global_xp_bar",
+          "(semantic) bottom global XP bar",
+          "semantic"
         ]
       ],
       "counts": [
@@ -1078,6 +1147,11 @@
           "foot_btn",
           ".foot .btn",
           "all"
+        ],
+        [
+          "global_xp_bar",
+          "(semantic) bottom global XP bar",
+          "semantic"
         ]
       ],
       "counts": [
@@ -1346,5 +1420,125 @@
       "source": "468b2222 assets-03.js SR_ASSETS['skill-atlas/atlas.webp']"
     },
     "note": "승인 전직 아트 8종과 스킬 아틀라스는 468b2222 원본 바이트와 SHA-256이 일치해야 한다. 후보 빌드의 런타임 DOM에서 읽은 실제 바이트로 검증한다."
-  }
+  },
+  "incremental_approval": {
+    "approved_incremental_mockup_ref": "c89592b9e35ae0870a81cfff714bcb7f4d304d25",
+    "approved_incremental_entry": "preview-character-xp-final.html",
+    "approved_incremental_entry_git_blob": "c43fcff67544b9c4f6a34a98dea6c0243ba1041b",
+    "approved_incremental_entry_sha256": "7e959f24b5694e9a9cc52fb2bddbbb560a6b1378ec51a9e82432be51a098c63b",
+    "approval_record_ref": "344555ffa404439aec937173d7b49d9a30e1808b",
+    "approval_record_url": "https://github.com/Tomi-Peter/sword-rune/blob/344555ffa404439aec937173d7b49d9a30e1808b/docs/development-plan/references/ui-redesign-v1/README.md",
+    "prior_full_approval_ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+    "prior_full_approval_preserved": true,
+    "prior_lock_sha256": "24b2154c28f87099b19ac1eb95a5f6d41de0acbe5fd82ced30951d9622543b8e",
+    "prior_verifier_sha256": "2e68d7934d09bf64c2b1e8f27bccb7ba51686ce37b5e24c22cfb7c43d04458a2",
+    "status": "DESIGN_APPROVED / IMPLEMENTATION_AND_INDEPENDENT_QA_PENDING / STAGE_4_HOLD / NO_MERGE_NO_DEPLOY",
+    "status_text": "DESIGN_APPROVED만 확정. Stage 4 구현과 실제 동등성·독립 QA 및 별도 승인 전 HOLD; Stage 5 미착수, PR 병합·운영 배포 금지.",
+    "approval_text_quotes": {
+      "section_1_global_xp": "타이틀 제외 기존 공통 하단 내비게이션 바로 아래에 슬림한 12 CSS px 높이의 단일 바. 중앙 수치 `EXP 현재 / 필요 (정수%)`. XP는 nav 좌우 각각 6px 안쪽, 높이 12px; 기존 nav 및 필요한 하단 기준 앵커만 14px 위로 이동하고 안전영역을 유지.",
+      "section_2_character": "하단 `가방 열기` 중복 버튼과 빈 footer 제거, XP는 전역 bar에만 존재. 전투력 행은 좌측 `Lv.11` 레벨 배지, 우측 `전투력 3,519`를 한 그룹으로 명칭·수치 기준선 정렬. 하단 여유는 능력치 영역으로 배분, 6능력치 한 줄씩(치명타 포함). 캐릭터 본문 4뷰포트 무스크롤. 경험치/성장 영역/특화/새 대체 버튼을 캐릭터 창에 재추가하지 않는다.",
+      "section_3_skills": "승인된 패시브 내부 그림만 `.node.passive .nodeart`에 원형 클리핑(`border-radius:50%;clip-path:circle(50% at 50% 50%)`). 원형 프레임·레벨 배지·라벨·노드 좌표·간선·아틀라스의 ID/해시 보존, 액티브/각성 아이콘에 일괄 적용 금지.",
+      "locked_nodebox": "344555ff 승인 README에는 .node.locked .nodebox 상태 스타일을 승인 예외로 인정하는 문구가 없다. 사용자 결정(②번, 2026-12-31)으로 예외를 추가하지 않고 468b2222의 비선택 노드 색(#293c5c bg / #8094b1 border / 각성 #dfb957)을 그대로 요구한다."
+    }
+  },
+  "incremental_contract": {
+    "source_ref": "344555ffa404439aec937173d7b49d9a30e1808b",
+    "note": "승인 README(344555ff)의 명시 수치만 고정한다: 12px, 6px inset, 58px nav, 14px 이동. 그 밖의 위치·크기·색·폰트는 c89592b9 승인 목업을 같은 브라우저·뷰포트에서 실측해 대조한다(수치 golden 수기 입력 없음). 전역 tolerance(abs_px 2.0 / rel_frac 0.015)는 완화하지 않는다.",
+    "global_xp_bar": {
+      "scope": "outside the modal subtree, visible element whose own text is the formatted EXP readout (outermost match)",
+      "text_regex": "^EXP\\s+[\\d,]+\\s*/\\s*[\\d,]+\\s*\\(\\d+%\\)$",
+      "height_px": 12,
+      "height_tolerance_px": 0.5,
+      "nav_inset_px": 6,
+      "inset_tolerance_px": 0.5,
+      "nav_height_px": 58,
+      "nav_height_tolerance_px": 0.5,
+      "max_gap_below_nav_px": 8,
+      "visible_screens": [
+        "character",
+        "jobs",
+        "skills"
+      ],
+      "hidden_on_title": true,
+      "single_instance": true,
+      "nav_shift_from_prior_approval_px": 14,
+      "nav_shift_note": "468b2222 목업 대비 nav·modal·하단 기준 앵커만 14px 위로 이동한다. baseline 앵커(nav/modal)를 문서 레벨에서 실측해 후보와 ±2px로 대조한다."
+    },
+    "character": {
+      "modal_xp_bar_count": 0,
+      "forbidden_selectors": [
+        ".power-xp",
+        ".exp-row",
+        ".foot",
+        "[role=progressbar]",
+        "[aria-label^=\"경험치\"]"
+      ],
+      "forbidden_texts": [
+        "가방 열기",
+        "경험치"
+      ],
+      "power_label": "전투력",
+      "level_regex": "^Lv\\.\\d+$",
+      "edge_alignment_tolerance_px": 1.5,
+      "baseline_tolerance_px": 1.5,
+      "stats_single_line": true,
+      "no_scroll": true
+    },
+    "skills": {
+      "passive_selector": ".node.passive .nodeart",
+      "passive_clip_required": "border-radius 50% (or circular px) or clip-path circle(...)",
+      "non_passive_clip_forbidden": true,
+      "node_count": 30
+    }
+  },
+  "ignored_class_patterns": [
+    "^draft-"
+  ],
+  "ignored_class_patterns_note": "증분 승인 목업 c89592b9의 preview 전용 클래스(draft-character, draft-outside, draft-level-badge, draft-power-pair, draft-global-xp, draft-passive-clip, draft-xp-*)는 목업 하네스 전용 이름이다. 후보가 같은 이름을 쓰도록 강제하지 않기 위해 구조 비교에서만 무시하고, 해당 요소의 역할·기하·스타일은 의미 역할(anchors inc_*, styles inc.*, 전역 XP 바 의미 탐지)로 그대로 엄격 비교한다. 그 외 클래스는 하나도 완화하지 않는다.",
+  "withdrawn_approvals": [
+    {
+      "id": "character-xp-mini-bar",
+      "withdrawn_by": "c89592b9 incremental approval (record 344555ff)",
+      "withdrawn_at": "2026-12-31",
+      "previous_record": [
+        {
+          "id": "character-xp-mini-bar",
+          "screen": "character",
+          "container": ".power-card",
+          "selector": ".power-card .power-xp, .power-card [aria-label^=\"경험치\"]",
+          "max_count": 1,
+          "aria_prefix": "경험치",
+          "requires": [
+            ".bar",
+            ".fill"
+          ],
+          "role": "경험치 미니 바(전투력 행 중앙 통합) — 2026-12-31 사용자 지시 2항(B-A 방식)으로 승인된 명시 예외. 승인 468b2222에는 없는 요소이며, presence 자체를 FAIL하지 않고 .power-card 내부·형제 비겹침·구성요소(.bar/.fill)만 검증한다."
+        }
+      ],
+      "reason": "증분 승인은 \"XP는 전역 bar에만 존재\"하고 \"경험치/성장 영역/특화/새 대체 버튼을 캐릭터 창에 재추가하지 않는다\"고 명시한다. 따라 .power-card 내부 경험치 미니 바(이전 approved_exceptions[0]) 예외를 철회하고, 캐릭터 모달 내 XP 요소는 0개를 요구한다(금지 목록으로 이동)."
+    }
+  ],
+  "lock_change_history": [
+    {
+      "version": "stage4-1",
+      "sha256": "24b2154c28f87099b19ac1eb95a5f6d41de0acbe5fd82ced30951d9622543b8e",
+      "reference": "468b2222 (전체 승인) + 옵션2 320×568 Jobs 예외 + querySelectorAll 요소별 비교",
+      "note": "이전 기록은 README §7/§7-1과 evidence-stage4-20261231.json에 보존."
+    },
+    {
+      "version": "stage4-2",
+      "reference": "468b2222 + 증분 c89592b9 (승인 기록 344555ff)",
+      "changes": [
+        "baseline.entry=preview-character-xp-final.html (공용 파일은 468b2222, 증분 HTML은 c89592b9 바이트로 잠금)",
+        "approved_exceptions character-xp-mini-bar 철회 → withdrawn_approvals에 원문 보존, forbidden에 .power-xp/foot/경험치 추가",
+        "data_variants에 전투력 행 의미 역할(레벨 배지·명칭·수치·그룹) 추가, ignored_class_patterns ^draft- 추가",
+        "screens.character anchors inc_level_badge/inc_power_pair/inc_power_label/inc_power_value 및 전 화면 global_xp_bar 의미 앵커 추가",
+        "incremental_contract(12px/6px/58px/EXP 형식/타이틀 숨김/치명타 무줄바꿈/패시브만 원형 클리핑) 추가",
+        "stale selector roles(.power-card > span, .power-card > strong, .power-card .power-xp ...) 정리",
+        "수정: anchors 'one' 조회가 modal 밖(.modal/.nav)이면 문서 레벨에서 실측하도록 수정(이전엔 null==null로 조용히 통과)"
+      ]
+    }
+  ],
+  "screens_note_c89592b9": "c89592b9 승인 목업의 전역 하단 XP 바는 .modal 밖(문서 레벨)에 있고, nav·modal 등 하단 기준 앵커가 468b2222보다 14px 위로 올라갔다. 검증기는 같은 브라우저·뷰포트에서 승인 목업을 실측해 nav/global_xp_bar/modal 앵커를 대조한다.",
+  "edge_dedupe_note": "증분 승인 목업 c89592b9은 applyCharacterDraft에서 layoutTree()를 한 번 더 호출해 동일한 .edge span 37개가 DOM에 두 번 들어간다(preview 하네스 잔재, 74개 모두 같은 좌표·스타일로 시각적 중복 없음). 승인 README의 \"스킬 30노드/37간선 보존\"에 따라 검증기는 기하학적으로 동일한 중복 .edge를 1개로 접어 37간선을 기준으로 비교하고, 원시 DOM 개수(edge_raw_count)를 결과 JSON에 따로 기록한다. 후보가 37개가 아니면 counts_match_baseline / structure_matches_baseline이 FAIL한다."
 }

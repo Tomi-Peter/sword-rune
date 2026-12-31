@@ -339,25 +339,36 @@ SCREENS_MEASURE = r"""async (cfg) => {
     const t = document.elementFromPoint(x, y); return !!t && (t === e || e.contains(t)); };
   const touchOk = e => { const r = e.getBoundingClientRect(); return r.width >= 43.9 && r.height >= 43.9; };
   const txt = e => (e.textContent || '').replace(/\s+/g, ' ').trim();
+  const edgeKey = e => { const r = e.getBoundingClientRect(); return (typeof e.className === 'string' ? e.className : '').replace(/\blocked-edge\b/, '').trim()
+    + '|' + Math.round(r.x * 10) + '|' + Math.round(r.y * 10) + '|' + Math.round(r.width * 10); };
 
   // --- semantic structure tree (design roles, not internal DOM implementation) ---
   const DROP = new Set(['selected', 'open', 'locked', 'locked-edge', 'blue', 'green', 'hidden', 'sr-scroll-fit', 'sr-scroll-live', ...(cfg.ignored_classes || [])]);
+  const IGNORE_RE = (cfg.ignored_class_patterns || []).map(p => new RegExp(p));
   const exc = cfg.exceptions || [];
   const variants = cfg.variants || [];
   const isExc = el => exc.some(x => { try { return el.matches(x.selector); } catch (err) { return false; } });
   const designClasses = el => (typeof el.className === 'string' ? el.className : '').trim().split(/\s+/)
-    .filter(c => c && !c.startsWith('sr-') && !DROP.has(c));
+    .filter(c => c && !c.startsWith('sr-') && !DROP.has(c) && !IGNORE_RE.some(r => r.test(c)));
   const canon = (el, parent) => {
     const tag = el.tagName.toLowerCase();
     for (const v of variants) {
       if (v.tag && v.tag !== tag) continue;
       if (v.parent_cls && !(parent && parent.classList && parent.classList.contains(v.parent_cls))) continue;
       if (v.cls && !(el.classList && el.classList.contains(v.cls))) continue;
+      if (v.within_cls) { const w = el.closest('.' + v.within_cls); if (!w || w === el) continue; }
+      if (v.text_regex && !(new RegExp(v.text_regex).test(txt(el)))) continue;
+      if (v.not_text_regex && new RegExp(v.not_text_regex).test(txt(el))) continue;
       return {t: v.canonical, c: ''};
     }
     return {t: tag, c: designClasses(el).slice(0, 5).join('.')};
   };
-  const kids = el => [...el.children].filter(c => !['SCRIPT', 'STYLE', 'SVG'].includes(c.tagName) && vis(c) && !isExc(c));
+  const kids = el => { const seenEdge = new Set(); return [...el.children].filter(c => !['SCRIPT', 'STYLE', 'SVG'].includes(c.tagName) && vis(c) && !isExc(c)).filter(c => {
+    // The approved incremental mockup (c89592b9) calls layoutTree() a second time, which re-prepends
+    // an identical set of .edge spans (74 DOM edges = 37 distinct edges). Collapse geometrically identical
+    // duplicate edges so the approved 37-edge design is compared once (raw count reported separately).
+    if (c.classList && c.classList.contains('edge')) { const k = edgeKey(c); if (seenEdge.has(k)) return false; seenEdge.add(k); }
+    return true; }); };
   const walk = (el, depth) => {
     const node = canon(el, el.parentElement);
     if (depth < 14) { const k = kids(el); if (k.length) node.k = k.map(c => walk(c, depth + 1)); }
@@ -367,7 +378,11 @@ SCREENS_MEASURE = r"""async (cfg) => {
   // --- geometry anchors (design boxes only; text-driven boxes are data roles) ---
   const anchors = {};
   for (const [name, sel, mode] of cfg.anchors || []) {
-    if (mode === 'one') anchors[name] = rect(q(sel, modal));
+    // 'semantic' anchors are filled below from page-level / role-based measurements.
+    // 'one' looks inside the modal first, then at document level (so the approved
+    // modal and bottom nav anchors are really measured, not skipped as null==null).
+    if (mode === 'semantic') anchors[name] = null;
+    else if (mode === 'one') anchors[name] = rect(q(sel, modal) || q(sel));
     else if (mode === 'all') anchors[name] = all(sel, modal).filter(vis).map(rect);
     else if (mode.startsWith('rel:')) {
       const baseEl = q(mode.slice(4), modal); const b = baseEl ? baseEl.getBoundingClientRect() : null;
@@ -381,11 +396,15 @@ SCREENS_MEASURE = r"""async (cfg) => {
     }
   }
   const counts = {};
-  for (const [name, sel] of cfg.counts || []) counts[name] = all(sel, modal).filter(vis).length;
+  for (const [name, sel] of cfg.counts || []) {
+    if (name === 'edge' && sel === '.edge') counts[name] = new Set(all(sel, modal).filter(vis).map(edgeKey)).size;
+    else counts[name] = all(sel, modal).filter(vis).length;
+  }
+  const edgeRaw = all('.edge', modal).filter(vis).length;
 
   const tabs = all('.tabs .tab', modal).filter(vis).map(e => ({text: txt(e),
     selected: e.classList.contains('selected'), r: rect(e), hit: hit(e), touch: touchOk(e)}));
-  const footBtns = all('.foot .btn, .foot button', foot || document).filter(vis).map(e => ({text: txt(e),
+  const footBtns = (foot ? all('.foot .btn, .foot button', foot) : []).filter(vis).map(e => ({text: txt(e),
     r: rect(e), hit: hit(e), disabled: !!e.disabled, touch: touchOk(e)}));
 
   const interactive = [];
@@ -508,10 +527,101 @@ SCREENS_MEASURE = r"""async (cfg) => {
       else if (art.tagName === 'IMG') { const src = art.currentSrc || art.src; h = src.startsWith('data:') ? await hashData(src) : await hashUrl(src); }
     }
     const kind = ['active', 'passive', 'awaken'].filter(k => e.classList.contains(k)).join(',');
+    const corners = cs ? [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomLeftRadius, cs.borderBottomRightRadius] : null;
+    const artRect0 = art ? art.getBoundingClientRect() : null;
+    let circular = false;
+    if (cs) {
+      if (/^circle\(/i.test((cs.clipPath || '').trim())) circular = true;
+      else if (corners && corners.every(v => /^\s*50%/.test(v))) circular = true;
+      else if (corners && corners.every(v => /px$/.test(v)) && artRect0 && Math.min(artRect0.width, artRect0.height) > 0
+               && corners.every(v => parseFloat(v) >= Math.min(artRect0.width, artRect0.height) / 2 - 0.5)) circular = true;
+    }
     nodes.push({id: nodeId(e), name: txt(e.querySelector('.node-name') || {textContent: ''}), kind,
       artTag: art ? art.tagName.toLowerCase() : null, hash: h, bgPos, bgSize,
+      clipPath: cs ? (cs.clipPath || '') : null, borderRadius: corners ? corners.join(' ') : null,
+      art_circular_clip: circular, art_rect: art ? rect(art) : null,
       loaded: art ? (art.tagName === 'IMG' ? !!(art.complete && art.naturalWidth > 0) : !!h && h !== 'ERR') : false});
   }
+
+  // --- global bottom XP bar (approved incremental c89592b9) ---
+  // Found anywhere OUTSIDE the modal subtree: the visible element whose own text is the approved
+  // 'EXP <cur> / <max> (<pct>%)' readout (outermost match) — no candidate class name is assumed.
+  const navEl = document.querySelector('.nav');
+  const navGlobal = navEl ? rect(navEl) : null;
+  const xpTextRe = /^EXP\s+[\d,]+\s*\/\s*[\d,]+\s*\(\d+%\)$/;
+  const xpLikeOutside = [...document.querySelectorAll('body *')].filter(e => !modal.contains(e) && vis(e) && (() => {
+    const t = txt(e); return t.length <= 60 && /^EXP\s/.test(t) && /%\)\s*$/.test(t); })());
+  const xpBars = xpLikeOutside.filter(e => !xpLikeOutside.some(o => o !== e && o.contains(e)));
+  const globalXp = xpBars.map(e => {
+    const cs = getComputedStyle(e); const r = rect(e); const kids = [...e.children].filter(vis);
+    return {rect: r, text: txt(e), matches_format: xpTextRe.test(txt(e)),
+      role: e.getAttribute('role') || '', aria: e.getAttribute('aria-label') || '', tag: e.tagName.toLowerCase(),
+      cls: (typeof e.className === 'string' ? e.className : '').slice(0, 80), height: r2(r[3]),
+      position: cs.position, bottom: cs.bottom, left: cs.left, right: cs.right, boxSizing: cs.boxSizing,
+      overflow: cs.overflow, child_count: kids.length,
+      children: kids.map(c => ({tag: c.tagName.toLowerCase(), cls: (typeof c.className === 'string' ? c.className : '').slice(0, 60), rect: rect(c)}))};
+  });
+  // XP-like duplicates INSIDE the modal subtree (the approved character modal must contain zero)
+  const modalXpLike = [...modal.querySelectorAll('*')].filter(e => {
+    if (!vis(e)) return false; const t = txt(e); const al = e.getAttribute('aria-label') || '';
+    const cls = (typeof e.className === 'string' ? e.className : '');
+    return e.getAttribute('role') === 'progressbar' || /경험치/.test(al) || /^EXP\s/.test(t) || /경험치/.test(t)
+      || /(^|\s)(power-xp|exp-row)(\s|$)/.test(cls);
+  }).map(e => ({tag: e.tagName.toLowerCase(), cls: (typeof e.className === 'string' ? e.className : '').slice(0, 60),
+      text: txt(e).slice(0, 60), role: e.getAttribute('role') || '', aria: e.getAttribute('aria-label') || ''}));
+  // --- character stats: one line per stat (no wrap, no horizontal overflow) ---
+  // Line count via a Range over the label/value text (getClientRects on a block box returns a
+  // single box even when the text wrapped onto several lines, so it cannot detect wrapping).
+  const textLineRects = e => { if (!e) return 0; const rng = document.createRange(); rng.selectNodeContents(e);
+    return [...rng.getClientRects()].filter(r => r.width > 0 && r.height > 0).length; };
+  const statLines = all('.stats .stat', modal).filter(vis).map(s => {
+    const sp = s.querySelector('span'), vb = s.querySelector('b') || s.querySelector('strong');
+    return {text: txt(s), sw: s.scrollWidth, cw: s.clientWidth, sh: s.scrollHeight, ch: s.clientHeight,
+      label: sp ? txt(sp) : null, value: vb ? txt(vb) : null,
+      label_rects: textLineRects(sp), value_rects: textLineRects(vb),
+      white_space: getComputedStyle(s).whiteSpace};
+  });
+
+  // --- semantic power-row roles (approved incremental c89592b9): Lv.N badge on the left,
+  // '전투력' label + value as one right-hand group; roles identified by text, not class names. ---
+  const powerCard = modal.querySelector('.power-card');
+  const stOf = e => { if (!e) return null; const cs = getComputedStyle(e); const o = {};
+    for (const p of STYLE_PROPS) o[p] = cs.getPropertyValue(p.replace(/[A-Z]/g, m => '-' + m.toLowerCase()));
+    return o; };
+  const _cv = document.createElement('canvas'); const _cx = _cv.getContext('2d');
+  const baselineOf = e => { const cs = getComputedStyle(e); _cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    const m = _cx.measureText(txt(e)); const asc = m.fontBoundingBoxAscent || 0, desc = m.fontBoundingBoxDescent || 0;
+    const lh = parseFloat(cs.lineHeight) || (asc + desc); const r = e.getBoundingClientRect();
+    return r2(r.y + (lh - (asc + desc)) / 2 + asc); };
+  let powerRow = null;
+  if (powerCard) {
+    const els = [...powerCard.querySelectorAll('*')].filter(vis);
+    const badge = els.find(e => /^Lv\.\d+$/.test(txt(e)) && ![...e.children].some(c => /^Lv\.\d+$/.test(txt(c)))) || null;
+    const pair = els.find(e => e !== badge && /^전투력\s*[\d,]+\s*$/.test(txt(e))) || null;
+    let label = null, value = null;
+    if (pair) {
+      label = [...pair.querySelectorAll('*')].find(e => txt(e) === '전투력' && ![...e.children].some(c => txt(c) === '전투력')) || null;
+      const vs = [...pair.querySelectorAll('*')].filter(e => /^[\d,]+\s*$/.test(txt(e)));
+      value = vs.length ? vs[vs.length - 1] : null;
+    }
+    const node = e => e ? {rect: rect(e), text: txt(e), style: stOf(e), baseline_y: baselineOf(e),
+        tag: e.tagName.toLowerCase(), cls: (typeof e.className === 'string' ? e.className : '').slice(0, 60)} : null;
+    powerRow = {card_rect: rect(powerCard), card_padding: getComputedStyle(powerCard).padding,
+      card_padding_left: parseFloat(getComputedStyle(powerCard).paddingLeft) || 0,
+      card_padding_right: parseFloat(getComputedStyle(powerCard).paddingRight) || 0,
+      badge: node(badge), pair: node(pair), label: node(label), value: node(value),
+      pair_align_items: pair ? getComputedStyle(pair).alignItems : null, pair_display: pair ? getComputedStyle(pair).display : null};
+    const sem = {level_badge: badge, power_pair: pair, power_label: label, power_value: value};
+    for (const [k, e] of Object.entries(sem)) {
+      styles['inc.' + k] = e ? {selector: '(semantic) .power-card ' + k, count: 1, elements: [stOf(e)]}
+                             : {selector: '(semantic) .power-card ' + k, count: 0, elements: []};
+    }
+  }
+  anchors.inc_level_badge = powerRow && powerRow.badge ? powerRow.badge.rect : null;
+  anchors.inc_power_pair = powerRow && powerRow.pair ? powerRow.pair.rect : null;
+  anchors.inc_power_label = powerRow && powerRow.label ? powerRow.label.rect : null;
+  anchors.inc_power_value = powerRow && powerRow.value ? powerRow.value.rect : null;
+  anchors.global_xp_bar = globalXp.length === 1 ? globalXp[0].rect : null;
 
   const closeBtn = q('.mhead .close', modal);
   const skillSp = q('.mhead .skill-sp', modal);
@@ -531,8 +641,10 @@ SCREENS_MEASURE = r"""async (cfg) => {
     head_icon: headIcon ? {present: true, visible: vis(headIcon), loaded: headIcon.complete && headIcon.naturalWidth > 0, r: rect(headIcon)} : {present: false},
     anchors, counts, scrollables, interactive, exceptions, forbidden,
     forbidden_text: forbiddenText, texts, imgs, styles, rendered_assets: renderedAssets, nodes,
+    global_xp: globalXp, nav_global: navGlobal, modal_xp_like: modalXpLike, stat_lines: statLines, power_row: powerRow,
+    edge_raw_count: edgeRaw,
     doc: {sw: doc.scrollWidth, sh: doc.scrollHeight, cw: doc.clientWidth, ch: doc.clientHeight, scrollY: window.scrollY, iw: innerWidth, ih: innerHeight},
-    trees: {head: walk(head, 0), body: walk(body, 0), foot: walk(foot, 0)}
+    trees: {head: walk(head, 0), body: walk(body, 0), foot: foot ? walk(foot, 0) : null}
   };
 }
 """
@@ -557,6 +669,21 @@ SCREENS_ATLAS = r"""() => {
     if (m) out.push(m[1]);
   }
   return out;
+}"""
+
+# Title-screen probe (game candidates only): the global bottom XP bar must be hidden on Title.
+SCREENS_TITLE_PROBE = r"""() => {
+  const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e);
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const txt = e => (e.textContent || '').replace(/\s+/g, ' ').trim();
+  const modal = document.getElementById('modal');
+  const inModal = e => !!(modal && modal.contains(e));
+  const xpLike = [...document.querySelectorAll('body *')].filter(e => !inModal(e) && vis(e)
+    && txt(e).length <= 60 && /^EXP\s/.test(txt(e)) && /%\)\s*$/.test(txt(e)));
+  const bars = xpLike.filter(e => !xpLike.some(o => o !== e && o.contains(e)));
+  const title = document.getElementById('titleScreen');
+  return {title_visible: !!(title && vis(title)), visible_xp_bars: bars.length,
+    bars: bars.map(e => ({cls: (typeof e.className === 'string' ? e.className : '').slice(0, 60), text: txt(e).slice(0, 40)}))};
 }"""
 
 
@@ -593,13 +720,15 @@ def _screens_baseline_dir(args, lock):
     elif args.repo:
         d = Path(tempfile.mkdtemp(prefix="design-lock-baseline-"))
         for rel in files:
+            meta = files[rel]
+            ref = meta.get("ref", b["ref"]) if isinstance(meta, dict) else b["ref"]
             try:
-                data = git(args.repo, "show", b["ref"] + ":" + b["dir"] + "/" + rel)
+                data = git(args.repo, "show", ref + ":" + b["dir"] + "/" + rel)
             except Exception as exc:
-                raise ScreensNotTested("cannot read approved baseline from git %s: %s (%s)" % (b["ref"], rel, exc))
+                raise ScreensNotTested("cannot read approved baseline from git %s: %s (%s)" % (ref, rel, exc))
             (d / rel).parent.mkdir(parents=True, exist_ok=True)
             (d / rel).write_bytes(data)
-        source = "git:" + b["ref"]
+        source = "git:" + b["ref"] + ("+incremental:" + str(b.get("incremental", {}).get("ref")) if b.get("incremental") else "")
     else:
         raise ScreensNotTested("approved baseline source missing: pass --baseline-dir or --repo (git objects at %s)" % b["ref"])
     for rel, meta in files.items():
@@ -616,20 +745,23 @@ def _screens_baseline_dir(args, lock):
 
 def _screens_candidate(args, lock, baseline_dir):
     c = str(args.candidate)
+    base_entry = lock.get("baseline", {}).get("entry", "preview.html")
+    mock_names = [base_entry, "preview.html"]
     if c == "baseline":
-        return {"kind": "mockup", "source": "baseline", "dir": baseline_dir, "url": None}
+        return {"kind": "mockup", "source": "baseline", "dir": baseline_dir, "url": None, "entry": base_entry}
     if c.startswith("http://") or c.startswith("https://"):
         u = urlsplit(c)
-        kind = "mockup" if u.path.endswith("/preview.html") else "game"
-        return {"kind": kind, "source": c, "url": c, "dir": None}
+        hit = next((n for n in mock_names if u.path.endswith("/" + n)), None)
+        return {"kind": "mockup" if hit else "game", "source": c, "url": c, "dir": None, "entry": hit}
     p = Path(c)
     if not p.is_absolute():
         p = Path.cwd() / p
     if not p.exists():
         raise ScreensNotTested("candidate not found: " + c)
     if p.is_dir():
-        if (p / "preview.html").is_file():
-            return {"kind": "mockup", "source": str(p), "dir": p, "url": None}
+        hit = next((n for n in mock_names if (p / n).is_file()), None)
+        if hit:
+            return {"kind": "mockup", "source": str(p), "dir": p, "url": None, "entry": hit}
         entry = lock.get("candidate", {}).get("entry", "index.html")
         if not (p / entry).is_file():
             raise ScreensNotTested("candidate directory has no %s: %s" % (entry, p))
@@ -642,6 +774,14 @@ def _sig(node):
 
 
 def _screens_tree_diff(a, b, path, out):
+    if a is None and b is None:
+        return
+    if a is None:
+        out.append({"kind": "unapproved_extra_root", "path": path, "candidate": _sig(b)})
+        return
+    if b is None:
+        out.append({"kind": "missing_approved_root", "path": path, "baseline": _sig(a)})
+        return
     if a["t"] != b["t"] or a.get("c", "") != b.get("c", ""):
         out.append({"kind": "node_mismatch", "path": path, "baseline": _sig(a), "candidate": _sig(b)})
         return
@@ -675,7 +815,7 @@ def _screens_compare_anchors(base, cand, anchor_names, tol):
     for name in anchor_names:
         b = base.get(name)
         c = cand.get(name)
-        if isinstance(b, list) and b and isinstance(b[0], list):
+        if isinstance(b, list) and (not b or isinstance(b[0], list)):
             if not isinstance(c, list):
                 diffs.append({"anchor": name, "problem": "missing", "baseline": b, "candidate": c})
                 continue
@@ -693,8 +833,8 @@ def _screens_compare_anchors(base, cand, anchor_names, tol):
     return diffs
 
 
-def _screens_open_mockup(page, root, screen, timeout_ms=30000):
-    page.goto(root.rstrip("/") + "/preview.html#" + screen, wait_until="load", timeout=timeout_ms)
+def _screens_open_mockup(page, root, screen, entry="preview.html", timeout_ms=30000):
+    page.goto(root.rstrip("/") + "/" + entry + "#" + screen, wait_until="load", timeout=timeout_ms)
     page.wait_for_function("() => !!document.querySelector('.modal') && document.querySelectorAll('.tabs .tab').length === 3", timeout=timeout_ms)
     page.wait_for_timeout(400)
 
@@ -710,6 +850,13 @@ def _screens_enter_game(page, url, contract, timeout_ms=60000):
             page.wait_for_timeout(1200)
     except Exception:
         pass
+    # Probe the Title screen BEFORE entering: the global bottom XP bar must be hidden on Title.
+    title_probe = None
+    try:
+        page.wait_for_function("() => !!document.getElementById('titleScreen')", timeout=timeout_ms)
+        title_probe = page.evaluate(SCREENS_TITLE_PROBE)
+    except Exception:
+        title_probe = None
     try:
         page.wait_for_function("() => { const b = document.getElementById('titleStart'); if (!b) return false; const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && b.textContent.trim() === '모험 시작'; }", timeout=timeout_ms)
         page.click("#titleStart", timeout=10000)
@@ -741,6 +888,7 @@ def _screens_enter_game(page, url, contract, timeout_ms=60000):
     page.click(hero, timeout=10000)
     page.wait_for_function("() => { const m = document.getElementById('modal'); return !!(m && m.classList.contains('open') && m.querySelectorAll('.tabs .tab').length === 3); }", timeout=15000)
     page.wait_for_timeout(700)
+    return title_probe
 
 
 def _screens_goto_tab(page, contract, screen, timeout_ms=15000):
@@ -782,9 +930,13 @@ def _screens_scroll_behavior(page, screen_cfg, tol):
     res["before"] = {"scrollTop": b["st"], "scrollHeight": b["sh"], "clientHeight": b["ch"]}
     res["after"] = {"scrollTop": a["st"], "scrollHeight": a["sh"], "clientHeight": a["ch"]}
     res["scrolled"] = abs(a["st"] - b["st"]) > eps
-    res["pinned_unchanged"] = all(
-        before[k] is not None and after[k] is not None and all(abs(before[k][i] - after[k][i]) <= 0.5 for i in range(4))
-        for k in ("modal", "head", "foot"))
+
+    def _same(k):
+        if before[k] is None and after[k] is None:
+            return True  # e.g. the character modal footer is legitimately absent (c89592b9)
+        return before[k] is not None and after[k] is not None and all(abs(before[k][i] - after[k][i]) <= 0.5 for i in range(4))
+
+    res["pinned_unchanged"] = all(_same(k) for k in ("modal", "head", "foot"))
     res["body_scroll_unchanged"] = before["bodySt"] == after["bodySt"]
     res["window_scroll_unchanged"] = before["win"] == after["win"]
     return res
@@ -796,6 +948,7 @@ def _screens_measure(page, lock, screen):
         "exceptions": [x for x in lock.get("approved_exceptions", []) if x.get("screen") == screen],
         "variants": lock.get("data_variants", []),
         "ignored_classes": lock.get("ignored_classes", []),
+        "ignored_class_patterns": lock.get("ignored_class_patterns", []),
         "anchors": sc.get("anchors", []),
         "counts": sc.get("counts", []),
         "forbidden": lock.get("forbidden", {}).get(screen, []),
@@ -822,7 +975,7 @@ def _screens_fetch_assets(page, lock, cand, cand_root, screen, contract):
             continue
         out["skill_atlas"]["data_uri_hashes"].append({"bytes": len(raw), "sha256": sha(raw)})
     if cand["kind"] == "mockup":
-        _screens_open_mockup(page, cand_root, "jobs")
+        _screens_open_mockup(page, cand_root, "jobs", cand.get("entry") or lock["baseline"].get("entry", "preview.html"))
     else:
         _screens_goto_tab(page, contract, "jobs")
     for i, key in enumerate(lock["assets"]["promotion_art_order"]):
@@ -979,6 +1132,10 @@ def _screens_summarize_failures(rec):
             out.append("unapproved extra element %s in %s" % (d["candidate"], d["path"]))
         elif d["kind"] == "missing_candidate_node":
             out.append("missing approved element %s in %s" % (d["baseline"], d["path"]))
+        elif d["kind"] == "unapproved_extra_root":
+            out.append("unapproved extra element %s at root %s (approved has no such section)" % (d.get("candidate"), d["path"]))
+        elif d["kind"] == "missing_approved_root":
+            out.append("missing approved section %s at root %s" % (d.get("baseline"), d["path"]))
         else:
             out.append("structure mismatch at %s: approved=%s candidate=%s" % (d["path"], d["baseline"], d["candidate"]))
     for g in rec["geometry_diffs"]:
@@ -1008,6 +1165,29 @@ def _screens_summarize_failures(rec):
         out.append("rendered asset %s at %s: approved=%s candidate=%s" % (d.get("problem"), d.get("path"), d.get("baseline_hash") or d.get("baseline"), d.get("candidate_hash") or d.get("candidate")))
     for d in rec.get("node_mapping_diffs", [])[:30]:
         out.append("skill node %s: %s (approved=%s candidate=%s)" % (d.get("skill_id"), d.get("problem"), d.get("baseline_hash") or d.get("baseline") or d.get("baseline_name"), d.get("candidate_hash") or d.get("candidate") or d.get("candidate_name")))
+    inc_msgs = {
+        "global_xp_bar_single_visible": "global bottom XP bar: expected exactly 1 visible bar outside the modal, got %s" % (len(rec.get("global_xp_bar") or []),),
+        "global_xp_bar_geometry_matches_baseline": "global bottom XP bar geometry differs from approved c89592b9 baseline (%s)" % (rec.get("global_xp_bar_metrics") or rec.get("global_xp_bar")),
+        "global_xp_bar_height_matches_approval": "global bottom XP bar height is not the approved 12px (%s)" % ([b.get("height") for b in (rec.get("global_xp_bar") or [])],),
+        "global_xp_bar_format_matches_approval": "global bottom XP bar text is not 'EXP <cur> / <max> (<pct>%)' (" + repr([b.get("text") for b in (rec.get("global_xp_bar") or [])]) + ")",
+        "nav_geometry_matches_baseline": "bottom nav geometry differs from approved c89592b9 baseline (nav=%s)" % (rec.get("nav_global_rect"),),
+        "nav_height_matches_approval": "bottom nav height is not the approved 58px (%s)" % (rec.get("nav_global_rect"),),
+        "global_xp_bar_directly_below_nav_no_overlap": "global XP bar is not directly below the nav / overlaps / clipped (%s)" % (rec.get("global_xp_bar_metrics"),),
+        "global_xp_bar_inset_from_nav_matches_approval": "global XP bar is not inset 6px inside the nav edges (%s)" % (rec.get("global_xp_bar_metrics"),),
+        "global_xp_bar_hidden_on_title": "global XP bar is visible on the Title screen: %s" % (rec.get("title_xp_probe"),),
+        "character_modal_xp_bar_absent": "XP bar/element duplicated inside the character modal: %s" % (rec.get("modal_xp_like"),),
+        "character_footer_absent": "character modal still has a footer / 가방 열기 button",
+        "character_no_scroll": "character modal scrolls: %s" % (rec.get("candidate_scrollables"),),
+        "character_power_row_left_right_group_alignment": "Lv.N left / 전투력 right group alignment invalid: %s" % (rec.get("power_row"),),
+        "character_power_label_value_baseline_aligned": "전투력 label / value baseline alignment invalid: %s" % (rec.get("power_row") and [(rec["power_row"].get("label") or {}).get("baseline_y"), (rec["power_row"].get("value") or {}).get("baseline_y")],),
+        "character_stats_single_line_no_wrap": "stat label/value wraps or overflows: %s" % (rec.get("stat_lines"),),
+        "skill_node_kinds_match_baseline": "skill node kinds differ from approved baseline (30 nodes)",
+        "skills_passive_art_circular_clipped": "passive skill artwork lacks circular clipping (radius 50% / clip-path circle)",
+        "skills_active_awaken_art_not_circularly_clipped": "active/awaken skill artwork is wrongly circularly clipped",
+    }
+    for key, msg in inc_msgs.items():
+        if rec["checks"].get(key) is False:
+            out.append(msg)
     return out
 
 
@@ -1022,7 +1202,10 @@ def run_screens_gate(args, lock):
         "lock_version": lock.get("version"),
         "lock_sha256": sha(args.lock.read_bytes()),
         "verifier_sha256": sha(Path(__file__).read_bytes()),
-        "baseline": {"ref": lock["baseline"]["ref"], "dir": lock["baseline"]["dir"]},
+        "baseline": {"ref": lock["baseline"]["ref"], "dir": lock["baseline"]["dir"],
+                     "entry": lock["baseline"].get("entry", "preview.html"),
+                     "incremental_ref": (lock["baseline"].get("incremental") or {}).get("ref")},
+        "incremental_approval": lock.get("incremental_approval"),
         "scope": lock.get("scope"),
         "excluded": lock.get("excluded", ["map"]),
         "viewports": lock["viewports"],
@@ -1062,14 +1245,15 @@ def run_screens_gate(args, lock):
         cand_url = None
         if cand["kind"] == "mockup":
             if cand["url"]:
-                cand_root = cand["url"].rsplit("/preview.html", 1)[0]
+                entry_name = cand.get("entry") or lock["baseline"].get("entry", "preview.html")
+                cand_root = cand["url"].rsplit("/" + entry_name, 1)[0]
             elif Path(cand["dir"]) == Path(baseline_dir):
                 cand_root = base_root
             else:
                 c_srv, c_port = _screens_http_server(cand["dir"])
                 servers.append(c_srv)
                 cand_root = "http://127.0.0.1:%d" % c_port
-            report["candidate"]["url"] = cand_root + "/preview.html"
+            report["candidate"]["url"] = cand_root + "/" + (cand.get("entry") or lock["baseline"].get("entry", "preview.html"))
         else:
             if cand["url"]:
                 u = urlsplit(cand["url"])
@@ -1089,11 +1273,13 @@ def run_screens_gate(args, lock):
 
         contract = lock.get("candidate", {})
         exceptions_def = lock.get("approved_exceptions", [])
+        inc = lock.get("incremental_contract")
         screen_order = lock["screens_order"]
         viewport_results = []
         baseline_failures = []
         assets = None
         console_notes = {}
+        title_probes = {}
 
         with _sync_playwright() as p:
             chrome = args.chromium or os.environ.get("CHROMIUM_PATH")
@@ -1121,7 +1307,7 @@ def run_screens_gate(args, lock):
                         pb.on("pageerror", lambda e, errs=errs_b: errs.append("pageerror: " + str(e)))
                         pb.on("console", lambda m, errs=errs_b: errs.append(m.text) if m.type == "error" else None)
                         try:
-                            _screens_open_mockup(pb, base_root, screen)
+                            _screens_open_mockup(pb, base_root, screen, lock["baseline"].get("entry", "preview.html"))
                             base = _screens_measure(pb, lock, screen)
                             pb.screenshot(path=str(shot_dir / ("%s-%s-baseline.png" % (vp_tag, screen))))
                         except Exception as exc:
@@ -1143,9 +1329,11 @@ def run_screens_gate(args, lock):
                         pc.on("console", lambda m, errs=errs_c: errs.append(m.text) if m.type == "error" else None)
                         try:
                             if cand["kind"] == "mockup":
-                                _screens_open_mockup(pc, cand_root, screen)
+                                _screens_open_mockup(pc, cand_root, screen, cand.get("entry") or lock["baseline"].get("entry", "preview.html"))
                             else:
-                                _screens_enter_game(pc, cand_url, contract)
+                                tp = _screens_enter_game(pc, cand_url, contract)
+                                if tp is not None:
+                                    title_probes.setdefault((w, h), tp)
                                 _screens_goto_tab(pc, contract, screen)
                             candm = _screens_measure(pc, lock, screen)
                             pc.screenshot(path=str(shot_dir / ("%s-%s-candidate.png" % (vp_tag, screen))))
@@ -1357,6 +1545,88 @@ def run_screens_gate(args, lock):
                         if screen == "skills":
                             checks["skill_node_icon_mapping"] = (not rec["node_mapping_diffs"]
                                                                  and len(base.get("nodes", [])) == 30 and len(candm.get("nodes", [])) == 30)
+                        # 4e. incremental approval c89592b9 (approval record 344555ff): global bottom XP bar,
+                        # character power row / no duplicate XP / no footer / single-line stats,
+                        # circular clipping ONLY on passive skill artwork.
+                        rec["global_xp_bar"] = candm.get("global_xp") or []
+                        rec["nav_global_rect"] = candm.get("nav_global")
+                        rec["title_xp_probe"] = (title_probes.get((w, h)) if cand["kind"] == "game"
+                                                 else "NOT_APPLICABLE (approved mockup entry redirects #title to #character; title-hidden enforced on game candidates)")
+                        if inc:
+                            gp = inc.get("global_xp_bar", {})
+                            hpx = gp.get("height_px", 12); htol = gp.get("height_tolerance_px", 0.5)
+                            inset = gp.get("nav_inset_px", 6); itol = gp.get("inset_tolerance_px", 0.5)
+                            navh = gp.get("nav_height_px", 58); nhtol = gp.get("nav_height_tolerance_px", 0.5)
+                            maxgap = gp.get("max_gap_below_nav_px", 8)
+                            xp = candm.get("global_xp") or []
+                            base_xp = base.get("global_xp") or []
+                            bar = xp[0] if len(xp) == 1 else None
+                            base_bar = base_xp[0] if len(base_xp) == 1 else None
+                            nav_rect = candm.get("nav_global")
+                            base_nav_rect = base.get("nav_global")
+                            checks["global_xp_bar_single_visible"] = len(xp) == 1
+                            checks["global_xp_bar_geometry_matches_baseline"] = bool(bar and base_bar and not _screens_rect_cmp(base_bar["rect"], bar["rect"], tol))
+                            checks["global_xp_bar_height_matches_approval"] = bool(bar and abs(bar["height"] - hpx) <= htol)
+                            checks["global_xp_bar_format_matches_approval"] = bool(bar and re.match(gp.get("text_regex", r"^EXP\s+[\d,]+\s*/\s*[\d,]+\s*\(\d+%\)$"), bar["text"] or ""))
+                            checks["nav_geometry_matches_baseline"] = bool(nav_rect and base_nav_rect and not _screens_rect_cmp(base_nav_rect, nav_rect, tol))
+                            checks["nav_height_matches_approval"] = bool(nav_rect and abs(nav_rect[3] - navh) <= nhtol)
+                            if bar and nav_rect:
+                                nb = nav_rect[1] + nav_rect[3]; nr = nav_rect[0] + nav_rect[2]
+                                gap = bar["rect"][1] - nb
+                                checks["global_xp_bar_directly_below_nav_no_overlap"] = bool(
+                                    -htol <= gap <= maxgap and bar["rect"][1] >= nb - htol
+                                    and bar["rect"][1] + bar["rect"][3] <= candm["doc"]["ih"] + htol)
+                                checks["global_xp_bar_inset_from_nav_matches_approval"] = bool(
+                                    abs(bar["rect"][0] - (nav_rect[0] + inset)) <= itol
+                                    and abs((bar["rect"][0] + bar["rect"][2]) - (nr - inset)) <= itol)
+                                rec["global_xp_bar_metrics"] = {"bar": bar["rect"], "nav": nav_rect,
+                                    "gap_nav_bottom_to_bar_top": round(gap, 2),
+                                    "left_inset": round(bar["rect"][0] - nav_rect[0], 2),
+                                    "right_inset": round(nr - (bar["rect"][0] + bar["rect"][2]), 2),
+                                    "bar_text": bar.get("text"), "bar_role": bar.get("role"), "bar_aria": bar.get("aria")}
+                            else:
+                                checks["global_xp_bar_directly_below_nav_no_overlap"] = False
+                                checks["global_xp_bar_inset_from_nav_matches_approval"] = False
+                            if cand["kind"] == "game" and screen == screen_order[0]:
+                                tp = title_probes.get((w, h))
+                                checks["global_xp_bar_hidden_on_title"] = bool(tp and tp.get("visible_xp_bars") == 0 and tp.get("title_visible") is not False)
+                            if screen == "character":
+                                ch = inc.get("character", {})
+                                rec["modal_xp_like"] = candm.get("modal_xp_like")
+                                checks["character_modal_xp_bar_absent"] = len(candm.get("modal_xp_like") or []) == 0
+                                checks["character_footer_absent"] = bool((candm.get("foot") or {}).get("visible") is False
+                                                                         and not candm.get("foot_btns")
+                                                                         and candm["anchors"].get("foot") is None)
+                                checks["character_no_scroll"] = candm["scrollables"] == []
+                                pr = candm.get("power_row") or {}
+                                b_, p_, l_, v_ = pr.get("badge"), pr.get("pair"), pr.get("label"), pr.get("value")
+                                cr = pr.get("card_rect")
+                                align_ok = bool(cr and b_ and p_ and l_ and v_
+                                    and abs(b_["rect"][0] - (cr[0] + pr.get("card_padding_left", 0))) <= 1.5
+                                    and abs((p_["rect"][0] + p_["rect"][2]) - (cr[0] + cr[2] - pr.get("card_padding_right", 0))) <= 1.5
+                                    and b_["rect"][0] + b_["rect"][2] <= p_["rect"][0] + 0.5
+                                    and l_["text"] == ch.get("power_label", "전투력")
+                                    and bool(re.match(ch.get("level_regex", r"^Lv\.\d+$"), b_["text"] or ""))
+                                    and bool(re.match(r"^[\d,]+$", v_["text"] or "")))
+                                checks["character_power_row_left_right_group_alignment"] = align_ok
+                                checks["character_power_label_value_baseline_aligned"] = bool(
+                                    l_ and v_ and abs((l_.get("baseline_y") or 0) - (v_.get("baseline_y") or 0)) <= ch.get("baseline_tolerance_px", 1.5))
+                                sl = candm.get("stat_lines") or []
+                                checks["character_stats_single_line_no_wrap"] = bool(
+                                    len(sl) == 6 and all(s["sw"] <= s["cw"] + tol["scroll_eps"] and s["label_rects"] == 1 and s["value_rects"] == 1 for s in sl))
+                                rec["power_row"] = pr
+                                rec["stat_lines"] = sl
+                            if screen == "skills":
+                                bn_, cn_ = base.get("nodes", []), candm.get("nodes", [])
+                                pass_b = [n for n in bn_ if "passive" in (n.get("kind") or "")]
+                                pass_c = [n for n in cn_ if "passive" in (n.get("kind") or "")]
+                                other_c = [n for n in cn_ if "passive" not in (n.get("kind") or "")]
+                                checks["skill_node_kinds_match_baseline"] = ([n.get("kind") for n in bn_] == [n.get("kind") for n in cn_] and len(cn_) == 30)
+                                checks["skills_passive_art_circular_clipped"] = bool(len(pass_c) == len(pass_b) > 0 and all(n.get("art_circular_clip") for n in pass_c))
+                                checks["skills_active_awaken_art_not_circularly_clipped"] = bool(len(other_c) == len(bn_) - len(pass_b) and all(not n.get("art_circular_clip") for n in other_c))
+                                rec["skill_clip"] = [{"id": n.get("id"), "name": n.get("name"), "kind": n.get("kind"),
+                                                      "circular_clip": n.get("art_circular_clip"), "clipPath": n.get("clipPath"),
+                                                      "borderRadius": n.get("borderRadius")} for n in cn_]
                         # 6. real game data differences are recorded, never a failure
                         rec["data_diffs"] = _screens_text_compare(base["texts"], candm["texts"]) + variant_diffs
                         rec["baseline_console_errors"] = base.get("console_errors", [])
@@ -1367,6 +1637,8 @@ def run_screens_gate(args, lock):
                         rec["candidate_anchors"] = candm["anchors"]
                         rec["baseline_counts"] = base["counts"]
                         rec["candidate_counts"] = candm["counts"]
+                        rec["baseline_edge_raw_count"] = base.get("edge_raw_count")
+                        rec["candidate_edge_raw_count"] = candm.get("edge_raw_count")
 
                         # 5. runtime asset hashes: captured once at the first viewport, right after the skills screen
                         if assets is None and [w, h] == lock["viewports"][0] and screen == screen_order[-1]:
@@ -1445,6 +1717,7 @@ def run_screens_gate(args, lock):
         report["not_tested_reason"] = str(exc)
         return finish("NOT_TESTED", [str(exc)])
     except Exception as exc:
+        import traceback; traceback.print_exc()
         report["not_tested_reason"] = "unexpected error: %s: %s" % (type(exc).__name__, exc)
         return finish("NOT_TESTED", [report["not_tested_reason"]])
     finally:
