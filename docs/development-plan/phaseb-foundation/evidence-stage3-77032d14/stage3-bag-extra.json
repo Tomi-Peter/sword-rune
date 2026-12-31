@@ -1,0 +1,85 @@
+{
+ "menu_open_cell_tap": {
+  "fmenu": false,
+  "sheetOpen": false,
+  "cells": 109
+ },
+ "t4_detail": {
+  "title": "폭풍 검 +2",
+  "refineBtn": "옵션 재련 (골드 2,000,000·정수 800)",
+  "btns": [
+   "강화 · 부족",
+   "장착",
+   "분해 (+132)"
+  ]
+ },
+ "emptyFilter": {
+  "cells": 0,
+  "emptyMsg": "해당 종류의 장비가 없다.몬스터를 처치하면 장비를 얻을 수 있다."
+ },
+ "otherMenus": {
+  "challenge": {
+   "modalOpen": true,
+   "title": "도전",
+   "footHidden": true,
+   "chipHidden": true,
+   "mheadDisp": "flex",
+   "bagModal": false,
+   "closeHit": true
+  },
+  "hero": {
+   "modalOpen": true,
+   "title": "토미 · 검사",
+   "footHidden": true,
+   "chipHidden": true,
+   "mheadDisp": "flex",
+   "bagModal": false,
+   "closeHit": true
+  },
+  "party": {
+   "modalOpen": true,
+   "title": "동료 · 파티",
+   "footHidden": true,
+   "chipHidden": true,
+   "mheadDisp": "flex",
+   "bagModal": false,
+   "closeHit": true
+  },
+  "quest": {
+   "modalOpen": true,
+   "title": "퀘스트",
+   "footHidden": true,
+   "chipHidden": true,
+   "mheadDisp": "flex",
+   "bagModal": false,
+   "closeHit": true
+  },
+  "settings": {
+   "modalOpen": true,
+   "title": "설정",
+   "footHidden": true,
+   "chipHidden": true,
+   "mheadDisp": "flex",
+   "bagModal": false,
+   "closeHit": true
+  }
+ },
+ "bagAgain": {
+  "footHidden": false,
+  "chipHidden": false,
+  "btns": 3,
+  "cls": "modal open bag-modal"
+ },
+ "closed": {
+  "modal": "none",
+  "footHidden": false,
+  "sheet": false
+ },
+ "errors320": [],
+ "landscape_menu_outside_footer_click": {
+  "fmenu": false,
+  "modalOpen": true,
+  "dialog": false,
+  "toast": "마을의 리아에게 가보자"
+ }
+}
