@@ -81,7 +81,7 @@ READ = '''() => { const s=window.__game.scene;
     profileInfo:byId('profileInfo'),
     bars:[...document.querySelectorAll('#profileInfo .bar')].map(R),
     region:byId('regionLabel'), minimap:byId('minimap'),
-    auto:byId('autoHuntHud'), speed:byId('speedBtn'), flee:byId('fleeBtn'),
+    auto:byId('autoHuntHud'), speed:byId('battleSpeedBtn'), flee:byId('fleeBtn'),
     battleLeft:byId('battleLeft'), battleBtns:byId('battleBtns'),
     skills, atb, foes, atbNext:byId('atbNext'),
     overflow:document.documentElement.scrollWidth-innerWidth,
@@ -190,8 +190,8 @@ with sync_playwright() as pw:
       s.autoBattle=true; s.battleSpeed=1; s.acting=false; s.save.hp=Math.max(1,s.stats().maxHp*0.4);
       s.cooldowns={}; s.refreshBattleUi(); }''')
     before=page.evaluate(READ)
-    page.tap('#speedBtn'); page.wait_for_timeout(300)
-    page.tap('#speedBtn'); page.wait_for_timeout(300)
+    page.tap('#battleSpeedBtn'); page.wait_for_timeout(300)
+    page.tap('#battleSpeedBtn'); page.wait_for_timeout(300)
     mid=page.evaluate(READ)
     check('touch speed 1x->3x', before['battleSpeed']==1 and mid['battleSpeed']==3,
           f"{before['battleSpeed']}->{mid['battleSpeed']}")

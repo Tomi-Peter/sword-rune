@@ -2,7 +2,7 @@ import asyncio, functools, http.server, json, os, threading
 from playwright.async_api import async_playwright
 OUT=os.path.join(os.path.dirname(__file__),'qa'); ROOT=os.path.join(os.path.dirname(__file__),'..','deploy')
 MEASURE="""()=>{const ids=['profile','power','heroName','atbWrap','atbLabel','topRight','goldPill','minimap',
- 'regionLabel','autoHuntHud','battleLeft','speedBtn','fleeBtn','battleBtns','questChip','nav','toast','fpsMeter','interactBtn'];
+ 'regionLabel','autoHuntHud','battleLeft','battleSpeedBtn','fleeBtn','battleBtns','questChip','nav','toast','fpsMeter','interactBtn'];
  const out={};
  for(const id of ids){const e=document.getElementById(id);if(!e){out[id]=null;continue}
   const b=e.getBoundingClientRect(),cs=getComputedStyle(e);

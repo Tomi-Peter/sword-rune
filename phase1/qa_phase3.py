@@ -13,8 +13,8 @@ async def battle(page, x, y, shot=None):
     await page.evaluate(f'window.__game.teleport({x},{y})')
     await page.wait_for_function('window.__game.state().inBattle===true', timeout=20000)
     for _ in range(3):
-        if 'x3' in await page.evaluate("document.getElementById('speedBtn').textContent"): break
-        await page.click('#speedBtn')
+        if '×3' in await page.evaluate("document.getElementById('battleSpeedBtn').textContent"): break
+        await page.click('#battleSpeedBtn')
     await page.wait_for_timeout(650)
     if shot: await page.screenshot(path=f'{OUT}/{shot}')
     await wait_modal(page)
@@ -111,8 +111,8 @@ async def main():
         await page.evaluate('window.__game.startDungeon()')
         await page.wait_for_function('window.__game.state().inBattle===true', timeout=20000)
         for _ in range(3):
-            if 'x3' in await page.evaluate("document.getElementById('speedBtn').textContent"): break
-            await page.click('#speedBtn')
+            if '×3' in await page.evaluate("document.getElementById('battleSpeedBtn').textContent"): break
+            await page.click('#battleSpeedBtn')
         await page.wait_for_timeout(650)
         await page.screenshot(path=f'{OUT}/p3-13-dungeon-wave1.png')
         for wave in (1, 2):
@@ -121,10 +121,10 @@ async def main():
             await page.click('#nextWaveBtn')
             await page.wait_for_function('window.__game.state().inBattle===true', timeout=20000)
             # speed persists across waves in scene state; ensure x3 label
-            label = await page.evaluate("document.getElementById('speedBtn').textContent")
+            label = await page.evaluate("document.getElementById('battleSpeedBtn').textContent")
             for _ in range(3):
-                if 'x3' in await page.evaluate("document.getElementById('speedBtn').textContent"): break
-                await page.click('#speedBtn')
+                if '×3' in await page.evaluate("document.getElementById('battleSpeedBtn').textContent"): break
+                await page.click('#battleSpeedBtn')
             await page.wait_for_timeout(1200)
             if wave == 2:
                 await page.screenshot(path=f'{OUT}/p3-14-dungeon-final.png')

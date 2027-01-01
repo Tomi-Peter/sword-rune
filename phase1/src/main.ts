@@ -34,6 +34,7 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, regionById, regionAtY,
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
+import { normalizeBattleSpeed, nextBattleSpeed, scaleBattleMs, BattleSpeed } from './battleSpeed';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
@@ -348,6 +349,8 @@ interface SaveState {
   chestOpened: boolean; lighthouseLit: boolean; sound: boolean;
   quality: 'auto' | 'high' | 'low'; shakeFx: boolean; showFps: boolean;
   idleSince: number; lastSeen: number; autoHunt: boolean; autoBattle?: boolean;
+  // Stage 12: battle / auto-hunt speed preference (legacy saves default ×1).
+  battleSpeed: BattleSpeed;
   pendingOfflineHunt?: PendingOfflineHunt | null;
   lastHuntRegion?: string;
   bossFails?: Record<string, { count: number; level: number }>;
@@ -405,7 +408,7 @@ const freshSave = (): SaveState => ({
     somi: { recruited: false, deployed: false, plus: 0, hp: 9999 },
   },
   chestOpened: false, lighthouseLit: false, sound: true, quality: 'auto', shakeFx: true, showFps: false,
-  idleSince: Date.now(), lastSeen: Date.now(), autoHunt: false, autoBattle: true, pendingOfflineHunt: null,
+  idleSince: Date.now(), lastSeen: Date.now(), autoHunt: false, autoBattle: true, battleSpeed: 1, pendingOfflineHunt: null,
   clearedBosses: {}, visitedRegions: ['meadow'], counters: {}, claimedQuests: [],
   dailyDate: dailyKey(), openedChests: [], foundEvents: [], dungeonClears: 0,
   dungeonBestFloor: 0, dungeonUnlockedDiff: 0, endlessBest: 0, companionMode: 'balanced',
@@ -476,6 +479,7 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   s.milestonesClaimed = Array.isArray(raw.milestonesClaimed) ? raw.milestonesClaimed : [];
   s.spExchanged = Math.max(0, Math.floor(raw.spExchanged ?? 0));
   s.autoBattle = raw.autoBattle ?? true;
+  s.battleSpeed = normalizeBattleSpeed(raw.battleSpeed);
   s.level = Math.min(MAX_LEVEL, Math.max(1, Math.floor(s.level || 1)));
   { const lv = gainExp(s.level, 0, s.exp); s.level = lv.level; s.exp = lv.exp; s.gold += lv.overflowGold; }
   s.dailyDate = raw.dailyDate ?? dailyKey();
@@ -798,7 +802,36 @@ class GameScene extends Phaser.Scene {
   heroName: NamePlate | null = null;
   fieldUiTimer = 0;
   fadedDecor: Phaser.GameObjects.Image[] = [];
-  battleSpeed = 1;
+  // Stage 12: saved preference ×1/×2/×3; tutorial cutscenes keep ×1 pacing
+  // without overwriting the saved preference. `battleSpeed` is the in-battle
+  // pacing scale (1 outside battle or during the tutorial).
+  savedBattleSpeed(): BattleSpeed { return normalizeBattleSpeed(this.save?.battleSpeed); }
+  effectiveBattleSpeed(): BattleSpeed { return this.tutActive() ? 1 : this.savedBattleSpeed(); }
+  get battleSpeed(): BattleSpeed { return this.inBattle ? this.effectiveBattleSpeed() : 1; }
+  set battleSpeed(v: BattleSpeed) { this.save.battleSpeed = normalizeBattleSpeed(v); this.syncBattleSpeedHud(); this.applyBattlePacing(); }
+  applyBattlePacing(): void {
+    if (this.hitStopTimer !== null) return; // hitStop restores the current scale itself
+    const s = this.inBattle ? this.effectiveBattleSpeed() : 1;
+    this.tweens.timeScale = s; this.time.timeScale = s; this.anims.globalTimeScale = s;
+  }
+  syncBattleSpeedHud(): void {
+    const b = document.getElementById('battleSpeedBtn');
+    if (!b) return;
+    const shown = this.effectiveBattleSpeed();
+    const tut = this.tutActive();
+    b.setAttribute('data-speed', String(shown));
+    b.setAttribute('aria-label', `전투 배속 ×${shown}${tut ? ' (튜토리얼 중 기본 속도)' : ''}`);
+    const st = b.querySelector('.hud-speed-state');
+    if (st) st.textContent = `×${shown}`;
+  }
+  cycleBattleSpeed(): void {
+    const next = nextBattleSpeed(this.savedBattleSpeed());
+    this.save.battleSpeed = next;
+    this.persist();
+    this.syncBattleSpeedHud();
+    this.applyBattlePacing();
+    this.toast(`전투 배속 ×${next}`);
+  }
   battlePoi: Poi | null = null;
   dungeonWave = -1; dungeonDiff = 0; dungeonEndless = false;
   battleCtx: { kind: 'field' | 'tower' | 'rush' | 'bountyDaily' | 'bountyWeekly' | 'raid';
@@ -1744,11 +1777,13 @@ class GameScene extends Phaser.Scene {
   }
   hitStop(ms: number): void {
     if (this.effectiveQuality === 'low' || ms <= 0) return;
-    this.tweens.timeScale = 0.06; this.time.timeScale = 0.06;
+    const scale = this.inBattle ? this.effectiveBattleSpeed() : 1;
+    this.tweens.timeScale = 0.06 * scale; this.time.timeScale = 0.06 * scale; this.anims.globalTimeScale = 0.06 * scale;
     if (this.hitStopTimer !== null) window.clearTimeout(this.hitStopTimer);
     this.hitStopTimer = window.setTimeout(() => {
-      this.tweens.timeScale = 1; this.time.timeScale = 1; this.hitStopTimer = null;
-    }, ms);
+      const s = this.inBattle ? this.effectiveBattleSpeed() : 1;
+      this.tweens.timeScale = s; this.time.timeScale = s; this.anims.globalTimeScale = s; this.hitStopTimer = null;
+    }, scaleBattleMs(ms, scale));
   }
   shakeFx(duration: number, intensity: number): void {
     if (!this.save.shakeFx) return;
@@ -1758,7 +1793,7 @@ class GameScene extends Phaser.Scene {
     const orb = this.add.circle(x1, y1, 9, color, 0.95).setDepth(5960);
     const glow = this.add.circle(x1, y1, 17, color, 0.3).setDepth(5959);
     return new Promise(resolve => {
-      this.tweens.add({ targets: [orb, glow], x: x2, y: y2, duration: 230 / this.battleSpeed,
+      this.tweens.add({ targets: [orb, glow], x: x2, y: y2, duration: 230,
         ease: 'Quad.easeIn',
         onUpdate: () => { if (this.effectiveQuality === 'high' && Math.random() < 0.7) this.burst(orb.x, orb.y, color, 1, 22, 260); },
         onComplete: () => { orb.destroy(); glow.destroy(); this.burst(x2, y2, color, 16, 120); resolve(); } });
@@ -3133,6 +3168,7 @@ class GameScene extends Phaser.Scene {
       b.setAttribute('aria-pressed', String(on));
       b.setAttribute('aria-label', `자동사냥 ${on ? 'ON' : 'OFF'}`);
     }
+    this.syncBattleSpeedHud();
   }
   toggleAutoHunt(): void {
     // B-01: auto-hunt (field) and battle auto are separate; turning
@@ -3154,6 +3190,7 @@ class GameScene extends Phaser.Scene {
   // result waits instead of covering an open menu or a new battle.
   scheduleResult(delayMs: number, show: () => void): void {
     const token = ++this.resultToken;
+    const delay = scaleBattleMs(delayMs, this.effectiveBattleSpeed());
     window.setTimeout(() => {
       if (token !== this.resultToken) return; // superseded by newer state
       if (this.inBattle || this.modalOpen() || this.menuPopOpen()) {
@@ -3162,7 +3199,7 @@ class GameScene extends Phaser.Scene {
         return;
       }
       show();
-    }, delayMs);
+    }, delay);
   }
   invalidatePendingResult(): void {
     this.resultToken++;
@@ -3656,9 +3693,10 @@ class GameScene extends Phaser.Scene {
       if (target) { this.questMove = true; this.interactWait = false; this.moveTarget = { x: target.x, y: target.y + 70 }; this.toast('목표로 이동 중 · 다시 누르면 취소'); }
     };
     ($('interactLabel') as HTMLButtonElement).onclick = () => { if (this.tutActive()) return; this.interactWait = false; this.questMove = false; if (this.nearPoi) this.interact(this.nearPoi); };
-    ($('speedBtn') as HTMLButtonElement).onclick = (e) => {
-      this.battleSpeed = this.battleSpeed === 1 ? 2 : this.battleSpeed === 2 ? 3 : 1;
-      (e.target as HTMLButtonElement).textContent = `배속 x${this.battleSpeed}`;
+    ($('battleSpeedBtn') as HTMLButtonElement).onclick = () => {
+      sfx.ensure();
+      if (this.tutActive()) { this.toast('튜토리얼 중에는 배속을 바꿀 수 없어요'); return; }
+      this.cycleBattleSpeed();
     };
     ($('fleeBtn') as HTMLButtonElement).onclick = () => this.tryFlee();
     this.rebuildSkillButtons();
@@ -6562,6 +6600,7 @@ class GameScene extends Phaser.Scene {
       }
     }
     this.persist(); this.refreshHud(); this.syncAutoHuntHud(); this.refreshFollowers();
+    this.applyBattlePacing();
     document.body.classList.remove('cutscene-on', 'ko-dialogue-on', 'dialogue-on');
     this.syncTutorialUi();
     this.toast('튜토리얼 완료! 이제 자유롭게 모험할 수 있어요');
@@ -6586,6 +6625,7 @@ class GameScene extends Phaser.Scene {
       }
     }
     this.persist(); this.refreshHud(); this.refreshFollowers(); this.syncAutoHuntHud(); this.rebuildSkillButtons();
+    this.applyBattlePacing();
     document.body.classList.remove('cutscene-on', 'ko-dialogue-on', 'dialogue-on');
     this.syncTutorialUi();
     this.toast(paid ? '튜토리얼을 건너뛰었습니다 · 보상이 지급됐어요' : '튜토리얼을 건너뛰었습니다');
@@ -6832,6 +6872,7 @@ class GameScene extends Phaser.Scene {
     if (battleAffixes.length) def = applyAffixes(def, battleAffixes);
     this.heroDotStacks = 0; this.heroDefBreak = 0; this.heroDefBreakTurns = 0;
     this.inBattle = true; this.battlePoi = poi; this.battleId++;
+    this.applyBattlePacing(); this.syncBattleSpeedHud();
     { const t = document.getElementById('toast'); if (t) t.style.display = 'none'; window.clearTimeout(this.toastTimer); } // F-08 no stale arrival toast in battle
     document.body.classList.add('battle');
     // foreground trees/rocks near the arena must not cover fighters/nameplates
@@ -7438,7 +7479,7 @@ class GameScene extends Phaser.Scene {
             .setFlipX(this.heroSprite.flipX).setAlpha(0.4).setDepth(4990).setTint(0x7ae8ff);
           this.tweens.add({ targets: ghost, alpha: 0, duration: 300, onComplete: () => ghost.destroy() });
         }
-        await this.tweenP({ targets: this.hero, x: homeX + (tx - homeX) * 0.55, y: homeY + (ty - homeY) * 0.55, duration: 170 / this.battleSpeed, ease: 'Quad.easeOut' });
+        await this.tweenP({ targets: this.hero, x: homeX + (tx - homeX) * 0.55, y: homeY + (ty - homeY) * 0.55, duration: 170, ease: 'Quad.easeOut' });
       }
       if (id !== this.battleId) return;
       if (sk) { this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown; sfx.skill(); } else sfx.hit();
@@ -7462,7 +7503,7 @@ class GameScene extends Phaser.Scene {
         this.time.delayedCall(90, () => foe.sprite.clearTint());
       }
       this.shakeFx(90, 0.0025);
-      await this.tweenP({ targets: this.hero, x: homeX, y: homeY, duration: 200 / this.battleSpeed, ease: 'Quad.easeInOut' });
+      await this.tweenP({ targets: this.hero, x: homeX, y: homeY, duration: 200, ease: 'Quad.easeInOut' });
     }
     this.save.mp = Math.min(s.maxMp, this.save.mp + 1.5);
     if (id === this.battleId && this.inBattle) { this.heroAnimState = ''; this.heroAnim('idle'); }
@@ -7629,7 +7670,7 @@ class GameScene extends Phaser.Scene {
     if (ally.id === 'kai' || ally.id === 'ria') {
       await this.projectile(ally.homeX, ally.homeY - 52, tx, ty - 48, ally.id === 'kai' ? 0xc79aff : 0x8dff9a);
     } else {
-      await this.tweenP({ targets: ally.sprite, x: ally.homeX + (tx - ally.homeX) * 0.5, y: ally.homeY + (ty - ally.homeY) * 0.5, duration: 160 / this.battleSpeed, ease: 'Quad.easeOut' });
+      await this.tweenP({ targets: ally.sprite, x: ally.homeX + (tx - ally.homeX) * 0.5, y: ally.homeY + (ty - ally.homeY) * 0.5, duration: 160, ease: 'Quad.easeOut' });
     }
     if (id !== this.battleId) return;
     sfx.hit();
@@ -7644,7 +7685,7 @@ class GameScene extends Phaser.Scene {
       foe.sprite.setTintFill(0xffffff);
       this.time.delayedCall(90, () => foe.sprite.clearTint());
     }
-    await this.tweenP({ targets: ally.sprite, x: ally.homeX, y: ally.homeY, duration: 190 / this.battleSpeed, ease: 'Quad.easeInOut' });
+    await this.tweenP({ targets: ally.sprite, x: ally.homeX, y: ally.homeY, duration: 190, ease: 'Quad.easeInOut' });
     if (!ally.dead) this.playChar(ally.sprite, 'idle', false);
     this.acting = false;
     this.refreshBattleUi();
@@ -7689,7 +7730,7 @@ class GameScene extends Phaser.Scene {
       const warn = this.add.circle(this.hero.x, this.hero.y - 10, 78, 0xe23b2e, 0.28).setDepth(4950)
         .setStrokeStyle(3, 0xe23b2e, 0.9);
       this.toast(`${foe.def.name}의 ${foe.def.pattern ?? '강타'} 예고!`);
-      await this.tweenP({ targets: warn, alpha: 0.55, duration: 550 / this.battleSpeed, yoyo: true });
+      await this.tweenP({ targets: warn, alpha: 0.55, duration: 550, yoyo: true });
       warn.destroy();
       if (id !== this.battleId || foe.dead) { this.acting = false; return; }
     }
@@ -7701,7 +7742,7 @@ class GameScene extends Phaser.Scene {
     const hx = targetAlly ? targetAlly.homeX : this.hero.x;
     const hy = targetAlly ? targetAlly.homeY : this.hero.y;
     this.playChar(foe.sprite, 'attack', false);
-    await this.tweenP({ targets: foe.sprite, x: foe.homeX + (hx - foe.homeX) * 0.5, y: foe.homeY + (hy - foe.homeY) * 0.5, duration: 180 / this.battleSpeed, ease: 'Quad.easeOut' });
+    await this.tweenP({ targets: foe.sprite, x: foe.homeX + (hx - foe.homeX) * 0.5, y: foe.homeY + (hy - foe.homeY) * 0.5, duration: 180, ease: 'Quad.easeOut' });
     if (id !== this.battleId) return;
     // dodge: hero class-based, allies flat
     const dodgeChance = targetAlly ? 0.08
@@ -7712,7 +7753,7 @@ class GameScene extends Phaser.Scene {
       if (targetAlly) this.playChar(targetAlly.sprite, 'dodge', false);
       else { this.heroAnimState = ''; this.heroAnim('dodge'); }
       sfx.tone(880, 0.12, 'sine', 0.06, 240);
-      await this.tweenP({ targets: foe.sprite, x: foe.homeX, y: foe.homeY, duration: 210 / this.battleSpeed, ease: 'Quad.easeInOut' });
+      await this.tweenP({ targets: foe.sprite, x: foe.homeX, y: foe.homeY, duration: 210, ease: 'Quad.easeInOut' });
       if (!foe.dead) this.playChar(foe.sprite, 'idle', false);
       if (targetAlly && !targetAlly.dead) this.playChar(targetAlly.sprite, 'idle', false);
       if (!targetAlly) { this.heroAnimState = ''; this.heroAnim('idle'); }
@@ -7757,7 +7798,7 @@ class GameScene extends Phaser.Scene {
     }
     this.shakeFx(bigAttack ? 220 : 110, bigAttack ? 0.007 : 0.0035);
     if (bigAttack) { this.hitStop(70); this.shockwave(hx, hy - 30, 0xff7a6b, 110); }
-    await this.tweenP({ targets: foe.sprite, x: foe.homeX, y: foe.homeY, duration: 210 / this.battleSpeed, ease: 'Quad.easeInOut' });
+    await this.tweenP({ targets: foe.sprite, x: foe.homeX, y: foe.homeY, duration: 210, ease: 'Quad.easeInOut' });
     if (!foe.dead) this.playChar(foe.sprite, 'idle', false);
     if (targetAlly && !targetAlly.dead) this.playChar(targetAlly.sprite, 'idle', false);
     if (!targetAlly && this.save.hp > 0) { this.heroAnimState = ''; this.heroAnim('idle'); }
@@ -7767,6 +7808,9 @@ class GameScene extends Phaser.Scene {
   }
   endBattleCleanup(): void {
     this.battleId++;
+    // Stage 12: never leak the battle pacing accelerator into field/UI timers.
+    if (this.hitStopTimer !== null) { window.clearTimeout(this.hitStopTimer); this.hitStopTimer = null; }
+    this.tweens.timeScale = 1; this.time.timeScale = 1; this.anims.globalTimeScale = 1;
     for (const pp of this.pois) if (pp.alive) { pp.sprite.setVisible(true); pp.label.setVisible(true); pp.shadow?.setVisible(true); }
     for (const f of this.foes) {
       f.sprite.destroy(); f.bar.destroy(); f.name.destroy();
@@ -7839,7 +7883,7 @@ class GameScene extends Phaser.Scene {
     if (poi.elite || ctx.affixes?.length || (waveIndex >= 0 && DUNGEON_WAVES[waveIndex % DUNGEON_WAVES.length].elite)) { this.addCounter('eliteKills', defs.length); this.addCounter(`elite_${regionId}`, defs.length); }
     if (waveIndex < 0 && ctx.kind === 'field') {
       poi.alive = false; poi.sprite.setVisible(false); poi.label.setVisible(false); poi.shadow?.setVisible(false);
-      poi.respawnAt = poi.kind === 'boss' ? Infinity : this.time.now + 12000; // r86 fast respawn
+      poi.respawnAt = poi.kind === 'boss' ? Infinity : this.time.now + scaleBattleMs(12000, this.effectiveBattleSpeed()); // r86 fast respawn
     }
     if (this.save.quest === 'hunt' && poi.kind === 'monster' && regionId === 'meadow') {
       this.save.hunt += defs.length;
@@ -7920,7 +7964,7 @@ class GameScene extends Phaser.Scene {
     this.heroAnimState = ''; this.heroAnim('victory');
     this.burst(this.hero.x, this.hero.y - 70, 0xffd93d, 26, 170, 700);
     this.burst(this.hero.x, this.hero.y - 70, 0x7ae8ff, 18, 140, 700);
-    { const bid = this.battleId; window.setTimeout(() => { if (!this.inBattle && bid === this.battleId) { this.heroAnimState = ''; this.heroAnim('idle'); } }, 1400); }
+    { const bid = this.battleId; window.setTimeout(() => { if (!this.inBattle && bid === this.battleId) { this.heroAnimState = ''; this.heroAnim('idle'); } }, scaleBattleMs(1400, this.effectiveBattleSpeed())); }
     sfx.coin(); if (leveled) { sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d); }
     const rewardText = `경험치 +${drop.exp} · 골드 +${drop.gold}${itemText}${leveled ? `<br><b>레벨 업! Lv.${this.save.level}</b> 체력·마나 회복` : ''}`;
     const rewardHtml = `<div class="rewardGrid"><div>경험치<b>+${drop.exp}</b></div><div>골드<b>+${drop.gold}</b></div><div>룬 정수<b>+${essenceGain}</b></div></div>`
@@ -7977,7 +8021,7 @@ class GameScene extends Phaser.Scene {
             window.setTimeout(() => {
               if (token !== this.resultToken || this.inBattle || this.modalOpen()) return;
               this.dungeonWave = waveIndex + 1; this.startBattle(poi);
-            }, 900); }
+            }, scaleBattleMs(900, this.effectiveBattleSpeed())); }
           return;
         }
         this.scheduleResult(650, () => {
@@ -8020,7 +8064,7 @@ class GameScene extends Phaser.Scene {
       window.setTimeout(() => {
         if (token !== this.resultToken || this.inBattle || this.modalOpen()) return;
         this.startBossRush(nextIdx, ctx.startedAt);
-      }, 1100);
+      }, scaleBattleMs(1100, this.effectiveBattleSpeed()));
       return;
     }
     if (ctx.kind !== 'field') {
@@ -8075,7 +8119,7 @@ class GameScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, homeRegion.y0, WORLD_W, homeRegion.y1 - homeRegion.y0);
     this.persist(); this.refreshHud();
     this.heroAnimState = ''; this.heroAnim('defeat');
-    { const bid = this.battleId; window.setTimeout(() => { if (!this.inBattle && bid === this.battleId) { this.heroAnimState = ''; this.heroAnim('idle'); } }, 1600); }
+    { const bid = this.battleId; window.setTimeout(() => { if (!this.inBattle && bid === this.battleId) { this.heroAnimState = ''; this.heroAnim('idle'); } }, scaleBattleMs(1600, this.effectiveBattleSpeed())); }
     this.scheduleResult(750, () => this.showModal('쓰러졌다…',
       `<p class="rewardNotes">${homeRegion.name} 입구로 돌아왔다. 체력·마나가 전량 회복됐다.<br>패배 보상금으로 <b>${lost.toLocaleString()}골드</b>를 잃었다. (보유 골드 3% · 레벨별 상한)<br>권장 레벨보다 높은 지역에서는 물약을 챙기고, 위험하면 전투 중 <b>도망</b> 버튼으로 퇴각하자.</p>
        <div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog'));
@@ -8266,7 +8310,7 @@ class GameScene extends Phaser.Scene {
         p.shadow?.setVisible(!this.inBattle); p.sprite.setAlpha(1);
         if (p.kind === 'event') p.label.setText(p.id === 'meadow_wind' ? '바람의 돌' : '탐험 흔적');
         if (p.kind === 'gather') p.label.setText('채집 오브젝트');
-        p.cooldownUntil = time + 3000;
+        p.cooldownUntil = time + scaleBattleMs(3000, this.effectiveBattleSpeed());
       }
       if (p.alive && (p.kind === 'monster' || p.kind === 'npc' || p.kind === 'portal' || p.kind === 'dungeon')) {
         // R08: only the label is clamped, and only while its sprite is
@@ -8311,6 +8355,9 @@ class GameScene extends Phaser.Scene {
     if (this.fieldUiTimer <= 0) { this.fieldUiTimer = 0.1; this.drawHeroHpBar(); }
 
     // ---- exploration movement ----
+    // Stage 12: auto-hunt travel between targets follows the saved battle speed
+    // (tutorial keeps normal pacing). Manual walking stays at the base speed.
+    const huntTravelSpeed = this.save.autoHunt && !this.tutActive() ? this.effectiveBattleSpeed() : 1;
     let vx = 0, vy = 0;
     if (!this.dialogueOpen && !(this.tutActive() && this.tutorialSpot?.kind !== 'poi')) {
       if (this.keys.left.isDown || this.keys.left2.isDown) vx -= 1;
@@ -8321,7 +8368,7 @@ class GameScene extends Phaser.Scene {
       else if (this.moveTarget) {
         const dx = this.moveTarget.x - this.hero.x, dy = this.moveTarget.y - this.hero.y;
         const d = Math.hypot(dx, dy);
-        if (d < (this.questMove ? 64 : 12)) { this.moveTarget = null; this.pathPts = []; this.pathKey = ''; if (this.questMove) { this.questMove = false; this.interactWait = true; this.toast(this.save.autoHunt ? '목표에 도착했다. 자동사냥을 이어간다' : '목표에 도착했다. 버튼을 눌러 진행하자'); } }
+        if (d < (this.questMove ? 64 : 12 * huntTravelSpeed)) { this.moveTarget = null; this.pathPts = []; this.pathKey = ''; if (this.questMove) { this.questMove = false; this.interactWait = true; this.toast(this.save.autoHunt ? '목표에 도착했다. 자동사냥을 이어간다' : '목표에 도착했다. 버튼을 눌러 진행하자'); } }
         else {
           const pk = `${Math.round(this.moveTarget.x)},${Math.round(this.moveTarget.y)}`;
           if (pk !== this.pathKey) { this.pathKey = pk; this.pathPts = this.computePath(this.moveTarget.x, this.moveTarget.y); }
@@ -8337,7 +8384,7 @@ class GameScene extends Phaser.Scene {
     const running = moving && (this.keys.shift.isDown || targetDist > 240);
     if (moving) {
       const len = Math.hypot(vx, vy); vx /= len; vy /= len;
-      const speed = running ? 305 : 215;
+      const speed = (running ? 305 : 215) * huntTravelSpeed;
       let nx = Phaser.Math.Clamp(this.hero.x + vx * speed * dt, 36, WORLD_W - 36);
       let ny = Phaser.Math.Clamp(this.hero.y + vy * speed * dt, 70, WORLD_H - 26);
       for (const o of this.obstacles) {
@@ -8347,7 +8394,7 @@ class GameScene extends Phaser.Scene {
       this.hero.setPosition(nx, ny);
       if (vx !== 0) this.facing = vx > 0 ? 1 : -1;
       this.heroAngle = Math.atan2(vy, vx);
-      this.walkPhase += dt * (running ? 15 : 11);
+      this.walkPhase += dt * (running ? 15 : 11) * huntTravelSpeed;
       this.heroSprite.setFlipX(this.facing < 0);
       this.heroAnim(running ? 'run' : 'walk');
       if (running && this.effectiveQuality === 'high') {

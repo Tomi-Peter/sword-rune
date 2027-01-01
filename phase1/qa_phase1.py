@@ -101,7 +101,7 @@ async def main():
         state = await page.evaluate('window.__game.state()')
         print('boss battle?', state['inBattle'])
         await page.screenshot(path=f'{OUT}/p1-09-boss.png')
-        await page.click('#speedBtn'); await page.click('#speedBtn')  # x3
+        await page.click('#battleSpeedBtn'); await page.click('#battleSpeedBtn')  # ×3
         try:
             await page.wait_for_function(
                 "document.getElementById('modal').style.display === 'flex'", timeout=90000)
