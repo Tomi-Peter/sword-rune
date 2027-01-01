@@ -1256,6 +1256,8 @@ body:has(#modal.open:is(.character-modal,.jobs-modal,.skill-modal)) #toast{top:c
 body:has(#modal.open:is(.challenge-modal,.party-modal,.quest-modal,.settings-modal)) #toast{top:calc(var(--modal-top, 95px) + 54px + env(safe-area-inset-top)) !important}
 /* 팝업(#itemSheet.menu-pop)이 열려 있으면 JS가 계산한 팝업 헤더 아래(--toast-top)에 띄운다. */
 body:has(#modal.open) #toast.toast-under-pop,body #toast.toast-under-pop{top:var(--toast-top,112px) !important;bottom:auto !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;z-index:90 !important;max-width:min(86vw,340px)}
+/* #47 TR-02: 도전 모달 토스트가 우측 액션 버튼 열(도전·소탕·시작·일일·주간)을 덮지 않도록 좌측 본문 열 안에 표시한다. */
+body:has(#modal.open.challenge-modal) #toast{left:14px !important;right:auto !important;transform:none !important;max-width:calc(100vw - 14px - (27vw + 30px))}
 
 /* 미세 스크롤 제거: 콘텐츠가 실제로 넘치지 않는 화면은 scrollHeight <= clientHeight(0px)로 맞춘다. */
 /* 도전: 320×568 해금 상태(주간 레이드 설명 4줄)에서 카드 내용이 3px 넘치던 문제 — 340px 이하에서만 문구 줄높이를 압축. */
