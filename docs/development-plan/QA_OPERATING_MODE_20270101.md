@@ -110,11 +110,11 @@
 - **오너 명시 승인이 필요한 것(변경 없음)**: `main` 병합, `gh-pages` 라이브 배포, 프로덕션 DB·스키마·권한 변경, 주요 범위 변경(항목 추가·삭제·순서 변경, 출시 범위 축소 등).
 - **중복 보고 금지**: 같은 내용을 다른 채널(Supabase 보고·메시지 등)에 중복 보고하지 않는다. 승인에 대한 수신 회신은 1회만 남긴다.
 
-## 9. 20개 출시 로드맵 실제 상태 스냅샷 (2027-01-01 21:38 KST)
+## 9. 20개 출시 로드맵 실제 상태 스냅샷 (2027-01-01 21:45 KST)
 
-기준: `develop` `4bdd46c08e38c8c74336da84f9035646da2897e7` (PR #54 병합, 2027-01-01 20:46 KST). 항목 이름은 PR #38(`docs/release-master-roadmap-20261231`)의 「출시 준비 마스터 로드맵 v2.2」 표기를 따르며, 상태는 GitHub의 PR·CI·브랜치에서 확인한 실제 상태다. Draft PR은 병합 전까지 상태를 확정하지 않는다.
+기준: `develop` `ad4f9ae94a89aed11e823e09376f95c9d312c916` (PR #56 병합, 2027-01-01 21:42 KST). 항목 이름은 PR #38(`docs/release-master-roadmap-20261231`)의 「출시 준비 마스터 로드맵 v2.2」 표기를 따르며, 상태는 GitHub의 PR·CI·브랜치에서 확인한 실제 상태다. Draft PR은 병합 전까지 상태를 확정하지 않는다.
 
-| 순번 | 작업 | 상태 (2027-01-01 21:38 KST) | 근거·비고 |
+| 순번 | 작업 | 상태 (2027-01-01 21:45 KST) | 근거·비고 |
 |---|---|---|---|
 | 01 | 타이틀·로딩·공통 CSS | `develop` 병합 완료 | PR #42(`983e0365`, 19:17 KST)·PR #52 통합으로 `develop` 반영 |
 | 02 | HUD·전투·하단 메뉴 | `develop` 병합 완료 | PR #42·PR #52 통합으로 `develop` 반영 |
@@ -122,8 +122,8 @@
 | 04 | 캐릭터·직업·전직·스킬 | `develop` 병합 완료 | PR #42·PR #52 통합으로 `develop` 반영 |
 | 05 | 동료·퀘스트 | `develop` 병합 완료 | PR #42·PR #52 통합 (Stage 5 잔여 5메뉴) |
 | 06 | 출석·도전 | `develop` 병합 완료 | PR #42·PR #52 통합 (Stage 5 잔여 5메뉴) |
-| 07 | 설정·타이틀 최종 검증 및 계정 연동·BGM/SFX 볼륨 UI 설계 | `develop` 병합 완료, 후속 수정 진행 중 | PR #42·PR #52 통합. 전투 중 현상금·던전·탑·러시·레이드 진입 시 기존 전투 정리 P1은 PR #53(`0f337193`, 20:00 KST)에서 수정·`develop` 병합. 타이틀 `모험 시작` 버튼 확대는 로컬 브랜치 `fix/title-start-btn-size`에서 작업 중(미커밋·미푸시, PR 없음) |
-| 08 | 전체 디자인 통합 QA | 자체 QA·CI 통과, 오너 프리뷰 테스트 완료 | PR #42·PR #52 자체 QA + `develop` CI `Sword-Rune QA` success(`983e0365`). 오너 라이브 프리뷰: `qa-preview/develop-4bdd46c0` `621c8b4b` (`develop` `4bdd46c0` 플레이어블 빌드, raw.githack.com) |
+| 07 | 설정·타이틀 최종 검증 및 계정 연동·BGM/SFX 볼륨 UI 설계 | `develop` 병합 완료 | PR #42·PR #52 통합. 전투 중 현상금·던전·탑·러시·레이드 진입 시 기존 전투 정리 P1은 PR #53(`0f337193`, 20:00 KST)에서 수정·`develop` 병합. 타이틀 `모험 시작` 버튼 확대(44×240→56×264px, 16→19px)는 PR #56(`ad4f9ae9`, 21:42 KST)으로 `develop` 병합, CI `Sword-Rune QA` success |
+| 08 | 전체 디자인 통합 QA | 자체 QA·CI 통과, 오너 프리뷰 테스트 완료 | PR #42·PR #52 자체 QA + `develop` CI `Sword-Rune QA` success(`983e0365`, `ad4f9ae9`). 오너 라이브 프리뷰: `qa-preview/develop-4bdd46c0` `621c8b4b` (`develop` `4bdd46c0` 플레이어블 빌드, raw.githack.com) |
 | 09 | 스토리 V2·몬스터 디자인 및 경량화 확정 | 초안·최종 범위 확정 대기 | Story V2 Draft PR #37(`docs/story-v2-monsters-20261231`, 미병합) |
 | 9.5 | 오디오 시스템 통합 — 기존 ART-002, 승인 BGM/SFX 및 AudioManager | 대기 — 승인 음원·사용 권리 확인 선행 | 승인된 음원/매핑 SHA 전에는 구현 착수하지 않음 |
 | 10 | 인터랙티브 컷씬·튜토리얼 | `develop` 병합 완료 | PR #54(`4bdd46c0`, 20:46 KST): 솜이 튜토리얼 `SC-001`~`SC-004` + `#koSpot`·`#koSkip`·`#vignette`. CI `Sword-Rune QA` success(`4bdd46c0`) |
@@ -149,5 +149,6 @@
 ### 2027-01-01 21:38 KST — `PM-HANDOVER-20270101` 반영 (Pickle)
 - 승인 근거: `[OWNER_APPROVED] PM-HANDOVER-20270101` — `Tomi-Peter/sword-rune#52` 댓글 `8281160032`, `Tomi-Peter/ai-office#7` 댓글 `8281160598`
 - 변경: 이 문서 1파일 — §1 역할표를 실행 PM 체제(§8)로 개정, §9에 20개 출시 로드맵 실제 상태 스냅샷 추가. 게임 코드·워크플로·ruleset·`main`/`gh-pages`·프로덕션 DB 무변경, 기존 `HOLD`/`PASS` 판정 무변경.
-- 확인: 로드맵 상태는 GitHub PR #42·#52·#53·#54·#55, CI(`Sword-Rune QA` success on `develop` `4bdd46c0`), 브랜치 목록으로 확인. `feature/auto-hunt-speed-x1-x2-x3`·`fix/title-start-btn-size`는 현재 로컬 브랜치에만 있고 원격 푸시·PR 없음.
+- 확인: 로드맵 상태는 GitHub PR #42·#52·#53·#54·#55·#56, CI(`Sword-Rune QA` success on `develop` `ad4f9ae9`), 브랜치 목록으로 확인. `feature/auto-hunt-speed-x1-x2-x3`는 현재 로컬 브랜치에만 있고 원격 푸시·PR 없음.
 - 검증: 문서만 변경이므로 빌드·브라우저 검증은 대상 아님. PR의 `Sword-Rune QA` 자동 실행 결과는 PR 본문에 기록.
+- 스냅샷 재확인(21:45 KST): 작업 중 PR #56(타이틀 `모험 시작` 버튼 확대)이 `develop`에 병합(`ad4f9ae9`, 21:42 KST)되어 `07` 상태와 기준 `develop` SHA를 실제 상태로 갱신했다.
