@@ -1304,3 +1304,37 @@ body:has(#modal.open.challenge-modal) #toast{left:14px !important;right:auto !im
 @media (orientation:landscape){
   .sr-ui .title-screen .title-logo{max-height:calc(100dvh - 102px)}
 }
+
+/* ==========================================================================
+   Stage 13 (2027-01-02) — 몬스터 도감 1A: 퀘스트 모달의 `도감` 탭.
+   승인 토큰(.tab/.card/.tag/색)만 재사용한다. 새 색·폰트·이미지 없음.
+   ========================================================================== */
+.sr-ui #modal.quest-modal #modalBody>.quest-fixed>.codex-regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;min-width:0;flex:none}
+.sr-ui #modal.quest-modal #modalBody>.quest-fixed>.codex-regions>.codex-region{min-width:0;min-height:44px;padding:2px 2px;flex-direction:column;gap:0;line-height:1.1;font-size:11px}
+.sr-ui .codex-region-count{font-size:10px;font-weight:700;line-height:12px;opacity:.85}
+.sr-ui #modal.quest-modal #modalBody .codex-scroll{gap:5px}
+.sr-ui #modal.quest-modal #modalBody .codex-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding:1px 2px 0}
+.sr-ui #modal.quest-modal #modalBody .codex-head b{font-size:13px;line-height:17px;font-weight:800;overflow-wrap:anywhere;word-break:keep-all}
+.sr-ui #modal.quest-modal #modalBody .codex-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 4px;align-content:start;min-width:0}
+.sr-ui #modal.quest-modal #modalBody .codex-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-width:0;min-height:0;padding:5px 3px 5px;text-align:center;overflow:hidden}
+.sr-ui #modal.quest-modal #modalBody .codex-card .codex-no{position:absolute;left:4px;top:3px;font-size:9px;line-height:11px;font-weight:700;color:var(--sr-ui-muted)}
+.sr-ui #modal.quest-modal #modalBody .codex-card .codex-sprite{display:block;height:50px;width:auto;max-width:100%;object-fit:contain;margin-top:6px;pointer-events:none;user-select:none}
+.sr-ui #modal.quest-modal #modalBody .codex-card.unregistered .codex-sprite{filter:brightness(0) opacity(.72)}
+.sr-ui #modal.quest-modal #modalBody .codex-card.boss{border:2px solid #c29c4b;background:linear-gradient(#fff6dd,#f1e2b8)}
+.sr-ui #modal.quest-modal #modalBody .codex-card.boss .codex-sprite{height:60px}
+.sr-ui #modal.quest-modal #modalBody .codex-card .codex-name{font-size:10.5px;line-height:13px;font-weight:750;color:#34291c;max-width:100%;overflow-wrap:anywhere;word-break:keep-all}
+.sr-ui #modal.quest-modal #modalBody .codex-card.unregistered .codex-name{color:var(--sr-ui-muted)}
+.sr-ui #modal.quest-modal #modalBody .codex-card .codex-sub{font-size:10px;line-height:12px;font-weight:700;color:#766142}
+@media (max-width:359px) and (orientation:portrait){
+  .sr-ui #modal.quest-modal #modalBody .codex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (orientation:landscape){
+  /* 가로: 기존 .quest-fixed 처럼 탭과 지역 선택을 한 줄에 둔다. 탭은 44px×5 고정폭,
+     지역 버튼은 44px 이상 유지하며 남는 폭이 모자라면 그 줄 안에서만 가로 스크롤한다. */
+  .sr-ui #modal.quest-modal.codex-tab #modalBody>.quest-fixed>.tabs{flex:0 0 228px}
+  .sr-ui #modal.quest-modal.codex-tab #modalBody>.quest-fixed>.codex-regions{display:flex;flex:1 1 auto;min-width:0;gap:2px;overflow-x:auto;padding-bottom:1px}
+  .sr-ui #modal.quest-modal.codex-tab #modalBody>.quest-fixed>.codex-regions>.codex-region{flex:0 0 auto;min-width:44px;padding:1px 5px;font-size:9.5px}
+  .sr-ui #modal.quest-modal.codex-tab #modalBody .codex-region-count{font-size:9px;line-height:11px}
+  .sr-ui #modal.quest-modal.codex-tab #modalBody .codex-card .codex-sprite{height:40px}
+  .sr-ui #modal.quest-modal.codex-tab #modalBody .codex-card.boss .codex-sprite{height:48px}
+}
