@@ -1,0 +1,89 @@
+{
+ "r1": {
+  "ok": true,
+  "region": "forest"
+ },
+ "r2": {
+  "ok": true,
+  "region": "temple"
+ },
+ "at_temple_after_1_5s": {
+  "region": "temple",
+  "texCount": 410,
+  "enemyB": [
+   "enemy-b-forestPlant",
+   "enemy-b-forestGoblin",
+   "enemy-b-forestWolf",
+   "enemy-b-forestBoss",
+   "enemy-b-forestShroom",
+   "enemy-b-forestOwl",
+   "enemy-b-templeEye",
+   "enemy-b-templeHound",
+   "enemy-b-templeStatue",
+   "enemy-b-templeKnight",
+   "enemy-b-templePriest",
+   "enemy-b-templeBoss",
+   "enemy-b-raidAstel",
+   "enemy-b-towerMirror",
+   "enemy-b-templeSerpent"
+  ],
+  "sample": [
+   {
+    "id": "templeEye",
+    "charKey": "enemy-b-templeEye",
+    "tex": "enemy-b-templeEye-idle-f2"
+   },
+   {
+    "id": "templeHound",
+    "charKey": "enemy-b-templeHound",
+    "tex": "enemy-b-templeHound-idle-f2"
+   },
+   {
+    "id": "templeStatue",
+    "charKey": "enemy-b-templeStatue",
+    "tex": "enemy-b-templeStatue-idle-f2"
+   }
+  ]
+ },
+ "after_9s_stale_timers": {
+  "region": "temple",
+  "texCount": 443,
+  "enemyB": [
+   "enemy-b-templeEye",
+   "enemy-b-templeHound",
+   "enemy-b-templeStatue",
+   "enemy-b-templeKnight",
+   "enemy-b-templePriest",
+   "enemy-b-templeBoss",
+   "enemy-b-raidAstel",
+   "enemy-b-towerMirror",
+   "enemy-b-templeSerpent",
+   "enemy-b-stormSpark",
+   "enemy-b-stormStatue",
+   "enemy-b-stormFalcon",
+   "enemy-b-stormGiant",
+   "enemy-b-stormDrummer",
+   "enemy-b-stormBoss",
+   "enemy-b-stormRabbit"
+  ],
+  "sample": [
+   {
+    "id": "templeEye",
+    "charKey": "enemy-b-templeEye",
+    "tex": "enemy-b-templeEye-idle-f2"
+   },
+   {
+    "id": "templeHound",
+    "charKey": "enemy-b-templeHound",
+    "tex": "enemy-b-templeHound-idle-f2"
+   },
+   {
+    "id": "templeStatue",
+    "charKey": "enemy-b-templeStatue",
+    "tex": "enemy-b-templeStatue-idle-f2"
+   }
+  ]
+ },
+ "pageerrors": 0,
+ "samples": []
+}

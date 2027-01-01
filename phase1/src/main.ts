@@ -1412,13 +1412,55 @@ class GameScene extends Phaser.Scene {
   // traversal otherwise accumulates every region's decoded sprites and
   // OOM-crashes the renderer. Far POIs revert to legacy sprites and
   // reload the exact originals on re-entry. Combat logic untouched.
+  // Issue #43: every live field/battle sprite that can still show or play
+  // a character key. Frame eviction must never pull textures/anims out
+  // from under one of these.
+  private liveCharSprites(): Phaser.GameObjects.Sprite[] {
+    const out: Phaser.GameObjects.Sprite[] = [];
+    const add = (sp?: Phaser.GameObjects.Sprite) => { if (sp && sp.active) out.push(sp); };
+    for (const p of this.pois) add(p.sprite);
+    for (const f of this.foes) add(f.sprite);
+    for (const a of this.allies) add(a.sprite);
+    for (const f of this.followers) add(f.img);
+    add(this.heroSprite); add(this.pet);
+    return out;
+  }
+  // True while a live sprite still references the key's baked frames/animation.
+  // includeBase also counts a sprite showing the base texture itself.
+  private charKeyInUse(key: string, includeBase = false): boolean {
+    const prefix = `${key}-`;
+    return this.liveCharSprites().some(sp => {
+      const tk = sp.texture?.key ?? '';
+      if (includeBase && tk === key) return true;
+      if (tk.startsWith(prefix)) return true;
+      return sp.anims?.isPlaying === true
+        && (sp.anims.currentAnim?.key ?? '').startsWith(prefix);
+    });
+  }
   evictCharFrames(key: string): void {
-    for (const texKey of Object.keys(this.textures.list)) {
-      if (texKey.startsWith(`${key}-`)) this.textures.remove(texKey);
+    // Order matters: detach any remaining anim first, then remove the anims
+    // while the frame textures still exist, then drop the frame textures.
+    // Removing textures first makes Phaser's globalRemove -> setCurrentFrame
+    // read a destroyed Frame (Frame.realWidth null). Callers skip this when
+    // charKeyInUse(key) reports a live user, so shared keys stay intact.
+    for (const sp of this.liveCharSprites()) {
+      const tk = sp.texture?.key ?? '';
+      if (tk.startsWith(`${key}-`)
+        || (sp.anims?.isPlaying === true && (sp.anims.currentAnim?.key ?? '').startsWith(`${key}-`))) {
+        sp.anims.stop();
+        if (this.textures.exists(key)) sp.setTexture(key);
+      }
     }
     for (const state of ['idle', 'attack', 'hit', 'defeat']) {
-      if (this.anims.exists(`${key}-${state}`)) this.anims.remove(`${key}-${state}`);
-      this.animReady.delete(`${key}-${state}`);
+      const animKey = `${key}-${state}`;
+      if (this.anims.exists(animKey)) this.anims.remove(animKey);
+      this.animReady.delete(animKey);
+    }
+    for (const sp of this.liveCharSprites()) {
+      if (sp.anims?.currentAnim && !this.anims.exists(sp.anims.currentAnim.key)) sp.anims.currentAnim = null;
+    }
+    for (const texKey of Object.keys(this.textures.list)) {
+      if (texKey.startsWith(`${key}-`) && this.textures.exists(texKey)) this.textures.remove(texKey);
     }
     this.charFrac.delete(key);
   }
@@ -1445,8 +1487,10 @@ class GameScene extends Phaser.Scene {
           this.fitChar(poi.sprite, targetH);
           this.playChar(poi.sprite, 'idle', false);
         }
-        this.evictCharFrames(key);
-        this.textures.remove(key);
+        if (!this.charKeyInUse(key, true)) {
+          this.evictCharFrames(key);
+          if (this.textures.exists(key)) this.textures.remove(key);
+        }
       }
       // Legacy baked frames for far species are the bulk of retained
       // canvas memory; rebake on re-entry. Shared legacy sprites and
@@ -1467,12 +1511,14 @@ class GameScene extends Phaser.Scene {
             }
           }
         }
-        this.evictCharFrames(def.sprite);
+        // Shared legacy keys (SPRITE_FALLBACK aliases) can still be animated by
+        // another monster's POIs; keep the frames until their last user leaves.
+        if (!this.charKeyInUse(def.sprite, false)) this.evictCharFrames(def.sprite);
       }
     }
   }
   loadRegionEnemies(regionId: string, neighbors = true): void {
-    this.evictFarEnemyTextures(regionAtY(this.save.y).id);
+    this.evictFarEnemyTextures(regionId);
     this.loadDeferredTextures(regionId);
     this.loadWorldRegion(regionId);
     const ids = Object.values(MONSTERS)
@@ -1485,7 +1531,14 @@ class GameScene extends Phaser.Scene {
       // Perf: neighbour world/enemy prefetch is delayed so it never
       // competes with the entered region's packs or the HUD gate.
       // Entering the neighbour loads it immediately via this method.
-      window.setTimeout(() => this.loadRegionEnemies(next.id, false), 8000);
+      window.setTimeout(() => {
+        // Issue #43: a delayed prefetch for a neighbour the player already left
+        // behind would evict against that stale region and could strip the
+        // current region's textures. Only prefetch while it is still adjacent.
+        const curIdx = REGIONS.findIndex(r => r.id === regionAtY(this.save.y).id);
+        const preIdx = REGIONS.findIndex(r => r.id === next.id);
+        if (Math.abs(preIdx - curIdx) <= 1) this.loadRegionEnemies(next.id, false);
+      }, 8000);
     }
   }
   // r129: B안 world art per region. Legacy art shows first; when the
@@ -1507,7 +1560,7 @@ class GameScene extends Phaser.Scene {
         && !this.textures.exists(bWorldBgKey(region.id))) continue;
       const bgImg = this.bgImages.get(region.id);
       const legacy = WORLD_B_BG_LEGACY[region.id];
-      if (bgImg && legacy && bgImg.texture.key === bWorldBgKey(region.id)) {
+      if (bgImg && legacy && bgImg.texture?.key === bWorldBgKey(region.id)) {
         bgImg.setTexture(legacy);
         this.fitRegionBg(bgImg, region);
       }
@@ -1534,15 +1587,15 @@ class GameScene extends Phaser.Scene {
       }
       for (const tex of worldRegionTextureKeys(region.id)) {
         if (WORLD_B_SHARED_KEYS.has(tex)) continue;
-        const stillUsed = this.decor.some(d => d.active && d.texture.key === tex)
-          || this.pois.some(pp => pp.sprite.texture.key === tex);
+        const stillUsed = this.decor.some(d => d.active && d.texture?.key === tex)
+          || this.pois.some(pp => pp.sprite.texture?.key === tex);
         if (!stillUsed && this.textures.exists(tex)) this.textures.remove(tex);
       }
       this.worldApplied.delete(region.id);
     }
   }
   loadWorldRegion(regionId: string): void {
-    this.evictFarWorldRegions(regionAtY(this.save.y).id);
+    this.evictFarWorldRegions(regionId);
     if (this.worldApplied.has(regionId) || this.worldLoading.has(regionId)) return;
     this.worldLoading.add(regionId);
     void (async () => {
