@@ -603,19 +603,19 @@
     <div class="titleDivider"><i></i><b>◆</b><i></i></div>
     <div class="sub">새벽의 등대</div>
   </div>
-  <button class="bigBtn" id="titleStart" disabled aria-live="polite">로딩 중… 0%</button>
+  <button class="bigBtn" id="titleStart" aria-disabled="true" aria-live="polite">로딩 중… 0%</button>
   <div id="titleError" role="alert" hidden></div>
   <script>
   // Watchdog: if the JS bundle itself fails, progress never moves.
   // After 20s with no progress change, offer retry instead of hanging.
-  (function(){var b=document.getElementById('titleStart'),e=document.getElementById('titleError');
+  (function(){var b=document.getElementById('titleStart'),e=document.getElementById('titleError');b.addEventListener('click',function(){if(!b.dataset.ready){b.dataset.queued='1';b.textContent='준비되면 자동 시작';}});
     var last=b.textContent,since=Date.now();
     var t=setInterval(function(){
       if(b.dataset.ready||b.textContent==='다시 시도'){clearInterval(t);return;}
       if(b.textContent!==last){last=b.textContent;since=Date.now();return;}
       if(Date.now()-since>20000){clearInterval(t);
         e.textContent='로딩이 멈췄습니다. 연결을 확인하고 다시 시도해 주세요.';e.hidden=false;
-        b.textContent='다시 시도';b.disabled=false;b.classList.add('title-error');
+        b.textContent='다시 시도';b.disabled=false;b.removeAttribute('aria-disabled');b.classList.add('title-error');
         b.onclick=function(){location.reload();};}
     },1000);})();
   </script>
@@ -2318,7 +2318,7 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
   animation:titleGoldShine 3.2s ease-in-out infinite}
 @keyframes titleGoldShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 #titleStart{--load-pct:0%}
-#titleStart:disabled{cursor:wait;opacity:.92;animation:none;color:#5b3a08;
+#titleStart[aria-disabled="true"]{cursor:wait;opacity:.92;animation:none;color:#5b3a08;
   background:linear-gradient(90deg,#ffe9a8 var(--load-pct),rgba(255,233,168,.45) var(--load-pct)),
              linear-gradient(180deg,#f7d98a,#d9a441)}
 #titleStart.title-error{cursor:pointer;background:linear-gradient(180deg,#ffd9a8,#e08a3c)}
