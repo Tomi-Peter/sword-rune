@@ -35,7 +35,7 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, regionById, regionAtY,
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
-import { normalizeBattleSpeed, nextBattleSpeed, scaleBattleMs, BattleSpeed } from './battleSpeed';
+import { normalizeBattleSpeed, nextBattleSpeed, scaleBattleMs, battleSpeedFactor, BattleSpeed } from './battleSpeed';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
@@ -812,7 +812,7 @@ class GameScene extends Phaser.Scene {
   set battleSpeed(v: BattleSpeed) { this.save.battleSpeed = normalizeBattleSpeed(v); this.syncBattleSpeedHud(); this.applyBattlePacing(); }
   applyBattlePacing(): void {
     if (this.hitStopTimer !== null) return; // hitStop restores the current scale itself
-    const s = this.inBattle ? this.effectiveBattleSpeed() : 1;
+    const s = this.inBattle ? battleSpeedFactor(this.effectiveBattleSpeed()) : 1;
     this.tweens.timeScale = s; this.time.timeScale = s; this.anims.globalTimeScale = s;
   }
   syncBattleSpeedHud(): void {
@@ -1780,13 +1780,14 @@ class GameScene extends Phaser.Scene {
   }
   hitStop(ms: number): void {
     if (this.effectiveQuality === 'low' || ms <= 0) return;
-    const scale = this.inBattle ? this.effectiveBattleSpeed() : 1;
+    const speed = this.inBattle ? this.effectiveBattleSpeed() : 1;
+    const scale = battleSpeedFactor(speed);
     this.tweens.timeScale = 0.06 * scale; this.time.timeScale = 0.06 * scale; this.anims.globalTimeScale = 0.06 * scale;
     if (this.hitStopTimer !== null) window.clearTimeout(this.hitStopTimer);
     this.hitStopTimer = window.setTimeout(() => {
-      const s = this.inBattle ? this.effectiveBattleSpeed() : 1;
+      const s = this.inBattle ? battleSpeedFactor(this.effectiveBattleSpeed()) : 1;
       this.tweens.timeScale = s; this.time.timeScale = s; this.anims.globalTimeScale = s; this.hitStopTimer = null;
-    }, scaleBattleMs(ms, scale));
+    }, scaleBattleMs(ms, speed));
   }
   shakeFx(duration: number, intensity: number): void {
     if (!this.save.shakeFx) return;
@@ -8396,7 +8397,7 @@ class GameScene extends Phaser.Scene {
 
     if (this.inBattle) {
       if (this.modalOpen() || this.dialogueOpen) return; // panel pauses battle
-      const bdt = dt * this.battleSpeed;
+      const bdt = dt * battleSpeedFactor(this.battleSpeed);
       for (const k of Object.keys(this.cooldowns)) this.cooldowns[k] = Math.max(0, this.cooldowns[k] - bdt);
       if (!this.acting) {
         const s = this.stats();
@@ -8426,7 +8427,7 @@ class GameScene extends Phaser.Scene {
     // ---- exploration movement ----
     // Stage 12: auto-hunt travel between targets follows the saved battle speed
     // (tutorial keeps normal pacing). Manual walking stays at the base speed.
-    const huntTravelSpeed = this.save.autoHunt && !this.tutActive() ? this.effectiveBattleSpeed() : 1;
+    const huntTravelSpeed = this.save.autoHunt && !this.tutActive() ? battleSpeedFactor(this.effectiveBattleSpeed()) : 1;
     let vx = 0, vy = 0;
     if (!this.dialogueOpen && !(this.tutActive() && this.tutorialSpot?.kind !== 'poi')) {
       if (this.keys.left.isDown || this.keys.left2.isDown) vx -= 1;
