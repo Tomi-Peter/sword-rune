@@ -36,6 +36,9 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
 import { normalizeBattleSpeed, nextBattleSpeed, scaleBattleMs, battleSpeedFactor, BattleSpeed } from './battleSpeed';
+import {
+  STORY_MONSTERS, STORY_MONSTER_BY_ID, storyMonsterAssetUrl, storyMonsterTextureKey, StoryMonsterId,
+} from './story-monsters';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
@@ -1425,6 +1428,16 @@ class GameScene extends Phaser.Scene {
     for (const foe of this.foes) fixSprite(foe.sprite);
     for (const ally of this.allies) fixSprite(ally.sprite);
   }
+  // Stage 09 — Story v2 경량 스토리 몬스터(PR #37 채택) 1종을 기존 직렬 텍스처 큐로
+  // 지연 로드한다. 기존 MONSTERS/도감/일반 필드 외형·키(enemy-b-*)는 건드리지 않으며,
+  // 초기 패키지/HUD 로딩에는 포함되지 않는다(장면 러너 연결 전에는 QA 핸들에서만 호출).
+  loadStoryMonsterTexture(id: StoryMonsterId): Promise<boolean> {
+    if (!STORY_MONSTER_BY_ID.has(id)) return Promise.resolve(false);
+    const key = storyMonsterTextureKey(id);
+    if (this.textures.exists(key)) return Promise.resolve(true);
+    return this.loadTexturesQueued([[key, storyMonsterAssetUrl(id)]], true)
+      .then(() => this.textures.exists(key));
+  }
   loadEnemyTextures(ids: string[]): void {
     const missing = [...new Set(ids)].filter(id => MONSTERS[id]
       && !this.textures.exists(bEnemyTextureKey(id))
@@ -2412,6 +2425,15 @@ class GameScene extends Phaser.Scene {
         spot: this.tutorialSpot?.kind ?? null, spotSelector: this.tutorialSpot?.kind === 'dom' ? this.tutorialSpot.selector : null,
         spotRect: this.tutorialKoRect,
         skipVisible: !(document.getElementById('koSkip') as HTMLButtonElement | null)?.hidden }),
+      storyMonsters: () => STORY_MONSTERS.map(m => {
+        const key = storyMonsterTextureKey(m.id);
+        const loaded = this.textures.exists(key);
+        const src = loaded ? this.textures.get(key).getSourceImage() as { width: number; height: number } : null;
+        return { id: m.id, name: m.name, baseMonsterId: m.baseMonsterId, sceneId: m.sceneId,
+          url: storyMonsterAssetUrl(m.id), key, loaded,
+          naturalWidth: src ? src.width : null, naturalHeight: src ? src.height : null };
+      }),
+      loadStoryMonster: (id: StoryMonsterId) => this.loadStoryMonsterTexture(id),
     };
   }
 
