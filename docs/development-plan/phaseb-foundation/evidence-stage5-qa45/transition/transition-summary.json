@@ -1,0 +1,2672 @@
+{
+ "source": "2027-01-01T11:57:03+0900",
+ "session": "single browser context + single page; no reload between screens",
+ "candidate_package": "phase1/qa/stage5-a879fde4 (served under /qa/index.html)",
+ "errors": [],
+ "screens": {
+  "challenge": {
+   "360x674_before": {
+    "viewport": {
+     "w": 360,
+     "h": 674
+    },
+    "title": "도전",
+    "doc": {
+     "scrollHeight": 674,
+     "clientHeight": 674,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 674,
+     "bodyClientHeight": 674,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.challenge-modal": {
+      "sh": 489,
+      "ch": 489,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 426,
+      "ch": 426,
+      "deltaY": 0,
+      "sw": 328,
+      "cw": 328,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 563.23
+      },
+      "overlapActionButtonsDetail": [
+       {
+        "text": "도전",
+        "id": "towerBtn",
+        "area": 563.23
+       }
+      ],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 563.23
+      },
+      "overlapActionButtonsDetail": [
+       {
+        "text": "도전",
+        "id": "towerBtn",
+        "area": 563.23
+       }
+      ],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 563.23
+      },
+      "overlapActionButtonsDetail": [
+       {
+        "text": "도전",
+        "id": "towerBtn",
+        "area": 563.23
+       }
+      ],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   },
+   "360x730": {
+    "viewport": {
+     "w": 360,
+     "h": 730
+    },
+    "title": "도전",
+    "doc": {
+     "scrollHeight": 730,
+     "clientHeight": 730,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 730,
+     "bodyClientHeight": 730,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.challenge-modal": {
+      "sh": 545,
+      "ch": 545,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 482,
+      "ch": 482,
+      "deltaY": 0,
+      "sw": 328,
+      "cw": 328,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 560.17
+      },
+      "overlapActionButtonsDetail": [
+       {
+        "text": "도전",
+        "id": "towerBtn",
+        "area": 560.17
+       }
+      ],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 560.17
+      },
+      "overlapActionButtonsDetail": [
+       {
+        "text": "도전",
+        "id": "towerBtn",
+        "area": 560.17
+       }
+      ],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 560.17
+      },
+      "overlapActionButtonsDetail": [
+       {
+        "text": "도전",
+        "id": "towerBtn",
+        "area": 560.17
+       }
+      ],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   },
+   "360x674_restored": {
+    "viewport": {
+     "w": 360,
+     "h": 674
+    },
+    "title": "도전",
+    "doc": {
+     "scrollHeight": 674,
+     "clientHeight": 674,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 674,
+     "bodyClientHeight": 674,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.challenge-modal": {
+      "sh": 489,
+      "ch": 489,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 426,
+      "ch": 426,
+      "deltaY": 0,
+      "sw": 328,
+      "cw": 328,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 563.23
+      },
+      "overlapActionButtonsDetail": [
+       {
+        "text": "도전",
+        "id": "towerBtn",
+        "area": 563.23
+       }
+      ],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 563.23
+      },
+      "overlapActionButtonsDetail": [
+       {
+        "text": "도전",
+        "id": "towerBtn",
+        "area": 563.23
+       }
+      ],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 563.23
+      },
+      "overlapActionButtonsDetail": [
+       {
+        "text": "도전",
+        "id": "towerBtn",
+        "area": 563.23
+       }
+      ],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   }
+  },
+  "party": {
+   "360x674_before": {
+    "viewport": {
+     "w": 360,
+     "h": 674
+    },
+    "title": "동료 · 파티",
+    "doc": {
+     "scrollHeight": 674,
+     "clientHeight": 674,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 674,
+     "bodyClientHeight": 674,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.party-modal": {
+      "sh": 489,
+      "ch": 489,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 426,
+      "ch": 426,
+      "deltaY": 0,
+      "sw": 328,
+      "cw": 328,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   },
+   "360x730": {
+    "viewport": {
+     "w": 360,
+     "h": 730
+    },
+    "title": "동료 · 파티",
+    "doc": {
+     "scrollHeight": 730,
+     "clientHeight": 730,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 730,
+     "bodyClientHeight": 730,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.party-modal": {
+      "sh": 545,
+      "ch": 545,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 482,
+      "ch": 482,
+      "deltaY": 0,
+      "sw": 328,
+      "cw": 328,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   },
+   "360x674_restored": {
+    "viewport": {
+     "w": 360,
+     "h": 674
+    },
+    "title": "동료 · 파티",
+    "doc": {
+     "scrollHeight": 674,
+     "clientHeight": 674,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 674,
+     "bodyClientHeight": 674,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.party-modal": {
+      "sh": 489,
+      "ch": 489,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 426,
+      "ch": 426,
+      "deltaY": 0,
+      "sw": 328,
+      "cw": 328,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   }
+  },
+  "quest": {
+   "360x674_before": {
+    "viewport": {
+     "w": 360,
+     "h": 674
+    },
+    "title": "퀘스트",
+    "doc": {
+     "scrollHeight": 674,
+     "clientHeight": 674,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 674,
+     "bodyClientHeight": 674,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.quest-modal": {
+      "sh": 489,
+      "ch": 489,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 375,
+      "ch": 375,
+      "deltaY": 0,
+      "sw": 331,
+      "cw": 328,
+      "deltaX": 3,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "visible"
+     },
+     ".quest-list.scroll-rail.sr-scroll-live": {
+      "sh": 1159,
+      "ch": 327,
+      "deltaY": 832,
+      "sw": 334,
+      "cw": 334,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 832,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   },
+   "360x730": {
+    "viewport": {
+     "w": 360,
+     "h": 730
+    },
+    "title": "퀘스트",
+    "doc": {
+     "scrollHeight": 730,
+     "clientHeight": 730,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 730,
+     "bodyClientHeight": 730,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.quest-modal": {
+      "sh": 545,
+      "ch": 545,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 431,
+      "ch": 431,
+      "deltaY": 0,
+      "sw": 331,
+      "cw": 328,
+      "deltaX": 3,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "visible"
+     },
+     ".quest-list.scroll-rail.sr-scroll-live": {
+      "sh": 1159,
+      "ch": 383,
+      "deltaY": 776,
+      "sw": 334,
+      "cw": 334,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 776,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   },
+   "360x674_restored": {
+    "viewport": {
+     "w": 360,
+     "h": 674
+    },
+    "title": "퀘스트",
+    "doc": {
+     "scrollHeight": 674,
+     "clientHeight": 674,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 674,
+     "bodyClientHeight": 674,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.quest-modal": {
+      "sh": 489,
+      "ch": 489,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 375,
+      "ch": 375,
+      "deltaY": 0,
+      "sw": 331,
+      "cw": 328,
+      "deltaX": 3,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "visible"
+     },
+     ".quest-list.scroll-rail.sr-scroll-live": {
+      "sh": 1159,
+      "ch": 327,
+      "deltaY": 832,
+      "sw": 334,
+      "cw": 334,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 832,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   }
+  },
+  "attendance": {
+   "360x674_before": {
+    "viewport": {
+     "w": 360,
+     "h": 674
+    },
+    "title": "7일 출석",
+    "doc": {
+     "scrollHeight": 674,
+     "clientHeight": 674,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 674,
+     "bodyClientHeight": 674,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     ".pop.att-pop": {
+      "sh": 497,
+      "ch": 497,
+      "deltaY": 0,
+      "sw": 320,
+      "cw": 320,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "visible"
+     },
+     ".pop-body.sr-scroll-fit": {
+      "sh": 376,
+      "ch": 376,
+      "deltaY": 0,
+      "sw": 300,
+      "cw": 300,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 6,
+    "hitMissDetail": [
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "도전",
+      "disabled": false,
+      "cx": 47.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     },
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "캐릭터",
+      "disabled": false,
+      "cx": 100.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     },
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "가방",
+      "disabled": false,
+      "cx": 153.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     },
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "동료",
+      "disabled": false,
+      "cx": 206.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     },
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn active",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "퀘스트",
+      "disabled": false,
+      "cx": 259.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     },
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "설정",
+      "disabled": false,
+      "cx": 312.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     }
+    ],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 147,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 196.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 147,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 196.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 147,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 196.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   },
+   "360x730": {
+    "viewport": {
+     "w": 360,
+     "h": 730
+    },
+    "title": "7일 출석",
+    "doc": {
+     "scrollHeight": 730,
+     "clientHeight": 730,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 730,
+     "bodyClientHeight": 730,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     ".pop.att-pop": {
+      "sh": 497,
+      "ch": 497,
+      "deltaY": 0,
+      "sw": 320,
+      "cw": 320,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "visible"
+     },
+     ".pop-body.sr-scroll-fit": {
+      "sh": 376,
+      "ch": 376,
+      "deltaY": 0,
+      "sw": 300,
+      "cw": 300,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 104,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 153.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 1419
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 104,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 153.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 1419
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 104,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 153.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 1419
+     }
+    }
+   },
+   "360x674_restored": {
+    "viewport": {
+     "w": 360,
+     "h": 674
+    },
+    "title": "7일 출석",
+    "doc": {
+     "scrollHeight": 674,
+     "clientHeight": 674,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 674,
+     "bodyClientHeight": 674,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     ".pop.att-pop": {
+      "sh": 492,
+      "ch": 492,
+      "deltaY": 0,
+      "sw": 320,
+      "cw": 320,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "visible"
+     },
+     ".pop-body.sr-scroll-live": {
+      "sh": 376,
+      "ch": 371,
+      "deltaY": 5,
+      "sw": 300,
+      "cw": 300,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 5,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 78,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 127.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 817.78
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 78,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 127.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 817.78
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 78,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 127.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 817.78
+     }
+    }
+   }
+  },
+  "settings": {
+   "360x674_before": {
+    "viewport": {
+     "w": 360,
+     "h": 674
+    },
+    "title": "설정",
+    "doc": {
+     "scrollHeight": 674,
+     "clientHeight": 674,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 674,
+     "bodyClientHeight": 674,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.settings-modal": {
+      "sh": 489,
+      "ch": 489,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 375,
+      "ch": 375,
+      "deltaY": 0,
+      "sw": 328,
+      "cw": 328,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   },
+   "360x730": {
+    "viewport": {
+     "w": 360,
+     "h": 730
+    },
+    "title": "설정",
+    "doc": {
+     "scrollHeight": 730,
+     "clientHeight": 730,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 730,
+     "bodyClientHeight": 730,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.settings-modal": {
+      "sh": 545,
+      "ch": 545,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 431,
+      "ch": 431,
+      "deltaY": 0,
+      "sw": 328,
+      "cw": 328,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   },
+   "360x674_restored": {
+    "viewport": {
+     "w": 360,
+     "h": 674
+    },
+    "title": "설정",
+    "doc": {
+     "scrollHeight": 674,
+     "clientHeight": 674,
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "bodyScrollHeight": 674,
+     "bodyClientHeight": 674,
+     "scrollY": 0,
+     "verticalOverflow": 0,
+     "horizontalOverflow": 0
+    },
+    "scrollers": {
+     "#modal.modal.open.settings-modal": {
+      "sh": 489,
+      "ch": 489,
+      "deltaY": 0,
+      "sw": 340,
+      "cw": 340,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "hidden"
+     },
+     "#modalBody.body.sr-scroll-fit": {
+      "sh": 375,
+      "ch": 375,
+      "deltaY": 0,
+      "sw": 328,
+      "cw": 328,
+      "deltaX": 0,
+      "scrollTop": 0,
+      "maxScrollY": 0,
+      "overflowY": "auto"
+     }
+    },
+    "oob": 0,
+    "clipped": 0,
+    "smallTouchTargets": 0,
+    "buttonOverlaps": 0,
+    "h2OverlapClose": 0,
+    "h2OverlapAtt": 0,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "toastProbes": {
+     "quest": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "focus": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     },
+     "autohunt": {
+      "toastVisible": true,
+      "toast": {
+       "x": 90,
+       "y": 149,
+       "w": 180,
+       "h": 49.78,
+       "r": 270,
+       "b": 198.78
+      },
+      "overlap": {
+       "title": 0,
+       "close": 0,
+       "head": 0,
+       "nav": 0,
+       "actionButtons": 0
+      },
+      "overlapActionButtonsDetail": [],
+      "overlapUnderlyingAttEntry": 0
+     }
+    }
+   }
+  }
+ },
+ "checks": {
+  "doc_vertical_overflow_max_px": 0,
+  "doc_horizontal_overflow_max_px": 0,
+  "out_of_bounds_elements_total": 0,
+  "clipped_elements_total": 0,
+  "touch_targets_below_44_total": 0,
+  "button_button_overlaps_total": 0,
+  "title_vs_close_or_att_overlap_max_px2": 0,
+  "scroll_body_regression": [
+   {
+    "screen": "attendance",
+    "stage": "360x674_restored",
+    "container": ".pop-body",
+    "deltaY": 5
+   }
+  ],
+  "console_or_page_errors": [],
+  "hit_test_notes": {
+   "challenge/360x674_before": {
+    "controls": 13,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "challenge/360x730": {
+    "controls": 13,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "challenge/360x674_restored": {
+    "controls": 13,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "party/360x674_before": {
+    "controls": 19,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "party/360x730": {
+    "controls": 19,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "party/360x674_restored": {
+    "controls": 19,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "quest/360x674_before": {
+    "controls": 15,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "quest/360x730": {
+    "controls": 15,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "quest/360x674_restored": {
+    "controls": 15,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "attendance/360x674_before": {
+    "controls": 15,
+    "hitMiss": 6,
+    "hitMissDetail": [
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "도전",
+      "disabled": false,
+      "cx": 47.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     },
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "캐릭터",
+      "disabled": false,
+      "cx": 100.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     },
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "가방",
+      "disabled": false,
+      "cx": 153.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     },
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "동료",
+      "disabled": false,
+      "cx": 206.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     },
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn active",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "퀘스트",
+      "disabled": false,
+      "cx": 259.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     },
+     {
+      "scope": "nav",
+      "id": "",
+      "cls": "navBtn",
+      "tag": "BUTTON",
+      "w": 53,
+      "h": 44,
+      "text": "설정",
+      "disabled": false,
+      "cx": 312.5,
+      "cy": 625,
+      "top": "DIV.pop-overlay",
+      "hitOk": false
+     }
+    ],
+    "hitSkipped": 0
+   },
+   "attendance/360x730": {
+    "controls": 15,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "attendance/360x674_restored": {
+    "controls": 15,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "settings/360x674_before": {
+    "controls": 15,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "settings/360x730": {
+    "controls": 15,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   },
+   "settings/360x674_restored": {
+    "controls": 15,
+    "hitMiss": 0,
+    "hitMissDetail": [],
+    "hitSkipped": 0
+   }
+  },
+  "toast_core_overlap_failures": [
+   {
+    "screen": "challenge",
+    "stage": "360x674_before",
+    "message": "quest",
+    "toast": {
+     "x": 90,
+     "y": 149,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 198.78
+    },
+    "overlap": {
+     "title": 0,
+     "close": 0,
+     "head": 0,
+     "nav": 0,
+     "actionButtons": 563.23
+    },
+    "actionButtonsDetail": [
+     {
+      "text": "도전",
+      "id": "towerBtn",
+      "area": 563.23
+     }
+    ]
+   },
+   {
+    "screen": "challenge",
+    "stage": "360x674_before",
+    "message": "focus",
+    "toast": {
+     "x": 90,
+     "y": 149,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 198.78
+    },
+    "overlap": {
+     "title": 0,
+     "close": 0,
+     "head": 0,
+     "nav": 0,
+     "actionButtons": 563.23
+    },
+    "actionButtonsDetail": [
+     {
+      "text": "도전",
+      "id": "towerBtn",
+      "area": 563.23
+     }
+    ]
+   },
+   {
+    "screen": "challenge",
+    "stage": "360x674_before",
+    "message": "autohunt",
+    "toast": {
+     "x": 90,
+     "y": 149,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 198.78
+    },
+    "overlap": {
+     "title": 0,
+     "close": 0,
+     "head": 0,
+     "nav": 0,
+     "actionButtons": 563.23
+    },
+    "actionButtonsDetail": [
+     {
+      "text": "도전",
+      "id": "towerBtn",
+      "area": 563.23
+     }
+    ]
+   },
+   {
+    "screen": "challenge",
+    "stage": "360x730",
+    "message": "quest",
+    "toast": {
+     "x": 90,
+     "y": 149,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 198.78
+    },
+    "overlap": {
+     "title": 0,
+     "close": 0,
+     "head": 0,
+     "nav": 0,
+     "actionButtons": 560.17
+    },
+    "actionButtonsDetail": [
+     {
+      "text": "도전",
+      "id": "towerBtn",
+      "area": 560.17
+     }
+    ]
+   },
+   {
+    "screen": "challenge",
+    "stage": "360x730",
+    "message": "focus",
+    "toast": {
+     "x": 90,
+     "y": 149,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 198.78
+    },
+    "overlap": {
+     "title": 0,
+     "close": 0,
+     "head": 0,
+     "nav": 0,
+     "actionButtons": 560.17
+    },
+    "actionButtonsDetail": [
+     {
+      "text": "도전",
+      "id": "towerBtn",
+      "area": 560.17
+     }
+    ]
+   },
+   {
+    "screen": "challenge",
+    "stage": "360x730",
+    "message": "autohunt",
+    "toast": {
+     "x": 90,
+     "y": 149,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 198.78
+    },
+    "overlap": {
+     "title": 0,
+     "close": 0,
+     "head": 0,
+     "nav": 0,
+     "actionButtons": 560.17
+    },
+    "actionButtonsDetail": [
+     {
+      "text": "도전",
+      "id": "towerBtn",
+      "area": 560.17
+     }
+    ]
+   },
+   {
+    "screen": "challenge",
+    "stage": "360x674_restored",
+    "message": "quest",
+    "toast": {
+     "x": 90,
+     "y": 149,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 198.78
+    },
+    "overlap": {
+     "title": 0,
+     "close": 0,
+     "head": 0,
+     "nav": 0,
+     "actionButtons": 563.23
+    },
+    "actionButtonsDetail": [
+     {
+      "text": "도전",
+      "id": "towerBtn",
+      "area": 563.23
+     }
+    ]
+   },
+   {
+    "screen": "challenge",
+    "stage": "360x674_restored",
+    "message": "focus",
+    "toast": {
+     "x": 90,
+     "y": 149,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 198.78
+    },
+    "overlap": {
+     "title": 0,
+     "close": 0,
+     "head": 0,
+     "nav": 0,
+     "actionButtons": 563.23
+    },
+    "actionButtonsDetail": [
+     {
+      "text": "도전",
+      "id": "towerBtn",
+      "area": 563.23
+     }
+    ]
+   },
+   {
+    "screen": "challenge",
+    "stage": "360x674_restored",
+    "message": "autohunt",
+    "toast": {
+     "x": 90,
+     "y": 149,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 198.78
+    },
+    "overlap": {
+     "title": 0,
+     "close": 0,
+     "head": 0,
+     "nav": 0,
+     "actionButtons": 563.23
+    },
+    "actionButtonsDetail": [
+     {
+      "text": "도전",
+      "id": "towerBtn",
+      "area": 563.23
+     }
+    ]
+   }
+  ],
+  "toast_overlap_underlying_att_entry_occluded": [
+   {
+    "screen": "attendance",
+    "stage": "360x730",
+    "message": "quest",
+    "overlapUnderlyingAttEntry": 1419,
+    "toast": {
+     "x": 90,
+     "y": 104,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 153.78
+    }
+   },
+   {
+    "screen": "attendance",
+    "stage": "360x730",
+    "message": "focus",
+    "overlapUnderlyingAttEntry": 1419,
+    "toast": {
+     "x": 90,
+     "y": 104,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 153.78
+    }
+   },
+   {
+    "screen": "attendance",
+    "stage": "360x730",
+    "message": "autohunt",
+    "overlapUnderlyingAttEntry": 1419,
+    "toast": {
+     "x": 90,
+     "y": 104,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 153.78
+    }
+   },
+   {
+    "screen": "attendance",
+    "stage": "360x674_restored",
+    "message": "quest",
+    "overlapUnderlyingAttEntry": 817.78,
+    "toast": {
+     "x": 90,
+     "y": 78,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 127.78
+    }
+   },
+   {
+    "screen": "attendance",
+    "stage": "360x674_restored",
+    "message": "focus",
+    "overlapUnderlyingAttEntry": 817.78,
+    "toast": {
+     "x": 90,
+     "y": 78,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 127.78
+    }
+   },
+   {
+    "screen": "attendance",
+    "stage": "360x674_restored",
+    "message": "autohunt",
+    "overlapUnderlyingAttEntry": 817.78,
+    "toast": {
+     "x": 90,
+     "y": 78,
+     "w": 180,
+     "h": 49.78,
+     "r": 270,
+     "b": 127.78
+    }
+   }
+  ],
+  "attendance_resize_defect": {
+   "trigger": "Open 7일 출석 popup from quest modal header on 360x674, then viewport resize 360x674 -> 360x730 (or -> 360x730 -> 360x674)",
+   "root_cause_evidence": {
+    "code_path": "main.ts window resize handler: if (itemSheet.classList.contains(\"open\")) fitItemSheetToBagRow(); (src main.ts:2147); fitItemSheetToBagRow sets itemSheet.style.bottom = vh - modalFoot.top (main.ts:3002-3012)",
+    "why": "#itemSheet has classes \"open menu-pop\" while the attendance/other menu-pop overlay is open over a modal that has #modalFoot. The bag-detail bottom offset (142px) is written to the full-screen menu-pop overlay on resize."
+   },
+   "measurements": {
+    "open_360x674": {
+     "vw": 360,
+     "vh": 674,
+     "sheetOpen": true,
+     "sheetCls": "open menu-pop",
+     "sheetInlineBottom": "",
+     "sheet": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 674,
+      "b": 674
+     },
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 674,
+      "b": 674
+     },
+     "popBody": {
+      "x": 30,
+      "y": 148.5,
+      "w": 300,
+      "h": 376,
+      "b": 524.5
+     },
+     "popBodyCls": "pop-body sr-scroll-fit",
+     "popBodySh": 376,
+     "popBodyCh": 376,
+     "modalOpen": true,
+     "modalCls": "modal open quest-modal",
+     "modalTitle": "퀘스트",
+     "openNav": "quest",
+     "navActive": [
+      "quest"
+     ]
+    },
+    "resized_360x730": {
+     "vw": 360,
+     "vh": 730,
+     "sheetOpen": true,
+     "sheetCls": "open menu-pop",
+     "sheetInlineBottom": "142px",
+     "sheet": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 588,
+      "b": 588
+     },
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 588,
+      "b": 588
+     },
+     "popBody": {
+      "x": 30,
+      "y": 105.5,
+      "w": 300,
+      "h": 376,
+      "b": 481.5
+     },
+     "popBodyCls": "pop-body sr-scroll-fit",
+     "popBodySh": 376,
+     "popBodyCh": 376,
+     "modalOpen": true,
+     "modalCls": "modal open quest-modal",
+     "modalTitle": "퀘스트",
+     "openNav": "quest",
+     "navActive": [
+      "quest"
+     ]
+    },
+    "restored_360x674": {
+     "vw": 360,
+     "vh": 674,
+     "sheetOpen": true,
+     "sheetCls": "open menu-pop",
+     "sheetInlineBottom": "142px",
+     "sheet": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 532,
+      "b": 532
+     },
+     "overlay": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 532,
+      "b": 532
+     },
+     "popBody": {
+      "x": 30,
+      "y": 80,
+      "w": 300,
+      "h": 371,
+      "b": 451
+     },
+     "popBodyCls": "pop-body sr-scroll-live",
+     "popBodySh": 376,
+     "popBodyCh": 371,
+     "modalOpen": true,
+     "modalCls": "modal open quest-modal",
+     "modalTitle": "퀘스트",
+     "openNav": "quest",
+     "navActive": [
+      "quest"
+     ]
+    },
+    "control_no_resize_tap_nav_settings": {
+     "tap_target": {
+      "x": 312.5,
+      "y": 625
+     },
+     "top_at_center": {
+      "tag": "DIV",
+      "cls": "pop-overlay",
+      "navBtn": null
+     },
+     "after": {
+      "vw": 360,
+      "vh": 674,
+      "sheetOpen": false,
+      "sheetCls": "",
+      "sheetInlineBottom": "",
+      "sheet": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "b": 0
+      },
+      "overlay": null,
+      "popBody": null,
+      "popBodyCls": null,
+      "popBodySh": null,
+      "popBodyCh": null,
+      "modalOpen": true,
+      "modalCls": "modal open quest-modal",
+      "modalTitle": "퀘스트",
+      "openNav": "quest",
+      "navActive": [
+       "quest"
+      ]
+     }
+    },
+    "resized_730_tap_nav_settings": {
+     "tap_target": {
+      "x": 312.5,
+      "y": 681
+     },
+     "top_at_center": {
+      "tag": "IMG",
+      "cls": "b-loaded",
+      "navBtn": "settings"
+     },
+     "after": {
+      "vw": 360,
+      "vh": 730,
+      "sheetOpen": false,
+      "sheetCls": "",
+      "sheetInlineBottom": "",
+      "sheet": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "b": 0
+      },
+      "overlay": null,
+      "popBody": null,
+      "popBodyCls": null,
+      "popBodySh": null,
+      "popBodyCh": null,
+      "modalOpen": true,
+      "modalCls": "modal open settings-modal",
+      "modalTitle": "설정",
+      "openNav": "settings",
+      "navActive": [
+       "settings"
+      ]
+     }
+    },
+    "restored_674_tap_nav_challenge": {
+     "tap_target": {
+      "x": 47.5,
+      "y": 625
+     },
+     "top_at_center": {
+      "tag": "IMG",
+      "cls": "b-loaded",
+      "navBtn": "challenge"
+     },
+     "after": {
+      "vw": 360,
+      "vh": 674,
+      "sheetOpen": false,
+      "sheetCls": "",
+      "sheetInlineBottom": "",
+      "sheet": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "b": 0
+      },
+      "overlay": null,
+      "popBody": null,
+      "popBodyCls": null,
+      "popBodySh": null,
+      "popBodyCh": null,
+      "modalOpen": true,
+      "modalCls": "modal open challenge-modal",
+      "modalTitle": "도전",
+      "openNav": "challenge",
+      "navActive": [
+       "challenge"
+      ]
+     }
+    }
+   },
+   "observed": [
+    "360x730 after resize: #itemSheet.menu-pop inline bottom=142px, height 588 (not 730); overlay only covers y=0..588. Real touchscreen.tap on nav 설정 center (312.5,681) hits IMG nav button, closes popup AND switches underlying modal to 설정 (openNav settings) — control without resize hits DIV.pop-overlay and only closes popup (underlying quest modal stays).",
+    "restored 360x674: #itemSheet.menu-pop height 532 (not 674); .pop-body clientHeight 371 vs scrollHeight 376 => 5px vertical micro-scroll returned (class switches sr-scroll-fit -> sr-scroll-live); real touchscreen.tap on nav 도전 center (47.5,625) hits nav and switches to 도전 modal (openNav challenge) instead of overlay swallow.",
+    "Screenshots: transition/shots/attendance-360x674-restored-overlay-shrunk.png, attendance-360x730-after-nav-tap.png, attendance-360x674-restored-after-nav-tap.png"
+   ],
+   "verdict": "FAIL — real transition regression (overlay/touch isolation lost + 5px micro-scroll returned)"
+  }
+ },
+ "findings": [
+  {
+   "id": "TR-01",
+   "severity_candidate": "P1",
+   "status": "FAIL (observed, not fixed; phase1/src untouched)",
+   "screen": "attendance (7일 출석 popup from quest modal)",
+   "summary": "360x674↔360x730 resize while attendance popup open applies bag-detail bottom=142px to #itemSheet.menu-pop: overlay shrinks (730->588, 674->532), bottom 142px exposes nav/underlying modal and real touch bleeds to nav (switches screen behind), and after returning to 360x674 .pop-body re-acquires 5px micro-scroll (376/371).",
+   "evidence": [
+    "transition/attendance-resize-touch.json",
+    "transition/shots/attendance-360x674-restored-overlay-shrunk.png",
+    "transition/shots/attendance-360x730-after-nav-tap.png",
+    "transition/shots/attendance-360x674-restored-after-nav-tap.png"
+   ]
+  },
+  {
+   "id": "TR-02",
+   "severity_candidate": "P2",
+   "status": "FAIL (observed, not fixed; pre-existing toast placement on challenge screen, same at 360x674 and 360x730)",
+   "screen": "challenge",
+   "summary": "When a toast is shown while challenge modal open, toast (x=90..270,y=149..198.8) overlaps #towerBtn (x=252.2..337,y=167.3..211.3) by 17.8x31.5px (~560-563px²) for all 3 probe messages at all 3 stages. Title/close/header/nav overlaps are 0 and towerBtn center hit-test is still towerBtn.",
+   "evidence": [
+    "transition/transition-results.json (screens.challenge.*.toastProbes)",
+    "transition/shots/challenge-360x730-toast-overlap-towerBtn.png"
+   ]
+  },
+  {
+   "id": "TR-NOTE-01",
+   "severity_candidate": "NOTE",
+   "status": "recorded",
+   "screen": "attendance",
+   "summary": "Toast anchored under popup header geometrically overlaps underlying quest-modal header entry #modalAttEntry at 360x730 (1419px²) and restored 360x674 (817.78px²), but that underlying control is behind #itemSheet.menu-pop overlay (z-index 46/overlay); it is not the active popup control. Popup own title/close/action/nav overlaps 0. At fresh 360x674 open overlap 0.",
+   "evidence": [
+    "transition/transition-results.json (screens.attendance.*.toastProbes.*.overlapUnderlyingAttEntry)"
+   ]
+  }
+ ]
+}

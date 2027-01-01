@@ -1,0 +1,42 @@
+{
+ "challenge": {
+  "path": "transition/360x674-to-360x730-transition-challenge.png",
+  "bytes": 293150,
+  "size": [
+   1104,
+   774
+  ]
+ },
+ "party": {
+  "path": "transition/360x674-to-360x730-transition-party.png",
+  "bytes": 261752,
+  "size": [
+   1104,
+   774
+  ]
+ },
+ "quest": {
+  "path": "transition/360x674-to-360x730-transition-quest.png",
+  "bytes": 178456,
+  "size": [
+   1104,
+   774
+  ]
+ },
+ "attendance": {
+  "path": "transition/360x674-to-360x730-transition-attendance.png",
+  "bytes": 329928,
+  "size": [
+   1104,
+   774
+  ]
+ },
+ "settings": {
+  "path": "transition/360x674-to-360x730-transition-settings.png",
+  "bytes": 168910,
+  "size": [
+   1104,
+   774
+  ]
+ }
+}

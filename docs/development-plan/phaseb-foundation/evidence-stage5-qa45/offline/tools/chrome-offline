@@ -1,6 +1,0 @@
-#!/bin/sh
-# Chromium wrapper that makes every external hostname unresolvable for the browser process.
-# Only 127.0.0.1 (the local loopback gate servers) stays reachable, so an offline gate run
-# performs zero external network access even though the candidate page links a CDN font.
-CHROME="${OFFLINE_REAL_CHROME:?set OFFLINE_REAL_CHROME to the chrome-headless-shell binary path}"
-exec "$CHROME" --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE 127.0.0.1" "$@"

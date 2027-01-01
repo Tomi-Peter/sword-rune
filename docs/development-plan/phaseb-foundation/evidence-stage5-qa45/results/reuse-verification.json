@@ -1,0 +1,225 @@
+{
+ "generated_at": "2027-01-01T11:56:06+0900",
+ "base_head": "c206900edea9a78fe47fbe702f1f8d08e925b5bd",
+ "original_lock": {
+  "path": "docs/development-plan/phaseb-foundation/evidence-stage5-a879fde4/verify-lock/design-lock.stage5.json",
+  "sha256": "64ea0f9d36c81e1027c806aacbaa0dce68aab3c1636cfb7fc79d4f728812b53b",
+  "viewports": [
+   [
+    320,
+    568
+   ],
+   [
+    360,
+    674
+   ],
+   [
+    390,
+    844
+   ],
+   [
+    844,
+    390
+   ]
+  ]
+ },
+ "qa40_lock": {
+  "path": "evidence-stage5-qa40/locks/design-lock.stage5.qa40.json",
+  "sha256": "565de359cc3f5661e255c91ebfd444f6f9198ae730e3d3acd941ba1e58c29931",
+  "viewports": [
+   [
+    320,
+    568
+   ],
+   [
+    360,
+    674
+   ],
+   [
+    360,
+    740
+   ],
+   [
+    390,
+    720
+   ],
+   [
+    390,
+    844
+   ],
+   [
+    412,
+    915
+   ],
+   [
+    430,
+    932
+   ],
+   [
+    844,
+    390
+   ]
+  ]
+ },
+ "qa45_lock": {
+  "path": "evidence-stage5-qa45/locks/design-lock.stage5.qa45.json",
+  "sha256": "13214e6ab484098fa48c0067781d3004e8ac5e400143b341edebbf746d874a85",
+  "viewports": [
+   [
+    320,
+    568
+   ],
+   [
+    360,
+    674
+   ],
+   [
+    360,
+    730
+   ],
+   [
+    360,
+    740
+   ],
+   [
+    390,
+    720
+   ],
+   [
+    390,
+    844
+   ],
+   [
+    412,
+    915
+   ],
+   [
+    430,
+    932
+   ],
+   [
+    844,
+    390
+   ]
+  ]
+ },
+ "qa45_vs_original_changed_keys": [
+  "viewports"
+ ],
+ "qa45_vs_qa40_changed_keys": [
+  "viewports"
+ ],
+ "qa45_vs_original_approved_deviations_equal": true,
+ "qa45_vs_original_functional_preservation_deviations_equal": true,
+ "qa45_vs_original_tolerance_equal": true,
+ "qa45_vs_original_fit_improvement_policy_equal": true,
+ "qa45_vs_original_check_semantics_equal_except_viewports": true,
+ "verifier": {
+  "path": "docs/development-plan/phaseb-foundation/evidence-stage5-a879fde4/verify-lock/verify_design_lock_stage5.py",
+  "sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05"
+ },
+ "candidate_package": {
+  "path": "phase1/qa/stage5-a879fde4",
+  "manifest_sha256": "b5d0e0859320dc039832212162e29b8b3b196825df1710c63d3ae21d64b8f256",
+  "manifest_files_checked": 212,
+  "mismatches": [],
+  "index_html_sha256": "14dcb5afee2012d3e3431ea2a1d1428b83d99407664ced7ee8929cea04127b59"
+ },
+ "baseline": {
+  "dir": "approved baseline 468b2222+c89592b9 (19 files)",
+  "files_checked": 19,
+  "mismatches": []
+ },
+ "qa40_evidence_vs_head": {
+  "head": "c206900edea9a78fe47fbe702f1f8d08e925b5bd",
+  "files_checked": 76,
+  "mismatches": []
+ },
+ "results": {
+  "qa40-strict.json": {
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 40,
+    "passed_pairs": 21,
+    "failed_checks": 52,
+    "failed_pairs": 19
+   },
+   "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+   "lock_version": "stage5-2-hold-20261231"
+  },
+  "qa40-approved.json": {
+   "verdict": "PASS",
+   "summary": {
+    "viewport_screen_pairs": 40,
+    "passed_pairs": 40,
+    "failed_checks": 0,
+    "failed_pairs": 0
+   },
+   "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+   "lock_version": "stage5-2-hold-20261231"
+  },
+  "qa40-baseline.json": {
+   "verdict": "PASS",
+   "summary": {
+    "viewport_screen_pairs": 40,
+    "passed_pairs": 40,
+    "failed_checks": 0,
+    "failed_pairs": 0
+   },
+   "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+   "lock_version": "stage5-2-hold-20261231"
+  },
+  "strict-vp5-360x730.json": {
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 5,
+    "passed_pairs": 3,
+    "failed_checks": 6
+   },
+   "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+   "lock_sha256": "cfe6157f15a6f2009814a7c24bce8fc1095fd4c39132baf3270d65585ed6f7f0"
+  },
+  "approved-vp5-360x730.json": {
+   "verdict": "PASS",
+   "summary": {
+    "viewport_screen_pairs": 5,
+    "passed_pairs": 5,
+    "failed_checks": 0
+   },
+   "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+   "lock_sha256": "cfe6157f15a6f2009814a7c24bce8fc1095fd4c39132baf3270d65585ed6f7f0"
+  },
+  "baseline-vp5-360x730.json": {
+   "verdict": "PASS",
+   "summary": {
+    "viewport_screen_pairs": 5,
+    "passed_pairs": 5,
+    "failed_checks": 0
+   },
+   "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+   "lock_sha256": "cfe6157f15a6f2009814a7c24bce8fc1095fd4c39132baf3270d65585ed6f7f0"
+  }
+ },
+ "reuse": {
+  "policy": "qa40 40-pair results reused only after input-identity verification; decisive check = fresh re-run of qa40 vp1 (320x568, 360x674) strict slice with unmodified verifier produced semantically identical viewport_results/failed_checks",
+  "recheck_vp1_strict": {
+   "fresh_file": "results/repro-check-vp1-strict.json",
+   "fresh_lock": "locks/qa40-vp1-recheck-lock.json",
+   "fresh_lock_sha256": "bd85f9f081e1f80f765a15fa2a09769adacf89727f34ee45c674201db110ff2d",
+   "fresh_verdict": "FAIL",
+   "fresh_summary": {
+    "viewport_screen_pairs": 10,
+    "passed_pairs": 4,
+    "failed_checks": 15
+   },
+   "fresh_viewport_results_canonical_sha256": "970ba8bff95c1f3800ab2c37f2a5cdf6c76bb77869f2ea5d7817d3b5e331cd34",
+   "stored_slice_viewport_results_canonical_sha256": "970ba8bff95c1f3800ab2c37f2a5cdf6c76bb77869f2ea5d7817d3b5e331cd34",
+   "stored_merged_vp1_viewport_results_canonical_sha256": "970ba8bff95c1f3800ab2c37f2a5cdf6c76bb77869f2ea5d7817d3b5e331cd34",
+   "viewport_results_equal_to_stored_slice": true,
+   "viewport_results_equal_to_stored_merged": true,
+   "failed_checks_equal": true,
+   "failed_checks_canonical_sha256": "fb88f83453a5dd23fb3a80310cbae2ecae70fdcd5c80233721f0daf9bd97dbb0"
+  }
+ },
+ "all_checks_pass": true
+}

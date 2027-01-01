@@ -1,3 +1,0 @@
-200 10804 text/html; charset=utf-8 | https://raw.githack.com/Tomi-Peter/sword-rune/75c3b06f50a5fe8a9c434658b8f3ff0591dc39cc/phase1/qa/stage5-a879fde4/index.html
-200 10804 text/plain; charset=utf-8 | https://cdn.jsdelivr.net/gh/Tomi-Peter/sword-rune@75c3b06f50a5fe8a9c434658b8f3ff0591dc39cc/phase1/qa/stage5-a879fde4/index.html
-200 10804 text/plain; charset=utf-8 | https://raw.githubusercontent.com/Tomi-Peter/sword-rune/75c3b06f50a5fe8a9c434658b8f3ff0591dc39cc/phase1/qa/stage5-a879fde4/index.html
