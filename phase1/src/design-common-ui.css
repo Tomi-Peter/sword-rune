@@ -685,6 +685,14 @@
 .sr-ui .round.hud-auto[aria-pressed="false"] .hud-auto-state{color:#b9c3d4}
 .sr-ui .round.hud-idle .hud-action-name{display:block;width:24px;white-space:normal;word-break:keep-all;font-size:8px;line-height:8px;text-align:center;letter-spacing:0}
 .sr-ui .round.hud-idle img{width:18px;height:18px;flex:none;object-fit:contain}
+/* Stage 12: 전투·자동사냥 배속 토글(×1/×2/×3). #autoHuntHud 아래 같은 44px 원형 슬롯. */
+.sr-ui .round.hud-speed{padding:1px;gap:0}
+.sr-ui .round.hud-speed .hud-speed-name{display:block;font-size:8px;line-height:10px;letter-spacing:-.25px;color:#cdd7e8}
+.sr-ui .round.hud-speed .hud-speed-state{display:block;font-size:11px;line-height:12px;font-weight:800;color:#b9c3d4;font-variant-numeric:tabular-nums}
+.sr-ui .round.hud-speed[data-speed="2"] .hud-speed-state{color:#ffdb86}
+.sr-ui .round.hud-speed[data-speed="3"] .hud-speed-state{color:#8ff3ff}
+.sr-ui .round.hud-speed[data-speed="2"]::before{box-shadow:0 0 0 2px #ffd76a,0 2px 0 #8d682e70,inset 0 1px 1px #fff1cf}
+.sr-ui .round.hud-speed[data-speed="3"]::before{box-shadow:0 0 0 2px #6fe8ff,0 2px 0 #245f7a,inset 0 1px 1px #d8fbff}
 .sr-ui .jobs-modal .jobs-content > .jobs-v2{flex:3 0 auto;grid-auto-rows:minmax(146px,1fr);container-type:inline-size;gap:4px}
 .sr-ui .jobs-modal .jobs-content > .job-summary{flex:1 0 auto;align-content:space-between}
 .sr-ui .jobs-modal .jobs-v2 .job-stage{--job-art-height:clamp(58px,calc((100cqw - 26px) * .297),165px);
