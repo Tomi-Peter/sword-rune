@@ -27,7 +27,7 @@ function titlePreload(): Plugin {
     name: 'title-art-preload',
     generateBundle(_opts, bundle) {
       files = Object.keys(bundle).filter(f =>
-        TITLE_ART.some(t => f.includes(t)) && f.endsWith('.webp'));
+        TITLE_ART.some(t => f.includes(t)) && f.endsWith('.webp')).sort();
     },
     transformIndexHtml: {
       order: 'post',
