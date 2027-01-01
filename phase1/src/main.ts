@@ -4,7 +4,13 @@ import './character-g3.css';
 import './common-ui.css';
 import './app.css';
 import './design-common-ui.css';
+import './tutorial.css';
 import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
+import {
+  CutsceneQueue, TUTORIAL_SCRIPTS, TUTORIAL_CHOICES, TUTORIAL_FINAL_LINE, TUTORIAL_MOVE_GUIDE,
+  TUTORIAL_REWARD, TUTORIAL_WEAPON_ID, TutorialChoiceId, TutorialCutsceneId, TutorialLine, TutorialStage,
+  resolveTutorialState, stageAfterChoice, stageAfterCutscene, stageAfterEquip, stageAfterFight, stageNeedsCutscene,
+} from './tutorial';
 // Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
 // idle after title ready / on first skill-panel open, not in the boot bundle.
 let SKILL_ICON_DATA: Record<number, string> = {};
@@ -359,6 +365,12 @@ interface SaveState {
   endlessMilestones?: number[]; raid?: { week: string; cleared: boolean };
   attendance?: AttendanceState;
   buildPreset: BuildPresetId | null;
+  // Early story / 솜이 tutorial (SC-001~SC-004). Legacy saves without these
+  // fields migrate to tutorialDone=true when they already carry progress.
+  tutorialDone: boolean;
+  tutorialStage: TutorialStage;
+  tutorialRewardClaimed?: boolean;
+  tutorialWeaponUid?: string | null;
   // Phase 5 online
   onlineName: string; onlineFriendCode: string; serverUrl: string;
   revision: number; savedAt: number; writerId: string; epoch: number;
@@ -403,6 +415,7 @@ const freshSave = (): SaveState => ({
   bounty: { dailyKey: '', dailyDone: false, weeklyKey: '', weeklyDone: false },
   endlessMilestones: [], raid: { week: '', cleared: false },
   attendance: { day: 0, lastClaimDate: '', cycle: 1 },
+  tutorialDone: false, tutorialStage: 'sc001', tutorialRewardClaimed: false, tutorialWeaponUid: null,
   onlineName: '', onlineFriendCode: '', serverUrl: '',
   revision: 0, savedAt: 0, writerId: '', epoch: 0,
 });
@@ -447,6 +460,16 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   s.endlessMilestones = Array.isArray(raw.endlessMilestones) ? raw.endlessMilestones : [];
   s.raid = raw.raid ?? { week: '', cleared: false };
   s.attendance = normalizeAttendance(raw.attendance);
+  // Early story tutorial: brand-new saves start SC-001; existing saves that
+  // carry progress (level/quest/hunt/kills) default to tutorialDone=true so
+  // they are never interrupted by the tutorial cutscenes.
+  const tut = resolveTutorialState({
+    tutorialDone: raw.tutorialDone, tutorialStage: raw.tutorialStage,
+    level: raw.level, quest: raw.quest, hunt: raw.hunt, counters: raw.counters,
+  });
+  s.tutorialDone = tut.tutorialDone; s.tutorialStage = tut.tutorialStage;
+  s.tutorialRewardClaimed = typeof raw.tutorialRewardClaimed === 'boolean' ? raw.tutorialRewardClaimed : tut.tutorialDone;
+  s.tutorialWeaponUid = typeof raw.tutorialWeaponUid === 'string' ? raw.tutorialWeaponUid : null;
   // Balance 20261228 optional fields: old saves default without loss.
   s.lastHuntRegion = raw.lastHuntRegion ?? s.visitedRegions[s.visitedRegions.length - 1] ?? 'meadow';
   s.bossFails = raw.bossFails ?? {};
@@ -833,6 +856,17 @@ class GameScene extends Phaser.Scene {
   deferredOfflineMs = 0; deferredOfflineToken = 0;
   offlineSettlementOpen = false;
   attendanceTimer = 0; attendanceQueued = false; attNotice = ''; attReceipt = ''; attPackTried = false;
+  // Early story / 솜이 tutorial (SC-001~SC-004): one cutscene at a time, queued.
+  cutsceneQueue = new CutsceneQueue<TutorialStage>();
+  tutorialDialogue: { scene: TutorialCutsceneId; lines: TutorialLine[]; i: number; choicesShown: boolean; choice?: TutorialChoiceId; final?: boolean } | null = null;
+  tutorialSpot: { kind: 'poi'; poi: Poi } | { kind: 'dom'; selector: string } | null = null;
+  tutorialKoRect: { left: number; top: number; right: number; bottom: number } | null = null;
+  tutorialGateUntil = 0;
+  tutorialEntryPending = false;
+  tutorialAutoHuntPrev: boolean | null = null;
+  tutorialAutoChosen = false;
+  tutorialNextBattleAt = 0;
+  tutorialSkillUsed = false;
   // Patch notes are an independent panel opened from settings; closing
   // it (X/Escape) returns to settings instead of closing the menu.
   patchNotesOpen = false;
@@ -2172,6 +2206,17 @@ class GameScene extends Phaser.Scene {
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       sfx.ensure(); sfx.startBgm();
       if (this.inBattle || this.dialogueOpen) return;
+      if (this.tutActive()) {
+        // Cutscene spotlight: only a tap inside the spotlight hole passes through
+        // to its target (the world POI); other field taps are ignored.
+        if (this.tutorialSpot?.kind === 'poi') {
+          const cr = this.game.canvas.getBoundingClientRect();
+          const cssX = cr.left + pointer.x * (cr.width / this.scale.width);
+          const cssY = cr.top + pointer.y * (cr.height / this.scale.height);
+          const kr = this.tutorialKoRect;
+          if (!kr || cssX < kr.left - 8 || cssX > kr.right + 8 || cssY < kr.top - 8 || cssY > kr.bottom + 8) return;
+        } else return;
+      }
       if (pointer.y > this.scale.height - 84) return; // nav area
       const wp = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
       this.moveTarget = { x: Phaser.Math.Clamp(wp.x, 40, WORLD_W - 40), y: Phaser.Math.Clamp(wp.y, 60, WORLD_H - 30) };
@@ -2324,6 +2369,10 @@ class GameScene extends Phaser.Scene {
         decorTotal: this.decor.length,
       }),
       showBag: () => this.showBagPanel(),
+      tutorial: () => ({ done: this.save.tutorialDone, stage: this.save.tutorialStage, dialogue: !!this.tutorialDialogue,
+        spot: this.tutorialSpot?.kind ?? null, spotSelector: this.tutorialSpot?.kind === 'dom' ? this.tutorialSpot.selector : null,
+        spotRect: this.tutorialKoRect,
+        skipVisible: !(document.getElementById('koSkip') as HTMLButtonElement | null)?.hidden }),
     };
   }
 
@@ -2383,6 +2432,7 @@ class GameScene extends Phaser.Scene {
       this.clearedRegionCount(), this.idleContentLevel(), avg(m => m.gold), avg(m => m.exp));
   }
   checkIdleSettlement(): void {
+    this.tutorialEntryPending = false; // entry settlement/attendance decision has run
     if (document.body.classList.contains('title-on')) return; // r95: not over the title
     if (this.battleLocked('방치 보상 수령')) return;
     // r101: auto-hunt ON at exit -> offline hunt settlement replaces the
@@ -3038,6 +3088,7 @@ class GameScene extends Phaser.Scene {
     }
     this.syncDialogueLayer();
     this.reanchorToast();
+    this.onOverlayClosed();
   }
   hideItemSheet(): void {
     if (this._attOutsideClick) { document.removeEventListener('click', this._attOutsideClick, true); this._attOutsideClick = null; }
@@ -3052,6 +3103,7 @@ class GameScene extends Phaser.Scene {
       const pending = this.pendingResult; this.pendingResult = null;
       if (pending.token === this.resultToken) pending.show();
     }
+    this.onOverlayClosed();
   }
   // P1(가방 하단 버튼 잘림): 아이템 상세 팝업(#itemSheet)은 가방 하단 3버튼 줄(#modalFoot)을
   // 덮지 않고 그 위 영역만 덮는다 — 상세가 열려 있어도 3버튼은 항상 보이고 누를 수 있다.
@@ -3517,6 +3569,11 @@ class GameScene extends Phaser.Scene {
         window.dispatchEvent(new Event('sr:entered'));
         syncShellVars();
         sfx.ensure(); sfx.startBgm(); sfx.quest();
+        // Early story: wait for the entry popups (attendance/offline settlement) to
+        // open first; set the gate BEFORE loop.wake() (wake steps a frame immediately,
+        // and that frame must not start SC-001 ahead of the attendance popup).
+        this.tutorialGateUntil = Date.now() + 1200;
+        this.tutorialEntryPending = true; // cleared by checkIdleSettlement (entry popups decided)
         title.classList.add('hide'); document.body.classList.remove('title-on');
         this.game.loop.wake();
         window.setTimeout(() => { title.style.display = 'none'; }, 600);
@@ -3524,11 +3581,26 @@ class GameScene extends Phaser.Scene {
         window.setTimeout(() => this.checkIdleSettlement(), 650);
       };
     }
-    const openMap = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); };
+    const openMap = () => { if (this.tutActive()) return; this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); };
     const mm = document.getElementById('minimapWrap'); if (mm) { mm.onclick = openMap; }
     const rl = document.getElementById('regionLabel'); if (rl) rl.onclick = openMap;
-    const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => { sfx.ensure(); this.toggleAutoHunt(); };
-    const idleBtn = document.getElementById('idleRewardBtn'); if (idleBtn) idleBtn.onclick = () => { sfx.ensure(); this.openIdleReward(); };
+    const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => {
+      sfx.ensure();
+      if (this.save.tutorialStage === 'sc004_auto') { this.finishTutorialAutoHunt(); return; }
+      if (this.tutActive()) return; // cutscene: ignore other taps
+      this.toggleAutoHunt();
+    };
+    const idleBtn = document.getElementById('idleRewardBtn'); if (idleBtn) idleBtn.onclick = () => { if (this.tutActive()) return; sfx.ensure(); this.openIdleReward(); };
+    const koSkipBtn = document.getElementById('koSkip'); if (koSkipBtn) koSkipBtn.onclick = () => this.skipTutorial();
+    // Tap anywhere on the dialogue sheet advances (the #dlgNext button stays).
+    const dlgSheet = $('dialogue');
+    dlgSheet.addEventListener('click', (e) => {
+      if (!this.dialogueOpen) return;
+      const t = e.target as HTMLElement | null;
+      if (t && t.closest && (t.closest('#dlgNext') || t.closest('.ko-choice') || t.closest('#dlgChoices'))) return;
+      if (this.tutorialDialogue) { sfx.tone(560, 0.07, 'sine', 0.05); this.advanceTutorialDialogue(); return; }
+      ($('dlgNext') as HTMLButtonElement | null)?.click();
+    });
     this.syncAutoHuntHud();
     $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.closeModal(); };
     window.addEventListener('keydown', (e) => {
@@ -3558,6 +3630,13 @@ class GameScene extends Phaser.Scene {
       (btn as HTMLButtonElement).onclick = () => {
         sfx.ensure(); sfx.tone(520, 0.08, 'sine', 0.06);
         const nav = (btn as HTMLElement).dataset.nav;
+        if (this.tutActive()) {
+          const bagOk = this.save.tutorialStage === 'sc003_equip' && nav === 'bag';
+          const heroOk = this.save.tutorialStage === 'sc004_skill' && nav === 'hero';
+          if (!bagOk && !heroOk) return; // cutscene: nav taps ignored
+          if (bagOk) this.clearTutorialSpot(false);
+          if (heroOk) { this.heroTab = 'skill'; this.completeTutorialFinal(); }
+        }
         if (this.openNav === nav && this.modalOpen()) { this.hideModal(); return; }
         this.openNav = nav ?? null;
         document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b === btn));
@@ -3571,11 +3650,12 @@ class GameScene extends Phaser.Scene {
       };
     });
     $('questChip').onclick = () => {
+      if (this.tutActive()) return;
       if (this.moveTarget || this.interactWait) { this.moveTarget = null; this.questMove = false; this.interactWait = false; this.toast('자동 이동 취소'); return; }
       const target = this.questTarget();
       if (target) { this.questMove = true; this.interactWait = false; this.moveTarget = { x: target.x, y: target.y + 70 }; this.toast('목표로 이동 중 · 다시 누르면 취소'); }
     };
-    ($('interactLabel') as HTMLButtonElement).onclick = () => { this.interactWait = false; this.questMove = false; if (this.nearPoi) this.interact(this.nearPoi); };
+    ($('interactLabel') as HTMLButtonElement).onclick = () => { if (this.tutActive()) return; this.interactWait = false; this.questMove = false; if (this.nearPoi) this.interact(this.nearPoi); };
     ($('speedBtn') as HTMLButtonElement).onclick = (e) => {
       this.battleSpeed = this.battleSpeed === 1 ? 2 : this.battleSpeed === 2 ? 3 : 1;
       (e.target as HTMLButtonElement).textContent = `배속 x${this.battleSpeed}`;
@@ -5369,6 +5449,14 @@ class GameScene extends Phaser.Scene {
     this.save.equipped[ITEMS[inst.defId].slot] = inst.uid;
     sfx.coin(); this.persist(); this.refreshHud(); this.selectedItemUid = uid; this.showBagPanel(); this.showItemDetail(uid);
     this.toast(`${ITEMS[inst.defId].name} 장착!`);
+    // SC-003 → SC-004: equipping the tutorial weapon queues the final cutscene
+    // (it starts once the bag modal closes, never overlapping it).
+    if (this.save.tutorialStage === 'sc003_equip' && this.save.tutorialWeaponUid === uid) {
+      this.save.tutorialStage = stageAfterEquip('sc003_equip');
+      this.persist();
+      this.cutsceneQueue.enqueue('sc004');
+      this.tutorialGateUntil = Date.now() + 120;
+    }
   }
   // 승인 468b2222 팝업(.pop + mhead + pop-body + foot)으로 상세 표시. 내용은 기존 G1·V2 상세 정보 유지.
   showItemDetail(uid: string): void {
@@ -5638,6 +5726,11 @@ class GameScene extends Phaser.Scene {
     }
     const wrap = document.getElementById('bagGridWrap');
     if (wrap) wrap.scrollTop = this.bagScroll;
+    // SC-003: pulse the tutorial weapon cell so the player finds it at a glance.
+    if (this.save.tutorialStage === 'sc003_equip' && this.save.tutorialWeaponUid) {
+      const cell = document.querySelector(`.bag-cell[data-item="${this.save.tutorialWeaponUid}"]`);
+      if (cell) cell.classList.add('ko-item-target');
+    }
     const bulkOpen = () => this.bagPopup === 'bulk';
     document.querySelectorAll('[data-potion-cell]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => { if (bulkOpen()) return; this.showPotionDetail((b as HTMLElement).dataset.potionCell!); };
@@ -6142,6 +6235,362 @@ class GameScene extends Phaser.Scene {
       </section>`);
   }
 
+  // ---------- early story / 솜이 tutorial (SC-001 ~ SC-004) ----------
+  // Storyboard: docs/development-plan/story/STORY_EARLY_STORYBOARD_V1_20261229.md
+  // One cutscene at a time via cutsceneQueue; overlays (#modal / #itemSheet menupop /
+  // offline settlement / attendance) always win and the queue waits until they close.
+  tutActive(): boolean { return this.save.tutorialStage !== 'done'; }
+  tutStageNeedsCutscene(stage: TutorialStage): stage is TutorialCutsceneId {
+    return stageNeedsCutscene(stage);
+  }
+  tutCanStartCutscene(): boolean {
+    if (!this.tutActive()) return false;
+    if (this.tutorialEntryPending) return false;
+    if (Date.now() < this.tutorialGateUntil) return false;
+    if (this.dialogueOpen || this.dialogueSuspended) return false;
+    if (document.body.classList.contains('title-on')) return false;
+    if (this.inBattle || this.pendingResult || this.offlineSettlementOpen || this.attendanceQueued) return false;
+    if (this.modalOpen() || this.menuPopOpen()) return false;
+    return true;
+  }
+  onOverlayClosed(): void {
+    if (!this.tutActive()) return;
+    window.setTimeout(() => { this.tutorialTick(); }, 160);
+  }
+  tutorialTick(): void {
+    if (!this.hero || !this.cameras?.main) return;
+    if (!this.tutActive()) { this.clearTutorialUi(); return; }
+    const stage = this.save.tutorialStage;
+    // Queue the stage cutscene (deduped) and start the next one when clear.
+    if (!this.tutorialDialogue && this.tutStageNeedsCutscene(stage)) this.cutsceneQueue.enqueue(stage);
+    if (!this.tutorialDialogue && this.cutsceneQueue.size > 0 && this.tutCanStartCutscene()) {
+      const next = this.cutsceneQueue.startNext();
+      if (next === stage && this.tutStageNeedsCutscene(next)) {
+        this.startTutorialCutscene(next);
+      } else if (next) {
+        this.cutsceneQueue.finish();
+      }
+    }
+    // Stage interactions (spotlights / scripted battle) once the dialogue sheet is closed.
+    if (!this.tutorialDialogue) {
+      if (stage === 'sc001_fight' && !this.tutorialSpot && !this.inBattle && this.tutCanStartCutscene()) {
+        this.showTutorialSlimeSpot();
+      } else if (stage === 'sc002_skill' && !this.inBattle && this.tutCanStartCutscene() && Date.now() >= this.tutorialNextBattleAt) {
+        this.startTutorialBattle2();
+      } else if (stage === 'sc003_equip' && !this.tutorialSpot && !this.inBattle && this.tutCanStartCutscene()) {
+        this.setTutorialSpot({ kind: 'dom', selector: '[data-nav="bag"]' });
+      } else if (stage === 'sc004_auto' && !this.tutorialSpot && !this.inBattle && this.tutCanStartCutscene()) {
+        this.setTutorialSpot({ kind: 'dom', selector: '#autoHuntHud' });
+      } else if (stage === 'sc004_skill' && !this.tutorialSpot && !this.inBattle && this.tutCanStartCutscene()) {
+        this.setTutorialSpot({ kind: 'dom', selector: '[data-nav="hero"]' });
+      }
+    }
+    this.syncTutorialUi();
+  }
+  clearTutorialUi(): void {
+    document.body.classList.remove('cutscene-on', 'ko-dialogue-on');
+    const spot = document.getElementById('koSpot'); if (spot) spot.hidden = true;
+    const skip = document.getElementById('koSkip'); if (skip) skip.hidden = true;
+    this.tutorialKoRect = null;
+  }
+  syncTutorialUi(): void {
+    const active = this.tutActive();
+    if (document.body.classList.contains('cutscene-on') !== active) document.body.classList.toggle('cutscene-on', active);
+    if (!active) document.body.classList.remove('ko-dialogue-on');
+    const skip = document.getElementById('koSkip');
+    if (skip) {
+      const showSkip = active && !this.modalOpen() && !this.menuPopOpen()
+        && !document.body.classList.contains('title-on')
+        && (!!this.tutorialDialogue || !!this.tutorialSpot || (this.save.tutorialStage === 'sc002_skill' && this.inBattle));
+      if (skip.hidden === showSkip) skip.hidden = !showSkip;
+    }
+    const spot = document.getElementById('koSpot');
+    if (spot) { const hide = !this.tutorialSpot; if (spot.hidden !== hide) spot.hidden = hide; }
+  }
+  startTutorialCutscene(scene: TutorialCutsceneId): void {
+    const script = TUTORIAL_SCRIPTS[scene];
+    // Preserve autoHunt across cutscenes: remember and turn it off while the cutscene plays.
+    if (this.tutorialAutoHuntPrev === null) {
+      this.tutorialAutoHuntPrev = !!this.save.autoHunt;
+      if (this.save.autoHunt) { this.save.autoHunt = false; this.syncAutoHuntHud(); this.persist(); }
+    }
+    this.tutorialDialogue = { scene, lines: [...script.lines], i: 0, choicesShown: false };
+    this.dialogueOpen = true; this.moveTarget = null; this.questMove = false; this.interactWait = false;
+    document.body.classList.add('dialogue-on', 'cutscene-on', 'ko-dialogue-on');
+    const portrait = document.getElementById('dlgPortrait');
+    const pimg = document.getElementById('dlgPortraitImg') as HTMLImageElement | null;
+    if (portrait && pimg) {
+      if (script.portrait === 'somi') {
+        if (pimg.getAttribute('src') !== compSomi) pimg.src = compSomi;
+        pimg.alt = '솜이';
+        portrait.classList.remove('show'); void portrait.offsetWidth; // restart the 0.25s right slide
+        portrait.classList.add('show');
+      } else { portrait.classList.remove('show'); }
+    }
+    if (scene === 'sc002') this.pulseRedVignette();
+    this.dlgShow = () => this.renderTutorialDialogue();
+    this.dlgShown = true; this.dialogueSuspended = false;
+    ($('dlgNext') as HTMLButtonElement).onclick = () => {
+      if (!this.tutorialDialogue) return;
+      sfx.tone(560, 0.07, 'sine', 0.05);
+      this.advanceTutorialDialogue();
+    };
+    const choices = $('dlgChoices'); choices.hidden = true; choices.innerHTML = '';
+    this.renderTutorialDialogue();
+    this.syncTutorialUi();
+  }
+  renderTutorialDialogue(): void {
+    const td = this.tutorialDialogue; if (!td) return;
+    const line = td.lines[td.i];
+    const nameEl = $('dlgName');
+    nameEl.textContent = line.speaker || '';
+    nameEl.style.display = line.speaker ? '' : 'none';
+    const textEl = $('dlgText');
+    textEl.textContent = line.text;
+    textEl.classList.toggle('ko-narration', !line.speaker);
+    $('dialogue').style.display = 'block';
+    const nextBtn = $('dlgNext') as HTMLButtonElement;
+    nextBtn.style.display = '';
+    $('dlgChoices').hidden = true;
+    $('dlgChoices').innerHTML = '';
+    const isLast = td.i === td.lines.length - 1;
+    const hasChoices = td.scene === 'sc004' && !td.final;
+    nextBtn.textContent = hasChoices && isLast ? '다음' : isLast ? '확인' : '다음';
+    this.syncTutorialUi();
+  }
+  advanceTutorialDialogue(): void {
+    const td = this.tutorialDialogue; if (!td) return;
+    if (td.choicesShown) return; // must pick one of the two choices
+    if (td.i < td.lines.length - 1) { td.i++; this.renderTutorialDialogue(); return; }
+    if (td.scene === 'sc004' && !td.final) { this.showTutorialChoices(); return; }
+    this.finishTutorialCutscene();
+  }
+  showTutorialChoices(): void {
+    const td = this.tutorialDialogue; if (!td) return;
+    td.choicesShown = true;
+    const nextBtn = $('dlgNext') as HTMLButtonElement; nextBtn.style.display = 'none';
+    const row = $('dlgChoices'); row.hidden = false; row.innerHTML = '';
+    for (const c of TUTORIAL_CHOICES) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'bigBtn ko-choice'; b.dataset.koChoice = c.id;
+      b.setAttribute('aria-label', c.label); b.textContent = c.label;
+      b.onclick = (e) => {
+        e.stopPropagation();
+        if (!this.tutorialDialogue || !this.tutorialDialogue.choicesShown) return;
+        sfx.tone(600, 0.08, 'sine', 0.06);
+        this.chooseTutorialOption(c.id);
+      };
+      row.appendChild(b);
+    }
+  }
+  chooseTutorialOption(choice: TutorialChoiceId): void {
+    const td = this.tutorialDialogue; if (!td) return;
+    td.choice = choice;
+    // Completion reward (idempotent) — same payout as #koSkip.
+    if (this.grantTutorialCompletion()) {
+      this.toast(`튜토리얼 완료 보상! 골드 +${TUTORIAL_REWARD.gold} · 룬 정수 +${TUTORIAL_REWARD.essence} · 체력 물약 +${TUTORIAL_REWARD.consumableQty}`);
+      this.refreshHud();
+    }
+    // Final 솜이 line, then the branch spotlight after the sheet closes.
+    this.tutorialDialogue = { scene: 'sc004', lines: [{ ...TUTORIAL_FINAL_LINE }], i: 0, choicesShown: false, choice, final: true };
+    this.renderTutorialDialogue();
+    ($('dlgNext') as HTMLButtonElement).textContent = '확인';
+  }
+  finishTutorialCutscene(): void {
+    const td = this.tutorialDialogue; if (!td) return;
+    const scene = td.scene; const choice = td.choice;
+    this.tutorialDialogue = null;
+    this.closeTutorialDialogueUi();
+    this.save.tutorialStage = stageAfterCutscene(scene, choice);
+    this.persist();
+    this.cutsceneQueue.finish();
+    this.tutorialGateUntil = Date.now() + 120;
+    if (scene === 'sc001') this.toast(TUTORIAL_MOVE_GUIDE);
+    this.syncTutorialUi();
+  }
+  closeTutorialDialogueUi(): void {
+    const dlg = $('dialogue'); if (dlg) dlg.style.display = 'none';
+    this.dialogueOpen = false; this.dlgShow = null; this.dialogueSuspended = false; this.dlgShown = false;
+    document.body.classList.remove('dialogue-on', 'ko-dialogue-on');
+    const choices = document.getElementById('dlgChoices'); if (choices) { choices.hidden = true; choices.innerHTML = ''; }
+    const nextBtn = document.getElementById('dlgNext') as HTMLButtonElement | null; if (nextBtn) nextBtn.style.display = '';
+    const nameEl = document.getElementById('dlgName'); if (nameEl) nameEl.style.display = '';
+    const textEl = document.getElementById('dlgText'); if (textEl) textEl.classList.remove('ko-narration');
+    const p = document.getElementById('dlgPortrait'); if (p) p.classList.remove('show');
+  }
+  pulseRedVignette(): void {
+    const v = document.getElementById('vignette'); if (!v) return;
+    v.hidden = false; v.classList.remove('ko-red'); void v.offsetWidth; v.classList.add('ko-red');
+    window.setTimeout(() => { v.classList.remove('ko-red'); v.hidden = true; }, 1150);
+  }
+  pickTutorialSlimePoi(): Poi | null {
+    const meadow = this.pois.filter(p => p.kind === 'monster' && p.alive && (p.regionId ?? 'meadow') === 'meadow');
+    const slimes = meadow.filter(p => p.monsterId === 'slime');
+    const pool = slimes.length ? slimes : meadow;
+    return pool.sort((a, b) => Math.hypot(a.x - this.hero.x, a.y - this.hero.y) - Math.hypot(b.x - this.hero.x, b.y - this.hero.y))[0] ?? null;
+  }
+  showTutorialSlimeSpot(): void {
+    const poi = this.pickTutorialSlimePoi();
+    if (poi) this.setTutorialSpot({ kind: 'poi', poi });
+  }
+  setTutorialSpot(spot: NonNullable<GameScene['tutorialSpot']>): void {
+    this.tutorialSpot = spot;
+    if (spot.kind === 'poi') {
+      const cam = this.cameras.main;
+      cam.stopFollow();
+      cam.pan(spot.poi.x, spot.poi.y - 24, 420, 'Sine.easeInOut');
+    }
+    this.updateTutorialSpot();
+    this.syncTutorialUi();
+  }
+  clearTutorialSpot(restoreCamera = true): void {
+    const wasPoi = this.tutorialSpot?.kind === 'poi';
+    this.tutorialSpot = null; this.tutorialKoRect = null;
+    const spot = document.getElementById('koSpot'); if (spot) spot.hidden = true;
+    if (wasPoi && restoreCamera && this.cameras?.main) this.cameras.main.startFollow(this.hero, true, 0.09, 0.09);
+  }
+  updateTutorialSpot(): void {
+    const spot = this.tutorialSpot; if (!spot) return;
+    const hole = document.getElementById('koHole') as HTMLElement | null;
+    if (!hole) return;
+    let left = 0, top = 0, width = 0, height = 0;
+    if (spot.kind === 'poi') {
+      if (!this.game?.canvas || !this.cameras?.main) return;
+      const cam = this.cameras.main; const sprite = spot.poi.sprite;
+      const cr = this.game.canvas.getBoundingClientRect();
+      const sx = cr.width / this.scale.width, sy = cr.height / this.scale.height;
+      const cx = cr.left + (sprite.x - cam.scrollX) * cam.zoom * sx;
+      const cy = cr.top + (sprite.y - sprite.displayHeight / 2 - cam.scrollY) * cam.zoom * sy;
+      width = Phaser.Math.Clamp(Math.max(76, sprite.displayWidth * cam.zoom * sx * 1.6), 60, Math.max(60, cr.width - 8));
+      height = Phaser.Math.Clamp(Math.max(76, sprite.displayHeight * cam.zoom * sy * 1.6), 60, Math.max(60, cr.height - 8));
+      left = cx - width / 2; top = cy - height / 2;
+    } else {
+      const el = document.querySelector(spot.selector) as HTMLElement | null;
+      if (!el) { hole.style.display = 'none'; return; }
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) { hole.style.display = 'none'; return; }
+      const pad = 6;
+      left = r.left - pad; top = r.top - pad; width = r.width + pad * 2; height = r.height + pad * 2;
+    }
+    const vw = window.innerWidth || 390, vh = window.innerHeight || 844;
+    left = Phaser.Math.Clamp(left, 2, Math.max(2, vw - width - 2));
+    top = Phaser.Math.Clamp(top, 2, Math.max(2, vh - height - 2));
+    hole.style.display = 'block';
+    hole.style.left = `${left}px`; hole.style.top = `${top}px`;
+    hole.style.width = `${width}px`; hole.style.height = `${height}px`;
+    this.tutorialKoRect = { left, top, right: left + width, bottom: top + height };
+  }
+  showTutorialSkillSpot(): void {
+    const sk = this.equippedSkills()[0];
+    const id = sk ? `skill-${sk.id}` : 'skill-basic';
+    if (document.getElementById(id)) this.setTutorialSpot({ kind: 'dom', selector: `#${id}` });
+  }
+  startTutorialBattle2(): void {
+    if (this.inBattle) return;
+    const poi = this.pickTutorialSlimePoi();
+    if (!poi) { this.tutorialNextBattleAt = Date.now() + 800; return; }
+    // SC-002 spotlight teaches the skill button: make sure the first active
+    // skill is actually usable (MP) so the highlighted .skillBtn is not disabled.
+    const sk = this.equippedSkills()[0];
+    if (sk && this.save.mp < sk.mp) {
+      this.save.mp = Math.min(this.stats().maxMp, Math.max(this.save.mp, sk.mp));
+      this.refreshHud(); this.persist();
+    }
+    this.tutorialNextBattleAt = Date.now() + 1500;
+    this.battleCtx = { kind: 'field' };
+    this.startBattle(poi);
+  }
+  finishTutorialBattle(which: 1 | 2): void {
+    this.clearTutorialSpot(true);
+    if (which === 1) {
+      this.save.tutorialStage = stageAfterFight('sc001_fight'); // 'sc002'
+      this.persist();
+      this.cutsceneQueue.enqueue('sc002');
+    } else {
+      const uid = this.grantTutorialWeapon();
+      this.save.tutorialStage = stageAfterFight('sc002_skill'); // 'sc003'
+      this.persist();
+      this.cutsceneQueue.enqueue('sc003');
+      if (uid) this.toast(`장비 획득: ${ITEMS[TUTORIAL_WEAPON_ID].name} [${ITEMS[TUTORIAL_WEAPON_ID].grade}] (가방에서 장착)`);
+    }
+    this.tutorialGateUntil = Date.now() + 450; // let the victory pose play, then queue starts
+    this.syncTutorialUi();
+  }
+  grantTutorialWeapon(): string | null {
+    const cur = this.save.tutorialWeaponUid;
+    if (cur && this.save.items.some(i => i.uid === cur)) return cur;
+    const inst = makeItem(TUTORIAL_WEAPON_ID, this.rng);
+    this.save.items.push(inst);
+    this.save.tutorialWeaponUid = inst.uid;
+    return inst.uid;
+  }
+  grantTutorialCompletion(): boolean {
+    if (this.save.tutorialRewardClaimed) return false;
+    this.save.tutorialRewardClaimed = true;
+    this.save.gold += TUTORIAL_REWARD.gold;
+    this.save.essence += TUTORIAL_REWARD.essence;
+    const id = TUTORIAL_REWARD.consumableId;
+    this.save.consumables[id] = (this.save.consumables[id] ?? 0) + TUTORIAL_REWARD.consumableQty;
+    this.persist();
+    return true;
+  }
+  finishTutorialAutoHunt(): void {
+    // SC-004 branch '자동사냥 먼저 켜기': the tap on #autoHuntHud turns auto-hunt ON for real.
+    this.tutorialAutoChosen = true;
+    this.save.autoHunt = true; this.syncAutoHuntHud();
+    this.completeTutorialFinal();
+  }
+  completeTutorialFinal(): void {
+    if (this.save.tutorialStage === 'done' && this.save.tutorialDone) { this.syncTutorialUi(); return; }
+    this.clearTutorialSpot(true);
+    this.tutorialDialogue = null;
+    this.closeTutorialDialogueUi();
+    this.cutsceneQueue.clear();
+    this.save.tutorialStage = 'done';
+    this.save.tutorialDone = true;
+    // Restore the pre-cutscene autoHunt state unless the player chose to turn it on.
+    if (this.tutorialAutoHuntPrev !== null) {
+      if (!this.tutorialAutoChosen) this.save.autoHunt = this.tutorialAutoHuntPrev;
+      this.tutorialAutoHuntPrev = null;
+    }
+    this.tutorialAutoChosen = false;
+    // Grace after the cutscene: a respawned slime next to the hero must not
+    // start a field battle the instant the tutorial UI clears.
+    for (const p of this.pois) {
+      if (p.kind === 'monster' && p.alive && Math.hypot(p.x - this.hero.x, p.y - this.hero.y) < 140) {
+        p.cooldownUntil = Math.max(p.cooldownUntil, this.time.now + 5000);
+      }
+    }
+    this.persist(); this.refreshHud(); this.syncAutoHuntHud(); this.refreshFollowers();
+    document.body.classList.remove('cutscene-on', 'ko-dialogue-on', 'dialogue-on');
+    this.syncTutorialUi();
+    this.toast('튜토리얼 완료! 이제 자유롭게 모험할 수 있어요');
+  }
+  skipTutorial(): void {
+    if (!this.tutActive()) return;
+    sfx.tone(520, 0.08, 'sine', 0.06);
+    this.clearTutorialSpot(true);
+    this.tutorialDialogue = null;
+    this.closeTutorialDialogueUi();
+    this.cutsceneQueue.clear();
+    // Same payout as a full completion (SC-002 weapon + SC-004 completion reward).
+    this.grantTutorialWeapon();
+    const paid = this.grantTutorialCompletion();
+    this.save.tutorialStage = 'done';
+    this.save.tutorialDone = true;
+    if (this.tutorialAutoHuntPrev !== null) { this.save.autoHunt = this.tutorialAutoHuntPrev; this.tutorialAutoHuntPrev = null; }
+    this.tutorialAutoChosen = false;
+    for (const p of this.pois) {
+      if (p.kind === 'monster' && p.alive && Math.hypot(p.x - this.hero.x, p.y - this.hero.y) < 140) {
+        p.cooldownUntil = Math.max(p.cooldownUntil, this.time.now + 5000);
+      }
+    }
+    this.persist(); this.refreshHud(); this.refreshFollowers(); this.syncAutoHuntHud(); this.rebuildSkillButtons();
+    document.body.classList.remove('cutscene-on', 'ko-dialogue-on', 'dialogue-on');
+    this.syncTutorialUi();
+    this.toast(paid ? '튜토리얼을 건너뛰었습니다 · 보상이 지급됐어요' : '튜토리얼을 건너뛰었습니다');
+  }
+
   // ---------- dialogue / interaction ----------
   dialogue(lines: Array<[string, string]>, onDone?: () => void): void {
     this.dialogueOpen = true; this.moveTarget = null;
@@ -6404,6 +6853,15 @@ class GameScene extends Phaser.Scene {
     this.cooldowns = {}; this.acting = false;
     this.heroStatsCache = this.stats();
     document.body.classList.add('in-battle');
+    if (this.tutActive()) {
+      this.clearTutorialSpot(true);
+      if (this.save.tutorialStage === 'sc002_skill' && ctx.kind === 'field') {
+        // SC-002 → SC-003 interaction: highlight the battle skill button (.skillBtn)
+        window.setTimeout(() => {
+          if (this.inBattle && this.save.tutorialStage === 'sc002_skill') this.showTutorialSkillSpot();
+        }, 350);
+      }
+    }
     $('questChip').style.display = 'none';
     $('interactBtn').style.display = 'none';
     this.heroAnimState = ''; this.heroAnim('idle');
@@ -6826,6 +7284,10 @@ class GameScene extends Phaser.Scene {
   queueSkill(id: string): void {
     if (!this.inBattle) return;
     sfx.ensure();
+    if (this.save.tutorialStage === 'sc002_skill' && id !== 'basic' && this.tutorialSpot?.kind === 'dom') {
+      this.tutorialSkillUsed = true;
+      this.clearTutorialSpot(); // spotlight on .skillBtn cleared once the skill is queued
+    }
     if (id !== 'basic') {
       const sk = SKILLS.find(k => k.id === id)!;
       if ((this.cooldowns[id] ?? 0) > 0) { this.toast(`${sk.name} 재사용 대기 중`); return; }
@@ -6922,7 +7384,10 @@ class GameScene extends Phaser.Scene {
     }
     let skillId = this.queuedSkill;
     this.queuedSkill = null;
-    if (!skillId && this.autoBattle) {
+    // SC-002 skill tutorial: keep the highlighted first skill off cooldown until
+    // the player taps it once (the tutorial asks for a real 1회 사용).
+    const tutorialSkillHold = this.save.tutorialStage === 'sc002_skill' && !this.tutorialSkillUsed;
+    if (!skillId && this.autoBattle && !tutorialSkillHold) {
       const s = this.stats();
       const ready = this.equippedSkills().filter(k => (this.cooldowns[k.id] ?? 0) <= 0 && this.save.mp >= k.mp);
       const healSk = ready.find(k => k.heal);
@@ -7330,6 +7795,9 @@ class GameScene extends Phaser.Scene {
     const poi = this.battlePoi!;
     const ctx = this.battleCtx;
     const waveIndex = this.dungeonWave;
+    // Early story tutorial battles (SC-001 slime → SC-002, SC-002 skill battle → SC-003).
+    const tutorialFight1 = this.save.tutorialStage === 'sc001_fight' && ctx.kind === 'field';
+    const tutorialFight2 = this.save.tutorialStage === 'sc002_skill' && ctx.kind === 'field';
     const defs = this.foes.map(f => f.def);
     // GP-007/QA-041: level-gap EXP penalty per foe. Dungeon difficulty and
     // endless floors raise the content level; gold/items stay unreduced so
@@ -7458,6 +7926,12 @@ class GameScene extends Phaser.Scene {
     const rewardHtml = `<div class="rewardGrid"><div>경험치<b>+${drop.exp}</b></div><div>골드<b>+${drop.gold}</b></div><div>룬 정수<b>+${essenceGain}</b></div></div>`
       + (itemText.replace(`<br>룬 정수 +${essenceGain}`, '') || leveled
         ? `<p class="rewardNotes">${itemText.replace(`<br>룬 정수 +${essenceGain}`, '').replace(/^<br>/, '')}${leveled ? `<br><b>레벨 업! Lv.${this.save.level}</b> 체력·마나 회복` : ''}</p>` : '');
+    if (tutorialFight1 || tutorialFight2) {
+      // Tutorial victory: no blocking result modal — the next cutscene queued
+      // right after the victory pose (queued cleanly, one cutscene at a time).
+      this.finishTutorialBattle(tutorialFight1 ? 1 : 2);
+      return;
+    }
     if (waveIndex >= 0) {
       const floor = waveIndex + 1;
       const fr = dungeonFloorReward(floor, this.dungeonDiff, this.save.level);
@@ -7581,6 +8055,7 @@ class GameScene extends Phaser.Scene {
   }
   loseBattle(): void {
     if (!this.inBattle) return;
+    if (this.tutActive()) this.clearTutorialSpot(true);
     const poi = this.battlePoi!;
     const wasDungeon = this.dungeonWave >= 0; this.dungeonWave = -1; this.battleCtx = { kind: 'field' };
     poi.cooldownUntil = this.time.now + 6000;
@@ -7775,6 +8250,7 @@ class GameScene extends Phaser.Scene {
   }
   update(time: number, deltaMs: number): void {
     if (document.body.classList.contains('title-on')) return; // B-05
+    if (this.tutActive() || this.tutorialDialogue || this.tutorialSpot) { this.tutorialTick(); this.updateTutorialSpot(); }
     const dt = Math.min(0.05, deltaMs / 1000);
     if (this.hero) {
       const regionId = this.currentRegion().id;
@@ -7836,7 +8312,7 @@ class GameScene extends Phaser.Scene {
 
     // ---- exploration movement ----
     let vx = 0, vy = 0;
-    if (!this.dialogueOpen) {
+    if (!this.dialogueOpen && !(this.tutActive() && this.tutorialSpot?.kind !== 'poi')) {
       if (this.keys.left.isDown || this.keys.left2.isDown) vx -= 1;
       if (this.keys.right.isDown || this.keys.right2.isDown) vx += 1;
       if (this.keys.up.isDown || this.keys.up2.isDown) vy -= 1;
@@ -7944,6 +8420,7 @@ class GameScene extends Phaser.Scene {
       const d = Math.hypot(p.x - this.hero.x, p.y - this.hero.y);
       const autoQuest = this.save.autoHunt ? this.questPriorityTarget() : null;
       if ((p.kind === 'monster' || p.kind === 'boss') && d < 98 && time > p.cooldownUntil && !this.dialogueOpen && !this.modalOpen()
+        && !(this.tutActive() && this.save.tutorialStage !== 'sc001_fight') // tutorial: only the SC-001 spotlight slime may start a field battle
         && !(autoQuest && p !== autoQuest)
         && !((this.questMove || this.interactWait) && this.save.quest !== 'hunt' && this.save.quest !== 'boss')) {
         if (p.kind === 'boss' && p.regionId === 'meadow' && this.save.quest !== 'boss') {
