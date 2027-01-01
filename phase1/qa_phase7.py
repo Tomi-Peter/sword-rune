@@ -59,7 +59,7 @@ async def main():
                 await page.wait_for_function('window.__game.state().inBattle===true',timeout=20000)
             except Exception:
                 floors.append(f'floor{i+1}:no-battle'); break
-            await page.evaluate("(()=>{const s=window.__game.scene; if('battleSpeed' in s) s.battleSpeed=3; if('speed' in s) s.speed=3; s.autoBattle=true;})()")
+            await page.evaluate("(()=>{const s=window.__game.scene; if('battleSpeed' in s) s.battleSpeed=2; if('speed' in s) s.speed=2; s.autoBattle=true;})()")
             if i==0:
                 await page.wait_for_timeout(1200); await page.screenshot(path=f'{OUT}/phase7-dungeon-battle.png')
             # wait battle end or next-wave modal

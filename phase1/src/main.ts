@@ -350,7 +350,7 @@ interface SaveState {
   chestOpened: boolean; lighthouseLit: boolean; sound: boolean;
   quality: 'auto' | 'high' | 'low'; shakeFx: boolean; showFps: boolean;
   idleSince: number; lastSeen: number; autoHunt: boolean; autoBattle?: boolean;
-  // Stage 12: battle / auto-hunt speed preference (legacy saves default ×1).
+  // Stage 12: battle / auto-hunt speed preference ×1/×1.5/×2 (legacy saves default ×1; old ×3 clamps to ×2).
   battleSpeed: BattleSpeed;
   pendingOfflineHunt?: PendingOfflineHunt | null;
   lastHuntRegion?: string;
@@ -803,7 +803,7 @@ class GameScene extends Phaser.Scene {
   heroName: NamePlate | null = null;
   fieldUiTimer = 0;
   fadedDecor: Phaser.GameObjects.Image[] = [];
-  // Stage 12: saved preference ×1/×2/×3; tutorial cutscenes keep ×1 pacing
+  // Stage 12: saved preference ×1/×1.5/×2; tutorial cutscenes keep ×1 pacing
   // without overwriting the saved preference. `battleSpeed` is the in-battle
   // pacing scale (1 outside battle or during the tutorial).
   savedBattleSpeed(): BattleSpeed { return normalizeBattleSpeed(this.save?.battleSpeed); }
