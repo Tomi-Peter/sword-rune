@@ -6771,7 +6771,7 @@ class GameScene extends Phaser.Scene {
 
   // ---------- battle ----------
   startBattle(poi: Poi): void {
-    if (this.inBattle) return;
+    if (this.inBattle) this.endBattleCleanup(); // 전투 중 도전/던전/현상금 진입 시 기존 전투 정리 후 새 전투 시작
     if (this.pendingResult) this.toast('이전 전투 보상은 이미 지급됨');
     this.invalidatePendingResult();
     if (poi.kind !== 'dungeon') this.dungeonWave = -1;
