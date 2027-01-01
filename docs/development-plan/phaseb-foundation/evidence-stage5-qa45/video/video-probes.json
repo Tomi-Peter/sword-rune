@@ -1,0 +1,190 @@
+{
+ "entered": {
+  "modalOpen": false,
+  "modalCls": "modal",
+  "title": "",
+  "popOpen": false,
+  "dlgVisible": false,
+  "dlgText": "",
+  "toast": "마을의 리아에게 가보자",
+  "toastVisible": false
+ },
+ "challenge": {
+  "modalOpen": true,
+  "modalCls": "modal challenge-modal",
+  "title": "도전",
+  "popOpen": false,
+  "dlgVisible": false,
+  "dlgText": "",
+  "toast": "마을의 리아에게 가보자",
+  "toastVisible": false
+ },
+ "party": {
+  "modalOpen": true,
+  "modalCls": "modal party-modal",
+  "title": "동료 · 파티",
+  "popOpen": false,
+  "dlgVisible": false,
+  "dlgText": "",
+  "toast": "품질을 낮췄다 (설정에서 변경 가능)",
+  "toastVisible": true
+ },
+ "quest_sub": {
+  "modalOpen": true,
+  "modalCls": "modal quest-modal",
+  "title": "퀘스트",
+  "popOpen": false,
+  "dlgVisible": false,
+  "dlgText": "",
+  "toast": "품질을 낮췄다 (설정에서 변경 가능)",
+  "toastVisible": false
+ },
+ "quest_main": {
+  "modalOpen": true,
+  "modalCls": "modal quest-modal",
+  "title": "퀘스트",
+  "popOpen": false,
+  "dlgVisible": false,
+  "dlgText": "",
+  "toast": "품질을 낮췄다 (설정에서 변경 가능)",
+  "toastVisible": false
+ },
+ "quest_back_sub": {
+  "modalOpen": true,
+  "modalCls": "modal quest-modal",
+  "title": "퀘스트",
+  "popOpen": false,
+  "dlgVisible": false,
+  "dlgText": "",
+  "toast": "품질을 낮췄다 (설정에서 변경 가능)",
+  "toastVisible": false
+ },
+ "attendance_popup": {
+  "toastText": "품질을 낮췄다 (설정에서 변경 가능)",
+  "toastHeadOverlap": 0
+ },
+ "attendance_after_claim": {
+  "toastText": "출석 보상 수령! 골드 +500",
+  "toastVisible": true,
+  "toastY": 229,
+  "toastHeadOverlap": 0,
+  "receipt": "+500G · 정수 +20 · 체력 물약 ×3"
+ },
+ "after_backdrop_tap": {
+  "modalOpen": true,
+  "modalCls": "modal quest-modal",
+  "title": "퀘스트",
+  "popOpen": false,
+  "dlgVisible": false,
+  "dlgText": "",
+  "toast": "출석 보상 수령! 골드 +500",
+  "toastVisible": false
+ },
+ "settings": {
+  "modalOpen": true,
+  "modalCls": "modal settings-modal",
+  "title": "설정",
+  "popOpen": false,
+  "dlgVisible": false,
+  "dlgText": "",
+  "toast": "출석 보상 수령! 골드 +500",
+  "toastVisible": false
+ },
+ "settings_toast": {
+  "toastText": "자동사냥 OFF · 전투 오토는 유지된다",
+  "toastVisible": true,
+  "toastY": 149,
+  "headBottom": 147,
+  "toastHeadOverlap": 0
+ },
+ "dialogue": {
+  "line1": {
+   "vis": true,
+   "name": "리아",
+   "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+   "next": "다음",
+   "dlgOpen": true,
+   "susp": false,
+   "modalOpen": false,
+   "title": "설정",
+   "overlap": 0,
+   "quest": "talk"
+  },
+  "dlgNextHit": {
+   "insideShell": true,
+   "dialoguePE": "none",
+   "buttonPE": "none",
+   "topElementAtButtonCenter": "CANVAS",
+   "rect": [
+    302,
+    408.296875,
+    44,
+    44
+   ]
+  },
+  "realTouchAdvanced": false,
+  "afterOpenSettings": {
+   "vis": false,
+   "name": "리아",
+   "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+   "next": "다음",
+   "dlgOpen": true,
+   "susp": true,
+   "modalOpen": true,
+   "title": "설정",
+   "overlap": 0,
+   "quest": "talk"
+  },
+  "afterCloseModal": {
+   "vis": true,
+   "name": "리아",
+   "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+   "next": "다음",
+   "dlgOpen": true,
+   "susp": false,
+   "modalOpen": false,
+   "title": "설정",
+   "overlap": 0,
+   "quest": "talk"
+  },
+  "line2": {
+   "vis": true,
+   "name": "리아",
+   "text": "먼저 초원 몬스터 3마리를 처치해줘. 화면을 눌러 이동하고, 몬스터에게 다가가면 전투가 시작돼.",
+   "next": "다음",
+   "dlgOpen": true,
+   "susp": false,
+   "modalOpen": false,
+   "title": "설정",
+   "overlap": 0,
+   "quest": "talk"
+  },
+  "line3": {
+   "vis": true,
+   "name": "리아",
+   "text": "그다음 유적의 등대 수호자를 물리치고, 룬 등대에 불을 켜줘!",
+   "next": "확인",
+   "dlgOpen": true,
+   "susp": false,
+   "modalOpen": false,
+   "title": "설정",
+   "overlap": 0,
+   "quest": "talk"
+  },
+  "done": {
+   "vis": false,
+   "name": "리아",
+   "text": "그다음 유적의 등대 수호자를 물리치고, 룬 등대에 불을 켜줘!",
+   "next": "확인",
+   "dlgOpen": false,
+   "susp": false,
+   "modalOpen": false,
+   "title": "설정",
+   "overlap": 0,
+   "quest": "hunt"
+  }
+ },
+ "console_errors": [],
+ "total_page_errors": 0,
+ "video_webm": "/workspace/.local/sr-pr42-qa40/scripts/video/stage5-qa40-mobile-390x844.webm"
+}
