@@ -1,0 +1,1735 @@
+{
+ "schema": "sword-rune-stage1-centered-check-v1",
+ "generated_at": "2026-12-31T00:03:31+09:00",
+ "source_base_commit": "c33fc2d7061c9493a7bea47078d9eb4fc372a654",
+ "change": "phase1/src/design-common-ui.css: .sr-ui .title-actions justify-items:center; .sr-ui .title-actions .btn justify-self:center;width:100% (사용자 명시 승인 2026-12-30)",
+ "mode": "local-package-server",
+ "base_url": "http://127.0.0.1:59415/phase1/qa/stage1-0f08402/",
+ "portraits": {
+  "320x568": {
+   "ready": true,
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "badResponses": [],
+   "failedRequests": [],
+   "nonLocalRequests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "measure": {
+    "viewport": [
+     320,
+     568
+    ],
+    "orientation": "portrait",
+    "button": {
+     "id": "titleStart",
+     "text": "모험 시작",
+     "rect": {
+      "left": 40,
+      "top": 430,
+      "right": 280,
+      "bottom": 474,
+      "width": 240,
+      "height": 44
+     },
+     "centerX": 160,
+     "centerY": 452,
+     "centerOffsetPx": 0,
+     "absCenterOffsetPx": 0,
+     "justifySelf": "center",
+     "widthCss": "240px",
+     "maxWidth": "240px",
+     "heightCss": "44px",
+     "fontSize": "16px",
+     "visibility": "visible",
+     "display": "flex",
+     "opacity": "1"
+    },
+    "titleActions": {
+     "rect": {
+      "left": 16,
+      "top": 430,
+      "width": 288,
+      "height": 114
+     },
+     "centerX": 160,
+     "justifyItems": "center",
+     "display": "grid",
+     "gridTemplateColumns": "288px",
+     "gridColumn": "auto",
+     "gridRow": "auto",
+     "textAlign": "center"
+    },
+    "hitTest": {
+     "center": {
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     "points": [
+      {
+       "name": "center",
+       "x": 160,
+       "y": 452,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "left",
+       "x": 48,
+       "y": 452,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "right",
+       "x": 272,
+       "y": 452,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "top",
+       "x": 160,
+       "y": 438,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottom",
+       "x": 160,
+       "y": 466,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topLeft",
+       "x": 48,
+       "y": 438,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomRight",
+       "x": 272,
+       "y": 466,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topRight",
+       "x": 272,
+       "y": 438,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomLeft",
+       "x": 48,
+       "y": 466,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      }
+     ],
+     "allOk": true
+    },
+    "scroll": {
+     "innerWidth": 320,
+     "innerHeight": 568,
+     "docScrollWidth": 320,
+     "docClientWidth": 320,
+     "docHorizontalOverflow": 0,
+     "bodyScrollWidth": 320,
+     "bodyScrollHeight": 568,
+     "srUiScrollWidth": 320,
+     "srUiClientWidth": 320,
+     "windowScrollX": 0
+    },
+    "logo": {
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:59415/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     }
+    }
+   },
+   "pass": {
+    "centerWithin1px": true,
+    "heightGte44": true,
+    "widthExpected": true,
+    "hitTestOk": true,
+    "consoleErrorsZero": true,
+    "badResponsesZero": true,
+    "noHorizontalScroll": true,
+    "logoUnchanged": true
+   }
+  },
+  "360x674": {
+   "ready": true,
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "badResponses": [],
+   "failedRequests": [],
+   "nonLocalRequests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "measure": {
+    "viewport": [
+     360,
+     674
+    ],
+    "orientation": "portrait",
+    "button": {
+     "id": "titleStart",
+     "text": "모험 시작",
+     "rect": {
+      "left": 60,
+      "top": 536,
+      "right": 300,
+      "bottom": 580,
+      "width": 240,
+      "height": 44
+     },
+     "centerX": 180,
+     "centerY": 558,
+     "centerOffsetPx": 0,
+     "absCenterOffsetPx": 0,
+     "justifySelf": "center",
+     "widthCss": "240px",
+     "maxWidth": "240px",
+     "heightCss": "44px",
+     "fontSize": "16px",
+     "visibility": "visible",
+     "display": "flex",
+     "opacity": "1"
+    },
+    "titleActions": {
+     "rect": {
+      "left": 16,
+      "top": 536,
+      "width": 328,
+      "height": 114
+     },
+     "centerX": 180,
+     "justifyItems": "center",
+     "display": "grid",
+     "gridTemplateColumns": "328px",
+     "gridColumn": "auto",
+     "gridRow": "auto",
+     "textAlign": "center"
+    },
+    "hitTest": {
+     "center": {
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     "points": [
+      {
+       "name": "center",
+       "x": 180,
+       "y": 558,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "left",
+       "x": 68,
+       "y": 558,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "right",
+       "x": 292,
+       "y": 558,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "top",
+       "x": 180,
+       "y": 544,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottom",
+       "x": 180,
+       "y": 572,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topLeft",
+       "x": 68,
+       "y": 544,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomRight",
+       "x": 292,
+       "y": 572,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topRight",
+       "x": 292,
+       "y": 544,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomLeft",
+       "x": 68,
+       "y": 572,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      }
+     ],
+     "allOk": true
+    },
+    "scroll": {
+     "innerWidth": 360,
+     "innerHeight": 674,
+     "docScrollWidth": 360,
+     "docClientWidth": 360,
+     "docHorizontalOverflow": 0,
+     "bodyScrollWidth": 360,
+     "bodyScrollHeight": 674,
+     "srUiScrollWidth": 360,
+     "srUiClientWidth": 360,
+     "windowScrollX": 0
+    },
+    "logo": {
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:59415/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     }
+    }
+   },
+   "pass": {
+    "centerWithin1px": true,
+    "heightGte44": true,
+    "widthExpected": true,
+    "hitTestOk": true,
+    "consoleErrorsZero": true,
+    "badResponsesZero": true,
+    "noHorizontalScroll": true,
+    "logoUnchanged": true
+   }
+  },
+  "360x730": {
+   "ready": true,
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "badResponses": [],
+   "failedRequests": [],
+   "nonLocalRequests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "measure": {
+    "viewport": [
+     360,
+     730
+    ],
+    "orientation": "portrait",
+    "button": {
+     "id": "titleStart",
+     "text": "모험 시작",
+     "rect": {
+      "left": 60,
+      "top": 592,
+      "right": 300,
+      "bottom": 636,
+      "width": 240,
+      "height": 44
+     },
+     "centerX": 180,
+     "centerY": 614,
+     "centerOffsetPx": 0,
+     "absCenterOffsetPx": 0,
+     "justifySelf": "center",
+     "widthCss": "240px",
+     "maxWidth": "240px",
+     "heightCss": "44px",
+     "fontSize": "16px",
+     "visibility": "visible",
+     "display": "flex",
+     "opacity": "1"
+    },
+    "titleActions": {
+     "rect": {
+      "left": 16,
+      "top": 592,
+      "width": 328,
+      "height": 114
+     },
+     "centerX": 180,
+     "justifyItems": "center",
+     "display": "grid",
+     "gridTemplateColumns": "328px",
+     "gridColumn": "auto",
+     "gridRow": "auto",
+     "textAlign": "center"
+    },
+    "hitTest": {
+     "center": {
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     "points": [
+      {
+       "name": "center",
+       "x": 180,
+       "y": 614,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "left",
+       "x": 68,
+       "y": 614,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "right",
+       "x": 292,
+       "y": 614,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "top",
+       "x": 180,
+       "y": 600,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottom",
+       "x": 180,
+       "y": 628,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topLeft",
+       "x": 68,
+       "y": 600,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomRight",
+       "x": 292,
+       "y": 628,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topRight",
+       "x": 292,
+       "y": 600,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomLeft",
+       "x": 68,
+       "y": 628,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      }
+     ],
+     "allOk": true
+    },
+    "scroll": {
+     "innerWidth": 360,
+     "innerHeight": 730,
+     "docScrollWidth": 360,
+     "docClientWidth": 360,
+     "docHorizontalOverflow": 0,
+     "bodyScrollWidth": 360,
+     "bodyScrollHeight": 730,
+     "srUiScrollWidth": 360,
+     "srUiClientWidth": 360,
+     "windowScrollX": 0
+    },
+    "logo": {
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:59415/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     }
+    }
+   },
+   "pass": {
+    "centerWithin1px": true,
+    "heightGte44": true,
+    "widthExpected": true,
+    "hitTestOk": true,
+    "consoleErrorsZero": true,
+    "badResponsesZero": true,
+    "noHorizontalScroll": true,
+    "logoUnchanged": true
+   }
+  },
+  "360x740": {
+   "ready": true,
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "badResponses": [],
+   "failedRequests": [],
+   "nonLocalRequests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "measure": {
+    "viewport": [
+     360,
+     740
+    ],
+    "orientation": "portrait",
+    "button": {
+     "id": "titleStart",
+     "text": "모험 시작",
+     "rect": {
+      "left": 60,
+      "top": 602,
+      "right": 300,
+      "bottom": 646,
+      "width": 240,
+      "height": 44
+     },
+     "centerX": 180,
+     "centerY": 624,
+     "centerOffsetPx": 0,
+     "absCenterOffsetPx": 0,
+     "justifySelf": "center",
+     "widthCss": "240px",
+     "maxWidth": "240px",
+     "heightCss": "44px",
+     "fontSize": "16px",
+     "visibility": "visible",
+     "display": "flex",
+     "opacity": "1"
+    },
+    "titleActions": {
+     "rect": {
+      "left": 16,
+      "top": 602,
+      "width": 328,
+      "height": 114
+     },
+     "centerX": 180,
+     "justifyItems": "center",
+     "display": "grid",
+     "gridTemplateColumns": "328px",
+     "gridColumn": "auto",
+     "gridRow": "auto",
+     "textAlign": "center"
+    },
+    "hitTest": {
+     "center": {
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     "points": [
+      {
+       "name": "center",
+       "x": 180,
+       "y": 624,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "left",
+       "x": 68,
+       "y": 624,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "right",
+       "x": 292,
+       "y": 624,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "top",
+       "x": 180,
+       "y": 610,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottom",
+       "x": 180,
+       "y": 638,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topLeft",
+       "x": 68,
+       "y": 610,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomRight",
+       "x": 292,
+       "y": 638,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topRight",
+       "x": 292,
+       "y": 610,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomLeft",
+       "x": 68,
+       "y": 638,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      }
+     ],
+     "allOk": true
+    },
+    "scroll": {
+     "innerWidth": 360,
+     "innerHeight": 740,
+     "docScrollWidth": 360,
+     "docClientWidth": 360,
+     "docHorizontalOverflow": 0,
+     "bodyScrollWidth": 360,
+     "bodyScrollHeight": 740,
+     "srUiScrollWidth": 360,
+     "srUiClientWidth": 360,
+     "windowScrollX": 0
+    },
+    "logo": {
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:59415/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     }
+    }
+   },
+   "pass": {
+    "centerWithin1px": true,
+    "heightGte44": true,
+    "widthExpected": true,
+    "hitTestOk": true,
+    "consoleErrorsZero": true,
+    "badResponsesZero": true,
+    "noHorizontalScroll": true,
+    "logoUnchanged": true
+   }
+  },
+  "390x720": {
+   "ready": true,
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "badResponses": [],
+   "failedRequests": [],
+   "nonLocalRequests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "measure": {
+    "viewport": [
+     390,
+     720
+    ],
+    "orientation": "portrait",
+    "button": {
+     "id": "titleStart",
+     "text": "모험 시작",
+     "rect": {
+      "left": 75,
+      "top": 582,
+      "right": 315,
+      "bottom": 626,
+      "width": 240,
+      "height": 44
+     },
+     "centerX": 195,
+     "centerY": 604,
+     "centerOffsetPx": 0,
+     "absCenterOffsetPx": 0,
+     "justifySelf": "center",
+     "widthCss": "240px",
+     "maxWidth": "240px",
+     "heightCss": "44px",
+     "fontSize": "16px",
+     "visibility": "visible",
+     "display": "flex",
+     "opacity": "1"
+    },
+    "titleActions": {
+     "rect": {
+      "left": 16,
+      "top": 582,
+      "width": 358,
+      "height": 114
+     },
+     "centerX": 195,
+     "justifyItems": "center",
+     "display": "grid",
+     "gridTemplateColumns": "358px",
+     "gridColumn": "auto",
+     "gridRow": "auto",
+     "textAlign": "center"
+    },
+    "hitTest": {
+     "center": {
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     "points": [
+      {
+       "name": "center",
+       "x": 195,
+       "y": 604,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "left",
+       "x": 83,
+       "y": 604,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "right",
+       "x": 307,
+       "y": 604,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "top",
+       "x": 195,
+       "y": 590,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottom",
+       "x": 195,
+       "y": 618,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topLeft",
+       "x": 83,
+       "y": 590,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomRight",
+       "x": 307,
+       "y": 618,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topRight",
+       "x": 307,
+       "y": 590,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomLeft",
+       "x": 83,
+       "y": 618,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      }
+     ],
+     "allOk": true
+    },
+    "scroll": {
+     "innerWidth": 390,
+     "innerHeight": 720,
+     "docScrollWidth": 390,
+     "docClientWidth": 390,
+     "docHorizontalOverflow": 0,
+     "bodyScrollWidth": 390,
+     "bodyScrollHeight": 720,
+     "srUiScrollWidth": 390,
+     "srUiClientWidth": 390,
+     "windowScrollX": 0
+    },
+    "logo": {
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:59415/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     }
+    }
+   },
+   "pass": {
+    "centerWithin1px": true,
+    "heightGte44": true,
+    "widthExpected": true,
+    "hitTestOk": true,
+    "consoleErrorsZero": true,
+    "badResponsesZero": true,
+    "noHorizontalScroll": true,
+    "logoUnchanged": true
+   }
+  },
+  "390x844": {
+   "ready": true,
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "badResponses": [],
+   "failedRequests": [],
+   "nonLocalRequests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "measure": {
+    "viewport": [
+     390,
+     844
+    ],
+    "orientation": "portrait",
+    "button": {
+     "id": "titleStart",
+     "text": "모험 시작",
+     "rect": {
+      "left": 75,
+      "top": 706,
+      "right": 315,
+      "bottom": 750,
+      "width": 240,
+      "height": 44
+     },
+     "centerX": 195,
+     "centerY": 728,
+     "centerOffsetPx": 0,
+     "absCenterOffsetPx": 0,
+     "justifySelf": "center",
+     "widthCss": "240px",
+     "maxWidth": "240px",
+     "heightCss": "44px",
+     "fontSize": "16px",
+     "visibility": "visible",
+     "display": "flex",
+     "opacity": "1"
+    },
+    "titleActions": {
+     "rect": {
+      "left": 16,
+      "top": 706,
+      "width": 358,
+      "height": 114
+     },
+     "centerX": 195,
+     "justifyItems": "center",
+     "display": "grid",
+     "gridTemplateColumns": "358px",
+     "gridColumn": "auto",
+     "gridRow": "auto",
+     "textAlign": "center"
+    },
+    "hitTest": {
+     "center": {
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     "points": [
+      {
+       "name": "center",
+       "x": 195,
+       "y": 728,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "left",
+       "x": 83,
+       "y": 728,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "right",
+       "x": 307,
+       "y": 728,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "top",
+       "x": 195,
+       "y": 714,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottom",
+       "x": 195,
+       "y": 742,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topLeft",
+       "x": 83,
+       "y": 714,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomRight",
+       "x": 307,
+       "y": 742,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topRight",
+       "x": 307,
+       "y": 714,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomLeft",
+       "x": 83,
+       "y": 742,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      }
+     ],
+     "allOk": true
+    },
+    "scroll": {
+     "innerWidth": 390,
+     "innerHeight": 844,
+     "docScrollWidth": 390,
+     "docClientWidth": 390,
+     "docHorizontalOverflow": 0,
+     "bodyScrollWidth": 390,
+     "bodyScrollHeight": 844,
+     "srUiScrollWidth": 390,
+     "srUiClientWidth": 390,
+     "windowScrollX": 0
+    },
+    "logo": {
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:59415/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     }
+    }
+   },
+   "pass": {
+    "centerWithin1px": true,
+    "heightGte44": true,
+    "widthExpected": true,
+    "hitTestOk": true,
+    "consoleErrorsZero": true,
+    "badResponsesZero": true,
+    "noHorizontalScroll": true,
+    "logoUnchanged": true
+   }
+  },
+  "412x915": {
+   "ready": true,
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "badResponses": [],
+   "failedRequests": [],
+   "nonLocalRequests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "measure": {
+    "viewport": [
+     412,
+     915
+    ],
+    "orientation": "portrait",
+    "button": {
+     "id": "titleStart",
+     "text": "모험 시작",
+     "rect": {
+      "left": 86,
+      "top": 777,
+      "right": 326,
+      "bottom": 821,
+      "width": 240,
+      "height": 44
+     },
+     "centerX": 206,
+     "centerY": 799,
+     "centerOffsetPx": 0,
+     "absCenterOffsetPx": 0,
+     "justifySelf": "center",
+     "widthCss": "240px",
+     "maxWidth": "240px",
+     "heightCss": "44px",
+     "fontSize": "16px",
+     "visibility": "visible",
+     "display": "flex",
+     "opacity": "1"
+    },
+    "titleActions": {
+     "rect": {
+      "left": 16,
+      "top": 777,
+      "width": 380,
+      "height": 114
+     },
+     "centerX": 206,
+     "justifyItems": "center",
+     "display": "grid",
+     "gridTemplateColumns": "380px",
+     "gridColumn": "auto",
+     "gridRow": "auto",
+     "textAlign": "center"
+    },
+    "hitTest": {
+     "center": {
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     "points": [
+      {
+       "name": "center",
+       "x": 206,
+       "y": 799,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "left",
+       "x": 94,
+       "y": 799,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "right",
+       "x": 318,
+       "y": 799,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "top",
+       "x": 206,
+       "y": 785,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottom",
+       "x": 206,
+       "y": 813,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topLeft",
+       "x": 94,
+       "y": 785,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomRight",
+       "x": 318,
+       "y": 813,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topRight",
+       "x": 318,
+       "y": 785,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomLeft",
+       "x": 94,
+       "y": 813,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      }
+     ],
+     "allOk": true
+    },
+    "scroll": {
+     "innerWidth": 412,
+     "innerHeight": 915,
+     "docScrollWidth": 412,
+     "docClientWidth": 412,
+     "docHorizontalOverflow": 0,
+     "bodyScrollWidth": 412,
+     "bodyScrollHeight": 915,
+     "srUiScrollWidth": 412,
+     "srUiClientWidth": 412,
+     "windowScrollX": 0
+    },
+    "logo": {
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:59415/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     }
+    }
+   },
+   "pass": {
+    "centerWithin1px": true,
+    "heightGte44": true,
+    "widthExpected": true,
+    "hitTestOk": true,
+    "consoleErrorsZero": true,
+    "badResponsesZero": true,
+    "noHorizontalScroll": true,
+    "logoUnchanged": true
+   }
+  },
+  "430x932": {
+   "ready": true,
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "badResponses": [],
+   "failedRequests": [],
+   "nonLocalRequests": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+   ],
+   "measure": {
+    "viewport": [
+     430,
+     932
+    ],
+    "orientation": "portrait",
+    "button": {
+     "id": "titleStart",
+     "text": "모험 시작",
+     "rect": {
+      "left": 95,
+      "top": 794,
+      "right": 335,
+      "bottom": 838,
+      "width": 240,
+      "height": 44
+     },
+     "centerX": 215,
+     "centerY": 816,
+     "centerOffsetPx": 0,
+     "absCenterOffsetPx": 0,
+     "justifySelf": "center",
+     "widthCss": "240px",
+     "maxWidth": "240px",
+     "heightCss": "44px",
+     "fontSize": "16px",
+     "visibility": "visible",
+     "display": "flex",
+     "opacity": "1"
+    },
+    "titleActions": {
+     "rect": {
+      "left": 16,
+      "top": 794,
+      "width": 398,
+      "height": 114
+     },
+     "centerX": 215,
+     "justifyItems": "center",
+     "display": "grid",
+     "gridTemplateColumns": "398px",
+     "gridColumn": "auto",
+     "gridRow": "auto",
+     "textAlign": "center"
+    },
+    "hitTest": {
+     "center": {
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     "points": [
+      {
+       "name": "center",
+       "x": 215,
+       "y": 816,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "left",
+       "x": 103,
+       "y": 816,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "right",
+       "x": 327,
+       "y": 816,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "top",
+       "x": 215,
+       "y": 802,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottom",
+       "x": 215,
+       "y": 830,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topLeft",
+       "x": 103,
+       "y": 802,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomRight",
+       "x": 327,
+       "y": 830,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "topRight",
+       "x": 327,
+       "y": 802,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      },
+      {
+       "name": "bottomLeft",
+       "x": 103,
+       "y": 830,
+       "hit": true,
+       "tag": "BUTTON",
+       "id": "titleStart"
+      }
+     ],
+     "allOk": true
+    },
+    "scroll": {
+     "innerWidth": 430,
+     "innerHeight": 932,
+     "docScrollWidth": 430,
+     "docClientWidth": 430,
+     "docHorizontalOverflow": 0,
+     "bodyScrollWidth": 430,
+     "bodyScrollHeight": 932,
+     "srUiScrollWidth": 430,
+     "srUiClientWidth": 430,
+     "windowScrollX": 0
+    },
+    "logo": {
+     "complete": true,
+     "naturalWidth": 640,
+     "naturalHeight": 563,
+     "currentSrc": "http://127.0.0.1:59415/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+     "download": {
+      "ok": true,
+      "status": 200,
+      "bytes": 111868,
+      "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+     }
+    }
+   },
+   "pass": {
+    "centerWithin1px": true,
+    "heightGte44": true,
+    "widthExpected": true,
+    "hitTestOk": true,
+    "consoleErrorsZero": true,
+    "badResponsesZero": true,
+    "noHorizontalScroll": true,
+    "logoUnchanged": true
+   }
+  }
+ },
+ "landscape": {
+  "key": "844x390",
+  "ready": true,
+  "consoleErrors": [],
+  "consoleErrorCount": 0,
+  "badResponses": [],
+  "failedRequests": [],
+  "nonLocalRequests": [
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.32.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.71.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.74.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.78.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.79.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.80.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.83.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.84.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2",
+   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2"
+  ],
+  "measure": {
+   "viewport": [
+    844,
+    390
+   ],
+   "orientation": "landscape",
+   "button": {
+    "id": "titleStart",
+    "text": "모험 시작",
+    "rect": {
+     "left": 110.3,
+     "top": 345.89,
+     "right": 350.3,
+     "bottom": 389.89,
+     "width": 240,
+     "height": 44
+    },
+    "centerX": 230.3,
+    "centerY": 367.89,
+    "centerOffsetPx": -191.7,
+    "absCenterOffsetPx": 191.7,
+    "justifySelf": "center",
+    "widthCss": "240px",
+    "maxWidth": "240px",
+    "heightCss": "44px",
+    "fontSize": "16px",
+    "visibility": "visible",
+    "display": "flex",
+    "opacity": "1"
+   },
+   "titleActions": {
+    "rect": {
+     "left": 18,
+     "top": 345.89,
+     "width": 808,
+     "height": 44
+    },
+    "centerX": 422,
+    "justifyItems": "center",
+    "display": "grid",
+    "gridTemplateColumns": "424.594px 374.406px",
+    "gridColumn": "1 / 3",
+    "gridRow": "3",
+    "textAlign": "center"
+   },
+   "hitTest": {
+    "center": {
+     "hit": true,
+     "tag": "BUTTON",
+     "id": "titleStart"
+    },
+    "points": [
+     {
+      "name": "center",
+      "x": 230.3,
+      "y": 367.89,
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     {
+      "name": "left",
+      "x": 118.3,
+      "y": 367.89,
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     {
+      "name": "right",
+      "x": 342.3,
+      "y": 367.89,
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     {
+      "name": "top",
+      "x": 230.3,
+      "y": 353.89,
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     {
+      "name": "bottom",
+      "x": 230.3,
+      "y": 381.89,
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     {
+      "name": "topLeft",
+      "x": 118.3,
+      "y": 353.89,
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     {
+      "name": "bottomRight",
+      "x": 342.3,
+      "y": 381.89,
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     {
+      "name": "topRight",
+      "x": 342.3,
+      "y": 353.89,
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     },
+     {
+      "name": "bottomLeft",
+      "x": 118.3,
+      "y": 381.89,
+      "hit": true,
+      "tag": "BUTTON",
+      "id": "titleStart"
+     }
+    ],
+    "allOk": true
+   },
+   "scroll": {
+    "innerWidth": 844,
+    "innerHeight": 390,
+    "docScrollWidth": 844,
+    "docClientWidth": 844,
+    "docHorizontalOverflow": 0,
+    "bodyScrollWidth": 844,
+    "bodyScrollHeight": 390,
+    "srUiScrollWidth": 844,
+    "srUiClientWidth": 844,
+    "windowScrollX": 0
+   },
+   "logo": {
+    "complete": true,
+    "naturalWidth": 640,
+    "naturalHeight": 563,
+    "currentSrc": "http://127.0.0.1:59415/phase1/qa/stage1-0f08402/assets/title-logo-approved-bm4kUAeK.webp",
+    "download": {
+     "ok": true,
+     "status": 200,
+     "bytes": 111868,
+     "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+    }
+   }
+  },
+  "pass": {
+   "centerWithin1px": false,
+   "heightGte44": true,
+   "widthExpected": true,
+   "hitTestOk": true,
+   "consoleErrorsZero": true,
+   "badResponsesZero": true,
+   "noHorizontalScroll": true,
+   "logoUnchanged": true
+  }
+ },
+ "summary": {
+  "portraits_total": 8,
+  "portraits_pass_all": 8,
+  "portraits_center_within_1px": 8,
+  "portraits_max_abs_center_offset_px": 0,
+  "landscape_pass_center_within1px": false,
+  "landscape_grid": {
+   "rect": {
+    "left": 18,
+    "top": 345.89,
+    "width": 808,
+    "height": 44
+   },
+   "centerX": 422,
+   "justifyItems": "center",
+   "display": "grid",
+   "gridTemplateColumns": "424.594px 374.406px",
+   "gridColumn": "1 / 3",
+   "gridRow": "3",
+   "textAlign": "center"
+  },
+  "logo_sha256_expected": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520"
+ }
+}

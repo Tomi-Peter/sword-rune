@@ -1,0 +1,850 @@
+{
+ "dist": "/workspace/.local/sr-stage2-qa/serve",
+ "viewports": {
+  "360x674": {
+   "empty": {
+    "modal": {
+     "top": 53.3,
+     "bottom": 592
+    },
+    "modalBody": {
+     "x": 16,
+     "y": 61.3,
+     "w": 328,
+     "h": 522.8,
+     "bottom": 584
+    },
+    "bag2": {
+     "x": 18,
+     "y": 62.3,
+     "w": 324,
+     "h": 521.8,
+     "bottom": 584
+    },
+    "gridWrap": {
+     "x": 18,
+     "y": 156.3,
+     "w": 324,
+     "h": 370.8,
+     "bottom": 527
+    },
+    "gridScroll": {
+     "sh": 371,
+     "ch": 371,
+     "ov": "auto"
+    },
+    "autoRow": {
+     "x": 18,
+     "y": 533,
+     "w": 324,
+     "h": 51,
+     "bottom": 584
+    },
+    "btns": [
+     {
+      "sel": "#autoEquipBtn",
+      "text": "자동 장착",
+      "x": 18,
+      "y": 540,
+      "w": 104,
+      "h": 44,
+      "bottom": 584,
+      "modalBottom": 592,
+      "inModal": true,
+      "hit": true,
+      "topTag": "BUTTON#autoEquipBtn"
+     },
+     {
+      "sel": "#autoDecomposeBtn",
+      "text": "잉여 일괄 분해",
+      "x": 128,
+      "y": 540,
+      "w": 119.6,
+      "h": 44,
+      "bottom": 584,
+      "modalBottom": 592,
+      "inModal": true,
+      "hit": true,
+      "topTag": "BUTTON#autoDecomposeBtn"
+     },
+     {
+      "sel": "#setToggle",
+      "text": "세트 자세히",
+      "x": 253.6,
+      "y": 540,
+      "w": 88.4,
+      "h": 44,
+      "bottom": 584,
+      "modalBottom": 592,
+      "inModal": true,
+      "hit": true,
+      "topTag": "BUTTON#setToggle"
+     }
+    ],
+    "sameRow": true,
+    "itemCount": 0,
+    "itemSheet": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "itemSheetOpen": false,
+    "popcard": null
+   },
+   "full107": {
+    "modal": {
+     "top": 53.3,
+     "bottom": 592
+    },
+    "modalBody": {
+     "x": 16,
+     "y": 61.3,
+     "w": 328,
+     "h": 522.8,
+     "bottom": 584
+    },
+    "bag2": {
+     "x": 18,
+     "y": 62.3,
+     "w": 324,
+     "h": 1912.4,
+     "bottom": 1974.6
+    },
+    "gridWrap": {
+     "x": 18,
+     "y": 156.3,
+     "w": 324,
+     "h": 1761.4,
+     "bottom": 1917.6
+    },
+    "gridScroll": {
+     "sh": 1761,
+     "ch": 1761,
+     "ov": "auto"
+    },
+    "autoRow": {
+     "x": 18,
+     "y": 1923.6,
+     "w": 324,
+     "h": 51,
+     "bottom": 1974.6
+    },
+    "btns": [
+     {
+      "sel": "#autoEquipBtn",
+      "text": "자동 장착",
+      "x": 18,
+      "y": 1930.6,
+      "w": 104,
+      "h": 44,
+      "bottom": 1974.6,
+      "modalBottom": 592,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#autoDecomposeBtn",
+      "text": "잉여 일괄 분해",
+      "x": 128,
+      "y": 1930.6,
+      "w": 119.6,
+      "h": 44,
+      "bottom": 1974.6,
+      "modalBottom": 592,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#setToggle",
+      "text": "세트 자세히",
+      "x": 253.6,
+      "y": 1930.6,
+      "w": 88.4,
+      "h": 44,
+      "bottom": 1974.6,
+      "modalBottom": 592,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     }
+    ],
+    "sameRow": true,
+    "itemCount": 107,
+    "itemSheet": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "itemSheetOpen": false,
+    "popcard": null
+   },
+   "selected": {
+    "modal": {
+     "top": 53.3,
+     "bottom": 592
+    },
+    "modalBody": {
+     "x": 16,
+     "y": 61.3,
+     "w": 328,
+     "h": 522.8,
+     "bottom": 584
+    },
+    "bag2": {
+     "x": 18,
+     "y": 62.3,
+     "w": 324,
+     "h": 1912.4,
+     "bottom": 1974.6
+    },
+    "gridWrap": {
+     "x": 18,
+     "y": 156.3,
+     "w": 324,
+     "h": 1761.4,
+     "bottom": 1917.6
+    },
+    "gridScroll": {
+     "sh": 1761,
+     "ch": 1761,
+     "ov": "auto"
+    },
+    "autoRow": {
+     "x": 18,
+     "y": 1923.6,
+     "w": 324,
+     "h": 51,
+     "bottom": 1974.6
+    },
+    "btns": [
+     {
+      "sel": "#autoEquipBtn",
+      "text": "자동 장착",
+      "x": 18,
+      "y": 1930.6,
+      "w": 104,
+      "h": 44,
+      "bottom": 1974.6,
+      "modalBottom": 592,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#autoDecomposeBtn",
+      "text": "잉여 일괄 분해",
+      "x": 128,
+      "y": 1930.6,
+      "w": 119.6,
+      "h": 44,
+      "bottom": 1974.6,
+      "modalBottom": 592,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#setToggle",
+      "text": "세트 자세히",
+      "x": 253.6,
+      "y": 1930.6,
+      "w": 88.4,
+      "h": 44,
+      "bottom": 1974.6,
+      "modalBottom": 592,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     }
+    ],
+    "sameRow": true,
+    "itemCount": 107,
+    "itemSheet": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 674,
+     "bottom": 674
+    },
+    "itemSheetOpen": true,
+    "popcard": {
+     "x": 22,
+     "y": 166.7,
+     "w": 316,
+     "h": 340.6,
+     "bottom": 507.3
+    }
+   }
+  },
+  "390x844": {
+   "empty": {
+    "modal": {
+     "top": 53.3,
+     "bottom": 762
+    },
+    "modalBody": {
+     "x": 16,
+     "y": 61.3,
+     "w": 358,
+     "h": 692.8,
+     "bottom": 754
+    },
+    "bag2": {
+     "x": 18,
+     "y": 62.3,
+     "w": 354,
+     "h": 691.8,
+     "bottom": 754
+    },
+    "gridWrap": {
+     "x": 18,
+     "y": 156.3,
+     "w": 354,
+     "h": 540.8,
+     "bottom": 697
+    },
+    "gridScroll": {
+     "sh": 541,
+     "ch": 541,
+     "ov": "auto"
+    },
+    "autoRow": {
+     "x": 18,
+     "y": 703,
+     "w": 354,
+     "h": 51,
+     "bottom": 754
+    },
+    "btns": [
+     {
+      "sel": "#autoEquipBtn",
+      "text": "자동 장착",
+      "x": 18,
+      "y": 710,
+      "w": 114,
+      "h": 44,
+      "bottom": 754,
+      "modalBottom": 762,
+      "inModal": true,
+      "hit": true,
+      "topTag": "BUTTON#autoEquipBtn"
+     },
+     {
+      "sel": "#autoDecomposeBtn",
+      "text": "잉여 일괄 분해",
+      "x": 138,
+      "y": 710,
+      "w": 131.1,
+      "h": 44,
+      "bottom": 754,
+      "modalBottom": 762,
+      "inModal": true,
+      "hit": true,
+      "topTag": "BUTTON#autoDecomposeBtn"
+     },
+     {
+      "sel": "#setToggle",
+      "text": "세트 자세히",
+      "x": 275.1,
+      "y": 710,
+      "w": 96.9,
+      "h": 44,
+      "bottom": 754,
+      "modalBottom": 762,
+      "inModal": true,
+      "hit": true,
+      "topTag": "BUTTON#setToggle"
+     }
+    ],
+    "sameRow": true,
+    "itemCount": 0,
+    "itemSheet": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "itemSheetOpen": false,
+    "popcard": null
+   },
+   "full107": {
+    "modal": {
+     "top": 53.3,
+     "bottom": 762
+    },
+    "modalBody": {
+     "x": 16,
+     "y": 61.3,
+     "w": 358,
+     "h": 692.8,
+     "bottom": 754
+    },
+    "bag2": {
+     "x": 18,
+     "y": 62.3,
+     "w": 354,
+     "h": 1934.4,
+     "bottom": 1996.7
+    },
+    "gridWrap": {
+     "x": 18,
+     "y": 156.3,
+     "w": 354,
+     "h": 1783.4,
+     "bottom": 1939.7
+    },
+    "gridScroll": {
+     "sh": 1783,
+     "ch": 1783,
+     "ov": "auto"
+    },
+    "autoRow": {
+     "x": 18,
+     "y": 1945.7,
+     "w": 354,
+     "h": 51,
+     "bottom": 1996.7
+    },
+    "btns": [
+     {
+      "sel": "#autoEquipBtn",
+      "text": "자동 장착",
+      "x": 18,
+      "y": 1952.7,
+      "w": 114,
+      "h": 44,
+      "bottom": 1996.7,
+      "modalBottom": 762,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#autoDecomposeBtn",
+      "text": "잉여 일괄 분해",
+      "x": 138,
+      "y": 1952.7,
+      "w": 131.1,
+      "h": 44,
+      "bottom": 1996.7,
+      "modalBottom": 762,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#setToggle",
+      "text": "세트 자세히",
+      "x": 275.1,
+      "y": 1952.7,
+      "w": 96.9,
+      "h": 44,
+      "bottom": 1996.7,
+      "modalBottom": 762,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     }
+    ],
+    "sameRow": true,
+    "itemCount": 107,
+    "itemSheet": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "itemSheetOpen": false,
+    "popcard": null
+   },
+   "selected": {
+    "modal": {
+     "top": 53.3,
+     "bottom": 762
+    },
+    "modalBody": {
+     "x": 16,
+     "y": 61.3,
+     "w": 358,
+     "h": 692.8,
+     "bottom": 754
+    },
+    "bag2": {
+     "x": 18,
+     "y": 62.3,
+     "w": 354,
+     "h": 1934.4,
+     "bottom": 1996.7
+    },
+    "gridWrap": {
+     "x": 18,
+     "y": 156.3,
+     "w": 354,
+     "h": 1783.4,
+     "bottom": 1939.7
+    },
+    "gridScroll": {
+     "sh": 1783,
+     "ch": 1783,
+     "ov": "auto"
+    },
+    "autoRow": {
+     "x": 18,
+     "y": 1945.7,
+     "w": 354,
+     "h": 51,
+     "bottom": 1996.7
+    },
+    "btns": [
+     {
+      "sel": "#autoEquipBtn",
+      "text": "자동 장착",
+      "x": 18,
+      "y": 1952.7,
+      "w": 114,
+      "h": 44,
+      "bottom": 1996.7,
+      "modalBottom": 762,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#autoDecomposeBtn",
+      "text": "잉여 일괄 분해",
+      "x": 138,
+      "y": 1952.7,
+      "w": 131.1,
+      "h": 44,
+      "bottom": 1996.7,
+      "modalBottom": 762,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#setToggle",
+      "text": "세트 자세히",
+      "x": 275.1,
+      "y": 1952.7,
+      "w": 96.9,
+      "h": 44,
+      "bottom": 1996.7,
+      "modalBottom": 762,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     }
+    ],
+    "sameRow": true,
+    "itemCount": 107,
+    "itemSheet": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "bottom": 844
+    },
+    "itemSheetOpen": true,
+    "popcard": {
+     "x": 37,
+     "y": 251.7,
+     "w": 316,
+     "h": 340.6,
+     "bottom": 592.3
+    }
+   }
+  },
+  "844x390": {
+   "empty": {
+    "modal": {
+     "top": 53.3,
+     "bottom": 322
+    },
+    "modalBody": {
+     "x": 109.3,
+     "y": 61.3,
+     "w": 625.5,
+     "h": 252.8,
+     "bottom": 314
+    },
+    "bag2": {
+     "x": 111.3,
+     "y": 62.3,
+     "w": 621.5,
+     "h": 325.8,
+     "bottom": 388
+    },
+    "gridWrap": {
+     "x": 111.3,
+     "y": 156.3,
+     "w": 621.5,
+     "h": 174.8,
+     "bottom": 331
+    },
+    "gridScroll": {
+     "sh": 175,
+     "ch": 175,
+     "ov": "auto"
+    },
+    "autoRow": {
+     "x": 111.3,
+     "y": 337,
+     "w": 621.5,
+     "h": 51,
+     "bottom": 388
+    },
+    "btns": [
+     {
+      "sel": "#autoEquipBtn",
+      "text": "자동 장착",
+      "x": 111.3,
+      "y": 344,
+      "w": 203.2,
+      "h": 44,
+      "bottom": 388,
+      "modalBottom": 322,
+      "inModal": false,
+      "hit": false,
+      "topTag": "BUTTON"
+     },
+     {
+      "sel": "#autoDecomposeBtn",
+      "text": "잉여 일괄 분해",
+      "x": 320.4,
+      "y": 344,
+      "w": 233.6,
+      "h": 44,
+      "bottom": 388,
+      "modalBottom": 322,
+      "inModal": false,
+      "hit": false,
+      "topTag": "BUTTON"
+     },
+     {
+      "sel": "#setToggle",
+      "text": "세트 자세히",
+      "x": 560,
+      "y": 344,
+      "w": 172.7,
+      "h": 44,
+      "bottom": 388,
+      "modalBottom": 322,
+      "inModal": false,
+      "hit": false,
+      "topTag": "BUTTON"
+     }
+    ],
+    "sameRow": true,
+    "itemCount": 0,
+    "itemSheet": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "itemSheetOpen": false,
+    "popcard": null
+   },
+   "full107": {
+    "modal": {
+     "top": 53.3,
+     "bottom": 322
+    },
+    "modalBody": {
+     "x": 109.3,
+     "y": 61.3,
+     "w": 625.5,
+     "h": 252.8,
+     "bottom": 314
+    },
+    "bag2": {
+     "x": 111.3,
+     "y": 62.3,
+     "w": 621.5,
+     "h": 987.8,
+     "bottom": 1050
+    },
+    "gridWrap": {
+     "x": 111.3,
+     "y": 156.3,
+     "w": 621.5,
+     "h": 836.8,
+     "bottom": 993
+    },
+    "gridScroll": {
+     "sh": 837,
+     "ch": 837,
+     "ov": "auto"
+    },
+    "autoRow": {
+     "x": 111.3,
+     "y": 999,
+     "w": 621.5,
+     "h": 51,
+     "bottom": 1050
+    },
+    "btns": [
+     {
+      "sel": "#autoEquipBtn",
+      "text": "자동 장착",
+      "x": 111.3,
+      "y": 1006,
+      "w": 203.2,
+      "h": 44,
+      "bottom": 1050,
+      "modalBottom": 322,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#autoDecomposeBtn",
+      "text": "잉여 일괄 분해",
+      "x": 320.4,
+      "y": 1006,
+      "w": 233.6,
+      "h": 44,
+      "bottom": 1050,
+      "modalBottom": 322,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#setToggle",
+      "text": "세트 자세히",
+      "x": 560,
+      "y": 1006,
+      "w": 172.7,
+      "h": 44,
+      "bottom": 1050,
+      "modalBottom": 322,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     }
+    ],
+    "sameRow": true,
+    "itemCount": 107,
+    "itemSheet": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "itemSheetOpen": false,
+    "popcard": null
+   },
+   "selected": {
+    "modal": {
+     "top": 53.3,
+     "bottom": 322
+    },
+    "modalBody": {
+     "x": 109.3,
+     "y": 61.3,
+     "w": 625.5,
+     "h": 252.8,
+     "bottom": 314
+    },
+    "bag2": {
+     "x": 111.3,
+     "y": 62.3,
+     "w": 621.5,
+     "h": 987.8,
+     "bottom": 1050
+    },
+    "gridWrap": {
+     "x": 111.3,
+     "y": 156.3,
+     "w": 621.5,
+     "h": 836.8,
+     "bottom": 993
+    },
+    "gridScroll": {
+     "sh": 837,
+     "ch": 837,
+     "ov": "auto"
+    },
+    "autoRow": {
+     "x": 111.3,
+     "y": 999,
+     "w": 621.5,
+     "h": 51,
+     "bottom": 1050
+    },
+    "btns": [
+     {
+      "sel": "#autoEquipBtn",
+      "text": "자동 장착",
+      "x": 111.3,
+      "y": 1006,
+      "w": 203.2,
+      "h": 44,
+      "bottom": 1050,
+      "modalBottom": 322,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#autoDecomposeBtn",
+      "text": "잉여 일괄 분해",
+      "x": 320.4,
+      "y": 1006,
+      "w": 233.6,
+      "h": 44,
+      "bottom": 1050,
+      "modalBottom": 322,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     },
+     {
+      "sel": "#setToggle",
+      "text": "세트 자세히",
+      "x": 560,
+      "y": 1006,
+      "w": 172.7,
+      "h": 44,
+      "bottom": 1050,
+      "modalBottom": 322,
+      "inModal": false,
+      "hit": false,
+      "topTag": null
+     }
+    ],
+    "sameRow": true,
+    "itemCount": 107,
+    "itemSheet": {
+     "x": 0,
+     "y": 0,
+     "w": 844,
+     "h": 390,
+     "bottom": 390
+    },
+    "itemSheetOpen": true,
+    "popcard": {
+     "x": 232,
+     "y": 29.2,
+     "w": 380,
+     "h": 331.6,
+     "bottom": 360.8
+    }
+   }
+  }
+ },
+ "schema": "sword-rune-stage2-bag-check-before-v1",
+ "note": "수정 전 3fd5c432 재현 (핵심 3뷰포트). 107개 장비에서 .bag2 1912~1934px, 하단 3버튼 y 1974~1997 (inModal=false, hit=false)."
+}

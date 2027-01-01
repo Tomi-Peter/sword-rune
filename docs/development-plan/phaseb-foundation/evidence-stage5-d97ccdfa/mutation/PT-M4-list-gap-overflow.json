@@ -1,0 +1,27 @@
+{
+ "id": "PT-M4-list-gap-overflow",
+ "screen": "party",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "geometry + scroll",
+ "desc": "동료 목록 gap 1→8px → 카드 y 이동 및 body 스크롤",
+ "exit_code": 1,
+ "seconds": 4.2,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "geometry_within_tolerance"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 party: geometry_within_tolerance"
+ ]
+}

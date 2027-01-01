@@ -1,0 +1,106 @@
+{
+ "promotion_art": [
+  {
+   "file": "archer-stage1.webp",
+   "bytes": 62710,
+   "sha256": "7ade9f57b53080ba7dad066a4154739da8c87e599c936ac5d1f0ef498d4369eb",
+   "git_blob": "5760ae52be360fef5f9f49fc6f41799973f6f0d6",
+   "approved_blob_match": true,
+   "same_as_reference": true
+  },
+  {
+   "file": "archer-stage2.webp",
+   "bytes": 87418,
+   "sha256": "22c3ed8424e68384973b586829f667220d618a4e65a811d30f2a9b3206029a85",
+   "git_blob": "dc01535635e074a26f58f8e0a38426849b304549",
+   "approved_blob_match": true,
+   "same_as_reference": true
+  },
+  {
+   "file": "guardian-stage1.webp",
+   "bytes": 67414,
+   "sha256": "8498301538a1c57d9e59b8405c0000251515a07c04577a0a9486e9b8e0b9a13c",
+   "git_blob": "412bf518c3445b83b5f5e53744d63a82fa5ca0cf",
+   "approved_blob_match": true,
+   "same_as_reference": true
+  },
+  {
+   "file": "guardian-stage2.webp",
+   "bytes": 85160,
+   "sha256": "6810f5a64d031a3cc030c34c3d4ecb12c9d8014014a1fad9d21e3792ba77a563",
+   "git_blob": "ccd1e2a969feb74168aca838fe96883e0c3fcfaa",
+   "approved_blob_match": true,
+   "same_as_reference": true
+  },
+  {
+   "file": "knight-stage1.webp",
+   "bytes": 69104,
+   "sha256": "103b9d5bc9d9ab24c50295015b76322723127340ffa941f20c6a914f4742f08a",
+   "git_blob": "92b48b371c227b93753c6ca28c70af0a6b897c78",
+   "approved_blob_match": true,
+   "same_as_reference": true
+  },
+  {
+   "file": "knight-stage2.webp",
+   "bytes": 74200,
+   "sha256": "a3bad524040bfdc8e603187a85df25269f1af747f5f5e4e767e375a0e5a59f8f",
+   "git_blob": "0fe2ccd1d1c14b12d5f77615e950be38da36f573",
+   "approved_blob_match": true,
+   "same_as_reference": true
+  },
+  {
+   "file": "mage-stage1.webp",
+   "bytes": 78836,
+   "sha256": "c454e775110da8b78e6bdd29dc224e420cdda63e20fcfaadd00abf79eac749a3",
+   "git_blob": "83a619bc7bd6109282db5f69d442578199f68e9e",
+   "approved_blob_match": true,
+   "same_as_reference": true
+  },
+  {
+   "file": "mage-stage2.webp",
+   "bytes": 85246,
+   "sha256": "ea082ce73552fc1261fb88fc2d6c58d1b609b8a3ab299e9ff1706d2b3c999fef",
+   "git_blob": "58e179a723e217f59ea75a423ac8fcde0019c642",
+   "approved_blob_match": true,
+   "same_as_reference": true
+  }
+ ],
+ "dist": [
+  {
+   "file": "archer-stage1-BHwzynGR.webp",
+   "sha256": "7ade9f57b53080ba7dad066a4154739da8c87e599c936ac5d1f0ef498d4369eb"
+  },
+  {
+   "file": "archer-stage2-ZgVKP92R.webp",
+   "sha256": "22c3ed8424e68384973b586829f667220d618a4e65a811d30f2a9b3206029a85"
+  },
+  {
+   "file": "guardian-stage1-BwF1EAUP.webp",
+   "sha256": "8498301538a1c57d9e59b8405c0000251515a07c04577a0a9486e9b8e0b9a13c"
+  },
+  {
+   "file": "guardian-stage2-Cn6LTv8e.webp",
+   "sha256": "6810f5a64d031a3cc030c34c3d4ecb12c9d8014014a1fad9d21e3792ba77a563"
+  },
+  {
+   "file": "knight-stage1-CRdK5uoY.webp",
+   "sha256": "103b9d5bc9d9ab24c50295015b76322723127340ffa941f20c6a914f4742f08a"
+  },
+  {
+   "file": "knight-stage2-RvRw677G.webp",
+   "sha256": "a3bad524040bfdc8e603187a85df25269f1af747f5f5e4e767e375a0e5a59f8f"
+  },
+  {
+   "file": "mage-stage1-3M4AtZ0K.webp",
+   "sha256": "c454e775110da8b78e6bdd29dc224e420cdda63e20fcfaadd00abf79eac749a3"
+  },
+  {
+   "file": "mage-stage2-PWYJPlOb.webp",
+   "sha256": "ea082ce73552fc1261fb88fc2d6c58d1b609b8a3ab299e9ff1706d2b3c999fef"
+  }
+ ],
+ "unique_sha256": 8,
+ "atlas_sha256": "8bd59618b3646dbecebcf3ffabe598943fa97c75b333fae35197403eb3e97d40",
+ "design_atlas_sha256": "8bd59618b3646dbecebcf3ffabe598943fa97c75b333fae35197403eb3e97d40",
+ "atlas_match": true
+}

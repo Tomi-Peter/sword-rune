@@ -1,0 +1,1912 @@
+{
+ "label": "after",
+ "root": "serve_after",
+ "startedAt": "2027-01-01 14:27:55",
+ "S1_3hop_intervals": {
+  "120": {
+   "hops": [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": true,
+      "region": "snow"
+     },
+     "errs": 0
+    }
+   ],
+   "pageerrors": 0,
+   "samples": [],
+   "invariants": {
+    "currentRegion": "snow",
+    "spritesChecked": 131,
+    "nullTexture": 0,
+    "missingTexture": 0,
+    "nullFrame": 0,
+    "badAnim": 0,
+    "animPlaying": 101,
+    "bad": [],
+    "textureCount": 431,
+    "animCount": 34,
+    "enemyBBaseCount": 20,
+    "enemyBBase": [
+     "enemy-b-forestPlant",
+     "enemy-b-forestGoblin",
+     "enemy-b-forestWolf",
+     "enemy-b-forestBoss",
+     "enemy-b-forestShroom",
+     "enemy-b-forestOwl",
+     "enemy-b-desertGoblin",
+     "enemy-b-desertSkeleton",
+     "enemy-b-desertPlant",
+     "enemy-b-desertBoss",
+     "enemy-b-desertWolf",
+     "enemy-b-desertShroom",
+     "enemy-b-desertJackal",
+     "enemy-b-snowWolf",
+     "enemy-b-snowSkeleton",
+     "enemy-b-snowShroom",
+     "enemy-b-snowBoss",
+     "enemy-b-snowGoblin",
+     "enemy-b-snowPlant",
+     "enemy-b-snowHare"
+    ],
+    "legacyCharBaseCount": 41,
+    "legacyCharBase": [
+     "hero-knight",
+     "comp-somi",
+     "boss-ent-b",
+     "foe-slime-b",
+     "foe-shroom-b",
+     "foe-wolf-b",
+     "foe-meadow-fox",
+     "hero-mage-m",
+     "hero-guardian",
+     "hero-mage",
+     "hero-knight-m",
+     "hero-archer",
+     "hero-guardian-m",
+     "comp-ria",
+     "hero-archer-m",
+     "npc-girl",
+     "comp-kai",
+     "foe-forest-wolf",
+     "foe-forest-shroom",
+     "foe-forest-plant",
+     "foe-fog-owl",
+     "foe-goblin-b",
+     "boss-forest-ent",
+     "boss-sand-lich-b",
+     "foe-desert-bandit",
+     "foe-desert-sand-spirit",
+     "foe-desert-mummy",
+     "foe-plant-b",
+     "foe-skeleton-b",
+     "foe-desert-scorpion",
+     "foe-dune-jackal",
+     "foe-desert-scarab",
+     "boss-dune-lich",
+     "boss-ice-golem-b",
+     "foe-blizzard-wisp",
+     "foe-snow-yeti",
+     "foe-glacier-bat",
+     "foe-icicle-golem",
+     "boss-frost-giant",
+     "foe-frost-fox",
+     "foe-snow-hare"
+    ],
+    "currentRegionMonsterPois": 8,
+    "currentRegionRenderablePois": 8,
+    "samples": [
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f0",
+      "alpha": 1,
+      "scale": 0.383,
+      "anim": "enemy-b-snowWolf-idle"
+     },
+     {
+      "monsterId": "snowSkeleton",
+      "charKey": "enemy-b-snowSkeleton",
+      "tex": "enemy-b-snowSkeleton-idle-f0",
+      "alpha": 1,
+      "scale": 0.352,
+      "anim": "enemy-b-snowSkeleton-idle"
+     },
+     {
+      "monsterId": "snowShroom",
+      "charKey": "enemy-b-snowShroom",
+      "tex": "enemy-b-snowShroom-idle-f0",
+      "alpha": 1,
+      "scale": 0.333,
+      "anim": "enemy-b-snowShroom-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f0",
+      "alpha": 1,
+      "scale": 0.435,
+      "anim": "enemy-b-snowWolf-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f0",
+      "alpha": 1,
+      "scale": 0.347,
+      "anim": "enemy-b-snowWolf-idle"
+     }
+    ],
+    "save": {
+     "y": 5110,
+     "level": 200,
+     "gold": 58372,
+     "visited": 4,
+     "lastHuntRegion": "snow"
+    },
+    "heroY": 5110
+   }
+  },
+  "800": {
+   "hops": [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": true,
+      "region": "snow"
+     },
+     "errs": 0
+    }
+   ],
+   "pageerrors": 0,
+   "samples": [],
+   "invariants": {
+    "currentRegion": "snow",
+    "spritesChecked": 131,
+    "nullTexture": 0,
+    "missingTexture": 0,
+    "nullFrame": 0,
+    "badAnim": 0,
+    "animPlaying": 96,
+    "bad": [],
+    "textureCount": 405,
+    "animCount": 25,
+    "enemyBBaseCount": 14,
+    "enemyBBase": [
+     "enemy-b-desertGoblin",
+     "enemy-b-desertSkeleton",
+     "enemy-b-desertPlant",
+     "enemy-b-desertBoss",
+     "enemy-b-desertWolf",
+     "enemy-b-desertShroom",
+     "enemy-b-desertJackal",
+     "enemy-b-snowWolf",
+     "enemy-b-snowSkeleton",
+     "enemy-b-snowShroom",
+     "enemy-b-snowBoss",
+     "enemy-b-snowGoblin",
+     "enemy-b-snowPlant",
+     "enemy-b-snowHare"
+    ],
+    "legacyCharBaseCount": 41,
+    "legacyCharBase": [
+     "hero-knight",
+     "comp-somi",
+     "foe-shroom-b",
+     "foe-slime-b",
+     "foe-wolf-b",
+     "boss-ent-b",
+     "foe-meadow-fox",
+     "hero-guardian",
+     "hero-archer",
+     "hero-mage-m",
+     "hero-mage",
+     "hero-knight-m",
+     "hero-guardian-m",
+     "hero-archer-m",
+     "comp-ria",
+     "foe-goblin-b",
+     "foe-fog-owl",
+     "foe-forest-wolf",
+     "foe-forest-shroom",
+     "boss-forest-ent",
+     "foe-forest-plant",
+     "npc-girl",
+     "comp-kai",
+     "foe-plant-b",
+     "foe-skeleton-b",
+     "boss-sand-lich-b",
+     "foe-desert-bandit",
+     "foe-desert-sand-spirit",
+     "foe-desert-mummy",
+     "foe-desert-scorpion",
+     "boss-dune-lich",
+     "foe-dune-jackal",
+     "foe-desert-scarab",
+     "boss-ice-golem-b",
+     "foe-frost-fox",
+     "foe-blizzard-wisp",
+     "foe-snow-yeti",
+     "foe-glacier-bat",
+     "foe-icicle-golem",
+     "boss-frost-giant",
+     "foe-snow-hare"
+    ],
+    "currentRegionMonsterPois": 8,
+    "currentRegionRenderablePois": 8,
+    "samples": [
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f2",
+      "alpha": 1,
+      "scale": 0.383,
+      "anim": "enemy-b-snowWolf-idle"
+     },
+     {
+      "monsterId": "snowSkeleton",
+      "charKey": "enemy-b-snowSkeleton",
+      "tex": "enemy-b-snowSkeleton-idle-f2",
+      "alpha": 1,
+      "scale": 0.352,
+      "anim": "enemy-b-snowSkeleton-idle"
+     },
+     {
+      "monsterId": "snowShroom",
+      "charKey": "enemy-b-snowShroom",
+      "tex": "enemy-b-snowShroom-idle-f2",
+      "alpha": 1,
+      "scale": 0.333,
+      "anim": "enemy-b-snowShroom-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f2",
+      "alpha": 1,
+      "scale": 0.435,
+      "anim": "enemy-b-snowWolf-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f2",
+      "alpha": 1,
+      "scale": 0.347,
+      "anim": "enemy-b-snowWolf-idle"
+     }
+    ],
+    "save": {
+     "y": 5110,
+     "level": 200,
+     "gold": 58372,
+     "visited": 4,
+     "lastHuntRegion": "snow"
+    },
+    "heroY": 5110
+   }
+  },
+  "1500": {
+   "hops": [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": true,
+      "region": "snow"
+     },
+     "errs": 0
+    }
+   ],
+   "pageerrors": 0,
+   "samples": [],
+   "invariants": {
+    "currentRegion": "snow",
+    "spritesChecked": 131,
+    "nullTexture": 0,
+    "missingTexture": 0,
+    "nullFrame": 0,
+    "badAnim": 0,
+    "animPlaying": 96,
+    "bad": [],
+    "textureCount": 405,
+    "animCount": 25,
+    "enemyBBaseCount": 14,
+    "enemyBBase": [
+     "enemy-b-desertGoblin",
+     "enemy-b-desertSkeleton",
+     "enemy-b-desertPlant",
+     "enemy-b-desertBoss",
+     "enemy-b-desertWolf",
+     "enemy-b-desertShroom",
+     "enemy-b-desertJackal",
+     "enemy-b-snowWolf",
+     "enemy-b-snowSkeleton",
+     "enemy-b-snowShroom",
+     "enemy-b-snowBoss",
+     "enemy-b-snowGoblin",
+     "enemy-b-snowPlant",
+     "enemy-b-snowHare"
+    ],
+    "legacyCharBaseCount": 41,
+    "legacyCharBase": [
+     "hero-knight",
+     "comp-somi",
+     "foe-shroom-b",
+     "foe-slime-b",
+     "boss-ent-b",
+     "foe-meadow-fox",
+     "foe-wolf-b",
+     "hero-mage",
+     "hero-archer",
+     "hero-knight-m",
+     "hero-guardian",
+     "hero-mage-m",
+     "hero-archer-m",
+     "comp-ria",
+     "hero-guardian-m",
+     "foe-goblin-b",
+     "foe-fog-owl",
+     "foe-forest-shroom",
+     "foe-forest-wolf",
+     "foe-forest-plant",
+     "boss-forest-ent",
+     "comp-kai",
+     "npc-girl",
+     "foe-plant-b",
+     "boss-sand-lich-b",
+     "foe-desert-bandit",
+     "foe-desert-sand-spirit",
+     "foe-desert-mummy",
+     "foe-skeleton-b",
+     "foe-dune-jackal",
+     "boss-dune-lich",
+     "foe-desert-scorpion",
+     "foe-desert-scarab",
+     "boss-ice-golem-b",
+     "foe-frost-fox",
+     "foe-snow-yeti",
+     "foe-glacier-bat",
+     "foe-icicle-golem",
+     "foe-blizzard-wisp",
+     "boss-frost-giant",
+     "foe-snow-hare"
+    ],
+    "currentRegionMonsterPois": 8,
+    "currentRegionRenderablePois": 8,
+    "samples": [
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f1",
+      "alpha": 1,
+      "scale": 0.383,
+      "anim": "enemy-b-snowWolf-idle"
+     },
+     {
+      "monsterId": "snowSkeleton",
+      "charKey": "enemy-b-snowSkeleton",
+      "tex": "enemy-b-snowSkeleton-idle-f1",
+      "alpha": 1,
+      "scale": 0.352,
+      "anim": "enemy-b-snowSkeleton-idle"
+     },
+     {
+      "monsterId": "snowShroom",
+      "charKey": "enemy-b-snowShroom",
+      "tex": "enemy-b-snowShroom-idle-f1",
+      "alpha": 1,
+      "scale": 0.333,
+      "anim": "enemy-b-snowShroom-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f1",
+      "alpha": 1,
+      "scale": 0.435,
+      "anim": "enemy-b-snowWolf-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f1",
+      "alpha": 1,
+      "scale": 0.347,
+      "anim": "enemy-b-snowWolf-idle"
+     }
+    ],
+    "save": {
+     "y": 5110,
+     "level": 200,
+     "gold": 58372,
+     "visited": 4,
+     "lastHuntRegion": "snow"
+    },
+    "heroY": 5110
+   }
+  },
+  "4000": {
+   "hops": [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": true,
+      "region": "snow"
+     },
+     "errs": 0
+    }
+   ],
+   "pageerrors": 0,
+   "samples": [],
+   "invariants": {
+    "currentRegion": "snow",
+    "spritesChecked": 131,
+    "nullTexture": 0,
+    "missingTexture": 0,
+    "nullFrame": 0,
+    "badAnim": 0,
+    "animPlaying": 96,
+    "bad": [],
+    "textureCount": 405,
+    "animCount": 25,
+    "enemyBBaseCount": 14,
+    "enemyBBase": [
+     "enemy-b-desertGoblin",
+     "enemy-b-desertSkeleton",
+     "enemy-b-desertPlant",
+     "enemy-b-desertBoss",
+     "enemy-b-desertWolf",
+     "enemy-b-desertShroom",
+     "enemy-b-desertJackal",
+     "enemy-b-snowWolf",
+     "enemy-b-snowSkeleton",
+     "enemy-b-snowShroom",
+     "enemy-b-snowBoss",
+     "enemy-b-snowGoblin",
+     "enemy-b-snowPlant",
+     "enemy-b-snowHare"
+    ],
+    "legacyCharBaseCount": 41,
+    "legacyCharBase": [
+     "hero-knight",
+     "comp-somi",
+     "foe-slime-b",
+     "foe-shroom-b",
+     "boss-ent-b",
+     "foe-wolf-b",
+     "foe-meadow-fox",
+     "hero-mage",
+     "hero-guardian",
+     "hero-mage-m",
+     "hero-archer",
+     "hero-knight-m",
+     "comp-ria",
+     "hero-archer-m",
+     "hero-guardian-m",
+     "foe-goblin-b",
+     "foe-forest-plant",
+     "foe-forest-wolf",
+     "foe-forest-shroom",
+     "boss-forest-ent",
+     "foe-fog-owl",
+     "comp-kai",
+     "npc-girl",
+     "foe-skeleton-b",
+     "foe-plant-b",
+     "boss-sand-lich-b",
+     "foe-desert-bandit",
+     "foe-desert-sand-spirit",
+     "foe-desert-mummy",
+     "foe-desert-scorpion",
+     "foe-desert-scarab",
+     "foe-dune-jackal",
+     "boss-dune-lich",
+     "boss-ice-golem-b",
+     "foe-frost-fox",
+     "foe-snow-hare",
+     "foe-snow-yeti",
+     "boss-frost-giant",
+     "foe-blizzard-wisp",
+     "foe-glacier-bat",
+     "foe-icicle-golem"
+    ],
+    "currentRegionMonsterPois": 8,
+    "currentRegionRenderablePois": 8,
+    "samples": [
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f2",
+      "alpha": 1,
+      "scale": 0.383,
+      "anim": "enemy-b-snowWolf-idle"
+     },
+     {
+      "monsterId": "snowSkeleton",
+      "charKey": "enemy-b-snowSkeleton",
+      "tex": "enemy-b-snowSkeleton-idle-f2",
+      "alpha": 1,
+      "scale": 0.352,
+      "anim": "enemy-b-snowSkeleton-idle"
+     },
+     {
+      "monsterId": "snowShroom",
+      "charKey": "enemy-b-snowShroom",
+      "tex": "enemy-b-snowShroom-idle-f2",
+      "alpha": 1,
+      "scale": 0.333,
+      "anim": "enemy-b-snowShroom-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f2",
+      "alpha": 1,
+      "scale": 0.435,
+      "anim": "enemy-b-snowWolf-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "enemy-b-snowWolf",
+      "tex": "enemy-b-snowWolf-idle-f2",
+      "alpha": 1,
+      "scale": 0.347,
+      "anim": "enemy-b-snowWolf-idle"
+     }
+    ],
+    "save": {
+     "y": 5110,
+     "level": 200,
+     "gold": 58372,
+     "visited": 4,
+     "lastHuntRegion": "snow"
+    },
+    "heroY": 5110
+   }
+  }
+ },
+ "S2_full_traversal": {
+  "forward": [
+   {
+    "to": "forest",
+    "res": {
+     "ok": true,
+     "region": "forest"
+    },
+    "errs": 0
+   },
+   {
+    "to": "desert",
+    "res": {
+     "ok": true,
+     "region": "desert"
+    },
+    "errs": 0
+   },
+   {
+    "to": "snow",
+    "res": {
+     "ok": true,
+     "region": "snow"
+    },
+    "errs": 0
+   },
+   {
+    "to": "dungeon",
+    "res": {
+     "ok": true,
+     "region": "dungeon"
+    },
+    "errs": 0
+   },
+   {
+    "to": "canyon",
+    "res": {
+     "ok": true,
+     "region": "canyon"
+    },
+    "errs": 0
+   },
+   {
+    "to": "ruins",
+    "res": {
+     "ok": true,
+     "region": "ruins"
+    },
+    "errs": 0
+   },
+   {
+    "to": "plateau",
+    "res": {
+     "ok": true,
+     "region": "plateau"
+    },
+    "errs": 0
+   },
+   {
+    "to": "citadel",
+    "res": {
+     "ok": true,
+     "region": "citadel"
+    },
+    "errs": 0
+   },
+   {
+    "to": "trench",
+    "res": {
+     "ok": true,
+     "region": "trench"
+    },
+    "errs": 0
+   },
+   {
+    "to": "forge",
+    "res": {
+     "ok": true,
+     "region": "forge"
+    },
+    "errs": 0
+   },
+   {
+    "to": "storm",
+    "res": {
+     "ok": true,
+     "region": "storm"
+    },
+    "errs": 0
+   },
+   {
+    "to": "temple",
+    "res": {
+     "ok": true,
+     "region": "temple"
+    },
+    "errs": 0
+   },
+   {
+    "to": "meadow",
+    "res": {
+     "ok": true,
+     "region": "meadow"
+    },
+    "errs": 0
+   }
+  ],
+  "reverse": [
+   {
+    "to": "meadow",
+    "res": {
+     "ok": true,
+     "region": "meadow"
+    },
+    "errs": 0
+   },
+   {
+    "to": "temple",
+    "res": {
+     "ok": true,
+     "region": "temple"
+    },
+    "errs": 0
+   },
+   {
+    "to": "storm",
+    "res": {
+     "ok": true,
+     "region": "storm"
+    },
+    "errs": 0
+   },
+   {
+    "to": "forge",
+    "res": {
+     "ok": true,
+     "region": "forge"
+    },
+    "errs": 0
+   },
+   {
+    "to": "trench",
+    "res": {
+     "ok": true,
+     "region": "trench"
+    },
+    "errs": 0
+   },
+   {
+    "to": "citadel",
+    "res": {
+     "ok": true,
+     "region": "citadel"
+    },
+    "errs": 0
+   },
+   {
+    "to": "plateau",
+    "res": {
+     "ok": true,
+     "region": "plateau"
+    },
+    "errs": 0
+   },
+   {
+    "to": "ruins",
+    "res": {
+     "ok": true,
+     "region": "ruins"
+    },
+    "errs": 0
+   },
+   {
+    "to": "canyon",
+    "res": {
+     "ok": true,
+     "region": "canyon"
+    },
+    "errs": 0
+   },
+   {
+    "to": "dungeon",
+    "res": {
+     "ok": true,
+     "region": "dungeon"
+    },
+    "errs": 0
+   },
+   {
+    "to": "snow",
+    "res": {
+     "ok": true,
+     "region": "snow"
+    },
+    "errs": 0
+   },
+   {
+    "to": "desert",
+    "res": {
+     "ok": true,
+     "region": "desert"
+    },
+    "errs": 0
+   },
+   {
+    "to": "forest",
+    "res": {
+     "ok": true,
+     "region": "forest"
+    },
+    "errs": 0
+   }
+  ],
+  "cycles": [
+   [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": true,
+      "region": "snow"
+     },
+     "errs": 0
+    },
+    {
+     "to": "dungeon",
+     "res": {
+      "ok": true,
+      "region": "dungeon"
+     },
+     "errs": 0
+    },
+    {
+     "to": "canyon",
+     "res": {
+      "ok": true,
+      "region": "canyon"
+     },
+     "errs": 0
+    },
+    {
+     "to": "meadow",
+     "res": {
+      "ok": true,
+      "region": "meadow"
+     },
+     "errs": 0
+    }
+   ],
+   [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": true,
+      "region": "snow"
+     },
+     "errs": 0
+    },
+    {
+     "to": "dungeon",
+     "res": {
+      "ok": true,
+      "region": "dungeon"
+     },
+     "errs": 0
+    },
+    {
+     "to": "canyon",
+     "res": {
+      "ok": true,
+      "region": "canyon"
+     },
+     "errs": 0
+    },
+    {
+     "to": "meadow",
+     "res": {
+      "ok": true,
+      "region": "meadow"
+     },
+     "errs": 0
+    }
+   ],
+   [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": true,
+      "region": "snow"
+     },
+     "errs": 0
+    },
+    {
+     "to": "dungeon",
+     "res": {
+      "ok": true,
+      "region": "dungeon"
+     },
+     "errs": 0
+    },
+    {
+     "to": "canyon",
+     "res": {
+      "ok": true,
+      "region": "canyon"
+     },
+     "errs": 0
+    },
+    {
+     "to": "meadow",
+     "res": {
+      "ok": true,
+      "region": "meadow"
+     },
+     "errs": 0
+    }
+   ]
+  ],
+  "pageerrors": 0,
+  "samples": [],
+  "invariants_forward": {
+   "currentRegion": "meadow",
+   "spritesChecked": 131,
+   "nullTexture": 0,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 0,
+   "animPlaying": 56,
+   "bad": [],
+   "textureCount": 297,
+   "animCount": 12,
+   "enemyBBaseCount": 0,
+   "enemyBBase": [],
+   "legacyCharBaseCount": 21,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-wolf-b",
+    "foe-shroom-b",
+    "foe-slime-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "hero-mage",
+    "hero-guardian",
+    "hero-archer",
+    "hero-knight-m",
+    "hero-mage-m",
+    "hero-guardian-m",
+    "hero-archer-m",
+    "comp-ria",
+    "foe-goblin-b",
+    "foe-forest-wolf",
+    "foe-fog-owl",
+    "foe-forest-shroom",
+    "boss-forest-ent",
+    "foe-forest-plant"
+   ],
+   "currentRegionMonsterPois": 7,
+   "currentRegionRenderablePois": 7,
+   "samples": [
+    {
+     "monsterId": "slime",
+     "charKey": "foe-slime-b",
+     "tex": "foe-slime-b",
+     "alpha": 1,
+     "scale": 0.131,
+     "anim": "foe-slime-b-idle"
+    },
+    {
+     "monsterId": "shroom",
+     "charKey": "foe-shroom-b",
+     "tex": "foe-shroom-b",
+     "alpha": 1,
+     "scale": 0.148,
+     "anim": "foe-shroom-b-idle"
+    },
+    {
+     "monsterId": "wolf",
+     "charKey": "foe-wolf-b",
+     "tex": "foe-wolf-b-idle-f2",
+     "alpha": 1,
+     "scale": 0.213,
+     "anim": "foe-wolf-b-idle"
+    },
+    {
+     "monsterId": "slime",
+     "charKey": "foe-slime-b",
+     "tex": "foe-slime-b",
+     "alpha": 1,
+     "scale": 0.131,
+     "anim": "foe-slime-b-idle"
+    },
+    {
+     "monsterId": "meadowFox",
+     "charKey": "foe-meadow-fox",
+     "tex": "foe-meadow-fox",
+     "alpha": 1,
+     "scale": 0.143,
+     "anim": null
+    }
+   ],
+   "save": {
+    "y": 1010,
+    "level": 200,
+    "gold": 58372,
+    "visited": 13,
+    "lastHuntRegion": "meadow"
+   },
+   "heroY": 1010
+  },
+  "invariants_reverse": {
+   "currentRegion": "forest",
+   "spritesChecked": 131,
+   "nullTexture": 0,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 0,
+   "animPlaying": 84,
+   "bad": [],
+   "textureCount": 396,
+   "animCount": 22,
+   "enemyBBaseCount": 8,
+   "enemyBBase": [
+    "enemy-b-dungeonSkeleton",
+    "enemy-b-dungeonGoblin",
+    "enemy-b-dungeonPlant",
+    "enemy-b-dungeonBoss",
+    "enemy-b-dungeonWolf",
+    "enemy-b-dungeonShroom",
+    "enemy-b-dungeonSlime",
+    "enemy-b-dungeonMoth"
+   ],
+   "legacyCharBaseCount": 59,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-wolf-b",
+    "foe-shroom-b",
+    "foe-slime-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "hero-mage",
+    "hero-guardian",
+    "hero-archer",
+    "hero-knight-m",
+    "hero-mage-m",
+    "hero-guardian-m",
+    "hero-archer-m",
+    "comp-ria",
+    "foe-goblin-b",
+    "foe-forest-wolf",
+    "foe-fog-owl",
+    "foe-forest-shroom",
+    "boss-forest-ent",
+    "foe-forest-plant",
+    "foe-plant-b",
+    "boss-sand-lich-b",
+    "foe-skeleton-b",
+    "foe-desert-bandit",
+    "foe-desert-mummy",
+    "foe-desert-sand-spirit",
+    "foe-desert-scarab",
+    "foe-dune-jackal",
+    "boss-dune-lich",
+    "foe-desert-scorpion",
+    "boss-ice-golem-b",
+    "foe-frost-fox",
+    "foe-snow-yeti",
+    "foe-blizzard-wisp",
+    "foe-glacier-bat",
+    "foe-icicle-golem",
+    "boss-frost-giant",
+    "foe-snow-hare",
+    "foe-chain-knight",
+    "foe-bat-swarm",
+    "boss-abyss-b",
+    "foe-abyss-gargoyle",
+    "foe-abyss-leech",
+    "foe-shadow-mage",
+    "foe-gaze-horror",
+    "foe-abyss-moth",
+    "boss-abyss-lord",
+    "comp-kai",
+    "npc-girl",
+    "boss-golem-b",
+    "foe-canyon-hawk",
+    "foe-canyon-ibex",
+    "foe-canyon-lizard",
+    "foe-stone-golem",
+    "foe-rock-harpy",
+    "foe-magma-beetle",
+    "boss-canyon-titan",
+    "foe-canyon-goat"
+   ],
+   "currentRegionMonsterPois": 7,
+   "currentRegionRenderablePois": 7,
+   "samples": [
+    {
+     "monsterId": "forestPlant",
+     "charKey": "foe-forest-plant",
+     "tex": "foe-forest-plant",
+     "alpha": 1,
+     "scale": 0.164,
+     "anim": null
+    },
+    {
+     "monsterId": "forestGoblin",
+     "charKey": "foe-goblin-b",
+     "tex": "foe-goblin-b",
+     "alpha": 1,
+     "scale": 0.16,
+     "anim": "foe-goblin-b-idle"
+    },
+    {
+     "monsterId": "forestWolf",
+     "charKey": "foe-forest-wolf",
+     "tex": "foe-forest-wolf",
+     "alpha": 1,
+     "scale": 0.171,
+     "anim": null
+    },
+    {
+     "monsterId": "forestGoblin",
+     "charKey": "foe-goblin-b",
+     "tex": "foe-goblin-b",
+     "alpha": 1,
+     "scale": 0.183,
+     "anim": "foe-goblin-b-idle"
+    },
+    {
+     "monsterId": "forestPlant",
+     "charKey": "foe-forest-plant",
+     "tex": "foe-forest-plant",
+     "alpha": 1,
+     "scale": 0.16,
+     "anim": null
+    }
+   ],
+   "save": {
+    "y": 2770,
+    "level": 200,
+    "gold": 58372,
+    "visited": 13,
+    "lastHuntRegion": "forest"
+   },
+   "heroY": 2770
+  },
+  "invariants_end": {
+   "currentRegion": "meadow",
+   "spritesChecked": 131,
+   "nullTexture": 0,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 0,
+   "animPlaying": 26,
+   "bad": [],
+   "textureCount": 472,
+   "animCount": 21,
+   "enemyBBaseCount": 5,
+   "enemyBBase": [
+    "enemy-b-slime",
+    "enemy-b-shroom",
+    "enemy-b-wolf",
+    "enemy-b-boss",
+    "enemy-b-meadowFox"
+   ],
+   "legacyCharBaseCount": 115,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-wolf-b",
+    "foe-shroom-b",
+    "foe-slime-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "hero-mage",
+    "hero-guardian",
+    "hero-archer",
+    "hero-knight-m",
+    "hero-mage-m",
+    "hero-guardian-m",
+    "hero-archer-m",
+    "comp-ria",
+    "foe-goblin-b",
+    "foe-forest-wolf",
+    "foe-fog-owl",
+    "foe-forest-shroom",
+    "boss-forest-ent",
+    "foe-forest-plant",
+    "foe-plant-b",
+    "boss-sand-lich-b",
+    "foe-skeleton-b",
+    "foe-desert-bandit",
+    "foe-desert-mummy",
+    "foe-desert-sand-spirit",
+    "foe-desert-scarab",
+    "foe-dune-jackal",
+    "boss-dune-lich",
+    "foe-desert-scorpion",
+    "boss-ice-golem-b",
+    "foe-frost-fox",
+    "foe-snow-yeti",
+    "foe-blizzard-wisp",
+    "foe-glacier-bat",
+    "foe-icicle-golem",
+    "boss-frost-giant",
+    "foe-snow-hare",
+    "foe-chain-knight",
+    "foe-bat-swarm",
+    "boss-abyss-b",
+    "foe-abyss-gargoyle",
+    "foe-abyss-leech",
+    "foe-shadow-mage",
+    "foe-gaze-horror",
+    "foe-abyss-moth",
+    "boss-abyss-lord",
+    "comp-kai",
+    "npc-girl",
+    "boss-golem-b",
+    "foe-canyon-hawk",
+    "foe-canyon-ibex",
+    "foe-canyon-lizard",
+    "foe-stone-golem",
+    "foe-rock-harpy",
+    "foe-magma-beetle",
+    "boss-canyon-titan",
+    "foe-canyon-goat",
+    "foe-ghost-butler",
+    "boss-lich",
+    "foe-candle-wisp",
+    "foe-armor-wraith",
+    "foe-phantom-hound",
+    "foe-raven-knight",
+    "boss-ruins-lord",
+    "foe-ruins-cat",
+    "foe-broken-bell",
+    "foe-dusk-idol",
+    "foe-zodiac-lion",
+    "foe-sky-griffin",
+    "foe-star-wisp",
+    "foe-meteor-elemental",
+    "foe-crystal-wyvern",
+    "foe-sky-whale",
+    "foe-constellation-keeper",
+    "foe-crystal-golem",
+    "foe-plateau-deer",
+    "boss-star-warden",
+    "foe-moon-hound",
+    "foe-citadel-knight",
+    "foe-silver-statue",
+    "foe-moon-weaver",
+    "boss-lunar-sovereign",
+    "foe-moon-moth",
+    "foe-coral-beast",
+    "foe-trench-crab",
+    "foe-trench-guide",
+    "foe-star-jelly",
+    "foe-trench-octopus",
+    "foe-star-shark",
+    "boss-trench-nahar",
+    "foe-spark-imp",
+    "foe-ember-spirit",
+    "boss-forge-colossus",
+    "foe-forge-foreman",
+    "foe-forge-salamander",
+    "foe-molten-golem",
+    "foe-anvil-guardian",
+    "foe-lightning-spirit",
+    "foe-gale-titan",
+    "foe-storm-falcon",
+    "foe-thunder-drummer",
+    "foe-lightning-rod-statue",
+    "boss-eye-of-storm",
+    "foe-storm-rabbit",
+    "foe-rune-statue",
+    "foe-star-priest",
+    "foe-prime-hound",
+    "boss-prime-rune-lord",
+    "foe-judgement-eye",
+    "foe-oath-knight",
+    "foe-temple-serpent",
+    "boss-chaos-echo",
+    "boss-astel-shadow"
+   ],
+   "currentRegionMonsterPois": 7,
+   "currentRegionRenderablePois": 7,
+   "samples": [
+    {
+     "monsterId": "slime",
+     "charKey": "enemy-b-slime",
+     "tex": "enemy-b-slime-idle-f1",
+     "alpha": 1,
+     "scale": 0.291,
+     "anim": "enemy-b-slime-idle"
+    },
+    {
+     "monsterId": "shroom",
+     "charKey": "enemy-b-shroom",
+     "tex": "enemy-b-shroom-idle-f1",
+     "alpha": 1,
+     "scale": 0.31,
+     "anim": "enemy-b-shroom-idle"
+    },
+    {
+     "monsterId": "wolf",
+     "charKey": "enemy-b-wolf",
+     "tex": "enemy-b-wolf-idle-f1",
+     "alpha": 1,
+     "scale": 0.379,
+     "anim": "enemy-b-wolf-idle"
+    },
+    {
+     "monsterId": "slime",
+     "charKey": "enemy-b-slime",
+     "tex": "enemy-b-slime-idle-f1",
+     "alpha": 1,
+     "scale": 0.291,
+     "anim": "enemy-b-slime-idle"
+    },
+    {
+     "monsterId": "meadowFox",
+     "charKey": "enemy-b-meadowFox",
+     "tex": "enemy-b-meadowFox-idle-f1",
+     "alpha": 1,
+     "scale": 0.343,
+     "anim": "enemy-b-meadowFox-idle"
+    }
+   ],
+   "save": {
+    "y": 1010,
+    "level": 200,
+    "gold": 58372,
+    "visited": 13,
+    "lastHuntRegion": "meadow"
+   },
+   "heroY": 1010
+  }
+ },
+ "S3_prefetch_race": {
+  "r1": {
+   "ok": true,
+   "region": "desert"
+  },
+  "r2": {
+   "ok": true,
+   "region": "snow"
+  },
+  "pageerrors": 0,
+  "samples": [],
+  "invariants": {
+   "currentRegion": "snow",
+   "spritesChecked": 131,
+   "nullTexture": 0,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 0,
+   "animPlaying": 90,
+   "bad": [],
+   "textureCount": 424,
+   "animCount": 27,
+   "enemyBBaseCount": 15,
+   "enemyBBase": [
+    "enemy-b-snowWolf",
+    "enemy-b-snowSkeleton",
+    "enemy-b-snowShroom",
+    "enemy-b-snowBoss",
+    "enemy-b-snowGoblin",
+    "enemy-b-snowPlant",
+    "enemy-b-snowHare",
+    "enemy-b-dungeonSkeleton",
+    "enemy-b-dungeonGoblin",
+    "enemy-b-dungeonPlant",
+    "enemy-b-dungeonBoss",
+    "enemy-b-dungeonWolf",
+    "enemy-b-dungeonShroom",
+    "enemy-b-dungeonSlime",
+    "enemy-b-dungeonMoth"
+   ],
+   "legacyCharBaseCount": 50,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-slime-b",
+    "foe-shroom-b",
+    "foe-wolf-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "foe-goblin-b",
+    "foe-forest-wolf",
+    "foe-forest-shroom",
+    "boss-forest-ent",
+    "foe-forest-plant",
+    "foe-fog-owl",
+    "hero-mage",
+    "hero-guardian",
+    "hero-archer",
+    "hero-knight-m",
+    "hero-mage-m",
+    "hero-guardian-m",
+    "hero-archer-m",
+    "comp-ria",
+    "comp-kai",
+    "npc-girl",
+    "foe-skeleton-b",
+    "foe-plant-b",
+    "boss-sand-lich-b",
+    "foe-desert-bandit",
+    "foe-desert-sand-spirit",
+    "foe-desert-mummy",
+    "boss-dune-lich",
+    "foe-dune-jackal",
+    "foe-desert-scarab",
+    "foe-desert-scorpion",
+    "boss-ice-golem-b",
+    "foe-snow-yeti",
+    "foe-blizzard-wisp",
+    "foe-frost-fox",
+    "foe-glacier-bat",
+    "foe-icicle-golem",
+    "boss-frost-giant",
+    "foe-snow-hare",
+    "foe-chain-knight",
+    "foe-abyss-gargoyle",
+    "foe-bat-swarm",
+    "boss-abyss-b",
+    "foe-abyss-leech",
+    "foe-shadow-mage",
+    "foe-gaze-horror",
+    "foe-abyss-moth",
+    "boss-abyss-lord"
+   ],
+   "currentRegionMonsterPois": 8,
+   "currentRegionRenderablePois": 8,
+   "samples": [
+    {
+     "monsterId": "snowWolf",
+     "charKey": "enemy-b-snowWolf",
+     "tex": "enemy-b-snowWolf-idle-f1",
+     "alpha": 1,
+     "scale": 0.383,
+     "anim": "enemy-b-snowWolf-idle"
+    },
+    {
+     "monsterId": "snowSkeleton",
+     "charKey": "enemy-b-snowSkeleton",
+     "tex": "enemy-b-snowSkeleton-idle-f1",
+     "alpha": 1,
+     "scale": 0.352,
+     "anim": "enemy-b-snowSkeleton-idle"
+    },
+    {
+     "monsterId": "snowShroom",
+     "charKey": "enemy-b-snowShroom",
+     "tex": "enemy-b-snowShroom-idle-f1",
+     "alpha": 1,
+     "scale": 0.333,
+     "anim": "enemy-b-snowShroom-idle"
+    },
+    {
+     "monsterId": "snowWolf",
+     "charKey": "enemy-b-snowWolf",
+     "tex": "enemy-b-snowWolf-idle-f1",
+     "alpha": 1,
+     "scale": 0.435,
+     "anim": "enemy-b-snowWolf-idle"
+    },
+    {
+     "monsterId": "snowWolf",
+     "charKey": "enemy-b-snowWolf",
+     "tex": "enemy-b-snowWolf-idle-f1",
+     "alpha": 1,
+     "scale": 0.347,
+     "anim": "enemy-b-snowWolf-idle"
+    }
+   ],
+   "save": {
+    "y": 5110,
+    "level": 200,
+    "gold": 58372,
+    "visited": 4,
+    "lastHuntRegion": "snow"
+   },
+   "heroY": 5110
+  }
+ },
+ "S4_loadRegionEnemies_rapid": {
+  "pageerrors": 0,
+  "samples": [],
+  "invariants": {
+   "currentRegion": "meadow",
+   "spritesChecked": 131,
+   "nullTexture": 0,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 0,
+   "animPlaying": 91,
+   "bad": [],
+   "textureCount": 391,
+   "animCount": 24,
+   "enemyBBaseCount": 14,
+   "enemyBBase": [
+    "enemy-b-slime",
+    "enemy-b-shroom",
+    "enemy-b-wolf",
+    "enemy-b-boss",
+    "enemy-b-meadowFox",
+    "enemy-b-templeEye",
+    "enemy-b-templeHound",
+    "enemy-b-templeStatue",
+    "enemy-b-templeKnight",
+    "enemy-b-templePriest",
+    "enemy-b-templeBoss",
+    "enemy-b-raidAstel",
+    "enemy-b-towerMirror",
+    "enemy-b-templeSerpent"
+   ],
+   "legacyCharBaseCount": 37,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-slime-b",
+    "foe-shroom-b",
+    "foe-wolf-b",
+    "foe-meadow-fox",
+    "boss-ent-b",
+    "hero-mage",
+    "hero-guardian",
+    "hero-knight-m",
+    "hero-mage-m",
+    "hero-archer",
+    "hero-archer-m",
+    "comp-ria",
+    "hero-guardian-m",
+    "foe-skeleton-b",
+    "foe-plant-b",
+    "foe-goblin-b",
+    "boss-ice-golem-b",
+    "foe-frost-fox",
+    "foe-blizzard-wisp",
+    "foe-icicle-golem",
+    "foe-glacier-bat",
+    "boss-frost-giant",
+    "foe-snow-hare",
+    "foe-snow-yeti",
+    "foe-judgement-eye",
+    "foe-prime-hound",
+    "foe-rune-statue",
+    "foe-oath-knight",
+    "foe-temple-serpent",
+    "foe-star-priest",
+    "boss-astel-shadow",
+    "boss-prime-rune-lord",
+    "boss-chaos-echo",
+    "comp-kai",
+    "npc-girl"
+   ],
+   "currentRegionMonsterPois": 7,
+   "currentRegionRenderablePois": 7,
+   "samples": [
+    {
+     "monsterId": "slime",
+     "charKey": "enemy-b-slime",
+     "tex": "enemy-b-slime-idle-f3",
+     "alpha": 1,
+     "scale": 0.291,
+     "anim": "enemy-b-slime-idle"
+    },
+    {
+     "monsterId": "shroom",
+     "charKey": "enemy-b-shroom",
+     "tex": "enemy-b-shroom-idle-f3",
+     "alpha": 1,
+     "scale": 0.31,
+     "anim": "enemy-b-shroom-idle"
+    },
+    {
+     "monsterId": "wolf",
+     "charKey": "enemy-b-wolf",
+     "tex": "enemy-b-wolf-idle-f3",
+     "alpha": 1,
+     "scale": 0.379,
+     "anim": "enemy-b-wolf-idle"
+    },
+    {
+     "monsterId": "slime",
+     "charKey": "enemy-b-slime",
+     "tex": "enemy-b-slime-idle-f3",
+     "alpha": 1,
+     "scale": 0.291,
+     "anim": "enemy-b-slime-idle"
+    },
+    {
+     "monsterId": "meadowFox",
+     "charKey": "enemy-b-meadowFox",
+     "tex": "enemy-b-meadowFox-idle-f3",
+     "alpha": 1,
+     "scale": 0.343,
+     "anim": "enemy-b-meadowFox-idle"
+    }
+   ],
+   "save": {
+    "y": 1010,
+    "level": 200,
+    "gold": 58372,
+    "visited": 1,
+    "lastHuntRegion": null
+   },
+   "heroY": 1010
+  }
+ },
+ "S5_battle_then_travel": {
+  "steps": [
+   {
+    "btn": "rushBtn",
+    "clicked": true,
+    "before": {
+     "inBattle": true,
+     "region": "meadow"
+    },
+    "travel": {
+     "ok": true,
+     "region": "snow"
+    },
+    "after": {
+     "inBattle": false,
+     "region": "snow"
+    },
+    "errs": 0
+   },
+   {
+    "btn": "towerBtn",
+    "clicked": true,
+    "before": {
+     "inBattle": true,
+     "region": "snow"
+    },
+    "travel": {
+     "ok": true,
+     "region": "forest"
+    },
+    "after": {
+     "inBattle": false,
+     "region": "snow"
+    },
+    "errs": 0
+   },
+   {
+    "btn": "raidBtn",
+    "clicked": true,
+    "before": {
+     "inBattle": true,
+     "region": "snow"
+    },
+    "travel": {
+     "ok": true,
+     "region": "forest"
+    },
+    "after": {
+     "inBattle": false,
+     "region": "snow"
+    },
+    "errs": 0
+   },
+   {
+    "btn": "bountyWeeklyBtn",
+    "clicked": true,
+    "before": {
+     "inBattle": true,
+     "region": "snow"
+    },
+    "travel": {
+     "ok": true,
+     "region": "forest"
+    },
+    "after": {
+     "inBattle": false,
+     "region": "snow"
+    },
+    "errs": 0
+   },
+   {
+    "btn": "bountyDailyBtn",
+    "clicked": true,
+    "before": {
+     "inBattle": true,
+     "region": "snow"
+    },
+    "travel": {
+     "ok": true,
+     "region": "forest"
+    },
+    "after": {
+     "inBattle": false,
+     "region": "snow"
+    },
+    "errs": 0
+   }
+  ],
+  "pageerrors": 0,
+  "samples": [],
+  "invariants": {
+   "currentRegion": "snow",
+   "spritesChecked": 131,
+   "nullTexture": 0,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 0,
+   "animPlaying": 96,
+   "bad": [],
+   "textureCount": 448,
+   "animCount": 33,
+   "enemyBBaseCount": 19,
+   "enemyBBase": [
+    "enemy-b-snowWolf",
+    "enemy-b-snowSkeleton",
+    "enemy-b-snowShroom",
+    "enemy-b-snowBoss",
+    "enemy-b-snowGoblin",
+    "enemy-b-snowPlant",
+    "enemy-b-snowHare",
+    "enemy-b-slime",
+    "enemy-b-shroom",
+    "enemy-b-wolf",
+    "enemy-b-boss",
+    "enemy-b-meadowFox",
+    "enemy-b-desertGoblin",
+    "enemy-b-desertSkeleton",
+    "enemy-b-desertPlant",
+    "enemy-b-desertBoss",
+    "enemy-b-desertWolf",
+    "enemy-b-desertShroom",
+    "enemy-b-desertJackal"
+   ],
+   "legacyCharBaseCount": 41,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-wolf-b",
+    "foe-shroom-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "foe-slime-b",
+    "hero-mage",
+    "hero-knight-m",
+    "hero-guardian",
+    "hero-mage-m",
+    "hero-archer",
+    "hero-guardian-m",
+    "hero-archer-m",
+    "comp-ria",
+    "npc-girl",
+    "comp-kai",
+    "foe-plant-b",
+    "foe-skeleton-b",
+    "foe-goblin-b",
+    "boss-ice-golem-b",
+    "foe-frost-fox",
+    "foe-blizzard-wisp",
+    "foe-snow-yeti",
+    "foe-glacier-bat",
+    "foe-icicle-golem",
+    "boss-frost-giant",
+    "foe-snow-hare",
+    "boss-forest-ent",
+    "foe-fog-owl",
+    "foe-forest-wolf",
+    "foe-forest-shroom",
+    "foe-forest-plant",
+    "boss-sand-lich-b",
+    "foe-desert-bandit",
+    "foe-desert-sand-spirit",
+    "foe-desert-mummy",
+    "foe-desert-scorpion",
+    "foe-desert-scarab",
+    "boss-dune-lich",
+    "foe-dune-jackal"
+   ],
+   "currentRegionMonsterPois": 8,
+   "currentRegionRenderablePois": 8,
+   "samples": [
+    {
+     "monsterId": "snowWolf",
+     "charKey": "enemy-b-snowWolf",
+     "tex": "enemy-b-snowWolf-idle-f3",
+     "alpha": 1,
+     "scale": 0.383,
+     "anim": "enemy-b-snowWolf-idle"
+    },
+    {
+     "monsterId": "snowSkeleton",
+     "charKey": "enemy-b-snowSkeleton",
+     "tex": "enemy-b-snowSkeleton-idle-f3",
+     "alpha": 1,
+     "scale": 0.352,
+     "anim": "enemy-b-snowSkeleton-idle"
+    },
+    {
+     "monsterId": "snowShroom",
+     "charKey": "enemy-b-snowShroom",
+     "tex": "enemy-b-snowShroom-idle-f3",
+     "alpha": 1,
+     "scale": 0.333,
+     "anim": "enemy-b-snowShroom-idle"
+    },
+    {
+     "monsterId": "snowWolf",
+     "charKey": "enemy-b-snowWolf",
+     "tex": "enemy-b-snowWolf-idle-f3",
+     "alpha": 1,
+     "scale": 0.435,
+     "anim": "enemy-b-snowWolf-idle"
+    },
+    {
+     "monsterId": "snowWolf",
+     "charKey": "enemy-b-snowWolf",
+     "tex": "enemy-b-snowWolf-idle-f3",
+     "alpha": 1,
+     "scale": 0.347,
+     "anim": "enemy-b-snowWolf-idle"
+    }
+   ],
+   "save": {
+    "y": 2770,
+    "level": 200,
+    "gold": 58372,
+    "visited": 3,
+    "lastHuntRegion": "forest"
+   },
+   "heroY": 4857
+  }
+ },
+ "finishedAt": "2027-01-01 14:29:56"
+}

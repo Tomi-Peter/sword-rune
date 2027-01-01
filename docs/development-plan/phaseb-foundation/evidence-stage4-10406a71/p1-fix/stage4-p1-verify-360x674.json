@@ -1,0 +1,190 @@
+{
+ "viewport": "360x674",
+ "checks": {
+  "scrollable": true,
+  "scroll_moved": true,
+  "growth_complete_above_footer": true,
+  "growth_rows_visible_at_bottom": true,
+  "growth_rows_hit_buttons": true,
+  "exp_row_reachable": true,
+  "footer_pinned": true,
+  "footer_hit_button": true,
+  "footer_tap_opens_bag": true,
+  "sheet_opens": true,
+  "sheet_closes": true,
+  "no_overlap_all": true,
+  "no_overX_all": true,
+  "no_small_targets": true,
+  "no_broken_imgs": true,
+  "no_console_errors": true,
+  "no_webgl_lost": true
+ },
+ "character_after": {
+  "paperdoll": {
+   "x": 17,
+   "y": 197,
+   "w": 326,
+   "h": 243.5,
+   "b": 440.5,
+   "r": 343,
+   "t": 197,
+   "l": 17
+  },
+  "dollHero": {
+   "x": 87.7,
+   "y": 203,
+   "w": 184.7,
+   "h": 231.5,
+   "b": 434.5,
+   "r": 272.3,
+   "t": 203,
+   "l": 87.7
+  },
+  "fullHero": {
+   "x": 90.7,
+   "y": 206,
+   "w": 178.7,
+   "h": 225.5,
+   "b": 431.5,
+   "r": 269.3,
+   "t": 206,
+   "l": 90.7
+  },
+  "slots": [
+   {
+    "w": 50,
+    "h": 50
+   },
+   {
+    "w": 50,
+    "h": 50
+   },
+   {
+    "w": 50,
+    "h": 50
+   },
+   {
+    "w": 50,
+    "h": 50
+   },
+   {
+    "w": 50,
+    "h": 50
+   },
+   {
+    "w": 50,
+    "h": 50
+   }
+  ],
+  "bodyScroll": {
+   "sh": 550,
+   "ch": 393,
+   "st": 0
+  },
+  "foot": {
+   "x": 16,
+   "y": 546,
+   "w": 328,
+   "h": 48,
+   "b": 594,
+   "r": 344,
+   "t": 546,
+   "l": 16
+  }
+ },
+ "scroll_bottom": {
+  "growth": {
+   "x": 17,
+   "y": 406.1,
+   "w": 326,
+   "h": 137,
+   "b": 543.1,
+   "r": 343,
+   "t": 406.1,
+   "l": 17
+  },
+  "rows": [
+   {
+    "t": "별빛 각성 0랭크",
+    "r": {
+     "x": 17,
+     "y": 426.1,
+     "w": 160.5,
+     "h": 56,
+     "b": 482.1,
+     "r": 177.5,
+     "t": 426.1,
+     "l": 17
+    },
+    "btn": "Lv.100 필요"
+   },
+   {
+    "t": "SP 교환",
+    "r": {
+     "x": 182.5,
+     "y": 426.1,
+     "w": 160.5,
+     "h": 56,
+     "b": 482.1,
+     "r": 343,
+     "t": 426.1,
+     "l": 182.5
+    },
+    "btn": "교환"
+   },
+   {
+    "t": "방치 보상",
+    "r": {
+     "x": 17,
+     "y": 487.1,
+     "w": 160.5,
+     "h": 56,
+     "b": 543.1,
+     "r": 177.5,
+     "t": 487.1,
+     "l": 17
+    },
+    "btn": "수령"
+   },
+   {
+    "t": "자동사냥",
+    "r": {
+     "x": 182.5,
+     "y": 487.1,
+     "w": 160.5,
+     "h": 56,
+     "b": 543.1,
+     "r": 343,
+     "t": 487.1,
+     "l": 182.5
+    },
+    "btn": "켜기"
+   }
+  ],
+  "bodyScroll": {
+   "sh": 550,
+   "ch": 393,
+   "st": 157
+  }
+ },
+ "exp_row_at_scroll": {
+  "x": 24,
+  "y": 464.1,
+  "w": 312,
+  "h": 16,
+  "b": 480.1,
+  "r": 336,
+  "t": 464.1,
+  "l": 24
+ },
+ "footer_hit": "openBagFromHero",
+ "footer_tap_bag": {
+  "cls": "modal open bag-modal",
+  "hasBag": true
+ },
+ "sheet_open_title": "가죽 모자",
+ "sheet_closed_cls": "modal open character-modal",
+ "errors": [],
+ "bad_resp": [],
+ "webgl": []
+}

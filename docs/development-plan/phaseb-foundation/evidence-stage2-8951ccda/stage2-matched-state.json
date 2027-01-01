@@ -1,0 +1,380 @@
+{
+ "dist": "/workspace/.local/sr-stage2-work/phase1/qa/stage2-8951ccda",
+ "viewports": {
+  "320x568": {
+   "field_state": {
+    "level": 11,
+    "gold": 1619,
+    "essence": 232,
+    "hp": 231,
+    "maxHp": 340,
+    "mp": 68,
+    "maxMp": 100,
+    "powerText": "전투력 1,884",
+    "lv": "Lv.11",
+    "hpFill": "inset(0px 32.0588% 0px 0px)",
+    "mpFill": "inset(0px 32% 0px 0px)",
+    "auto": "true",
+    "potion": "×4"
+   },
+   "battle_state": {
+    "enemy": "등대 수호자 엔트 Lv.10",
+    "enemyHp": 869,
+    "enemyMax": 1242,
+    "heroGauge": 90,
+    "foeGauge": 5,
+    "atbLabel": "보스전 — 등대 수호자 엔트",
+    "atbNext": "다음 차례: 토미",
+    "speed": "배속 ×1",
+    "skills": [
+     {
+      "id": "skill-basic",
+      "nm": "기본공격",
+      "mp": null
+     },
+     {
+      "id": "skill-whirl",
+      "nm": "회전 베기",
+      "mp": "MP 8"
+     },
+     {
+      "id": "skill-heavy",
+      "nm": "룬 강타",
+      "mp": "MP 6"
+     },
+     {
+      "id": "skill-heal",
+      "nm": "새벽의 빛",
+      "mp": "MP 12"
+     },
+     {
+      "id": "potionBtn",
+      "nm": "물약",
+      "mp": "×4"
+     }
+    ],
+    "atbUnits": [
+     {
+      "id": "atb-hero",
+      "badge": "1"
+     },
+     {
+      "id": "atb-foe-0",
+      "badge": "2"
+     }
+    ],
+    "enemyPlate": {
+     "text": "등대 수호자 엔트 Lv.10",
+     "w": 145.1,
+     "h": 26.1
+    },
+    "heroPlate": {
+     "text": "토미",
+     "w": 41.1,
+     "h": 26.1
+    }
+   },
+   "errors": []
+  },
+  "360x674": {
+   "field_state": {
+    "level": 11,
+    "gold": 1619,
+    "essence": 232,
+    "hp": 231,
+    "maxHp": 340,
+    "mp": 68,
+    "maxMp": 100,
+    "powerText": "전투력 1,884",
+    "lv": "Lv.11",
+    "hpFill": "inset(0px 32.0588% 0px 0px)",
+    "mpFill": "inset(0px 32% 0px 0px)",
+    "auto": "true",
+    "potion": "×4"
+   },
+   "battle_state": {
+    "enemy": "등대 수호자 엔트 Lv.10",
+    "enemyHp": 869,
+    "enemyMax": 1242,
+    "heroGauge": 90,
+    "foeGauge": 5,
+    "atbLabel": "보스전 — 등대 수호자 엔트",
+    "atbNext": "다음 차례: 토미",
+    "speed": "배속 ×1",
+    "skills": [
+     {
+      "id": "skill-basic",
+      "nm": "기본공격",
+      "mp": null
+     },
+     {
+      "id": "skill-whirl",
+      "nm": "회전 베기",
+      "mp": "MP 8"
+     },
+     {
+      "id": "skill-heavy",
+      "nm": "룬 강타",
+      "mp": "MP 6"
+     },
+     {
+      "id": "skill-heal",
+      "nm": "새벽의 빛",
+      "mp": "MP 12"
+     },
+     {
+      "id": "potionBtn",
+      "nm": "물약",
+      "mp": "×4"
+     }
+    ],
+    "atbUnits": [
+     {
+      "id": "atb-hero",
+      "badge": "1"
+     },
+     {
+      "id": "atb-foe-0",
+      "badge": "2"
+     }
+    ],
+    "enemyPlate": {
+     "text": "등대 수호자 엔트 Lv.10",
+     "w": 125.2,
+     "h": 23.2
+    },
+    "heroPlate": {
+     "text": "토미",
+     "w": 35.2,
+     "h": 23.2
+    }
+   },
+   "errors": []
+  },
+  "360x730": {
+   "field_state": {
+    "level": 11,
+    "gold": 1619,
+    "essence": 232,
+    "hp": 231,
+    "maxHp": 340,
+    "mp": 68,
+    "maxMp": 100,
+    "powerText": "전투력 1,884",
+    "lv": "Lv.11",
+    "hpFill": "inset(0px 32.0588% 0px 0px)",
+    "mpFill": "inset(0px 32% 0px 0px)",
+    "auto": "true",
+    "potion": "×4"
+   },
+   "battle_state": {
+    "enemy": "등대 수호자 엔트 Lv.10",
+    "enemyHp": 869,
+    "enemyMax": 1242,
+    "heroGauge": 90,
+    "foeGauge": 5,
+    "atbLabel": "보스전 — 등대 수호자 엔트",
+    "atbNext": "다음 차례: 토미",
+    "speed": "배속 ×1",
+    "skills": [
+     {
+      "id": "skill-basic",
+      "nm": "기본공격",
+      "mp": null
+     },
+     {
+      "id": "skill-whirl",
+      "nm": "회전 베기",
+      "mp": "MP 8"
+     },
+     {
+      "id": "skill-heavy",
+      "nm": "룬 강타",
+      "mp": "MP 6"
+     },
+     {
+      "id": "skill-heal",
+      "nm": "새벽의 빛",
+      "mp": "MP 12"
+     },
+     {
+      "id": "potionBtn",
+      "nm": "물약",
+      "mp": "×4"
+     }
+    ],
+    "atbUnits": [
+     {
+      "id": "atb-hero",
+      "badge": "1"
+     },
+     {
+      "id": "atb-foe-0",
+      "badge": "2"
+     }
+    ],
+    "enemyPlate": {
+     "text": "등대 수호자 엔트 Lv.10",
+     "w": 125.2,
+     "h": 23.2
+    },
+    "heroPlate": {
+     "text": "토미",
+     "w": 35.2,
+     "h": 23.2
+    }
+   },
+   "errors": []
+  },
+  "390x844": {
+   "field_state": {
+    "level": 11,
+    "gold": 1619,
+    "essence": 232,
+    "hp": 231,
+    "maxHp": 340,
+    "mp": 68,
+    "maxMp": 100,
+    "powerText": "전투력 1,884",
+    "lv": "Lv.11",
+    "hpFill": "inset(0px 32.0588% 0px 0px)",
+    "mpFill": "inset(0px 32% 0px 0px)",
+    "auto": "true",
+    "potion": "×4"
+   },
+   "battle_state": {
+    "enemy": "등대 수호자 엔트 Lv.10",
+    "enemyHp": 869,
+    "enemyMax": 1242,
+    "heroGauge": 90,
+    "foeGauge": 5,
+    "atbLabel": "보스전 — 등대 수호자 엔트",
+    "atbNext": "다음 차례: 토미",
+    "speed": "배속 ×1",
+    "skills": [
+     {
+      "id": "skill-basic",
+      "nm": "기본공격",
+      "mp": null
+     },
+     {
+      "id": "skill-whirl",
+      "nm": "회전 베기",
+      "mp": "MP 8"
+     },
+     {
+      "id": "skill-heavy",
+      "nm": "룬 강타",
+      "mp": "MP 6"
+     },
+     {
+      "id": "skill-heal",
+      "nm": "새벽의 빛",
+      "mp": "MP 12"
+     },
+     {
+      "id": "potionBtn",
+      "nm": "물약",
+      "mp": "×4"
+     }
+    ],
+    "atbUnits": [
+     {
+      "id": "atb-hero",
+      "badge": "1"
+     },
+     {
+      "id": "atb-foe-0",
+      "badge": "2"
+     }
+    ],
+    "enemyPlate": {
+     "text": "등대 수호자 엔트 Lv.10",
+     "w": 118,
+     "h": 21.4
+    },
+    "heroPlate": {
+     "text": "토미",
+     "w": 34,
+     "h": 21.4
+    }
+   },
+   "errors": []
+  },
+  "844x390": {
+   "field_state": {
+    "level": 11,
+    "gold": 1619,
+    "essence": 232,
+    "hp": 231,
+    "maxHp": 340,
+    "mp": 68,
+    "maxMp": 100,
+    "powerText": "전투력 1,884",
+    "lv": "Lv.11",
+    "hpFill": "inset(0px 32.0588% 0px 0px)",
+    "mpFill": "inset(0px 32% 0px 0px)",
+    "auto": "true",
+    "potion": "×4"
+   },
+   "battle_state": {
+    "enemy": "등대 수호자 엔트 Lv.10",
+    "enemyHp": 869,
+    "enemyMax": 1242,
+    "heroGauge": 90,
+    "foeGauge": 5,
+    "atbLabel": "보스전 — 등대 수호자 엔트",
+    "atbNext": "다음 차례: 토미",
+    "speed": "배속 ×1",
+    "skills": [
+     {
+      "id": "skill-basic",
+      "nm": "기본공격",
+      "mp": null
+     },
+     {
+      "id": "skill-whirl",
+      "nm": "회전 베기",
+      "mp": "MP 8"
+     },
+     {
+      "id": "skill-heavy",
+      "nm": "룬 강타",
+      "mp": "MP 6"
+     },
+     {
+      "id": "skill-heal",
+      "nm": "새벽의 빛",
+      "mp": "MP 12"
+     },
+     {
+      "id": "potionBtn",
+      "nm": "물약",
+      "mp": "×4"
+     }
+    ],
+    "atbUnits": [
+     {
+      "id": "atb-hero",
+      "badge": "1"
+     },
+     {
+      "id": "atb-foe-0",
+      "badge": "2"
+     }
+    ],
+    "enemyPlate": {
+     "text": "등대 수호자 엔트 Lv.10",
+     "w": 118,
+     "h": 21.4
+    },
+    "heroPlate": {
+     "text": "토미",
+     "w": 34,
+     "h": 21.4
+    }
+   },
+   "errors": []
+  }
+ }
+}

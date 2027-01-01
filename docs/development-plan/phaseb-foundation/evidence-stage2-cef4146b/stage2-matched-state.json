@@ -1,0 +1,611 @@
+{
+ "schema": "sword-rune-stage2-matched-state-final-v1",
+ "note": "동일 조건 캡처 상태(토미·검사 Lv.11, 골드 1,619, 정수 232, HP/MP 68%, 자동사냥 ON, 물약 ×4, 등대 수호자 엔트 보스전) — 5뷰포트. 모든 캡처 모달/대화 닫힘(none).",
+ "viewports": {
+  "320x568": {
+   "field_matched": {
+    "state": {
+     "inBattle": false,
+     "hero": {
+      "x": 430,
+      "y": 1010
+     },
+     "camera": {
+      "zoom": 1,
+      "sx": 0.821,
+      "sy": 0.821
+     },
+     "view": {
+      "x": 235,
+      "y": 664,
+      "w": 390,
+      "h": 692
+     },
+     "k": 1.219,
+     "lv": 11,
+     "gold": 1619,
+     "essence": 232,
+     "hp": 231,
+     "maxHp": 340,
+     "mp": 68,
+     "maxMp": 100,
+     "hpRatio": 0.679,
+     "mpRatio": 0.68,
+     "autoHunt": true,
+     "potion": "×4",
+     "interactDisplay": "block",
+     "interactLabel": "리아와 대화하기",
+     "interactClass": "",
+     "atbLabel": "공격 순서",
+     "atbNext": "",
+     "regionLabel": "새벽 마을 · Lv.1–10",
+     "speed": "배속 ×1",
+     "foes": [],
+     "lvBadge": "Lv.11",
+     "power": "전투력 1,884",
+     "hpFill": "inset(0px 32.0588% 0px 0px)",
+     "mpFill": "inset(0px 32% 0px 0px)",
+     "autoAria": "true"
+    },
+    "summary": {
+     "canvasBoxes": 3,
+     "nameplates": 2,
+     "uiElements": 15,
+     "htmlCollisions": 0,
+     "canvasCollisions": 0,
+     "modal": "none",
+     "modalTitle": "매일 출석",
+     "dialogue": "none"
+    }
+   },
+   "battle_boss": {
+    "state": {
+     "inBattle": true,
+     "hero": {
+      "x": 430,
+      "y": 1010
+     },
+     "camera": {
+      "zoom": 0.98,
+      "sx": 0.804,
+      "sy": 0.805
+     },
+     "view": {
+      "x": 231,
+      "y": 664,
+      "w": 398,
+      "h": 706
+     },
+     "k": 1.219,
+     "lv": 11,
+     "gold": 1619,
+     "essence": 232,
+     "hp": 231,
+     "maxHp": 340,
+     "mp": 68,
+     "maxMp": 100,
+     "hpRatio": 0.679,
+     "mpRatio": 0.68,
+     "autoHunt": true,
+     "potion": "×4",
+     "interactDisplay": "none",
+     "interactLabel": "리아와 대화하기",
+     "interactClass": "",
+     "atbLabel": "보스전 — 등대 수호자 엔트",
+     "atbNext": "다음 차례: 토미",
+     "regionLabel": "새벽 마을 · Lv.1–10",
+     "speed": "배속 ×1",
+     "foes": [
+      {
+       "name": "등대 수호자 엔트",
+       "level": 10,
+       "hp": 869,
+       "maxHp": 1242,
+       "label": "등대 수호자 엔트 Lv.10",
+       "labelDy": 120
+      }
+     ],
+     "lvBadge": "Lv.11",
+     "power": "전투력 1,884",
+     "hpFill": "inset(0px 32.0588% 0px 0px)",
+     "mpFill": "inset(0px 32% 0px 0px)",
+     "autoAria": "true"
+    },
+    "summary": {
+     "canvasBoxes": 4,
+     "nameplates": 2,
+     "uiElements": 20,
+     "htmlCollisions": 0,
+     "canvasCollisions": 0,
+     "modal": "none",
+     "modalTitle": "매일 출석",
+     "dialogue": "none"
+    }
+   }
+  },
+  "360x674": {
+   "field_matched": {
+    "state": {
+     "inBattle": false,
+     "hero": {
+      "x": 430,
+      "y": 1010
+     },
+     "camera": {
+      "zoom": 1,
+      "sx": 0.923,
+      "sy": 0.923
+     },
+     "view": {
+      "x": 235,
+      "y": 645,
+      "w": 390,
+      "h": 730
+     },
+     "k": 1.083,
+     "lv": 11,
+     "gold": 1619,
+     "essence": 232,
+     "hp": 231,
+     "maxHp": 340,
+     "mp": 68,
+     "maxMp": 100,
+     "hpRatio": 0.679,
+     "mpRatio": 0.68,
+     "autoHunt": true,
+     "potion": "×4",
+     "interactDisplay": "block",
+     "interactLabel": "리아와 대화하기",
+     "interactClass": "",
+     "atbLabel": "공격 순서",
+     "atbNext": "",
+     "regionLabel": "새벽 마을 · Lv.1–10",
+     "speed": "배속 ×1",
+     "foes": [],
+     "lvBadge": "Lv.11",
+     "power": "전투력 1,884",
+     "hpFill": "inset(0px 32.0588% 0px 0px)",
+     "mpFill": "inset(0px 32% 0px 0px)",
+     "autoAria": "true"
+    },
+    "summary": {
+     "canvasBoxes": 4,
+     "nameplates": 3,
+     "uiElements": 15,
+     "htmlCollisions": 0,
+     "canvasCollisions": 0,
+     "modal": "none",
+     "modalTitle": "매일 출석",
+     "dialogue": "none"
+    }
+   },
+   "battle_boss": {
+    "state": {
+     "inBattle": true,
+     "hero": {
+      "x": 430,
+      "y": 1010
+     },
+     "camera": {
+      "zoom": 0.98,
+      "sx": 0.905,
+      "sy": 0.905
+     },
+     "view": {
+      "x": 231,
+      "y": 645,
+      "w": 398,
+      "h": 745
+     },
+     "k": 1.083,
+     "lv": 11,
+     "gold": 1619,
+     "essence": 232,
+     "hp": 231,
+     "maxHp": 340,
+     "mp": 68,
+     "maxMp": 100,
+     "hpRatio": 0.679,
+     "mpRatio": 0.68,
+     "autoHunt": true,
+     "potion": "×4",
+     "interactDisplay": "none",
+     "interactLabel": "리아와 대화하기",
+     "interactClass": "",
+     "atbLabel": "보스전 — 등대 수호자 엔트",
+     "atbNext": "다음 차례: 토미",
+     "regionLabel": "새벽 마을 · Lv.1–10",
+     "speed": "배속 ×1",
+     "foes": [
+      {
+       "name": "등대 수호자 엔트",
+       "level": 10,
+       "hp": 869,
+       "maxHp": 1242,
+       "label": "등대 수호자 엔트 Lv.10",
+       "labelDy": 90
+      }
+     ],
+     "lvBadge": "Lv.11",
+     "power": "전투력 1,884",
+     "hpFill": "inset(0px 32.0588% 0px 0px)",
+     "mpFill": "inset(0px 32% 0px 0px)",
+     "autoAria": "true"
+    },
+    "summary": {
+     "canvasBoxes": 4,
+     "nameplates": 2,
+     "uiElements": 20,
+     "htmlCollisions": 0,
+     "canvasCollisions": 0,
+     "modal": "none",
+     "modalTitle": "매일 출석",
+     "dialogue": "none"
+    }
+   }
+  },
+  "360x730": {
+   "field_matched": {
+    "state": {
+     "inBattle": false,
+     "hero": {
+      "x": 430,
+      "y": 1010
+     },
+     "camera": {
+      "zoom": 1,
+      "sx": 0.923,
+      "sy": 0.923
+     },
+     "view": {
+      "x": 235,
+      "y": 614,
+      "w": 390,
+      "h": 791
+     },
+     "k": 1.083,
+     "lv": 11,
+     "gold": 1619,
+     "essence": 232,
+     "hp": 231,
+     "maxHp": 340,
+     "mp": 68,
+     "maxMp": 100,
+     "hpRatio": 0.679,
+     "mpRatio": 0.68,
+     "autoHunt": true,
+     "potion": "×4",
+     "interactDisplay": "block",
+     "interactLabel": "리아와 대화하기",
+     "interactClass": "",
+     "atbLabel": "공격 순서",
+     "atbNext": "",
+     "regionLabel": "새벽 마을 · Lv.1–10",
+     "speed": "배속 ×1",
+     "foes": [],
+     "lvBadge": "Lv.11",
+     "power": "전투력 1,884",
+     "hpFill": "inset(0px 32.0588% 0px 0px)",
+     "mpFill": "inset(0px 32% 0px 0px)",
+     "autoAria": "true"
+    },
+    "summary": {
+     "canvasBoxes": 5,
+     "nameplates": 4,
+     "uiElements": 15,
+     "htmlCollisions": 0,
+     "canvasCollisions": 0,
+     "modal": "none",
+     "modalTitle": "매일 출석",
+     "dialogue": "none"
+    }
+   },
+   "battle_boss": {
+    "state": {
+     "inBattle": true,
+     "hero": {
+      "x": 430,
+      "y": 1010
+     },
+     "camera": {
+      "zoom": 0.98,
+      "sx": 0.905,
+      "sy": 0.905
+     },
+     "view": {
+      "x": 231,
+      "y": 614,
+      "w": 398,
+      "h": 807
+     },
+     "k": 1.083,
+     "lv": 11,
+     "gold": 1619,
+     "essence": 232,
+     "hp": 231,
+     "maxHp": 340,
+     "mp": 68,
+     "maxMp": 100,
+     "hpRatio": 0.679,
+     "mpRatio": 0.68,
+     "autoHunt": true,
+     "potion": "×4",
+     "interactDisplay": "none",
+     "interactLabel": "리아와 대화하기",
+     "interactClass": "",
+     "atbLabel": "보스전 — 등대 수호자 엔트",
+     "atbNext": "다음 차례: 토미",
+     "regionLabel": "새벽 마을 · Lv.1–10",
+     "speed": "배속 ×1",
+     "foes": [
+      {
+       "name": "등대 수호자 엔트",
+       "level": 10,
+       "hp": 869,
+       "maxHp": 1242,
+       "label": "등대 수호자 엔트 Lv.10",
+       "labelDy": 60
+      }
+     ],
+     "lvBadge": "Lv.11",
+     "power": "전투력 1,884",
+     "hpFill": "inset(0px 32.0588% 0px 0px)",
+     "mpFill": "inset(0px 32% 0px 0px)",
+     "autoAria": "true"
+    },
+    "summary": {
+     "canvasBoxes": 4,
+     "nameplates": 2,
+     "uiElements": 20,
+     "htmlCollisions": 0,
+     "canvasCollisions": 0,
+     "modal": "none",
+     "modalTitle": "매일 출석",
+     "dialogue": "none"
+    }
+   }
+  },
+  "390x844": {
+   "field_matched": {
+    "state": {
+     "inBattle": false,
+     "hero": {
+      "x": 430,
+      "y": 1010
+     },
+     "camera": {
+      "zoom": 1,
+      "sx": 1,
+      "sy": 1
+     },
+     "view": {
+      "x": 235,
+      "y": 588,
+      "w": 390,
+      "h": 844
+     },
+     "k": 1,
+     "lv": 11,
+     "gold": 1619,
+     "essence": 232,
+     "hp": 231,
+     "maxHp": 340,
+     "mp": 68,
+     "maxMp": 100,
+     "hpRatio": 0.679,
+     "mpRatio": 0.68,
+     "autoHunt": true,
+     "potion": "×4",
+     "interactDisplay": "block",
+     "interactLabel": "리아와 대화하기",
+     "interactClass": "",
+     "atbLabel": "공격 순서",
+     "atbNext": "",
+     "regionLabel": "새벽 마을 · Lv.1–10",
+     "speed": "배속 ×1",
+     "foes": [],
+     "lvBadge": "Lv.11",
+     "power": "전투력 1,884",
+     "hpFill": "inset(0px 32.0588% 0px 0px)",
+     "mpFill": "inset(0px 32% 0px 0px)",
+     "autoAria": "true"
+    },
+    "summary": {
+     "canvasBoxes": 5,
+     "nameplates": 4,
+     "uiElements": 15,
+     "htmlCollisions": 0,
+     "canvasCollisions": 0,
+     "modal": "none",
+     "modalTitle": "매일 출석",
+     "dialogue": "none"
+    }
+   },
+   "battle_boss": {
+    "state": {
+     "inBattle": true,
+     "hero": {
+      "x": 430,
+      "y": 1010
+     },
+     "camera": {
+      "zoom": 0.98,
+      "sx": 0.98,
+      "sy": 0.98
+     },
+     "view": {
+      "x": 231,
+      "y": 587,
+      "w": 398,
+      "h": 861
+     },
+     "k": 1,
+     "lv": 11,
+     "gold": 1619,
+     "essence": 232,
+     "hp": 231,
+     "maxHp": 340,
+     "mp": 68,
+     "maxMp": 100,
+     "hpRatio": 0.679,
+     "mpRatio": 0.68,
+     "autoHunt": true,
+     "potion": "×4",
+     "interactDisplay": "none",
+     "interactLabel": "리아와 대화하기",
+     "interactClass": "",
+     "atbLabel": "보스전 — 등대 수호자 엔트",
+     "atbNext": "다음 차례: 토미",
+     "regionLabel": "새벽 마을 · Lv.1–10",
+     "speed": "배속 ×1",
+     "foes": [
+      {
+       "name": "등대 수호자 엔트",
+       "level": 10,
+       "hp": 869,
+       "maxHp": 1242,
+       "label": "등대 수호자 엔트 Lv.10",
+       "labelDy": 0
+      }
+     ],
+     "lvBadge": "Lv.11",
+     "power": "전투력 1,884",
+     "hpFill": "inset(0px 32.0588% 0px 0px)",
+     "mpFill": "inset(0px 32% 0px 0px)",
+     "autoAria": "true"
+    },
+    "summary": {
+     "canvasBoxes": 4,
+     "nameplates": 2,
+     "uiElements": 20,
+     "htmlCollisions": 0,
+     "canvasCollisions": 0,
+     "modal": "none",
+     "modalTitle": "매일 출석",
+     "dialogue": "none"
+    }
+   }
+  },
+  "844x390": {
+   "field_matched": {
+    "state": {
+     "inBattle": false,
+     "hero": {
+      "x": 430,
+      "y": 1010
+     },
+     "camera": {
+      "zoom": 1,
+      "sx": 1,
+      "sy": 1
+     },
+     "view": {
+      "x": 8,
+      "y": 815,
+      "w": 844,
+      "h": 390
+     },
+     "k": 1,
+     "lv": 11,
+     "gold": 1619,
+     "essence": 232,
+     "hp": 231,
+     "maxHp": 340,
+     "mp": 68,
+     "maxMp": 100,
+     "hpRatio": 0.679,
+     "mpRatio": 0.68,
+     "autoHunt": true,
+     "potion": "×4",
+     "interactDisplay": "block",
+     "interactLabel": "리아와 대화하기",
+     "interactClass": "avoid-plate",
+     "atbLabel": "공격 순서",
+     "atbNext": "",
+     "regionLabel": "새벽 마을 · Lv.1–10",
+     "speed": "배속 ×1",
+     "foes": [],
+     "lvBadge": "Lv.11",
+     "power": "전투력 1,884",
+     "hpFill": "inset(0px 32.0588% 0px 0px)",
+     "mpFill": "inset(0px 32% 0px 0px)",
+     "autoAria": "true"
+    },
+    "summary": {
+     "canvasBoxes": 2,
+     "nameplates": 1,
+     "uiElements": 15,
+     "htmlCollisions": 0,
+     "canvasCollisions": 0,
+     "modal": "none",
+     "modalTitle": "매일 출석",
+     "dialogue": "none"
+    }
+   },
+   "battle_boss": {
+    "state": {
+     "inBattle": true,
+     "hero": {
+      "x": 430,
+      "y": 1010
+     },
+     "camera": {
+      "zoom": 0.92,
+      "sx": 0.92,
+      "sy": 0.92
+     },
+     "view": {
+      "x": 0,
+      "y": 768,
+      "w": 917,
+      "h": 424
+     },
+     "k": 1,
+     "lv": 11,
+     "gold": 1619,
+     "essence": 232,
+     "hp": 231,
+     "maxHp": 340,
+     "mp": 68,
+     "maxMp": 100,
+     "hpRatio": 0.679,
+     "mpRatio": 0.68,
+     "autoHunt": true,
+     "potion": "×4",
+     "interactDisplay": "none",
+     "interactLabel": "리아와 대화하기",
+     "interactClass": "avoid-plate",
+     "atbLabel": "보스전 — 등대 수호자 엔트",
+     "atbNext": "다음 차례: 토미",
+     "regionLabel": "새벽 마을 · Lv.1–10",
+     "speed": "배속 ×1",
+     "foes": [
+      {
+       "name": "등대 수호자 엔트",
+       "level": 10,
+       "hp": 869,
+       "maxHp": 1242,
+       "label": "등대 수호자 엔트 Lv.10",
+       "labelDy": 0
+      }
+     ],
+     "lvBadge": "Lv.11",
+     "power": "전투력 1,884",
+     "hpFill": "inset(0px 32.0588% 0px 0px)",
+     "mpFill": "inset(0px 32% 0px 0px)",
+     "autoAria": "true"
+    },
+    "summary": {
+     "canvasBoxes": 4,
+     "nameplates": 2,
+     "uiElements": 20,
+     "htmlCollisions": 0,
+     "canvasCollisions": 0,
+     "modal": "none",
+     "modalTitle": "매일 출석",
+     "dialogue": "none"
+    }
+   }
+  }
+ }
+}

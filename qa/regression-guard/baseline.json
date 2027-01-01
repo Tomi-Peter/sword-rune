@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "status": "PENDING_APPROVAL",
+  "approved_by": null,
+  "approved_source_sha": null,
+  "approval_url": null,
+  "viewports": [
+    [
+      360,
+      674
+    ],
+    [
+      360,
+      730
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      740
+    ],
+    [
+      390,
+      720
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      412,
+      915
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      844,
+      390
+    ]
+  ],
+  "screens": [
+    "title",
+    "field",
+    "stats",
+    "class-swordsman",
+    "class-mage",
+    "class-guardian",
+    "class-archer",
+    "skill",
+    "bag",
+    "party",
+    "quest",
+    "settings",
+    "patch"
+  ],
+  "reference_dir": "golden",
+  "references": {},
+  "performance": {
+    "cold_start_ms": null,
+    "slow_start_ms": null,
+    "warm_start_ms": null
+  },
+  "manual_required": [
+    "real-device-address-bar",
+    "normal-combat",
+    "boss-combat",
+    "boss-nameplate-and-turn-panel",
+    "all-skill-prerequisites",
+    "long-name-full-bag",
+    "old-save-migration",
+    "published-qa-url-and-assets",
+    "independent-visual-review",
+    "actual-touch-video",
+    "service-worker-update-and-offline"
+  ]
+}

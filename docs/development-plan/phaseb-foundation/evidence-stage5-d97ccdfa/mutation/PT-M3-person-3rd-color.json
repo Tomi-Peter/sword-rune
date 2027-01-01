@@ -1,0 +1,27 @@
+{
+ "id": "PT-M3-person-3rd-color",
+ "screen": "party",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "non-first color change",
+ "desc": "3번째 파티 인원(솜이) 태그 배경/색 변경",
+ "exit_code": 1,
+ "seconds": 4.7,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "computed_styles_match_baseline"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 party: computed_styles_match_baseline"
+ ]
+}

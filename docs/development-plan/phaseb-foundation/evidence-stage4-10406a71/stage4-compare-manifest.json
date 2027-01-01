@@ -1,0 +1,272 @@
+[
+ {
+  "viewport": "360x674",
+  "screen": "character",
+  "label": "캐릭터",
+  "file": "/workspace/browser/stage4-compare-360x674-character.png",
+  "size": [
+   732,
+   706
+  ]
+ },
+ {
+  "viewport": "360x674",
+  "screen": "jobs",
+  "label": "직업·전직",
+  "file": "/workspace/browser/stage4-compare-360x674-jobs.png",
+  "size": [
+   732,
+   706
+  ]
+ },
+ {
+  "viewport": "360x674",
+  "screen": "jobs2",
+  "label": "직업·전직 2차 미리보기",
+  "file": "/workspace/browser/stage4-compare-360x674-jobs2.png",
+  "size": [
+   732,
+   706
+  ]
+ },
+ {
+  "viewport": "360x674",
+  "screen": "jobs-mage",
+  "label": "직업 마법사 미리보기",
+  "file": "/workspace/browser/stage4-compare-360x674-jobs-mage.png",
+  "size": [
+   732,
+   706
+  ]
+ },
+ {
+  "viewport": "360x674",
+  "screen": "skills",
+  "label": "스킬 트리",
+  "file": "/workspace/browser/stage4-compare-360x674-skills.png",
+  "size": [
+   732,
+   706
+  ]
+ },
+ {
+  "viewport": "360x674",
+  "screen": "skills-awaken",
+  "label": "스킬 각성 노드",
+  "file": "/workspace/browser/stage4-compare-360x674-skills-awaken.png",
+  "size": [
+   732,
+   706
+  ]
+ },
+ {
+  "viewport": "360x674",
+  "screen": "skills-prereq",
+  "label": "스킬 선행 조건",
+  "file": "/workspace/browser/stage4-compare-360x674-skills-prereq.png",
+  "size": [
+   732,
+   706
+  ]
+ },
+ {
+  "viewport": "360x674",
+  "screen": "build",
+  "label": "추천 스킬 빌드",
+  "file": "/workspace/browser/stage4-compare-360x674-build.png",
+  "size": [
+   732,
+   706
+  ]
+ },
+ {
+  "viewport": "360x674",
+  "screen": "build-single",
+  "label": "빌드 선택 요약",
+  "file": "/workspace/browser/stage4-compare-360x674-build-single.png",
+  "size": [
+   732,
+   706
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "screen": "character",
+  "label": "캐릭터",
+  "file": "/workspace/browser/stage4-compare-390x844-character.png",
+  "size": [
+   792,
+   876
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "screen": "jobs",
+  "label": "직업·전직",
+  "file": "/workspace/browser/stage4-compare-390x844-jobs.png",
+  "size": [
+   792,
+   876
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "screen": "jobs2",
+  "label": "직업·전직 2차 미리보기",
+  "file": "/workspace/browser/stage4-compare-390x844-jobs2.png",
+  "size": [
+   792,
+   876
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "screen": "jobs-mage",
+  "label": "직업 마법사 미리보기",
+  "file": "/workspace/browser/stage4-compare-390x844-jobs-mage.png",
+  "size": [
+   792,
+   876
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "screen": "skills",
+  "label": "스킬 트리",
+  "file": "/workspace/browser/stage4-compare-390x844-skills.png",
+  "size": [
+   792,
+   876
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "screen": "skills-awaken",
+  "label": "스킬 각성 노드",
+  "file": "/workspace/browser/stage4-compare-390x844-skills-awaken.png",
+  "size": [
+   792,
+   876
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "screen": "skills-prereq",
+  "label": "스킬 선행 조건",
+  "file": "/workspace/browser/stage4-compare-390x844-skills-prereq.png",
+  "size": [
+   792,
+   876
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "screen": "build",
+  "label": "추천 스킬 빌드",
+  "file": "/workspace/browser/stage4-compare-390x844-build.png",
+  "size": [
+   792,
+   876
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "screen": "build-single",
+  "label": "빌드 선택 요약",
+  "file": "/workspace/browser/stage4-compare-390x844-build-single.png",
+  "size": [
+   792,
+   876
+  ]
+ },
+ {
+  "viewport": "844x390",
+  "screen": "character",
+  "label": "캐릭터",
+  "file": "/workspace/browser/stage4-compare-844x390-character.png",
+  "size": [
+   1700,
+   422
+  ]
+ },
+ {
+  "viewport": "844x390",
+  "screen": "jobs",
+  "label": "직업·전직",
+  "file": "/workspace/browser/stage4-compare-844x390-jobs.png",
+  "size": [
+   1700,
+   422
+  ]
+ },
+ {
+  "viewport": "844x390",
+  "screen": "jobs2",
+  "label": "직업·전직 2차 미리보기",
+  "file": "/workspace/browser/stage4-compare-844x390-jobs2.png",
+  "size": [
+   1700,
+   422
+  ]
+ },
+ {
+  "viewport": "844x390",
+  "screen": "jobs-mage",
+  "label": "직업 마법사 미리보기",
+  "file": "/workspace/browser/stage4-compare-844x390-jobs-mage.png",
+  "size": [
+   1700,
+   422
+  ]
+ },
+ {
+  "viewport": "844x390",
+  "screen": "skills",
+  "label": "스킬 트리",
+  "file": "/workspace/browser/stage4-compare-844x390-skills.png",
+  "size": [
+   1700,
+   422
+  ]
+ },
+ {
+  "viewport": "844x390",
+  "screen": "skills-awaken",
+  "label": "스킬 각성 노드",
+  "file": "/workspace/browser/stage4-compare-844x390-skills-awaken.png",
+  "size": [
+   1700,
+   422
+  ]
+ },
+ {
+  "viewport": "844x390",
+  "screen": "skills-prereq",
+  "label": "스킬 선행 조건",
+  "file": "/workspace/browser/stage4-compare-844x390-skills-prereq.png",
+  "size": [
+   1700,
+   422
+  ]
+ },
+ {
+  "viewport": "844x390",
+  "screen": "build",
+  "label": "추천 스킬 빌드",
+  "file": "/workspace/browser/stage4-compare-844x390-build.png",
+  "size": [
+   1700,
+   422
+  ]
+ },
+ {
+  "viewport": "844x390",
+  "screen": "build-single",
+  "label": "빌드 선택 요약",
+  "file": "/workspace/browser/stage4-compare-844x390-build-single.png",
+  "size": [
+   1700,
+   422
+  ]
+ }
+]

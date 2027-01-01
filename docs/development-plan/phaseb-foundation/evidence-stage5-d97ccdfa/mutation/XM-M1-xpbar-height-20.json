@@ -1,0 +1,27 @@
+{
+ "id": "XM-M1-xpbar-height-20",
+ "screen": "quest",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "Stage 1~4 chrome mutation (XP bar height 12→20)",
+ "desc": "하단 전역 경험치 바 높이 12→20px",
+ "exit_code": 1,
+ "seconds": 5.8,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "geometry_within_tolerance"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 quest: geometry_within_tolerance"
+ ]
+}

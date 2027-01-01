@@ -1,0 +1,33 @@
+{
+ "id": "ST-M5-extra-link-added",
+ "screen": "settings",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "element/count added (4th link)",
+ "desc": "게임 정보에 링크 1개 추가('도움말')",
+ "exit_code": 1,
+ "seconds": 4.9,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 4
+ },
+ "failed_checks": [
+  "computed_styles_match_baseline",
+  "counts_match_baseline",
+  "geometry_within_tolerance",
+  "structure_matches_baseline"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [
+  "DEV-ST-01b-fps-row-counts"
+ ],
+ "caught": true,
+ "reason_sample": [
+  "390x844 settings: structure_matches_baseline",
+  "390x844 settings: geometry_within_tolerance"
+ ]
+}

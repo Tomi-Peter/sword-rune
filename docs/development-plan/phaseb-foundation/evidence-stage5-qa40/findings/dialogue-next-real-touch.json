@@ -1,0 +1,59 @@
+{
+ "finding": "NPC dialogue 다음 버튼이 실제 터치/클릭으로 눌리지 않음 (pointer-events:none 상속)",
+ "measurements": [
+  {
+   "state": "Stage 5 candidate (phase1/qa/stage5-a879fde4, source a879fde4)",
+   "package": "/workspace/.local/sr-pr42-qa40/stage5pkg",
+   "dom": {
+    "insideShell": true,
+    "dialoguePointerEvents": "none",
+    "buttonPointerEvents": "none",
+    "buttonRect": [
+     302,
+     408.296875,
+     44,
+     44
+    ],
+    "topElementAtButtonCenter": "CANVAS",
+    "topElementAtDialogueCenter": "CANVAS"
+   },
+   "after_real_touch_tap_on_button": {
+    "advanced": false,
+    "dialogueOpen": true
+   },
+   "after_real_touch_tap_on_dialogue_panel": {
+    "advanced": false
+   },
+   "after_dom_click_on_button": {
+    "advanced": true
+   }
+  },
+  {
+   "state": "Stage 4 approved package (phase1/qa/stage4-8e45aefb) — Stage 5 이전부터 동일",
+   "package": "/workspace/.local/sr-pr42-qa40/repo/phase1/qa/stage4-8e45aefb",
+   "dom": {
+    "insideShell": true,
+    "dialoguePointerEvents": "none",
+    "buttonPointerEvents": "none",
+    "buttonRect": [
+     302,
+     408.296875,
+     44,
+     44
+    ],
+    "topElementAtButtonCenter": "SPAN",
+    "topElementAtDialogueCenter": "modalBody"
+   },
+   "after_real_touch_tap_on_button": {
+    "advanced": false,
+    "dialogueOpen": true
+   },
+   "after_real_touch_tap_on_dialogue_panel": {
+    "advanced": false
+   },
+   "after_dom_click_on_button": {
+    "advanced": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "challenge": {
+  "path": "compare/360x730-challenge-baseline-vs-candidate.png",
+  "bytes": 275003,
+  "size": [
+   732,
+   772
+  ],
+  "baseline_shot_bytes": 168283,
+  "candidate_shot_bytes": 163535
+ },
+ "party": {
+  "path": "compare/360x730-party-baseline-vs-candidate.png",
+  "bytes": 293912,
+  "size": [
+   732,
+   772
+  ],
+  "baseline_shot_bytes": 205727,
+  "candidate_shot_bytes": 199425
+ },
+ "quest": {
+  "path": "compare/360x730-quest-baseline-vs-candidate.png",
+  "bytes": 263733,
+  "size": [
+   732,
+   772
+  ],
+  "baseline_shot_bytes": 160121,
+  "candidate_shot_bytes": 156234
+ },
+ "attendance": {
+  "path": "compare/360x730-attendance-baseline-vs-candidate.png",
+  "bytes": 260186,
+  "size": [
+   732,
+   772
+  ],
+  "baseline_shot_bytes": 159919,
+  "candidate_shot_bytes": 152522
+ },
+ "settings": {
+  "path": "compare/360x730-settings-baseline-vs-candidate.png",
+  "bytes": 234199,
+  "size": [
+   732,
+   772
+  ],
+  "baseline_shot_bytes": 138331,
+  "candidate_shot_bytes": 144965
+ }
+}

@@ -1,0 +1,1767 @@
+{
+ "stage": "4 R2 — 승인 468b2222 무스크롤 구조 복원 (실기기 QA HOLD 회귀 수정)",
+ "pr": 40,
+ "branch": "feature/ui-stage4-char-job-skill-20261231",
+ "approved_sha": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+ "parent_head": "61d82b24bcb5e8bd568308b1866c312590827ca8",
+ "source_commit": "f685c4d31fe2bc43d32f41de21bee64da0f59b8e",
+ "source_sha8": "f685c4d3",
+ "package_commit": "d1b2de71d04f5e07b1e3a8be2d82571d50fca7d0",
+ "package_root": "phase1/qa/stage4-f685c4d3",
+ "changed_files": [
+  "phase1/src/main.ts",
+  "phase1/src/design-common-ui.css",
+  "docs/development-plan/MASTER_PROMPT.md"
+ ],
+ "file_blobs": {
+  "phase1/src/main.ts": {
+   "old": "ab70315fbf0f805ec972bdca64f748190e823575",
+   "new": "4727bc8c29e52fcb903e1273dc0c190a5ae4902e",
+   "bytes": 499203,
+   "sha256": "0861b1c6917bc7fe5414e03d7df56b9ffed0340fd4d55764ae4bc8d0590b4e64"
+  },
+  "phase1/src/design-common-ui.css": {
+   "old": "b8179e92ad650ef306ad5e422f396fb7367df109",
+   "new": "0c4f011a943bb391b2205851a21eb213ca452c3f",
+   "bytes": 86161,
+   "sha256": "7f276c1d1debe8a84ddb64ddc9331d9a941baf9e7be9af0d6e275e12f68f2ab1"
+  },
+  "docs/development-plan/MASTER_PROMPT.md": {
+   "old": "a50f835a224eed816d752e7a96231843ce5ac2ad",
+   "new": "a6f6d8dfe967b1c3b0ce253e29af6fd958fe6e28",
+   "bytes": 13364,
+   "sha256": "026008f141e20a48341e0eebee70b2c9cd27e66b24baa7da6cd7bfea821440bc"
+  }
+ },
+ "decisions": {
+  "character_xp": "Option B-A — 승인 power-card 행 가운데에 미니 XP 바 + 실제 수치(세로 추가 0)",
+  "character_growth": "성장·자동사냥 4행(.growth-section) 제거 — 별빛 각성/SP 교환은 스킬 탭, 방치 보상/자동사냥은 필드 HUD 기존 진입점(실조작 확인)",
+  "jobs_spec": "2026-12-29 확정: 특화 메뉴(돌격·수호·신속) 전체 제거 + 특화 보너스 능력치 적용 제외, 신규 버튼/팝업 없음",
+  "jobs_autobuild": "중복 버튼 제거 — 스킬 탭 [추천 스킬 빌드](동일 showBuildPopup)로 통합",
+  "jobs_scroll_policy": "360×674·390×844 무스크롤(승인과 동일) / 320×568·844×390 승인과 동일한 jobs-content 내부 스크롤",
+  "master_prompt": "docs/development-plan/MASTER_PROMPT.md §5 \"특화 및 프리셋을 유지한다\" 아래 2026-12-29 확정 정정 노트 추가(특화 제거·보너스 미적용·프리셋/세이브 호환 유지)"
+ },
+ "viewport_matrix": {
+  "320x568": {
+   "character": {
+    "design": {
+     "paperdoll_h": 147.6,
+     "full_hero": [
+      156.4,
+      131.6
+     ],
+     "slots": [
+      [
+       33.5,
+       33.5
+      ],
+      [
+       33.5,
+       33.5
+      ],
+      [
+       33.5,
+       33.5
+      ],
+      [
+       33.5,
+       33.5
+      ],
+      [
+       33.5,
+       33.5
+      ],
+      [
+       33.5,
+       33.5
+      ]
+     ],
+     "summary_h": 89.4,
+     "stats_h": 51.4,
+     "body_scroll": null
+    },
+    "game": {
+     "paperdoll_h": 147.6,
+     "full_hero": [
+      156.4,
+      131.6
+     ],
+     "slots": [
+      [
+       33.5,
+       33.5
+      ],
+      [
+       33.5,
+       33.5
+      ],
+      [
+       33.5,
+       33.5
+      ],
+      [
+       33.5,
+       33.5
+      ],
+      [
+       33.5,
+       33.5
+      ],
+      [
+       33.5,
+       33.5
+      ]
+     ],
+     "summary_h": 89.4,
+     "stats_h": 51.4,
+     "body_scroll": [
+      287,
+      287
+     ]
+    },
+    "xp_baseline": "0/9,708",
+    "zero_scroll": true
+   },
+   "character_high_level": {
+    "game_char150": {
+     "exp_text": "999,999/1,072,491",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      287,
+      287
+     ],
+     "summary_h": 89.4,
+     "stats": [
+      [
+       "120/3,786",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/934",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "719",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "315",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "364",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    },
+    "game_char199": {
+     "exp_text": "2,000,000/2,185,908",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      287,
+      287
+     ],
+     "summary_h": 89.4,
+     "stats": [
+      [
+       "120/4,972",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/1,228",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "945",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "413",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "462",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    },
+    "game_char200": {
+     "exp_text": "MAX",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      287,
+      287
+     ],
+     "summary_h": 89.4,
+     "stats": [
+      [
+       "120/4,996",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/1,234",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "950",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "415",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "464",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    }
+   },
+   "jobs": {
+    "design": {
+     "jobs_content_scroll": [
+      293,
+      193
+     ],
+     "stages": [
+      [
+       157.1,
+       93.3
+      ],
+      [
+       157.1,
+       93.3
+      ],
+      [
+       157.1,
+       93.3
+      ]
+     ],
+     "summary_h": 132.8,
+     "body_scroll": null
+    },
+    "game": {
+     "jobs_content_scroll": [
+      293,
+      193
+     ],
+     "stages": [
+      [
+       157.1,
+       93.3
+      ],
+      [
+       157.1,
+       93.3
+      ],
+      [
+       157.1,
+       93.3
+      ]
+     ],
+     "summary_h": 132.8,
+     "body_scroll": [
+      287,
+      287
+     ]
+    },
+    "removed": {
+     "specCard": false,
+     "specPick": 0,
+     "autoBuild": false,
+     "presetEntry": false,
+     "growth": false,
+     "expRow": false,
+     "specText": false,
+     "autoBuildText": false
+    },
+    "foot_buttons": [
+     "직업 변경",
+     "1차 전직"
+    ]
+   },
+   "skills": {
+    "nodes": 30,
+    "edges": 37,
+    "design_nodes": 30,
+    "design_edges": 37,
+    "tree_scroll": [
+     1230,
+     191
+    ],
+    "body_scroll": [
+     287,
+     287
+    ],
+    "foot": [
+     "추천 스킬 빌드",
+     "초기화",
+     "강화"
+    ],
+    "sp_pill": "SP 23교환 ›"
+   },
+   "checks": {
+    "console_errors": [],
+    "ctxlost": 0,
+    "broken_imgs": 0,
+    "small_touch": [
+     [],
+     [],
+     []
+    ],
+    "h_overflow": [
+     [],
+     [],
+     []
+    ],
+    "out_of_modal": [
+     [],
+     [],
+     []
+    ]
+   }
+  },
+  "360x674": {
+   "character": {
+    "design": {
+     "paperdoll_h": 243.6,
+     "full_hero": [
+      178.7,
+      225.6
+     ],
+     "slots": [
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ]
+     ],
+     "summary_h": 99.4,
+     "stats_h": 55.4,
+     "body_scroll": null
+    },
+    "game": {
+     "paperdoll_h": 243.6,
+     "full_hero": [
+      178.7,
+      225.6
+     ],
+     "slots": [
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ]
+     ],
+     "summary_h": 99.4,
+     "stats_h": 55.4,
+     "body_scroll": [
+      393,
+      393
+     ]
+    },
+    "xp_baseline": "0/9,708",
+    "zero_scroll": true
+   },
+   "character_high_level": {
+    "game_char150": {
+     "exp_text": "999,999/1,072,491",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      393,
+      393
+     ],
+     "summary_h": 99.4,
+     "stats": [
+      [
+       "120/3,786",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/934",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "719",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "315",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "364",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    },
+    "game_char199": {
+     "exp_text": "2,000,000/2,185,908",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      393,
+      393
+     ],
+     "summary_h": 99.4,
+     "stats": [
+      [
+       "120/4,972",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/1,228",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "945",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "413",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "462",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    },
+    "game_char200": {
+     "exp_text": "MAX",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      393,
+      393
+     ],
+     "summary_h": 99.4,
+     "stats": [
+      [
+       "120/4,996",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/1,234",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "950",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "415",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "464",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    }
+   },
+   "jobs": {
+    "design": {
+     "jobs_content_scroll": [
+      299,
+      299
+     ],
+     "stages": [
+      [
+       181.3,
+       106
+      ],
+      [
+       181.3,
+       106
+      ],
+      [
+       181.3,
+       106
+      ]
+     ],
+     "summary_h": 114.8,
+     "body_scroll": null
+    },
+    "game": {
+     "jobs_content_scroll": [
+      299,
+      299
+     ],
+     "stages": [
+      [
+       181.3,
+       106
+      ],
+      [
+       181.3,
+       106
+      ],
+      [
+       181.3,
+       106
+      ]
+     ],
+     "summary_h": 114.8,
+     "body_scroll": [
+      393,
+      393
+     ]
+    },
+    "removed": {
+     "specCard": false,
+     "specPick": 0,
+     "autoBuild": false,
+     "presetEntry": false,
+     "growth": false,
+     "expRow": false,
+     "specText": false,
+     "autoBuildText": false
+    },
+    "foot_buttons": [
+     "직업 변경",
+     "1차 전직"
+    ]
+   },
+   "skills": {
+    "nodes": 30,
+    "edges": 37,
+    "design_nodes": 30,
+    "design_edges": 37,
+    "tree_scroll": [
+     1230,
+     297
+    ],
+    "body_scroll": [
+     393,
+     393
+    ],
+    "foot": [
+     "추천 스킬 빌드",
+     "초기화",
+     "강화"
+    ],
+    "sp_pill": "SP 23교환 ›"
+   },
+   "checks": {
+    "console_errors": [],
+    "ctxlost": 0,
+    "broken_imgs": 0,
+    "small_touch": [
+     [],
+     [],
+     []
+    ],
+    "h_overflow": [
+     [],
+     [],
+     []
+    ],
+    "out_of_modal": [
+     [],
+     [],
+     []
+    ]
+   }
+  },
+  "390x844": {
+   "character": {
+    "design": {
+     "paperdoll_h": 413.6,
+     "full_hero": [
+      197.3,
+      395.6
+     ],
+     "slots": [
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ]
+     ],
+     "summary_h": 99.4,
+     "stats_h": 55.4,
+     "body_scroll": null
+    },
+    "game": {
+     "paperdoll_h": 413.6,
+     "full_hero": [
+      197.3,
+      395.6
+     ],
+     "slots": [
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ]
+     ],
+     "summary_h": 99.4,
+     "stats_h": 55.4,
+     "body_scroll": [
+      563,
+      563
+     ]
+    },
+    "xp_baseline": "0/9,708",
+    "zero_scroll": true
+   },
+   "character_high_level": {
+    "game_char150": {
+     "exp_text": "999,999/1,072,491",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      563,
+      563
+     ],
+     "summary_h": 99.4,
+     "stats": [
+      [
+       "120/3,786",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/934",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "719",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "315",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "364",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    },
+    "game_char199": {
+     "exp_text": "2,000,000/2,185,908",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      563,
+      563
+     ],
+     "summary_h": 99.4,
+     "stats": [
+      [
+       "120/4,972",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/1,228",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "945",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "413",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "462",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    },
+    "game_char200": {
+     "exp_text": "MAX",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      563,
+      563
+     ],
+     "summary_h": 99.4,
+     "stats": [
+      [
+       "120/4,996",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/1,234",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "950",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "415",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "464",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    }
+   },
+   "jobs": {
+    "design": {
+     "jobs_content_scroll": [
+      469,
+      469
+     ],
+     "stages": [
+      [
+       311,
+       116
+      ],
+      [
+       311,
+       116
+      ],
+      [
+       311,
+       116
+      ]
+     ],
+     "summary_h": 155,
+     "body_scroll": null
+    },
+    "game": {
+     "jobs_content_scroll": [
+      469,
+      469
+     ],
+     "stages": [
+      [
+       311,
+       116
+      ],
+      [
+       311,
+       116
+      ],
+      [
+       311,
+       116
+      ]
+     ],
+     "summary_h": 155,
+     "body_scroll": [
+      563,
+      563
+     ]
+    },
+    "removed": {
+     "specCard": false,
+     "specPick": 0,
+     "autoBuild": false,
+     "presetEntry": false,
+     "growth": false,
+     "expRow": false,
+     "specText": false,
+     "autoBuildText": false
+    },
+    "foot_buttons": [
+     "직업 변경",
+     "1차 전직"
+    ]
+   },
+   "skills": {
+    "nodes": 30,
+    "edges": 37,
+    "design_nodes": 30,
+    "design_edges": 37,
+    "tree_scroll": [
+     1230,
+     467
+    ],
+    "body_scroll": [
+     563,
+     563
+    ],
+    "foot": [
+     "추천 스킬 빌드",
+     "초기화",
+     "강화"
+    ],
+    "sp_pill": "SP 23교환 ›"
+   },
+   "checks": {
+    "console_errors": [],
+    "ctxlost": 0,
+    "broken_imgs": 0,
+    "small_touch": [
+     [],
+     [],
+     []
+    ],
+    "h_overflow": [
+     [],
+     [],
+     []
+    ],
+    "out_of_modal": [
+     [],
+     [],
+     []
+    ]
+   }
+  },
+  "844x390": {
+   "character": {
+    "design": {
+     "paperdoll_h": 111,
+     "full_hero": [
+      129.8,
+      97
+     ],
+     "slots": [
+      [
+       33,
+       33
+      ],
+      [
+       33,
+       33
+      ],
+      [
+       33,
+       33
+      ],
+      [
+       33,
+       33
+      ],
+      [
+       33,
+       33
+      ],
+      [
+       33,
+       33
+      ]
+     ],
+     "summary_h": 79.2,
+     "stats_h": 51.4,
+     "body_scroll": null
+    },
+    "game": {
+     "paperdoll_h": 111,
+     "full_hero": [
+      129.8,
+      97
+     ],
+     "slots": [
+      [
+       33,
+       33
+      ],
+      [
+       33,
+       33
+      ],
+      [
+       33,
+       33
+      ],
+      [
+       33,
+       33
+      ],
+      [
+       33,
+       33
+      ],
+      [
+       33,
+       33
+      ]
+     ],
+     "summary_h": 79.2,
+     "stats_h": 51.4,
+     "body_scroll": [
+      111,
+      111
+     ]
+    },
+    "xp_baseline": "0/9,708",
+    "zero_scroll": true
+   },
+   "character_high_level": {
+    "game_char150": {
+     "exp_text": "999,999/1,072,491",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      111,
+      111
+     ],
+     "summary_h": 79.2,
+     "stats": [
+      [
+       "120/3,786",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/934",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "719",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "315",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "364",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    },
+    "game_char199": {
+     "exp_text": "2,000,000/2,185,908",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      111,
+      111
+     ],
+     "summary_h": 79.2,
+     "stats": [
+      [
+       "120/4,972",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/1,228",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "945",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "413",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "462",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    },
+    "game_char200": {
+     "exp_text": "MAX",
+     "xp_overflow": {
+      "valOutside": false,
+      "valClipped": false,
+      "barVsVal": false,
+      "spanVsXp": false,
+      "xpVsStrong": false,
+      "spanVsStrong": false
+     },
+     "pc_overflow_x": false,
+     "body_scroll": [
+      111,
+      111
+     ],
+     "summary_h": 79.2,
+     "stats": [
+      [
+       "120/4,996",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "40/1,234",
+       "stat--m",
+       true,
+       false
+      ],
+      [
+       "950",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "415",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "464",
+       "stat",
+       true,
+       false
+      ],
+      [
+       "20%",
+       "stat",
+       true,
+       false
+      ]
+     ]
+    }
+   },
+   "jobs": {
+    "design": {
+     "jobs_content_scroll": [
+      265,
+      111
+     ],
+     "stages": [
+      [
+       155.5,
+       103.9
+      ],
+      [
+       155.5,
+       103.9
+      ],
+      [
+       155.5,
+       103.9
+      ]
+     ],
+     "summary_h": 106.8,
+     "body_scroll": null
+    },
+    "game": {
+     "jobs_content_scroll": [
+      265,
+      111
+     ],
+     "stages": [
+      [
+       155.5,
+       103.9
+      ],
+      [
+       155.5,
+       103.9
+      ],
+      [
+       155.5,
+       103.9
+      ]
+     ],
+     "summary_h": 106.8,
+     "body_scroll": [
+      111,
+      111
+     ]
+    },
+    "removed": {
+     "specCard": false,
+     "specPick": 0,
+     "autoBuild": false,
+     "presetEntry": false,
+     "growth": false,
+     "expRow": false,
+     "specText": false,
+     "autoBuildText": false
+    },
+    "foot_buttons": [
+     "직업 변경",
+     "1차 전직"
+    ]
+   },
+   "skills": {
+    "nodes": 30,
+    "edges": 37,
+    "design_nodes": 30,
+    "design_edges": 37,
+    "tree_scroll": [
+     1230,
+     109
+    ],
+    "body_scroll": [
+     111,
+     111
+    ],
+    "foot": [
+     "추천 스킬 빌드",
+     "초기화",
+     "강화"
+    ],
+    "sp_pill": "SP 23교환 ›"
+   },
+   "checks": {
+    "console_errors": [],
+    "ctxlost": 0,
+    "broken_imgs": 0,
+    "small_touch": [
+     [],
+     [],
+     []
+    ],
+    "h_overflow": [
+     [],
+     [],
+     []
+    ],
+    "out_of_modal": [
+     [],
+     [],
+     []
+    ]
+   }
+  }
+ },
+ "functional": {
+  "autoHunt": {
+   "before": {
+    "save": false,
+    "pressed": "false"
+   },
+   "afterTap": {
+    "save": true,
+    "pressed": "true",
+    "state": "ON"
+   },
+   "afterTap2": {
+    "save": false,
+    "pressed": "false"
+   }
+  },
+  "idle": {
+   "modal": {
+    "open": true,
+    "title": "방치 보상 정산",
+    "claim": true
+   },
+   "goldBefore": 1619,
+   "goldAfter": 1962,
+   "modalAfter": false
+  },
+  "char": {
+   "growth": false,
+   "expRow": false,
+   "powerXp": true,
+   "exp": "1,279/9,708",
+   "foot": [
+    "가방 열기"
+   ],
+   "xpFill": "13.2%"
+  },
+  "jobsUi": {
+   "specCard": false,
+   "specPick": 0,
+   "autoBuild": false,
+   "hasText특화": false,
+   "hasText자동빌드": false,
+   "foot": [
+    {
+     "id": "classSwitchBtn",
+     "text": "직업 변경",
+     "disabled": true
+    },
+    {
+     "id": "classAdvBtn",
+     "text": "1차 전직",
+     "disabled": true
+    }
+   ],
+   "cards": 3,
+   "picker": 4
+  },
+  "promotion": {
+   "advBtn": {
+    "text": "1차 전직",
+    "disabled": false
+   },
+   "dialog": {
+    "title": "전직 확인",
+    "hasYes": true
+   },
+   "after": {
+    "gold": 0,
+    "advanced": {
+     "swordsman": true
+    },
+    "advanced2": {},
+    "stage": "듀얼리스트",
+    "heroTab": "class"
+   }
+  },
+  "switchDialog": {
+   "title": "직업 전환 확인",
+   "text": "직업 전환 확인 | × |  | 검사 · 듀얼리스트 → 마법사 · 마법사 | 전투력 7,849 → 6,568 · 공격 295→275 · 방어 132→94 · 체력 1571→1169 | 장착 액티브: 화염 고리 | 장착 패시브: 없음 | SP 소비: 1개 (화염 고리 자동 학습) · 골드 소비 없음 | HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋 유지 |  | 전환 확정 | 취소",
+   "has특화": false
+  },
+  "recommendedBuild": {
+   "applyBtn": {
+    "disabled": false,
+    "text": "선택한 빌드 적용"
+   },
+   "after": {
+    "preset": "single",
+    "sp": 90,
+    "levels": {
+     "whirl": 3,
+     "heavy": 3,
+     "heal": 3,
+     "p_blade": 1,
+     "p_vital": 1,
+     "p_runeedge": 1,
+     "p_dawnedge": 1,
+     "p_warriorheart": 1
+    },
+    "sheetOpen": false,
+    "toast": "단일 집중 빌드 적용! (SP 11 사용)"
+   }
+  },
+  "spExchange": {
+   "before": {
+    "sp": 90,
+    "essence": 23
+   },
+   "after": {
+    "sp": 89,
+    "essence": 323
+   }
+  },
+  "awaken": {
+   "before": {
+    "lv": 0,
+    "sp": 249,
+    "btn": "강화",
+    "disabled": false
+   },
+   "after": {
+    "lv": 1,
+    "sp": 247,
+    "rank": "1/8",
+    "toast": "품질을 낮췄다 (설정에서 변경 가능)"
+   }
+  },
+  "specBonus": {
+   "equalNullAssault": true,
+   "equalNullGuard": true,
+   "equalNullSwift": true,
+   "stats": {
+    "level": 130,
+    "hp": 1571,
+    "maxHp": 4074,
+    "mp": 384,
+    "maxMp": 936,
+    "atk": 772,
+    "def": 316,
+    "spd": 329,
+    "critRate": 0.25,
+    "critDmg": 1.8
+   }
+  },
+  "saveCompat": {
+   "afterReload": {
+    "loaded": true,
+    "level": 130,
+    "specField": "assault",
+    "skillLevels": {
+     "whirl": 2,
+     "heavy": 1,
+     "heal": 1
+    },
+    "equippedActive": [
+     "whirl",
+     "heavy",
+     "heal"
+    ],
+    "advanced": {
+     "swordsman": true
+    },
+    "preset": "single",
+    "statsEqualNoBonus": true,
+    "stats": {
+     "level": 130,
+     "hp": 1571,
+     "maxHp": 3798,
+     "mp": 384,
+     "maxMp": 936,
+     "atk": 720,
+     "def": 316,
+     "spd": 329,
+     "critRate": 0.25,
+     "critDmg": 1.8
+    }
+   },
+   "oldSaveHadSpec": "assault",
+   "oldSaveSpecKey": "assault"
+  },
+  "consoleErrors": [],
+  "ctxlost": 0
+ },
+ "rawgithack": {
+  "url": "https://raw.githack.com/Tomi-Peter/sword-rune/d1b2de71d04f5e07b1e3a8be2d82571d50fca7d0/phase1/qa/stage4-f685c4d3/index.html",
+  "package_commit": "d1b2de71d04f5e07b1e3a8be2d82571d50fca7d0",
+  "http_index": [
+   200,
+   200
+  ],
+  "cold": {
+   "notice": true,
+   "character": {
+    "cls": "modal open character-modal",
+    "title": "토미 · 검사",
+    "exp": "0/9,708",
+    "bodySh": 563,
+    "bodyCh": 563,
+    "growth": false,
+    "power": "전투력 Lv.110/9,7082,308",
+    "slots": 6,
+    "heroOk": true,
+    "imgsBroken": 0,
+    "modal": [
+     8,
+     95,
+     374,
+     677
+    ]
+   },
+   "jobs": {
+    "cls": "modal open jobs-modal",
+    "spec": false,
+    "autoBuild": false,
+    "jcSh": 469,
+    "jcCh": 469,
+    "cards": [
+     {
+      "src": "hero-knight-f-v3RRuPIz",
+      "ok": true,
+      "sprite": false
+     },
+     {
+      "src": "knight-stage1-CRdK5uoY",
+      "ok": true,
+      "sprite": true
+     },
+     {
+      "src": "knight-stage2-RvRw677G",
+      "ok": true,
+      "sprite": true
+     }
+    ],
+    "foot": [
+     "직업 변경",
+     "1차 전직"
+    ]
+   },
+   "skills": {
+    "cls": "modal open skill-modal",
+    "nodes": 30,
+    "edges": 37,
+    "sp": "SP 23교환 ›",
+    "imgsBroken": 0,
+    "info": "회전 베기SP 1 · 액티브 · MP 8 모든 적에게 광역 피해 · 광역 ×1.25 → 광역 ×1.47 선행"
+   },
+   "loadSec": 9.5,
+   "errors": [],
+   "http4xx": []
+  },
+  "warm": {
+   "notice": true,
+   "character": {
+    "cls": "modal open character-modal",
+    "title": "토미 · 검사",
+    "exp": "0/9,708",
+    "bodySh": 563,
+    "bodyCh": 563,
+    "growth": false,
+    "power": "전투력 Lv.110/9,7082,308",
+    "slots": 6,
+    "heroOk": true,
+    "imgsBroken": 0,
+    "modal": [
+     8,
+     95,
+     374,
+     677
+    ]
+   },
+   "jobs": {
+    "cls": "modal open jobs-modal",
+    "spec": false,
+    "autoBuild": false,
+    "jcSh": 469,
+    "jcCh": 469,
+    "cards": [
+     {
+      "src": "hero-knight-f-v3RRuPIz",
+      "ok": true,
+      "sprite": false
+     },
+     {
+      "src": "knight-stage1-CRdK5uoY",
+      "ok": true,
+      "sprite": true
+     },
+     {
+      "src": "knight-stage2-RvRw677G",
+      "ok": true,
+      "sprite": true
+     }
+    ],
+    "foot": [
+     "직업 변경",
+     "1차 전직"
+    ]
+   },
+   "skills": {
+    "cls": "modal open skill-modal",
+    "nodes": 30,
+    "edges": 37,
+    "sp": "SP 23교환 ›",
+    "imgsBroken": 0,
+    "info": "회전 베기SP 1 · 액티브 · MP 8 모든 적에게 광역 피해 · 광역 ×1.25 → 광역 ×1.47 선행"
+   },
+   "loadSec": 7.6,
+   "errors": [],
+   "http4xx": []
+  }
+ },
+ "build": {
+  "tsc": "0 errors",
+  "vite": "0 warnings",
+  "reproducibility": "2회 빌드 dist 179파일 SHA-256 전부 동일"
+ },
+ "vitest": "7 files / 117 tests passed (Node v22.24.0, vitest 1.6.1)"
+}

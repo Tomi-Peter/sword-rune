@@ -1,0 +1,29 @@
+{
+ "id": "ST-M4-link2-height-geometry",
+ "screen": "settings",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "geometry (non-first link[1] height)",
+ "desc": "2번째 설정 링크 높이 44→52px",
+ "exit_code": 1,
+ "seconds": 4.7,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "geometry_within_tolerance"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [
+  "DEV-ST-01c-fps-row-geometry"
+ ],
+ "caught": true,
+ "reason_sample": [
+  "390x844 settings: geometry_within_tolerance"
+ ]
+}

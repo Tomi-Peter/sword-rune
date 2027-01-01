@@ -1,0 +1,538 @@
+{
+ "urlbar": {
+  "320x568": {
+   "base_size": [
+    320,
+    568
+   ],
+   "shrunk_size": [
+    320,
+    512
+   ],
+   "urlbar": {
+    "challenge": {
+     "body": 38
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 1009
+    },
+    "quest_main": {
+     "body": 0,
+     "quest-list": 103
+    },
+    "settings": {
+     "body": 56
+    },
+    "attendance": {
+     "body": 0,
+     "quest-list": 103,
+     "pop-body": 15
+    }
+   },
+   "restored": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 953
+    },
+    "quest_main": {
+     "body": 0,
+     "quest-list": 47
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0,
+     "quest-list": 47
+    }
+   },
+   "errors": []
+  },
+  "360x674": {
+   "base_size": [
+    360,
+    674
+   ],
+   "shrunk_size": [
+    360,
+    618
+   ],
+   "urlbar": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 888
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "restored": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 832
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "errors": []
+  },
+  "360x740": {
+   "base_size": [
+    360,
+    740
+   ],
+   "shrunk_size": [
+    360,
+    684
+   ],
+   "urlbar": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 822
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "restored": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 766
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "errors": []
+  },
+  "390x720": {
+   "base_size": [
+    390,
+    720
+   ],
+   "shrunk_size": [
+    390,
+    664
+   ],
+   "urlbar": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 812
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "restored": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 756
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "errors": []
+  },
+  "390x844": {
+   "base_size": [
+    390,
+    844
+   ],
+   "shrunk_size": [
+    390,
+    788
+   ],
+   "urlbar": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 688
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "restored": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 632
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "errors": []
+  },
+  "412x915": {
+   "base_size": [
+    412,
+    915
+   ],
+   "shrunk_size": [
+    412,
+    859
+   ],
+   "urlbar": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 602
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "restored": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 546
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "errors": []
+  },
+  "430x932": {
+   "base_size": [
+    430,
+    932
+   ],
+   "shrunk_size": [
+    430,
+    876
+   ],
+   "urlbar": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 585
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "restored": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 529
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "errors": []
+  }
+ },
+ "rotation": {
+  "390x844": {
+   "to": [
+    844,
+    390
+   ],
+   "landscape": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 1069
+    },
+    "quest_main": {
+     "body": 0,
+     "quest-list": 178
+    },
+    "settings": {
+     "body": 17
+    },
+    "attendance": {
+     "body": 0,
+     "quest-list": 178,
+     "pop-body": 25
+    }
+   },
+   "back": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 632
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "errors": []
+  },
+  "360x740": {
+   "to": [
+    740,
+    360
+   ],
+   "landscape": {
+    "challenge": {
+     "body": 48
+    },
+    "party": {
+     "body": 4
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 1099
+    },
+    "quest_main": {
+     "body": 0,
+     "quest-list": 208
+    },
+    "settings": {
+     "body": 47
+    },
+    "attendance": {
+     "body": 0,
+     "quest-list": 208,
+     "pop-body": 55
+    }
+   },
+   "back": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 766
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "errors": []
+  },
+  "412x915": {
+   "to": [
+    915,
+    412
+   ],
+   "landscape": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 1047
+    },
+    "quest_main": {
+     "body": 0,
+     "quest-list": 156
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0,
+     "quest-list": 156,
+     "pop-body": 3
+    }
+   },
+   "back": {
+    "challenge": {
+     "body": 0
+    },
+    "party": {
+     "body": 0
+    },
+    "quest_sub": {
+     "body": 0,
+     "quest-list": 546
+    },
+    "quest_main": {
+     "body": 0
+    },
+    "settings": {
+     "body": 0
+    },
+    "attendance": {
+     "body": 0
+    }
+   },
+   "errors": []
+  }
+ }
+}

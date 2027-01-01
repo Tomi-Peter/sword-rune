@@ -1,0 +1,2330 @@
+{
+ "stage": 4,
+ "source_commit": "10406a710f9674f1409290ec46a8d2b0410bb801",
+ "package_commit": "86320144ba643d6eacf74eebb4feb45b58aba6d2",
+ "package_root": "phase1/qa/stage4-10406a71",
+ "viewports": {
+  "320x568": {
+   "errors": 0,
+   "http4xx": 0,
+   "webglcontextlost": 0,
+   "toastTop": 149,
+   "tree": {
+    "nodes": 30,
+    "edges": 37,
+    "lockedEdges": 35,
+    "badEdges": 0,
+    "outOfCanvas": 0,
+    "collide": 0,
+    "atlasSpans": 10,
+    "iconImgs": 20
+   },
+   "states": {
+    "character": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": true,
+     "jobsReach": null,
+     "modal": {
+      "x": 7,
+      "y": 95,
+      "w": 306,
+      "h": 401,
+      "b": 496,
+      "r": 313
+     },
+     "bodyScroll": {
+      "sh": 562,
+      "ch": 287
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 7,
+      "y": 95,
+      "w": 306,
+      "h": 401,
+      "b": 496,
+      "r": 313
+     },
+     "bodyScroll": {
+      "sh": 287,
+      "ch": 287
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_stage2": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 7,
+      "y": 95,
+      "w": 306,
+      "h": 401,
+      "b": 496,
+      "r": 313
+     },
+     "bodyScroll": {
+      "sh": 287,
+      "ch": 287
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_mage": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 7,
+      "y": 95,
+      "w": 306,
+      "h": 401,
+      "b": 496,
+      "r": 313
+     },
+     "bodyScroll": {
+      "sh": 287,
+      "ch": 287
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 7,
+      "y": 95,
+      "w": 306,
+      "h": 401,
+      "b": 496,
+      "r": 313
+     },
+     "bodyScroll": {
+      "sh": 287,
+      "ch": 287
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build_single": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 7,
+      "y": 95,
+      "w": 306,
+      "h": 401,
+      "b": 496,
+      "r": 313
+     },
+     "bodyScroll": {
+      "sh": 287,
+      "ch": 287
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 7,
+      "y": 95,
+      "w": 306,
+      "h": 401,
+      "b": 496,
+      "r": 313
+     },
+     "bodyScroll": {
+      "sh": 287,
+      "ch": 287
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills_dawn": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 7,
+      "y": 95,
+      "w": 306,
+      "h": 401,
+      "b": 496,
+      "r": 313
+     },
+     "bodyScroll": {
+      "sh": 287,
+      "ch": 287
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "prereq_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 7,
+      "y": 95,
+      "w": 306,
+      "h": 401,
+      "b": 496,
+      "r": 313
+     },
+     "bodyScroll": {
+      "sh": 287,
+      "ch": 287
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "sp_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 7,
+      "y": 95,
+      "w": 306,
+      "h": 401,
+      "b": 496,
+      "r": 313
+     },
+     "bodyScroll": {
+      "sh": 287,
+      "ch": 287
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    }
+   }
+  },
+  "360x674": {
+   "errors": 0,
+   "http4xx": 0,
+   "webglcontextlost": 0,
+   "toastTop": 149,
+   "tree": {
+    "nodes": 30,
+    "edges": 37,
+    "lockedEdges": 35,
+    "badEdges": 0,
+    "outOfCanvas": 0,
+    "collide": 0,
+    "atlasSpans": 10,
+    "iconImgs": 20
+   },
+   "states": {
+    "character": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": true,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 507,
+      "b": 602,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 489,
+      "ch": 393
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 507,
+      "b": 602,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 393,
+      "ch": 393
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_stage2": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 507,
+      "b": 602,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 393,
+      "ch": 393
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_mage": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 507,
+      "b": 602,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 393,
+      "ch": 393
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 507,
+      "b": 602,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 393,
+      "ch": 393
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build_single": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 507,
+      "b": 602,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 393,
+      "ch": 393
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 507,
+      "b": 602,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 393,
+      "ch": 393
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills_dawn": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 507,
+      "b": 602,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 393,
+      "ch": 393
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "prereq_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 507,
+      "b": 602,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 393,
+      "ch": 393
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "sp_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 507,
+      "b": 602,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 393,
+      "ch": 393
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    }
+   }
+  },
+  "360x730": {
+   "errors": 0,
+   "http4xx": 0,
+   "webglcontextlost": 0,
+   "toastTop": 149,
+   "tree": {
+    "nodes": 30,
+    "edges": 37,
+    "lockedEdges": 35,
+    "badEdges": 0,
+    "outOfCanvas": 0,
+    "collide": 0,
+    "atlasSpans": 10,
+    "iconImgs": 20
+   },
+   "states": {
+    "character": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": true,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 563,
+      "b": 658,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 489,
+      "ch": 449
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 563,
+      "b": 658,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 449,
+      "ch": 449
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_stage2": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 563,
+      "b": 658,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 449,
+      "ch": 449
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_mage": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 563,
+      "b": 658,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 449,
+      "ch": 449
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 563,
+      "b": 658,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 449,
+      "ch": 449
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build_single": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 563,
+      "b": 658,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 449,
+      "ch": 449
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 563,
+      "b": 658,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 449,
+      "ch": 449
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills_dawn": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 563,
+      "b": 658,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 449,
+      "ch": 449
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "prereq_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 563,
+      "b": 658,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 449,
+      "ch": 449
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "sp_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 563,
+      "b": 658,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 449,
+      "ch": 449
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    }
+   }
+  },
+  "360x740": {
+   "errors": 0,
+   "http4xx": 0,
+   "webglcontextlost": 0,
+   "toastTop": 149,
+   "tree": {
+    "nodes": 30,
+    "edges": 37,
+    "lockedEdges": 35,
+    "badEdges": 0,
+    "outOfCanvas": 0,
+    "collide": 0,
+    "atlasSpans": 10,
+    "iconImgs": 20
+   },
+   "states": {
+    "character": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": true,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 573,
+      "b": 668,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 489,
+      "ch": 459
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 573,
+      "b": 668,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 459,
+      "ch": 459
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_stage2": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 573,
+      "b": 668,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 459,
+      "ch": 459
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_mage": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 573,
+      "b": 668,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 459,
+      "ch": 459
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 573,
+      "b": 668,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 459,
+      "ch": 459
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build_single": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 573,
+      "b": 668,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 459,
+      "ch": 459
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 573,
+      "b": 668,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 459,
+      "ch": 459
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills_dawn": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 573,
+      "b": 668,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 459,
+      "ch": 459
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "prereq_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 573,
+      "b": 668,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 459,
+      "ch": 459
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "sp_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 344,
+      "h": 573,
+      "b": 668,
+      "r": 352
+     },
+     "bodyScroll": {
+      "sh": 459,
+      "ch": 459
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    }
+   }
+  },
+  "390x720": {
+   "errors": 0,
+   "http4xx": 0,
+   "webglcontextlost": 0,
+   "toastTop": 149,
+   "tree": {
+    "nodes": 30,
+    "edges": 37,
+    "lockedEdges": 35,
+    "badEdges": 0,
+    "outOfCanvas": 0,
+    "collide": 0,
+    "atlasSpans": 10,
+    "iconImgs": 20
+   },
+   "states": {
+    "character": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": true,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 553,
+      "b": 648,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 489,
+      "ch": 439
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 553,
+      "b": 648,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 439,
+      "ch": 439
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_stage2": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 553,
+      "b": 648,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 439,
+      "ch": 439
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_mage": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 553,
+      "b": 648,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 439,
+      "ch": 439
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 553,
+      "b": 648,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 439,
+      "ch": 439
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build_single": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 553,
+      "b": 648,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 439,
+      "ch": 439
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 553,
+      "b": 648,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 439,
+      "ch": 439
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills_dawn": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 553,
+      "b": 648,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 439,
+      "ch": 439
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "prereq_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 553,
+      "b": 648,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 439,
+      "ch": 439
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "sp_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 553,
+      "b": 648,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 439,
+      "ch": 439
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    }
+   }
+  },
+  "390x844": {
+   "errors": 0,
+   "http4xx": 0,
+   "webglcontextlost": 0,
+   "toastTop": 149,
+   "tree": {
+    "nodes": 30,
+    "edges": 37,
+    "lockedEdges": 35,
+    "badEdges": 0,
+    "outOfCanvas": 0,
+    "collide": 0,
+    "atlasSpans": 10,
+    "iconImgs": 20
+   },
+   "states": {
+    "character": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 677,
+      "b": 772,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 563,
+      "ch": 563
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 677,
+      "b": 772,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 563,
+      "ch": 563
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_stage2": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 677,
+      "b": 772,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 563,
+      "ch": 563
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_mage": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 677,
+      "b": 772,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 563,
+      "ch": 563
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 677,
+      "b": 772,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 563,
+      "ch": 563
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build_single": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 677,
+      "b": 772,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 563,
+      "ch": 563
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 677,
+      "b": 772,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 563,
+      "ch": 563
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills_dawn": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 677,
+      "b": 772,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 563,
+      "ch": 563
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "prereq_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 677,
+      "b": 772,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 563,
+      "ch": 563
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "sp_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 374,
+      "h": 677,
+      "b": 772,
+      "r": 382
+     },
+     "bodyScroll": {
+      "sh": 563,
+      "ch": 563
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    }
+   }
+  },
+  "412x915": {
+   "errors": 0,
+   "http4xx": 0,
+   "webglcontextlost": 0,
+   "toastTop": 149,
+   "tree": {
+    "nodes": 30,
+    "edges": 37,
+    "lockedEdges": 35,
+    "badEdges": 0,
+    "outOfCanvas": 0,
+    "collide": 0,
+    "atlasSpans": 10,
+    "iconImgs": 20
+   },
+   "states": {
+    "character": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 396,
+      "h": 748,
+      "b": 843,
+      "r": 404
+     },
+     "bodyScroll": {
+      "sh": 634,
+      "ch": 634
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 396,
+      "h": 748,
+      "b": 843,
+      "r": 404
+     },
+     "bodyScroll": {
+      "sh": 634,
+      "ch": 634
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_stage2": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 396,
+      "h": 748,
+      "b": 843,
+      "r": 404
+     },
+     "bodyScroll": {
+      "sh": 634,
+      "ch": 634
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_mage": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 396,
+      "h": 748,
+      "b": 843,
+      "r": 404
+     },
+     "bodyScroll": {
+      "sh": 634,
+      "ch": 634
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 396,
+      "h": 748,
+      "b": 843,
+      "r": 404
+     },
+     "bodyScroll": {
+      "sh": 634,
+      "ch": 634
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build_single": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 396,
+      "h": 748,
+      "b": 843,
+      "r": 404
+     },
+     "bodyScroll": {
+      "sh": 634,
+      "ch": 634
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 396,
+      "h": 748,
+      "b": 843,
+      "r": 404
+     },
+     "bodyScroll": {
+      "sh": 634,
+      "ch": 634
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills_dawn": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 396,
+      "h": 748,
+      "b": 843,
+      "r": 404
+     },
+     "bodyScroll": {
+      "sh": 634,
+      "ch": 634
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "prereq_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 396,
+      "h": 748,
+      "b": 843,
+      "r": 404
+     },
+     "bodyScroll": {
+      "sh": 634,
+      "ch": 634
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "sp_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 396,
+      "h": 748,
+      "b": 843,
+      "r": 404
+     },
+     "bodyScroll": {
+      "sh": 634,
+      "ch": 634
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    }
+   }
+  },
+  "430x932": {
+   "errors": 0,
+   "http4xx": 0,
+   "webglcontextlost": 0,
+   "toastTop": 149,
+   "tree": {
+    "nodes": 30,
+    "edges": 37,
+    "lockedEdges": 35,
+    "badEdges": 0,
+    "outOfCanvas": 0,
+    "collide": 0,
+    "atlasSpans": 10,
+    "iconImgs": 20
+   },
+   "states": {
+    "character": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 414,
+      "h": 765,
+      "b": 860,
+      "r": 422
+     },
+     "bodyScroll": {
+      "sh": 651,
+      "ch": 651
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 414,
+      "h": 765,
+      "b": 860,
+      "r": 422
+     },
+     "bodyScroll": {
+      "sh": 651,
+      "ch": 651
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_stage2": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 414,
+      "h": 765,
+      "b": 860,
+      "r": 422
+     },
+     "bodyScroll": {
+      "sh": 651,
+      "ch": 651
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_mage": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 414,
+      "h": 765,
+      "b": 860,
+      "r": 422
+     },
+     "bodyScroll": {
+      "sh": 651,
+      "ch": 651
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 414,
+      "h": 765,
+      "b": 860,
+      "r": 422
+     },
+     "bodyScroll": {
+      "sh": 651,
+      "ch": 651
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build_single": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 414,
+      "h": 765,
+      "b": 860,
+      "r": 422
+     },
+     "bodyScroll": {
+      "sh": 651,
+      "ch": 651
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 414,
+      "h": 765,
+      "b": 860,
+      "r": 422
+     },
+     "bodyScroll": {
+      "sh": 651,
+      "ch": 651
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills_dawn": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 414,
+      "h": 765,
+      "b": 860,
+      "r": 422
+     },
+     "bodyScroll": {
+      "sh": 651,
+      "ch": 651
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "prereq_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 414,
+      "h": 765,
+      "b": 860,
+      "r": 422
+     },
+     "bodyScroll": {
+      "sh": 651,
+      "ch": 651
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "sp_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 8,
+      "y": 95,
+      "w": 414,
+      "h": 765,
+      "b": 860,
+      "r": 422
+     },
+     "bodyScroll": {
+      "sh": 651,
+      "ch": 651
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    }
+   }
+  },
+  "844x390": {
+   "errors": 0,
+   "http4xx": 0,
+   "webglcontextlost": 0,
+   "toastTop": 149,
+   "tree": {
+    "nodes": 30,
+    "edges": 37,
+    "lockedEdges": 35,
+    "badEdges": 0,
+    "outOfCanvas": 0,
+    "collide": 0,
+    "atlasSpans": 10,
+    "iconImgs": 20
+   },
+   "states": {
+    "character": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": true,
+     "jobsReach": null,
+     "modal": {
+      "x": 101.3,
+      "y": 95,
+      "w": 641.5,
+      "h": 225,
+      "b": 320,
+      "r": 742.7
+     },
+     "bodyScroll": {
+      "sh": 184,
+      "ch": 111
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 101.3,
+      "y": 95,
+      "w": 641.5,
+      "h": 225,
+      "b": 320,
+      "r": 742.7
+     },
+     "bodyScroll": {
+      "sh": 111,
+      "ch": 111
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_stage2": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 101.3,
+      "y": 95,
+      "w": 641.5,
+      "h": 225,
+      "b": 320,
+      "r": 742.7
+     },
+     "bodyScroll": {
+      "sh": 111,
+      "ch": 111
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "jobs_mage": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 101.3,
+      "y": 95,
+      "w": 641.5,
+      "h": 225,
+      "b": 320,
+      "r": 742.7
+     },
+     "bodyScroll": {
+      "sh": 111,
+      "ch": 111
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 101.3,
+      "y": 95,
+      "w": 641.5,
+      "h": 225,
+      "b": 320,
+      "r": 742.7
+     },
+     "bodyScroll": {
+      "sh": 111,
+      "ch": 111
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "build_single": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": true,
+     "modal": {
+      "x": 101.3,
+      "y": 95,
+      "w": 641.5,
+      "h": 225,
+      "b": 320,
+      "r": 742.7
+     },
+     "bodyScroll": {
+      "sh": 111,
+      "ch": 111
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 101.3,
+      "y": 95,
+      "w": 641.5,
+      "h": 225,
+      "b": 320,
+      "r": 742.7
+     },
+     "bodyScroll": {
+      "sh": 111,
+      "ch": 111
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "skills_dawn": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 101.3,
+      "y": 95,
+      "w": 641.5,
+      "h": 225,
+      "b": 320,
+      "r": 742.7
+     },
+     "bodyScroll": {
+      "sh": 111,
+      "ch": 111
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "prereq_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 101.3,
+      "y": 95,
+      "w": 641.5,
+      "h": 225,
+      "b": 320,
+      "r": 742.7
+     },
+     "bodyScroll": {
+      "sh": 111,
+      "ch": 111
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    },
+    "sp_pop": {
+     "overX": 0,
+     "overlaps": 0,
+     "clipped": 0,
+     "mhOverlap": 0,
+     "smallTargets": 0,
+     "brokenImgs": 0,
+     "reach": null,
+     "jobsReach": null,
+     "modal": {
+      "x": 101.3,
+      "y": 95,
+      "w": 641.5,
+      "h": 225,
+      "b": 320,
+      "r": 742.7
+     },
+     "bodyScroll": {
+      "sh": 111,
+      "ch": 111
+     },
+     "tabBorder": "0px",
+     "tabShadow": "none"
+    }
+   }
+  }
+ }
+}

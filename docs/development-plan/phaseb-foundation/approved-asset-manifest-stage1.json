@@ -1,0 +1,2158 @@
+{
+ "schema": "sword-rune-approved-asset-manifest-stage1",
+ "title": "승인 디자인 468b2222 에셋 Manifest — 1단계 (92경로 대조표 + 승인 타이틀 로고 적용 기록)",
+ "stage": 1,
+ "status": "STAGE1_REGISTERED",
+ "generated_at": "2026-12-30 (Asia/Seoul)",
+ "approval": {
+  "approval_sha": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+  "reference_dir": "docs/development-plan/references/ui-redesign-v1",
+  "source_files": {
+   "asset-references.json": {
+    "sha256": "67904b36f6c3f5cc97f3c902b48e8f19d9d769897d38351feb5735834637419d",
+    "bytes": 19874
+   },
+   "assets-01.js": {
+    "sha256": "fba2ade8445c8cd5bd743fc71d91ce285e040ac59d21219302fcda573e34d662",
+    "bytes": 958370
+   },
+   "assets-02.js": {
+    "sha256": "54aab3d2fc749caa0897a3599657f63b1c98815c13be9bdac8ee12632d195464",
+    "bytes": 958584
+   },
+   "assets-03.js": {
+    "sha256": "bfb6889138d1dc1122e3662fc1d82a138e6d71547327aaabfde376f9f0c360b9",
+    "bytes": 966543
+   },
+   "assets-04.js": {
+    "sha256": "33749b9020bdb6449b27c6889af3f7e2edfa3b904c842549ac9295efa3234c74",
+    "bytes": 957940
+   },
+   "assets-05.js": {
+    "sha256": "9867b236328eb5de9eb6cb9a32cd9b539e143a39e24a6deff7a052d5fe7d67c0",
+    "bytes": 969091
+   },
+   "assets-06.js": {
+    "sha256": "fa3646b93892d8a8ddf4155d7f8b97b04820430703764a6f70a1d27cbf429a8b",
+    "bytes": 189610
+   },
+   "common-ui.css": {
+    "sha256": "e142e297064abd886071664bff4d5e5de41cad2a2e3b1125364d56b8fad80dd1",
+    "bytes": 66853
+   },
+   "promotion-art/manifest.json": {
+    "sha256": "ff16d76e13a27336aad81b9299eecb9a48d2703eb4235d2a8c58728fd1fb399f",
+    "bytes": 2418
+   }
+  },
+  "asset-references.json_status": "DESIGN_FIXTURE_ONLY (원본 파일 표기 유지; 지정 승인 SHA 468b2222 기준으로 등록)",
+  "note": "모든 SHA-256/bytes 는 assets-01~06.js 의 SR_ASSETS data URL 을 디코딩한 원본 바이트에서 직접 계산했다. 재제작·재압축·교체 없음."
+ },
+ "summary": {
+  "approved_paths": 92,
+  "decoded_bytes_total": 3742192,
+  "reference_sha256_bytes_match": 92,
+  "reference_sha256_bytes_mismatch": 0,
+  "status_counts": {
+   "APPLIED_STAGE1": 1,
+   "MOCKUP_ONLY_TITLE_REDUCED": 2,
+   "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT": 32,
+   "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT": 57
+  },
+  "promotion_art_items": 8,
+  "promotion_art_mismatch": 8,
+  "promotion_art_status": "HOLD_MISMATCH (8/8 불일치 — 원본 확정 전 사용 금지, 3단계 전 결정 필요)",
+  "stage1_scope_note": "1단계에서는 승인 타이틀 로고 1종만 빌드·런타임에 적용했다. 나머지 91경로는 기존 런타임 에셋 연결을 그대로 보존(변경 없음)이며 HUD/메뉴 본문 에셋은 2단계 이후 범위다."
+ },
+ "stage1_logo": {
+  "approved_path": "title/sword-rune-logo.webp",
+  "runtime_id": "title-logo:sword-rune-logo",
+  "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520",
+  "bytes": 111868,
+  "width": 640,
+  "height": 563,
+  "extraction": {
+   "source_js": "assets-03.js",
+   "verify": "assets-03.js SR_ASSETS[\"title/sword-rune-logo.webp\"] base64 decode == 111,868 bytes / sha256 3604a37f…d520 (일치 확인 후 진행)"
+  },
+  "files": {
+   "source_asset": "phase1/src/assets/title-logo-approved.webp",
+   "dist_asset": "assets/title-logo-approved-bm4kUAeK.webp (vite build 산출물, 동일 바이트)"
+  },
+  "runtime": {
+   "element": "#titleScreen .title-screen > img#titleLogo.title-logo",
+   "alt": "검과 룬",
+   "assignment": "main.ts module-load art map → #titleLogo.src",
+   "verified": "Playwright 9뷰포트: complete=true, naturalWidth>0(640×563), currentSrc SHA-256 == 3604a37f…d520, bytes 111,868"
+  }
+ },
+ "assets": [
+  {
+   "approved_path": "world-bg/meadow.webp",
+   "runtime_id": "world-bg:meadow",
+   "sha256": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+   "bytes": 340126,
+   "width": 1024,
+   "height": 1536,
+   "format": "webp",
+   "pixel_mode": "RGB",
+   "original_pack": "world-meadow-1.js",
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "title/bg-field-hd.webp",
+   "runtime_id": "legacy:bg-field-hd",
+   "sha256": "995386a8f2c2db419756a9fbbc5b737c9e92194d140afa19d03eef97bef863bc",
+   "bytes": 167576,
+   "width": 520,
+   "height": 780,
+   "format": "webp",
+   "pixel_mode": "RGB",
+   "original_pack": "pack0.txt",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "title/sword-rune-logo.webp",
+   "runtime_id": "title-logo:sword-rune-logo",
+   "sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520",
+   "bytes": 111868,
+   "width": 640,
+   "height": 563,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "APPLIED_STAGE1",
+   "stage1_application": {
+    "asset_file": "phase1/src/assets/title-logo-approved.webp",
+    "asset_file_sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520",
+    "vite_import": "import titleLogoApproved from './assets/title-logo-approved.webp?url'",
+    "dist_emitted_file": "phase1/dist/assets/title-logo-approved-bm4kUAeK.webp",
+    "dist_emitted_sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520",
+    "dist_emitted_bytes": 111868,
+    "dom_element": "#titleScreen .title-screen > img#titleLogo.title-logo (alt=\"검과 룬\")",
+    "runtime_check": "Playwright: complete=true, naturalWidth=640, naturalHeight=563, currentSrc SHA-256 == 3604a37f…d520, bytes=111868 (9 viewports 2026-12-30)"
+   }
+  },
+  {
+   "approved_path": "enemy/forestBoss.webp",
+   "runtime_id": "enemy:forestBoss",
+   "sha256": "1152cb017f3e0635270311b822a62c6cafe8bc6dca5526162ad6754d1608c96d",
+   "bytes": 97346,
+   "width": 420,
+   "height": 383,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "enemies-forest-3.js",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "enemy/boss.webp",
+   "runtime_id": "enemy:boss",
+   "sha256": "9762c7bba83df6d48a7e5ac0444278368a05ba7f9e47d39dae7e364fcfcfc054",
+   "bytes": 85556,
+   "width": 420,
+   "height": 376,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "enemies-meadow-3.js",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-component/panel_cream.webp",
+   "runtime_id": "hud-component:panel_cream",
+   "sha256": "eed408e5bc123f62d1d185a6be4da9a9b8e96ae565f187bdd70fb8059a10f37f",
+   "bytes": 76362,
+   "width": 503,
+   "height": 236,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-2.js",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-component/nav_bar.webp",
+   "runtime_id": "hud-component:nav_bar",
+   "sha256": "cab755c2d1e520d82c18cb520ba94462650b25dfe3f9491921d802df0cefb828",
+   "bytes": 70294,
+   "width": 709,
+   "height": 154,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-2.js",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": [
+     "hud-component:nav_bar"
+    ]
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-component/character_nameplate.webp",
+   "runtime_id": "hud-component:character_nameplate",
+   "sha256": "0c99c949a596367b2a52f4eb6698dca1d3a67deacf369715236be0e0be08376a",
+   "bytes": 61186,
+   "width": 496,
+   "height": 175,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-1.js",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": [
+     "hud-component:character_nameplate"
+    ]
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-character/comp-ria.webp",
+   "runtime_id": "legacy:comp-ria",
+   "sha256": "75c23aa486ce605425ae50d0f6b08938a31f11ab5a3f7026464ce32e43880a27",
+   "bytes": 53176,
+   "width": 312,
+   "height": 420,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack0.txt",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "comp-ria.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/22.webp",
+   "runtime_id": "skill:22",
+   "sha256": "10946f23a909950e384364ffadc11646de1d1391f3960d97f6cd8fd4aac799dc",
+   "bytes": 47836,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/16.webp",
+   "runtime_id": "skill:16",
+   "sha256": "c36e366e4dfa388e327ff8dfc2fb9e4338d46412c6ca36b990bee34e1b54ff0e",
+   "bytes": 46068,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/19.webp",
+   "runtime_id": "skill:19",
+   "sha256": "a6989e7be66903878cf0caa32275d46834ad59e1f13063205bf70c14cd9c6e57",
+   "bytes": 45402,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-character/comp-somi.webp",
+   "runtime_id": "legacy:comp-somi",
+   "sha256": "a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490",
+   "bytes": 44552,
+   "width": 420,
+   "height": 383,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack0.txt",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "comp-somi.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/6.webp",
+   "runtime_id": "skill:6",
+   "sha256": "43d628054f38bf68913b02b65fcaaa2f2494aea01b30410916c2fe4f94db0a3a",
+   "bytes": 44002,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/10.webp",
+   "runtime_id": "skill:10",
+   "sha256": "2f083cb5afa0a9d92f08486003540dd1fd8c49df107439be2145de738550b0ef",
+   "bytes": 43810,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/13.webp",
+   "runtime_id": "skill:13",
+   "sha256": "2b88cef8780357b7bdb5d4e1baa76b95a032b1d5c66d1189ab61300f889dda0d",
+   "bytes": 43484,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-character/comp-kai.webp",
+   "runtime_id": "legacy:comp-kai",
+   "sha256": "65eb3475df7ac3a6d289cf3bace79c776e704164b4a0d495a0bb36ce665f21a0",
+   "bytes": 43378,
+   "width": 315,
+   "height": 420,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "comp-kai.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/1.webp",
+   "runtime_id": "skill:1",
+   "sha256": "dbefa4ec8640e14ed71940196516c2706b99498c21da5cd5e9ea85b61ff6b0d5",
+   "bytes": 43236,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-character/hero-mage-f.webp",
+   "runtime_id": "legacy:hero-mage-f",
+   "sha256": "74e461d370e456041646b0f4d8c8a90fdf7f9b2b6cd18b9e2705b7952e3772c5",
+   "bytes": 43078,
+   "width": 266,
+   "height": 420,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "hero-mage-f.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/25.webp",
+   "runtime_id": "skill:25",
+   "sha256": "7801aa380f46d5927a6908bea951641df78262cccbec8798c44a66e970a42ccc",
+   "bytes": 42194,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/20.webp",
+   "runtime_id": "skill:20",
+   "sha256": "a2b44a22cc899fd7d10eeaec930ea6f357a932e9c8f55317c362eaea897328e2",
+   "bytes": 42120,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/armor_cobalt_plate.webp",
+   "runtime_id": "bag-icon:armor_cobalt_plate",
+   "sha256": "af10612ea2109f07f19251fca7f6a1f86a333acf4ab9598bf72e3528e2857557",
+   "bytes": 41794,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-6.js",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/8.webp",
+   "runtime_id": "skill:8",
+   "sha256": "73f2b819debe6101e4b00323eac79ef8475196289e7915c8a711ef24bd35cb26",
+   "bytes": 41580,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill-atlas/atlas.webp",
+   "runtime_id": "skill-atlas:atlas",
+   "sha256": "8bd59618b3646dbecebcf3ffabe598943fa97c75b333fae35197403eb3e97d40",
+   "bytes": 41230,
+   "width": 1024,
+   "height": 410,
+   "format": "webp",
+   "pixel_mode": "RGB",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/4.webp",
+   "runtime_id": "skill:4",
+   "sha256": "e50a560cc1346ff6fe1078e31ed3de5276f29ed7962a71d9dcaa5c5dbc1bcc08",
+   "bytes": 41198,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-character/hero-guardian-f.webp",
+   "runtime_id": "legacy:hero-guardian-f",
+   "sha256": "1257c1a928e5009367e2a8ffcc6156eb60bfb22c7dc37013f9e801225ae54b02",
+   "bytes": 40884,
+   "width": 293,
+   "height": 420,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "hero-guardian-f.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/12.webp",
+   "runtime_id": "skill:12",
+   "sha256": "e3608d5c80f283a6f76885980315b0442a4aac3ace49f714fb7971b3b1387b4e",
+   "bytes": 40830,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/17.webp",
+   "runtime_id": "skill:17",
+   "sha256": "0cbf317dec53b4be50a00b5785868882e6d39fe919b604852c00922f91a6d5ec",
+   "bytes": 40478,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "potion/hpPotionL.webp",
+   "runtime_id": "potion:hpPotionL",
+   "sha256": "131b3d2810e28bea39f303b931610b7fcdff91f804f936ad08e42fa56836a0ae",
+   "bytes": 40170,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-10.js",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/prop-portal.webp",
+   "runtime_id": "legacy:prop-portal",
+   "sha256": "d8de42c5eb4be8b879786e1c2f2e38ff1d2bfca629f45da8918fdad8099974b6",
+   "bytes": 40118,
+   "width": 400,
+   "height": 410,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack2.txt",
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "prop-portal.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/15.webp",
+   "runtime_id": "skill:15",
+   "sha256": "780d82b546e3cadf5949834b720b2334bfae363f1d6c4a5d79ab9714a8c76d7c",
+   "bytes": 39480,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/23.webp",
+   "runtime_id": "skill:23",
+   "sha256": "995bbec3e68ad78b408171bc0b225b773469eaa6effb6ea194267e5abdbf79ec",
+   "bytes": 39008,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/14.webp",
+   "runtime_id": "skill:14",
+   "sha256": "e5f3aad18d21862b15668f62310d183a8f4812367f87f380440c7e0eebb56f0a",
+   "bytes": 38754,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/5.webp",
+   "runtime_id": "skill:5",
+   "sha256": "c6fbb76e0a242d6faad66a7f3436b522fd104608d31e41a3ba3560d840f67fec",
+   "bytes": 38018,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/2.webp",
+   "runtime_id": "skill:2",
+   "sha256": "e2dc596ebb5632a94575b420c622d731b8ed3be76d2cdc784fbd622b17308f51",
+   "bytes": 37942,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/boots_forest.webp",
+   "runtime_id": "bag-icon:boots_forest",
+   "sha256": "ff96e824bf0975efe9dc405f586ea1e14eedda68ede61b1c4b4a7ba4fc341744",
+   "bytes": 37798,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-8.js",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/armor_red_leather.webp",
+   "runtime_id": "bag-icon:armor_red_leather",
+   "sha256": "be7dc03340cd81d47088c4c4693d3c9bf4604708551fa97cc2a80b8612c748a9",
+   "bytes": 37648,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-7.js",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-character/hero-archer-f.webp",
+   "runtime_id": "legacy:hero-archer-f",
+   "sha256": "85bd2e3b98809a32a6a87dea4420a21859748c130e5426486238a497d7938c84",
+   "bytes": 37606,
+   "width": 235,
+   "height": 420,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "hero-archer-f.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/obj-coral-pearl.webp",
+   "runtime_id": "legacy:obj-coral-pearl",
+   "sha256": "bf6508fb774235069bf6f62a4be46dfd1863584ce3511072aeb3cb3b09c00171",
+   "bytes": 37370,
+   "width": 327,
+   "height": 360,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-coral-pearl.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/21.webp",
+   "runtime_id": "skill:21",
+   "sha256": "e38a295e04a5bfac0b675a4286ed617d79cf31c9c593d7de7e47f4723f40249b",
+   "bytes": 36686,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/11.webp",
+   "runtime_id": "skill:11",
+   "sha256": "6d485a6978216b0e36015b8a08962a211b0795771fc45b6b2cb24e52d9e0c0dd",
+   "bytes": 36562,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "potion/hpPotion.webp",
+   "runtime_id": "potion:hpPotion",
+   "sha256": "121a2667a45d89d5db70d6fa2ee64be3e36740b0a634568166acbfb2f2e0c5cb",
+   "bytes": 36532,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-10.js",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/9.webp",
+   "runtime_id": "skill:9",
+   "sha256": "49873dd1357f479e4d168666596e4043b06b325f4d54167636d17575ddebac06",
+   "bytes": 36430,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/weapon_wind_bow.webp",
+   "runtime_id": "bag-icon:weapon_wind_bow",
+   "sha256": "b08312940c2d54e87f2100f503b47116f30cd41b76795d3452bf9e6be6ea6975",
+   "bytes": 36214,
+   "width": 256,
+   "height": 256,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-12.js",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/7.webp",
+   "runtime_id": "skill:7",
+   "sha256": "7f9009593e2893e7ce5f5e379863c7e9e607ccfe50e7a65f4fc8869002a8cb7c",
+   "bytes": 35900,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "title/comp-somi.webp",
+   "runtime_id": "legacy:comp-somi",
+   "sha256": "ef92247af0e7555bf40272eea56a6577b8364d0a27912a771835cce5d803c688",
+   "bytes": 35468,
+   "width": 300,
+   "height": 274,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack0.txt",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "MOCKUP_ONLY_TITLE_REDUCED"
+  },
+  {
+   "approved_path": "hud-component/portrait_frame.webp",
+   "runtime_id": "hud-component:portrait_frame",
+   "sha256": "ef5d03a0faa3d0cdc1721cec338124cb6357a29c8f6225e8eb10fe76d6ca8c22",
+   "bytes": 35316,
+   "width": 172,
+   "height": 174,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-2.js",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": [
+     "hud-component:portrait_frame"
+    ]
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-character/hero-knight-f.webp",
+   "runtime_id": "legacy:hero-knight-f",
+   "sha256": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1",
+   "bytes": 34978,
+   "width": 246,
+   "height": 420,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack0.txt",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "hero-knight-f.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/18.webp",
+   "runtime_id": "skill:18",
+   "sha256": "49e2037726b85784998c0529019827fb90a7f8296273ee66ee4263e828ddc124",
+   "bytes": 34826,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/3.webp",
+   "runtime_id": "skill:3",
+   "sha256": "bc70838051acec5112bfc95b30ae6971ed8c3cdb14c1fad347f1bda77fef09e1",
+   "bytes": 34820,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/prop-chest-moon.webp",
+   "runtime_id": "legacy:prop-chest-moon",
+   "sha256": "e726cdc18cca6c163d69bd5987a7d921a6b49da1af96e807497324649e9bb98f",
+   "bytes": 34536,
+   "width": 350,
+   "height": 360,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack2.txt",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "prop-chest-moon.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/boots_tan_leather.webp",
+   "runtime_id": "bag-icon:boots_tan_leather",
+   "sha256": "94298a0b3bdebdbfa51663f5f75f0f7a268ddc0c28ef727a4d675eab9c0324c7",
+   "bytes": 34412,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-8.js",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "skill/24.webp",
+   "runtime_id": "skill:24",
+   "sha256": "1213971352285b51698735c72040ddfdd16a533c31a10e17e3c4583bcc370f0a",
+   "bytes": 33706,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": null,
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/helmet_blue_hood.webp",
+   "runtime_id": "bag-icon:helmet_blue_hood",
+   "sha256": "5b49929175887c498df6514f8aeb5f3bdac51de164ac9801f704dd3333fc71f2",
+   "bytes": 32742,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-8.js",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "title/hero-knight-f.webp",
+   "runtime_id": "legacy:hero-knight-f",
+   "sha256": "b14415cc6ad82f547a9441886213b6345647c298de6718a5a7b9faea2f75f160",
+   "bytes": 32434,
+   "width": 211,
+   "height": 360,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack0.txt",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "MOCKUP_ONLY_TITLE_REDUCED"
+  },
+  {
+   "approved_path": "legacy-world/obj-cottage.webp",
+   "runtime_id": "legacy:obj-cottage",
+   "sha256": "717f4b24f1918886c2dd0ddf72b9991488fa8b67d2f29b3bf4bd495872607847",
+   "bytes": 31818,
+   "width": 386,
+   "height": 409,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-cottage.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/ring_sapphire.webp",
+   "runtime_id": "bag-icon:ring_sapphire",
+   "sha256": "12e92deee5f7c0e325a0643ed170c9bef20b4f8af838957cd581c4da701ddc34",
+   "bytes": 31684,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-9.js",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-frame/blue.webp",
+   "runtime_id": "bag-frame:blue",
+   "sha256": "8c2597852ed61a9c56f9bf2710a53b03a57e90db85f984e57ba3d8c4904cee94",
+   "bytes": 30722,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-5.js",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/helmet_steel_round.webp",
+   "runtime_id": "bag-icon:helmet_steel_round",
+   "sha256": "8b5bdb996c147ff59f52472520766e023b5c6fa7837905e5a008566f50ecd348",
+   "bytes": 30026,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-8.js",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-frame/purple.webp",
+   "runtime_id": "bag-frame:purple",
+   "sha256": "9e1ddd274f835c7fcabe7a6e9de77aca4190b22c7cb8c45fc73fda8d7e44dde3",
+   "bytes": 29996,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-6.js",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/obj-storm-rod.webp",
+   "runtime_id": "legacy:obj-storm-rod",
+   "sha256": "96d242dc828ca2793ad5b621c1672367e8e784b94600107cb10b69afd9a12d37",
+   "bytes": 29732,
+   "width": 193,
+   "height": 360,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-storm-rod.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-frame/green.webp",
+   "runtime_id": "bag-frame:green",
+   "sha256": "ce62f6849874604d8e106b2d9e9a792700ed6c88a5f4675412df25887faa39d2",
+   "bytes": 28738,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-6.js",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/obj-anvil.webp",
+   "runtime_id": "legacy:obj-anvil",
+   "sha256": "833572feee36536dbee8a2eb4de32e00474ab93d393a58ddc78e7e0f007d7ac5",
+   "bytes": 28448,
+   "width": 321,
+   "height": 360,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-anvil.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/filter_all.webp",
+   "runtime_id": "hud-icon:filter_all",
+   "sha256": "d29a112534a850508f4524dffc342b4c570d5e187994bb61648fc1f60c8ad727",
+   "bytes": 28058,
+   "width": 144,
+   "height": 144,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-3.js",
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-frame/slate.webp",
+   "runtime_id": "bag-frame:slate",
+   "sha256": "1128bbb95f045b26df692485c483956497998b2492bf399bc5f56776854650dd",
+   "bytes": 28050,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-6.js",
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/obj-moon-crystal.webp",
+   "runtime_id": "legacy:obj-moon-crystal",
+   "sha256": "0001accc072135190d3b7ebe3e1e1c92a9c3847135b15aa9c1f9e8e8a37c671e",
+   "bytes": 27318,
+   "width": 261,
+   "height": 360,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-moon-crystal.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "potion/mpPotion.webp",
+   "runtime_id": "potion:mpPotion",
+   "sha256": "3230d006ce2396131b1ef76e2c1c01afec193b46feafc48c633bf53055a2ce9a",
+   "bytes": 27240,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-10.js",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/obj-pine.webp",
+   "runtime_id": "legacy:obj-pine",
+   "sha256": "ccbdb8cc21199714296cb6fa111e67bdf8b62faa123959c2529514a6635afaab",
+   "bytes": 26998,
+   "width": 399,
+   "height": 420,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-pine.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/obj-temple-pillar.webp",
+   "runtime_id": "legacy:obj-temple-pillar",
+   "sha256": "b2766209d35978acdc54c9a3a769682abf69479307d60853bf16417912e6538f",
+   "bytes": 26432,
+   "width": 238,
+   "height": 360,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack2.txt",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-temple-pillar.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/pendant_cyan.webp",
+   "runtime_id": "bag-icon:pendant_cyan",
+   "sha256": "44b214eb84e301dcbf318322fd562ed463eec1fee2adb9e130291f8f86affb23",
+   "bytes": 25924,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-9.js",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/pendant_violet.webp",
+   "runtime_id": "bag-icon:pendant_violet",
+   "sha256": "6ca4a6c53989124cb8f1a5b322de226764fbb0d64f8f1a5541ede25933fcc588",
+   "bytes": 24400,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-9.js",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/weapon_ice_sword.webp",
+   "runtime_id": "bag-icon:weapon_ice_sword",
+   "sha256": "a71f52e76ff89157feb8ced955f00046f491d17f1519333a796f1d636d2bf0da",
+   "bytes": 24220,
+   "width": 192,
+   "height": 192,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-9.js",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/obj-tree.webp",
+   "runtime_id": "legacy:obj-tree",
+   "sha256": "964da1be989f659a372a005f86e2c299649b4fe6786fec407c581ded7f01d36f",
+   "bytes": 23636,
+   "width": 410,
+   "height": 420,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack2.txt",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-tree.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "bag-icon/weapon_sprout_staff.webp",
+   "runtime_id": "bag-icon:weapon_sprout_staff",
+   "sha256": "dca7d2066e1b0d5989610827f6cf594ae73a36a08d08b5ec839a8a11b6a038a5",
+   "bytes": 23280,
+   "width": 256,
+   "height": 256,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-11.js",
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "title/obj-lighthouse.webp",
+   "runtime_id": "legacy:obj-lighthouse",
+   "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd",
+   "bytes": 21306,
+   "width": 243,
+   "height": 434,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack0.txt",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-lighthouse.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/obj-lighthouse.webp",
+   "runtime_id": "legacy:obj-lighthouse",
+   "sha256": "edf495ec0908da03bd42ee3439b56601acbd86b57869e894ee9690db8c9ee6fd",
+   "bytes": 21306,
+   "width": 243,
+   "height": 434,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack0.txt",
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-lighthouse.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/obj-well.webp",
+   "runtime_id": "legacy:obj-well",
+   "sha256": "9f1124ebe72ed094eb7cb84f0f25150dd138aaa3d548f725733cd110c08090e8",
+   "bytes": 21230,
+   "width": 273,
+   "height": 366,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack2.txt",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-well.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/nav_companions.webp",
+   "runtime_id": "hud-icon:nav_companions",
+   "sha256": "f2c6c823168e2f3d6d433c37f774d57cfff9f7c3b9b71ed3318e27b37c60af56",
+   "bytes": 21002,
+   "width": 120,
+   "height": 120,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-5.js",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": [
+     "hud-icon:nav_companions"
+    ]
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/nav_settings.webp",
+   "runtime_id": "hud-icon:nav_settings",
+   "sha256": "e3a9f9d7eb29a6a4061651babd84a6b2f83c0e12a71128c1a31e74be124610d9",
+   "bytes": 19320,
+   "width": 120,
+   "height": 120,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-5.js",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": [
+     "hud-icon:nav_settings"
+    ]
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/prop-statue.webp",
+   "runtime_id": "legacy:prop-statue",
+   "sha256": "972421dd5902387c2aae983016670d17f10c050bcb0fe0375e665b016f1084c8",
+   "bytes": 19010,
+   "width": 267,
+   "height": 420,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack2.txt",
+   "preview_source_js": [
+    "assets-02.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "prop-statue.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/nav_bag.webp",
+   "runtime_id": "hud-icon:nav_bag",
+   "sha256": "d165740545dd589fa04f26d9f13ffdbe63da9ddeb5508e0ed0f23cf8f0059d7e",
+   "bytes": 18938,
+   "width": 120,
+   "height": 120,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-4.js",
+   "preview_source_js": [
+    "assets-01.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": [
+     "hud-icon:nav_bag"
+    ]
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/nav_quests.webp",
+   "runtime_id": "hud-icon:nav_quests",
+   "sha256": "681d96c5df7847b7bae1766926741e7533069c7f256f4255648ae5592d1b0351",
+   "bytes": 18390,
+   "width": 120,
+   "height": 120,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-5.js",
+   "preview_source_js": [
+    "assets-04.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": [
+     "hud-icon:nav_quests"
+    ]
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "legacy-world/obj-rock.webp",
+   "runtime_id": "legacy:obj-rock",
+   "sha256": "4150463150c3ca3f0c85b0ec88e90ec20e990de90a961b781feeeae9c50c8d46",
+   "bytes": 15572,
+   "width": 391,
+   "height": 378,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "pack1.txt",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [
+     "obj-rock.webp"
+    ],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/nav_adventure.webp",
+   "runtime_id": "hud-icon:nav_adventure",
+   "sha256": "17f74c1fd3678fde825deec972afac4792ee2f625b4f68714700f86575a7bcb0",
+   "bytes": 15568,
+   "width": 120,
+   "height": 120,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-4.js",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": [
+     "hud-icon:nav_adventure"
+    ]
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/gold_coin.webp",
+   "runtime_id": "hud-icon:gold_coin",
+   "sha256": "1d427d5fdfed0c830800eccdc712f62fcfd25d98a3cdaf1b8f0a3fa2c268deaf",
+   "bytes": 8942,
+   "width": 72,
+   "height": 72,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-4.js",
+   "preview_source_js": [
+    "assets-03.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": [
+     "hud-icon:gold_coin"
+    ]
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/essence_gem.webp",
+   "runtime_id": "hud-icon:essence_gem",
+   "sha256": "33c6f2f2d45d811f9fc402476f1f91bedda916231f74e96d4adaed95978db8e0",
+   "bytes": 6862,
+   "width": 72,
+   "height": 72,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-3.js",
+   "preview_source_js": [
+    "assets-05.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": [
+     "hud-icon:essence_gem"
+    ]
+   },
+   "status": "RUNTIME_ORIGINAL_BYTE_IDENTICAL_IN_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/filter_weapon.webp",
+   "runtime_id": "hud-icon:filter_weapon",
+   "sha256": "33e2ecc188bd76abaa99426cc5d62385e220c86e9ca4c079bd200f1b4d890a4f",
+   "bytes": 18768,
+   "width": 144,
+   "height": 144,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-4.js",
+   "preview_source_js": [
+    "assets-06.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/filter_helmet.webp",
+   "runtime_id": "hud-icon:filter_helmet",
+   "sha256": "a0094a67ad670aa7a009e2fc11a8081ec0abc6e03240a783d63a114c4a187f3b",
+   "bytes": 22828,
+   "width": 144,
+   "height": 144,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-3.js",
+   "preview_source_js": [
+    "assets-06.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/filter_armor.webp",
+   "runtime_id": "hud-icon:filter_armor",
+   "sha256": "dffc4a8ec53f9589f37804e9828d6e495b1d3ed0de6bd10d2a7dbcb7ae8cd403",
+   "bytes": 28048,
+   "width": 144,
+   "height": 144,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-3.js",
+   "preview_source_js": [
+    "assets-06.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/filter_boots.webp",
+   "runtime_id": "hud-icon:filter_boots",
+   "sha256": "b8a55aca503194062b4ce5b541bf1a18291b15a9e90d3b1252e94c3673630a0b",
+   "bytes": 22434,
+   "width": 144,
+   "height": 144,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-3.js",
+   "preview_source_js": [
+    "assets-06.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/filter_ring.webp",
+   "runtime_id": "hud-icon:filter_ring",
+   "sha256": "aec0aeee22a9a6f11cac77be1b50814a9642b58bb841bb2ee4e4d1e7f7f3cd9f",
+   "bytes": 28426,
+   "width": 144,
+   "height": 144,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-4.js",
+   "preview_source_js": [
+    "assets-06.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  },
+  {
+   "approved_path": "hud-icon/filter_necklace.webp",
+   "runtime_id": "hud-icon:filter_necklace",
+   "sha256": "132e2e13da4ba8ea4c48b47ba821ffe4d7162894595cc9f150325d86a5d0ebfd",
+   "bytes": 21404,
+   "width": 144,
+   "height": 144,
+   "format": "webp",
+   "pixel_mode": "RGBA",
+   "original_pack": "core-3.js",
+   "preview_source_js": [
+    "assets-06.js"
+   ],
+   "reference_sha256_match": true,
+   "runtime_evidence": {
+    "assets_file_same_sha256": [],
+    "runtime_b_pack_key_same_sha256": []
+   },
+   "status": "RUNTIME_LITE_ID_OUTSIDE_45FILE_SNAPSHOT"
+  }
+ ],
+ "promotion_art": {
+  "manifest_path": "docs/development-plan/references/ui-redesign-v1/promotion-art/manifest.json",
+  "manifest_status": "DESIGN_PROPOSAL_PENDING_APPROVAL",
+  "actual_files_at_468b2222": 8,
+  "items": [
+   {
+    "file": "archer-stage1.webp",
+    "runtime_id": "archer-stage1",
+    "manifest": {
+     "width": 288,
+     "height": 366,
+     "bytes": 37326,
+     "sha256": "229001e4572a3e32dec256ec5fcfef11b5261ccb4636b3d9bee5d1583c3a749b"
+    },
+    "actual_at_468b2222": {
+     "width": 358,
+     "height": 426,
+     "bytes": 62710,
+     "sha256": "7ade9f57b53080ba7dad066a4154739da8c87e599c936ac5d1f0ef498d4369eb"
+    },
+    "mismatch": true,
+    "status": "HOLD_MISMATCH"
+   },
+   {
+    "file": "archer-stage2.webp",
+    "runtime_id": "archer-stage2",
+    "manifest": {
+     "width": 282,
+     "height": 394,
+     "bytes": 48296,
+     "sha256": "860f76fcf37c258807bd50d544ee2f17a53847600b0e50f54fbf39b95a6876d6"
+    },
+    "actual_at_468b2222": {
+     "width": 412,
+     "height": 426,
+     "bytes": 87418,
+     "sha256": "22c3ed8424e68384973b586829f667220d618a4e65a811d30f2a9b3206029a85"
+    },
+    "mismatch": true,
+    "status": "HOLD_MISMATCH"
+   },
+   {
+    "file": "guardian-stage1.webp",
+    "runtime_id": "guardian-stage1",
+    "manifest": {
+     "width": 288,
+     "height": 359,
+     "bytes": 39514,
+     "sha256": "d101778cb3a0c23badb5043e3463c2085ac9af0b250e1bbf5c2aabc0343df775"
+    },
+    "actual_at_468b2222": {
+     "width": 400,
+     "height": 426,
+     "bytes": 67414,
+     "sha256": "8498301538a1c57d9e59b8405c0000251515a07c04577a0a9486e9b8e0b9a13c"
+    },
+    "mismatch": true,
+    "status": "HOLD_MISMATCH"
+   },
+   {
+    "file": "guardian-stage2.webp",
+    "runtime_id": "guardian-stage2",
+    "manifest": {
+     "width": 288,
+     "height": 394,
+     "bytes": 47108,
+     "sha256": "d3f17107c5dd66ce382a38a1e6fc499e17b70a617c71665f94d190449462b5db"
+    },
+    "actual_at_468b2222": {
+     "width": 477,
+     "height": 426,
+     "bytes": 85160,
+     "sha256": "6810f5a64d031a3cc030c34c3d4ecb12c9d8014014a1fad9d21e3792ba77a563"
+    },
+    "mismatch": true,
+    "status": "HOLD_MISMATCH"
+   },
+   {
+    "file": "knight-stage1.webp",
+    "runtime_id": "knight-stage1",
+    "manifest": {
+     "width": 288,
+     "height": 366,
+     "bytes": 39682,
+     "sha256": "73885008241c3cb2a4e1346e99ae27e9ab1327fa26a1d7fd7296d9a6b698a307"
+    },
+    "actual_at_468b2222": {
+     "width": 446,
+     "height": 426,
+     "bytes": 69104,
+     "sha256": "103b9d5bc9d9ab24c50295015b76322723127340ffa941f20c6a914f4742f08a"
+    },
+    "mismatch": true,
+    "status": "HOLD_MISMATCH"
+   },
+   {
+    "file": "knight-stage2.webp",
+    "runtime_id": "knight-stage2",
+    "manifest": {
+     "width": 282,
+     "height": 394,
+     "bytes": 44094,
+     "sha256": "3b650faf64d7a4bef5547517cc524105144c37edf2307638c28f47ae57c51ca5"
+    },
+    "actual_at_468b2222": {
+     "width": 439,
+     "height": 426,
+     "bytes": 74200,
+     "sha256": "a3bad524040bfdc8e603187a85df25269f1af747f5f5e4e767e375a0e5a59f8f"
+    },
+    "mismatch": true,
+    "status": "HOLD_MISMATCH"
+   },
+   {
+    "file": "mage-stage1.webp",
+    "runtime_id": "mage-stage1",
+    "manifest": {
+     "width": 288,
+     "height": 374,
+     "bytes": 47220,
+     "sha256": "8202fd24e43cd60561df38c07905bd57084a860d53140dbc24a4c527103389e3"
+    },
+    "actual_at_468b2222": {
+     "width": 405,
+     "height": 426,
+     "bytes": 78836,
+     "sha256": "c454e775110da8b78e6bdd29dc224e420cdda63e20fcfaadd00abf79eac749a3"
+    },
+    "mismatch": true,
+    "status": "HOLD_MISMATCH"
+   },
+   {
+    "file": "mage-stage2.webp",
+    "runtime_id": "mage-stage2",
+    "manifest": {
+     "width": 276,
+     "height": 394,
+     "bytes": 53702,
+     "sha256": "2e8b3f23bfd1eebf3314d94544dd6b0be4b37c69112e362276995000759db6a0"
+    },
+    "actual_at_468b2222": {
+     "width": 402,
+     "height": 426,
+     "bytes": 85246,
+     "sha256": "ea082ce73552fc1261fb88fc2d6c58d1b609b8a3ab299e9ff1706d2b3c999fef"
+    },
+    "mismatch": true,
+    "status": "HOLD_MISMATCH"
+   }
+  ],
+  "verdict": "HOLD_MISMATCH",
+  "note": "manifest.json 의 8종(치수·bytes·sha256)이 468b2222 실파일과 8/8 불일치한다. 어느 쪽이 원본인지 확정 전까지 사용 금지(HOLD), 구현에서 참조하지 않는다."
+ }
+}

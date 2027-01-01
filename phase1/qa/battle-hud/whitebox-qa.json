@@ -1,0 +1,101 @@
+{
+ "duringCoreDelay": {
+  "btn": "다시 시도",
+  "disabled": false,
+  "essential": 20,
+  "realArt": 20,
+  "visiblePlaceholder": 0,
+  "whiteSrc": 0
+ },
+ "atReady": {
+  "btn": "모험 시작",
+  "disabled": false,
+  "essential": 20,
+  "realArt": 20,
+  "visiblePlaceholder": 0,
+  "whiteSrc": 0
+ },
+ "entryFrames": [
+  {
+   "btn": "로딩 중… 0%",
+   "disabled": true,
+   "essential": 18,
+   "realArt": 0,
+   "visiblePlaceholder": 1,
+   "whiteSrc": 0
+  },
+  {
+   "btn": "로딩 중… 0%",
+   "disabled": true,
+   "essential": 20,
+   "realArt": 0,
+   "visiblePlaceholder": 1,
+   "whiteSrc": 0
+  },
+  {
+   "btn": "모험 시작",
+   "disabled": false,
+   "essential": 20,
+   "realArt": 20,
+   "visiblePlaceholder": 0,
+   "whiteSrc": 0
+  },
+  {
+   "btn": "모험 시작",
+   "disabled": false,
+   "essential": 20,
+   "realArt": 20,
+   "visiblePlaceholder": 0,
+   "whiteSrc": 0
+  },
+  {
+   "btn": "모험 시작",
+   "disabled": false,
+   "essential": 20,
+   "realArt": 20,
+   "visiblePlaceholder": 0,
+   "whiteSrc": 0
+  },
+  {
+   "btn": "모험 시작",
+   "disabled": false,
+   "essential": 20,
+   "realArt": 20,
+   "visiblePlaceholder": 0,
+   "whiteSrc": 0
+  },
+  {
+   "btn": "모험 시작",
+   "disabled": false,
+   "essential": 20,
+   "realArt": 20,
+   "visiblePlaceholder": 0,
+   "whiteSrc": 0
+  },
+  {
+   "btn": "모험 시작",
+   "disabled": false,
+   "essential": 20,
+   "realArt": 20,
+   "visiblePlaceholder": 0,
+   "whiteSrc": 0
+  },
+  {
+   "btn": "모험 시작",
+   "disabled": false,
+   "essential": 20,
+   "realArt": 20,
+   "visiblePlaceholder": 0,
+   "whiteSrc": 0
+  },
+  {
+   "btn": "모험 시작",
+   "disabled": false,
+   "essential": 20,
+   "realArt": 20,
+   "visiblePlaceholder": 0,
+   "whiteSrc": 0
+  }
+ ],
+ "pageErrors": []
+}

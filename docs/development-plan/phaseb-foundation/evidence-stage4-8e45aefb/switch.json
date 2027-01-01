@@ -1,0 +1,1078 @@
+{
+ "390x844": {
+  "steps": [
+   {
+    "step": "character(open)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "jobs",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open jobs-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "직업 변경",
+       "hit": true,
+       "touch": true,
+       "disabled": true
+      },
+      {
+       "text": "1차 전직",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(from jobs)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "skills",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open skill-modal draft-passive-clip",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "추천 스킬 빌드",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "초기화",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "강화",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "bag",
+    "s": {
+     "title": "가방",
+     "modalCls": "modal open bag-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "자동 장착",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "잉여 일괄 분해",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "세트 자세히",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(from bag)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "dialog(skill reset confirm)",
+    "s": {
+     "title": "스킬 초기화 확인",
+     "modalCls": "modal open modal-dialog",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": true,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(after dialog)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "bag(after closing character modal)",
+    "s": {
+     "title": "가방",
+     "modalCls": "modal open bag-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "자동 장착",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "잉여 일괄 분해",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "세트 자세히",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   }
+  ],
+  "console_errors": []
+ },
+ "320x568": {
+  "steps": [
+   {
+    "step": "character(open)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "jobs",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open jobs-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "직업 변경",
+       "hit": true,
+       "touch": true,
+       "disabled": true
+      },
+      {
+       "text": "1차 전직",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(from jobs)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "skills",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open skill-modal draft-passive-clip",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "추천 스킬 빌드",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "초기화",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "강화",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "bag",
+    "s": {
+     "title": "가방",
+     "modalCls": "modal open bag-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "자동 장착",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "잉여 일괄 분해",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "세트 자세히",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(from bag)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "dialog(skill reset confirm)",
+    "s": {
+     "title": "스킬 초기화 확인",
+     "modalCls": "modal open modal-dialog",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": true,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(after dialog)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "bag(after closing character modal)",
+    "s": {
+     "title": "가방",
+     "modalCls": "modal open bag-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "자동 장착",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "잉여 일괄 분해",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "세트 자세히",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   }
+  ],
+  "console_errors": []
+ },
+ "360x674": {
+  "steps": [
+   {
+    "step": "character(open)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "jobs",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open jobs-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "직업 변경",
+       "hit": true,
+       "touch": true,
+       "disabled": true
+      },
+      {
+       "text": "1차 전직",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(from jobs)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "skills",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open skill-modal draft-passive-clip",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "추천 스킬 빌드",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "초기화",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "강화",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "bag",
+    "s": {
+     "title": "가방",
+     "modalCls": "modal open bag-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "자동 장착",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "잉여 일괄 분해",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "세트 자세히",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(from bag)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "dialog(skill reset confirm)",
+    "s": {
+     "title": "스킬 초기화 확인",
+     "modalCls": "modal open modal-dialog",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": true,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(after dialog)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "bag(after closing character modal)",
+    "s": {
+     "title": "가방",
+     "modalCls": "modal open bag-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "자동 장착",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "잉여 일괄 분해",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "세트 자세히",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   }
+  ],
+  "console_errors": []
+ },
+ "844x390": {
+  "steps": [
+   {
+    "step": "character(open)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "jobs",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open jobs-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "직업 변경",
+       "hit": true,
+       "touch": true,
+       "disabled": true
+      },
+      {
+       "text": "1차 전직",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(from jobs)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "skills",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open skill-modal draft-passive-clip",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "추천 스킬 빌드",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "초기화",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "강화",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "bag",
+    "s": {
+     "title": "가방",
+     "modalCls": "modal open bag-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "자동 장착",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "잉여 일괄 분해",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "세트 자세히",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(from bag)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "dialog(skill reset confirm)",
+    "s": {
+     "title": "스킬 초기화 확인",
+     "modalCls": "modal open modal-dialog",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": true,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   },
+   {
+    "step": "character(after dialog)",
+    "s": {
+     "title": "토미 · 검사",
+     "modalCls": "modal open character-modal draft-character draft-outside",
+     "footInDom": false,
+     "footInModal": false,
+     "footConnected": false,
+     "footParent": null,
+     "footPrevSibling": null,
+     "footHidden": null,
+     "footVisible": false,
+     "footBtns": [],
+     "modalFootQuery": false,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody"
+     ]
+    }
+   },
+   {
+    "step": "bag(after closing character modal)",
+    "s": {
+     "title": "가방",
+     "modalCls": "modal open bag-modal",
+     "footInDom": true,
+     "footInModal": true,
+     "footConnected": true,
+     "footParent": "modal",
+     "footPrevSibling": "modalBody",
+     "footHidden": false,
+     "footVisible": true,
+     "footBtns": [
+      {
+       "text": "자동 장착",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "잉여 일괄 분해",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      },
+      {
+       "text": "세트 자세히",
+       "hit": true,
+       "touch": true,
+       "disabled": false
+      }
+     ],
+     "modalFootQuery": true,
+     "modalOpen": true,
+     "order": [
+      "modalHead",
+      "modalBody",
+      "modalFoot"
+     ]
+    }
+   }
+  ],
+  "console_errors": []
+ }
+}

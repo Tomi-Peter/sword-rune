@@ -1,0 +1,413 @@
+{
+ "after": {
+  "1-enter": {
+   "dom": {
+    "skill-basic": {
+     "img": true,
+     "cls": "skillPng b-loaded",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      520,
+      44,
+      44
+     ]
+    },
+    "skill-whirl": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      570,
+      44,
+      44
+     ]
+    },
+    "skill-heavy": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      620,
+      44,
+      44
+     ]
+    },
+    "skill-heal": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      670,
+      44,
+      44
+     ]
+    },
+    "potionBtn": {
+     "img": true,
+     "cls": "b-loaded",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      720,
+      44,
+      44
+     ]
+    }
+   },
+   "px": {
+    "skill-basic": {
+     "blue": 25,
+     "red": 0,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-1-enter-skill-basic.png"
+    },
+    "skill-whirl": {
+     "blue": 0,
+     "red": 5,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-1-enter-skill-whirl.png"
+    },
+    "skill-heavy": {
+     "blue": 75,
+     "red": 0,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-1-enter-skill-heavy.png"
+    },
+    "skill-heal": {
+     "blue": 0,
+     "red": 1,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-1-enter-skill-heal.png"
+    },
+    "potionBtn": {
+     "blue": 0,
+     "red": 59,
+     "dark": 1,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-1-enter-potionBtn.png"
+    }
+   }
+  },
+  "2-potion-used": {
+   "dom": {
+    "skill-basic": {
+     "img": true,
+     "cls": "skillPng b-loaded",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      520,
+      44,
+      44
+     ]
+    },
+    "skill-whirl": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      570,
+      44,
+      44
+     ]
+    },
+    "skill-heavy": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      620,
+      44,
+      44
+     ]
+    },
+    "skill-heal": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      670,
+      44,
+      44
+     ]
+    },
+    "potionBtn": {
+     "img": true,
+     "cls": "b-loaded",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      720,
+      44,
+      44
+     ]
+    }
+   },
+   "px": {
+    "skill-basic": {
+     "blue": 25,
+     "red": 0,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-2-potion-used-skill-basic.png"
+    },
+    "skill-whirl": {
+     "blue": 0,
+     "red": 5,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-2-potion-used-skill-whirl.png"
+    },
+    "skill-heavy": {
+     "blue": 75,
+     "red": 0,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-2-potion-used-skill-heavy.png"
+    },
+    "skill-heal": {
+     "blue": 0,
+     "red": 1,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-2-potion-used-skill-heal.png"
+    },
+    "potionBtn": {
+     "blue": 0,
+     "red": 59,
+     "dark": 1,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-2-potion-used-potionBtn.png"
+    }
+   },
+   "pot_before": 4,
+   "pot_after": 3,
+   "hp": 266
+  },
+  "3-reenter": {
+   "dom": {
+    "skill-basic": {
+     "img": true,
+     "cls": "skillPng b-loaded",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      520,
+      44,
+      44
+     ]
+    },
+    "skill-whirl": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      570,
+      44,
+      44
+     ]
+    },
+    "skill-heavy": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      620,
+      44,
+      44
+     ]
+    },
+    "skill-heal": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      670,
+      44,
+      44
+     ]
+    },
+    "potionBtn": {
+     "img": true,
+     "cls": "b-loaded",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      720,
+      44,
+      44
+     ]
+    }
+   },
+   "px": {
+    "skill-basic": {
+     "blue": 25,
+     "red": 0,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-3-reenter-skill-basic.png"
+    },
+    "skill-whirl": {
+     "blue": 0,
+     "red": 5,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-3-reenter-skill-whirl.png"
+    },
+    "skill-heavy": {
+     "blue": 75,
+     "red": 0,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-3-reenter-skill-heavy.png"
+    },
+    "skill-heal": {
+     "blue": 0,
+     "red": 1,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-3-reenter-skill-heal.png"
+    },
+    "potionBtn": {
+     "blue": 0,
+     "red": 59,
+     "dark": 1,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-3-reenter-potionBtn.png"
+    }
+   },
+   "wonBattle": true,
+   "inBattleAfterReenter": true
+  },
+  "4-rebuilt": {
+   "dom": {
+    "skill-basic": {
+     "img": true,
+     "cls": "skillPng b-loaded",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      520,
+      44,
+      44
+     ]
+    },
+    "skill-whirl": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      570,
+      44,
+      44
+     ]
+    },
+    "skill-heavy": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      620,
+      44,
+      44
+     ]
+    },
+    "skill-heal": {
+     "img": true,
+     "cls": "skillPng",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      670,
+      44,
+      44
+     ]
+    },
+    "potionBtn": {
+     "img": true,
+     "cls": "b-loaded",
+     "op": "1",
+     "natW": 192,
+     "rect": [
+      337,
+      720,
+      44,
+      44
+     ]
+    }
+   },
+   "px": {
+    "skill-basic": {
+     "blue": 25,
+     "red": 0,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-4-rebuilt-skill-basic.png"
+    },
+    "skill-whirl": {
+     "blue": 0,
+     "red": 5,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-4-rebuilt-skill-whirl.png"
+    },
+    "skill-heavy": {
+     "blue": 75,
+     "red": 0,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-4-rebuilt-skill-heavy.png"
+    },
+    "skill-heal": {
+     "blue": 0,
+     "red": 1,
+     "dark": 0,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-4-rebuilt-skill-heal.png"
+    },
+    "potionBtn": {
+     "blue": 0,
+     "red": 59,
+     "dark": 1,
+     "total": 396,
+     "crop": "/workspace/.local/sr-hold2/icons_cycle/crop-after-4-rebuilt-potionBtn.png"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "land": {
+  "field": {
+   "hero": [
+    373,
+    1026
+   ],
+   "inBattle": false
+  },
+  "battleEnd": {
+   "inBattle": false,
+   "modal": true,
+   "modalTitle": "보스 격파!"
+  },
+  "ended": true,
+  "errs": 0
+ },
+ "port": {
+  "battle": {
+   "inBattle": true,
+   "hp": 303,
+   "potion": 3
+  },
+  "used": {
+   "#skill-whirl": 1,
+   "#skill-heavy": "ERR:Page.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting f",
+   "#skill-basic": 2,
+   "#potionBtn": 1,
+   "#skill-heal": 1
+  },
+  "errs": 0
+ }
+}

@@ -1,0 +1,1572 @@
+{
+ "viewport": "320x568",
+ "states": {
+  "character": {
+   "modalCls": "modal open character-modal",
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "b": 496,
+    "r": 313
+   },
+   "body": {
+    "x": 15,
+    "y": 150,
+    "w": 290,
+    "h": 287,
+    "b": 437,
+    "r": 305
+   },
+   "bodyScroll": {
+    "sh": 562,
+    "ch": 287
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "b": 488,
+    "r": 305
+   },
+   "sections": [
+    [
+     "tabs",
+     {
+      "x": 16,
+      "y": 150,
+      "w": 288,
+      "h": 44,
+      "b": 194,
+      "r": 304
+     }
+    ],
+    [
+     "paperdoll",
+     {
+      "x": 16,
+      "y": 197,
+      "w": 288,
+      "h": 143,
+      "b": 340,
+      "r": 304
+     }
+    ],
+    [
+     "summary",
+     {
+      "x": 16,
+      "y": 343,
+      "w": 288,
+      "h": 102.6,
+      "b": 445.6,
+      "r": 304
+     }
+    ],
+    [
+     "growth",
+     {
+      "x": 16,
+      "y": 452.6,
+      "w": 288,
+      "h": 259,
+      "b": 711.6,
+      "r": 304
+     }
+    ]
+   ],
+   "overlaps": [],
+   "clipped": [],
+   "overX": [],
+   "smallTargets": [],
+   "smallCount": 0,
+   "btnCount": 15,
+   "imgCount": 8,
+   "brokenImgs": [],
+   "mh": [
+    {
+     "t": "modalHea",
+     "r": {
+      "x": 25,
+      "y": 113.5,
+      "w": 23,
+      "h": 23,
+      "b": 136.5,
+      "r": 48
+     }
+    },
+    {
+     "t": "토미 · 검사",
+     "r": {
+      "x": 54,
+      "y": 115,
+      "w": 195,
+      "h": 20,
+      "b": 135,
+      "r": 249
+     }
+    },
+    {
+     "t": "×",
+     "r": {
+      "x": 255,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "b": 147,
+      "r": 299
+     }
+    }
+   ],
+   "mhOverlap": [],
+   "reach": {
+    "last": "growth-section",
+    "lastBottom": 436.6,
+    "footTop": 440,
+    "ok": true
+   },
+   "jobsReach": null,
+   "tabStyle": {
+    "border": "0px",
+    "shadow": "none",
+    "outline": "none",
+    "before": "\"\"",
+    "after": "none"
+   },
+   "docW": 320,
+   "winW": 320,
+   "toast": null
+  },
+  "jobs": {
+   "modalCls": "modal open jobs-modal",
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "b": 496,
+    "r": 313
+   },
+   "body": {
+    "x": 15,
+    "y": 150,
+    "w": 290,
+    "h": 287,
+    "b": 437,
+    "r": 305
+   },
+   "bodyScroll": {
+    "sh": 287,
+    "ch": 287
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "b": 488,
+    "r": 305
+   },
+   "sections": [
+    [
+     "tabs",
+     {
+      "x": 16,
+      "y": 150,
+      "w": 288,
+      "h": 44,
+      "b": 194,
+      "r": 304
+     }
+    ],
+    [
+     "jobPicker",
+     {
+      "x": 16,
+      "y": 197,
+      "w": 288,
+      "h": 44,
+      "b": 241,
+      "r": 304
+     }
+    ],
+    [
+     "jobsContent",
+     {
+      "x": 16,
+      "y": 244,
+      "w": 288,
+      "h": 193,
+      "b": 437,
+      "r": 304
+     }
+    ]
+   ],
+   "overlaps": [],
+   "clipped": [],
+   "overX": [],
+   "smallTargets": [],
+   "smallCount": 0,
+   "btnCount": 17,
+   "imgCount": 9,
+   "brokenImgs": [],
+   "mh": [
+    {
+     "t": "modalHea",
+     "r": {
+      "x": 25,
+      "y": 113.5,
+      "w": 23,
+      "h": 23,
+      "b": 136.5,
+      "r": 48
+     }
+    },
+    {
+     "t": "토미 · 검사",
+     "r": {
+      "x": 54,
+      "y": 115,
+      "w": 195,
+      "h": 20,
+      "b": 135,
+      "r": 249
+     }
+    },
+    {
+     "t": "×",
+     "r": {
+      "x": 255,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "b": 147,
+      "r": 299
+     }
+    }
+   ],
+   "mhOverlap": [],
+   "reach": null,
+   "jobsReach": {
+    "last": "btn auto-build",
+    "lastBottom": 437.4,
+    "jcBottom": 437,
+    "ok": true
+   },
+   "tabStyle": {
+    "border": "0px",
+    "shadow": "none",
+    "outline": "none",
+    "before": "\"\"",
+    "after": "none"
+   },
+   "docW": 320,
+   "winW": 320,
+   "toast": null
+  },
+  "jobs_stage2": {
+   "modalCls": "modal open jobs-modal",
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "b": 496,
+    "r": 313
+   },
+   "body": {
+    "x": 15,
+    "y": 150,
+    "w": 290,
+    "h": 287,
+    "b": 437,
+    "r": 305
+   },
+   "bodyScroll": {
+    "sh": 287,
+    "ch": 287
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "b": 488,
+    "r": 305
+   },
+   "sections": [
+    [
+     "tabs",
+     {
+      "x": 16,
+      "y": 150,
+      "w": 288,
+      "h": 44,
+      "b": 194,
+      "r": 304
+     }
+    ],
+    [
+     "jobPicker",
+     {
+      "x": 16,
+      "y": 197,
+      "w": 288,
+      "h": 44,
+      "b": 241,
+      "r": 304
+     }
+    ],
+    [
+     "jobsContent",
+     {
+      "x": 16,
+      "y": 244,
+      "w": 288,
+      "h": 193,
+      "b": 437,
+      "r": 304
+     }
+    ]
+   ],
+   "overlaps": [],
+   "clipped": [],
+   "overX": [],
+   "smallTargets": [],
+   "smallCount": 0,
+   "btnCount": 17,
+   "imgCount": 9,
+   "brokenImgs": [],
+   "mh": [
+    {
+     "t": "modalHea",
+     "r": {
+      "x": 25,
+      "y": 113.5,
+      "w": 23,
+      "h": 23,
+      "b": 136.5,
+      "r": 48
+     }
+    },
+    {
+     "t": "토미 · 검사",
+     "r": {
+      "x": 54,
+      "y": 115,
+      "w": 195,
+      "h": 20,
+      "b": 135,
+      "r": 249
+     }
+    },
+    {
+     "t": "×",
+     "r": {
+      "x": 255,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "b": 147,
+      "r": 299
+     }
+    }
+   ],
+   "mhOverlap": [],
+   "reach": null,
+   "jobsReach": {
+    "last": "btn auto-build",
+    "lastBottom": 437.4,
+    "jcBottom": 437,
+    "ok": true
+   },
+   "tabStyle": {
+    "border": "0px",
+    "shadow": "none",
+    "outline": "none",
+    "before": "\"\"",
+    "after": "none"
+   },
+   "docW": 320,
+   "winW": 320,
+   "toast": null
+  },
+  "jobs_mage": {
+   "modalCls": "modal open jobs-modal",
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "b": 496,
+    "r": 313
+   },
+   "body": {
+    "x": 15,
+    "y": 150,
+    "w": 290,
+    "h": 287,
+    "b": 437,
+    "r": 305
+   },
+   "bodyScroll": {
+    "sh": 287,
+    "ch": 287
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "b": 488,
+    "r": 305
+   },
+   "sections": [
+    [
+     "tabs",
+     {
+      "x": 16,
+      "y": 150,
+      "w": 288,
+      "h": 44,
+      "b": 194,
+      "r": 304
+     }
+    ],
+    [
+     "jobPicker",
+     {
+      "x": 16,
+      "y": 197,
+      "w": 288,
+      "h": 44,
+      "b": 241,
+      "r": 304
+     }
+    ],
+    [
+     "jobsContent",
+     {
+      "x": 16,
+      "y": 244,
+      "w": 288,
+      "h": 193,
+      "b": 437,
+      "r": 304
+     }
+    ]
+   ],
+   "overlaps": [],
+   "clipped": [],
+   "overX": [],
+   "smallTargets": [],
+   "smallCount": 0,
+   "btnCount": 17,
+   "imgCount": 9,
+   "brokenImgs": [],
+   "mh": [
+    {
+     "t": "modalHea",
+     "r": {
+      "x": 25,
+      "y": 113.5,
+      "w": 23,
+      "h": 23,
+      "b": 136.5,
+      "r": 48
+     }
+    },
+    {
+     "t": "토미 · 검사",
+     "r": {
+      "x": 54,
+      "y": 115,
+      "w": 195,
+      "h": 20,
+      "b": 135,
+      "r": 249
+     }
+    },
+    {
+     "t": "×",
+     "r": {
+      "x": 255,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "b": 147,
+      "r": 299
+     }
+    }
+   ],
+   "mhOverlap": [],
+   "reach": null,
+   "jobsReach": {
+    "last": "btn auto-build",
+    "lastBottom": 437.4,
+    "jcBottom": 437,
+    "ok": true
+   },
+   "tabStyle": {
+    "border": "0px",
+    "shadow": "none",
+    "outline": "none",
+    "before": "\"\"",
+    "after": "none"
+   },
+   "docW": 320,
+   "winW": 320,
+   "toast": null
+  },
+  "build": {
+   "modalCls": "modal open jobs-modal",
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "b": 496,
+    "r": 313
+   },
+   "body": {
+    "x": 15,
+    "y": 150,
+    "w": 290,
+    "h": 287,
+    "b": 437,
+    "r": 305
+   },
+   "bodyScroll": {
+    "sh": 287,
+    "ch": 287
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "b": 488,
+    "r": 305
+   },
+   "sections": [
+    [
+     "tabs",
+     {
+      "x": 16,
+      "y": 150,
+      "w": 288,
+      "h": 44,
+      "b": 194,
+      "r": 304
+     }
+    ],
+    [
+     "jobPicker",
+     {
+      "x": 16,
+      "y": 197,
+      "w": 288,
+      "h": 44,
+      "b": 241,
+      "r": 304
+     }
+    ],
+    [
+     "jobsContent",
+     {
+      "x": 16,
+      "y": 244,
+      "w": 288,
+      "h": 193,
+      "b": 437,
+      "r": 304
+     }
+    ]
+   ],
+   "overlaps": [],
+   "clipped": [],
+   "overX": [],
+   "smallTargets": [],
+   "smallCount": 0,
+   "btnCount": 23,
+   "imgCount": 12,
+   "brokenImgs": [],
+   "mh": [
+    {
+     "t": "modalHea",
+     "r": {
+      "x": 25,
+      "y": 113.5,
+      "w": 23,
+      "h": 23,
+      "b": 136.5,
+      "r": 48
+     }
+    },
+    {
+     "t": "토미 · 검사",
+     "r": {
+      "x": 54,
+      "y": 115,
+      "w": 195,
+      "h": 20,
+      "b": 135,
+      "r": 249
+     }
+    },
+    {
+     "t": "×",
+     "r": {
+      "x": 255,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "b": 147,
+      "r": 299
+     }
+    }
+   ],
+   "mhOverlap": [],
+   "reach": null,
+   "jobsReach": {
+    "last": "btn auto-build",
+    "lastBottom": 437.4,
+    "jcBottom": 437,
+    "ok": true
+   },
+   "tabStyle": {
+    "border": "0px",
+    "shadow": "none",
+    "outline": "none",
+    "before": "\"\"",
+    "after": "none"
+   },
+   "docW": 320,
+   "winW": 320,
+   "toast": null
+  },
+  "build_single": {
+   "modalCls": "modal open jobs-modal",
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "b": 496,
+    "r": 313
+   },
+   "body": {
+    "x": 15,
+    "y": 150,
+    "w": 290,
+    "h": 287,
+    "b": 437,
+    "r": 305
+   },
+   "bodyScroll": {
+    "sh": 287,
+    "ch": 287
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "b": 488,
+    "r": 305
+   },
+   "sections": [
+    [
+     "tabs",
+     {
+      "x": 16,
+      "y": 150,
+      "w": 288,
+      "h": 44,
+      "b": 194,
+      "r": 304
+     }
+    ],
+    [
+     "jobPicker",
+     {
+      "x": 16,
+      "y": 197,
+      "w": 288,
+      "h": 44,
+      "b": 241,
+      "r": 304
+     }
+    ],
+    [
+     "jobsContent",
+     {
+      "x": 16,
+      "y": 244,
+      "w": 288,
+      "h": 193,
+      "b": 437,
+      "r": 304
+     }
+    ]
+   ],
+   "overlaps": [],
+   "clipped": [],
+   "overX": [],
+   "smallTargets": [],
+   "smallCount": 0,
+   "btnCount": 23,
+   "imgCount": 12,
+   "brokenImgs": [],
+   "mh": [
+    {
+     "t": "modalHea",
+     "r": {
+      "x": 25,
+      "y": 113.5,
+      "w": 23,
+      "h": 23,
+      "b": 136.5,
+      "r": 48
+     }
+    },
+    {
+     "t": "토미 · 검사",
+     "r": {
+      "x": 54,
+      "y": 115,
+      "w": 195,
+      "h": 20,
+      "b": 135,
+      "r": 249
+     }
+    },
+    {
+     "t": "×",
+     "r": {
+      "x": 255,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "b": 147,
+      "r": 299
+     }
+    }
+   ],
+   "mhOverlap": [],
+   "reach": null,
+   "jobsReach": {
+    "last": "btn auto-build",
+    "lastBottom": 437.4,
+    "jcBottom": 437,
+    "ok": true
+   },
+   "tabStyle": {
+    "border": "0px",
+    "shadow": "none",
+    "outline": "none",
+    "before": "\"\"",
+    "after": "none"
+   },
+   "docW": 320,
+   "winW": 320,
+   "toast": null
+  },
+  "skills": {
+   "modalCls": "modal open skill-modal",
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "b": 496,
+    "r": 313
+   },
+   "body": {
+    "x": 15,
+    "y": 150,
+    "w": 290,
+    "h": 287,
+    "b": 437,
+    "r": 305
+   },
+   "bodyScroll": {
+    "sh": 287,
+    "ch": 287
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "b": 488,
+    "r": 305
+   },
+   "sections": [
+    [
+     "tabs",
+     {
+      "x": 16,
+      "y": 150,
+      "w": 288,
+      "h": 44,
+      "b": 194,
+      "r": 304
+     }
+    ],
+    [
+     "tree",
+     {
+      "x": 16,
+      "y": 197,
+      "w": 288,
+      "h": 193,
+      "b": 390,
+      "r": 304
+     }
+    ],
+    [
+     "skillInfo",
+     {
+      "x": 16,
+      "y": 393,
+      "w": 288,
+      "h": 44,
+      "b": 437,
+      "r": 304
+     }
+    ]
+   ],
+   "overlaps": [],
+   "clipped": [],
+   "overX": [],
+   "smallTargets": [],
+   "smallCount": 0,
+   "btnCount": 39,
+   "imgCount": 21,
+   "brokenImgs": [],
+   "mh": [
+    {
+     "t": "modalHea",
+     "r": {
+      "x": 25,
+      "y": 113.5,
+      "w": 23,
+      "h": 23,
+      "b": 136.5,
+      "r": 48
+     }
+    },
+    {
+     "t": "토미 · 검사",
+     "r": {
+      "x": 54,
+      "y": 115,
+      "w": 115,
+      "h": 20,
+      "b": 135,
+      "r": 169
+     }
+    },
+    {
+     "t": "SP 23교환 ",
+     "r": {
+      "x": 175,
+      "y": 103,
+      "w": 74,
+      "h": 44,
+      "b": 147,
+      "r": 249
+     }
+    },
+    {
+     "t": "×",
+     "r": {
+      "x": 255,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "b": 147,
+      "r": 299
+     }
+    }
+   ],
+   "mhOverlap": [],
+   "reach": null,
+   "jobsReach": null,
+   "tabStyle": {
+    "border": "0px",
+    "shadow": "none",
+    "outline": "none",
+    "before": "\"\"",
+    "after": "none"
+   },
+   "docW": 320,
+   "winW": 320,
+   "toast": null
+  },
+  "skills_dawn": {
+   "modalCls": "modal open skill-modal",
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "b": 496,
+    "r": 313
+   },
+   "body": {
+    "x": 15,
+    "y": 150,
+    "w": 290,
+    "h": 287,
+    "b": 437,
+    "r": 305
+   },
+   "bodyScroll": {
+    "sh": 287,
+    "ch": 287
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "b": 488,
+    "r": 305
+   },
+   "sections": [
+    [
+     "tabs",
+     {
+      "x": 16,
+      "y": 150,
+      "w": 288,
+      "h": 44,
+      "b": 194,
+      "r": 304
+     }
+    ],
+    [
+     "tree",
+     {
+      "x": 16,
+      "y": 197,
+      "w": 288,
+      "h": 193,
+      "b": 390,
+      "r": 304
+     }
+    ],
+    [
+     "skillInfo",
+     {
+      "x": 16,
+      "y": 393,
+      "w": 288,
+      "h": 44,
+      "b": 437,
+      "r": 304
+     }
+    ]
+   ],
+   "overlaps": [],
+   "clipped": [],
+   "overX": [],
+   "smallTargets": [],
+   "smallCount": 0,
+   "btnCount": 39,
+   "imgCount": 21,
+   "brokenImgs": [],
+   "mh": [
+    {
+     "t": "modalHea",
+     "r": {
+      "x": 25,
+      "y": 113.5,
+      "w": 23,
+      "h": 23,
+      "b": 136.5,
+      "r": 48
+     }
+    },
+    {
+     "t": "토미 · 검사",
+     "r": {
+      "x": 54,
+      "y": 115,
+      "w": 115,
+      "h": 20,
+      "b": 135,
+      "r": 169
+     }
+    },
+    {
+     "t": "SP 23교환 ",
+     "r": {
+      "x": 175,
+      "y": 103,
+      "w": 74,
+      "h": 44,
+      "b": 147,
+      "r": 249
+     }
+    },
+    {
+     "t": "×",
+     "r": {
+      "x": 255,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "b": 147,
+      "r": 299
+     }
+    }
+   ],
+   "mhOverlap": [],
+   "reach": null,
+   "jobsReach": null,
+   "tabStyle": {
+    "border": "0px",
+    "shadow": "none",
+    "outline": "none",
+    "before": "\"\"",
+    "after": "none"
+   },
+   "docW": 320,
+   "winW": 320,
+   "toast": null
+  },
+  "prereq_pop": {
+   "modalCls": "modal open skill-modal",
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "b": 496,
+    "r": 313
+   },
+   "body": {
+    "x": 15,
+    "y": 150,
+    "w": 290,
+    "h": 287,
+    "b": 437,
+    "r": 305
+   },
+   "bodyScroll": {
+    "sh": 287,
+    "ch": 287
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "b": 488,
+    "r": 305
+   },
+   "sections": [
+    [
+     "tabs",
+     {
+      "x": 16,
+      "y": 150,
+      "w": 288,
+      "h": 44,
+      "b": 194,
+      "r": 304
+     }
+    ],
+    [
+     "tree",
+     {
+      "x": 16,
+      "y": 197,
+      "w": 288,
+      "h": 193,
+      "b": 390,
+      "r": 304
+     }
+    ],
+    [
+     "skillInfo",
+     {
+      "x": 16,
+      "y": 393,
+      "w": 288,
+      "h": 44,
+      "b": 437,
+      "r": 304
+     }
+    ]
+   ],
+   "overlaps": [],
+   "clipped": [],
+   "overX": [],
+   "smallTargets": [],
+   "smallCount": 0,
+   "btnCount": 44,
+   "imgCount": 21,
+   "brokenImgs": [],
+   "mh": [
+    {
+     "t": "modalHea",
+     "r": {
+      "x": 25,
+      "y": 113.5,
+      "w": 23,
+      "h": 23,
+      "b": 136.5,
+      "r": 48
+     }
+    },
+    {
+     "t": "토미 · 검사",
+     "r": {
+      "x": 54,
+      "y": 115,
+      "w": 115,
+      "h": 20,
+      "b": 135,
+      "r": 169
+     }
+    },
+    {
+     "t": "SP 23교환 ",
+     "r": {
+      "x": 175,
+      "y": 103,
+      "w": 74,
+      "h": 44,
+      "b": 147,
+      "r": 249
+     }
+    },
+    {
+     "t": "×",
+     "r": {
+      "x": 255,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "b": 147,
+      "r": 299
+     }
+    }
+   ],
+   "mhOverlap": [],
+   "reach": null,
+   "jobsReach": null,
+   "tabStyle": {
+    "border": "0px",
+    "shadow": "none",
+    "outline": "none",
+    "before": "\"\"",
+    "after": "none"
+   },
+   "docW": 320,
+   "winW": 320,
+   "toast": null
+  },
+  "sp_pop": {
+   "modalCls": "modal open skill-modal",
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "b": 496,
+    "r": 313
+   },
+   "body": {
+    "x": 15,
+    "y": 150,
+    "w": 290,
+    "h": 287,
+    "b": 437,
+    "r": 305
+   },
+   "bodyScroll": {
+    "sh": 287,
+    "ch": 287
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "b": 488,
+    "r": 305
+   },
+   "sections": [
+    [
+     "tabs",
+     {
+      "x": 16,
+      "y": 150,
+      "w": 288,
+      "h": 44,
+      "b": 194,
+      "r": 304
+     }
+    ],
+    [
+     "tree",
+     {
+      "x": 16,
+      "y": 197,
+      "w": 288,
+      "h": 193,
+      "b": 390,
+      "r": 304
+     }
+    ],
+    [
+     "skillInfo",
+     {
+      "x": 16,
+      "y": 393,
+      "w": 288,
+      "h": 44,
+      "b": 437,
+      "r": 304
+     }
+    ]
+   ],
+   "overlaps": [],
+   "clipped": [],
+   "overX": [],
+   "smallTargets": [],
+   "smallCount": 0,
+   "btnCount": 42,
+   "imgCount": 21,
+   "brokenImgs": [],
+   "mh": [
+    {
+     "t": "modalHea",
+     "r": {
+      "x": 25,
+      "y": 113.5,
+      "w": 23,
+      "h": 23,
+      "b": 136.5,
+      "r": 48
+     }
+    },
+    {
+     "t": "토미 · 검사",
+     "r": {
+      "x": 54,
+      "y": 115,
+      "w": 115,
+      "h": 20,
+      "b": 135,
+      "r": 169
+     }
+    },
+    {
+     "t": "SP 23교환 ",
+     "r": {
+      "x": 175,
+      "y": 103,
+      "w": 74,
+      "h": 44,
+      "b": 147,
+      "r": 249
+     }
+    },
+    {
+     "t": "×",
+     "r": {
+      "x": 255,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "b": 147,
+      "r": 299
+     }
+    }
+   ],
+   "mhOverlap": [],
+   "reach": null,
+   "jobsReach": null,
+   "tabStyle": {
+    "border": "0px",
+    "shadow": "none",
+    "outline": "none",
+    "before": "\"\"",
+    "after": "none"
+   },
+   "docW": 320,
+   "winW": 320,
+   "toast": null
+  }
+ },
+ "errors": [],
+ "bad_resp": [],
+ "webgl": [],
+ "tree": {
+  "nodeCount": 30,
+  "edgeCount": 37,
+  "lockedEdges": 35,
+  "bad": [],
+  "pairs": [
+   [
+    "p_berserk",
+    "p_dawnchampion"
+   ],
+   [
+    "bloodoath",
+    "p_windstep2"
+   ],
+   [
+    "p_stonebody",
+    "p_berserk"
+   ],
+   [
+    "p_parry",
+    "p_berserk"
+   ],
+   [
+    "swordwave",
+    "p_parry"
+   ],
+   [
+    "swordwave",
+    "p_stonebody"
+   ],
+   [
+    "swordwave",
+    "p_bladedance"
+   ],
+   [
+    "p_critblade",
+    "p_lighthouserune"
+   ],
+   [
+    "p_ironwill",
+    "p_swiftblade"
+   ],
+   [
+    "p_dawnwill",
+    "p_critblade"
+   ],
+   [
+    "p_warriorheart",
+    "p_critblade"
+   ],
+   [
+    "p_dawnedge",
+    "p_warriorheart"
+   ],
+   [
+    "p_warriorheart",
+    "p_ironwill"
+   ],
+   [
+    "p_guardstance",
+    "p_ironwill"
+   ],
+   [
+    "p_vital",
+    "p_dawnedge"
+   ],
+   [
+    "p_runeedge",
+    "p_dawnedge"
+   ],
+   [
+    "p_blade",
+    "p_dawnedge"
+   ],
+   [
+    "p_dawnedge",
+    "p_dawnwill"
+   ],
+   [
+    "p_dawnedge",
+    "p_guardstance"
+   ],
+   [
+    "heal",
+    "p_runeedge"
+   ],
+   [
+    "whirl",
+    "p_runeedge"
+   ],
+   [
+    "heal",
+    "p_vital"
+   ],
+   [
+    "whirl",
+    "p_blade"
+   ],
+   [
+    "p_berserk",
+    "heavensword"
+   ],
+   [
+    "bloodoath",
+    "heavensword"
+   ],
+   [
+    "p_parry",
+    "bloodoath"
+   ],
+   [
+    "p_bladedance",
+    "bloodoath"
+   ],
+   [
+    "p_lighthouserune",
+    "swordwave"
+   ],
+   [
+    "chargeblade",
+    "swordwave"
+   ],
+   [
+    "p_swiftblade",
+    "swordwave"
+   ],
+   [
+    "p_critblade",
+    "chargeblade"
+   ],
+   [
+    "p_ironwill",
+    "chargeblade"
+   ],
+   [
+    "p_dawnchampion",
+    "dawnblade"
+   ],
+   [
+    "heavensword",
+    "dawnblade"
+   ],
+   [
+    "p_windstep2",
+    "dawnblade"
+   ],
+   [
+    "heavy",
+    "heal"
+   ],
+   [
+    "heavy",
+    "whirl"
+   ]
+  ],
+  "outOfCanvas": [],
+  "collide": [],
+  "order": [
+   "whirl",
+   "heavy",
+   "heal",
+   "dawnblade",
+   "chargeblade",
+   "swordwave",
+   "bloodoath",
+   "heavensword",
+   "p_blade",
+   "p_vital",
+   "p_runeedge",
+   "p_guardstance",
+   "p_dawnwill",
+   "p_dawnedge",
+   "p_ironwill",
+   "p_warriorheart",
+   "p_critblade",
+   "p_swiftblade",
+   "p_lighthouserune",
+   "p_bladedance",
+   "p_stonebody",
+   "p_parry",
+   "p_berserk",
+   "p_windstep2",
+   "p_dawnchampion",
+   "awn_hp",
+   "awn_atk",
+   "awn_def",
+   "awn_crit",
+   "awn_reso"
+  ],
+  "artCount": 30,
+  "spanArt": 10,
+  "imgArt": 20,
+  "bgpos": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "toast_after_sp": {
+  "x": 85.5,
+  "y": 149,
+  "w": 149,
+  "h": 32.9,
+  "b": 181.9,
+  "r": 234.5
+ },
+ "toast_mhead": [
+  {
+   "t": "modalHea",
+   "r": {
+    "x": 25,
+    "y": 113.5,
+    "w": 23,
+    "h": 23,
+    "b": 136.5,
+    "r": 48
+   }
+  },
+  {
+   "t": "토미 · 검사",
+   "r": {
+    "x": 54,
+    "y": 115,
+    "w": 115,
+    "h": 20,
+    "b": 135,
+    "r": 169
+   }
+  },
+  {
+   "t": "SP 23교환 ",
+   "r": {
+    "x": 175,
+    "y": 103,
+    "w": 74,
+    "h": 44,
+    "b": 147,
+    "r": 249
+   }
+  },
+  {
+   "t": "×",
+   "r": {
+    "x": 255,
+    "y": 103,
+    "w": 44,
+    "h": 44,
+    "b": 147,
+    "r": 299
+   }
+  }
+ ]
+}

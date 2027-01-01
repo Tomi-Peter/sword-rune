@@ -126,11 +126,17 @@ describe('phase3 regions and quests', () => {
     expect(questReady(3, 3, false)).toBe(true);
     expect(questReady(99, 3, true)).toBe(false);
   });
-  it('daily key resets on a new local day', () => {
-    const d = new Date(2026, 11, 26, 23, 59);
-    expect(dailyKey(d)).toBe('2026-12-26');
-    expect(isNewDaily('2026-12-26', d)).toBe(false);
-    expect(isNewDaily('2026-12-25', d)).toBe(true);
+  it('daily key resets at 00:00 KST regardless of device timezone', () => {
+    // 2026-12-26 23:59:59 KST = 14:59:59 UTC; +1s crosses into 12-27 KST.
+    const before = new Date(Date.UTC(2026, 11, 26, 14, 59, 59));
+    const after = new Date(Date.UTC(2026, 11, 26, 15, 0, 0));
+    expect(dailyKey(before)).toBe('2026-12-26');
+    expect(dailyKey(after)).toBe('2026-12-27');
+    expect(isNewDaily('2026-12-26', before)).toBe(false);
+    expect(isNewDaily('2026-12-26', after)).toBe(true);
+    // 05:00 KST is not a second reset boundary.
+    expect(dailyKey(new Date(Date.UTC(2026, 11, 26, 19, 59, 59)))).toBe('2026-12-27');
+    expect(dailyKey(new Date(Date.UTC(2026, 11, 26, 20, 0, 0)))).toBe('2026-12-27');
   });
 });
 describe('phase3 dungeon, elite, builds', () => {
@@ -493,16 +499,25 @@ describe('r101 offline auto-hunt settlement', () => {
   });
 });
 
-import { ATTENDANCE_REWARDS, attendanceDateKeyKst05, nextAttendanceResetMs,
+import { ATTENDANCE_REWARDS, kstDateKey, nextKstResetMs,
   normalizeAttendance, attendanceNextDay, claimAttendance } from './domain';
 
 describe('attendance 1A', () => {
-  it('KST 05:00 boundary: 04:59 belongs to previous attendance day', () => {
-    // 2026-12-29 04:59 KST = 2026-12-28 19:59 UTC
-    expect(attendanceDateKeyKst05(Date.UTC(2026, 11, 28, 19, 59))).toBe('2026-12-28');
-    // 2026-12-29 05:00 KST = 2026-12-28 20:00 UTC
-    expect(attendanceDateKeyKst05(Date.UTC(2026, 11, 28, 20, 0))).toBe('2026-12-29');
-    expect(nextAttendanceResetMs(Date.UTC(2026, 11, 28, 20, 0))).toBe(Date.UTC(2026, 11, 29, 20, 0));
+  it('KST 00:00 boundary: 23:59:59 -> 00:00:00, no 05:00 reset', () => {
+    // 2026-12-29 23:59:59 KST = 2026-12-29 14:59:59 UTC
+    expect(kstDateKey(Date.UTC(2026, 11, 29, 14, 59, 59))).toBe('2026-12-29');
+    expect(kstDateKey(Date.UTC(2026, 11, 29, 15, 0, 0))).toBe('2026-12-30');
+    // 04:59:59 and 05:00:00 KST share the same attendance day.
+    expect(kstDateKey(Date.UTC(2026, 11, 29, 19, 59, 59))).toBe('2026-12-30');
+    expect(kstDateKey(Date.UTC(2026, 11, 29, 20, 0, 0))).toBe('2026-12-30');
+    expect(nextKstResetMs(Date.UTC(2026, 11, 29, 15, 0, 0))).toBe(Date.UTC(2026, 11, 30, 15, 0, 0));
+    expect(nextKstResetMs(Date.UTC(2026, 11, 29, 14, 59, 59))).toBe(Date.UTC(2026, 11, 29, 15, 0, 0));
+  });
+  it('month end, year end and leap day roll over at KST midnight', () => {
+    expect(kstDateKey(Date.UTC(2026, 0, 31, 15, 0))).toBe('2026-02-01');
+    expect(kstDateKey(Date.UTC(2026, 11, 31, 15, 0))).toBe('2027-01-01');
+    expect(kstDateKey(Date.UTC(2028, 1, 28, 15, 0))).toBe('2028-02-29');
+    expect(kstDateKey(Date.UTC(2028, 1, 29, 15, 0))).toBe('2028-03-01');
   });
   it('old save without attendance normalizes to day 0 cycle 1; corrupt values clamp', () => {
     expect(normalizeAttendance(undefined)).toEqual({ day: 0, lastClaimDate: '', cycle: 1 });
@@ -537,5 +552,16 @@ describe('attendance 1A', () => {
     expect(ATTENDANCE_REWARDS).toHaveLength(7);
     expect(ATTENDANCE_REWARDS.reduce((a, r) => a + r.gold, 0)).toBe(17000);
     expect(ATTENDANCE_REWARDS.reduce((a, r) => a + r.essence, 0)).toBe(550);
+  });
+});
+
+describe('attendance 1B auto-open record', () => {
+  it('normalize preserves a valid lastAutoOpenDate and drops a broken one', () => {
+    expect(normalizeAttendance({ day: 2, lastClaimDate: '2026-12-28', cycle: 1, lastAutoOpenDate: '2026-12-29' }).lastAutoOpenDate).toBe('2026-12-29');
+    expect(normalizeAttendance({ day: 2, lastClaimDate: '', cycle: 1, lastAutoOpenDate: 'x' }).lastAutoOpenDate).toBeUndefined();
+  });
+  it('claim keeps the auto-open record', () => {
+    const r = claimAttendance({ day: 0, lastClaimDate: '', cycle: 1, lastAutoOpenDate: '2026-12-29' }, '2026-12-29');
+    expect(r?.state.lastAutoOpenDate).toBe('2026-12-29');
   });
 });

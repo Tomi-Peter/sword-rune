@@ -1,0 +1,2342 @@
+{
+ "label": "before",
+ "root": "serve_before",
+ "startedAt": "2027-01-01 14:17:04",
+ "S1_3hop_intervals": {
+  "120": {
+   "hops": [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+      "region": "snow"
+     },
+     "errs": 1
+    }
+   ],
+   "pageerrors": 3,
+   "samples": [
+    {
+     "msg": "Cannot read properties of null (reading 'sourceSize')",
+     "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.updateAndGetNextTick (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:222:3605)\n    at initialize.nextFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:222:2888)\n    at initialize.update (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7128)\n    at initialize.preUpdate (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:2079:660)\n    at initialize.sceneUpdate (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1148:573)\n    at n.emit (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.step (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5034:786)"
+    },
+    {
+     "msg": "Cannot read properties of null (reading 'key')",
+     "stack": "TypeError: Cannot read properties of null (reading 'key')\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:210607\n    at Array.some (<anonymous>)\n    at ih.evictFarWorldRegions (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:210582)\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:211326"
+    },
+    {
+     "msg": "Cannot read properties of null (reading 'key')",
+     "stack": "TypeError: Cannot read properties of null (reading 'key')\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:210607\n    at Array.some (<anonymous>)\n    at ih.evictFarWorldRegions (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:210582)\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:211326"
+    }
+   ],
+   "invariants": {
+    "currentRegion": "snow",
+    "spritesChecked": 131,
+    "nullTexture": 2,
+    "missingTexture": 3,
+    "nullFrame": 0,
+    "badAnim": 0,
+    "animPlaying": 99,
+    "bad": [
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingTexture",
+      "key": "foe-slime-b-idle-f2",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingTexture",
+      "key": "foe-slime-b-idle-f2",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingTexture",
+      "key": "foe-slime-b-idle-f2",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     }
+    ],
+    "textureCount": 433,
+    "animCount": 31,
+    "enemyBBaseCount": 17,
+    "enemyBBase": [
+     "enemy-b-shroom",
+     "enemy-b-wolf",
+     "enemy-b-boss",
+     "enemy-b-meadowFox",
+     "enemy-b-forestPlant",
+     "enemy-b-forestGoblin",
+     "enemy-b-forestWolf",
+     "enemy-b-forestBoss",
+     "enemy-b-forestShroom",
+     "enemy-b-forestOwl",
+     "enemy-b-desertGoblin",
+     "enemy-b-desertSkeleton",
+     "enemy-b-desertPlant",
+     "enemy-b-desertBoss",
+     "enemy-b-desertWolf",
+     "enemy-b-desertShroom",
+     "enemy-b-desertJackal"
+    ],
+    "legacyCharBaseCount": 33,
+    "legacyCharBase": [
+     "hero-knight",
+     "comp-somi",
+     "foe-slime-b",
+     "foe-shroom-b",
+     "foe-wolf-b",
+     "boss-ent-b",
+     "foe-meadow-fox",
+     "hero-mage-m",
+     "hero-archer",
+     "hero-guardian",
+     "hero-mage",
+     "hero-knight-m",
+     "hero-guardian-m",
+     "hero-archer-m",
+     "comp-ria",
+     "comp-kai",
+     "npc-girl",
+     "foe-goblin-b",
+     "foe-forest-wolf",
+     "foe-forest-shroom",
+     "boss-forest-ent",
+     "foe-forest-plant",
+     "foe-fog-owl",
+     "foe-plant-b",
+     "foe-desert-scorpion",
+     "foe-desert-bandit",
+     "boss-sand-lich-b",
+     "foe-desert-sand-spirit",
+     "foe-skeleton-b",
+     "foe-desert-mummy",
+     "foe-dune-jackal",
+     "boss-dune-lich",
+     "foe-desert-scarab"
+    ],
+    "currentRegionMonsterPois": 8,
+    "currentRegionRenderablePois": 8,
+    "samples": [
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f3",
+      "alpha": 1,
+      "scale": 0.235,
+      "anim": "foe-wolf-b-idle"
+     },
+     {
+      "monsterId": "snowSkeleton",
+      "charKey": "foe-skeleton-b",
+      "tex": "foe-skeleton-b-idle-f0",
+      "alpha": 1,
+      "scale": 0.235,
+      "anim": "foe-skeleton-b-idle"
+     },
+     {
+      "monsterId": "snowShroom",
+      "charKey": "foe-shroom-b",
+      "tex": "foe-shroom-b-idle-f3",
+      "alpha": 1,
+      "scale": 0.222,
+      "anim": "foe-shroom-b-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f3",
+      "alpha": 1,
+      "scale": 0.267,
+      "anim": "foe-wolf-b-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f3",
+      "alpha": 1,
+      "scale": 0.213,
+      "anim": "foe-wolf-b-idle"
+     }
+    ],
+    "save": {
+     "y": 3940,
+     "level": 120,
+     "gold": 58372,
+     "visited": 4,
+     "lastHuntRegion": "snow"
+    },
+    "heroY": 5110
+   }
+  },
+  "800": {
+   "hops": [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+      "region": "snow"
+     },
+     "errs": 1
+    }
+   ],
+   "pageerrors": 1,
+   "samples": [
+    {
+     "msg": "Cannot read properties of null (reading 'sourceSize')",
+     "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.repeatAnimation (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:222:4085)\n    at initialize.nextFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:222:2851)\n    at initialize.update (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7128)\n    at initialize.preUpdate (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:2079:660)\n    at initialize.sceneUpdate (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1148:573)\n    at n.emit (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.step (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5034:786)"
+    }
+   ],
+   "invariants": {
+    "currentRegion": "snow",
+    "spritesChecked": 131,
+    "nullTexture": 2,
+    "missingTexture": 3,
+    "nullFrame": 0,
+    "badAnim": 0,
+    "animPlaying": 99,
+    "bad": [
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingTexture",
+      "key": "foe-slime-b-idle-f3",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingTexture",
+      "key": "foe-slime-b-idle-f3",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingTexture",
+      "key": "foe-slime-b-idle-f3",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     }
+    ],
+    "textureCount": 420,
+    "animCount": 31,
+    "enemyBBaseCount": 17,
+    "enemyBBase": [
+     "enemy-b-shroom",
+     "enemy-b-wolf",
+     "enemy-b-boss",
+     "enemy-b-meadowFox",
+     "enemy-b-forestPlant",
+     "enemy-b-forestGoblin",
+     "enemy-b-forestWolf",
+     "enemy-b-forestBoss",
+     "enemy-b-forestShroom",
+     "enemy-b-forestOwl",
+     "enemy-b-desertGoblin",
+     "enemy-b-desertSkeleton",
+     "enemy-b-desertPlant",
+     "enemy-b-desertBoss",
+     "enemy-b-desertWolf",
+     "enemy-b-desertShroom",
+     "enemy-b-desertJackal"
+    ],
+    "legacyCharBaseCount": 33,
+    "legacyCharBase": [
+     "hero-knight",
+     "comp-somi",
+     "foe-slime-b",
+     "foe-shroom-b",
+     "foe-wolf-b",
+     "boss-ent-b",
+     "foe-meadow-fox",
+     "hero-mage",
+     "hero-guardian",
+     "hero-archer",
+     "hero-mage-m",
+     "hero-knight-m",
+     "hero-guardian-m",
+     "hero-archer-m",
+     "comp-ria",
+     "foe-fog-owl",
+     "foe-forest-plant",
+     "foe-forest-shroom",
+     "foe-forest-wolf",
+     "foe-goblin-b",
+     "boss-forest-ent",
+     "comp-kai",
+     "npc-girl",
+     "foe-plant-b",
+     "foe-skeleton-b",
+     "foe-desert-sand-spirit",
+     "foe-desert-bandit",
+     "boss-sand-lich-b",
+     "foe-desert-mummy",
+     "foe-desert-scarab",
+     "foe-dune-jackal",
+     "foe-desert-scorpion",
+     "boss-dune-lich"
+    ],
+    "currentRegionMonsterPois": 8,
+    "currentRegionRenderablePois": 8,
+    "samples": [
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f0",
+      "alpha": 1,
+      "scale": 0.235,
+      "anim": "foe-wolf-b-idle"
+     },
+     {
+      "monsterId": "snowSkeleton",
+      "charKey": "foe-skeleton-b",
+      "tex": "foe-skeleton-b-idle-f1",
+      "alpha": 1,
+      "scale": 0.235,
+      "anim": "foe-skeleton-b-idle"
+     },
+     {
+      "monsterId": "snowShroom",
+      "charKey": "foe-shroom-b",
+      "tex": "foe-shroom-b-idle-f0",
+      "alpha": 1,
+      "scale": 0.222,
+      "anim": "foe-shroom-b-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f0",
+      "alpha": 1,
+      "scale": 0.267,
+      "anim": "foe-wolf-b-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f0",
+      "alpha": 1,
+      "scale": 0.213,
+      "anim": "foe-wolf-b-idle"
+     }
+    ],
+    "save": {
+     "y": 3940,
+     "level": 120,
+     "gold": 58372,
+     "visited": 4,
+     "lastHuntRegion": "snow"
+    },
+    "heroY": 5110
+   }
+  },
+  "1500": {
+   "hops": [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+      "region": "snow"
+     },
+     "errs": 1
+    }
+   ],
+   "pageerrors": 1,
+   "samples": [
+    {
+     "msg": "Cannot read properties of null (reading 'sourceSize')",
+     "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.updateAndGetNextTick (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:222:3605)\n    at initialize.nextFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:222:2888)\n    at initialize.update (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7128)\n    at initialize.preUpdate (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:2079:660)\n    at initialize.sceneUpdate (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1148:573)\n    at n.emit (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.step (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5034:786)"
+    }
+   ],
+   "invariants": {
+    "currentRegion": "snow",
+    "spritesChecked": 131,
+    "nullTexture": 2,
+    "missingTexture": 3,
+    "nullFrame": 0,
+    "badAnim": 0,
+    "animPlaying": 99,
+    "bad": [
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingTexture",
+      "key": "foe-slime-b-idle-f1",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingTexture",
+      "key": "foe-slime-b-idle-f1",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingTexture",
+      "key": "foe-slime-b-idle-f1",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     }
+    ],
+    "textureCount": 420,
+    "animCount": 31,
+    "enemyBBaseCount": 17,
+    "enemyBBase": [
+     "enemy-b-shroom",
+     "enemy-b-wolf",
+     "enemy-b-boss",
+     "enemy-b-meadowFox",
+     "enemy-b-forestPlant",
+     "enemy-b-forestGoblin",
+     "enemy-b-forestWolf",
+     "enemy-b-forestBoss",
+     "enemy-b-forestShroom",
+     "enemy-b-forestOwl",
+     "enemy-b-desertGoblin",
+     "enemy-b-desertSkeleton",
+     "enemy-b-desertPlant",
+     "enemy-b-desertBoss",
+     "enemy-b-desertWolf",
+     "enemy-b-desertShroom",
+     "enemy-b-desertJackal"
+    ],
+    "legacyCharBaseCount": 33,
+    "legacyCharBase": [
+     "hero-knight",
+     "comp-somi",
+     "foe-slime-b",
+     "foe-meadow-fox",
+     "boss-ent-b",
+     "foe-wolf-b",
+     "foe-shroom-b",
+     "hero-guardian",
+     "hero-mage",
+     "hero-knight-m",
+     "hero-archer",
+     "hero-mage-m",
+     "hero-guardian-m",
+     "hero-archer-m",
+     "comp-ria",
+     "foe-fog-owl",
+     "foe-forest-wolf",
+     "foe-forest-shroom",
+     "boss-forest-ent",
+     "foe-forest-plant",
+     "foe-goblin-b",
+     "comp-kai",
+     "npc-girl",
+     "foe-plant-b",
+     "boss-sand-lich-b",
+     "foe-skeleton-b",
+     "foe-desert-bandit",
+     "foe-desert-mummy",
+     "foe-desert-scorpion",
+     "foe-desert-scarab",
+     "foe-desert-sand-spirit",
+     "boss-dune-lich",
+     "foe-dune-jackal"
+    ],
+    "currentRegionMonsterPois": 8,
+    "currentRegionRenderablePois": 8,
+    "samples": [
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f2",
+      "alpha": 1,
+      "scale": 0.235,
+      "anim": "foe-wolf-b-idle"
+     },
+     {
+      "monsterId": "snowSkeleton",
+      "charKey": "foe-skeleton-b",
+      "tex": "foe-skeleton-b-idle-f2",
+      "alpha": 1,
+      "scale": 0.235,
+      "anim": "foe-skeleton-b-idle"
+     },
+     {
+      "monsterId": "snowShroom",
+      "charKey": "foe-shroom-b",
+      "tex": "foe-shroom-b-idle-f2",
+      "alpha": 1,
+      "scale": 0.222,
+      "anim": "foe-shroom-b-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f2",
+      "alpha": 1,
+      "scale": 0.267,
+      "anim": "foe-wolf-b-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f2",
+      "alpha": 1,
+      "scale": 0.213,
+      "anim": "foe-wolf-b-idle"
+     }
+    ],
+    "save": {
+     "y": 3940,
+     "level": 120,
+     "gold": 58372,
+     "visited": 4,
+     "lastHuntRegion": "snow"
+    },
+    "heroY": 5110
+   }
+  },
+  "4000": {
+   "hops": [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 4
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+      "region": "snow"
+     },
+     "errs": 6
+    }
+   ],
+   "pageerrors": 6,
+   "samples": [
+    {
+     "msg": "Cannot read properties of null (reading 'sourceSize')",
+     "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.globalRemove (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:5336)\n    at n.emit (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.remove (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:230:4202)\n    at ih.evictCharFrames (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:207814)\n    at ih.evictFarEnemyTextures (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209127)\n    at ih.loadRegionEnemies (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209186)\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209493"
+    },
+    {
+     "msg": "Cannot read properties of null (reading 'sourceSize')",
+     "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.updateAndGetNextTick (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:222:3605)\n    at initialize.nextFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:222:2888)\n    at initialize.update (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7128)\n    at initialize.preUpdate (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:2079:660)\n    at initialize.sceneUpdate (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1148:573)\n    at n.emit (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.step (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5034:786)"
+    },
+    {
+     "msg": "Cannot read properties of null (reading 'sourceSize')",
+     "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.globalRemove (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:5336)\n    at n.emit (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.remove (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:230:4202)\n    at ih.evictCharFrames (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:207814)\n    at ih.evictFarEnemyTextures (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209127)\n    at ih.loadRegionEnemies (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209186)\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209493"
+    }
+   ],
+   "invariants": {
+    "currentRegion": "snow",
+    "spritesChecked": 131,
+    "nullTexture": 6,
+    "missingTexture": 1,
+    "nullFrame": 0,
+    "badAnim": 3,
+    "animPlaying": 95,
+    "bad": [
+     {
+      "why": "missingAnim",
+      "anim": "foe-slime-b-idle",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingAnim",
+      "anim": "foe-slime-b-idle",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "missingAnim",
+      "anim": "foe-slime-b-idle",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "nullTexture",
+      "charKey": "boss-ent-b"
+     },
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     },
+     {
+      "why": "nullTexture",
+      "charKey": "foe-slime-b"
+     }
+    ],
+    "textureCount": 401,
+    "animCount": 27,
+    "enemyBBaseCount": 14,
+    "enemyBBase": [
+     "enemy-b-meadowFox",
+     "enemy-b-forestPlant",
+     "enemy-b-forestGoblin",
+     "enemy-b-forestWolf",
+     "enemy-b-forestBoss",
+     "enemy-b-forestShroom",
+     "enemy-b-forestOwl",
+     "enemy-b-desertGoblin",
+     "enemy-b-desertSkeleton",
+     "enemy-b-desertPlant",
+     "enemy-b-desertBoss",
+     "enemy-b-desertWolf",
+     "enemy-b-desertShroom",
+     "enemy-b-desertJackal"
+    ],
+    "legacyCharBaseCount": 33,
+    "legacyCharBase": [
+     "hero-knight",
+     "comp-somi",
+     "foe-slime-b",
+     "foe-meadow-fox",
+     "foe-wolf-b",
+     "foe-shroom-b",
+     "boss-ent-b",
+     "hero-mage",
+     "hero-guardian",
+     "hero-archer",
+     "hero-knight-m",
+     "hero-mage-m",
+     "hero-guardian-m",
+     "comp-ria",
+     "hero-archer-m",
+     "boss-forest-ent",
+     "foe-forest-wolf",
+     "foe-goblin-b",
+     "foe-fog-owl",
+     "foe-forest-shroom",
+     "foe-forest-plant",
+     "comp-kai",
+     "npc-girl",
+     "foe-plant-b",
+     "foe-skeleton-b",
+     "boss-sand-lich-b",
+     "foe-desert-mummy",
+     "foe-desert-sand-spirit",
+     "foe-desert-bandit",
+     "foe-desert-scarab",
+     "foe-desert-scorpion",
+     "boss-dune-lich",
+     "foe-dune-jackal"
+    ],
+    "currentRegionMonsterPois": 8,
+    "currentRegionRenderablePois": 8,
+    "samples": [
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f2",
+      "alpha": 1,
+      "scale": 0.235,
+      "anim": "foe-wolf-b-idle"
+     },
+     {
+      "monsterId": "snowSkeleton",
+      "charKey": "foe-skeleton-b",
+      "tex": "foe-skeleton-b-idle-f3",
+      "alpha": 1,
+      "scale": 0.235,
+      "anim": "foe-skeleton-b-idle"
+     },
+     {
+      "monsterId": "snowShroom",
+      "charKey": "foe-shroom-b",
+      "tex": "foe-shroom-b-idle-f2",
+      "alpha": 1,
+      "scale": 0.222,
+      "anim": "foe-shroom-b-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f2",
+      "alpha": 1,
+      "scale": 0.267,
+      "anim": "foe-wolf-b-idle"
+     },
+     {
+      "monsterId": "snowWolf",
+      "charKey": "foe-wolf-b",
+      "tex": "foe-wolf-b-idle-f2",
+      "alpha": 1,
+      "scale": 0.213,
+      "anim": "foe-wolf-b-idle"
+     }
+    ],
+    "save": {
+     "y": 3940,
+     "level": 120,
+     "gold": 58372,
+     "visited": 4,
+     "lastHuntRegion": "snow"
+    },
+    "heroY": 5110
+   }
+  }
+ },
+ "S2_full_traversal": {
+  "forward": [
+   {
+    "to": "forest",
+    "res": {
+     "ok": true,
+     "region": "forest"
+    },
+    "errs": 0
+   },
+   {
+    "to": "desert",
+    "res": {
+     "ok": true,
+     "region": "desert"
+    },
+    "errs": 0
+   },
+   {
+    "to": "snow",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "snow"
+    },
+    "errs": 0
+   },
+   {
+    "to": "dungeon",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "dungeon"
+    },
+    "errs": 0
+   },
+   {
+    "to": "canyon",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "canyon"
+    },
+    "errs": 0
+   },
+   {
+    "to": "ruins",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "ruins"
+    },
+    "errs": 0
+   },
+   {
+    "to": "plateau",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "plateau"
+    },
+    "errs": 0
+   },
+   {
+    "to": "citadel",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "citadel"
+    },
+    "errs": 0
+   },
+   {
+    "to": "trench",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "trench"
+    },
+    "errs": 0
+   },
+   {
+    "to": "forge",
+    "res": {
+     "ok": true,
+     "region": "trench"
+    },
+    "errs": 1
+   },
+   {
+    "to": "storm",
+    "res": {
+     "ok": true,
+     "region": "trench"
+    },
+    "errs": 1
+   },
+   {
+    "to": "temple",
+    "res": {
+     "ok": true,
+     "region": "trench"
+    },
+    "errs": 2
+   },
+   {
+    "to": "meadow",
+    "res": {
+     "ok": true,
+     "region": "meadow"
+    },
+    "errs": 2
+   }
+  ],
+  "reverse": [
+   {
+    "to": "meadow",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'key')",
+     "region": "meadow"
+    },
+    "errs": 3
+   },
+   {
+    "to": "temple",
+    "res": {
+     "ok": true,
+     "region": "meadow"
+    },
+    "errs": 3
+   },
+   {
+    "to": "storm",
+    "res": {
+     "ok": true,
+     "region": "meadow"
+    },
+    "errs": 3
+   },
+   {
+    "to": "forge",
+    "res": {
+     "ok": true,
+     "region": "meadow"
+    },
+    "errs": 3
+   },
+   {
+    "to": "trench",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'key')",
+     "region": "trench"
+    },
+    "errs": 3
+   },
+   {
+    "to": "citadel",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'key')",
+     "region": "citadel"
+    },
+    "errs": 3
+   },
+   {
+    "to": "plateau",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'key')",
+     "region": "plateau"
+    },
+    "errs": 3
+   },
+   {
+    "to": "ruins",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'key')",
+     "region": "ruins"
+    },
+    "errs": 3
+   },
+   {
+    "to": "canyon",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'key')",
+     "region": "canyon"
+    },
+    "errs": 3
+   },
+   {
+    "to": "dungeon",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'key')",
+     "region": "dungeon"
+    },
+    "errs": 3
+   },
+   {
+    "to": "snow",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'key')",
+     "region": "snow"
+    },
+    "errs": 3
+   },
+   {
+    "to": "desert",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'key')",
+     "region": "desert"
+    },
+    "errs": 3
+   },
+   {
+    "to": "forest",
+    "res": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'key')",
+     "region": "forest"
+    },
+    "errs": 3
+   }
+  ],
+  "cycles": [
+   [
+    {
+     "to": "forest",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "forest"
+     },
+     "errs": 3
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "desert"
+     },
+     "errs": 3
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "snow"
+     },
+     "errs": 3
+    },
+    {
+     "to": "dungeon",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "dungeon"
+     },
+     "errs": 3
+    },
+    {
+     "to": "canyon",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "canyon"
+     },
+     "errs": 3
+    },
+    {
+     "to": "meadow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "meadow"
+     },
+     "errs": 3
+    }
+   ],
+   [
+    {
+     "to": "forest",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "forest"
+     },
+     "errs": 3
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "desert"
+     },
+     "errs": 3
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "snow"
+     },
+     "errs": 4
+    },
+    {
+     "to": "dungeon",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "dungeon"
+     },
+     "errs": 4
+    },
+    {
+     "to": "canyon",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "canyon"
+     },
+     "errs": 4
+    },
+    {
+     "to": "meadow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "meadow"
+     },
+     "errs": 4
+    }
+   ],
+   [
+    {
+     "to": "forest",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "forest"
+     },
+     "errs": 4
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "desert"
+     },
+     "errs": 4
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "snow"
+     },
+     "errs": 4
+    },
+    {
+     "to": "dungeon",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "dungeon"
+     },
+     "errs": 4
+    },
+    {
+     "to": "canyon",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "canyon"
+     },
+     "errs": 4
+    },
+    {
+     "to": "meadow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')",
+      "region": "meadow"
+     },
+     "errs": 4
+    }
+   ]
+  ],
+  "pageerrors": 8,
+  "samples": [
+   {
+    "msg": "Cannot read properties of null (reading 'glTexture')",
+    "stack": "TypeError: Cannot read properties of null (reading 'glTexture')\n    at initialize.get [as glTexture] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3871)\n    at initialize.batchSprite (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:4754:1177)\n    at initialize.y [as renderWebGL] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:2099:60)\n    at initialize.render (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:4719:17893)\n    at initialize.render (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:322:3002)\n    at initialize.render (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5034:972)\n    at initialize.render (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5021:3463)\n    at initialize.step (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:466:1876)\n    at initialize.step (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:470:2773)\n    at e (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1036:186)"
+   },
+   {
+    "msg": "Cannot read properties of null (reading 'key')",
+    "stack": "TypeError: Cannot read properties of null (reading 'key')\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:210607\n    at Array.some (<anonymous>)\n    at ih.evictFarWorldRegions (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:210582)\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:211326"
+   },
+   {
+    "msg": "Cannot read properties of null (reading 'key')",
+    "stack": "TypeError: Cannot read properties of null (reading 'key')\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:210607\n    at Array.some (<anonymous>)\n    at ih.evictFarWorldRegions (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:210582)\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:211326"
+   }
+  ],
+  "invariants_forward": {
+   "currentRegion": "meadow",
+   "spritesChecked": 131,
+   "nullTexture": 7,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 0,
+   "animPlaying": 94,
+   "bad": [
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "boss-ent-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "boss-ent-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    }
+   ],
+   "textureCount": 434,
+   "animCount": 30,
+   "enemyBBaseCount": 18,
+   "enemyBBase": [
+    "enemy-b-forestPlant",
+    "enemy-b-forestGoblin",
+    "enemy-b-forestWolf",
+    "enemy-b-forestBoss",
+    "enemy-b-forestShroom",
+    "enemy-b-forestOwl",
+    "enemy-b-desertGoblin",
+    "enemy-b-desertSkeleton",
+    "enemy-b-desertPlant",
+    "enemy-b-desertBoss",
+    "enemy-b-desertWolf",
+    "enemy-b-desertShroom",
+    "enemy-b-desertJackal",
+    "enemy-b-meadowFox",
+    "enemy-b-slime",
+    "enemy-b-shroom",
+    "enemy-b-wolf",
+    "enemy-b-boss"
+   ],
+   "legacyCharBaseCount": 33,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-shroom-b",
+    "foe-wolf-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "foe-slime-b",
+    "hero-mage",
+    "hero-guardian",
+    "hero-archer",
+    "hero-mage-m",
+    "hero-guardian-m",
+    "comp-ria",
+    "hero-archer-m",
+    "hero-knight-m",
+    "foe-goblin-b",
+    "foe-fog-owl",
+    "foe-forest-wolf",
+    "foe-forest-shroom",
+    "boss-forest-ent",
+    "foe-forest-plant",
+    "foe-plant-b",
+    "foe-skeleton-b",
+    "boss-sand-lich-b",
+    "foe-desert-bandit",
+    "foe-desert-sand-spirit",
+    "foe-desert-mummy",
+    "foe-desert-scorpion",
+    "boss-dune-lich",
+    "foe-desert-scarab",
+    "foe-dune-jackal",
+    "comp-kai",
+    "npc-girl"
+   ],
+   "currentRegionMonsterPois": 7,
+   "currentRegionRenderablePois": 7,
+   "samples": [
+    {
+     "monsterId": "slime",
+     "charKey": "enemy-b-slime",
+     "tex": "enemy-b-slime-idle-f0",
+     "alpha": 1,
+     "scale": 0.291,
+     "anim": "enemy-b-slime-idle"
+    },
+    {
+     "monsterId": "shroom",
+     "charKey": "enemy-b-shroom",
+     "tex": "enemy-b-shroom-idle-f0",
+     "alpha": 1,
+     "scale": 0.31,
+     "anim": "enemy-b-shroom-idle"
+    },
+    {
+     "monsterId": "wolf",
+     "charKey": "enemy-b-wolf",
+     "tex": "enemy-b-wolf-idle-f0",
+     "alpha": 1,
+     "scale": 0.379,
+     "anim": "enemy-b-wolf-idle"
+    },
+    {
+     "monsterId": "slime",
+     "charKey": "enemy-b-slime",
+     "tex": "enemy-b-slime-idle-f0",
+     "alpha": 1,
+     "scale": 0.291,
+     "anim": "enemy-b-slime-idle"
+    },
+    {
+     "monsterId": "meadowFox",
+     "charKey": "enemy-b-meadowFox",
+     "tex": "enemy-b-meadowFox-idle-f0",
+     "alpha": 1,
+     "scale": 0.343,
+     "anim": "enemy-b-meadowFox-idle"
+    }
+   ],
+   "save": {
+    "y": 1010,
+    "level": 120,
+    "gold": 58372,
+    "visited": 10,
+    "lastHuntRegion": "meadow"
+   },
+   "heroY": 1010
+  },
+  "invariants_reverse": {
+   "currentRegion": "forest",
+   "spritesChecked": 131,
+   "nullTexture": 7,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 9,
+   "animPlaying": 103,
+   "bad": [
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-mummy-idle",
+     "charKey": "foe-desert-mummy"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-mummy-idle",
+     "charKey": "foe-desert-mummy"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-bandit-idle",
+     "charKey": "foe-desert-bandit"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-mummy-idle",
+     "charKey": "foe-desert-mummy"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-sand-spirit-idle",
+     "charKey": "foe-desert-sand-spirit"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-bandit-idle",
+     "charKey": "foe-desert-bandit"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-scarab-idle",
+     "charKey": "foe-desert-scarab"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "boss-dune-lich-idle",
+     "charKey": "boss-dune-lich"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    }
+   ],
+   "textureCount": 485,
+   "animCount": 28,
+   "enemyBBaseCount": 11,
+   "enemyBBase": [
+    "enemy-b-forestPlant",
+    "enemy-b-forestGoblin",
+    "enemy-b-forestWolf",
+    "enemy-b-forestBoss",
+    "enemy-b-forestShroom",
+    "enemy-b-forestOwl",
+    "enemy-b-meadowFox",
+    "enemy-b-slime",
+    "enemy-b-shroom",
+    "enemy-b-wolf",
+    "enemy-b-boss"
+   ],
+   "legacyCharBaseCount": 92,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-shroom-b",
+    "foe-wolf-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "foe-slime-b",
+    "hero-mage",
+    "hero-guardian",
+    "hero-archer",
+    "hero-mage-m",
+    "hero-guardian-m",
+    "comp-ria",
+    "hero-archer-m",
+    "hero-knight-m",
+    "foe-goblin-b",
+    "foe-fog-owl",
+    "foe-forest-wolf",
+    "foe-forest-shroom",
+    "boss-forest-ent",
+    "foe-forest-plant",
+    "foe-plant-b",
+    "foe-skeleton-b",
+    "boss-sand-lich-b",
+    "foe-desert-bandit",
+    "foe-desert-sand-spirit",
+    "foe-desert-mummy",
+    "foe-desert-scorpion",
+    "boss-dune-lich",
+    "foe-desert-scarab",
+    "foe-dune-jackal",
+    "comp-kai",
+    "npc-girl",
+    "foe-star-shark",
+    "foe-trench-guide",
+    "foe-trench-crab",
+    "boss-abyss-b",
+    "foe-coral-beast",
+    "foe-star-jelly",
+    "boss-trench-nahar",
+    "foe-trench-octopus",
+    "foe-moon-hound",
+    "boss-lich",
+    "boss-golem-b",
+    "foe-moon-weaver",
+    "foe-citadel-knight",
+    "foe-silver-statue",
+    "boss-lunar-sovereign",
+    "foe-moon-moth",
+    "foe-zodiac-lion",
+    "foe-star-wisp",
+    "foe-meteor-elemental",
+    "foe-sky-griffin",
+    "foe-sky-whale",
+    "foe-constellation-keeper",
+    "foe-crystal-wyvern",
+    "foe-crystal-golem",
+    "boss-star-warden",
+    "foe-plateau-deer",
+    "foe-ghost-butler",
+    "foe-armor-wraith",
+    "foe-phantom-hound",
+    "foe-candle-wisp",
+    "foe-broken-bell",
+    "foe-raven-knight",
+    "foe-dusk-idol",
+    "boss-ruins-lord",
+    "foe-ruins-cat",
+    "foe-canyon-ibex",
+    "foe-canyon-lizard",
+    "foe-canyon-hawk",
+    "foe-rock-harpy",
+    "foe-stone-golem",
+    "foe-magma-beetle",
+    "boss-canyon-titan",
+    "foe-canyon-goat",
+    "foe-chain-knight",
+    "foe-abyss-gargoyle",
+    "foe-shadow-mage",
+    "foe-bat-swarm",
+    "foe-gaze-horror",
+    "foe-abyss-leech",
+    "boss-abyss-lord",
+    "foe-abyss-moth",
+    "boss-ice-golem-b",
+    "foe-icicle-golem",
+    "foe-frost-fox",
+    "foe-blizzard-wisp",
+    "foe-snow-yeti",
+    "foe-glacier-bat",
+    "foe-snow-hare",
+    "boss-frost-giant"
+   ],
+   "currentRegionMonsterPois": 7,
+   "currentRegionRenderablePois": 7,
+   "samples": [
+    {
+     "monsterId": "forestPlant",
+     "charKey": "enemy-b-forestPlant",
+     "tex": "enemy-b-forestPlant-idle-f0",
+     "alpha": 1,
+     "scale": 0.345,
+     "anim": "enemy-b-forestPlant-idle"
+    },
+    {
+     "monsterId": "forestGoblin",
+     "charKey": "enemy-b-forestGoblin",
+     "tex": "enemy-b-forestGoblin-idle-f0",
+     "alpha": 1,
+     "scale": 0.345,
+     "anim": "enemy-b-forestGoblin-idle"
+    },
+    {
+     "monsterId": "forestWolf",
+     "charKey": "enemy-b-forestWolf",
+     "tex": "enemy-b-forestWolf-idle-f0",
+     "alpha": 1,
+     "scale": 0.393,
+     "anim": "enemy-b-forestWolf-idle"
+    },
+    {
+     "monsterId": "forestGoblin",
+     "charKey": "enemy-b-forestGoblin",
+     "tex": "enemy-b-forestGoblin-idle-f0",
+     "alpha": 1,
+     "scale": 0.397,
+     "anim": "enemy-b-forestGoblin-idle"
+    },
+    {
+     "monsterId": "forestPlant",
+     "charKey": "enemy-b-forestPlant",
+     "tex": "enemy-b-forestPlant-idle-f0",
+     "alpha": 1,
+     "scale": 0.335,
+     "anim": "enemy-b-forestPlant-idle"
+    }
+   ],
+   "save": {
+    "y": 1010,
+    "level": 120,
+    "gold": 58372,
+    "visited": 10,
+    "lastHuntRegion": "forest"
+   },
+   "heroY": 2770
+  },
+  "invariants_end": {
+   "currentRegion": "meadow",
+   "spritesChecked": 131,
+   "nullTexture": 7,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 9,
+   "animPlaying": 103,
+   "bad": [
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-mummy-idle",
+     "charKey": "foe-desert-mummy"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-mummy-idle",
+     "charKey": "foe-desert-mummy"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-bandit-idle",
+     "charKey": "foe-desert-bandit"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-mummy-idle",
+     "charKey": "foe-desert-mummy"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-sand-spirit-idle",
+     "charKey": "foe-desert-sand-spirit"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-bandit-idle",
+     "charKey": "foe-desert-bandit"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-desert-scarab-idle",
+     "charKey": "foe-desert-scarab"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "boss-dune-lich-idle",
+     "charKey": "boss-dune-lich"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    }
+   ],
+   "textureCount": 485,
+   "animCount": 28,
+   "enemyBBaseCount": 11,
+   "enemyBBase": [
+    "enemy-b-forestPlant",
+    "enemy-b-forestGoblin",
+    "enemy-b-forestWolf",
+    "enemy-b-forestBoss",
+    "enemy-b-forestShroom",
+    "enemy-b-forestOwl",
+    "enemy-b-meadowFox",
+    "enemy-b-slime",
+    "enemy-b-shroom",
+    "enemy-b-wolf",
+    "enemy-b-boss"
+   ],
+   "legacyCharBaseCount": 92,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-shroom-b",
+    "foe-wolf-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "foe-slime-b",
+    "hero-mage",
+    "hero-guardian",
+    "hero-archer",
+    "hero-mage-m",
+    "hero-guardian-m",
+    "comp-ria",
+    "hero-archer-m",
+    "hero-knight-m",
+    "foe-goblin-b",
+    "foe-fog-owl",
+    "foe-forest-wolf",
+    "foe-forest-shroom",
+    "boss-forest-ent",
+    "foe-forest-plant",
+    "foe-plant-b",
+    "foe-skeleton-b",
+    "boss-sand-lich-b",
+    "foe-desert-bandit",
+    "foe-desert-sand-spirit",
+    "foe-desert-mummy",
+    "foe-desert-scorpion",
+    "boss-dune-lich",
+    "foe-desert-scarab",
+    "foe-dune-jackal",
+    "comp-kai",
+    "npc-girl",
+    "foe-star-shark",
+    "foe-trench-guide",
+    "foe-trench-crab",
+    "boss-abyss-b",
+    "foe-coral-beast",
+    "foe-star-jelly",
+    "boss-trench-nahar",
+    "foe-trench-octopus",
+    "foe-moon-hound",
+    "boss-lich",
+    "boss-golem-b",
+    "foe-moon-weaver",
+    "foe-citadel-knight",
+    "foe-silver-statue",
+    "boss-lunar-sovereign",
+    "foe-moon-moth",
+    "foe-zodiac-lion",
+    "foe-star-wisp",
+    "foe-meteor-elemental",
+    "foe-sky-griffin",
+    "foe-sky-whale",
+    "foe-constellation-keeper",
+    "foe-crystal-wyvern",
+    "foe-crystal-golem",
+    "boss-star-warden",
+    "foe-plateau-deer",
+    "foe-ghost-butler",
+    "foe-armor-wraith",
+    "foe-phantom-hound",
+    "foe-candle-wisp",
+    "foe-broken-bell",
+    "foe-raven-knight",
+    "foe-dusk-idol",
+    "boss-ruins-lord",
+    "foe-ruins-cat",
+    "foe-canyon-ibex",
+    "foe-canyon-lizard",
+    "foe-canyon-hawk",
+    "foe-rock-harpy",
+    "foe-stone-golem",
+    "foe-magma-beetle",
+    "boss-canyon-titan",
+    "foe-canyon-goat",
+    "foe-chain-knight",
+    "foe-abyss-gargoyle",
+    "foe-shadow-mage",
+    "foe-bat-swarm",
+    "foe-gaze-horror",
+    "foe-abyss-leech",
+    "boss-abyss-lord",
+    "foe-abyss-moth",
+    "boss-ice-golem-b",
+    "foe-icicle-golem",
+    "foe-frost-fox",
+    "foe-blizzard-wisp",
+    "foe-snow-yeti",
+    "foe-glacier-bat",
+    "foe-snow-hare",
+    "boss-frost-giant"
+   ],
+   "currentRegionMonsterPois": 7,
+   "currentRegionRenderablePois": 7,
+   "samples": [
+    {
+     "monsterId": "slime",
+     "charKey": "enemy-b-slime",
+     "tex": "enemy-b-slime-idle-f0",
+     "alpha": 1,
+     "scale": 0.291,
+     "anim": "enemy-b-slime-idle"
+    },
+    {
+     "monsterId": "shroom",
+     "charKey": "enemy-b-shroom",
+     "tex": "enemy-b-shroom-idle-f0",
+     "alpha": 1,
+     "scale": 0.31,
+     "anim": "enemy-b-shroom-idle"
+    },
+    {
+     "monsterId": "wolf",
+     "charKey": "enemy-b-wolf",
+     "tex": "enemy-b-wolf-idle-f0",
+     "alpha": 1,
+     "scale": 0.379,
+     "anim": "enemy-b-wolf-idle"
+    },
+    {
+     "monsterId": "slime",
+     "charKey": "enemy-b-slime",
+     "tex": "enemy-b-slime-idle-f0",
+     "alpha": 1,
+     "scale": 0.291,
+     "anim": "enemy-b-slime-idle"
+    },
+    {
+     "monsterId": "meadowFox",
+     "charKey": "enemy-b-meadowFox",
+     "tex": "enemy-b-meadowFox-idle-f0",
+     "alpha": 1,
+     "scale": 0.343,
+     "anim": "enemy-b-meadowFox-idle"
+    }
+   ],
+   "save": {
+    "y": 1010,
+    "level": 120,
+    "gold": 58372,
+    "visited": 10,
+    "lastHuntRegion": "meadow"
+   },
+   "heroY": 1010
+  }
+ },
+ "S3_prefetch_race": {
+  "r1": {
+   "ok": true,
+   "region": "desert"
+  },
+  "r2": {
+   "ok": false,
+   "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+   "region": "snow"
+  },
+  "pageerrors": 3,
+  "samples": [
+   {
+    "msg": "Cannot read properties of null (reading 'sourceSize')",
+    "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.updateAndGetNextTick (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:222:3605)\n    at initialize.nextFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:222:2888)\n    at initialize.update (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7128)\n    at initialize.preUpdate (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:2079:660)\n    at initialize.sceneUpdate (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1148:573)\n    at n.emit (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.step (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5034:786)"
+   },
+   {
+    "msg": "Cannot read properties of null (reading 'sourceSize')",
+    "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.globalRemove (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:5336)\n    at n.emit (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.remove (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:230:4202)\n    at ih.evictCharFrames (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:207814)\n    at ih.evictFarEnemyTextures (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209127)\n    at ih.loadRegionEnemies (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209186)\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209493"
+   },
+   {
+    "msg": "Cannot read properties of null (reading 'sourceSize')",
+    "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.globalRemove (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:234:5336)\n    at n.emit (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.remove (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:230:4202)\n    at ih.evictCharFrames (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:207814)\n    at ih.evictFarEnemyTextures (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209127)\n    at ih.loadRegionEnemies (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209186)\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:209493"
+   }
+  ],
+  "invariants": {
+   "currentRegion": "snow",
+   "spritesChecked": 131,
+   "nullTexture": 3,
+   "missingTexture": 2,
+   "nullFrame": 0,
+   "badAnim": 0,
+   "animPlaying": 98,
+   "bad": [
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    },
+    {
+     "why": "missingTexture",
+     "key": "foe-slime-b-idle-f2",
+     "charKey": "foe-slime-b"
+    },
+    {
+     "why": "missingTexture",
+     "key": "foe-slime-b-idle-f2",
+     "charKey": "foe-slime-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "foe-slime-b"
+    }
+   ],
+   "textureCount": 434,
+   "animCount": 31,
+   "enemyBBaseCount": 17,
+   "enemyBBase": [
+    "enemy-b-shroom",
+    "enemy-b-wolf",
+    "enemy-b-boss",
+    "enemy-b-meadowFox",
+    "enemy-b-forestPlant",
+    "enemy-b-forestGoblin",
+    "enemy-b-forestWolf",
+    "enemy-b-forestBoss",
+    "enemy-b-forestShroom",
+    "enemy-b-forestOwl",
+    "enemy-b-desertGoblin",
+    "enemy-b-desertSkeleton",
+    "enemy-b-desertPlant",
+    "enemy-b-desertBoss",
+    "enemy-b-desertWolf",
+    "enemy-b-desertShroom",
+    "enemy-b-desertJackal"
+   ],
+   "legacyCharBaseCount": 33,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-slime-b",
+    "foe-shroom-b",
+    "foe-wolf-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "hero-guardian",
+    "hero-mage",
+    "hero-archer",
+    "hero-archer-m",
+    "hero-knight-m",
+    "comp-ria",
+    "hero-mage-m",
+    "hero-guardian-m",
+    "foe-fog-owl",
+    "foe-forest-wolf",
+    "boss-forest-ent",
+    "foe-forest-shroom",
+    "foe-forest-plant",
+    "foe-goblin-b",
+    "comp-kai",
+    "npc-girl",
+    "foe-skeleton-b",
+    "foe-plant-b",
+    "foe-desert-mummy",
+    "boss-sand-lich-b",
+    "foe-desert-sand-spirit",
+    "foe-desert-bandit",
+    "boss-dune-lich",
+    "foe-desert-scorpion",
+    "foe-dune-jackal",
+    "foe-desert-scarab"
+   ],
+   "currentRegionMonsterPois": 8,
+   "currentRegionRenderablePois": 8,
+   "samples": [
+    {
+     "monsterId": "snowWolf",
+     "charKey": "foe-wolf-b",
+     "tex": "foe-wolf-b-idle-f3",
+     "alpha": 1,
+     "scale": 0.235,
+     "anim": "foe-wolf-b-idle"
+    },
+    {
+     "monsterId": "snowSkeleton",
+     "charKey": "foe-skeleton-b",
+     "tex": "foe-skeleton-b-idle-f3",
+     "alpha": 1,
+     "scale": 0.235,
+     "anim": "foe-skeleton-b-idle"
+    },
+    {
+     "monsterId": "snowShroom",
+     "charKey": "foe-shroom-b",
+     "tex": "foe-shroom-b-idle-f3",
+     "alpha": 1,
+     "scale": 0.222,
+     "anim": "foe-shroom-b-idle"
+    },
+    {
+     "monsterId": "snowWolf",
+     "charKey": "foe-wolf-b",
+     "tex": "foe-wolf-b-idle-f3",
+     "alpha": 1,
+     "scale": 0.267,
+     "anim": "foe-wolf-b-idle"
+    },
+    {
+     "monsterId": "snowWolf",
+     "charKey": "foe-wolf-b",
+     "tex": "foe-wolf-b-idle-f3",
+     "alpha": 1,
+     "scale": 0.213,
+     "anim": "foe-wolf-b-idle"
+    }
+   ],
+   "save": {
+    "y": 3940,
+    "level": 120,
+    "gold": 58372,
+    "visited": 4,
+    "lastHuntRegion": "snow"
+   },
+   "heroY": 5110
+  }
+ },
+ "S4_loadRegionEnemies_rapid": {
+  "pageerrors": 0,
+  "samples": [],
+  "invariants": {
+   "currentRegion": "meadow",
+   "spritesChecked": 131,
+   "nullTexture": 0,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 9,
+   "animPlaying": 100,
+   "bad": [
+    {
+     "why": "missingAnim",
+     "anim": "foe-glacier-bat-idle",
+     "charKey": "foe-glacier-bat"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-frost-fox-idle",
+     "charKey": "foe-frost-fox"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-frost-fox-idle",
+     "charKey": "foe-frost-fox"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-snow-yeti-idle",
+     "charKey": "foe-snow-yeti"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-icicle-golem-idle",
+     "charKey": "foe-icicle-golem"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-frost-fox-idle",
+     "charKey": "foe-frost-fox"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "foe-glacier-bat-idle",
+     "charKey": "foe-glacier-bat"
+    },
+    {
+     "why": "missingAnim",
+     "anim": "boss-frost-giant-idle",
+     "charKey": "boss-frost-giant"
+    }
+   ],
+   "textureCount": 391,
+   "animCount": 24,
+   "enemyBBaseCount": 14,
+   "enemyBBase": [
+    "enemy-b-slime",
+    "enemy-b-shroom",
+    "enemy-b-wolf",
+    "enemy-b-boss",
+    "enemy-b-meadowFox",
+    "enemy-b-templeEye",
+    "enemy-b-templeHound",
+    "enemy-b-templeStatue",
+    "enemy-b-templeKnight",
+    "enemy-b-templePriest",
+    "enemy-b-templeBoss",
+    "enemy-b-raidAstel",
+    "enemy-b-towerMirror",
+    "enemy-b-templeSerpent"
+   ],
+   "legacyCharBaseCount": 37,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-wolf-b",
+    "foe-shroom-b",
+    "foe-slime-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "hero-knight-m",
+    "hero-mage",
+    "hero-archer",
+    "hero-guardian",
+    "hero-mage-m",
+    "hero-guardian-m",
+    "comp-ria",
+    "hero-archer-m",
+    "foe-goblin-b",
+    "foe-plant-b",
+    "foe-skeleton-b",
+    "boss-ice-golem-b",
+    "foe-frost-fox",
+    "foe-blizzard-wisp",
+    "foe-icicle-golem",
+    "boss-frost-giant",
+    "foe-snow-hare",
+    "foe-snow-yeti",
+    "foe-glacier-bat",
+    "foe-rune-statue",
+    "foe-judgement-eye",
+    "foe-prime-hound",
+    "foe-star-priest",
+    "boss-prime-rune-lord",
+    "foe-oath-knight",
+    "boss-astel-shadow",
+    "boss-chaos-echo",
+    "foe-temple-serpent",
+    "npc-girl",
+    "comp-kai"
+   ],
+   "currentRegionMonsterPois": 7,
+   "currentRegionRenderablePois": 7,
+   "samples": [
+    {
+     "monsterId": "slime",
+     "charKey": "enemy-b-slime",
+     "tex": "enemy-b-slime-idle-f2",
+     "alpha": 1,
+     "scale": 0.291,
+     "anim": "enemy-b-slime-idle"
+    },
+    {
+     "monsterId": "shroom",
+     "charKey": "enemy-b-shroom",
+     "tex": "enemy-b-shroom-idle-f2",
+     "alpha": 1,
+     "scale": 0.31,
+     "anim": "enemy-b-shroom-idle"
+    },
+    {
+     "monsterId": "wolf",
+     "charKey": "enemy-b-wolf",
+     "tex": "enemy-b-wolf-idle-f2",
+     "alpha": 1,
+     "scale": 0.379,
+     "anim": "enemy-b-wolf-idle"
+    },
+    {
+     "monsterId": "slime",
+     "charKey": "enemy-b-slime",
+     "tex": "enemy-b-slime-idle-f2",
+     "alpha": 1,
+     "scale": 0.291,
+     "anim": "enemy-b-slime-idle"
+    },
+    {
+     "monsterId": "meadowFox",
+     "charKey": "enemy-b-meadowFox",
+     "tex": "enemy-b-meadowFox-idle-f2",
+     "alpha": 1,
+     "scale": 0.343,
+     "anim": "enemy-b-meadowFox-idle"
+    }
+   ],
+   "save": {
+    "y": 1010,
+    "level": 120,
+    "gold": 58372,
+    "visited": 1,
+    "lastHuntRegion": null
+   },
+   "heroY": 1010
+  }
+ },
+ "S5_battle_then_travel": {
+  "steps": [
+   {
+    "btn": "rushBtn",
+    "clicked": true,
+    "before": {
+     "inBattle": true,
+     "region": "meadow"
+    },
+    "travel": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "snow"
+    },
+    "after": {
+     "inBattle": false,
+     "region": "snow"
+    },
+    "errs": 1
+   },
+   {
+    "btn": "towerBtn",
+    "clicked": true,
+    "before": {
+     "inBattle": true,
+     "region": "snow"
+    },
+    "travel": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "forest"
+    },
+    "after": {
+     "inBattle": false,
+     "region": "forest"
+    },
+    "errs": 1
+   },
+   {
+    "btn": "raidBtn",
+    "clicked": true,
+    "before": {
+     "inBattle": true,
+     "region": "forest"
+    },
+    "travel": {
+     "ok": true,
+     "region": "snow"
+    },
+    "after": {
+     "inBattle": false,
+     "region": "snow"
+    },
+    "errs": 2
+   },
+   {
+    "btn": "bountyWeeklyBtn",
+    "clicked": true,
+    "before": {
+     "inBattle": true,
+     "region": "snow"
+    },
+    "travel": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "forest"
+    },
+    "after": {
+     "inBattle": false,
+     "region": "forest"
+    },
+    "errs": 2
+   },
+   {
+    "btn": "bountyDailyBtn",
+    "clicked": true,
+    "before": {
+     "inBattle": true,
+     "region": "forest"
+    },
+    "travel": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of null (reading 'sourceSize')",
+     "region": "snow"
+    },
+    "after": {
+     "inBattle": false,
+     "region": "snow"
+    },
+    "errs": 2
+   }
+  ],
+  "pageerrors": 2,
+  "samples": [
+   {
+    "msg": "Cannot read properties of null (reading 'glTexture')",
+    "stack": "TypeError: Cannot read properties of null (reading 'glTexture')\n    at initialize.get [as glTexture] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5337:3871)\n    at initialize.batchSprite (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:4754:1177)\n    at initialize.y [as renderWebGL] (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:2099:60)\n    at initialize.render (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:4719:17893)\n    at initialize.render (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:322:3002)\n    at initialize.render (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5034:972)\n    at initialize.render (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:5021:3463)\n    at initialize.step (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:466:1876)\n    at initialize.step (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:470:2773)\n    at e (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:1036:186)"
+   },
+   {
+    "msg": "Cannot read properties of null (reading 'key')",
+    "stack": "TypeError: Cannot read properties of null (reading 'key')\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:210607\n    at Array.some (<anonymous>)\n    at ih.evictFarWorldRegions (http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:210582)\n    at http://127.0.0.1:56931/qa/assets/index-BaT670i7.js:6360:211326"
+   }
+  ],
+  "invariants": {
+   "currentRegion": "snow",
+   "spritesChecked": 131,
+   "nullTexture": 4,
+   "missingTexture": 0,
+   "nullFrame": 0,
+   "badAnim": 0,
+   "animPlaying": 99,
+   "bad": [
+    {
+     "why": "nullTexture",
+     "charKey": "foe-candle-wisp"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "boss-ent-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "boss-ent-b"
+    },
+    {
+     "why": "nullTexture",
+     "charKey": "boss-lunar-sovereign"
+    }
+   ],
+   "textureCount": 432,
+   "animCount": 31,
+   "enemyBBaseCount": 16,
+   "enemyBBase": [
+    "enemy-b-meadowFox",
+    "enemy-b-forestPlant",
+    "enemy-b-forestGoblin",
+    "enemy-b-forestWolf",
+    "enemy-b-forestBoss",
+    "enemy-b-forestShroom",
+    "enemy-b-forestOwl",
+    "enemy-b-snowWolf",
+    "enemy-b-snowSkeleton",
+    "enemy-b-snowShroom",
+    "enemy-b-snowBoss",
+    "enemy-b-snowGoblin",
+    "enemy-b-snowPlant",
+    "enemy-b-snowHare",
+    "enemy-b-dungeonBoss",
+    "enemy-b-canyonGoat"
+   ],
+   "legacyCharBaseCount": 33,
+   "legacyCharBase": [
+    "hero-knight",
+    "comp-somi",
+    "foe-slime-b",
+    "foe-wolf-b",
+    "boss-ent-b",
+    "foe-meadow-fox",
+    "foe-shroom-b",
+    "hero-archer",
+    "hero-mage",
+    "hero-knight-m",
+    "hero-mage-m",
+    "hero-guardian",
+    "hero-archer-m",
+    "hero-guardian-m",
+    "comp-ria",
+    "comp-kai",
+    "npc-girl",
+    "boss-forest-ent",
+    "foe-goblin-b",
+    "foe-forest-wolf",
+    "foe-fog-owl",
+    "foe-forest-plant",
+    "foe-forest-shroom",
+    "foe-plant-b",
+    "foe-skeleton-b",
+    "boss-ice-golem-b",
+    "foe-frost-fox",
+    "foe-blizzard-wisp",
+    "foe-snow-yeti",
+    "foe-glacier-bat",
+    "foe-icicle-golem",
+    "boss-frost-giant",
+    "foe-snow-hare"
+   ],
+   "currentRegionMonsterPois": 8,
+   "currentRegionRenderablePois": 8,
+   "samples": [
+    {
+     "monsterId": "snowWolf",
+     "charKey": "enemy-b-snowWolf",
+     "tex": "enemy-b-snowWolf-idle-f0",
+     "alpha": 1,
+     "scale": 0.383,
+     "anim": "enemy-b-snowWolf-idle"
+    },
+    {
+     "monsterId": "snowSkeleton",
+     "charKey": "enemy-b-snowSkeleton",
+     "tex": "enemy-b-snowSkeleton-idle-f0",
+     "alpha": 1,
+     "scale": 0.352,
+     "anim": "enemy-b-snowSkeleton-idle"
+    },
+    {
+     "monsterId": "snowShroom",
+     "charKey": "enemy-b-snowShroom",
+     "tex": "enemy-b-snowShroom-idle-f0",
+     "alpha": 1,
+     "scale": 0.333,
+     "anim": "enemy-b-snowShroom-idle"
+    },
+    {
+     "monsterId": "snowWolf",
+     "charKey": "enemy-b-snowWolf",
+     "tex": "enemy-b-snowWolf-idle-f0",
+     "alpha": 1,
+     "scale": 0.435,
+     "anim": "enemy-b-snowWolf-idle"
+    },
+    {
+     "monsterId": "snowWolf",
+     "charKey": "enemy-b-snowWolf",
+     "tex": "enemy-b-snowWolf-idle-f0",
+     "alpha": 1,
+     "scale": 0.347,
+     "anim": "enemy-b-snowWolf-idle"
+    }
+   ],
+   "save": {
+    "y": 5110,
+    "level": 120,
+    "gold": 58372,
+    "visited": 3,
+    "lastHuntRegion": "snow"
+   },
+   "heroY": 5110
+  }
+ },
+ "finishedAt": "2027-01-01 14:18:48"
+}

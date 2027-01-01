@@ -1,6 +1,9 @@
 import Phaser from 'phaser';
+import './app-base.css';
 import './character-g3.css';
 import './common-ui.css';
+import './app.css';
+import './design-common-ui.css';
 import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
 // Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
 // idle after title ready / on first skill-panel open, not in the boot bundle.
@@ -18,24 +21,50 @@ import { gainExp, expForLevel, makeRng, calcDamage, atbAdvance, combatPower, rol
   classStats, skillPointsForLevel, skillMultAtLevel, enhancedStat, enhanceCost, decomposeYield,
   itemScore, setBonusFor, companionStats, companionEnhanceCost, idleReward, PassiveBonus,
   unlockedRegions, questReady, dailyKey, isNewDaily, eliteStats, dungeonReward,
-  buildPresetOrder, specializationBonus, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, regionLevelCapOf, scaledMonsterStats, MAX_LEVEL, AFFIXES, applyAffixes, affixHooks, nextPhase, dotTick, thornDamage, infiniteContentLevel, endlessAtkMult, endlessMilestoneReward, towerRecLevel, weekKeyKst, attendanceDateKeyKst05, normalizeAttendance, claimAttendance, AttendanceState, bountyTarget, rollItemOptions, refineCost, recommendedCpForRegion, AWAKEN_NODES, awakenBonus, awakenSpSpent, maxEnhancePlus, AffixId, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward, deathGoldLoss, potentialScore, MILESTONE_LEVELS, milestoneReward } from './domain';
+  buildPresetOrder, dungeonFloorReward, dungeonFinalReward, dungeonDifficultyMult, endlessFloorMult, FOCUS_BONUS, autoHuntShouldStop, estimateTtk, adjustedExp, expRateForLevelGap, dungeonRecommendedLevel, companionUnlocked, regionEntryAllowed, questVisible, visibleWithNextLocked, potionRestore, potionUsable, rollPotionDrop, autoPotionShouldUse, reviveStats, bossReady, regionLevelCap, regionLevelCapOf, scaledMonsterStats, MAX_LEVEL, AFFIXES, applyAffixes, affixHooks, nextPhase, dotTick, thornDamage, infiniteContentLevel, endlessAtkMult, endlessMilestoneReward, towerRecLevel, weekKeyKst, kstDateKey, normalizeAttendance, claimAttendance, AttendanceState, ATTENDANCE_REWARDS, attendanceNextDay, nextKstResetMs, bountyTarget, rollItemOptions, refineCost, recommendedCpForRegion, AWAKEN_NODES, awakenBonus, awakenSpSpent, maxEnhancePlus, AffixId, skillTreeBranch, skillTreePrereq, skillTreePrereqs, skillTreeCell, skillTreeTier, awakenedSkillMult, offlineHuntReward, deathGoldLoss, potentialScore, MILESTONE_LEVELS, milestoneReward } from './domain';
 import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANIONS,
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
-  SPECIALIZE_LEVEL, MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
-  REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, SPECIALIZATIONS, regionById, regionAtY,
+  MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
+  REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, regionById, regionAtY,
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
   bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, bPotionIconUrl, bWorldBgData, bWorldBgKey, bWorldObjData,
-  loadBAssetPack, loadBAssetPackHead, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
+  applyBAssetDom, loadBAssetPack, loadBAssetPackHead, loadHudLitePack, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
   WORLD_B_BG_LEGACY, WORLD_B_SHARED_KEYS } from './b-assets';
 // C-03/F-03: one number formatter for every screen (ko-KR commas).
 const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
 const fmtTextNums = (t: string): string => t.replace(/\d{4,}/g, m => Number(m).toLocaleString('ko-KR'));
 
 import bgField from '../../assets/bg-field-hd.webp?url';
+// Stage 1: approved title logo (468b2222 title/sword-rune-logo.webp, sha256 3604a37f…d520, 111,868 bytes).
+// Raw bytes are bundled as an emitted asset (?url) and assigned to #titleLogo at module load below.
+import titleLogoApproved from './assets/title-logo-approved.webp?url';
+// Stage 2: approved nav character icon (468b2222 bag-icon/helmet_steel_round.webp,
+// sha256 8b5bdb99…d348, 30,026 bytes) — exact approved bytes, bundled so the
+// entry gate does not wait for the core (bag) pack.
+import navCharacterApproved from './assets/nav-character-approved.webp?url';
+// Stage 4: approved promotion art 8종 (468b2222 docs/development-plan/references/ui-redesign-v1/promotion-art/*.webp)
+// — git blob SHA 원문 그대로(재제작·재해석 없음). 전직 1차/2차 카드에만 사용한다.
+import promoKnight1 from './assets/promotion-art/knight-stage1.webp?url';
+import promoKnight2 from './assets/promotion-art/knight-stage2.webp?url';
+import promoMage1 from './assets/promotion-art/mage-stage1.webp?url';
+import promoMage2 from './assets/promotion-art/mage-stage2.webp?url';
+import promoGuardian1 from './assets/promotion-art/guardian-stage1.webp?url';
+import promoGuardian2 from './assets/promotion-art/guardian-stage2.webp?url';
+import promoArcher1 from './assets/promotion-art/archer-stage1.webp?url';
+import promoArcher2 from './assets/promotion-art/archer-stage2.webp?url';
+const PROMO_ART: Record<ClassId, [string, string]> = {
+  swordsman: [promoKnight1, promoKnight2], mage: [promoMage1, promoMage2],
+  guardian: [promoGuardian1, promoGuardian2], archer: [promoArcher1, promoArcher2],
+};
+// Approved 468b2222 preview.js atMap: skill-atlas/atlas.webp (동일 SHA 이미지) 좌표(%) 10종.
+const DESIGN_ATLAS: Record<string, [number, number]> = {
+  heavy: [50, 100], whirl: [100, 0], p_blade: [25, 0], p_guardstance: [50, 0], p_runeedge: [75, 0],
+  p_vital: [0, 100], p_warriorheart: [0, 0], awn_atk: [75, 100], awn_def: [50, 100], awn_reso: [100, 100],
+};
 import { skillAtlas } from './skill-atlas';
 import bgForest from '../../assets/bg-forest-crop-hd.webp?url';
 import bgDesert from '../../assets/bg-desert-crop-hd.webp?url';
@@ -207,10 +236,23 @@ import propChestMoon from '../../assets/prop-chest-moon.webp?url';
   const art: Record<string, string> = {
     titleBg: bgField, titleHero: heroKnight,
     titleLighthouse: objLighthouse, titleSomi: compSomi,
+    titleLogo: titleLogoApproved,
+    navHeroIcon: navCharacterApproved,
+    idleRewardIcon: propChestMoon,
   };
   for (const [id, url] of Object.entries(art)) {
     const img = document.getElementById(id) as HTMLImageElement | null;
-    if (img && !img.src) { img.decoding = 'async'; img.src = url; }
+    if (img && !img.src) {
+      img.decoding = 'async'; img.src = url;
+      // Stage 3 P2: 타이틀 이미지는 CSS 가 opacity:0/visibility:hidden 으로 숨겨 두고,
+      // load→decode() 완료 + complete·naturalWidth>0 을 확인한 뒤에만 .t-ready 로 공개한다
+      // (디코드 전 깨진 로고·빈 이미지 박스가 약 0.1초 노출되던 문제).
+      if (img.closest('#titleScreen')) {
+        const reveal = () => { if (img.complete && img.naturalWidth > 0) img.classList.add('t-ready'); };
+        img.addEventListener('load', () => { img.decode().then(reveal, reveal); }, { once: true });
+        if (img.complete) img.decode().then(reveal, reveal);
+      }
+    }
   }
 }
 
@@ -224,9 +266,12 @@ function titleStartBtn(): HTMLButtonElement | null {
 function setTitleLoading(pct: number): void {
   const btn = titleStartBtn(); if (!btn || btn.dataset.ready) return;
   const v = Math.max(0, Math.min(100, Math.round(pct)));
-  btn.disabled = true;
+  // Progress is informational only: the button stays tappable during
+  // loading and a tap queues auto-entry the moment create() finishes
+  // (pre-PR19 immediate-entry behaviour). No forced wait on the button.
+  btn.disabled = false;
   btn.style.setProperty('--load-pct', `${v}%`);
-  btn.textContent = `로딩 중… ${v}%`;
+  btn.textContent = btn.dataset.queued ? '준비되면 자동 시작' : `로딩 중… ${v}%`;
 }
 function setTitleReady(): void {
   const btn = titleStartBtn(); if (!btn) return;
@@ -238,6 +283,12 @@ function setTitleReady(): void {
   btn.textContent = '모험 시작';
   const err = document.getElementById('titleError');
   if (err) err.hidden = true;
+  // Non-essential asset packs load sequentially only after this point,
+  // so they never compete with title/essential bandwidth.
+  const w = window as unknown as { __srTitleReady?: boolean };
+  w.__srTitleReady = true;
+  window.dispatchEvent(new Event('sr:title-ready'));
+  if (btn.dataset.queued) { delete btn.dataset.queued; btn.click(); }
 }
 function setTitleError(): void {
   const btn = titleStartBtn(); if (!btn) return;
@@ -252,9 +303,13 @@ function setTitleError(): void {
     err.textContent = `에셋 로딩에 실패했습니다 (${titleLoadFailures}개). 네트워크를 확인한 뒤 다시 시도해 주세요.`;
   }
 }
+// Candidate identity: when served from a pinned-commit URL (raw.githack
+// .../<40-hex>/phase1/qa/integrated/execution.html) the runtime commit is
+// that head SHA, so loader/runtime/head identity match exactly.
+const RUNTIME_COMMIT = location.pathname.match(/\/([0-9a-f]{40})\//)?.[1] ?? __BUILD_COMMIT__;
 {
   const ver = document.getElementById('titleVersion');
-  if (ver) ver.textContent = currentPatchVersion();
+  if (ver) ver.textContent = __QA_BUILD__ ? `QA · ${currentPatchVersion()} · ${RUNTIME_COMMIT.slice(0,7)}` : currentPatchVersion();
   setTitleLoading(0);
 }
 
@@ -428,13 +483,16 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
 // QA-001: saves carry revision/savedAt/writerId. Load picks the newest of the
 // two stores; a stale tab detects a newer revision before writing and adopts
 // it instead of overwriting (no rollback). IDB writes are transaction-tracked.
-const LS_KEY = 'sword-rune-save-v1';
+const IS_QA = __QA_BUILD__ || /(^|\/)qa(\/|$)/.test(location.pathname);
+(window as unknown as { __SR_BUILD__?: unknown }).__SR_BUILD__ =
+  { commit: RUNTIME_COMMIT, qa: IS_QA, patch: currentPatchVersion() };
+const LS_KEY = IS_QA ? 'sword-rune-qa-save-v1' : 'sword-rune-save-v1';
 const TAB_ID = `tab-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 let lastIdbWrite: Promise<boolean> = Promise.resolve(true);
 function idbOpen(): Promise<IDBDatabase | null> {
   return new Promise(resolve => {
     try {
-      const req = indexedDB.open('sword-rune', 1);
+      const req = indexedDB.open(IS_QA ? 'sword-rune-qa' : 'sword-rune', 1);
       req.onupgradeneeded = () => req.result.createObjectStore('kv');
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => resolve(null);
@@ -543,15 +601,16 @@ interface Poi {
   kind: 'monster' | 'boss' | 'npc' | 'chest' | 'statue' | 'lighthouse' | 'portal' | 'event' | 'gather' | 'dungeon';
   id?: string; regionId?: RegionId; elite?: boolean; npcName?: string; affixes?: AffixId[];
   x: number; y: number; monsterId?: string; count?: number;
-  sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text;
+  sprite: Phaser.GameObjects.Sprite; label: NamePlate | Phaser.GameObjects.Text;
   shadow?: Phaser.GameObjects.Ellipse;
-  alive: boolean; respawnAt: number; cooldownUntil: number;
+  alive: boolean; respawnAt: number; cooldownUntil: number; labelBaseY?: number;
 }
 interface Ally {
   id: string; name: string; role: string; hp: number; maxHp: number; atk: number; def: number;
   spd: number; gauge: number; acts: number; dead: boolean;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
-  nameText: Phaser.GameObjects.Text; homeX: number; homeY: number;
+  nameText: NamePlate; homeX: number; homeY: number;
+  baseX?: number; baseY?: number;
   shadow: Phaser.GameObjects.Ellipse;
 }
 interface Foe {
@@ -559,7 +618,8 @@ interface Foe {
   shield?: number; affixes?: AffixId[]; dmgTakenMult?: number; phaseIdx?: number;
   phaseAtkMult?: number; phaseSpdMult?: number; summoned?: boolean; firstStruck?: boolean;
   sprite: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics;
-  name: Phaser.GameObjects.Text; homeX: number; homeY: number; dead: boolean; labelDy?: number;
+  name: NamePlate; homeX: number; homeY: number; dead: boolean; labelDy?: number; labelLx?: number;
+  baseX?: number; baseY?: number;
   shadow?: Phaser.GameObjects.Ellipse;
 }
 
@@ -617,6 +677,68 @@ const CHAR_KEYS = new Set(['foe-slime','foe-shroom','foe-wolf','foe-goblin','foe
 // falls back to the legacy -b sprite so the screen never breaks.
 const SPRITE_FALLBACK: Record<string, string> = { 'foe-moon-hound': 'foe-wolf-b', 'foe-citadel-knight': 'foe-skeleton-b', 'foe-silver-statue': 'boss-golem-b', 'foe-moon-weaver': 'foe-plant-b', 'boss-lunar-sovereign': 'boss-lich', 'foe-coral-beast': 'foe-plant-b', 'foe-star-jelly': 'foe-slime-b', 'foe-trench-crab': 'foe-goblin-b', 'foe-star-shark': 'foe-wolf-b', 'foe-trench-guide': 'foe-skeleton-b', 'boss-trench-nahar': 'boss-abyss-b', 'foe-desert-bandit': 'foe-goblin-b', 'foe-desert-sand-spirit': 'foe-shroom-b', 'foe-desert-mummy': 'foe-skeleton-b', 'foe-desert-scorpion': 'foe-wolf-b', 'foe-desert-scarab': 'foe-plant-b', 'boss-dune-lich': 'boss-sand-lich-b', 'foe-frost-fox': 'foe-wolf-b', 'foe-blizzard-wisp': 'foe-goblin-b', 'foe-snow-yeti': 'foe-skeleton-b', 'foe-glacier-bat': 'foe-shroom-b', 'foe-icicle-golem': 'foe-plant-b', 'boss-frost-giant': 'boss-ice-golem-b', 'foe-chain-knight': 'foe-skeleton-b', 'foe-bat-swarm': 'foe-shroom-b', 'foe-abyss-gargoyle': 'foe-goblin-b', 'foe-shadow-mage': 'foe-wolf-b', 'foe-abyss-leech': 'foe-slime-b', 'foe-gaze-horror': 'foe-plant-b', 'boss-abyss-lord': 'boss-abyss-b', 'foe-canyon-lizard': 'foe-goblin-b', 'foe-stone-golem': 'foe-shroom-b', 'foe-rock-harpy': 'foe-skeleton-b', 'foe-canyon-hawk': 'foe-wolf-b', 'foe-canyon-ibex': 'foe-slime-b', 'foe-magma-beetle': 'foe-plant-b', 'boss-canyon-titan': 'boss-golem-b', 'foe-armor-wraith': 'foe-skeleton-b', 'foe-ghost-butler': 'foe-shroom-b', 'foe-raven-knight': 'foe-goblin-b', 'foe-phantom-hound': 'foe-wolf-b', 'foe-candle-wisp': 'foe-slime-b', 'foe-broken-bell': 'foe-plant-b', 'foe-dusk-idol': 'boss-ent-b', 'boss-ruins-lord': 'boss-lich', 'foe-zodiac-lion': 'foe-skeleton-b', 'foe-star-wisp': 'foe-shroom-b', 'foe-sky-griffin': 'foe-goblin-b', 'foe-meteor-elemental': 'foe-wolf-b', 'foe-sky-whale': 'foe-slime-b', 'foe-crystal-wyvern': 'foe-plant-b', 'foe-constellation-keeper': 'boss-ent-b', 'foe-crystal-golem': 'boss-golem-b', 'boss-star-warden': 'boss-abyss-b', 'foe-meadow-fox': 'foe-wolf-b', 'foe-fog-owl': 'foe-wolf-b', 'foe-dune-jackal': 'foe-wolf-b', 'foe-snow-hare': 'foe-wolf-b', 'foe-abyss-moth': 'foe-wolf-b', 'foe-canyon-goat': 'foe-wolf-b', 'foe-ruins-cat': 'foe-wolf-b', 'foe-plateau-deer': 'foe-wolf-b', 'foe-moon-moth': 'foe-wolf-b', 'foe-trench-octopus': 'foe-wolf-b', 'foe-forge-salamander': 'foe-wolf-b', 'foe-storm-rabbit': 'foe-wolf-b', 'foe-temple-serpent': 'foe-wolf-b' };
 
+// 2단계(승인 468b2222) 이름표·HP 바 기준 — preview.html .actor .name / .hp 와 동일 값:
+// .name 11px/800 #fff8ed, bg rgba(36,49,68,.851), padding 2px 6px, border 1px rgba(183,162,117,.396), radius 4px, nowrap
+// .hp 58×5(적 94×5), bg #3b4a38, fill #39d28c(적 #f0715a), radius 3px, 이름표 아래 gap 2px
+const PLATE = {
+  font: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif',
+  padX: 6, padY: 2, radius: 4, border: 1,
+  fill: 0x243144, fillAlpha: 0.851, line: 0xb7a275, lineAlpha: 0.396,
+  hpH: 5, hpRadius: 3, hpBg: 0x3b4a38, hpHero: 0x39d28c, hpFoe: 0xf0715a,
+  hpW: 58, hpFoeW: 94, gap: 2,
+};
+class NamePlate extends Phaser.GameObjects.Container {
+  readonly isNamePlate = true; // 빌드 minify 후에도 QA/레이아웃에서 종류 판별용
+  private labelText: Phaser.GameObjects.Text;
+  private plateBg: Phaser.GameObjects.Graphics;
+  private plateK = 0;
+  constructor(scene: Phaser.Scene, x: number, y: number, text: string) {
+    super(scene, x, y);
+    this.plateBg = new Phaser.GameObjects.Graphics(scene);
+    this.labelText = new Phaser.GameObjects.Text(scene, 0, 0, text, {
+      fontFamily: PLATE.font, fontSize: '11px', fontStyle: '800', color: '#fff8ed',
+    });
+    this.labelText.setOrigin(0.5, 0);
+    this.add([this.plateBg, this.labelText]);
+    if (scene.children) scene.add.existing(this);
+    this.relayout();
+  }
+  get text(): string { return this.labelText.text; }
+  setText(t: string): this {
+    if (this.labelText.text !== t) { this.labelText.setText(t); this.relayout(); }
+    return this;
+  }
+  // 게임 캔버스는 논리 390px 폭을 FIT 스케일로 그린다 — 승인 시안의 CSS px 값(11px 폰트, 15.4px 줄높이,
+  // padding 2/6, border 1, radius 4)을 논리 단위로 환산(k = 논리px / CSS px)해 화면에서 1:1 크기로 보이게 한다.
+  private cssK(): number {
+    const sc = this.scene;
+    const canvas = sc?.game?.canvas as HTMLCanvasElement | undefined;
+    const cw = canvas?.clientWidth || 0;
+    if (sc && cw > 0 && sc.scale.width > 0) return sc.scale.width / cw;
+    const ds = sc?.scale?.displayScale?.x;
+    return ds && ds > 0 ? 1 / ds : 1;
+  }
+  relayout(): void {
+    const k = this.cssK();
+    if (Math.abs(this.plateK - k) > 0.001) {
+      this.plateK = k;
+      this.labelText.setFontSize(Math.round(11 * k * 100) / 100);
+    }
+    const tw = Math.ceil(this.labelText.width), th = Math.ceil(this.labelText.height);
+    const padX = PLATE.padX * k, padY = PLATE.padY * k, bd = PLATE.border * k, radius = PLATE.radius * k;
+    const lineH = Math.max(th, 15.4 * k); // 승인 .name line-height(1.4 × 11px) = 15.4 CSS px
+    const w = tw + (padX + bd) * 2;
+    const h = lineH + (padY + bd) * 2;
+    const g = this.plateBg;
+    g.clear();
+    g.fillStyle(PLATE.fill, PLATE.fillAlpha);
+    g.fillRoundedRect(-w / 2, 0, w, h, radius);
+    g.lineStyle(bd, PLATE.line, PLATE.lineAlpha);
+    g.strokeRoundedRect(-w / 2 + bd / 2, bd / 2, w - bd, h - bd, radius);
+    this.labelText.setPosition(0, (h - th) / 2);
+    this.setSize(w, h);
+  }
+}
 class GameScene extends Phaser.Scene {
   save!: SaveState;
   hero!: Phaser.GameObjects.Container;
@@ -634,6 +756,9 @@ class GameScene extends Phaser.Scene {
   explored = new Set<string>();
   nearPoi: Poi | null = null;
   dialogueOpen = false;
+  dialogueSuspended = false;
+  dlgShow: (() => void) | null = null;
+  dlgShown = false;
   // battle
   inBattle = false;
   battleId = 0;
@@ -647,6 +772,8 @@ class GameScene extends Phaser.Scene {
   queuedSkill: string | null = null;
   autoBattle = true;
   heroBar: Phaser.GameObjects.Graphics | null = null;
+  heroName: NamePlate | null = null;
+  fieldUiTimer = 0;
   fadedDecor: Phaser.GameObjects.Image[] = [];
   battleSpeed = 1;
   battlePoi: Poi | null = null;
@@ -675,7 +802,7 @@ class GameScene extends Phaser.Scene {
   hitStopTimer: number | null = null;
   // Phase 5 online
   online!: OnlineClient;
-  remoteSprites = new Map<string, { img: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text; tx: number; ty: number }>();
+  remoteSprites = new Map<string, { img: Phaser.GameObjects.Sprite; label: NamePlate; tx: number; ty: number }>();
   onlineTimer = 0; onlineMoveTimer = 0;
   isSaveLeader = true; leaderRetryTimer = 0;
   heroTab: 'stats'|'class'|'skill' = 'stats'; skillSel: string | null = null; openNav: string | null = null; bagFilter: string = 'all'; bagSort: string = 'score'; questTab: string = 'main';
@@ -686,6 +813,11 @@ class GameScene extends Phaser.Scene {
   classDetail: 'preset' | 'spec' | null = null;
   panelScroll = 0;
   bagSetOpen = false; bagFilterOpen = false; bagScroll = 0; potionCooldownUntil = 0;
+  bagPopup: 'item' | 'potion' | 'set' | 'bulk' | 'attendance' | 'party-detail' | 'party-enhance' | 'party-recruit' | 'play-help' | null = null;
+  _attOutsideClick: ((ev: MouseEvent) => void) | null = null;
+  // Stage 4 Final(c89592b9 `footer.remove()`): 캐릭터 모달은 #modalFoot 를 DOM 에서 떼어내고,
+  // 다른 모달(직업·스킬·가방·확인 등)을 열 때 #modalBody 뒤 원래 자리에 다시 붙인다.
+  modalFootRef: HTMLElement | null = null;
   mapTab: 'region' | 'world' = 'region'; mapSelRegion: RegionId | null = null;
   heroAngle = -Math.PI / 2; decorPts: Array<{ key: string; x: number; y: number }> = [];
   // QA-035: delayed battle-result callbacks are tokenised; a newer battle,
@@ -700,6 +832,7 @@ class GameScene extends Phaser.Scene {
   // is still unclaimed queues behind it instead of overwriting it.
   deferredOfflineMs = 0; deferredOfflineToken = 0;
   offlineSettlementOpen = false;
+  attendanceTimer = 0; attendanceQueued = false; attNotice = ''; attReceipt = ''; attPackTried = false;
   // Patch notes are an independent panel opened from settings; closing
   // it (X/Escape) returns to settings instead of closing the menu.
   patchNotesOpen = false;
@@ -759,19 +892,17 @@ class GameScene extends Phaser.Scene {
       ruins: 'bg-ruins', plateau: 'bg-plateau', citadel: 'bg-citadel', trench: 'bg-trench',
       forge: 'bg-forge', storm: 'bg-storm', temple: 'bg-temple' };
     const critical = new Set<string>(['bg-field', regionBgKey[startRegionId0]]);
-    for (const m of Object.values(MONSTERS)) {
-      if ((m.regionId ?? 'meadow') !== startRegionId0) continue;
-      critical.add(m.sprite);
-      if (SPRITE_FALLBACK[m.sprite]) critical.add(SPRITE_FALLBACK[m.sprite]);
-    }
-    // Only the current class hero blocks ready; other heroes, decor and
-    // props arrive in the first deferred batches (seconds, behind title).
+    // Perf: start-region foe textures do not block title ready. They are
+    // deferred (alpha 0 until swap, never a white box) and load on entry
+    // via loadDeferredTextures(region) + the B enemy pack. Only the
+    // current class hero blocks ready; other heroes, decor and props
+    // arrive in the first deferred batches after entry.
     const heroKey: Record<string, string> = { swordsman: 'hero-knight', mage: 'hero-mage',
       guardian: 'hero-guardian', archer: 'hero-archer' };
     critical.add(heroKey[this.save.classId] ?? 'hero-knight');
     critical.add('obj-lighthouse');
     for (const [k, url] of Object.entries(imgs)) {
-      if (critical.has(k) || k === 'comp-ria' || k === 'comp-somi') {
+      if (critical.has(k) || k === 'comp-somi') {
         this.load.image(k, url);
       } else {
         this.deferredTextures.push([k, url]);
@@ -853,7 +984,7 @@ class GameScene extends Phaser.Scene {
   statsFor(classId: ClassId, adv: boolean, adv2: boolean, equippedPassive: string[]): Stats {
     return classStats(this.save.level, CLASSES[classId], this.equipBonus(),
       this.passiveBonusFor(classId, equippedPassive), adv, setBonusFor(this.setCounts()),
-      adv2, specializationBonus(this.save.specialization));
+      adv2);
   }
   // QA-038/040: exact switch outcome, computed before any mutation.
   switchPlan(classId: ClassId) {
@@ -929,7 +1060,7 @@ class GameScene extends Phaser.Scene {
   stats(): Stats {
     const st = classStats(this.save.level, this.classDef(), this.equipBonus(), this.passiveBonus(),
       !!this.save.advanced[this.save.classId], setBonusFor(this.setCounts()),
-      !!this.save.advanced2[this.save.classId], specializationBonus(this.save.specialization));
+      !!this.save.advanced2[this.save.classId]);
     this.save.hp = Math.min(this.save.hp, st.maxHp); this.save.mp = Math.min(this.save.mp, st.maxMp);
     st.hp = this.save.hp; st.mp = this.save.mp;
     return st;
@@ -969,7 +1100,7 @@ class GameScene extends Phaser.Scene {
       // The visible/active tab owns saving; a reloaded active tab steals
       // leadership back from an idle background tab.
       const steal = document.visibilityState === 'visible';
-      void locks.request('sword-rune-save-writer', steal ? { steal: true } : { ifAvailable: true }, async (lock) => {
+      void locks.request(IS_QA ? 'sword-rune-qa-save-writer' : 'sword-rune-save-writer', steal ? { steal: true } : { ifAvailable: true }, async (lock) => {
         if (!lock) {
           if (this.isSaveLeader) this.toast('다른 탭이 저장을 담당 중 — 이 탭은 최신 저장을 따라간다');
           this.isSaveLeader = false;
@@ -1150,11 +1281,30 @@ class GameScene extends Phaser.Scene {
   }
   // Perf: background-load deferred legacy textures in small batches after
   // title ready, swapping each batch into waiting POIs/foes/backgrounds.
-  loadDeferredTextures(): void {
-    const rank = (k: string) => /^(obj-|prop-)/.test(k) ? 0
-      : /^(foe-|boss-)/.test(k) ? 1 : k.startsWith('bg-') ? 2 : 3;
-    const queue = this.deferredTextures.splice(0)
-      .sort((a, b) => rank(a[0]) - rank(b[0]));
+  loadDeferredTextures(regionId: string = this.currentRegion().id): void {
+    // Perf: only the entered region's legacy textures (+ shared decor /
+    // hero / companion art) download now; other regions stay deferred
+    // until that region is entered (loadRegionEnemies calls this).
+    const regionBgKey: Record<string, string> = { meadow: 'bg-field', forest: 'bg-forest',
+      desert: 'bg-desert', snow: 'bg-snow', dungeon: 'bg-dungeon', canyon: 'bg-canyon',
+      ruins: 'bg-ruins', plateau: 'bg-plateau', citadel: 'bg-citadel', trench: 'bg-trench',
+      forge: 'bg-forge', storm: 'bg-storm', temple: 'bg-temple' };
+    const wanted = new Set<string>([regionBgKey[regionId]]);
+    for (const m of Object.values(MONSTERS)) {
+      if ((m.regionId ?? 'meadow') !== regionId) continue;
+      wanted.add(m.sprite);
+      if (SPRITE_FALLBACK[m.sprite]) wanted.add(SPRITE_FALLBACK[m.sprite]);
+    }
+    const rank = (k: string) => /^(foe-|boss-)/.test(k) ? 0
+      : /^(obj-|prop-)/.test(k) ? 1 : k.startsWith('bg-') ? 2 : 3;
+    const queue: Array<[string, string]> = [];
+    this.deferredTextures = this.deferredTextures.filter(([k, url]) => {
+      if (wanted.has(k) || /^(obj-|prop-|hero-|comp-|npc-)/.test(k)) {
+        queue.push([k, url]); return false;
+      }
+      return true;
+    });
+    queue.sort((a, b) => rank(a[0]) - rank(b[0]));
     if (!queue.length) return;
     void (async () => {
       for (let i = 0; i < queue.length; i += 16) {
@@ -1262,13 +1412,55 @@ class GameScene extends Phaser.Scene {
   // traversal otherwise accumulates every region's decoded sprites and
   // OOM-crashes the renderer. Far POIs revert to legacy sprites and
   // reload the exact originals on re-entry. Combat logic untouched.
+  // Issue #43: every live field/battle sprite that can still show or play
+  // a character key. Frame eviction must never pull textures/anims out
+  // from under one of these.
+  private liveCharSprites(): Phaser.GameObjects.Sprite[] {
+    const out: Phaser.GameObjects.Sprite[] = [];
+    const add = (sp?: Phaser.GameObjects.Sprite) => { if (sp && sp.active) out.push(sp); };
+    for (const p of this.pois) add(p.sprite);
+    for (const f of this.foes) add(f.sprite);
+    for (const a of this.allies) add(a.sprite);
+    for (const f of this.followers) add(f.img);
+    add(this.heroSprite); add(this.pet);
+    return out;
+  }
+  // True while a live sprite still references the key's baked frames/animation.
+  // includeBase also counts a sprite showing the base texture itself.
+  private charKeyInUse(key: string, includeBase = false): boolean {
+    const prefix = `${key}-`;
+    return this.liveCharSprites().some(sp => {
+      const tk = sp.texture?.key ?? '';
+      if (includeBase && tk === key) return true;
+      if (tk.startsWith(prefix)) return true;
+      return sp.anims?.isPlaying === true
+        && (sp.anims.currentAnim?.key ?? '').startsWith(prefix);
+    });
+  }
   evictCharFrames(key: string): void {
-    for (const texKey of Object.keys(this.textures.list)) {
-      if (texKey.startsWith(`${key}-`)) this.textures.remove(texKey);
+    // Order matters: detach any remaining anim first, then remove the anims
+    // while the frame textures still exist, then drop the frame textures.
+    // Removing textures first makes Phaser's globalRemove -> setCurrentFrame
+    // read a destroyed Frame (Frame.realWidth null). Callers skip this when
+    // charKeyInUse(key) reports a live user, so shared keys stay intact.
+    for (const sp of this.liveCharSprites()) {
+      const tk = sp.texture?.key ?? '';
+      if (tk.startsWith(`${key}-`)
+        || (sp.anims?.isPlaying === true && (sp.anims.currentAnim?.key ?? '').startsWith(`${key}-`))) {
+        sp.anims.stop();
+        if (this.textures.exists(key)) sp.setTexture(key);
+      }
     }
     for (const state of ['idle', 'attack', 'hit', 'defeat']) {
-      if (this.anims.exists(`${key}-${state}`)) this.anims.remove(`${key}-${state}`);
-      this.animReady.delete(`${key}-${state}`);
+      const animKey = `${key}-${state}`;
+      if (this.anims.exists(animKey)) this.anims.remove(animKey);
+      this.animReady.delete(animKey);
+    }
+    for (const sp of this.liveCharSprites()) {
+      if (sp.anims?.currentAnim && !this.anims.exists(sp.anims.currentAnim.key)) sp.anims.currentAnim = null;
+    }
+    for (const texKey of Object.keys(this.textures.list)) {
+      if (texKey.startsWith(`${key}-`) && this.textures.exists(texKey)) this.textures.remove(texKey);
     }
     this.charFrac.delete(key);
   }
@@ -1295,8 +1487,10 @@ class GameScene extends Phaser.Scene {
           this.fitChar(poi.sprite, targetH);
           this.playChar(poi.sprite, 'idle', false);
         }
-        this.evictCharFrames(key);
-        this.textures.remove(key);
+        if (!this.charKeyInUse(key, true)) {
+          this.evictCharFrames(key);
+          if (this.textures.exists(key)) this.textures.remove(key);
+        }
       }
       // Legacy baked frames for far species are the bulk of retained
       // canvas memory; rebake on re-entry. Shared legacy sprites and
@@ -1317,12 +1511,15 @@ class GameScene extends Phaser.Scene {
             }
           }
         }
-        this.evictCharFrames(def.sprite);
+        // Shared legacy keys (SPRITE_FALLBACK aliases) can still be animated by
+        // another monster's POIs; keep the frames until their last user leaves.
+        if (!this.charKeyInUse(def.sprite, false)) this.evictCharFrames(def.sprite);
       }
     }
   }
   loadRegionEnemies(regionId: string, neighbors = true): void {
-    this.evictFarEnemyTextures(regionAtY(this.save.y).id);
+    this.evictFarEnemyTextures(regionId);
+    this.loadDeferredTextures(regionId);
     this.loadWorldRegion(regionId);
     const ids = Object.values(MONSTERS)
       .filter(m => (m.regionId ?? 'meadow') === regionId).map(m => m.id);
@@ -1331,10 +1528,17 @@ class GameScene extends Phaser.Scene {
     const idx = REGIONS.findIndex(r => r.id === regionId);
     for (const next of [REGIONS[idx - 1], REGIONS[idx + 1]]) {
       if (!next) continue;
-      // R07: neighbour backgrounds prefetch immediately (priority
-      // queue), enemy packs keep the delayed prefetch.
-      this.loadWorldRegion(next.id);
-      window.setTimeout(() => this.loadRegionEnemies(next.id, false), 1200);
+      // Perf: neighbour world/enemy prefetch is delayed so it never
+      // competes with the entered region's packs or the HUD gate.
+      // Entering the neighbour loads it immediately via this method.
+      window.setTimeout(() => {
+        // Issue #43: a delayed prefetch for a neighbour the player already left
+        // behind would evict against that stale region and could strip the
+        // current region's textures. Only prefetch while it is still adjacent.
+        const curIdx = REGIONS.findIndex(r => r.id === regionAtY(this.save.y).id);
+        const preIdx = REGIONS.findIndex(r => r.id === next.id);
+        if (Math.abs(preIdx - curIdx) <= 1) this.loadRegionEnemies(next.id, false);
+      }, 8000);
     }
   }
   // r129: B안 world art per region. Legacy art shows first; when the
@@ -1356,7 +1560,7 @@ class GameScene extends Phaser.Scene {
         && !this.textures.exists(bWorldBgKey(region.id))) continue;
       const bgImg = this.bgImages.get(region.id);
       const legacy = WORLD_B_BG_LEGACY[region.id];
-      if (bgImg && legacy && bgImg.texture.key === bWorldBgKey(region.id)) {
+      if (bgImg && legacy && bgImg.texture?.key === bWorldBgKey(region.id)) {
         bgImg.setTexture(legacy);
         this.fitRegionBg(bgImg, region);
       }
@@ -1383,15 +1587,15 @@ class GameScene extends Phaser.Scene {
       }
       for (const tex of worldRegionTextureKeys(region.id)) {
         if (WORLD_B_SHARED_KEYS.has(tex)) continue;
-        const stillUsed = this.decor.some(d => d.active && d.texture.key === tex)
-          || this.pois.some(pp => pp.sprite.texture.key === tex);
+        const stillUsed = this.decor.some(d => d.active && d.texture?.key === tex)
+          || this.pois.some(pp => pp.sprite.texture?.key === tex);
         if (!stillUsed && this.textures.exists(tex)) this.textures.remove(tex);
       }
       this.worldApplied.delete(region.id);
     }
   }
   loadWorldRegion(regionId: string): void {
-    this.evictFarWorldRegions(regionAtY(this.save.y).id);
+    this.evictFarWorldRegions(regionId);
     if (this.worldApplied.has(regionId) || this.worldLoading.has(regionId)) return;
     this.worldLoading.add(regionId);
     void (async () => {
@@ -1538,9 +1742,70 @@ class GameScene extends Phaser.Scene {
   }
   addLabel(x: number, y: number, text: string, color = '#ffffff', size = 15): Phaser.GameObjects.Text {
     return this.add.text(x, y, text, {
-      fontFamily: 'Malgun Gothic, sans-serif', fontSize: `${size}px`, fontStyle: 'bold',
+      fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: `${size}px`, fontStyle: '600',
       color, stroke: '#1c2b1c', strokeThickness: 4,
     }).setOrigin(0.5, 0).setDepth(y + 500);
+  }
+  relayoutNamePlates(): void {
+    this.heroName?.relayout();
+    for (const p of this.pois) if (p.label instanceof NamePlate) p.label.relayout();
+    for (const f of this.foes) f.name?.relayout();
+    for (const a of this.allies) a.nameText?.relayout();
+    for (const r of this.remoteSprites.values()) r.label?.relayout();
+  }
+  addNamePlate(x: number, y: number, text: string, depth?: number): NamePlate {
+    const p = new NamePlate(this, x, y, text);
+    p.setDepth(depth ?? (y + 500));
+    return p;
+  }
+  // 승인 #field/#battle 모두 플레이어 HP 바(.actor.player .hp 58×5 green)를 표시한다.
+  drawHeroHpBar(): void {
+    if (!this.heroBar) return;
+    const st = this.stats();
+    const top = 6 + (this.heroName?.height ?? 21) + PLATE.gap * this.cssK();
+    this.heroBar.clear();
+    this.drawHpBar(this.heroBar, 0, top, PLATE.hpW, this.save.hp / st.maxHp, PLATE.hpHero);
+  }
+  // HOLD 844×390: 상호작용 버튼("리아와 대화하기")이 플레이어 이름표·HP 바와 겹치면
+  // (가로 소형 화면) 같은 높이에서 안전한 좌/우 위치로 비킨다 — 이름표·HP 바는 그대로.
+  heroPlateCssBox(): { x: number; y: number; w: number; h: number } | null {
+    if (!this.heroName) return null;
+    const view = this.cameras.main.worldView;
+    if (!view.width || !window.innerWidth || !window.innerHeight) return null;
+    const sx = window.innerWidth / view.width, sy = window.innerHeight / view.height;
+    const k = this.cssK();
+    const w = Math.max(this.heroName.width, PLATE.hpW * k);
+    const h = this.heroName.height + (PLATE.gap + PLATE.hpH) * k;
+    return { x: (this.hero.x - w / 2 - view.x) * sx, y: (this.hero.y + 6 - view.y) * sy, w: w * sx, h: h * sy };
+  }
+  placeInteractBtn(btn: HTMLElement): void {
+    btn.classList.remove('avoid-plate', 'avoid-plate-left');
+    const p = this.heroPlateCssBox();
+    if (!p) return;
+    const hit = (r: DOMRect) => r.left < p.x + p.w && r.right > p.x && r.top < p.y + p.h && r.bottom > p.y;
+    if (!hit(btn.getBoundingClientRect())) return;
+    btn.classList.add('avoid-plate');
+    if (!hit(btn.getBoundingClientRect())) return;
+    btn.classList.remove('avoid-plate');
+    btn.classList.add('avoid-plate-left');
+    if (!hit(btn.getBoundingClientRect())) return;
+    btn.classList.remove('avoid-plate-left');
+  }
+  // 승인 .actor .hp 와 동일: 트랙 #3b4a38 5px radius 3, 채움 색만 캐릭터/적 구분.
+  cssK(): number {
+    const canvas = this.game?.canvas as HTMLCanvasElement | undefined;
+    const cw = canvas?.clientWidth || 0;
+    return cw > 0 && this.scale.width > 0 ? this.scale.width / cw : 1;
+  }
+  drawHpBar(g: Phaser.GameObjects.Graphics, cx: number, top: number, bwCss: number, ratio: number, fill: number): void {
+    const k = this.cssK();
+    const bw = bwCss * k, h = PLATE.hpH * k, rad = PLATE.hpRadius * k;
+    const r = Math.max(0, Math.min(1, ratio));
+    g.fillStyle(PLATE.hpBg, 1); g.fillRoundedRect(cx - bw / 2, top, bw, h, rad);
+    if (r > 0) {
+      const fw = bw * r;
+      g.fillStyle(fill, 1); g.fillRoundedRect(cx - bw / 2, top, fw, h, Math.min(rad, fw / 2));
+    }
   }
   addPoi(kind: Poi['kind'], x: number, y: number, spriteKey: string, h: number,
          label: string, monsterId?: string, count = 1,
@@ -1559,13 +1824,16 @@ class GameScene extends Phaser.Scene {
     sprite.setData('isPoi', true); sprite.setData('poiKind', kind);
     sprite.setData('poiId', opts.id); sprite.setData('poiH', h);
     if (!monsterDef && opts.tint) sprite.setTint(opts.tint);
-    const lbl = this.addLabel(x, y + 4, label, kind === 'monster' || kind === 'boss' ? '#ffb3a3' : '#ffe9b0');
-    if (kind === 'monster' || kind === 'boss') {
-      lbl.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
-    }
+    // Monster/boss nameplates sit above the sprite head (feet anchor y,
+    // sprite height h*0.88) so they never overlap the hero standing at
+    // the feet; other POI labels stay below the object.
+    const lblY = kind === 'monster' || kind === 'boss' ? y - Math.round(h * 0.88) - 28 : y + 4;
+    // 승인 468b2222 .name 플레이트: NPC·몬스터·보스 이름표. 상호작용 오브젝트 라벨은 기존 라벨 유지.
+    const isPlate = kind === 'monster' || kind === 'boss' || kind === 'npc';
+    const lbl: Poi['label'] = isPlate ? this.addNamePlate(x, lblY, label) : this.addLabel(x, lblY, label, '#ffe9b0');
     const poi: Poi = { kind, x, y, monsterId, count, sprite, label: lbl, shadow: poiShadow, alive: true, respawnAt: 0,
       cooldownUntil: this.time.now + 4000, id: opts.id, elite: opts.elite, npcName: opts.npcName, affixes: opts.affixes,
-      regionId: regionAtY(y).id };
+      regionId: regionAtY(y).id, labelBaseY: lblY };
     this.pois.push(poi);
     return poi;
   }
@@ -1864,12 +2132,11 @@ class GameScene extends Phaser.Scene {
     // ---- hero ----
     const shadow = this.add.ellipse(0, 2, 44, 14, 0x000000, 0.3);
     this.heroSprite = this.makeChar(this.classDef().sprite, 0, 0, 70);
-    const name = this.add.text(0, 6, '토미', {
-      fontFamily: 'Malgun Gothic, sans-serif', fontSize: '16px', fontStyle: 'bold',
-      color: '#ffffff', stroke: '#1c2b1c', strokeThickness: 4,
-    }).setOrigin(0.5, 0);
+    const name = new NamePlate(this, 0, 6, '토미');
+    this.heroName = name;
     this.heroBar = this.add.graphics();
     this.hero = this.add.container(this.save.x, this.save.y, [shadow, this.heroSprite, name, this.heroBar]);
+    this.drawHeroHpBar();
     this.autoBattle = this.save.autoBattle ?? true;
     this.hero.setDepth(this.hero.y);
     this.pet = this.makeChar('comp-somi', this.save.x - 46, this.save.y + 8, 34,
@@ -1926,6 +2193,19 @@ class GameScene extends Phaser.Scene {
     this.scale.on('resize', () => {
       this.cameras.main.setViewport(0, 0, this.scale.width, this.scale.height);
       this.fitHeroName();
+      this.relayoutNamePlates();
+    });
+    window.addEventListener('resize', () => {
+      const sheet = document.getElementById('itemSheet');
+      if (sheet && sheet.classList.contains('open')) {
+        // #46(TR-01): 전체화면 승인 팝업(#itemSheet.menu-pop)은 리사이즈 때 인라인 bottom을 비워 CSS inset:0(전체 뷰포트)을 유지한다.
+        if (sheet.classList.contains('menu-pop')) sheet.style.bottom = '';
+        else this.fitItemSheetToBagRow();
+      }
+      if (this.openNav === 'hero' && this.heroTab === 'skill') this.layoutHeroSkillTree();
+      else if (this.openNav === 'hero' && this.heroTab === 'stats'
+        && $('modal').classList.contains('open') && $('modal').classList.contains('character-modal')) this.showHeroPanel();
+      if ($('modal').classList.contains('open')) this.syncMenuScrollRails();
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { this.hiddenAt = Date.now(); this.persist(); return; }
@@ -1960,19 +2240,53 @@ class GameScene extends Phaser.Scene {
     this.refreshClassVisual();
     this.checkIdleSettlement();
     $('loading').style.display = 'none';
-    performance.mark('sr:title-ready');
-    setTitleReady();
-    // Perf: B-asset packs start only now so they never compete with the
-    // critical title bundle/images for bandwidth or main-thread parse.
-    void loadBAssetPack('core');
-    this.loadRegionEnemies(this.lastRegionId);
-    this.loadDeferredTextures();
-    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
-    if (idle) idle(() => { void loadSkillIcons(); });
-    else window.setTimeout(() => { void loadSkillIcons(); }, 2000);
+    // Essential-art gate: core HUD/menu B-assets must load AND decode
+    // before entry is offered, so no white placeholder boxes appear in
+    // the first seconds of play. Non-essential packs stay lazy below.
+    // A slow/failed core pack never hangs entry: placeholders remain
+    // opacity:0 (img[data-b-asset]:not(.b-loaded)) instead of white.
+    setTitleLoading(96);
+    const finishTitleReady = () => {
+      performance.mark('sr:title-ready');
+      setTitleReady();
+      // Perf: no non-essential download competes with the essential HUD
+      // decode gate. Region/menu/skill packs start on entry (or at once
+      // when QA hides the title), then load on demand per region/menu.
+      const startBackground = () => {
+        this.loadRegionEnemies(this.lastRegionId);
+        const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+        const loadIconsAndRebuild = () => {
+          void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
+        };
+        if (idle) idle(loadIconsAndRebuild);
+        window.setTimeout(loadIconsAndRebuild, 1200); // idle 이 렌더 부하로 굶어도 승인 스킬 아이콘이 늦지 않게
+        window.setTimeout(() => { void loadBAssetPack('core'); }, 8000); // menu packs: on-demand first, idle prefetch later
+      };
+      const w = window as unknown as { __srEntered?: boolean };
+      if (w.__srEntered || document.getElementById('titleScreen')?.style.display === 'none') startBackground();
+      else {
+        window.addEventListener('sr:entered', startBackground, { once: true });
+        // Perf: the world renders behind the opaque title screen; its
+        // first WebGL frame (texture upload + full display list) blocked
+        // the main thread for seconds on slow GPUs, delaying the entry
+        // click itself. Sleep the loop until entry; DOM title/HUD and
+        // the entry gate are unaffected.
+        this.game.loop.sleep();
+      }
+    };
+    // Essential HUD art (core-1..5) started downloading at boot in
+    // parallel and swaps in on arrival (applyBAssetDom). Entry is NOT
+    // gated on its decode: the no-timeout essential gate added for the
+    // white-box fix made title ready wait for ~3MB of packs competing
+    // with background downloads (31s at 4Mbps). Placeholders are
+    // transparent (opacity:0), never white boxes.
+    void loadHudLitePack().then(() => {
+      this.refreshPotionBtn(); this.refreshHud(); syncShellVars();
+    });
+    finishTitleReady();
     if (this.save.quest === 'talk') this.toast('마을의 리아에게 가보자');
     // QA / debug handle: dev build, or localhost with ?qa=1 only (QA-005).
-    const qaEnabled = import.meta.env.DEV
+    const qaEnabled = import.meta.env.DEV || IS_QA
       || ((location.hostname === 'localhost' || location.hostname === '127.0.0.1')
         && new URLSearchParams(location.search).get('qa') === '1');
     if (qaEnabled) (window as unknown as { __game: unknown }).__game = {
@@ -1994,6 +2308,8 @@ class GameScene extends Phaser.Scene {
         snapshot: this.online.snapshot, remotes: this.remoteSprites.size }),
       onlineSend: (cmd: never) => this.online.send(cmd),
       showOnline: () => this.showOnlinePanel(),
+      openAttendance: () => this.showAttendancePanel(),
+      maybeOpenAttendance: () => this.maybeOpenAttendance(),
       persistNow: () => this.persist(),
       idbSettled: () => lastIdbWrite,
       tabId: TAB_ID,
@@ -2072,9 +2388,30 @@ class GameScene extends Phaser.Scene {
     // r101: auto-hunt ON at exit -> offline hunt settlement replaces the
     // idle reward for the same period (no double payment).
     if ((this.save.pendingOfflineHunt || this.save.autoHunt) && this.offlinePendingMs >= 5 * 60000) {
+      this.attendanceQueued = true; // attendance opens after settlement (1B queue)
       this.showOfflineHuntSettlement();
       return;
     }
+    const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
+    if (reward.minutes < 5) { this.maybeOpenAttendance(); return; }
+    this.attendanceQueued = true;
+    this.showIdleRewardDialog();
+  }
+  // Stage 2: right round HUD button (방치 보상) opens the same settlement
+  // dialog on demand. Same guards/token as the automatic path, so a second
+  // tap after claiming yields nothing (idleSince reset → 0분 누적).
+  openIdleReward(): void {
+    if (document.body.classList.contains('title-on')) return;
+    if (this.modalOpen()) { this.hideModal(); }
+    if ((this.save.pendingOfflineHunt || this.save.autoHunt) && this.offlinePendingMs >= 5 * 60000) {
+      this.showOfflineHuntSettlement();
+      return;
+    }
+    const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
+    if (reward.minutes < 5) { this.toast(`방치 보상은 5분부터 (현재 ${reward.minutes}분 누적)`); return; }
+    this.showIdleRewardDialog();
+  }
+  showIdleRewardDialog(): void {
     const reward = this.idleRewardNow(Date.now() - this.save.idleSince);
     if (reward.minutes < 5) return;
     const hours = Math.floor(reward.minutes / 60), mins = reward.minutes % 60;
@@ -2085,7 +2422,7 @@ class GameScene extends Phaser.Scene {
         <span>골드 <b>+${reward.gold}</b></span><span>경험치 <b>+${reward.exp}</b></span>
         <span>룬 정수 <b>+${reward.essence}</b></span><span>레벨 <b>${this.save.level}</b></span>
       </div>
-      <div class="row"><button class="bigBtn" id="idleClaim">보상 받기</button></div>`, 'dialog');
+      <div class="row"><button class="btn primary" id="idleClaim">보상 받기</button></div>`, 'dialog');
     const claimToken = this.save.idleSince;
     $('idleClaim').onclick = () => {
       if (this.save.idleSince !== claimToken) { this.hideModal(); this.toast('이미 정산된 보상이다'); return; }
@@ -2101,7 +2438,7 @@ class GameScene extends Phaser.Scene {
   }
   // Attendance 1A: claim logic only (panel/auto-open UI is 1B).
   claimAttendanceReward(nowMs = Date.now()): boolean {
-    const result = claimAttendance(normalizeAttendance(this.save.attendance), attendanceDateKeyKst05(nowMs));
+    const result = claimAttendance(normalizeAttendance(this.save.attendance), kstDateKey(nowMs));
     if (!result) return false;
     this.save.attendance = result.state;
     this.save.gold += result.reward.gold;
@@ -2112,6 +2449,118 @@ class GameScene extends Phaser.Scene {
     }
     this.persist(); this.refreshHud(); this.refreshPotionBtn();
     return true;
+  }
+  // Attendance 1B: panel, countdown, auto-open queue, quest badge entry.
+  attendanceClaimableDay(nowMs = Date.now()): number {
+    return attendanceNextDay(normalizeAttendance(this.save.attendance), kstDateKey(nowMs));
+  }
+  clearAttendanceTimer(): void {
+    if (this.attendanceTimer) { window.clearInterval(this.attendanceTimer); this.attendanceTimer = 0; }
+  }
+  attendanceRewardText(day: number): string {
+    const r = ATTENDANCE_REWARDS[day - 1];
+    const item = r.consumableId ? ` · ${consumableById(r.consumableId)?.name ?? r.consumableId} ×${r.consumableQty}` : '';
+    return `골드 ${r.gold.toLocaleString()} · 룬 정수 ${r.essence.toLocaleString()}${item}`;
+  }
+  attendanceCountdownText(nowMs = Date.now()): string {
+    const remain = Math.max(0, nextKstResetMs(nowMs) - nowMs);
+    const h = Math.floor(remain / 3600000), m = Math.floor(remain % 3600000 / 60000), sec = Math.floor(remain % 60000 / 1000);
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  }
+  showAttendancePanel(): void {
+    // 승인 .att-pop 아이콘(물약)은 core 팩(potion:*)에서 온다 — 아직 없으면 한 번만 로드 후 다시 그린다.
+    if (!bAssetData('potion:hpPotion') && !this.attPackTried) {
+      this.attPackTried = true;
+      void loadBAssetPack('core').then(ok => { if (ok && this.bagPopup === 'attendance') this.showAttendancePanel(); });
+    }
+    const state = normalizeAttendance(this.save.attendance);
+    const nextDay = this.attendanceClaimableDay();
+    // After Day 7 claimed, the next cycle starts unclaimed (progress 0/7).
+    const claimedUpTo = nextDay === 1 && state.day >= 7 ? 0 : state.day;
+    const status = (d: number) => d <= claimedUpTo ? 'claimed' : d === nextDay ? 'claimable' : 'locked';
+    const mark = (d: number) => status(d) === 'claimed' ? '✓ 받음' : status(d) === 'claimable' ? '오늘 받기' : '대기';
+    const info = (d: number) => {
+      const r = ATTENDANCE_REWARDS[d - 1];
+      // 출석 보상 표시 라벨: 승인 시안 문구('상급 물약') — 지급 아이템 자체는 hpPotionL(상급 체력 물약) 그대로.
+      const potName = r.consumableId === 'hpPotionL' ? '상급 물약' : (r.consumableId ? (consumableById(r.consumableId)?.name ?? r.consumableId) : '');
+      const pot = r.consumableId ? `<span>${potName} ×${r.consumableQty}</span>` : '';
+      return `<span>${r.gold.toLocaleString()}G · 정수 ${r.essence.toLocaleString()}</span>${pot}`;
+    };
+    const icon = (d: number) => {
+      const r = ATTENDANCE_REWARDS[d - 1];
+      return r.consumableId ? bPotionIconUrl(r.consumableId) : d === 3 ? bHudIconUrl('essence_gem') : bHudIconUrl('gold_coin');
+    };
+    const money = (src: string, n: number) => `<span class="money"><img src="${src}" alt="" draggable="false"><span>${n.toLocaleString()}</span></span>`;
+    const cell = (d: number) => `<button type="button" class="card att-cell ${status(d)}" data-att-day="${d}" aria-label="Day ${d} · ${mark(d)}"><b class="att-day">DAY ${d}</b><span class="att-icon"><img src="${icon(d)}" alt="" draggable="false"></span><span class="att-value">${info(d)}</span><span class="att-state">${mark(d)}</span></button>`;
+    const segments = Array.from({ length: 7 }, (_, i) => `<i class="${i < claimedUpTo ? 'on' : ''}"></i>`).join('');
+    const notice = this.attNotice ? `<p class="att-receipt att-notice" role="status">${this.attNotice}</p>`
+      : this.attReceipt ? `<p class="att-receipt" role="status">${this.attReceipt}</p>` : '';
+    const body = `<div class="card att-progress"><div class="row spread"><strong>누적 ${state.day} / 7일 · ${state.cycle}주차</strong><span class="tiny">${state.day === 7 ? '주기 완료' : `${7 - state.day}일 남음`}</span></div><div class="att-segments" aria-label="${state.day}/7">${segments}</div></div>`
+      + `<div class="att-grid">${[1, 2, 3, 4, 5, 6].map(cell).join('')}</div>`
+      + `<button type="button" class="att-wide ${status(7)}" data-att-day="7" aria-label="Day 7 · ${mark(7)}"><span class="att-icon"><img src="${propChestMoon}" alt="" draggable="false"></span><span><b class="att-day">DAY 7 · 룬 보급 상자</b><span class="att-value">${info(7)}</span></span><span class="att-state">${mark(7)}</span></button>`
+      + `<p class="att-rule">하루 빠져도 이어서 받아요 · 매일 00:00(KST) 초기화</p>${notice}`;
+    const foot = nextDay
+      ? `<button type="button" class="btn primary" id="attClaimBtn">Day ${nextDay} 보상 받기</button>`
+      : `<div class="att-countdown" id="attCountdown" role="timer" aria-live="off">다음 출석까지 ${this.attendanceCountdownText()}</div>`;
+    const overlay = `<div class="pop-overlay" role="dialog" aria-modal="true" aria-label="7일 출석"><section class="pop att-pop"><div class="mhead"><h2>7일 출석</h2><div class="att-currency">${money(bHudIconUrl('gold_coin'), this.save.gold)}${money(bHudIconUrl('essence_gem'), Math.floor(this.save.essence))}</div><button type="button" class="close" id="attPopClose" aria-label="닫기"><span>×</span></button></div><div class="pop-body">${body}</div><div class="foot">${foot}</div></section></div>`;
+    const sheet = $('itemSheet');
+    this.attNotice = '';
+    sheet.innerHTML = overlay;
+    sheet.classList.add('open', 'menu-pop');
+    this.bagPopup = 'attendance';
+    this.syncMenuScrollRails();
+    this.syncDialogueLayer();
+    this.reanchorToast();
+    const ov = sheet.querySelector('.pop-overlay') as HTMLElement | null;
+    if (ov) ov.onclick = (e) => { if (e.target === ov) this.closeBagPopup(); };
+    const closeBtn = document.getElementById('attPopClose'); if (closeBtn) closeBtn.onclick = () => this.closeBagPopup();
+    sheet.querySelectorAll<HTMLButtonElement>('[data-att-day]').forEach(b => {
+      b.onclick = () => {
+        const d = Number(b.dataset.attDay);
+        if (d === this.attendanceClaimableDay()) { this.claimAttendanceFromPopup(d); return; }
+        this.attReceipt = '';
+        this.attNotice = `Day ${d} · ${d <= claimedUpTo ? '이미 받은 보상입니다.' : '아직 받을 수 없습니다.'}`;
+        this.showAttendancePanel();
+      };
+    });
+    const claimBtn = document.getElementById('attClaimBtn') as HTMLButtonElement | null;
+    if (claimBtn && nextDay) claimBtn.onclick = () => { claimBtn.disabled = true; this.claimAttendanceFromPopup(nextDay); };
+    if (!nextDay) {
+      this.clearAttendanceTimer();
+      this.attendanceTimer = window.setInterval(() => {
+        const el = document.getElementById('attCountdown');
+        if (!el || this.bagPopup !== 'attendance') { this.clearAttendanceTimer(); return; }
+        if (this.attendanceClaimableDay()) { this.clearAttendanceTimer(); this.showAttendancePanel(); return; }
+        el.textContent = `다음 출석까지 ${this.attendanceCountdownText()}`;
+      }, 1000);
+    }
+  }
+  claimAttendanceFromPopup(day: number): void {
+    const goldBefore = this.save.gold;
+    if (this.claimAttendanceReward()) {
+      sfx.coin();
+      const r = ATTENDANCE_REWARDS[day - 1];
+      const pot = r.consumableId ? ` · ${consumableById(r.consumableId)?.name ?? r.consumableId} ×${r.consumableQty}` : '';
+      this.attNotice = '';
+      this.attReceipt = `+${(this.save.gold - goldBefore).toLocaleString()}G · 정수 +${r.essence.toLocaleString()}${pot}`;
+      this.toast(`출석 보상 수령! 골드 +${(this.save.gold - goldBefore).toLocaleString()}`);
+    }
+    this.showAttendancePanel();
+  }
+  // Auto-open once per KST day, only when claimable, behind
+  // dialogue/tutorial and settlement (queued by checkIdleSettlement).
+  maybeOpenAttendance(): void {
+    // QA 빌드(/qa/·QA_BUILD)에서는 자동 팝업을 건너뛴다: 자동 열림 검증은 운영 경로(루트 index.html)에서 따로 확인하고,
+    // QA 게이트·고정 검증기(PR #41)는 메뉴 진입을 팝업이 가리지 않게 한다(수동 출석 버튼·수령·카운트다운은 QA에서도 동일).
+    if (IS_QA) return;
+    if (document.body.classList.contains('title-on') || this.dialogueOpen || this.modalOpen() || this.menuPopOpen()) return;
+    const todayKey = kstDateKey(Date.now());
+    const state = normalizeAttendance(this.save.attendance);
+    if (state.lastAutoOpenDate === todayKey) return;
+    if (!attendanceNextDay(state, todayKey)) return;
+    this.save.attendance = { ...state, lastAutoOpenDate: todayKey };
+    this.persist();
+    this.showAttendancePanel();
   }
 // r101 offline auto-hunt settlement (ROADMAP 2.8): the hero kept hunting
   // the current region's normal monsters while the game was closed.
@@ -2267,6 +2716,7 @@ class GameScene extends Phaser.Scene {
   showToast(msg: string): void {
     this.lastToast = msg;
     const el = $('toast'); el.textContent = msg; el.style.display = 'block';
+    this.anchorToast(el);
     window.clearTimeout(this.toastTimer);
     this.toastTimer = window.setTimeout(() => {
       el.style.display = 'none'; this.lastToast = '';
@@ -2325,8 +2775,10 @@ class GameScene extends Phaser.Scene {
     if (!def) return this.bEmptyArt();
     const frame = frameOverride ?? GRADE_B_FRAME[def.grade] ?? 'slate';
     const icon = ITEM_B_ICON[defId];
+    const iconScale = defId === 'staff1' ? ' bAssetIcon--staff'
+      : defId === 'bow1' ? ' bAssetIcon--bow' : '';
     const inner = icon
-      ? `<img class="bAssetIcon" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
+      ? `<img class="bAssetIcon${iconScale}" data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
       : `<span class="bAssetIcon bAssetSvg">${this.itemIconSvg(def.slot, def.id)}</span>`;
     return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl(frame)}" alt="" draggable="false">${inner}</span>`;
   }
@@ -2338,24 +2790,38 @@ class GameScene extends Phaser.Scene {
       : id === 'cleansePotion' ? 'gold' : 'green';
     return `<span class="bAsset"><img class="bAssetFrame" src="${bBagFrameUrl(frame)}" alt="" draggable="false"><img class="bAssetIcon" src="${bPotionIconUrl(id)}" alt="" draggable="false"></span>`;
   }
+  potionFrame(id: string): string {
+    return id === 'mpPotion' ? 'blue' : id === 'hpPotionL' ? 'purple'
+      : id === 'cleansePotion' ? 'gold' : 'green';
+  }
   showPotionDetail(id: string): void {
     const def = consumableById(id); if (!def) { this.hideItemSheet(); return; }
     const count = this.potionCount(id);
     const locked = this.save.level < def.unlockLevel;
     const sheet = $('itemSheet');
+    const tile = `<span class="slot" style="--frame:url('${bBagFrameUrl(this.potionFrame(id))}')"><img src="${bPotionIconUrl(id)}" alt="" draggable="false"><span class="slotbadge">×${count}</span></span>`;
     sheet.innerHTML = `
-    <div class="popcard" role="dialog" aria-modal="true" aria-label="${def.name} 상세">
-      <div class="phead"><span class="pthumb">${this.bPotionArt(def.id)}</span>
-        <div class="pmeta"><div class="pname">${def.name} <em>×${count}</em></div>
-        <div class="psub">물약 · 보유 ${count}개${locked ? ` · Lv.${def.unlockLevel} 해금` : ''}</div></div>
-        <button class="dx" id="itemSheetClose" aria-label="상세 닫기"><span>✕</span></button></div>
-      <div class="pnote">${def.desc}<br>구매 비용: ${def.price.toLocaleString()}G</div>
-      <div class="pbtns" style="grid-template-columns:1fr 1.2fr">
-        <button id="potionDetailBuy" ${locked || this.save.gold < def.price ? 'disabled' : ''}>구매 (${def.price.toLocaleString()}G)</button>
-        <button class="gold" id="potionDetailUse" ${count > 0 && !locked ? '' : 'disabled'}>사용</button>
+    <section class="pop item-pop" role="dialog" aria-modal="true" aria-label="${def.name} 상세">
+      <div class="mhead"><h2>${def.name}</h2><button type="button" class="close" id="itemSheetClose" aria-label="상세 닫기"><span>×</span></button></div>
+      <div class="pop-body">
+        <div class="row item-head">
+          <div class="item-tile">${tile}<span>${def.name}</span></div>
+          <div class="grow"><h3>${def.name} <em>×${count}</em></h3>
+            <div class="small">물약 · 보유 ${count}개${locked ? ` · Lv.${def.unlockLevel} 해금` : ''}</div>
+            ${locked ? `<span class="tag">Lv.${def.unlockLevel} 해금</span>` : '<span class="tag green">사용 가능</span>'}
+          </div>
+        </div>
+        <div class="pnote">${def.desc}<br>구매 비용: ${def.price.toLocaleString()}G</div>
+        ${this.inBattle ? '<div class="battleNotice">전투 중 — 장비 변경은 즉시 전투 수치에 반영된다.</div>' : ''}
       </div>
-    </div>`;
+      <div class="foot">
+        <button type="button" class="btn" id="potionDetailBuy" ${locked || this.save.gold < def.price ? 'disabled' : ''}>구매 (${def.price.toLocaleString()}G)</button>
+        <button type="button" class="btn primary" id="potionDetailUse" ${count > 0 && !locked ? '' : 'disabled'}>사용</button>
+      </div>
+    </section>`;
     sheet.classList.add('open');
+    this.bagPopup = 'potion';
+    this.fitItemSheetToBagRow();
     sheet.onclick = (e) => { if (e.target === sheet) this.closeBagPopup(); };
     $('itemSheetClose').onclick = () => this.closeBagPopup();
     const use = document.getElementById('potionDetailUse');
@@ -2367,7 +2833,12 @@ class GameScene extends Phaser.Scene {
     const b = document.getElementById('potionBtn') as HTMLButtonElement | null; if (!b) return;
     const id = this.bestHpPotionId(); const def = consumableById(id)!;
     const cd = Math.max(0, Math.ceil((this.potionCooldownUntil - Date.now()) / 1000));
-    b.innerHTML = `<span class="ic potionQuickIc"><img src="${bPotionIconUrl(id)}" alt="" draggable="false"></span><span class="nm">물약</span><span class="mp">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
+    const pData = bAssetData(`potion:${id}`);
+    const pIcon = pData ? `<img src="${pData}" data-b-asset="potion:${id}" alt="" draggable="false">` : this.potionIconSvg(id);
+    b.innerHTML = `<span class="ic potionQuickIc">${pIcon}</span><span class="nm">물약</span><span class="mp mp-cost">${cd > 0 ? cd + '초' : '×' + this.potionCount(id)}</span>`;
+    applyBAssetDom();
+    const pImg = b.querySelector<HTMLImageElement>('.potionQuickIc img');
+    if (pImg) pImg.onerror = () => { pImg.outerHTML = this.potionIconSvg(id); };
     b.disabled = this.potionCount(id) <= 0;
     b.setAttribute('aria-label', `${def.name} ${this.potionCount(id)}개 보유, 눌러서 사용`);
   }
@@ -2381,11 +2852,37 @@ class GameScene extends Phaser.Scene {
     $('hpFill').style.clipPath = `inset(0 ${100 - hpPct}% 0 0)`;
     $('mpFill').style.clipPath = `inset(0 ${100 - mpPct}% 0 0)`;
     $('power').textContent = `전투력 ${combatPower(s).toLocaleString()}`;
-    $('goldPill').innerHTML = `<span class="cur"><img class="curIc" src="${bHudIconUrl('gold_coin')}" data-b-asset="hud-icon:gold_coin" alt="">${this.save.gold.toLocaleString()}</span><span class="cur"><img class="curIc" src="${bHudIconUrl('essence_gem')}" data-b-asset="hud-icon:essence_gem" alt="">${Math.floor(this.save.essence).toLocaleString()}</span>`;
+    // Stage 2: currency (.currency > .money ×2) is static markup with the
+    // approved hud-icon assets (data-b-asset → applyBAssetDom); only the
+    // amount text is updated so decoded <img> nodes are never recreated.
+    $('goldAmt').textContent = this.save.gold.toLocaleString();
+    $('essenceAmt').textContent = Math.floor(this.save.essence).toLocaleString();
     const q = this.save.quest;
     $('questText').innerHTML = this.currentObjectiveHtml();
     $('questTitle').textContent = q === 'done' ? '새벽의 등대 여정' : '무인도의 여정 (1)';
+    this.refreshGlobalXp();
     this.drawMinimap();
+  }
+  // Stage 4 Final(승인 c89592b9): 타이틀 제외 전 화면 공통 하단 경험치 바 — 실데이터 표시.
+  // 승인 표기 `EXP 2,430 / 9,708 (25%)`: 현재/필요 실제 값 + 정수 %, fill = clamp(current/required,0,1) × 고정 트랙.
+  // 만렙(MAX_LEVEL)은 `EXP MAX`·100%, 0/Infinity 분모 방어.
+  refreshGlobalXp(): void {
+    const el = document.getElementById('globalXp');
+    if (!el) return;
+    const fill = el.querySelector<HTMLElement>('.draft-xp-fill');
+    const val = document.getElementById('globalXpValue');
+    const maxed = this.save.level >= MAX_LEVEL;
+    const need = maxed ? 0 : expForLevel(this.save.level);
+    const cur = Math.max(0, Math.floor(this.save.exp));
+    const ratio = need > 0 ? Math.max(0, Math.min(1, cur / need)) : 0;
+    const pct = maxed ? 100 : need > 0 ? Math.floor(ratio * 100) : 0;
+    const text = maxed ? 'EXP MAX' : `EXP ${fmtNum(cur)} / ${fmtNum(need)} (${pct}%)`;
+    if (val) val.textContent = text;
+    if (fill) fill.style.width = maxed ? '100%' : `${(ratio * 100).toFixed(4)}%`;
+    el.setAttribute('aria-valuemin', '0');
+    el.setAttribute('aria-valuemax', maxed ? '100' : String(need));
+    el.setAttribute('aria-valuenow', maxed ? '100' : String(cur));
+    el.setAttribute('aria-valuetext', maxed ? 'MAX' : `${fmtNum(cur)} / ${fmtNum(need)} (${pct}%)`);
   }
   drawMinimap(): void {
     const cv = $('minimap') as HTMLCanvasElement;
@@ -2452,11 +2949,16 @@ class GameScene extends Phaser.Scene {
     const localName = region.id === 'meadow'
       ? (this.hero.x > 1020 && this.hero.y < 1120 ? '등대 유적' : this.hero.y < 1080 ? '새벽 마을' : '새벽 초원')
       : region.name;
-    $('regionLabel').textContent = `${localName} · 권장 ${regionLevelRange(region.recommendedLevel, region.rangeLabel)}`;
+    $('regionLabel').textContent = `${localName} · ${regionLevelRange(region.recommendedLevel, region.rangeLabel)}`;
   }
   // QA-032: 'panel' = full-height management menu, 'dialog' = short
   // content-height result/confirm popup (never full screen).
   showModal(title: string, html: string, kind: 'panel' | 'dialog' = 'panel'): void {
+    syncShellVars();
+    this.clearAttendanceTimer();
+    // Stage 5: 메뉴 팝업(#itemSheet.menu-pop: 7일 출석·동료 팝업·플레이 안내)이 떠 있을 때 모달을 열면 팝업을 먼저 닫는다.
+    if (document.getElementById('itemSheet')?.classList.contains('menu-pop')) this.hideItemSheet();
+    if (!['방치 보상 정산', '오프라인 자동사냥 정산', '매일 출석'].includes(title)) this.attendanceQueued = false;
     this.offlineSettlementOpen = false; // QA-042: only the settlement dialog sets this
     if (title !== '패치 내역') this.patchNotesOpen = false;
     // preserve scroll position when re-rendering the same panel
@@ -2464,15 +2966,39 @@ class GameScene extends Phaser.Scene {
     const body = $('modalBody');
     const samePanel = kind === 'panel' && this.modalOpen() && $('modalTitle').textContent === title;
     const prevScroll = samePanel ? body.scrollTop : 0;
-    $('modal').classList.remove('mapModal');
+    const modal = $('modal');
+    modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'jobs-modal', 'skill-modal', 'party-modal', 'quest-modal', 'settings-modal',
+      'draft-character', 'draft-outside', 'draft-passive-clip'); // Stage 4 Final c89592b9 상태 클래스 초기화
     $('modalTitle').textContent = title;
     $('modalHead').style.display = '';
+    // Stage 3: 헤더 chip·하단 footer 는 가방(승인 bag-modal)에서만 사용한다.
+    const headChip = document.getElementById('modalHeadChip');
+    if (headChip) { headChip.hidden = true; headChip.textContent = ''; }
+    const modalFoot = this.modalFootRef ?? document.getElementById('modalFoot');
+    if (modalFoot) {
+      this.modalFootRef = modalFoot;
+      if (!modalFoot.isConnected) body.insertAdjacentElement('afterend', modalFoot);
+      modalFoot.hidden = true; modalFoot.innerHTML = '';
+    }
+    const skillSp = document.getElementById('modalSkillSp');
+    if (skillSp) { skillSp.hidden = true; skillSp.innerHTML = ''; }
+    const attEntryBtn = document.getElementById('modalAttEntry') as HTMLButtonElement | null;
+    if (attEntryBtn) { attEntryBtn.hidden = true; attEntryBtn.onclick = null; }
+    body.classList.remove('fit');
+    const headIcon = document.getElementById('modalHeadIcon') as HTMLImageElement | null;
+    if (headIcon) {
+      const iconUrl = title === '도전' ? bHudIconUrl('nav_adventure') : title === '가방' ? bHudIconUrl('nav_bag')
+        : title === '동료 · 파티' ? bHudIconUrl('nav_companions') : title === '퀘스트' ? bHudIconUrl('nav_quests')
+        : title === '설정' || title === '패치 내역' ? bHudIconUrl('nav_settings') : '';
+      if (iconUrl) { headIcon.src = iconUrl; headIcon.hidden = false; } else { headIcon.hidden = true; headIcon.removeAttribute('src'); }
+    }
     body.innerHTML = html;
-    const modal = $('modal');
     modal.classList.toggle('modal-dialog', kind === 'dialog');
     modal.style.display = 'flex'; modal.classList.add('open'); // B-03 toast placement key
     body.scrollTop = prevScroll;
     if (prevScroll > 0) requestAnimationFrame(() => { body.scrollTop = prevScroll; });
+    this.syncDialogueLayer();
+    this.reanchorToast();
   }
   // X / Escape: the patch-notes panel is a child of settings, so closing
   // it returns to the settings panel; every other panel closes outright.
@@ -2485,7 +3011,9 @@ class GameScene extends Phaser.Scene {
     this.hideModal();
   }
   hideModal(): void {
+    this.clearAttendanceTimer();
     this.patchNotesOpen = false;
+    this.bagFilterOpen = false;
     // QA-042: closing the settlement dialog defers it; the snapshot stays
     // in the save and is re-presented on next entry, reward intact.
     if (this.offlineSettlementOpen && this.save.pendingOfflineHunt) {
@@ -2495,17 +3023,49 @@ class GameScene extends Phaser.Scene {
     this.openNav = null;
     $('modal').style.display = 'none'; $('modal').classList.remove('open');
     this.hideItemSheet();
-    document.querySelectorAll('.navBtn').forEach(b =>
-      b.classList.toggle('active', (b as HTMLElement).dataset.nav === 'explore'));
+    document.querySelectorAll('.navBtn').forEach(b => b.classList.remove('active'));
     // QA-035: a battle result that waited behind this menu shows now.
     if (this.pendingResult && !this.inBattle) {
       const pending = this.pendingResult; this.pendingResult = null;
       if (pending.token === this.resultToken) pending.show();
     }
+    // Attendance queue: settlement claimed or X-closed -> open once if
+    // still claimable today (maybeOpenAttendance re-checks every guard).
+    if (this.attendanceQueued && !this.pendingResult && !this.dialogueOpen
+      && !document.body.classList.contains('title-on') && this.deferredOfflineMs < 5 * 60000) {
+      this.attendanceQueued = false;
+      window.setTimeout(() => this.maybeOpenAttendance(), 60);
+    }
+    this.syncDialogueLayer();
+    this.reanchorToast();
   }
   hideItemSheet(): void {
+    if (this._attOutsideClick) { document.removeEventListener('click', this._attOutsideClick, true); this._attOutsideClick = null; }
+    if (this.bagPopup === 'attendance') { this.clearAttendanceTimer(); this.attNotice = ''; this.attReceipt = ''; this.attPackTried = false; }
     const sheet = document.getElementById('itemSheet');
-    if (sheet) { sheet.classList.remove('open'); sheet.innerHTML = ''; }
+    if (sheet) { sheet.classList.remove('open', 'menu-pop'); sheet.innerHTML = ''; sheet.style.bottom = ''; }
+    this.bagPopup = null;
+    this.syncDialogueLayer();
+    this.reanchorToast();
+    // QA-035/Stage 5 HOLD: 팝업 뒤에 대기하던 전투 결과는 팝업이 닫히고 메뉴도 없을 때 표시한다.
+    if (!this.modalOpen() && this.pendingResult && !this.inBattle) {
+      const pending = this.pendingResult; this.pendingResult = null;
+      if (pending.token === this.resultToken) pending.show();
+    }
+  }
+  // P1(가방 하단 버튼 잘림): 아이템 상세 팝업(#itemSheet)은 가방 하단 3버튼 줄(#modalFoot)을
+  // 덮지 않고 그 위 영역만 덮는다 — 상세가 열려 있어도 3버튼은 항상 보이고 누를 수 있다.
+  // (1-B 결정: 승인 468b2222 팝업 모양은 그대로, overlay 하단만 footer 상단에 맞춤)
+  fitItemSheetToBagRow(): void {
+    const sheet = document.getElementById('itemSheet');
+    if (!sheet) return;
+    // #46(TR-01): 가방 아이템 상세(#itemSheet.open:not(.menu-pop)) 전용으로만 적용 — 전체화면 menu-pop 은 건드리지 않는다.
+    if (sheet.classList.contains('menu-pop')) { sheet.style.bottom = ''; return; }
+    const row = document.getElementById('modalFoot') as HTMLElement | null;
+    if (!row || row.hidden) { sheet.style.bottom = ''; return; }
+    const r = row.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    sheet.style.bottom = `${Math.max(0, Math.round(vh - r.top))}px`;
   }
   // QA-034 (정책 변경 2026-12-27): equipment/skill changes are allowed in
   // battle and apply immediately (stats are computed live); party/class/
@@ -2513,8 +3073,14 @@ class GameScene extends Phaser.Scene {
   syncAutoHuntHud(): void {
     this.autoBattle = this.save.autoBattle ?? true;
     const b = document.getElementById('autoHuntHud');
-    if (b) { b.textContent = `자동사냥 ${this.save.autoHunt ? 'ON' : 'OFF'}`;
-      b.classList.toggle('on', this.save.autoHunt); b.setAttribute('aria-pressed', String(this.save.autoHunt)); }
+    if (b) {
+      const on = !!this.save.autoHunt;
+      const st = b.querySelector('.hud-auto-state');
+      if (st) st.textContent = on ? 'ON' : 'OFF';
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', `자동사냥 ${on ? 'ON' : 'OFF'}`);
+    }
   }
   toggleAutoHunt(): void {
     // B-01: auto-hunt (field) and battle auto are separate; turning
@@ -2538,7 +3104,7 @@ class GameScene extends Phaser.Scene {
     const token = ++this.resultToken;
     window.setTimeout(() => {
       if (token !== this.resultToken) return; // superseded by newer state
-      if (this.inBattle || this.modalOpen()) {
+      if (this.inBattle || this.modalOpen() || this.menuPopOpen()) {
         this.pendingResult = { token, show };
         this.toast('전투 결과 대기 중 — 메뉴를 닫으면 표시된다 (보상은 이미 지급됨)');
         return;
@@ -2935,36 +3501,69 @@ class GameScene extends Phaser.Scene {
       // title art assigned at module load (r98)
       if (new URLSearchParams(location.search).get('qa') === '1') { title.style.display = 'none'; document.body.classList.remove('title-on'); }
       const start = document.getElementById('titleStart');
-      if (start) start.onclick = () => {
+      if (start) start.onclick = async () => {
+        performance.mark('sr:entry-click');
+        // Entry gate: essential HUD lite pack must be decoded so the first
+        // field frame has zero missing HUD/currency/nav art (no placeholder).
+        const ok = await loadHudLitePack();
+        performance.mark('sr:entry-hud-ok');
+        if (!ok) { setTitleError(); return; }
+        const imgs = [...document.querySelectorAll<HTMLImageElement>(
+          '#profile img[data-b-asset], #currency img[data-b-asset], #nav img')];
+        await Promise.all(imgs.map(i => i.decode().catch(() => undefined)));
+        performance.mark('sr:entry-decoded');
+        const w = window as unknown as { __srEntered?: boolean };
+        w.__srEntered = true;
+        window.dispatchEvent(new Event('sr:entered'));
+        syncShellVars();
         sfx.ensure(); sfx.startBgm(); sfx.quest();
         title.classList.add('hide'); document.body.classList.remove('title-on');
+        this.game.loop.wake();
         window.setTimeout(() => { title.style.display = 'none'; }, 600);
         // idle settlement waits behind the title; show it after starting
         window.setTimeout(() => this.checkIdleSettlement(), 650);
       };
     }
-    const mm = document.getElementById('minimap'); if (mm) { mm.style.cursor = 'pointer'; mm.title = '전체 지도 열기'; mm.onclick = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); }; }
+    const openMap = () => { this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); };
+    const mm = document.getElementById('minimapWrap'); if (mm) { mm.onclick = openMap; }
+    const rl = document.getElementById('regionLabel'); if (rl) rl.onclick = openMap;
     const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => { sfx.ensure(); this.toggleAutoHunt(); };
+    const idleBtn = document.getElementById('idleRewardBtn'); if (idleBtn) idleBtn.onclick = () => { sfx.ensure(); this.openIdleReward(); };
     this.syncAutoHuntHud();
     $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.closeModal(); };
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       const confirm = document.getElementById('bagConfirm');
       if (confirm) { confirm.remove(); return; }
+      // Stage 3: 분류 메뉴가 열려 있으면 메뉴만 먼저 닫는다 (G1-07-B 키보드 접근).
+      if (this.bagFilterOpen) {
+        this.bagFilterOpen = false;
+        if ($('modal').classList.contains('bag-modal')) this.showBagPanel();
+        return;
+      }
       const sheet = document.getElementById('itemSheet');
       if (sheet?.classList.contains('open')) { this.closeBagPopup(); return; }
       if (this.modalOpen()) this.closeModal();
     });
+    // Stage 3: 분류 메뉴 바깥 터치/클릭 시 메뉴만 닫는다 (승인 preview.js 와 동일, G1-07-B).
+    document.addEventListener('click', (e) => {
+      if (!this.bagFilterOpen) return;
+      const t = e.target as Element | null;
+      if (t && t.closest && t.closest('.bagChips2')) return;
+      e.preventDefault(); e.stopPropagation();
+      this.bagFilterOpen = false;
+      if ($('modal').classList.contains('bag-modal')) this.showBagPanel();
+    }, true);
     document.querySelectorAll('.navBtn').forEach(btn => {
       (btn as HTMLButtonElement).onclick = () => {
         sfx.ensure(); sfx.tone(520, 0.08, 'sine', 0.06);
         const nav = (btn as HTMLElement).dataset.nav;
-        if (nav !== 'explore' && this.openNav === nav && this.modalOpen()) { this.hideModal(); return; }
-        this.openNav = nav === 'explore' ? null : (nav ?? null);
+        if (this.openNav === nav && this.modalOpen()) { this.hideModal(); return; }
+        this.openNav = nav ?? null;
         document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b === btn));
-        if (nav === 'explore') this.hideModal();
-        else if (nav === 'hero') this.showHeroPanel();
-        else if (nav === 'bag') this.showBagPanel();
+        if (nav === 'challenge') this.showChallengePanel();
+        else if (nav === 'hero') { void loadBAssetPack('core').then(() => { applyBAssetDom(); if (this.openNav === 'hero') this.showHeroPanel(); }); this.showHeroPanel(); }
+        else if (nav === 'bag') { void loadBAssetPack('core').then(() => applyBAssetDom()); this.showBagPanel(); }
         else if (nav === 'party') this.showPartyPanel();
         else if (nav === 'quest') { if (this.questTab === 'travel') this.questTab = 'main'; this.showQuestPanel(); }
         else if (nav === 'settings') this.showSettingsPanel();
@@ -2985,25 +3584,55 @@ class GameScene extends Phaser.Scene {
     this.rebuildSkillButtons();
   }
   rebuildSkillButtons(): void {
+    // Stage 2: approved round action buttons (.round / .round.potion) with
+    // .nm name, .mp-cost badge and the existing .cd cooldown overlay.
     const wrap = $('battleBtns');
     wrap.innerHTML = '';
     const basic = document.createElement('button');
-    basic.className = 'skillBtn'; basic.id = 'skill-basic';
-    basic.innerHTML = `<span class="ic">${this.skillIconSvg('basic')}</span><span class="nm">기본공격</span>`;
+    basic.type = 'button'; basic.className = 'round skillBtn'; basic.id = 'skill-basic';
+    basic.setAttribute('aria-label', '기본공격');
+    // 승인 468b2222 전투 시안: 기본 공격 = bag-icon/weapon_ice_sword.webp (원본 바이트, core 팩).
+    const basicIcon = bAssetData('bag-icon:weapon_ice_sword');
+    basic.innerHTML = `<span class="ic">${basicIcon
+      ? `<img class="skillPng" src="${basicIcon}" data-b-asset="bag-icon:weapon_ice_sword" alt="" draggable="false">`
+      : this.skillIconSvg('basic')}</span><span class="nm">기본공격</span>`;
     basic.onclick = () => this.queueSkill('basic');
     wrap.appendChild(basic);
     for (const sk of this.equippedSkills()) {
       const b = document.createElement('button');
-      b.className = 'skillBtn'; b.id = `skill-${sk.id}`;
-      b.innerHTML = `<span class="ic">${this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp">MP ${sk.mp}</span><span class="cd"></span>`;
+      b.type = 'button'; b.className = 'round skillBtn'; b.id = `skill-${sk.id}`;
+      b.setAttribute('aria-label', `${sk.name} MP ${sk.mp}`);
+      const idx = SKILLS.filter(k => k.classId === this.save.classId).indexOf(sk);
+      const png = this.skillIconPng('active', idx, sk.id);
+      b.innerHTML = `<span class="ic">${png ? `<img class="skillPng" src="${png}" alt="" draggable="false">` : this.skillIconSvg(sk.id)}</span><span class="nm">${sk.name}</span><span class="mp mp-cost">MP ${sk.mp}</span><span class="cd"></span>`;
       b.onclick = () => this.queueSkill(sk.id);
       wrap.appendChild(b);
     }
     const pot = document.createElement('button');
-    pot.className = 'skillBtn potionBtn'; pot.id = 'potionBtn';
+    pot.type = 'button'; pot.className = 'round potion skillBtn potionBtn'; pot.id = 'potionBtn';
     pot.onclick = () => this.usePotion(this.bestHpPotionId());
     wrap.appendChild(pot);
     this.refreshPotionBtn();
+    // HOLD: img[data-b-asset] stays opacity:0 until applyBAssetDom() adds
+    // .b-loaded; the buttons above are fresh nodes, so run it after rebuild.
+    applyBAssetDom();
+    // Perf: skill icons (1.34MB) never compete with title/HUD/entry;
+    // they load at idle after entry (finishTitleReady) or on skill tab.
+    const entered = (window as unknown as { __srEntered?: boolean }).__srEntered
+      || document.getElementById('titleScreen')?.style.display === 'none';
+    if (entered && !Object.keys(SKILL_ICON_DATA).length) void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
+    // 승인 전투 아이콘 원본(기본공격 weapon_ice_sword·물약 hpPotion)은 core(lite-menu) 팩에 있다.
+    // 아직 도착 전이면 위 SVG 대체로 표시되고, 팩이 오면 원본으로 다시 그린다.
+    if (!basicIcon || !bAssetData(`potion:${this.bestHpPotionId()}`)) this.ensureCoreBattleIcons();
+  }
+  coreBattleIconReq = false;
+  ensureCoreBattleIcons(): void {
+    if (this.coreBattleIconReq) return;
+    this.coreBattleIconReq = true;
+    void loadBAssetPack('core').then(() => {
+      this.coreBattleIconReq = false;
+      if (bAssetData('bag-icon:weapon_ice_sword')) { applyBAssetDom(); this.rebuildSkillButtons(); }
+    });
   }
   questTarget(): Poi | null {
     const q = this.save.quest;
@@ -3161,7 +3790,7 @@ class GameScene extends Phaser.Scene {
     sfx.coin(); this.persist(); this.refreshHud(); this.showQuestPanel();
     this.toast(`퀘스트 보상 수령! 골드 +${quest.gold}`);
   }
-  showMapPanel(): void { this.questTab = 'travel'; this.showQuestPanel(); }
+  showMapPanel(): void { this.showTravelPanel(); }
   // ===== QA-028 / Phase 7.1-C: world map, region map, minimap =====
   // Data-driven art metadata: adding a Phase 8 region = one REGIONS entry
   // plus one MAP_ART entry; no map code changes. World map is a schematic
@@ -3528,7 +4157,7 @@ class GameScene extends Phaser.Scene {
         }).join('');
       const px = Math.min(93, Math.max(7, (this.hero.x / WORLD_W) * 100)), py = Math.min(94, Math.max(6, ((this.hero.y - region.y0) / rh) * 100));
       const deg = (this.heroAngle * 180) / Math.PI + 90;
-      mapHtml = `<div class="mapWrap region" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
+      mapHtml = `<div class="mapWrap regMap" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
         <canvas id="regionMap" width="1560" height="${Math.round(1560 * rh / WORLD_W)}"></canvas>${markers}
         <span class="mapEntrance" style="left:${(region.entrance.x / WORLD_W) * 100}%;top:${((region.entrance.y - region.y0) / rh) * 100}%" aria-label="지역 입구">⌂</span>
         <span class="mapPlayer" style="left:${px}%;top:${py}%" aria-label="현재 위치">
@@ -3597,62 +4226,105 @@ class GameScene extends Phaser.Scene {
     });
   }
 
-  showQuestPanel(): void {
-    this.setNavActive('quest');
-    const kindNames: Record<string, string> = { main: '메인', sub: '서브', explore: '탐험', daily: '일일', travel: '지역 이동' };
-    const tabs = this.tabsHtml(this.questTab, Object.entries(kindNames) as Array<[string, string]>);
-    let body = '';
-    if (this.questTab === 'travel') {
-      body = visibleWithNextLocked(REGIONS, r => this.unlocked().includes(r.id)).map(r => {
-        const unlocked = this.unlocked().includes(r.id);
-        const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
-        const levelOk = regionEntryAllowed(this.save.level, r.recommendedLevel);
-        const isCur = r.id === this.currentRegion().id;
-        return `<div class="itemRow questCard"><span><b>${r.name}</b> · 권장 ${regionLevelRange(r.recommendedLevel, r.rangeLabel)} ${cleared ? '· 클리어' : ''}<br>${!unlocked ? `잠김: ${r.unlockText}` : !levelOk && !isCur ? `입장 불가: ${this.levelGateText(r)}` : `보스 ${MONSTERS[r.bossId].name}`}</span>
-          <button class="equipBtn" data-travel="${r.id}" ${unlocked && (levelOk || isCur) ? '' : 'disabled'}>${!unlocked ? '잠김' : !levelOk && !isCur ? `Lv.${r.recommendedLevel} 필요` : '이동'}</button></div>`;
-      }).join('') + (this.unlocked().includes('dungeon') ? `<div class="itemRow questCard"><span><b>룬 심연 던전</b> 5층 · 최고 ${this.save.dungeonBestFloor}층 · 클리어 ${this.save.dungeonClears}회<br>무한 심연 최고 ${this.save.endlessBest}층</span></div>
-        <div class="diffGrid">${DUNGEON_DIFF_NAMES.filter((n, i) => i <= this.save.dungeonUnlockedDiff + 1).map((n, i) => `<button class="equipBtn" data-dungeon-diff="${i}" ${this.unlocked().includes('dungeon') && i <= this.save.dungeonUnlockedDiff ? '' : 'disabled'}>${n}${i > this.save.dungeonUnlockedDiff ? ' (잠김)' : ''}</button>`).join('')}
-        ${this.save.dungeonClears > 0 ? '<button class="equipBtn" id="endlessBtn">무한 심연</button>' : ''}</div>` : '')
-        + this.endgamePanelHtml();
-    } else {
-      const kind = this.questTab as 'main' | 'sub' | 'explore' | 'daily';
-      const allKind = QUESTS.filter(q => q.kind === kind).sort((a, b) => a.unlockLevel - b.unlockLevel);
-      const shown = allKind.filter(q => questVisible(q.regionId ? 1 : q.unlockLevel, this.save.level,
+  questKindVisible(kind: 'main' | 'sub' | 'explore' | 'daily') {
+    return QUESTS.filter(q => q.kind === kind).sort((a, b) => a.unlockLevel - b.unlockLevel)
+      .filter(q => questVisible(q.regionId ? 1 : q.unlockLevel, this.save.level,
         this.save.claimedQuests.includes(q.id), this.questProgress(q.counter),
         !q.regionId || this.unlocked().includes(q.regionId)));
-      const hiddenCount = allKind.length - shown.length;
-      body = shown.map(q => {
-        const progress = Math.min(this.questProgress(q.counter), q.goal);
-        const claimed = this.save.claimedQuests.includes(q.id);
-        const ready = questReady(progress, q.goal, claimed);
-        const pct = Math.round((progress / q.goal) * 100);
-        if (claimed) return `<div class="itemRow questCard doneCard"><span style="flex:1;min-width:180px"><b>${q.title}</b> · 완료 ✓<br>${q.desc} <b>${q.goal}/${q.goal}</b>
-          <span class="prog"><div style="width:100%"></div></span>
-          보상 수령 완료</span>
-          <button class="equipBtn" disabled>완료</button></div>`;
-        return `<div class="itemRow questCard"><span style="flex:1;min-width:180px"><b>${q.title}</b>${ready ? ' · 수령 가능' : ''}<br>${q.desc} <b>${progress}/${q.goal}</b>
-          <span class="prog"><div style="width:${pct}%"></div></span>
-          보상 골드 ${q.gold.toLocaleString()} · 경험치 ${q.exp.toLocaleString()} · 정수 ${q.essence}</span>
-          <button class="equipBtn" data-claim="${q.id}" ${ready ? '' : 'disabled'}>보상 받기</button></div>`;
-      }).join('') + (hiddenCount > 0 ? `<p class="lockedHint">🔒 다음 퀘스트 ${hiddenCount}개는 진행하면 하나씩 해금된다.</p>` : '')
-        || '<p>퀘스트가 없다.</p>';
-      if (kind === 'daily') body = `<p>오늘 날짜 ${this.save.dailyDate} · 자정에 초기화된다.</p>` + body;
+  }
+  showQuestPanel(): void {
+    this.setNavActive('quest');
+    this.hideItemSheet();
+    if (!['main', 'sub', 'explore', 'daily'].includes(this.questTab)) this.questTab = 'main';
+    const kinds: Array<['main' | 'sub' | 'explore' | 'daily', string]> = [['main', '메인'], ['sub', '서브'], ['explore', '탐험'], ['daily', '일일']];
+    const tabs = `<div class="tabs">${kinds.map(([id, label]) =>
+      `<button type="button" class="tab${this.questTab === id ? ' selected' : ''}" data-quest-tab="${id}" aria-pressed="${this.questTab === id}">${label}</button>`).join('')}</div>`;
+    const kind = this.questTab as 'main' | 'sub' | 'explore' | 'daily';
+    const shown = this.questKindVisible(kind);
+    const cards = shown.map(q => {
+      const progress = Math.min(this.questProgress(q.counter), q.goal);
+      const claimed = this.save.claimedQuests.includes(q.id);
+      const ready = questReady(progress, q.goal, claimed);
+      const pct = claimed ? 100 : Math.round((progress / q.goal) * 100);
+      const action = ready
+        ? `<button type="button" class="btn primary" data-claim="${q.id}">보상 받기</button>`
+        : claimed ? `<button type="button" class="btn" disabled>완료</button>` : `<span class="tag">진행 중</span>`;
+      return `<article class="card quest-card"><div class="quest-heading"><span class="quest-title">${q.title}</span>${action}</div><div class="quest-progress"><div class="small">${q.desc} <b>${progress}/${q.goal}</b></div><div class="progress"><span style="width:${pct}%"></span></div></div><div class="reward"><span class="money"><img src="${bHudIconUrl('gold_coin')}" alt="" draggable="false"><span>${q.gold.toLocaleString()}</span></span><span>EXP ${q.exp.toLocaleString()}</span><span class="money"><img src="${bHudIconUrl('essence_gem')}" alt="" draggable="false"><span>${q.essence.toLocaleString()}</span></span></div></article>`;
+    }).join('');
+    const nextLocked = REGIONS.find(r => !this.unlocked().includes(r.id));
+    const objectiveText = this.currentObjectiveHtml().replace(/<[^>]*>/g, '');
+    const goal = kind === 'main'
+      ? `<div class="goal"><span class="small">현재 목표</span>　${objectiveText}<br><span class="small">다음 지역 · ${nextLocked ? nextLocked.name : '없음'}</span></div>` : '';
+    const body = `<div class="quest-fixed">${tabs}${goal}</div><div class="quest-list scroll-rail" aria-label="퀘스트 목록">${cards || '<div class="card small">표시할 퀘스트가 없다.</div>'}</div>`;
+    this.showModal('퀘스트', body);
+    const modal = $('modal');
+    modal.classList.add('quest-modal');
+    // 승인 퀘스트 헤더: 출석 att-entry (claimable 일 때만 빨간 점)
+    const attEntry = document.getElementById('modalAttEntry') as HTMLButtonElement | null;
+    if (attEntry) {
+      attEntry.hidden = false;
+      const dot = attEntry.querySelector('.att-dot') as HTMLElement | null;
+      if (dot) dot.hidden = !this.attendanceClaimableDay();
+      attEntry.onclick = () => this.showAttendancePanel();
     }
-    this.showModal(this.questTab === 'travel' ? '지도 · 지역 이동' : '퀘스트', `
-      ${this.battleNoticeHtml()}<div class="objectiveCard"><span class="objectiveBadge">현재 목표</span><b>${this.currentObjectiveHtml()}</b><span>${this.currentRegion().name} · 권장 ${regionLevelRange(this.currentRegion().recommendedLevel, this.currentRegion().rangeLabel)}</span></div>
-      ${tabs}${body}`);
-    this.bindTabs(id => { this.questTab = id; this.showQuestPanel(); });
+    const footEl = this.attachFooter(`<button type="button" class="btn primary" id="questClaimAll">보상 일괄 받기</button><button type="button" class="btn" id="questOpenMap">지도 보기</button>`);
+    const claimAll = document.getElementById('questClaimAll');
+    if (claimAll) claimAll.onclick = () => this.claimAllReadyQuests();
+    const openMap = document.getElementById('questOpenMap');
+    if (openMap) openMap.onclick = () => this.showFullMap();
+    modal.querySelectorAll<HTMLButtonElement>('[data-quest-tab]').forEach(b => {
+      b.onclick = () => { this.questTab = b.dataset.questTab!; this.showQuestPanel(); };
+    });
+    modal.querySelectorAll<HTMLButtonElement>('[data-claim]').forEach(b => {
+      b.onclick = () => this.claimQuest(b.dataset.claim!);
+    });
+    this.syncMenuScrollRails();
+    void footEl;
+  }
+  claimAllReadyQuests(): void {
+    const kinds: Array<'main' | 'sub' | 'explore' | 'daily'> = ['main', 'sub', 'explore', 'daily'];
+    const ready = kinds.flatMap(k => this.questKindVisible(k))
+      .filter(q => questReady(this.questProgress(q.counter), q.goal, this.save.claimedQuests.includes(q.id)));
+    if (!ready.length) { this.toast('받을 수 있는 퀘스트 보상이 없다'); return; }
+    let gold = 0, essence = 0, levelled = 0;
+    for (const q of ready) {
+      this.save.claimedQuests.push(q.id);
+      this.save.gold += q.gold; this.save.essence += q.essence; gold += q.gold; essence += q.essence;
+      const lv = gainExp(this.save.level, this.save.exp, q.exp);
+      this.save.level = lv.level; this.save.exp = lv.exp; levelled += lv.levelsGained;
+    }
+    if (levelled > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; sfx.levelUp(); }
+    sfx.coin(); this.persist(); this.refreshHud(); this.showQuestPanel();
+    this.toast(`퀘스트 보상 ${ready.length}건 수령! 골드 +${gold.toLocaleString()}`);
+  }
+  // 레거시 지역 이동·던전 난이도·무한 심연 패널 (승인 5메뉴 밖 — 지도 모달의 던전 메뉴에서만 진입).
+  showTravelPanel(): void {
+    this.setNavActive('quest');
+    this.hideItemSheet();
+    const tabs = '';
+    const body = visibleWithNextLocked(REGIONS, r => this.unlocked().includes(r.id)).map(r => {
+      const unlocked = this.unlocked().includes(r.id);
+      const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
+      const levelOk = regionEntryAllowed(this.save.level, r.recommendedLevel);
+      const isCur = r.id === this.currentRegion().id;
+      return `<div class="itemRow questCard"><span><b>${r.name}</b> · 권장 ${regionLevelRange(r.recommendedLevel, r.rangeLabel)} ${cleared ? '· 클리어' : ''}<br>${!unlocked ? `잠김: ${r.unlockText}` : !levelOk && !isCur ? `입장 불가: ${this.levelGateText(r)}` : `보스 ${MONSTERS[r.bossId].name}`}</span>
+        <button class="equipBtn" data-travel="${r.id}" ${unlocked && (levelOk || isCur) ? '' : 'disabled'}>${!unlocked ? '잠김' : !levelOk && !isCur ? `Lv.${r.recommendedLevel} 필요` : '이동'}</button></div>`;
+    }).join('') + (this.unlocked().includes('dungeon') ? `<div class="itemRow questCard"><span><b>룬 심연 던전</b> 5층 · 최고 ${this.save.dungeonBestFloor}층 · 클리어 ${this.save.dungeonClears}회<br>무한 심연 최고 ${this.save.endlessBest}층</span></div>
+      <div class="diffGrid">${DUNGEON_DIFF_NAMES.filter((n, i) => i <= this.save.dungeonUnlockedDiff + 1).map((n, i) => `<button class="equipBtn" data-dungeon-diff="${i}" ${this.unlocked().includes('dungeon') && i <= this.save.dungeonUnlockedDiff ? '' : 'disabled'}>${n}${i > this.save.dungeonUnlockedDiff ? ' (잠김)' : ''}</button>`).join('')}
+      ${this.save.dungeonClears > 0 ? '<button class="equipBtn" id="endlessBtn">무한 심연</button>' : ''}</div>` : '')
+      + this.endgamePanelHtml();
+    this.showModal('지도 · 지역 이동', `${tabs}${body}`);
     document.querySelectorAll('[data-travel]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => this.travelTo((b as HTMLElement).dataset.travel as RegionId);
-    });
-    document.querySelectorAll('[data-claim]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.claimQuest((b as HTMLElement).dataset.claim!);
     });
     document.querySelectorAll('[data-dungeon-diff]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => this.startDungeon(Number((b as HTMLElement).dataset.dungeonDiff), false);
     });
     const eb = document.getElementById('endlessBtn');
     if (eb) eb.onclick = () => this.startDungeon(0, true);
+    this.bindEndgameButtons();
+  }
+  bindEndgameButtons(): void {
     const bind = (id: string, fn: () => void) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
     bind('towerBtn', () => this.startTower());
     bind('towerSweepBtn', () => this.sweepTower());
@@ -3660,6 +4332,105 @@ class GameScene extends Phaser.Scene {
     bind('bountyDailyBtn', () => this.startBounty('daily'));
     bind('bountyWeeklyBtn', () => this.startBounty('weekly'));
     bind('raidBtn', () => this.startRaid());
+  }
+  // Stage 2: 하단 `도전` 탭 — 승인 challenge-modal 셸(.challenge-card 4장)에
+  // 기존 엔드게임 4콘텐츠(시련의 탑 · 보스 러시 · 현상금 · 주간 레이드)를
+  // 그대로 연결한다. 버튼 id/핸들러는 showQuestPanel 과 동일(bindEndgameButtons).
+  // Stage 5: 승인 목업에 footer 가 없는 화면(도전·동료)은 빈 <footer id="modalFoot"> 자체를 DOM 에서 분리한다.
+  // 다른 모달(가방·캐릭터·퀘스트·설정 등)을 열 때 showModal 이 참조를 같은 위치(#modalBody 뒤)로 재부착한다.
+  detachFooter(): HTMLElement | null {
+    const f = this.modalFootRef ?? document.getElementById('modalFoot');
+    if (f) { this.modalFootRef = f; if (f.isConnected) f.remove(); }
+    return f;
+  }
+  attachFooter(html: string): HTMLElement | null {
+    const body = $('modalBody');
+    let f = this.modalFootRef ?? document.getElementById('modalFoot');
+    if (!f) return null;
+    this.modalFootRef = f;
+    if (!f.isConnected) body.insertAdjacentElement('afterend', f);
+    f.innerHTML = html; f.hidden = false;
+    return f;
+  }
+  // 승인 preview.js syncScrollRails(): 스크롤되는 .body/.quest-list/.pop-body 에 승인 레일(--sr-rail-margin/padding) 적용.
+  // 승인 목업의 목록 폭(x·w)과 동일하게 맞추는 용도 — DOM 구조·색·폰트는 건드리지 않는다.
+  applyScrollRail(el: HTMLElement): void {
+    el.classList.remove('sr-scroll-live', 'sr-scroll-fit');
+    el.style.removeProperty('--sr-rail-margin'); el.style.removeProperty('--sr-rail-padding');
+    const before = getComputedStyle(el);
+    if (!['auto', 'scroll'].includes(before.overflowY) || el.scrollHeight <= el.clientHeight + 1) { el.classList.add('sr-scroll-fit'); return; }
+    el.classList.add('sr-scroll-live');
+    const cs = getComputedStyle(el);
+    const border = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+    const nativeHalf = Math.max(0, (el.offsetWidth - el.clientWidth - border) / 2);
+    const clearance = Math.max(4, nativeHalf);
+    const split = matchMedia('(orientation:landscape)').matches;
+    const mayExtend = !el.matches('.tree-body,.bulk-list') && !(split && el.matches('.region-list,.jobs-content')) && !el.closest('.att-pop,.set-pop');
+    const shell = el.closest('.modal,.pop') as HTMLElement | null;
+    const outerPad = shell ? Math.min(parseFloat(getComputedStyle(shell).paddingLeft) || 0, parseFloat(getComputedStyle(shell).paddingRight) || 0) : 0;
+    const borrow = mayExtend ? Math.min(clearance, Math.max(0, outerPad - 1)) : 0;
+    el.style.setProperty('--sr-rail-margin', `${-borrow}px`);
+    el.style.setProperty('--sr-rail-padding', `${Math.max(0, clearance - nativeHalf)}px`);
+  }
+  syncMenuScrollRails(): void {
+    const modal = $('modal');
+    if (modal && modal.classList.contains('open') && modal.matches('.challenge-modal,.party-modal,.quest-modal,.settings-modal')) {
+      const body = modal.querySelector('.body') as HTMLElement | null;
+      if (body) this.applyScrollRail(body);
+      modal.querySelectorAll<HTMLElement>('.quest-list').forEach(el => this.applyScrollRail(el));
+    }
+    const sheet = $('itemSheet');
+    sheet?.querySelectorAll<HTMLElement>('.pop-body').forEach(el => this.applyScrollRail(el));
+  }
+  showChallengePanel(): void {
+    this.setNavActive('challenge');
+    this.hideItemSheet();
+    this.syncEndgameResets();
+    const towerOk = !!this.save.clearedBosses.plateau && this.save.level >= 80;
+    const rushOk = !!this.save.clearedBosses.citadel && this.save.level >= 100;
+    const raidOk = !!this.save.clearedBosses.temple;
+    const t = this.save.tower!, r = this.save.bossRush!, b = this.save.bounty!;
+    const nextFloor = Math.min(50, t.highest + 1);
+    const tagHtml = (open: boolean) => `<span class="tag${open ? ' blue' : ''}">${open ? '확인' : '잠김'}</span>`;
+    const card = (name: string, desc: string, icon: string, open: boolean, actions: string) => `
+      <article class="card challenge-card">
+        <img src="${icon}" alt="" draggable="false">
+        <div class="challenge-copy">
+          <div class="challenge-heading"><h3>${name}</h3>${tagHtml(open)}</div>
+          <div class="small">${desc}</div>
+        </div>
+        ${actions}
+      </article>`;
+    const towerDesc = towerOk
+      ? `별빛 고원 보스 처치 · Lv.80<br>이번 주 ${t.highest}층 · 최고 ${t.best}층 · 다음 ${nextFloor}층 권장 Lv.${towerRecLevel(nextFloor)}`
+      : '별빛 고원 보스 처치 · Lv.80';
+    const rushDesc = rushOk
+      ? `신규 보스 5연전 · ${r.cleared ? `이번 주 완주${r.bestMs ? ` · 최고 ${(r.bestMs / 1000).toFixed(1)}초` : ''}` : '이번 주 미완주'}`
+      : 'Lv.100 필요';
+    const bountyDesc = b.dailyDone && b.weeklyDone ? '일일 완료 ✓ · 주간 완료 ✓'
+      : `일일 ${b.dailyDone ? '완료 ✓' : '정예 x3'} · 주간 ${b.weeklyDone ? '완료 ✓' : '변종'}`;
+    const raidDesc = raidOk
+      ? `태초신의 그림자 아스텔 Lv.200 · 권장 전투력 520,000+<br>${this.save.raid!.cleared ? '이번 주 클리어 ✓' : '이번 주 미클리어 · 초월신 장비 확정'}`
+      : '기존 주간 해금 조건 적용';
+    // FUNCTIONAL_PRESERVATION_DEVIATION (사용자 확인 대기): 시련의 탑(도전+소탕)·현상금(일일+주간)은
+    // 실제 게임에 두 기능이 있어 승인 시안의 단일 버튼 대신 같은 액션 열에 44px 버튼 2개를 둔다.
+    const html = [
+      card('시련의 탑', towerDesc, objLighthouse, towerOk,
+        `<div class="challenge-actions"><button type="button" class="btn" id="towerBtn" ${towerOk ? '' : 'disabled'}>도전</button>`
+        + `<button type="button" class="btn" id="towerSweepBtn" ${towerOk && t.best > 10 ? '' : 'disabled'}>소탕</button></div>`),
+      card('보스 러시', rushDesc, bossAbyss, rushOk,
+        `<button type="button" class="btn" id="rushBtn" ${rushOk ? '' : 'disabled'}>시작</button>`),
+      card('현상금', bountyDesc, bHudIconUrl('nav_quests'), true,
+        `<div class="challenge-actions"><button type="button" class="btn" id="bountyDailyBtn" ${b.dailyDone ? 'disabled' : ''}>일일</button>`
+        + `<button type="button" class="btn" id="bountyWeeklyBtn" ${b.weeklyDone ? 'disabled' : ''}>주간</button></div>`),
+      card('주간 레이드', raidDesc, bossForestEnt, raidOk,
+        `<button type="button" class="btn" id="raidBtn" ${raidOk && !this.save.raid!.cleared ? '' : 'disabled'}>도전</button>`),
+    ].join('');
+    this.showModal('도전', html);
+    $('modal').classList.add('challenge-modal');
+    this.detachFooter();
+    this.syncMenuScrollRails();
+    this.bindEndgameButtons();
   }
   startDungeon(diff = 0, endless = false): void {
     if (this.battleLocked('던전 입장')) return;
@@ -3695,7 +4466,7 @@ class GameScene extends Phaser.Scene {
     const t = this.save.tower!, r = this.save.bossRush!, b = this.save.bounty!;
     const nextFloor = Math.min(50, t.highest + 1);
     return `<div class="itemRow questCard"><span><b>시련의 탑</b> 50층 · 이번 주 ${t.highest}층 · 최고 ${t.best}층<br>
-      ${towerOk ? `다음 ${nextFloor}층 권장 Lv.${towerRecLevel(nextFloor)} · 월요일 05:00 초기화` : '별빛 고원 보스 처치 + Lv.80 필요'}</span>
+      ${towerOk ? `다음 ${nextFloor}층 권장 Lv.${towerRecLevel(nextFloor)} · 월요일 00:00(KST) 초기화` : '별빛 고원 보스 처치 + Lv.80 필요'}</span>
       <span><button class="equipBtn" id="towerBtn" ${towerOk ? '' : 'disabled'}>도전</button>
       <button class="equipBtn" id="towerSweepBtn" ${towerOk && t.best > 10 ? '' : 'disabled'}>소탕</button></span></div>
       <div class="itemRow questCard"><span><b>보스 러시</b> 신규 보스 5연전 · ${r.cleared ? `이번 주 완주${r.bestMs ? ` · 최고 ${(r.bestMs / 1000).toFixed(1)}초` : ''}` : '이번 주 미완주'}<br>
@@ -3802,14 +4573,6 @@ class GameScene extends Phaser.Scene {
     sfx.quest(); this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
     this.toast(`${BUILD_PRESETS[preset].name} 빌드 적용! (SP ${plan.spCost} 사용)`);
   }
-  chooseSpecialization(id: SpecializationId): void {
-    if (this.battleLocked('특화')) return;
-    if (this.save.level < SPECIALIZE_LEVEL) { this.toast(`특화는 Lv.${SPECIALIZE_LEVEL}부터 선택 가능`); return; }
-    this.save.specialization = id; this.classDetail = null;
-    const st = this.stats(); this.save.hp = Math.min(st.maxHp, this.save.hp); this.save.mp = Math.min(st.maxMp, this.save.mp);
-    sfx.levelUp(); this.persist(); this.refreshHud(); this.showHeroPanel();
-    this.toast(`${SPECIALIZATIONS[id].name} 선택!`);
-  }
   secondAdvance(): void {
     // advancement allowed during battle, like equipment/skill changes
     if (this.save.advanced2[this.save.classId]) return;
@@ -3820,6 +4583,7 @@ class GameScene extends Phaser.Scene {
     this.save.advanced2[this.save.classId] = true;
     const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
     sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xc9a7ff);
+    this.heroJobStage = null;
     this.persist(); this.refreshHud(); this.refreshClassVisual(); this.showHeroPanel();
     this.toast(`2차 전직 완료! ${this.className()}`);
   }
@@ -3839,6 +4603,7 @@ class GameScene extends Phaser.Scene {
     const after = this.stats();
     this.save.hp = Math.max(1, Math.round(after.maxHp * hpRatio));
     this.save.mp = Math.round(after.maxMp * mpRatio);
+    this.heroJobStage = null;
     sfx.quest(); this.persist(); this.refreshHud(); this.refreshClassVisual(); this.rebuildSkillButtons();
     this.toast(`${this.className()}(으)로 전환!`);
     this.showHeroPanel();
@@ -3898,6 +4663,7 @@ class GameScene extends Phaser.Scene {
     this.save.gold -= ADVANCE_GOLD;
     this.save.advanced[this.save.classId] = true;
     const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
+    this.heroJobStage = null;
     sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d);
     this.persist(); this.refreshHud(); this.refreshClassVisual();
     this.toast(`전직 완료! ${this.className()}`);
@@ -3910,7 +4676,8 @@ class GameScene extends Phaser.Scene {
   skillIconPng(kind: string, index: number, id = ''): string {
     // manifest name mapping for swordsman actives; other classes reuse the
     // approved 25-icon set by index (no new art invented).
-    const byId: Record<string, number> = { heavy: 1, whirl: 2, heal: 3, chargeblade: 4,
+    // 승인 468b2222 전투 시안 매핑(preview.js battleTools): 회전 베기=skill/1, 룬 강타=skill/2, 새벽의 빛=skill/3.
+    const byId: Record<string, number> = { whirl: 1, heavy: 2, heal: 3, chargeblade: 4,
       swordwave: 5, dawnblade: 6, bloodoath: 22, heavensword: 23 };
     const n = byId[id] ?? (kind === 'active' ? index + 1
       : kind === 'passive' ? 7 + index : 21 + index);
@@ -3942,396 +4709,399 @@ class GameScene extends Phaser.Scene {
     document.querySelectorAll('.navBtn').forEach(b =>
       b.classList.toggle('active', (b as HTMLElement).dataset.nav === nav));
   }
+  // Stage 4 — 승인 468b2222 캐릭터·직업·전직·스킬(character-modal · jobs-modal · skill-modal).
+  // 기존 기능·데이터·로직(장비 상세, 직업 전환·전직, 스킬 강화·초기화·추천 빌드)은 그대로 두고
+  // 표시 DOM/CSS 만 승인 시안 구조로 복원한다. 특화 메뉴·특화 보너스·자동빌드 중복 버튼·
+  // 캐릭터 성장/자동사냥 4행은 2026-12-29 확정에 따라 제거(세이브 필드는 호환용으로 유지).
+  heroJobStage: number | null = null;
+  heroTreeNodes: Array<{ id: string; lv: number; row: number; col: number; prereqIds: string[] }> = [];
+  heroSelInfo: { name: string; kind: string; prereqs: Array<{ id: string; name: string; lv: number }>; unlockLevel?: number } | null = null;
+  heroBuildPick: BuildPresetId | null = null;
   showHeroPanel(): void {
     this.setNavActive('hero');
+    this.hideItemSheet();
     if (this.heroTab === 'skill' && !Object.keys(SKILL_ICON_DATA).length) {
       void loadSkillIcons().then(() => {
         if (this.openNav === 'hero' && this.heroTab === 'skill') this.showHeroPanel();
       });
     }
-    const s = this.stats();
     const pts = this.skillPoints();
-    const tabs = this.tabsHtml(this.heroTab, [['stats', '능력치'], ['class', '직업·전직'], ['skill', '스킬']]);
+    const tabList: Array<[typeof this.heroTab, string]> = [['stats', '캐릭터'], ['class', '직업·전직'], ['skill', '스킬']];
+    const tabs = `<div class="tabs" role="tablist" aria-label="캐릭터 메뉴">${tabList.map(([id, label]) =>
+      `<button type="button" class="tab${this.heroTab === id ? ' selected' : ''}" data-hero-tab="${id}" aria-pressed="${this.heroTab === id}">${label}</button>`).join('')}</div>`;
+    let body = '', foot = '';
+    // Stage 4 Final(승인 c89592b9): 캐릭터는 먼저 승인 468b2222 레이아웃(가방 열기 footer 포함)으로 렌더해
+    // paperdoll·doll-layout 높이를 실측한 뒤 applyCharacterDraft() 에서 XP·footer 없는 최종 구조로 바꾼다(목업과 동일 절차).
+    if (this.heroTab === 'stats') { body = this.heroStatsHtml(); foot = '<button type="button" class="btn primary" id="openBagFromHero">가방 열기</button>'; }
+    else if (this.heroTab === 'class') { const j = this.heroJobsHtml(); body = j.body; foot = j.foot; }
+    else { const k = this.heroSkillsHtml(pts); body = k.body; foot = k.foot; }
+    const modalCls = this.heroTab === 'stats' ? 'character-modal' : this.heroTab === 'class' ? 'jobs-modal' : 'skill-modal';
+    this.showModal(`토미 · ${this.className()}`, tabs + body);
+    const modal = $('modal');
+    modal.classList.add(modalCls);
+    if (this.heroTab === 'skill') modal.classList.add('draft-passive-clip'); // 승인 c89592b9: 패시브 아트만 원형 클리핑
+    const bodyEl = $('modalBody');
+    bodyEl.classList.toggle('fit', this.heroTab === 'skill');
+    const headIcon = document.getElementById('modalHeadIcon') as HTMLImageElement | null;
+    if (headIcon) { headIcon.src = navCharacterApproved; headIcon.alt = ''; headIcon.hidden = false; }
+    const footEl = document.getElementById('modalFoot');
+    if (footEl) { footEl.innerHTML = foot; footEl.hidden = !foot; }
+    if (this.heroTab === 'stats') this.applyCharacterDraft();
+    const spBtn = document.getElementById('modalSkillSp') as HTMLButtonElement | null;
+    if (spBtn) {
+      spBtn.hidden = this.heroTab !== 'skill';
+      if (this.heroTab === 'skill') {
+        spBtn.innerHTML = `<b>SP ${pts.available}</b><span>교환 ›</span>`;
+        spBtn.setAttribute('aria-label', `보유 SP ${pts.available}, SP 교환`);
+        spBtn.onclick = () => this.showSpExchangePopup();
+      }
+    }
+    document.querySelectorAll('[data-hero-tab]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.heroTab = (b as HTMLElement).dataset.heroTab as typeof this.heroTab;
+        this.heroJobStage = null; this.classDetail = null; this.hideItemSheet();
+        this.showHeroPanel();
+      };
+    });
+    if (this.heroTab === 'skill') this.bindHeroSkills();
+    else if (this.heroTab === 'class') { this.bindHeroJobs(); this.syncHeroJobsRail(); }
+    else this.bindHeroStats();
+  }
+  // Stage 4 Final(승인 c89592b9 preview-character-xp-final.html applyCharacterDraft() 그대로):
+  // 468b2222 승인 레이아웃에서 paperdoll·doll-layout 높이를 실측(--xp-reserve:0 기준선)해 --draft-paper-h /
+  // --draft-layout-h 로 고정한 뒤 draft-character 로 전환한다. 전신 아트·6슬롯 크기는 승인 그대로 보존되고,
+  // 캐릭터 모달의 XP 행·`가방 열기` footer 는 제거되며 남는 높이는 능력치 6칸(2행)에 배분된다.
+  applyCharacterDraft(): void {
+    const modal = $('modal');
+    const paper = modal.querySelector<HTMLElement>('.paperdoll');
+    const layout = modal.querySelector<HTMLElement>('.doll-layout');
+    const summary = modal.querySelector<HTMLElement>('.character-summary');
+    const power = modal.querySelector<HTMLElement>('.power-card');
+    if (!paper || !layout || !summary || !power) return;
+    modal.style.setProperty('--xp-reserve', '0px');
+    const paperH = paper.getBoundingClientRect().height;
+    const layoutH = layout.getBoundingClientRect().height;
+    modal.style.setProperty('--draft-paper-h', `${paperH}px`);
+    modal.style.setProperty('--draft-layout-h', `${layoutH}px`);
+    modal.classList.add('draft-character', 'draft-outside');
+    const lvl = power.querySelector('.tag')?.textContent ?? `Lv.${this.save.level}`;
+    const value = power.querySelector('strong')?.textContent ?? fmtNum(combatPower(this.stats()));
+    power.innerHTML = `<span class="tag blue draft-level-badge">${lvl}</span><div class="draft-power-pair"><span>전투력</span><strong>${value}</strong></div>`;
+    const footEl = this.modalFootRef ?? document.getElementById('modalFoot');
+    if (footEl) {
+      this.modalFootRef = footEl;
+      footEl.innerHTML = ''; footEl.hidden = true;
+      footEl.remove(); // c89592b9 `footer.remove()`: 캐릭터 모달에서는 footer 요소 자체를 DOM 에서 제거
+    }
+    modal.style.removeProperty('--xp-reserve');
+  }
+  // ① 캐릭터 — 승인 character(): 전신 중앙 paperdoll(좌 3·우 3 장비 슬롯) + character-summary(전투력·Lv·6능력치).
+  // 경험치는 공통 하단 경험치 바(전 화면)에만 표시하고 모달 안에는 두지 않는다(c89592b9).
+  // 성장·자동사냥 4행은 승인 시안에 없는 중복 UI라 제거 — 기능은 스킬 탭(별빛 각성·SP 교환)·필드 HUD(방치 보상·자동사냥)에 그대로 있다.
+  heroStatsHtml(): string {
+    const s = this.stats();
+    const expMax = this.save.level >= MAX_LEVEL;
+    const expNeed = expMax ? 0 : expForLevel(this.save.level);
+    const expPct = expNeed ? Math.min(100, this.save.exp / expNeed * 100) : 100;
+    const expText = expMax ? 'MAX' : `${fmtNum(this.save.exp)}/${fmtNum(expNeed)}`;
     const portraits: Record<ClassId, string> = {
       swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher,
     };
-    let body = '';
-    if (this.heroTab === 'stats') {
-      const idle = this.idleRewardNow(Date.now() - this.save.idleSince);
-      const expNeed = this.save.level >= MAX_LEVEL ? 0 : expForLevel(this.save.level);
-      const expPct = expNeed ? Math.min(100, this.save.exp / expNeed * 100) : 100;
-      const awnRank = AWAKEN_NODES.reduce((a, n) =>
-        a + Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), 0);
-      const gear = (Object.keys(SLOT_NAMES) as SlotId[]).map(slot => {
-        const inst = this.itemByUid(this.save.equipped[slot]);
-        return `<button class="gear g3-gear" data-gear-uid="${inst?.uid ?? ''}" ${inst ? '' : 'disabled'}
-          aria-label="${SLOT_NAMES[slot]} ${inst ? ITEMS[inst.defId].name : '비어 있음'}">
-          <span class="slotIc">${inst ? this.bItemArt(inst.defId, 'gold') : this.bEmptyArt()}${inst?.plus ? `<span class="plus">+${inst.plus}</span>` : ''}</span>
-          <span class="slotName">${SLOT_NAMES[slot]}</span>
-          <span class="nm">${inst ? ITEMS[inst.defId].name : '비어 있음'}</span></button>`;
-      }).join('');
-      const stat = (label: string, value: string) =>
-        `<div class="stat"><div class="lab">${label}</div><div class="val">${value}</div></div>`;
-      body = `<div class="card profile">
-          <div class="heroBox"><img src="${portraits[this.save.classId]}" alt="토미 전신"></div>
-          <div><span class="pname2">토미</span><span class="pjob">${this.className()}</span><span class="plv">Lv.${this.save.level}</span>
-            <div class="ppow">전투력 <b>${fmtNum(combatPower(s))}</b></div>
-            <div class="expbar"><i style="width:${expPct.toFixed(1)}%"></i></div>
-            <div class="expTxt">경험치 ${this.save.level >= MAX_LEVEL ? 'MAX' : `${fmtNum(this.save.exp)} / ${fmtNum(expNeed)}`}</div>
-          </div></div>
-        <div class="statGrid6" style="margin-top:5px">
-          ${stat('HP', `${fmtNum(this.save.hp)}/${fmtNum(s.maxHp)}`)}${stat('MP', `${fmtNum(this.save.mp)}/${fmtNum(s.maxMp)}`)}${stat('공격', fmtNum(s.atk))}
+    const slotOrder: SlotId[] = ['helmet', 'weapon', 'boots', 'necklace', 'armor', 'ring'];
+    const doll = (slot: SlotId) => {
+      const inst = this.itemByUid(this.save.equipped[slot]);
+      const it = inst ? ITEMS[inst.defId] : null;
+      const frame = it ? (GRADE_B_FRAME[it.grade] ?? 'slate') : 'slate';
+      const icon = inst ? ITEM_B_ICON[inst.defId] : '';
+      const iconCls = inst && inst.defId === 'staff1' ? ' class="bAssetIcon--staff"'
+        : inst && inst.defId === 'bow1' ? ' class="bAssetIcon--bow"' : '';
+      const art = inst && icon
+        ? `<img${iconCls} data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">${inst.plus ? `<span class="slotbadge">+${inst.plus}</span>` : ''}`
+        : '<span class="emptySlotMark">·</span>';
+      return `<button type="button" class="doll-slot" data-gear-uid="${inst?.uid ?? ''}" ${inst ? '' : 'disabled'}
+        aria-label="${SLOT_NAMES[slot]} ${it ? it.name : '비어 있음'}">
+        <span class="doll-label">${SLOT_NAMES[slot]}</span>
+        <span class="slot" style="--frame:url('${bBagFrameUrl(frame)}')">${art}</span></button>`;
+    };
+    // 6능력치: 승인 .stat 그대로. 게임 수치가 길어질 때(예: "1,234/6,074")만 줄임표 대신 글자만 살짝 줄여 한 줄 유지.
+    const stat = (label: string, value: string) => {
+      const cls = value.length >= 12 ? ' stat--xl' : value.length >= 10 ? ' stat--l' : value.length >= 8 ? ' stat--m' : '';
+      return `<div class="stat${cls}"><span>${label}</span><b>${value}</b></div>`;
+    };
+    return `<section class="card paperdoll">
+        <div class="doll-layout">
+          <div class="doll-side">${slotOrder.slice(0, 3).map(doll).join('')}</div>
+          <div class="doll-hero"><img class="full-hero" src="${portraits[this.save.classId]}" alt="토미 전신"></div>
+          <div class="doll-side">${slotOrder.slice(3).map(doll).join('')}</div>
+        </div></section>
+      <section class="card character-summary">
+        <div class="power-card${expText.length > 17 ? ' long' : ''}"><span>전투력 <span class="tag blue">Lv.${this.save.level}</span></span><div class="power-xp${expText.length > 17 ? ' long' : ''}" role="img" aria-label="경험치 ${expText}"><div class="bar"><div class="fill" style="width:${expPct.toFixed(1)}%"></div></div><b class="exp-val">${expText}</b></div><strong>${fmtNum(combatPower(s))}</strong></div>
+        <div class="stats" aria-label="능력치">
+          ${stat('체력', fmtNum(s.maxHp))}${stat('마나', fmtNum(s.maxMp))}${stat('공격', fmtNum(s.atk))}
           ${stat('방어', fmtNum(s.def))}${stat('속도', fmtNum(s.spd))}${stat('치명타', `${Math.round(s.critRate * 100)}%`)}
         </div>
-        <div class="secT">장착 장비</div><div class="gearGrid">${gear}</div>
-        <div class="secT">성장 · 자동사냥</div>
-        <div class="growthGrid">
-          <div class="card wideRow"><div><div class="t">별빛 각성 ${awnRank}랭크</div>
-            <div class="d">SP ${pts.available}/${pts.total} · Lv.100부터</div></div>
-            <button class="g3Btn gold" id="awakenEntry" ${this.save.level >= 100 ? '' : 'disabled'}>${this.save.level >= 100 ? '각성' : 'Lv.100 필요'}</button></div>
-          <div class="card wideRow"><div><div class="t">SP 교환</div>
-            <div class="d">1SP → 정수 300 · 보유 ${pts.available}</div></div>
-            <button class="g3Btn" id="spExchangeBtn" ${pts.available > 0 ? '' : 'disabled'}>교환</button></div>
-          <div class="card wideRow"><div><div class="t">방치 보상</div>
-            <div class="d">${fmtNum(idle.minutes)}분 · 골드 +${fmtNum(idle.gold)}</div></div>
-            <button class="g3Btn gold" id="idleClaim2">수령</button></div>
-          <div class="card wideRow"><div><div class="t">자동사냥</div>
-            <div class="d">${this.save.autoHunt ? '켜짐 · 가까운 몬스터 우선' : '꺼짐'}</div></div>
-            <button class="g3Btn" id="autoHuntBtn">${this.save.autoHunt ? '끄기' : '켜기'}</button></div>
-        </div>`;
-    } else if (this.heroTab === 'class' && this.classDetail === 'preset') {
-      const skillName = (id: string) => SKILLS.find(k => k.id === id)?.name ?? PASSIVES.find(k => k.id === id)?.name ?? id;
-      const rows = (Object.keys(BUILD_PRESETS) as BuildPresetId[]).map(id => {
-        const plan = this.presetPlan(id);
-        const invests = plan.changes.length
-          ? plan.changes.map(c => `${skillName(c.id)} Lv.${c.from}→${c.to}`).join(', ')
-          : '추가 투자 없음';
-        return `<div class="itemRow" data-preset-plan="${id}" data-sp="${plan.spCost}"><span>
-          <b>${BUILD_PRESETS[id].name}</b>${this.save.buildPreset === id ? ' · 현재' : ''}<br>${BUILD_PRESETS[id].desc}<br>
-          SP <b>${plan.spCost}개</b> 사용 (보유 ${pts.available}) · 투자: ${invests}<br>
-          장착 액티브: ${plan.equippedActive.map(skillName).join(', ') || '없음'} · 패시브: ${plan.equippedPassive.map(skillName).join(', ') || '없음'}</span>
-          <button class="equipBtn" data-preset-apply="${id}">적용</button></div>`;
-      }).join('');
-      body = `<p><b>자동빌드</b> · SP ${pts.available}</p>${rows}
-        <div class="row"><button class="bigBtn" id="detailBack">직업·전직으로</button></div>`;
-    } else if (this.heroTab === 'class') {
-      const selId = this.classPreview ?? this.save.classId;
-      const sel = CLASSES[selId];
-      const isCurrent = selId === this.save.classId;
-      const adv1 = !!this.save.advanced[selId], adv2 = !!this.save.advanced2[selId];
-      const chips = Object.values(CLASSES).map(c =>
-        `<button class="chip ${selId === c.id ? 'sel' : ''}" data-pick-class="${c.id}" aria-pressed="${selId === c.id}">${c.name}</button>`).join('');
-      const stage = (name: string, badge: string, cls: string, cond: string, icon: string) =>
-        `<button class="advCard" data-adv-card="${name}"><span class="stageMark">${icon}</span>
-          <span class="nm">${name}</span><span class="badge ${cls}">${badge}</span><span class="cond">${cond}</span></button>`;
-      const cards = [
-        stage(sel.name, adv1 ? '완료' : isCurrent ? '현재 직업' : '기본 직업', adv1 ? 'ok' : 'cur', sel.role, '기본'),
-        stage(sel.advancedName, adv1 ? (adv2 ? '완료' : '현재') : '잠금', adv1 ? (adv2 ? 'ok' : 'cur') : 'lock',
-          `Lv.${ADVANCE_LEVEL} · 골드 ${ADVANCE_GOLD.toLocaleString()}`, '1차'),
-        stage(sel.secondName, adv2 ? '현재' : '잠금', adv2 ? 'cur' : 'lock',
-          `Lv.${SECOND_ADVANCE_LEVEL} · 골드 ${SECOND_ADVANCE_GOLD.toLocaleString()}`, '2차'),
-      ].join('');
-      let summary = '', cta = '';
-      if (!isCurrent) {
-        const plan = this.switchPlan(selId);
-        summary = `<span>전투력 ${fmtNum(combatPower(s))}→${fmtNum(combatPower(plan.after))}</span>
-          <span>공 ${fmtNum(s.atk)}→${fmtNum(plan.after.atk)}</span><span>방 ${fmtNum(s.def)}→${fmtNum(plan.after.def)}</span>
-          <span>체 ${fmtNum(s.maxHp)}→${fmtNum(plan.after.maxHp)}</span>
-          <span>${plan.actives.map(k => k.name).join(', ') || '기본공격'}${plan.autoLearn ? ' · SP 1 사용' : ''}</span>`;
-        cta = `<button class="g3Btn gold" id="classCta">${sel.name}(으)로 전환</button>`;
-      } else if (!adv1 || !adv2) {
-        const second = adv1;
-        const lv = second ? SECOND_ADVANCE_LEVEL : ADVANCE_LEVEL;
-        const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
-        const ready = this.save.level >= lv && this.save.gold >= gold;
-        const after = this.statsFor(selId, true, second, this.save.equippedPassive);
-        summary = `<span>전투력 ${fmtNum(combatPower(s))}→${fmtNum(combatPower(after))}</span>
-          <span>공 ${fmtNum(s.atk)}→${fmtNum(after.atk)}</span><span>방 ${fmtNum(s.def)}→${fmtNum(after.def)}</span>
-          <span>체 ${fmtNum(s.maxHp)}→${fmtNum(after.maxHp)}</span><span>골드 ${gold.toLocaleString()}</span>`;
-        cta = `<button class="g3Btn gold" id="classCta" ${ready ? '' : 'disabled'}>전직하기${ready ? '' : ' · 조건 부족'}</button>`;
-      } else {
-        summary = `<span>전직 완료</span><span>전투력 ${fmtNum(combatPower(s))}</span>
-          <span>공 ${fmtNum(s.atk)}</span><span>방 ${fmtNum(s.def)}</span><span>체 ${fmtNum(s.maxHp)}</span>`;
-        cta = `<button class="g3Btn" id="classCta" disabled>전직 완료</button>`;
-      }
-      const specLocked = this.save.level < SPECIALIZE_LEVEL;
-      const specs = (Object.keys(SPECIALIZATIONS) as SpecializationId[]).map(id => {
-        const cur = this.save.specialization === id;
-        return `<button class="specRow ${cur ? 'sel' : ''}" data-spec-pick="${id}" ${specLocked ? 'disabled' : ''}>
-          <span class="nm">${SPECIALIZATIONS[id].name}</span><span class="cond">${SPECIALIZATIONS[id].desc}</span>
-          ${cur ? '<span class="badge cur">장착 중</span>' : specLocked ? `<span class="badge lock">Lv.${SPECIALIZE_LEVEL} 잠금</span>` : '<span class="badge ok">선택 가능</span>'}
-        </button>`;
-      }).join('');
-      body = `<div class="chipRow" role="tablist" aria-label="기본 직업">${chips}</div>
-        <div class="advGrid">${cards}</div>
-        <div class="card summary"><div style="font-size:13px;font-weight:900;white-space:nowrap">${isCurrent ? '현재' : '전환 대상'} ${this.stageNameOf(selId)} · ${sel.role} · 골드 ${fmtNum(this.save.gold)}</div>
-          <div class="chunks" style="margin-top:4px">${summary}</div></div>
-        <div class="secT">특화</div><div class="specList">${specs}</div>
-        <div class="advBtnRow">
-          <button class="g3Btn" id="presetEntry">자동빌드${this.save.buildPreset ? ` · ${BUILD_PRESETS[this.save.buildPreset].name}` : ''}</button>
-          ${cta}</div>`;
-    } else {
-      const actives = SKILLS.filter(k => k.classId === this.save.classId);
-      const passives = PASSIVES.filter(k => k.classId === this.save.classId);
-      type Node = { id: string; name: string; kind: 'active' | 'passive' | 'awaken';
-        index: number; lv: number; max: number; locked: boolean; desc: string; meta: string; prereqText: string; prereqs: {kind:'active'|'passive';id:string;name:string;lv:number}[]; effect: (lv: number) => string };
-      const prereqMissing = (kind: 'active' | 'passive', index: number) =>
-        skillTreePrereqs(kind, index).some(pre => {
-          const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
-          return def && (this.save.skillLevels[def.id] ?? 0) < 1;
-        });
-      const prereqText = (kind: 'active' | 'passive', index: number) =>
-        skillTreePrereqs(kind, index).map(pre => {
-          const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
-          return def ? `${def.name} Lv.1 (현재 ${this.save.skillLevels[def.id] ?? 0})` : '';
-        }).filter(Boolean).join(' · ');
-      const prereqList = (kind: 'active' | 'passive', index: number) =>
-        skillTreePrereqs(kind, index).map(pre => {
-          const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
-          return def ? { kind: pre.kind, id: def.id, name: def.name, lv: this.save.skillLevels[def.id] ?? 0 } : null;
-        }).filter((x): x is {kind:'active'|'passive';id:string;name:string;lv:number} => !!x);
-      const activeEffect = (i: number) => (lv: number) => {
-        if (lv <= 0) return '미습득';
-        const k = actives[i]; const scale = 1 + 0.18 * (lv - 1);
-        if (k.heal) return `체력 ${Math.round(k.heal * scale * 100)}% 회복`;
-        if (k.shield) return `보호막 ${Math.round(k.shield * scale * 100)}%`;
-        const aw = i === 3 ? (this.save.advanced2[this.save.classId] ? 1.6
-          : this.save.advanced[this.save.classId] ? 1.3 : 1) : 1;
-        return `${k.aoe ? '광역' : '단일'} ×${(k.mult * scale * aw).toFixed(2)}`;
-      };
-      const passiveEffect = (i: number) => (lv: number) => {
-        if (lv <= 0) return '미습득';
-        const d = passives[i]; const parts: string[] = [];
-        if (d.atkPct) parts.push(`공격 +${Math.round(d.atkPct * lv * 100)}%`);
-        if (d.hpPct) parts.push(`체력 +${Math.round(d.hpPct * lv * 100)}%`);
-        if (d.defPct) parts.push(`방어 +${Math.round(d.defPct * lv * 100)}%`);
-        if (d.critAdd) parts.push(`치명타 +${Math.round(d.critAdd * lv * 100)}%`);
-        if (d.spdAdd) parts.push(`속도 +${d.spdAdd * lv}`);
-        return parts.join(' · ');
-      };
-      const nodes: Node[] = [
-        ...actives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'active', index: i,
-            lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
-            locked: prereqMissing('active', i) || (i === 3 && !this.save.advanced[this.save.classId]),
-            desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, prereqText: [prereqText('active', i), i === 3 && !this.save.advanced[this.save.classId] ? '1차 전직 필요' : ''].filter(Boolean).join(' · '), prereqs: prereqList('active', i), effect: activeEffect(i) })),
-        ...passives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'passive', index: i,
-            lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
-            locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', prereqText: prereqText('passive', i), prereqs: prereqList('passive', i), effect: passiveEffect(i) })),
-        ...AWAKEN_NODES.map((n, i): Node => ({ id: n.id, name: n.name, kind: 'awaken', index: i,
-            lv: Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), max: n.maxRank,
-            locked: this.save.level < n.unlockLevel, desc: '별빛 각성 노드', meta: `각성 · Lv.${n.unlockLevel}+ 해금`, prereqText: `캐릭터 Lv.${n.unlockLevel} 필요 (현재 Lv.${this.save.level})`, prereqs: [],
-            effect: (lv: number) => lv <= 0 ? `Lv.${n.unlockLevel} 해금`
-              : [n.hpPct ? `체력 +${Math.round(n.hpPct * lv * 100)}%` : '',
-                 n.atkPct ? `공격 +${(n.atkPct * lv * 100).toFixed(1)}%` : '',
-                 n.defPct ? `방어 +${Math.round(n.defPct * lv * 100)}%` : '',
-                 n.critAdd ? `치명타 +${Math.round(n.critAdd * lv * 100)}%p` : '']
-                .filter(Boolean).join(' · ') })),
-      ];
-      if (!this.skillSel || !nodes.some(n => n.id === this.skillSel))
-        this.skillSel = (nodes.find(n => !n.locked && n.lv < n.max) ?? nodes[0]).id;
-      const sel = nodes.find(n => n.id === this.skillSel)!;
-      // layout-v3: one graph, 12 general rows (82px) + awaken 2 rows (94px)
-      const canvasH = 12 * 82 + 2 * 94 + 58;
-      const pos = new Map<string, { x: number; y: number }>();
-      for (const n of nodes) {
-        let row: number, col: number;
-        if (n.kind === 'awaken') { row = n.index < 3 ? 12 : 13; col = [-1, 0, 1, -0.5, 0.5][n.index]; }
-        else { const c = skillTreeCell(n.kind, n.index); row = c.row; col = c.col; }
-        const y = row < 12 ? canvasH - 18 - (row + 1) * 82 : (13 - row) * 94 + 22;
-        pos.set(n.id, { x: 50 + col * 32, y });
-      }
-      const byKindIndex = new Map(nodes.map(n => [`${n.kind}-${n.index}`, n]));
-      const edgePairs: Array<[Node, Node, boolean]> = [];
-      for (const n of nodes) {
-        if (n.kind === 'awaken') continue;
-        for (const pre of skillTreePrereqs(n.kind, n.index)) {
-          const from = byKindIndex.get(`${pre.kind}-${pre.index}`);
-          if (from) edgePairs.push([from, n, n.lv < 1]);
-        }
-      }
-      const edges = edgePairs.map(([a2, b2, dashed]) => {
-        const p1 = pos.get(a2.id)!, p2 = pos.get(b2.id)!;
-        const cy1 = p1.y + (a2.kind === 'awaken' ? 29 : 24), cy2 = p2.y + (b2.kind === 'awaken' ? 29 : 24);
-        return `<line x1="${p1.x}" y1="${cy1}" x2="${p2.x}" y2="${cy2}" class="${dashed ? 'dash' : 'solid'}${sel.id === b2.id ? ' hl' : ''}"/>`;
-      }).join('');
-      const atlasMap: Record<string,string> = {heavy:'burst',whirl:'rush',p_blade:'strike',p_guardstance:'guard',p_runeedge:'rune',p_vital:'fort',p_warriorheart:'origin',awn_atk:'blade',awn_def:'warden',awn_reso:'arcane'};
-      const nodeHtml = nodes.map(n => {
-        const p = pos.get(n.id)!;
-        return `<button class="snode conceptNode ${n.kind} ${n.locked && n.lv < 1 ? 'locked' : n.lv >= n.max ? 'maxed' : n.lv > 0 ? 'learned' : 'available'} ${sel.id === n.id ? 'sel' : ''}"
-          style="left:${p.x}%;top:${p.y}px" data-skill-node="${n.id}" data-kind="${n.kind}" aria-label="${n.name} ${n.lv}/${n.max}">
-          <span class="iconBox">${n.lv >= n.max ? '<span class="maxRibbon">MAX</span>' : ''}
-            ${atlasMap[n.id] ? `<span class="srArt" data-atlas="${atlasMap[n.id]}" style="background-image:url(${skillAtlas})" role="img" aria-label="${n.name} 아이콘"></span>` : `<img src="${this.skillIconPng(n.kind, n.index, n.id)}" alt="">`}
-            <span class="rank">${n.lv}/${n.max}</span></span>
-          <span class="nodeName">${n.name}</span></button>`;
-      }).join('');
-      const awn = sel.kind === 'awaken' ? AWAKEN_NODES[sel.index] : null;
-      const cost = awn ? awn.spPerRank : 1;
-      const ctaOff = (sel.locked && sel.lv < 1) || sel.lv >= sel.max || pts.available < cost;
-      const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
-        : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
-        : pts.available < cost ? 'SP가 부족해요' : `강화하기 · SP ${cost}`;
-      const prereqRows = sel.prereqs.length
-        ? sel.prereqs.map(pre => `<button class="prereqRow ${pre.lv >= 1 ? 'met' : 'unmet'}" data-prereq-kind="${pre.kind}" data-prereq-id="${pre.id}"><span class="prereqMark">${pre.lv >= 1 ? '✓' : '🔒'}</span><span class="prereqName">${pre.kind === 'active' ? '액티브' : '패시브'} · ${pre.name}</span><span class="prereqLv">${pre.lv}/1</span></button>`).join('')
-        : sel.prereqText ? `<div class="prereqRow static ${sel.locked && sel.lv < 1 ? 'unmet' : 'met'}"><span class="prereqMark">${sel.locked && sel.lv < 1 ? '🔒' : '✓'}</span><span class="prereqName">${sel.prereqText}</span></div>` : '';
-      const metCount = sel.prereqs.filter(x => x.lv >= 1).length;
-      const condLabel = sel.kind === 'awaken' ? '해금 조건 ▴'
-        : sel.prereqs.length ? `조건 ${metCount}/${sel.prereqs.length} ▴` : '선행 없음';
-      body = `<div class="v3Toolbar"><span class="treeLegend"><span><i class="lg active"></i>액티브</span><span><i class="lg passive"></i>패시브</span><span><i class="lg awaken"></i>각성</span></span><span class="spChip v3Sp">SP ${pts.available} / ${pts.total}</span></div>
-        <div class="treeWrap conceptTree growthTree unified" id="treeWrap"><div class="treeCanvas" style="height:${canvasH}px">
-          <span class="v3Zone" style="top:3px">각성</span>
-          <span class="v3Zone" style="top:${canvasH - 18 - 12 * 82 - 20}px">일반 스킬</span>
-          <svg class="treeEdges" viewBox="0 0 100 ${canvasH}" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>
-          ${nodeHtml}</div></div>
-        <div class="skillDetailV2"><div class="sdHead"><div class="sdMain"><b>${sel.name}</b><span>${sel.lv}/${sel.max} · ${sel.meta}</span></div>
-          <button class="v3CondBtn" id="prereqTrigger" ${sel.prereqs.length || sel.kind === 'awaken' ? '' : 'disabled'}><span>${condLabel}</span></button></div>
-          <div class="sdEffect"><span><em>현재</em>${sel.lv > 0 ? sel.effect(sel.lv) : '미습득'}</span><span class="sdArrow">→</span><span><em>다음</em>${sel.lv < sel.max ? sel.effect(sel.lv + 1) : '최대 강화'}</span></div>
-        </div>
-        <div class="skillBottom conceptBottom">
-          <button class="g3Btn" id="skillPresetEntry">자동빌드</button>
-          <button class="g3Btn" id="skillReset">초기화</button>
-          <button class="g3Btn gold skillCta" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>
-        </div>
-        <div class="v3Overlay" id="prereqOverlay" hidden><div class="v3Pop" role="dialog" aria-label="선행 조건">
-          <div class="v3PopHead"><span>${sel.name} · ${sel.kind === 'awaken' ? '해금 조건' : `선행 조건${sel.prereqs.length > 1 ? ' (모두 필요)' : ''}`}</span><button class="v3PopClose" id="prereqClose" aria-label="닫기">✕</button></div>
-          <div class="v3PopList">${prereqRows || '<div class="prereqRow static met"><span class="prereqMark">✓</span><span class="prereqName">선행 조건 없음</span></div>'}</div>
-        </div></div>`;
-    }
-    this.showModal(`토미 · ${this.className()}`,
-      `<div class="heroG3">${this.battleNoticeHtml()}${tabs}<div class="g3Body">${body}</div></div>`);
-    this.bindTabs(id => { this.heroTab = id as typeof this.heroTab; this.classDetail = null; this.showHeroPanel(); });
+      </section>`;
+  }
+  bindHeroStats(): void {
     document.querySelectorAll('[data-gear-uid]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
         const uid = (b as HTMLElement).dataset.gearUid;
         if (uid) this.showItemDetail(uid);
       };
     });
-    const awakenEntry = document.getElementById('awakenEntry');
-    if (awakenEntry) awakenEntry.onclick = () => { if (this.save.level < 100) { this.toast('별빛 각성은 Lv.100부터 가능합니다'); return; }
-      this.heroTab = 'skill'; this.skillKind = 'awaken'; this.skillSel = null; this.showHeroPanel();
+  }
+  // ② 직업·전직 — 승인 jobs: job-picker(4직업) + jobs-v2(기본/1차/2차 승인 전직 아트) + job-summary
+  // / foot = [직업 변경][1차·2차 전직]. 특화 메뉴·자동빌드 중복 버튼은 2026-12-29 확정에 따라 제거
+  // (자동빌드는 스킬 탭 [추천 스킬 빌드]로 통합).
+  heroJobsHtml(): { body: string; foot: string } {
+    const s = this.stats();
+    const selId = this.classPreview ?? this.save.classId;
+    const sel = CLASSES[selId];
+    const isCurrent = selId === this.save.classId;
+    const adv1 = !!this.save.advanced[selId], adv2 = !!this.save.advanced2[selId];
+    const achieved = adv2 ? 2 : adv1 ? 1 : 0;
+    const nextStage: 1 | 2 | null = achieved === 0 ? 1 : achieved === 1 ? 2 : null;
+    const defaultStage = isCurrent && nextStage ? nextStage : achieved;
+    const stage = Math.max(this.heroJobStage ?? defaultStage, achieved, 0);
+    const portraits: Record<ClassId, string> = {
+      swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher,
     };
-    const spBtn = document.getElementById('spExchangeBtn');
-    if (spBtn) spBtn.onclick = () => {
-      if (this.skillPoints().available <= 0) { this.toast('교환할 SP가 없다'); return; }
-      this.save.spExchanged = (this.save.spExchanged ?? 0) + 1;
-      this.save.essence += 300;
-      sfx.coin(); this.persist(); this.refreshHud(); this.showHeroPanel();
-      this.toast('SP 1 → 룬 정수 +300');
+    const classIds: ClassId[] = ['swordsman', 'mage', 'guardian', 'archer'];
+    const classIconIds: Record<ClassId, string> = {
+      swordsman: 'weapon_ice_sword', mage: 'weapon_sprout_staff', guardian: 'armor_cobalt_plate', archer: 'weapon_wind_bow',
     };
-    document.querySelectorAll('[data-skill-kind]').forEach(b => {
+    const jobPicker = classIds.map(cid => {
+      const isSel = cid === selId; const curClass = cid === this.save.classId;
+      return `<button type="button" class="job-choice${isSel ? ' selected' : ''}" data-pick-class="${cid}" aria-pressed="${isSel}" aria-label="${CLASSES[cid].name} ${curClass ? '현재' : '미리보기'}"><img src="${bBagIconUrl(classIconIds[cid])}" alt="" draggable="false"><span><b>${CLASSES[cid].name}</b>${curClass ? '<small>현재</small>' : ''}</span></button>`;
+    }).join('');
+    const stageName = (i: number) => i === 0 ? sel.name : i === 1 ? sel.advancedName : sel.secondName;
+    const stageTag = (i: number): { text: string; cls: string } => {
+      if (i === 0) return adv1 || adv2 ? { text: '완료', cls: ' green' } : isCurrent ? { text: '현재 직업', cls: ' blue' } : { text: '기본 직업', cls: '' };
+      if (i === 1) return adv2 ? { text: '완료', cls: ' green' } : adv1 ? { text: '현재', cls: ' blue' } : { text: '잠금', cls: '' };
+      return adv2 ? { text: '현재', cls: ' blue' } : { text: '잠금', cls: '' };
+    };
+    const cards = [0, 1, 2].map(i => {
+      const tg = stageTag(i);
+      const art = i === 0
+        ? `<img src="${portraits[selId]}" alt="${stageName(0)} 캐릭터">`
+        : `<img class="promotion-sprite" src="${PROMO_ART[selId][i - 1]}" alt="${stageName(i)} 캐릭터">`;
+      const req = i === 0 ? '' : `<div class="stage-requirement"><span class="stage-condition">Lv.${i === 1 ? ADVANCE_LEVEL : SECOND_ADVANCE_LEVEL}</span><b class="stage-cost">${fmtNum(i === 1 ? ADVANCE_GOLD : SECOND_ADVANCE_GOLD)} G</b></div>`;
+      return `<button type="button" class="card job job-stage${stage === i ? ' selected' : ''}" data-job-stage="${i}" aria-pressed="${stage === i}">
+        <div class="stage-head"><span class="stage-label">${['기본', '1차', '2차'][i]}</span><span class="tag${tg.cls}">${tg.text}</span></div>
+        ${art}<strong>${stageName(i)}</strong>${req}</button>`;
+    }).join('');
+    // 실제 수치 미리보기: 현재(현재 직업·현재 단계) → 선택 직업·선택 단계.
+    const passivesAfter = isCurrent ? this.save.equippedPassive : this.switchPlan(selId).passives.map(k => k.id);
+    const after = this.statsFor(selId, stage >= 1, stage >= 2, passivesAfter);
+    const delta = (label: string, a: number, b: number, pct = false) =>
+      `<span><small>${label}</small><b>${pct ? `${Math.round(a * 100)}%` : fmtNum(a)}→${pct ? `${Math.round(b * 100)}%` : fmtNum(b)}</b></span>`;
+    const deltas = delta('공격', s.atk, after.atk) + delta('방어', s.def, after.def)
+      + delta('HP', s.maxHp, after.maxHp) + delta('MP', s.maxMp, after.maxMp)
+      + delta('속도', s.spd, after.spd) + delta('치명', s.critRate, after.critRate, true);
+    const gold = this.save.gold;
+    const nextLv = nextStage === 1 ? ADVANCE_LEVEL : nextStage === 2 ? SECOND_ADVANCE_LEVEL : 0;
+    const nextGold = nextStage === 1 ? ADVANCE_GOLD : nextStage === 2 ? SECOND_ADVANCE_GOLD : 0;
+    const ready = isCurrent && nextStage !== null && this.save.level >= nextLv && gold >= nextGold;
+    const plan = isCurrent ? null : this.switchPlan(selId);
+    let fundsLeft = '';
+    if (!isCurrent) fundsLeft = `직업 변경 · ${plan!.autoLearn ? 'SP 1 자동 학습' : '골드 없음'}`;
+    else if (nextStage === null) fundsLeft = '전직 완료';
+    else fundsLeft = this.save.level < nextLv ? `Lv.${nextLv} 필요`
+      : gold < nextGold ? `골드 ${fmtNum(nextGold)} 부족` : `Lv.${nextLv} · 골드 ${fmtNum(nextGold)}`;
+    const money = `<span class="money"><img src="${bHudIconUrl('gold_coin')}" alt="" draggable="false"><span>${fmtNum(gold)} G</span></span>`;
+    const jobSummary = `<div class="card job-summary">
+        <div class="row spread"><b>단계별 성장</b><span class="small">${['기본', '1차 전직', '2차 전직'][stage]} 미리보기</span></div>
+        <div class="job-power"><span>전투력 ${fmtNum(combatPower(s))}</span><b>→ ${fmtNum(combatPower(after))}</b></div>
+        <div class="job-deltas">${deltas}</div>
+        <div class="row spread job-funds"><span>${fundsLeft}</span><b>보유 ${money}</b></div>
+      </div>`;
+    const body = `<div class="job-picker">${jobPicker}</div>
+      <div class="jobs-content">
+        <div class="class-grid jobs-v2">${cards}</div>
+        ${jobSummary}
+      </div>`;
+    const switchBtn = `<button type="button" class="btn${!isCurrent ? ' primary' : ''}" id="classSwitchBtn" ${isCurrent ? 'disabled' : ''}>직업 변경</button>`;
+    const advLabel = isCurrent
+      ? (nextStage === 2 ? '2차 전직' : nextStage === 1 ? '1차 전직' : '전직 완료')
+      : (stage === 2 ? '2차 전직' : '1차 전직');
+    const advBtn = `<button type="button" class="btn primary" id="classAdvBtn" ${isCurrent && ready ? '' : 'disabled'}>${advLabel}</button>`;
+    return { body, foot: switchBtn + advBtn };
+  }
+  bindHeroJobs(): void {
+    document.querySelectorAll('[data-pick-class]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
-        this.skillKind = (b as HTMLElement).dataset.skillKind as typeof this.skillKind;
-        this.skillSel = null; this.showHeroPanel();
+        this.classPreview = (b as HTMLElement).dataset.pickClass as ClassId;
+        this.heroJobStage = null; this.showHeroPanel();
       };
     });
+    document.querySelectorAll('[data-job-stage]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.heroJobStage = Number((b as HTMLElement).dataset.jobStage); this.showHeroPanel();
+      };
+    });
+    const switchBtn = document.getElementById('classSwitchBtn') as HTMLButtonElement | null;
+    if (switchBtn && !switchBtn.disabled) switchBtn.onclick = () => {
+      const selId = this.classPreview ?? this.save.classId;
+      const plan = this.switchPlan(selId);
+      const cur = this.stats();
+      this.showModal('직업 전환 확인', `<p><b>${this.classDef().name} · ${this.className()}</b> → <b>${CLASSES[selId].name} · ${this.stageNameOf(selId)}</b><br>
+        전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(plan.after).toLocaleString()} · 공격 ${cur.atk}→${plan.after.atk} · 방어 ${cur.def}→${plan.after.def} · 체력 ${cur.maxHp}→${plan.after.maxHp}<br>
+        장착 액티브: ${plan.actives.map(k => k.name).join(', ') || '기본 공격만'}<br>
+        장착 패시브: ${plan.passives.map(k => k.name).join(', ') || '없음'}<br>
+        SP 소비: <b>${plan.spCost}개</b>${plan.autoLearn ? ` (${plan.autoLearn.name} 자동 학습)` : ''} · 골드 소비 없음<br>
+        HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋 유지</p>
+        <div class="row"><button class="bigBtn" id="confirmYes">전환 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
+      document.getElementById('confirmYes')!.onclick = (e) => { (e.target as HTMLButtonElement).disabled = true; this.switchClass(selId); };
+      document.getElementById('confirmNo')!.onclick = () => this.showHeroPanel();
+    };
+    const advBtn = document.getElementById('classAdvBtn') as HTMLButtonElement | null;
+    if (advBtn && !advBtn.disabled) advBtn.onclick = () => {
+      const selId = this.save.classId;
+      const second = !!this.save.advanced[selId];
+      const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
+      const cur = this.stats();
+      const after = this.statsFor(selId, true, second, this.save.equippedPassive);
+      const advSkill = SKILLS.filter(k => k.classId === selId)[3];
+      this.showModal('전직 확인', `<p><b>${this.className()}</b> → <b>${second ? CLASSES[selId].secondName : CLASSES[selId].advancedName}</b><br>
+        전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(after).toLocaleString()} · 공격 ${cur.atk}→${after.atk} · 방어 ${cur.def}→${after.def} · 체력 ${cur.maxHp}→${after.maxHp} · 속도 ${cur.spd}→${after.spd}<br>
+        ${second ? '신규 스킬 없음 · 능력치 강화' : `해금 스킬: ${advSkill.name} (스킬 탭에서 SP로 학습)`}<br>
+        골드 <b>${gold.toLocaleString()}</b> 소비 (잔여 ${(this.save.gold - gold).toLocaleString()}) · HP/MP 전회복</p>
+        <div class="row"><button class="bigBtn" id="confirmYes">전직 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
+      document.getElementById('confirmYes')!.onclick = (e) => {
+        (e.target as HTMLButtonElement).disabled = true;
+        if (second) this.secondAdvance(); else this.advanceClass();
+      };
+      document.getElementById('confirmNo')!.onclick = () => this.showHeroPanel();
+    };
+  }
+  // ③ 스킬 — 승인 skill-modal: 통합 트리(30노드: 액티브 8·패시브 17·각성 5) + skill-info + foot 3버튼 + 헤더 SP 교환.
+  heroSkillsHtml(pts: { available: number; total: number }): { body: string; foot: string } {
+    const actives = SKILLS.filter(k => k.classId === this.save.classId);
+    const passives = PASSIVES.filter(k => k.classId === this.save.classId);
+    type Node = { id: string; name: string; kind: 'active' | 'passive' | 'awaken';
+      index: number; lv: number; max: number; locked: boolean; desc: string; meta: string; prereqText: string; prereqs: {kind:'active'|'passive';id:string;name:string;lv:number}[]; effect: (lv: number) => string };
+    const prereqMissing = (kind: 'active' | 'passive', index: number) =>
+      skillTreePrereqs(kind, index).some(pre => {
+        const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
+        return def && (this.save.skillLevels[def.id] ?? 0) < 1;
+      });
+    const prereqText = (kind: 'active' | 'passive', index: number) =>
+      skillTreePrereqs(kind, index).map(pre => {
+        const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
+        return def ? `${def.name} Lv.1 (현재 ${this.save.skillLevels[def.id] ?? 0})` : '';
+      }).filter(Boolean).join(' · ');
+    const prereqList = (kind: 'active' | 'passive', index: number) =>
+      skillTreePrereqs(kind, index).map(pre => {
+        const def = pre.kind === 'active' ? actives[pre.index] : passives[pre.index];
+        return def ? { kind: pre.kind, id: def.id, name: def.name, lv: this.save.skillLevels[def.id] ?? 0 } : null;
+      }).filter((x): x is {kind:'active'|'passive';id:string;name:string;lv:number} => !!x);
+    const activeEffect = (i: number) => (lv: number) => {
+      if (lv <= 0) return '미습득';
+      const k = actives[i]; const scale = 1 + 0.18 * (lv - 1);
+      if (k.heal) return `체력 ${Math.round(k.heal * scale * 100)}% 회복`;
+      if (k.shield) return `보호막 ${Math.round(k.shield * scale * 100)}%`;
+      const aw = i === 3 ? (this.save.advanced2[this.save.classId] ? 1.6
+        : this.save.advanced[this.save.classId] ? 1.3 : 1) : 1;
+      return `${k.aoe ? '광역' : '단일'} ×${(k.mult * scale * aw).toFixed(2)}`;
+    };
+    const passiveEffect = (i: number) => (lv: number) => {
+      if (lv <= 0) return '미습득';
+      const d = passives[i]; const parts: string[] = [];
+      if (d.atkPct) parts.push(`공격 +${Math.round(d.atkPct * lv * 100)}%`);
+      if (d.hpPct) parts.push(`체력 +${Math.round(d.hpPct * lv * 100)}%`);
+      if (d.defPct) parts.push(`방어 +${Math.round(d.defPct * lv * 100)}%`);
+      if (d.critAdd) parts.push(`치명타 +${Math.round(d.critAdd * lv * 100)}%`);
+      if (d.spdAdd) parts.push(`속도 +${d.spdAdd * lv}`);
+      return parts.join(' · ');
+    };
+    const nodes: Node[] = [
+      ...actives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'active', index: i,
+          lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
+          locked: prereqMissing('active', i) || (i === 3 && !this.save.advanced[this.save.classId]),
+          desc: k.desc, meta: `액티브 · MP ${k.mp} · 쿨 ${k.cooldown}초`, prereqText: [prereqText('active', i), i === 3 && !this.save.advanced[this.save.classId] ? '1차 전직 필요' : ''].filter(Boolean).join(' · '), prereqs: prereqList('active', i), effect: activeEffect(i) })),
+      ...passives.map((k, i): Node => ({ id: k.id, name: k.name, kind: 'passive', index: i,
+          lv: this.save.skillLevels[k.id] ?? 0, max: MAX_SKILL_LEVEL,
+          locked: prereqMissing('passive', i), desc: k.desc, meta: '패시브 · 상시 적용', prereqText: prereqText('passive', i), prereqs: prereqList('passive', i), effect: passiveEffect(i) })),
+      ...AWAKEN_NODES.map((n, i): Node => ({ id: n.id, name: n.name, kind: 'awaken', index: i,
+          lv: Math.min(n.maxRank, this.save.skillLevels[n.id] ?? 0), max: n.maxRank,
+          locked: this.save.level < n.unlockLevel, desc: '별빛 각성 노드', meta: `각성 · Lv.${n.unlockLevel}+ 해금`, prereqText: `캐릭터 Lv.${n.unlockLevel} 필요 (현재 Lv.${this.save.level})`, prereqs: [],
+          effect: (lv: number) => lv <= 0 ? `Lv.${n.unlockLevel} 해금`
+            : [n.hpPct ? `체력 +${Math.round(n.hpPct * lv * 100)}%` : '',
+               n.atkPct ? `공격 +${(n.atkPct * lv * 100).toFixed(1)}%` : '',
+               n.defPct ? `방어 +${Math.round(n.defPct * lv * 100)}%` : '',
+               n.critAdd ? `치명타 +${Math.round(n.critAdd * lv * 100)}%p` : '']
+              .filter(Boolean).join(' · ') })),
+    ];
+    if (!this.skillSel || !nodes.some(n => n.id === this.skillSel))
+      this.skillSel = (nodes.find(n => !n.locked && n.lv < n.max) ?? nodes[0]).id;
+    const sel = nodes.find(n => n.id === this.skillSel)!;
+    // 승인 layoutTree(): 12 일반행(82px) + 2 각성행(94px) + 58.
+    const canvasH = 12 * 82 + 2 * 94 + 58;
+    const cells = nodes.map(n => {
+      let row: number, col: number;
+      if (n.kind === 'awaken') { row = n.index < 3 ? 12 : 13; col = [-1, 0, 1, -0.5, 0.5][n.index]; }
+      else { const c = skillTreeCell(n.kind, n.index); row = c.row; col = c.col; }
+      return { id: n.id, lv: n.lv, row, col, prereqIds: n.prereqs.map(p => p.id) };
+    });
+    this.heroTreeNodes = cells;
+    const nodeHtml = nodes.map(n =>
+      `<button type="button" class="node ${n.kind}${n.lv >= n.max ? ' maxed' : ''}${n.locked && n.lv < 1 ? ' locked' : ''}${sel.id === n.id ? ' selected' : ''}" data-skill-node="${n.id}" data-kind="${n.kind}" aria-label="${n.name} ${n.lv}/${n.max}" aria-pressed="${sel.id === n.id}">
+        <span class="nodebox">${this.heroNodeArt(n)}<span class="rank">${n.lv}/${n.max}</span>${n.lv >= n.max ? '<span class="maxRibbon">MAX</span>' : ''}</span>
+        <span class="node-name">${n.name}</span></button>`).join('');
+    const awn = sel.kind === 'awaken' ? AWAKEN_NODES[sel.index] : null;
+    const spCost = awn ? awn.spPerRank : 1;
+    const meta = `SP ${spCost} · ${sel.kind === 'active' ? `액티브 · MP ${actives[sel.index].mp}` : sel.kind === 'passive' ? '패시브' : '각성'}`;
+    const effNow = sel.lv > 0 ? sel.effect(sel.lv) : '미습득';
+    const effNext = sel.effect(sel.lv + 1);
+    const desc = `${sel.desc} · ${effNow}${sel.lv < sel.max ? ` → ${effNext}` : ' (최대)'}`;
+    const prereqBtn = sel.kind === 'awaken'
+      ? '<button type="button" class="prereq-link" id="prereqTrigger" aria-label="해금 조건 보기">해금 조건 ›</button>'
+      : sel.prereqs.length
+        ? `<button type="button" class="prereq-link" id="prereqTrigger" aria-label="선행 조건 ${sel.prereqs.length}개 보기">선행 ${sel.prereqs.length} ›</button>`
+        : '<span class="prereq-none">선행 없음</span>';
+    this.heroSelInfo = {
+      name: sel.name, kind: sel.kind,
+      prereqs: sel.prereqs.map(p => ({ id: p.id, name: p.name, lv: p.lv })),
+      unlockLevel: awn ? awn.unlockLevel : undefined,
+    };
+    const body = `<div class="tree-body" id="tree-body"><div class="tree-canvas" id="tree-canvas" style="min-height:${canvasH}px">${nodeHtml}</div></div>
+      <div class="skill-info" aria-label="선택한 스킬 정보">
+        <div class="skill-info-copy">
+          <div class="skill-info-name"><b>${sel.name}</b><span class="skill-meta">${meta}</span></div>
+          <div class="skill-info-desc">${desc}</div>
+        </div>
+        ${prereqBtn}
+      </div>`;
+    const cost = awn ? awn.spPerRank : 1;
+    const ctaOff = (sel.locked && sel.lv < 1) || sel.lv >= sel.max || pts.available < cost;
+    const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
+      : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
+      : pts.available < cost ? 'SP가 부족해요' : '강화';
+    const foot = `<button type="button" class="btn" id="skillPresetEntry">추천 스킬 빌드</button><button type="button" class="btn" id="skillReset">초기화</button><button type="button" class="btn primary" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>`;
+    return { body, foot };
+  }
+  // 승인 nodeArt: 468b2222 preview.js atMap(10종)은 승인 스킬 아틀라스(동일 SHA 이미지) 좌표,
+  // 나머지는 승인 nodeArt(n,i) 그대로 스킬 트리 30노드 순서 i 의 skill/((i%25)+1).webp.
+  // (아틀라스 10종 외 노드는 승인도 id 가 아니라 트리 배열 위치로 아이콘을 고른다.)
+  heroNodeArt(n: { kind: string; index: number; id: string; name: string }): string {
+    const pos = DESIGN_ATLAS[n.id];
+    if (pos) return `<span class="nodeart" style="background-image:url(${skillAtlas});background-position:${pos[0]}% ${pos[1]}%;background-size:500% 200%" role="img" aria-label="${n.name} 아이콘"></span>`;
+    const gi = n.kind === 'active' ? n.index : n.kind === 'passive' ? 8 + n.index : 25 + n.index;
+    return `<img class="nodeart" src="${SKILL_ICON_DATA[(gi % 25) + 1] ?? ''}" alt="">`;
+  }
+  bindHeroSkills(): void {
     document.querySelectorAll('[data-skill-node]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
         this.skillSel = (b as HTMLElement).dataset.skillNode!;
         this.showHeroPanel();
       };
     });
-    if (true) {
-      const tree = document.getElementById('treeWrap');
-      const selNode = document.querySelector<HTMLElement>('.conceptNode.sel');
-      if (tree && selNode) {
-        const top = selNode.offsetTop, bottom = top + selNode.offsetHeight;
-        if (top < tree.scrollTop + 4 || bottom > tree.scrollTop + tree.clientHeight - 4)
-          tree.scrollTop = Math.max(0, top - (tree.clientHeight - selNode.offsetHeight) / 2);
-      }
-    }
     const skillReset = document.getElementById('skillReset');
     if (skillReset) skillReset.onclick = () => this.resetSkills();
-    document.querySelectorAll('[data-prereq-id]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        const el = b as HTMLElement;
-        this.skillSel = el.dataset.prereqId ?? null;
-        this.showHeroPanel();
-      };
-    });
-    const prereqOverlay = document.getElementById('prereqOverlay');
+    const preset = document.getElementById('skillPresetEntry');
+    if (preset) preset.onclick = () => this.showBuildPopup();
     const prereqTrigger = document.getElementById('prereqTrigger');
-    if (prereqTrigger && prereqOverlay) prereqTrigger.onclick = () => { prereqOverlay.hidden = false; };
-    const prereqClose = document.getElementById('prereqClose');
-    if (prereqClose && prereqOverlay) prereqClose.onclick = () => { prereqOverlay.hidden = true; };
-    if (prereqOverlay) prereqOverlay.onclick = (e) => { if (e.target === prereqOverlay) prereqOverlay.hidden = true; };
-    const skillDetail = document.getElementById('skillDetailBtn');
-    if (skillDetail) skillDetail.onclick = () => {
-      const actives2 = SKILLS.filter(k => k.classId === this.save.classId);
-      const passives2 = PASSIVES.filter(k => k.classId === this.save.classId);
-      const id = this.skillSel ?? '';
-      const aIdx = actives2.findIndex(k => k.id === id);
-      const pIdx = passives2.findIndex(k => k.id === id);
-      const awn2 = AWAKEN_NODES.find(n => n.id === id);
-      const def = aIdx >= 0 ? actives2[aIdx] : pIdx >= 0 ? passives2[pIdx] : null;
-      const lv = this.save.skillLevels[id] ?? 0;
-      const pre = aIdx >= 0 ? skillTreePrereqs('active', aIdx)
-        : pIdx >= 0 ? skillTreePrereqs('passive', pIdx) : [];
-      const preNames = pre.map(x => { const d = x.kind === 'active' ? actives2[x.index] : passives2[x.index]; return d ? `${d.name} Lv.1 필요 (현재 ${this.save.skillLevels[d.id] ?? 0})` : ''; }).filter(Boolean).join(' · ');
-      this.showModal(def?.name ?? awn2?.name ?? '스킬 상세',
-        `<div class="heroG3"><div class="card summary"><div class="chunks">
-          <span>현재 ${lv}레벨</span><span>${def?.desc ?? '별빛 각성 노드'}</span>
-          ${awn2 ? `<span>Lv.${awn2.unlockLevel} 해금 · SP ${awn2.spPerRank}/랭크</span>` : ''}
-          ${preNames ? `<span>선행 필요: ${preNames}</span>` : ''}
-          </div></div>
-          <div class="advBtnRow"><button class="g3Btn" id="skillDetailBack">스킬트리로</button></div></div>`);
-      document.getElementById('skillDetailBack')!.onclick = () => this.showHeroPanel();
-    };
-    const skillPreset = document.getElementById('skillPresetEntry');
-    if (skillPreset) skillPreset.onclick = () => {
-      this.heroTab = 'class'; this.classDetail = 'preset'; this.showHeroPanel();
-    };
-    document.querySelectorAll('[data-pick-class]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        this.classPreview = (b as HTMLElement).dataset.pickClass as ClassId;
-        this.showHeroPanel();
-      };
-    });
-    const ctaBtn = document.getElementById('classCta') as HTMLButtonElement | null;
-    if (ctaBtn && !ctaBtn.disabled) ctaBtn.onclick = () => {
-      const selId = this.classPreview ?? this.save.classId;
-      const back = () => this.showHeroPanel();
-      if (selId !== this.save.classId) {
-        const plan = this.switchPlan(selId);
-        const cur = this.stats();
-        this.showModal('직업 전환 확인', `<p><b>${this.classDef().name} · ${this.className()}</b> → <b>${CLASSES[selId].name} · ${this.stageNameOf(selId)}</b><br>
-          전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(plan.after).toLocaleString()} · 공격 ${cur.atk}→${plan.after.atk} · 방어 ${cur.def}→${plan.after.def} · 체력 ${cur.maxHp}→${plan.after.maxHp}<br>
-          장착 액티브: ${plan.actives.map(k => k.name).join(', ') || '기본 공격만'}<br>
-          장착 패시브: ${plan.passives.map(k => k.name).join(', ') || '없음'}<br>
-          SP 소비: <b>${plan.spCost}개</b>${plan.autoLearn ? ` (${plan.autoLearn.name} 자동 학습)` : ''} · 골드 소비 없음<br>
-          HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋/특화 유지</p>
-          <div class="row"><button class="bigBtn" id="confirmYes">전환 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
-        document.getElementById('confirmYes')!.onclick = (e) => { (e.target as HTMLButtonElement).disabled = true; this.switchClass(selId); };
-        document.getElementById('confirmNo')!.onclick = back;
-      } else {
-        const second = !!this.save.advanced[selId];
-        const gold = second ? SECOND_ADVANCE_GOLD : ADVANCE_GOLD;
-        const cur = this.stats();
-        const after = this.statsFor(selId, true, second, this.save.equippedPassive);
-        const advSkill = SKILLS.filter(k => k.classId === selId)[3];
-        this.showModal('전직 확인', `<p><b>${this.className()}</b> → <b>${second ? CLASSES[selId].secondName : CLASSES[selId].advancedName}</b><br>
-          전투력 ${combatPower(cur).toLocaleString()} → ${combatPower(after).toLocaleString()} · 공격 ${cur.atk}→${after.atk} · 방어 ${cur.def}→${after.def} · 체력 ${cur.maxHp}→${after.maxHp} · 속도 ${cur.spd}→${after.spd}<br>
-          ${second ? '신규 스킬 없음 · 능력치 강화' : `해금 스킬: ${advSkill.name} (스킬 탭에서 SP로 학습)`}<br>
-          골드 <b>${gold.toLocaleString()}</b> 소비 (잔여 ${(this.save.gold - gold).toLocaleString()}) · HP/MP 전회복</p>
-          <div class="row"><button class="bigBtn" id="confirmYes">전직 확정</button><button class="bigBtn" id="confirmNo">취소</button></div>`, 'dialog');
-        document.getElementById('confirmYes')!.onclick = (e) => {
-          (e.target as HTMLButtonElement).disabled = true;
-          if (second) this.secondAdvance(); else this.advanceClass();
-        };
-        document.getElementById('confirmNo')!.onclick = back;
-      }
-    };
-    const presetEntry = document.getElementById('presetEntry');
-    if (presetEntry) presetEntry.onclick = () => { this.classDetail = 'preset'; this.showHeroPanel(); };
-    const detailBack = document.getElementById('detailBack');
-    if (detailBack) detailBack.onclick = () => { this.classDetail = null; this.showHeroPanel(); };
-    document.querySelectorAll('[data-preset-apply]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        (b as HTMLButtonElement).disabled = true;
-        this.applyBuildPreset((b as HTMLElement).dataset.presetApply as BuildPresetId);
-      };
-    });
-    document.querySelectorAll('[data-spec-pick]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.chooseSpecialization((b as HTMLElement).dataset.specPick as SpecializationId);
-    });
+    if (prereqTrigger) prereqTrigger.onclick = () => this.showPrereqPopup();
     document.querySelectorAll('[data-invest]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
         const btn = b as HTMLButtonElement;
@@ -4353,14 +5123,154 @@ class GameScene extends Phaser.Scene {
         } else this.investSkill(id);
       };
     });
-    const idleBtn = document.getElementById('idleClaim2');
-    if (idleBtn) idleBtn.onclick = () => {
-      const elapsedMin = Math.floor((Date.now() - this.save.idleSince) / 60000);
-      if (elapsedMin < 5) { this.toast(`방치 보상은 5분부터 (현재 ${elapsedMin}분 누적)`); return; }
-      this.checkIdleSettlement();
+    this.layoutHeroSkillTree();
+  }
+  // 승인 mockup 의 syncScrollRails(): 가로 분할(jobs-content)에서 실제로 스크롤될 때만
+  // 승인 레일 여백(--sr-scroll-side 4px)만큼 좌우 안쪽 여백을 둔다(스크롤 없으면 0).
+  syncHeroJobsRail(): void {
+    const jc = document.querySelector<HTMLElement>('.jobs-content');
+    if (!jc) return;
+    const live = jc.scrollHeight > jc.clientHeight + 1;
+    const split = window.matchMedia('(orientation:landscape)').matches;
+    jc.classList.toggle('rail-split', live && split);
+  }
+  // 승인 layoutTree(): nodes left/top px(x = w/2 + col·min(w·.32,(w-80)/2)) + span.edge 선행 연결선.
+  layoutHeroSkillTree(): void {
+    const c = document.getElementById('tree-canvas');
+    const bodyEl = document.getElementById('tree-body');
+    if (!c || !bodyEl) return;
+    const w = c.clientWidth;
+    const canvasH = 12 * 82 + 2 * 94 + 58;
+    c.style.minHeight = `${canvasH}px`;
+    const coords = new Map<string, [number, number]>();
+    for (const n of this.heroTreeNodes) {
+      const x = w / 2 + n.col * Math.min(w * .32, (w - 80) / 2);
+      const y = n.row < 12 ? canvasH - 18 - (n.row + 1) * 82 : (13 - n.row) * 94 + 22;
+      coords.set(n.id, [x, y]);
+      const el = c.querySelector<HTMLElement>(`[data-skill-node="${n.id}"]`);
+      if (el) { el.style.left = `${x}px`; el.style.top = `${y}px`; }
+    }
+    c.querySelectorAll('.edge').forEach(e => e.remove());
+    for (const n of this.heroTreeNodes) {
+      for (const pid of n.prereqIds) {
+        const a = coords.get(pid), b = coords.get(n.id);
+        if (!a || !b) continue;
+        const x1 = a[0], y1 = a[1], x2 = b[0], y2 = b[1] + 48;
+        const dx = x2 - x1, dy = y2 - y1;
+        const e = document.createElement('span');
+        e.className = `edge${n.lv ? '' : ' locked-edge'}`;
+        e.dataset.edge = `${pid}>${n.id}`;
+        e.style.cssText = `left:${x1}px;top:${y1}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)`;
+        c.prepend(e);
+      }
+    }
+    const selEl = c.querySelector<HTMLElement>('.node.selected');
+    if (selEl) {
+      const top = selEl.offsetTop, bottom = top + selEl.offsetHeight;
+      if (top < bodyEl.scrollTop + 4 || bottom > bodyEl.scrollTop + bodyEl.clientHeight - 4)
+        bodyEl.scrollTop = Math.max(0, top - (bodyEl.clientHeight - selEl.offsetHeight) / 2);
+    } else bodyEl.scrollTop = bodyEl.scrollHeight;
+  }
+  heroSheetOpen(html: string): void {
+    const sheet = $('itemSheet');
+    sheet.innerHTML = html;
+    sheet.style.bottom = '';
+    sheet.classList.add('open');
+    this.bagPopup = null;
+    sheet.onclick = (e) => { if (e.target === sheet) this.hideItemSheet(); };
+  }
+  // 승인 buildPicker(): 추천 스킬 빌드(.pop.build-pop) — 3빌드 카드 + 실제 presetPlan SP/변경 요약.
+  showBuildPopup(): void {
+    const pts = this.skillPoints();
+    const ids = Object.keys(BUILD_PRESETS) as BuildPresetId[];
+    const actives = SKILLS.filter(k => k.classId === this.save.classId);
+    const icons: Record<BuildPresetId, string> = {
+      single: bBagIconUrl('weapon_ice_sword'), aoe: this.skillIconPng('active', 0, actives[0]?.id ?? ''),
+      survival: bBagIconUrl('armor_cobalt_plate'),
     };
-    const huntBtn = document.getElementById('autoHuntBtn');
-    if (huntBtn) huntBtn.onclick = () => { this.toggleAutoHunt(); this.showHeroPanel(); };
+    const skillName = (id: string) => SKILLS.find(k => k.id === id)?.name ?? PASSIVES.find(k => k.id === id)?.name ?? id;
+    const paint = () => {
+      const picked = this.heroBuildPick && ids.includes(this.heroBuildPick) ? this.heroBuildPick : null;
+      const plan = picked ? this.presetPlan(picked) : null;
+      const options = ids.map(id => `<button type="button" class="build-option${picked === id ? ' selected' : ''}" data-build-pick="${id}" aria-pressed="${picked === id}"><img src="${icons[id]}" alt="" draggable="false"><span><b>${BUILD_PRESETS[id].name}</b><small>${BUILD_PRESETS[id].desc}</small></span>${picked === id ? '<span class="selected-tick">✓</span>' : ''}</button>`).join('');
+      const summary = plan ? `<div class="build-summary card">
+          <div class="row spread"><b>SP 소모</b><b class="sp-value">${plan.spCost} / ${pts.available}</b></div>
+          <div class="small">보유 SP ${pts.available} → ${Math.max(0, pts.available - plan.spCost)}</div>
+          <div class="build-change-list">${plan.changes.length ? plan.changes.map(c => `<div class="row spread"><span>${skillName(c.id)}</span><b>Lv.${c.from} → ${c.to}</b></div>`).join('') : '<div class="small">추가 투자 없음</div>'}</div>
+          <div class="small"><b>장착 액티브</b> · ${plan.equippedActive.map(skillName).join(' · ') || '없음'}<br><b>장착 패시브</b> · ${plan.equippedPassive.map(skillName).join(' · ') || '없음'}</div>
+        </div>` : '<p class="small">카드를 선택하면 예상 SP와 변경 스킬이 표시됩니다.</p>';
+      this.heroSheetOpen(`<section class="pop build-pop" role="dialog" aria-modal="true" aria-label="추천 스킬 빌드">
+        <div class="mhead"><h2>추천 스킬 빌드</h2><button type="button" class="close" id="buildClose" aria-label="닫기"><span>×</span></button></div>
+        <div class="pop-body">
+          <div class="row spread"><span>빌드 선택</span><b>보유 SP ${pts.available}</b></div>
+          <div class="build-options">${options}</div>
+          ${summary}
+        </div>
+        <div class="foot">
+          <button type="button" class="btn" id="buildCancel">취소</button>
+          <button type="button" class="btn primary" id="buildApply" ${plan && plan.spCost <= pts.available ? '' : 'disabled'}>선택한 빌드 적용</button>
+        </div></section>`);
+      $('buildClose').onclick = () => this.hideItemSheet();
+      $('buildCancel').onclick = () => this.hideItemSheet();
+      document.querySelectorAll('[data-build-pick]').forEach(b => {
+        (b as HTMLButtonElement).onclick = () => { this.heroBuildPick = (b as HTMLElement).dataset.buildPick as BuildPresetId; paint(); };
+      });
+      const apply = document.getElementById('buildApply') as HTMLButtonElement | null;
+      if (apply && !apply.disabled) apply.onclick = () => {
+        const pick = this.heroBuildPick;
+        if (!pick) return;
+        const cur = this.presetPlan(pick);
+        if (cur.spCost > this.skillPoints().available) { this.toast('SP가 부족하다'); return; }
+        this.heroBuildPick = null; this.hideItemSheet(); this.applyBuildPreset(pick);
+      };
+    };
+    paint();
+  }
+  // 승인 선행 조건 팝업: 선행 스킬별 현재 Lv·충족 여부 + 탭하면 해당 노드로 이동(기존 동작 유지).
+  showPrereqPopup(): void {
+    const info = this.heroSelInfo;
+    if (!info) return;
+    const rows = info.kind === 'awaken'
+      ? `<div class="card row spread prereq-item static"><b>캐릭터 Lv.${info.unlockLevel ?? 100} 필요</b><span class="small">현재 Lv.${this.save.level}${this.save.level >= (info.unlockLevel ?? 100) ? ' · ✓ 충족' : ' · 미충족'}</span></div>`
+      : info.prereqs.length
+        ? info.prereqs.map(p => `<button type="button" class="card row spread prereq-item" data-prereq-id="${p.id}"><b>${p.name}</b><span class="small">${p.lv >= 1 ? '✓ 충족' : '미충족 · 필요 Lv.1'} · 현재 Lv.${p.lv} ›</span></button>`).join('')
+        : '<div class="card small">선행 조건 없음</div>';
+    this.heroSheetOpen(`<section class="pop prereq-pop" role="dialog" aria-modal="true" aria-label="${info.kind === 'awaken' ? '해금 조건' : '선행 조건'}">
+      <div class="mhead"><h2>${info.kind === 'awaken' ? '해금 조건' : '선행 조건'}</h2><button type="button" class="close" id="prereqClose" aria-label="닫기"><span>×</span></button></div>
+      <div class="pop-body">${rows}</div>
+      <div class="foot"><button type="button" class="btn primary" id="prereqCloseFoot">닫기</button></div></section>`);
+    $('prereqClose').onclick = () => this.hideItemSheet();
+    $('prereqCloseFoot').onclick = () => this.hideItemSheet();
+    document.querySelectorAll('[data-prereq-id]').forEach(b => {
+      (b as HTMLButtonElement).onclick = () => {
+        this.skillSel = (b as HTMLElement).dataset.prereqId ?? null;
+        this.hideItemSheet(); this.showHeroPanel();
+      };
+    });
+  }
+  // 승인 skill-sp(SP N 교환 ›) 확인 팝업 — 교환 로직은 기존 SP 교환과 동일(1 SP → 룬 정수 +300).
+  showSpExchangePopup(): void {
+    const pts = this.skillPoints();
+    this.heroSheetOpen(`<section class="pop sp-pop" role="dialog" aria-modal="true" aria-label="SP 교환">
+      <div class="mhead"><h2>SP 교환</h2><button type="button" class="close" id="spExClose" aria-label="닫기"><span>×</span></button></div>
+      <div class="pop-body">
+        <div class="card">
+          <div class="row spread"><b>보유 SP</b><b>${pts.available}</b></div>
+          <div class="row spread"><span>교환 1회</span><b>1 SP → 룬 정수 +300</b></div>
+          <div class="small">교환 후 SP ${Math.max(0, pts.available - 1)} · 룬 정수 ${fmtNum(this.save.essence + 300)}</div>
+        </div>
+      </div>
+      <div class="foot"><button type="button" class="btn" id="spExNo">취소</button><button type="button" class="btn primary" id="spExYes" ${pts.available > 0 ? '' : 'disabled'}>교환</button></div></section>`);
+    $('spExClose').onclick = () => this.hideItemSheet();
+    $('spExNo').onclick = () => this.hideItemSheet();
+    const yes = document.getElementById('spExYes') as HTMLButtonElement | null;
+    if (yes && !yes.disabled) yes.onclick = () => {
+      if (this.skillPoints().available <= 0) { this.toast('교환할 SP가 없다'); return; }
+      this.save.spExchanged = (this.save.spExchanged ?? 0) + 1;
+      this.save.essence += 300;
+      sfx.coin(); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showHeroPanel();
+      this.toast('SP 1 → 룬 정수 +300');
+    };
   }
   bestItemForSlot(slot: SlotId): ItemInst | null {
     const candidates = this.save.items.filter(i => ITEMS[i.defId].slot === slot);
@@ -4436,7 +5346,7 @@ class GameScene extends Phaser.Scene {
   closeBagPopup(): void {
     this.selectedItemUid = null;
     this.hideItemSheet();
-    document.querySelectorAll('.invCell.selected').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.bag-cell.selected').forEach(c => c.classList.remove('selected'));
   }
   decomposeItem(uid: string): void {
     const inst = this.itemByUid(uid); if (!inst) return;
@@ -4460,11 +5370,11 @@ class GameScene extends Phaser.Scene {
     sfx.coin(); this.persist(); this.refreshHud(); this.selectedItemUid = uid; this.showBagPanel(); this.showItemDetail(uid);
     this.toast(`${ITEMS[inst.defId].name} 장착!`);
   }
-  // G1 approved popup modal detail (compact card, dim backdrop).
+  // 승인 468b2222 팝업(.pop + mhead + pop-body + foot)으로 상세 표시. 내용은 기존 G1·V2 상세 정보 유지.
   showItemDetail(uid: string): void {
     const inst = this.itemByUid(uid); if (!inst) { this.hideItemSheet(); return; }
     this.selectedItemUid = uid;
-    document.querySelectorAll('.invCell').forEach(c =>
+    document.querySelectorAll('.bag-cell').forEach(c =>
       c.classList.toggle('selected', (c as HTMLElement).dataset.item === uid));
     const it = ITEMS[inst.defId];
     const st = this.instStats(inst);
@@ -4492,33 +5402,50 @@ class GameScene extends Phaser.Scene {
     const setText = it.setId
       ? `${SETS[it.setId].name} ${setCount}/6<br>2세트: ${SETS[it.setId].two} · 4세트: ${SETS[it.setId].four}`
       : '세트 없음';
+    const frame = GRADE_B_FRAME[it.grade] ?? 'slate';
+    const icon = ITEM_B_ICON[inst.defId];
+    const iconCls = inst.defId === 'staff1' ? ' class="bAssetIcon--staff"' : inst.defId === 'bow1' ? ' class="bAssetIcon--bow"' : '';
+    const art = icon
+      ? `<img${iconCls} data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
+      : `<span class="bAssetSvg">${this.itemIconSvg(it.slot, it.id)}</span>`;
+    const tile = `<span class="slot" style="--frame:url('${bBagFrameUrl(frame)}')">${art}${inst.plus ? `<span class="slotbadge">+${inst.plus}</span>` : ''}</span>`;
+    const gradeTag = it.grade === '일반' ? '' : ' blue';
     const sheet = $('itemSheet');
     sheet.innerHTML = `
-    <div class="popcard" role="dialog" aria-modal="true" aria-label="${it.name} 상세">
-      <div class="phead"><span class="pthumb">${this.bItemArt(it.id, 'selected_gold')}</span>
-        <div class="pmeta"><div class="pname">${it.name}${inst.plus ? ` <em>+${inst.plus}</em>` : ''} · ${it.grade}</div>
-        <div class="psub">${SLOT_NAMES[it.slot]}${it.setId ? ` · ${SETS[it.setId].name}` : ''}</div>
-        <span class="pbadge">${equipped ? '✓ 현재 장착 중' : cur ? `비교 ${ITEMS[cur.defId].name}${cur.plus ? ` +${cur.plus}` : ''}` : '비교 장착품 없음'}</span></div>
-        <button class="dx" id="itemSheetClose" aria-label="상세 닫기"><span>✕</span></button></div>
-      <div class="pstats">
-        ${row('공격력', st.atk, st.atk - curSt.atk)}
-        ${row('방어력', st.def, st.def - curSt.def)}
-        ${row('HP', st.hp, st.hp - curSt.hp)}
-        <span class="sep"></span>
-        ${row('전투력', score, score - curScore)}
-        ${row('잠재(강화 제외)', pot, pot - curPot)}
-        <span class="lab">강화 비용</span><span class="val" style="grid-column:2/4">${maxed ? '최대 강화' : `${fmt(cost.gold)}G · 정수 ${fmt(cost.essence)}`}</span>
+    <section class="pop item-pop" role="dialog" aria-modal="true" aria-label="${it.name} 상세">
+      <div class="mhead"><h2>${it.name}${inst.plus ? ` +${inst.plus}` : ''}</h2>
+        <button type="button" class="close" id="itemSheetClose" aria-label="상세 닫기"><span>×</span></button></div>
+      <div class="pop-body">
+        <div class="row item-head">
+          <div class="item-tile">${tile}<span>${it.name}</span></div>
+          <div class="grow"><h3>${it.name}${inst.plus ? ` <em>+${inst.plus}</em>` : ''}</h3>
+            <div class="small">${SLOT_NAMES[it.slot]}${it.setId ? ` · ${SETS[it.setId].name}` : ''}</div>
+            <span class="tag${gradeTag}">${it.grade}</span>
+          </div>
+        </div>
+        <div class="card row spread item-compare"><span>전투력 비교</span><b>${equipped ? '✓ 현재 장착 중' : cur ? `${ITEMS[cur.defId].name}${cur.plus ? ` +${cur.plus}` : ''} 대비` : '비교 장착품 없음'}</b></div>
+        <div class="pstats">
+          ${row('공격력', st.atk, st.atk - curSt.atk)}
+          ${row('방어력', st.def, st.def - curSt.def)}
+          ${row('HP', st.hp, st.hp - curSt.hp)}
+          <span class="sep"></span>
+          ${row('전투력', score, score - curScore)}
+          ${row('잠재(강화 제외)', pot, pot - curPot)}
+          <span class="lab">강화 비용</span><span class="val" style="grid-column:2/4">${maxed ? '최대 강화' : `${fmt(cost.gold)}G · 정수 ${fmt(cost.essence)}`}</span>
+        </div>
+        <div class="pnote">${optText} · <b>${setText}</b></div>
+        ${this.inBattle ? '<div class="battleNotice">전투 중 — 장비 변경은 즉시 전투 수치에 반영된다.</div>' : ''}
+        ${(it.tier ?? 0) >= 4 ? `<button type="button" class="btn refineBtn" id="detailRefine">옵션 재련 (골드 ${refineCost(it.tier!).gold.toLocaleString()}·정수 ${refineCost(it.tier!).essence})</button>` : ''}
       </div>
-      <div class="pnote">${optText} · <b>${setText}</b></div>
-      ${this.inBattle ? '<div class="battleNotice">전투 중 — 장비 변경은 즉시 전투 수치에 반영된다.</div>' : ''}
-      <div class="pbtns">
-        <button id="detailEnhance" ${maxed || lack ? 'disabled' : ''}>${maxed ? '최대 강화' : lack ? '강화 · 부족' : '강화'}</button>
-        <button class="gold" id="detailEquip" ${equipped ? 'disabled' : ''}>${equipped ? '장착 중' : '장착'}</button>
-        <button id="detailDecompose" ${equipped ? 'disabled' : ''}>${equipped ? '분해 불가' : `분해 (+${yieldEssence})`}</button>
+      <div class="foot">
+        <button type="button" class="btn" id="detailEnhance" ${maxed || lack ? 'disabled' : ''}>${maxed ? '최대 강화' : lack ? '강화 · 부족' : '강화'}</button>
+        <button type="button" class="btn primary" id="detailEquip" ${equipped ? 'disabled' : ''}>${equipped ? '장착 중' : '장착'}</button>
+        <button type="button" class="btn" id="detailDecompose" ${equipped ? 'disabled' : ''}>${equipped ? '분해 불가' : `분해 (+${yieldEssence})`}</button>
       </div>
-      ${(it.tier ?? 0) >= 4 ? `<div class="pbtns" style="grid-template-columns:1fr"><button id="detailRefine">옵션 재련 (골드 ${refineCost(it.tier!).gold.toLocaleString()}·정수 ${refineCost(it.tier!).essence})</button></div>` : ''}
-    </div>`;
+    </section>`;
     sheet.classList.add('open');
+    this.bagPopup = 'item';
+    this.fitItemSheetToBagRow();
     sheet.onclick = (e) => { if (e.target === sheet) this.closeBagPopup(); };
     $('itemSheetClose').onclick = () => this.closeBagPopup();
     const eq = document.getElementById('detailEquip'); if (eq) eq.onclick = () => this.equipItem(uid);
@@ -4526,6 +5453,96 @@ class GameScene extends Phaser.Scene {
     const de = document.getElementById('detailDecompose'); if (de) de.onclick = () => this.decomposeItem(uid);
     const rf = document.getElementById('detailRefine'); if (rf) rf.onclick = () => this.refineItem(uid);
   }
+  // 2-A: 세트 자세히 = 승인 468b2222 .pop.set-pop 팝업
+  showSetPopup(): void {
+    const counts = this.setCounts();
+    const entries = Object.entries(counts).filter(([id]) => !!SETS[id]).sort((a, b) => b[1] - a[1]);
+    const active = entries.filter(([, n]) => n >= 2).length;
+    const cards = entries.map(([id, n]) => `
+      <div class="card set-card">
+        <div class="set-heading"><b>${SETS[id].name}</b><span class="set-count">${n}개 장착</span></div>
+        <div class="set-effect ${n >= 2 ? 'on' : ''}"><b>2세트</b><span>${SETS[id].two}</span><small>${n >= 2 ? '적용' : '미적용'}</small></div>
+        <div class="set-effect ${n >= 4 ? 'on' : ''}"><b>4세트</b><span>${SETS[id].four}</span><small>${n >= 4 ? '적용' : '미적용'}</small></div>
+      </div>`).join('');
+    const sheet = $('itemSheet');
+    sheet.innerHTML = `
+    <section class="pop set-pop" role="dialog" aria-modal="true" aria-label="세트 자세히">
+      <div class="mhead"><h2>세트 자세히</h2><button type="button" class="close" id="setPopClose" aria-label="닫기"><span>×</span></button></div>
+      <div class="pop-body">
+        <div class="set-summary row spread"><b>장착 세트 ${entries.length}종</b><span class="tag${active ? ' green' : ''}">효과 적용 ${active}종</span></div>
+        <div class="set-list" aria-label="장착 세트별 효과">${cards || '<div class="card small">현재 장착 중인 세트가 없습니다.</div>'}</div>
+      </div>
+      <div class="foot"><button type="button" class="btn primary" id="setPopCloseFoot">닫기</button></div>
+    </section>`;
+    sheet.classList.add('open');
+    this.bagPopup = 'set';
+    this.fitItemSheetToBagRow();
+    sheet.onclick = (e) => { if (e.target === sheet) this.closeBagPopup(); };
+    $('setPopClose').onclick = () => this.closeBagPopup();
+    $('setPopCloseFoot').onclick = () => this.closeBagPopup();
+  }
+  // 3-A: 잉여 일괄 분해 = 승인 468b2222 .pop.bulk-pop 팝업 (전체 화면 덮음 + 중복 실행 가드)
+  bulkSurplus(): { surplus: ItemInst[]; fee: number; gain: number } {
+    const equippedUids = new Set(Object.values(this.save.equipped));
+    const surplus = this.save.items.filter(i => !equippedUids.has(i.uid) && i.plus === 0);
+    const fee = surplus.length * 1000;
+    const gain = surplus.reduce((a, i) => a + decomposeYield(ITEMS[i.defId].grade, i.plus), 0);
+    return { surplus, fee, gain };
+  }
+  showBulkPopup(): void {
+    const { surplus, fee, gain } = this.bulkSurplus();
+    if (!surplus.length) { this.toast('분해할 잉여 장비(+0, 미장착)가 없다'); return; }
+    const shortGold = this.save.gold < fee;
+    const groups = new Map<string, number>();
+    for (const i of surplus) groups.set(i.defId, (groups.get(i.defId) ?? 0) + 1);
+    const list = [...groups.entries()].map(([defId, count]) => {
+      const it = ITEMS[defId];
+      const frame = GRADE_B_FRAME[it.grade] ?? 'slate';
+      const icon = ITEM_B_ICON[defId];
+      return `<div class="bulk-item" data-count="${count}"><span class="bulk-icon" style="background-image:url('${bBagFrameUrl(frame)}')">${icon ? `<img class="${defId === 'staff1' ? 'bAssetIcon--staff' : defId === 'bow1' ? 'bAssetIcon--bow' : ''}" data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">` : ''}</span><span class="bulk-name">${it.name}</span><b>×${count.toLocaleString()}</b></div>`;
+    }).join('');
+    const sheet = $('itemSheet');
+    sheet.innerHTML = `
+    <section class="pop bulk-pop" role="dialog" aria-modal="true" aria-label="잉여 일괄 분해">
+      <div class="mhead"><h2>잉여 일괄 분해</h2><button type="button" class="close" id="bulkClose" aria-label="닫기"><span>×</span></button></div>
+      <div class="pop-body">
+        <div class="bulk-summary">
+          <div class="row spread"><b>분해 대상 <small class="bulk-note">+0 · 미장착</small></b><strong>${surplus.length.toLocaleString()}개 <small>· ${groups.size}종</small></strong></div>
+          <div class="row spread bulk-fee"><span>수수료 골드</span><b>-${fee.toLocaleString()}</b></div>
+          <div class="row spread bulk-fee"><span>룬 정수</span><b>+${gain.toLocaleString()}</b></div>
+          ${shortGold ? '<div class="row spread bulk-short">골드가 부족합니다</div>' : ''}
+        </div>
+        <div class="bulk-list" aria-label="분해 대상별 수량">${list}</div>
+      </div>
+      <div class="foot"><button type="button" class="btn" id="bulkNo">취소</button><button type="button" class="btn primary" id="bulkYes" ${shortGold ? 'disabled' : ''}>분해 확인</button></div>
+    </section>`;
+    sheet.classList.add('open');
+    this.bagPopup = 'bulk';
+    sheet.style.bottom = '0px';
+    let applied = false;
+    sheet.onclick = (e) => { if (e.target === sheet && !applied) this.closeBagPopup(); };
+    $('bulkClose').onclick = () => { if (!applied) this.closeBagPopup(); };
+    $('bulkNo').onclick = () => { if (!applied) this.closeBagPopup(); };
+    const yes = $('bulkYes') as HTMLButtonElement;
+    yes.onclick = () => {
+      if (applied) return;
+      const cur = this.bulkSurplus();
+      if (!cur.surplus.length) { applied = true; this.closeBagPopup(); return; }
+      if (this.save.gold < cur.fee) { this.toast(`분해 수수료 골드 ${cur.fee.toLocaleString()} 필요`); return; }
+      applied = true;
+      const ids = new Set(cur.surplus.map(i => i.uid));
+      this.save.gold -= cur.fee; this.save.essence += cur.gain;
+      this.save.items = this.save.items.filter(i => !ids.has(i.uid));
+      if (this.selectedItemUid && ids.has(this.selectedItemUid)) this.selectedItemUid = null;
+      sfx.coin(); this.persist(); this.refreshHud();
+      this.closeBagPopup();
+      this.showBagPanel();
+      this.toast(`잉여 ${cur.surplus.length}개 분해 · 정수 +${cur.gain} · 수수료 골드 -${cur.fee.toLocaleString()}`);
+    };
+  }
+  // Stage 3 (ROADMAP 03): 가방 = 승인 468b2222 bag-modal DOM/CSS
+  // (공통 mhead + chip + .bag-filter.bagChips2 + .bag-grid>.bag-cell>.slot + .foot 3버튼).
+  // 기존 G1·V2 기능(필터·정렬·선택 상세·자동 장착·잉여 일괄 분해·세트 자세히·물약) 유지.
   showBagPanel(resetScroll = false): void {
     this.setNavActive('bag');
     const prevWrap = document.getElementById('bagGridWrap');
@@ -4537,8 +5554,6 @@ class GameScene extends Phaser.Scene {
     const setSummary = activeSets.length
       ? activeSets.map(([id, n]) => `${SETS[id].name} ${n}개 보너스 적용 중`).join(' · ')
       : '활성 세트 없음 (같은 세트 2개부터 보너스)';
-    const setDetail = setEntries.map(([id, n]) =>
-      `${SETS[id].name} ${n}개 — ${n >= 4 ? `${SETS[id].two}, ${SETS[id].four}` : n >= 2 ? SETS[id].two : '2개부터 보너스'}`).join('<br>');
     const items = this.save.items.filter(inst => this.bagFilter === 'all' || ITEMS[inst.defId].slot === this.bagFilter)
       .sort((a, b) => {
         const gradeRank: Record<string, number> = { '일반': 0, '희귀': 1, '영웅': 2, '전설': 3, '신화': 4, '초월': 5 };
@@ -4555,15 +5570,13 @@ class GameScene extends Phaser.Scene {
     const potionCells = potionList.map(c => {
           const locked = this.save.level < c.unlockLevel;
           const count = this.potionCount(c.id);
-          return `<button class="invCell potionInv ${locked ? 'isLocked' : ''}" data-potion-cell="${c.id}"
-            style="--pc:${c.color}" aria-label="${c.name} ${count}개 보유${locked ? `, Lv.${c.unlockLevel} 해금` : ', 눌러서 사용·구매'}">
-            ${locked ? `<span class="eqBadge lockBadge" aria-hidden="true"><img src="${bHudIconUrl('lock')}" alt=""></span>` : ''}
-            <span class="itemIc">${this.bPotionArt(c.id)}</span>
-            <i class="plusBadge countBadge">${locked ? `Lv.${c.unlockLevel}` : `×${count}`}</i>
-            <span class="nm">${c.name}</span>
+          return `<button type="button" class="bag-cell potionCell${locked ? ' isLocked' : ''}" data-potion-cell="${c.id}"
+            aria-label="${c.name} ${count}개 보유${locked ? `, Lv.${c.unlockLevel} 해금` : ', 눌러서 사용·구매'}">
+            <span class="slot" style="--frame:url('${bBagFrameUrl(this.potionFrame(c.id))}')"><img src="${bPotionIconUrl(c.id)}" alt="" draggable="false"><span class="slotbadge">${locked ? `Lv.${c.unlockLevel}` : `×${count}`}</span></span>
+            <span>${c.name}</span>
           </button>`;
         }).join('');
-    const cells = items.length ? items.map(inst => {
+    const cells = items.map(inst => {
       const it = ITEMS[inst.defId];
       const st = this.instStats(inst);
       const equipped = this.save.equipped[it.slot] === inst.uid;
@@ -4571,14 +5584,24 @@ class GameScene extends Phaser.Scene {
       const curSt = cur ? this.instStats(cur) : { atk: 0, def: 0, hp: 0 };
       const delta = Math.round(potentialScore(st.atk, st.def, st.hp, inst.plus, it.grade)
         - (cur ? potentialScore(curSt.atk, curSt.def, curSt.hp, cur.plus, ITEMS[cur.defId].grade) : 0));
-      return `<button class="invCell grade-${it.grade} ${equipped ? 'isEquipped' : ''} ${this.selectedItemUid === inst.uid ? 'selected' : ''}"
+      const frame = GRADE_B_FRAME[it.grade] ?? 'slate';
+      const icon = ITEM_B_ICON[inst.defId];
+      const iconCls = inst.defId === 'staff1' ? ' class="bAssetIcon--staff"' : inst.defId === 'bow1' ? ' class="bAssetIcon--bow"' : '';
+      const art = icon
+        ? `<img${iconCls} data-b-icon="${icon}" src="${bBagIconUrl(icon)}" alt="" draggable="false">`
+        : `<span class="bAssetSvg">${this.itemIconSvg(it.slot, it.id)}</span>`;
+      const upBetter = !equipped && delta > 0;
+      // 승인 tile(): 장착 ✓ = .check(금), 텍스트 배지(+N/↑) = .slotbadge. 강화 수치(+N)가 있으면
+      // 슬롯badge 는 +N, "더 좋음 ↑"은 왼쪽 원형 배지(check up)로 유지한다.
+      const checkHtml = equipped ? '<span class="check">✓</span>' : (upBetter && inst.plus ? '<span class="check up">↑</span>' : '');
+      const badge = inst.plus ? `+${inst.plus}` : (upBetter ? '↑' : '');
+      return `<button type="button" class="bag-cell${equipped ? ' isEquipped' : ''}${this.selectedItemUid === inst.uid ? ' selected' : ''}"
         data-item="${inst.uid}" aria-label="${it.name}${inst.plus ? ` +${inst.plus}` : ''} ${it.grade} ${SLOT_NAMES[it.slot]}${equipped ? ' 장착 중' : delta > 0 ? ` 장착품보다 잠재 점수 ${delta} 높음` : ''}">
-        ${equipped ? '<span class="eqBadge" aria-hidden="true">✓</span>' : delta > 0 ? '<span class="upBadge" aria-hidden="true">↑</span>' : ''}
-        <span class="itemIc">${this.bItemArt(it.id, this.selectedItemUid === inst.uid ? 'selected_gold' : undefined)}</span>
-        ${inst.plus ? `<i class="plusBadge">+${inst.plus}</i>` : ''}
-        <span class="nm">${it.name}</span>
+        <span class="slot" style="--frame:url('${bBagFrameUrl(frame)}')">${art}${checkHtml}${badge ? `<span class="slotbadge">${badge}</span>` : ''}</span>
+        <span>${it.name}</span>
       </button>`;
-    }).join('') : (potionCells ? '' : '<p class="emptyBag">해당 종류의 장비가 없다.<br>몬스터를 처치하면 장비를 얻을 수 있다.</p>');
+    }).join('');
+    const emptyMsg = (!items.length && !potionList.length) ? '<p class="emptyBag">해당 종류의 장비가 없다.<br>몬스터를 처치하면 장비를 얻을 수 있다.</p>' : '';
     const filters: Array<[string, string]> = [['all', '전체'],
       ...(Object.keys(SLOT_NAMES) as SlotId[]).map(slot => [slot, SLOT_NAMES[slot]] as [string, string]),
       ['consumable', '물약']];
@@ -4590,148 +5613,210 @@ class GameScene extends Phaser.Scene {
       : `<img src="${bHudIconUrl(FILTER_B_ICON[id])}" alt="" draggable="false">`;
     const fmenu = this.bagFilterOpen
       ? `<div class="fmenu" id="bagFilterMenu" role="listbox" aria-label="분류">${filters.map(([id, label]) =>
-          `<button data-bag-filter="${id}" role="option" aria-selected="${this.bagFilter === id}" class="${this.bagFilter === id ? 'sel' : ''}">${filterIcon(id)}${label}${this.bagFilter === id ? '<span class="chk">✓</span>' : ''}</button>`).join('')}</div>`
+          `<button type="button" data-bag-filter="${id}" role="option" aria-selected="${this.bagFilter === id}" class="${this.bagFilter === id ? 'sel' : ''}">${filterIcon(id)}${label}${this.bagFilter === id ? '<span class="chk">✓</span>' : ''}</button>`).join('')}</div>`
       : '';
-    this.showModal('가방 · 장비', `
-      <div class="bag2">
+    const totalPotions = CONSUMABLES.reduce((a, c) => a + this.potionCount(c.id), 0);
+    this.showModal('가방', `
       ${this.battleNoticeHtml()}
-      <div class="bag2Head"><span class="bag2Title"><img src="${bHudIconUrl('nav_bag')}" alt="" draggable="false">가방</span>
-        <span class="bag2Count">장비 <b>${this.save.items.length}</b> · 물약 <b>${CONSUMABLES.reduce((a, c) => a + this.potionCount(c.id), 0)}</b></span>
-        <button class="bagX" id="bagCloseBtn" aria-label="가방 닫기"><span>✕</span></button></div>
-      <div class="bagChips2">
-        <button class="bagChip2" id="bagFilterBtn" aria-haspopup="listbox" aria-expanded="${this.bagFilterOpen}" aria-label="분류 선택, 현재 ${curFilter[1]}">${filterIcon(curFilter[0])}<span>${curFilter[1]}</span><span class="caret">▾</span></button>
-        <button class="bagChip2" id="bagSortBtn" aria-label="정렬 변경, 현재 ${curSort[1]}"><span>${curSort[1]}</span><span class="caret">⇅</span></button>
+      <div class="bag-filter bagChips2">
+        <button type="button" class="btn filter bagChip2" id="bagFilterBtn" aria-haspopup="listbox" aria-expanded="${this.bagFilterOpen}" aria-label="분류 선택, 현재 ${curFilter[1]}">${filterIcon(curFilter[0])}<span>${curFilter[1]}</span><span class="caret">▾</span></button>
+        <button type="button" class="btn bagChip2" id="bagSortBtn" aria-label="정렬 변경, 현재 ${curSort[1]}"><span>${curSort[1]}</span><span class="caret">⇅</span></button>
         ${fmenu}
       </div>
-      <div class="bagGridWrap" id="bagGridWrap" aria-label="아이템 목록 스크롤 영역">
-        <div class="invGrid">${potionCells}${cells}${`<div class="invCell invEmpty" aria-hidden="true"><span class="itemIc">${this.bEmptyArt()}</span><span class="nm"></span></div>`.repeat(Math.max(0, 25 - items.length - potionList.length))}</div>
-      </div>
-      <div class="bagAutoRow">
-        <button class="gold" id="autoEquipBtn" aria-label="자동 장착 (잠재 점수 기준)">자동 장착</button>
-        <button id="autoDecomposeBtn">잉여 일괄 분해</button>
-        <button id="setToggle" aria-label="세트 ${setSummary}">${this.bagSetOpen ? '세트 접기' : '세트 자세히'}</button>
-      </div>
-      ${this.bagSetOpen ? `<div class="setDetail">세트: ${setSummary} · 골드 ${this.save.gold.toLocaleString()} · 정수 ${this.save.essence.toLocaleString()}${setDetail ? `<br>${setDetail}` : ''}</div>` : ''}
-      </div>`);
-    $('modalHead').style.display = 'none';
-    $('bagCloseBtn').onclick = () => this.hideModal();
+      <div class="bag-grid" id="bagGridWrap" aria-label="아이템 목록 스크롤 영역">${potionCells}${cells}${emptyMsg}</div>`);
+    const modal = $('modal');
+    modal.classList.add('bag-modal');
+    const headChip = document.getElementById('modalHeadChip');
+    if (headChip) { headChip.textContent = `장비 ${this.save.items.length} · 물약 ${totalPotions}`; headChip.hidden = false; }
+    const foot = document.getElementById('modalFoot');
+    if (foot) {
+      foot.innerHTML = `
+        <button type="button" class="btn primary" id="autoEquipBtn" aria-label="자동 장착 (잠재 점수 기준)">자동 장착</button>
+        <button type="button" class="btn" id="autoDecomposeBtn">잉여 일괄 분해</button>
+        <button type="button" class="btn" id="setToggle" aria-label="세트 ${setSummary}">세트 자세히</button>`;
+      foot.hidden = false;
+    }
     const wrap = document.getElementById('bagGridWrap');
     if (wrap) wrap.scrollTop = this.bagScroll;
+    const bulkOpen = () => this.bagPopup === 'bulk';
     document.querySelectorAll('[data-potion-cell]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.showPotionDetail((b as HTMLElement).dataset.potionCell!);
+      (b as HTMLButtonElement).onclick = () => { if (bulkOpen()) return; this.showPotionDetail((b as HTMLElement).dataset.potionCell!); };
     });
     document.querySelectorAll('[data-item]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => this.showItemDetail((b as HTMLElement).dataset.item!);
+      (b as HTMLButtonElement).onclick = () => { if (bulkOpen()) return; this.showItemDetail((b as HTMLElement).dataset.item!); };
     });
-    $('bagFilterBtn').onclick = (e) => { e.stopPropagation(); this.bagFilterOpen = !this.bagFilterOpen; this.showBagPanel(); };
+    $('bagFilterBtn').onclick = (e) => { if (bulkOpen()) return; e.stopPropagation(); this.bagFilterOpen = !this.bagFilterOpen; this.showBagPanel(); };
     document.querySelectorAll('[data-bag-filter]').forEach(b => {
       (b as HTMLButtonElement).onclick = () => {
+        if (bulkOpen()) return;
         this.bagFilter = (b as HTMLElement).dataset.bagFilter!;
         this.bagFilterOpen = false; this.hideItemSheet(); this.selectedItemUid = null;
         this.showBagPanel(true);
       };
     });
     $('bagSortBtn').onclick = () => {
+      if (bulkOpen()) return;
       const i = sorts.findIndex(([id]) => id === this.bagSort);
       this.bagSort = sorts[(i + 1) % sorts.length][0];
+      this.bagFilterOpen = false;
       this.showBagPanel(true);
     };
-    $('autoEquipBtn').onclick = () => this.autoEquipBest();
-    $('autoDecomposeBtn').onclick = () => {
-      const equippedUids = new Set(Object.values(this.save.equipped));
-      const surplus = this.save.items.filter(i => !equippedUids.has(i.uid) && i.plus === 0);
-      if (!surplus.length) { this.toast('분해할 잉여 장비(+0, 미장착)가 없다'); return; }
-      const fee = surplus.length * 1000;
-      const gain = surplus.reduce((a, i) => a + decomposeYield(ITEMS[i.defId].grade, i.plus), 0);
-      this.bagConfirm('잉여 장비 일괄 분해',
-        `<div>+0 미장착 장비 ${surplus.length}개 분해</div><div>수수료 골드 -${fee.toLocaleString()} (개당 1,000)</div><div>룬 정수 +${gain.toLocaleString()}</div>${this.save.gold < fee ? '<div>골드가 부족합니다.</div>' : ''}`,
-        () => {
-          if (this.save.gold < fee) { this.toast(`분해 수수료 골드 ${fee.toLocaleString()} 필요`); return; }
-          const ids = new Set(surplus.map(i => i.uid));
-          const alive = this.save.items.filter(i => ids.has(i.uid));
-          if (!alive.length) return;
-          this.save.gold -= fee; this.save.essence += gain;
-          this.save.items = this.save.items.filter(i => !ids.has(i.uid));
-          if (this.selectedItemUid && ids.has(this.selectedItemUid)) { this.selectedItemUid = null; this.hideItemSheet(); }
-          sfx.coin(); this.persist(); this.refreshHud(); this.showBagPanel();
-          this.toast(`잉여 ${alive.length}개 분해 · 정수 +${gain} · 수수료 골드 -${fee.toLocaleString()}`);
-        });
-    };
-    $('setToggle').onclick = () => { this.bagSetOpen = !this.bagSetOpen; this.showBagPanel(); };
+    $('autoEquipBtn').onclick = () => { if (bulkOpen()) return; this.closeBagPopup(); this.autoEquipBest(); };
+    $('autoDecomposeBtn').onclick = () => { if (bulkOpen()) return; this.closeBagPopup(); this.showBulkPopup(); };
+    $('setToggle').onclick = () => { if (bulkOpen()) return; this.closeBagPopup(); this.showSetPopup(); };
   }
   showPartyPanel(): void {
     this.setNavActive('party');
+    this.hideItemSheet();
     const deployedCount = COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed).length;
     const sprites: Record<string, string> = { ria: compRia, kai: compKai, somi: compSomi };
     const ordered = [...COMPANIONS].sort((a, b) => a.unlockLevel - b.unlockLevel);
-    const rows = visibleWithNextLocked(ordered,
-      def => companionUnlocked(this.save.level, def.unlockLevel, this.save.companions[def.id].recruited)).map(def => {
+    const heroPortrait = { swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher }[this.save.classId];
+    const coin = bHudIconUrl('gold_coin');
+    const money = (n: number) => `<span class="money"><img src="${coin}" alt="" draggable="false"><span>${n.toLocaleString()}</span></span>`;
+    const person = (src: string, name: string, locked: boolean, off: boolean) =>
+      `<div class="party-person${locked ? ' locked' : ''}${off && !locked ? ' on-bench' : ''}"><div class="party-art"><img src="${src}" alt="${locked ? '잠긴 동료' : name}" draggable="false"></div><span class="tag blue">${name}</span></div>`;
+    const line = `<div class="party-line" aria-label="파티 4자리">${person(heroPortrait, '토미', false, false)}${ordered.map(def => {
       const st = this.save.companions[def.id];
+      const unlocked = companionUnlocked(this.save.level, def.unlockLevel, st.recruited);
+      return person(sprites[def.id], unlocked ? def.name : `Lv.${def.unlockLevel}`, !unlocked, !(st.recruited && st.deployed));
+    }).join('')}</div>`;
+    const aiModes: Array<[string, string]> = [['balanced', '균형'], ['attack', '공격'], ['support', '지원']];
+    const actions = `<div class="party-actions"><b>파티 ${1 + deployedCount}/4</b>${aiModes.map(([id, n]) =>
+      `<button type="button" class="btn${this.save.companionMode === id ? ' navy' : ''}" data-aimode="${id}" aria-pressed="${this.save.companionMode === id}">${n}</button>`).join('')}</div>`;
+    const cards = ordered.map(def => {
+      const st = this.save.companions[def.id];
+      const unlocked = companionUnlocked(this.save.level, def.unlockLevel, st.recruited);
+      const locked = !unlocked;
       const cs = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0);
       const hp = Math.min(st.hp, cs.maxHp);
       const cost = companionEnhanceCost(st.plus);
-      const unlocked = companionUnlocked(this.save.level, def.unlockLevel, st.recruited);
-      return `<div class="itemRow compCard">
-        <img src="${sprites[def.id]}" alt="" ${unlocked ? '' : 'style="filter:brightness(0) opacity(.55)"'}>
-        <span><b>${unlocked ? def.name : '???'}</b> · ${def.roleName}${st.plus ? ` +${st.plus}` : ''}${st.recruited && st.deployed ? ' · 파티 중' : ''}<br>${unlocked ? def.desc : `Lv.${def.unlockLevel} 해금 · ${def.unlockHint}`}<br>
-        ${st.recruited ? `체력 ${Math.ceil(hp)}/${cs.maxHp} · 공격 ${cs.atk} · 방어 ${cs.def}` : unlocked ? `영입 비용 골드 ${def.cost}` : `현재 Lv.${this.save.level} · ${def.unlockLevel - this.save.level}레벨 부족`}<br>
-        ${st.recruited
-          ? `<button class="equipBtn" data-deploy="${def.id}">${st.deployed ? '배치 해제' : '파티 배치'}</button>
-             <button class="equipBtn" data-cenhance="${def.id}">강화 ${cost}</button>`
-          : `<button class="equipBtn" data-recruit="${def.id}" ${!unlocked ? 'disabled' : ''}>${unlocked ? '영입' : `Lv.${def.unlockLevel} 해금`}</button>`}</span></div>`;
+      const state = locked ? '잠김' : !st.recruited ? '영입 가능' : st.deployed ? '파티 중' : '대기 중';
+      const title = locked ? '???' : def.name;
+      const tagCls = st.recruited && st.deployed ? 'green' : locked ? '' : 'blue';
+      const info = st.recruited
+        ? `<div class="companion-stats"><span>HP <b>${Math.ceil(hp).toLocaleString()}/${cs.maxHp.toLocaleString()}</b></span><span>공 <b>${cs.atk.toLocaleString()}</b></span><span>방 <b>${cs.def.toLocaleString()}</b></span></div>`
+        : `<div class="companion-req">${locked ? `Lv.${def.unlockLevel} · ${this.companionReqHint(def.id)}` : `영입 비용 ${money(def.cost)}`}</div>`;
+      const controls = locked
+        ? `<button type="button" class="btn" data-pdetail="${def.id}" aria-label="${title} ${def.roleName} 해금 조건 보기">해금 조건 ›</button>`
+        : !st.recruited
+          ? `<button type="button" class="btn primary" data-precruit="${def.id}" aria-label="${def.name} 영입 ${def.cost.toLocaleString()} 골드" ${this.save.gold < def.cost ? 'disabled' : ''}>영입 ${money(def.cost)}</button>`
+          : `<button type="button" class="btn" data-deploy="${def.id}" aria-label="${def.name} ${st.deployed ? '배치 해제' : '파티 배치'}">${st.deployed ? '배치 해제' : '파티 배치'}</button>`
+            + `<button type="button" class="btn primary" data-penhance="${def.id}" aria-label="${def.name} 강화 ${cost.toLocaleString()} 골드${this.save.gold < cost ? ' · 골드 부족, 예상 능력치 보기' : ''}"><span>강화</span>${money(cost)}</button>`;
+      return `<article class="card party-companion${locked ? ' is-locked' : ''}" data-companion="${def.id}" aria-label="${title} ${def.roleName} ${state}"><button type="button" class="companion-portrait" data-pdetail="${def.id}" aria-label="${title} ${def.roleName} ${locked ? '해금 조건' : '상세 정보'}"><img${locked ? ' class="locked-art"' : ''} alt="${locked ? '잠긴 동료' : def.name}" src="${sprites[def.id]}" draggable="false"></button><div class="companion-info"><div class="companion-title"><b>${title}</b><span>${def.roleName}${st.recruited ? ` +${st.plus ?? 0}` : ''}</span><span class="tag${tagCls ? ' ' + tagCls : ''}">${state}</span></div>${info}</div><div class="companion-controls">${controls}</div></article>`;
     }).join('');
-    const heroPortrait = { swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher }[this.save.classId];
-    const formation = `<div class="formationStage">${[heroPortrait, ...ordered.map(d => sprites[d.id])].map((src, i) => {
-      const def = ordered[i - 1];
-      const on = i === 0 || (this.save.companions[def.id].recruited && this.save.companions[def.id].deployed);
-      const label = i === 0 ? '토미' : (companionUnlocked(this.save.level, def.unlockLevel, this.save.companions[def.id].recruited) ? def.name : `Lv.${def.unlockLevel}`);
-      return `<figure class="${on ? 'on' : 'off'}"><img src="${src}" alt=""><figcaption>${label}</figcaption></figure>`;
-    }).join('')}</div>`;
-    this.showModal('동료 · 파티', `
-      ${this.battleNoticeHtml()}${formation}
-      <p>파티 <b>${1 + deployedCount}/4</b> · AI ${[['balanced','균형'],['attack','공격'],['support','지원']].map(([id,n]) => `<button class="equipBtn" data-aimode="${id}">${this.save.companionMode===id?'● ':''}${n}</button>`).join(' ')}</p>${rows}`);
-    document.querySelectorAll('[data-aimode]').forEach(b => { (b as HTMLButtonElement).onclick = () => { if (this.battleLocked('AI 모드')) return; this.save.companionMode = (b as HTMLElement).dataset.aimode!; this.persist(); this.showPartyPanel(); }; });
-    document.querySelectorAll('[data-recruit]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        if (this.battleLocked('동료 영입')) return;
-        const def = COMPANIONS.find(c => c.id === (b as HTMLElement).dataset.recruit)!;
-        if (!companionUnlocked(this.save.level, def.unlockLevel, this.save.companions[def.id].recruited)) { this.toast(`Lv.${def.unlockLevel} 해금 · ${def.unlockHint}`); return; }
-        if (def.id === 'ria' && this.save.quest === 'talk') { this.toast('먼저 리아와 이야기하자'); return; }
-        if (this.save.gold < def.cost) { this.toast(`골드 ${def.cost} 필요`); return; }
-        this.save.gold -= def.cost;
-        const st = this.save.companions[def.id];
-        st.recruited = true; st.deployed = true;
-        st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
-        sfx.levelUp(); this.persist(); this.refreshHud(); this.refreshFollowers(); this.showPartyPanel();
-        this.toast(`${def.name} 영입! 파티에 합류했다`);
-      };
+    this.showModal('동료 · 파티', `${line}${actions}<div class="companion-list" aria-label="동료 3명 관리">${cards}</div>`);
+    $('modal').classList.add('party-modal');
+    this.detachFooter();
+    this.syncMenuScrollRails();
+    const modalEl = $('modal');
+    modalEl.querySelectorAll<HTMLButtonElement>('[data-aimode]').forEach(b => {
+      b.onclick = () => { if (this.battleLocked('AI 모드')) return; this.save.companionMode = b.dataset.aimode!; this.persist(); this.showPartyPanel(); };
     });
-    document.querySelectorAll('[data-deploy]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
+    modalEl.querySelectorAll<HTMLButtonElement>('[data-pdetail]').forEach(b => { b.onclick = () => this.showPartyDetailPopup(b.dataset.pdetail!); });
+    modalEl.querySelectorAll<HTMLButtonElement>('[data-penhance]').forEach(b => { b.onclick = () => this.showPartyEnhancePopup(b.dataset.penhance!); });
+    modalEl.querySelectorAll<HTMLButtonElement>('[data-precruit]').forEach(b => { b.onclick = () => this.showPartyRecruitPopup(b.dataset.precruit!); });
+    modalEl.querySelectorAll<HTMLButtonElement>('[data-deploy]').forEach(b => {
+      b.onclick = () => {
         if (this.battleLocked('파티 배치')) return;
-        const id = (b as HTMLElement).dataset.deploy!;
+        const id = b.dataset.deploy!;
         const st = this.save.companions[id];
         if (!st.deployed && deployedCount >= 3) { this.toast('파티는 최대 4인이다'); return; }
         st.deployed = !st.deployed;
         this.persist(); this.refreshFollowers(); this.showPartyPanel();
       };
     });
-    document.querySelectorAll('[data-cenhance]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        if (this.battleLocked('동료 강화')) return;
-        const id = (b as HTMLElement).dataset.cenhance!;
-        const st = this.save.companions[id];
-        const cost = companionEnhanceCost(st.plus);
-        if (this.save.gold < cost) { this.toast(`골드 ${cost} 필요`); return; }
-        this.save.gold -= cost; st.plus++;
-        const def = COMPANIONS.find(c => c.id === id)!;
-        st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
-        sfx.coin(); this.persist(); this.showPartyPanel();
-        this.toast(`${def.name} +${st.plus} 강화!`);
-      };
-    });
   }
-
+  // 승인 시안의 동료 카드 짧은 해금 문구(전체 게임 해금 조건은 상세 팝업 def.unlockHint 에 그대로 표시).
+  companionReqHint(id: string): string { return ({ ria: '등대 재점화', somi: '사막에서 구출', kai: '설원에서 구조' } as Record<string, string>)[id] ?? ''; }
+  companionSprite(id: string): string { return ({ ria: compRia, kai: compKai, somi: compSomi } as Record<string, string>)[id] ?? compRia; }
+  showMenuPop(overlayHtml: string, popup: 'party-detail' | 'party-enhance' | 'party-recruit' | 'play-help'): HTMLElement {
+    const sheet = $('itemSheet');
+    sheet.innerHTML = overlayHtml;
+    sheet.classList.add('open', 'menu-pop');
+    this.bagPopup = popup;
+    const ov = sheet.querySelector('.pop-overlay') as HTMLElement | null;
+    if (ov) ov.onclick = (e) => { if (e.target === ov) this.closeBagPopup(); };
+    sheet.querySelectorAll<HTMLButtonElement>('[data-pop-close]').forEach(b => { b.onclick = () => this.closeBagPopup(); });
+    this.syncDialogueLayer();
+    this.reanchorToast();
+    return sheet;
+  }
+  showPartyDetailPopup(id: string): void {
+    const def = COMPANIONS.find(c => c.id === id); if (!def) return;
+    const st = this.save.companions[id];
+    const locked = !companionUnlocked(this.save.level, def.unlockLevel, st.recruited);
+    const sprite = this.companionSprite(id);
+    const title = locked ? '동료 해금 조건' : `${def.name} · ${def.roleName}`;
+    let body = '';
+    if (locked) {
+      body = `<div class="card"><div class="row"><img class="pop-icon locked-art" alt="잠긴 동료" src="${sprite}" draggable="false"><div><b>??? · ${def.roleName}</b><div class="small">Lv.${def.unlockLevel} 해금 · 현재 Lv.${this.save.level}</div></div></div><p class="small">${def.unlockHint}</p></div>`;
+    } else if (st.recruited) {
+      const cs = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0);
+      const hp = Math.min(st.hp, cs.maxHp);
+      const cost = companionEnhanceCost(st.plus);
+      body = `<div class="card"><div class="row"><img class="pop-icon" alt="${def.name}" src="${sprite}" draggable="false"><div><b>${def.name} · ${def.roleName}</b><div class="small">${def.desc}</div></div></div><p class="small">HP ${Math.ceil(hp).toLocaleString()}/${cs.maxHp.toLocaleString()} · 공격 ${cs.atk.toLocaleString()} · 방어 ${cs.def.toLocaleString()} · 강화 비용 ${cost.toLocaleString()} G</p></div>`;
+    } else {
+      body = `<div class="card"><div class="row"><img class="pop-icon" alt="${def.name}" src="${sprite}" draggable="false"><div><b>${def.name} · ${def.roleName}</b><div class="small">${def.desc}</div></div></div><p class="small">영입 비용 ${def.cost.toLocaleString()} G</p></div>`;
+    }
+    const overlay = `<div class="pop-overlay" role="dialog" aria-modal="true" aria-label="${title}"><section class="pop"><div class="mhead"><h2>${title}</h2><button type="button" class="close" data-pop-close aria-label="닫기"><span>×</span></button></div><div class="pop-body">${body}</div><div class="foot"><button type="button" class="btn primary" data-pop-close>닫기</button></div></section></div>`;
+    this.showMenuPop(overlay, 'party-detail');
+  }
+  showPartyEnhancePopup(id: string): void {
+    const def = COMPANIONS.find(c => c.id === id); if (!def) return;
+    const st = this.save.companions[id]; if (!st.recruited) return;
+    const plus = st.plus ?? 0;
+    const cost = companionEnhanceCost(plus);
+    const gold = this.save.gold;
+    const coin = bHudIconUrl('gold_coin');
+    const money = (n: number) => `<span class="money"><img src="${coin}" alt="" draggable="false"><span>${n.toLocaleString()}</span></span>`;
+    const cs = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, plus);
+    const nx = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, plus + 1);
+    const rows: Array<[string, number, number]> = [['최대 HP', cs.maxHp, nx.maxHp], ['공격', cs.atk, nx.atk], ['방어', cs.def, nx.def]];
+    const title = `${def.name} 강화`;
+    const body = `<div class="card companion-upgrade-card"><div class="row spread"><b>강화 단계</b><b>+${plus} → +${plus + 1}</b></div><div class="companion-upgrade-stats"><div class="upgrade-label">능력치</div><div class="upgrade-label">현재</div><div class="upgrade-label">강화 후</div><div class="upgrade-label">증가</div>${rows.map(([n, a, b]) => `<span>${n}</span><b>${a.toLocaleString()}</b><b>${b.toLocaleString()}</b><b class="upgrade-gain">+${(b - a).toLocaleString()}</b>`).join('')}</div><div class="small">강화 시 체력 전부 회복 · 속도/치명타 변경 없음</div><div class="row spread"><span>강화 비용</span><b>${money(cost)}</b></div><div class="row spread"><span>보유 골드</span><b>${money(gold)}</b></div>${gold < cost ? `<div class="upgrade-shortfall">골드 ${(cost - gold).toLocaleString()} 부족</div>` : `<div class="small">강화 후 보유 골드 ${(gold - cost).toLocaleString()}</div>`}</div><p class="small">강화 확인 시 골드가 차감되고 체력이 가득 회복된다.</p>`;
+    const overlay = `<div class="pop-overlay" role="dialog" aria-modal="true" aria-label="${title}"><section class="pop"><div class="mhead"><h2>${title}</h2><button type="button" class="close" data-pop-close aria-label="닫기"><span>×</span></button></div><div class="pop-body">${body}</div><div class="foot"><button type="button" class="btn" data-pop-close>취소</button><button type="button" class="btn primary" id="partyEnhOk" ${gold < cost ? 'disabled' : ''}>강화 확인</button></div></section></div>`;
+    this.showMenuPop(overlay, 'party-enhance');
+    const ok = document.getElementById('partyEnhOk') as HTMLButtonElement | null;
+    if (ok) ok.onclick = () => {
+      if (this.battleLocked('동료 강화')) return;
+      const cur = this.save.companions[id];
+      const c = companionEnhanceCost(cur.plus ?? 0);
+      if (this.save.gold < c) { this.toast(`골드 ${c} 필요`); return; }
+      this.save.gold -= c; cur.plus = (cur.plus ?? 0) + 1;
+      cur.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, cur.plus).maxHp;
+      sfx.coin(); this.persist();
+      this.hideItemSheet();
+      this.showPartyPanel();
+      this.toast(`${def.name} +${cur.plus} 강화!`);
+    };
+  }
+  showPartyRecruitPopup(id: string): void {
+    const def = COMPANIONS.find(c => c.id === id); if (!def) return;
+    const st = this.save.companions[id]; if (st.recruited) return;
+    const gold = this.save.gold;
+    const coin = bHudIconUrl('gold_coin');
+    const title = `${def.name} 영입`;
+    const m = (n: number) => `<span class="money"><img src="${coin}" alt="" draggable="false"><span>${n.toLocaleString()}</span></span>`;
+    const body = `<div class="card"><b>${def.name} · ${def.roleName}</b><div class="row spread"><span>영입 비용</span><b>${m(def.cost)}</b></div><div class="small">보유 골드 ${gold.toLocaleString()}</div></div><p class="small">영입 확인 시 골드가 차감되고 파티에 합류한다.</p>`;
+    const overlay = `<div class="pop-overlay" role="dialog" aria-modal="true" aria-label="${title}"><section class="pop"><div class="mhead"><h2>${title}</h2><button type="button" class="close" data-pop-close aria-label="닫기"><span>×</span></button></div><div class="pop-body">${body}</div><div class="foot"><button type="button" class="btn" data-pop-close>취소</button><button type="button" class="btn primary" id="partyRecruitOk" ${gold < def.cost ? 'disabled' : ''}>영입 확인</button></div></section></div>`;
+    this.showMenuPop(overlay, 'party-recruit');
+    const ok = document.getElementById('partyRecruitOk') as HTMLButtonElement | null;
+    if (ok) ok.onclick = () => {
+      if (this.battleLocked('동료 영입')) return;
+      if (!companionUnlocked(this.save.level, def.unlockLevel, this.save.companions[def.id].recruited)) { this.toast(`Lv.${def.unlockLevel} 해금 · ${def.unlockHint}`); return; }
+      if (def.id === 'ria' && this.save.quest === 'talk') { this.toast('먼저 리아와 이야기하자'); return; }
+      if (this.save.gold < def.cost) { this.toast(`골드 ${def.cost} 필요`); return; }
+      this.save.gold -= def.cost;
+      const s = this.save.companions[def.id];
+      s.recruited = true; s.deployed = true;
+      s.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, s.plus ?? 0).maxHp;
+      sfx.levelUp(); this.persist(); this.refreshHud(); this.refreshFollowers();
+      this.hideItemSheet();
+      this.showPartyPanel();
+      this.toast(`${def.name} 영입! 파티에 합류했다`);
+    };
+  }
   // ---------- Phase 5: online (account / friends / party / shared world / co-op) ----------
   characterSnapshot(): CharacterSnapshot {
     return { ...this.save, saveVersion: this.save.v, x: Math.round(this.hero.x), y: Math.round(this.hero.y) } as unknown as CharacterSnapshot;
@@ -4912,10 +5997,8 @@ class GameScene extends Phaser.Scene {
       let rec = this.remoteSprites.get(w.accountId);
       if (!rec) {
         const img = this.makeChar(w.sprite, w.x, w.y, 74, ['idle', 'walk', 'run']);
-        const label = this.add.text(w.x, w.y + 4, `${w.name} Lv.${w.level}`, {
-          fontFamily: 'Malgun Gothic, sans-serif', fontSize: '14px', fontStyle: 'bold',
-          color: partyIds.has(w.accountId) ? '#7dff9a' : '#bfe3ff', stroke: '#1c2b1c', strokeThickness: 4,
-        }).setOrigin(0.5, 0);
+        const label = new NamePlate(this, w.x, w.y + 4, `${w.name} Lv.${w.level}`);
+        label.setDepth(w.y + 1);
         rec = { img, label, tx: w.x, ty: w.y };
         this.remoteSprites.set(w.accountId, rec);
       }
@@ -4993,21 +6076,26 @@ class GameScene extends Phaser.Scene {
   }
   showSettingsPanel(): void {
     this.setNavActive('settings');
-    const row = (label: string, id: string, val: string) =>
-      `<div class="setRow"><span>${label}</span><button class="equipBtn setBtn" id="${id}">${val}</button></div>`;
-    this.showModal('설정', `
-      ${this.battleNoticeHtml()}
-      <div class="setGrid">
-        ${row('소리', 'soundToggle', this.save.sound ? 'ON' : 'OFF')}
-        ${row('자동사냥', 'autoHuntToggle', this.save.autoHunt ? 'ON' : 'OFF')}
-        ${row('품질', 'qualityToggle', this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음')}
-        ${row('화면 흔들림', 'shakeToggle', this.save.shakeFx ? 'ON' : 'OFF')}
-        ${row('FPS 표시', 'fpsToggle', this.save.showFps ? 'ON' : 'OFF')}
-        <div class="setRow"><span>패치 내역 <span class="patchCurrentVersion" id="patchCurrentVersion">현재 ${currentPatchVersion()}</span></span><button class="equipBtn setBtn patchOpenBtn" id="patchNotesOpen" aria-label="패치 내역 보기, 현재 버전 ${currentPatchVersion()}">보기</button></div>
-        ${row('앱 설치', 'installSettingsBtn', '설치')}
-      </div>
-      <p class="setHelp">이동 터치/WASD · 퀘스트 칩 자동 이동 · 자동사냥 ON이면 종료 후에도 최대 12시간 오프라인 사냥 정산 · 방치 보상 최대 36시간</p>
-      <div class="row"><button class="equipBtn dangerBtn setReset" id="saveReset">처음부터 초기화</button></div>`);
+    this.hideItemSheet();
+    const toggle = (label: string, id: string, key: 'sound' | 'autoHunt' | 'shakeFx' | 'showFps') => {
+      const v = !!this.save[key];
+      return `<div class="settings-row"><strong>${label}</strong><button type="button" class="btn${v ? ' navy' : ''}" id="${id}" aria-label="${label}: ${v ? 'ON' : 'OFF'}" aria-pressed="${v}">${v ? 'ON' : 'OFF'}</button></div>`;
+    };
+    const quality = this.save.quality === 'auto' ? '자동' : this.save.quality === 'high' ? '높음' : '낮음';
+    // Stage 5 HOLD: v9 디자인 요구에 따라 사용자 노출 'FPS 표시' 행을 제거한다(승인 4행 레이아웃).
+    // 내부 성능 측정 코드·세이브 showFps 필드·fpsMeter 표시 로직은 그대로 보존한다(UI 토글만 없음).
+    const core = toggle('소리', 'soundToggle', 'sound') + toggle('자동사냥', 'autoHuntToggle', 'autoHunt')
+      + `<div class="settings-row"><strong>그래픽 품질</strong><button type="button" class="btn navy" id="qualityToggle" aria-label="그래픽 품질: ${quality}">${quality}</button></div>`
+      + toggle('화면 흔들림', 'shakeToggle', 'shakeFx');
+    // FUNCTIONAL_PRESERVATION_DEVIATION (사용자 확인 대기): 패치 내역 행의 현재 버전 표기 유지.
+    const links = `<button type="button" class="settings-row settings-link" id="patchNotesOpen" aria-label="패치 내역 보기, 현재 버전 ${currentPatchVersion()}"><strong>패치 내역 <span class="settings-ver" id="patchCurrentVersion">현재 ${currentPatchVersion()}</span></strong><span class="settings-chevron" aria-hidden="true">›</span></button>`
+      + `<button type="button" class="settings-row settings-link" id="installSettingsBtn"><strong>앱 설치</strong><span class="settings-chevron" aria-hidden="true">›</span></button>`
+      + `<button type="button" class="settings-row settings-link" id="playHelpBtn"><strong>플레이 안내</strong><span class="settings-chevron" aria-hidden="true">›</span></button>`;
+    const body = `<section class="settings-group settings-game" aria-label="게임 환경"><h3 class="settings-group-title">게임 환경</h3><div class="card settings-core">${core}</div></section>`
+      + `<section class="settings-group settings-info" aria-label="게임 정보"><h3 class="settings-group-title">게임 정보</h3><div class="card settings-links">${links}</div></section>`;
+    this.showModal('설정', body);
+    $('modal').classList.add('settings-modal');
+    this.attachFooter(`<button type="button" class="btn danger" id="saveReset">처음부터 초기화</button>`);
     $('soundToggle').onclick = () => {
       this.save.sound = !this.save.sound; sfx.enabled = this.save.sound;
       this.persist(); this.showSettingsPanel();
@@ -5020,14 +6108,18 @@ class GameScene extends Phaser.Scene {
     $('shakeToggle').onclick = () => {
       this.save.shakeFx = !this.save.shakeFx; this.persist(); this.showSettingsPanel();
     };
-    $('fpsToggle').onclick = () => {
-      this.save.showFps = !this.save.showFps; this.applyQuality(); this.persist(); this.showSettingsPanel();
-    };
     $('saveReset').onclick = () => { if (!this.battleLocked('초기화')) this.confirmReset(); };
     $('patchNotesOpen').onclick = () => this.showPatchNotesPanel();
     $('installSettingsBtn').onclick = () => { void (window as unknown as { __srInstall?: () => Promise<void> }).__srInstall?.(); };
+    $('playHelpBtn').onclick = () => this.showPlayHelpPopup();
+    this.syncMenuScrollRails();
   }
-
+  showPlayHelpPopup(): void {
+    const title = '플레이 안내';
+    const body = `<div class="card"><b>조작</b><div class="small">이동 탭 · 키보드 WASD · 퀘스트 칩을 누르면 목표까지 자동으로 이동한다.</div></div><div class="card"><b>자동사냥 · 방치 보상</b><div class="small">자동사냥 ON이면 게임을 종료해도 최대 12시간까지 오프라인 사냥을 정산한다. 방치 보상은 최대 36시간까지 쌓인다.</div></div>`;
+    const overlay = `<div class="pop-overlay" role="dialog" aria-modal="true" aria-label="${title}"><section class="pop"><div class="mhead"><h2>${title}</h2><button type="button" class="close" data-pop-close aria-label="닫기"><span>×</span></button></div><div class="pop-body">${body}</div><div class="foot"><button type="button" class="btn primary" data-pop-close>닫기</button></div></section></div>`;
+    this.showMenuPop(overlay, 'play-help');
+  }
   // Independent patch-notes menu opened from settings (settings itself
   // shows only the button + current version). Same 'panel' modal shell as
   // the bag standard (height/position/header/close via common-ui.css);
@@ -5061,16 +6153,57 @@ class GameScene extends Phaser.Scene {
       $('dialogue').style.display = 'block';
       ($('dlgNext') as HTMLButtonElement).textContent = i === lines.length - 1 ? '확인' : '다음';
     };
+    this.dlgShow = show; this.dlgShown = false; this.dialogueSuspended = false;
     ($('dlgNext') as HTMLButtonElement).onclick = () => {
+      if (!this.dialogueOpen) return; // Stage 5 HOLD: 완료된 대화의 재클릭으로 onDone(퀘스트 진행·보상)이 중복 실행되지 않게
       sfx.tone(560, 0.07, 'sine', 0.05);
       i++;
       if (i >= lines.length) {
         $('dialogue').style.display = 'none'; this.dialogueOpen = false;
+        this.dlgShow = null; this.dialogueSuspended = false; this.dlgShown = false;
         document.body.classList.remove('dialogue-on');
         onDone?.();
       } else show();
     };
-    show();
+    // Stage 5 HOLD 표시 우선순위: 메뉴 모달·팝업이 열려 있으면 NPC 대화는 보이기만 지연(숨김)하고 닫히면 같은 줄에서 복원한다.
+    this.syncDialogueLayer();
+  }
+  // Stage 5 HOLD: 우선순위 체인 — 확인 팝업 > 출석/방치/전투결과 > 메뉴 모달 > NPC 대화 > 필드/전투.
+  // 대화는 상태(현재 줄·onDone 콜백)를 그대로 보존한 채 표시만 지연하므로 대사·퀘스트 진행·보상 누락/중복이 없다.
+  menuPopOpen(): boolean {
+    return !!document.getElementById('itemSheet')?.classList.contains('menu-pop');
+  }
+  dialogueBlocked(): boolean {
+    const sheet = document.getElementById('itemSheet');
+    return this.modalOpen() || !!sheet?.classList.contains('open');
+  }
+  syncDialogueLayer(): void {
+    const el = $('dialogue'); if (!el || !this.dlgShow) return;
+    if (this.dialogueBlocked()) {
+      if (el.style.display !== 'none') el.style.display = 'none';
+      this.dialogueSuspended = true; this.dlgShown = false;
+      return;
+    }
+    if (this.dialogueOpen && !this.dlgShown) {
+      this.dialogueSuspended = false; this.dlgShown = true;
+      this.dlgShow();
+    }
+  }
+  // Stage 5 HOLD: 팝업(#itemSheet.menu-pop)이 열려 있으면 토스트를 팝업 헤더(제목·닫기) 아래에 띄운다.
+  anchorToast(el: HTMLElement): void {
+    const head = document.querySelector('#itemSheet.menu-pop .pop .mhead') as HTMLElement | null;
+    const r = head ? head.getBoundingClientRect() : null;
+    if (head && r && r.height > 0) {
+      el.style.setProperty('--toast-top', `${Math.round(r.bottom + 4)}px`);
+      el.classList.add('toast-under-pop');
+    } else {
+      el.classList.remove('toast-under-pop');
+      el.style.removeProperty('--toast-top');
+    }
+  }
+  reanchorToast(): void {
+    const t = $('toast');
+    if (t && t.style.display === 'block') this.anchorToast(t);
   }
   interact(poi: Poi): void {
     sfx.ensure();
@@ -5109,7 +6242,7 @@ class GameScene extends Phaser.Scene {
     } else if (poi.id === 'raid_altar') {
       this.syncEndgameResets();
       if (!this.save.clearedBosses.temple) this.toast('태초의 룬 군주 아우렐을 처치하면 레이드가 열린다');
-      else if (this.save.raid!.cleared) this.toast('이번 주 레이드 클리어 완료 · 월요일 05:00 초기화');
+      else if (this.save.raid!.cleared) this.toast('이번 주 레이드 클리어 완료 · 월요일 00:00(KST) 초기화');
       else this.startRaid();
     } else if (poi.kind === 'event' && poi.alive) {
       const first = !this.save.foundEvents.includes(poi.id!);
@@ -5270,14 +6403,18 @@ class GameScene extends Phaser.Scene {
     this.pet.setVisible(false);
     this.cooldowns = {}; this.acting = false;
     this.heroStatsCache = this.stats();
-    $('battleUi').style.display = 'block';
+    document.body.classList.add('in-battle');
     $('questChip').style.display = 'none';
     $('interactBtn').style.display = 'none';
     this.heroAnimState = ''; this.heroAnim('idle');
     const landscape = this.scale.width > this.scale.height;
     // QA-002: landscape height is short; pull foes closer and zoom out so
     // every ally and foe stays inside the view.
-    this.cameras.main.zoomTo(landscape ? 0.92 : 0.98, 450);
+    // 2단계 P1: 좁은 세로 화면(320·360 CSS px)에서는 전투 HUD(좌상단 ATB·프로필, 우측 미니맵·지역 라벨)에
+    // 보스·몬스터 본체가 가리지 않도록 전투 카메라만 최소 축소한다(필드 카메라·이동 구조 불변).
+    const battleZoom = landscape ? 0.92
+      : window.innerWidth <= 340 ? 0.78 : window.innerWidth <= 370 ? 0.86 : 0.98;
+    this.cameras.main.zoomTo(battleZoom, 450);
     this.cameras.main.setFollowOffset(0, landscape ? 30 : -18);
     sfx.skill();
     if (!def.boss) this.toast(ctx.label ? `${ctx.label} · ${def.name}` : this.dungeonEndless && wave ? `무한 심연 ${floor}층 · ${def.name}` : wave ? wave.label : `${poi.elite ? '정예 ' : ''}${def.name} 무리와 전투!`);
@@ -5292,7 +6429,10 @@ class GameScene extends Phaser.Scene {
     for (let i = 0; i < n; i++) {
       const angle = -Math.PI / 2 + (i - (n - 1) / 2) * (n > 2 ? 0.92 : 1.5);
       const dist = landscape ? (def.boss ? 88 : 104) : (def.boss ? 100 : 132);
-      const view0 = this.cameras.main.worldView;
+      // Hero-centred view estimate: worldView lags after teleports/zoom
+      // transitions and pushed the boss under the ATB panel.
+      const vw = this.cameras.main.worldView.width || this.scale.width;
+      const view0 = { x: this.hero.x - vw / 2, right: this.hero.x + vw / 2 };
       homes.push({
         x: Phaser.Math.Clamp(this.hero.x + Math.cos(angle) * dist,
           Math.max(78, view0.x + 72),
@@ -5321,24 +6461,35 @@ class GameScene extends Phaser.Scene {
         }
       }
     }
+    const placedBodies: Array<{ x: number; y: number; w: number; h: number }> = [];
+    const heroBodyBox = this.charContentWorldBox(this.heroSprite, this.hero.x + this.heroSprite.x, this.hero.y + this.heroSprite.y);
     for (let i = 0; i < n; i++) {
-      const fx = homes[i].x, fy = homes[i].y;
+      let fx = homes[i].x, fy = homes[i].y;
       // R02/R04: short drop-in at the home anchor; body, nameplate, HP bar
       // and shadow share one alpha lifecycle so none is visible alone.
       const sprite = this.makeMonsterChar(def, fx, fy - 44, def.boss ? 118 : poi.elite || wave?.elite ? 76 : 64,
         ['idle', 'attack', 'hit', 'defeat']).setDepth(5000 + fy);
+      // 2단계 P1: 본체(아트 박스)가 전투 HUD·플레이어·다른 적 몸체에 가리지 않도록 최소 이동.
+      // 이름표/HP 바(layoutBattleLabels)와 공격 연출은 바뀐 homeX/homeY 를 따른다.
+      {
+        const spot = this.avoidBodyHud(sprite, fx, fy, placedBodies, heroBodyBox, battleRegion);
+        if (spot.x !== fx || spot.y !== fy) {
+          fx = spot.x; fy = spot.y;
+          sprite.setPosition(fx, fy - 44); sprite.setDepth(5000 + fy);
+        }
+        placedBodies.push(this.charContentWorldBox(sprite, fx, fy));
+      }
       sprite.setAlpha(0);
       const shadow = this.add.ellipse(fx, fy + 2, def.boss ? 110 : 52, 16, 0x000000, 0.3).setDepth(4999 + fy);
       shadow.setData('foeShadow', true);
       shadow.setAlpha(0);
       const labelDy = n > 1 ? (i % 2) * 30 : 0;
       const affixPrefix = battleAffixes.length ? `★ ${battleAffixes.map(a => AFFIXES[a].name).join(' ')} ` : (poi.elite || wave?.elite ? '★ 정예 ' : '');
-      const name = this.addLabel(fx, fy + 6 + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(22000);
-      name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
+      const name = this.addNamePlate(fx, fy - (def.boss ? 132 : 72) + labelDy, `${affixPrefix}${def.name} Lv.${def.level}`, 22000);
       name.setAlpha(0);
       const bar = this.add.graphics().setDepth(22000);
       bar.setAlpha(0);
-      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, dead: false, labelDy, shield: 0, affixes: battleAffixes, dmgTakenMult: (def as MonsterDef & { dmgTakenMult?: number }).dmgTakenMult ?? 1, phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1, shadow };
+      const foe: Foe = { def, hp: def.hp, maxHp: def.hp, gauge: 10 + i * 8, acts: 0, sprite, bar, name, homeX: fx, homeY: fy, baseX: homes[i].x, baseY: homes[i].y, dead: false, labelDy, shield: 0, affixes: battleAffixes, dmgTakenMult: (def as MonsterDef & { dmgTakenMult?: number }).dmgTakenMult ?? 1, phaseIdx: -1, phaseAtkMult: 1, phaseSpdMult: 1, shadow };
       this.foes.push(foe);
       sprite.setInteractive({ useHandCursor: true });
       sprite.on('pointerdown', () => { this.focusFoe = this.foes.indexOf(foe); this.toast(`집중 대상: ${foe.def.name} (피해 +15%)`); });
@@ -5352,50 +6503,216 @@ class GameScene extends Phaser.Scene {
       const cst = this.save.companions[cdef.id];
       const cs = companionStats(this.save.level, cdef.hpMult, cdef.atkMult, cdef.defMult, cdef.spd, cst.plus);
       const offsets: Array<[number, number]> = landscape ? [[-86, 8], [86, 8], [0, 48]] : [[-80, 16], [80, 16], [0, 82]];
-      const ax = Phaser.Math.Clamp(this.hero.x + offsets[i][0], 64, WORLD_W - 64);
-      const ay = Phaser.Math.Clamp(this.hero.y + offsets[i][1], battleRegion.y0 + 72, battleRegion.y1 - 60);
+      const ax0 = Phaser.Math.Clamp(this.hero.x + offsets[i][0], 64, WORLD_W - 64);
+      const ay0 = Phaser.Math.Clamp(this.hero.y + offsets[i][1], battleRegion.y0 + 72, battleRegion.y1 - 60);
+      const allySprite = this.makeChar(cdef.sprite, ax0, ay0, cdef.id === 'somi' ? 40 : 62,
+        ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay0);
+      let ax = ax0, ay = ay0;
+      {
+        const spot = this.avoidBodyHud(allySprite, ax0, ay0, placedBodies, heroBodyBox, battleRegion);
+        if (spot.x !== ax || spot.y !== ay) {
+          ax = spot.x; ay = spot.y; allySprite.setPosition(ax, ay); allySprite.setDepth(5000 + ay);
+        }
+        placedBodies.push(this.charContentWorldBox(allySprite, ax, ay));
+      }
       const shadow = this.add.ellipse(ax, ay + 2, 44, 13, 0x000000, 0.3).setDepth(4999 + ay);
-      const sprite = this.makeChar(cdef.sprite, ax, ay, cdef.id === 'somi' ? 40 : 62,
-        ['idle', 'attack', 'cast', 'hit', 'dodge', 'victory', 'defeat']).setDepth(5000 + ay);
-      const nameText = this.addLabel(ax, ay + 6, cdef.name, '#bfe3ff', 14).setDepth(22000);
+      const sprite = allySprite;
+      const nameText = this.addNamePlate(ax, ay + 6, cdef.name, 22000);
       const bar = this.add.graphics().setDepth(22000);
       const hp = Math.min(Math.max(1, cst.hp), cs.maxHp);
       this.allies.push({ id: cdef.id, name: cdef.name, role: cdef.role, hp, maxHp: cs.maxHp,
         atk: cs.atk, def: cs.def, spd: cs.spd, gauge: 15 + i * 10, acts: 0, dead: false,
-        sprite, bar, nameText, homeX: ax, homeY: ay, shadow });
+        sprite, bar, nameText, homeX: ax, homeY: ay, baseX: ax0, baseY: ay0, shadow });
     });
     if (def.boss) { this.shakeFx(350, 0.006); this.shockwave(this.hero.x, this.hero.y - 40, 0xff7a6b, 130); }
+    // 승인 468b2222 전투 아이콘(스킬 skill/1~3 등)은 lazy 청크다 — 전투 시작 시 아직 없으면 받아서 버튼을 다시 그린다.
+    if (!Object.keys(SKILL_ICON_DATA).length) {
+      void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
+    }
     this.layoutBattleLabels();
     this.buildAtbIcons();
     this.refreshBattleUi();
+    // 전투 카메라 zoomTo(450ms) 완료 후 도착한 시야 기준으로 본체 배치를 한 번 더 확정한다.
+    const token = this.battleId;
+    this.time.delayedCall(480, () => { if (this.inBattle && this.battleId === token) this.relayoutBattleBodies(); });
+    // 카메라 follow lerp 가 시야를 마저 맞춘 뒤(≈1.3s) 한 번 더 확정 — 늦게 남은 ±2px 접촉까지 제거.
+    this.time.delayedCall(1300, () => { if (this.inBattle && this.battleId === token) this.relayoutBattleBodies(); });
+  }
+  // 2단계 P1: 본체(아트) 박스 계산 — 프레임의 투명 패딩(좌우 34%씩, 위 30%·아래 6%)을 뺀 실제 그림 영역(월드 좌표).
+  charContentWorldBox(sprite: Phaser.GameObjects.Sprite, wx: number, wy: number): { x: number; y: number; w: number; h: number } {
+    const frac = this.charFrac.get(sprite.getData('charKey') as string) ?? 0.74;
+    const w = sprite.displayWidth / 1.68;
+    const h = sprite.displayHeight * frac;
+    const bottom = wy - 0.06 * h;
+    return { x: wx - w / 2, y: bottom - h, w, h };
+  }
+  // 2단계 P1: 몬스터·보스·동료 본체가 전투 HUD(프로필·화폐·미니맵·지역 라벨·조작/스킬 버튼·ATB·nav)나
+  // 플레이어·다른 몬스터 몸체에 가리지 않도록, 가까운 후보 오프셋 중 처음 겹치지 않는 자리를 고른다.
+  // 전투 화면 안에서만 최소 이동하고(필드 이동·월드 구조 불변), 자리를 못 찾으면 원래 위치를 유지한다.
+  avoidBodyHud(sprite: Phaser.GameObjects.Sprite, homeX: number, homeY: number,
+               placed: Array<{ x: number; y: number; w: number; h: number }>, heroBox: { x: number; y: number; w: number; h: number },
+               region: { y0: number; y1: number }): { x: number; y: number } {
+    const view = this.cameras.main.worldView;
+    const iw = window.innerWidth, ih = window.innerHeight;
+    if (!view.width || !iw || !ih) return { x: homeX, y: homeY };
+    const sx = iw / view.width, sy = ih / Math.max(1, view.height);
+    const blockers: Array<{ x: number; y: number; w: number; h: number }> = [heroBox, ...placed];
+    for (const id of ['profile', 'currency', 'minimapWrap', 'regionLabel', 'quickLeft', 'quickRight', 'atbWrap', 'questChip', 'interactBtn', 'nav']) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      blockers.push({ x: view.x + r.left / sx, y: view.y + r.top / sy, w: r.width / sx, h: r.height / sy });
+    }
+    const frac = this.charFrac.get(sprite.getData('charKey') as string) ?? 0.74;
+    const w = sprite.displayWidth / 1.68, h = sprite.displayHeight * frac;
+    const boxAt = (wx: number, wy: number) => ({ x: wx - w / 2, y: wy - 0.06 * h - h, w, h });
+    // 3 CSS px 여유(PAD)를 두고 검사해 카메라 lerp 잔차(±2px)·반올림 접촉까지 피한다.
+    const padX = 3 / sx, padY = 3 / sy;
+    const ovl = (a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }) =>
+      Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > -padX && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > -padY;
+    const ok = (wx: number, wy: number) => {
+      const b = boxAt(wx, wy);
+      if (b.x < view.x + 2 || b.x + b.w > view.right - 2 || b.y < view.y + 2 || b.y + b.h > view.bottom - 2) return false;
+      if (b.y < region.y0 + 8 || wy > region.y1 - 40) return false;
+      for (const o of blockers) if (ovl(b, o)) return false;
+      return true;
+    };
+    if (ok(homeX, homeY)) return { x: homeX, y: homeY };
+    const steps = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96];
+    const cands: Array<[number, number, number]> = [];
+    for (const ay of [0, ...steps, ...steps.map(v => -v)])
+      for (const ax of [0, ...steps, ...steps.map(v => -v)])
+        cands.push([Math.abs(ax) + Math.abs(ay) + (ax < 0 ? 0.5 : 0), ax, ay]);
+    cands.sort((a, b) => a[0] - b[0]);
+    for (const [, ax, ay] of cands) {
+      if (ax === 0 && ay === 0) continue;
+      const nx = homeX + ax / sx, ny = homeY + ay / sy;
+      if (ok(nx, ny)) return { x: nx, y: ny };
+    }
+    return { x: homeX, y: homeY };
+  }
+  // 전투 카메라 zoomTo 완료 뒤 본체 배치를 기준 위치(baseX/baseY)에서 다시 계산해 확정한다.
+  relayoutBattleBodies(): void {
+    const view = this.cameras.main.worldView;
+    if (!view.width || !window.innerWidth || !window.innerHeight) return;
+    const battleRegion = this.currentRegion();
+    const heroBox = this.charContentWorldBox(this.heroSprite, this.hero.x + this.heroSprite.x, this.hero.y + this.heroSprite.y);
+    const placed: Array<{ x: number; y: number; w: number; h: number }> = [];
+    let changed = false;
+    for (const f of this.foes) {
+      if (f.dead || !f.sprite || !f.sprite.active) continue;
+      const bx = f.baseX ?? f.homeX, by = f.baseY ?? f.homeY;
+      const spot = this.avoidBodyHud(f.sprite, bx, by, placed, heroBox, battleRegion);
+      if (Math.abs(f.homeX - spot.x) > 0.01 || Math.abs(f.homeY - spot.y) > 0.01) {
+        f.homeX = spot.x; f.homeY = spot.y;
+        f.sprite.setPosition(spot.x, spot.y); f.sprite.setDepth(5000 + spot.y);
+        f.shadow?.setPosition(spot.x, spot.y + 2); f.shadow?.setDepth(4999 + spot.y);
+        changed = true;
+      }
+      placed.push(this.charContentWorldBox(f.sprite, spot.x, spot.y));
+    }
+    for (const a of this.allies) {
+      if (a.dead || !a.sprite || !a.sprite.active) continue;
+      const bx = a.baseX ?? a.homeX, by = a.baseY ?? a.homeY;
+      const spot = this.avoidBodyHud(a.sprite, bx, by, placed, heroBox, battleRegion);
+      if (Math.abs(a.homeX - spot.x) > 0.01 || Math.abs(a.homeY - spot.y) > 0.01) {
+        a.homeX = spot.x; a.homeY = spot.y;
+        a.sprite.setPosition(spot.x, spot.y); a.sprite.setDepth(5000 + spot.y);
+        a.shadow?.setPosition(spot.x, spot.y + 2); a.shadow?.setDepth(4999 + spot.y);
+        changed = true;
+      }
+      placed.push(this.charContentWorldBox(a.sprite, spot.x, spot.y));
+    }
+    if (changed) { this.layoutBattleLabels(); this.refreshBattleUi(); }
   }
   // R03: choose each foe nameplate row so its box overlaps neither the
   // hero, allies, nor another foe nameplate. Rows are offsets from the
   // feet anchor; the HP bar follows the chosen row in refreshBattleUi.
+  hudWorldBoxes(): Array<{ x: number; y: number; w: number; h: number }> {
+    const view = this.cameras.main.worldView;
+    if (!view.width || !window.innerWidth) return [];
+    const sx = view.width / window.innerWidth;
+    const sy = view.height / Math.max(1, window.innerHeight);
+    const boxes: Array<{ x: number; y: number; w: number; h: number }> = [];
+    for (const id of ['profile', 'atbWrap', 'currency', 'minimapWrap', 'regionLabel', 'quickLeft', 'quickRight', 'nav', 'questChip', 'interactBtn']) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) continue;
+      boxes.push({ x: view.x + r.left * sx, y: view.y + r.top * sy,
+        w: r.width * sx, h: r.height * sy });
+    }
+    return boxes;
+  }
+  foeLabelY(f: Foe): number { return f.homeY - (f.def.boss ? 132 : 72) + (f.labelDy ?? 0); }
+  // R04/R08: 이름표/HP 바 중심 X는 카메라 뷰 안으로 클램프하고, 스프라이트 앵커에서 ±48 월드px 을 넘지 않는다.
+  // BTL-R134-04: 세로 화면의 오른쪽 스킬 버튼 열(46px+8px+8px)은 이름표 금지 영역.
+  clampBattleLabelX(x: number, width: number): number {
+    const view = this.cameras.main.worldView;
+    if (!view.width || view.width <= width + 4) return x;
+    const cssRatio = this.scale.width / Math.max(1, window.innerWidth);
+    const rightInset = this.scale.height > this.scale.width
+      ? 68 * cssRatio / Math.max(0.5, this.cameras.main.zoom) : 2;
+    const clamped = Phaser.Math.Clamp(x, view.x + width / 2 + 2,
+      view.right - rightInset - width / 2);
+    return Phaser.Math.Clamp(clamped, x - 48, x + 48);
+  }
   layoutBattleLabels(): void {
     type Box = { x: number; y: number; w: number; h: number };
+    const k = this.cssK();
+    const view = this.cameras.main.worldView;
+    const hw = Math.max(this.heroName?.width ?? 0, PLATE.hpW * k);
+    const hh = (this.heroName?.height ?? 21) + (PLATE.gap + PLATE.hpH) * k;
     const placed: Box[] = [
       { x: this.hero.x - 34, y: this.hero.y - 74, w: 68, h: 104 },
-      ...this.allies.map(a => ({ x: a.homeX - 30, y: a.homeY + 4, w: 60, h: 36 })),
+      // 승인 .actor .name/.hp 실제 박스(이름표+HP 바) — 적·동료 이름표가 플레이어 HP 바를 덮지 않게.
+      { x: this.hero.x - hw / 2, y: this.hero.y + 6, w: hw, h: hh },
+      ...this.allies.map(a => {
+        const aw = Math.max(a.nameText.width, PLATE.hpW * k);
+        const ah = a.nameText.height + (PLATE.gap + PLATE.hpH) * k;
+        return { x: a.homeX - aw / 2, y: a.homeY + 6, w: aw, h: ah };
+      }),
+      // HUD no-entry zones: DOM rects (profile, attack-order panel,
+      // minimap/currency, battle buttons, bottom nav, quest bar, interact button)
+      // converted to world coordinates so nameplates never slide under the HUD.
+      ...this.hudWorldBoxes(),
     ];
-    const rows = [0, 30, -34, 62, -68, 94];
+    // HOLD 320×568: ATB 패널(약 73 CSS px)이 보스 이름표 자리를 덮는 소형 화면에서는
+    // ATB 하단 아래까지 행 후보를 넓힌다(기존 ±60px 로는 빈 자리를 찾지 못했다).
+    // 다수 적 전투에서는 행만으로 좁은 화면에서 겹치므로 가로 후보도 함께 본다 — 후보 X는
+    // refreshBattleUi 와 동일한 clampBattleLabelX 결과를 기준으로 계산해 실제 렌더 위치와 일치시킨다.
+    const rows = [0, -30, 30, -60, 60, -90, 90, -120, 120, -150, 150, -180, 180, -210, 210, -240, 240];
+    const dxs = [0, -24, 24, -48, 48];
     for (const f of this.foes) {
       if (f.dead || !f.name.active) continue;
-      const w = Math.max(f.name.width, 64);
-      let bestDy = 0, bestOverlap = Infinity;
+      const w = Math.max(f.name.width, PLATE.hpFoeW * k);
+      const bh = f.name.height + (PLATE.gap + PLATE.hpH) * k;
+      const baseY = f.homeY - (f.def.boss ? 132 : 72);
+      const baseLx = this.clampBattleLabelX(f.homeX, w);
+      let bestDy = 0, bestLx = baseLx, bestOverlap = Infinity;
       for (const dy of rows) {
-        const box: Box = { x: f.homeX - w / 2, y: f.homeY + 6 + dy, w, h: 25 };
-        let overlapArea = 0;
-        for (const b of placed) {
-          const ox = Math.min(box.x + box.w, b.x + b.w) - Math.max(box.x, b.x);
-          const oy = Math.min(box.y + box.h, b.y + b.h) - Math.max(box.y, b.y);
-          if (ox > 0 && oy > 0) overlapArea += ox * oy;
+        for (const dx of dxs) {
+          const lx = view.width > 0 ? Phaser.Math.Clamp(baseLx + dx, view.x + w / 2 + 2, view.right - w / 2 - 2) : baseLx + dx;
+          const box: Box = { x: lx - w / 2, y: baseY + dy, w, h: bh };
+          // 화면 밖으로 나가는 후보는 제외(안 보이는 위치가 '무겹침'으로 선택되지 않게).
+          if (view.width > 0 && (box.y < view.y + 2 || box.y + box.h > view.bottom - 2
+            || box.x < view.x + 2 || box.x + box.w > view.right - 2)) continue;
+          let overlapArea = 0;
+          for (const b of placed) {
+            const ox = Math.min(box.x + box.w, b.x + b.w) - Math.max(box.x, b.x);
+            const oy = Math.min(box.y + box.h, b.y + b.h) - Math.max(box.y, b.y);
+            if (ox > 0 && oy > 0) overlapArea += ox * oy;
+          }
+          if (overlapArea < bestOverlap) { bestOverlap = overlapArea; bestDy = dy; bestLx = lx; }
+          if (overlapArea === 0) break;
         }
-        if (overlapArea < bestOverlap) { bestOverlap = overlapArea; bestDy = dy; }
-        if (overlapArea === 0) break;
+        if (bestOverlap === 0) break;
       }
-      f.labelDy = bestDy;
-      placed.push({ x: f.homeX - w / 2, y: f.homeY + 6 + bestDy, w, h: 25 });
+      f.labelDy = bestDy; f.labelLx = bestLx;
+      placed.push({ x: bestLx - w / 2, y: baseY + bestDy, w, h: bh });
     }
   }
   buildAtbIcons(): void {
@@ -5426,13 +6743,8 @@ class GameScene extends Phaser.Scene {
     $('atbLabel').textContent = this.dungeonWave >= 0 ? (this.dungeonEndless ? `무한 심연 ${this.dungeonWave + 1}층` : `${DUNGEON_WAVES[this.dungeonWave].label} (${this.dungeonWave + 1}/5)`) : this.battlePoi?.kind === 'boss' ? `보스전 — ${this.foes[0]?.def.name ?? ''}` : '공격 순서';
   }
   refreshBattleUi(): void {
-    if (this.heroBar) {
-      const st = this.stats(); const bw = 62;
-      this.heroBar.clear();
-      this.heroBar.fillStyle(0x000000, 0.55); this.heroBar.fillRect(-bw / 2, 29, bw, 8);
-      this.heroBar.fillStyle(0x3ddc6e, 1);
-      this.heroBar.fillRect(-bw / 2 + 1, 30, (bw - 2) * Math.max(0, Math.min(1, this.save.hp / st.maxHp)), 6);
-    }
+    this.drawHeroHpBar();
+    this.layoutBattleLabels();
     const track = $('atbTrack');
     const w = track.clientWidth || 300;
     const heroIcon = $('atb-hero');
@@ -5441,28 +6753,17 @@ class GameScene extends Phaser.Scene {
     // lunging sprite position, and the label centre is clamped inside the
     // camera view so edge battles cannot clip it. The sprite and shadow
     // stay at home; only the label shifts, by at most half its width.
-    const view = this.cameras.main.worldView;
-    const clampLabelX = (x: number, width: number): number => {
-      if (!view.width || view.width <= width + 4) return x;
-      // BTL-R134-04: portrait right skill column (46px + 8px edge + 8px
-      // gap, in world units via zoom) is a no-entry zone for nameplates.
-      const cssRatio = this.scale.width / Math.max(1, window.innerWidth);
-      const rightInset = this.scale.height > this.scale.width
-        ? 68 * cssRatio / Math.max(0.5, this.cameras.main.zoom) : 2;
-      return Phaser.Math.Clamp(x, view.x + width / 2 + 2,
-        view.right - rightInset - width / 2);
-    };
     this.foes.forEach((f, i) => {
       const el = document.getElementById(`atb-foe-${i}`);
       if (el) { el.style.left = `${12 + (f.gauge / 100) * (w - 24)}px`; el.style.opacity = f.dead ? '0.25' : '1'; }
       f.bar.clear();
       if (!f.dead && f.name.active) {
-        const bw = f.def.boss ? 120 : 64;
-        const lx = clampLabelX(f.homeX, Math.max(f.name.width, bw));
-        f.name.setPosition(lx, f.homeY + 6 + (f.labelDy ?? 0));
-        f.bar.fillStyle(0x000000, 0.55); f.bar.fillRect(lx - bw / 2, f.homeY + 32 + (f.labelDy ?? 0), bw, 9);
-        f.bar.fillStyle(f.hp / f.maxHp > 0.3 ? 0xe23b2e : 0xff7a3d, 1);
-        f.bar.fillRect(lx - bw / 2 + 1, f.homeY + 33 + (f.labelDy ?? 0), (bw - 2) * Math.max(0, f.hp / f.maxHp), 7);
+        const bw = PLATE.hpFoeW;
+        const fw = Math.max(f.name.width, PLATE.hpFoeW * this.cssK());
+        const lx = f.labelLx ?? this.clampBattleLabelX(f.homeX, fw);
+        const ny = this.foeLabelY(f);
+        f.name.setPosition(lx, ny);
+        this.drawHpBar(f.bar, lx, ny + f.name.height + PLATE.gap * this.cssK(), bw, f.hp / f.maxHp, PLATE.hpFoe);
       }
     });
     this.allies.forEach((a, i) => {
@@ -5470,12 +6771,11 @@ class GameScene extends Phaser.Scene {
       if (el) { el.style.left = `${12 + (a.gauge / 100) * (w - 24)}px`; el.style.opacity = a.dead ? '0.25' : '1'; }
       a.bar.clear();
       if (!a.dead) {
-        const bw = 56;
-        const lx = clampLabelX(a.homeX, Math.max(a.nameText.width, bw));
-        a.nameText.setPosition(lx, a.homeY + 6);
-        a.bar.fillStyle(0x000000, 0.55); a.bar.fillRect(lx - bw / 2, a.homeY + 29, bw, 8);
-        a.bar.fillStyle(0x3ddc6e, 1);
-        a.bar.fillRect(lx - bw / 2 + 1, a.homeY + 30, (bw - 2) * Math.max(0, a.hp / a.maxHp), 6);
+        const bw = PLATE.hpW;
+        const lx = this.clampBattleLabelX(a.homeX, Math.max(a.nameText.width, PLATE.hpW * this.cssK()));
+        const ny = a.homeY + 6;
+        a.nameText.setPosition(lx, ny);
+        this.drawHpBar(a.bar, lx, ny + a.nameText.height + PLATE.gap * this.cssK(), bw, a.hp / a.maxHp, PLATE.hpHero);
       }
     });
     for (const sk of this.equippedSkills()) {
@@ -5573,14 +6873,14 @@ class GameScene extends Phaser.Scene {
     }
     this.damageBoxes.push({ x: px, y: py, w: estW, h: estH, until: now + 780 });
     const t = this.add.text(px, py, text, {
-      fontFamily: 'Malgun Gothic, sans-serif', fontSize: big ? '30px' : '21px', fontStyle: 'bold',
+      fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: big ? '30px' : '21px', fontStyle: '600',
       color, stroke: '#20140a', strokeThickness: 5,
     }).setOrigin(0.5).setDepth(23000).setScale(big ? 1.35 : 1.15);
     this.tweens.add({ targets: t, scale: big ? 1.1 : 1, duration: 130, ease: 'Back.easeOut' });
     this.tweens.add({ targets: t, y: py - 68, alpha: 0, duration: 880, delay: 90, onComplete: () => t.destroy() });
     if (big && /^[\d,]+$/.test(text)) {
       const c = this.add.text(px, py - 34, '치명타!', {
-        fontFamily: 'Malgun Gothic, sans-serif', fontSize: '15px', fontStyle: 'bold',
+        fontFamily: '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif', fontSize: '15px', fontStyle: '600',
         color: '#ffd93d', stroke: '#20140a', strokeThickness: 4,
       }).setOrigin(0.5).setDepth(23000);
       this.tweens.add({ targets: c, y: py - 92, alpha: 0, duration: 820, onComplete: () => c.destroy() });
@@ -5784,8 +7084,7 @@ class GameScene extends Phaser.Scene {
     shadow.setData('foeShadow', true);
     shadow.setAlpha(0);
     const labelDy = 0;
-    const name = this.addLabel(fx, fy + 6 + labelDy, `${def.name} Lv.${def.level}`, '#ffb3a3', 13).setDepth(5600);
-    name.setBackgroundColor('rgba(30,42,74,0.78)').setPadding(6, 3, 6, 3);
+    const name = this.addNamePlate(fx, fy - (def.boss ? 132 : 72) + labelDy, `${def.name} Lv.${def.level}`, 5600);
     name.setAlpha(0);
     const bar = this.add.graphics().setDepth(22000);
     bar.setAlpha(0);
@@ -6021,8 +7320,8 @@ class GameScene extends Phaser.Scene {
     this.foes = []; this.inBattle = false; this.acting = false;
     this.refreshFollowers(); // QA-034: field sprites rebuilt once from saved party
     this.pet.setVisible(this.petVisible());
-    $('battleUi').style.display = 'none';
-    $('questChip').style.display = 'block';
+    document.body.classList.remove('in-battle');
+    $('questChip').style.display = '';
     this.cameras.main.zoomTo(1, 450);
     this.cameras.main.setFollowOffset(0, 0);
   }
@@ -6361,6 +7660,80 @@ class GameScene extends Phaser.Scene {
     }
   }
 
+  // 2단계(승인 468b2222): 필드 이름표(토미·NPC·몬스터/보스) bounding box 충돌 0.
+  // 우선순위 토미(고정) > NPC > 몬스터/보스 > (고정 장애물) 기타 POI 라벨. 겹치면
+  // ±24px 행 오프셋으로 빈 자리를 찾는다 — 위치만 옮기고 로직·크기는 그대로.
+  layoutFieldLabels(): void {
+    if (!this.heroName || !this.hero) return;
+    type Box = { x: number; y: number; w: number; h: number };
+    const k = this.cssK();
+    const view = this.cameras.main.worldView;
+    // 토미 박스는 이름표+HP 바 전체(HP 바가 이름표보다 넓다).
+    const hw = Math.max(this.heroName.width, PLATE.hpW * k);
+    const hh = this.heroName.height + (PLATE.gap + PLATE.hpH) * k;
+    // HUD·조작 버튼도 이름표 금지 영역 — 소형/가로 화면에서 지역 라벨·퀘스트 바·
+    // 대화 버튼·자동사냥/방치 버튼·하단 nav 가 필드 이름표와 겹치지 않게 한다.
+    const placed: Box[] = [...this.hudWorldBoxes(), { x: this.hero.x - hw / 2, y: this.hero.y + 6, w: hw, h: hh }];
+    const prio: Record<string, number> = { npc: 0, monster: 1, boss: 1 };
+    const items = this.pois
+      .filter(p => p.alive && p.label instanceof NamePlate && p.label.visible && prio[p.kind] !== undefined)
+      .sort((a, b) => (prio[a.kind] - prio[b.kind])
+        || (Math.abs(a.x - this.hero.x) + Math.abs(a.y - this.hero.y)) - (Math.abs(b.x - this.hero.x) + Math.abs(b.y - this.hero.y)));
+    const step = Math.ceil(((this.heroName?.height ?? 23) + 2));
+    const rows = [0, -step, step, -2 * step, 2 * step, -3 * step, 3 * step, -4 * step, 4 * step, -5 * step, 5 * step, -6 * step, 6 * step];
+    for (const p of items) {
+      const lbl = p.label as NamePlate;
+      const w = lbl.width, h = lbl.height;
+      const bx = lbl.x;
+      const baseY = p.kind === 'boss' ? (p.labelBaseY ?? p.label.y) : p.sprite.y + 4;
+      let bestY = baseY, bestOv = Infinity;
+      for (const dy of rows) {
+        const y = baseY + dy;
+        // 화면 밖으로 나가는 후보는 제외(안 보이는 위치가 '무겹침'으로 선택되지 않게).
+        if (view.width > 0 && (y < view.y + 2 || y + h > view.bottom - 2)) continue;
+        let ov = 0;
+        for (const b of placed) {
+          const ox = Math.min(bx + w / 2, b.x + b.w) - Math.max(bx - w / 2, b.x);
+          const oy = Math.min(y + h, b.y + b.h) - Math.max(y, b.y);
+          if (ox > 0 && oy > 0) ov += ox * oy;
+        }
+        if (ov < bestOv) { bestOv = ov; bestY = y; }
+        if (ov === 0) break;
+      }
+      lbl.setPosition(bx, bestY);
+      placed.push({ x: bx - w / 2, y: bestY, w, h });
+    }
+    // 상호작용 POI 라벨(포털·던전·채집·상자·비석·여신상·등대·이벤트)도 HUD·이름표와 겹치면
+    // 같은 행 오프셋으로 비킨다 — 360×730 '초원 약초 채집' 처럼 자동사냥/퀘스트 바 밑에
+    // 깔리던 라벨이 있었다. 기준 위치(labelBaseY)에서 매 프레임 재계산하므로 누적 이동은 없다.
+    for (const p of this.pois) {
+      if (!p.alive || p.label.visible !== true || p.label instanceof NamePlate) continue;
+      if (!(p.kind === 'portal' || p.kind === 'dungeon' || p.kind === 'event' || p.kind === 'gather'
+        || p.kind === 'chest' || p.kind === 'statue' || p.kind === 'lighthouse')) continue;
+      const lbl = p.label;
+      const w = lbl.width, h = lbl.height;
+      const moving = p.kind === 'portal' || p.kind === 'dungeon';
+      const bx = moving && view.width > w + 4 && p.x > view.x - 20 && p.x < view.right + 20
+        ? Phaser.Math.Clamp(p.x, view.x + w / 2 + 2, view.right - w / 2 - 2) : p.x;
+      const baseY = moving ? p.sprite.y + 4 : (p.labelBaseY ?? lbl.y);
+      let bestY = baseY, bestOv = Infinity;
+      for (const dy of rows) {
+        const y = baseY + dy;
+        if (view.width > 0 && (y < view.y + 2 || y + h > view.bottom - 2)) continue;
+        let ov = 0;
+        for (const b of placed) {
+          const ox = Math.min(bx + w / 2, b.x + b.w) - Math.max(bx - w / 2, b.x);
+          const oy = Math.min(y + h, b.y + b.h) - Math.max(y, b.y);
+          if (ox > 0 && oy > 0) ov += ox * oy;
+        }
+        if (ov < bestOv) { bestOv = ov; bestY = y; }
+        if (ov === 0) break;
+      }
+      lbl.setPosition(bx, bestY);
+      placed.push({ x: bx - w / 2, y: bestY, w, h });
+    }
+  }
+
   // ---------- main loop ----------
 
   // r86: grid BFS path around obstacles for auto-move (portal/quest/hunt).
@@ -6430,6 +7803,7 @@ class GameScene extends Phaser.Scene {
         p.label.setPosition(lx, p.sprite.y + 4);
       }
     }
+    if (!this.inBattle) this.layoutFieldLabels();
 
     if (this.inBattle) {
       if (this.modalOpen() || this.dialogueOpen) return; // panel pauses battle
@@ -6455,6 +7829,10 @@ class GameScene extends Phaser.Scene {
       this.updatePerf(dt);
       return;
     }
+
+    // 필드에서도 플레이어 HP 바를 유지(승인 #field .actor.player .hp) — 0.1s 주기로만 다시 그린다.
+    this.fieldUiTimer -= dt;
+    if (this.fieldUiTimer <= 0) { this.fieldUiTimer = 0.1; this.drawHeroHpBar(); }
 
     // ---- exploration movement ----
     let vx = 0, vy = 0;
@@ -6594,6 +7972,7 @@ class GameScene extends Phaser.Scene {
         : this.nearPoi.kind === 'event' ? '탐험 흔적 조사'
         : this.nearPoi.kind === 'gather' ? '채집하기'
         : this.nearPoi.kind === 'statue' ? '여신상 기도하기' : '룬 등대 살펴보기';
+      this.placeInteractBtn(btn);
     } else btn.style.display = 'none';
 
     this.syncRemotePlayers(dt);
@@ -6612,6 +7991,17 @@ function viewportSize(): { width: number; height: number } {
     height: Math.max(1, Math.round(vv?.height ?? window.innerHeight)),
   };
 }
+// Stage 2: approved shell reads --modal-top / --atb-top from the live HUD
+// height (preview.js: max(82, hud.bottom + 6)); recomputed on resize/entry.
+function syncShellVars(): void {
+  const shell = document.getElementById('shell'); if (!shell) return;
+  const hud = shell.querySelector('.hud'); if (!hud) return;
+  const bottom = Math.ceil(hud.getBoundingClientRect().bottom - shell.getBoundingClientRect().top);
+  shell.style.setProperty('--modal-top', `${Math.max(82, bottom + 6)}px`);
+  document.body.style.setProperty('--modal-top', `${Math.max(82, bottom + 6)}px`);
+  shell.style.setProperty('--atb-top', `${Math.max(82, bottom + 6)}px`);
+  shell.style.setProperty('--fps-top', `${bottom + (document.body.classList.contains('in-battle') ? 80 : 8)}px`);
+}
 function gameSize(): { width: number; height: number } {
   const vp = viewportSize();
   const aspect = vp.width / vp.height;
@@ -6620,6 +8010,18 @@ function gameSize(): { width: number; height: number } {
 }
 async function boot(): Promise<void> {
   performance.mark('sr:boot');
+  // Perf: essential HUD/menu packs download+parse in parallel with save
+  // load, Phaser preload and create() instead of starting after create().
+  void loadHudLitePack().then(() => {
+    // Kick essential HUD decode immediately on pack arrival, in parallel
+    // with Phaser preload/create; the entry gate then reuses the result.
+    const imgs = [...document.querySelectorAll<HTMLImageElement>(
+      '#profile img[data-b-asset], #currency img[data-b-asset], #nav img')];
+    performance.mark('sr:essential-decode-kick');
+    void Promise.all([...new Map(imgs.map(i => [i.src, i])).values()]
+      .map(i => i.decode().catch(() => undefined)))
+      .then(() => performance.mark('sr:essential-decoded'));
+  });
   const save = await loadSave();
   performance.mark('sr:save-loaded');
   // Perf: B-asset packs (~10.9MB for core+start region) no longer block
@@ -6654,11 +8056,33 @@ async function boot(): Promise<void> {
   window.addEventListener('resize', applyResize);
   window.addEventListener('orientationchange', applyResize);
   window.visualViewport?.addEventListener('resize', applyResize);
+  syncShellVars();
+  window.addEventListener('resize', syncShellVars);
+  window.addEventListener('orientationchange', syncShellVars);
+  document.fonts?.ready.then(() => syncShellVars()).catch(() => undefined);
 }
 // PWA: service worker (offline) + install prompt
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => { /* offline unsupported */ });
+    if (IS_QA) {
+      // QA separation: a production SW (scope /sword-rune/) registered from
+      // an earlier prod visit also controls /qa/. Unregister it and reload
+      // once so the QA SW (scope /qa/) is the only controller; the prod
+      // registration is recreated on the next production visit.
+      const ctrl = navigator.serviceWorker.controller;
+      if (ctrl && !new URL(ctrl.scriptURL).pathname.endsWith('/qa-sw.js')
+          && !sessionStorage.getItem('sr-qa-sw-handoff')) {
+        sessionStorage.setItem('sr-qa-sw-handoff', '1');
+        navigator.serviceWorker.getRegistrations()
+          .then(rs => Promise.all(rs.filter(r => !r.scope.endsWith('/qa/')).map(r => r.unregister())))
+          .then(() => location.reload()).catch(() => undefined);
+        return;
+      }
+      navigator.serviceWorker.register(`./qa-sw.js?v=${__BUILD_COMMIT__}`, { scope: './' })
+        .catch(() => { /* offline unsupported */ });
+    } else {
+      navigator.serviceWorker.register('./sw.js').catch(() => { /* offline unsupported */ });
+    }
   });
 }
 interface BeforeInstallPromptEvent extends Event {
