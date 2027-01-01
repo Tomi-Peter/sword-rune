@@ -2144,7 +2144,11 @@ class GameScene extends Phaser.Scene {
     });
     window.addEventListener('resize', () => {
       const sheet = document.getElementById('itemSheet');
-      if (sheet && sheet.classList.contains('open')) this.fitItemSheetToBagRow();
+      if (sheet && sheet.classList.contains('open')) {
+        // #46(TR-01): 전체화면 승인 팝업(#itemSheet.menu-pop)은 리사이즈 때 인라인 bottom을 비워 CSS inset:0(전체 뷰포트)을 유지한다.
+        if (sheet.classList.contains('menu-pop')) sheet.style.bottom = '';
+        else this.fitItemSheetToBagRow();
+      }
       if (this.openNav === 'hero' && this.heroTab === 'skill') this.layoutHeroSkillTree();
       else if (this.openNav === 'hero' && this.heroTab === 'stats'
         && $('modal').classList.contains('open') && $('modal').classList.contains('character-modal')) this.showHeroPanel();
@@ -3002,6 +3006,8 @@ class GameScene extends Phaser.Scene {
   fitItemSheetToBagRow(): void {
     const sheet = document.getElementById('itemSheet');
     if (!sheet) return;
+    // #46(TR-01): 가방 아이템 상세(#itemSheet.open:not(.menu-pop)) 전용으로만 적용 — 전체화면 menu-pop 은 건드리지 않는다.
+    if (sheet.classList.contains('menu-pop')) { sheet.style.bottom = ''; return; }
     const row = document.getElementById('modalFoot') as HTMLElement | null;
     if (!row || row.hidden) { sheet.style.bottom = ''; return; }
     const r = row.getBoundingClientRect();
