@@ -11,6 +11,7 @@ import {
   TUTORIAL_REWARD, TUTORIAL_WEAPON_ID, TutorialChoiceId, TutorialCutsceneId, TutorialLine, TutorialStage,
   resolveTutorialState, stageAfterChoice, stageAfterCutscene, stageAfterEquip, stageAfterFight, stageNeedsCutscene,
 } from './tutorial';
+import { CODEX_PAGES, codexPage, codexEntries, codexKills, codexProgress, recordCodexKills, codexRegisterNotice } from './codex';
 // Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
 // idle after title ready / on first skill-panel open, not in the boot bundle.
 let SKILL_ICON_DATA: Record<number, string> = {};
@@ -862,6 +863,8 @@ class GameScene extends Phaser.Scene {
   onlineTimer = 0; onlineMoveTimer = 0;
   isSaveLeader = true; leaderRetryTimer = 0;
   heroTab: 'stats'|'class'|'skill' = 'stats'; skillSel: string | null = null; openNav: string | null = null; bagFilter: string = 'all'; bagSort: string = 'score'; questTab: string = 'main';
+  // Stage 13 (도감 1A): 마지막으로 연 도감 페이지(지역). null이면 현재 지역으로 시작한다.
+  codexRegion: RegionId | null = null;
   selectedItemUid: string | null = null; partySel: string = 'ria'; lastRegionId: string = '';
   // QA-036: preview candidate is separate from the actual class; tapping a
   // candidate never switches. classDetail separates preset/specialization.
@@ -3052,7 +3055,7 @@ class GameScene extends Phaser.Scene {
     const samePanel = kind === 'panel' && this.modalOpen() && $('modalTitle').textContent === title;
     const prevScroll = samePanel ? body.scrollTop : 0;
     const modal = $('modal');
-    modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'jobs-modal', 'skill-modal', 'party-modal', 'quest-modal', 'settings-modal',
+    modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'jobs-modal', 'skill-modal', 'party-modal', 'quest-modal', 'settings-modal', 'codex-tab',
       'draft-character', 'draft-outside', 'draft-passive-clip'); // Stage 4 Final c89592b9 상태 클래스 초기화
     $('modalTitle').textContent = title;
     $('modalHead').style.display = '';
@@ -4353,10 +4356,11 @@ class GameScene extends Phaser.Scene {
   showQuestPanel(): void {
     this.setNavActive('quest');
     this.hideItemSheet();
-    if (!['main', 'sub', 'explore', 'daily'].includes(this.questTab)) this.questTab = 'main';
-    const kinds: Array<['main' | 'sub' | 'explore' | 'daily', string]> = [['main', '메인'], ['sub', '서브'], ['explore', '탐험'], ['daily', '일일']];
+    if (!['main', 'sub', 'explore', 'daily', 'codex'].includes(this.questTab)) this.questTab = 'main';
+    const kinds: Array<['main' | 'sub' | 'explore' | 'daily' | 'codex', string]> = [['main', '메인'], ['sub', '서브'], ['explore', '탐험'], ['daily', '일일'], ['codex', '도감']];
     const tabs = `<div class="tabs">${kinds.map(([id, label]) =>
       `<button type="button" class="tab${this.questTab === id ? ' selected' : ''}" data-quest-tab="${id}" aria-pressed="${this.questTab === id}">${label}</button>`).join('')}</div>`;
+    if (this.questTab === 'codex') { this.showCodexPanel(tabs); return; }
     const kind = this.questTab as 'main' | 'sub' | 'explore' | 'daily';
     const shown = this.questKindVisible(kind);
     const cards = shown.map(q => {
@@ -4378,13 +4382,7 @@ class GameScene extends Phaser.Scene {
     const modal = $('modal');
     modal.classList.add('quest-modal');
     // 승인 퀘스트 헤더: 출석 att-entry (claimable 일 때만 빨간 점)
-    const attEntry = document.getElementById('modalAttEntry') as HTMLButtonElement | null;
-    if (attEntry) {
-      attEntry.hidden = false;
-      const dot = attEntry.querySelector('.att-dot') as HTMLElement | null;
-      if (dot) dot.hidden = !this.attendanceClaimableDay();
-      attEntry.onclick = () => this.showAttendancePanel();
-    }
+    this.syncQuestAttendanceEntry();
     const footEl = this.attachFooter(`<button type="button" class="btn primary" id="questClaimAll">보상 일괄 받기</button><button type="button" class="btn" id="questOpenMap">지도 보기</button>`);
     const claimAll = document.getElementById('questClaimAll');
     if (claimAll) claimAll.onclick = () => this.claimAllReadyQuests();
@@ -4398,6 +4396,73 @@ class GameScene extends Phaser.Scene {
     });
     this.syncMenuScrollRails();
     void footEl;
+  }
+  // 승인 퀘스트 헤더의 출석 att-entry 바인딩(퀘스트·도감 탭 공통).
+  syncQuestAttendanceEntry(): void {
+    const attEntry = document.getElementById('modalAttEntry') as HTMLButtonElement | null;
+    if (attEntry) {
+      attEntry.hidden = false;
+      const dot = attEntry.querySelector('.att-dot') as HTMLElement | null;
+      if (dot) dot.hidden = !this.attendanceClaimableDay();
+      attEntry.onclick = () => this.showAttendancePanel();
+    }
+  }
+  // Stage 13 — 몬스터 도감 1A. 퀘스트 패널의 `도감` 탭 본문만 교체한다(새 내비 탭 없음).
+  // 등재(카운터·토스트)는 전투 승리부(winBattle), 표시는 기존 승인 카드/색 토큰 재사용.
+  // 1B(완성 판정·claimedCodex·받기/보상)는 이 단계에 없다.
+  showCodexPanel(tabs: string): void {
+    if (!this.codexRegion || !codexPage(this.codexRegion)) {
+      const cur = this.currentRegion().id;
+      this.codexRegion = codexPage(cur) ? cur : CODEX_PAGES[0].regionId;
+    }
+    const regionId = this.codexRegion;
+    const region = regionById(regionId);
+    const counters = this.save.counters;
+    const regionButtons = CODEX_PAGES.map(p => {
+      const pr = codexProgress(counters, p.regionId);
+      const sel = p.regionId === regionId;
+      return `<button type="button" class="tab codex-region${sel ? ' selected' : ''}" data-codex-region="${p.regionId}" aria-pressed="${sel}">` +
+        `<span>${p.shortName}</span><span class="codex-region-count">${pr.registered}/${pr.total}</span></button>`;
+    }).join('');
+    const page = codexProgress(counters, regionId);
+    const cards = codexEntries(regionId).map(e => {
+      const kills = codexKills(counters, e.id);
+      const reg = kills > 0;
+      const cls = `card codex-card${reg ? '' : ' unregistered'}${e.boss ? ' boss' : ''}`;
+      return `<article class="${cls}" data-codex-card="${e.id}" data-registered="${reg ? '1' : '0'}">` +
+        `<span class="codex-no">${e.no}</span>` +
+        `<img class="codex-sprite" src="${bEnemySpriteUrl(e.id)}" data-codex-sprite="${e.id}" alt="" draggable="false">` +
+        (reg ? `<div class="codex-name">${e.def.name}</div><div class="codex-sub">×${kills}</div>`
+             : `<div class="codex-name">???</div><div class="codex-sub">Lv.${e.def.level}</div>`) +
+        `</article>`;
+    }).join('');
+    const body = `<div class="quest-fixed">${tabs}<div class="codex-regions" role="group" aria-label="도감 지역">${regionButtons}</div></div>` +
+      `<div class="quest-list scroll-rail codex-scroll" aria-label="몬스터 도감">` +
+      `<div class="codex-head"><b>${region.name} 도감</b><span class="tag">${page.registered}/${page.total}</span></div>` +
+      `<div class="codex-grid">${cards}</div></div>`;
+    this.showModal('퀘스트', body);
+    const modal = $('modal');
+    modal.classList.add('quest-modal', 'codex-tab');
+    this.detachFooter();
+    this.syncQuestAttendanceEntry();
+    modal.querySelectorAll<HTMLButtonElement>('[data-quest-tab]').forEach(b => {
+      b.onclick = () => { this.questTab = b.dataset.questTab!; this.showQuestPanel(); };
+    });
+    modal.querySelectorAll<HTMLButtonElement>('[data-codex-region]').forEach(b => {
+      b.onclick = () => { this.codexRegion = b.dataset.codexRegion as RegionId; this.showQuestPanel(); };
+    });
+    this.syncMenuScrollRails();
+    // 카드 스프라이트는 그 지역의 기존 적 팩(assets-b/lite-enemies-<region>.js)을 그대로 쓴다.
+    void loadBAssetPack(regionId).then(() => this.fillCodexSprites());
+    this.fillCodexSprites();
+  }
+  fillCodexSprites(): void {
+    document.querySelectorAll<HTMLImageElement>('#modalBody .codex-sprite').forEach(img => {
+      const id = img.dataset.codexSprite;
+      if (!id) return;
+      const data = bAssetData(`enemy:${id}`);
+      if (data && img.getAttribute('src') !== data) img.src = data;
+    });
   }
   claimAllReadyQuests(): void {
     const kinds: Array<'main' | 'sub' | 'explore' | 'daily'> = ['main', 'sub', 'explore', 'daily'];
@@ -7881,6 +7946,8 @@ class GameScene extends Phaser.Scene {
     this.addCounter('kills', defs.length); this.addCounter('dailyKills', defs.length);
     this.addCounter(`kills_${regionId}`, defs.length); // r95 expedition chain
     if (poi.elite || ctx.affixes?.length || (waveIndex >= 0 && DUNGEON_WAVES[waveIndex % DUNGEON_WAVES.length].elite)) { this.addCounter('eliteKills', defs.length); this.addCounter(`elite_${regionId}`, defs.length); }
+    // Stage 13 (도감 1A): 60종 allowlist 처치를 counters['codex_'+id]에 누적(소환수·Lv.100+ 제외).
+    const codexNew = recordCodexKills(this.save.counters, defs.map(d => d.id));
     if (waveIndex < 0 && ctx.kind === 'field') {
       poi.alive = false; poi.sprite.setVisible(false); poi.label.setVisible(false); poi.shadow?.setVisible(false);
       poi.respawnAt = poi.kind === 'boss' ? Infinity : this.time.now + scaleBattleMs(12000, this.effectiveBattleSpeed()); // r86 fast respawn
@@ -7960,6 +8027,8 @@ class GameScene extends Phaser.Scene {
     if (lv.overflowGold > 0) itemText += `<br>MAX 레벨 초과 경험치 → 골드 +${lv.overflowGold.toLocaleString()}`;
     this.endBattleCleanup();
     this.persist(); this.refreshHud();
+    // 도감 첫 등재 토스트는 그 몬스터의 첫 처치 때만 1회(이후 재처치는 조용히 누적).
+    for (const id of codexNew) { const n = codexRegisterNotice(this.save.counters, id); if (n) this.toast(n.text); }
     // victory pose + confetti before the result modal
     this.heroAnimState = ''; this.heroAnim('victory');
     this.burst(this.hero.x, this.hero.y - 70, 0xffd93d, 26, 170, 700);
