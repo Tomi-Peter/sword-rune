@@ -859,3 +859,9 @@
 - 2026-12-30 — v10 UI-002/004/006, QA-010/029/033: [규격 §15](./UI_REDESIGN_EXECUTION_PLAN_20261229.md), [고정 시안](https://raw.githack.com/Tomi-Peter/sword-rune/9fe7af109aa6eb3aad60ccf81c558d462fd0104a/docs/development-plan/references/ui-redesign-v1/review.html), SHA `9fe7af109aa6eb3aad60ccf81c558d462fd0104a`. 직업·전직 탭 폭 305→326px(360px viewport), 세 화면 모달/헤더/body/탭/footer 동일 격자, 직업 독립 스크롤. 9×3=27 시안 브라우저 조합 rect 일치, 외부 overflow 0, hit true, 실제 탭 전환 확인. DESIGN_REVIEW_PENDING, 실게임·실기기·117 회귀 NOT_TESTED. 운영/PR22·25 변경 없음.
 
 - 2026-12-30 — v11 UI-002/004/006, QA-010/029/033: [규격 §16](./UI_REDESIGN_EXECUTION_PLAN_20261229.md), [고정 시안](https://raw.githack.com/Tomi-Peter/sword-rune/93dff117b7fea96c56c02a17e78b89ad02dd02fd/docs/development-plan/references/ui-redesign-v1/review.html), SHA `93dff117b7fea96c56c02a17e78b89ad02dd02fd`. 일괄 분해 92개→12종 집계, 세로 332px/가로 272px, 9해상도 outer/body/list scroll 0·합계92·버튼 hit 확인. 실제 기능/실기기/117회귀 NOT_TESTED, 시안 승인 대기.
+
+### 2026-12-31 — Tomi / ChatGPT: Stage 9.5 오디오 통합 계획 확정 (ART-002)
+
+- [출시 마스터 로드맵](./ROADMAP.md#95-오디오-시스템-통합-art-002-필수) v2.2: 기존 19개 작업에 9.5를 추가하여 총 20개, Stage 5~9 진행/승인 게이트 및 기존 번호 유지. 07 UI 설계, 9.5 엔진 통합, 10~15 이벤트 연결, 16~17 최적화/QA. 기존 ART-002 TODO 및 [오디오 QA](./QA.md#art-002-오디오-통합-필수-검증) 연계.
+- 읽기 전용 감사 기준 Stage 4 `f5d1efda9aa8ef81768e4fbe29cbdea17dc4a929`, 오디오 v1 `f2e313f86e880c57b85990347e9450805ecfdfc5`, P1 `bb0d61e209f3b8f183ac69b457803881b8cd9018`: 신규 오디오 경로 61개/경로 충돌 0, 전체 브랜치 병합 모의 시험 4문서 5충돌 블록, 기존 오디오 메서드 호출 65곳(초기화 포함). 브랜치 통째 병합 금지 및 선별 에셋 도입.
+- 문서 전용 Draft PR #38 갱신. 음원 최종 청취/권리·매핑 승인, 실제 구현/실기기·루프·성능/통합 QA는 NOT_TESTED. Stage 5 사용자 진행 보고/원격 SHA 미확인. 해당 작업 및 기존 PR/게임 코드/운영 브랜치/Production Freeze 미변경. 승인 전 병합·배포 금지.
