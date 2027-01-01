@@ -60,7 +60,7 @@ async def main():
         # battle a canyon normal monster via teleport + auto battle
         checks['battle'] = await page.evaluate("""()=>{
           const s=window.__game.scene;
-          s.battleSpeed=3;
+          s.battleSpeed=2;
           const poi=s.pois.find(p=>p.monsterId==='plateauGoblin');
           s.hero.setPosition(poi.x, poi.y-60); s.moveTarget=null;
           return {poi:[poi.x,poi.y]};}""")

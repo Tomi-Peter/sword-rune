@@ -244,7 +244,7 @@ with sync_playwright() as pw:
               if (s.inBattle) s.endBattleCleanup();
               s.hero.setPosition(780,12250); s.save.x=780; s.save.y=12250;
               s.save.hp=s.stats().maxHp; s.save.mp=s.stats().maxMp;
-              s.autoBattle=true; s.battleSpeed=3; s.save.autoHunt=false;
+              s.autoBattle=true; s.battleSpeed=2; s.save.autoHunt=false;
               const poi=s.pois.find(p=>p.monsterId==='trenchCrab');
               poi.count=2; poi.alive=true; poi.cooldownUntil=0;
               const gold0=s.save.gold, exp0=s.save.exp, lv0=s.save.level;
@@ -286,7 +286,7 @@ with sync_playwright() as pw:
         page.screenshot(timeout=30000,path=str(QA/f'{label}-repeat-end-390x844.png'))
 
     if 'auto' in sections:
-        for speed in (1,3):
+        for speed in (1,2):
             page.evaluate('''([speed]) => { const s=window.__game.scene;
               if (s.inBattle) s.endBattleCleanup();
               document.querySelectorAll('#modal button').forEach(b=>{if(/확인|닫기|받기/.test(b.textContent))b.click();});

@@ -193,7 +193,7 @@ with sync_playwright() as pw:
     page.tap('#battleSpeedBtn'); page.wait_for_timeout(300)
     page.tap('#battleSpeedBtn'); page.wait_for_timeout(300)
     mid=page.evaluate(READ)
-    check('touch speed 1x->3x', before['battleSpeed']==1 and mid['battleSpeed']==3,
+    check('touch speed 1x->1.5x->2x', before['battleSpeed']==1 and mid['battleSpeed']==2,
           f"{before['battleSpeed']}->{mid['battleSpeed']}")
     page.evaluate(START); page.wait_for_timeout(700)
     page.evaluate('window.__game.scene.acting=true; window.__game.scene.foes.forEach(f=>f.atk=0); const s=window.__game.scene; s.save.hp=Math.max(1,s.stats().maxHp*0.4); s.refreshHud()')
