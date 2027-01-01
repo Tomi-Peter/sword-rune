@@ -1,0 +1,98 @@
+{
+ "repo": "Tomi-Peter/sword-rune",
+ "pr": 42,
+ "head_sha": "75c3b06f50a5fe8a9c434658b8f3ff0591dc39cc",
+ "pr_base": "feature/ui-stage4-char-job-skill-20261231",
+ "pr_head": "feature/ui-stage5-remaining-menus-20261231",
+ "github_actions_status": "NOT_RUN",
+ "workflows_registered": [
+  {
+   "id": 471470189,
+   "name": "Sword-Rune QA",
+   "path": ".github/workflows/sword-rune-qa.yml",
+   "state": "active",
+   "triggers": {
+    "pull_request": {
+     "branches": [
+      "develop"
+     ]
+    },
+    "push": {
+     "branches": [
+      "develop",
+      "ci/qa-gate-stage2"
+     ]
+    },
+    "workflow_dispatch": false
+   }
+  },
+  {
+   "id": 472412015,
+   "name": "Sword-Rune Regression Guard",
+   "path": ".github/workflows/sword-rune-regression-guard.yml",
+   "state": "active",
+   "triggers": {
+    "pull_request": {
+     "branches": [
+      "develop"
+     ]
+    },
+    "workflow_dispatch": false
+   }
+  },
+  {
+   "id": 469005070,
+   "name": "pages-build-deployment",
+   "path": "dynamic/pages/pages-build-deployment",
+   "state": "active"
+  }
+ ],
+ "workflow_files_in_branch_tree": [
+  "sword-rune-public-qa.yml (workflow_dispatch, 4 required inputs: source_sha/package_sha/runtime_sha/index_sha256; audits published gh-pages QA identity, not PR build)",
+  "sword-rune-qa.yml",
+  "sword-rune-regression-guard.yml"
+ ],
+ "dispatch_attempts": [
+  {
+   "workflow_id": 471470189,
+   "ref": "feature/ui-stage5-remaining-menus-20261231",
+   "http": 422,
+   "message": "Workflow does not have 'workflow_dispatch' trigger"
+  },
+  {
+   "workflow_id": 472412015,
+   "ref": "feature/ui-stage5-remaining-menus-20261231",
+   "http": 422,
+   "message": "Workflow does not have 'workflow_dispatch' trigger"
+  }
+ ],
+ "public_qa_workflow_by_path": {
+  "api": "GET actions/workflows/sword-rune-public-qa.yml",
+  "http": 404,
+  "meaning": "not registered in Actions on default branch; exists only on feature branch tree"
+ },
+ "runs_for_head_sha": {
+  "total_count": 0
+ },
+ "check_runs_for_head_sha": [
+  {
+   "name": "Supabase Preview",
+   "app": "supabase",
+   "status": "completed",
+   "conclusion": "skipped"
+  }
+ ],
+ "commit_statuses_for_head_sha": {
+  "state": "pending",
+  "total_count": 0,
+  "statuses": []
+ },
+ "gh_pr_checks_42": "Supabase Preview\tskipping\t0\thttps://supabase.com/dashboard/project/dmapbchobhcakdxnilod/branches",
+ "actions_permissions_api": {
+  "http": 403,
+  "message": "Resource not accessible by integration",
+  "meaning": "GitHub App installation token has no repo-actions admin permission; workflow trigger/branch filters cannot be edited by this integration"
+ },
+ "root_cause": "Both PR workflows trigger on pull_request only for base branch 'develop'; PR #42 base is feature/ui-stage4-char-job-skill-20261231 -> neither workflow is scheduled. Neither has workflow_dispatch (API 422). The only workflow_dispatch file exists only on the feature branch (unregistered, 404) and audits published gh-pages identity, not this build.",
+ "conclusion": "No GitHub Actions CI ran for 75c3b06f. Not faked; equivalent CI commands executed locally (see local-ci-summary.json)."
+}
