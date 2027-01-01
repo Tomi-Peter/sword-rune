@@ -142,8 +142,12 @@
   </section>
 
 <div class="sheet" id="dialogue">
-  <h2 id="dlgName"></h2>
+  <div class="dlg-head">
+    <div id="dlgPortrait" aria-hidden="true"><img id="dlgPortraitImg" alt="" draggable="false" /></div>
+    <h2 id="dlgName"></h2>
+  </div>
   <p id="dlgText"></p>
+  <div class="row dlg-choices" id="dlgChoices" hidden></div>
   <div class="row"><button class="bigBtn" id="dlgNext">다음</button></div>
 </div>
 
@@ -153,6 +157,11 @@
 
 <div class="hud" id="toast"></div>
 <div class="hud" id="fpsMeter">60 FPS</div>
+
+<!-- 초반 스토리(SC-001~SC-004) 컷 연출: 스포트라이트 오버레이 · 건너뛰기 · 붉은 위기 비네트 -->
+<div id="koSpot" aria-hidden="true" hidden><div class="hole" id="koHole"></div></div>
+<button id="koSkip" type="button" aria-label="튜토리얼 건너뛰기" hidden>건너뛰기</button>
+<div id="vignette" aria-hidden="true" hidden></div>
 
 <script type="module" src="/src/main.ts"></script>
 
