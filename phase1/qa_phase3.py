@@ -13,7 +13,7 @@ async def battle(page, x, y, shot=None):
     await page.evaluate(f'window.__game.teleport({x},{y})')
     await page.wait_for_function('window.__game.state().inBattle===true', timeout=20000)
     for _ in range(3):
-        if '×3' in await page.evaluate("document.getElementById('battleSpeedBtn').textContent"): break
+        if '×2' in await page.evaluate("document.getElementById('battleSpeedBtn').textContent"): break
         await page.click('#battleSpeedBtn')
     await page.wait_for_timeout(650)
     if shot: await page.screenshot(path=f'{OUT}/{shot}')
@@ -111,7 +111,7 @@ async def main():
         await page.evaluate('window.__game.startDungeon()')
         await page.wait_for_function('window.__game.state().inBattle===true', timeout=20000)
         for _ in range(3):
-            if '×3' in await page.evaluate("document.getElementById('battleSpeedBtn').textContent"): break
+            if '×2' in await page.evaluate("document.getElementById('battleSpeedBtn').textContent"): break
             await page.click('#battleSpeedBtn')
         await page.wait_for_timeout(650)
         await page.screenshot(path=f'{OUT}/p3-13-dungeon-wave1.png')
@@ -120,10 +120,10 @@ async def main():
             checks[f'dungeon_wave{wave}_modal'] = await page.evaluate("document.getElementById('modalTitle').textContent")
             await page.click('#nextWaveBtn')
             await page.wait_for_function('window.__game.state().inBattle===true', timeout=20000)
-            # speed persists across waves in scene state; ensure x3 label
+            # speed persists across waves in scene state; ensure ×2 label
             label = await page.evaluate("document.getElementById('battleSpeedBtn').textContent")
             for _ in range(3):
-                if '×3' in await page.evaluate("document.getElementById('battleSpeedBtn').textContent"): break
+                if '×2' in await page.evaluate("document.getElementById('battleSpeedBtn').textContent"): break
                 await page.click('#battleSpeedBtn')
             await page.wait_for_timeout(1200)
             if wave == 2:

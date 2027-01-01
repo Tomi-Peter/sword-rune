@@ -5,7 +5,7 @@
    (MP ok/short x cooldown ready/running, MP boundary exact/-1).
    Disabled iff MP short OR cooldown running; .noMp / .onCooldown classes
    and .cd remaining-seconds overlay must match; queueSkill guard intact.
-2) 30 repeated battles (auto, speed 3) + auto-hunt at 1x and 3x segments:
+2) 30 repeated battles (auto, speed 2) + auto-hunt at 1x and 2x segments:
    battles complete, no stuck inBattle, console/request errors 0.
 No deploy: serves local dist only.
 """
@@ -154,9 +154,9 @@ with sync_playwright() as pw:
                        " return {disabled: b.disabled, onCooldown: b.classList.contains('onCooldown')}; }")
     check('expiry-reenable', st['disabled'] is False and st['onCooldown'] is False, json.dumps(st))
 
-    # --- 30 repeated battles, auto battle speed 3, weak foes ---
+    # --- 30 repeated battles, auto battle speed 2, weak foes ---
     page.evaluate('''() => { const s = window.__game.scene;
-      s.save.mp = 100; s.autoBattle = true; s.battleSpeed = 3; s.acting = false; }''')
+      s.save.mp = 100; s.autoBattle = true; s.battleSpeed = 2; s.acting = false; }''')
     wins, t0 = 0, time.time()
     for i in range(30):
         page.evaluate('''() => { const s = window.__game.scene;
@@ -171,8 +171,8 @@ with sync_playwright() as pw:
     repeat['battles30'] = {'completed': wins, 'seconds': round(time.time() - t0, 1)}
     check('repeat-30-battles', wins == 30, json.dumps(repeat['battles30']))
 
-    # --- auto-hunt segments 1x and 3x (autoBattle + autoHunt on) ---
-    for speed in (1, 3):
+    # --- auto-hunt segments 1x and 2x (autoBattle + autoHunt on) ---
+    for speed in (1, 2):
         page.evaluate('''(speed) => { const s = window.__game.scene;
           s.save.autoHunt = true; s.autoBattle = true; s.battleSpeed = speed;
           s.save.hp = s.stats().maxHp; s.save.mp = 100;
