@@ -1338,3 +1338,53 @@ body:has(#modal.open.challenge-modal) #toast{left:14px !important;right:auto !im
   .sr-ui #modal.quest-modal.codex-tab #modalBody .codex-card .codex-sprite{height:40px}
   .sr-ui #modal.quest-modal.codex-tab #modalBody .codex-card.boss .codex-sprite{height:48px}
 }
+
+/* ==========================================================================
+   2027-01-02 — 현상금(일일/주간) 전투 구분 UX.
+   - #battleModeBadge: 전투 중 특수 모드일 때만 상단 중앙 고정 (field·비전투 hidden, pointer-events:none).
+   - 도전 창: 진행 중인 일일/주간 버튼(.active) + 대상 구분·예상 보상 미리보기(.bounty-line).
+   승인 토큰·기존 모달 규칙은 그대로 두고 이 기능 전용 규칙만 추가한다.
+   ========================================================================== */
+.sr-ui .battle-mode-badge{position:absolute;top:calc(216px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:1px;max-width:min(320px,calc(100vw - 120px));padding:4px 14px 5px;border:2px solid #eac057;border-radius:14px;background:linear-gradient(180deg,#1c7f78,#0d4747);color:#fff7df;text-align:center;pointer-events:none;box-shadow:0 3px 0 rgba(10,16,34,.55),0 8px 18px rgba(10,16,34,.4);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.sr-ui .battle-mode-badge[hidden]{display:none}
+.sr-ui .battle-mode-badge .bmb-title{display:block;font-size:13px;font-weight:800;line-height:16px;letter-spacing:.02em;color:#ffe08a;white-space:nowrap}
+.sr-ui .battle-mode-badge .bmb-sub{display:block;font-size:10.5px;font-weight:700;line-height:13px;color:#e6fff8;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.sr-ui .battle-mode-badge .bmb-sub[hidden]{display:none}
+/* 일일 현상금: 청록/골드 */
+.sr-ui .battle-mode-badge[data-tone="daily"]{border-color:#eac057;background:linear-gradient(180deg,#1c7f78,#0d4747)}
+.sr-ui .battle-mode-badge[data-tone="daily"] .bmb-title{color:#ffe08a}
+.sr-ui .battle-mode-badge[data-tone="daily"] .bmb-sub{color:#e6fff8}
+/* 주간 현상금: 보라/크림슨 */
+.sr-ui .battle-mode-badge[data-tone="weekly"]{border-color:#e2485a;background:linear-gradient(180deg,#5a2a80,#33123f)}
+.sr-ui .battle-mode-badge[data-tone="weekly"] .bmb-title{color:#ffd9de}
+.sr-ui .battle-mode-badge[data-tone="weekly"] .bmb-sub{color:#f0dcff}
+/* 시련의 탑 */
+.sr-ui .battle-mode-badge[data-tone="tower"]{border-color:#9ec4ff;background:linear-gradient(180deg,#2f568f,#16294c)}
+.sr-ui .battle-mode-badge[data-tone="tower"] .bmb-title{color:#e3f0ff}
+.sr-ui .battle-mode-badge[data-tone="tower"] .bmb-sub{color:#cfe2ff}
+/* 보스 러시 */
+.sr-ui .battle-mode-badge[data-tone="rush"]{border-color:#ffb347;background:linear-gradient(180deg,#8a4a12,#4a2408)}
+.sr-ui .battle-mode-badge[data-tone="rush"] .bmb-title{color:#ffe0a8}
+.sr-ui .battle-mode-badge[data-tone="rush"] .bmb-sub{color:#ffe9c8}
+/* 주간 레이드 */
+.sr-ui .battle-mode-badge[data-tone="raid"]{border-color:#ffb36b;background:linear-gradient(180deg,#7a1f2b,#3a0d14)}
+.sr-ui .battle-mode-badge[data-tone="raid"] .bmb-title{color:#ffd9b8}
+.sr-ui .battle-mode-badge[data-tone="raid"] .bmb-sub{color:#ffe3d1}
+/* 가로: HUD 바닥(89px)과 보스 출현 배너(164px)·전투 토스트(245px) 사이 중앙 */
+@media (orientation:landscape){
+  .sr-ui .battle-mode-badge{top:calc(92px + env(safe-area-inset-top));max-width:min(420px,calc(100vw - 360px));padding:3px 14px 4px}
+}
+/* 도전 창 — 진행 중 현상금 버튼(.active)과 카드 문구 */
+.sr-ui .challenge-modal .btn.active{flex-direction:column;gap:0;color:#fff6da}
+.sr-ui .challenge-modal .btn.active::before{background:linear-gradient(#344b75,#20304f);border-color:#c29c4b;box-shadow:inset 0 0 0 1px #f3d27a}
+.sr-ui .challenge-modal .bounty-live-tag{display:block;font-size:9px;line-height:10px;font-weight:800;color:#ffe08a;white-space:nowrap}
+.sr-ui .challenge-modal .bounty-line{display:block}
+.sr-ui .challenge-modal .bounty-line.live{color:#1d3f6b;font-weight:800}
+.sr-ui .challenge-modal .bounty-live{vertical-align:middle}
+/* 현상금 카드 문구: 세로 기본은 전체 문구(골드/정수), ≤340 세로·가로는 축약 문구(G/룬)+10.5px 로 카드 넘침 방지 */
+.sr-ui .challenge-modal .bounty-line.compact{display:none}
+@media (orientation:landscape),(max-width:340px) and (orientation:portrait){
+  .sr-ui .challenge-modal .bounty-line.full{display:none}
+  .sr-ui .challenge-modal .bounty-line.compact{display:block}
+  .sr-ui .challenge-modal .bounty-line{font-size:10.5px;line-height:12px}
+}

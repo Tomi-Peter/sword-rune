@@ -42,6 +42,7 @@ import {
 } from './worldmap';
 import worldMapArt from './assets/worldmap-fa182837.webp?url';
 import { normalizeBattleSpeed, nextBattleSpeed, scaleBattleMs, battleSpeedFactor, BattleSpeed } from './battleSpeed';
+import { battleModeBadge, battleEntryToast, bountyReward, type BattleCtxKind } from './bountyMode';
 import { AudioManager, type BgmScene, type SfxId } from './audioManager';
 import {
   STORY_MONSTERS, STORY_MONSTER_BY_ID, storyMonsterAssetUrl, storyMonsterTextureKey, StoryMonsterId,
@@ -823,9 +824,11 @@ class GameScene extends Phaser.Scene {
   }
   battlePoi: Poi | null = null;
   dungeonWave = -1; dungeonDiff = 0; dungeonEndless = false;
-  battleCtx: { kind: 'field' | 'tower' | 'rush' | 'bountyDaily' | 'bountyWeekly' | 'raid';
+  battleCtx: { kind: BattleCtxKind;
     floor?: number; monsterId?: string; affixes?: AffixId[]; count?: number;
     rushIdx?: number; startedAt?: number; label?: string } = { kind: 'field' };
+  // 2027-01-02: 실제로 진행 중인 전투의 모드(전환 토스트·배지 정리용). endBattleCleanup 에서 field 로 복귀.
+  battleKindShown: BattleCtxKind = 'field';
   heroDotStacks = 0; heroDefBreak = 0; heroDefBreakTurns = 0; cleanseCdUntil = 0; focusFoe = 0; resetting = false; questMove = false; interactWait = false; petDir = 1; huntSession = { kills: 0, gold: 0, exp: 0 };
   acting = false;
   // QA_FIELD_BATTLE_RENDERING_20261228: active damage-number boxes (R05)
@@ -1219,7 +1222,7 @@ class GameScene extends Phaser.Scene {
     void idbWrite(this.save);
   }
   adoptSave(next: SaveState): void {
-    if ((next.epoch ?? 0) > (this.save.epoch ?? 0)) { this.inBattle = false; this.dungeonWave = -1; this.questMove = false; this.interactWait = false; }
+    if ((next.epoch ?? 0) > (this.save.epoch ?? 0)) { this.inBattle = false; this.dungeonWave = -1; this.questMove = false; this.interactWait = false; this.battleCtx = { kind: 'field' }; this.battleKindShown = 'field'; this.syncBattleModeBadge(null, ''); }
     this.save = next;
     // QA-042: follow the other tab's pending-settlement state so a claim
     // there cannot be presented again here.
@@ -3919,7 +3922,7 @@ class GameScene extends Phaser.Scene {
       this.toast(`입장 불가: ${this.levelGateText(region)}`);
       return;
     }
-    if (this.inBattle) { this.dungeonWave = -1; this.endBattleCleanup(); }
+    if (this.inBattle) { this.dungeonWave = -1; this.endBattleCleanup(); this.battleCtx = { kind: 'field' }; }
     this.battleBgmHold = null;
     this.invalidatePendingResult();
     this.hero.setPosition(region.entrance.x, region.entrance.y);
@@ -4949,8 +4952,22 @@ class GameScene extends Phaser.Scene {
     const rushDesc = rushOk
       ? `신규 보스 5연전 · ${r.cleared ? `이번 주 완주${r.bestMs ? ` · 최고 ${(r.bestMs / 1000).toFixed(1)}초` : ''}` : '이번 주 미완주'}`
       : 'Lv.100 필요';
-    const bountyDesc = b.dailyDone && b.weeklyDone ? '일일 완료 ✓ · 주간 완료 ✓'
-      : `일일 ${b.dailyDone ? '완료 ✓' : '정예 x3'} · 주간 ${b.weeklyDone ? '완료 ✓' : '변종'}`;
+    // 2027-01-02: 진행 중인 현상금 강조 + 대상 구분(정예 ×3 / 보스 변종) + 예상 보상(실제 지급 공식과 동일).
+    const activeBounty = this.inBattle ? this.battleCtx.kind : null;
+    const dailyActive = activeBounty === 'bountyDaily', weeklyActive = activeBounty === 'bountyWeekly';
+    const dailyPlan = this.bountyPlan('daily'), weeklyPlan = this.bountyPlan('weekly');
+    // 좁은 화면(≤340 세로·가로 2열)에서는 같은 수치를 축약 표기(G/룬)로 바꿔 카드 넘침(미세 스크롤)을 막는다.
+    const bountyLine = (kind: 'daily' | 'weekly', done: boolean, active: boolean, gold: number, essence: number) => {
+      if (done) return `<span class="bounty-line">${kind === 'daily' ? '일일' : '주간'} 완료 ✓</span>`;
+      const g = gold.toLocaleString(), e = essence.toLocaleString();
+      return kind === 'daily'
+        ? `<span class="bounty-line full${active ? ' live' : ''}">일일 · 정예 ×3 · 골드 +${g} · 정수 +${e}</span>`
+          + `<span class="bounty-line compact${active ? ' live' : ''}">일일 정예×3 · ${g}G · ${e}룬</span>`
+        : `<span class="bounty-line full${active ? ' live' : ''}">주간 · 변종 보스 · 골드 +${g} · 정수 +${e}</span>`
+          + `<span class="bounty-line compact${active ? ' live' : ''}">주간 변종보스 · ${g}G · ${e}룬</span>`;
+    };
+    const bountyDesc = bountyLine('daily', b.dailyDone, dailyActive, dailyPlan.gold, dailyPlan.essence)
+      + bountyLine('weekly', b.weeklyDone, weeklyActive, weeklyPlan.gold, weeklyPlan.essence);
     const raidDesc = raidOk
       ? `태초신의 그림자 아스텔 Lv.200 · 권장 전투력 520,000+<br>${this.save.raid!.cleared ? '이번 주 클리어 ✓' : '이번 주 미클리어 · 초월신 장비 확정'}`
       : '기존 주간 해금 조건 적용';
@@ -4962,9 +4979,9 @@ class GameScene extends Phaser.Scene {
         + `<button type="button" class="btn" id="towerSweepBtn" ${towerOk && t.best > 10 ? '' : 'disabled'}>소탕</button></div>`),
       card('보스 러시', rushDesc, bossAbyss, rushOk,
         `<button type="button" class="btn" id="rushBtn" ${rushOk ? '' : 'disabled'}>시작</button>`),
-      card('현상금', bountyDesc, bHudIconUrl('nav_quests'), true,
-        `<div class="challenge-actions"><button type="button" class="btn" id="bountyDailyBtn" ${b.dailyDone ? 'disabled' : ''}>일일</button>`
-        + `<button type="button" class="btn" id="bountyWeeklyBtn" ${b.weeklyDone ? 'disabled' : ''}>주간</button></div>`),
+      card(`현상금${dailyActive ? ' <span class="tag blue bounty-live">일일 진행 중</span>' : weeklyActive ? ' <span class="tag blue bounty-live">주간 진행 중</span>' : ''}`, bountyDesc, bHudIconUrl('nav_quests'), true,
+        `<div class="challenge-actions"><button type="button" class="btn${dailyActive ? ' active' : ''}" id="bountyDailyBtn" ${b.dailyDone ? 'disabled' : ''}${dailyActive ? ' aria-pressed="true"' : ''}>일일${dailyActive ? '<small class="bounty-live-tag">진행 중</small>' : ''}</button>`
+        + `<button type="button" class="btn${weeklyActive ? ' active' : ''}" id="bountyWeeklyBtn" ${b.weeklyDone ? 'disabled' : ''}${weeklyActive ? ' aria-pressed="true"' : ''}>주간${weeklyActive ? '<small class="bounty-live-tag">진행 중</small>' : ''}</button></div>`),
       card('주간 레이드', raidDesc, bossForestEnt, raidOk,
         `<button type="button" class="btn" id="raidBtn" ${raidOk && !this.save.raid!.cleared ? '' : 'disabled'}>도전</button>`),
     ].join('');
@@ -5076,9 +5093,30 @@ class GameScene extends Phaser.Scene {
     this.dungeonWave = -1; this.dungeonEndless = false;
     this.startBattle(this.endgamePoi());
   }
-  startBounty(kind: 'daily' | 'weekly'): void {
-    if (this.battleLocked('현상금')) return;
-    this.syncEndgameResets();
+  // 2027-01-02: 전투 상단 모드 배지 — 특수 모드일 때만 표시하고 field·비전투에서는 완전히 숨긴다.
+  syncBattleModeBadge(ctx: { kind: BattleCtxKind; floor?: number; rushIdx?: number; affixes?: AffixId[]; label?: string } | null, monsterName: string): void {
+    const el = document.getElementById('battleModeBadge');
+    if (!el) return;
+    const info = this.inBattle && ctx ? battleModeBadge(ctx, monsterName) : null;
+    if (!info) {
+      el.hidden = true;
+      el.removeAttribute('data-tone');
+      el.removeAttribute('aria-label');
+      const t = el.querySelector('.bmb-title') as HTMLElement | null, sm = el.querySelector('.bmb-sub') as HTMLElement | null;
+      if (t) t.textContent = '';
+      if (sm) { sm.textContent = ''; sm.hidden = true; }
+      return;
+    }
+    el.dataset.tone = info.tone;
+    const title = el.querySelector('.bmb-title') as HTMLElement | null;
+    const sub = el.querySelector('.bmb-sub') as HTMLElement | null;
+    if (title) title.textContent = info.title;
+    if (sub) { sub.textContent = info.sub; sub.hidden = !info.sub; }
+    el.setAttribute('aria-label', info.sub ? `${info.title} · ${info.sub}` : info.title);
+    el.hidden = false;
+  }
+  // 현상금 대상·보상 — startBounty() 와 도전 창 미리보기가 같은 계산을 쓰도록 단일화한다.
+  bountyPlan(kind: 'daily' | 'weekly'): { monsterId: string; monsterName: string; affixes: AffixId[]; gold: number; essence: number } {
     const unlockedIds = this.unlocked();
     const pool: Record<string, string[]> = {};
     for (const r of REGIONS) {
@@ -5089,11 +5127,19 @@ class GameScene extends Phaser.Scene {
     }
     const key = kind === 'daily' ? this.save.bounty!.dailyKey : this.save.bounty!.weeklyKey;
     const target = bountyTarget(kind, key, unlockedIds, pool);
-    if (!target) { this.toast('현상금 대상이 없다'); return; }
-    const affixes = target.affixes;
+    const def = target ? MONSTERS[target.monsterId] : null;
+    const band = regionById(def?.regionId ?? 'meadow').recommendedLevel;
+    const reward = bountyReward(kind, band);
+    return { monsterId: target?.monsterId ?? '', monsterName: def?.name ?? '', affixes: target?.affixes ?? [], gold: reward.gold, essence: reward.essence };
+  }
+  startBounty(kind: 'daily' | 'weekly'): void {
+    if (this.battleLocked('현상금')) return;
+    this.syncEndgameResets();
+    const plan = this.bountyPlan(kind);
+    if (!plan.monsterId) { this.toast('현상금 대상이 없다'); return; }
     this.hideModal(); this.invalidatePendingResult();
     this.battleCtx = { kind: kind === 'daily' ? 'bountyDaily' : 'bountyWeekly',
-      monsterId: target.monsterId, affixes, count: kind === 'daily' ? 3 : 1,
+      monsterId: plan.monsterId, affixes: plan.affixes, count: kind === 'daily' ? 3 : 1,
       label: kind === 'daily' ? '일일 현상금' : '주간 현상금' };
     this.dungeonWave = -1; this.dungeonEndless = false;
     this.startBattle(this.endgamePoi());
@@ -6612,7 +6658,7 @@ class GameScene extends Phaser.Scene {
     const nextEpoch = (this.save.epoch ?? 0) + 1;
     const nextRevision = this.save.revision + 1;
     this.moveTarget = null; this.questMove = false; this.interactWait = false;
-    this.dungeonWave = -1; this.inBattle = false;
+    this.dungeonWave = -1; this.inBattle = false; this.battleCtx = { kind: 'field' }; this.battleKindShown = 'field'; this.syncBattleModeBadge(null, '');
     this.hero.setPosition(430, 1010);
     this.pet.setPosition(384, 1020);
     try { localStorage.removeItem(LS_KEY); } catch { /* verified below */ }
@@ -7239,6 +7285,8 @@ class GameScene extends Phaser.Scene {
 
   // ---------- battle ----------
   startBattle(poi: Poi): void {
+    // 2027-01-02: 일일↔주간 현상금 전환 안내용 — 정리 전에 직전 전투 모드를 잡아 둔다.
+    const prevBattleKind: BattleCtxKind | null = this.inBattle ? this.battleKindShown : null;
     if (this.inBattle) this.endBattleCleanup(); // 전투 중 도전/던전/현상금 진입 시 기존 전투 정리 후 새 전투 시작
     if (this.pendingResult) this.toast('이전 전투 보상은 이미 지급됨');
     this.invalidatePendingResult();
@@ -7301,6 +7349,8 @@ class GameScene extends Phaser.Scene {
     this.heroDotStacks = 0; this.heroDefBreak = 0; this.heroDefBreakTurns = 0;
     this.inBattle = true; this.battlePoi = poi; this.battleId++;
     this.battleIsBoss = !!def.boss;
+    this.battleKindShown = ctx.kind;
+    this.syncBattleModeBadge(ctx, def.name);
     this.battleBgmHold = null;
     this.updateAudioScene();
     this.applyBattlePacing(); this.syncBattleSpeedHud();
@@ -7347,7 +7397,10 @@ class GameScene extends Phaser.Scene {
     this.cameras.main.zoomTo(battleZoom, 450);
     this.cameras.main.setFollowOffset(0, landscape ? 30 : -18);
     if (def.boss) audio.playSfx('boss_appear');
-    if (!def.boss) this.toast(ctx.label ? `${ctx.label} · ${def.name}` : this.dungeonEndless && wave ? `무한 심연 ${floor}층 · ${def.name}` : wave ? wave.label : `${poi.elite ? '정예 ' : ''}${def.name} 무리와 전투!`);
+    // 2027-01-02: 특수 모드(bountyDaily/bountyWeekly/tower/rush/raid)는 보스여도 진입 토스트를 1회 반드시 띄운다.
+    const entryToast = battleEntryToast({ kind: ctx.kind, label: ctx.label, monsterName: def.name, prevKind: prevBattleKind });
+    if (entryToast) this.toast(entryToast);
+    else if (!def.boss) this.toast(ctx.label ? `${ctx.label} · ${def.name}` : this.dungeonEndless && wave ? `무한 심연 ${floor}층 · ${def.name}` : wave ? wave.label : `${poi.elite ? '정예 ' : ''}${def.name} 무리와 전투!`);
     const n = ctx.count ?? wave?.count ?? poi.count ?? 1;
     this.foes = [];
     this.damageBoxes = [];
@@ -8260,6 +8313,8 @@ class GameScene extends Phaser.Scene {
     this.fadedDecor = [];
     this.heroBar?.clear();
     this.foes = []; this.inBattle = false; this.acting = false; this.battleIsBoss = false;
+    this.battleKindShown = 'field';
+    this.syncBattleModeBadge(null, '');
     this.refreshFollowers(); // QA-034: field sprites rebuilt once from saved party
     this.pet.setVisible(this.petVisible());
     document.body.classList.remove('in-battle');
@@ -8370,13 +8425,13 @@ class GameScene extends Phaser.Scene {
     } else if (ctx.kind === 'bountyDaily') {
       this.save.bounty!.dailyDone = true;
       const band = regionById(regionId).recommendedLevel;
-      const g = 30000 + band * 1000, e = 200 + band * 5;
+      const { gold: g, essence: e } = bountyReward('daily', band);
       this.save.gold += g; this.save.essence += e;
       itemText += `<br>일일 현상금 보상 골드 +${g.toLocaleString()} · 정수 +${e}`;
     } else if (ctx.kind === 'bountyWeekly') {
       this.save.bounty!.weeklyDone = true;
       const band = regionById(regionId).recommendedLevel;
-      const g = 300000 + band * 5000, e = 3000 + band * 50;
+      const { gold: g, essence: e } = bountyReward('weekly', band);
       this.save.gold += g; this.save.essence += e;
       itemText += `<br>주간 현상금 보상 골드 +${g.toLocaleString()} · 정수 +${e}`;
       if (band >= 180) grantT6();

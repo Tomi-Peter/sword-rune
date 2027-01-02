@@ -87,6 +87,8 @@
 
   <button type="button" class="mini-map" id="minimapWrap" aria-label="지도 열기"><canvas id="minimap" width="376" height="376" aria-hidden="true"></canvas></button>
   <button type="button" class="region" id="regionLabel" aria-label="지역 정보 · 지도 열기">새벽 마을</button>
+  <!-- 2027-01-02: 전투 중 특수 모드(일일/주간 현상금·시련의 탑·보스 러시·주간 레이드) 상단 고정 배지. field·비전투에서는 hidden. -->
+  <div id="battleModeBadge" class="battle-mode-badge" role="status" aria-live="polite" hidden><span class="bmb-title"></span><span class="bmb-sub" hidden></span></div>
 
   <div class="quick-left" id="quickLeft">
     <button type="button" class="round navy hud-auto" id="autoHuntHud" aria-pressed="false" aria-label="자동사냥 OFF">
