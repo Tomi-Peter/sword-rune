@@ -37,7 +37,10 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   REGION_DROPS, ADVANCE_LEVEL, ADVANCE_GOLD, SECOND_ADVANCE_LEVEL, SECOND_ADVANCE_GOLD, AWAKEN_LEVEL, TRUE_AWAKEN_LEVEL,
   MAX_SKILL_LEVEL, MAX_EQUIP_ACTIVE, MAX_EQUIP_PASSIVE, QUEST_TEXT, HUNT_GOAL, LIGHTHOUSE_EXP,
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, regionById, regionAtY,
-  QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
+  QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange, SkillDef, TEMPLE_RAID_ALTAR_OFFSET } from './data';
+import { advancementStageOf, heroAdvArtKey, heroBaseArtKey, resolveHeroArtKey, type AdvancementStage } from './hero-art';
+import { skillVfxFor, type SkillVfxSpec } from './skill-vfx';
+import { bossPatternStyle, type BossPatternStyle } from './boss-patterns';
 import { isNewerSave, pickNewestSave } from './save';
 import { salePrice, sellNeedsConfirm, sellConfirmDanger, dismantleGoldCost, potionPurchaseBlock } from './sell';
 import {
@@ -83,7 +86,8 @@ import titleLogoApproved from './assets/title-logo-approved.webp?url';
 // entry gate does not wait for the core (bag) pack.
 import navCharacterApproved from './assets/nav-character-approved.webp?url';
 // Stage 4: approved promotion art 8종 (468b2222 docs/development-plan/references/ui-redesign-v1/promotion-art/*.webp)
-// — git blob SHA 원문 그대로(재제작·재해석 없음). 전직 1차/2차 카드에만 사용한다.
+// — git blob SHA 원문 그대로(재제작·재해석 없음). 전직 1차/2차 카드 + Stage 21 batch2부터
+// 필드·전투·HUD 초상화(전직 단계 반영)에도 같은 승인 원화를 재사용한다.
 import promoKnight1 from './assets/promotion-art/knight-stage1.webp?url';
 import promoKnight2 from './assets/promotion-art/knight-stage2.webp?url';
 import promoMage1 from './assets/promotion-art/mage-stage1.webp?url';
@@ -96,6 +100,23 @@ const PROMO_ART: Record<ClassId, [string, string]> = {
   swordsman: [promoKnight1, promoKnight2], mage: [promoMage1, promoMage2],
   guardian: [promoGuardian1, promoGuardian2], archer: [promoArcher1, promoArcher2],
 };
+// Stage 21 batch2 [21-3]: advancement texture keys → approved promotion art URL.
+// Base hero art uses the existing hero-*-f originals; 1차/2차 전직은 -adv1/-adv2 키로
+// 같은 승인 원화를 Phaser 텍스처로 적재해 필드·전투 외형과 HUD 초상화에 반영한다.
+const HERO_ART_URL: Record<string, string> = {
+  'hero-knight': heroKnight, 'hero-mage': heroMage, 'hero-guardian': heroGuardian, 'hero-archer': heroArcher,
+  'hero-knight-adv1': promoKnight1, 'hero-knight-adv2': promoKnight2,
+  'hero-mage-adv1': promoMage1, 'hero-mage-adv2': promoMage2,
+  'hero-guardian-adv1': promoGuardian1, 'hero-guardian-adv2': promoGuardian2,
+  'hero-archer-adv1': promoArcher1, 'hero-archer-adv2': promoArcher2,
+};
+const BASE_PORTRAITS: Record<ClassId, string> = {
+  swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher,
+};
+/** Approved HUD/job-card portrait for a class + advancement stage. */
+function heroPortraitUrlFor(classId: ClassId, stage: AdvancementStage): string {
+  return stage === 0 ? BASE_PORTRAITS[classId] : (PROMO_ART[classId][stage - 1] ?? BASE_PORTRAITS[classId]);
+}
 // Approved 468b2222 preview.js atMap: skill-atlas/atlas.webp (동일 SHA 이미지) 좌표(%) 10종.
 const DESIGN_ATLAS: Record<string, [number, number]> = {
   heavy: [50, 100], whirl: [100, 0], p_blade: [25, 0], p_guardstance: [50, 0], p_runeedge: [75, 0],
@@ -714,7 +735,7 @@ const ANIM_FRAMES: Record<AnimState, AnimFrame[]> = {
 const ANIM_RATE: Record<AnimState, number> = {
   idle: 6, walk: 10, run: 14, attack: 12, cast: 10, skill: 12, hit: 12, dodge: 14, victory: 8, defeat: 6,
 };
-const CHAR_KEYS = new Set(['foe-slime','foe-shroom','foe-wolf','foe-goblin','foe-plant','foe-skeleton','boss-ent','boss-golem','boss-abyss','boss-ice-golem','boss-sand-lich', 'hero-knight', 'hero-mage', 'hero-guardian', 'hero-archer', 'hero-knight-m', 'hero-mage-m', 'hero-guardian-m', 'hero-archer-m', 'comp-ria', 'comp-kai',
+const CHAR_KEYS = new Set(['foe-slime','foe-shroom','foe-wolf','foe-goblin','foe-plant','foe-skeleton','boss-ent','boss-golem','boss-abyss','boss-ice-golem','boss-sand-lich', 'hero-knight', 'hero-mage', 'hero-guardian', 'hero-archer', 'hero-knight-adv1', 'hero-knight-adv2', 'hero-mage-adv1', 'hero-mage-adv2', 'hero-guardian-adv1', 'hero-guardian-adv2', 'hero-archer-adv1', 'hero-archer-adv2', 'hero-knight-m', 'hero-mage-m', 'hero-guardian-m', 'hero-archer-m', 'comp-ria', 'comp-kai',
   'npc-girl', 'comp-somi', 'foe-slime-b', 'foe-shroom-b', 'foe-wolf-b', 'foe-goblin-b', 'foe-plant-b', 'foe-skeleton-b',
   'boss-ent-b', 'boss-golem-b', 'boss-lich', 'boss-abyss-b', 'boss-ice-golem-b', 'boss-sand-lich-b', 'foe-ember-spirit', 'foe-spark-imp', 'foe-molten-golem', 'foe-anvil-guardian', 'foe-forge-foreman', 'boss-forge-colossus', 'foe-lightning-spirit', 'foe-lightning-rod-statue', 'foe-storm-falcon', 'foe-gale-titan', 'foe-thunder-drummer', 'boss-eye-of-storm', 'foe-judgement-eye', 'foe-prime-hound', 'foe-rune-statue', 'foe-oath-knight', 'foe-star-priest', 'boss-prime-rune-lord', 'boss-astel-shadow', 'boss-chaos-echo', 'foe-desert-bandit', 'foe-desert-sand-spirit', 'foe-desert-mummy', 'foe-desert-scorpion', 'foe-desert-scarab', 'boss-dune-lich', 'foe-frost-fox', 'foe-blizzard-wisp', 'foe-snow-yeti', 'foe-glacier-bat', 'foe-icicle-golem', 'boss-frost-giant', 'foe-chain-knight', 'foe-bat-swarm', 'foe-abyss-gargoyle', 'foe-shadow-mage', 'foe-abyss-leech', 'foe-gaze-horror', 'boss-abyss-lord', 'foe-canyon-lizard', 'foe-stone-golem', 'foe-rock-harpy', 'foe-canyon-hawk', 'foe-canyon-ibex', 'foe-magma-beetle', 'boss-canyon-titan', 'foe-armor-wraith', 'foe-ghost-butler', 'foe-raven-knight', 'foe-phantom-hound', 'foe-candle-wisp', 'foe-broken-bell', 'foe-dusk-idol', 'boss-ruins-lord', 'foe-zodiac-lion', 'foe-star-wisp', 'foe-sky-griffin', 'foe-meteor-elemental', 'foe-sky-whale', 'foe-crystal-wyvern', 'foe-constellation-keeper', 'foe-crystal-golem', 'foe-moon-hound', 'foe-citadel-knight', 'foe-silver-statue', 'foe-moon-weaver', 'boss-lunar-sovereign', 'foe-coral-beast', 'foe-star-jelly', 'foe-trench-crab', 'foe-star-shark', 'foe-trench-guide', 'boss-trench-nahar', 'boss-star-warden', 'foe-meadow-fox', 'foe-fog-owl', 'foe-dune-jackal', 'foe-snow-hare', 'foe-abyss-moth', 'foe-canyon-goat', 'foe-ruins-cat', 'foe-plateau-deer', 'foe-moon-moth', 'foe-trench-octopus', 'foe-forge-salamander', 'foe-storm-rabbit', 'foe-temple-serpent']);
 
@@ -872,6 +893,13 @@ class GameScene extends Phaser.Scene {
   minimapTimer = 0;
   // Phase 4: animation / vfx / performance
   animReady = new Set<string>();
+  // Stage 21 batch2: tracked battle FX (cleared with 0 leaks on battle end),
+  // advancement art load guards and last-played VFX/Boss-pattern markers (QA).
+  fxObjects = new Set<Phaser.GameObjects.GameObject>();
+  heroArtRequested = new Set<string>();
+  heroArtFailed = new Set<string>();
+  lastSkillVfx: { id: string; kind: string; shape: string; color: number; at: number } | null = null;
+  lastBossPattern: { id: string; kind: string; shape: string; at: number } | null = null;
   charFrac = new Map<string, number>();
   decor: Phaser.GameObjects.Image[] = [];
   butterflies: Phaser.GameObjects.Arc[] = [];
@@ -974,7 +1002,7 @@ class GameScene extends Phaser.Scene {
     performance.mark('sr:preload-start');
     const imgs: Record<string, string> = {
       'bg-field': bgField, 'bg-forest': bgForest, 'bg-desert': bgDesert, 'bg-snow': bgSnow, 'bg-dungeon': bgDungeon, 'bg-canyon': bgCanyon, 'bg-ruins': bgRuins, 'bg-plateau': bgPlateau, 'hero-knight': heroKnight, 'hero-mage': heroMage, 'hero-guardian': heroGuardian,
-      'hero-archer': heroArcher, 'hero-knight-m': heroKnightM, 'hero-mage-m': heroMageM, 'hero-guardian-m': heroGuardianM, 'hero-archer-m': heroArcherM, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
+      'hero-archer': heroArcher, 'hero-knight-adv1': promoKnight1, 'hero-knight-adv2': promoKnight2, 'hero-mage-adv1': promoMage1, 'hero-mage-adv2': promoMage2, 'hero-guardian-adv1': promoGuardian1, 'hero-guardian-adv2': promoGuardian2, 'hero-archer-adv1': promoArcher1, 'hero-archer-adv2': promoArcher2, 'hero-knight-m': heroKnightM, 'hero-mage-m': heroMageM, 'hero-guardian-m': heroGuardianM, 'hero-archer-m': heroArcherM, 'comp-ria': compRia, 'comp-kai': compKai, 'npc-girl': npcGirl, 'comp-somi': compSomi,
       'foe-slime': foeSlime, 'foe-slime-b': foeSlimeB, 'foe-shroom': foeShroom, 'foe-shroom-b': foeShroomB, 'foe-wolf': foeWolf, 'foe-wolf-b': foeWolfB, 'boss-ent': bossEnt, 'boss-ent-b': bossEntB,
       'foe-goblin': foeGoblin, 'foe-goblin-b': foeGoblinB, 'foe-plant': foePlant, 'foe-plant-b': foePlantB, 'foe-skeleton': foeSkeleton, 'foe-skeleton-b': foeSkeletonB,
       'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich': bossSandLich, 'boss-sand-lich-b': bossSandLichB, 'foe-ember-spirit': FoeEmberSpirit, 'foe-spark-imp': FoeSparkImp, 'foe-molten-golem': FoeMoltenGolem, 'foe-anvil-guardian': FoeAnvilGuardian, 'foe-forge-foreman': FoeForgeForeman, 'boss-forge-colossus': BossForgeColossus, 'foe-lightning-spirit': FoeLightningSpirit, 'foe-lightning-rod-statue': FoeLightningRodStatue, 'foe-storm-falcon': FoeStormFalcon, 'foe-gale-titan': FoeGaleTitan, 'foe-thunder-drummer': FoeThunderDrummer, 'boss-eye-of-storm': BossEyeOfStorm, 'foe-judgement-eye': FoeJudgementEye, 'foe-prime-hound': FoePrimeHound, 'foe-rune-statue': FoeRuneStatue, 'foe-oath-knight': FoeOathKnight, 'foe-star-priest': FoeStarPriest, 'boss-prime-rune-lord': BossPrimeRuneLord, 'boss-astel-shadow': BossAstelShadow, 'boss-chaos-echo': BossChaosEcho, 'foe-desert-bandit': FoeDesertBandit, 'foe-desert-sand-spirit': FoeDesertSandSpirit, 'foe-desert-mummy': FoeDesertMummy, 'foe-desert-scorpion': FoeDesertScorpion, 'foe-desert-scarab': FoeDesertScarab, 'boss-dune-lich': BossDuneLich, 'foe-frost-fox': FoeFrostFox, 'foe-blizzard-wisp': FoeBlizzardWisp, 'foe-snow-yeti': FoeSnowYeti, 'foe-glacier-bat': FoeGlacierBat, 'foe-icicle-golem': FoeIcicleGolem, 'boss-frost-giant': BossFrostGiant, 'foe-chain-knight': FoeChainKnight, 'foe-bat-swarm': FoeBatSwarm, 'foe-abyss-gargoyle': FoeAbyssGargoyle, 'foe-shadow-mage': FoeShadowMage, 'foe-abyss-leech': FoeAbyssLeech, 'foe-gaze-horror': FoeGazeHorror, 'boss-abyss-lord': BossAbyssLord, 'foe-canyon-lizard': FoeCanyonLizard, 'foe-stone-golem': FoeStoneGolem, 'foe-rock-harpy': FoeRockHarpy, 'foe-canyon-hawk': FoeCanyonHawk, 'foe-canyon-ibex': FoeCanyonIbex, 'foe-magma-beetle': FoeMagmaBeetle, 'boss-canyon-titan': BossCanyonTitan, 'foe-armor-wraith': FoeArmorWraith, 'foe-ghost-butler': FoeGhostButler, 'foe-raven-knight': FoeRavenKnight, 'foe-phantom-hound': FoePhantomHound, 'foe-candle-wisp': FoeCandleWisp, 'foe-broken-bell': FoeBrokenBell, 'foe-dusk-idol': FoeDuskIdol, 'boss-ruins-lord': BossRuinsLord, 'foe-zodiac-lion': FoeZodiacLion, 'foe-star-wisp': FoeStarWisp, 'foe-sky-griffin': FoeSkyGriffin, 'foe-meteor-elemental': FoeMeteorElemental, 'foe-sky-whale': FoeSkyWhale, 'foe-crystal-wyvern': FoeCrystalWyvern, 'foe-constellation-keeper': FoeConstellationKeeper, 'foe-crystal-golem': FoeCrystalGolem, 'foe-moon-hound': FoeMoonHound, 'foe-citadel-knight': FoeCitadelKnight, 'foe-silver-statue': FoeSilverStatue, 'foe-moon-weaver': FoeMoonWeaver, 'boss-lunar-sovereign': BossLunarSovereign, 'foe-coral-beast': FoeCoralBeast, 'foe-star-jelly': FoeStarJelly, 'foe-trench-crab': FoeTrenchCrab, 'foe-star-shark': FoeStarShark, 'foe-trench-guide': FoeTrenchGuide, 'boss-trench-nahar': BossTrenchNahar, 'boss-star-warden': BossStarWarden, 'foe-meadow-fox': FoeMeadowFox, 'foe-fog-owl': FoeFogOwl, 'foe-dune-jackal': FoeDuneJackal, 'foe-snow-hare': FoeSnowHare, 'foe-abyss-moth': FoeAbyssMoth, 'foe-canyon-goat': FoeCanyonGoat, 'foe-ruins-cat': FoeRuinsCat, 'foe-plateau-deer': FoePlateauDeer, 'foe-moon-moth': FoeMoonMoth, 'foe-trench-octopus': FoeTrenchOctopus, 'foe-forge-salamander': FoeForgeSalamander, 'foe-storm-rabbit': FoeStormRabbit, 'foe-temple-serpent': FoeTempleSerpent,
@@ -1007,6 +1035,9 @@ class GameScene extends Phaser.Scene {
     const heroKey: Record<string, string> = { swordsman: 'hero-knight', mage: 'hero-mage',
       guardian: 'hero-guardian', archer: 'hero-archer' };
     critical.add(heroKey[this.save.classId] ?? 'hero-knight');
+    // Stage 21 batch2 [21-3]: current advancement art blocks title ready too
+    // (one ~80KB original) so the field never flashes the base look on entry.
+    critical.add(heroAdvArtKey(this.save.classId, this.heroAdvStage()));
     critical.add('obj-lighthouse');
     for (const [k, url] of Object.entries(imgs)) {
       if (critical.has(k) || k === 'comp-somi') {
@@ -1830,17 +1861,17 @@ class GameScene extends Phaser.Scene {
     const n = Math.max(2, Math.round(count * this.particleScale()));
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, d = speed * (0.35 + Math.random() * 0.85);
-      const c = this.add.circle(x, y, 2 + Math.random() * 3.5, color, 0.95).setDepth(5950);
+      const c = this.fxTrack(this.add.circle(x, y, 2 + Math.random() * 3.5, color, 0.95).setDepth(5950));
       this.tweens.add({ targets: c, x: x + Math.cos(a) * d, y: y + Math.sin(a) * d * 0.7 + 26,
         alpha: 0, scale: 0.3, duration: life * (0.7 + Math.random() * 0.6),
-        ease: 'Quad.easeOut', onComplete: () => c.destroy() });
+        ease: 'Quad.easeOut', onComplete: () => this.fxDrop(c) });
     }
   }
   shockwave(x: number, y: number, color = 0xffe9b0, radius = 64): void {
     if (this.effectiveQuality === 'low') return;
-    const ring = this.add.circle(x, y, 12, color, 0).setStrokeStyle(4, color, 0.9).setDepth(5940);
+    const ring = this.fxTrack(this.add.circle(x, y, 12, color, 0).setStrokeStyle(4, color, 0.9).setDepth(5940));
     this.tweens.add({ targets: ring, scale: radius / 12, alpha: 0, duration: 340,
-      ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
+      ease: 'Quad.easeOut', onComplete: () => this.fxDrop(ring) });
   }
   hitStop(ms: number): void {
     if (this.effectiveQuality === 'low' || ms <= 0) return;
@@ -1858,13 +1889,13 @@ class GameScene extends Phaser.Scene {
     this.cameras.main.shake(duration, intensity * (this.effectiveQuality === 'low' ? 0.5 : 1));
   }
   projectile(x1: number, y1: number, x2: number, y2: number, color: number): Promise<void> {
-    const orb = this.add.circle(x1, y1, 9, color, 0.95).setDepth(5960);
-    const glow = this.add.circle(x1, y1, 17, color, 0.3).setDepth(5959);
+    const orb = this.fxTrack(this.add.circle(x1, y1, 9, color, 0.95).setDepth(5960));
+    const glow = this.fxTrack(this.add.circle(x1, y1, 17, color, 0.3).setDepth(5959));
     return new Promise(resolve => {
       this.tweens.add({ targets: [orb, glow], x: x2, y: y2, duration: 230,
         ease: 'Quad.easeIn',
         onUpdate: () => { if (this.effectiveQuality === 'high' && Math.random() < 0.7) this.burst(orb.x, orb.y, color, 1, 22, 260); },
-        onComplete: () => { orb.destroy(); glow.destroy(); this.burst(x2, y2, color, 16, 120); resolve(); } });
+        onComplete: () => { this.fxDrop(orb); this.fxDrop(glow); this.burst(x2, y2, color, 16, 120); resolve(); } });
     });
   }
   addObj(key: string, x: number, y: number, h: number, collideR = 0): Phaser.GameObjects.Image {
@@ -2210,7 +2241,8 @@ class GameScene extends Phaser.Scene {
         this.addPoi('gather', 330, y0 + 740, 'obj-rock', 72, `${region.name} 채집`, undefined, 1, { id: `${region.id}_gather`, tint });
         this.addPoi('statue', 1000, y0 + 280, 'prop-statue', 110, `${region.name} 여신상`, undefined, 1, { tint });
         if (region.id === 'temple') {
-          this.addPoi('event', 780, y0 + 430, 'prop-portal', 110, '태초신 제단 (주간 레이드)', undefined, 1, { id: 'raid_altar', tint: 0xffd76a });
+          // Stage 21 batch2 [21-1]: entrance (780,15640)과 160px 분리 — 라벨 겹침 없음.
+          this.addPoi('event', TEMPLE_RAID_ALTAR_OFFSET.x, y0 + TEMPLE_RAID_ALTAR_OFFSET.dy, 'prop-portal', 110, '태초신 제단 (주간 레이드)', undefined, 1, { id: 'raid_altar', tint: 0xffd76a });
         }
       }
     }
@@ -2282,7 +2314,7 @@ class GameScene extends Phaser.Scene {
 
     // ---- hero ----
     const shadow = this.add.ellipse(0, 2, 44, 14, 0x000000, 0.3);
-    this.heroSprite = this.makeChar(this.classDef().sprite, 0, 0, 70);
+    this.heroSprite = this.makeChar(this.heroArtKey(), 0, 0, 70);
     const name = new NamePlate(this, 0, 6, '토미');
     this.heroName = name;
     this.heroBar = this.add.graphics();
@@ -2468,6 +2500,12 @@ class GameScene extends Phaser.Scene {
       quality: () => this.effectiveQuality,
       heroAnim: () => this.heroSprite.anims.currentAnim?.key ?? '',
       animCount: () => this.animReady.size,
+      heroArt: () => ({
+        stage: this.heroAdvStage(), desired: this.heroDesiredArtKey(), key: this.heroSprite.getData('charKey'),
+        portraitSrc: (document.getElementById('portrait') as HTMLImageElement | null)?.src ?? '',
+        failed: [...this.heroArtFailed], pending: [...this.heroArtRequested],
+      }),
+      fx: () => ({ active: this.fxObjects.size, lastSkillVfx: this.lastSkillVfx, lastBossPattern: this.lastBossPattern }),
       online: () => ({ mode: this.online.adapter.kind, account: this.online.account,
         snapshot: this.online.snapshot, remotes: this.remoteSprites.size }),
       onlineSend: (cmd: never) => this.online.send(cmd),
@@ -2524,21 +2562,54 @@ class GameScene extends Phaser.Scene {
     };
   }
 
+  // ---------- Stage 21 batch2 [21-3]: advancement appearance ----------
+  heroAdvStage(): AdvancementStage {
+    return advancementStageOf(this.save.classId, this.save);
+  }
+  heroDesiredArtKey(): string {
+    return heroAdvArtKey(this.save.classId, this.heroAdvStage());
+  }
+  /** Field/battle texture key; missing advancement art falls back to base hero. */
+  heroArtKey(): string {
+    return resolveHeroArtKey(this.save.classId, this.heroAdvStage(),
+      (k) => this.textures.exists(k) && !this.heroArtFailed.has(k));
+  }
+  /** HUD / party / ATB portrait URL for the current class + advancement stage. */
+  heroPortraitUrl(classId: ClassId = this.save.classId, stage: AdvancementStage = this.heroAdvStage()): string {
+    return heroPortraitUrlFor(classId, stage);
+  }
+  // Loads a missing hero or advancement texture through the serialized queue.
+  // A failed load is remembered and permanently falls back to the base hero
+  // original (never a blank hero, never a retry loop).
+  ensureHeroArtLoaded(key: string): void {
+    if (this.textures.exists(key) || this.heroArtRequested.has(key) || this.heroArtFailed.has(key)) return;
+    const url = HERO_ART_URL[key];
+    if (!url) { this.heroArtFailed.add(key); return; }
+    this.heroArtRequested.add(key);
+    void this.loadTexturesQueued([[key, url]], true).then(() => {
+      this.heroArtRequested.delete(key);
+      if (!this.textures.exists(key)) { this.heroArtFailed.add(key); return; }
+      this.heroArtFailed.delete(key);
+      if (this.heroDesiredArtKey() === key && this.heroSprite) this.refreshClassVisual();
+    });
+  }
   refreshClassVisual(): void {
-    const sprite = this.classDef().sprite;
-    if (this.heroSprite.getData('charKey') !== sprite) {
+    const want = this.heroDesiredArtKey();
+    if (!this.textures.exists(want)) this.ensureHeroArtLoaded(want);
+    const sprite = this.heroArtKey();
+    if (this.heroSprite.getData('charKey') !== sprite && this.textures.exists(sprite)) {
       this.ensureAnims(sprite, ['idle']);
-      this.heroSprite.setData('charKey', sprite);
-      this.heroSprite.setTexture(`${sprite}-idle-f0`);
-      this.fitChar(this.heroSprite, 70);
-      this.heroAnimState = '';
-      this.heroAnim(this.inBattle ? 'idle' : 'idle');
-      this.burst(this.hero.x, this.hero.y - 50, 0x7ae8ff, 18, 110);
+      if (this.textures.exists(`${sprite}-idle-f0`)) {
+        this.heroSprite.setData('charKey', sprite);
+        this.heroSprite.setTexture(`${sprite}-idle-f0`);
+        this.fitChar(this.heroSprite, 70);
+        this.heroSprite.setAlpha(1);
+        this.heroAnimState = '';
+        this.heroAnim(this.inBattle ? 'idle' : 'idle');
+        this.burst(this.hero.x, this.hero.y - 50, 0x7ae8ff, 18, 110);
+      }
     }
-    const portraits: Record<ClassId, string> = {
-      swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher,
-    };
-    ($('portrait') as HTMLImageElement).src = portraits[this.save.classId];
+    ($('portrait') as HTMLImageElement).src = this.heroPortraitUrl();
     $('heroName').textContent = `토미 · ${this.className()}`;
     this.fitHeroName();
   }
@@ -5484,13 +5555,14 @@ class GameScene extends Phaser.Scene {
       b.classList.toggle('active', (b as HTMLElement).dataset.nav === nav));
   }
   // Stage 4 — 승인 468b2222 캐릭터·직업·전직·스킬(character-modal · jobs-modal · skill-modal).
-  // 기존 기능·데이터·로직(장비 상세, 직업 전환·전직, 스킬 강화·초기화·추천 빌드)은 그대로 두고
+  // 기존 기능·데이터·로직(장비 상세, 직업 전환·전직, 스킬 강화·초기화, 내부 프리셋 계산·적용)은 그대로 두고
   // 표시 DOM/CSS 만 승인 시안 구조로 복원한다. 특화 메뉴·특화 보너스·자동빌드 중복 버튼·
   // 캐릭터 성장/자동사냥 4행은 2026-12-29 확정에 따라 제거(세이브 필드는 호환용으로 유지).
+  // Stage 21-5(2027-01-02 STAGE21-DESIGN-HANDOFF): 스킬 탭 [추천 스킬 빌드] 진입 버튼·팝업 UI 제거.
+  // 내부 프리셋 데이터(BUILD_PRESETS·buildPreset 필드·presetPlan/applyBuildPreset)는 세이브 호환용으로 유지.
   heroJobStage: number | null = null;
   heroTreeNodes: Array<{ id: string; lv: number; row: number; col: number; prereqIds: string[] }> = [];
   heroSelInfo: { name: string; kind: string; prereqs: Array<{ id: string; name: string; lv: number }>; unlockLevel?: number } | null = null;
-  heroBuildPick: BuildPresetId | null = null;
   showHeroPanel(): void {
     this.setNavActive('hero');
     this.hideItemSheet();
@@ -5578,9 +5650,8 @@ class GameScene extends Phaser.Scene {
     const expNeed = expMax ? 0 : expForLevel(this.save.level);
     const expPct = expNeed ? Math.min(100, this.save.exp / expNeed * 100) : 100;
     const expText = expMax ? 'MAX' : `${fmtNum(this.save.exp)}/${fmtNum(expNeed)}`;
-    const portraits: Record<ClassId, string> = {
-      swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher,
-    };
+    // Stage 21 batch2 [21-3]: 전신 아트도 전직 단계에 맞춘 승인 원화를 사용한다.
+    const heroFullArt = this.heroPortraitUrl();
     const slotOrder: SlotId[] = ['helmet', 'weapon', 'boots', 'necklace', 'armor', 'ring'];
     const doll = (slot: SlotId) => {
       const inst = this.itemByUid(this.save.equipped[slot]);
@@ -5605,7 +5676,7 @@ class GameScene extends Phaser.Scene {
     return `<section class="card paperdoll">
         <div class="doll-layout">
           <div class="doll-side">${slotOrder.slice(0, 3).map(doll).join('')}</div>
-          <div class="doll-hero"><img class="full-hero" src="${portraits[this.save.classId]}" alt="토미 전신"></div>
+          <div class="doll-hero"><img class="full-hero" src="${heroFullArt}" alt="토미 전신"></div>
           <div class="doll-side">${slotOrder.slice(3).map(doll).join('')}</div>
         </div></section>
       <section class="card character-summary">
@@ -5625,8 +5696,8 @@ class GameScene extends Phaser.Scene {
     });
   }
   // ② 직업·전직 — 승인 jobs: job-picker(4직업) + jobs-v2(기본/1차/2차 승인 전직 아트) + job-summary
-  // / foot = [직업 변경][1차·2차 전직]. 특화 메뉴·자동빌드 중복 버튼은 2026-12-29 확정에 따라 제거
-  // (자동빌드는 스킬 탭 [추천 스킬 빌드]로 통합).
+  // / foot = [직업 변경][1차·2차 전직]. 특화 메뉴·자동빌드 중복 버튼은 2026-12-29 확정에 따라 제거.
+  // 스킬 탭 [추천 스킬 빌드] 진입 UI도 2027-01-02 Stage 21-5 확정에 따라 제거(내부 프리셋 데이터만 유지).
   heroJobsHtml(): { body: string; foot: string } {
     const s = this.stats();
     const selId = this.classPreview ?? this.save.classId;
@@ -5748,7 +5819,8 @@ class GameScene extends Phaser.Scene {
       document.getElementById('confirmNo')!.onclick = () => this.showHeroPanel();
     };
   }
-  // ③ 스킬 — 승인 skill-modal: 통합 트리(30노드: 액티브 8·패시브 17·각성 5) + skill-info + foot 3버튼 + 헤더 SP 교환.
+  // ③ 스킬 — 승인 skill-modal: 통합 트리(30노드: 액티브 8·패시브 17·각성 5) + skill-info + foot [초기화][강화] + 헤더 SP 교환.
+  // (2027-01-02 21-5: [추천 스킬 빌드] 진입 제거 — foot 2버튼.)
   heroSkillsHtml(pts: { available: number; total: number }): { body: string; foot: string } {
     const actives = SKILLS.filter(k => k.classId === this.save.classId);
     const passives = PASSIVES.filter(k => k.classId === this.save.classId);
@@ -5851,7 +5923,7 @@ class GameScene extends Phaser.Scene {
     const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
       : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
       : pts.available < cost ? 'SP가 부족해요' : '강화';
-    const foot = `<button type="button" class="btn" id="skillPresetEntry">추천 스킬 빌드</button><button type="button" class="btn" id="skillReset">초기화</button><button type="button" class="btn primary" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>`;
+    const foot = `<button type="button" class="btn" id="skillReset">초기화</button><button type="button" class="btn primary" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>`;
     return { body, foot };
   }
   // 승인 nodeArt: 468b2222 preview.js atMap(10종)은 승인 스킬 아틀라스(동일 SHA 이미지) 좌표,
@@ -5872,8 +5944,6 @@ class GameScene extends Phaser.Scene {
     });
     const skillReset = document.getElementById('skillReset');
     if (skillReset) skillReset.onclick = () => this.resetSkills();
-    const preset = document.getElementById('skillPresetEntry');
-    if (preset) preset.onclick = () => this.showBuildPopup();
     const prereqTrigger = document.getElementById('prereqTrigger');
     if (prereqTrigger) prereqTrigger.onclick = () => this.showPrereqPopup();
     document.querySelectorAll('[data-invest]').forEach(b => {
@@ -5952,53 +6022,6 @@ class GameScene extends Phaser.Scene {
     sheet.classList.add('open');
     this.bagPopup = null;
     sheet.onclick = (e) => { if (e.target === sheet) this.hideItemSheet(); };
-  }
-  // 승인 buildPicker(): 추천 스킬 빌드(.pop.build-pop) — 3빌드 카드 + 실제 presetPlan SP/변경 요약.
-  showBuildPopup(): void {
-    const pts = this.skillPoints();
-    const ids = Object.keys(BUILD_PRESETS) as BuildPresetId[];
-    const actives = SKILLS.filter(k => k.classId === this.save.classId);
-    const icons: Record<BuildPresetId, string> = {
-      single: bBagIconUrl('weapon_ice_sword'), aoe: this.skillIconPng('active', 0, actives[0]?.id ?? ''),
-      survival: bBagIconUrl('armor_cobalt_plate'),
-    };
-    const skillName = (id: string) => SKILLS.find(k => k.id === id)?.name ?? PASSIVES.find(k => k.id === id)?.name ?? id;
-    const paint = () => {
-      const picked = this.heroBuildPick && ids.includes(this.heroBuildPick) ? this.heroBuildPick : null;
-      const plan = picked ? this.presetPlan(picked) : null;
-      const options = ids.map(id => `<button type="button" class="build-option${picked === id ? ' selected' : ''}" data-build-pick="${id}" aria-pressed="${picked === id}"><img src="${icons[id]}" alt="" draggable="false"><span><b>${BUILD_PRESETS[id].name}</b><small>${BUILD_PRESETS[id].desc}</small></span>${picked === id ? '<span class="selected-tick">✓</span>' : ''}</button>`).join('');
-      const summary = plan ? `<div class="build-summary card">
-          <div class="row spread"><b>SP 소모</b><b class="sp-value">${plan.spCost} / ${pts.available}</b></div>
-          <div class="small">보유 SP ${pts.available} → ${Math.max(0, pts.available - plan.spCost)}</div>
-          <div class="build-change-list">${plan.changes.length ? plan.changes.map(c => `<div class="row spread"><span>${skillName(c.id)}</span><b>Lv.${c.from} → ${c.to}</b></div>`).join('') : '<div class="small">추가 투자 없음</div>'}</div>
-          <div class="small"><b>장착 액티브</b> · ${plan.equippedActive.map(skillName).join(' · ') || '없음'}<br><b>장착 패시브</b> · ${plan.equippedPassive.map(skillName).join(' · ') || '없음'}</div>
-        </div>` : '<p class="small">카드를 선택하면 예상 SP와 변경 스킬이 표시됩니다.</p>';
-      this.heroSheetOpen(`<section class="pop build-pop" role="dialog" aria-modal="true" aria-label="추천 스킬 빌드">
-        <div class="mhead"><h2>추천 스킬 빌드</h2><button type="button" class="close" id="buildClose" aria-label="닫기"><span>×</span></button></div>
-        <div class="pop-body">
-          <div class="row spread"><span>빌드 선택</span><b>보유 SP ${pts.available}</b></div>
-          <div class="build-options">${options}</div>
-          ${summary}
-        </div>
-        <div class="foot">
-          <button type="button" class="btn" id="buildCancel">취소</button>
-          <button type="button" class="btn primary" id="buildApply" ${plan && plan.spCost <= pts.available ? '' : 'disabled'}>선택한 빌드 적용</button>
-        </div></section>`);
-      $('buildClose').onclick = () => this.hideItemSheet();
-      $('buildCancel').onclick = () => this.hideItemSheet();
-      document.querySelectorAll('[data-build-pick]').forEach(b => {
-        (b as HTMLButtonElement).onclick = () => { this.heroBuildPick = (b as HTMLElement).dataset.buildPick as BuildPresetId; paint(); };
-      });
-      const apply = document.getElementById('buildApply') as HTMLButtonElement | null;
-      if (apply && !apply.disabled) apply.onclick = () => {
-        const pick = this.heroBuildPick;
-        if (!pick) return;
-        const cur = this.presetPlan(pick);
-        if (cur.spCost > this.skillPoints().available) { this.toast('SP가 부족하다'); return; }
-        this.heroBuildPick = null; this.hideItemSheet(); this.applyBuildPreset(pick);
-      };
-    };
-    paint();
   }
   // 승인 선행 조건 팝업: 선행 스킬별 현재 Lv·충족 여부 + 탭하면 해당 노드로 이동(기존 동작 유지).
   showPrereqPopup(): void {
@@ -6495,7 +6518,7 @@ class GameScene extends Phaser.Scene {
     const deployedCount = COMPANIONS.filter(c => this.save.companions[c.id].recruited && this.save.companions[c.id].deployed).length;
     const sprites: Record<string, string> = { ria: compRia, kai: compKai, somi: compSomi };
     const ordered = [...COMPANIONS].sort((a, b) => a.unlockLevel - b.unlockLevel);
-    const heroPortrait = { swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher }[this.save.classId];
+    const heroPortrait = this.heroPortraitUrl();
     const coin = bHudIconUrl('gold_coin');
     const money = (n: number) => `<span class="money"><img src="${coin}" alt="" draggable="false"><span>${n.toLocaleString()}</span></span>`;
     const person = (src: string, name: string, locked: boolean, off: boolean) =>
@@ -7805,10 +7828,10 @@ class GameScene extends Phaser.Scene {
   sparkle(x: number, y: number, color: number): void {
     const n = Math.max(3, Math.round(16 * this.particleScale()));
     for (let i = 0; i < n; i++) {
-      const c = this.add.circle(x, y, 3 + Math.random() * 3, color, 0.95).setDepth(6000);
+      const c = this.fxTrack(this.add.circle(x, y, 3 + Math.random() * 3, color, 0.95).setDepth(6000));
       this.tweens.add({
         targets: c, x: x + (Math.random() - 0.5) * 150, y: y - 40 - Math.random() * 110,
-        alpha: 0, duration: 800 + Math.random() * 500, onComplete: () => c.destroy(),
+        alpha: 0, duration: 800 + Math.random() * 500, onComplete: () => this.fxDrop(c),
       });
     }
   }
@@ -8242,7 +8265,7 @@ class GameScene extends Phaser.Scene {
       track.appendChild(unit);
       return unit;
     };
-    mkUnit('atb-hero', { swordsman: heroKnight, mage: heroMage, guardian: heroGuardian, archer: heroArcher }[this.save.classId]);
+    mkUnit('atb-hero', this.heroPortraitUrl());
     this.allies.forEach((a, i) => {
       const unit = mkUnit(`atb-ally-${i}`, a.id === 'ria' ? compRia : a.id === 'kai' ? compKai : compSomi);
       (unit.querySelector('.atbIcon') as HTMLElement).style.borderColor = '#7ac7ff';
@@ -8406,15 +8429,926 @@ class GameScene extends Phaser.Scene {
   }
   slashFx(x: number, y: number, color = 0xffe9b0, big = false): void {
     for (let k = 0; k < (big ? 2 : 1); k++) {
-      const arc = this.add.graphics().setDepth(5900);
+      const arc = this.fxTrack(this.add.graphics().setDepth(5900));
       arc.lineStyle(big ? 10 : 7, color, 0.95);
       arc.beginPath(); arc.arc(x, y, (big ? 56 : 42) + k * 16, -0.5 + k * 0.9, 2.1 + k * 0.9, false); arc.strokePath();
       arc.setPosition(x, y); arc.setScale(0.7);
       this.tweens.add({ targets: arc, alpha: 0, scale: 1.45, angle: big ? 26 : 14, duration: 280,
-        ease: 'Quad.easeOut', onComplete: () => arc.destroy() });
+        ease: 'Quad.easeOut', onComplete: () => this.fxDrop(arc) });
     }
     this.burst(x, y, color, big ? 22 : 11, big ? 190 : 130, 420);
     if (big) this.shockwave(x, y, color, 92);
+  }
+  // ---------- Stage 21 batch2 [21-4]: tracked VFX plumbing ----------
+  // Every effect object created for skills / boss patterns is registered here
+  // so endBattleCleanup can destroy it and stop its tweens (0 leaked objects).
+  fxTrack<T extends Phaser.GameObjects.GameObject>(obj: T): T { this.fxObjects.add(obj); return obj; }
+  fxDrop(obj: Phaser.GameObjects.GameObject | null | undefined): void {
+    if (!obj || !this.fxObjects.has(obj)) return;
+    this.fxObjects.delete(obj);
+    (obj as unknown as { destroy: () => void }).destroy();
+  }
+  clearBattleFx(): void {
+    for (const obj of [...this.fxObjects]) {
+      this.fxObjects.delete(obj);
+      this.tweens.killTweensOf(obj as object);
+      try { (obj as unknown as { destroy: () => void }).destroy(); } catch { /* already destroyed */ }
+    }
+    this.fxObjects.clear();
+  }
+  fxWait(ms: number): Promise<void> {
+    return new Promise(resolve => { this.time.delayedCall(Math.max(1, ms), () => resolve()); });
+  }
+  private fxGfx(depth = 5950): Phaser.GameObjects.Graphics { return this.fxTrack(this.add.graphics().setDepth(depth + 16000)); }
+  private fxCircle(x: number, y: number, r: number, color: number, alpha = 1, depth = 5960): Phaser.GameObjects.Arc {
+    return this.fxTrack(this.add.circle(x, y, r, color, alpha).setDepth(depth + 16000));
+  }
+  private fxRing(x: number, y: number, r: number, color: number, thickness = 4, alpha = 0.9, depth = 5940): Phaser.GameObjects.Arc {
+    return this.fxTrack(this.add.circle(x, y, r, color, 0).setStrokeStyle(thickness, color, alpha).setDepth(depth + 16000));
+  }
+  private fxStroke(g: Phaser.GameObjects.Graphics, pts: Array<[number, number]>, close = false): void {
+    if (!pts.length) return;
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    if (close) g.closePath();
+    g.strokePath();
+  }
+  private fxFill(g: Phaser.GameObjects.Graphics, pts: Array<[number, number]>): void {
+    if (pts.length < 3) return;
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.closePath(); g.fillPath();
+  }
+  private fxPoly(cx: number, cy: number, r: number, sides: number, rot = -Math.PI / 2): Array<[number, number]> {
+    const pts: Array<[number, number]> = [];
+    for (let i = 0; i < sides; i++) { const a = rot + (i * Math.PI * 2) / sides; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+    return pts;
+  }
+  private fxStar(g: Phaser.GameObjects.Graphics, x: number, y: number, r: number, points: number, inner = 0.45, rot = -Math.PI / 2): void {
+    const pts: Array<[number, number]> = [];
+    for (let i = 0; i < points * 2; i++) { const a = rot + (Math.PI * i) / points; const rr = i % 2 === 0 ? r : r * inner; pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); }
+    this.fxFill(g, pts);
+  }
+  private fxArrow(g: Phaser.GameObjects.Graphics, x1: number, y1: number, x2: number, y2: number, head = 10): void {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    this.fxStroke(g, [[x1, y1], [x2, y2]]);
+    this.fxFill(g, [[x2, y2], [x2 - Math.cos(a - 0.5) * head, y2 - Math.sin(a - 0.5) * head], [x2 - Math.cos(a + 0.5) * head, y2 - Math.sin(a + 0.5) * head]]);
+  }
+  private fxSparks(x: number, y: number, color: number, count: number, speed: number, life: number,
+                   opts: { angle?: number; spread?: number; gravity?: number; depth?: number; size?: number } = {}): void {
+    const n = Math.max(1, Math.round(count * this.particleScale()));
+    for (let i = 0; i < n; i++) {
+      const a = opts.angle !== undefined ? opts.angle + (Math.random() - 0.5) * (opts.spread ?? 0.6) : Math.random() * Math.PI * 2;
+      const d = speed * (0.35 + Math.random() * 0.8);
+      const c = this.fxCircle(x, y, (opts.size ?? 3) * (0.65 + Math.random() * 0.7), color, 0.95, opts.depth ?? 5955);
+      this.tweens.add({ targets: c, x: x + Math.cos(a) * d, y: y + Math.sin(a) * d + (opts.gravity ?? 26), alpha: 0, scale: 0.3,
+        duration: life * (0.7 + Math.random() * 0.55), ease: 'Quad.easeOut', onComplete: () => this.fxDrop(c) });
+    }
+  }
+  private fxDoubleRing(x: number, y: number, color: number, accent: number, radius: number, dur = 360): void {
+    const r1 = this.fxRing(x, y, radius * 0.35, color, 4, 0.9, 5945);
+    this.tweens.add({ targets: r1, scale: 1 / 0.35, alpha: 0, duration: dur, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(r1) });
+    const r2 = this.fxRing(x, y, radius * 0.2, accent, 2, 0.9, 5946);
+    this.tweens.add({ targets: r2, scale: 1 / 0.2, alpha: 0, duration: dur + 70, delay: 60, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(r2) });
+  }
+  // Per-target impact for the active skill: shape + colour come from the
+  // skill's own VFX spec (the old re-used slash arc is no longer used here).
+  skillImpactFx(sk: SkillDef, x: number, y: number, crit: boolean): void {
+    const spec = skillVfxFor(sk.id, sk.classId);
+    const r = crit ? 1.35 : 1;
+    const ring = this.fxRing(x, y, 12, spec.color, 3, 0.9, 5958);
+    this.tweens.add({ targets: ring, scale: 2.4 + (crit ? 0.5 : 0), alpha: 0, duration: 240, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(ring) });
+    const g = this.fxGfx(5962).setPosition(x, y);
+    g.fillStyle(spec.accent, 0.95);
+    if (spec.shape === 'cross' || spec.shape === 'sigil') {
+      g.fillRect(-3 * r, -15 * r, 6 * r, 30 * r); g.fillRect(-15 * r, -3 * r, 30 * r, 6 * r);
+    } else if (spec.shape === 'star') {
+      this.fxStar(g, 0, 0, 17 * r, 4, 0.28);
+    } else if (spec.shape === 'hex') {
+      this.fxStar(g, 0, 0, 16 * r, 6, 0.5);
+    } else if (spec.shape === 'arrow') {
+      this.fxFill(g, [[14 * r, 0], [-6 * r, -6 * r], [-2 * r, 0], [-6 * r, 6 * r]]);
+    } else if (spec.shape === 'shard') {
+      this.fxFill(g, [[15 * r, 0], [-3 * r, -5 * r], [-10 * r, 0], [-3 * r, 5 * r]]);
+    } else if (spec.shape === 'trap') {
+      g.lineStyle(3, spec.accent, 0.95); g.strokeCircle(0, 0, 14 * r); this.fxStar(g, 0, 0, 9 * r, 8, 0.5);
+    } else {
+      this.fxStar(g, 0, 0, 15 * r, 5, 0.45);
+    }
+    g.setScale(0.6);
+    this.tweens.add({ targets: g, scale: crit ? 1.9 : 1.5, angle: 30, alpha: 0, duration: 250, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+    this.fxSparks(x, y, spec.color, crit ? 9 : 6, crit ? 120 : 95, 320, { size: 2.6 });
+    if (crit) this.fxSparks(x, y, spec.accent, 4, 70, 340, { size: 2 });
+  }
+  // Stage 21 batch2 [21-4]: per-skill VFX. 32 active skills (4 classes × 8)
+  // each get their own shape + palette + motion instead of one shared slash arc.
+  // All objects are tracked (fxObjects) and every timer waits on the scaled
+  // scene clock, so ×1/×1.5/×2 battle speed and hit-stop apply naturally and
+  // endBattleCleanup removes everything with 0 leaks.
+  async playSkillVfx(sk: SkillDef, hx: number, hy: number, targets: Array<{ x: number; y: number }>): Promise<void> {
+    const spec = skillVfxFor(sk.id, sk.classId);
+    const id = this.battleId;
+    const live = () => this.inBattle && this.battleId === id;
+    const ts = targets.length ? targets : [{ x: hx + 70, y: hy - 30 }];
+    const tx = ts[0].x, ty = ts[0].y;
+    const ang = Math.atan2(ty - hy, tx - hx);
+    this.lastSkillVfx = { id: sk.id, kind: spec.kind, shape: spec.shape, color: spec.color, at: this.time.now };
+    const C = spec.color, A = spec.accent;
+    switch (spec.kind) {
+      case 'whirlRing': {
+        const g = this.fxGfx(5960).setPosition(tx, ty - 10);
+        for (let k = 0; k < 3; k++) {
+          g.lineStyle(9 - k * 2.5, k === 1 ? A : C, 0.95 - k * 0.15);
+          g.beginPath(); g.arc(0, 0, 32 + k * 14, k * 0.9, k * 0.9 + 4.6, false); g.strokePath();
+        }
+        g.lineStyle(3, A, 0.8);
+        for (let k = 0; k < 8; k++) {
+          const a = k * Math.PI / 4;
+          g.beginPath(); g.moveTo(Math.cos(a) * 22, Math.sin(a) * 22); g.lineTo(Math.cos(a) * (54 + (k % 2) * 10), Math.sin(a) * (54 + (k % 2) * 10)); g.strokePath();
+        }
+        g.setScale(0.55);
+        this.tweens.add({ targets: g, scale: 1.55, angle: 340, alpha: 0, duration: 400, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        this.fxDoubleRing(tx, ty - 10, C, A, 92);
+        this.fxSparks(tx, ty - 10, C, 10, 130, 380, { size: 2.6 });
+        await this.fxWait(110);
+        break;
+      }
+      case 'runeSlam': {
+        const sig = this.fxGfx(5945).setPosition(tx, ty + 26);
+        sig.lineStyle(3, C, 0.95); sig.strokeCircle(0, 0, 46); sig.strokeCircle(0, 0, 30);
+        this.fxStroke(sig, this.fxPoly(0, 0, 44, 4), true);
+        sig.lineStyle(2, A, 0.9); this.fxStroke(sig, [[-52, 0], [52, 0]]); this.fxStroke(sig, [[0, -52], [0, 52]]);
+        sig.fillStyle(A, 0.95);
+        for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; sig.fillCircle(Math.cos(a) * 44, Math.sin(a) * 44, 4); }
+        sig.setScale(0.6);
+        this.tweens.add({ targets: sig, scale: 1.25, alpha: 0, duration: 420, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(sig) });
+        const blade = this.fxGfx(5962).setPosition(tx, ty - 8);
+        blade.lineStyle(12, C, 0.95); blade.beginPath(); blade.moveTo(-16, -72); blade.lineTo(16, 46); blade.strokePath();
+        blade.lineStyle(4, A, 1); blade.beginPath(); blade.moveTo(-16, -72); blade.lineTo(16, 46); blade.strokePath();
+        blade.setScale(0.8);
+        this.tweens.add({ targets: blade, scaleY: 1.2, scaleX: 1.1, alpha: 0, duration: 300, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(blade) });
+        const crack = this.fxGfx(5944).setPosition(tx, ty + 30); crack.lineStyle(3, A, 0.9);
+        for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + 0.3; this.fxStroke(crack, [[Math.cos(a) * 12, Math.sin(a) * 6], [Math.cos(a) * 34, Math.sin(a) * 16], [Math.cos(a) * 56, Math.sin(a) * 14]]); }
+        this.tweens.add({ targets: crack, alpha: 0, scale: 1.2, duration: 420, onComplete: () => this.fxDrop(crack) });
+        this.fxSparks(tx, ty - 10, C, 12, 150, 380, { angle: -Math.PI / 2, spread: 2.2, size: 2.8 });
+        await this.fxWait(150);
+        break;
+      }
+      case 'dawnPillars': {
+        const g = this.fxGfx(5958).setPosition(tx, ty);
+        for (let k = -2; k <= 2; k++) {
+          const x = k * 16;
+          g.fillStyle(k % 2 === 0 ? A : C, 0.32); g.fillRect(x - 4, -150 + Math.abs(k) * 18, 8, 150);
+          g.lineStyle(2, A, 0.85); g.beginPath(); g.moveTo(x, -6); g.lineTo(x, -146 + Math.abs(k) * 18); g.strokePath();
+        }
+        g.setScale(1, 0.4);
+        this.tweens.add({ targets: g, scaleY: 1, alpha: 0, duration: 620, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        this.fxDoubleRing(tx, ty, C, A, 76);
+        this.fxSparks(tx, ty - 20, A, 16, 150, 620, { angle: -Math.PI / 2, spread: 1.4, size: 3 });
+        await this.fxWait(170);
+        break;
+      }
+      case 'dawnCross': {
+        for (const t of ts.slice(0, 4)) {
+          const g = this.fxGfx(5962).setPosition(t.x, t.y);
+          for (let k = 0; k < 5; k++) {
+            const a = -0.9 + k * 0.45;
+            g.lineStyle(k % 2 ? 6 : 8, k % 2 ? A : C, 0.92);
+            const dx = Math.cos(a + 0.7) * 66, dy = Math.sin(a + 0.7) * 66;
+            g.beginPath(); g.moveTo(-dx, -dy); g.lineTo(dx, dy); g.strokePath();
+          }
+          g.fillStyle(A, 0.95); this.fxStar(g, 0, 0, 22, 8, 0.4);
+          g.setScale(0.5).setAngle(-18);
+          this.tweens.add({ targets: g, scale: 1.4, angle: 22, alpha: 0, duration: 420, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        }
+        this.fxDoubleRing(tx, ty, C, A, 100);
+        this.fxSparks(tx, ty, C, 12, 140, 420, { size: 3 });
+        await this.fxWait(120);
+        break;
+      }
+      case 'chargeDash': {
+        const g = this.fxGfx(5960).setPosition(hx, hy);
+        for (let k = -2; k <= 2; k++) {
+          const off = k * 12;
+          const x1 = -Math.sin(ang) * off, y1 = Math.cos(ang) * off;
+          g.lineStyle(k === 0 ? 6 : 3, k === 0 ? A : C, 0.9);
+          g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 + Math.cos(ang) * (42 + (2 - Math.abs(k)) * 16), y1 + Math.sin(ang) * (42 + (2 - Math.abs(k)) * 16)); g.strokePath();
+        }
+        const len = Math.min(190, Math.max(70, Math.hypot(tx - hx, ty - hy)));
+        g.lineStyle(7, A, 0.95); this.fxArrow(g, Math.cos(ang) * 20, Math.sin(ang) * 20, Math.cos(ang) * len, Math.sin(ang) * len, 16);
+        this.tweens.add({ targets: g, x: hx + Math.cos(ang) * 46, y: hy + Math.sin(ang) * 46, alpha: 0, duration: 260, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        this.fxSparks(tx, ty, C, 8, 110, 300, { angle: ang, spread: 1.2, gravity: 0, size: 2.4 });
+        await this.fxWait(130);
+        break;
+      }
+      case 'crescentWave': {
+        for (let k = 0; k < 3; k++) {
+          const g = this.fxGfx(5960);
+          g.lineStyle(10 - k * 2.5, k === 1 ? A : C, 0.95);
+          g.beginPath(); g.arc(0, 0, 44 + k * 10, -0.95, 0.95, false); g.strokePath();
+          g.setPosition(hx, hy).setRotation(ang); g.setScale(0.7);
+          this.tweens.add({ targets: g, x: tx, y: ty, scale: 1.55, alpha: 0, duration: 300, delay: k * 60, ease: 'Quad.easeIn', onComplete: () => this.fxDrop(g) });
+        }
+        this.fxSparks(tx, ty, C, 10, 120, 360, { size: 2.4, gravity: 10 });
+        await this.fxWait(180 + 60 * Math.min(2, ts.length - 1));
+        break;
+      }
+      case 'bloodRune': {
+        const g = this.fxGfx(5956).setPosition(tx, ty);
+        g.lineStyle(4, C, 0.95); g.strokeCircle(0, 0, 42);
+        g.lineStyle(2, A, 0.9); g.strokeCircle(0, 0, 26);
+        this.fxStroke(g, this.fxPoly(0, 0, 40, 4, 0), true);
+        g.fillStyle(A, 0.95);
+        for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; g.fillCircle(Math.cos(a) * 40, Math.sin(a) * 40, 4.5); }
+        g.fillStyle(C, 0.95); this.fxStar(g, 0, -8, 16, 4, 0.35, Math.PI / 2);
+        g.setScale(0.55);
+        this.tweens.add({ targets: g, scale: 1.35, angle: 55, alpha: 0, duration: 560, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        this.fxSparks(tx, ty, C, 16, 120, 560, { angle: -Math.PI / 2, spread: 1.8, gravity: 55, size: 3.2 });
+        this.fxSparks(tx, ty, A, 8, 80, 480, { angle: -Math.PI / 2, spread: 1.2, gravity: 30, size: 2 });
+        await this.fxWait(180);
+        break;
+      }
+      case 'heavenSword': {
+        ts.slice(0, 4).forEach((t, i) => {
+          this.time.delayedCall(i * 70, () => {
+            if (!live()) return;
+            const g = this.fxGfx(5964).setPosition(t.x, t.y - 190);
+            g.lineStyle(11, C, 0.95); g.beginPath(); g.moveTo(0, -56); g.lineTo(0, 46); g.strokePath();
+            g.lineStyle(4, A, 1); g.beginPath(); g.moveTo(0, -56); g.lineTo(0, 46); g.strokePath();
+            g.lineStyle(8, C, 0.95); g.beginPath(); g.moveTo(-22, -32); g.lineTo(22, -32); g.strokePath();
+            g.lineStyle(5, A, 0.95); g.beginPath(); g.moveTo(0, -56); g.lineTo(0, -70); g.strokePath();
+            g.fillStyle(A, 0.95); this.fxFill(g, [[0, 54], [-12, 32], [12, 32]]);
+            this.tweens.add({ targets: g, y: t.y - 10, alpha: { from: 0.2, to: 1 }, duration: 260, ease: 'Quad.easeIn', onComplete: () => {
+              this.fxDrop(g);
+              if (!live()) return;
+              const hitG = this.fxGfx(5962).setPosition(t.x, t.y);
+              hitG.fillStyle(A, 0.95); this.fxStar(hitG, 0, 0, 24, 6, 0.4);
+              hitG.setScale(0.4);
+              this.tweens.add({ targets: hitG, scale: 1.7, angle: 30, alpha: 0, duration: 320, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(hitG) });
+              this.fxDoubleRing(t.x, t.y, C, A, 62, 320);
+              this.fxSparks(t.x, t.y, C, 10, 130, 330, { size: 2.6 });
+            } });
+          });
+        });
+        await this.fxWait(230 + 70 * Math.min(3, ts.length - 1));
+        break;
+      }
+      case 'flameRing': {
+        for (const t of ts.slice(0, 4)) {
+          const g = this.fxGfx(5955).setPosition(t.x, t.y);
+          g.lineStyle(6, C, 0.95); g.strokeCircle(0, 0, 34);
+          g.lineStyle(3, A, 0.9); g.strokeCircle(0, 0, 46);
+          g.fillStyle(C, 0.85);
+          for (let k = 0; k < 10; k++) {
+            const a = k * Math.PI / 5 + 0.1, r0 = 46, h = 14 + (k % 3) * 9;
+            this.fxFill(g, [[Math.cos(a - 0.12) * r0, Math.sin(a - 0.12) * r0], [Math.cos(a) * (r0 + h), Math.sin(a) * (r0 + h)], [Math.cos(a + 0.12) * r0, Math.sin(a + 0.12) * r0]]);
+          }
+          g.setScale(0.45);
+          this.tweens.add({ targets: g, scale: 1.5, angle: 28, alpha: 0, duration: 460, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+          this.fxSparks(t.x, t.y - 10, A, 10, 120, 460, { angle: -Math.PI / 2, spread: 1.6, gravity: 20, size: 2.8 });
+        }
+        this.fxDoubleRing(tx, ty, C, A, 100);
+        await this.fxWait(130);
+        break;
+      }
+      case 'frostShard': {
+        const g = this.fxGfx(5964);
+        g.lineStyle(3, A, 0.5); g.strokeCircle(0, 0, 16);
+        g.fillStyle(C, 0.95);
+        this.fxFill(g, [[26, 0], [-6, -12], [-24, 0], [-6, 12]]);
+        g.fillStyle(A, 0.95); this.fxFill(g, [[20, 0], [-2, -5], [-12, 0], [-2, 5]]);
+        g.setPosition(hx, hy).setRotation(ang);
+        this.tweens.add({ targets: g, x: tx, y: ty, duration: 210, ease: 'Quad.easeIn', onComplete: () => {
+          this.fxDrop(g);
+          if (!live()) return;
+          const burst = this.fxGfx(5962).setPosition(tx, ty);
+          burst.lineStyle(3.5, A, 0.95);
+          for (let k = 0; k < 6; k++) {
+            const a = k * Math.PI / 3;
+            this.fxStroke(burst, [[Math.cos(a) * 8, Math.sin(a) * 8], [Math.cos(a) * 34, Math.sin(a) * 34]]);
+            burst.beginPath(); burst.moveTo(Math.cos(a) * 20, Math.sin(a) * 20); burst.lineTo(Math.cos(a + 0.6) * 28, Math.sin(a + 0.6) * 28); burst.strokePath();
+          }
+          burst.setScale(0.5);
+          this.tweens.add({ targets: burst, scale: 1.5, angle: 40, alpha: 0, duration: 320, onComplete: () => this.fxDrop(burst) });
+          this.fxSparks(tx, ty, C, 12, 120, 340, { size: 2.6 });
+          this.fxSparks(tx, ty, A, 6, 70, 300, { size: 2 });
+        } });
+        await this.fxWait(215);
+        break;
+      }
+      case 'hexBarrier': {
+        const g = this.fxGfx(5958).setPosition(tx, ty - 44);
+        g.lineStyle(4, C, 0.95); this.fxStroke(g, this.fxPoly(0, 0, 48, 6), true);
+        g.lineStyle(2, A, 0.9); this.fxStroke(g, this.fxPoly(0, 0, 34, 6, 0), true);
+        g.fillStyle(A, 0.9); this.fxStar(g, 0, 0, 15, 6, 0.5);
+        for (let k = 0; k < 3; k++) { const a = k * Math.PI * 2 / 3; g.fillStyle(C, 0.95); this.fxStar(g, Math.cos(a) * 48, Math.sin(a) * 48, 6, 4, 0.4, a); }
+        g.setScale(0.5);
+        this.tweens.add({ targets: g, scale: 1.12, angle: 60, duration: 520, ease: 'Quad.easeOut' });
+        this.tweens.add({ targets: g, alpha: 0, duration: 420, delay: 260, onComplete: () => this.fxDrop(g) });
+        this.fxDoubleRing(tx, ty - 44, C, A, 70);
+        this.fxSparks(tx, ty - 50, C, 10, 90, 520, { angle: -Math.PI / 2, spread: 1.5, gravity: 10, size: 2.6 });
+        await this.fxWait(160);
+        break;
+      }
+      case 'meteorFall': {
+        ts.slice(0, 3).forEach((t, i) => {
+          const D = i * 90;
+          const g = this.fxGfx(5964).setPosition(t.x - 105, t.y - 165);
+          g.fillStyle(A, 0.45); g.fillCircle(0, 0, 19);
+          g.fillStyle(C, 0.95); g.fillCircle(0, 0, 11);
+          g.fillStyle(0xfff0b0, 0.95); g.fillCircle(-2, -2, 5);
+          g.lineStyle(9, C, 0.55); g.beginPath(); g.moveTo(8, 14); g.lineTo(44, 78); g.strokePath();
+          g.lineStyle(3, A, 0.8); g.beginPath(); g.moveTo(8, 14); g.lineTo(44, 78); g.strokePath();
+          this.tweens.add({ targets: g, x: t.x, y: t.y - 6, duration: 280, delay: D, ease: 'Quad.easeIn', onComplete: () => {
+            this.fxDrop(g);
+            if (!live()) return;
+            this.fxDoubleRing(t.x, t.y, C, A, 84, 340);
+            const boom = this.fxGfx(5956).setPosition(t.x, t.y);
+            boom.fillStyle(A, 0.95); this.fxStar(boom, 0, 0, 30, 8, 0.42);
+            boom.setScale(0.4);
+            this.tweens.add({ targets: boom, scale: 1.65, angle: 35, alpha: 0, duration: 340, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(boom) });
+            this.fxSparks(t.x, t.y, C, 14, 150, 380, { angle: -Math.PI / 2, spread: 2.8, size: 3 });
+          } });
+        });
+        await this.fxWait(300 + 90 * Math.min(2, ts.length - 1));
+        break;
+      }
+      case 'chainBolt': {
+        let px = hx, py = hy - 20;
+        ts.slice(0, 4).forEach((t, i) => {
+          const x1 = px, y1 = py, x2 = t.x, y2 = t.y;
+          const g = this.fxGfx(5962);
+          const dx = x2 - x1, dy = y2 - y1, dist = Math.max(24, Math.hypot(dx, dy));
+          const nx = -dy / dist, ny = dx / dist;
+          const pts: Array<[number, number]> = [[x1, y1]];
+          for (let k = 1; k <= 4; k++) {
+            const f = k / 5; const j = (k % 2 ? 1 : -1) * (8 + (k * 13) % 12);
+            pts.push([x1 + dx * f + nx * j, y1 + dy * f + ny * j]);
+          }
+          pts.push([x2, y2]);
+          g.lineStyle(9, A, 0.45); this.fxStroke(g, pts);
+          g.lineStyle(3.5, C, 0.95); this.fxStroke(g, pts);
+          g.lineStyle(1.5, 0xffffff, 0.95); this.fxStroke(g, pts);
+          this.tweens.add({ targets: g, alpha: 0, duration: 260, delay: i * 55, onComplete: () => this.fxDrop(g) });
+          const flash = this.fxRing(x2, y2, 14, C, 3, 0.95, 5958);
+          this.tweens.add({ targets: flash, scale: 2.4, alpha: 0, duration: 260, delay: i * 55, onComplete: () => this.fxDrop(flash) });
+          px = x2; py = y2;
+        });
+        await this.fxWait(110);
+        break;
+      }
+      case 'iceLance': {
+        const g = this.fxGfx(5964);
+        g.fillStyle(C, 0.95);
+        this.fxFill(g, [[42, 0], [4, -10], [-30, -4], [-30, 4], [4, 10]]);
+        g.fillStyle(A, 0.95); this.fxFill(g, [[40, 0], [2, -4], [-26, 0], [2, 4]]);
+        g.lineStyle(2, A, 0.9); this.fxStroke(g, [[-10, -8], [6, 0], [-10, 8]]);
+        g.setPosition(hx, hy).setRotation(ang);
+        this.tweens.add({ targets: g, x: tx, y: ty, duration: 220, ease: 'Quad.easeIn', onComplete: () => {
+          this.fxDrop(g);
+          if (!live()) return;
+          const spikes = this.fxGfx(5956).setPosition(tx, ty);
+          spikes.fillStyle(C, 0.9);
+          for (let k = 0; k < 4; k++) { const x = -24 + k * 16; const h = 22 + (k % 2) * 14; this.fxFill(spikes, [[x - 6, 22], [x, 22 - h], [x + 6, 22]]); }
+          spikes.setScale(0.4);
+          this.tweens.add({ targets: spikes, scale: 1.25, alpha: 0, duration: 340, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(spikes) });
+          this.fxDoubleRing(tx, ty, C, A, 72);
+          this.fxSparks(tx, ty, A, 10, 110, 320, { size: 2.4 });
+        } });
+        await this.fxWait(225);
+        break;
+      }
+      case 'manaFountain': {
+        for (let k = 0; k < 3; k++) {
+          const ring = this.fxRing(tx, ty, 16, k === 1 ? A : C, 3, 0.9, 5942);
+          this.tweens.add({ targets: ring, scale: 4.2, alpha: 0, duration: 520, delay: k * 110, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(ring) });
+        }
+        const g = this.fxGfx(5958).setPosition(tx, ty);
+        g.lineStyle(3, C, 0.8); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -104); g.strokePath();
+        g.lineStyle(2, A, 0.9);
+        for (let k = 0; k < 5; k++) { const y = -18 - k * 18; g.beginPath(); g.moveTo(-12 + (k % 2) * 6, y); g.lineTo(12 - (k % 2) * 6, y); g.strokePath(); }
+        this.tweens.add({ targets: g, alpha: 0, scaleY: 1.15, duration: 480, delay: 120, onComplete: () => this.fxDrop(g) });
+        this.fxSparks(tx, ty - 20, C, 16, 150, 520, { angle: -Math.PI / 2, spread: 0.8, gravity: 40, size: 3 });
+        this.fxSparks(tx, ty - 20, A, 8, 90, 460, { angle: -Math.PI / 2, spread: 1.2, gravity: 30, size: 2.2 });
+        await this.fxWait(170);
+        break;
+      }
+      case 'meteorRain': {
+        for (let k = 0; k < 6; k++) {
+          const t = ts[k % ts.length];
+          const ox = ((k * 37) % 110) - 55, oy = ((k * 29) % 70) - 35;
+          const ex = t.x + ox, ey = t.y + oy - 8;
+          const D = k * 55;
+          const g = this.fxGfx(5964).setPosition(ex - 54, ey - 118);
+          g.fillStyle(C, 0.95); g.fillCircle(0, 0, 6); g.fillStyle(A, 0.95); g.fillCircle(-1, -1, 3);
+          g.lineStyle(6, C, 0.5); g.beginPath(); g.moveTo(4, 8); g.lineTo(26, 50); g.strokePath();
+          this.tweens.add({ targets: g, x: ex, y: ey, duration: 240, delay: D, ease: 'Quad.easeIn', onComplete: () => {
+            this.fxDrop(g);
+            if (!live()) return;
+            const f = this.fxRing(ex, ey, 10, A, 2.5, 0.95, 5956);
+            this.tweens.add({ targets: f, scale: 3.2, alpha: 0, duration: 240, onComplete: () => this.fxDrop(f) });
+            this.fxSparks(ex, ey, C, 5, 80, 260, { size: 2.2 });
+          } });
+        }
+        await this.fxWait(300);
+        break;
+      }
+      case 'shieldSlam': {
+        const g = this.fxGfx(5960).setPosition(tx, ty);
+        g.lineStyle(8, C, 0.95); this.fxStroke(g, [[-30, -34], [30, -34], [35, -6], [25, 21], [0, 39], [-25, 21], [-35, -6]], true);
+        g.lineStyle(4, A, 0.95); this.fxStroke(g, [[-14, -18], [14, -18], [16, -4], [0, 14], [-16, -4]], true);
+        g.fillStyle(A, 0.95); this.fxStar(g, 0, -2, 14, 4, 0.4);
+        g.setScale(0.45); g.setAngle(-10);
+        this.tweens.add({ targets: g, scale: 1.6, angle: 8, alpha: 0, duration: 400, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        this.fxDoubleRing(tx, ty, C, A, 96);
+        this.fxSparks(tx, ty, C, 12, 150, 360, { angle: ang, spread: 1.6, gravity: 20, size: 3 });
+        await this.fxWait(130);
+        break;
+      }
+      case 'stoneWall': {
+        const g = this.fxGfx(5956).setPosition(tx, ty + 40);
+        for (let k = -2; k <= 2; k++) {
+          const x = k * 26 - 13;
+          g.fillStyle(C, 0.9); g.fillRoundedRect(x, -76, 24, 76, 4);
+          g.fillStyle(A, 0.45); g.fillRect(x + 3, -70, 18, 8);
+          g.lineStyle(2, 0x5f4f32, 0.7); g.beginPath(); g.moveTo(x + 3, -44); g.lineTo(x + 21, -44); g.moveTo(x + 3, -22); g.lineTo(x + 21, -22); g.strokePath();
+        }
+        g.lineStyle(4, A, 0.8); g.beginPath(); g.moveTo(-74, 0); g.lineTo(74, 0); g.strokePath();
+        this.tweens.add({ targets: g, y: ty - 6, duration: 210, ease: 'Back.easeOut' });
+        this.tweens.add({ targets: g, alpha: 0, duration: 300, delay: 360, onComplete: () => this.fxDrop(g) });
+        this.fxSparks(tx, ty, C, 10, 100, 380, { angle: -Math.PI / 2, spread: 2.4, gravity: 30, size: 2.8 });
+        await this.fxWait(170);
+        break;
+      }
+      case 'holyCross': {
+        const g = this.fxGfx(5958).setPosition(tx, ty);
+        g.fillStyle(C, 0.38); g.fillRect(-10, -150, 20, 150); g.fillRect(-54, -112, 108, 18);
+        g.fillStyle(A, 0.95); g.fillRect(-4, -146, 8, 142); g.fillRect(-46, -109, 92, 12);
+        g.lineStyle(3, A, 0.9); g.strokeCircle(0, -84, 40);
+        g.setScale(0.6);
+        this.tweens.add({ targets: g, scale: 1.12, alpha: 0, duration: 600, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        this.fxDoubleRing(tx, ty, C, A, 84);
+        this.fxSparks(tx, ty - 30, A, 14, 130, 560, { angle: -Math.PI / 2, spread: 1.5, size: 2.8 });
+        const pluses: Array<[number, number]> = [[-46, -30], [44, -44], [0, -136], [-30, -110], [32, -100]];
+        pluses.forEach(([x, y], i) => {
+          const p = this.fxGfx(5962).setPosition(tx + x, ty + y);
+          p.fillStyle(i % 2 ? A : C, 0.95); p.fillRect(-2.5, -9, 5, 18); p.fillRect(-9, -2.5, 18, 5);
+          p.setScale(0.4);
+          this.tweens.add({ targets: p, y: ty + y - 26, scale: 1, alpha: 0, duration: 520, delay: i * 50, onComplete: () => this.fxDrop(p) });
+        });
+        await this.fxWait(180);
+        break;
+      }
+      case 'judgePillar': {
+        for (const t of ts.slice(0, 4)) {
+          const g = this.fxGfx(5958).setPosition(t.x, t.y);
+          g.fillStyle(C, 0.3); g.fillRect(-26, -170, 52, 200);
+          g.fillStyle(A, 0.9); g.fillRect(-8, -178, 16, 200);
+          g.lineStyle(3, A, 0.9); g.strokeCircle(0, -86, 34); g.beginPath(); g.moveTo(-26, -86); g.lineTo(26, -86); g.strokePath();
+          g.setScale(1, 0.2);
+          this.tweens.add({ targets: g, scaleY: 1, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+          this.fxDoubleRing(t.x, t.y, C, A, 90);
+          this.fxSparks(t.x, t.y - 20, C, 10, 130, 420, { angle: -Math.PI / 2, spread: 1.2, size: 2.8 });
+        }
+        await this.fxWait(150);
+        break;
+      }
+      case 'earthCrack': {
+        for (const t of ts.slice(0, 4)) {
+          const g = this.fxGfx(5944).setPosition(t.x, t.y + 26);
+          g.fillStyle(C, 0.18); g.fillCircle(0, 0, 40);
+          for (let k = 0; k < 8; k++) {
+            const a = k * Math.PI / 4 + 0.2; const r1 = 34 + (k % 2) * 10, r2 = 74 + (k % 3) * 14;
+            const pts: Array<[number, number]> = [[Math.cos(a) * 10, Math.sin(a) * 5], [Math.cos(a) * r1 + (k % 2 ? 9 : -9), Math.sin(a) * r1 * 0.55], [Math.cos(a) * r2, Math.sin(a) * r2 * 0.6]];
+            g.lineStyle(7, A, 0.85); this.fxStroke(g, pts);
+            g.lineStyle(3.5, C, 0.98); this.fxStroke(g, pts);
+          }
+          g.fillStyle(C, 0.95);
+          for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.55; const rx = Math.cos(a) * 52, ry = Math.sin(a) * 30; this.fxFill(g, [[rx - 8, ry + 6], [rx, ry - 12], [rx + 8, ry + 6]]); }
+          g.lineStyle(3, A, 0.95); g.strokeCircle(0, 0, 24);
+          g.setScale(0.45);
+          this.tweens.add({ targets: g, scale: 1.35, alpha: 0, duration: 440, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+          const dust = this.fxRing(t.x, t.y + 24, 16, C, 6, 0.8, 5942);
+          dust.setScale(1, 0.45);
+          this.tweens.add({ targets: dust, scaleX: 6.5, scaleY: 3.2, alpha: 0, duration: 440, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(dust) });
+          this.fxSparks(t.x, t.y + 10, C, 14, 140, 420, { angle: -Math.PI / 2, spread: 2.4, gravity: 70, size: 3.8 });
+        }
+        await this.fxWait(140);
+        break;
+      }
+      case 'wallRam': {
+        const g = this.fxGfx(5960);
+        g.fillStyle(C, 0.9); g.fillRoundedRect(-16, -54, 32, 62, 4);
+        g.fillStyle(A, 0.45); g.fillRect(-12, -48, 24, 8);
+        g.lineStyle(2, A, 0.8); g.beginPath(); g.moveTo(-12, -26); g.lineTo(12, -26); g.moveTo(-12, -10); g.lineTo(12, -10); g.strokePath();
+        g.lineStyle(4, A, 0.75);
+        for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(-30 - k * 8, k * 22); g.lineTo(-56 - k * 8, k * 22); g.strokePath(); }
+        g.setPosition(hx, hy - 24);
+        this.tweens.add({ targets: g, x: tx, y: ty - 22, duration: 210, ease: 'Quad.easeIn', onComplete: () => {
+          this.fxDrop(g);
+          if (!live()) return;
+          this.fxDoubleRing(tx, ty, C, A, 80);
+          this.fxSparks(tx, ty, C, 12, 130, 340, { angle: ang, spread: 1.8, gravity: 20, size: 2.8 });
+        } });
+        await this.fxWait(212);
+        break;
+      }
+      case 'dawnHalo': {
+        const halo = this.fxRing(tx, ty - 86, 34, C, 4, 0.95, 5958); halo.setScale(1.3, 0.38);
+        this.tweens.add({ targets: halo, scaleX: 1.9, scaleY: 0.55, alpha: 0, duration: 620, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(halo) });
+        const halo2 = this.fxRing(tx, ty - 86, 22, A, 3, 0.95, 5959); halo2.setScale(1.3, 0.38);
+        this.tweens.add({ targets: halo2, scaleX: 1.7, scaleY: 0.5, alpha: 0, duration: 560, delay: 90, onComplete: () => this.fxDrop(halo2) });
+        const g = this.fxGfx(5957).setPosition(tx, ty - 86);
+        g.lineStyle(3, C, 0.9);
+        for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; const r0 = 28, r1 = 44 + (k % 2) * 10; g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0 * 0.35); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1 * 0.35); g.strokePath(); }
+        this.tweens.add({ targets: g, alpha: 0, scale: 1.25, duration: 520, delay: 80, onComplete: () => this.fxDrop(g) });
+        this.fxSparks(tx, ty - 40, A, 16, 110, 620, { angle: -Math.PI / 2, spread: 1.8, gravity: -20, size: 2.8 });
+        this.fxDoubleRing(tx, ty, C, A, 70);
+        await this.fxWait(200);
+        break;
+      }
+      case 'lighthouseSweep': {
+        const spread = 0.32, len = 250;
+        const g = this.fxGfx(5956).setPosition(hx, hy - 10);
+        g.fillStyle(C, 0.34);
+        this.fxFill(g, [[0, 0], [Math.cos(-spread) * len, Math.sin(-spread) * len], [Math.cos(spread) * len, Math.sin(spread) * len]]);
+        g.fillStyle(A, 0.55);
+        this.fxFill(g, [[0, 0], [Math.cos(-spread * 0.4) * len, Math.sin(-spread * 0.4) * len], [Math.cos(spread * 0.4) * len, Math.sin(spread * 0.4) * len]]);
+        g.lineStyle(3, A, 0.9); this.fxStroke(g, [[0, 0], [Math.cos(-spread) * len, Math.sin(-spread) * len]]); this.fxStroke(g, [[0, 0], [Math.cos(spread) * len, Math.sin(spread) * len]]);
+        g.setRotation(ang - 0.9);
+        this.tweens.add({ targets: g, rotation: ang + 0.9, alpha: 0, duration: 520, ease: 'Sine.easeInOut', onComplete: () => this.fxDrop(g) });
+        const flare = this.fxGfx(5962).setPosition(tx, ty - 30);
+        flare.fillStyle(A, 0.95); this.fxStar(flare, 0, 0, 20, 4, 0.3);
+        flare.setScale(0.5);
+        this.tweens.add({ targets: flare, scale: 1.5, angle: 45, alpha: 0, duration: 380, onComplete: () => this.fxDrop(flare) });
+        this.fxDoubleRing(tx, ty, C, A, 100);
+        await this.fxWait(180);
+        break;
+      }
+      case 'arrowFan': {
+        for (let k = 0; k < 5; k++) {
+          const t = ts[k % ts.length];
+          const dx = t.x - hx, dy = t.y - hy;
+          const rot = Math.atan2(dy, dx) + (k - 2) * 0.16;
+          const dist = Math.max(60, Math.hypot(dx, dy));
+          const g = this.fxGfx(5964);
+          g.lineStyle(3, C, 0.95); g.fillStyle(A, 0.95);
+          this.fxArrow(g, 0, 0, Math.min(dist, 130), 0, 10);
+          g.setPosition(hx, hy).setRotation(rot); g.fillStyle(A, 0.95);
+          g.lineStyle(3, C, 0.95);
+          const reach = Math.min(190, dist + 40);
+          this.tweens.add({ targets: g, x: hx + Math.cos(rot) * reach, y: hy + Math.sin(rot) * reach, alpha: 0, duration: 220, delay: k * 22, ease: 'Quad.easeIn', onComplete: () => this.fxDrop(g) });
+        }
+        this.fxSparks(tx, ty, C, 8, 100, 300, { size: 2.2 });
+        await this.fxWait(230);
+        break;
+      }
+      case 'pierceShot': {
+        const dist = Math.max(80, Math.hypot(tx - hx, ty - hy));
+        const g = this.fxGfx(5964);
+        g.lineStyle(9, C, 0.95); g.fillStyle(A, 0.95);
+        this.fxArrow(g, 0, 0, dist + 120, 0, 26);
+        g.lineStyle(3.5, A, 0.95);
+        g.beginPath(); g.moveTo(0, -11); g.lineTo(dist + 90, -11); g.strokePath();
+        g.beginPath(); g.moveTo(0, 11); g.lineTo(dist + 90, 11); g.strokePath();
+        g.setPosition(hx, hy).setRotation(ang); g.setScale(0.15, 1);
+        this.tweens.add({ targets: g, scaleX: 1, alpha: 0, duration: 280, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        const line = this.fxGfx(5960).setPosition(tx, ty); line.lineStyle(4, A, 0.95);
+        this.fxStroke(line, [[-26, -26], [26, 26]]); this.fxStroke(line, [[-26, 26], [26, -26]]);
+        line.setScale(0.5);
+        this.tweens.add({ targets: line, scale: 1.6, alpha: 0, duration: 270, onComplete: () => this.fxDrop(line) });
+        this.fxSparks(tx, ty, A, 10, 120, 310, { size: 2.6 });
+        await this.fxWait(210);
+        break;
+      }
+      case 'windSwirl': {
+        for (let k = 0; k < 3; k++) {
+          const g = this.fxGfx(5956).setPosition(tx, ty - 34);
+          g.lineStyle(5 - k, k === 1 ? A : C, 0.9);
+          g.beginPath(); g.arc(0, 0, 26 + k * 14, k * 1.1, k * 1.1 + 3.4, false); g.strokePath();
+          g.setScale(0.55);
+          this.tweens.add({ targets: g, scale: 1.45, angle: 150, alpha: 0, duration: 500, delay: k * 60, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        }
+        const leaf = this.fxGfx(5960).setPosition(tx, ty - 30);
+        leaf.fillStyle(C, 0.9);
+        for (let k = 0; k < 5; k++) { const a = k * 1.3, r = 34 + (k % 2) * 14; this.fxFill(leaf, [[Math.cos(a) * r, Math.sin(a) * r], [Math.cos(a + 0.4) * (r + 9), Math.sin(a + 0.4) * (r + 9) - 5], [Math.cos(a + 0.8) * r, Math.sin(a + 0.8) * r]]); }
+        leaf.setScale(0.6);
+        this.tweens.add({ targets: leaf, scale: 1.4, angle: 120, alpha: 0, duration: 480, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(leaf) });
+        this.fxDoubleRing(tx, ty, C, A, 70);
+        this.fxSparks(tx, ty - 20, C, 12, 110, 480, { angle: -Math.PI / 2, spread: 2.4, gravity: -18, size: 2.6 });
+        await this.fxWait(180);
+        break;
+      }
+      case 'arrowRain': {
+        for (let k = 0; k < 8; k++) {
+          const t = ts[k % ts.length];
+          const ox = ((k * 41) % 120) - 60, ex = t.x + ox;
+          const ey = t.y + 16 + (k % 2) * 8;
+          const D = k * 45;
+          const g = this.fxGfx(5964);
+          g.lineStyle(4, C, 0.95); g.fillStyle(A, 0.95);
+          this.fxArrow(g, 0, -52, 0, 0, 13);
+          g.setPosition(ex, ey - 170);
+          this.tweens.add({ targets: g, y: ey, alpha: { from: 0.4, to: 0.95 }, duration: 230, delay: D, ease: 'Quad.easeIn', onComplete: () => {
+            this.fxDrop(g);
+            if (!live()) return;
+            const tick = this.fxGfx(5956).setPosition(ex, ey);
+            tick.lineStyle(3, A, 0.95); this.fxStroke(tick, [[-12, 0], [0, -8], [12, 0]]);
+            tick.setScale(0.5);
+            this.tweens.add({ targets: tick, scale: 1.3, alpha: 0, duration: 220, onComplete: () => this.fxDrop(tick) });
+            this.fxSparks(ex, ey, C, 4, 70, 240, { angle: -Math.PI / 2, spread: 1.8, size: 2 });
+          } });
+        }
+        await this.fxWait(300);
+        break;
+      }
+      case 'rapidVolley': {
+        for (let k = 0; k < 3; k++) {
+          const t = ts[k % ts.length];
+          const rot = Math.atan2(t.y - hy, t.x - hx);
+          const g = this.fxGfx(5964);
+          g.lineStyle(4.5, C, 0.95); g.fillStyle(A, 0.95);
+          this.fxArrow(g, 0, 0, 40, 0, 12);
+          g.setPosition(hx, hy).setRotation(rot);
+          this.tweens.add({ targets: g, x: t.x, y: t.y, alpha: 0, duration: 160, delay: k * 65, ease: 'Quad.easeIn', onComplete: () => {
+            this.fxDrop(g);
+            if (!live()) return;
+            const spark = this.fxRing(t.x, t.y, 8, A, 2.5, 0.95, 5958);
+            this.tweens.add({ targets: spark, scale: 3, alpha: 0, duration: 220, delay: k * 65, onComplete: () => this.fxDrop(spark) });
+          } });
+        }
+        await this.fxWait(240);
+        break;
+      }
+      case 'poisonDart': {
+        const orb = this.fxGfx(5964).setPosition(hx, hy);
+        orb.fillStyle(C, 0.95); orb.fillCircle(0, 0, 12);
+        orb.fillStyle(A, 0.95); orb.fillCircle(-2, -2, 6);
+        orb.lineStyle(3, A, 0.9); orb.strokeCircle(0, 0, 17);
+        let bubbles = 0;
+        this.tweens.add({ targets: orb, x: tx, y: ty, duration: 230, ease: 'Quad.easeIn',
+          onUpdate: () => {
+            if (!live() || bubbles++ % 2 !== 0) return;
+            const b = this.fxCircle(orb.x + (Math.random() - 0.5) * 14, orb.y + (Math.random() - 0.5) * 14, 3.5 + Math.random() * 3, Math.random() < 0.5 ? C : A, 0.85, 5954);
+            this.tweens.add({ targets: b, y: b.y - 18, alpha: 0, duration: 300, onComplete: () => this.fxDrop(b) });
+          },
+          onComplete: () => {
+            this.fxDrop(orb);
+            if (!live()) return;
+            for (let k = 0; k < 3; k++) { const cloud = this.fxCircle(tx + (k - 1) * 18, ty - 6 - k * 8, 20, k % 2 ? C : A, 0.42, 5950); this.tweens.add({ targets: cloud, scale: 2, alpha: 0, duration: 440 + k * 60, onComplete: () => this.fxDrop(cloud) }); }
+            this.fxSparks(tx, ty, C, 12, 90, 420, { angle: -Math.PI / 2, spread: 1.4, gravity: -20, size: 2.8 });
+            this.fxDoubleRing(tx, ty, C, A, 66, 320);
+          } });
+        await this.fxWait(228);
+        break;
+      }
+      case 'snareTrap': {
+        const g = this.fxGfx(5954).setPosition(tx, ty + 18);
+        g.lineStyle(4, C, 0.95); g.strokeCircle(0, 0, 34);
+        g.fillStyle(C, 0.9);
+        for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; this.fxFill(g, [[Math.cos(a) * 34, Math.sin(a) * 34], [Math.cos(a + 0.18) * 46, Math.sin(a + 0.18) * 46], [Math.cos(a - 0.18) * 46, Math.sin(a - 0.18) * 46]]); }
+        g.lineStyle(3, A, 0.9); g.beginPath(); g.moveTo(-30, -18); g.lineTo(30, 18); g.moveTo(-30, 18); g.lineTo(30, -18); g.strokePath();
+        g.setScale(0.35);
+        this.tweens.add({ targets: g, scale: 1.15, angle: 40, duration: 260, ease: 'Back.easeOut' });
+        this.tweens.add({ targets: g, alpha: 0, duration: 300, delay: 360, onComplete: () => this.fxDrop(g) });
+        this.fxDoubleRing(tx, ty + 18, C, A, 60);
+        this.fxSparks(tx, ty, C, 8, 80, 360, { angle: -Math.PI / 2, spread: 2.2, gravity: 20, size: 2.4 });
+        await this.fxWait(160);
+        break;
+      }
+      case 'starSnipe': {
+        const g = this.fxGfx(5962);
+        g.lineStyle(10, C, 0.45); g.beginPath(); g.moveTo(hx, hy); g.lineTo(tx, ty); g.strokePath();
+        g.lineStyle(3.5, A, 0.98); g.beginPath(); g.moveTo(hx, hy); g.lineTo(tx, ty); g.strokePath();
+        g.fillStyle(A, 0.98);
+        this.fxStar(g, tx, ty, 26, 4, 0.3);
+        this.fxStar(g, hx, hy, 14, 4, 0.3);
+        this.tweens.add({ targets: g, alpha: 0, duration: 360, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        const sp = this.fxGfx(5964).setPosition(tx, ty);
+        sp.fillStyle(A, 0.98); this.fxStar(sp, 0, 0, 18, 4, 0.28);
+        sp.setScale(0.4);
+        this.tweens.add({ targets: sp, scale: 1.8, angle: 45, alpha: 0, duration: 340, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(sp) });
+        for (let k = 0; k < 6; k++) { const f = (k + 1) / 7; this.fxSparks(hx + (tx - hx) * f, hy + (ty - hy) * f, C, 3, 50, 340, { size: 2.2 }); }
+        this.fxSparks(tx, ty, A, 10, 100, 340, { size: 2.6 });
+        await this.fxWait(130);
+        break;
+      }
+      default:
+        await this.fxWait(60);
+    }
+  }
+  // Stage 21 batch2 [21-4]: boss patternId telegraph + cast. Previously the
+  // patternId field was never read and every boss showed the same red ring.
+  private bossPatternFor(foe: Foe): BossPatternStyle {
+    const style = bossPatternStyle(foe.def.patternId);
+    this.lastBossPattern = { id: foe.def.patternId ?? foe.def.id, kind: style.kind, shape: style.shape, at: this.time.now };
+    return style;
+  }
+  async playBossPatternTelegraph(style: BossPatternStyle, foe: Foe): Promise<void> {
+    const cx = this.hero.x, cy = this.hero.y - 10;
+    const C = style.color, A = style.accent;
+    switch (style.kind) {
+      case 'lunarCross': {
+        const g = this.fxGfx(5950);
+        g.fillStyle(C, 0.2); g.fillRoundedRect(-128, -13, 256, 26, 8); g.fillRoundedRect(-13, -128, 26, 256, 8);
+        g.lineStyle(3, C, 0.95); g.strokeRoundedRect(-128, -13, 256, 26, 8); g.strokeRoundedRect(-13, -128, 26, 256, 8);
+        g.lineStyle(2, A, 0.95);
+        g.beginPath(); g.moveTo(-110, 0); g.lineTo(110, 0); g.moveTo(0, -110); g.lineTo(0, 110); g.strokePath();
+        g.beginPath(); g.arc(-52, 0, 26, -1.1, 1.1, false); g.strokePath();
+        g.beginPath(); g.arc(52, 0, 26, Math.PI - 1.1, Math.PI + 1.1, false); g.strokePath();
+        g.setPosition(cx, cy).setScale(0.6);
+        this.tweens.add({ targets: g, scale: 1, alpha: { from: 0.35, to: 0.95 }, duration: 220, yoyo: true, repeat: 1, onComplete: () => this.fxDrop(g) });
+        break;
+      }
+      case 'tidalRings': {
+        const g = this.fxGfx(5950);
+        g.lineStyle(4, C, 0.95); g.strokeCircle(0, 0, 36);
+        g.lineStyle(3, C, 0.8); g.strokeCircle(0, 0, 60);
+        g.lineStyle(2, A, 0.75); g.strokeCircle(0, 0, 86);
+        g.lineStyle(2, A, 0.9);
+        for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; g.beginPath(); g.moveTo(Math.cos(a) * 30, Math.sin(a) * 30); g.lineTo(Math.cos(a) * 38, Math.sin(a) * 38); g.strokePath(); }
+        g.setPosition(cx, cy).setScale(0.55);
+        this.tweens.add({ targets: g, scale: 1, alpha: { from: 0.35, to: 0.95 }, duration: 220, yoyo: true, repeat: 1, onComplete: () => this.fxDrop(g) });
+        break;
+      }
+      case 'forgeFan': {
+        const bx = foe.homeX, by = foe.homeY - 40;
+        const a0 = Math.atan2(cy - by, cx - bx);
+        const R = Math.max(150, Math.hypot(cx - bx, cy - by) + 44);
+        const g = this.fxGfx(5950);
+        const p1: [number, number] = [Math.cos(a0 - 0.42) * R, Math.sin(a0 - 0.42) * R];
+        const p2: [number, number] = [Math.cos(a0) * R * 1.04, Math.sin(a0) * R * 1.04];
+        const p3: [number, number] = [Math.cos(a0 + 0.42) * R, Math.sin(a0 + 0.42) * R];
+        g.fillStyle(C, 0.22); this.fxFill(g, [[0, 0], p1, p2, p3]);
+        g.lineStyle(3, C, 0.95); this.fxStroke(g, [p1, p2, p3]);
+        g.lineStyle(2, A, 0.8);
+        for (let k = -2; k <= 2; k++) { const a = a0 + k * 0.14; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * R * 0.92, Math.sin(a) * R * 0.92); g.strokePath(); }
+        g.setPosition(bx, by).setScale(0.85);
+        this.tweens.add({ targets: g, scale: 1, alpha: { from: 0.35, to: 0.9 }, duration: 220, yoyo: true, repeat: 1, onComplete: () => this.fxDrop(g) });
+        break;
+      }
+      case 'stormStrikes': {
+        const spots: Array<[number, number]> = [[0, 0], [-72, -46], [74, -34], [-46, 52], [52, 58]];
+        for (const [dx, dy] of spots) {
+          const g = this.fxGfx(5950).setPosition(cx + dx, cy + dy);
+          g.lineStyle(3, C, 0.95); g.strokeCircle(0, 0, 22);
+          g.lineStyle(2, A, 0.9); this.fxStroke(g, this.fxPoly(0, 0, 22, 6));
+          g.lineStyle(3, C, 0.95); this.fxStroke(g, [[4, -12], [-4, -2], [3, 0], [-4, 12]]);
+          g.setScale(0.5);
+          this.tweens.add({ targets: g, scale: 1, alpha: { from: 0.25, to: 0.95 }, duration: 220, yoyo: true, repeat: 1, onComplete: () => this.fxDrop(g) });
+        }
+        break;
+      }
+      case 'runeDiamond': {
+        const g = this.fxGfx(5952).setPosition(cx, cy);
+        g.lineStyle(4, C, 0.95); this.fxStroke(g, this.fxPoly(0, 0, 74, 4), true);
+        g.lineStyle(3, A, 0.9); this.fxStroke(g, this.fxPoly(0, 0, 52, 4, 0), true);
+        g.lineStyle(2, C, 0.9); g.strokeCircle(0, 0, 26);
+        g.fillStyle(A, 0.95);
+        for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; g.fillCircle(Math.cos(a) * 74, Math.sin(a) * 74, 5); g.fillCircle(Math.cos(a + Math.PI / 4) * 36, Math.sin(a + Math.PI / 4) * 36, 3); }
+        g.setScale(0.5);
+        this.tweens.add({ targets: g, scale: 1, alpha: { from: 0.35, to: 0.95 }, angle: 180, duration: 225, yoyo: true, repeat: 1, onComplete: () => this.fxDrop(g) });
+        break;
+      }
+      case 'globalBeam': {
+        const view = this.cameras.main.worldView;
+        const vx = view.x, vw = view.width;
+        const g = this.fxGfx(5950).setPosition(vx, cy);
+        g.fillStyle(C, 0.18); g.fillRect(0, -30, vw, 60);
+        g.lineStyle(3, C, 0.95); g.beginPath(); g.moveTo(0, -30); g.lineTo(vw, -30); g.moveTo(0, 30); g.lineTo(vw, 30); g.strokePath();
+        g.lineStyle(2, A, 0.9); for (let x = 0; x < vw; x += 26) { g.beginPath(); g.moveTo(x, 0); g.lineTo(Math.min(vw, x + 13), 0); g.strokePath(); }
+        g.fillStyle(C, 0.5); g.fillRect(cx - vx - 2, -120, 4, 240);
+        g.setScale(1, 0.7);
+        this.tweens.add({ targets: g, scaleY: 1, alpha: { from: 0.35, to: 0.95 }, duration: 225, yoyo: true, repeat: 1, onComplete: () => this.fxDrop(g) });
+        break;
+      }
+      case 'chaosSpiral': {
+        const g = this.fxGfx(5952).setPosition(cx, cy);
+        for (let k = 0; k < 3; k++) {
+          g.lineStyle(4, k % 2 ? A : C, 0.9);
+          const r = 30 + k * 16; const start = k * (Math.PI * 2 / 3);
+          g.beginPath(); g.arc(0, 0, r, start, start + 2.2, false); g.strokePath();
+        }
+        g.lineStyle(2, A, 0.8); g.strokeCircle(0, 0, 78);
+        g.setScale(0.55);
+        this.tweens.add({ targets: g, scale: 1, alpha: { from: 0.35, to: 0.95 }, angle: 180, duration: 225, yoyo: true, repeat: 1, onComplete: () => this.fxDrop(g) });
+        break;
+      }
+      default: {
+        const warn = this.fxTrack(this.add.circle(cx, cy, 78, 0xe23b2e, 0.28).setDepth(4950)
+          .setStrokeStyle(3, 0xe23b2e, 0.9));
+        this.tweens.add({ targets: warn, alpha: 0.55, duration: 450, yoyo: true, repeat: 1, onComplete: () => this.fxDrop(warn) });
+        break;
+      }
+    }
+    await this.fxWait(900);
+  }
+  playBossPatternCast(style: BossPatternStyle, foe: Foe, hx: number, hy: number): void {
+    const C = style.color, A = style.accent;
+    const bx = foe.homeX, by = foe.homeY - 40;
+    switch (style.kind) {
+      case 'lunarCross': {
+        const g = this.fxGfx(5962).setPosition(hx, hy - 30);
+        g.lineStyle(24, C, 0.45); this.fxStroke(g, [[-130, 0], [130, 0]]); this.fxStroke(g, [[0, -130], [0, 130]]);
+        g.lineStyle(8, A, 0.95); this.fxStroke(g, [[-130, 0], [130, 0]]); this.fxStroke(g, [[0, -130], [0, 130]]);
+        g.setScale(0.3);
+        this.tweens.add({ targets: g, scale: 1.2, alpha: 0, duration: 400, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        this.fxDoubleRing(hx, hy - 30, C, A, 120, 360);
+        for (const s of [-1, 1]) {
+          const m = this.fxRing(hx + s * 44, hy - 30, 30, A, 3, 0.95, 5956);
+          this.tweens.add({ targets: m, scale: 2.1, alpha: 0, duration: 420, onComplete: () => this.fxDrop(m) });
+        }
+        this.fxSparks(hx, hy - 30, C, 14, 170, 420, { size: 3 });
+        break;
+      }
+      case 'tidalRings': {
+        for (let k = 0; k < 4; k++) {
+          const ring = this.fxRing(hx, hy - 20, 22, k % 2 ? A : C, 5 - k, 0.95, 5945);
+          this.tweens.add({ targets: ring, scale: 6.5 - k, alpha: 0, duration: 520 + k * 60, delay: k * 70, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(ring) });
+        }
+        this.fxSparks(hx, hy - 10, C, 16, 130, 560, { angle: -Math.PI / 2, spread: 1.8, gravity: 30, size: 3.2 });
+        this.fxSparks(hx, hy - 10, A, 8, 80, 520, { angle: -Math.PI / 2, spread: 1.2, gravity: 20, size: 2.4 });
+        break;
+      }
+      case 'forgeFan': {
+        const a0 = Math.atan2(hy - by, hx - bx);
+        const R = Math.max(190, Math.hypot(hx - bx, hy - by) + 70);
+        const g = this.fxGfx(5958).setPosition(bx, by);
+        const p1: [number, number] = [Math.cos(a0 - 0.42) * R, Math.sin(a0 - 0.42) * R];
+        const p2: [number, number] = [Math.cos(a0) * R * 1.06, Math.sin(a0) * R * 1.06];
+        const p3: [number, number] = [Math.cos(a0 + 0.42) * R, Math.sin(a0 + 0.42) * R];
+        g.fillStyle(C, 0.45); this.fxFill(g, [[0, 0], p1, p2, p3]);
+        g.fillStyle(A, 0.65); this.fxFill(g, [[0, 0], [Math.cos(a0 - 0.18) * R * 0.9, Math.sin(a0 - 0.18) * R * 0.9], [Math.cos(a0 + 0.18) * R * 0.9, Math.sin(a0 + 0.18) * R * 0.9]]);
+        g.lineStyle(4, A, 0.95); this.fxStroke(g, [p1, p2, p3]);
+        g.lineStyle(3, A, 0.9);
+        for (let k = -2; k <= 2; k++) { const a = a0 + k * 0.15; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * R * 0.95, Math.sin(a) * R * 0.95); g.strokePath(); }
+        g.setScale(0.35);
+        this.tweens.add({ targets: g, scale: 1.1, alpha: 0, duration: 460, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        this.fxSparks(hx, hy - 20, C, 18, 190, 460, { angle: a0, spread: 0.9, gravity: 16, size: 3.2 });
+        this.fxSparks(hx, hy - 20, A, 10, 120, 420, { angle: a0, spread: 0.7, gravity: 6, size: 2.4 });
+        this.fxDoubleRing(hx, hy - 20, C, A, 110, 360);
+        break;
+      }
+      case 'stormStrikes': {
+        const spots: Array<[number, number]> = [[0, 0], [-72, -46], [74, -34], [-46, 52], [52, 58]];
+        spots.forEach(([dx, dy], i) => {
+          const x = hx + dx, y = hy + dy - 24;
+          const g = this.fxGfx(5964);
+          const pts: Array<[number, number]> = [[x, y - 250]];
+          for (let k = 1; k <= 5; k++) { const f = k / 6; pts.push([x + (k % 2 ? 14 : -12) + ((i * 7) % 9 - 4), y - 250 + 250 * f]); }
+          pts.push([x, y]);
+          g.lineStyle(10, A, 0.4); this.fxStroke(g, pts);
+          g.lineStyle(4, C, 0.98); this.fxStroke(g, pts);
+          g.lineStyle(1.5, 0xffffff, 0.95); this.fxStroke(g, pts);
+          this.tweens.add({ targets: g, alpha: 0, duration: 330, delay: i * 45, onComplete: () => this.fxDrop(g) });
+          const flash = this.fxRing(x, y, 14, C, 3, 0.95, 5958);
+          this.tweens.add({ targets: flash, scale: 3.2, alpha: 0, duration: 340, delay: i * 45, onComplete: () => this.fxDrop(flash) });
+        });
+        this.fxSparks(hx, hy - 30, C, 18, 160, 420, { size: 2.8, gravity: 20 });
+        break;
+      }
+      case 'runeDiamond': {
+        const g = this.fxGfx(5960).setPosition(hx, hy - 30);
+        g.lineStyle(6, C, 0.95); this.fxStroke(g, this.fxPoly(0, 0, 58, 4), true);
+        g.lineStyle(3, A, 0.95); this.fxStroke(g, this.fxPoly(0, 0, 36, 4, 0), true);
+        g.lineStyle(4, A, 0.85);
+        for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; this.fxStroke(g, [[Math.cos(a) * 40, Math.sin(a) * 40], [Math.cos(a) * 120, Math.sin(a) * 120]]); }
+        g.setScale(0.35);
+        this.tweens.add({ targets: g, scale: 1.25, angle: 90, alpha: 0, duration: 460, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        this.fxDoubleRing(hx, hy - 30, C, A, 120, 380);
+        this.fxSparks(hx, hy - 30, C, 16, 150, 440, { size: 2.8 });
+        break;
+      }
+      case 'globalBeam': {
+        const view = this.cameras.main.worldView;
+        const vx = view.x, vw = view.width, y = hy - 30;
+        const g = this.fxGfx(5964).setPosition(vx, y);
+        g.fillStyle(C, 0.5); g.fillRect(0, -28, vw, 56);
+        g.fillStyle(0xffffff, 0.95); g.fillRect(0, -10, vw, 20);
+        g.lineStyle(3, A, 0.95); g.beginPath(); g.moveTo(0, -28); g.lineTo(vw, -28); g.moveTo(0, 28); g.lineTo(vw, 28); g.strokePath();
+        g.setScale(1, 0.15);
+        this.tweens.add({ targets: g, scaleY: 1.6, alpha: 0, duration: 520, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        this.fxDoubleRing(hx, hy - 30, C, A, 150, 420);
+        this.fxSparks(hx, hy - 30, C, 20, 190, 460, { size: 3 });
+        break;
+      }
+      case 'chaosSpiral': {
+        for (let k = 0; k < 2; k++) {
+          const g = this.fxGfx(5958).setPosition(hx, hy - 30);
+          for (let j = 0; j < 3; j++) { g.lineStyle(5 - j, j % 2 ? A : C, 0.9); const r = 26 + j * 16; g.beginPath(); g.arc(0, 0, r, j * 2.1, j * 2.1 + 2.4, false); g.strokePath(); }
+          g.setScale(0.35).setAngle(k ? 60 : 0);
+          this.tweens.add({ targets: g, scale: 1.6, angle: k ? -210 : 210, alpha: 0, duration: 480, ease: 'Quad.easeOut', onComplete: () => this.fxDrop(g) });
+        }
+        this.fxDoubleRing(hx, hy - 30, C, A, 120, 380);
+        this.fxSparks(hx, hy - 30, C, 10, 140, 440, { size: 2.8 });
+        this.fxSparks(hx, hy - 30, A, 10, 140, 440, { size: 2.8 });
+        break;
+      }
+      default: {
+        this.shockwave(hx, hy - 30, 0xff7a6b, 110);
+        break;
+      }
+    }
   }
   tweenP(config: Phaser.Types.Tweens.TweenBuilderConfig): Promise<void> {
     return new Promise(resolve => { this.tweens.add({ ...config, onComplete: () => resolve() }); });
@@ -8464,17 +9398,23 @@ class GameScene extends Phaser.Scene {
       this.heroAnim('cast');
       this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown;
       this.heroShield += Math.round(s.maxHp * sk.shield * (1 + 0.18 * ((this.save.skillLevels[sk.id] ?? 1) - 1)));
-      audio.playSfx('guard_block'); this.sparkle(homeX, homeY - 60, 0x7ac7ff);
+      audio.playSfx('guard_block');
+      const shieldVfx = this.playSkillVfx(sk, homeX, homeY - 60, [{ x: homeX, y: homeY }]);
       this.damageNumber(homeX, homeY - 110, `보호막 +${this.heroShield}`, '#7ac7ff', true);
       await this.tweenP({ targets: this.heroSprite, y: -8, duration: 170, yoyo: true }); this.heroSprite.y = 0;
+      await shieldVfx;
+      if (id !== this.battleId) return;
     } else if (sk?.heal) {
       this.heroAnim('cast');
       this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown;
       const amount = Math.round(s.maxHp * sk.heal);
       this.save.hp = Math.min(s.maxHp, this.save.hp + amount);
-      audio.playSfx('heal'); this.sparkle(homeX, homeY - 60, 0x8dff9a);
+      audio.playSfx('heal');
+      const healVfx = this.playSkillVfx(sk, homeX, homeY - 60, [{ x: homeX, y: homeY }]);
       this.damageNumber(homeX, homeY - 110, `+${amount}`, '#8dff9a', true);
       await this.tweenP({ targets: this.heroSprite, y: -8, duration: 170, yoyo: true }); this.heroSprite.y = 0;
+      await healVfx;
+      if (id !== this.battleId) return;
     } else {
       const focus = this.foes[this.focusFoe] && !this.foes[this.focusFoe].dead ? this.foes[this.focusFoe] : alive[0];
       const targets = sk?.aoe ? alive : [focus];
@@ -8484,17 +9424,21 @@ class GameScene extends Phaser.Scene {
       const ranged = this.save.classId === 'mage' || this.save.classId === 'archer';
       const elemColor = this.save.classId === 'mage' ? 0xff9a3d : this.save.classId === 'archer' ? 0x8dff9a
         : this.save.classId === 'guardian' ? 0xffe9a3 : 0x7ae8ff;
+      const vfxTargets = targets.map(t => ({ x: t.sprite.x, y: t.sprite.y - 45 }));
       if (ranged) {
-        await this.projectile(homeX, homeY - 58, tx, ty - 48, elemColor);
+        // Stage 21 batch2 [21-4]: skills use their own VFX instead of the shared orb.
+        if (sk) await this.playSkillVfx(sk, homeX, homeY - 58, vfxTargets);
+        else await this.projectile(homeX, homeY - 58, tx, ty - 48, elemColor);
       } else {
         // lunge with afterimage trail
         if (this.effectiveQuality === 'high') {
-          const ghost = this.add.sprite(homeX, homeY, this.heroSprite.texture.key)
+          const ghost = this.fxTrack(this.add.sprite(homeX, homeY, this.heroSprite.texture.key)
             .setOrigin(0.5, 1).setScale(this.heroSprite.scaleX, this.heroSprite.scaleY)
-            .setFlipX(this.heroSprite.flipX).setAlpha(0.4).setDepth(4990).setTint(0x7ae8ff);
-          this.tweens.add({ targets: ghost, alpha: 0, duration: 300, onComplete: () => ghost.destroy() });
+            .setFlipX(this.heroSprite.flipX).setAlpha(0.4).setDepth(4990).setTint(0x7ae8ff));
+          this.tweens.add({ targets: ghost, alpha: 0, duration: 300, onComplete: () => this.fxDrop(ghost) });
         }
         await this.tweenP({ targets: this.hero, x: homeX + (tx - homeX) * 0.55, y: homeY + (ty - homeY) * 0.55, duration: 170, ease: 'Quad.easeOut' });
+        if (sk) await this.playSkillVfx(sk, homeX, homeY, vfxTargets);
       }
       if (id !== this.battleId) return;
       if (sk) { this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown; }
@@ -8510,7 +9454,8 @@ class GameScene extends Phaser.Scene {
         const penDef = Math.round(foe.def.def * (1 - Math.min(0.6, this.equipOptTotal('pen') / 100)));
         const hit = calcDamage(s.atk * (1 + this.partyAtkBuff) * bossBonus * (foe === focus && !this.autoBattle ? FOCUS_BONUS : 1), penDef, mult, s.critRate, s.critDmg, this.rng);
         this.damageFoe(foe, hit.damage, s.maxHp, true);
-        this.slashFx(foe.sprite.x, foe.sprite.y - 45, sk?.aoe ? 0x7ae8ff : 0xffe9b0, hit.crit || !!sk?.aoe);
+        if (sk) this.skillImpactFx(sk, foe.sprite.x, foe.sprite.y - 45, hit.crit);
+        else this.slashFx(foe.sprite.x, foe.sprite.y - 45, 0xffe9b0, hit.crit);
         this.damageNumber(foe.sprite.x, foe.sprite.y - 105, String(hit.damage), hit.crit ? '#ffd93d' : '#ffffff', hit.crit);
         if (hit.crit) { audio.playSfx('critical_hit'); this.hitStop(85); }
         else if (sk) this.hitStop(40);
@@ -8743,12 +9688,10 @@ class GameScene extends Phaser.Scene {
     }
     const enraged = foe.def.boss && foe.hp < foe.maxHp * 0.3;
     const bigAttack = foe.def.boss && foe.acts % 3 === 0;
-    if (bigAttack) {
-      const warn = this.add.circle(this.hero.x, this.hero.y - 10, 78, 0xe23b2e, 0.28).setDepth(4950)
-        .setStrokeStyle(3, 0xe23b2e, 0.9);
+    const patternStyle = bigAttack ? this.bossPatternFor(foe) : null;
+    if (bigAttack && patternStyle) {
       this.toast(`${foe.def.name}의 ${foe.def.pattern ?? '강타'} 예고!`);
-      await this.tweenP({ targets: warn, alpha: 0.55, duration: 550, yoyo: true });
-      warn.destroy();
+      await this.playBossPatternTelegraph(patternStyle, foe);
       if (id !== this.battleId || foe.dead) { this.acting = false; return; }
     }
     // target: guardian taunts; otherwise random party member
@@ -8814,7 +9757,7 @@ class GameScene extends Phaser.Scene {
       this.time.delayedCall(80, () => this.heroSprite.clearTint());
     }
     this.shakeFx(bigAttack ? 220 : 110, bigAttack ? 0.007 : 0.0035);
-    if (bigAttack) { this.hitStop(70); this.shockwave(hx, hy - 30, 0xff7a6b, 110); }
+    if (bigAttack) { this.hitStop(70); this.playBossPatternCast(patternStyle ?? bossPatternStyle(foe.def.patternId), foe, hx, hy); }
     await this.tweenP({ targets: foe.sprite, x: foe.homeX, y: foe.homeY, duration: 210, ease: 'Quad.easeInOut' });
     if (!foe.dead) this.playChar(foe.sprite, 'idle', false);
     if (targetAlly && !targetAlly.dead) this.playChar(targetAlly.sprite, 'idle', false);
@@ -8825,6 +9768,8 @@ class GameScene extends Phaser.Scene {
   }
   endBattleCleanup(): void {
     this.battleId++;
+    // Stage 21 batch2: destroy every tracked skill/boss VFX and stop its tween (0 leaks).
+    this.clearBattleFx();
     // Stage 12: never leak the battle pacing accelerator into field/UI timers.
     if (this.hitStopTimer !== null) { window.clearTimeout(this.hitStopTimer); this.hitStopTimer = null; }
     this.tweens.timeScale = 1; this.time.timeScale = 1; this.anims.globalTimeScale = 1;
