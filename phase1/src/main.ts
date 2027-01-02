@@ -12,7 +12,8 @@ import {
   TUTORIAL_REWARD, TUTORIAL_WEAPON_ID, TutorialChoiceId, TutorialCutsceneId, TutorialLine, TutorialStage,
   resolveTutorialState, stageAfterChoice, stageAfterCutscene, stageAfterEquip, stageAfterFight, stageNeedsCutscene,
 } from './tutorial';
-import { CODEX_PAGES, codexPage, codexEntries, codexKills, codexProgress, recordCodexKills, codexRegisterNotice } from './codex';
+import { CODEX_PAGES, codexPage, codexEntries, codexKills, codexProgress, recordCodexKills, codexRegisterNotice,
+  codexReward, codexClaimableRegions, claimCodexReward, normalizeCodexClaimed } from './codex';
 // Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
 // idle after title ready / on first skill-panel open, not in the boot bundle.
 let SKILL_ICON_DATA: Record<number, string> = {};
@@ -375,7 +376,7 @@ interface SaveState {
   spExchanged?: number;
   // Phase 3
   clearedBosses: Record<string, boolean>; visitedRegions: string[];
-  counters: Record<string, number>; claimedQuests: string[]; dailyDate: string;
+  counters: Record<string, number>; claimedQuests: string[]; codexClaimed: Record<string, boolean>; dailyDate: string;
   openedChests: string[]; foundEvents: string[]; dungeonClears: number;
   dungeonBestFloor: number; dungeonUnlockedDiff: number; endlessBest: number; companionMode: string;
   advanced2: Record<string, boolean>; specialization: SpecializationId | null;
@@ -426,7 +427,7 @@ const freshSave = (): SaveState => ({
   },
   chestOpened: false, lighthouseLit: false, sound: true, quality: 'auto', shakeFx: true, showFps: false,
   idleSince: Date.now(), lastSeen: Date.now(), autoHunt: false, autoBattle: true, battleSpeed: 1, pendingOfflineHunt: null,
-  clearedBosses: {}, visitedRegions: ['meadow'], counters: {}, claimedQuests: [],
+  clearedBosses: {}, visitedRegions: ['meadow'], counters: {}, claimedQuests: [], codexClaimed: {},
   dailyDate: dailyKey(), openedChests: [], foundEvents: [], dungeonClears: 0,
   dungeonBestFloor: 0, dungeonUnlockedDiff: 0, endlessBest: 0, companionMode: 'balanced',
   advanced2: {}, specialization: null, buildPreset: null,
@@ -467,6 +468,8 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   if (raw.quest === 'done' || raw.lighthouseLit) s.lighthouseLit = true;
   s.visitedRegions = raw.visitedRegions?.length ? raw.visitedRegions : ['meadow'];
   s.counters = raw.counters ?? {}; s.claimedQuests = raw.claimedQuests ?? [];
+  // Stage 14 (도감 1B): 레거시 세이브는 {} 기본값. 구 스펙의 claimedCodex 배열도 있으면 흡수한다.
+  s.codexClaimed = normalizeCodexClaimed(raw.codexClaimed ?? (raw as { claimedCodex?: unknown }).claimedCodex);
   s.openedChests = raw.openedChests ?? (raw.chestOpened ? ['meadow'] : []);
   s.foundEvents = raw.foundEvents ?? []; s.dungeonClears = raw.dungeonClears ?? 0;
   s.dungeonBestFloor = raw.dungeonBestFloor ?? 0; s.dungeonUnlockedDiff = raw.dungeonUnlockedDiff ?? 0;
@@ -4721,8 +4724,9 @@ class GameScene extends Phaser.Scene {
     this.hideItemSheet();
     if (!['main', 'sub', 'explore', 'daily', 'codex'].includes(this.questTab)) this.questTab = 'main';
     const kinds: Array<['main' | 'sub' | 'explore' | 'daily' | 'codex', string]> = [['main', '메인'], ['sub', '서브'], ['explore', '탐험'], ['daily', '일일'], ['codex', '도감']];
+    const codexClaimNoti = codexClaimableRegions(this.save).length > 0;
     const tabs = `<div class="tabs">${kinds.map(([id, label]) =>
-      `<button type="button" class="tab${this.questTab === id ? ' selected' : ''}" data-quest-tab="${id}" aria-pressed="${this.questTab === id}">${label}</button>`).join('')}</div>`;
+      `<button type="button" class="tab${this.questTab === id ? ' selected' : ''}" data-quest-tab="${id}" aria-pressed="${this.questTab === id}"${id === 'codex' && codexClaimNoti ? ' aria-label="도감 (받을 보상 있음)"' : ''}>${label}${id === 'codex' && codexClaimNoti ? '<span class="att-dot codex-dot" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>`;
     if (this.questTab === 'codex') { this.showCodexPanel(tabs); return; }
     const kind = this.questTab as 'main' | 'sub' | 'explore' | 'daily';
     const shown = this.questKindVisible(kind);
@@ -4788,6 +4792,13 @@ class GameScene extends Phaser.Scene {
         `<span>${p.shortName}</span><span class="codex-region-count">${pr.registered}/${pr.total}</span></button>`;
     }).join('');
     const page = codexProgress(counters, regionId);
+    const reward = codexReward(regionId) ?? { gold: 0, essence: 0 };
+    const claimed = this.save.codexClaimed?.[regionId] === true;
+    const complete = page.total > 0 && page.registered >= page.total;
+    const canClaim = complete && !claimed;
+    const claimLabel = claimed ? '수령 완료 ✓' : canClaim ? '보상 받기' : '미달성';
+    const pct = page.total > 0 ? Math.round((page.registered / page.total) * 100) : 0;
+    const rewardPreview = `골드 ${reward.gold.toLocaleString()} · 정수 ${reward.essence.toLocaleString()}`;
     const cards = codexEntries(regionId).map(e => {
       const kills = codexKills(counters, e.id);
       const reg = kills > 0;
@@ -4801,7 +4812,12 @@ class GameScene extends Phaser.Scene {
     }).join('');
     const body = `<div class="quest-fixed">${tabs}<div class="codex-regions" role="group" aria-label="도감 지역">${regionButtons}</div></div>` +
       `<div class="quest-list scroll-rail codex-scroll" aria-label="몬스터 도감">` +
-      `<div class="codex-head"><b>${region.name} 도감</b><span class="tag">${page.registered}/${page.total}</span></div>` +
+      `<div class="codex-head">` +
+        `<div class="codex-info"><div class="codex-title-row"><b>${region.name} 도감</b><span class="tag">${page.registered}/${page.total}</span></div>` +
+        `<div class="progress codex-progress" role="progressbar" aria-label="${region.name} 도감 진행률" aria-valuemin="0" aria-valuemax="${page.total}" aria-valuenow="${page.registered}"><span style="width:${pct}%"></span></div></div>` +
+        `<div class="codex-reward"><span class="codex-reward-preview">보상: ${rewardPreview}</span>` +
+        `<button type="button" class="btn${canClaim ? ' primary' : ''} codex-claim" data-codex-claim="${regionId}" data-state="${claimed ? 'claimed' : canClaim ? 'claimable' : 'locked'}" ${canClaim ? '' : 'disabled'} aria-label="${region.name} 도감 완성 보상 ${claimLabel} · ${rewardPreview}">${claimLabel}</button></div>` +
+      `</div>` +
       `<div class="codex-grid">${cards}</div></div>`;
     this.showModal('퀘스트', body);
     const modal = $('modal');
@@ -4814,10 +4830,28 @@ class GameScene extends Phaser.Scene {
     modal.querySelectorAll<HTMLButtonElement>('[data-codex-region]').forEach(b => {
       b.onclick = () => { this.codexRegion = b.dataset.codexRegion as RegionId; this.showQuestPanel(); };
     });
+    modal.querySelectorAll<HTMLButtonElement>('[data-codex-claim]').forEach(b => {
+      b.onclick = () => this.claimCodexRegion(b.dataset.codexClaim as RegionId);
+    });
     this.syncMenuScrollRails();
     // 카드 스프라이트는 그 지역의 기존 적 팩(assets-b/lite-enemies-<region>.js)을 그대로 쓴다.
     void loadBAssetPack(regionId).then(() => this.fillCodexSprites());
     this.fillCodexSprites();
+  }
+  // Stage 14 (도감 1B): 완성 보상 수령. 순수 함수 claimCodexReward 가 미달성·중복을 거절하고,
+  // 성공 시에만 즉시 골드/정수 반영 → 저장 → 토스트. 버튼은 재렌더로 '수령 완료 ✓' 전환.
+  claimCodexRegion(regionId: RegionId): void {
+    const res = claimCodexReward(this.save, regionId);
+    if (!res.ok) {
+      if (res.reason === 'already-claimed') this.toast('이미 수령한 도감 완성 보상이다');
+      else if (res.reason === 'incomplete') this.toast('도감을 모두 등재해야 보상을 받을 수 있다');
+      return;
+    }
+    audio.playSfx('item_pickup');
+    this.persist();
+    this.refreshHud();
+    this.showQuestPanel();
+    this.toast(res.text ?? '도감 완성 보상 수령!');
   }
   fillCodexSprites(): void {
     document.querySelectorAll<HTMLImageElement>('#modalBody .codex-sprite').forEach(img => {
