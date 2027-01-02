@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141c22">
 <title>Rune Rush — 검과 룬</title>
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <main id="game" aria-label="검과 룬 룬 러시">
@@ -34,14 +34,14 @@
 
 <div id="controls" class="hidden">
   <div id="joystick" aria-label="이동 조이스틱"><div id="stick"><i></i></div></div>
-  <div class="actions">
-  <button class="skill spin" id="spinBtn" aria-label="회전 검기"><img class="skillArt" src="art/skill-spin.webp" alt="" draggable="false"><b>회전 검기</b><small id="spinCd">준비</small><i class="cdMeter"></i></button>
-  <button class="skill wave" id="waveBtn" aria-label="검기 파동"><img class="skillArt" src="art/skill-wave.webp" alt="" draggable="false"><b>검기 파동</b><small id="waveCd">준비</small><i class="cdMeter"></i></button>
-  <button class="skill thunder" id="thunderBtn" aria-label="천뢰 낙검"><img class="skillArt" src="art/skill-thunder.webp" alt="" draggable="false"><b>천뢰 낙검</b><small id="thunderCd">준비</small><i class="cdMeter"></i></button>
-  <button class="skill dash" id="dashBtn" aria-label="경공"><img class="skillArt" src="art/skill-dash.webp" alt="" draggable="false"><b>경공</b><small id="dashCd">준비</small><i class="cdMeter"></i></button>
+  <div id="skillActions" class="actions" data-job="sword">
+  <button class="skill spin" id="spinBtn" aria-label="회전 검기"><img id="spinSwordArt" class="skillArt" src="art/skill-spin.webp" alt="" draggable="false"><i id="spinClassArt" class="skillArt classSkillArt hidden" aria-hidden="true"></i><b id="spinLabel">회전 검기</b><small id="spinCd">준비</small><i class="cdMeter"></i></button>
+  <button class="skill wave" id="waveBtn" aria-label="검기 파동"><img id="waveSwordArt" class="skillArt" src="art/skill-wave.webp" alt="" draggable="false"><i id="waveClassArt" class="skillArt classSkillArt hidden" aria-hidden="true"></i><b id="waveLabel">검기 파동</b><small id="waveCd">준비</small><i class="cdMeter"></i></button>
+  <button class="skill thunder" id="thunderBtn" aria-label="천뢰 낙검"><img id="thunderSwordArt" class="skillArt" src="art/skill-thunder.webp" alt="" draggable="false"><i id="thunderClassArt" class="skillArt classSkillArt hidden" aria-hidden="true"></i><b id="thunderLabel">천뢰 낙검</b><small id="thunderCd">준비</small><i class="cdMeter"></i></button>
+  <button class="skill dash" id="dashBtn" aria-label="경공"><img id="dashSwordArt" class="skillArt" src="art/skill-dash.webp" alt="" draggable="false"><i id="dashClassArt" class="skillArt classSkillArt hidden" aria-hidden="true"></i><b id="dashLabel">경공</b><small id="dashCd">준비</small><i class="cdMeter"></i></button>
 </div>
 </div>
-<footer id="hint" class="hidden"><span class="mobileHint">바닥 터치 · 조이스틱 이동</span><span class="desktopHint">WASD / 터치 · 1 회전 · 2 파동 · 3 천뢰 · Space 경공</span></footer>
+<footer id="hint" class="hidden"><span class="mobileHint">바닥 터치 · 조이스틱 이동</span><span id="desktopControls" class="desktopHint">WASD / 터치 · 1 회전 · 2 파동 · 3 천뢰 · Space 경공</span></footer>
 <section id="titleScreen" class="overlay">
   <div class="titleArt"><div id="titleHero" class="heroBig classPreview swordPreview" aria-hidden="true"></div><img src="art/slime.webp" class="enemyArt" alt=""></div>
   <div class="titleContent"><div class="mark">SWORD &amp; RUNE</div><h1>RUNE <em>RUSH</em></h1><p class="sub">90초 후 보스 등장. 3분 안에 쓰러뜨려라.</p><div class="classSelect" aria-label="캐릭터 선택"><button id="class-sword" class="classOption selected" aria-pressed="true"><i class="classThumb swordPreview"></i><b>검사</b></button><button id="class-mage" class="classOption" aria-pressed="false"><i class="classThumb magePreview"></i><b>마법사</b></button><button id="class-archer" class="classOption" aria-pressed="false"><i class="classThumb archerPreview"></i><b>궁수</b></button></div><p id="classDesc" class="classDesc">근접 검격 · 높은 체력</p><button id="startBtn" class="primary">전투 시작</button><p class="guide">바닥 터치 · 조이스틱 이동 · 자동 공격<br>6개 지역의 수호자를 물리치세요</p><div id="best" class="best"></div><div id="walletTitle" class="best"></div></div>
@@ -54,6 +54,6 @@
 <section id="pauseScreen" class="overlay hidden"><div class="modal pauseModal"><h2>일시정지</h2><p id="pauseStage"></p><div id="pauseBuild" class="endBuild"></div><button id="resumeBtn" class="primary">계속 싸우기</button><button id="quitBtn" class="secondary">도전 종료</button></div></section>
 <section id="endScreen" class="overlay hidden"><div class="modal end"><div id="endBadge" class="eyebrow">RUN COMPLETE</div><h2 id="endTitle">전투 종료</h2><p id="endSubtitle"></p><div id="endStats" class="stats"></div><div id="endBuild" class="endBuild"></div><div class="metaShop"><div class="metaHeading"><b>영구 강화</b><strong id="wallet">0 골드</strong></div><div id="metaOptions"></div></div><button id="restartBtn" class="primary">다시 도전</button><button id="homeBtn" class="secondary">타이틀로</button></div></section>
 </main>
-<script src="game.js?v=22"></script>
+<script src="game.js?v=23"></script>
 </body>
 </html>

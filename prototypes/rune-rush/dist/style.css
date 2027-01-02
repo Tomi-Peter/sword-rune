@@ -247,3 +247,17 @@ html,body{touch-action:auto;overscroll-behavior:none}
 /* Keep transient messages below the actual growing HUD rather than covering boss HP. */
 #toast{top:calc(var(--hud-bottom, 145px) + 7px)}
 .bossAlert{top:calc(var(--hud-bottom, 145px) + 8px);transform:translateX(-50%)}
+
+/* V23: class-specific illustrated controls, matching the selected skill kit. */
+.actions .skill .classSkillArt{width:48%;height:auto;aspect-ratio:1;flex-shrink:0;background-image:url('art/class-skills.webp');background-repeat:no-repeat;background-size:400% 200%;background-position:var(--icon-x) var(--icon-y)}
+.actions .spin{--icon-x:0%}.actions .wave{--icon-x:33.333333%}.actions .thunder{--icon-x:66.666667%}.actions .dash{--icon-x:100%}
+.actions[data-job="mage"]{--icon-y:0%}.actions[data-job="archer"]{--icon-y:100%}
+.actions[data-job="mage"] .spin{--skill-glow:#a7eaff;--skill-top:#215a83;--skill-halo:#6ddcff55}
+.actions[data-job="mage"] .wave{--skill-glow:#ffb782;--skill-top:#803821;--skill-halo:#ff824a55}
+.actions[data-job="mage"] .thunder{--skill-glow:#dfbdff;--skill-top:#4d307b;--skill-halo:#b065ff55}
+.actions[data-job="mage"] .dash{--skill-glow:#accbff;--skill-top:#28437c;--skill-halo:#639cff55}
+.actions[data-job="archer"] .spin{--skill-glow:#c4f3a7;--skill-top:#345f36;--skill-halo:#91e76f55}
+.actions[data-job="archer"] .wave{--skill-glow:#ffdb8a;--skill-top:#70521c;--skill-halo:#edbc5255}
+.actions[data-job="archer"] .thunder{--skill-glow:#a0f2d8;--skill-top:#226358;--skill-halo:#71ebc955}
+.actions[data-job="archer"] .dash{--skill-glow:#a5ec9e;--skill-top:#305c37;--skill-halo:#7ad97155}
+.actions[data-job="mage"] .skill b,.actions[data-job="archer"] .skill b{font-size:calc(var(--skill-size)*.135)}
