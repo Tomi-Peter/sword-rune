@@ -1313,8 +1313,19 @@ body:has(#modal.open.challenge-modal) #toast{left:14px !important;right:auto !im
 .sr-ui #modal.quest-modal #modalBody>.quest-fixed>.codex-regions>.codex-region{min-width:0;min-height:44px;padding:2px 2px;flex-direction:column;gap:0;line-height:1.1;font-size:11px}
 .sr-ui .codex-region-count{font-size:10px;font-weight:700;line-height:12px;opacity:.85}
 .sr-ui #modal.quest-modal #modalBody .codex-scroll{gap:5px}
-.sr-ui #modal.quest-modal #modalBody .codex-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding:1px 2px 0}
-.sr-ui #modal.quest-modal #modalBody .codex-head b{font-size:13px;line-height:17px;font-weight:800;overflow-wrap:anywhere;word-break:keep-all}
+/* Stage 14 (2027-01-02) 도감 1B: 진행률 바·보상 미리보기·보상 받기 버튼(터치 44px).
+   승인 토큰(.progress/.btn/.tag/.att-dot)만 재사용하고 도감 헤더 배치만 추가한다. */
+.sr-ui #modal.quest-modal #modalBody .codex-head{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 6px;min-width:0;padding:1px 2px 0}
+.sr-ui #modal.quest-modal #modalBody .codex-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sr-ui #modal.quest-modal #modalBody .codex-title-row{display:flex;align-items:center;gap:4px;min-width:0}
+.sr-ui #modal.quest-modal #modalBody .codex-head b{font-size:13px;line-height:17px;font-weight:800;overflow-wrap:anywhere;word-break:keep-all;min-width:0}
+.sr-ui #modal.quest-modal #modalBody .codex-progress{height:7px;flex:none}
+.sr-ui #modal.quest-modal #modalBody .codex-reward{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}
+.sr-ui #modal.quest-modal #modalBody .codex-reward-preview{font-size:10px;line-height:12px;font-weight:700;color:#766142;white-space:nowrap}
+.sr-ui #modal.quest-modal #modalBody .codex-claim{min-width:82px;min-height:44px;padding:3px 8px;font-size:11px;line-height:13px;white-space:nowrap}
+.sr-ui #modal.quest-modal #modalBody .codex-claim:disabled{opacity:.68;filter:none;cursor:default}
+.sr-ui #modal.quest-modal #modalBody .codex-claim[data-state="claimed"]{color:#4f6842}
+.sr-ui .codex-dot{position:absolute;top:4px;right:4px;pointer-events:none}
 .sr-ui #modal.quest-modal #modalBody .codex-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 4px;align-content:start;min-width:0}
 .sr-ui #modal.quest-modal #modalBody .codex-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-width:0;min-height:0;padding:5px 3px 5px;text-align:center;overflow:hidden}
 .sr-ui #modal.quest-modal #modalBody .codex-card .codex-no{position:absolute;left:4px;top:3px;font-size:9px;line-height:11px;font-weight:700;color:var(--sr-ui-muted)}
@@ -1335,6 +1346,8 @@ body:has(#modal.open.challenge-modal) #toast{left:14px !important;right:auto !im
   .sr-ui #modal.quest-modal.codex-tab #modalBody>.quest-fixed>.codex-regions{display:flex;flex:1 1 auto;min-width:0;gap:2px;overflow-x:auto;padding-bottom:1px}
   .sr-ui #modal.quest-modal.codex-tab #modalBody>.quest-fixed>.codex-regions>.codex-region{flex:0 0 auto;min-width:44px;padding:1px 5px;font-size:9.5px}
   .sr-ui #modal.quest-modal.codex-tab #modalBody .codex-region-count{font-size:9px;line-height:11px}
+  .sr-ui #modal.quest-modal.codex-tab #modalBody .codex-head{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+  .sr-ui #modal.quest-modal.codex-tab #modalBody .codex-reward{flex-direction:row;align-items:center;gap:6px}
   .sr-ui #modal.quest-modal.codex-tab #modalBody .codex-card .codex-sprite{height:40px}
   .sr-ui #modal.quest-modal.codex-tab #modalBody .codex-card.boss .codex-sprite{height:48px}
 }
