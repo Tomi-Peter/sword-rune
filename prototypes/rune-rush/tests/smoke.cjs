@@ -27,3 +27,7 @@ test('mobile viewport camera scale', 'let rectBefore=$("game").getBoundingClient
 test('mobile controls reset on pause', 'start();fieldPointer=2;joystick.id=3;joystick.x=1;setDestinationFromScreen(280,310);pause();fieldPointer===null&&joystick.id===null&&joystick.x===0&&run.destination===null');
 
 test('wide portrait webview camera', 'let initialRect=$("game").getBoundingClientRect;$("game").getBoundingClientRect=()=>({width:980,height:1830,left:0,top:0});resize();let wideOK=Math.abs(scale-980/440)<.001;$("game").getBoundingClientRect=initialRect;resize();wideOK');
+
+test('attack pose follows target', 'start();run.enemies=[];run.spawn=999;spawnEnemy("slime",false,50);let foe=run.enemies[0];foe.x=run.p.x+60;foe.y=run.p.y;automaticAttack();let anim=run.p.slashTime===SLASH_MOTION&&Math.abs(run.p.slashAngle)<.001;run.p.slashTime*=.5;anim&&heroPose(run.p).dx>5&&Math.abs(heroPose(run.p).angle)>.1');
+test('dodge roll and afterimage', 'start();run.enemies=[];run.spawn=999;keys.add("d");dash();keys.clear();tick(.035);let ghost=run.effects.some(e=>e.kind==="ghost");let rpose=heroPose(run.p);ghost&&run.p.dodgeTime>0&&rpose.sy<1&&Math.abs(rpose.angle)>.1');
+test('motion returns to neutral', 'run.enemies=[];run.spawn=999;for(let k=0;k<15;k++)tick(.035);run.p.dodgeTime===0&&run.p.slashTime===0&&heroPose(run.p).angle===0&&heroPose(run.p).sy===1');

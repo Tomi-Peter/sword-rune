@@ -14,6 +14,8 @@ V3: boss arrives at 90 seconds, 180-second deadline, more frequent waves and eli
 Smoke test: run `node tests/smoke.cjs` from this directory. Play locally: `python -m http.server 8000 -d dist` then open localhost:8000.
 
 V4 mobile-first: compact HUD, responsive joystick and skill controls, icon-only build chips on mobile, safe-area offsets, short landscape layout, and viewport-aware camera. Existing 3-minute encounter and artwork preserved.
-Future (not implemented): reuse the existing game motion assets for idle, walk, attack, dodge, hit and boss animations.
+Future (not implemented): dedicated frame-by-frame idle/walk/hit/boss animation assets.
 
 V5 portrait fit: full-width portrait webviews (including desktop-width viewport reporting), maximum 1.95:1 height-to-width playfield, and proportional UI/camera scaling.
+
+V6: procedural dodge roll with fading afterimages and a directional alternating sword-sweep pose, using the existing hero image (not new frame-by-frame animation). Combat timing, cooldowns, and collision behavior retained.
