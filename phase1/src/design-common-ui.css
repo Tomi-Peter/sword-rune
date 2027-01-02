@@ -1345,7 +1345,9 @@ body:has(#modal.open.challenge-modal) #toast{left:14px !important;right:auto !im
    - 도전 창: 진행 중인 일일/주간 버튼(.active) + 대상 구분·예상 보상 미리보기(.bounty-line).
    승인 토큰·기존 모달 규칙은 그대로 두고 이 기능 전용 규칙만 추가한다.
    ========================================================================== */
-.sr-ui .battle-mode-badge{position:absolute;top:calc(216px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:1px;max-width:min(320px,calc(100vw - 120px));padding:4px 14px 5px;border:2px solid #eac057;border-radius:14px;background:linear-gradient(180deg,#1c7f78,#0d4747);color:#fff7df;text-align:center;pointer-events:none;box-shadow:0 3px 0 rgba(10,16,34,.55),0 8px 18px rgba(10,16,34,.4);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+/* 2027-01-02: 위치는 layoutBattleModeBadge()가 HUD·몬스터를 피해 계산한다(세로: ATB↔지역 라벨 사이 빈 열, 가로: 지역 라벨 왼쪽 빈 공간).
+   기본값은 HUD 바로 아래(안전영역 포함)이며, 빈 폭이 모자라면 .compact(12px)→.compact-xs(10px) 1줄 필로 줄인다. */
+.sr-ui .battle-mode-badge{position:absolute;top:calc(92px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:1px;max-width:min(360px,calc(100vw - 16px));padding:4px 14px 5px;border:2px solid #eac057;border-radius:14px;background:linear-gradient(180deg,#1c7f78,#0d4747);color:#fff7df;text-align:center;pointer-events:none;box-shadow:0 3px 0 rgba(10,16,34,.55),0 8px 18px rgba(10,16,34,.4);text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .sr-ui .battle-mode-badge[hidden]{display:none}
 .sr-ui .battle-mode-badge .bmb-title{display:block;font-size:13px;font-weight:800;line-height:16px;letter-spacing:.02em;color:#ffe08a;white-space:nowrap}
 .sr-ui .battle-mode-badge .bmb-sub{display:block;font-size:10.5px;font-weight:700;line-height:13px;color:#e6fff8;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
@@ -1370,10 +1372,13 @@ body:has(#modal.open.challenge-modal) #toast{left:14px !important;right:auto !im
 .sr-ui .battle-mode-badge[data-tone="raid"]{border-color:#ffb36b;background:linear-gradient(180deg,#7a1f2b,#3a0d14)}
 .sr-ui .battle-mode-badge[data-tone="raid"] .bmb-title{color:#ffd9b8}
 .sr-ui .battle-mode-badge[data-tone="raid"] .bmb-sub{color:#ffe3d1}
-/* 가로: HUD 바닥(89px)과 보스 출현 배너(164px)·전투 토스트(245px) 사이 중앙 */
-@media (orientation:landscape){
-  .sr-ui .battle-mode-badge{top:calc(92px + env(safe-area-inset-top));max-width:min(420px,calc(100vw - 360px));padding:3px 14px 4px}
-}
+/* 좁은 화면: 제목 1줄 컴팩트 필(부제 숨김) — 320px 폭에서도 ATB·지역 라벨 사이 빈 열에 들어간다 */
+.sr-ui .battle-mode-badge.compact{padding:3px 10px 4px;gap:0}
+.sr-ui .battle-mode-badge.compact .bmb-title{font-size:12px;line-height:15px}
+.sr-ui .battle-mode-badge.compact .bmb-sub{display:none}
+.sr-ui .battle-mode-badge.compact-xs{padding:2px 5px 3px;gap:0}
+.sr-ui .battle-mode-badge.compact-xs .bmb-title{font-size:10px;line-height:13px;letter-spacing:-.02em}
+.sr-ui .battle-mode-badge.compact-xs .bmb-sub{display:none}
 /* 도전 창 — 진행 중 현상금 버튼(.active)과 카드 문구 */
 .sr-ui .challenge-modal .btn.active{flex-direction:column;gap:0;color:#fff6da}
 .sr-ui .challenge-modal .btn.active::before{background:linear-gradient(#344b75,#20304f);border-color:#c29c4b;box-shadow:inset 0 0 0 1px #f3d27a}
