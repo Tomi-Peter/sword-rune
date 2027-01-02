@@ -30,6 +30,7 @@
 | GP-009 | 6.9/7 | P1 | Muse | IMPLEMENTED(2026-12-27; ChatGPT 재검증 대기)| 솜이 탐험/전투 역할 불일치, 실제 출전/공격/버프/복귀 확인 및 비숑 설명 수정; GP-005와 통합 | QA-025/T46 |
 | UI-006 | 6/7 | P1 | Muse | IMPLEMENTED(2026-12-27; ChatGPT 재검증 대기)| 지역 이동/지도와 퀘스트 진입 경로 분리, 모바일 전체 UI/UX·오브젝트·버튼·읽기/조작 여유를 기준으로 재배치 및 검증. 기존 기능/잠금 유지. **7.1-C QA-028 P1 IMPLEMENTED r75 (2026-12-27; ChatGPT/Tomi 재검증 대기)**: r74 범례 개선은 보존, [지도 비주얼·탐색 계약 제4.1절](./MOBILE_UI_UX_REFERENCE.md) 월드/지역/미니맵 아트·좌표 정합·선택/이동 CTA 첫 화면; [실폰 근거](./qa/reports/QA_MOBILE_PLAYTEST_20261227.md) | QA-028~029/T49~52 |
 | REL-001 | 7 | P1 | Muse+ChatGPT | IN_PROGRESS(2026-12-27 Phase 7 검증, NET-001/실기기 BLOCKED) | 전체 회귀, 실기기, PWA, 장시간 성능, 릴리스/기존 세이브 및 UI 접근성·레이아웃 검증 | T01~66 (QA.md 제4절) |
+| ATT-001 | 출석 1B | P1 | Muse | IMPLEMENTED(PR #31 Draft, KST 00:00 통일 2026-12-30) | ChatGPT 독립 QA·사용자 승인 후 병합 판단. 보상 수치 확정 별도 승인 | PR #31 |
 
 ## 수정 요청 양식
 - ID / 등록일 / 보고자 / 담당 / Phase / 우선순위 / 상태

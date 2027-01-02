@@ -154,3 +154,10 @@ Muse는 작업 시작마다 최신 main의 AGENTS.md와 해당 작업의 [DESIGN
 
 ### 9. 세션 지속성
 새로운 세션, 대화 초기화, 모델 변경, 작업 환경 재시작 이후에도 이 계약은 계속 적용된다. 매 작업 시작 전 SOUL과 루트 AGENTS.md의 운영 규칙을 확인한다. 세션 변경이나 이전 대화의 누락은 지시 불이행의 근거가 될 수 없다.
+
+## 모바일 회귀 방지 게이트 (추가 규칙 제안)
+- [qa/regression-guard/README.md](qa/regression-guard/README.md)를 확인한다. 최신 main 계약 및 화면별 Design Freeze를 우선 적용한다.
+- 기존 단위 테스트와 실제 브라우저 시각 검사, 실기기, 독립 QA를 서로 구분한다. 9뷰포트·정상 디코딩·승인 캡처 비교·성능·저장 호환 등 필수 검증에서 FAIL/NOT_TESTED면 HOLD. 승인 없는 golden 변경, placeholder 숨김으로 해결 주장, 기준/검증기 약화 금지.
+- 승인된 기준/required checks 활성화는 사용자 결정 사항이며 본 PR 자체는 통합/배포 승인이 아니다.
+
+- 추가: [공개 QA 회귀 재발 방지 RG-01~05](qa/regression-guard/QA_REGRESSION_20261229.md). 테스트한 소스/패키징 SHA와 공개 QA manifest·로더·실제 런타임 및 index SHA256 일치, 공개 URL 무보정 렌더링, 고정 버튼 잘림 0을 확인한다. 기존 정상 화면·에셋·기능 회귀 또는 필수 NOT_TESTED면 전체 HOLD. 이전 브랜치 PASS를 재사용하지 않는다.

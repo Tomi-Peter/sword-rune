@@ -1,0 +1,396 @@
+{
+ "region_390x844": {
+  "title": "지도",
+  "scrollPx": 19,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 323,
+   "h": 484,
+   "aspect": 0.667
+  },
+  "canvas": [
+   780,
+   1170
+  ],
+  "moveVisible": true,
+  "moveDisabled": false,
+  "closeVisible": true,
+  "nodes": 8,
+  "nodeMinTouch": 44,
+  "detail": "새벽 초원 · 권장 Lv.1\n마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로."
+ },
+ "world_390x844": {
+  "title": "지도",
+  "scrollPx": 0,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 348,
+   "h": 464,
+   "aspect": 0.75
+  },
+  "canvas": [
+   1080,
+   1440
+  ],
+  "moveVisible": true,
+  "moveDisabled": true,
+  "closeVisible": true,
+  "nodes": 5,
+  "nodeMinTouch": 50.515625,
+  "detail": "새벽 초원 · 권장 Lv.1 · 현재 지역\n보스 등대 수호자 엔트"
+ },
+ "errs_390x844": [],
+ "region_390x720": {
+  "title": "지도",
+  "scrollPx": 13,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 240,
+   "h": 360,
+   "aspect": 0.667
+  },
+  "canvas": [
+   780,
+   1170
+  ],
+  "moveVisible": true,
+  "moveDisabled": false,
+  "closeVisible": true,
+  "nodes": 8,
+  "nodeMinTouch": 44,
+  "detail": "새벽 초원 · 권장 Lv.1\n마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로."
+ },
+ "world_390x720": {
+  "title": "지도",
+  "scrollPx": 0,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 270,
+   "h": 360,
+   "aspect": 0.75
+  },
+  "canvas": [
+   1080,
+   1440
+  ],
+  "moveVisible": true,
+  "moveDisabled": true,
+  "closeVisible": true,
+  "nodes": 5,
+  "nodeMinTouch": 50.515625,
+  "detail": "새벽 초원 · 권장 Lv.1 · 현재 지역\n보스 등대 수호자 엔트"
+ },
+ "errs_390x720": [],
+ "region_320x568": {
+  "title": "지도",
+  "scrollPx": 49,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 185,
+   "h": 278,
+   "aspect": 0.667
+  },
+  "canvas": [
+   780,
+   1170
+  ],
+  "moveVisible": true,
+  "moveDisabled": false,
+  "closeVisible": true,
+  "nodes": 8,
+  "nodeMinTouch": 44,
+  "detail": "새벽 초원 · 권장 Lv.1\n마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로."
+ },
+ "world_320x568": {
+  "title": "지도",
+  "scrollPx": 54,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 240,
+   "h": 320,
+   "aspect": 0.75
+  },
+  "canvas": [
+   1080,
+   1440
+  ],
+  "moveVisible": false,
+  "moveDisabled": true,
+  "closeVisible": true,
+  "nodes": 5,
+  "nodeMinTouch": 46.375,
+  "detail": "새벽 초원 · 권장 Lv.1 · 현재 지역\n보스 등대 수호자 엔트"
+ },
+ "errs_320x568": [],
+ "region_360x640": {
+  "title": "지도",
+  "scrollPx": 31,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 233,
+   "h": 350,
+   "aspect": 0.667
+  },
+  "canvas": [
+   780,
+   1170
+  ],
+  "moveVisible": true,
+  "moveDisabled": false,
+  "closeVisible": true,
+  "nodes": 8,
+  "nodeMinTouch": 44,
+  "detail": "새벽 초원 · 권장 Lv.1\n마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로."
+ },
+ "world_360x640": {
+  "title": "지도",
+  "scrollPx": 4,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 263,
+   "h": 350,
+   "aspect": 0.75
+  },
+  "canvas": [
+   1080,
+   1440
+  ],
+  "moveVisible": true,
+  "moveDisabled": true,
+  "closeVisible": true,
+  "nodes": 5,
+  "nodeMinTouch": 50.515625,
+  "detail": "새벽 초원 · 권장 Lv.1 · 현재 지역\n보스 등대 수호자 엔트"
+ },
+ "errs_360x640": [],
+ "region_412x915": {
+  "title": "지도",
+  "scrollPx": 1,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 370,
+   "h": 555,
+   "aspect": 0.667
+  },
+  "canvas": [
+   780,
+   1170
+  ],
+  "moveVisible": true,
+  "moveDisabled": false,
+  "closeVisible": true,
+  "nodes": 8,
+  "nodeMinTouch": 44,
+  "detail": "새벽 초원 · 권장 Lv.1\n마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로."
+ },
+ "world_412x915": {
+  "title": "지도",
+  "scrollPx": 0,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 370,
+   "h": 493,
+   "aspect": 0.75
+  },
+  "canvas": [
+   1080,
+   1440
+  ],
+  "moveVisible": true,
+  "moveDisabled": true,
+  "closeVisible": true,
+  "nodes": 5,
+  "nodeMinTouch": 50.515625,
+  "detail": "새벽 초원 · 권장 Lv.1 · 현재 지역\n보스 등대 수호자 엔트"
+ },
+ "errs_412x915": [],
+ "region_844x390": {
+  "title": "지도",
+  "scrollPx": 32,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 143,
+   "h": 215,
+   "aspect": 0.667
+  },
+  "canvas": [
+   780,
+   1170
+  ],
+  "moveVisible": true,
+  "moveDisabled": false,
+  "closeVisible": true,
+  "nodes": 8,
+  "nodeMinTouch": 44,
+  "detail": "새벽 초원 · 권장 Lv.1\n마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로."
+ },
+ "world_844x390": {
+  "title": "지도",
+  "scrollPx": 32,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 161,
+   "h": 215,
+   "aspect": 0.75
+  },
+  "canvas": [
+   1080,
+   1440
+  ],
+  "moveVisible": true,
+  "moveDisabled": true,
+  "closeVisible": true,
+  "nodes": 5,
+  "nodeMinTouch": 44,
+  "detail": "새벽 초원 · 권장 Lv.1 · 현재 지역\n보스 등대 수호자 엔트"
+ },
+ "errs_844x390": [],
+ "poi_coords": {
+  "region": "meadow",
+  "bossXY": [
+   1075,
+   815
+  ],
+  "markerLeft": "68.9103%",
+  "markerTop": "34.8291%",
+  "expectLeft": "68.91%",
+  "expectTop": "34.83%"
+ },
+ "poi_detail": "리아 · NPC\n현재 퀘스트 목표다.",
+ "select_no_travel": {
+  "before": [
+   430,
+   1010,
+   "meadow"
+  ],
+  "after": [
+   430,
+   1010,
+   "meadow"
+  ]
+ },
+ "dungeon_detail": {
+  "title": "지도",
+  "scrollPx": 17,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 348,
+   "h": 464,
+   "aspect": 0.75
+  },
+  "canvas": [
+   1080,
+   1440
+  ],
+  "moveVisible": true,
+  "moveDisabled": false,
+  "closeVisible": true,
+  "nodes": 5,
+  "nodeMinTouch": 50.515625,
+  "detail": "룬 심연 던전 · 권장 Lv.14\n보스 심연의 룬 군주"
+ },
+ "after_move": {
+  "region": "dungeon",
+  "pos": [
+   780,
+   6280
+  ],
+  "modal": false
+ },
+ "dungeon_region": {
+  "title": "지도",
+  "scrollPx": 0,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 348,
+   "h": 261,
+   "aspect": 1.333
+  },
+  "canvas": [
+   780,
+   585
+  ],
+  "moveVisible": true,
+  "moveDisabled": false,
+  "closeVisible": true,
+  "nodes": 8,
+  "nodeMinTouch": 44,
+  "detail": "룬 심연 던전 · 권장 Lv.14\n마커를 누르면 이름이 표시된다. 이동은 월드맵에서 선택 후 이동 버튼으로."
+ },
+ "minimap": {
+  "css": [
+   68,
+   68
+  ],
+  "internal": [
+   188,
+   188
+  ]
+ },
+ "locked": {
+  "title": "지도",
+  "scrollPx": 0,
+  "overflowX": {
+   "doc": 0,
+   "modalBody": 0
+  },
+  "mapRect": {
+   "w": 348,
+   "h": 464,
+   "aspect": 0.75
+  },
+  "canvas": [
+   1080,
+   1440
+  ],
+  "moveVisible": true,
+  "moveDisabled": true,
+  "closeVisible": true,
+  "nodes": 5,
+  "nodeMinTouch": 50.515625,
+  "detail": "서리 설원 · 권장 Lv.11\n잠김: 모래무덤 리치 처치"
+ },
+ "interaction_errs": []
+}

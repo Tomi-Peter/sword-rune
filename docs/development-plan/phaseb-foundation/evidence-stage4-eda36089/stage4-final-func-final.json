@@ -1,0 +1,344 @@
+{
+ "title_bar": {
+  "text": "EXP 0 / 300 (0%)",
+  "fill": "0%",
+  "fillW": 0,
+  "aria": "0 / 300 (0%)",
+  "vis": false
+ },
+ "field_bar": {
+  "text": "EXP 2,430 / 9,708 (25%)",
+  "fill": "25.0309%",
+  "fillW": 90.11,
+  "aria": "2,430 / 9,708 (25%)",
+  "vis": true
+ },
+ "autoHunt": {
+  "before": {
+   "save": false,
+   "pressed": "false"
+  },
+  "afterTap": {
+   "save": true,
+   "pressed": "true",
+   "state": "ON"
+  },
+  "afterTap2": {
+   "save": false,
+   "pressed": "false"
+  }
+ },
+ "idle": {
+  "modal": {
+   "open": true,
+   "title": "방치 보상 정산",
+   "claim": true
+  },
+  "goldBefore": 1619,
+  "goldAfter": 1962,
+  "expBefore": 2430,
+  "expAfter": 3609,
+  "barBefore": {
+   "text": "EXP 2,430 / 9,708 (25%)",
+   "fill": "25.0309%",
+   "fillW": 90.11,
+   "aria": "2,430 / 9,708 (25%)",
+   "vis": true
+  },
+  "barAfter": {
+   "text": "EXP 3,609 / 9,708 (37%)",
+   "fill": "37.1755%",
+   "fillW": 133.83,
+   "aria": "3,609 / 9,708 (37%)",
+   "vis": true
+  },
+  "modalAfterOpen": false
+ },
+ "bagCells": [
+  {
+   "uid": "",
+   "txt": "×3\n            체력 "
+  },
+  {
+   "uid": "",
+   "txt": "×0\n            마나 "
+  },
+  {
+   "uid": "",
+   "txt": "Lv.20\n            "
+  },
+  {
+   "uid": "",
+   "txt": "↑+2\n        룬 각인 검"
+  },
+  {
+   "uid": "",
+   "txt": "✓\n        초원의 검"
+  },
+  {
+   "uid": "",
+   "txt": "✓\n        가죽 갑옷"
+  },
+  {
+   "uid": "",
+   "txt": "✓\n        꽃 목걸이"
+  },
+  {
+   "uid": "",
+   "txt": "✓\n        가죽 모자"
+  },
+  {
+   "uid": "",
+   "txt": "✓\n        이슬 반지"
+  },
+  {
+   "uid": "",
+   "txt": "✓\n        여행자 신발"
+  }
+ ],
+ "itemSheetOpen": {
+  "open": true,
+  "pop": true,
+  "text": "룬 각인 검 +2 × +2 룬 각인 검 룬 각인 검 +2 무기 · 여명 세트 희귀 전투력 비교 초원의 검 대비 공격력 16 +10 방어력 0 0 HP 0 0 전투력 192 +120 잠재(강화 제외) 341 +183 강화 비용 110G · 정수 6 부가"
+ },
+ "equip": {
+  "before": {
+   "atk": 76,
+   "cp": "전투력 2,258"
+  },
+  "clicked": "장착",
+  "after": {
+   "atk": 87,
+   "cp": "전투력 2,329",
+   "weapon": "sw2",
+   "items": 7
+  }
+ },
+ "char_after_equip": {
+  "power": "2,329",
+  "lvl": "Lv.11",
+  "atk": "공격87",
+  "bar": "EXP 3,609 / 9,708 (37%)",
+  "foot": [],
+  "modalCls": "modal open character-modal draft-character draft-outside"
+ },
+ "jobsUi": {
+  "specCard": false,
+  "specPick": 0,
+  "autoBuild": false,
+  "hasText특화": false,
+  "foot": [
+   {
+    "id": "classSwitchBtn",
+    "text": "직업 변경",
+    "disabled": true
+   },
+   {
+    "id": "classAdvBtn",
+    "text": "1차 전직",
+    "disabled": true
+   }
+  ],
+  "cards": 3,
+  "picker": 4,
+  "modalCls": "modal open jobs-modal"
+ },
+ "bar_lv50": {
+  "text": "EXP 0 / 87,222 (0%)",
+  "fill": "0%",
+  "fillW": 0,
+  "aria": "0 / 87,222 (0%)",
+  "vis": true
+ },
+ "advDialog": {
+  "title": "전직 확인",
+  "text": "전직 확인\n×\n\n검사 → 듀얼리스트\n전투력 6,798 → 7,764 · 공격 267→307 · 방어 115→132 · 체력 1242→1428 · 속도 164→169\n해금 스킬: 여명 검무 (스킬 탭에서 SP로 학습)\n골드 300 소비 (잔여 0) · HP/MP 전회복\n\n전직 확정\n취소",
+  "yes": true,
+  "modalCls": "modal open modal-dialog"
+ },
+ "promotion": {
+  "advBtn": {
+   "text": "1차 전직",
+   "disabled": false
+  },
+  "after": {
+   "gold": 0,
+   "advanced": {
+    "swordsman": true
+   },
+   "advanced2": {},
+   "stage": "듀얼리스트",
+   "heroTab": "class",
+   "modalCls": "modal open jobs-modal"
+  }
+ },
+ "switchDialog": {
+  "title": "직업 전환 확인",
+  "text": "직업 전환 확인 | × |  | 검사 · 듀얼리스트 → 마법사 · 마법사 | 전투력 7,764 → 6,517 · 공격 307→285 · 방어 132→94 · 체력 1428→1062 | 장착 액티브: 화염 고리 | 장착 패시브: 없음 | SP 소비: 1개 (화염 고리 자동 학습) · 골드 소비 없음 | HP/MP는 비율 유지 · 장비·전직·스킬 투자 이력 유지 · 프리셋 유지 |  | 전환 확",
+  "has특화": false,
+  "modalCls": "modal open modal-dialog"
+ },
+ "skillsUi": {
+  "foot": [
+   "skillPresetEntry:추천 스킬 빌드",
+   "skillReset:초기화",
+   ":강화"
+  ],
+  "autoBuildInJobs": false,
+  "clipPassive": 17,
+  "unlockedNotClipped": 13,
+  "locked": 24,
+  "lockedColors": [
+   "rgb(41, 60, 92)|rgb(128, 148, 177)",
+   "rgb(41, 60, 92)|rgb(223, 185, 87)"
+  ],
+  "bar": "EXP 0 / 87,222 (0%)"
+ },
+ "buildPopup": {
+  "open": true,
+  "pop": true,
+  "options": 3,
+  "title": "추천 스킬 빌드"
+ },
+ "recommendedBuild": {
+  "applyBtn": {
+   "disabled": false,
+   "text": "선택한 빌드 적용"
+  },
+  "after": {
+   "preset": "single",
+   "sp": 90,
+   "levels": {
+    "whirl": 3,
+    "heavy": 3,
+    "heal": 3,
+    "p_blade": 1,
+    "p_vital": 1,
+    "p_runeedge": 1,
+    "p_dawnedge": 1,
+    "p_warriorheart": 1
+   },
+   "sheetOpen": false,
+   "toast": "단일 집중 빌드 적용! (SP 11 사용)"
+  }
+ },
+ "invest": {
+  "before": {
+   "lv": 1,
+   "sp": 90,
+   "btn": "강화",
+   "disabled": false,
+   "sel": "p_blade"
+  },
+  "armed": "정말 투자?",
+  "after": {
+   "lv": 2,
+   "sp": 89,
+   "rank": "2/3",
+   "artClip": "circle(50% at 50% 50%)",
+   "toast": "단일 집중 빌드 적용! (SP 11 사용)"
+  }
+ },
+ "spPopup": {
+  "open": true,
+  "pop": true,
+  "title": "SP 교환"
+ },
+ "spExchange": {
+  "before": {
+   "sp": 89,
+   "essence": 23
+  },
+  "after": {
+   "sp": 88,
+   "essence": 323
+  }
+ },
+ "resetConfirm": {
+  "open": true,
+  "title": "스킬 초기화 확인",
+  "yes": true
+ },
+ "awaken": {
+  "before": {
+   "lv": 0,
+   "sp": 248,
+   "btn": "강화",
+   "disabled": false,
+   "lockedCls": "node awaken selected",
+   "bc": "rgb(255, 210, 119)"
+  },
+  "after": {
+   "lv": 1,
+   "sp": 246,
+   "rank": "1/8",
+   "toast": "각성 공격 1랭크!"
+  }
+ },
+ "bar_lv130": {
+  "text": "EXP 0 / 746,024 (0%)",
+  "fill": "0%",
+  "fillW": 0,
+  "aria": "0 / 746,024 (0%)",
+  "vis": true
+ },
+ "specBonus": {
+  "equalNullAssault": true,
+  "equalNullGuard": true,
+  "equalNullSwift": true
+ },
+ "battle_hud": {
+  "inBattle": true,
+  "atb": "block",
+  "bar": "EXP 2,430 / 9,708 (25%)",
+  "barVis": 12
+ },
+ "battle_end": {
+  "iter": 3,
+  "inBattle": false,
+  "modalOpen": true,
+  "title": "전투 승리!",
+  "exp": 2826,
+  "lv": 11,
+  "bar": "EXP 2,826 / 9,708 (29%)",
+  "expBefore": {
+   "exp": 2430,
+   "lv": 11,
+   "bar": "EXP 2,430 / 9,708 (25%)"
+  }
+ },
+ "title_bar_after_reload": {
+  "text": "EXP 2,826 / 9,708 (29%)",
+  "fill": "29.11%",
+  "fillW": 0,
+  "aria": "2,826 / 9,708 (29%)",
+  "vis": false
+ },
+ "saveCompat": {
+  "afterReload": {
+   "loaded": true,
+   "level": 11,
+   "specField": "assault",
+   "skillLevels": {
+    "whirl": 2,
+    "heavy": 1,
+    "heal": 1
+   },
+   "equippedActive": [
+    "whirl",
+    "heavy",
+    "heal"
+   ],
+   "advanced": {
+    "swordsman": true
+   },
+   "preset": "single",
+   "statsEqualNoBonus": true,
+   "bar": "EXP 2,826 / 9,708 (29%)"
+  },
+  "oldSaveHadSpec": "assault",
+  "oldSaveSpecKey": "assault"
+ },
+ "consoleErrors": [],
+ "ctxlost": 0
+}

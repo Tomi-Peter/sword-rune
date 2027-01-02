@@ -1,0 +1,27 @@
+{
+ "id": "ST-M3-row2-strong-color",
+ "screen": "settings",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "non-first color change",
+ "desc": "2번째 설정 행 라벨 색 변경",
+ "exit_code": 1,
+ "seconds": 3.7,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "computed_styles_match_baseline"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 settings: computed_styles_match_baseline"
+ ]
+}

@@ -1,0 +1,67 @@
+# Source evidence for #dlgNext pointer-events defect (parent HEAD c206900e)
+
+## phase1/src/design-common-ui.css  sha256 ef19fcf8a0ae55476eadf38db3b06e5fe001aecc4d109033bb37a4b1b08e63bc
+
+```css
+723:
+724:/* 승인 루트를 viewport 고정 오버레이로 (max-width 540 / height 100dvh / margin auto 유지) */
+725:#shell{position:fixed;inset:0;z-index:20;background:transparent;pointer-events:none}
+726:body.title-on #shell{display:none}
+727:#shell .hud,#shell .mini-map,#shell .region,#shell .quick-left,#shell .quick-right,#shell .objective,
+728:#shell .atb,#shell #interactBtn,#shell .nav,#shell > .modal{pointer-events:auto}
+729:#shell .field-shade{pointer-events:none}
+730:.sr-ui .mini-map{padding:0}
+...
+1252:/* 표시 우선순위: 메뉴 모달(#modal z7) > NPC 대화(#dialogue). 모달·팝업이 열려 있으면 JS(syncDialogueLayer)가
+1253:   대화를 숨겼다가 닫을 때 같은 줄에서 복원한다. 필드 HUD(z4~5) 위, 모달 아래. */
+1254:.sr-ui #dialogue{z-index:6}
+1255:/* 토스트: Stage 5 모달이 열려 있을 때 헤더(제목·출석·닫기) 아래 본문 상단에 띄운다(Stage 4 3화면 규칙과 동일). */
+1256:body:has(#modal.open:is(.challenge-modal,.party-modal,.quest-modal,.settings-modal)) #toast{top:calc(var(--modal-top, 95px) + 54px + env(safe-area-inset-top)) !important}
+1257:/* 팝업(#itemSheet.menu-pop)이 열려 있으면 JS가 계산한 팝업 헤더 아래(--toast-top)에 띄운다. */
+1258:body:has(#modal.open) #toast.toast-under-pop,body #toast.toast-under-pop{top:var(--toast-top,112px) !important;bottom:auto !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;z-index:90 !important;max-width:min(86vw,340px)}
+```
+
+## phase1/src/main.ts  sha256 324dec68de050e15c37fc2a4c1fc66a9b016c122f3135043129d42a9c6723348
+
+```ts
+6093:      $('dlgText').textContent = lines[i][1];
+6094:      $('dialogue').style.display = 'block';
+6095:      ($('dlgNext') as HTMLButtonElement).textContent = i === lines.length - 1 ? '확인' : '다음';
+6096:    };
+6097:    this.dlgShow = show; this.dlgShown = false; this.dialogueSuspended = false;
+6098:    ($('dlgNext') as HTMLButtonElement).onclick = () => {
+6099:      if (!this.dialogueOpen) return; // Stage 5 HOLD: 완료된 대화의 재클릭으로 onDone(퀘스트 진행·보상)이 중복 실행되지 않게
+6100:      sfx.tone(560, 0.07, 'sine', 0.05);
+6101:      i++;
+6102:      if (i >= lines.length) {
+6103:        $('dialogue').style.display = 'none'; this.dialogueOpen = false;
+6104:        this.dlgShow = null; this.dialogueSuspended = false; this.dlgShown = false;
+6105:        document.body.classList.remove('dialogue-on');
+6106:        onDone?.();
+6107:      } else show();
+6108:    };
+6109:    // Stage 5 HOLD 표시 우선순위: 메뉴 모달·팝업이 열려 있으면 NPC 대화는 보이기만 지연(숨김)하고 닫히면 같은 줄에서 복원한다.
+6110:    this.syncDialogueLayer();
+6111:  }
+6112:  // Stage 5 HOLD: 우선순위 체인 — 확인 팝업 > 출석/방치/전투결과 > 메뉴 모달 > NPC 대화 > 필드/전투.
+6113:  // 대화는 상태(현재 줄·onDone 콜백)를 그대로 보존한 채 표시만 지연하므로 대사·퀘스트 진행·보상 누락/중복이 없다.
+6114:  menuPopOpen(): boolean {
+6115:    return !!document.getElementById('itemSheet')?.classList.contains('menu-pop');
+6116:  }
+6117:  dialogueBlocked(): boolean {
+6118:    const sheet = document.getElementById('itemSheet');
+6119:    return this.modalOpen() || !!sheet?.classList.contains('open');
+6120:  }
+6121:  syncDialogueLayer(): void {
+6122:    const el = $('dialogue'); if (!el || !this.dlgShow) return;
+6123:    if (this.dialogueBlocked()) {
+6124:      if (el.style.display !== 'none') el.style.display = 'none';
+6125:      this.dialogueSuspended = true; this.dlgShown = false;
+6126:      return;
+6127:    }
+6128:    if (this.dialogueOpen && !this.dlgShown) {
+6129:      this.dialogueSuspended = false; this.dlgShown = true;
+6130:      this.dlgShow();
+6131:    }
+6132:  }
+```

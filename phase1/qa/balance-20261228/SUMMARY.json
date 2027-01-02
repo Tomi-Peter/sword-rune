@@ -1,0 +1,37 @@
+{
+  "fails": [],
+  "results": {
+    "B-05 title guard": {
+      "ok": true,
+      "detail": "{'x': 430, 'y': 1010, 'level': 1} -> {'x': 430, 'y': 1010, 'level': 1, 'inBattle': False}"
+    },
+    "fixture trench objective particle": {
+      "ok": true,
+      "detail": "{'region': 'trench', 'objective': '별바다 포식자 나하르가 강하다 · 주변 몬스터 사냥해 성장하자', 'autoBattle': True}"
+    },
+    "B-03 bag names visible, chips fit": {
+      "ok": true,
+      "detail": "{'names': 16, 'chipsScroll': 318, 'chipsClient': 318, 'overflow': 0}"
+    },
+    "P1 auto-equip swaps to new tier": {
+      "ok": true,
+      "detail": "{'weapon': 'new0', 'helmet': 'new1', 'armor': 'new2', 'boots': 'new3', 'ring': 'new4', 'necklace': 'new5'}"
+    },
+    "P1 death returns to hunt region, capped loss": {
+      "ok": true,
+      "detail": "{'region': 'trench', 'lost': 560000, 'fails': {'trench': {'count': 1, 'level': 124}}}"
+    },
+    "P2 SP exchange sink": {
+      "ok": true,
+      "detail": ""
+    },
+    "ISS-01 landscape region map": {
+      "ok": true,
+      "detail": "{'w': 319.90625, 'h': 239.921875, 'overflowX': 0, 'docOverflow': 0}"
+    },
+    "console errors 0": {
+      "ok": true,
+      "detail": "[]"
+    }
+  }
+}

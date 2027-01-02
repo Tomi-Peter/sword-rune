@@ -1,0 +1,731 @@
+{
+ "320x568": {
+  "icons": {
+   "skill-basic": {
+    "txt": "기본공격",
+    "img": true,
+    "srcLen": 32319,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng b-loaded",
+    "opacity": "1",
+    "rect": [
+     267,
+     244,
+     44,
+     44
+    ]
+   },
+   "skill-whirl": {
+    "txt": "회전 베기MP 8",
+    "img": true,
+    "srcLen": 57671,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     267,
+     294,
+     44,
+     44
+    ]
+   },
+   "skill-heavy": {
+    "txt": "룬 강타MP 6",
+    "img": true,
+    "srcLen": 50615,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     267,
+     344,
+     44,
+     44
+    ]
+   },
+   "skill-heal": {
+    "txt": "새벽의 빛MP 12",
+    "img": true,
+    "srcLen": 46451,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     267,
+     394,
+     44,
+     44
+    ]
+   },
+   "potionBtn": {
+    "txt": "물약×4",
+    "img": true,
+    "srcLen": 48735,
+    "complete": true,
+    "natW": 192,
+    "cls": "b-loaded",
+    "opacity": "1",
+    "rect": [
+     267,
+     444,
+     44,
+     44
+    ]
+   }
+  },
+  "lost": [],
+  "errs": []
+ },
+ "360x674": {
+  "icons": {
+   "skill-basic": {
+    "txt": "기본공격",
+    "img": true,
+    "srcLen": 32319,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng b-loaded",
+    "opacity": "1",
+    "rect": [
+     307,
+     350,
+     44,
+     44
+    ]
+   },
+   "skill-whirl": {
+    "txt": "회전 베기MP 8",
+    "img": true,
+    "srcLen": 57671,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     307,
+     400,
+     44,
+     44
+    ]
+   },
+   "skill-heavy": {
+    "txt": "룬 강타MP 6",
+    "img": true,
+    "srcLen": 50615,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     307,
+     450,
+     44,
+     44
+    ]
+   },
+   "skill-heal": {
+    "txt": "새벽의 빛MP 12",
+    "img": true,
+    "srcLen": 46451,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     307,
+     500,
+     44,
+     44
+    ]
+   },
+   "potionBtn": {
+    "txt": "물약×4",
+    "img": true,
+    "srcLen": 48735,
+    "complete": true,
+    "natW": 192,
+    "cls": "b-loaded",
+    "opacity": "1",
+    "rect": [
+     307,
+     550,
+     44,
+     44
+    ]
+   }
+  },
+  "lost": [],
+  "errs": []
+ },
+ "360x730": {
+  "icons": {
+   "skill-basic": {
+    "txt": "기본공격",
+    "img": true,
+    "srcLen": 32319,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng b-loaded",
+    "opacity": "1",
+    "rect": [
+     307,
+     406,
+     44,
+     44
+    ]
+   },
+   "skill-whirl": {
+    "txt": "회전 베기MP 8",
+    "img": true,
+    "srcLen": 57671,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     307,
+     456,
+     44,
+     44
+    ]
+   },
+   "skill-heavy": {
+    "txt": "룬 강타MP 6",
+    "img": true,
+    "srcLen": 50615,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     307,
+     506,
+     44,
+     44
+    ]
+   },
+   "skill-heal": {
+    "txt": "새벽의 빛MP 12",
+    "img": true,
+    "srcLen": 46451,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     307,
+     556,
+     44,
+     44
+    ]
+   },
+   "potionBtn": {
+    "txt": "물약×4",
+    "img": true,
+    "srcLen": 48735,
+    "complete": true,
+    "natW": 192,
+    "cls": "b-loaded",
+    "opacity": "1",
+    "rect": [
+     307,
+     606,
+     44,
+     44
+    ]
+   }
+  },
+  "lost": [],
+  "errs": []
+ },
+ "360x740": {
+  "icons": {
+   "skill-basic": {
+    "txt": "기본공격",
+    "img": true,
+    "srcLen": 32319,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng b-loaded",
+    "opacity": "1",
+    "rect": [
+     307,
+     416,
+     44,
+     44
+    ]
+   },
+   "skill-whirl": {
+    "txt": "회전 베기MP 8",
+    "img": true,
+    "srcLen": 57671,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     307,
+     466,
+     44,
+     44
+    ]
+   },
+   "skill-heavy": {
+    "txt": "룬 강타MP 6",
+    "img": true,
+    "srcLen": 50615,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     307,
+     516,
+     44,
+     44
+    ]
+   },
+   "skill-heal": {
+    "txt": "새벽의 빛MP 12",
+    "img": true,
+    "srcLen": 46451,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     307,
+     566,
+     44,
+     44
+    ]
+   },
+   "potionBtn": {
+    "txt": "물약×4",
+    "img": true,
+    "srcLen": 48735,
+    "complete": true,
+    "natW": 192,
+    "cls": "b-loaded",
+    "opacity": "1",
+    "rect": [
+     307,
+     616,
+     44,
+     44
+    ]
+   }
+  },
+  "lost": [],
+  "errs": []
+ },
+ "390x720": {
+  "icons": {
+   "skill-basic": {
+    "txt": "기본공격",
+    "img": true,
+    "srcLen": 32319,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng b-loaded",
+    "opacity": "1",
+    "rect": [
+     337,
+     396,
+     44,
+     44
+    ]
+   },
+   "skill-whirl": {
+    "txt": "회전 베기MP 8",
+    "img": true,
+    "srcLen": 57671,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     337,
+     446,
+     44,
+     44
+    ]
+   },
+   "skill-heavy": {
+    "txt": "룬 강타MP 6",
+    "img": true,
+    "srcLen": 50615,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     337,
+     496,
+     44,
+     44
+    ]
+   },
+   "skill-heal": {
+    "txt": "새벽의 빛MP 12",
+    "img": true,
+    "srcLen": 46451,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     337,
+     546,
+     44,
+     44
+    ]
+   },
+   "potionBtn": {
+    "txt": "물약×4",
+    "img": true,
+    "srcLen": 48735,
+    "complete": true,
+    "natW": 192,
+    "cls": "b-loaded",
+    "opacity": "1",
+    "rect": [
+     337,
+     596,
+     44,
+     44
+    ]
+   }
+  },
+  "lost": [],
+  "errs": []
+ },
+ "390x844": {
+  "icons": {
+   "skill-basic": {
+    "txt": "기본공격",
+    "img": true,
+    "srcLen": 32319,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng b-loaded",
+    "opacity": "1",
+    "rect": [
+     337,
+     520,
+     44,
+     44
+    ]
+   },
+   "skill-whirl": {
+    "txt": "회전 베기MP 8",
+    "img": true,
+    "srcLen": 57671,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     337,
+     570,
+     44,
+     44
+    ]
+   },
+   "skill-heavy": {
+    "txt": "룬 강타MP 6",
+    "img": true,
+    "srcLen": 50615,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     337,
+     620,
+     44,
+     44
+    ]
+   },
+   "skill-heal": {
+    "txt": "새벽의 빛MP 12",
+    "img": true,
+    "srcLen": 46451,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     337,
+     670,
+     44,
+     44
+    ]
+   },
+   "potionBtn": {
+    "txt": "물약×4",
+    "img": true,
+    "srcLen": 48735,
+    "complete": true,
+    "natW": 192,
+    "cls": "b-loaded",
+    "opacity": "1",
+    "rect": [
+     337,
+     720,
+     44,
+     44
+    ]
+   }
+  },
+  "lost": [],
+  "errs": []
+ },
+ "412x915": {
+  "icons": {
+   "skill-basic": {
+    "txt": "기본공격",
+    "img": true,
+    "srcLen": 32319,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng b-loaded",
+    "opacity": "1",
+    "rect": [
+     359,
+     591,
+     44,
+     44
+    ]
+   },
+   "skill-whirl": {
+    "txt": "회전 베기MP 8",
+    "img": true,
+    "srcLen": 57671,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     359,
+     641,
+     44,
+     44
+    ]
+   },
+   "skill-heavy": {
+    "txt": "룬 강타MP 6",
+    "img": true,
+    "srcLen": 50615,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     359,
+     691,
+     44,
+     44
+    ]
+   },
+   "skill-heal": {
+    "txt": "새벽의 빛MP 12",
+    "img": true,
+    "srcLen": 46451,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     359,
+     741,
+     44,
+     44
+    ]
+   },
+   "potionBtn": {
+    "txt": "물약×4",
+    "img": true,
+    "srcLen": 48735,
+    "complete": true,
+    "natW": 192,
+    "cls": "b-loaded",
+    "opacity": "1",
+    "rect": [
+     359,
+     791,
+     44,
+     44
+    ]
+   }
+  },
+  "lost": [],
+  "errs": []
+ },
+ "430x932": {
+  "icons": {
+   "skill-basic": {
+    "txt": "기본공격",
+    "img": true,
+    "srcLen": 32319,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng b-loaded",
+    "opacity": "1",
+    "rect": [
+     377,
+     608,
+     44,
+     44
+    ]
+   },
+   "skill-whirl": {
+    "txt": "회전 베기MP 8",
+    "img": true,
+    "srcLen": 57671,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     377,
+     658,
+     44,
+     44
+    ]
+   },
+   "skill-heavy": {
+    "txt": "룬 강타MP 6",
+    "img": true,
+    "srcLen": 50615,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     377,
+     708,
+     44,
+     44
+    ]
+   },
+   "skill-heal": {
+    "txt": "새벽의 빛MP 12",
+    "img": true,
+    "srcLen": 46451,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     377,
+     758,
+     44,
+     44
+    ]
+   },
+   "potionBtn": {
+    "txt": "물약×4",
+    "img": true,
+    "srcLen": 48735,
+    "complete": true,
+    "natW": 192,
+    "cls": "b-loaded",
+    "opacity": "1",
+    "rect": [
+     377,
+     808,
+     44,
+     44
+    ]
+   }
+  },
+  "lost": [],
+  "errs": []
+ },
+ "844x390": {
+  "icons": {
+   "skill-basic": {
+    "txt": "기본공격",
+    "img": true,
+    "srcLen": 32319,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng b-loaded",
+    "opacity": "1",
+    "rect": [
+     600,
+     280,
+     44,
+     44
+    ]
+   },
+   "skill-whirl": {
+    "txt": "회전 베기MP 8",
+    "img": true,
+    "srcLen": 57671,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     648,
+     280,
+     44,
+     44
+    ]
+   },
+   "skill-heavy": {
+    "txt": "룬 강타MP 6",
+    "img": true,
+    "srcLen": 50615,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     696,
+     280,
+     44,
+     44
+    ]
+   },
+   "skill-heal": {
+    "txt": "새벽의 빛MP 12",
+    "img": true,
+    "srcLen": 46451,
+    "complete": true,
+    "natW": 192,
+    "cls": "skillPng",
+    "opacity": "1",
+    "rect": [
+     744,
+     280,
+     44,
+     44
+    ]
+   },
+   "potionBtn": {
+    "txt": "물약×4",
+    "img": true,
+    "srcLen": 48735,
+    "complete": true,
+    "natW": 192,
+    "cls": "b-loaded",
+    "opacity": "1",
+    "rect": [
+     792,
+     280,
+     44,
+     44
+    ]
+   }
+  },
+  "lost": [],
+  "errs": []
+ }
+}

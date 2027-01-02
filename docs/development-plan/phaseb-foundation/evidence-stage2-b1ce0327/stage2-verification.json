@@ -1,0 +1,143 @@
+{
+ "schema": "sword-rune-stage2-b1ce0327-verification-v1",
+ "source_commit": "b1ce0327043d04a5e0f1e9efb307a48464a947d9",
+ "package_commit": "3e4384fff65ef9ce0a99b0d3711ccd706fca95bf",
+ "package_root": "phase1/qa/stage2-b1ce0327",
+ "fixed_sha_url": "https://raw.githack.com/Tomi-Peter/sword-rune/3e4384fff65ef9ce0a99b0d3711ccd706fca95bf/phase1/qa/stage2-b1ce0327/index.html",
+ "roadmap_ref": {
+  "pr": 38,
+  "head": "5e8aa2e81f0b828f254af766056f2c9acf5cb087",
+  "item": "02번 (QA_HOLD → 독립 QA 재검증 요청)",
+  "note": "독립 QA 승인 전 03~18번 미착수"
+ },
+ "unit_tests": {
+  "command": "NODE_OPTIONS=--require localhost-fix.cjs npm test (vitest run)",
+  "files": 7,
+  "tests": 117,
+  "passed": 117
+ },
+ "tsc": {
+  "command": "npx tsc --noEmit",
+  "exit": 0
+ },
+ "build": {
+  "command": "npm run build (tsc --noEmit && vite build)",
+  "warnings": 0,
+  "node": "v22.24.0",
+  "vite": "5.4.21",
+  "reproducibility": {
+   "runs": 2,
+   "dist_files": 171,
+   "identical": true,
+   "run_e_dist_new_e_sha_count": 171,
+   "index_js": "index-C4UqFbcY.js",
+   "index_css": "index-95Ug0ZHs.css",
+   "skill_icons": "skill-icons-D9b5vMjF.js"
+  },
+  "dist_sha_list_excerpt": [
+   "index.html 04ab60e7cebdf56c381892f242c9280b38f4cbbae928accb3e993c55779965d8"
+  ]
+ },
+ "overlap_canvas_html": {
+  "viewports": 9,
+  "scenarios": 13,
+  "cases": 117,
+  "htmlCollisions": 0,
+  "canvasCollisions": 0,
+  "modalOrDialogueOpen": 0,
+  "file": "stage2-overlap-check.json"
+ },
+ "body_artbox_vs_hud": {
+  "viewports": 9,
+  "scenarios": 4,
+  "cases": 36,
+  "before": {
+   "casesWithCollision": 7,
+   "collisionCount": 11
+  },
+  "after": {
+   "casesWithCollision": 0,
+   "collisionCount": 0
+  },
+  "files": [
+   "stage2-body-check-before.json",
+   "stage2-body-check.json"
+  ]
+ },
+ "bag_buttons": {
+  "viewports": 9,
+  "states": 3,
+  "cases": 27,
+  "pass": 27,
+  "consoleErrors": 0,
+  "file": "stage2-bag-check.json"
+ },
+ "viewport_regression_9": {
+  "problems": 0,
+  "field_hits": 99,
+  "battle_hits": 54,
+  "nav_opens": 54,
+  "title_logo_sha_match": "9/9",
+  "title_logo_sha256": "3604a37f46faef5dd146c754c73558913b74e32913ffa76fc93da21e4c16d520",
+  "portrait_center_offset_px": 0.0,
+  "landscape_844x390_center_offset_px": -191.7,
+  "console_errors": 0,
+  "resp4xx": 0,
+  "operating_origin_requests": 0,
+  "file": "stage2-check.json"
+ },
+ "battle_icons": {
+  "viewports": 9,
+  "icons": 5,
+  "cases": 45,
+  "pass": 45,
+  "file": "stage2-icons-check.json",
+  "sha256": {
+   "skill-basic": "a71f52e76ff89157feb8ced955f00046f491d17f1519333a796f1d636d2bf0da",
+   "skill-whirl": "dbefa4ec8640e14ed71940196516c2706b99498c21da5cd5e9ea85b61ff6b0d5",
+   "skill-heavy": "e2dc596ebb5632a94575b420c622d731b8ed3be76d2cdc784fbd622b17308f51",
+   "skill-heal": "bc70838051acec5112bfc95b30ae6971ed8c3cdb14c1fad347f1bda77fef09e1",
+   "potionBtn": "121a2667a45d89d5db70d6fa2ee64be3e36740b0a634568166acbfb2f2e0c5cb"
+  }
+ },
+ "external_fixed_sha": {
+  "viewports": [
+   "360x674",
+   "390x844",
+   "844x390"
+  ],
+  "conditions": [
+   "cold",
+   "warm",
+   "reload",
+   "relaunch"
+  ],
+  "cases": 12,
+  "pass": 12,
+  "file": "stage2-external-check.json",
+  "note": "간헐 /undefined(ERR_BLOCKED_BY_ORB, 비에셋) 1건 관찰 — 앱 에셋 실패 0·콘솔 오류 0, 12조건 판정 영향 없음"
+ },
+ "judgement": {
+  "기능": "PASS",
+  "디자인 일치": "PASS",
+  "에셋": "PASS",
+  "빌드 재현성": "PASS",
+  "성능": "NOT_TESTED",
+  "실기기": "NOT_TESTED",
+  "서버/멀티": "NOT_TESTED"
+ },
+ "unchanged": {
+  "PRs": [
+   32,
+   34,
+   35,
+   37,
+   38
+  ],
+  "prod_sw": "phase1/public/sw.js",
+  "gh_pages": "무변경",
+  "freeze": "30698300",
+  "stage3": "미착수",
+  "merge": "미수행"
+ }
+}

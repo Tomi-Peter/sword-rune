@@ -1,0 +1,3643 @@
+{
+ "label": "after",
+ "fails": [],
+ "results": {
+  "01 potion no overlap 320x568": {
+   "ok": true,
+   "detail": "ic={'x': 279, 'y': 432.609375, 'w': 20, 'h': 20, 'right': 299, 'bottom': 452.609375, 'text': ''} nm={'x': 281.109375, 'y': 453.609375, 'w': 15.765625, 'h': 9.4375, 'right': 296.875, 'bottom': 463.046875, 'text': '물약'} mp={'x': 276.359375, 'y': 464.046875, 'w': 25.28125, 'h': 10.34375, 'right': 301.640625, 'bottom': 474.390625, 'text': '×21'}"
+  },
+  "02 left gaps 320x568": {
+   "ok": true,
+   "detail": "auto-speed=9.0 speed-flee=9.0 fleeBottomGap=92.0 potionBottomGap=92.0"
+  },
+  "03 cooldown visible 320x568": {
+   "ok": true,
+   "detail": "[('skill-whirl', '회전 베기', '4', 'visible'), ('skill-heavy', '룬 강타', '6', 'visible')]"
+  },
+  "04 foe label clear 320x568": {
+   "ok": true,
+   "detail": "skillLeft=266 foes=[('숲 식인꽃', 138), ('숲 식인꽃', 252)]"
+  },
+  "05 atb spacing 320x568": {
+   "ok": true,
+   "detail": "maxOverlap=0.0 ranks=['1', '2', '4', '3'] xs=[19, 52, 118, 85]"
+  },
+  "06-1 HUD align 320x568": {
+   "ok": true,
+   "detail": "nameX=67 lvX=67 powerX=67 lvBottomGap=9.7 barGap=3.0 name=토미 · 검사"
+  },
+  "06 text 320x568": {
+   "ok": true,
+   "detail": "heal=새벽의 빛 regionRightGap=14 basicCentreOff=0.5 overflow=0"
+  },
+  "01 potion no overlap 360x740": {
+   "ok": true,
+   "detail": "ic={'x': 319, 'y': 604.609375, 'w': 20, 'h': 20, 'right': 339, 'bottom': 624.609375, 'text': ''} nm={'x': 321.109375, 'y': 625.609375, 'w': 15.765625, 'h': 9.4375, 'right': 336.875, 'bottom': 635.046875, 'text': '물약'} mp={'x': 316.359375, 'y': 636.046875, 'w': 25.28125, 'h': 10.34375, 'right': 341.640625, 'bottom': 646.390625, 'text': '×21'}"
+  },
+  "02 left gaps 360x740": {
+   "ok": true,
+   "detail": "auto-speed=9.0 speed-flee=9.0 fleeBottomGap=92.0 potionBottomGap=92.0"
+  },
+  "03 cooldown visible 360x740": {
+   "ok": true,
+   "detail": "[('skill-whirl', '회전 베기', '4', 'visible'), ('skill-heavy', '룬 강타', '6', 'visible')]"
+  },
+  "04 foe label clear 360x740": {
+   "ok": true,
+   "detail": "skillLeft=306 foes=[('숲 식인꽃', 155), ('숲 식인꽃', 293)]"
+  },
+  "05 atb spacing 360x740": {
+   "ok": true,
+   "detail": "maxOverlap=0.0 ranks=['1', '2', '4', '3'] xs=[19, 58, 135, 96]"
+  },
+  "06-1 HUD align 360x740": {
+   "ok": true,
+   "detail": "nameX=67 lvX=67 powerX=67 lvBottomGap=8.6 barGap=3.0 name=토미 · 검사"
+  },
+  "06 text 360x740": {
+   "ok": true,
+   "detail": "heal=새벽의 빛 regionRightGap=14 basicCentreOff=0.5 overflow=0"
+  },
+  "01 potion no overlap 390x720": {
+   "ok": true,
+   "detail": "ic={'x': 349, 'y': 584.609375, 'w': 20, 'h': 20, 'right': 369, 'bottom': 604.609375, 'text': ''} nm={'x': 351.109375, 'y': 605.609375, 'w': 15.765625, 'h': 9.4375, 'right': 366.875, 'bottom': 615.046875, 'text': '물약'} mp={'x': 346.359375, 'y': 616.046875, 'w': 25.28125, 'h': 10.34375, 'right': 371.640625, 'bottom': 626.390625, 'text': '×21'}"
+  },
+  "02 left gaps 390x720": {
+   "ok": true,
+   "detail": "auto-speed=9.0 speed-flee=9.0 fleeBottomGap=92.0 potionBottomGap=92.0"
+  },
+  "03 cooldown visible 390x720": {
+   "ok": true,
+   "detail": "[('skill-whirl', '회전 베기', '4', 'visible'), ('skill-heavy', '룬 강타', '6', 'visible')]"
+  },
+  "04 foe label clear 390x720": {
+   "ok": true,
+   "detail": "skillLeft=336 foes=[('숲 식인꽃', 168), ('숲 식인꽃', 322)]"
+  },
+  "05 atb spacing 390x720": {
+   "ok": true,
+   "detail": "maxOverlap=0.0 ranks=['1', '2', '4', '3'] xs=[19, 61, 145, 103]"
+  },
+  "06-1 HUD align 390x720": {
+   "ok": true,
+   "detail": "nameX=75 lvX=75 powerX=75 lvBottomGap=11.5 barGap=3.0 name=토미 · 검사"
+  },
+  "06 text 390x720": {
+   "ok": true,
+   "detail": "heal=새벽의 빛 regionRightGap=14 basicCentreOff=0.5 overflow=0"
+  },
+  "01 potion no overlap 390x844": {
+   "ok": true,
+   "detail": "ic={'x': 349, 'y': 708.609375, 'w': 20, 'h': 20, 'right': 369, 'bottom': 728.609375, 'text': ''} nm={'x': 351.109375, 'y': 729.609375, 'w': 15.765625, 'h': 9.4375, 'right': 366.875, 'bottom': 739.046875, 'text': '물약'} mp={'x': 346.359375, 'y': 740.046875, 'w': 25.28125, 'h': 10.34375, 'right': 371.640625, 'bottom': 750.390625, 'text': '×21'}"
+  },
+  "02 left gaps 390x844": {
+   "ok": true,
+   "detail": "auto-speed=9.0 speed-flee=9.0 fleeBottomGap=92.0 potionBottomGap=92.0"
+  },
+  "03 cooldown visible 390x844": {
+   "ok": true,
+   "detail": "[('skill-whirl', '회전 베기', '4', 'visible'), ('skill-heavy', '룬 강타', '6', 'visible')]"
+  },
+  "04 foe label clear 390x844": {
+   "ok": true,
+   "detail": "skillLeft=336 foes=[('숲 식인꽃', 168), ('숲 식인꽃', 322)]"
+  },
+  "05 atb spacing 390x844": {
+   "ok": true,
+   "detail": "maxOverlap=0.0 ranks=['1', '2', '4', '3'] xs=[19, 61, 145, 103]"
+  },
+  "06-1 HUD align 390x844": {
+   "ok": true,
+   "detail": "nameX=75 lvX=75 powerX=75 lvBottomGap=11.5 barGap=3.0 name=토미 · 검사"
+  },
+  "06 text 390x844": {
+   "ok": true,
+   "detail": "heal=새벽의 빛 regionRightGap=14 basicCentreOff=0.5 overflow=0"
+  },
+  "01 potion no overlap 412x915": {
+   "ok": true,
+   "detail": "ic={'x': 371, 'y': 779.609375, 'w': 20, 'h': 20, 'right': 391, 'bottom': 799.609375, 'text': ''} nm={'x': 373.109375, 'y': 800.609375, 'w': 15.765625, 'h': 9.4375, 'right': 388.875, 'bottom': 810.046875, 'text': '물약'} mp={'x': 368.359375, 'y': 811.046875, 'w': 25.28125, 'h': 10.34375, 'right': 393.640625, 'bottom': 821.390625, 'text': '×21'}"
+  },
+  "02 left gaps 412x915": {
+   "ok": true,
+   "detail": "auto-speed=9.0 speed-flee=9.0 fleeBottomGap=92.0 potionBottomGap=92.0"
+  },
+  "03 cooldown visible 412x915": {
+   "ok": true,
+   "detail": "[('skill-whirl', '회전 베기', '4', 'visible'), ('skill-heavy', '룬 강타', '6', 'visible')]"
+  },
+  "04 foe label clear 412x915": {
+   "ok": true,
+   "detail": "skillLeft=358 foes=[('숲 식인꽃', 178), ('숲 식인꽃', 344)]"
+  },
+  "05 atb spacing 412x915": {
+   "ok": true,
+   "detail": "maxOverlap=0.0 ranks=['1', '2', '4', '3'] xs=[19, 61, 145, 103]"
+  },
+  "06-1 HUD align 412x915": {
+   "ok": true,
+   "detail": "nameX=75 lvX=75 powerX=75 lvBottomGap=11.5 barGap=3.0 name=토미 · 검사"
+  },
+  "06 text 412x915": {
+   "ok": true,
+   "detail": "heal=새벽의 빛 regionRightGap=14 basicCentreOff=0.5 overflow=0"
+  },
+  "01 potion no overlap 430x932": {
+   "ok": true,
+   "detail": "ic={'x': 389, 'y': 796.609375, 'w': 20, 'h': 20, 'right': 409, 'bottom': 816.609375, 'text': ''} nm={'x': 391.109375, 'y': 817.609375, 'w': 15.765625, 'h': 9.4375, 'right': 406.875, 'bottom': 827.046875, 'text': '물약'} mp={'x': 386.359375, 'y': 828.046875, 'w': 25.28125, 'h': 10.34375, 'right': 411.640625, 'bottom': 838.390625, 'text': '×21'}"
+  },
+  "02 left gaps 430x932": {
+   "ok": true,
+   "detail": "auto-speed=9.0 speed-flee=9.0 fleeBottomGap=92.0 potionBottomGap=92.0"
+  },
+  "03 cooldown visible 430x932": {
+   "ok": true,
+   "detail": "[('skill-whirl', '회전 베기', '3', 'visible'), ('skill-heavy', '룬 강타', '5', 'visible')]"
+  },
+  "04 foe label clear 430x932": {
+   "ok": true,
+   "detail": "skillLeft=376 foes=[('숲 식인꽃', 185), ('숲 식인꽃', 362)]"
+  },
+  "05 atb spacing 430x932": {
+   "ok": true,
+   "detail": "maxOverlap=0.0 ranks=['1', '2', '4', '3'] xs=[19, 61, 145, 103]"
+  },
+  "06-1 HUD align 430x932": {
+   "ok": true,
+   "detail": "nameX=75 lvX=75 powerX=75 lvBottomGap=11.5 barGap=3.0 name=토미 · 검사"
+  },
+  "06 text 430x932": {
+   "ok": true,
+   "detail": "heal=새벽의 빛 regionRightGap=14 basicCentreOff=0.5 overflow=0"
+  },
+  "01 potion no overlap 844x390": {
+   "ok": true,
+   "detail": "ic={'x': 804, 'y': 273.609375, 'w': 20, 'h': 20, 'right': 824, 'bottom': 293.609375, 'text': ''} nm={'x': 806.109375, 'y': 294.609375, 'w': 15.765625, 'h': 9.4375, 'right': 821.875, 'bottom': 304.046875, 'text': '물약'} mp={'x': 801.359375, 'y': 305.046875, 'w': 25.28125, 'h': 10.34375, 'right': 826.640625, 'bottom': 315.390625, 'text': '×21'}"
+  },
+  "02 left gaps 844x390": {
+   "ok": true,
+   "detail": "speed-flee=9.0 auto-row=9.0"
+  },
+  "03 cooldown visible 844x390": {
+   "ok": true,
+   "detail": "[('skill-whirl', '회전 베기', '3', 'visible'), ('skill-heavy', '룬 강타', '5', 'visible')]"
+  },
+  "05 atb spacing 844x390": {
+   "ok": true,
+   "detail": "maxOverlap=0.0 ranks=['1', '2', '4', '3'] xs=[18, 68, 168, 118]"
+  },
+  "06-1 HUD align 844x390": {
+   "ok": true,
+   "detail": "nameX=69 lvX=69 powerX=69 lvBottomGap=7.5 barGap=3.0 name=토미 · 검사"
+  },
+  "06 text 844x390": {
+   "ok": true,
+   "detail": "heal=새벽의 빛 regionRightGap=14 basicCentreOff=0.5 overflow=0"
+  },
+  "rows": {
+   "320x568": {
+    "iw": 320,
+    "ih": 568,
+    "heroName": {
+     "x": 67,
+     "y": 12,
+     "w": 95,
+     "h": 14.296875,
+     "right": 162,
+     "bottom": 26.296875,
+     "text": "토미 · 검사"
+    },
+    "lv": {
+     "x": 67,
+     "y": 31.296875,
+     "w": 34,
+     "h": 19,
+     "right": 101,
+     "bottom": 50.296875,
+     "text": "Lv.14"
+    },
+    "power": {
+     "x": 67,
+     "y": 66,
+     "w": 78.953125,
+     "h": 20,
+     "right": 145.953125,
+     "bottom": 86,
+     "text": "전투력 2,218"
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 검사\nLv.14\n전투력 2,218"
+    },
+    "bars": [
+     {
+      "x": 106,
+      "y": 29.296875,
+      "w": 56,
+      "h": 10,
+      "right": 162,
+      "bottom": 39.296875,
+      "text": ""
+     },
+     {
+      "x": 106,
+      "y": 42.296875,
+      "w": 56,
+      "h": 10,
+      "right": 162,
+      "bottom": 52.296875,
+      "text": ""
+     }
+    ],
+    "region": {
+     "x": 194.421875,
+     "y": 117,
+     "w": 111.578125,
+     "h": 19.75,
+     "right": 306,
+     "bottom": 136.75,
+     "text": "안개숲 · 권장 10-20"
+    },
+    "minimap": {
+     "x": 238,
+     "y": 45,
+     "w": 68,
+     "h": 68,
+     "right": 306,
+     "bottom": 113,
+     "text": ""
+    },
+    "auto": {
+     "x": 8,
+     "y": 320,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 366,
+     "text": "자동사냥 ON"
+    },
+    "speed": {
+     "x": 8,
+     "y": 375,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 421,
+     "text": "배속 x1"
+    },
+    "flee": {
+     "x": 8,
+     "y": 430,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 476,
+     "text": "도망"
+    },
+    "battleLeft": {
+     "x": 8,
+     "y": 375,
+     "w": 46,
+     "h": 101,
+     "right": 54,
+     "bottom": 476,
+     "text": "배속 x1\n도망"
+    },
+    "battleBtns": {
+     "x": 266,
+     "y": 210,
+     "w": 46,
+     "h": 266,
+     "right": 312,
+     "bottom": 476,
+     "text": "기본공격\n회전 베기\nMP 8\n4\n룬 강타\nMP 6\n6\n새벽의 빛\nMP 12\n물약\n×21"
+    },
+    "skills": [
+     {
+      "id": "skill-basic",
+      "rect": {
+       "x": 266,
+       "y": 210,
+       "w": 46,
+       "h": 46,
+       "right": 312,
+       "bottom": 256,
+       "text": "기본공격"
+      },
+      "ic": {
+       "x": 280,
+       "y": 219.234375,
+       "w": 18,
+       "h": 18,
+       "right": 298,
+       "bottom": 237.234375,
+       "text": ""
+      },
+      "nm": {
+       "x": 274.15625,
+       "y": 238.234375,
+       "w": 29.6875,
+       "h": 9.515625,
+       "right": 303.84375,
+       "bottom": 247.75,
+       "text": "기본공격"
+      },
+      "mp": null,
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "skill-whirl",
+      "rect": {
+       "x": 266,
+       "y": 265,
+       "w": 46,
+       "h": 46,
+       "right": 312,
+       "bottom": 311,
+       "text": "회전 베기\nMP 8\n4"
+      },
+      "ic": {
+       "x": 280,
+       "y": 269.34375,
+       "w": 18,
+       "h": 18,
+       "right": 298,
+       "bottom": 287.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 273.171875,
+       "y": 288.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 304.828125,
+       "bottom": 297.859375,
+       "text": "회전 베기"
+      },
+      "mp": {
+       "x": 279.734375,
+       "y": 298.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 298.265625,
+       "bottom": 307.65625,
+       "text": "MP 8"
+      },
+      "cd": {
+       "x": 270,
+       "y": 269,
+       "w": 38,
+       "h": 20,
+       "right": 308,
+       "bottom": 289,
+       "text": "4"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heavy",
+      "rect": {
+       "x": 266,
+       "y": 320,
+       "w": 46,
+       "h": 46,
+       "right": 312,
+       "bottom": 366,
+       "text": "룬 강타\nMP 6\n6"
+      },
+      "ic": {
+       "x": 280,
+       "y": 324.34375,
+       "w": 18,
+       "h": 18,
+       "right": 298,
+       "bottom": 342.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 276.875,
+       "y": 343.34375,
+       "w": 24.234375,
+       "h": 9.515625,
+       "right": 301.109375,
+       "bottom": 352.859375,
+       "text": "룬 강타"
+      },
+      "mp": {
+       "x": 279.734375,
+       "y": 353.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 298.265625,
+       "bottom": 362.65625,
+       "text": "MP 6"
+      },
+      "cd": {
+       "x": 270,
+       "y": 324,
+       "w": 38,
+       "h": 20,
+       "right": 308,
+       "bottom": 344,
+       "text": "6"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heal",
+      "rect": {
+       "x": 266,
+       "y": 375,
+       "w": 46,
+       "h": 46,
+       "right": 312,
+       "bottom": 421,
+       "text": "새벽의 빛\nMP 12"
+      },
+      "ic": {
+       "x": 280,
+       "y": 379.34375,
+       "w": 18,
+       "h": 18,
+       "right": 298,
+       "bottom": 397.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 273.171875,
+       "y": 398.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 304.828125,
+       "bottom": 407.859375,
+       "text": "새벽의 빛"
+      },
+      "mp": {
+       "x": 277.5,
+       "y": 408.859375,
+       "w": 22.984375,
+       "h": 8.796875,
+       "right": 300.484375,
+       "bottom": 417.65625,
+       "text": "MP 12"
+      },
+      "cd": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "right": 0,
+       "bottom": 0,
+       "text": ""
+      },
+      "cdDisplay": "none",
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "potionBtn",
+      "rect": {
+       "x": 266,
+       "y": 430,
+       "w": 46,
+       "h": 46,
+       "right": 312,
+       "bottom": 476,
+       "text": "물약\n×21"
+      },
+      "ic": {
+       "x": 279,
+       "y": 432.609375,
+       "w": 20,
+       "h": 20,
+       "right": 299,
+       "bottom": 452.609375,
+       "text": ""
+      },
+      "nm": {
+       "x": 281.109375,
+       "y": 453.609375,
+       "w": 15.765625,
+       "h": 9.4375,
+       "right": 296.875,
+       "bottom": 463.046875,
+       "text": "물약"
+      },
+      "mp": {
+       "x": 276.359375,
+       "y": 464.046875,
+       "w": 25.28125,
+       "h": 10.34375,
+       "right": 301.640625,
+       "bottom": 474.390625,
+       "text": "×21"
+      },
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn potionBtn"
+     }
+    ],
+    "atb": [
+     {
+      "id": "atb-hero",
+      "rect": {
+       "x": 19,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 39,
+       "bottom": 150,
+       "text": "1"
+      },
+      "badge": {
+       "x": 30,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 42,
+       "bottom": 153,
+       "text": "1"
+      },
+      "badgeText": "1"
+     },
+     {
+      "id": "atb-ally-0",
+      "rect": {
+       "x": 52,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 72,
+       "bottom": 150,
+       "text": "2"
+      },
+      "badge": {
+       "x": 63,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 75,
+       "bottom": 153,
+       "text": "2"
+      },
+      "badgeText": "2"
+     },
+     {
+      "id": "atb-foe-0",
+      "rect": {
+       "x": 118,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 138,
+       "bottom": 150,
+       "text": "4"
+      },
+      "badge": {
+       "x": 129,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 141,
+       "bottom": 153,
+       "text": "4"
+      },
+      "badgeText": "4"
+     },
+     {
+      "id": "atb-foe-1",
+      "rect": {
+       "x": 85,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 105,
+       "bottom": 150,
+       "text": "3"
+      },
+      "badge": {
+       "x": 96,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 108,
+       "bottom": 153,
+       "text": "3"
+      },
+      "badgeText": "3"
+     }
+    ],
+    "foes": [
+     {
+      "name": "숲 식인꽃",
+      "homeX": 759.0336033681048,
+      "homeY": 2777.215170299809,
+      "labelX": 759.0336033681048,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1037,
+      "viewX": 639,
+      "zoom": 0.98,
+      "labelRightScreen": 138.33266158009653
+     },
+     {
+      "name": "숲 식인꽃",
+      "homeX": 929,
+      "homeY": 2777.215170299809,
+      "labelX": 900.4336734693877,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1037,
+      "viewX": 639,
+      "zoom": 0.98,
+      "labelRightScreen": 252.03282051282048
+     }
+    ],
+    "atbNext": {
+     "x": 17,
+     "y": 152,
+     "w": 122.796875,
+     "h": 15,
+     "right": 139.796875,
+     "bottom": 167,
+     "text": "다음 차례: 토미"
+    },
+    "overflow": 0,
+    "battleSpeed": 1,
+    "inBattle": true,
+    "potionCount": 21
+   },
+   "360x740": {
+    "iw": 360,
+    "ih": 740,
+    "heroName": {
+     "x": 67,
+     "y": 12,
+     "w": 119,
+     "h": 15.390625,
+     "right": 186,
+     "bottom": 27.390625,
+     "text": "토미 · 검사"
+    },
+    "lv": {
+     "x": 67,
+     "y": 32.390625,
+     "w": 38,
+     "h": 19,
+     "right": 105,
+     "bottom": 51.390625,
+     "text": "Lv.14"
+    },
+    "power": {
+     "x": 67,
+     "y": 66,
+     "w": 78.953125,
+     "h": 20,
+     "right": 145.953125,
+     "bottom": 86,
+     "text": "전투력 2,218"
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 검사\nLv.14\n전투력 2,218"
+    },
+    "bars": [
+     {
+      "x": 110,
+      "y": 30.390625,
+      "w": 76,
+      "h": 10,
+      "right": 186,
+      "bottom": 40.390625,
+      "text": ""
+     },
+     {
+      "x": 110,
+      "y": 43.390625,
+      "w": 76,
+      "h": 10,
+      "right": 186,
+      "bottom": 53.390625,
+      "text": ""
+     }
+    ],
+    "region": {
+     "x": 234.421875,
+     "y": 119,
+     "w": 111.578125,
+     "h": 19.75,
+     "right": 346,
+     "bottom": 138.75,
+     "text": "안개숲 · 권장 10-20"
+    },
+    "minimap": {
+     "x": 278,
+     "y": 47,
+     "w": 68,
+     "h": 68,
+     "right": 346,
+     "bottom": 115,
+     "text": ""
+    },
+    "auto": {
+     "x": 8,
+     "y": 492,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 538,
+     "text": "자동사냥 ON"
+    },
+    "speed": {
+     "x": 8,
+     "y": 547,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 593,
+     "text": "배속 x1"
+    },
+    "flee": {
+     "x": 8,
+     "y": 602,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 648,
+     "text": "도망"
+    },
+    "battleLeft": {
+     "x": 8,
+     "y": 547,
+     "w": 46,
+     "h": 101,
+     "right": 54,
+     "bottom": 648,
+     "text": "배속 x1\n도망"
+    },
+    "battleBtns": {
+     "x": 306,
+     "y": 382,
+     "w": 46,
+     "h": 266,
+     "right": 352,
+     "bottom": 648,
+     "text": "기본공격\n회전 베기\nMP 8\n4\n룬 강타\nMP 6\n6\n새벽의 빛\nMP 12\n물약\n×21"
+    },
+    "skills": [
+     {
+      "id": "skill-basic",
+      "rect": {
+       "x": 306,
+       "y": 382,
+       "w": 46,
+       "h": 46,
+       "right": 352,
+       "bottom": 428,
+       "text": "기본공격"
+      },
+      "ic": {
+       "x": 320,
+       "y": 391.234375,
+       "w": 18,
+       "h": 18,
+       "right": 338,
+       "bottom": 409.234375,
+       "text": ""
+      },
+      "nm": {
+       "x": 314.15625,
+       "y": 410.234375,
+       "w": 29.6875,
+       "h": 9.515625,
+       "right": 343.84375,
+       "bottom": 419.75,
+       "text": "기본공격"
+      },
+      "mp": null,
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "skill-whirl",
+      "rect": {
+       "x": 306,
+       "y": 437,
+       "w": 46,
+       "h": 46,
+       "right": 352,
+       "bottom": 483,
+       "text": "회전 베기\nMP 8\n4"
+      },
+      "ic": {
+       "x": 320,
+       "y": 441.34375,
+       "w": 18,
+       "h": 18,
+       "right": 338,
+       "bottom": 459.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 313.171875,
+       "y": 460.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 344.828125,
+       "bottom": 469.859375,
+       "text": "회전 베기"
+      },
+      "mp": {
+       "x": 319.734375,
+       "y": 470.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 338.265625,
+       "bottom": 479.65625,
+       "text": "MP 8"
+      },
+      "cd": {
+       "x": 310,
+       "y": 441,
+       "w": 38,
+       "h": 20,
+       "right": 348,
+       "bottom": 461,
+       "text": "4"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heavy",
+      "rect": {
+       "x": 306,
+       "y": 492,
+       "w": 46,
+       "h": 46,
+       "right": 352,
+       "bottom": 538,
+       "text": "룬 강타\nMP 6\n6"
+      },
+      "ic": {
+       "x": 320,
+       "y": 496.34375,
+       "w": 18,
+       "h": 18,
+       "right": 338,
+       "bottom": 514.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 316.875,
+       "y": 515.34375,
+       "w": 24.234375,
+       "h": 9.515625,
+       "right": 341.109375,
+       "bottom": 524.859375,
+       "text": "룬 강타"
+      },
+      "mp": {
+       "x": 319.734375,
+       "y": 525.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 338.265625,
+       "bottom": 534.65625,
+       "text": "MP 6"
+      },
+      "cd": {
+       "x": 310,
+       "y": 496,
+       "w": 38,
+       "h": 20,
+       "right": 348,
+       "bottom": 516,
+       "text": "6"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heal",
+      "rect": {
+       "x": 306,
+       "y": 547,
+       "w": 46,
+       "h": 46,
+       "right": 352,
+       "bottom": 593,
+       "text": "새벽의 빛\nMP 12"
+      },
+      "ic": {
+       "x": 320,
+       "y": 551.34375,
+       "w": 18,
+       "h": 18,
+       "right": 338,
+       "bottom": 569.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 313.171875,
+       "y": 570.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 344.828125,
+       "bottom": 579.859375,
+       "text": "새벽의 빛"
+      },
+      "mp": {
+       "x": 317.5,
+       "y": 580.859375,
+       "w": 22.984375,
+       "h": 8.796875,
+       "right": 340.484375,
+       "bottom": 589.65625,
+       "text": "MP 12"
+      },
+      "cd": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "right": 0,
+       "bottom": 0,
+       "text": ""
+      },
+      "cdDisplay": "none",
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "potionBtn",
+      "rect": {
+       "x": 306,
+       "y": 602,
+       "w": 46,
+       "h": 46,
+       "right": 352,
+       "bottom": 648,
+       "text": "물약\n×21"
+      },
+      "ic": {
+       "x": 319,
+       "y": 604.609375,
+       "w": 20,
+       "h": 20,
+       "right": 339,
+       "bottom": 624.609375,
+       "text": ""
+      },
+      "nm": {
+       "x": 321.109375,
+       "y": 625.609375,
+       "w": 15.765625,
+       "h": 9.4375,
+       "right": 336.875,
+       "bottom": 635.046875,
+       "text": "물약"
+      },
+      "mp": {
+       "x": 316.359375,
+       "y": 636.046875,
+       "w": 25.28125,
+       "h": 10.34375,
+       "right": 341.640625,
+       "bottom": 646.390625,
+       "text": "×21"
+      },
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn potionBtn"
+     }
+    ],
+    "atb": [
+     {
+      "id": "atb-hero",
+      "rect": {
+       "x": 19,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 39,
+       "bottom": 150,
+       "text": "1"
+      },
+      "badge": {
+       "x": 30,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 42,
+       "bottom": 153,
+       "text": "1"
+      },
+      "badgeText": "1"
+     },
+     {
+      "id": "atb-ally-0",
+      "rect": {
+       "x": 57.65625,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 77.65625,
+       "bottom": 150,
+       "text": "2"
+      },
+      "badge": {
+       "x": 68.65625,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 80.65625,
+       "bottom": 153,
+       "text": "2"
+      },
+      "badgeText": "2"
+     },
+     {
+      "id": "atb-foe-0",
+      "rect": {
+       "x": 135,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 155,
+       "bottom": 150,
+       "text": "4"
+      },
+      "badge": {
+       "x": 146,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 158,
+       "bottom": 153,
+       "text": "4"
+      },
+      "badgeText": "4"
+     },
+     {
+      "id": "atb-foe-1",
+      "rect": {
+       "x": 96.328125,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 116.328125,
+       "bottom": 150,
+       "text": "3"
+      },
+      "badge": {
+       "x": 107.328125,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 119.328125,
+       "bottom": 153,
+       "text": "3"
+      },
+      "badgeText": "3"
+     }
+    ],
+    "foes": [
+     {
+      "name": "숲 식인꽃",
+      "homeX": 759.0336033681048,
+      "homeY": 2777.215170299809,
+      "labelX": 759.0336033681048,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1033,
+      "viewX": 643,
+      "zoom": 0.9999118518518523,
+      "labelRightScreen": 155.0942690927458
+     },
+     {
+      "name": "숲 식인꽃",
+      "homeX": 929,
+      "homeY": 2777.215170299809,
+      "labelX": 908.0255117889077,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1033,
+      "viewX": 643,
+      "zoom": 0.9999118518518523,
+      "labelRightScreen": 292.61313837888736
+     }
+    ],
+    "atbNext": {
+     "x": 17,
+     "y": 152,
+     "w": 140.390625,
+     "h": 15,
+     "right": 157.390625,
+     "bottom": 167,
+     "text": "다음 차례: 토미"
+    },
+    "overflow": 0,
+    "battleSpeed": 1,
+    "inBattle": true,
+    "potionCount": 21
+   },
+   "390x720": {
+    "iw": 390,
+    "ih": 720,
+    "heroName": {
+     "x": 75,
+     "y": 12,
+     "w": 121,
+     "h": 16.5,
+     "right": 196,
+     "bottom": 28.5,
+     "text": "토미 · 검사"
+    },
+    "lv": {
+     "x": 75,
+     "y": 33.5,
+     "w": 42,
+     "h": 19,
+     "right": 117,
+     "bottom": 52.5,
+     "text": "Lv.14"
+    },
+    "power": {
+     "x": 75,
+     "y": 66,
+     "w": 78.953125,
+     "h": 20,
+     "right": 153.953125,
+     "bottom": 86,
+     "text": "전투력 2,218"
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 검사\nLv.14\n전투력 2,218"
+    },
+    "bars": [
+     {
+      "x": 122,
+      "y": 31.5,
+      "w": 74,
+      "h": 10,
+      "right": 196,
+      "bottom": 41.5,
+      "text": ""
+     },
+     {
+      "x": 122,
+      "y": 44.5,
+      "w": 74,
+      "h": 10,
+      "right": 196,
+      "bottom": 54.5,
+      "text": ""
+     }
+    ],
+    "region": {
+     "x": 264.421875,
+     "y": 122,
+     "w": 111.578125,
+     "h": 19.75,
+     "right": 376,
+     "bottom": 141.75,
+     "text": "안개숲 · 권장 10-20"
+    },
+    "minimap": {
+     "x": 308,
+     "y": 50,
+     "w": 68,
+     "h": 68,
+     "right": 376,
+     "bottom": 118,
+     "text": ""
+    },
+    "auto": {
+     "x": 8,
+     "y": 472,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 518,
+     "text": "자동사냥 ON"
+    },
+    "speed": {
+     "x": 8,
+     "y": 527,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 573,
+     "text": "배속 x1"
+    },
+    "flee": {
+     "x": 8,
+     "y": 582,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 628,
+     "text": "도망"
+    },
+    "battleLeft": {
+     "x": 8,
+     "y": 527,
+     "w": 46,
+     "h": 101,
+     "right": 54,
+     "bottom": 628,
+     "text": "배속 x1\n도망"
+    },
+    "battleBtns": {
+     "x": 336,
+     "y": 362,
+     "w": 46,
+     "h": 266,
+     "right": 382,
+     "bottom": 628,
+     "text": "기본공격\n회전 베기\nMP 8\n4\n룬 강타\nMP 6\n6\n새벽의 빛\nMP 12\n물약\n×21"
+    },
+    "skills": [
+     {
+      "id": "skill-basic",
+      "rect": {
+       "x": 336,
+       "y": 362,
+       "w": 46,
+       "h": 46,
+       "right": 382,
+       "bottom": 408,
+       "text": "기본공격"
+      },
+      "ic": {
+       "x": 350,
+       "y": 371.234375,
+       "w": 18,
+       "h": 18,
+       "right": 368,
+       "bottom": 389.234375,
+       "text": ""
+      },
+      "nm": {
+       "x": 344.15625,
+       "y": 390.234375,
+       "w": 29.6875,
+       "h": 9.515625,
+       "right": 373.84375,
+       "bottom": 399.75,
+       "text": "기본공격"
+      },
+      "mp": null,
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "skill-whirl",
+      "rect": {
+       "x": 336,
+       "y": 417,
+       "w": 46,
+       "h": 46,
+       "right": 382,
+       "bottom": 463,
+       "text": "회전 베기\nMP 8\n4"
+      },
+      "ic": {
+       "x": 350,
+       "y": 421.34375,
+       "w": 18,
+       "h": 18,
+       "right": 368,
+       "bottom": 439.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 343.171875,
+       "y": 440.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 374.828125,
+       "bottom": 449.859375,
+       "text": "회전 베기"
+      },
+      "mp": {
+       "x": 349.734375,
+       "y": 450.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 368.265625,
+       "bottom": 459.65625,
+       "text": "MP 8"
+      },
+      "cd": {
+       "x": 340,
+       "y": 421,
+       "w": 38,
+       "h": 20,
+       "right": 378,
+       "bottom": 441,
+       "text": "4"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heavy",
+      "rect": {
+       "x": 336,
+       "y": 472,
+       "w": 46,
+       "h": 46,
+       "right": 382,
+       "bottom": 518,
+       "text": "룬 강타\nMP 6\n6"
+      },
+      "ic": {
+       "x": 350,
+       "y": 476.34375,
+       "w": 18,
+       "h": 18,
+       "right": 368,
+       "bottom": 494.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 346.875,
+       "y": 495.34375,
+       "w": 24.234375,
+       "h": 9.515625,
+       "right": 371.109375,
+       "bottom": 504.859375,
+       "text": "룬 강타"
+      },
+      "mp": {
+       "x": 349.734375,
+       "y": 505.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 368.265625,
+       "bottom": 514.65625,
+       "text": "MP 6"
+      },
+      "cd": {
+       "x": 340,
+       "y": 476,
+       "w": 38,
+       "h": 20,
+       "right": 378,
+       "bottom": 496,
+       "text": "6"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heal",
+      "rect": {
+       "x": 336,
+       "y": 527,
+       "w": 46,
+       "h": 46,
+       "right": 382,
+       "bottom": 573,
+       "text": "새벽의 빛\nMP 12"
+      },
+      "ic": {
+       "x": 350,
+       "y": 531.34375,
+       "w": 18,
+       "h": 18,
+       "right": 368,
+       "bottom": 549.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 343.171875,
+       "y": 550.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 374.828125,
+       "bottom": 559.859375,
+       "text": "새벽의 빛"
+      },
+      "mp": {
+       "x": 347.5,
+       "y": 560.859375,
+       "w": 22.984375,
+       "h": 8.796875,
+       "right": 370.484375,
+       "bottom": 569.65625,
+       "text": "MP 12"
+      },
+      "cd": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "right": 0,
+       "bottom": 0,
+       "text": ""
+      },
+      "cdDisplay": "none",
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "potionBtn",
+      "rect": {
+       "x": 336,
+       "y": 582,
+       "w": 46,
+       "h": 46,
+       "right": 382,
+       "bottom": 628,
+       "text": "물약\n×21"
+      },
+      "ic": {
+       "x": 349,
+       "y": 584.609375,
+       "w": 20,
+       "h": 20,
+       "right": 369,
+       "bottom": 604.609375,
+       "text": ""
+      },
+      "nm": {
+       "x": 351.109375,
+       "y": 605.609375,
+       "w": 15.765625,
+       "h": 9.4375,
+       "right": 366.875,
+       "bottom": 615.046875,
+       "text": "물약"
+      },
+      "mp": {
+       "x": 346.359375,
+       "y": 616.046875,
+       "w": 25.28125,
+       "h": 10.34375,
+       "right": 371.640625,
+       "bottom": 626.390625,
+       "text": "×21"
+      },
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn potionBtn"
+     }
+    ],
+    "atb": [
+     {
+      "id": "atb-hero",
+      "rect": {
+       "x": 19,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 39,
+       "bottom": 150,
+       "text": "1"
+      },
+      "badge": {
+       "x": 30,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 42,
+       "bottom": 153,
+       "text": "1"
+      },
+      "badgeText": "1"
+     },
+     {
+      "id": "atb-ally-0",
+      "rect": {
+       "x": 61,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 81,
+       "bottom": 150,
+       "text": "2"
+      },
+      "badge": {
+       "x": 72,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 84,
+       "bottom": 153,
+       "text": "2"
+      },
+      "badgeText": "2"
+     },
+     {
+      "id": "atb-foe-0",
+      "rect": {
+       "x": 145,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 165,
+       "bottom": 150,
+       "text": "4"
+      },
+      "badge": {
+       "x": 156,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 168,
+       "bottom": 153,
+       "text": "4"
+      },
+      "badgeText": "4"
+     },
+     {
+      "id": "atb-foe-1",
+      "rect": {
+       "x": 103,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 123,
+       "bottom": 150,
+       "text": "3"
+      },
+      "badge": {
+       "x": 114,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 126,
+       "bottom": 153,
+       "text": "3"
+      },
+      "badgeText": "3"
+     }
+    ],
+    "foes": [
+     {
+      "name": "숲 식인꽃",
+      "homeX": 759.0336033681048,
+      "homeY": 2777.215170299809,
+      "labelX": 759.0336033681048,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1033,
+      "viewX": 643,
+      "zoom": 1,
+      "labelRightScreen": 168.03360336810476
+     },
+     {
+      "name": "숲 식인꽃",
+      "homeX": 925,
+      "homeY": 2777.215170299809,
+      "labelX": 913,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1033,
+      "viewX": 643,
+      "zoom": 1,
+      "labelRightScreen": 322
+     }
+    ],
+    "atbNext": {
+     "x": 17,
+     "y": 152,
+     "w": 150,
+     "h": 15,
+     "right": 167,
+     "bottom": 167,
+     "text": "다음 차례: 토미"
+    },
+    "overflow": 0,
+    "battleSpeed": 1,
+    "inBattle": true,
+    "potionCount": 21
+   },
+   "390x844": {
+    "iw": 390,
+    "ih": 844,
+    "heroName": {
+     "x": 75,
+     "y": 12,
+     "w": 121,
+     "h": 16.5,
+     "right": 196,
+     "bottom": 28.5,
+     "text": "토미 · 검사"
+    },
+    "lv": {
+     "x": 75,
+     "y": 33.5,
+     "w": 42,
+     "h": 19,
+     "right": 117,
+     "bottom": 52.5,
+     "text": "Lv.14"
+    },
+    "power": {
+     "x": 75,
+     "y": 66,
+     "w": 78.953125,
+     "h": 20,
+     "right": 153.953125,
+     "bottom": 86,
+     "text": "전투력 2,218"
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 검사\nLv.14\n전투력 2,218"
+    },
+    "bars": [
+     {
+      "x": 122,
+      "y": 31.5,
+      "w": 74,
+      "h": 10,
+      "right": 196,
+      "bottom": 41.5,
+      "text": ""
+     },
+     {
+      "x": 122,
+      "y": 44.5,
+      "w": 74,
+      "h": 10,
+      "right": 196,
+      "bottom": 54.5,
+      "text": ""
+     }
+    ],
+    "region": {
+     "x": 264.421875,
+     "y": 122,
+     "w": 111.578125,
+     "h": 19.75,
+     "right": 376,
+     "bottom": 141.75,
+     "text": "안개숲 · 권장 10-20"
+    },
+    "minimap": {
+     "x": 308,
+     "y": 50,
+     "w": 68,
+     "h": 68,
+     "right": 376,
+     "bottom": 118,
+     "text": ""
+    },
+    "auto": {
+     "x": 8,
+     "y": 596,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 642,
+     "text": "자동사냥 ON"
+    },
+    "speed": {
+     "x": 8,
+     "y": 651,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 697,
+     "text": "배속 x1"
+    },
+    "flee": {
+     "x": 8,
+     "y": 706,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 752,
+     "text": "도망"
+    },
+    "battleLeft": {
+     "x": 8,
+     "y": 651,
+     "w": 46,
+     "h": 101,
+     "right": 54,
+     "bottom": 752,
+     "text": "배속 x1\n도망"
+    },
+    "battleBtns": {
+     "x": 336,
+     "y": 486,
+     "w": 46,
+     "h": 266,
+     "right": 382,
+     "bottom": 752,
+     "text": "기본공격\n회전 베기\nMP 8\n4\n룬 강타\nMP 6\n6\n새벽의 빛\nMP 12\n물약\n×21"
+    },
+    "skills": [
+     {
+      "id": "skill-basic",
+      "rect": {
+       "x": 336,
+       "y": 486,
+       "w": 46,
+       "h": 46,
+       "right": 382,
+       "bottom": 532,
+       "text": "기본공격"
+      },
+      "ic": {
+       "x": 350,
+       "y": 495.234375,
+       "w": 18,
+       "h": 18,
+       "right": 368,
+       "bottom": 513.234375,
+       "text": ""
+      },
+      "nm": {
+       "x": 344.15625,
+       "y": 514.234375,
+       "w": 29.6875,
+       "h": 9.515625,
+       "right": 373.84375,
+       "bottom": 523.75,
+       "text": "기본공격"
+      },
+      "mp": null,
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "skill-whirl",
+      "rect": {
+       "x": 336,
+       "y": 541,
+       "w": 46,
+       "h": 46,
+       "right": 382,
+       "bottom": 587,
+       "text": "회전 베기\nMP 8\n4"
+      },
+      "ic": {
+       "x": 350,
+       "y": 545.34375,
+       "w": 18,
+       "h": 18,
+       "right": 368,
+       "bottom": 563.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 343.171875,
+       "y": 564.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 374.828125,
+       "bottom": 573.859375,
+       "text": "회전 베기"
+      },
+      "mp": {
+       "x": 349.734375,
+       "y": 574.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 368.265625,
+       "bottom": 583.65625,
+       "text": "MP 8"
+      },
+      "cd": {
+       "x": 340,
+       "y": 545,
+       "w": 38,
+       "h": 20,
+       "right": 378,
+       "bottom": 565,
+       "text": "4"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heavy",
+      "rect": {
+       "x": 336,
+       "y": 596,
+       "w": 46,
+       "h": 46,
+       "right": 382,
+       "bottom": 642,
+       "text": "룬 강타\nMP 6\n6"
+      },
+      "ic": {
+       "x": 350,
+       "y": 600.34375,
+       "w": 18,
+       "h": 18,
+       "right": 368,
+       "bottom": 618.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 346.875,
+       "y": 619.34375,
+       "w": 24.234375,
+       "h": 9.515625,
+       "right": 371.109375,
+       "bottom": 628.859375,
+       "text": "룬 강타"
+      },
+      "mp": {
+       "x": 349.734375,
+       "y": 629.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 368.265625,
+       "bottom": 638.65625,
+       "text": "MP 6"
+      },
+      "cd": {
+       "x": 340,
+       "y": 600,
+       "w": 38,
+       "h": 20,
+       "right": 378,
+       "bottom": 620,
+       "text": "6"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heal",
+      "rect": {
+       "x": 336,
+       "y": 651,
+       "w": 46,
+       "h": 46,
+       "right": 382,
+       "bottom": 697,
+       "text": "새벽의 빛\nMP 12"
+      },
+      "ic": {
+       "x": 350,
+       "y": 655.34375,
+       "w": 18,
+       "h": 18,
+       "right": 368,
+       "bottom": 673.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 343.171875,
+       "y": 674.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 374.828125,
+       "bottom": 683.859375,
+       "text": "새벽의 빛"
+      },
+      "mp": {
+       "x": 347.5,
+       "y": 684.859375,
+       "w": 22.984375,
+       "h": 8.796875,
+       "right": 370.484375,
+       "bottom": 693.65625,
+       "text": "MP 12"
+      },
+      "cd": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "right": 0,
+       "bottom": 0,
+       "text": ""
+      },
+      "cdDisplay": "none",
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "potionBtn",
+      "rect": {
+       "x": 336,
+       "y": 706,
+       "w": 46,
+       "h": 46,
+       "right": 382,
+       "bottom": 752,
+       "text": "물약\n×21"
+      },
+      "ic": {
+       "x": 349,
+       "y": 708.609375,
+       "w": 20,
+       "h": 20,
+       "right": 369,
+       "bottom": 728.609375,
+       "text": ""
+      },
+      "nm": {
+       "x": 351.109375,
+       "y": 729.609375,
+       "w": 15.765625,
+       "h": 9.4375,
+       "right": 366.875,
+       "bottom": 739.046875,
+       "text": "물약"
+      },
+      "mp": {
+       "x": 346.359375,
+       "y": 740.046875,
+       "w": 25.28125,
+       "h": 10.34375,
+       "right": 371.640625,
+       "bottom": 750.390625,
+       "text": "×21"
+      },
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn potionBtn"
+     }
+    ],
+    "atb": [
+     {
+      "id": "atb-hero",
+      "rect": {
+       "x": 19,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 39,
+       "bottom": 150,
+       "text": "1"
+      },
+      "badge": {
+       "x": 30,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 42,
+       "bottom": 153,
+       "text": "1"
+      },
+      "badgeText": "1"
+     },
+     {
+      "id": "atb-ally-0",
+      "rect": {
+       "x": 61,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 81,
+       "bottom": 150,
+       "text": "2"
+      },
+      "badge": {
+       "x": 72,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 84,
+       "bottom": 153,
+       "text": "2"
+      },
+      "badgeText": "2"
+     },
+     {
+      "id": "atb-foe-0",
+      "rect": {
+       "x": 145,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 165,
+       "bottom": 150,
+       "text": "4"
+      },
+      "badge": {
+       "x": 156,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 168,
+       "bottom": 153,
+       "text": "4"
+      },
+      "badgeText": "4"
+     },
+     {
+      "id": "atb-foe-1",
+      "rect": {
+       "x": 103,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 123,
+       "bottom": 150,
+       "text": "3"
+      },
+      "badge": {
+       "x": 114,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 126,
+       "bottom": 153,
+       "text": "3"
+      },
+      "badgeText": "3"
+     }
+    ],
+    "foes": [
+     {
+      "name": "숲 식인꽃",
+      "homeX": 759.0336033681048,
+      "homeY": 2777.215170299809,
+      "labelX": 759.0336033681048,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1033,
+      "viewX": 643,
+      "zoom": 1,
+      "labelRightScreen": 168.03360336810476
+     },
+     {
+      "name": "숲 식인꽃",
+      "homeX": 925,
+      "homeY": 2777.215170299809,
+      "labelX": 913,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1033,
+      "viewX": 643,
+      "zoom": 1,
+      "labelRightScreen": 322
+     }
+    ],
+    "atbNext": {
+     "x": 17,
+     "y": 152,
+     "w": 150,
+     "h": 15,
+     "right": 167,
+     "bottom": 167,
+     "text": "다음 차례: 토미"
+    },
+    "overflow": 0,
+    "battleSpeed": 1,
+    "inBattle": true,
+    "potionCount": 21
+   },
+   "412x915": {
+    "iw": 412,
+    "ih": 915,
+    "heroName": {
+     "x": 75,
+     "y": 12,
+     "w": 143,
+     "h": 16.5,
+     "right": 218,
+     "bottom": 28.5,
+     "text": "토미 · 검사"
+    },
+    "lv": {
+     "x": 75,
+     "y": 33.5,
+     "w": 42,
+     "h": 19,
+     "right": 117,
+     "bottom": 52.5,
+     "text": "Lv.14"
+    },
+    "power": {
+     "x": 75,
+     "y": 66,
+     "w": 78.953125,
+     "h": 20,
+     "right": 153.953125,
+     "bottom": 86,
+     "text": "전투력 2,218"
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 174,
+     "h": 58,
+     "right": 226,
+     "bottom": 64,
+     "text": "토미 · 검사\nLv.14\n전투력 2,218"
+    },
+    "bars": [
+     {
+      "x": 122,
+      "y": 31.5,
+      "w": 96,
+      "h": 10,
+      "right": 218,
+      "bottom": 41.5,
+      "text": ""
+     },
+     {
+      "x": 122,
+      "y": 44.5,
+      "w": 96,
+      "h": 10,
+      "right": 218,
+      "bottom": 54.5,
+      "text": ""
+     }
+    ],
+    "region": {
+     "x": 286.421875,
+     "y": 122,
+     "w": 111.578125,
+     "h": 19.75,
+     "right": 398,
+     "bottom": 141.75,
+     "text": "안개숲 · 권장 10-20"
+    },
+    "minimap": {
+     "x": 330,
+     "y": 50,
+     "w": 68,
+     "h": 68,
+     "right": 398,
+     "bottom": 118,
+     "text": ""
+    },
+    "auto": {
+     "x": 8,
+     "y": 667,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 713,
+     "text": "자동사냥 ON"
+    },
+    "speed": {
+     "x": 8,
+     "y": 722,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 768,
+     "text": "배속 x1"
+    },
+    "flee": {
+     "x": 8,
+     "y": 777,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 823,
+     "text": "도망"
+    },
+    "battleLeft": {
+     "x": 8,
+     "y": 722,
+     "w": 46,
+     "h": 101,
+     "right": 54,
+     "bottom": 823,
+     "text": "배속 x1\n도망"
+    },
+    "battleBtns": {
+     "x": 358,
+     "y": 557,
+     "w": 46,
+     "h": 266,
+     "right": 404,
+     "bottom": 823,
+     "text": "기본공격\n회전 베기\nMP 8\n4\n룬 강타\nMP 6\n6\n새벽의 빛\nMP 12\n물약\n×21"
+    },
+    "skills": [
+     {
+      "id": "skill-basic",
+      "rect": {
+       "x": 358,
+       "y": 557,
+       "w": 46,
+       "h": 46,
+       "right": 404,
+       "bottom": 603,
+       "text": "기본공격"
+      },
+      "ic": {
+       "x": 372,
+       "y": 566.234375,
+       "w": 18,
+       "h": 18,
+       "right": 390,
+       "bottom": 584.234375,
+       "text": ""
+      },
+      "nm": {
+       "x": 366.15625,
+       "y": 585.234375,
+       "w": 29.6875,
+       "h": 9.515625,
+       "right": 395.84375,
+       "bottom": 594.75,
+       "text": "기본공격"
+      },
+      "mp": null,
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "skill-whirl",
+      "rect": {
+       "x": 358,
+       "y": 612,
+       "w": 46,
+       "h": 46,
+       "right": 404,
+       "bottom": 658,
+       "text": "회전 베기\nMP 8\n4"
+      },
+      "ic": {
+       "x": 372,
+       "y": 616.34375,
+       "w": 18,
+       "h": 18,
+       "right": 390,
+       "bottom": 634.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 365.171875,
+       "y": 635.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 396.828125,
+       "bottom": 644.859375,
+       "text": "회전 베기"
+      },
+      "mp": {
+       "x": 371.734375,
+       "y": 645.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 390.265625,
+       "bottom": 654.65625,
+       "text": "MP 8"
+      },
+      "cd": {
+       "x": 362,
+       "y": 616,
+       "w": 38,
+       "h": 20,
+       "right": 400,
+       "bottom": 636,
+       "text": "4"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heavy",
+      "rect": {
+       "x": 358,
+       "y": 667,
+       "w": 46,
+       "h": 46,
+       "right": 404,
+       "bottom": 713,
+       "text": "룬 강타\nMP 6\n6"
+      },
+      "ic": {
+       "x": 372,
+       "y": 671.34375,
+       "w": 18,
+       "h": 18,
+       "right": 390,
+       "bottom": 689.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 368.875,
+       "y": 690.34375,
+       "w": 24.234375,
+       "h": 9.515625,
+       "right": 393.109375,
+       "bottom": 699.859375,
+       "text": "룬 강타"
+      },
+      "mp": {
+       "x": 371.734375,
+       "y": 700.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 390.265625,
+       "bottom": 709.65625,
+       "text": "MP 6"
+      },
+      "cd": {
+       "x": 362,
+       "y": 671,
+       "w": 38,
+       "h": 20,
+       "right": 400,
+       "bottom": 691,
+       "text": "6"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heal",
+      "rect": {
+       "x": 358,
+       "y": 722,
+       "w": 46,
+       "h": 46,
+       "right": 404,
+       "bottom": 768,
+       "text": "새벽의 빛\nMP 12"
+      },
+      "ic": {
+       "x": 372,
+       "y": 726.34375,
+       "w": 18,
+       "h": 18,
+       "right": 390,
+       "bottom": 744.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 365.171875,
+       "y": 745.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 396.828125,
+       "bottom": 754.859375,
+       "text": "새벽의 빛"
+      },
+      "mp": {
+       "x": 369.5,
+       "y": 755.859375,
+       "w": 22.984375,
+       "h": 8.796875,
+       "right": 392.484375,
+       "bottom": 764.65625,
+       "text": "MP 12"
+      },
+      "cd": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "right": 0,
+       "bottom": 0,
+       "text": ""
+      },
+      "cdDisplay": "none",
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "potionBtn",
+      "rect": {
+       "x": 358,
+       "y": 777,
+       "w": 46,
+       "h": 46,
+       "right": 404,
+       "bottom": 823,
+       "text": "물약\n×21"
+      },
+      "ic": {
+       "x": 371,
+       "y": 779.609375,
+       "w": 20,
+       "h": 20,
+       "right": 391,
+       "bottom": 799.609375,
+       "text": ""
+      },
+      "nm": {
+       "x": 373.109375,
+       "y": 800.609375,
+       "w": 15.765625,
+       "h": 9.4375,
+       "right": 388.875,
+       "bottom": 810.046875,
+       "text": "물약"
+      },
+      "mp": {
+       "x": 368.359375,
+       "y": 811.046875,
+       "w": 25.28125,
+       "h": 10.34375,
+       "right": 393.640625,
+       "bottom": 821.390625,
+       "text": "×21"
+      },
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn potionBtn"
+     }
+    ],
+    "atb": [
+     {
+      "id": "atb-hero",
+      "rect": {
+       "x": 19,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 39,
+       "bottom": 150,
+       "text": "1"
+      },
+      "badge": {
+       "x": 30,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 42,
+       "bottom": 153,
+       "text": "1"
+      },
+      "badgeText": "1"
+     },
+     {
+      "id": "atb-ally-0",
+      "rect": {
+       "x": 61,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 81,
+       "bottom": 150,
+       "text": "2"
+      },
+      "badge": {
+       "x": 72,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 84,
+       "bottom": 153,
+       "text": "2"
+      },
+      "badgeText": "2"
+     },
+     {
+      "id": "atb-foe-0",
+      "rect": {
+       "x": 145,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 165,
+       "bottom": 150,
+       "text": "4"
+      },
+      "badge": {
+       "x": 156,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 168,
+       "bottom": 153,
+       "text": "4"
+      },
+      "badgeText": "4"
+     },
+     {
+      "id": "atb-foe-1",
+      "rect": {
+       "x": 103,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 123,
+       "bottom": 150,
+       "text": "3"
+      },
+      "badge": {
+       "x": 114,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 126,
+       "bottom": 153,
+       "text": "3"
+      },
+      "badgeText": "3"
+     }
+    ],
+    "foes": [
+     {
+      "name": "숲 식인꽃",
+      "homeX": 759.0336033681048,
+      "homeY": 2777.215170299809,
+      "labelX": 759.0336033681048,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1033,
+      "viewX": 643,
+      "zoom": 1,
+      "labelRightScreen": 177.51242201963888
+     },
+     {
+      "name": "숲 식인꽃",
+      "homeX": 925,
+      "homeY": 2777.215170299809,
+      "labelX": 916.6310679611651,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1033,
+      "viewX": 643,
+      "zoom": 1,
+      "labelRightScreen": 344
+     }
+    ],
+    "atbNext": {
+     "x": 17,
+     "y": 152,
+     "w": 150,
+     "h": 15,
+     "right": 167,
+     "bottom": 167,
+     "text": "다음 차례: 토미"
+    },
+    "overflow": 0,
+    "battleSpeed": 1,
+    "inBattle": true,
+    "potionCount": 21
+   },
+   "430x932": {
+    "iw": 430,
+    "ih": 932,
+    "heroName": {
+     "x": 75,
+     "y": 12,
+     "w": 159,
+     "h": 16.5,
+     "right": 234,
+     "bottom": 28.5,
+     "text": "토미 · 검사"
+    },
+    "lv": {
+     "x": 75,
+     "y": 33.5,
+     "w": 42,
+     "h": 19,
+     "right": 117,
+     "bottom": 52.5,
+     "text": "Lv.14"
+    },
+    "power": {
+     "x": 75,
+     "y": 66,
+     "w": 78.953125,
+     "h": 20,
+     "right": 153.953125,
+     "bottom": 86,
+     "text": "전투력 2,218"
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 검사\nLv.14\n전투력 2,218"
+    },
+    "bars": [
+     {
+      "x": 122,
+      "y": 31.5,
+      "w": 112,
+      "h": 10,
+      "right": 234,
+      "bottom": 41.5,
+      "text": ""
+     },
+     {
+      "x": 122,
+      "y": 44.5,
+      "w": 112,
+      "h": 10,
+      "right": 234,
+      "bottom": 54.5,
+      "text": ""
+     }
+    ],
+    "region": {
+     "x": 304.421875,
+     "y": 122,
+     "w": 111.578125,
+     "h": 19.75,
+     "right": 416,
+     "bottom": 141.75,
+     "text": "안개숲 · 권장 10-20"
+    },
+    "minimap": {
+     "x": 348,
+     "y": 50,
+     "w": 68,
+     "h": 68,
+     "right": 416,
+     "bottom": 118,
+     "text": ""
+    },
+    "auto": {
+     "x": 8,
+     "y": 684,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 730,
+     "text": "자동사냥 ON"
+    },
+    "speed": {
+     "x": 8,
+     "y": 739,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 785,
+     "text": "배속 x1"
+    },
+    "flee": {
+     "x": 8,
+     "y": 794,
+     "w": 46,
+     "h": 46,
+     "right": 54,
+     "bottom": 840,
+     "text": "도망"
+    },
+    "battleLeft": {
+     "x": 8,
+     "y": 739,
+     "w": 46,
+     "h": 101,
+     "right": 54,
+     "bottom": 840,
+     "text": "배속 x1\n도망"
+    },
+    "battleBtns": {
+     "x": 376,
+     "y": 574,
+     "w": 46,
+     "h": 266,
+     "right": 422,
+     "bottom": 840,
+     "text": "기본공격\n회전 베기\nMP 8\n3\n룬 강타\nMP 6\n5\n새벽의 빛\nMP 12\n물약\n×21"
+    },
+    "skills": [
+     {
+      "id": "skill-basic",
+      "rect": {
+       "x": 376,
+       "y": 574,
+       "w": 46,
+       "h": 46,
+       "right": 422,
+       "bottom": 620,
+       "text": "기본공격"
+      },
+      "ic": {
+       "x": 390,
+       "y": 583.234375,
+       "w": 18,
+       "h": 18,
+       "right": 408,
+       "bottom": 601.234375,
+       "text": ""
+      },
+      "nm": {
+       "x": 384.15625,
+       "y": 602.234375,
+       "w": 29.6875,
+       "h": 9.515625,
+       "right": 413.84375,
+       "bottom": 611.75,
+       "text": "기본공격"
+      },
+      "mp": null,
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "skill-whirl",
+      "rect": {
+       "x": 376,
+       "y": 629,
+       "w": 46,
+       "h": 46,
+       "right": 422,
+       "bottom": 675,
+       "text": "회전 베기\nMP 8\n3"
+      },
+      "ic": {
+       "x": 390,
+       "y": 633.34375,
+       "w": 18,
+       "h": 18,
+       "right": 408,
+       "bottom": 651.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 383.171875,
+       "y": 652.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 414.828125,
+       "bottom": 661.859375,
+       "text": "회전 베기"
+      },
+      "mp": {
+       "x": 389.734375,
+       "y": 662.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 408.265625,
+       "bottom": 671.65625,
+       "text": "MP 8"
+      },
+      "cd": {
+       "x": 380,
+       "y": 633,
+       "w": 38,
+       "h": 20,
+       "right": 418,
+       "bottom": 653,
+       "text": "3"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heavy",
+      "rect": {
+       "x": 376,
+       "y": 684,
+       "w": 46,
+       "h": 46,
+       "right": 422,
+       "bottom": 730,
+       "text": "룬 강타\nMP 6\n5"
+      },
+      "ic": {
+       "x": 390,
+       "y": 688.34375,
+       "w": 18,
+       "h": 18,
+       "right": 408,
+       "bottom": 706.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 386.875,
+       "y": 707.34375,
+       "w": 24.234375,
+       "h": 9.515625,
+       "right": 411.109375,
+       "bottom": 716.859375,
+       "text": "룬 강타"
+      },
+      "mp": {
+       "x": 389.734375,
+       "y": 717.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 408.265625,
+       "bottom": 726.65625,
+       "text": "MP 6"
+      },
+      "cd": {
+       "x": 380,
+       "y": 688,
+       "w": 38,
+       "h": 20,
+       "right": 418,
+       "bottom": 708,
+       "text": "5"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heal",
+      "rect": {
+       "x": 376,
+       "y": 739,
+       "w": 46,
+       "h": 46,
+       "right": 422,
+       "bottom": 785,
+       "text": "새벽의 빛\nMP 12"
+      },
+      "ic": {
+       "x": 390,
+       "y": 743.34375,
+       "w": 18,
+       "h": 18,
+       "right": 408,
+       "bottom": 761.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 383.171875,
+       "y": 762.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 414.828125,
+       "bottom": 771.859375,
+       "text": "새벽의 빛"
+      },
+      "mp": {
+       "x": 387.5,
+       "y": 772.859375,
+       "w": 22.984375,
+       "h": 8.796875,
+       "right": 410.484375,
+       "bottom": 781.65625,
+       "text": "MP 12"
+      },
+      "cd": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "right": 0,
+       "bottom": 0,
+       "text": ""
+      },
+      "cdDisplay": "none",
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "potionBtn",
+      "rect": {
+       "x": 376,
+       "y": 794,
+       "w": 46,
+       "h": 46,
+       "right": 422,
+       "bottom": 840,
+       "text": "물약\n×21"
+      },
+      "ic": {
+       "x": 389,
+       "y": 796.609375,
+       "w": 20,
+       "h": 20,
+       "right": 409,
+       "bottom": 816.609375,
+       "text": ""
+      },
+      "nm": {
+       "x": 391.109375,
+       "y": 817.609375,
+       "w": 15.765625,
+       "h": 9.4375,
+       "right": 406.875,
+       "bottom": 827.046875,
+       "text": "물약"
+      },
+      "mp": {
+       "x": 386.359375,
+       "y": 828.046875,
+       "w": 25.28125,
+       "h": 10.34375,
+       "right": 411.640625,
+       "bottom": 838.390625,
+       "text": "×21"
+      },
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn potionBtn"
+     }
+    ],
+    "atb": [
+     {
+      "id": "atb-hero",
+      "rect": {
+       "x": 19,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 39,
+       "bottom": 150,
+       "text": "1"
+      },
+      "badge": {
+       "x": 30,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 42,
+       "bottom": 153,
+       "text": "1"
+      },
+      "badgeText": "1"
+     },
+     {
+      "id": "atb-ally-0",
+      "rect": {
+       "x": 61,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 81,
+       "bottom": 150,
+       "text": "2"
+      },
+      "badge": {
+       "x": 72,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 84,
+       "bottom": 153,
+       "text": "2"
+      },
+      "badgeText": "2"
+     },
+     {
+      "id": "atb-foe-0",
+      "rect": {
+       "x": 145,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 165,
+       "bottom": 150,
+       "text": "4"
+      },
+      "badge": {
+       "x": 156,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 168,
+       "bottom": 153,
+       "text": "4"
+      },
+      "badgeText": "4"
+     },
+     {
+      "id": "atb-foe-1",
+      "rect": {
+       "x": 103,
+       "y": 130,
+       "w": 20,
+       "h": 20,
+       "right": 123,
+       "bottom": 150,
+       "text": "3"
+      },
+      "badge": {
+       "x": 114,
+       "y": 141,
+       "w": 12,
+       "h": 12,
+       "right": 126,
+       "bottom": 153,
+       "text": "3"
+      },
+      "badgeText": "3"
+     }
+    ],
+    "foes": [
+     {
+      "name": "숲 식인꽃",
+      "homeX": 759.0336033681048,
+      "homeY": 2777.215170299809,
+      "labelX": 759.0336033681048,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1033,
+      "viewX": 643,
+      "zoom": 1,
+      "labelRightScreen": 185.2678190981668
+     },
+     {
+      "name": "숲 식인꽃",
+      "homeX": 925,
+      "homeY": 2777.215170299809,
+      "labelX": 919.3255813953489,
+      "labelW": 104,
+      "labelDy": 0,
+      "viewRight": 1033,
+      "viewX": 643,
+      "zoom": 1,
+      "labelRightScreen": 362.00000000000006
+     }
+    ],
+    "atbNext": {
+     "x": 17,
+     "y": 152,
+     "w": 150,
+     "h": 15,
+     "right": 167,
+     "bottom": 167,
+     "text": "다음 차례: 토미"
+    },
+    "overflow": 0,
+    "battleSpeed": 1,
+    "inBattle": true,
+    "potionCount": 21
+   },
+   "844x390": {
+    "iw": 844,
+    "ih": 390,
+    "heroName": {
+     "x": 69,
+     "y": 12,
+     "w": 159,
+     "h": 16.5,
+     "right": 228,
+     "bottom": 28.5,
+     "text": "토미 · 검사"
+    },
+    "lv": {
+     "x": 69,
+     "y": 33.5,
+     "w": 42,
+     "h": 19,
+     "right": 111,
+     "bottom": 52.5,
+     "text": "Lv.14"
+    },
+    "power": {
+     "x": 69,
+     "y": 66,
+     "w": 78.953125,
+     "h": 20,
+     "right": 147.953125,
+     "bottom": 86,
+     "text": "전투력 2,218"
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 검사\nLv.14\n전투력 2,218"
+    },
+    "bars": [
+     {
+      "x": 116,
+      "y": 31.5,
+      "w": 112,
+      "h": 10,
+      "right": 228,
+      "bottom": 41.5,
+      "text": ""
+     },
+     {
+      "x": 116,
+      "y": 44.5,
+      "w": 112,
+      "h": 10,
+      "right": 228,
+      "bottom": 54.5,
+      "text": ""
+     }
+    ],
+    "region": {
+     "x": 722.59375,
+     "y": 108,
+     "w": 107.40625,
+     "h": 19.125,
+     "right": 830,
+     "bottom": 127.125,
+     "text": "안개숲 · 권장 10-20"
+    },
+    "minimap": {
+     "x": 776,
+     "y": 50,
+     "w": 54,
+     "h": 54,
+     "right": 830,
+     "bottom": 104,
+     "text": ""
+    },
+    "auto": {
+     "x": 8,
+     "y": 219,
+     "w": 44,
+     "h": 44,
+     "right": 52,
+     "bottom": 263,
+     "text": "자동사냥 ON"
+    },
+    "speed": {
+     "x": 8,
+     "y": 272,
+     "w": 44,
+     "h": 44,
+     "right": 52,
+     "bottom": 316,
+     "text": "배속 x1"
+    },
+    "flee": {
+     "x": 61,
+     "y": 272,
+     "w": 44,
+     "h": 44,
+     "right": 105,
+     "bottom": 316,
+     "text": "도망"
+    },
+    "battleLeft": {
+     "x": 8,
+     "y": 272,
+     "w": 97,
+     "h": 44,
+     "right": 105,
+     "bottom": 316,
+     "text": "배속 x1\n도망"
+    },
+    "battleBtns": {
+     "x": 580,
+     "y": 272,
+     "w": 256,
+     "h": 44,
+     "right": 836,
+     "bottom": 316,
+     "text": "기본공격\n회전 베기\nMP 8\n3\n룬 강타\nMP 6\n5\n새벽의 빛\nMP 12\n물약\n×21"
+    },
+    "skills": [
+     {
+      "id": "skill-basic",
+      "rect": {
+       "x": 580,
+       "y": 272,
+       "w": 44,
+       "h": 44,
+       "right": 624,
+       "bottom": 316,
+       "text": "기본공격"
+      },
+      "ic": {
+       "x": 593,
+       "y": 280.234375,
+       "w": 18,
+       "h": 18,
+       "right": 611,
+       "bottom": 298.234375,
+       "text": ""
+      },
+      "nm": {
+       "x": 587.15625,
+       "y": 299.234375,
+       "w": 29.6875,
+       "h": 9.515625,
+       "right": 616.84375,
+       "bottom": 308.75,
+       "text": "기본공격"
+      },
+      "mp": null,
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "skill-whirl",
+      "rect": {
+       "x": 633,
+       "y": 272,
+       "w": 44,
+       "h": 44,
+       "right": 677,
+       "bottom": 316,
+       "text": "회전 베기\nMP 8\n3"
+      },
+      "ic": {
+       "x": 646,
+       "y": 275.34375,
+       "w": 18,
+       "h": 18,
+       "right": 664,
+       "bottom": 293.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 639.171875,
+       "y": 294.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 670.828125,
+       "bottom": 303.859375,
+       "text": "회전 베기"
+      },
+      "mp": {
+       "x": 645.734375,
+       "y": 304.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 664.265625,
+       "bottom": 313.65625,
+       "text": "MP 8"
+      },
+      "cd": {
+       "x": 637,
+       "y": 276,
+       "w": 36,
+       "h": 20,
+       "right": 673,
+       "bottom": 296,
+       "text": "3"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heavy",
+      "rect": {
+       "x": 686,
+       "y": 272,
+       "w": 44,
+       "h": 44,
+       "right": 730,
+       "bottom": 316,
+       "text": "룬 강타\nMP 6\n5"
+      },
+      "ic": {
+       "x": 699,
+       "y": 275.34375,
+       "w": 18,
+       "h": 18,
+       "right": 717,
+       "bottom": 293.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 695.875,
+       "y": 294.34375,
+       "w": 24.234375,
+       "h": 9.515625,
+       "right": 720.109375,
+       "bottom": 303.859375,
+       "text": "룬 강타"
+      },
+      "mp": {
+       "x": 698.734375,
+       "y": 304.859375,
+       "w": 18.53125,
+       "h": 8.796875,
+       "right": 717.265625,
+       "bottom": 313.65625,
+       "text": "MP 6"
+      },
+      "cd": {
+       "x": 690,
+       "y": 276,
+       "w": 36,
+       "h": 20,
+       "right": 726,
+       "bottom": 296,
+       "text": "5"
+      },
+      "cdDisplay": "flex",
+      "nmVis": "visible",
+      "disabled": true,
+      "cls": "skillBtn onCooldown"
+     },
+     {
+      "id": "skill-heal",
+      "rect": {
+       "x": 739,
+       "y": 272,
+       "w": 44,
+       "h": 44,
+       "right": 783,
+       "bottom": 316,
+       "text": "새벽의 빛\nMP 12"
+      },
+      "ic": {
+       "x": 752,
+       "y": 275.34375,
+       "w": 18,
+       "h": 18,
+       "right": 770,
+       "bottom": 293.34375,
+       "text": ""
+      },
+      "nm": {
+       "x": 745.171875,
+       "y": 294.34375,
+       "w": 31.65625,
+       "h": 9.515625,
+       "right": 776.828125,
+       "bottom": 303.859375,
+       "text": "새벽의 빛"
+      },
+      "mp": {
+       "x": 749.5,
+       "y": 304.859375,
+       "w": 22.984375,
+       "h": 8.796875,
+       "right": 772.484375,
+       "bottom": 313.65625,
+       "text": "MP 12"
+      },
+      "cd": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "right": 0,
+       "bottom": 0,
+       "text": ""
+      },
+      "cdDisplay": "none",
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn"
+     },
+     {
+      "id": "potionBtn",
+      "rect": {
+       "x": 792,
+       "y": 272,
+       "w": 44,
+       "h": 44,
+       "right": 836,
+       "bottom": 316,
+       "text": "물약\n×21"
+      },
+      "ic": {
+       "x": 804,
+       "y": 273.609375,
+       "w": 20,
+       "h": 20,
+       "right": 824,
+       "bottom": 293.609375,
+       "text": ""
+      },
+      "nm": {
+       "x": 806.109375,
+       "y": 294.609375,
+       "w": 15.765625,
+       "h": 9.4375,
+       "right": 821.875,
+       "bottom": 304.046875,
+       "text": "물약"
+      },
+      "mp": {
+       "x": 801.359375,
+       "y": 305.046875,
+       "w": 25.28125,
+       "h": 10.34375,
+       "right": 826.640625,
+       "bottom": 315.390625,
+       "text": "×21"
+      },
+      "cd": null,
+      "cdDisplay": null,
+      "nmVis": "visible",
+      "disabled": false,
+      "cls": "skillBtn potionBtn"
+     }
+    ],
+    "atb": [
+     {
+      "id": "atb-hero",
+      "rect": {
+       "x": 18,
+       "y": 117.390625,
+       "w": 20,
+       "h": 20,
+       "right": 38,
+       "bottom": 137.390625,
+       "text": "1"
+      },
+      "badge": {
+       "x": 29,
+       "y": 128.390625,
+       "w": 12,
+       "h": 12,
+       "right": 41,
+       "bottom": 140.390625,
+       "text": "1"
+      },
+      "badgeText": "1"
+     },
+     {
+      "id": "atb-ally-0",
+      "rect": {
+       "x": 68,
+       "y": 117.390625,
+       "w": 20,
+       "h": 20,
+       "right": 88,
+       "bottom": 137.390625,
+       "text": "2"
+      },
+      "badge": {
+       "x": 79,
+       "y": 128.390625,
+       "w": 12,
+       "h": 12,
+       "right": 91,
+       "bottom": 140.390625,
+       "text": "2"
+      },
+      "badgeText": "2"
+     },
+     {
+      "id": "atb-foe-0",
+      "rect": {
+       "x": 168,
+       "y": 117.390625,
+       "w": 20,
+       "h": 20,
+       "right": 188,
+       "bottom": 137.390625,
+       "text": "4"
+      },
+      "badge": {
+       "x": 179,
+       "y": 128.390625,
+       "w": 12,
+       "h": 12,
+       "right": 191,
+       "bottom": 140.390625,
+       "text": "4"
+      },
+      "badgeText": "4"
+     },
+     {
+      "id": "atb-foe-1",
+      "rect": {
+       "x": 118,
+       "y": 117.390625,
+       "w": 20,
+       "h": 20,
+       "right": 138,
+       "bottom": 137.390625,
+       "text": "3"
+      },
+      "badge": {
+       "x": 129,
+       "y": 128.390625,
+       "w": 12,
+       "h": 12,
+       "right": 141,
+       "bottom": 140.390625,
+       "text": "3"
+      },
+      "badgeText": "3"
+     }
+    ],
+    "foes": [
+     {
+      "name": "숲 식인꽃",
+      "homeX": 778.1194886487582,
+      "homeY": 2805.702458628276,
+      "labelX": 778.1194886487582,
+      "labelW": 104,
+      "labelDy": -34,
+      "viewRight": 1283,
+      "viewX": 439,
+      "zoom": 1,
+      "labelRightScreen": 391.1194886487582
+     },
+     {
+      "name": "숲 식인꽃",
+      "homeX": 919.9003507336116,
+      "homeY": 2805.702458628276,
+      "labelX": 919.9003507336116,
+      "labelW": 104,
+      "labelDy": -34,
+      "viewRight": 1283,
+      "viewX": 439,
+      "zoom": 1,
+      "labelRightScreen": 532.9003507336116
+     }
+    ],
+    "atbNext": {
+     "x": 16,
+     "y": 136.390625,
+     "w": 174,
+     "h": 11.390625,
+     "right": 190,
+     "bottom": 147.78125,
+     "text": "다음 차례: 토미"
+    },
+    "overflow": 0,
+    "battleSpeed": 1,
+    "inBattle": true,
+    "potionCount": 21
+   }
+  },
+  "touch speed 1x->3x": {
+   "ok": true,
+   "detail": "1->3"
+  },
+  "touch potion use count/hp": {
+   "ok": true,
+   "detail": "count 21->20 hp 162.4->304.4"
+  },
+  "console/page errors 0": {
+   "ok": true,
+   "detail": "[]"
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,2744 @@
+{
+ "approved_390x844": {
+  "hash": "#field",
+  "url": "http://127.0.0.1:33925/ui-redesign-v1/preview.html#field",
+  "bg": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "src": "data:image/webp;base64,UklGRpYwBQBXRUJQV",
+   "natural": [
+    1024,
+    1536
+   ],
+   "sha": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+   "fit": "cover"
+  },
+  "props": [
+   {
+    "cls": "prop house",
+    "x": -27.3,
+    "y": 135,
+    "w": 124.8,
+    "h": 132.2,
+    "natural": [
+     386,
+     409
+    ],
+    "sha": "717f4b24f1918886c2dd0ddf72b9991488fa8b67d2f29b3bf4bd495872607847"
+   },
+   {
+    "cls": "prop pine",
+    "x": 261.3,
+    "y": 261.6,
+    "w": 81.9,
+    "h": 86.2,
+    "natural": [
+     399,
+     420
+    ],
+    "sha": "ccbdb8cc21199714296cb6fa111e67bdf8b62faa123959c2529514a6635afaab"
+   },
+   {
+    "cls": "prop well",
+    "x": 159.9,
+    "y": 287,
+    "w": 89.7,
+    "h": 120.2,
+    "natural": [
+     273,
+     366
+    ],
+    "sha": "9f1124ebe72ed094eb7cb84f0f25150dd138aaa3d548f725733cd110c08090e8"
+   }
+  ],
+  "actors": [
+   {
+    "cls": "actor ria",
+    "box": {
+     "x": 226.4,
+     "y": 362.9,
+     "w": 62,
+     "h": 114.4
+    },
+    "img": {
+     "x": 226.4,
+     "y": 362.9,
+     "w": 62,
+     "h": 91,
+     "natural": [
+      312,
+      420
+     ],
+     "sha": null
+    },
+    "name": {
+     "text": "리아",
+     "x": 239.4,
+     "y": 455.9,
+     "w": 36,
+     "h": 21.4,
+     "fs": "11px"
+    },
+    "hp": null
+   },
+   {
+    "cls": "actor player",
+    "box": {
+     "x": 164,
+     "y": 455.8,
+     "w": 62,
+     "h": 121.4
+    },
+    "img": {
+     "x": 164,
+     "y": 455.8,
+     "w": 62,
+     "h": 91,
+     "natural": [
+      246,
+      420
+     ],
+     "sha": null
+    },
+    "name": {
+     "text": "토미",
+     "x": 177,
+     "y": 548.8,
+     "w": 36,
+     "h": 21.4,
+     "fs": "11px"
+    },
+    "hp": {
+     "x": 166,
+     "y": 572.1,
+     "w": 58,
+     "h": 5
+    }
+   }
+  ],
+  "actorImgs": [
+   {
+    "cls": "actor ria",
+    "natural": [
+     312,
+     420
+    ],
+    "sha": "75c23aa486ce605425ae50d0f6b08938a31f11ab5a3f7026464ce32e43880a27"
+   },
+   {
+    "cls": "actor player",
+    "natural": [
+     246,
+     420
+    ],
+    "sha": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+   }
+  ],
+  "screenLabel": null
+ },
+ "approved_360x674": {
+  "hash": "#field",
+  "url": "http://127.0.0.1:33925/ui-redesign-v1/preview.html#field",
+  "bg": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 674,
+   "src": "data:image/webp;base64,UklGRpYwBQBXRUJQV",
+   "natural": [
+    1024,
+    1536
+   ],
+   "sha": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+   "fit": "cover"
+  },
+  "props": [
+   {
+    "cls": "prop house",
+    "x": -25.2,
+    "y": 107.8,
+    "w": 115.2,
+    "h": 122,
+    "natural": [
+     386,
+     409
+    ],
+    "sha": "717f4b24f1918886c2dd0ddf72b9991488fa8b67d2f29b3bf4bd495872607847"
+   },
+   {
+    "cls": "prop pine",
+    "x": 241.2,
+    "y": 208.9,
+    "w": 75.6,
+    "h": 79.6,
+    "natural": [
+     399,
+     420
+    ],
+    "sha": "ccbdb8cc21199714296cb6fa111e67bdf8b62faa123959c2529514a6635afaab"
+   },
+   {
+    "cls": "prop well",
+    "x": 147.6,
+    "y": 229.2,
+    "w": 82.8,
+    "h": 111,
+    "natural": [
+     273,
+     366
+    ],
+    "sha": "9f1124ebe72ed094eb7cb84f0f25150dd138aaa3d548f725733cd110c08090e8"
+   }
+  ],
+  "actors": [
+   {
+    "cls": "actor ria",
+    "box": {
+     "x": 206.6,
+     "y": 289.8,
+     "w": 62,
+     "h": 114.4
+    },
+    "img": {
+     "x": 206.6,
+     "y": 289.8,
+     "w": 62,
+     "h": 91,
+     "natural": [
+      312,
+      420
+     ],
+     "sha": null
+    },
+    "name": {
+     "text": "리아",
+     "x": 219.6,
+     "y": 382.8,
+     "w": 36,
+     "h": 21.4,
+     "fs": "11px"
+    },
+    "hp": null
+   },
+   {
+    "cls": "actor player",
+    "box": {
+     "x": 149,
+     "y": 364,
+     "w": 62,
+     "h": 121.4
+    },
+    "img": {
+     "x": 149,
+     "y": 364,
+     "w": 62,
+     "h": 91,
+     "natural": [
+      246,
+      420
+     ],
+     "sha": null
+    },
+    "name": {
+     "text": "토미",
+     "x": 162,
+     "y": 457,
+     "w": 36,
+     "h": 21.4,
+     "fs": "11px"
+    },
+    "hp": {
+     "x": 151,
+     "y": 480.3,
+     "w": 58,
+     "h": 5
+    }
+   }
+  ],
+  "actorImgs": [
+   {
+    "cls": "actor ria",
+    "natural": [
+     312,
+     420
+    ],
+    "sha": "75c23aa486ce605425ae50d0f6b08938a31f11ab5a3f7026464ce32e43880a27"
+   },
+   {
+    "cls": "actor player",
+    "natural": [
+     246,
+     420
+    ],
+    "sha": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+   }
+  ],
+  "screenLabel": null
+ },
+ "approved_844x390": {
+  "hash": "#field",
+  "url": "http://127.0.0.1:33925/ui-redesign-v1/preview.html#field",
+  "bg": {
+   "x": 0,
+   "y": 0,
+   "w": 844,
+   "h": 390,
+   "src": "data:image/webp;base64,UklGRpYwBQBXRUJQV",
+   "natural": [
+    1024,
+    1536
+   ],
+   "sha": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+   "fit": "cover"
+  },
+  "props": [
+   {
+    "cls": "prop house",
+    "x": -59.1,
+    "y": 62.4,
+    "w": 270.1,
+    "h": 286.2,
+    "natural": [
+     386,
+     409
+    ],
+    "sha": "717f4b24f1918886c2dd0ddf72b9991488fa8b67d2f29b3bf4bd495872607847"
+   },
+   {
+    "cls": "prop pine",
+    "x": 565.5,
+    "y": 120.9,
+    "w": 177.2,
+    "h": 186.6,
+    "natural": [
+     399,
+     420
+    ],
+    "sha": "ccbdb8cc21199714296cb6fa111e67bdf8b62faa123959c2529514a6635afaab"
+   },
+   {
+    "cls": "prop well",
+    "x": 346,
+    "y": 132.6,
+    "w": 194.1,
+    "h": 260.2,
+    "natural": [
+     273,
+     366
+    ],
+    "sha": "9f1124ebe72ed094eb7cb84f0f25150dd138aaa3d548f725733cd110c08090e8"
+   }
+  ],
+  "actors": [
+   {
+    "cls": "actor ria",
+    "box": {
+     "x": 526,
+     "y": 167.7,
+     "w": 62,
+     "h": 114.4
+    },
+    "img": {
+     "x": 526,
+     "y": 167.7,
+     "w": 62,
+     "h": 91,
+     "natural": [
+      312,
+      420
+     ],
+     "sha": null
+    },
+    "name": {
+     "text": "리아",
+     "x": 539,
+     "y": 260.7,
+     "w": 36,
+     "h": 21.4,
+     "fs": "11px"
+    },
+    "hp": null
+   },
+   {
+    "cls": "actor player",
+    "box": {
+     "x": 391,
+     "y": 175.5,
+     "w": 62,
+     "h": 100.4
+    },
+    "img": {
+     "x": 391,
+     "y": 175.5,
+     "w": 62,
+     "h": 70,
+     "natural": [
+      246,
+      420
+     ],
+     "sha": null
+    },
+    "name": {
+     "text": "토미",
+     "x": 404,
+     "y": 247.5,
+     "w": 36,
+     "h": 21.4,
+     "fs": "11px"
+    },
+    "hp": {
+     "x": 393,
+     "y": 270.9,
+     "w": 58,
+     "h": 5
+    }
+   }
+  ],
+  "actorImgs": [
+   {
+    "cls": "actor ria",
+    "natural": [
+     312,
+     420
+    ],
+    "sha": "75c23aa486ce605425ae50d0f6b08938a31f11ab5a3f7026464ce32e43880a27"
+   },
+   {
+    "cls": "actor player",
+    "natural": [
+     246,
+     420
+    ],
+    "sha": "dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1"
+   }
+  ],
+  "screenLabel": null
+ },
+ "runtime_390x844": {
+  "camZoom": 1,
+  "view": {
+   "x": 235,
+   "y": 588,
+   "w": 390,
+   "h": 844
+  },
+  "hero": {
+   "x": 430,
+   "y": 1010
+  },
+  "bg": {
+   "key": "world-b-bg-meadow",
+   "world": {
+    "x": 0,
+    "y": 0,
+    "w": 1560,
+    "h": 2340
+   },
+   "css": {
+    "x": -235,
+    "y": -588,
+    "w": 1560,
+    "h": 2340
+   },
+   "natural": [
+    1024,
+    1536
+   ],
+   "sha": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+   "hasSrc": true
+  },
+  "decorCount": 303,
+  "decor": [
+   {
+    "key": "world-b-meadow-cottage",
+    "legacy": "obj-cottage",
+    "css": {
+     "x": -40.1,
+     "y": 80.6,
+     "w": 180.2,
+     "h": 182.8
+    }
+   },
+   {
+    "key": "world-b-meadow-cottage",
+    "legacy": "obj-cottage",
+    "css": {
+     "x": 272.5,
+     "y": 33.4,
+     "w": 155,
+     "h": 157.3
+    }
+   },
+   {
+    "key": "world-b-meadow-well",
+    "legacy": "obj-well",
+    "css": {
+     "x": 165,
+     "y": 272.4,
+     "w": 80,
+     "h": 89.3
+    }
+   },
+   {
+    "key": "world-b-meadow-signpost",
+    "legacy": "obj-signpost",
+    "css": {
+     "x": 253.1,
+     "y": 381.6,
+     "w": 63.8,
+     "h": 80.8
+    }
+   },
+   {
+    "key": "world-b-meadow-lighthouse",
+    "legacy": "obj-lighthouse",
+    "css": {
+     "x": 518.3,
+     "y": -75.5,
+     "w": 183.5,
+     "h": 255
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": -138.5,
+     "y": -91.8,
+     "w": 106.9,
+     "h": 127.5
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": 404,
+     "y": 182.5,
+     "w": 122.1,
+     "h": 119
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 688,
+     "y": 104,
+     "w": 114,
+     "h": 136
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": -120.4,
+     "y": 528.3,
+     "w": 130.8,
+     "h": 127.5
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 1024.4,
+     "y": 419.8,
+     "w": 121.2,
+     "h": 144.5
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": 879.6,
+     "y": 768.3,
+     "w": 130.8,
+     "h": 127.5
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": -32,
+     "y": 964,
+     "w": 114,
+     "h": 136
+    }
+   },
+   {
+    "key": "world-b-meadow-rock",
+    "legacy": "obj-rock",
+    "css": {
+     "x": 469.8,
+     "y": 551.6,
+     "w": 110.4,
+     "h": 80.8
+    }
+   },
+   {
+    "key": "world-b-meadow-rock",
+    "legacy": "obj-rock",
+    "css": {
+     "x": 221.1,
+     "y": 1215.3,
+     "w": 127.8,
+     "h": 93.5
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 1104.4,
+     "y": 1089.8,
+     "w": 121.2,
+     "h": 144.5
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": -154.8,
+     "y": 1394,
+     "w": 139.5,
+     "h": 136
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 351.5,
+     "y": 1498.3,
+     "w": 106.9,
+     "h": 127.5
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 87.2,
+     "y": 502.3,
+     "w": 75.6,
+     "h": 59.5
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 356.9,
+     "y": 338,
+     "w": 96.2,
+     "h": 68
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 10.9,
+     "y": 773.8,
+     "w": 108.3,
+     "h": 76.5
+    }
+   },
+   {
+    "key": "world-b-meadow-mushroom",
+    "legacy": "obj-mushroom",
+    "css": {
+     "x": 614.5,
+     "y": 712.3,
+     "w": 61,
+     "h": 59.5
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 771.8,
+     "y": 1228,
+     "w": 86.4,
+     "h": 68
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 190.9,
+     "y": 1423.8,
+     "w": 108.3,
+     "h": 76.5
+    }
+   },
+   {
+    "key": "world-b-meadow-stump",
+    "legacy": "obj-stump",
+    "css": {
+     "x": 622.6,
+     "y": 382.3,
+     "w": 84.9,
+     "h": 59.5
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 974.5,
+     "y": 630.1,
+     "w": 81,
+     "h": 63.8
+    }
+   },
+   {
+    "key": "obj-moon-crystal",
+    "legacy": "obj-moon-crystal",
+    "css": {
+     "x": 48,
+     "y": 10181,
+     "w": 74,
+     "h": 102
+    }
+   },
+   {
+    "key": "obj-moon-crystal",
+    "legacy": "obj-moon-crystal",
+    "css": {
+     "x": 994.2,
+     "y": 10749.5,
+     "w": 61.6,
+     "h": 85
+    }
+   },
+   {
+    "key": "obj-coral-pearl",
+    "legacy": "obj-coral-pearl",
+    "css": {
+     "x": 52.5,
+     "y": 11355.3,
+     "w": 84.9,
+     "h": 93.5
+    }
+   },
+   {
+    "key": "obj-coral-pearl",
+    "legacy": "obj-coral-pearl",
+    "css": {
+     "x": 978.3,
+     "y": 11931.6,
+     "w": 73.3,
+     "h": 80.8
+    }
+   },
+   {
+    "key": "obj-anvil",
+    "legacy": "obj-anvil",
+    "css": {
+     "x": 55.2,
+     "y": 12527.4,
+     "w": 79.6,
+     "h": 89.3
+    }
+   },
+   {
+    "key": "obj-anvil",
+    "legacy": "obj-anvil",
+    "css": {
+     "x": 989,
+     "y": 13101.6,
+     "w": 72,
+     "h": 80.8
+    }
+   },
+   {
+    "key": "obj-storm-rod",
+    "legacy": "obj-storm-rod",
+    "css": {
+     "x": 63.1,
+     "y": 13682.5,
+     "w": 63.8,
+     "h": 119
+    }
+   },
+   {
+    "key": "obj-storm-rod",
+    "legacy": "obj-storm-rod",
+    "css": {
+     "x": 997.7,
+     "y": 14261,
+     "w": 54.7,
+     "h": 102
+    }
+   },
+   {
+    "key": "obj-temple-pillar",
+    "legacy": "obj-temple-pillar",
+    "css": {
+     "x": 52.9,
+     "y": 14848.3,
+     "w": 84.3,
+     "h": 127.5
+    }
+   },
+   {
+    "key": "obj-temple-pillar",
+    "legacy": "obj-temple-pillar",
+    "css": {
+     "x": 987.1,
+     "y": 15424.6,
+     "w": 75.9,
+     "h": 114.7
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 660.9,
+     "y": 1423.8,
+     "w": 108.3,
+     "h": 76.5
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 869.1,
+     "y": 1525.9,
+     "w": 91.8,
+     "h": 72.3
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 536.9,
+     "y": 1598,
+     "w": 96.2,
+     "h": 68
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 774.5,
+     "y": 1340.1,
+     "w": 81,
+     "h": 63.8
+    }
+   },
+   {
+    "key": "prop-portal",
+    "legacy": "prop-portal",
+    "css": {
+     "x": 609.6,
+     "y": 66.6,
+     "w": 0.8,
+     "h": 0.9
+    }
+   }
+  ],
+  "heroSprite": {
+   "contentCssW": 41.1,
+   "contentCssH": 70.1,
+   "tex": "hero-knight-idle-f2",
+   "charKey": "hero-knight"
+  },
+  "pois": [
+   {
+    "kind": "npc",
+    "name": "",
+    "css": {
+     "x": 220,
+     "y": 377,
+     "w": 0,
+     "h": 0
+    },
+    "label": "리아"
+   },
+   {
+    "kind": "lighthouse",
+    "name": "",
+    "css": {
+     "x": 610,
+     "y": 67,
+     "w": 0,
+     "h": 0
+    },
+    "label": "룬 등대"
+   },
+   {
+    "kind": "monster",
+    "name": "slime",
+    "css": {
+     "x": 485,
+     "y": 692,
+     "w": 0,
+     "h": 0
+    },
+    "label": "이끼 슬라임"
+   },
+   {
+    "kind": "monster",
+    "name": "shroom",
+    "css": {
+     "x": 195,
+     "y": 932,
+     "w": 0,
+     "h": 0
+    },
+    "label": "버섯 요정"
+   },
+   {
+    "kind": "monster",
+    "name": "wolf",
+    "css": {
+     "x": 745,
+     "y": 1032,
+     "w": 0,
+     "h": 0
+    },
+    "label": "초원 늑대"
+   },
+   {
+    "kind": "monster",
+    "name": "slime",
+    "css": {
+     "x": 95,
+     "y": 1292,
+     "w": 0,
+     "h": 0
+    },
+    "label": "이끼 슬라임"
+   },
+   {
+    "kind": "monster",
+    "name": "meadowFox",
+    "css": {
+     "x": 945,
+     "y": 832,
+     "w": 0,
+     "h": 0
+    },
+    "label": "새벽 여우"
+   },
+   {
+    "kind": "boss",
+    "name": "boss",
+    "css": {
+     "x": 840,
+     "y": 227,
+     "w": 0,
+     "h": 0
+    },
+    "label": "등대 수호자"
+   },
+   {
+    "kind": "chest",
+    "name": "",
+    "css": {
+     "x": 5,
+     "y": 1392,
+     "w": 0,
+     "h": 0
+    },
+    "label": "보물상자"
+   },
+   {
+    "kind": "statue",
+    "name": "",
+    "css": {
+     "x": 465,
+     "y": 1372,
+     "w": 0,
+     "h": 0
+    },
+    "label": "여신상"
+   },
+   {
+    "kind": "npc",
+    "name": "숲지기 노아",
+    "css": {
+     "x": 325,
+     "y": 1992,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲지기 노아"
+   },
+   {
+    "kind": "monster",
+    "name": "forestPlant",
+    "css": {
+     "x": 185,
+     "y": 2232,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 식인꽃"
+   },
+   {
+    "kind": "monster",
+    "name": "forestGoblin",
+    "css": {
+     "x": 815,
+     "y": 2332,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 고블린"
+   },
+   {
+    "kind": "monster",
+    "name": "forestWolf",
+    "css": {
+     "x": 415,
+     "y": 2592,
+     "w": 0,
+     "h": 0
+    },
+    "label": "그림자 늑대"
+   },
+   {
+    "kind": "monster",
+    "name": "forestGoblin",
+    "css": {
+     "x": 1005,
+     "y": 2132,
+     "w": 0,
+     "h": 0
+    },
+    "label": "★ 정예 숲 고블린"
+   },
+   {
+    "kind": "boss",
+    "name": "forestBoss",
+    "css": {
+     "x": 545,
+     "y": 2692,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲의 고대 엔트"
+   },
+   {
+    "kind": "chest",
+    "name": "",
+    "css": {
+     "x": 15,
+     "y": 2832,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 보물상자"
+   },
+   {
+    "kind": "event",
+    "name": "",
+    "css": {
+     "x": 985,
+     "y": 2592,
+     "w": 0,
+     "h": 0
+    },
+    "label": "빛나는 고목"
+   },
+   {
+    "kind": "gather",
+    "name": "",
+    "css": {
+     "x": 95,
+     "y": 2472,
+     "w": 0,
+     "h": 0
+    },
+    "label": "룬 버섯 채집"
+   },
+   {
+    "kind": "statue",
+    "name": "",
+    "css": {
+     "x": 745,
+     "y": 1992,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 여신상"
+   },
+   {
+    "kind": "npc",
+    "name": "유적학자 세라",
+    "css": {
+     "x": 325,
+     "y": 3172,
+     "w": 0,
+     "h": 0
+    },
+    "label": "유적학자 세라"
+   },
+   {
+    "kind": "monster",
+    "name": "desertGoblin",
+    "css": {
+     "x": 195,
+     "y": 3432,
+     "w": 0,
+     "h": 0
+    },
+    "label": "모래 고블린"
+   },
+   {
+    "kind": "monster",
+    "name": "desertSkeleton",
+    "css": {
+     "x": 845,
+     "y": 3512,
+     "w": 0,
+     "h": 0
+    },
+    "label": "유적 해골병"
+   },
+   {
+    "kind": "monster",
+    "name": "desertPlant",
+    "css": {
+     "x": 415,
+     "y": 3792,
+     "w": 0,
+     "h": 0
+    },
+    "label": "선인장 식인꽃"
+   },
+   {
+    "kind": "monster",
+    "name": "desertSkeleton",
+    "css": {
+     "x": 1045,
+     "y": 3332,
+     "w": 0,
+     "h": 0
+    },
+    "label": "★ 정예 유적 해골병"
+   },
+   {
+    "kind": "boss",
+    "name": "desertBoss",
+    "css": {
+     "x": 545,
+     "y": 3862,
+     "w": 0,
+     "h": 0
+    },
+    "label": "모래무덤 리치"
+   },
+   {
+    "kind": "chest",
+    "name": "",
+    "css": {
+     "x": 15,
+     "y": 3992,
+     "w": 0,
+     "h": 0
+    },
+    "label": "유적 보물상자"
+   },
+   {
+    "kind": "event",
+    "name": "",
+    "css": {
+     "x": 1005,
+     "y": 3792,
+     "w": 0,
+     "h": 0
+    },
+    "label": "태양 비석"
+   },
+   {
+    "kind": "gather",
+    "name": "",
+    "css": {
+     "x": 95,
+     "y": 3652,
+     "w": 0,
+     "h": 0
+    },
+    "label": "사막 꽃 채집"
+   },
+   {
+    "kind": "statue",
+    "name": "",
+    "css": {
+     "x": 765,
+     "y": 3172,
+     "w": 0,
+     "h": 0
+    },
+    "label": "사막 여신상"
+   }
+  ]
+ },
+ "runtime_360x674": {
+  "camZoom": 1,
+  "view": {
+   "x": 235,
+   "y": 645,
+   "w": 390,
+   "h": 730
+  },
+  "hero": {
+   "x": 430,
+   "y": 1010
+  },
+  "bg": {
+   "key": "world-b-bg-meadow",
+   "world": {
+    "x": 0,
+    "y": 0,
+    "w": 1560,
+    "h": 2340
+   },
+   "css": {
+    "x": -216.9,
+    "y": -595.5,
+    "w": 1440,
+    "h": 2160.5
+   },
+   "natural": [
+    1024,
+    1536
+   ],
+   "sha": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+   "hasSrc": true
+  },
+  "decorCount": 303,
+  "decor": [
+   {
+    "key": "world-b-meadow-cottage",
+    "legacy": "obj-cottage",
+    "css": {
+     "x": -37,
+     "y": 21.8,
+     "w": 166.3,
+     "h": 168.7
+    }
+   },
+   {
+    "key": "world-b-meadow-cottage",
+    "legacy": "obj-cottage",
+    "css": {
+     "x": 251.5,
+     "y": -21.8,
+     "w": 143.1,
+     "h": 145.2
+    }
+   },
+   {
+    "key": "world-b-meadow-well",
+    "legacy": "obj-well",
+    "css": {
+     "x": 152.3,
+     "y": 198.9,
+     "w": 73.8,
+     "h": 82.4
+    }
+   },
+   {
+    "key": "world-b-meadow-signpost",
+    "legacy": "obj-signpost",
+    "css": {
+     "x": 233.6,
+     "y": 299.7,
+     "w": 58.9,
+     "h": 74.6
+    }
+   },
+   {
+    "key": "world-b-meadow-lighthouse",
+    "legacy": "obj-lighthouse",
+    "css": {
+     "x": 478.4,
+     "y": -122.3,
+     "w": 169.4,
+     "h": 235.4
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": -127.8,
+     "y": -137.3,
+     "w": 98.7,
+     "h": 117.7
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": 372.9,
+     "y": 115.9,
+     "w": 112.7,
+     "h": 109.9
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 635.1,
+     "y": 43.4,
+     "w": 105.3,
+     "h": 125.6
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": -111.1,
+     "y": 435.1,
+     "w": 120.7,
+     "h": 117.7
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 945.6,
+     "y": 334.9,
+     "w": 111.8,
+     "h": 133.4
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": 811.9,
+     "y": 656.7,
+     "w": 120.7,
+     "h": 117.7
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": -29.6,
+     "y": 837.4,
+     "w": 105.3,
+     "h": 125.6
+    }
+   },
+   {
+    "key": "world-b-meadow-rock",
+    "legacy": "obj-rock",
+    "css": {
+     "x": 433.7,
+     "y": 456.7,
+     "w": 101.9,
+     "h": 74.6
+    }
+   },
+   {
+    "key": "world-b-meadow-rock",
+    "legacy": "obj-rock",
+    "css": {
+     "x": 204.1,
+     "y": 1069.4,
+     "w": 118,
+     "h": 86.3
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 1019.5,
+     "y": 953.5,
+     "w": 111.8,
+     "h": 133.4
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": -142.9,
+     "y": 1234.4,
+     "w": 128.8,
+     "h": 125.6
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 324.5,
+     "y": 1330.7,
+     "w": 98.7,
+     "h": 117.7
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 80.5,
+     "y": 411.1,
+     "w": 69.8,
+     "h": 54.9
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 329.4,
+     "y": 259.4,
+     "w": 88.8,
+     "h": 62.8
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 10,
+     "y": 661.8,
+     "w": 99.9,
+     "h": 70.6
+    }
+   },
+   {
+    "key": "world-b-meadow-mushroom",
+    "legacy": "obj-mushroom",
+    "css": {
+     "x": 567.2,
+     "y": 605,
+     "w": 56.3,
+     "h": 54.9
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 712.4,
+     "y": 1081.2,
+     "w": 79.8,
+     "h": 62.8
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 176.2,
+     "y": 1261.9,
+     "w": 99.9,
+     "h": 70.6
+    }
+   },
+   {
+    "key": "world-b-meadow-stump",
+    "legacy": "obj-stump",
+    "css": {
+     "x": 574.7,
+     "y": 300.3,
+     "w": 78.3,
+     "h": 54.9
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 899.5,
+     "y": 529.2,
+     "w": 74.8,
+     "h": 58.9
+    }
+   },
+   {
+    "key": "obj-moon-crystal",
+    "legacy": "obj-moon-crystal",
+    "css": {
+     "x": 44.3,
+     "y": 9347.4,
+     "w": 68.3,
+     "h": 94.2
+    }
+   },
+   {
+    "key": "obj-moon-crystal",
+    "legacy": "obj-moon-crystal",
+    "css": {
+     "x": 917.7,
+     "y": 9872.3,
+     "w": 56.9,
+     "h": 78.5
+    }
+   },
+   {
+    "key": "obj-coral-pearl",
+    "legacy": "obj-coral-pearl",
+    "css": {
+     "x": 48.5,
+     "y": 10431.5,
+     "w": 78.4,
+     "h": 86.3
+    }
+   },
+   {
+    "key": "obj-coral-pearl",
+    "legacy": "obj-coral-pearl",
+    "css": {
+     "x": 903.1,
+     "y": 10963.7,
+     "w": 67.7,
+     "h": 74.6
+    }
+   },
+   {
+    "key": "obj-anvil",
+    "legacy": "obj-anvil",
+    "css": {
+     "x": 51,
+     "y": 11513.7,
+     "w": 73.5,
+     "h": 82.4
+    }
+   },
+   {
+    "key": "obj-anvil",
+    "legacy": "obj-anvil",
+    "css": {
+     "x": 912.9,
+     "y": 12043.9,
+     "w": 66.5,
+     "h": 74.6
+    }
+   },
+   {
+    "key": "obj-storm-rod",
+    "legacy": "obj-storm-rod",
+    "css": {
+     "x": 58.2,
+     "y": 12580.3,
+     "w": 58.9,
+     "h": 109.9
+    }
+   },
+   {
+    "key": "obj-storm-rod",
+    "legacy": "obj-storm-rod",
+    "css": {
+     "x": 920.9,
+     "y": 13114.4,
+     "w": 50.5,
+     "h": 94.2
+    }
+   },
+   {
+    "key": "obj-temple-pillar",
+    "legacy": "obj-temple-pillar",
+    "css": {
+     "x": 48.8,
+     "y": 13656.6,
+     "w": 77.8,
+     "h": 117.7
+    }
+   },
+   {
+    "key": "obj-temple-pillar",
+    "legacy": "obj-temple-pillar",
+    "css": {
+     "x": 911.1,
+     "y": 14188.7,
+     "w": 70,
+     "h": 105.9
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 610,
+     "y": 1261.9,
+     "w": 99.9,
+     "h": 70.6
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 802.2,
+     "y": 1356.2,
+     "w": 84.8,
+     "h": 66.7
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 495.6,
+     "y": 1422.8,
+     "w": 88.8,
+     "h": 62.8
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 714.9,
+     "y": 1184.7,
+     "w": 74.8,
+     "h": 58.9
+    }
+   },
+   {
+    "key": "prop-portal",
+    "legacy": "prop-portal",
+    "css": {
+     "x": 562.7,
+     "y": 8.8,
+     "w": 0.8,
+     "h": 0.8
+    }
+   }
+  ],
+  "heroSprite": {
+   "contentCssW": 38,
+   "contentCssH": 64.7,
+   "tex": "hero-knight-idle-f0",
+   "charKey": "hero-knight"
+  },
+  "pois": [
+   {
+    "kind": "npc",
+    "name": "",
+    "css": {
+     "x": 203.1,
+     "y": 295.5,
+     "w": 0,
+     "h": 0
+    },
+    "label": "리아"
+   },
+   {
+    "kind": "lighthouse",
+    "name": "",
+    "css": {
+     "x": 563.1,
+     "y": 9.2,
+     "w": 0,
+     "h": 0
+    },
+    "label": "룬 등대"
+   },
+   {
+    "kind": "monster",
+    "name": "slime",
+    "css": {
+     "x": 447.7,
+     "y": 586.3,
+     "w": 0,
+     "h": 0
+    },
+    "label": "이끼 슬라임"
+   },
+   {
+    "kind": "monster",
+    "name": "shroom",
+    "css": {
+     "x": 180,
+     "y": 807.9,
+     "w": 0,
+     "h": 0
+    },
+    "label": "버섯 요정"
+   },
+   {
+    "kind": "monster",
+    "name": "wolf",
+    "css": {
+     "x": 687.7,
+     "y": 900.2,
+     "w": 0,
+     "h": 0
+    },
+    "label": "초원 늑대"
+   },
+   {
+    "kind": "monster",
+    "name": "slime",
+    "css": {
+     "x": 87.7,
+     "y": 1140.3,
+     "w": 0,
+     "h": 0
+    },
+    "label": "이끼 슬라임"
+   },
+   {
+    "kind": "monster",
+    "name": "meadowFox",
+    "css": {
+     "x": 872.3,
+     "y": 715.5,
+     "w": 0,
+     "h": 0
+    },
+    "label": "새벽 여우"
+   },
+   {
+    "kind": "boss",
+    "name": "boss",
+    "css": {
+     "x": 775.4,
+     "y": 157,
+     "w": 0,
+     "h": 0
+    },
+    "label": "등대 수호자"
+   },
+   {
+    "kind": "chest",
+    "name": "",
+    "css": {
+     "x": 4.6,
+     "y": 1232.6,
+     "w": 0,
+     "h": 0
+    },
+    "label": "보물상자"
+   },
+   {
+    "kind": "statue",
+    "name": "",
+    "css": {
+     "x": 429.2,
+     "y": 1214.1,
+     "w": 0,
+     "h": 0
+    },
+    "label": "여신상"
+   },
+   {
+    "kind": "npc",
+    "name": "숲지기 노아",
+    "css": {
+     "x": 300,
+     "y": 1786.6,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲지기 노아"
+   },
+   {
+    "kind": "monster",
+    "name": "forestPlant",
+    "css": {
+     "x": 170.8,
+     "y": 2008.2,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 식인꽃"
+   },
+   {
+    "kind": "monster",
+    "name": "forestGoblin",
+    "css": {
+     "x": 752.3,
+     "y": 2100.5,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 고블린"
+   },
+   {
+    "kind": "monster",
+    "name": "forestWolf",
+    "css": {
+     "x": 383.1,
+     "y": 2340.5,
+     "w": 0,
+     "h": 0
+    },
+    "label": "그림자 늑대"
+   },
+   {
+    "kind": "monster",
+    "name": "forestGoblin",
+    "css": {
+     "x": 927.7,
+     "y": 1915.8,
+     "w": 0,
+     "h": 0
+    },
+    "label": "★ 정예 숲 고블린"
+   },
+   {
+    "kind": "boss",
+    "name": "forestBoss",
+    "css": {
+     "x": 503.1,
+     "y": 2432.9,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲의 고대 엔트"
+   },
+   {
+    "kind": "chest",
+    "name": "",
+    "css": {
+     "x": 13.8,
+     "y": 2562.1,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 보물상자"
+   },
+   {
+    "kind": "event",
+    "name": "",
+    "css": {
+     "x": 909.2,
+     "y": 2340.5,
+     "w": 0,
+     "h": 0
+    },
+    "label": "빛나는 고목"
+   },
+   {
+    "kind": "gather",
+    "name": "",
+    "css": {
+     "x": 87.7,
+     "y": 2229.7,
+     "w": 0,
+     "h": 0
+    },
+    "label": "룬 버섯 채집"
+   },
+   {
+    "kind": "statue",
+    "name": "",
+    "css": {
+     "x": 687.7,
+     "y": 1786.6,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 여신상"
+   },
+   {
+    "kind": "npc",
+    "name": "유적학자 세라",
+    "css": {
+     "x": 300,
+     "y": 2876,
+     "w": 0,
+     "h": 0
+    },
+    "label": "유적학자 세라"
+   },
+   {
+    "kind": "monster",
+    "name": "desertGoblin",
+    "css": {
+     "x": 180,
+     "y": 3116.1,
+     "w": 0,
+     "h": 0
+    },
+    "label": "모래 고블린"
+   },
+   {
+    "kind": "monster",
+    "name": "desertSkeleton",
+    "css": {
+     "x": 780,
+     "y": 3190,
+     "w": 0,
+     "h": 0
+    },
+    "label": "유적 해골병"
+   },
+   {
+    "kind": "monster",
+    "name": "desertPlant",
+    "css": {
+     "x": 383.1,
+     "y": 3448.5,
+     "w": 0,
+     "h": 0
+    },
+    "label": "선인장 식인꽃"
+   },
+   {
+    "kind": "monster",
+    "name": "desertSkeleton",
+    "css": {
+     "x": 964.6,
+     "y": 3023.8,
+     "w": 0,
+     "h": 0
+    },
+    "label": "★ 정예 유적 해골병"
+   },
+   {
+    "kind": "boss",
+    "name": "desertBoss",
+    "css": {
+     "x": 503.1,
+     "y": 3513.1,
+     "w": 0,
+     "h": 0
+    },
+    "label": "모래무덤 리치"
+   },
+   {
+    "kind": "chest",
+    "name": "",
+    "css": {
+     "x": 13.8,
+     "y": 3633.1,
+     "w": 0,
+     "h": 0
+    },
+    "label": "유적 보물상자"
+   },
+   {
+    "kind": "event",
+    "name": "",
+    "css": {
+     "x": 927.7,
+     "y": 3448.5,
+     "w": 0,
+     "h": 0
+    },
+    "label": "태양 비석"
+   },
+   {
+    "kind": "gather",
+    "name": "",
+    "css": {
+     "x": 87.7,
+     "y": 3319.2,
+     "w": 0,
+     "h": 0
+    },
+    "label": "사막 꽃 채집"
+   },
+   {
+    "kind": "statue",
+    "name": "",
+    "css": {
+     "x": 706.2,
+     "y": 2876,
+     "w": 0,
+     "h": 0
+    },
+    "label": "사막 여신상"
+   }
+  ]
+ },
+ "runtime_844x390": {
+  "camZoom": 1,
+  "view": {
+   "x": 8,
+   "y": 815,
+   "w": 844,
+   "h": 390
+  },
+  "hero": {
+   "x": 430,
+   "y": 1010
+  },
+  "bg": {
+   "key": "world-b-bg-meadow",
+   "world": {
+    "x": 0,
+    "y": 0,
+    "w": 1560,
+    "h": 2340
+   },
+   "css": {
+    "x": -8,
+    "y": -815,
+    "w": 1560,
+    "h": 2340
+   },
+   "natural": [
+    1024,
+    1536
+   ],
+   "sha": "61ae52d1d05a325155942e97b05aaab02b665fc95907c7164a7470ca4c60b7f5",
+   "hasSrc": true
+  },
+  "decorCount": 303,
+  "decor": [
+   {
+    "key": "world-b-meadow-cottage",
+    "legacy": "obj-cottage",
+    "css": {
+     "x": 186.9,
+     "y": -146.4,
+     "w": 180.2,
+     "h": 182.8
+    }
+   },
+   {
+    "key": "world-b-meadow-cottage",
+    "legacy": "obj-cottage",
+    "css": {
+     "x": 499.5,
+     "y": -193.6,
+     "w": 155,
+     "h": 157.3
+    }
+   },
+   {
+    "key": "world-b-meadow-well",
+    "legacy": "obj-well",
+    "css": {
+     "x": 392,
+     "y": 45.4,
+     "w": 80,
+     "h": 89.3
+    }
+   },
+   {
+    "key": "world-b-meadow-signpost",
+    "legacy": "obj-signpost",
+    "css": {
+     "x": 480.1,
+     "y": 154.6,
+     "w": 63.8,
+     "h": 80.8
+    }
+   },
+   {
+    "key": "world-b-meadow-lighthouse",
+    "legacy": "obj-lighthouse",
+    "css": {
+     "x": 745.3,
+     "y": -302.5,
+     "w": 183.5,
+     "h": 255
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 88.5,
+     "y": -318.8,
+     "w": 106.9,
+     "h": 127.5
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": 631,
+     "y": -44.5,
+     "w": 122.1,
+     "h": 119
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 915,
+     "y": -123,
+     "w": 114,
+     "h": 136
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": 106.6,
+     "y": 301.3,
+     "w": 130.8,
+     "h": 127.5
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 1251.4,
+     "y": 192.8,
+     "w": 121.2,
+     "h": 144.5
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": 1106.6,
+     "y": 541.3,
+     "w": 130.8,
+     "h": 127.5
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 195,
+     "y": 737,
+     "w": 114,
+     "h": 136
+    }
+   },
+   {
+    "key": "world-b-meadow-rock",
+    "legacy": "obj-rock",
+    "css": {
+     "x": 696.8,
+     "y": 324.6,
+     "w": 110.4,
+     "h": 80.8
+    }
+   },
+   {
+    "key": "world-b-meadow-rock",
+    "legacy": "obj-rock",
+    "css": {
+     "x": 448.1,
+     "y": 988.3,
+     "w": 127.8,
+     "h": 93.5
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 1331.4,
+     "y": 862.8,
+     "w": 121.2,
+     "h": 144.5
+    }
+   },
+   {
+    "key": "world-b-meadow-tree",
+    "legacy": "obj-tree",
+    "css": {
+     "x": 72.2,
+     "y": 1167,
+     "w": 139.5,
+     "h": 136
+    }
+   },
+   {
+    "key": "world-b-meadow-pine",
+    "legacy": "obj-pine",
+    "css": {
+     "x": 578.5,
+     "y": 1271.3,
+     "w": 106.9,
+     "h": 127.5
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 314.2,
+     "y": 275.3,
+     "w": 75.6,
+     "h": 59.5
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 583.9,
+     "y": 111,
+     "w": 96.2,
+     "h": 68
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 237.9,
+     "y": 546.8,
+     "w": 108.3,
+     "h": 76.5
+    }
+   },
+   {
+    "key": "world-b-meadow-mushroom",
+    "legacy": "obj-mushroom",
+    "css": {
+     "x": 841.5,
+     "y": 485.3,
+     "w": 61,
+     "h": 59.5
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 998.8,
+     "y": 1001,
+     "w": 86.4,
+     "h": 68
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 417.9,
+     "y": 1196.8,
+     "w": 108.3,
+     "h": 76.5
+    }
+   },
+   {
+    "key": "world-b-meadow-stump",
+    "legacy": "obj-stump",
+    "css": {
+     "x": 849.6,
+     "y": 155.3,
+     "w": 84.9,
+     "h": 59.5
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 1201.5,
+     "y": 403.1,
+     "w": 81,
+     "h": 63.8
+    }
+   },
+   {
+    "key": "obj-moon-crystal",
+    "legacy": "obj-moon-crystal",
+    "css": {
+     "x": 275,
+     "y": 9954,
+     "w": 74,
+     "h": 102
+    }
+   },
+   {
+    "key": "obj-moon-crystal",
+    "legacy": "obj-moon-crystal",
+    "css": {
+     "x": 1221.2,
+     "y": 10522.5,
+     "w": 61.6,
+     "h": 85
+    }
+   },
+   {
+    "key": "obj-coral-pearl",
+    "legacy": "obj-coral-pearl",
+    "css": {
+     "x": 279.5,
+     "y": 11128.3,
+     "w": 84.9,
+     "h": 93.5
+    }
+   },
+   {
+    "key": "obj-coral-pearl",
+    "legacy": "obj-coral-pearl",
+    "css": {
+     "x": 1205.3,
+     "y": 11704.6,
+     "w": 73.3,
+     "h": 80.8
+    }
+   },
+   {
+    "key": "obj-anvil",
+    "legacy": "obj-anvil",
+    "css": {
+     "x": 282.2,
+     "y": 12300.4,
+     "w": 79.6,
+     "h": 89.3
+    }
+   },
+   {
+    "key": "obj-anvil",
+    "legacy": "obj-anvil",
+    "css": {
+     "x": 1216,
+     "y": 12874.6,
+     "w": 72,
+     "h": 80.8
+    }
+   },
+   {
+    "key": "obj-storm-rod",
+    "legacy": "obj-storm-rod",
+    "css": {
+     "x": 290.1,
+     "y": 13455.5,
+     "w": 63.8,
+     "h": 119
+    }
+   },
+   {
+    "key": "obj-storm-rod",
+    "legacy": "obj-storm-rod",
+    "css": {
+     "x": 1224.7,
+     "y": 14034,
+     "w": 54.7,
+     "h": 102
+    }
+   },
+   {
+    "key": "obj-temple-pillar",
+    "legacy": "obj-temple-pillar",
+    "css": {
+     "x": 279.9,
+     "y": 14621.3,
+     "w": 84.3,
+     "h": 127.5
+    }
+   },
+   {
+    "key": "obj-temple-pillar",
+    "legacy": "obj-temple-pillar",
+    "css": {
+     "x": 1214.1,
+     "y": 15197.6,
+     "w": 75.9,
+     "h": 114.7
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 887.9,
+     "y": 1196.8,
+     "w": 108.3,
+     "h": 76.5
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 1096.1,
+     "y": 1298.9,
+     "w": 91.8,
+     "h": 72.3
+    }
+   },
+   {
+    "key": "world-b-meadow-flowers",
+    "legacy": "obj-flowers",
+    "css": {
+     "x": 763.9,
+     "y": 1371,
+     "w": 96.2,
+     "h": 68
+    }
+   },
+   {
+    "key": "world-b-meadow-bush",
+    "legacy": "obj-bush",
+    "css": {
+     "x": 1001.5,
+     "y": 1113.1,
+     "w": 81,
+     "h": 63.8
+    }
+   },
+   {
+    "key": "prop-portal",
+    "legacy": "prop-portal",
+    "css": {
+     "x": 836.6,
+     "y": -160.4,
+     "w": 0.8,
+     "h": 0.9
+    }
+   }
+  ],
+  "heroSprite": {
+   "contentCssW": 41.1,
+   "contentCssH": 70.1,
+   "tex": "hero-knight-idle-f3",
+   "charKey": "hero-knight"
+  },
+  "pois": [
+   {
+    "kind": "npc",
+    "name": "",
+    "css": {
+     "x": 447,
+     "y": 150,
+     "w": 0,
+     "h": 0
+    },
+    "label": "리아"
+   },
+   {
+    "kind": "lighthouse",
+    "name": "",
+    "css": {
+     "x": 837,
+     "y": -160,
+     "w": 0,
+     "h": 0
+    },
+    "label": "룬 등대"
+   },
+   {
+    "kind": "monster",
+    "name": "slime",
+    "css": {
+     "x": 712,
+     "y": 465,
+     "w": 0,
+     "h": 0
+    },
+    "label": "이끼 슬라임"
+   },
+   {
+    "kind": "monster",
+    "name": "shroom",
+    "css": {
+     "x": 422,
+     "y": 705,
+     "w": 0,
+     "h": 0
+    },
+    "label": "버섯 요정"
+   },
+   {
+    "kind": "monster",
+    "name": "wolf",
+    "css": {
+     "x": 972,
+     "y": 805,
+     "w": 0,
+     "h": 0
+    },
+    "label": "초원 늑대"
+   },
+   {
+    "kind": "monster",
+    "name": "slime",
+    "css": {
+     "x": 322,
+     "y": 1065,
+     "w": 0,
+     "h": 0
+    },
+    "label": "이끼 슬라임"
+   },
+   {
+    "kind": "monster",
+    "name": "meadowFox",
+    "css": {
+     "x": 1172,
+     "y": 605,
+     "w": 0,
+     "h": 0
+    },
+    "label": "새벽 여우"
+   },
+   {
+    "kind": "boss",
+    "name": "boss",
+    "css": {
+     "x": 1067,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "label": "등대 수호자"
+   },
+   {
+    "kind": "chest",
+    "name": "",
+    "css": {
+     "x": 232,
+     "y": 1165,
+     "w": 0,
+     "h": 0
+    },
+    "label": "보물상자"
+   },
+   {
+    "kind": "statue",
+    "name": "",
+    "css": {
+     "x": 692,
+     "y": 1145,
+     "w": 0,
+     "h": 0
+    },
+    "label": "여신상"
+   },
+   {
+    "kind": "npc",
+    "name": "숲지기 노아",
+    "css": {
+     "x": 552,
+     "y": 1765,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲지기 노아"
+   },
+   {
+    "kind": "monster",
+    "name": "forestPlant",
+    "css": {
+     "x": 412,
+     "y": 2005,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 식인꽃"
+   },
+   {
+    "kind": "monster",
+    "name": "forestGoblin",
+    "css": {
+     "x": 1042,
+     "y": 2105,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 고블린"
+   },
+   {
+    "kind": "monster",
+    "name": "forestWolf",
+    "css": {
+     "x": 642,
+     "y": 2365,
+     "w": 0,
+     "h": 0
+    },
+    "label": "그림자 늑대"
+   },
+   {
+    "kind": "monster",
+    "name": "forestGoblin",
+    "css": {
+     "x": 1232,
+     "y": 1905,
+     "w": 0,
+     "h": 0
+    },
+    "label": "★ 정예 숲 고블린"
+   },
+   {
+    "kind": "boss",
+    "name": "forestBoss",
+    "css": {
+     "x": 772,
+     "y": 2465,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲의 고대 엔트"
+   },
+   {
+    "kind": "chest",
+    "name": "",
+    "css": {
+     "x": 242,
+     "y": 2605,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 보물상자"
+   },
+   {
+    "kind": "event",
+    "name": "",
+    "css": {
+     "x": 1212,
+     "y": 2365,
+     "w": 0,
+     "h": 0
+    },
+    "label": "빛나는 고목"
+   },
+   {
+    "kind": "gather",
+    "name": "",
+    "css": {
+     "x": 322,
+     "y": 2245,
+     "w": 0,
+     "h": 0
+    },
+    "label": "룬 버섯 채집"
+   },
+   {
+    "kind": "statue",
+    "name": "",
+    "css": {
+     "x": 972,
+     "y": 1765,
+     "w": 0,
+     "h": 0
+    },
+    "label": "숲 여신상"
+   },
+   {
+    "kind": "npc",
+    "name": "유적학자 세라",
+    "css": {
+     "x": 552,
+     "y": 2945,
+     "w": 0,
+     "h": 0
+    },
+    "label": "유적학자 세라"
+   },
+   {
+    "kind": "monster",
+    "name": "desertGoblin",
+    "css": {
+     "x": 422,
+     "y": 3205,
+     "w": 0,
+     "h": 0
+    },
+    "label": "모래 고블린"
+   },
+   {
+    "kind": "monster",
+    "name": "desertSkeleton",
+    "css": {
+     "x": 1072,
+     "y": 3285,
+     "w": 0,
+     "h": 0
+    },
+    "label": "유적 해골병"
+   },
+   {
+    "kind": "monster",
+    "name": "desertPlant",
+    "css": {
+     "x": 642,
+     "y": 3565,
+     "w": 0,
+     "h": 0
+    },
+    "label": "선인장 식인꽃"
+   },
+   {
+    "kind": "monster",
+    "name": "desertSkeleton",
+    "css": {
+     "x": 1272,
+     "y": 3105,
+     "w": 0,
+     "h": 0
+    },
+    "label": "★ 정예 유적 해골병"
+   },
+   {
+    "kind": "boss",
+    "name": "desertBoss",
+    "css": {
+     "x": 772,
+     "y": 3635,
+     "w": 0,
+     "h": 0
+    },
+    "label": "모래무덤 리치"
+   },
+   {
+    "kind": "chest",
+    "name": "",
+    "css": {
+     "x": 242,
+     "y": 3765,
+     "w": 0,
+     "h": 0
+    },
+    "label": "유적 보물상자"
+   },
+   {
+    "kind": "event",
+    "name": "",
+    "css": {
+     "x": 1232,
+     "y": 3565,
+     "w": 0,
+     "h": 0
+    },
+    "label": "태양 비석"
+   },
+   {
+    "kind": "gather",
+    "name": "",
+    "css": {
+     "x": 322,
+     "y": 3425,
+     "w": 0,
+     "h": 0
+    },
+    "label": "사막 꽃 채집"
+   },
+   {
+    "kind": "statue",
+    "name": "",
+    "css": {
+     "x": 992,
+     "y": 2945,
+     "w": 0,
+     "h": 0
+    },
+    "label": "사막 여신상"
+   }
+  ]
+ }
+}

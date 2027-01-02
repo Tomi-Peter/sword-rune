@@ -1,0 +1,2224 @@
+{
+ "baseCandidate": "b19848752b81d27bb4f482f6a20cf8af86fdae82",
+ "checks": {
+  "320x568": {
+   "labelsOneLineBoots": true,
+   "labelsOneLineSword": true,
+   "potentialLabel": true,
+   "compareWithinViewport": true,
+   "ops44Hit": true,
+   "overflowX0": true,
+   "broken0": true,
+   "noDetailDoubleScroll": true,
+   "console0": true
+  },
+  "360x740": {
+   "labelsOneLineBoots": true,
+   "labelsOneLineSword": true,
+   "potentialLabel": true,
+   "compareWithinViewport": true,
+   "ops44Hit": true,
+   "overflowX0": true,
+   "broken0": true,
+   "noDetailDoubleScroll": true,
+   "console0": true
+  },
+  "390x720": {
+   "labelsOneLineBoots": true,
+   "labelsOneLineSword": true,
+   "potentialLabel": true,
+   "compareWithinViewport": true,
+   "ops44Hit": true,
+   "overflowX0": true,
+   "broken0": true,
+   "noDetailDoubleScroll": true,
+   "console0": true
+  },
+  "390x844": {
+   "labelsOneLineBoots": true,
+   "labelsOneLineSword": true,
+   "potentialLabel": true,
+   "compareWithinViewport": true,
+   "ops44Hit": true,
+   "overflowX0": true,
+   "broken0": true,
+   "noDetailDoubleScroll": true,
+   "console0": true
+  },
+  "412x915": {
+   "labelsOneLineBoots": true,
+   "labelsOneLineSword": true,
+   "potentialLabel": true,
+   "compareWithinViewport": true,
+   "ops44Hit": true,
+   "overflowX0": true,
+   "broken0": true,
+   "noDetailDoubleScroll": true,
+   "console0": true
+  },
+  "430x932": {
+   "labelsOneLineBoots": true,
+   "labelsOneLineSword": true,
+   "potentialLabel": true,
+   "compareWithinViewport": true,
+   "ops44Hit": true,
+   "overflowX0": true,
+   "broken0": true,
+   "noDetailDoubleScroll": true,
+   "console0": true
+  },
+  "844x390": {
+   "labelsOneLineBoots": true,
+   "labelsOneLineSword": true,
+   "potentialLabel": true,
+   "compareWithinViewport": true,
+   "ops44Hit": true,
+   "overflowX0": true,
+   "broken0": true,
+   "noDetailDoubleScroll": true,
+   "console0": true
+  },
+  "functional390": {
+   "potionUse": true,
+   "potionBuy": true,
+   "enhance": true,
+   "equip": true
+  }
+ },
+ "results": {
+  "320x568": {
+   "bootsDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 145.109375
+     },
+     {
+      "text": "4,114",
+      "height": 16,
+      "right": 227.328125
+     },
+     {
+      "text": "장착품 대비 -4,128",
+      "height": 16,
+      "right": 242
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 145.109375
+     },
+     {
+      "text": "355G · 정수 20",
+      "height": 16,
+      "right": 227.328125
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 242
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 145.109375
+     },
+     {
+      "text": "4,351",
+      "height": 16,
+      "right": 227.328125
+     },
+     {
+      "text": "장착품 대비 -4,900",
+      "height": 16,
+      "right": 242
+     }
+    ],
+    "compareText": "전투력\n4,114\n장착품 대비 -4,128\n강화 비용\n355G · 정수 20\n잠재(강화 제외)\n4,351\n장착품 대비 -4,900",
+    "dname": "황갈 장화 +9 · 일반",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 162,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 96,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 84.65625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 97.375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 71.953125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 81.921875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 90.140625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 81.9375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 242,
+    "viewportW": 320
+   },
+   "swordDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 145.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 198.65625
+     },
+     {
+      "text": "장착 중",
+      "height": 16,
+      "right": 242
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 145.109375
+     },
+     {
+      "text": "최대 강화",
+      "height": 16,
+      "right": 198.65625
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 242
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 145.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 198.65625
+     },
+     {
+      "text": "—",
+      "height": 16,
+      "right": 242
+     }
+    ],
+    "compareText": "전투력\n8,690\n장착 중\n강화 비용\n최대 강화\n잠재(강화 제외)\n8,690\n—",
+    "dname": "성휘의 검 +10 · 전설",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 162,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 96,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 84.65625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 97.375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 71.953125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 81.921875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 90.140625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 81.9375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 242,
+    "viewportW": 320
+   },
+   "consoleErrors": []
+  },
+  "360x740": {
+   "bootsDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "4,114",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "장착품 대비 -4,128",
+      "height": 16,
+      "right": 276
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "355G · 정수 20",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 276
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "4,351",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "장착품 대비 -4,900",
+      "height": 16,
+      "right": 276
+     }
+    ],
+    "compareText": "전투력\n4,114\n장착품 대비 -4,128\n강화 비용\n355G · 정수 20\n잠재(강화 제외)\n4,351\n장착품 대비 -4,900",
+    "dname": "황갈 장화 +9 · 일반",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 186.734375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 99.265625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 94,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 108.09375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 79.90625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 90.953125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 100.078125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 90.96875,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 276,
+    "viewportW": 360
+   },
+   "swordDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "장착 중",
+      "height": 16,
+      "right": 276
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "최대 강화",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 276
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "—",
+      "height": 16,
+      "right": 276
+     }
+    ],
+    "compareText": "전투력\n8,690\n장착 중\n강화 비용\n최대 강화\n잠재(강화 제외)\n8,690\n—",
+    "dname": "성휘의 검 +10 · 전설",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 186.734375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 99.265625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 94,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 108.09375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 79.90625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 90.953125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 100.078125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 90.96875,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 276,
+    "viewportW": 360
+   },
+   "consoleErrors": []
+  },
+  "390x720": {
+   "bootsDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "4,114",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "장착품 대비 -4,128",
+      "height": 16,
+      "right": 306
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "355G · 정수 20",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 306
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "4,351",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "장착품 대비 -4,900",
+      "height": 16,
+      "right": 306
+     }
+    ],
+    "compareText": "전투력\n4,114\n장착품 대비 -4,128\n강화 비용\n355G · 정수 20\n잠재(강화 제외)\n4,351\n장착품 대비 -4,900",
+    "dname": "황갈 장화 +9 · 일반",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 206.53125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 109.46875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 104,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 119.59375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 88.40625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 100.640625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 110.703125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 100.65625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 306,
+    "viewportW": 390
+   },
+   "swordDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "장착 중",
+      "height": 16,
+      "right": 306
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "최대 강화",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 306
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "—",
+      "height": 16,
+      "right": 306
+     }
+    ],
+    "compareText": "전투력\n8,690\n장착 중\n강화 비용\n최대 강화\n잠재(강화 제외)\n8,690\n—",
+    "dname": "성휘의 검 +10 · 전설",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 206.53125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 109.46875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 104,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 119.59375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 88.40625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 100.640625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 110.703125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 100.65625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 306,
+    "viewportW": 390
+   },
+   "consoleErrors": []
+  },
+  "390x844": {
+   "bootsDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "4,114",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "장착품 대비 -4,128",
+      "height": 16,
+      "right": 306
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "355G · 정수 20",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 306
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "4,351",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "장착품 대비 -4,900",
+      "height": 16,
+      "right": 306
+     }
+    ],
+    "compareText": "전투력\n4,114\n장착품 대비 -4,128\n강화 비용\n355G · 정수 20\n잠재(강화 제외)\n4,351\n장착품 대비 -4,900",
+    "dname": "황갈 장화 +9 · 일반",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 206.53125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 109.46875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 104,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 119.59375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 88.40625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 100.640625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 110.703125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 100.65625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 306,
+    "viewportW": 390
+   },
+   "swordDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "장착 중",
+      "height": 16,
+      "right": 306
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "최대 강화",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 306
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "—",
+      "height": 16,
+      "right": 306
+     }
+    ],
+    "compareText": "전투력\n8,690\n장착 중\n강화 비용\n최대 강화\n잠재(강화 제외)\n8,690\n—",
+    "dname": "성휘의 검 +10 · 전설",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 206.53125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 109.46875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 104,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 119.59375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 88.40625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 100.640625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 110.703125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 100.65625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 306,
+    "viewportW": 390
+   },
+   "consoleErrors": []
+  },
+  "412x915": {
+   "bootsDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "4,114",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "장착품 대비 -4,128",
+      "height": 16,
+      "right": 328
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "355G · 정수 20",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 328
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "4,351",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "장착품 대비 -4,900",
+      "height": 16,
+      "right": 328
+     }
+    ],
+    "compareText": "전투력\n4,114\n장착품 대비 -4,128\n강화 비용\n355G · 정수 20\n잠재(강화 제외)\n4,351\n장착품 대비 -4,900",
+    "dname": "황갈 장화 +9 · 일반",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 221.046875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 116.953125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 111.328125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 128.03125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 94.640625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 107.734375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 118.515625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 107.75,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 328,
+    "viewportW": 412
+   },
+   "swordDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "장착 중",
+      "height": 16,
+      "right": 328
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "최대 강화",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 328
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "—",
+      "height": 16,
+      "right": 328
+     }
+    ],
+    "compareText": "전투력\n8,690\n장착 중\n강화 비용\n최대 강화\n잠재(강화 제외)\n8,690\n—",
+    "dname": "성휘의 검 +10 · 전설",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 221.046875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 116.953125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 111.328125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 128.03125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 94.640625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 107.734375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 118.515625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 107.75,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 328,
+    "viewportW": 412
+   },
+   "consoleErrors": []
+  },
+  "430x932": {
+   "bootsDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "4,114",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "장착품 대비 -4,128",
+      "height": 16,
+      "right": 346
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "355G · 정수 20",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 346
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "4,351",
+      "height": 16,
+      "right": 233.328125
+     },
+     {
+      "text": "장착품 대비 -4,900",
+      "height": 16,
+      "right": 346
+     }
+    ],
+    "compareText": "전투력\n4,114\n장착품 대비 -4,128\n강화 비용\n355G · 정수 20\n잠재(강화 제외)\n4,351\n장착품 대비 -4,900",
+    "dname": "황갈 장화 +9 · 일반",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 232.921875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 123.078125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 117.328125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 134.9375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 99.734375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 113.546875,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 124.890625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 113.5625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 346,
+    "viewportW": 430
+   },
+   "swordDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "강화 비용",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 71.109375,
+      "height": 16,
+      "scrollW": 71,
+      "clientW": 71,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 11
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "장착 중",
+      "height": 16,
+      "right": 346
+     },
+     {
+      "text": "강화 비용",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "최대 강화",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "",
+      "height": 16,
+      "right": 346
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 16,
+      "right": 151.109375
+     },
+     {
+      "text": "8,690",
+      "height": 16,
+      "right": 204.65625
+     },
+     {
+      "text": "—",
+      "height": 16,
+      "right": 346
+     }
+    ],
+    "compareText": "전투력\n8,690\n장착 중\n강화 비용\n최대 강화\n잠재(강화 제외)\n8,690\n—",
+    "dname": "성휘의 검 +10 · 전설",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 232.921875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 123.078125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 117.328125,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 134.9375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 99.734375,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 113.546875,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 124.890625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 113.5625,
+      "height": 46,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 346,
+    "viewportW": 430
+   },
+   "consoleErrors": []
+  },
+  "844x390": {
+   "bootsDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 64.640625,
+      "height": 13.5,
+      "scrollW": 65,
+      "clientW": 65,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 10
+     },
+     {
+      "text": "강화 비용",
+      "width": 64.640625,
+      "height": 13.5,
+      "scrollW": 65,
+      "clientW": 65,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 10
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 64.640625,
+      "height": 13.5,
+      "scrollW": 65,
+      "clientW": 65,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 10
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 13.5,
+      "right": 584.640625
+     },
+     {
+      "text": "4,114",
+      "height": 13.5,
+      "right": 656.296875
+     },
+     {
+      "text": "장착품 대비 -4,128",
+      "height": 13.5,
+      "right": 672
+     },
+     {
+      "text": "강화 비용",
+      "height": 13.5,
+      "right": 584.640625
+     },
+     {
+      "text": "355G · 정수 20",
+      "height": 13.5,
+      "right": 656.296875
+     },
+     {
+      "text": "",
+      "height": 13.5,
+      "right": 672
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 13.5,
+      "right": 584.640625
+     },
+     {
+      "text": "4,351",
+      "height": 13.5,
+      "right": 656.296875
+     },
+     {
+      "text": "장착품 대비 -4,900",
+      "height": 13.5,
+      "right": 672
+     }
+    ],
+    "compareText": "전투력\n4,114\n장착품 대비 -4,128\n강화 비용\n355G · 정수 20\n잠재(강화 제외)\n4,351\n장착품 대비 -4,900",
+    "dname": "황갈 장화 +9 · 일반",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 219.734375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 116.265625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 76.65625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 88.171875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 65.15625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 74.1875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 81.609375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 74.203125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 672,
+    "viewportW": 844
+   },
+   "swordDetail": {
+    "labs": [
+     {
+      "text": "전투력",
+      "width": 64.640625,
+      "height": 13.5,
+      "scrollW": 65,
+      "clientW": 65,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 10
+     },
+     {
+      "text": "강화 비용",
+      "width": 64.640625,
+      "height": 13.5,
+      "scrollW": 65,
+      "clientW": 65,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 10
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "width": 64.640625,
+      "height": 13.5,
+      "scrollW": 65,
+      "clientW": 65,
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "fontSize": 10
+     }
+    ],
+    "spans": [
+     {
+      "text": "전투력",
+      "height": 13.5,
+      "right": 584.640625
+     },
+     {
+      "text": "8,690",
+      "height": 13.5,
+      "right": 630.234375
+     },
+     {
+      "text": "장착 중",
+      "height": 13.5,
+      "right": 672
+     },
+     {
+      "text": "강화 비용",
+      "height": 13.5,
+      "right": 584.640625
+     },
+     {
+      "text": "최대 강화",
+      "height": 13.5,
+      "right": 630.234375
+     },
+     {
+      "text": "",
+      "height": 13.5,
+      "right": 672
+     },
+     {
+      "text": "잠재(강화 제외)",
+      "height": 13.5,
+      "right": 584.640625
+     },
+     {
+      "text": "8,690",
+      "height": 13.5,
+      "right": 630.234375
+     },
+     {
+      "text": "—",
+      "height": 13.5,
+      "right": 672
+     }
+    ],
+    "compareText": "전투력\n8,690\n장착 중\n강화 비용\n최대 강화\n잠재(강화 제외)\n8,690\n—",
+    "dname": "성휘의 검 +10 · 전설",
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "width": 219.734375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "width": 116.265625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "width": 76.65625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "width": 88.171875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "width": 65.15625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "width": 74.1875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "width": 81.609375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "width": 74.203125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "detailDoubleScroll": false,
+    "compareRight": 672,
+    "viewportW": 844
+   },
+   "consoleErrors": []
+  },
+  "functional390": {
+   "potionBefore": {
+    "count": 12,
+    "gold": 6361474
+   },
+   "potionUse": {
+    "count": 11
+   },
+   "potionBuy": {
+    "count": 12,
+    "gold": 6361414
+   },
+   "bootsBefore": {
+    "plus": 9,
+    "gold": 6361414,
+    "essence": 39366,
+    "equipped": 15,
+    "cost": {
+     "gold": 355,
+     "essence": 20
+    }
+   },
+   "enhance": {
+    "plus": 10,
+    "gold": 6361059,
+    "essence": 39346
+   },
+   "equip": {
+    "equipped": 44,
+    "checks": 1
+   }
+  }
+ },
+ "potentialAudit": {
+  "formula": "potential=round(power*2.2/(1+0.12*plus)), power=round(base*(1+0.12*plus)) => base*2.2 (강화 배율 상쇄)",
+  "minus385": {
+   "uid50": {
+    "base": 4500,
+    "potential": 9900
+   },
+   "uid25": {
+    "base": 4675,
+    "potential": 10285
+   },
+   "diff": -385,
+   "verdict": "버그 아님, base 차이"
+  },
+  "swordUid0": {
+   "base": 3950,
+   "plus": 10,
+   "power": 8690,
+   "potential": 8690
+  },
+  "tanBootsUid44": {
+   "base": 1978,
+   "plus": 9,
+   "power": 4114,
+   "potential": 4351
+  },
+  "equippedBootsUid15": {
+   "base": 4205,
+   "plus": 8,
+   "power": 8242,
+   "potential": 9251
+  },
+  "calcChanged": false,
+  "labelChanged": "잠재 점수 -> 잠재(강화 제외)"
+ },
+ "independentVerifier": "NOT_TESTED",
+ "allLocalPass": true
+}

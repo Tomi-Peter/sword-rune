@@ -1,0 +1,186 @@
+{
+ "schema": "sword-rune-stage1-before-centered-check-v1",
+ "base_commit": "0f084023d9c3c3e9b0ff2be7800601381b34ed78",
+ "viewports": {
+  "320x568": {
+   "vw": 320,
+   "vh": 568,
+   "rect": {
+    "left": 16,
+    "top": 430,
+    "width": 240,
+    "height": 44
+   },
+   "centerOffsetPx": -24,
+   "justifySelf": "auto",
+   "justifyItems": "normal",
+   "actionsRect": {
+    "left": 16,
+    "width": 288
+   },
+   "gridColumn": "auto",
+   "gridRow": "auto",
+   "gridTemplateColumns": "288px"
+  },
+  "360x674": {
+   "vw": 360,
+   "vh": 674,
+   "rect": {
+    "left": 16,
+    "top": 536,
+    "width": 240,
+    "height": 44
+   },
+   "centerOffsetPx": -44,
+   "justifySelf": "auto",
+   "justifyItems": "normal",
+   "actionsRect": {
+    "left": 16,
+    "width": 328
+   },
+   "gridColumn": "auto",
+   "gridRow": "auto",
+   "gridTemplateColumns": "328px"
+  },
+  "360x730": {
+   "vw": 360,
+   "vh": 730,
+   "rect": {
+    "left": 16,
+    "top": 592,
+    "width": 240,
+    "height": 44
+   },
+   "centerOffsetPx": -44,
+   "justifySelf": "auto",
+   "justifyItems": "normal",
+   "actionsRect": {
+    "left": 16,
+    "width": 328
+   },
+   "gridColumn": "auto",
+   "gridRow": "auto",
+   "gridTemplateColumns": "328px"
+  },
+  "360x740": {
+   "vw": 360,
+   "vh": 740,
+   "rect": {
+    "left": 16,
+    "top": 602,
+    "width": 240,
+    "height": 44
+   },
+   "centerOffsetPx": -44,
+   "justifySelf": "auto",
+   "justifyItems": "normal",
+   "actionsRect": {
+    "left": 16,
+    "width": 328
+   },
+   "gridColumn": "auto",
+   "gridRow": "auto",
+   "gridTemplateColumns": "328px"
+  },
+  "390x720": {
+   "vw": 390,
+   "vh": 720,
+   "rect": {
+    "left": 16,
+    "top": 582,
+    "width": 240,
+    "height": 44
+   },
+   "centerOffsetPx": -59,
+   "justifySelf": "auto",
+   "justifyItems": "normal",
+   "actionsRect": {
+    "left": 16,
+    "width": 358
+   },
+   "gridColumn": "auto",
+   "gridRow": "auto",
+   "gridTemplateColumns": "358px"
+  },
+  "390x844": {
+   "vw": 390,
+   "vh": 844,
+   "rect": {
+    "left": 16,
+    "top": 706,
+    "width": 240,
+    "height": 44
+   },
+   "centerOffsetPx": -59,
+   "justifySelf": "auto",
+   "justifyItems": "normal",
+   "actionsRect": {
+    "left": 16,
+    "width": 358
+   },
+   "gridColumn": "auto",
+   "gridRow": "auto",
+   "gridTemplateColumns": "358px"
+  },
+  "412x915": {
+   "vw": 412,
+   "vh": 915,
+   "rect": {
+    "left": 16,
+    "top": 777,
+    "width": 240,
+    "height": 44
+   },
+   "centerOffsetPx": -70,
+   "justifySelf": "auto",
+   "justifyItems": "normal",
+   "actionsRect": {
+    "left": 16,
+    "width": 380
+   },
+   "gridColumn": "auto",
+   "gridRow": "auto",
+   "gridTemplateColumns": "380px"
+  },
+  "430x932": {
+   "vw": 430,
+   "vh": 932,
+   "rect": {
+    "left": 16,
+    "top": 794,
+    "width": 240,
+    "height": 44
+   },
+   "centerOffsetPx": -79,
+   "justifySelf": "auto",
+   "justifyItems": "normal",
+   "actionsRect": {
+    "left": 16,
+    "width": 398
+   },
+   "gridColumn": "auto",
+   "gridRow": "auto",
+   "gridTemplateColumns": "398px"
+  },
+  "844x390": {
+   "vw": 844,
+   "vh": 390,
+   "rect": {
+    "left": 110.3,
+    "top": 345.89,
+    "width": 240,
+    "height": 44
+   },
+   "centerOffsetPx": -191.7,
+   "justifySelf": "center",
+   "justifyItems": "normal",
+   "actionsRect": {
+    "left": 18,
+    "width": 808
+   },
+   "gridColumn": "1 / 3",
+   "gridRow": "3",
+   "gridTemplateColumns": "424.594px 374.406px"
+  }
+ }
+}

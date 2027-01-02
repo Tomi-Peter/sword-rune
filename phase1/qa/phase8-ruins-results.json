@@ -1,0 +1,71 @@
+{
+ "locked_travel": {
+  "region": "meadow",
+  "unlocked": [
+   "meadow",
+   "forest",
+   "desert",
+   "snow",
+   "dungeon",
+   "canyon"
+  ]
+ },
+ "unlocked_travel": {
+  "region": "ruins",
+  "x": 780,
+  "y": 8620,
+  "pois": [
+   "npc:sein",
+   "monster:ruinsSkeleton",
+   "monster:ruinsGoblin",
+   "monster:ruinsPlant",
+   "monster:ruinsSkeleton",
+   "boss:ruinsBoss",
+   "chest:ruins",
+   "event:ruins_stone",
+   "gather:ruins_gather",
+   "statue:",
+   "portal:ruins"
+  ],
+  "objective": "황혼 폐허: 황혼의 폐허 군주 처치"
+ },
+ "world_map": {
+  "nodes": [
+   "meadow",
+   "forest",
+   "desert",
+   "snow",
+   "dungeon",
+   "canyon",
+   "ruins"
+  ],
+  "overflowX": 0
+ },
+ "battle": {
+  "poi": [
+   1080,
+   8810
+  ]
+ },
+ "in_battle": true,
+ "after_battle": {
+  "inBattle": false,
+  "level": 62,
+  "gold": 104791,
+  "items": 0,
+  "region": "ruins"
+ },
+ "reloaded": {
+  "region": "ruins",
+  "unlocked": [
+   "meadow",
+   "forest",
+   "desert",
+   "snow",
+   "dungeon",
+   "canyon",
+   "ruins"
+  ]
+ },
+ "console_errors": []
+}

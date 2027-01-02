@@ -1,0 +1,26 @@
+{
+ "parent": "dee4ff550df57ddbbd393318d9d6a27986204c73",
+ "source_commit": "a879fde4a71f18486996c2c40b7ee3c1f900d50a",
+ "source_sha8": "a879fde4",
+ "branch": "feature/ui-stage5-remaining-menus-20261231",
+ "base_branch": "feature/ui-stage4-char-job-skill-20261231",
+ "files": {
+  "phase1/src/main.ts": {
+   "sha": "34bd7a148b99f7c1689dc3443ff4e8eca0dc8fb7",
+   "bytes": 528576,
+   "sha256": "324dec68de050e15c37fc2a4c1fc66a9b016c122f3135043129d42a9c6723348",
+   "old": "d93987856a0d1914a938ceaa7f65e66c65c07276"
+  },
+  "phase1/src/design-common-ui.css": {
+   "sha": "4d36c5591eafa6dc3423b3d152398022a7eb4db7",
+   "bytes": 111505,
+   "sha256": "ef19fcf8a0ae55476eadf38db3b06e5fe001aecc4d109033bb37a4b1b08e63bc",
+   "old": "72be58a7a0a79a704503135c206352cf350902ad"
+  }
+ },
+ "trees": {
+  "src": "4c1cf698fb73ed86f2975e3e96de873ad30e5031",
+  "phase1": "2f2edef15836bf78ffba15fa3dd0432ebc64184f",
+  "root": "db1108ad4b8b83fb4f2e66020143e9f09bd7ca4d"
+ }
+}

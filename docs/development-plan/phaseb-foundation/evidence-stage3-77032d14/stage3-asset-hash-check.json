@@ -1,0 +1,322 @@
+{
+ "schema": "sword-rune-stage3-asset-hash-v1",
+ "note": "승인 468b2222 asset-references.json(원본 WebP) vs 게임 런타임 lite pack(data URL) SHA-256. 시안 mock 이 참조하는 가방 에셋 27종 : 27/27 SHA-256 일치. 나머지 12종은 시안 offline subset 에 없는 등급/아이콘(같은 승인 lite pack 원본 그대로, 임의 제작 없음).",
+ "rows": [
+  {
+   "key": "bag-frame:blue",
+   "design_path": "bag-frame/blue.webp",
+   "design_sha256": "8c2597852ed61a9c56f9bf2710a53b03a57e90db85f984e57ba3d8c4904cee94",
+   "game_sha256": "8c2597852ed61a9c56f9bf2710a53b03a57e90db85f984e57ba3d8c4904cee94",
+   "bytes": 30722,
+   "match": true
+  },
+  {
+   "key": "bag-frame:purple",
+   "design_path": "bag-frame/purple.webp",
+   "design_sha256": "9e1ddd274f835c7fcabe7a6e9de77aca4190b22c7cb8c45fc73fda8d7e44dde3",
+   "game_sha256": "9e1ddd274f835c7fcabe7a6e9de77aca4190b22c7cb8c45fc73fda8d7e44dde3",
+   "bytes": 29996,
+   "match": true
+  },
+  {
+   "key": "bag-frame:slate",
+   "design_path": "bag-frame/slate.webp",
+   "design_sha256": "1128bbb95f045b26df692485c483956497998b2492bf399bc5f56776854650dd",
+   "game_sha256": "1128bbb95f045b26df692485c483956497998b2492bf399bc5f56776854650dd",
+   "bytes": 28050,
+   "match": true
+  },
+  {
+   "key": "bag-frame:green",
+   "design_path": "bag-frame/green.webp",
+   "design_sha256": "ce62f6849874604d8e106b2d9e9a792700ed6c88a5f4675412df25887faa39d2",
+   "game_sha256": "ce62f6849874604d8e106b2d9e9a792700ed6c88a5f4675412df25887faa39d2",
+   "bytes": 28738,
+   "match": true
+  },
+  {
+   "key": "hud-icon:filter_all",
+   "design_path": "hud-icon/filter_all.webp",
+   "design_sha256": "d29a112534a850508f4524dffc342b4c570d5e187994bb61648fc1f60c8ad727",
+   "game_sha256": "d29a112534a850508f4524dffc342b4c570d5e187994bb61648fc1f60c8ad727",
+   "bytes": 28058,
+   "match": true
+  },
+  {
+   "key": "hud-icon:filter_weapon",
+   "design_path": "hud-icon/filter_weapon.webp",
+   "design_sha256": "33e2ecc188bd76abaa99426cc5d62385e220c86e9ca4c079bd200f1b4d890a4f",
+   "game_sha256": "33e2ecc188bd76abaa99426cc5d62385e220c86e9ca4c079bd200f1b4d890a4f",
+   "bytes": 18768,
+   "match": true
+  },
+  {
+   "key": "hud-icon:filter_helmet",
+   "design_path": "hud-icon/filter_helmet.webp",
+   "design_sha256": "a0094a67ad670aa7a009e2fc11a8081ec0abc6e03240a783d63a114c4a187f3b",
+   "game_sha256": "a0094a67ad670aa7a009e2fc11a8081ec0abc6e03240a783d63a114c4a187f3b",
+   "bytes": 22828,
+   "match": true
+  },
+  {
+   "key": "hud-icon:filter_armor",
+   "design_path": "hud-icon/filter_armor.webp",
+   "design_sha256": "dffc4a8ec53f9589f37804e9828d6e495b1d3ed0de6bd10d2a7dbcb7ae8cd403",
+   "game_sha256": "dffc4a8ec53f9589f37804e9828d6e495b1d3ed0de6bd10d2a7dbcb7ae8cd403",
+   "bytes": 28048,
+   "match": true
+  },
+  {
+   "key": "hud-icon:filter_boots",
+   "design_path": "hud-icon/filter_boots.webp",
+   "design_sha256": "b8a55aca503194062b4ce5b541bf1a18291b15a9e90d3b1252e94c3673630a0b",
+   "game_sha256": "b8a55aca503194062b4ce5b541bf1a18291b15a9e90d3b1252e94c3673630a0b",
+   "bytes": 22434,
+   "match": true
+  },
+  {
+   "key": "hud-icon:filter_ring",
+   "design_path": "hud-icon/filter_ring.webp",
+   "design_sha256": "aec0aeee22a9a6f11cac77be1b50814a9642b58bb841bb2ee4e4d1e7f7f3cd9f",
+   "game_sha256": "aec0aeee22a9a6f11cac77be1b50814a9642b58bb841bb2ee4e4d1e7f7f3cd9f",
+   "bytes": 28426,
+   "match": true
+  },
+  {
+   "key": "hud-icon:filter_necklace",
+   "design_path": "hud-icon/filter_necklace.webp",
+   "design_sha256": "132e2e13da4ba8ea4c48b47ba821ffe4d7162894595cc9f150325d86a5d0ebfd",
+   "game_sha256": "132e2e13da4ba8ea4c48b47ba821ffe4d7162894595cc9f150325d86a5d0ebfd",
+   "bytes": 21404,
+   "match": true
+  },
+  {
+   "key": "potion:hpPotion",
+   "design_path": "potion/hpPotion.webp",
+   "design_sha256": "121a2667a45d89d5db70d6fa2ee64be3e36740b0a634568166acbfb2f2e0c5cb",
+   "game_sha256": "121a2667a45d89d5db70d6fa2ee64be3e36740b0a634568166acbfb2f2e0c5cb",
+   "bytes": 36532,
+   "match": true
+  },
+  {
+   "key": "potion:mpPotion",
+   "design_path": "potion/mpPotion.webp",
+   "design_sha256": "3230d006ce2396131b1ef76e2c1c01afec193b46feafc48c633bf53055a2ce9a",
+   "game_sha256": "3230d006ce2396131b1ef76e2c1c01afec193b46feafc48c633bf53055a2ce9a",
+   "bytes": 27240,
+   "match": true
+  },
+  {
+   "key": "potion:hpPotionL",
+   "design_path": "potion/hpPotionL.webp",
+   "design_sha256": "131b3d2810e28bea39f303b931610b7fcdff91f804f936ad08e42fa56836a0ae",
+   "game_sha256": "131b3d2810e28bea39f303b931610b7fcdff91f804f936ad08e42fa56836a0ae",
+   "bytes": 40170,
+   "match": true
+  },
+  {
+   "key": "potion:cleansePotion",
+   "design_path": "potion/cleansePotion.webp",
+   "design_sha256": null,
+   "game_sha256": "1a2f6585cc9fdf6359351886a17ee2ec4c747ae0e8cc9fd9a831620700342cec",
+   "bytes": 29766,
+   "match": false
+  },
+  {
+   "key": "hud-icon:nav_bag",
+   "design_path": "hud-icon/nav_bag.webp",
+   "design_sha256": "d165740545dd589fa04f26d9f13ffdbe63da9ddeb5508e0ed0f23cf8f0059d7e",
+   "game_sha256": "d165740545dd589fa04f26d9f13ffdbe63da9ddeb5508e0ed0f23cf8f0059d7e",
+   "bytes": 18938,
+   "match": true
+  },
+  {
+   "key": "bag-icon:helmet_steel_round",
+   "design_path": "bag-icon/helmet_steel_round.webp",
+   "design_sha256": "8b5bdb996c147ff59f52472520766e023b5c6fa7837905e5a008566f50ecd348",
+   "game_sha256": "8b5bdb996c147ff59f52472520766e023b5c6fa7837905e5a008566f50ecd348",
+   "bytes": 30026,
+   "match": true
+  },
+  {
+   "key": "bag-icon:helmet_blue_hood",
+   "design_path": "bag-icon/helmet_blue_hood.webp",
+   "design_sha256": "5b49929175887c498df6514f8aeb5f3bdac51de164ac9801f704dd3333fc71f2",
+   "game_sha256": "5b49929175887c498df6514f8aeb5f3bdac51de164ac9801f704dd3333fc71f2",
+   "bytes": 32742,
+   "match": true
+  },
+  {
+   "key": "bag-icon:helmet_silver_winged",
+   "design_path": "bag-icon/helmet_silver_winged.webp",
+   "design_sha256": null,
+   "game_sha256": "dfaa0b72009e2a3dbbe6a1f51cb4d2b7de4e21e4976ebd6a7d256bab68ce0b46",
+   "bytes": 35250,
+   "match": false
+  },
+  {
+   "key": "bag-icon:helmet_gold_winged",
+   "design_path": "bag-icon/helmet_gold_winged.webp",
+   "design_sha256": null,
+   "game_sha256": "5146a7f0a2f53cf7dabd7f8776b1419e986272957397edeae78d1bde978308fc",
+   "bytes": 36080,
+   "match": false
+  },
+  {
+   "key": "bag-icon:helmet_violet_closed",
+   "design_path": "bag-icon/helmet_violet_closed.webp",
+   "design_sha256": null,
+   "game_sha256": "ca82115d5bb51fb18f9706ea7025ecb21145ec1858cb7e2450b46dc66ec4d7c4",
+   "bytes": 29194,
+   "match": false
+  },
+  {
+   "key": "bag-icon:armor_red_leather",
+   "design_path": "bag-icon/armor_red_leather.webp",
+   "design_sha256": "be7dc03340cd81d47088c4c4693d3c9bf4604708551fa97cc2a80b8612c748a9",
+   "game_sha256": "be7dc03340cd81d47088c4c4693d3c9bf4604708551fa97cc2a80b8612c748a9",
+   "bytes": 37648,
+   "match": true
+  },
+  {
+   "key": "bag-icon:armor_silver_blue",
+   "design_path": "bag-icon/armor_silver_blue.webp",
+   "design_sha256": null,
+   "game_sha256": "d398433d5bcc5657a5ef8359bff499ea86845a6a3c8170c6059ee42925797dd0",
+   "bytes": 38902,
+   "match": false
+  },
+  {
+   "key": "bag-icon:armor_cobalt_plate",
+   "design_path": "bag-icon/armor_cobalt_plate.webp",
+   "design_sha256": "af10612ea2109f07f19251fca7f6a1f86a333acf4ab9598bf72e3528e2857557",
+   "game_sha256": "af10612ea2109f07f19251fca7f6a1f86a333acf4ab9598bf72e3528e2857557",
+   "bytes": 41794,
+   "match": true
+  },
+  {
+   "key": "bag-icon:armor_gold_plate",
+   "design_path": "bag-icon/armor_gold_plate.webp",
+   "design_sha256": null,
+   "game_sha256": "4f4ff240ba82926aa27f701b9cf849db706e5e4579ee54f8bdb19dbf07d95d94",
+   "bytes": 39918,
+   "match": false
+  },
+  {
+   "key": "bag-icon:boots_tan_leather",
+   "design_path": "bag-icon/boots_tan_leather.webp",
+   "design_sha256": "94298a0b3bdebdbfa51663f5f75f0f7a268ddc0c28ef727a4d675eab9c0324c7",
+   "game_sha256": "94298a0b3bdebdbfa51663f5f75f0f7a268ddc0c28ef727a4d675eab9c0324c7",
+   "bytes": 34412,
+   "match": true
+  },
+  {
+   "key": "bag-icon:boots_bronze",
+   "design_path": "bag-icon/boots_bronze.webp",
+   "design_sha256": null,
+   "game_sha256": "ab8c64139d25c572fa8a2a1a17bd8dec1885c51d39fa7d73d5c85f0300c183c8",
+   "bytes": 38368,
+   "match": false
+  },
+  {
+   "key": "bag-icon:boots_forest",
+   "design_path": "bag-icon/boots_forest.webp",
+   "design_sha256": "ff96e824bf0975efe9dc405f586ea1e14eedda68ede61b1c4b4a7ba4fc341744",
+   "game_sha256": "ff96e824bf0975efe9dc405f586ea1e14eedda68ede61b1c4b4a7ba4fc341744",
+   "bytes": 37798,
+   "match": true
+  },
+  {
+   "key": "bag-icon:boots_cobalt",
+   "design_path": "bag-icon/boots_cobalt.webp",
+   "design_sha256": null,
+   "game_sha256": "a108a96c32c5ccb10b522822783677e2e70a528d677828f479a4e86c093abbb7",
+   "bytes": 39132,
+   "match": false
+  },
+  {
+   "key": "bag-icon:ring_sapphire",
+   "design_path": "bag-icon/ring_sapphire.webp",
+   "design_sha256": "12e92deee5f7c0e325a0643ed170c9bef20b4f8af838957cd581c4da701ddc34",
+   "game_sha256": "12e92deee5f7c0e325a0643ed170c9bef20b4f8af838957cd581c4da701ddc34",
+   "bytes": 31684,
+   "match": true
+  },
+  {
+   "key": "bag-icon:ring_ruby",
+   "design_path": "bag-icon/ring_ruby.webp",
+   "design_sha256": null,
+   "game_sha256": "81549a66b9abb295d04f4496e684d18bc704ccf9c54378973191bd9c59d52160",
+   "bytes": 32058,
+   "match": false
+  },
+  {
+   "key": "bag-icon:pendant_cyan",
+   "design_path": "bag-icon/pendant_cyan.webp",
+   "design_sha256": "44b214eb84e301dcbf318322fd562ed463eec1fee2adb9e130291f8f86affb23",
+   "game_sha256": "44b214eb84e301dcbf318322fd562ed463eec1fee2adb9e130291f8f86affb23",
+   "bytes": 25924,
+   "match": true
+  },
+  {
+   "key": "bag-icon:pendant_violet",
+   "design_path": "bag-icon/pendant_violet.webp",
+   "design_sha256": "6ca4a6c53989124cb8f1a5b322de226764fbb0d64f8f1a5541ede25933fcc588",
+   "game_sha256": "6ca4a6c53989124cb8f1a5b322de226764fbb0d64f8f1a5541ede25933fcc588",
+   "bytes": 24400,
+   "match": true
+  },
+  {
+   "key": "bag-icon:weapon_ice_sword",
+   "design_path": "bag-icon/weapon_ice_sword.webp",
+   "design_sha256": "a71f52e76ff89157feb8ced955f00046f491d17f1519333a796f1d636d2bf0da",
+   "game_sha256": "a71f52e76ff89157feb8ced955f00046f491d17f1519333a796f1d636d2bf0da",
+   "bytes": 24220,
+   "match": true
+  },
+  {
+   "key": "bag-icon:weapon_violet_sword",
+   "design_path": "bag-icon/weapon_violet_sword.webp",
+   "design_sha256": null,
+   "game_sha256": "e396e097accdd7695f7c315a35dc91895632c8d902ed0d474121ce92a7bb7c8f",
+   "bytes": 22900,
+   "match": false
+  },
+  {
+   "key": "bag-icon:weapon_sprout_staff",
+   "design_path": "bag-icon/weapon_sprout_staff.webp",
+   "design_sha256": "dca7d2066e1b0d5989610827f6cf594ae73a36a08d08b5ec839a8a11b6a038a5",
+   "game_sha256": "dca7d2066e1b0d5989610827f6cf594ae73a36a08d08b5ec839a8a11b6a038a5",
+   "bytes": 23280,
+   "match": true
+  },
+  {
+   "key": "bag-icon:weapon_wind_bow",
+   "design_path": "bag-icon/weapon_wind_bow.webp",
+   "design_sha256": "b08312940c2d54e87f2100f503b47116f30cd41b76795d3452bf9e6be6ea6975",
+   "game_sha256": "b08312940c2d54e87f2100f503b47116f30cd41b76795d3452bf9e6be6ea6975",
+   "bytes": 36214,
+   "match": true
+  },
+  {
+   "key": "bag-icon:weapon_gold_sword",
+   "design_path": "bag-icon/weapon_gold_sword.webp",
+   "design_sha256": null,
+   "game_sha256": "df3e3c9193bb0f7ef0d7bcb04ee0cd74167d6cf3e94cbe559e0f0779b8bb4dd5",
+   "bytes": 23606,
+   "match": false
+  },
+  {
+   "key": "bag-icon:weapon_ruby_sword",
+   "design_path": "bag-icon/weapon_ruby_sword.webp",
+   "design_sha256": null,
+   "game_sha256": "bdd16c1463c65243741431471309073cb0141639d9ff55b4f0bed16f61aedb7b",
+   "bytes": 23148,
+   "match": false
+  }
+ ],
+ "match": 27,
+ "total": 39,
+ "design_referenced": 27,
+ "design_referenced_match": 27
+}

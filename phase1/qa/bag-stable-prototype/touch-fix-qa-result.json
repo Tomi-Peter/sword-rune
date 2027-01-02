@@ -1,0 +1,1422 @@
+{
+ "candidate": "bag touch-fix (local, uncommitted at measure time)",
+ "designFreezeVerifier": "NOT_TESTED - security block, not executed",
+ "viewports": {
+  "320x568": {
+   "chipTops": [
+    173
+   ],
+   "chipCount": 2,
+   "ops": {
+    "filterBtn": {
+     "exists": true,
+     "top": 173.34375,
+     "left": 28,
+     "width": 182.109375,
+     "height": 44,
+     "bottom": 217.34375,
+     "right": 210.109375,
+     "hit": true,
+     "inViewport": true
+    },
+    "sortBtn": {
+     "exists": true,
+     "top": 173.34375,
+     "left": 216.109375,
+     "width": 75.890625,
+     "height": 44,
+     "bottom": 217.34375,
+     "right": 292,
+     "hit": true,
+     "inViewport": true
+    },
+    "closeBtn": {
+     "exists": true,
+     "top": 77,
+     "left": 246,
+     "width": 44,
+     "height": 44,
+     "bottom": 121,
+     "right": 290,
+     "hit": true,
+     "inViewport": true
+    },
+    "auto": {
+     "exists": true,
+     "top": 364,
+     "left": 190,
+     "width": 48.5,
+     "height": 44,
+     "bottom": 408,
+     "right": 238.5,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 364,
+     "left": 243.5,
+     "width": 48.5,
+     "height": 44,
+     "bottom": 408,
+     "right": 292,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 414,
+     "left": 227.203125,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 458,
+     "right": 292,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 364,
+     "left": 28,
+     "width": 47.09375,
+     "height": 44,
+     "bottom": 408,
+     "right": 75.09375,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 364,
+     "left": 80.09375,
+     "width": 51.796875,
+     "height": 44,
+     "bottom": 408,
+     "right": 131.890625,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 364,
+     "left": 136.890625,
+     "width": 47.109375,
+     "height": 44,
+     "bottom": 408,
+     "right": 184,
+     "hit": true,
+     "inViewport": true
+    },
+    "detailClose": {
+     "exists": true,
+     "top": 295,
+     "left": 248,
+     "width": 44,
+     "height": 44,
+     "bottom": 339,
+     "right": 292,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "slotMin": 38.328125,
+   "cellMin": 48.796875,
+   "detail": {
+    "top": 288,
+    "left": 24,
+    "width": 272,
+    "height": 178,
+    "bottom": 466,
+    "right": 296,
+    "scrollHeight": 176,
+    "clientHeight": 176
+   },
+   "gridScrollable": true,
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": [],
+   "menu": {
+    "count": 8,
+    "labels": [
+     "전체✓",
+     "무기",
+     "투구",
+     "갑옷",
+     "신발",
+     "반지",
+     "목걸이",
+     "물약"
+    ],
+    "minW": 228,
+    "minH": 44,
+    "icons": 8
+   },
+   "filterTransition": {
+    "detailBefore": "성휘의 검 +10 · 전설",
+    "detailAfter": "체력 물약 ×12",
+    "cells": 4,
+    "btnLabel": "물약▾",
+    "menuClosed": true
+   }
+  },
+  "360x740": {
+   "chipTops": [
+    229
+   ],
+   "chipCount": 2,
+   "ops": {
+    "filterBtn": {
+     "exists": true,
+     "top": 228.671875,
+     "left": 34,
+     "width": 210.109375,
+     "height": 44,
+     "bottom": 272.671875,
+     "right": 244.109375,
+     "hit": true,
+     "inViewport": true
+    },
+    "sortBtn": {
+     "exists": true,
+     "top": 228.671875,
+     "left": 250.109375,
+     "width": 75.890625,
+     "height": 44,
+     "bottom": 272.671875,
+     "right": 326,
+     "hit": true,
+     "inViewport": true
+    },
+    "closeBtn": {
+     "exists": true,
+     "top": 121,
+     "left": 280,
+     "width": 44,
+     "height": 44,
+     "bottom": 165,
+     "right": 324,
+     "hit": true,
+     "inViewport": true
+    },
+    "auto": {
+     "exists": true,
+     "top": 528.609375,
+     "left": 212.796875,
+     "width": 54.09375,
+     "height": 45.390625,
+     "bottom": 574,
+     "right": 266.890625,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 528.609375,
+     "left": 271.890625,
+     "width": 54.09375,
+     "height": 45.390625,
+     "bottom": 574,
+     "right": 325.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 580,
+     "left": 261.1875,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 624,
+     "right": 325.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 528.609375,
+     "left": 34,
+     "width": 52.5,
+     "height": 45.390625,
+     "bottom": 574,
+     "right": 86.5,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 528.609375,
+     "left": 91.5,
+     "width": 57.78125,
+     "height": 45.390625,
+     "bottom": 574,
+     "right": 149.28125,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 528.609375,
+     "left": 154.28125,
+     "width": 52.515625,
+     "height": 45.390625,
+     "bottom": 574,
+     "right": 206.796875,
+     "hit": true,
+     "inViewport": true
+    },
+    "detailClose": {
+     "exists": true,
+     "top": 459.109375,
+     "left": 281.984375,
+     "width": 44,
+     "height": 44,
+     "bottom": 503.109375,
+     "right": 325.984375,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "slotMin": 43.65625,
+   "cellMin": 54.390625,
+   "detail": {
+    "top": 450.109375,
+    "left": 30,
+    "width": 300,
+    "height": 181.890625,
+    "bottom": 632,
+    "right": 330,
+    "scrollHeight": 180,
+    "clientHeight": 180
+   },
+   "gridScrollable": true,
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": [],
+   "menu": {
+    "count": 8,
+    "labels": [
+     "전체✓",
+     "무기",
+     "투구",
+     "갑옷",
+     "신발",
+     "반지",
+     "목걸이",
+     "물약"
+    ],
+    "minW": 228,
+    "minH": 44,
+    "icons": 8
+   },
+   "filterTransition": {
+    "detailBefore": "성휘의 검 +10 · 전설",
+    "detailAfter": "체력 물약 ×12",
+    "cells": 4,
+    "btnLabel": "물약▾",
+    "menuClosed": true
+   }
+  },
+  "390x720": {
+   "chipTops": [
+    234
+   ],
+   "chipCount": 2,
+   "ops": {
+    "filterBtn": {
+     "exists": true,
+     "top": 233.671875,
+     "left": 34,
+     "width": 240.109375,
+     "height": 44,
+     "bottom": 277.671875,
+     "right": 274.109375,
+     "hit": true,
+     "inViewport": true
+    },
+    "sortBtn": {
+     "exists": true,
+     "top": 233.671875,
+     "left": 280.109375,
+     "width": 75.890625,
+     "height": 44,
+     "bottom": 277.671875,
+     "right": 356,
+     "hit": true,
+     "inViewport": true
+    },
+    "closeBtn": {
+     "exists": true,
+     "top": 121,
+     "left": 310,
+     "width": 44,
+     "height": 44,
+     "bottom": 165,
+     "right": 354,
+     "hit": true,
+     "inViewport": true
+    },
+    "auto": {
+     "exists": true,
+     "top": 508.609375,
+     "left": 230.796875,
+     "width": 60.09375,
+     "height": 45.390625,
+     "bottom": 554,
+     "right": 290.890625,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 508.609375,
+     "left": 295.890625,
+     "width": 60.09375,
+     "height": 45.390625,
+     "bottom": 554,
+     "right": 355.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 560,
+     "left": 291.1875,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 604,
+     "right": 355.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 508.609375,
+     "left": 34,
+     "width": 58.3125,
+     "height": 45.390625,
+     "bottom": 554,
+     "right": 92.3125,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 508.609375,
+     "left": 97.3125,
+     "width": 64.15625,
+     "height": 45.390625,
+     "bottom": 554,
+     "right": 161.46875,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 508.609375,
+     "left": 166.46875,
+     "width": 58.328125,
+     "height": 45.390625,
+     "bottom": 554,
+     "right": 224.796875,
+     "hit": true,
+     "inViewport": true
+    },
+    "detailClose": {
+     "exists": true,
+     "top": 451.109375,
+     "left": 311.984375,
+     "width": 44,
+     "height": 44,
+     "bottom": 495.109375,
+     "right": 355.984375,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "slotMin": 48.65625,
+   "cellMin": 60.390625,
+   "detail": {
+    "top": 442.109375,
+    "left": 30,
+    "width": 330,
+    "height": 169.890625,
+    "bottom": 612,
+    "right": 360,
+    "scrollHeight": 168,
+    "clientHeight": 168
+   },
+   "gridScrollable": true,
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": [],
+   "menu": {
+    "count": 8,
+    "labels": [
+     "전체✓",
+     "무기",
+     "투구",
+     "갑옷",
+     "신발",
+     "반지",
+     "목걸이",
+     "물약"
+    ],
+    "minW": 228,
+    "minH": 44,
+    "icons": 8
+   },
+   "filterTransition": {
+    "detailBefore": "성휘의 검 +10 · 전설",
+    "detailAfter": "체력 물약 ×12",
+    "cells": 4,
+    "btnLabel": "물약▾",
+    "menuClosed": true
+   }
+  },
+  "390x844": {
+   "chipTops": [
+    234
+   ],
+   "chipCount": 2,
+   "ops": {
+    "filterBtn": {
+     "exists": true,
+     "top": 233.671875,
+     "left": 34,
+     "width": 240.109375,
+     "height": 44,
+     "bottom": 277.671875,
+     "right": 274.109375,
+     "hit": true,
+     "inViewport": true
+    },
+    "sortBtn": {
+     "exists": true,
+     "top": 233.671875,
+     "left": 280.109375,
+     "width": 75.890625,
+     "height": 44,
+     "bottom": 277.671875,
+     "right": 356,
+     "hit": true,
+     "inViewport": true
+    },
+    "closeBtn": {
+     "exists": true,
+     "top": 121,
+     "left": 310,
+     "width": 44,
+     "height": 44,
+     "bottom": 165,
+     "right": 354,
+     "hit": true,
+     "inViewport": true
+    },
+    "auto": {
+     "exists": true,
+     "top": 632.609375,
+     "left": 230.796875,
+     "width": 60.09375,
+     "height": 45.390625,
+     "bottom": 678,
+     "right": 290.890625,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 632.609375,
+     "left": 295.890625,
+     "width": 60.09375,
+     "height": 45.390625,
+     "bottom": 678,
+     "right": 355.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 684,
+     "left": 291.1875,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 728,
+     "right": 355.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 632.609375,
+     "left": 34,
+     "width": 58.3125,
+     "height": 45.390625,
+     "bottom": 678,
+     "right": 92.3125,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 632.609375,
+     "left": 97.3125,
+     "width": 64.15625,
+     "height": 45.390625,
+     "bottom": 678,
+     "right": 161.46875,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 632.609375,
+     "left": 166.46875,
+     "width": 58.328125,
+     "height": 45.390625,
+     "bottom": 678,
+     "right": 224.796875,
+     "hit": true,
+     "inViewport": true
+    },
+    "detailClose": {
+     "exists": true,
+     "top": 575.109375,
+     "left": 311.984375,
+     "width": 44,
+     "height": 44,
+     "bottom": 619.109375,
+     "right": 355.984375,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "slotMin": 48.65625,
+   "cellMin": 60.390625,
+   "detail": {
+    "top": 566.109375,
+    "left": 30,
+    "width": 330,
+    "height": 169.890625,
+    "bottom": 736,
+    "right": 360,
+    "scrollHeight": 168,
+    "clientHeight": 168
+   },
+   "gridScrollable": true,
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": [],
+   "menu": {
+    "count": 8,
+    "labels": [
+     "전체✓",
+     "무기",
+     "투구",
+     "갑옷",
+     "신발",
+     "반지",
+     "목걸이",
+     "물약"
+    ],
+    "minW": 228,
+    "minH": 44,
+    "icons": 8
+   },
+   "filterTransition": {
+    "detailBefore": "성휘의 검 +10 · 전설",
+    "detailAfter": "체력 물약 ×12",
+    "cells": 4,
+    "btnLabel": "물약▾",
+    "menuClosed": true
+   }
+  },
+  "412x915": {
+   "chipTops": [
+    237
+   ],
+   "chipCount": 2,
+   "ops": {
+    "filterBtn": {
+     "exists": true,
+     "top": 237.34375,
+     "left": 34,
+     "width": 262.109375,
+     "height": 44,
+     "bottom": 281.34375,
+     "right": 296.109375,
+     "hit": true,
+     "inViewport": true
+    },
+    "sortBtn": {
+     "exists": true,
+     "top": 237.34375,
+     "left": 302.109375,
+     "width": 75.890625,
+     "height": 44,
+     "bottom": 281.34375,
+     "right": 378,
+     "hit": true,
+     "inViewport": true
+    },
+    "closeBtn": {
+     "exists": true,
+     "top": 121,
+     "left": 332,
+     "width": 44,
+     "height": 44,
+     "bottom": 165,
+     "right": 376,
+     "hit": true,
+     "inViewport": true
+    },
+    "auto": {
+     "exists": true,
+     "top": 705,
+     "left": 244,
+     "width": 64.5,
+     "height": 44,
+     "bottom": 749,
+     "right": 308.5,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 705,
+     "left": 313.5,
+     "width": 64.5,
+     "height": 44,
+     "bottom": 749,
+     "right": 378,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 755,
+     "left": 313.203125,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 799,
+     "right": 378,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 705,
+     "left": 34,
+     "width": 62.578125,
+     "height": 44,
+     "bottom": 749,
+     "right": 96.578125,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 705,
+     "left": 101.578125,
+     "width": 68.828125,
+     "height": 44,
+     "bottom": 749,
+     "right": 170.40625,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 705,
+     "left": 175.40625,
+     "width": 62.59375,
+     "height": 44,
+     "bottom": 749,
+     "right": 238,
+     "hit": true,
+     "inViewport": true
+    },
+    "detailClose": {
+     "exists": true,
+     "top": 647.5,
+     "left": 334,
+     "width": 44,
+     "height": 44,
+     "bottom": 691.5,
+     "right": 378,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "slotMin": 52.328125,
+   "cellMin": 64.796875,
+   "detail": {
+    "top": 638.5,
+    "left": 30,
+    "width": 352,
+    "height": 168.5,
+    "bottom": 807,
+    "right": 382,
+    "scrollHeight": 167,
+    "clientHeight": 167
+   },
+   "gridScrollable": true,
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": [],
+   "menu": {
+    "count": 8,
+    "labels": [
+     "전체✓",
+     "무기",
+     "투구",
+     "갑옷",
+     "신발",
+     "반지",
+     "목걸이",
+     "물약"
+    ],
+    "minW": 228,
+    "minH": 44,
+    "icons": 8
+   },
+   "filterTransition": {
+    "detailBefore": "성휘의 검 +10 · 전설",
+    "detailAfter": "체력 물약 ×12",
+    "cells": 4,
+    "btnLabel": "물약▾",
+    "menuClosed": true
+   }
+  },
+  "430x932": {
+   "chipTops": [
+    240
+   ],
+   "chipCount": 2,
+   "ops": {
+    "filterBtn": {
+     "exists": true,
+     "top": 240.34375,
+     "left": 34,
+     "width": 280.109375,
+     "height": 44,
+     "bottom": 284.34375,
+     "right": 314.109375,
+     "hit": true,
+     "inViewport": true
+    },
+    "sortBtn": {
+     "exists": true,
+     "top": 240.34375,
+     "left": 320.109375,
+     "width": 75.890625,
+     "height": 44,
+     "bottom": 284.34375,
+     "right": 396,
+     "hit": true,
+     "inViewport": true
+    },
+    "closeBtn": {
+     "exists": true,
+     "top": 121,
+     "left": 350,
+     "width": 44,
+     "height": 44,
+     "bottom": 165,
+     "right": 394,
+     "hit": true,
+     "inViewport": true
+    },
+    "auto": {
+     "exists": true,
+     "top": 722,
+     "left": 254.796875,
+     "width": 68.09375,
+     "height": 44,
+     "bottom": 766,
+     "right": 322.890625,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 722,
+     "left": 327.890625,
+     "width": 68.09375,
+     "height": 44,
+     "bottom": 766,
+     "right": 395.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 772,
+     "left": 331.1875,
+     "width": 64.796875,
+     "height": 44,
+     "bottom": 816,
+     "right": 395.984375,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 722,
+     "left": 34,
+     "width": 66.0625,
+     "height": 44,
+     "bottom": 766,
+     "right": 100.0625,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 722,
+     "left": 105.0625,
+     "width": 72.65625,
+     "height": 44,
+     "bottom": 766,
+     "right": 177.71875,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 722,
+     "left": 182.71875,
+     "width": 66.078125,
+     "height": 44,
+     "bottom": 766,
+     "right": 248.796875,
+     "hit": true,
+     "inViewport": true
+    },
+    "detailClose": {
+     "exists": true,
+     "top": 664.5,
+     "left": 351.984375,
+     "width": 44,
+     "height": 44,
+     "bottom": 708.5,
+     "right": 395.984375,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "slotMin": 55.328125,
+   "cellMin": 68.390625,
+   "detail": {
+    "top": 655.5,
+    "left": 30,
+    "width": 370,
+    "height": 168.5,
+    "bottom": 824,
+    "right": 400,
+    "scrollHeight": 167,
+    "clientHeight": 167
+   },
+   "gridScrollable": true,
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": [],
+   "menu": {
+    "count": 8,
+    "labels": [
+     "전체✓",
+     "무기",
+     "투구",
+     "갑옷",
+     "신발",
+     "반지",
+     "목걸이",
+     "물약"
+    ],
+    "minW": 228,
+    "minH": 44,
+    "icons": 8
+   },
+   "filterTransition": {
+    "detailBefore": "성휘의 검 +10 · 전설",
+    "detailAfter": "체력 물약 ×12",
+    "cells": 4,
+    "btnLabel": "물약▾",
+    "menuClosed": true
+   }
+  },
+  "844x390": {
+   "chipTops": [
+    127
+   ],
+   "chipCount": 2,
+   "ops": {
+    "filterBtn": {
+     "exists": true,
+     "top": 127,
+     "left": 122,
+     "width": 260.109375,
+     "height": 44,
+     "bottom": 171,
+     "right": 382.109375,
+     "hit": true,
+     "inViewport": true
+    },
+    "sortBtn": {
+     "exists": true,
+     "top": 127,
+     "left": 388.109375,
+     "width": 75.890625,
+     "height": 44,
+     "bottom": 171,
+     "right": 464,
+     "hit": true,
+     "inViewport": true
+    },
+    "closeBtn": {
+     "exists": true,
+     "top": 24,
+     "left": 676,
+     "width": 44,
+     "height": 44,
+     "bottom": 68,
+     "right": 720,
+     "hit": true,
+     "inViewport": true
+    },
+    "auto": {
+     "exists": true,
+     "top": 184.5,
+     "left": 482,
+     "width": 117.5,
+     "height": 44,
+     "bottom": 228.5,
+     "right": 599.5,
+     "hit": true,
+     "inViewport": true
+    },
+    "bulk": {
+     "exists": true,
+     "top": 184.5,
+     "left": 604.5,
+     "width": 117.5,
+     "height": 44,
+     "bottom": 228.5,
+     "right": 722,
+     "hit": true,
+     "inViewport": true
+    },
+    "setToggle": {
+     "exists": true,
+     "top": 232.5,
+     "left": 665.203125,
+     "width": 56.796875,
+     "height": 44,
+     "bottom": 276.5,
+     "right": 722,
+     "hit": true,
+     "inViewport": true
+    },
+    "enhance": {
+     "exists": true,
+     "top": 136.5,
+     "left": 482,
+     "width": 74.1875,
+     "height": 44,
+     "bottom": 180.5,
+     "right": 556.1875,
+     "hit": true,
+     "inViewport": true
+    },
+    "equip": {
+     "exists": true,
+     "top": 136.5,
+     "left": 561.1875,
+     "width": 81.609375,
+     "height": 44,
+     "bottom": 180.5,
+     "right": 642.796875,
+     "hit": true,
+     "inViewport": true
+    },
+    "decompose": {
+     "exists": true,
+     "top": 136.5,
+     "left": 647.796875,
+     "width": 74.203125,
+     "height": 44,
+     "bottom": 180.5,
+     "right": 722,
+     "hit": true,
+     "inViewport": true
+    },
+    "detailClose": {
+     "exists": true,
+     "top": 77,
+     "left": 678,
+     "width": 44,
+     "height": 44,
+     "bottom": 121,
+     "right": 722,
+     "hit": true,
+     "inViewport": true
+    }
+   },
+   "slotMin": 45,
+   "cellMin": 64.390625,
+   "detail": {
+    "top": 72,
+    "left": 476,
+    "width": 250,
+    "height": 216,
+    "bottom": 288,
+    "right": 726,
+    "scrollHeight": 216,
+    "clientHeight": 216
+   },
+   "gridScrollable": true,
+   "overflowX": 0,
+   "cnt": "장비 64 · 물약 28",
+   "navSelected": "가방",
+   "brokenImages": 0,
+   "errors": [],
+   "menu": {
+    "count": 8,
+    "labels": [
+     "전체✓",
+     "무기",
+     "투구",
+     "갑옷",
+     "신발",
+     "반지",
+     "목걸이",
+     "물약"
+    ],
+    "minW": 228,
+    "minH": 44,
+    "icons": 8
+   },
+   "filterTransition": {
+    "detailBefore": "성휘의 검 +10 · 전설",
+    "detailAfter": "체력 물약 ×12",
+    "cells": 4,
+    "btnLabel": "물약▾",
+    "menuClosed": true
+   }
+  }
+ },
+ "errors": [],
+ "stateTransitions": {
+  "before": {
+   "gold": 6361474,
+   "essence": 39366,
+   "items": 64,
+   "equipped": {
+    "weapon": 0,
+    "helmet": 5,
+    "armor": 10,
+    "boots": 15,
+    "ring": 20,
+    "necklace": 22
+   },
+   "potions": [
+    12,
+    8,
+    5,
+    3
+   ],
+   "hp": 82,
+   "mp": 64
+  },
+  "cntText": "장비 64 · 물약 28",
+  "slotPlus": [
+   "+10",
+   "+9",
+   "+10",
+   "+8",
+   "+7",
+   "+10"
+  ],
+  "equipChecks": 6,
+  "scrollable": true,
+  "fixedStay": true,
+  "scrollPreservedOnSelect": true,
+  "filterBefore": {
+   "filter": "all",
+   "selected": 42,
+   "detail": "검은 가죽장화 +8 · 희귀"
+  },
+  "filterAfter": {
+   "filter": "potion",
+   "selected": 100,
+   "detail": "체력 물약 ×12",
+   "staleDetail": false,
+   "cells": 4
+  },
+  "potionDetailName": "체력 물약 ×12",
+  "potionNoDecompose": true,
+  "potionUse": {
+   "count": 11,
+   "expected": 11,
+   "hp": 100
+  },
+  "potionBuy": {
+   "count": 12,
+   "goldSpent": 60
+  },
+  "detailClosed": true,
+  "enhance": {
+   "plus": 8,
+   "expected": 8,
+   "goldSpent": 285,
+   "expectedGold": 285,
+   "essSpent": 16,
+   "expectedEss": 16
+  },
+  "equip": {
+   "equippedUid": 1,
+   "expected": 1,
+   "slotPlus": "+8",
+   "expectedPlus": "+8",
+   "checks": 1
+  },
+  "decompose": {
+   "items": 63,
+   "expected": 63,
+   "essGain": 72,
+   "expectedYield": 72,
+   "removed": true
+  },
+  "autoPreviewShown": true,
+  "autoCancelNoChange": true,
+  "autoApplied": true,
+  "bulkPreviewShown": true,
+  "bulkCancelNoChange": true,
+  "modalClosed": true,
+  "modalReopened": true,
+  "scrollAfterReopen": 300,
+  "allFilters": [
+   {
+    "f": "all",
+    "cells": 67,
+    "selected": 50,
+    "firstUid": 50,
+    "detailMatches": true,
+    "btnLabel": "전체▾"
+   },
+   {
+    "f": "weapon",
+    "cells": 14,
+    "selected": 50,
+    "firstUid": 50,
+    "detailMatches": true,
+    "btnLabel": "무기▾"
+   },
+   {
+    "f": "helmet",
+    "cells": 15,
+    "selected": 5,
+    "firstUid": 5,
+    "detailMatches": true,
+    "btnLabel": "투구▾"
+   },
+   {
+    "f": "armor",
+    "cells": 14,
+    "selected": 10,
+    "firstUid": 10,
+    "detailMatches": true,
+    "btnLabel": "갑옷▾"
+   },
+   {
+    "f": "boots",
+    "cells": 10,
+    "selected": 15,
+    "firstUid": 15,
+    "detailMatches": true,
+    "btnLabel": "신발▾"
+   },
+   {
+    "f": "ring",
+    "cells": 4,
+    "selected": 20,
+    "firstUid": 20,
+    "detailMatches": true,
+    "btnLabel": "반지▾"
+   },
+   {
+    "f": "necklace",
+    "cells": 6,
+    "selected": 22,
+    "firstUid": 22,
+    "detailMatches": true,
+    "btnLabel": "목걸이▾"
+   },
+   {
+    "f": "potion",
+    "cells": 4,
+    "selected": 100,
+    "firstUid": 100,
+    "detailMatches": true,
+    "btnLabel": "물약▾"
+   }
+  ],
+  "sortCycle": [
+   {
+    "sort": "power",
+    "label": "전투력순⇅",
+    "firstUid": 50
+   },
+   {
+    "sort": "plus",
+    "label": "강화순⇅",
+    "firstUid": 7
+   },
+   {
+    "sort": "grade",
+    "label": "등급순⇅",
+    "firstUid": 50
+   }
+  ],
+  "overflowX": 0,
+  "navSelected": "가방",
+  "minTouch": 44,
+  "brokenImages": 0,
+  "after": {
+   "gold": 6361129,
+   "essence": 39422,
+   "items": 63,
+   "equipped": {
+    "weapon": 25,
+    "helmet": 5,
+    "armor": 10,
+    "boots": 15,
+    "ring": 45,
+    "necklace": 22
+   },
+   "potions": [
+    12,
+    8,
+    5,
+    3
+   ],
+   "hp": 100,
+   "mp": 64
+  }
+ },
+ "stateErrors": [],
+ "videoErrors": [],
+ "video": "bag-touch-prototype-390x844.webm",
+ "videoBytes": 2141070,
+ "checks": {
+  "320x568": {
+   "filterOneLine": true,
+   "menu8WithIcons": true,
+   "ops44x44": true,
+   "bulkWidth": 48.5,
+   "filterTransition": true,
+   "detailNoDoubleScroll": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "360x740": {
+   "filterOneLine": true,
+   "menu8WithIcons": true,
+   "ops44x44": true,
+   "bulkWidth": 54.1,
+   "filterTransition": true,
+   "detailNoDoubleScroll": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "390x720": {
+   "filterOneLine": true,
+   "menu8WithIcons": true,
+   "ops44x44": true,
+   "bulkWidth": 60.1,
+   "filterTransition": true,
+   "detailNoDoubleScroll": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "390x844": {
+   "filterOneLine": true,
+   "menu8WithIcons": true,
+   "ops44x44": true,
+   "bulkWidth": 60.1,
+   "filterTransition": true,
+   "detailNoDoubleScroll": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "412x915": {
+   "filterOneLine": true,
+   "menu8WithIcons": true,
+   "ops44x44": true,
+   "bulkWidth": 64.5,
+   "filterTransition": true,
+   "detailNoDoubleScroll": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "430x932": {
+   "filterOneLine": true,
+   "menu8WithIcons": true,
+   "ops44x44": true,
+   "bulkWidth": 68.1,
+   "filterTransition": true,
+   "detailNoDoubleScroll": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  },
+  "844x390": {
+   "filterOneLine": true,
+   "menu8WithIcons": true,
+   "ops44x44": true,
+   "bulkWidth": 117.5,
+   "filterTransition": true,
+   "detailNoDoubleScroll": true,
+   "gridScrollable": true,
+   "overflowX0": true,
+   "broken0": true,
+   "errors0": true
+  }
+ },
+ "stateCheck": {
+  "cnt": "장비 64 · 물약 28",
+  "allFilters8": true,
+  "filterNoStale": true,
+  "sortCycle": true,
+  "potionUse": true,
+  "enhance": true,
+  "equip": true,
+  "decompose": true,
+  "autoCancel": true,
+  "autoApplied": true,
+  "minTouch": 44
+ },
+ "localMeasure": "PASS"
+}

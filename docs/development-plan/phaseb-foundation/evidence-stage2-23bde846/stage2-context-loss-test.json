@@ -1,0 +1,71 @@
+{
+ "lost_state": {
+  "lostFlag": true,
+  "isLost": true,
+  "ev": [
+   "LOST@8917"
+  ]
+ },
+ "after": {
+  "lost": false,
+  "err": 0,
+  "ev": [
+   "LOST@8917",
+   "RESTORED@9823"
+  ],
+  "heroKey": "hero-knight-idle-f3",
+  "heroGlW": 311,
+  "heroSrcW": 311,
+  "textHas": 0
+ },
+ "icons_after": {
+  "skill-basic": {
+   "img": true,
+   "cls": "skillPng b-loaded",
+   "op": "1",
+   "natW": 192
+  },
+  "skill-whirl": {
+   "img": true,
+   "cls": "skillPng",
+   "op": "1",
+   "natW": 192
+  },
+  "skill-heavy": {
+   "img": true,
+   "cls": "skillPng",
+   "op": "1",
+   "natW": 192
+  },
+  "skill-heal": {
+   "img": true,
+   "cls": "skillPng",
+   "op": "1",
+   "natW": 192
+  },
+  "potionBtn": {
+   "img": true,
+   "cls": "b-loaded",
+   "op": "1",
+   "natW": 192
+  }
+ },
+ "before_click": {
+  "hp": 231,
+  "pot": 4
+ },
+ "clicked": {
+  "#skill-basic": "ok",
+  "#potionBtn": "ok"
+ },
+ "after_click": {
+  "hp": 340,
+  "pot": 3,
+  "inBattle": true,
+  "modal": false
+ },
+ "console": [
+  "warning: WebGL Context lost. Renderer disabled",
+  "warning: WebGL Context restored. Renderer running again."
+ ]
+}

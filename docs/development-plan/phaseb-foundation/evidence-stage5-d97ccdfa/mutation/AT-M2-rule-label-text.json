@@ -1,0 +1,27 @@
+{
+ "id": "AT-M2-rule-label-text",
+ "screen": "attendance",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "fixed label text change",
+ "desc": "출석 규칙 문구 변경",
+ "exit_code": 1,
+ "seconds": 4.9,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "fixed_labels_match"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 attendance: fixed_labels_match"
+ ]
+}

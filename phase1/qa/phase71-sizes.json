@@ -1,0 +1,59 @@
+{
+ "390x844": {
+  "visible": "22/22",
+  "scrollPx": 0,
+  "cell": "69x69",
+  "canvasAspectOk": true,
+  "overflowX": 0
+ },
+ "390x720": {
+  "visible": "22/22",
+  "scrollPx": 8,
+  "cell": "69x69",
+  "canvasAspectOk": true,
+  "overflowX": 0
+ },
+ "360x640": {
+  "visible": "22/22",
+  "scrollPx": 0,
+  "cell": "64x58",
+  "canvasAspectOk": true,
+  "overflowX": 0
+ },
+ "320x568": {
+  "visible": "16/22",
+  "scrollPx": 137,
+  "cell": "66x58",
+  "canvasAspectOk": true,
+  "overflowX": 0
+ },
+ "412x915": {
+  "visible": "22/22",
+  "scrollPx": 0,
+  "cell": "69x69",
+  "canvasAspectOk": true,
+  "overflowX": 0
+ },
+ "412x780": {
+  "visible": "22/22",
+  "scrollPx": 0,
+  "cell": "69x69",
+  "canvasAspectOk": true,
+  "overflowX": 0
+ },
+ "844x390": {
+  "visible": "10/22",
+  "scrollPx": 90,
+  "cell": "76x58",
+  "canvasAspectOk": true,
+  "overflowX": 0
+ },
+ "740x360": {
+  "visible": "10/22",
+  "scrollPx": 120,
+  "cell": "65x58",
+  "canvasAspectOk": true,
+  "overflowX": 0
+ },
+ "errors": []
+}

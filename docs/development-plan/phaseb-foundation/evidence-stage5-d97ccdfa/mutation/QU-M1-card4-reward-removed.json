@@ -1,0 +1,27 @@
+{
+ "id": "QU-M1-card4-reward-removed",
+ "screen": "quest",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "non-first element removal (card[3] reward)",
+ "desc": "4번째 퀘스트 카드의 보상 행을 숨김(비-첫 카드 템플릿 변이)",
+ "exit_code": 1,
+ "seconds": 6.0,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "list_item_templates_match"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 quest: list_item_templates_match"
+ ]
+}

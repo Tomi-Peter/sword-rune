@@ -1,0 +1,29 @@
+{
+ "id": "CH-M1-tag-2nd-removed",
+ "screen": "challenge",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "non-first element removal (tag[1])",
+ "desc": "2번째 도전 카드(보스 러시)의 상태 태그를 숨김",
+ "exit_code": 1,
+ "seconds": 5.0,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 2
+ },
+ "failed_checks": [
+  "counts_match_baseline",
+  "structure_matches_baseline"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 challenge: structure_matches_baseline",
+  "390x844 challenge: counts_match_baseline"
+ ]
+}

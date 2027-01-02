@@ -1,0 +1,42 @@
+{
+ "checks": [
+  {
+   "name": "prod_auto_attendance_opens_on_entry",
+   "pass": true,
+   "detail": {
+    "pop": true,
+    "title": "7일 출석",
+    "btn": "Day 1 보상 받기",
+    "isQA": null
+   }
+  },
+  {
+   "name": "prod_auto_attendance_not_reopened_same_day",
+   "pass": true,
+   "detail": {
+    "pop": false,
+    "modal": false,
+    "dot": [
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "name": "prod_manual_entry_opens_attendance",
+   "pass": true,
+   "detail": {
+    "entry": true,
+    "title": "7일 출석",
+    "cells": 6
+   }
+  },
+  {
+   "name": "prod_zero_page_errors",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "verdict": "PASS"
+}

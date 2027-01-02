@@ -1,0 +1,41 @@
+# CI only. This workflow has no deploy job, environment, production credentials, or write permission.
+name: Sword-Rune QA
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop, ci/qa-gate-stage2]
+permissions:
+  contents: read
+concurrency:
+  group: sword-rune-qa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-unit:
+    name: Sword-Rune build and unit QA
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: phase1
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: phase1/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run existing unit and asset mapping tests
+        run: npm test
+      - name: TypeScript and production build
+        run: npm run build
+      - name: Explain scope
+        if: always()
+        run: |
+          printf '%s\n' 'Automated build/unit checks only. Design Freeze visual QA, actual-device QA, integration and deployment approval are NOT granted.' >> "$GITHUB_STEP_SUMMARY"

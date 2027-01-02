@@ -1,0 +1,27 @@
+{
+ "id": "AT-M4-rule-margin-geometry",
+ "screen": "attendance",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "geometry (rule y / pop height)",
+ "desc": "출석 규칙 행 margin-top 10px → 규칙·footer y 이동/팝업 높이 증가",
+ "exit_code": 1,
+ "seconds": 4.8,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "geometry_within_tolerance"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 attendance: geometry_within_tolerance"
+ ]
+}

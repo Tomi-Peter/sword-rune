@@ -1,0 +1,2388 @@
+{
+ "label": "after",
+ "base": "develop 3eaa4c270d6f9945ca659ca78210518fa1d05e56",
+ "fixture": "equipment64 potions28 level14",
+ "viewports": {
+  "320x568": {
+   "unselected": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 486,
+     "left": 8,
+     "right": 312,
+     "w": 304,
+     "h": 432.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 483,
+     "left": 13,
+     "right": 307,
+     "w": 294,
+     "h": 425.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 297,
+     "w": 274,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 243,
+     "right": 287,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 421,
+     "left": 23,
+     "right": 297,
+     "w": 274,
+     "h": 261.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 238.25,
+     "left": 25,
+     "right": 75,
+     "w": 50,
+     "h": 78
+    },
+    "cells": 68,
+    "fullCells": 15,
+    "fullRows": 3,
+    "auto": {
+     "top": 424,
+     "bottom": 475,
+     "left": 23,
+     "right": 297,
+     "w": 274,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 2.95,
+    "notice": null,
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 195,
+      "w": 172,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 201,
+      "right": 297,
+      "w": 96,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 431,
+      "bottom": 475,
+      "left": 23,
+      "right": 111,
+      "w": 88,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 431,
+      "bottom": 475,
+      "left": 116,
+      "right": 217.19,
+      "w": 101.19,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 431,
+      "bottom": 475,
+      "left": 222.19,
+      "right": 297,
+      "w": 74.81,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "sortCtrls": [
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 195,
+      "w": 172,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 201,
+      "right": 297,
+      "w": 96,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 195,
+      "w": 172,
+      "h": 44
+     },
+     {
+      "t": "등급순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 201,
+      "right": 297,
+      "w": 96,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 195,
+      "w": 172,
+      "h": 44
+     },
+     {
+      "t": "강화순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 201,
+      "right": 297,
+      "w": 96,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 195,
+      "w": 172,
+      "h": 44
+     },
+     {
+      "t": "이름순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 201,
+      "right": 297,
+      "w": 96,
+      "h": 44
+     }
+    ]
+   ],
+   "popup": {
+    "open": true,
+    "x": {
+     "w": 44,
+     "h": 44,
+     "color": "rgb(90, 61, 8)"
+    },
+    "text": "월광 갑옷 +8 · 신화 갑옷 · 월광 세트 비교 용금 갑옷 +3 ✕ 공격력 41 -7 방어력 600 -103 HP 2,426 -422 전투력 9,774 -1,686 잠재(강화 제외) 10,970 -7,568 강화 비용 32,000G · 정수 108 부가 옵션 없음 · 월광 세트 1/6 2세트: 공격 +60% · 4세트: 체력 +80%, 방어 +60% 강화 장착 분해 (+84)"
+   },
+   "popupClosed": true,
+   "battle": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 486,
+     "left": 8,
+     "right": 312,
+     "w": 304,
+     "h": 432.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 483,
+     "left": 13,
+     "right": 307,
+     "w": 294,
+     "h": 425.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 297,
+     "w": 274,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 243,
+     "right": 287,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 421,
+     "left": 23,
+     "right": 297,
+     "w": 274,
+     "h": 261.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 238.25,
+     "left": 25,
+     "right": 75,
+     "w": 50,
+     "h": 78
+    },
+    "cells": 68,
+    "fullCells": 15,
+    "fullRows": 3,
+    "auto": {
+     "top": 424,
+     "bottom": 475,
+     "left": 23,
+     "right": 297,
+     "w": 274,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 2.95,
+    "notice": {
+     "text": "전투 중 · 모든 메뉴 사용 가능",
+     "display": "none",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 195,
+      "w": 172,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 201,
+      "right": 297,
+      "w": 96,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 431,
+      "bottom": 475,
+      "left": 23,
+      "right": 111,
+      "w": 88,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 431,
+      "bottom": 475,
+      "left": 116,
+      "right": 217.19,
+      "w": 101.19,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 431,
+      "bottom": 475,
+      "left": 222.19,
+      "right": 297,
+      "w": 74.81,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "errors": []
+  },
+  "360x740": {
+   "unselected": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 658,
+     "left": 8,
+     "right": 352,
+     "w": 344,
+     "h": 604.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 655,
+     "left": 13,
+     "right": 347,
+     "w": 334,
+     "h": 597.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 337,
+     "w": 314,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 283,
+     "right": 327,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 593,
+     "left": 23,
+     "right": 337,
+     "w": 314,
+     "h": 433.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 248.84,
+     "left": 25,
+     "right": 83,
+     "w": 58,
+     "h": 88.59
+    },
+    "cells": 68,
+    "fullCells": 20,
+    "fullRows": 4,
+    "auto": {
+     "top": 596,
+     "bottom": 647,
+     "left": 23,
+     "right": 337,
+     "w": 314,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 1.86,
+    "notice": null,
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 224.25,
+      "w": 201.25,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 230.25,
+      "right": 337,
+      "w": 106.75,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 603,
+      "bottom": 647,
+      "left": 23,
+      "right": 124.33,
+      "w": 101.33,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 603,
+      "bottom": 647,
+      "left": 129.33,
+      "right": 245.86,
+      "w": 116.53,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 603,
+      "bottom": 647,
+      "left": 250.86,
+      "right": 337,
+      "w": 86.14,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "sortCtrls": [
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 224.25,
+      "w": 201.25,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 230.25,
+      "right": 337,
+      "w": 106.75,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 224.25,
+      "w": 201.25,
+      "h": 44
+     },
+     {
+      "t": "등급순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 230.25,
+      "right": 337,
+      "w": 106.75,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 224.25,
+      "w": 201.25,
+      "h": 44
+     },
+     {
+      "t": "강화순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 230.25,
+      "right": 337,
+      "w": 106.75,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 224.25,
+      "w": 201.25,
+      "h": 44
+     },
+     {
+      "t": "이름순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 230.25,
+      "right": 337,
+      "w": 106.75,
+      "h": 44
+     }
+    ]
+   ],
+   "popup": {
+    "open": true,
+    "x": {
+     "w": 44,
+     "h": 44,
+     "color": "rgb(90, 61, 8)"
+    },
+    "text": "월광 갑옷 +8 · 신화 갑옷 · 월광 세트 비교 용금 갑옷 +3 ✕ 공격력 41 -7 방어력 600 -103 HP 2,426 -422 전투력 9,774 -1,686 잠재(강화 제외) 10,970 -7,568 강화 비용 32,000G · 정수 108 부가 옵션 없음 · 월광 세트 1/6 2세트: 공격 +60% · 4세트: 체력 +80%, 방어 +60% 강화 장착 분해 (+84)"
+   },
+   "popupClosed": true,
+   "battle": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 658,
+     "left": 8,
+     "right": 352,
+     "w": 344,
+     "h": 604.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 655,
+     "left": 13,
+     "right": 347,
+     "w": 334,
+     "h": 597.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 337,
+     "w": 314,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 283,
+     "right": 327,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 593,
+     "left": 23,
+     "right": 337,
+     "w": 314,
+     "h": 433.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 248.84,
+     "left": 25,
+     "right": 83,
+     "w": 58,
+     "h": 88.59
+    },
+    "cells": 68,
+    "fullCells": 20,
+    "fullRows": 4,
+    "auto": {
+     "top": 596,
+     "bottom": 647,
+     "left": 23,
+     "right": 337,
+     "w": 314,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 1.86,
+    "notice": {
+     "text": "전투 중 · 모든 메뉴 사용 가능",
+     "display": "none",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 224.25,
+      "w": 201.25,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 230.25,
+      "right": 337,
+      "w": 106.75,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 603,
+      "bottom": 647,
+      "left": 23,
+      "right": 124.33,
+      "w": 101.33,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 603,
+      "bottom": 647,
+      "left": 129.33,
+      "right": 245.86,
+      "w": 116.53,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 603,
+      "bottom": 647,
+      "left": 250.86,
+      "right": 337,
+      "w": 86.14,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "errors": []
+  },
+  "390x720": {
+   "unselected": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 638,
+     "left": 8,
+     "right": 382,
+     "w": 374,
+     "h": 584.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 635,
+     "left": 13,
+     "right": 377,
+     "w": 364,
+     "h": 577.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 313,
+     "right": 357,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 573,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 413.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 254.84,
+     "left": 25,
+     "right": 89,
+     "w": 64,
+     "h": 94.59
+    },
+    "cells": 68,
+    "fullCells": 20,
+    "fullRows": 4,
+    "auto": {
+     "top": 576,
+     "bottom": 627,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 0.75,
+    "notice": null,
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 583,
+      "bottom": 627,
+      "left": 23,
+      "right": 134.33,
+      "w": 111.33,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 583,
+      "bottom": 627,
+      "left": 139.33,
+      "right": 267.36,
+      "w": 128.03,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 583,
+      "bottom": 627,
+      "left": 272.36,
+      "right": 367,
+      "w": 94.64,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "sortCtrls": [
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "등급순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "강화순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "이름순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ]
+   ],
+   "popup": {
+    "open": true,
+    "x": {
+     "w": 44,
+     "h": 44,
+     "color": "rgb(90, 61, 8)"
+    },
+    "text": "월광 갑옷 +8 · 신화 갑옷 · 월광 세트 비교 용금 갑옷 +3 ✕ 공격력 41 -7 방어력 600 -103 HP 2,426 -422 전투력 9,774 -1,686 잠재(강화 제외) 10,970 -7,568 강화 비용 32,000G · 정수 108 부가 옵션 없음 · 월광 세트 1/6 2세트: 공격 +60% · 4세트: 체력 +80%, 방어 +60% 강화 장착 분해 (+84)"
+   },
+   "popupClosed": true,
+   "battle": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 638,
+     "left": 8,
+     "right": 382,
+     "w": 374,
+     "h": 584.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 635,
+     "left": 13,
+     "right": 377,
+     "w": 364,
+     "h": 577.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 313,
+     "right": 357,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 573,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 413.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 254.84,
+     "left": 25,
+     "right": 89,
+     "w": 64,
+     "h": 94.59
+    },
+    "cells": 68,
+    "fullCells": 20,
+    "fullRows": 4,
+    "auto": {
+     "top": 576,
+     "bottom": 627,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 0.75,
+    "notice": {
+     "text": "전투 중 · 모든 메뉴 사용 가능",
+     "display": "none",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 583,
+      "bottom": 627,
+      "left": 23,
+      "right": 134.33,
+      "w": 111.33,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 583,
+      "bottom": 627,
+      "left": 139.33,
+      "right": 267.36,
+      "w": 128.03,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 583,
+      "bottom": 627,
+      "left": 272.36,
+      "right": 367,
+      "w": 94.64,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "errors": []
+  },
+  "390x844": {
+   "unselected": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 762,
+     "left": 8,
+     "right": 382,
+     "w": 374,
+     "h": 708.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 759,
+     "left": 13,
+     "right": 377,
+     "w": 364,
+     "h": 701.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 313,
+     "right": 357,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 697,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 537.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 254.84,
+     "left": 25,
+     "right": 89,
+     "w": 64,
+     "h": 94.59
+    },
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "auto": {
+     "top": 700,
+     "bottom": 751,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 0.75,
+    "notice": null,
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 707,
+      "bottom": 751,
+      "left": 23,
+      "right": 134.33,
+      "w": 111.33,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 707,
+      "bottom": 751,
+      "left": 139.33,
+      "right": 267.36,
+      "w": 128.03,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 707,
+      "bottom": 751,
+      "left": 272.36,
+      "right": 367,
+      "w": 94.64,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "sortCtrls": [
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "등급순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "강화순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "이름순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ]
+   ],
+   "popup": {
+    "open": true,
+    "x": {
+     "w": 44,
+     "h": 44,
+     "color": "rgb(90, 61, 8)"
+    },
+    "text": "월광 갑옷 +8 · 신화 갑옷 · 월광 세트 비교 용금 갑옷 +3 ✕ 공격력 41 -7 방어력 600 -103 HP 2,426 -422 전투력 9,774 -1,686 잠재(강화 제외) 10,970 -7,568 강화 비용 32,000G · 정수 108 부가 옵션 없음 · 월광 세트 1/6 2세트: 공격 +60% · 4세트: 체력 +80%, 방어 +60% 강화 장착 분해 (+84)"
+   },
+   "popupClosed": true,
+   "battle": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 762,
+     "left": 8,
+     "right": 382,
+     "w": 374,
+     "h": 708.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 759,
+     "left": 13,
+     "right": 377,
+     "w": 364,
+     "h": 701.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 313,
+     "right": 357,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 697,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 537.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 254.84,
+     "left": 25,
+     "right": 89,
+     "w": 64,
+     "h": 94.59
+    },
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "auto": {
+     "top": 700,
+     "bottom": 751,
+     "left": 23,
+     "right": 367,
+     "w": 344,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 0.75,
+    "notice": {
+     "text": "전투 중 · 모든 메뉴 사용 가능",
+     "display": "none",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 244.05,
+      "w": 221.05,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 250.05,
+      "right": 367,
+      "w": 116.95,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 707,
+      "bottom": 751,
+      "left": 23,
+      "right": 134.33,
+      "w": 111.33,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 707,
+      "bottom": 751,
+      "left": 139.33,
+      "right": 267.36,
+      "w": 128.03,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 707,
+      "bottom": 751,
+      "left": 272.36,
+      "right": 367,
+      "w": 94.64,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "errors": []
+  },
+  "412x915": {
+   "unselected": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 833,
+     "left": 8,
+     "right": 404,
+     "w": 396,
+     "h": 779.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 830,
+     "left": 13,
+     "right": 399,
+     "w": 386,
+     "h": 772.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 389,
+     "w": 366,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 335,
+     "right": 379,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 768,
+     "left": 23,
+     "right": 389,
+     "w": 366,
+     "h": 608.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 259.25,
+     "left": 25,
+     "right": 93.39,
+     "w": 68.39,
+     "h": 99
+    },
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "auto": {
+     "top": 771,
+     "bottom": 822,
+     "left": 23,
+     "right": 389,
+     "w": 366,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 0.75,
+    "notice": null,
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 258.56,
+      "w": 235.56,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 264.56,
+      "right": 389,
+      "w": 124.44,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 778,
+      "bottom": 822,
+      "left": 23,
+      "right": 141.66,
+      "w": 118.66,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 778,
+      "bottom": 822,
+      "left": 146.66,
+      "right": 283.13,
+      "w": 136.47,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 778,
+      "bottom": 822,
+      "left": 288.13,
+      "right": 389,
+      "w": 100.88,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "sortCtrls": [
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 258.56,
+      "w": 235.56,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 264.56,
+      "right": 389,
+      "w": 124.44,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 258.56,
+      "w": 235.56,
+      "h": 44
+     },
+     {
+      "t": "등급순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 264.56,
+      "right": 389,
+      "w": 124.44,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 258.56,
+      "w": 235.56,
+      "h": 44
+     },
+     {
+      "t": "강화순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 264.56,
+      "right": 389,
+      "w": 124.44,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 258.56,
+      "w": 235.56,
+      "h": 44
+     },
+     {
+      "t": "이름순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 264.56,
+      "right": 389,
+      "w": 124.44,
+      "h": 44
+     }
+    ]
+   ],
+   "popup": {
+    "open": true,
+    "x": {
+     "w": 44,
+     "h": 44,
+     "color": "rgb(90, 61, 8)"
+    },
+    "text": "월광 갑옷 +8 · 신화 갑옷 · 월광 세트 비교 용금 갑옷 +3 ✕ 공격력 41 -7 방어력 600 -103 HP 2,426 -422 전투력 9,774 -1,686 잠재(강화 제외) 10,970 -7,568 강화 비용 32,000G · 정수 108 부가 옵션 없음 · 월광 세트 1/6 2세트: 공격 +60% · 4세트: 체력 +80%, 방어 +60% 강화 장착 분해 (+84)"
+   },
+   "popupClosed": true,
+   "battle": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 833,
+     "left": 8,
+     "right": 404,
+     "w": 396,
+     "h": 779.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 830,
+     "left": 13,
+     "right": 399,
+     "w": 386,
+     "h": 772.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 389,
+     "w": 366,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 335,
+     "right": 379,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 768,
+     "left": 23,
+     "right": 389,
+     "w": 366,
+     "h": 608.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 259.25,
+     "left": 25,
+     "right": 93.39,
+     "w": 68.39,
+     "h": 99
+    },
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "auto": {
+     "top": 771,
+     "bottom": 822,
+     "left": 23,
+     "right": 389,
+     "w": 366,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 0.75,
+    "notice": {
+     "text": "전투 중 · 모든 메뉴 사용 가능",
+     "display": "none",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 258.56,
+      "w": 235.56,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 264.56,
+      "right": 389,
+      "w": 124.44,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 778,
+      "bottom": 822,
+      "left": 23,
+      "right": 141.66,
+      "w": 118.66,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 778,
+      "bottom": 822,
+      "left": 146.66,
+      "right": 283.13,
+      "w": 136.47,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 778,
+      "bottom": 822,
+      "left": 288.13,
+      "right": 389,
+      "w": 100.88,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "errors": []
+  },
+  "430x932": {
+   "unselected": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 850,
+     "left": 8,
+     "right": 422,
+     "w": 414,
+     "h": 796.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 847,
+     "left": 13,
+     "right": 417,
+     "w": 404,
+     "h": 789.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 407,
+     "w": 384,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 353,
+     "right": 397,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 785,
+     "left": 23,
+     "right": 407,
+     "w": 384,
+     "h": 625.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 262.84,
+     "left": 25,
+     "right": 97,
+     "w": 72,
+     "h": 102.59
+    },
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "auto": {
+     "top": 788,
+     "bottom": 839,
+     "left": 23,
+     "right": 407,
+     "w": 384,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 0.75,
+    "notice": null,
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 270.45,
+      "w": 247.45,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 276.45,
+      "right": 407,
+      "w": 130.55,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 795,
+      "bottom": 839,
+      "left": 23,
+      "right": 147.66,
+      "w": 124.66,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 795,
+      "bottom": 839,
+      "left": 152.66,
+      "right": 296.03,
+      "w": 143.38,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 795,
+      "bottom": 839,
+      "left": 301.03,
+      "right": 406.98,
+      "w": 105.95,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "sortCtrls": [
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 270.45,
+      "w": 247.45,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 276.45,
+      "right": 407,
+      "w": 130.55,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 270.45,
+      "w": 247.45,
+      "h": 44
+     },
+     {
+      "t": "등급순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 276.45,
+      "right": 407,
+      "w": 130.55,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 270.45,
+      "w": 247.45,
+      "h": 44
+     },
+     {
+      "t": "강화순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 276.45,
+      "right": 407,
+      "w": 130.55,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 270.45,
+      "w": 247.45,
+      "h": 44
+     },
+     {
+      "t": "이름순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 276.45,
+      "right": 407,
+      "w": 130.55,
+      "h": 44
+     }
+    ]
+   ],
+   "popup": {
+    "open": true,
+    "x": {
+     "w": 44,
+     "h": 44,
+     "color": "rgb(90, 61, 8)"
+    },
+    "text": "월광 갑옷 +8 · 신화 갑옷 · 월광 세트 비교 용금 갑옷 +3 ✕ 공격력 41 -7 방어력 600 -103 HP 2,426 -422 전투력 9,774 -1,686 잠재(강화 제외) 10,970 -7,568 강화 비용 32,000G · 정수 108 부가 옵션 없음 · 월광 세트 1/6 2세트: 공격 +60% · 4세트: 체력 +80%, 방어 +60% 강화 장착 분해 (+84)"
+   },
+   "popupClosed": true,
+   "battle": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 850,
+     "left": 8,
+     "right": 422,
+     "w": 414,
+     "h": 796.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 847,
+     "left": 13,
+     "right": 417,
+     "w": 404,
+     "h": 789.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 407,
+     "w": 384,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 353,
+     "right": 397,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 785,
+     "left": 23,
+     "right": 407,
+     "w": 384,
+     "h": 625.75
+    },
+    "cell": {
+     "top": 160.25,
+     "bottom": 262.84,
+     "left": 25,
+     "right": 97,
+     "w": 72,
+     "h": 102.59
+    },
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "auto": {
+     "top": 788,
+     "bottom": 839,
+     "left": 23,
+     "right": 407,
+     "w": 384,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 0.75,
+    "notice": {
+     "text": "전투 중 · 모든 메뉴 사용 가능",
+     "display": "none",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 270.45,
+      "w": 247.45,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 276.45,
+      "right": 407,
+      "w": 130.55,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 795,
+      "bottom": 839,
+      "left": 23,
+      "right": 147.66,
+      "w": 124.66,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 795,
+      "bottom": 839,
+      "left": 152.66,
+      "right": 296.03,
+      "w": 143.38,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 795,
+      "bottom": 839,
+      "left": 301.03,
+      "right": 406.98,
+      "w": 105.95,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "errors": []
+  },
+  "844x390": {
+   "unselected": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 322,
+     "left": 8,
+     "right": 836,
+     "w": 828,
+     "h": 268.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 319,
+     "left": 13,
+     "right": 831,
+     "w": 818,
+     "h": 261.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 821,
+     "w": 798,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 769,
+     "right": 813,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 257,
+     "left": 23,
+     "right": 821,
+     "w": 798,
+     "h": 97.75
+    },
+    "cell": {
+     "top": 159.25,
+     "bottom": 239.25,
+     "left": 139.5,
+     "right": 191.5,
+     "w": 52,
+     "h": 80
+    },
+    "cells": 68,
+    "fullCells": 10,
+    "fullRows": 1,
+    "auto": {
+     "top": 260,
+     "bottom": 311,
+     "left": 23,
+     "right": 821,
+     "w": 798,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 0.75,
+    "notice": null,
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 543.69,
+      "w": 520.69,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 549.69,
+      "right": 821,
+      "w": 271.31,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 267,
+      "bottom": 311,
+      "left": 23,
+      "right": 285.66,
+      "w": 262.66,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 267,
+      "bottom": 311,
+      "left": 290.66,
+      "right": 592.72,
+      "w": 302.06,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 267,
+      "bottom": 311,
+      "left": 597.72,
+      "right": 820.98,
+      "w": 223.27,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "sortCtrls": [
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 543.69,
+      "w": 520.69,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 549.69,
+      "right": 821,
+      "w": 271.31,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 543.69,
+      "w": 520.69,
+      "h": 44
+     },
+     {
+      "t": "등급순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 549.69,
+      "right": 821,
+      "w": 271.31,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 543.69,
+      "w": 520.69,
+      "h": 44
+     },
+     {
+      "t": "강화순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 549.69,
+      "right": 821,
+      "w": 271.31,
+      "h": 44
+     }
+    ],
+    [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 543.69,
+      "w": 520.69,
+      "h": 44
+     },
+     {
+      "t": "이름순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 549.69,
+      "right": 821,
+      "w": 271.31,
+      "h": 44
+     }
+    ]
+   ],
+   "popup": {
+    "open": true,
+    "x": {
+     "w": 44,
+     "h": 44,
+     "color": "rgb(90, 61, 8)"
+    },
+    "text": "월광 갑옷 +8 · 신화 갑옷 · 월광 세트 비교 용금 갑옷 +3 ✕ 공격력 41 -7 방어력 600 -103 HP 2,426 -422 전투력 9,774 -1,686 잠재(강화 제외) 10,970 -7,568 강화 비용 32,000G · 정수 108 부가 옵션 없음 · 월광 세트 1/6 2세트: 공격 +60% · 4세트: 체력 +80%, 방어 +60% 강화 장착 분해 (+84)"
+   },
+   "popupClosed": true,
+   "battle": {
+    "modal": {
+     "top": 53.25,
+     "bottom": 322,
+     "left": 8,
+     "right": 836,
+     "w": 828,
+     "h": 268.75
+    },
+    "modalBodyPad": "1px 2px 0px",
+    "bag": {
+     "top": 57.25,
+     "bottom": 319,
+     "left": 13,
+     "right": 831,
+     "w": 818,
+     "h": 261.75
+    },
+    "bagBorder": "8px",
+    "head": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 23,
+     "right": 821,
+     "w": 798,
+     "h": 44
+    },
+    "close": {
+     "top": 65.25,
+     "bottom": 109.25,
+     "left": 769,
+     "right": 813,
+     "w": 44,
+     "h": 44
+    },
+    "wrap": {
+     "top": 159.25,
+     "bottom": 257,
+     "left": 23,
+     "right": 821,
+     "w": 798,
+     "h": 97.75
+    },
+    "cell": {
+     "top": 159.25,
+     "bottom": 239.25,
+     "left": 139.5,
+     "right": 191.5,
+     "w": 52,
+     "h": 80
+    },
+    "cells": 68,
+    "fullCells": 10,
+    "fullRows": 1,
+    "auto": {
+     "top": 260,
+     "bottom": 311,
+     "left": 23,
+     "right": 821,
+     "w": 798,
+     "h": 51
+    },
+    "bottomGap": 11,
+    "lvGap": 0.75,
+    "notice": {
+     "text": "전투 중 · 모든 메뉴 사용 가능",
+     "display": "none",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "ctrls": [
+     {
+      "t": "전체▾",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 23,
+      "right": 543.69,
+      "w": 520.69,
+      "h": 44
+     },
+     {
+      "t": "전투력순⇅",
+      "top": 112.25,
+      "bottom": 156.25,
+      "left": 549.69,
+      "right": 821,
+      "w": 271.31,
+      "h": 44
+     }
+    ],
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 267,
+      "bottom": 311,
+      "left": 23,
+      "right": 285.66,
+      "w": 262.66,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 267,
+      "bottom": 311,
+      "left": 290.66,
+      "right": 592.72,
+      "w": 302.06,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 267,
+      "bottom": 311,
+      "left": 597.72,
+      "right": 820.98,
+      "w": 223.27,
+      "h": 44
+     }
+    ],
+    "nameEllipsis": 0,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "errors": []
+  }
+ },
+ "fails": []
+}

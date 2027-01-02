@@ -1,0 +1,53 @@
+{
+ "fails": [],
+ "results": {
+  "bag scrollable 390": {
+   "ok": true,
+   "detail": "{'sh': 1431, 'ch': 612, 'cells': 64, 'overflowX': 0}"
+  },
+  "scroll preserved on select 390": {
+   "ok": true,
+   "detail": "{'before': 400, 'after': 400}"
+  },
+  "touch swipe scrolls 390": {
+   "ok": true,
+   "detail": "{'scrollTop': 323}"
+  },
+  "no pageerror 390": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "bag scrollable 360": {
+   "ok": true,
+   "detail": "{'sh': 1446, 'ch': 561, 'cells': 64, 'overflowX': 0}"
+  },
+  "scroll preserved on select 360": {
+   "ok": true,
+   "detail": "{'before': 400, 'after': 400}"
+  },
+  "touch swipe scrolls 360": {
+   "ok": true,
+   "detail": "{'scrollTop': 297}"
+  },
+  "no pageerror 360": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "bag scrollable 320": {
+   "ok": true,
+   "detail": "{'sh': 1440, 'ch': 391, 'cells': 64, 'overflowX': 0}"
+  },
+  "scroll preserved on select 320": {
+   "ok": true,
+   "detail": "{'before': 400, 'after': 400}"
+  },
+  "touch swipe scrolls 320": {
+   "ok": true,
+   "detail": "{'scrollTop': 213}"
+  },
+  "no pageerror 320": {
+   "ok": true,
+   "detail": "[]"
+  }
+ }
+}

@@ -1,0 +1,91 @@
+[
+ {
+  "seq": [
+   "snow"
+  ],
+  "delay_ms": 800,
+  "wait_ms": 1500,
+  "steps": [
+   [
+    "snow",
+    "ok"
+   ]
+  ],
+  "errors": 0,
+  "sample": []
+ },
+ {
+  "seq": [
+   "forest",
+   "snow"
+  ],
+  "delay_ms": 800,
+  "wait_ms": 1500,
+  "steps": [
+   [
+    "forest",
+    "ok"
+   ],
+   [
+    "snow",
+    "ok"
+   ]
+  ],
+  "errors": 0,
+  "sample": []
+ },
+ {
+  "seq": [
+   "forest",
+   "desert",
+   "snow"
+  ],
+  "delay_ms": 4000,
+  "wait_ms": 1500,
+  "steps": [
+   [
+    "forest",
+    "ok"
+   ],
+   [
+    "desert",
+    "ok"
+   ],
+   [
+    "snow",
+    "ERR Cannot read properties of null (reading 'sourceSize')"
+   ]
+  ],
+  "errors": 6,
+  "sample": [
+   "Cannot read properties of null (reading 'sourceSize')"
+  ]
+ },
+ {
+  "seq": [
+   "forest",
+   "desert",
+   "snow"
+  ],
+  "delay_ms": 800,
+  "wait_ms": 6000,
+  "steps": [
+   [
+    "forest",
+    "ok"
+   ],
+   [
+    "desert",
+    "ok"
+   ],
+   [
+    "snow",
+    "ERR Cannot read properties of null (reading 'sourceSize')"
+   ]
+  ],
+  "errors": 1,
+  "sample": [
+   "Cannot read properties of null (reading 'sourceSize')"
+  ]
+ }
+]

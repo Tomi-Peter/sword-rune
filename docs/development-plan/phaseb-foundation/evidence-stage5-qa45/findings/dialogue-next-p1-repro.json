@@ -1,0 +1,540 @@
+{
+ "generated_at": "2027-01-01T12:02:06+0900",
+ "method": "mobile Playwright context (is_mobile, has_touch), real touchscreen.tap at #dlgNext center vs DOM .click(); __game.scene.interact(ria)",
+ "runs": [
+  {
+   "label": "Stage 5 candidate stage5-a879fde4 @390x844",
+   "package": "/workspace/.local/sr-pr42-qa40/repo/phase1/qa/stage5-a879fde4",
+   "viewport": [
+    390,
+    844
+   ],
+   "before": {
+    "chain": [
+     "#dialogue",
+     "#shell",
+     "BODY.dialogue-on",
+     "HTML"
+    ],
+    "dialogueInsideShell": true,
+    "pointerEvents": {
+     "shell": "none",
+     "dialogue": "none",
+     "dlgNext": "none",
+     "modal": "auto"
+    },
+    "buttonRect": [
+     302,
+     408.3,
+     44,
+     44
+    ],
+    "dialogueRect": [
+     25,
+     314.7,
+     340,
+     152.59
+    ],
+    "buttonCenter": [
+     324,
+     430.3
+    ],
+    "topElementAtButtonCenter": "CANVAS.",
+    "topElementAtDialogueCenter": "CANVAS.",
+    "dialogueDisplay": "block",
+    "dialogueVisible": true,
+    "dialogueOpenFlag": true,
+    "name": "리아",
+    "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+    "buttonText": "다음",
+    "lineIndex": null
+   },
+   "after_real_touch_tap_on_button": {
+    "advanced": false,
+    "state": {
+     "chain": [
+      "#dialogue",
+      "#shell",
+      "BODY.dialogue-on",
+      "HTML"
+     ],
+     "dialogueInsideShell": true,
+     "pointerEvents": {
+      "shell": "none",
+      "dialogue": "none",
+      "dlgNext": "none",
+      "modal": "auto"
+     },
+     "buttonRect": [
+      302,
+      408.3,
+      44,
+      44
+     ],
+     "dialogueRect": [
+      25,
+      314.7,
+      340,
+      152.59
+     ],
+     "buttonCenter": [
+      324,
+      430.3
+     ],
+     "topElementAtButtonCenter": "CANVAS.",
+     "topElementAtDialogueCenter": "CANVAS.",
+     "dialogueDisplay": "block",
+     "dialogueVisible": true,
+     "dialogueOpenFlag": true,
+     "name": "리아",
+     "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+     "buttonText": "다음",
+     "lineIndex": null
+    }
+   },
+   "after_real_touch_tap_on_dialogue_panel": {
+    "advanced": false,
+    "state": {
+     "chain": [
+      "#dialogue",
+      "#shell",
+      "BODY.dialogue-on",
+      "HTML"
+     ],
+     "dialogueInsideShell": true,
+     "pointerEvents": {
+      "shell": "none",
+      "dialogue": "none",
+      "dlgNext": "none",
+      "modal": "auto"
+     },
+     "buttonRect": [
+      302,
+      408.3,
+      44,
+      44
+     ],
+     "dialogueRect": [
+      25,
+      314.7,
+      340,
+      152.59
+     ],
+     "buttonCenter": [
+      324,
+      430.3
+     ],
+     "topElementAtButtonCenter": "CANVAS.",
+     "topElementAtDialogueCenter": "CANVAS.",
+     "dialogueDisplay": "block",
+     "dialogueVisible": true,
+     "dialogueOpenFlag": true,
+     "name": "리아",
+     "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+     "buttonText": "다음",
+     "lineIndex": null
+    }
+   },
+   "after_dom_click_on_button": {
+    "advanced": true,
+    "state": {
+     "chain": [
+      "#dialogue",
+      "#shell",
+      "BODY.dialogue-on",
+      "HTML"
+     ],
+     "dialogueInsideShell": true,
+     "pointerEvents": {
+      "shell": "none",
+      "dialogue": "none",
+      "dlgNext": "none",
+      "modal": "auto"
+     },
+     "buttonRect": [
+      302,
+      408.3,
+      44,
+      44
+     ],
+     "dialogueRect": [
+      25,
+      314.7,
+      340,
+      152.59
+     ],
+     "buttonCenter": [
+      324,
+      430.3
+     ],
+     "topElementAtButtonCenter": "CANVAS.",
+     "topElementAtDialogueCenter": "CANVAS.",
+     "dialogueDisplay": "block",
+     "dialogueVisible": true,
+     "dialogueOpenFlag": true,
+     "name": "리아",
+     "text": "먼저 초원 몬스터 3마리를 처치해줘. 화면을 눌러 이동하고, 몬스터에게 다가가면 전투가 시작돼.",
+     "buttonText": "다음",
+     "lineIndex": null
+    }
+   },
+   "errors": []
+  },
+  {
+   "label": "Stage 5 candidate stage5-a879fde4 @360x730",
+   "package": "/workspace/.local/sr-pr42-qa40/repo/phase1/qa/stage5-a879fde4",
+   "viewport": [
+    360,
+    730
+   ],
+   "before": {
+    "chain": [
+     "#dialogue",
+     "#shell",
+     "BODY.dialogue-on",
+     "HTML"
+    ],
+    "dialogueInsideShell": true,
+    "pointerEvents": {
+     "shell": "none",
+     "dialogue": "none",
+     "dlgNext": "none",
+     "modal": "auto"
+    },
+    "buttonRect": [
+     281,
+     351.3,
+     44,
+     44
+    ],
+    "dialogueRect": [
+     16,
+     257.7,
+     328,
+     152.59
+    ],
+    "buttonCenter": [
+     303,
+     373.3
+    ],
+    "topElementAtButtonCenter": "CANVAS.",
+    "topElementAtDialogueCenter": "CANVAS.",
+    "dialogueDisplay": "block",
+    "dialogueVisible": true,
+    "dialogueOpenFlag": true,
+    "name": "리아",
+    "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+    "buttonText": "다음",
+    "lineIndex": null
+   },
+   "after_real_touch_tap_on_button": {
+    "advanced": false,
+    "state": {
+     "chain": [
+      "#dialogue",
+      "#shell",
+      "BODY.dialogue-on",
+      "HTML"
+     ],
+     "dialogueInsideShell": true,
+     "pointerEvents": {
+      "shell": "none",
+      "dialogue": "none",
+      "dlgNext": "none",
+      "modal": "auto"
+     },
+     "buttonRect": [
+      281,
+      351.3,
+      44,
+      44
+     ],
+     "dialogueRect": [
+      16,
+      257.7,
+      328,
+      152.59
+     ],
+     "buttonCenter": [
+      303,
+      373.3
+     ],
+     "topElementAtButtonCenter": "CANVAS.",
+     "topElementAtDialogueCenter": "CANVAS.",
+     "dialogueDisplay": "block",
+     "dialogueVisible": true,
+     "dialogueOpenFlag": true,
+     "name": "리아",
+     "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+     "buttonText": "다음",
+     "lineIndex": null
+    }
+   },
+   "after_real_touch_tap_on_dialogue_panel": {
+    "advanced": false,
+    "state": {
+     "chain": [
+      "#dialogue",
+      "#shell",
+      "BODY.dialogue-on",
+      "HTML"
+     ],
+     "dialogueInsideShell": true,
+     "pointerEvents": {
+      "shell": "none",
+      "dialogue": "none",
+      "dlgNext": "none",
+      "modal": "auto"
+     },
+     "buttonRect": [
+      281,
+      351.3,
+      44,
+      44
+     ],
+     "dialogueRect": [
+      16,
+      257.7,
+      328,
+      152.59
+     ],
+     "buttonCenter": [
+      303,
+      373.3
+     ],
+     "topElementAtButtonCenter": "CANVAS.",
+     "topElementAtDialogueCenter": "CANVAS.",
+     "dialogueDisplay": "block",
+     "dialogueVisible": true,
+     "dialogueOpenFlag": true,
+     "name": "리아",
+     "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+     "buttonText": "다음",
+     "lineIndex": null
+    }
+   },
+   "after_dom_click_on_button": {
+    "advanced": true,
+    "state": {
+     "chain": [
+      "#dialogue",
+      "#shell",
+      "BODY.dialogue-on",
+      "HTML"
+     ],
+     "dialogueInsideShell": true,
+     "pointerEvents": {
+      "shell": "none",
+      "dialogue": "none",
+      "dlgNext": "none",
+      "modal": "auto"
+     },
+     "buttonRect": [
+      281,
+      351.3,
+      44,
+      44
+     ],
+     "dialogueRect": [
+      16,
+      257.7,
+      328,
+      152.59
+     ],
+     "buttonCenter": [
+      303,
+      373.3
+     ],
+     "topElementAtButtonCenter": "CANVAS.",
+     "topElementAtDialogueCenter": "CANVAS.",
+     "dialogueDisplay": "block",
+     "dialogueVisible": true,
+     "dialogueOpenFlag": true,
+     "name": "리아",
+     "text": "먼저 초원 몬스터 3마리를 처치해줘. 화면을 눌러 이동하고, 몬스터에게 다가가면 전투가 시작돼.",
+     "buttonText": "다음",
+     "lineIndex": null
+    }
+   },
+   "errors": []
+  },
+  {
+   "label": "Stage 4 approved package stage4-8e45aefb @390x844",
+   "package": "/workspace/.local/sr-pr42-qa40/repo/phase1/qa/stage4-8e45aefb",
+   "viewport": [
+    390,
+    844
+   ],
+   "before": {
+    "chain": [
+     "#dialogue",
+     "#shell",
+     "BODY.dialogue-on",
+     "HTML"
+    ],
+    "dialogueInsideShell": true,
+    "pointerEvents": {
+     "shell": "none",
+     "dialogue": "none",
+     "dlgNext": "none",
+     "modal": "auto"
+    },
+    "buttonRect": [
+     302,
+     408.3,
+     44,
+     44
+    ],
+    "dialogueRect": [
+     25,
+     314.7,
+     340,
+     152.59
+    ],
+    "buttonCenter": [
+     324,
+     430.3
+    ],
+    "topElementAtButtonCenter": "SPAN.attReward",
+    "topElementAtDialogueCenter": "DIV.attCell.locked",
+    "dialogueDisplay": "block",
+    "dialogueVisible": true,
+    "dialogueOpenFlag": true,
+    "name": "리아",
+    "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+    "buttonText": "다음",
+    "lineIndex": null
+   },
+   "after_real_touch_tap_on_button": {
+    "advanced": false,
+    "state": {
+     "chain": [
+      "#dialogue",
+      "#shell",
+      "BODY.dialogue-on",
+      "HTML"
+     ],
+     "dialogueInsideShell": true,
+     "pointerEvents": {
+      "shell": "none",
+      "dialogue": "none",
+      "dlgNext": "none",
+      "modal": "auto"
+     },
+     "buttonRect": [
+      302,
+      408.3,
+      44,
+      44
+     ],
+     "dialogueRect": [
+      25,
+      314.7,
+      340,
+      152.59
+     ],
+     "buttonCenter": [
+      324,
+      430.3
+     ],
+     "topElementAtButtonCenter": "SPAN.attReward",
+     "topElementAtDialogueCenter": "DIV.attCell.locked",
+     "dialogueDisplay": "block",
+     "dialogueVisible": true,
+     "dialogueOpenFlag": true,
+     "name": "리아",
+     "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+     "buttonText": "다음",
+     "lineIndex": null
+    }
+   },
+   "after_real_touch_tap_on_dialogue_panel": {
+    "advanced": false,
+    "state": {
+     "chain": [
+      "#dialogue",
+      "#shell",
+      "BODY.dialogue-on",
+      "HTML"
+     ],
+     "dialogueInsideShell": true,
+     "pointerEvents": {
+      "shell": "none",
+      "dialogue": "none",
+      "dlgNext": "none",
+      "modal": "auto"
+     },
+     "buttonRect": [
+      302,
+      408.3,
+      44,
+      44
+     ],
+     "dialogueRect": [
+      25,
+      314.7,
+      340,
+      152.59
+     ],
+     "buttonCenter": [
+      324,
+      430.3
+     ],
+     "topElementAtButtonCenter": "SPAN.attReward",
+     "topElementAtDialogueCenter": "DIV.attCell.locked",
+     "dialogueDisplay": "block",
+     "dialogueVisible": true,
+     "dialogueOpenFlag": true,
+     "name": "리아",
+     "text": "토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.",
+     "buttonText": "다음",
+     "lineIndex": null
+    }
+   },
+   "after_dom_click_on_button": {
+    "advanced": true,
+    "state": {
+     "chain": [
+      "#dialogue",
+      "#shell",
+      "BODY.dialogue-on",
+      "HTML"
+     ],
+     "dialogueInsideShell": true,
+     "pointerEvents": {
+      "shell": "none",
+      "dialogue": "none",
+      "dlgNext": "none",
+      "modal": "auto"
+     },
+     "buttonRect": [
+      302,
+      408.3,
+      44,
+      44
+     ],
+     "dialogueRect": [
+      25,
+      314.7,
+      340,
+      152.59
+     ],
+     "buttonCenter": [
+      324,
+      430.3
+     ],
+     "topElementAtButtonCenter": "SPAN.attReward",
+     "topElementAtDialogueCenter": "DIV.attCell.locked",
+     "dialogueDisplay": "block",
+     "dialogueVisible": true,
+     "dialogueOpenFlag": true,
+     "name": "리아",
+     "text": "먼저 초원 몬스터 3마리를 처치해줘. 화면을 눌러 이동하고, 몬스터에게 다가가면 전투가 시작돼.",
+     "buttonText": "다음",
+     "lineIndex": null
+    }
+   },
+   "errors": []
+  }
+ ]
+}

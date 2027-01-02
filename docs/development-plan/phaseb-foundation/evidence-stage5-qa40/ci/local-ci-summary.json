@@ -1,0 +1,58 @@
+{
+ "node": "v22.24.0",
+ "npm": "10.9.9",
+ "package_lock_sha256": "ff3ca5250c756a41519d662aefc5e53799f13a279dabc1ab748ccc1561b117d3",
+ "workdir": "clean copy of 75c3b06f phase1 tree + .github/ci restore script + verified 159 original assets (assets-manifest sha match) + supabase/ (needed by endgame.test.ts)",
+ "steps": {
+  "asset_restore_noop": {
+   "cmd": "node ../.github/ci/restore-assets.mjs --fetch ..",
+   "exit": 0,
+   "output": "OK 159 originals already present, SHA-256 verified"
+  },
+  "npm_ci": {
+   "cmd": "npm ci",
+   "exit": 0,
+   "output": "added 79 packages, audited 80 packages"
+  },
+  "vitest": {
+   "cmd": "NODE_OPTIONS=--require /workspace/.local/localhost-fix.cjs npm test (vitest run)",
+   "exit": 0,
+   "result": "7 files, 117/117 passed",
+   "note": "raw `npm test` in this sandbox exits 1 with getaddrinfo ENOTFOUND localhost because /etc/hosts is absent and the container is not root; /workspace/.local/localhost-fix.cjs only maps dns.lookup('localhost') -> 127.0.0.1 (standard OS behavior). No repo file changed."
+  },
+  "tsc": {
+   "cmd": "npx tsc --noEmit",
+   "exit": 0,
+   "errors": 0
+  },
+  "vite_build_run1": {
+   "cmd": "npm run build",
+   "exit": 0,
+   "dist_files": 179
+  },
+  "vite_build_run2": {
+   "cmd": "npm run build",
+   "exit": 0,
+   "dist_files": 179,
+   "dist_sha_match_run1": true,
+   "distA_sha_file_sha256": "4fec799e01d0d7830b213c26ba65f5c4860ef3908140c59210c17bf1b28ff829",
+   "distB_sha_file_sha256": "4fec799e01d0d7830b213c26ba65f5c4860ef3908140c59210c17bf1b28ff829"
+  },
+  "fresh_build_vs_frozen_package": {
+   "index.html_sha_equal": true,
+   "index_html_sha256": "14dcb5afee2012d3e3431ea2a1d1428b83d99407664ced7ee8929cea04127b59",
+   "frozen_package_index_sha256": "14dcb5afee2012d3e3431ea2a1d1428b83d99407664ced7ee8929cea04127b59",
+   "main_js": "assets/index-BaT670i7.js"
+  },
+  "pr41_frozen_verifier_regression": {
+   "cmd": "verify_design_lock.py (0d2e9e1d...) + design-lock.stage4.json (5f436ea8...) vs phase1/qa/stage4-8e45aefb",
+   "exit": 0,
+   "verdict": "PASS",
+   "summary": {
+    "viewport_screen_pairs": 12,
+    "passed_pairs": 12,
+    "failed_checks": 0
+   }
+  }
+ }
+}

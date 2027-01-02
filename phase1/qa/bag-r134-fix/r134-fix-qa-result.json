@@ -1,0 +1,209 @@
+{
+ "fails": [],
+ "results": {
+  "320x568 HUD lv not covered": {
+   "ok": true,
+   "detail": "3.0625"
+  },
+  "320x568 bottom gap <=24": {
+   "ok": true,
+   "detail": "19"
+  },
+  "320x568 rows": {
+   "ok": true,
+   "detail": "3"
+  },
+  "320x568 buttons 44 + overflow0": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'top': 423, 'bottom': 467, 'left': 31, 'right': 113.65625, 'width': 82.65625, 'height': 44}, {'id': 'autoDecomposeBtn', 'top': 423, 'bottom': 467, 'left': 118.65625, 'right': 213.71875, 'width': 95.0625, 'height': 44}, {'id': 'setToggle', 'top': 423, 'bottom': 467, 'left': 218.71875, 'right': 288.984375, 'width': 70.265625, 'height': 44}]"
+  },
+  "320x568 popup X gold/dark/44/contrast": {
+   "ok": true,
+   "detail": "{'color': 'rgb(90, 61, 8)', 'bg': 'none', 'beforeBg': 'radial-gradient(circle at 35% 30%, rgb(255, 233, 168), rgb(233, 185, 73) 60%, rgb(217, 168, 62))', 'beforeBorder': 'rgb(201, 147, 43)', 'pos': 'relative', 'w': 44, 'h': 44, 'font': '15px', 'contrasts': [8.29781104919078, 5.461521517628176, 4.5689286066206805], 'worst': 4.5689286066206805, 'open': True, 'name': '월광 갑옷 +8 · 신화'}"
+  },
+  "320x568 popup X tap closes": {
+   "ok": true,
+   "detail": ""
+  },
+  "320x568 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "360x740 HUD lv not covered": {
+   "ok": true,
+   "detail": "1.90625"
+  },
+  "360x740 bottom gap <=24": {
+   "ok": true,
+   "detail": "19"
+  },
+  "360x740 rows": {
+   "ok": true,
+   "detail": "4"
+  },
+  "360x740 buttons 44 + overflow0": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'top': 595, 'bottom': 639, 'left': 31, 'right': 127, 'width': 96, 'height': 44}, {'id': 'autoDecomposeBtn', 'top': 595, 'bottom': 639, 'left': 132, 'right': 242.390625, 'width': 110.390625, 'height': 44}, {'id': 'setToggle', 'top': 595, 'bottom': 639, 'left': 247.390625, 'right': 329, 'width': 81.609375, 'height': 44}]"
+  },
+  "360x740 popup X gold/dark/44/contrast": {
+   "ok": true,
+   "detail": "{'color': 'rgb(90, 61, 8)', 'bg': 'none', 'beforeBg': 'radial-gradient(circle at 35% 30%, rgb(255, 233, 168), rgb(233, 185, 73) 60%, rgb(217, 168, 62))', 'beforeBorder': 'rgb(201, 147, 43)', 'pos': 'relative', 'w': 44, 'h': 44, 'font': '15px', 'contrasts': [8.29781104919078, 5.461521517628176, 4.5689286066206805], 'worst': 4.5689286066206805, 'open': True, 'name': '월광 갑옷 +8 · 신화'}"
+  },
+  "360x740 popup X tap closes": {
+   "ok": true,
+   "detail": ""
+  },
+  "360x740 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "390x720 HUD lv not covered": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "390x720 bottom gap <=24": {
+   "ok": true,
+   "detail": "19"
+  },
+  "390x720 rows": {
+   "ok": true,
+   "detail": "4"
+  },
+  "390x720 buttons 44 + overflow0": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'top': 575, 'bottom': 619, 'left': 31, 'right': 137, 'width': 106, 'height': 44}, {'id': 'autoDecomposeBtn', 'top': 575, 'bottom': 619, 'left': 142, 'right': 263.890625, 'width': 121.890625, 'height': 44}, {'id': 'setToggle', 'top': 575, 'bottom': 619, 'left': 268.890625, 'right': 359, 'width': 90.109375, 'height': 44}]"
+  },
+  "390x720 popup X gold/dark/44/contrast": {
+   "ok": true,
+   "detail": "{'color': 'rgb(90, 61, 8)', 'bg': 'none', 'beforeBg': 'radial-gradient(circle at 35% 30%, rgb(255, 233, 168), rgb(233, 185, 73) 60%, rgb(217, 168, 62))', 'beforeBorder': 'rgb(201, 147, 43)', 'pos': 'relative', 'w': 44, 'h': 44, 'font': '15px', 'contrasts': [8.29781104919078, 5.461521517628176, 4.5689286066206805], 'worst': 4.5689286066206805, 'open': True, 'name': '월광 갑옷 +8 · 신화'}"
+  },
+  "390x720 popup X tap closes": {
+   "ok": true,
+   "detail": ""
+  },
+  "390x720 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "390x844 HUD lv not covered": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "390x844 bottom gap <=24": {
+   "ok": true,
+   "detail": "19"
+  },
+  "390x844 rows": {
+   "ok": true,
+   "detail": "5"
+  },
+  "390x844 buttons 44 + overflow0": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'top': 699, 'bottom': 743, 'left': 31, 'right': 137, 'width': 106, 'height': 44}, {'id': 'autoDecomposeBtn', 'top': 699, 'bottom': 743, 'left': 142, 'right': 263.890625, 'width': 121.890625, 'height': 44}, {'id': 'setToggle', 'top': 699, 'bottom': 743, 'left': 268.890625, 'right': 359, 'width': 90.109375, 'height': 44}]"
+  },
+  "390x844 popup X gold/dark/44/contrast": {
+   "ok": true,
+   "detail": "{'color': 'rgb(90, 61, 8)', 'bg': 'none', 'beforeBg': 'radial-gradient(circle at 35% 30%, rgb(255, 233, 168), rgb(233, 185, 73) 60%, rgb(217, 168, 62))', 'beforeBorder': 'rgb(201, 147, 43)', 'pos': 'relative', 'w': 44, 'h': 44, 'font': '15px', 'contrasts': [8.29781104919078, 5.461521517628176, 4.5689286066206805], 'worst': 4.5689286066206805, 'open': True, 'name': '월광 갑옷 +8 · 신화'}"
+  },
+  "decompose confirm cancel no-change": {
+   "ok": true,
+   "detail": "({'n': 64, 'gold': 6361474}, {'n': 64, 'gold': 6361474, 'pop': True})"
+  },
+  "390x844 popup X tap closes": {
+   "ok": true,
+   "detail": ""
+  },
+  "390x844 battle notice rows>=4 + hud/bottom": {
+   "ok": true,
+   "detail": "{'modal': {'top': 52, 'bottom': 762, 'left': 8, 'right': 382, 'width': 374, 'height': 710}, 'lv': {'top': 31.25, 'bottom': 51.25, 'left': 70, 'right': 112, 'width': 42, 'height': 20}, 'profile': {'top': 6, 'bottom': 64, 'left': 6, 'right': 204, 'width': 198, 'height': 58}, 'hudGap': 0.75, 'auto': {'top': 692, 'bottom': 743, 'left': 31, 'right': 359, 'width': 328, 'height': 51}, 'bottomGap': 19, 'wrap': {'top': 195.515625, 'bottom': 689, 'left': 31, 'right': 359, 'width': 328, 'height': 493.484375}, 'fullRows': 5, 'fullCells': 25, 'cells': 68, 'notice': {'text': '전투 중 · 모든 메뉴 사용 가능', 'top': 69, 'bottom': 92.515625, 'left': 31, 'right': 359, 'width': 328, 'height': 23.515625}, 'modalBodyPad': '4px', 'bagBorder': '12px', 'overflowX': 0, 'broken': 0, 'btns': [{'id': 'autoEquipBtn', 'top': 699, 'bottom': 743, 'left': 31, 'right': 137, 'width': 106, 'height': 44}, {'id': 'autoDecomposeBtn', 'top': 699, 'bottom': 743, 'left': 142, 'right': 263.890625, 'width': 121.890625, 'height': 44}, {'id'"
+  },
+  "390x844 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "412x915 HUD lv not covered": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "412x915 bottom gap <=24": {
+   "ok": true,
+   "detail": "19"
+  },
+  "412x915 rows": {
+   "ok": true,
+   "detail": "5"
+  },
+  "412x915 buttons 44 + overflow0": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'top': 770, 'bottom': 814, 'left': 31, 'right': 144.328125, 'width': 113.328125, 'height': 44}, {'id': 'autoDecomposeBtn', 'top': 770, 'bottom': 814, 'left': 149.328125, 'right': 279.65625, 'width': 130.328125, 'height': 44}, {'id': 'setToggle', 'top': 770, 'bottom': 814, 'left': 284.65625, 'right': 380.984375, 'width': 96.328125, 'height': 44}]"
+  },
+  "412x915 popup X gold/dark/44/contrast": {
+   "ok": true,
+   "detail": "{'color': 'rgb(90, 61, 8)', 'bg': 'none', 'beforeBg': 'radial-gradient(circle at 35% 30%, rgb(255, 233, 168), rgb(233, 185, 73) 60%, rgb(217, 168, 62))', 'beforeBorder': 'rgb(201, 147, 43)', 'pos': 'relative', 'w': 44, 'h': 44, 'font': '15px', 'contrasts': [8.29781104919078, 5.461521517628176, 4.5689286066206805], 'worst': 4.5689286066206805, 'open': True, 'name': '월광 갑옷 +8 · 신화'}"
+  },
+  "412x915 popup X tap closes": {
+   "ok": true,
+   "detail": ""
+  },
+  "412x915 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "430x932 HUD lv not covered": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "430x932 bottom gap <=24": {
+   "ok": true,
+   "detail": "19"
+  },
+  "430x932 rows": {
+   "ok": true,
+   "detail": "5"
+  },
+  "430x932 buttons 44 + overflow0": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'top': 787, 'bottom': 831, 'left': 31, 'right': 150.328125, 'width': 119.328125, 'height': 44}, {'id': 'autoDecomposeBtn', 'top': 787, 'bottom': 831, 'left': 155.328125, 'right': 292.5625, 'width': 137.234375, 'height': 44}, {'id': 'setToggle', 'top': 787, 'bottom': 831, 'left': 297.5625, 'right': 399, 'width': 101.4375, 'height': 44}]"
+  },
+  "430x932 popup X gold/dark/44/contrast": {
+   "ok": true,
+   "detail": "{'color': 'rgb(90, 61, 8)', 'bg': 'none', 'beforeBg': 'radial-gradient(circle at 35% 30%, rgb(255, 233, 168), rgb(233, 185, 73) 60%, rgb(217, 168, 62))', 'beforeBorder': 'rgb(201, 147, 43)', 'pos': 'relative', 'w': 44, 'h': 44, 'font': '15px', 'contrasts': [8.29781104919078, 5.461521517628176, 4.5689286066206805], 'worst': 4.5689286066206805, 'open': True, 'name': '월광 갑옷 +8 · 신화'}"
+  },
+  "430x932 popup X tap closes": {
+   "ok": true,
+   "detail": ""
+  },
+  "430x932 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "844x390 HUD lv not covered": {
+   "ok": true,
+   "detail": "0.75"
+  },
+  "844x390 bottom gap <=24": {
+   "ok": true,
+   "detail": "19"
+  },
+  "844x390 rows": {
+   "ok": true,
+   "detail": "1"
+  },
+  "844x390 buttons 44 + overflow0": {
+   "ok": true,
+   "detail": "[{'id': 'autoEquipBtn', 'top': 259, 'bottom': 303, 'left': 31, 'right': 288.328125, 'width': 257.328125, 'height': 44}, {'id': 'autoDecomposeBtn', 'top': 259, 'bottom': 303, 'left': 293.328125, 'right': 589.265625, 'width': 295.9375, 'height': 44}, {'id': 'setToggle', 'top': 259, 'bottom': 303, 'left': 594.265625, 'right': 813, 'width': 218.734375, 'height': 44}]"
+  },
+  "844x390 popup X gold/dark/44/contrast": {
+   "ok": true,
+   "detail": "{'color': 'rgb(90, 61, 8)', 'bg': 'none', 'beforeBg': 'radial-gradient(circle at 35% 30%, rgb(255, 233, 168), rgb(233, 185, 73) 60%, rgb(217, 168, 62))', 'beforeBorder': 'rgb(201, 147, 43)', 'pos': 'relative', 'w': 44, 'h': 44, 'font': '15px', 'contrasts': [8.29781104919078, 5.461521517628176, 4.5689286066206805], 'worst': 4.5689286066206805, 'open': True, 'name': '월광 갑옷 +8 · 신화'}"
+  },
+  "844x390 popup X tap closes": {
+   "ok": true,
+   "detail": ""
+  },
+  "844x390 console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  }
+ }
+}

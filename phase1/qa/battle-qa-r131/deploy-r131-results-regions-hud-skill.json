@@ -1,0 +1,5234 @@
+{
+ "label": "deploy-r131",
+ "sections": [
+  "regions",
+  "hud",
+  "skill"
+ ],
+ "fails": [],
+ "results": {
+  "regions650": [
+   {
+    "id": "meadow",
+    "region": "meadow",
+    "key": "world-b-bg-meadow",
+    "expectedKey": "world-b-bg-meadow",
+    "tex": [
+     1024,
+     1536
+    ],
+    "crop": [
+     1024,
+     1536
+    ],
+    "disp": [
+     1560,
+     2340
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": false,
+    "loading": true,
+    "texExists": true
+   },
+   {
+    "id": "forest",
+    "region": "forest",
+    "key": "world-b-bg-forest",
+    "expectedKey": "world-b-bg-forest",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": true,
+    "loading": false,
+    "texExists": true
+   },
+   {
+    "id": "desert",
+    "region": "desert",
+    "key": "world-b-bg-desert",
+    "expectedKey": "world-b-bg-desert",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": true,
+    "loading": false,
+    "texExists": true
+   },
+   {
+    "id": "snow",
+    "region": "snow",
+    "key": "world-b-bg-snow",
+    "expectedKey": "world-b-bg-snow",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": true,
+    "loading": false,
+    "texExists": true
+   },
+   {
+    "id": "dungeon",
+    "region": "dungeon",
+    "key": "world-b-bg-dungeon",
+    "expectedKey": "world-b-bg-dungeon",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": true,
+    "loading": false,
+    "texExists": true
+   },
+   {
+    "id": "canyon",
+    "region": "canyon",
+    "key": "world-b-bg-canyon",
+    "expectedKey": "world-b-bg-canyon",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": true,
+    "loading": false,
+    "texExists": true
+   },
+   {
+    "id": "ruins",
+    "region": "ruins",
+    "key": "world-b-bg-ruins",
+    "expectedKey": "world-b-bg-ruins",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": false,
+    "loading": true,
+    "texExists": true
+   },
+   {
+    "id": "plateau",
+    "region": "plateau",
+    "key": "world-b-bg-plateau",
+    "expectedKey": "world-b-bg-plateau",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": false,
+    "loading": true,
+    "texExists": true
+   },
+   {
+    "id": "citadel",
+    "region": "citadel",
+    "key": "world-b-bg-citadel",
+    "expectedKey": "world-b-bg-citadel",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": true,
+    "loading": false,
+    "texExists": true
+   },
+   {
+    "id": "trench",
+    "region": "trench",
+    "key": "world-b-bg-trench",
+    "expectedKey": "world-b-bg-trench",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": false,
+    "loading": true,
+    "texExists": true
+   },
+   {
+    "id": "forge",
+    "region": "forge",
+    "key": "world-b-bg-forge",
+    "expectedKey": "world-b-bg-forge",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": true,
+    "loading": false,
+    "texExists": true
+   },
+   {
+    "id": "storm",
+    "region": "storm",
+    "key": "world-b-bg-storm",
+    "expectedKey": "world-b-bg-storm",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": false,
+    "loading": true,
+    "texExists": true
+   },
+   {
+    "id": "temple",
+    "region": "temple",
+    "key": "world-b-bg-temple",
+    "expectedKey": "world-b-bg-temple",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": false,
+    "loading": true,
+    "texExists": true
+   }
+  ],
+  "R07 bg meadow B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'meadow', 'region': 'meadow', 'key': 'world-b-bg-meadow', 'expectedKey': 'world-b-bg-meadow', 'tex': [1024, 1536], 'crop': [1024, 1536], 'disp': [1560, 2340], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg meadow uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'meadow', 'region': 'meadow', 'key': 'world-b-bg-meadow', 'expectedKey': 'world-b-bg-meadow', 'tex': [1024, 1536], 'crop': [1024, 1536], 'disp': [1560, 2340], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg forest B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'forest', 'region': 'forest', 'key': 'world-b-bg-forest', 'expectedKey': 'world-b-bg-forest', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg forest uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'forest', 'region': 'forest', 'key': 'world-b-bg-forest', 'expectedKey': 'world-b-bg-forest', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg desert B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'desert', 'region': 'desert', 'key': 'world-b-bg-desert', 'expectedKey': 'world-b-bg-desert', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg desert uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'desert', 'region': 'desert', 'key': 'world-b-bg-desert', 'expectedKey': 'world-b-bg-desert', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg snow B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'snow', 'region': 'snow', 'key': 'world-b-bg-snow', 'expectedKey': 'world-b-bg-snow', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg snow uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'snow', 'region': 'snow', 'key': 'world-b-bg-snow', 'expectedKey': 'world-b-bg-snow', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg dungeon B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'dungeon', 'region': 'dungeon', 'key': 'world-b-bg-dungeon', 'expectedKey': 'world-b-bg-dungeon', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg dungeon uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'dungeon', 'region': 'dungeon', 'key': 'world-b-bg-dungeon', 'expectedKey': 'world-b-bg-dungeon', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg canyon B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'canyon', 'region': 'canyon', 'key': 'world-b-bg-canyon', 'expectedKey': 'world-b-bg-canyon', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg canyon uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'canyon', 'region': 'canyon', 'key': 'world-b-bg-canyon', 'expectedKey': 'world-b-bg-canyon', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg ruins B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'ruins', 'region': 'ruins', 'key': 'world-b-bg-ruins', 'expectedKey': 'world-b-bg-ruins', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg ruins uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'ruins', 'region': 'ruins', 'key': 'world-b-bg-ruins', 'expectedKey': 'world-b-bg-ruins', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg plateau B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'plateau', 'region': 'plateau', 'key': 'world-b-bg-plateau', 'expectedKey': 'world-b-bg-plateau', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg plateau uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'plateau', 'region': 'plateau', 'key': 'world-b-bg-plateau', 'expectedKey': 'world-b-bg-plateau', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg citadel B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'citadel', 'region': 'citadel', 'key': 'world-b-bg-citadel', 'expectedKey': 'world-b-bg-citadel', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg citadel uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'citadel', 'region': 'citadel', 'key': 'world-b-bg-citadel', 'expectedKey': 'world-b-bg-citadel', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg trench B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'trench', 'region': 'trench', 'key': 'world-b-bg-trench', 'expectedKey': 'world-b-bg-trench', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg trench uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'trench', 'region': 'trench', 'key': 'world-b-bg-trench', 'expectedKey': 'world-b-bg-trench', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg forge B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'forge', 'region': 'forge', 'key': 'world-b-bg-forge', 'expectedKey': 'world-b-bg-forge', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg forge uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'forge', 'region': 'forge', 'key': 'world-b-bg-forge', 'expectedKey': 'world-b-bg-forge', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R07 bg storm B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'storm', 'region': 'storm', 'key': 'world-b-bg-storm', 'expectedKey': 'world-b-bg-storm', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg storm uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'storm', 'region': 'storm', 'key': 'world-b-bg-storm', 'expectedKey': 'world-b-bg-storm', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg temple B texture applied@650ms": {
+   "ok": true,
+   "detail": "{'id': 'temple', 'region': 'temple', 'key': 'world-b-bg-temple', 'expectedKey': 'world-b-bg-temple', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "R07 bg temple uniform crop scale": {
+   "ok": true,
+   "detail": "{'id': 'temple', 'region': 'temple', 'key': 'world-b-bg-temple', 'expectedKey': 'world-b-bg-temple', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': False, 'loading': True, 'texExists': True}"
+  },
+  "probe": {
+   "textures": 627,
+   "worldApplied": [
+    "storm"
+   ],
+   "worldLoading": [
+    "temple",
+    "forge"
+   ],
+   "heapMB": 441,
+   "groups": [
+    [
+     "enemy-b",
+     {
+      "n": 105,
+      "mp": 10
+     }
+    ],
+    [
+     "hero-knight",
+     {
+      "n": 44,
+      "mp": 7
+     }
+    ],
+    [
+     "comp-somi",
+     {
+      "n": 32,
+      "mp": 7
+     }
+    ],
+    [
+     "comp-ria",
+     {
+      "n": 32,
+      "mp": 5
+     }
+    ],
+    [
+     "comp-kai",
+     {
+      "n": 32,
+      "mp": 5
+     }
+    ],
+    [
+     "world-b",
+     {
+      "n": 14,
+      "mp": 3
+     }
+    ],
+    [
+     "npc-girl",
+     {
+      "n": 15,
+      "mp": 2
+     }
+    ],
+    [
+     "bg-field",
+     {
+      "n": 1,
+      "mp": 1
+     }
+    ],
+    [
+     "bg-canyon",
+     {
+      "n": 1,
+      "mp": 1
+     }
+    ],
+    [
+     "bg-ruins",
+     {
+      "n": 1,
+      "mp": 1
+     }
+    ],
+    [
+     "bg-plateau",
+     {
+      "n": 1,
+      "mp": 1
+     }
+    ],
+    [
+     "foe-star",
+     {
+      "n": 4,
+      "mp": 1
+     }
+    ],
+    [
+     "foe-desert",
+     {
+      "n": 5,
+      "mp": 1
+     }
+    ],
+    [
+     "foe-canyon",
+     {
+      "n": 4,
+      "mp": 1
+     }
+    ]
+   ]
+  },
+  "regionsEventual": [
+   {
+    "id": "meadow",
+    "region": "temple",
+    "key": "bg-field",
+    "expectedKey": "world-b-bg-meadow",
+    "tex": [
+     780,
+     1170
+    ],
+    "crop": [
+     780,
+     1170
+    ],
+    "disp": [
+     1560,
+     2340
+    ],
+    "scaleX": 2,
+    "scaleY": 2,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "forest",
+    "region": "temple",
+    "key": "bg-forest",
+    "expectedKey": "world-b-bg-forest",
+    "tex": [
+     780,
+     586
+    ],
+    "crop": [
+     780,
+     585
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 2,
+    "scaleY": 2,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "desert",
+    "region": "temple",
+    "key": "bg-desert",
+    "expectedKey": "world-b-bg-desert",
+    "tex": [
+     780,
+     586
+    ],
+    "crop": [
+     780,
+     585
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 2,
+    "scaleY": 2,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "snow",
+    "region": "temple",
+    "key": "bg-snow",
+    "expectedKey": "world-b-bg-snow",
+    "tex": [
+     780,
+     586
+    ],
+    "crop": [
+     780,
+     585
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 2,
+    "scaleY": 2,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "dungeon",
+    "region": "temple",
+    "key": "bg-dungeon",
+    "expectedKey": "world-b-bg-dungeon",
+    "tex": [
+     780,
+     586
+    ],
+    "crop": [
+     780,
+     585
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 2,
+    "scaleY": 2,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "canyon",
+    "region": "temple",
+    "key": "bg-canyon",
+    "expectedKey": "world-b-bg-canyon",
+    "tex": [
+     936,
+     702
+    ],
+    "crop": [
+     936,
+     702
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.667,
+    "scaleY": 1.667,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "ruins",
+    "region": "temple",
+    "key": "bg-ruins",
+    "expectedKey": "world-b-bg-ruins",
+    "tex": [
+     936,
+     702
+    ],
+    "crop": [
+     936,
+     702
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.667,
+    "scaleY": 1.667,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "plateau",
+    "region": "temple",
+    "key": "bg-plateau",
+    "expectedKey": "world-b-bg-plateau",
+    "tex": [
+     936,
+     702
+    ],
+    "crop": [
+     936,
+     702
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.667,
+    "scaleY": 1.667,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "citadel",
+    "region": "temple",
+    "key": "bg-citadel",
+    "expectedKey": "world-b-bg-citadel",
+    "tex": [
+     1200,
+     491
+    ],
+    "crop": [
+     655,
+     491
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 2.382,
+    "scaleY": 2.383,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "trench",
+    "region": "temple",
+    "key": "bg-trench",
+    "expectedKey": "world-b-bg-trench",
+    "tex": [
+     1200,
+     493
+    ],
+    "crop": [
+     657,
+     493
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 2.374,
+    "scaleY": 2.373,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "forge",
+    "region": "temple",
+    "key": "bg-forge",
+    "expectedKey": "world-b-bg-forge",
+    "tex": [
+     1200,
+     491
+    ],
+    "crop": [
+     655,
+     491
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 2.382,
+    "scaleY": 2.383,
+    "applied": false,
+    "loading": false,
+    "texExists": false
+   },
+   {
+    "id": "storm",
+    "region": "temple",
+    "key": "world-b-bg-storm",
+    "expectedKey": "world-b-bg-storm",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": true,
+    "loading": false,
+    "texExists": true
+   },
+   {
+    "id": "temple",
+    "region": "temple",
+    "key": "world-b-bg-temple",
+    "expectedKey": "world-b-bg-temple",
+    "tex": [
+     1024,
+     768
+    ],
+    "crop": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "scaleX": 1.523,
+    "scaleY": 1.523,
+    "applied": true,
+    "loading": false,
+    "texExists": true
+   }
+  ],
+  "R07 bg temple eventual B texture+applied": {
+   "ok": true,
+   "detail": "{'id': 'temple', 'region': 'temple', 'key': 'world-b-bg-temple', 'expectedKey': 'world-b-bg-temple', 'tex': [1024, 768], 'crop': [1024, 768], 'disp': [1560, 1170], 'scaleX': 1.523, 'scaleY': 1.523, 'applied': True, 'loading': False, 'texExists': True}"
+  },
+  "R01 HUD 320x568 swordsman stage0 검사": {
+   "ok": true,
+   "detail": "text='토미 · 검사' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 swordsman stage1 듀얼리스트": {
+   "ok": true,
+   "detail": "text='토미 · 듀얼리스트' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 swordsman stage2 룬 블레이드마스터": {
+   "ok": true,
+   "detail": "text='토미 · 룬 블레이드마스터' scrollW=103 clientW=103 font=10px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 mage stage0 마법사": {
+   "ok": true,
+   "detail": "text='토미 · 마법사' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 mage stage1 아크메이지": {
+   "ok": true,
+   "detail": "text='토미 · 아크메이지' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 mage stage2 새벽의 대현자": {
+   "ok": true,
+   "detail": "text='토미 · 새벽의 대현자' scrollW=103 clientW=103 font=12.5px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 guardian stage0 수호자": {
+   "ok": true,
+   "detail": "text='토미 · 수호자' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 guardian stage1 팔라딘": {
+   "ok": true,
+   "detail": "text='토미 · 팔라딘' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 guardian stage2 등대 성기사단장": {
+   "ok": true,
+   "detail": "text='토미 · 등대 성기사단장' scrollW=103 clientW=103 font=11px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 archer stage0 궁수": {
+   "ok": true,
+   "detail": "text='토미 · 궁수' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 archer stage1 레인저": {
+   "ok": true,
+   "detail": "text='토미 · 레인저' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 320x568 archer stage2 바람의 명사수": {
+   "ok": true,
+   "detail": "text='토미 · 바람의 명사수' scrollW=103 clientW=103 font=12.5px profileRight=170 goldX=178 overflow=0"
+  },
+  "R01 HUD 360x740 swordsman stage0 검사": {
+   "ok": true,
+   "detail": "text='토미 · 검사' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 swordsman stage1 듀얼리스트": {
+   "ok": true,
+   "detail": "text='토미 · 듀얼리스트' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 swordsman stage2 룬 블레이드마스터": {
+   "ok": true,
+   "detail": "text='토미 · 룬 블레이드마스터' scrollW=122 clientW=122 font=12px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 mage stage0 마법사": {
+   "ok": true,
+   "detail": "text='토미 · 마법사' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 mage stage1 아크메이지": {
+   "ok": true,
+   "detail": "text='토미 · 아크메이지' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 mage stage2 새벽의 대현자": {
+   "ok": true,
+   "detail": "text='토미 · 새벽의 대현자' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 guardian stage0 수호자": {
+   "ok": true,
+   "detail": "text='토미 · 수호자' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 guardian stage1 팔라딘": {
+   "ok": true,
+   "detail": "text='토미 · 팔라딘' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 guardian stage2 등대 성기사단장": {
+   "ok": true,
+   "detail": "text='토미 · 등대 성기사단장' scrollW=122 clientW=122 font=13px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 archer stage0 궁수": {
+   "ok": true,
+   "detail": "text='토미 · 궁수' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 archer stage1 레인저": {
+   "ok": true,
+   "detail": "text='토미 · 레인저' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 360x740 archer stage2 바람의 명사수": {
+   "ok": true,
+   "detail": "text='토미 · 바람의 명사수' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0"
+  },
+  "R01 HUD 390x844 swordsman stage0 검사": {
+   "ok": true,
+   "detail": "text='토미 · 검사' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 swordsman stage1 듀얼리스트": {
+   "ok": true,
+   "detail": "text='토미 · 듀얼리스트' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 swordsman stage2 룬 블레이드마스터": {
+   "ok": true,
+   "detail": "text='토미 · 룬 블레이드마스터' scrollW=126 clientW=126 font=12.5px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 mage stage0 마법사": {
+   "ok": true,
+   "detail": "text='토미 · 마법사' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 mage stage1 아크메이지": {
+   "ok": true,
+   "detail": "text='토미 · 아크메이지' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 mage stage2 새벽의 대현자": {
+   "ok": true,
+   "detail": "text='토미 · 새벽의 대현자' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 guardian stage0 수호자": {
+   "ok": true,
+   "detail": "text='토미 · 수호자' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 guardian stage1 팔라딘": {
+   "ok": true,
+   "detail": "text='토미 · 팔라딘' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 guardian stage2 등대 성기사단장": {
+   "ok": true,
+   "detail": "text='토미 · 등대 성기사단장' scrollW=126 clientW=126 font=13.5px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 archer stage0 궁수": {
+   "ok": true,
+   "detail": "text='토미 · 궁수' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 archer stage1 레인저": {
+   "ok": true,
+   "detail": "text='토미 · 레인저' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 390x844 archer stage2 바람의 명사수": {
+   "ok": true,
+   "detail": "text='토미 · 바람의 명사수' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0"
+  },
+  "R01 HUD 430x932 swordsman stage0 검사": {
+   "ok": true,
+   "detail": "text='토미 · 검사' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 swordsman stage1 듀얼리스트": {
+   "ok": true,
+   "detail": "text='토미 · 듀얼리스트' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 swordsman stage2 룬 블레이드마스터": {
+   "ok": true,
+   "detail": "text='토미 · 룬 블레이드마스터' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 mage stage0 마법사": {
+   "ok": true,
+   "detail": "text='토미 · 마법사' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 mage stage1 아크메이지": {
+   "ok": true,
+   "detail": "text='토미 · 아크메이지' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 mage stage2 새벽의 대현자": {
+   "ok": true,
+   "detail": "text='토미 · 새벽의 대현자' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 guardian stage0 수호자": {
+   "ok": true,
+   "detail": "text='토미 · 수호자' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 guardian stage1 팔라딘": {
+   "ok": true,
+   "detail": "text='토미 · 팔라딘' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 guardian stage2 등대 성기사단장": {
+   "ok": true,
+   "detail": "text='토미 · 등대 성기사단장' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 archer stage0 궁수": {
+   "ok": true,
+   "detail": "text='토미 · 궁수' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 archer stage1 레인저": {
+   "ok": true,
+   "detail": "text='토미 · 레인저' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 430x932 archer stage2 바람의 명사수": {
+   "ok": true,
+   "detail": "text='토미 · 바람의 명사수' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0"
+  },
+  "R01 HUD 844x390 swordsman stage0 검사": {
+   "ok": true,
+   "detail": "text='토미 · 검사' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 swordsman stage1 듀얼리스트": {
+   "ok": true,
+   "detail": "text='토미 · 듀얼리스트' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 swordsman stage2 룬 블레이드마스터": {
+   "ok": true,
+   "detail": "text='토미 · 룬 블레이드마스터' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 mage stage0 마법사": {
+   "ok": true,
+   "detail": "text='토미 · 마법사' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 mage stage1 아크메이지": {
+   "ok": true,
+   "detail": "text='토미 · 아크메이지' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 mage stage2 새벽의 대현자": {
+   "ok": true,
+   "detail": "text='토미 · 새벽의 대현자' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 guardian stage0 수호자": {
+   "ok": true,
+   "detail": "text='토미 · 수호자' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 guardian stage1 팔라딘": {
+   "ok": true,
+   "detail": "text='토미 · 팔라딘' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 guardian stage2 등대 성기사단장": {
+   "ok": true,
+   "detail": "text='토미 · 등대 성기사단장' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 archer stage0 궁수": {
+   "ok": true,
+   "detail": "text='토미 · 궁수' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 archer stage1 레인저": {
+   "ok": true,
+   "detail": "text='토미 · 레인저' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "R01 HUD 844x390 archer stage2 바람의 명사수": {
+   "ok": true,
+   "detail": "text='토미 · 바람의 명사수' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0"
+  },
+  "hudRows": [
+   {
+    "classId": "swordsman",
+    "stage": 0,
+    "className": "검사",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 14.9375,
+     "right": 164,
+     "bottom": 25.9375,
+     "text": "토미 · 검사",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 15,
+     "clientH": 15
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 검사\nLv.124\n전투력 132,815",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 검사\nLv.124\n전투력 132,815",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "13px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 검사"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 1,
+    "className": "듀얼리스트",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 14.9375,
+     "right": 164,
+     "bottom": 25.9375,
+     "text": "토미 · 듀얼리스트",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 15,
+     "clientH": 15
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 듀얼리스트\nLv.124\n전투력 152,628",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 듀얼리스트\nLv.124\n전투력 152,628",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "13px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 듀얼리스트"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 2,
+    "className": "룬 블레이드마스터",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 11.5,
+     "right": 164,
+     "bottom": 22.5,
+     "text": "토미 · 룬 블레이드마스터",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 12,
+     "clientH": 12
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 룬 블레이드마스터\nLv.124\n전투력 179,943",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 룬 블레이드마스터\nLv.124\n전투력 179,943",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "10px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 룬 블레이드마스터"
+   },
+   {
+    "classId": "mage",
+    "stage": 0,
+    "className": "마법사",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 14.9375,
+     "right": 164,
+     "bottom": 25.9375,
+     "text": "토미 · 마법사",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 15,
+     "clientH": 15
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 마법사\nLv.124\n전투력 131,578",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 마법사\nLv.124\n전투력 131,578",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "13px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 마법사"
+   },
+   {
+    "classId": "mage",
+    "stage": 1,
+    "className": "아크메이지",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 14.9375,
+     "right": 164,
+     "bottom": 25.9375,
+     "text": "토미 · 아크메이지",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 15,
+     "clientH": 15
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 아크메이지\nLv.124\n전투력 151,190",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 아크메이지\nLv.124\n전투력 151,190",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "13px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 아크메이지"
+   },
+   {
+    "classId": "mage",
+    "stage": 2,
+    "className": "새벽의 대현자",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 14.375,
+     "right": 164,
+     "bottom": 25.375,
+     "text": "토미 · 새벽의 대현자",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 14,
+     "clientH": 14
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 새벽의 대현자\nLv.124\n전투력 178,264",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 새벽의 대현자\nLv.124\n전투력 178,264",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "12.5px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 새벽의 대현자"
+   },
+   {
+    "classId": "guardian",
+    "stage": 0,
+    "className": "수호자",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 14.9375,
+     "right": 164,
+     "bottom": 25.9375,
+     "text": "토미 · 수호자",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 15,
+     "clientH": 15
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 수호자\nLv.124\n전투력 135,424",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 수호자\nLv.124\n전투력 135,424",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "13px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 수호자"
+   },
+   {
+    "classId": "guardian",
+    "stage": 1,
+    "className": "팔라딘",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 14.9375,
+     "right": 164,
+     "bottom": 25.9375,
+     "text": "토미 · 팔라딘",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 15,
+     "clientH": 15
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 팔라딘\nLv.124\n전투력 155,628",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 팔라딘\nLv.124\n전투력 155,628",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "13px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 팔라딘"
+   },
+   {
+    "classId": "guardian",
+    "stage": 2,
+    "className": "등대 성기사단장",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 12.640625,
+     "right": 164,
+     "bottom": 23.640625,
+     "text": "토미 · 등대 성기사단장",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 13,
+     "clientH": 13
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 등대 성기사단장\nLv.124\n전투력 183,493",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 등대 성기사단장\nLv.124\n전투력 183,493",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "11px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 등대 성기사단장"
+   },
+   {
+    "classId": "archer",
+    "stage": 0,
+    "className": "궁수",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 14.9375,
+     "right": 164,
+     "bottom": 25.9375,
+     "text": "토미 · 궁수",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 15,
+     "clientH": 15
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 궁수\nLv.124\n전투력 131,285",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 궁수\nLv.124\n전투력 131,285",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "13px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 궁수"
+   },
+   {
+    "classId": "archer",
+    "stage": 1,
+    "className": "레인저",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 14.9375,
+     "right": 164,
+     "bottom": 25.9375,
+     "text": "토미 · 레인저",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 15,
+     "clientH": 15
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 레인저\nLv.124\n전투력 150,858",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 레인저\nLv.124\n전투력 150,858",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "13px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 레인저"
+   },
+   {
+    "classId": "archer",
+    "stage": 2,
+    "className": "바람의 명사수",
+    "heroName": {
+     "x": 61,
+     "y": 11,
+     "w": 103,
+     "h": 14.375,
+     "right": 164,
+     "bottom": 25.375,
+     "text": "토미 · 바람의 명사수",
+     "scrollW": 103,
+     "clientW": 103,
+     "scrollH": 14,
+     "clientH": 14
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 164,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 바람의 명사수\nLv.124\n전투력 177,853",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 124,
+     "h": 54,
+     "right": 170,
+     "bottom": 60,
+     "text": "토미 · 바람의 명사수\nLv.124\n전투력 177,853",
+     "scrollW": 124,
+     "clientW": 124,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 178.3125,
+     "y": 6,
+     "w": 135.6875,
+     "h": 35,
+     "right": 314,
+     "bottom": 41,
+     "text": "9,876,543\n123,456",
+     "scrollW": 136,
+     "clientW": 136,
+     "scrollH": 35,
+     "clientH": 35
+    },
+    "fontSize": "12.5px",
+    "overflow": 0,
+    "iw": 320,
+    "ih": 568,
+    "vp": "320x568",
+    "expected": "토미 · 바람의 명사수"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 0,
+    "className": "검사",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 16.09375,
+     "right": 186,
+     "bottom": 27.09375,
+     "text": "토미 · 검사",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 검사\nLv.124\n전투력 132,815",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 검사\nLv.124\n전투력 132,815",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "14px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 검사"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 1,
+    "className": "듀얼리스트",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 16.09375,
+     "right": 186,
+     "bottom": 27.09375,
+     "text": "토미 · 듀얼리스트",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 듀얼리스트\nLv.124\n전투력 152,628",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 듀얼리스트\nLv.124\n전투력 152,628",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "14px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 듀얼리스트"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 2,
+    "className": "룬 블레이드마스터",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 13.796875,
+     "right": 186,
+     "bottom": 24.796875,
+     "text": "토미 · 룬 블레이드마스터",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 14,
+     "clientH": 14
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 룬 블레이드마스터\nLv.124\n전투력 179,943",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 룬 블레이드마스터\nLv.124\n전투력 179,943",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "12px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 룬 블레이드마스터"
+   },
+   {
+    "classId": "mage",
+    "stage": 0,
+    "className": "마법사",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 16.09375,
+     "right": 186,
+     "bottom": 27.09375,
+     "text": "토미 · 마법사",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 마법사\nLv.124\n전투력 131,578",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 마법사\nLv.124\n전투력 131,578",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "14px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 마법사"
+   },
+   {
+    "classId": "mage",
+    "stage": 1,
+    "className": "아크메이지",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 16.09375,
+     "right": 186,
+     "bottom": 27.09375,
+     "text": "토미 · 아크메이지",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 아크메이지\nLv.124\n전투력 151,190",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 아크메이지\nLv.124\n전투력 151,190",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "14px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 아크메이지"
+   },
+   {
+    "classId": "mage",
+    "stage": 2,
+    "className": "새벽의 대현자",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 16.09375,
+     "right": 186,
+     "bottom": 27.09375,
+     "text": "토미 · 새벽의 대현자",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 새벽의 대현자\nLv.124\n전투력 178,264",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 새벽의 대현자\nLv.124\n전투력 178,264",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "14px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 새벽의 대현자"
+   },
+   {
+    "classId": "guardian",
+    "stage": 0,
+    "className": "수호자",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 16.09375,
+     "right": 186,
+     "bottom": 27.09375,
+     "text": "토미 · 수호자",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 수호자\nLv.124\n전투력 135,424",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 수호자\nLv.124\n전투력 135,424",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "14px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 수호자"
+   },
+   {
+    "classId": "guardian",
+    "stage": 1,
+    "className": "팔라딘",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 16.09375,
+     "right": 186,
+     "bottom": 27.09375,
+     "text": "토미 · 팔라딘",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 팔라딘\nLv.124\n전투력 155,628",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 팔라딘\nLv.124\n전투력 155,628",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "14px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 팔라딘"
+   },
+   {
+    "classId": "guardian",
+    "stage": 2,
+    "className": "등대 성기사단장",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 14.9375,
+     "right": 186,
+     "bottom": 25.9375,
+     "text": "토미 · 등대 성기사단장",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 15,
+     "clientH": 15
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 등대 성기사단장\nLv.124\n전투력 183,493",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 등대 성기사단장\nLv.124\n전투력 183,493",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "13px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 등대 성기사단장"
+   },
+   {
+    "classId": "archer",
+    "stage": 0,
+    "className": "궁수",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 16.09375,
+     "right": 186,
+     "bottom": 27.09375,
+     "text": "토미 · 궁수",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 궁수\nLv.124\n전투력 131,285",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 궁수\nLv.124\n전투력 131,285",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "14px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 궁수"
+   },
+   {
+    "classId": "archer",
+    "stage": 1,
+    "className": "레인저",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 16.09375,
+     "right": 186,
+     "bottom": 27.09375,
+     "text": "토미 · 레인저",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 레인저\nLv.124\n전투력 150,858",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 레인저\nLv.124\n전투력 150,858",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "14px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 레인저"
+   },
+   {
+    "classId": "archer",
+    "stage": 2,
+    "className": "바람의 명사수",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 122,
+     "h": 16.09375,
+     "right": 186,
+     "bottom": 27.09375,
+     "text": "토미 · 바람의 명사수",
+     "scrollW": 122,
+     "clientW": 122,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 188,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 바람의 명사수\nLv.124\n전투력 177,853",
+     "scrollW": 188,
+     "clientW": 188,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 148,
+     "h": 54,
+     "right": 194,
+     "bottom": 60,
+     "text": "토미 · 바람의 명사수\nLv.124\n전투력 177,853",
+     "scrollW": 148,
+     "clientW": 148,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 201.25,
+     "y": 6,
+     "w": 152.75,
+     "h": 37,
+     "right": 354,
+     "bottom": 43,
+     "text": "9,876,543\n123,456",
+     "scrollW": 153,
+     "clientW": 153,
+     "scrollH": 37,
+     "clientH": 37
+    },
+    "fontSize": "14px",
+    "overflow": 0,
+    "iw": 360,
+    "ih": 740,
+    "vp": "360x740",
+    "expected": "토미 · 바람의 명사수"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 0,
+    "className": "검사",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 17.25,
+     "right": 196,
+     "bottom": 28.25,
+     "text": "토미 · 검사",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 검사\nLv.124\n전투력 132,815",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 검사\nLv.124\n전투력 132,815",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 검사"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 1,
+    "className": "듀얼리스트",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 17.25,
+     "right": 196,
+     "bottom": 28.25,
+     "text": "토미 · 듀얼리스트",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 듀얼리스트\nLv.124\n전투력 152,628",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 듀얼리스트\nLv.124\n전투력 152,628",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 듀얼리스트"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 2,
+    "className": "룬 블레이드마스터",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 14.375,
+     "right": 196,
+     "bottom": 25.375,
+     "text": "토미 · 룬 블레이드마스터",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 14,
+     "clientH": 14
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 룬 블레이드마스터\nLv.124\n전투력 179,943",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 룬 블레이드마스터\nLv.124\n전투력 179,943",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "12.5px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 룬 블레이드마스터"
+   },
+   {
+    "classId": "mage",
+    "stage": 0,
+    "className": "마법사",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 17.25,
+     "right": 196,
+     "bottom": 28.25,
+     "text": "토미 · 마법사",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 마법사\nLv.124\n전투력 131,578",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 마법사\nLv.124\n전투력 131,578",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 마법사"
+   },
+   {
+    "classId": "mage",
+    "stage": 1,
+    "className": "아크메이지",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 17.25,
+     "right": 196,
+     "bottom": 28.25,
+     "text": "토미 · 아크메이지",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 아크메이지\nLv.124\n전투력 151,190",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 아크메이지\nLv.124\n전투력 151,190",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 아크메이지"
+   },
+   {
+    "classId": "mage",
+    "stage": 2,
+    "className": "새벽의 대현자",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 17.25,
+     "right": 196,
+     "bottom": 28.25,
+     "text": "토미 · 새벽의 대현자",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 새벽의 대현자\nLv.124\n전투력 178,264",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 새벽의 대현자\nLv.124\n전투력 178,264",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 새벽의 대현자"
+   },
+   {
+    "classId": "guardian",
+    "stage": 0,
+    "className": "수호자",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 17.25,
+     "right": 196,
+     "bottom": 28.25,
+     "text": "토미 · 수호자",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 수호자\nLv.124\n전투력 135,424",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 수호자\nLv.124\n전투력 135,424",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 수호자"
+   },
+   {
+    "classId": "guardian",
+    "stage": 1,
+    "className": "팔라딘",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 17.25,
+     "right": 196,
+     "bottom": 28.25,
+     "text": "토미 · 팔라딘",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 팔라딘\nLv.124\n전투력 155,628",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 팔라딘\nLv.124\n전투력 155,628",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 팔라딘"
+   },
+   {
+    "classId": "guardian",
+    "stage": 2,
+    "className": "등대 성기사단장",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 15.515625,
+     "right": 196,
+     "bottom": 26.515625,
+     "text": "토미 · 등대 성기사단장",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 16,
+     "clientH": 16
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 등대 성기사단장\nLv.124\n전투력 183,493",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 등대 성기사단장\nLv.124\n전투력 183,493",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "13.5px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 등대 성기사단장"
+   },
+   {
+    "classId": "archer",
+    "stage": 0,
+    "className": "궁수",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 17.25,
+     "right": 196,
+     "bottom": 28.25,
+     "text": "토미 · 궁수",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 궁수\nLv.124\n전투력 131,285",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 궁수\nLv.124\n전투력 131,285",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 궁수"
+   },
+   {
+    "classId": "archer",
+    "stage": 1,
+    "className": "레인저",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 17.25,
+     "right": 196,
+     "bottom": 28.25,
+     "text": "토미 · 레인저",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 레인저\nLv.124\n전투력 150,858",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 레인저\nLv.124\n전투력 150,858",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 레인저"
+   },
+   {
+    "classId": "archer",
+    "stage": 2,
+    "className": "바람의 명사수",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 126,
+     "h": 17.25,
+     "right": 196,
+     "bottom": 28.25,
+     "text": "토미 · 바람의 명사수",
+     "scrollW": 126,
+     "clientW": 126,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 198,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 바람의 명사수\nLv.124\n전투력 177,853",
+     "scrollW": 198,
+     "clientW": 198,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 152,
+     "h": 58,
+     "right": 204,
+     "bottom": 64,
+     "text": "토미 · 바람의 명사수\nLv.124\n전투력 177,853",
+     "scrollW": 152,
+     "clientW": 152,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 216.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 384,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 390,
+    "ih": 844,
+    "vp": "390x844",
+    "expected": "토미 · 바람의 명사수"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 0,
+    "className": "검사",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 검사",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 검사\nLv.124\n전투력 132,815",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 검사\nLv.124\n전투력 132,815",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 검사"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 1,
+    "className": "듀얼리스트",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 듀얼리스트",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 듀얼리스트\nLv.124\n전투력 152,628",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 듀얼리스트\nLv.124\n전투력 152,628",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 듀얼리스트"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 2,
+    "className": "룬 블레이드마스터",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 룬 블레이드마스터",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 룬 블레이드마스터\nLv.124\n전투력 179,943",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 룬 블레이드마스터\nLv.124\n전투력 179,943",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 룬 블레이드마스터"
+   },
+   {
+    "classId": "mage",
+    "stage": 0,
+    "className": "마법사",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 마법사",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 마법사\nLv.124\n전투력 131,578",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 마법사\nLv.124\n전투력 131,578",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 마법사"
+   },
+   {
+    "classId": "mage",
+    "stage": 1,
+    "className": "아크메이지",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 아크메이지",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 아크메이지\nLv.124\n전투력 151,190",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 아크메이지\nLv.124\n전투력 151,190",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 아크메이지"
+   },
+   {
+    "classId": "mage",
+    "stage": 2,
+    "className": "새벽의 대현자",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 새벽의 대현자",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 새벽의 대현자\nLv.124\n전투력 178,264",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 새벽의 대현자\nLv.124\n전투력 178,264",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 새벽의 대현자"
+   },
+   {
+    "classId": "guardian",
+    "stage": 0,
+    "className": "수호자",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 수호자",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 수호자\nLv.124\n전투력 135,424",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 수호자\nLv.124\n전투력 135,424",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 수호자"
+   },
+   {
+    "classId": "guardian",
+    "stage": 1,
+    "className": "팔라딘",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 팔라딘",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 팔라딘\nLv.124\n전투력 155,628",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 팔라딘\nLv.124\n전투력 155,628",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 팔라딘"
+   },
+   {
+    "classId": "guardian",
+    "stage": 2,
+    "className": "등대 성기사단장",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 등대 성기사단장",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 등대 성기사단장\nLv.124\n전투력 183,493",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 등대 성기사단장\nLv.124\n전투력 183,493",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 등대 성기사단장"
+   },
+   {
+    "classId": "archer",
+    "stage": 0,
+    "className": "궁수",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 궁수",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 궁수\nLv.124\n전투력 131,285",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 궁수\nLv.124\n전투력 131,285",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 궁수"
+   },
+   {
+    "classId": "archer",
+    "stage": 1,
+    "className": "레인저",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 레인저",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 레인저\nLv.124\n전투력 150,858",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 레인저\nLv.124\n전투력 150,858",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 레인저"
+   },
+   {
+    "classId": "archer",
+    "stage": 2,
+    "className": "바람의 명사수",
+    "heroName": {
+     "x": 70,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 234,
+     "bottom": 28.25,
+     "text": "토미 · 바람의 명사수",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 236,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 바람의 명사수\nLv.124\n전투력 177,853",
+     "scrollW": 236,
+     "clientW": 236,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "profileInfo": {
+     "x": 52,
+     "y": 6,
+     "w": 190,
+     "h": 58,
+     "right": 242,
+     "bottom": 64,
+     "text": "토미 · 바람의 명사수\nLv.124\n전투력 177,853",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 80,
+     "clientH": 58
+    },
+    "goldPill": {
+     "x": 256.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 424,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 430,
+    "ih": 932,
+    "vp": "430x932",
+    "expected": "토미 · 바람의 명사수"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 0,
+    "className": "검사",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 검사",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 검사\nLv.124\n전투력 132,815",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 검사\nLv.124\n전투력 132,815",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 검사"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 1,
+    "className": "듀얼리스트",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 듀얼리스트",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 듀얼리스트\nLv.124\n전투력 152,628",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 듀얼리스트\nLv.124\n전투력 152,628",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 듀얼리스트"
+   },
+   {
+    "classId": "swordsman",
+    "stage": 2,
+    "className": "룬 블레이드마스터",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 룬 블레이드마스터",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 룬 블레이드마스터\nLv.124\n전투력 179,943",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 룬 블레이드마스터\nLv.124\n전투력 179,943",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 룬 블레이드마스터"
+   },
+   {
+    "classId": "mage",
+    "stage": 0,
+    "className": "마법사",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 마법사",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 마법사\nLv.124\n전투력 131,578",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 마법사\nLv.124\n전투력 131,578",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 마법사"
+   },
+   {
+    "classId": "mage",
+    "stage": 1,
+    "className": "아크메이지",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 아크메이지",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 아크메이지\nLv.124\n전투력 151,190",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 아크메이지\nLv.124\n전투력 151,190",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 아크메이지"
+   },
+   {
+    "classId": "mage",
+    "stage": 2,
+    "className": "새벽의 대현자",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 새벽의 대현자",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 새벽의 대현자\nLv.124\n전투력 178,264",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 새벽의 대현자\nLv.124\n전투력 178,264",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 새벽의 대현자"
+   },
+   {
+    "classId": "guardian",
+    "stage": 0,
+    "className": "수호자",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 수호자",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 수호자\nLv.124\n전투력 135,424",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 수호자\nLv.124\n전투력 135,424",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 수호자"
+   },
+   {
+    "classId": "guardian",
+    "stage": 1,
+    "className": "팔라딘",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 팔라딘",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 팔라딘\nLv.124\n전투력 155,628",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 팔라딘\nLv.124\n전투력 155,628",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 팔라딘"
+   },
+   {
+    "classId": "guardian",
+    "stage": 2,
+    "className": "등대 성기사단장",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 등대 성기사단장",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 등대 성기사단장\nLv.124\n전투력 183,493",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 등대 성기사단장\nLv.124\n전투력 183,493",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 등대 성기사단장"
+   },
+   {
+    "classId": "archer",
+    "stage": 0,
+    "className": "궁수",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 궁수",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 궁수\nLv.124\n전투력 131,285",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 궁수\nLv.124\n전투력 131,285",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 궁수"
+   },
+   {
+    "classId": "archer",
+    "stage": 1,
+    "className": "레인저",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 레인저",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 레인저\nLv.124\n전투력 150,858",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 레인저\nLv.124\n전투력 150,858",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 레인저"
+   },
+   {
+    "classId": "archer",
+    "stage": 2,
+    "className": "바람의 명사수",
+    "heroName": {
+     "x": 64,
+     "y": 11,
+     "w": 164,
+     "h": 17.25,
+     "right": 228,
+     "bottom": 28.25,
+     "text": "토미 · 바람의 명사수",
+     "scrollW": 164,
+     "clientW": 164,
+     "scrollH": 17,
+     "clientH": 17
+    },
+    "profile": {
+     "x": 6,
+     "y": 6,
+     "w": 230,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 바람의 명사수\nLv.124\n전투력 177,853",
+     "scrollW": 230,
+     "clientW": 230,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "profileInfo": {
+     "x": 46,
+     "y": 6,
+     "w": 190,
+     "h": 54,
+     "right": 236,
+     "bottom": 60,
+     "text": "토미 · 바람의 명사수\nLv.124\n전투력 177,853",
+     "scrollW": 190,
+     "clientW": 190,
+     "scrollH": 76,
+     "clientH": 54
+    },
+    "goldPill": {
+     "x": 670.203125,
+     "y": 6,
+     "w": 167.796875,
+     "h": 40,
+     "right": 838,
+     "bottom": 46,
+     "text": "9,876,543\n123,456",
+     "scrollW": 168,
+     "clientW": 168,
+     "scrollH": 40,
+     "clientH": 40
+    },
+    "fontSize": "15px",
+    "overflow": 0,
+    "iw": 844,
+    "ih": 390,
+    "vp": "844x390",
+    "expected": "토미 · 바람의 명사수"
+   }
+  ],
+  "skill": {
+   "cooldownOnly": [
+    {
+     "id": "whirl",
+     "name": "회전 베기",
+     "mpCost": 8,
+     "disabled": true,
+     "classes": "skillBtn onCooldown",
+     "noMp": false,
+     "opacity": "0.94",
+     "filter": "grayscale(0.45) brightness(1.06)",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(51, 36, 13)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(122, 31, 20)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "flex",
+      "text": "4",
+      "color": "rgb(255, 233, 176)",
+      "bg": "rgba(16, 24, 48, 0.72)",
+      "opacity": "1"
+     }
+    },
+    {
+     "id": "heavy",
+     "name": "룬 강타",
+     "mpCost": 6,
+     "disabled": true,
+     "classes": "skillBtn onCooldown",
+     "noMp": false,
+     "opacity": "0.94",
+     "filter": "grayscale(0.45) brightness(1.06)",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(51, 36, 13)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(122, 31, 20)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "flex",
+      "text": "4",
+      "color": "rgb(255, 233, 176)",
+      "bg": "rgba(16, 24, 48, 0.72)",
+      "opacity": "1"
+     }
+    },
+    {
+     "id": "heal",
+     "name": "새벽의 빛",
+     "mpCost": 12,
+     "disabled": true,
+     "classes": "skillBtn onCooldown",
+     "noMp": false,
+     "opacity": "0.94",
+     "filter": "grayscale(0.45) brightness(1.06)",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(51, 36, 13)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(122, 31, 20)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "flex",
+      "text": "4",
+      "color": "rgb(255, 233, 176)",
+      "bg": "rgba(16, 24, 48, 0.72)",
+      "opacity": "1"
+     }
+    }
+   ],
+   "noMpOnly": [
+    {
+     "id": "whirl",
+     "name": "회전 베기",
+     "mpCost": 8,
+     "disabled": true,
+     "classes": "skillBtn noMp",
+     "noMp": true,
+     "opacity": "0.94",
+     "filter": "grayscale(0.45) brightness(1.06)",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(51, 36, 13)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(160, 28, 16)",
+      "bg": "rgba(255, 250, 235, 0.75)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "none",
+      "text": "",
+      "color": "rgb(43, 33, 24)",
+      "bg": "rgba(0, 0, 0, 0.62)",
+      "opacity": "1"
+     }
+    },
+    {
+     "id": "heavy",
+     "name": "룬 강타",
+     "mpCost": 6,
+     "disabled": true,
+     "classes": "skillBtn noMp",
+     "noMp": true,
+     "opacity": "0.94",
+     "filter": "grayscale(0.45) brightness(1.06)",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(51, 36, 13)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(160, 28, 16)",
+      "bg": "rgba(255, 250, 235, 0.75)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "none",
+      "text": "",
+      "color": "rgb(43, 33, 24)",
+      "bg": "rgba(0, 0, 0, 0.62)",
+      "opacity": "1"
+     }
+    },
+    {
+     "id": "heal",
+     "name": "새벽의 빛",
+     "mpCost": 12,
+     "disabled": true,
+     "classes": "skillBtn noMp",
+     "noMp": true,
+     "opacity": "0.94",
+     "filter": "grayscale(0.45) brightness(1.06)",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(51, 36, 13)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(160, 28, 16)",
+      "bg": "rgba(255, 250, 235, 0.75)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "none",
+      "text": "",
+      "color": "rgb(43, 33, 24)",
+      "bg": "rgba(0, 0, 0, 0.62)",
+      "opacity": "1"
+     }
+    }
+   ],
+   "both": [
+    {
+     "id": "whirl",
+     "name": "회전 베기",
+     "mpCost": 8,
+     "disabled": true,
+     "classes": "skillBtn noMp onCooldown",
+     "noMp": true,
+     "opacity": "0.94",
+     "filter": "grayscale(0.45) brightness(1.06)",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(51, 36, 13)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(160, 28, 16)",
+      "bg": "rgba(255, 250, 235, 0.75)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "flex",
+      "text": "4",
+      "color": "rgb(255, 233, 176)",
+      "bg": "rgba(16, 24, 48, 0.72)",
+      "opacity": "1"
+     }
+    },
+    {
+     "id": "heavy",
+     "name": "룬 강타",
+     "mpCost": 6,
+     "disabled": true,
+     "classes": "skillBtn noMp onCooldown",
+     "noMp": true,
+     "opacity": "0.94",
+     "filter": "grayscale(0.45) brightness(1.06)",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(51, 36, 13)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(160, 28, 16)",
+      "bg": "rgba(255, 250, 235, 0.75)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "flex",
+      "text": "4",
+      "color": "rgb(255, 233, 176)",
+      "bg": "rgba(16, 24, 48, 0.72)",
+      "opacity": "1"
+     }
+    },
+    {
+     "id": "heal",
+     "name": "새벽의 빛",
+     "mpCost": 12,
+     "disabled": true,
+     "classes": "skillBtn noMp onCooldown",
+     "noMp": true,
+     "opacity": "0.94",
+     "filter": "grayscale(0.45) brightness(1.06)",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(51, 36, 13)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(160, 28, 16)",
+      "bg": "rgba(255, 250, 235, 0.75)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "flex",
+      "text": "4",
+      "color": "rgb(255, 233, 176)",
+      "bg": "rgba(16, 24, 48, 0.72)",
+      "opacity": "1"
+     }
+    }
+   ],
+   "ready": [
+    {
+     "id": "whirl",
+     "name": "회전 베기",
+     "mpCost": 8,
+     "disabled": false,
+     "classes": "skillBtn",
+     "noMp": false,
+     "opacity": "1",
+     "filter": "none",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(43, 33, 24)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(36, 91, 143)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "none",
+      "text": "",
+      "color": "rgb(43, 33, 24)",
+      "bg": "rgba(0, 0, 0, 0.62)",
+      "opacity": "1"
+     }
+    },
+    {
+     "id": "heavy",
+     "name": "룬 강타",
+     "mpCost": 6,
+     "disabled": false,
+     "classes": "skillBtn",
+     "noMp": false,
+     "opacity": "1",
+     "filter": "none",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(43, 33, 24)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(36, 91, 143)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "none",
+      "text": "",
+      "color": "rgb(43, 33, 24)",
+      "bg": "rgba(0, 0, 0, 0.62)",
+      "opacity": "1"
+     }
+    },
+    {
+     "id": "heal",
+     "name": "새벽의 빛",
+     "mpCost": 12,
+     "disabled": false,
+     "classes": "skillBtn",
+     "noMp": false,
+     "opacity": "1",
+     "filter": "none",
+     "color": "rgb(43, 33, 24)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "nm": {
+      "color": "rgb(43, 33, 24)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "mpEl": {
+      "color": "rgb(36, 91, 143)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+     },
+     "cd": {
+      "display": "none",
+      "text": "",
+      "color": "rgb(43, 33, 24)",
+      "bg": "rgba(0, 0, 0, 0.62)",
+      "opacity": "1"
+     }
+    }
+   ]
+  },
+  "skill whirl cooldown-only vs noMp-only colour distinct": {
+   "ok": true,
+   "detail": "cd: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(122, 31, 20)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} | noMp: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(160, 28, 16)', 'bg': 'rgba(255, 250, 235, 0.75)', 'opacity': '1'}"
+  },
+  "skill heavy cooldown-only vs noMp-only colour distinct": {
+   "ok": true,
+   "detail": "cd: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(122, 31, 20)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} | noMp: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(160, 28, 16)', 'bg': 'rgba(255, 250, 235, 0.75)', 'opacity': '1'}"
+  },
+  "skill heal cooldown-only vs noMp-only colour distinct": {
+   "ok": true,
+   "detail": "cd: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(122, 31, 20)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} | noMp: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(160, 28, 16)', 'bg': 'rgba(255, 250, 235, 0.75)', 'opacity': '1'}"
+  },
+  "console errors 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "request failures 0": {
+   "ok": true,
+   "detail": ""
+  }
+ },
+ "errors": [],
+ "failed": []
+}

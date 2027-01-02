@@ -1,0 +1,4431 @@
+{
+ "baseline": "r134 deploy snapshot index sha256 337a5b9645440ed5372e949b7b61e0332615a30fadc5f50025841085e50859d4, gh-pages c88cf0b, develop 8e4aab1",
+ "reference": "mockup 81dc1ef69d9777731605fc2b26a8bff68c712f5c docs/development-plan/qa/bag-design-preview/prototype.html",
+ "viewports": {
+  "320x568": {
+   "grant": 64,
+   "r134_unselected": {
+    "modal": {
+     "top": 41,
+     "bottom": 465,
+     "left": 8,
+     "right": 312,
+     "w": 304,
+     "h": 424
+    },
+    "modalPad": "4px 9px 14px",
+    "bag": {
+     "top": 48,
+     "bottom": 448,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 400
+    },
+    "bagBorder": "16px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 64,
+     "bottom": 118,
+     "left": 38,
+     "right": 282,
+     "w": 244,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 69,
+     "bottom": 113,
+     "left": 228,
+     "right": 272,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 172,
+     "bottom": 370,
+     "left": 38,
+     "right": 282,
+     "w": 244,
+     "h": 198
+    },
+    "wrapScroll": {
+     "sh": 1093,
+     "ch": 198,
+     "st": 0
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": 173,
+     "bottom": 245,
+     "left": 40,
+     "right": 84,
+     "w": 44,
+     "h": 72
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 10,
+    "fullRows": 2,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 375,
+     "bottom": 426,
+     "left": 38,
+     "right": 282,
+     "w": 244,
+     "h": 51
+    },
+    "bottomGap": 39,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 382,
+      "bottom": 426,
+      "left": 38,
+      "right": 116,
+      "w": 78,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 382,
+      "bottom": 426,
+      "left": 121,
+      "right": 210.7,
+      "w": 89.7,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 382,
+      "bottom": 426,
+      "left": 215.7,
+      "right": 282,
+      "w": 66.3,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -7.94,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "r134_sort_cycle_ctrls": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "r134_popup": {
+    "pop": {
+     "top": 193.3,
+     "left": 16,
+     "w": 288,
+     "h": 181.4
+    },
+    "x": {
+     "top": 213.3,
+     "left": 250,
+     "w": 34,
+     "h": 34
+    },
+    "xColor": "rgb(255, 255, 255)",
+    "text": "체력 물약 ×12 물약 · 보유 12개 ✕ 체력 35% 회복 구매 비용: 60G 구매 (60G) 사용"
+   },
+   "r134_popup_closed": true,
+   "r134_bottom": {
+    "modal": {
+     "top": 41,
+     "bottom": 465,
+     "left": 8,
+     "right": 312,
+     "w": 304,
+     "h": 424
+    },
+    "modalPad": "4px 9px 14px",
+    "bag": {
+     "top": 48,
+     "bottom": 448,
+     "left": 20,
+     "right": 300,
+     "w": 280,
+     "h": 400
+    },
+    "bagBorder": "16px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 64,
+     "bottom": 118,
+     "left": 38,
+     "right": 282,
+     "w": 244,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 69,
+     "bottom": 113,
+     "left": 228,
+     "right": 272,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 172,
+     "bottom": 370,
+     "left": 38,
+     "right": 282,
+     "w": 244,
+     "h": 198
+    },
+    "wrapScroll": {
+     "sh": 1093,
+     "ch": 198,
+     "st": 895
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": -722,
+     "bottom": -650,
+     "left": 40,
+     "right": 84,
+     "w": 44,
+     "h": 72
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 8,
+    "fullRows": 2,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 375,
+     "bottom": 426,
+     "left": 38,
+     "right": 282,
+     "w": 244,
+     "h": 51
+    },
+    "bottomGap": 39,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 382,
+      "bottom": 426,
+      "left": 38,
+      "right": 116,
+      "w": 78,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 382,
+      "bottom": 426,
+      "left": 121,
+      "right": 210.7,
+      "w": 89.7,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 382,
+      "bottom": 426,
+      "left": 215.7,
+      "right": 282,
+      "w": 66.3,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -7.94,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "mock_unselected": {
+    "modal": {
+     "top": 63,
+     "bottom": 481,
+     "left": 7,
+     "right": 313,
+     "w": 306,
+     "h": 418
+    },
+    "modalBorder": "7px",
+    "modalPad": "1px 3px",
+    "head": {
+     "top": 71,
+     "bottom": 115,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 44
+    },
+    "close": {
+     "top": 71,
+     "bottom": 115,
+     "left": 257,
+     "right": 301,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 78,
+     "bottom": 108,
+     "left": 264,
+     "right": 294,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 116,
+     "bottom": 160,
+     "left": 17,
+     "right": 191,
+     "w": 174,
+     "h": 44
+    },
+    "sort": {
+     "top": 116,
+     "bottom": 160,
+     "left": 197,
+     "right": 303,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 162,
+     "bottom": 426,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 264
+    },
+    "wrapScroll": {
+     "sh": 1122,
+     "ch": 264,
+     "st": 0
+    },
+    "gridGap": "3px",
+    "cell": {
+     "top": 164,
+     "bottom": 241,
+     "left": 19,
+     "right": 73,
+     "w": 54,
+     "h": 77
+    },
+    "gapX": 3,
+    "gapY": 3,
+    "cells": 68,
+    "fullCells": 15,
+    "fullRows": 3,
+    "common": {
+     "top": 427,
+     "bottom": 473,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 429,
+      "bottom": 473,
+      "left": 17,
+      "right": 104.6,
+      "w": 87.6,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 429,
+      "bottom": 473,
+      "left": 109.6,
+      "right": 214.8,
+      "w": 105.1,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 429,
+      "bottom": 473,
+      "left": 219.8,
+      "right": 303,
+      "w": 83.2,
+      "h": 44
+     }
+    ],
+    "detailHidden": true,
+    "detail": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bottomGap": 8,
+    "overflowX": 0,
+    "broken": 166
+   },
+   "mock_selected": {
+    "modal": {
+     "top": 63,
+     "bottom": 481,
+     "left": 7,
+     "right": 313,
+     "w": 306,
+     "h": 418
+    },
+    "modalBorder": "7px",
+    "modalPad": "1px 3px",
+    "head": {
+     "top": 71,
+     "bottom": 115,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 44
+    },
+    "close": {
+     "top": 71,
+     "bottom": 115,
+     "left": 257,
+     "right": 301,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 78,
+     "bottom": 108,
+     "left": 264,
+     "right": 294,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 116,
+     "bottom": 160,
+     "left": 17,
+     "right": 191,
+     "w": 174,
+     "h": 44
+    },
+    "sort": {
+     "top": 116,
+     "bottom": 160,
+     "left": 197,
+     "right": 303,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 162,
+     "bottom": 271.2,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 109.2
+    },
+    "wrapScroll": {
+     "sh": 1122,
+     "ch": 109,
+     "st": 0
+    },
+    "gridGap": "3px",
+    "cell": {
+     "top": 164,
+     "bottom": 241,
+     "left": 19,
+     "right": 73,
+     "w": 54,
+     "h": 77
+    },
+    "gapX": 3,
+    "gapY": 3,
+    "cells": 68,
+    "fullCells": 5,
+    "fullRows": 1,
+    "common": {
+     "top": 427,
+     "bottom": 473,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 429,
+      "bottom": 473,
+      "left": 17,
+      "right": 104.6,
+      "w": 87.6,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 429,
+      "bottom": 473,
+      "left": 109.6,
+      "right": 214.8,
+      "w": 105.1,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 429,
+      "bottom": 473,
+      "left": 219.8,
+      "right": 303,
+      "w": 83.2,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 271.2,
+     "bottom": 426,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 154.8
+    },
+    "bottomGap": 8,
+    "overflowX": 0,
+    "broken": 94
+   },
+   "mock_bottom": {
+    "modal": {
+     "top": 63,
+     "bottom": 481,
+     "left": 7,
+     "right": 313,
+     "w": 306,
+     "h": 418
+    },
+    "modalBorder": "7px",
+    "modalPad": "1px 3px",
+    "head": {
+     "top": 71,
+     "bottom": 115,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 44
+    },
+    "close": {
+     "top": 71,
+     "bottom": 115,
+     "left": 257,
+     "right": 301,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 78,
+     "bottom": 108,
+     "left": 264,
+     "right": 294,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 116,
+     "bottom": 160,
+     "left": 17,
+     "right": 191,
+     "w": 174,
+     "h": 44
+    },
+    "sort": {
+     "top": 116,
+     "bottom": 160,
+     "left": 197,
+     "right": 303,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 162,
+     "bottom": 271.2,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 109.2
+    },
+    "wrapScroll": {
+     "sh": 1122,
+     "ch": 109,
+     "st": 1013
+    },
+    "gridGap": "3px",
+    "cell": {
+     "top": -849,
+     "bottom": -772,
+     "left": 19,
+     "right": 73,
+     "w": 54,
+     "h": 77
+    },
+    "gapX": 3,
+    "gapY": 3,
+    "cells": 68,
+    "fullCells": 3,
+    "fullRows": 1,
+    "common": {
+     "top": 427,
+     "bottom": 473,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 429,
+      "bottom": 473,
+      "left": 17,
+      "right": 104.6,
+      "w": 87.6,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 429,
+      "bottom": 473,
+      "left": 109.6,
+      "right": 214.8,
+      "w": 105.1,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 429,
+      "bottom": 473,
+      "left": 219.8,
+      "right": 303,
+      "w": 83.2,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 271.2,
+     "bottom": 426,
+     "left": 17,
+     "right": 303,
+     "w": 286,
+     "h": 154.8
+    },
+    "bottomGap": 8,
+    "overflowX": 0,
+    "broken": 155
+   }
+  },
+  "360x740": {
+   "grant": 64,
+   "r134_unselected": {
+    "modal": {
+     "top": 41,
+     "bottom": 637,
+     "left": 8,
+     "right": 352,
+     "w": 344,
+     "h": 596
+    },
+    "modalPad": "4px 9px 14px",
+    "bag": {
+     "top": 48,
+     "bottom": 620,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 572
+    },
+    "bagBorder": "16px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 64,
+     "bottom": 118,
+     "left": 38,
+     "right": 322,
+     "w": 284,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 69,
+     "bottom": 113,
+     "left": 268,
+     "right": 312,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 172,
+     "bottom": 542,
+     "left": 38,
+     "right": 322,
+     "w": 284,
+     "h": 370
+    },
+    "wrapScroll": {
+     "sh": 1241,
+     "ch": 370,
+     "st": 0
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": 173,
+     "bottom": 255.6,
+     "left": 40,
+     "right": 92,
+     "w": 52,
+     "h": 82.6
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 20,
+    "fullRows": 4,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 547,
+     "bottom": 598,
+     "left": 38,
+     "right": 322,
+     "w": 284,
+     "h": 51
+    },
+    "bottomGap": 39,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 554,
+      "bottom": 598,
+      "left": 38,
+      "right": 129.3,
+      "w": 91.3,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 554,
+      "bottom": 598,
+      "left": 134.3,
+      "right": 239.4,
+      "w": 105,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 554,
+      "bottom": 598,
+      "left": 244.4,
+      "right": 322,
+      "w": 77.6,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -9.09,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "r134_sort_cycle_ctrls": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "r134_popup": {
+    "pop": {
+     "top": 279.3,
+     "left": 22,
+     "w": 316,
+     "h": 181.4
+    },
+    "x": {
+     "top": 299.3,
+     "left": 284,
+     "w": 34,
+     "h": 34
+    },
+    "xColor": "rgb(255, 255, 255)",
+    "text": "체력 물약 ×12 물약 · 보유 12개 ✕ 체력 35% 회복 구매 비용: 60G 구매 (60G) 사용"
+   },
+   "r134_popup_closed": true,
+   "r134_bottom": {
+    "modal": {
+     "top": 41,
+     "bottom": 637,
+     "left": 8,
+     "right": 352,
+     "w": 344,
+     "h": 596
+    },
+    "modalPad": "4px 9px 14px",
+    "bag": {
+     "top": 48,
+     "bottom": 620,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 572
+    },
+    "bagBorder": "16px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 64,
+     "bottom": 118,
+     "left": 38,
+     "right": 322,
+     "w": 284,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 69,
+     "bottom": 113,
+     "left": 268,
+     "right": 312,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 172,
+     "bottom": 542,
+     "left": 38,
+     "right": 322,
+     "w": 284,
+     "h": 370
+    },
+    "wrapScroll": {
+     "sh": 1241,
+     "ch": 370,
+     "st": 871
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": -698,
+     "bottom": -615.4,
+     "left": 40,
+     "right": 92,
+     "w": 52,
+     "h": 82.6
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 18,
+    "fullRows": 4,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 547,
+     "bottom": 598,
+     "left": 38,
+     "right": 322,
+     "w": 284,
+     "h": 51
+    },
+    "bottomGap": 39,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 554,
+      "bottom": 598,
+      "left": 38,
+      "right": 129.3,
+      "w": 91.3,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 554,
+      "bottom": 598,
+      "left": 134.3,
+      "right": 239.4,
+      "w": 105,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 554,
+      "bottom": 598,
+      "left": 244.4,
+      "right": 322,
+      "w": 77.6,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -9.09,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "mock_unselected": {
+    "modal": {
+     "top": 66,
+     "bottom": 653,
+     "left": 7,
+     "right": 353,
+     "w": 346,
+     "h": 587
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 294,
+     "right": 338,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 301,
+     "right": 331,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 228,
+     "w": 208,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 234,
+     "right": 340,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 596,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 429
+    },
+    "wrapScroll": {
+     "sh": 1245,
+     "ch": 429,
+     "st": 0
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": 169,
+     "bottom": 253,
+     "left": 22,
+     "right": 82.8,
+     "w": 60.8,
+     "h": 84
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 20,
+    "fullRows": 4,
+    "common": {
+     "top": 597,
+     "bottom": 643,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 599,
+      "bottom": 643,
+      "left": 20,
+      "right": 118.4,
+      "w": 98.4,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 599,
+      "bottom": 643,
+      "left": 123.4,
+      "right": 241.5,
+      "w": 118.1,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 599,
+      "bottom": 643,
+      "left": 246.5,
+      "right": 340,
+      "w": 93.5,
+      "h": 44
+     }
+    ],
+    "detailHidden": true,
+    "detail": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 166
+   },
+   "mock_selected": {
+    "modal": {
+     "top": 66,
+     "bottom": 653,
+     "left": 7,
+     "right": 353,
+     "w": 346,
+     "h": 587
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 294,
+     "right": 338,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 301,
+     "right": 331,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 228,
+     "w": 208,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 234,
+     "right": 340,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 440.5,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 273.5
+    },
+    "wrapScroll": {
+     "sh": 1245,
+     "ch": 274,
+     "st": 0
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": 169,
+     "bottom": 253,
+     "left": 22,
+     "right": 82.8,
+     "w": 60.8,
+     "h": 84
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 15,
+    "fullRows": 3,
+    "common": {
+     "top": 597,
+     "bottom": 643,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 599,
+      "bottom": 643,
+      "left": 20,
+      "right": 118.4,
+      "w": 98.4,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 599,
+      "bottom": 643,
+      "left": 123.4,
+      "right": 241.5,
+      "w": 118.1,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 599,
+      "bottom": 643,
+      "left": 246.5,
+      "right": 340,
+      "w": 93.5,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 440.5,
+     "bottom": 596,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 155.5
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 95
+   },
+   "mock_bottom": {
+    "modal": {
+     "top": 66,
+     "bottom": 653,
+     "left": 7,
+     "right": 353,
+     "w": 346,
+     "h": 587
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 294,
+     "right": 338,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 301,
+     "right": 331,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 228,
+     "w": 208,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 234,
+     "right": 340,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 440.5,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 273.5
+    },
+    "wrapScroll": {
+     "sh": 1245,
+     "ch": 274,
+     "st": 971
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": -802,
+     "bottom": -718,
+     "left": 22,
+     "right": 82.8,
+     "w": 60.8,
+     "h": 84
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 13,
+    "fullRows": 3,
+    "common": {
+     "top": 597,
+     "bottom": 643,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 599,
+      "bottom": 643,
+      "left": 20,
+      "right": 118.4,
+      "w": 98.4,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 599,
+      "bottom": 643,
+      "left": 123.4,
+      "right": 241.5,
+      "w": 118.1,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 599,
+      "bottom": 643,
+      "left": 246.5,
+      "right": 340,
+      "w": 93.5,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 440.5,
+     "bottom": 596,
+     "left": 20,
+     "right": 340,
+     "w": 320,
+     "h": 155.5
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 145
+   }
+  },
+  "390x720": {
+   "grant": 64,
+   "r134_unselected": {
+    "modal": {
+     "top": 41,
+     "bottom": 617,
+     "left": 8,
+     "right": 382,
+     "w": 374,
+     "h": 576
+    },
+    "modalPad": "4px 9px 14px",
+    "bag": {
+     "top": 48,
+     "bottom": 600,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 552
+    },
+    "bagBorder": "14px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 62,
+     "bottom": 116,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 67,
+     "bottom": 111,
+     "left": 300,
+     "right": 344,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 170,
+     "bottom": 524,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 354
+    },
+    "wrapScroll": {
+     "sh": 1336,
+     "ch": 354,
+     "st": 0
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": 171,
+     "bottom": 260.4,
+     "left": 38,
+     "right": 96.8,
+     "w": 58.8,
+     "h": 89.4
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 15,
+    "fullRows": 3,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 529,
+     "bottom": 580,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 51
+    },
+    "bottomGap": 37,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 536,
+      "bottom": 580,
+      "left": 36,
+      "right": 138.7,
+      "w": 102.7,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 536,
+      "bottom": 580,
+      "left": 143.7,
+      "right": 261.7,
+      "w": 118.1,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 536,
+      "bottom": 580,
+      "left": 266.7,
+      "right": 354,
+      "w": 87.3,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -10.25,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "r134_sort_cycle_ctrls": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "r134_popup": {
+    "pop": {
+     "top": 269.3,
+     "left": 37,
+     "w": 316,
+     "h": 181.4
+    },
+    "x": {
+     "top": 289.3,
+     "left": 299,
+     "w": 34,
+     "h": 34
+    },
+    "xColor": "rgb(255, 255, 255)",
+    "text": "체력 물약 ×12 물약 · 보유 12개 ✕ 체력 35% 회복 구매 비용: 60G 구매 (60G) 사용"
+   },
+   "r134_popup_closed": true,
+   "r134_bottom": {
+    "modal": {
+     "top": 41,
+     "bottom": 617,
+     "left": 8,
+     "right": 382,
+     "w": 374,
+     "h": 576
+    },
+    "modalPad": "4px 9px 14px",
+    "bag": {
+     "top": 48,
+     "bottom": 600,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 552
+    },
+    "bagBorder": "14px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 62,
+     "bottom": 116,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 67,
+     "bottom": 111,
+     "left": 300,
+     "right": 344,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 170,
+     "bottom": 524,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 354
+    },
+    "wrapScroll": {
+     "sh": 1336,
+     "ch": 354,
+     "st": 982
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": -811,
+     "bottom": -721.6,
+     "left": 38,
+     "right": 96.8,
+     "w": 58.8,
+     "h": 89.4
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 13,
+    "fullRows": 3,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 529,
+     "bottom": 580,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 51
+    },
+    "bottomGap": 37,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 536,
+      "bottom": 580,
+      "left": 36,
+      "right": 138.7,
+      "w": 102.7,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 536,
+      "bottom": 580,
+      "left": 143.7,
+      "right": 261.7,
+      "w": 118.1,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 536,
+      "bottom": 580,
+      "left": 266.7,
+      "right": 354,
+      "w": 87.3,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -10.25,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "mock_unselected": {
+    "modal": {
+     "top": 66,
+     "bottom": 633,
+     "left": 7,
+     "right": 383,
+     "w": 376,
+     "h": 567
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 324,
+     "right": 368,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 331,
+     "right": 361,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 258,
+     "w": 238,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 264,
+     "right": 370,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 576,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 409
+    },
+    "wrapScroll": {
+     "sh": 1327,
+     "ch": 409,
+     "st": 0
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": 169,
+     "bottom": 258.8,
+     "left": 22,
+     "right": 88.8,
+     "w": 66.8,
+     "h": 89.8
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 20,
+    "fullRows": 4,
+    "common": {
+     "top": 577,
+     "bottom": 623,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 579,
+      "bottom": 623,
+      "left": 20,
+      "right": 127.9,
+      "w": 107.9,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 579,
+      "bottom": 623,
+      "left": 132.9,
+      "right": 262.5,
+      "w": 129.5,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 579,
+      "bottom": 623,
+      "left": 267.5,
+      "right": 370,
+      "w": 102.5,
+      "h": 44
+     }
+    ],
+    "detailHidden": true,
+    "detail": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 166
+   },
+   "mock_selected": {
+    "modal": {
+     "top": 66,
+     "bottom": 633,
+     "left": 7,
+     "right": 383,
+     "w": 376,
+     "h": 567
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 324,
+     "right": 368,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 331,
+     "right": 361,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 258,
+     "w": 238,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 264,
+     "right": 370,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 420.5,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 253.5
+    },
+    "wrapScroll": {
+     "sh": 1327,
+     "ch": 254,
+     "st": 0
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": 169,
+     "bottom": 258.8,
+     "left": 22,
+     "right": 88.8,
+     "w": 66.8,
+     "h": 89.8
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 10,
+    "fullRows": 2,
+    "common": {
+     "top": 577,
+     "bottom": 623,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 579,
+      "bottom": 623,
+      "left": 20,
+      "right": 127.9,
+      "w": 107.9,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 579,
+      "bottom": 623,
+      "left": 132.9,
+      "right": 262.5,
+      "w": 129.5,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 579,
+      "bottom": 623,
+      "left": 267.5,
+      "right": 370,
+      "w": 102.5,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 420.5,
+     "bottom": 576,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 155.5
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 127
+   },
+   "mock_bottom": {
+    "modal": {
+     "top": 66,
+     "bottom": 633,
+     "left": 7,
+     "right": 383,
+     "w": 376,
+     "h": 567
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 324,
+     "right": 368,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 331,
+     "right": 361,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 258,
+     "w": 238,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 264,
+     "right": 370,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 420.5,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 253.5
+    },
+    "wrapScroll": {
+     "sh": 1327,
+     "ch": 254,
+     "st": 1073
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": -904,
+     "bottom": -814.2,
+     "left": 22,
+     "right": 88.8,
+     "w": 66.8,
+     "h": 89.8
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 8,
+    "fullRows": 2,
+    "common": {
+     "top": 577,
+     "bottom": 623,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 579,
+      "bottom": 623,
+      "left": 20,
+      "right": 127.9,
+      "w": 107.9,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 579,
+      "bottom": 623,
+      "left": 132.9,
+      "right": 262.5,
+      "w": 129.5,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 579,
+      "bottom": 623,
+      "left": 267.5,
+      "right": 370,
+      "w": 102.5,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 420.5,
+     "bottom": 576,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 155.5
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 168
+   }
+  },
+  "390x844": {
+   "grant": 64,
+   "r134_unselected": {
+    "modal": {
+     "top": 41,
+     "bottom": 741,
+     "left": 8,
+     "right": 382,
+     "w": 374,
+     "h": 700
+    },
+    "modalPad": "6px 9px 14px",
+    "bag": {
+     "top": 50,
+     "bottom": 724,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 674
+    },
+    "bagBorder": "14px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 64,
+     "bottom": 118,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 69,
+     "bottom": 113,
+     "left": 300,
+     "right": 344,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 172,
+     "bottom": 648,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 476
+    },
+    "wrapScroll": {
+     "sh": 1336,
+     "ch": 476,
+     "st": 0
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": 173,
+     "bottom": 262.4,
+     "left": 38,
+     "right": 96.8,
+     "w": 58.8,
+     "h": 89.4
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 653,
+     "bottom": 704,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 51
+    },
+    "bottomGap": 37,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 660,
+      "bottom": 704,
+      "left": 36,
+      "right": 138.7,
+      "w": 102.7,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 660,
+      "bottom": 704,
+      "left": 143.7,
+      "right": 261.7,
+      "w": 118.1,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 660,
+      "bottom": 704,
+      "left": 266.7,
+      "right": 354,
+      "w": 87.3,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -10.25,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "r134_sort_cycle_ctrls": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "r134_popup": {
+    "pop": {
+     "top": 331.3,
+     "left": 37,
+     "w": 316,
+     "h": 181.4
+    },
+    "x": {
+     "top": 351.3,
+     "left": 299,
+     "w": 34,
+     "h": 34
+    },
+    "xColor": "rgb(255, 255, 255)",
+    "text": "체력 물약 ×12 물약 · 보유 12개 ✕ 체력 35% 회복 구매 비용: 60G 구매 (60G) 사용"
+   },
+   "r134_popup_closed": true,
+   "r134_bottom": {
+    "modal": {
+     "top": 41,
+     "bottom": 741,
+     "left": 8,
+     "right": 382,
+     "w": 374,
+     "h": 700
+    },
+    "modalPad": "6px 9px 14px",
+    "bag": {
+     "top": 50,
+     "bottom": 724,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 674
+    },
+    "bagBorder": "14px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 64,
+     "bottom": 118,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 69,
+     "bottom": 113,
+     "left": 300,
+     "right": 344,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 172,
+     "bottom": 648,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 476
+    },
+    "wrapScroll": {
+     "sh": 1336,
+     "ch": 476,
+     "st": 860
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": -687,
+     "bottom": -597.6,
+     "left": 38,
+     "right": 96.8,
+     "w": 58.8,
+     "h": 89.4
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 23,
+    "fullRows": 5,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 653,
+     "bottom": 704,
+     "left": 36,
+     "right": 354,
+     "w": 318,
+     "h": 51
+    },
+    "bottomGap": 37,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 660,
+      "bottom": 704,
+      "left": 36,
+      "right": 138.7,
+      "w": 102.7,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 660,
+      "bottom": 704,
+      "left": 143.7,
+      "right": 261.7,
+      "w": 118.1,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 660,
+      "bottom": 704,
+      "left": 266.7,
+      "right": 354,
+      "w": 87.3,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -10.25,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "mock_unselected": {
+    "modal": {
+     "top": 66,
+     "bottom": 757,
+     "left": 7,
+     "right": 383,
+     "w": 376,
+     "h": 691
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 324,
+     "right": 368,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 331,
+     "right": 361,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 258,
+     "w": 238,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 264,
+     "right": 370,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 700,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 533
+    },
+    "wrapScroll": {
+     "sh": 1327,
+     "ch": 533,
+     "st": 0
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": 169,
+     "bottom": 258.8,
+     "left": 22,
+     "right": 88.8,
+     "w": 66.8,
+     "h": 89.8
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "common": {
+     "top": 701,
+     "bottom": 747,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 703,
+      "bottom": 747,
+      "left": 20,
+      "right": 127.9,
+      "w": 107.9,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 703,
+      "bottom": 747,
+      "left": 132.9,
+      "right": 262.5,
+      "w": 129.5,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 703,
+      "bottom": 747,
+      "left": 267.5,
+      "right": 370,
+      "w": 102.5,
+      "h": 44
+     }
+    ],
+    "detailHidden": true,
+    "detail": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 166
+   },
+   "mock_selected": {
+    "modal": {
+     "top": 66,
+     "bottom": 757,
+     "left": 7,
+     "right": 383,
+     "w": 376,
+     "h": 691
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 324,
+     "right": 368,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 331,
+     "right": 361,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 258,
+     "w": 238,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 264,
+     "right": 370,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 544.5,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 377.5
+    },
+    "wrapScroll": {
+     "sh": 1327,
+     "ch": 378,
+     "st": 0
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": 169,
+     "bottom": 258.8,
+     "left": 22,
+     "right": 88.8,
+     "w": 66.8,
+     "h": 89.8
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 20,
+    "fullRows": 4,
+    "common": {
+     "top": 701,
+     "bottom": 747,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 703,
+      "bottom": 747,
+      "left": 20,
+      "right": 127.9,
+      "w": 107.9,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 703,
+      "bottom": 747,
+      "left": 132.9,
+      "right": 262.5,
+      "w": 129.5,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 703,
+      "bottom": 747,
+      "left": 267.5,
+      "right": 370,
+      "w": 102.5,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 544.5,
+     "bottom": 700,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 155.5
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 111
+   },
+   "mock_bottom": {
+    "modal": {
+     "top": 66,
+     "bottom": 757,
+     "left": 7,
+     "right": 383,
+     "w": 376,
+     "h": 691
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 324,
+     "right": 368,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 331,
+     "right": 361,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 258,
+     "w": 238,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 264,
+     "right": 370,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 544.5,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 377.5
+    },
+    "wrapScroll": {
+     "sh": 1327,
+     "ch": 378,
+     "st": 949
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": -780,
+     "bottom": -690.2,
+     "left": 22,
+     "right": 88.8,
+     "w": 66.8,
+     "h": 89.8
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 18,
+    "fullRows": 4,
+    "common": {
+     "top": 701,
+     "bottom": 747,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 703,
+      "bottom": 747,
+      "left": 20,
+      "right": 127.9,
+      "w": 107.9,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 703,
+      "bottom": 747,
+      "left": 132.9,
+      "right": 262.5,
+      "w": 129.5,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 703,
+      "bottom": 747,
+      "left": 267.5,
+      "right": 370,
+      "w": 102.5,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 544.5,
+     "bottom": 700,
+     "left": 20,
+     "right": 370,
+     "w": 350,
+     "h": 155.5
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 168
+   }
+  },
+  "412x915": {
+   "grant": 64,
+   "r134_unselected": {
+    "modal": {
+     "top": 41,
+     "bottom": 812,
+     "left": 8,
+     "right": 404,
+     "w": 396,
+     "h": 771
+    },
+    "modalPad": "6px 9px 14px",
+    "bag": {
+     "top": 50,
+     "bottom": 795,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 745
+    },
+    "bagBorder": "14px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 64,
+     "bottom": 118,
+     "left": 36,
+     "right": 376,
+     "w": 340,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 69,
+     "bottom": 113,
+     "left": 322,
+     "right": 366,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 172,
+     "bottom": 719,
+     "left": 36,
+     "right": 376,
+     "w": 340,
+     "h": 547
+    },
+    "wrapScroll": {
+     "sh": 1398,
+     "ch": 547,
+     "st": 0
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": 173,
+     "bottom": 266.8,
+     "left": 38,
+     "right": 101.2,
+     "w": 63.2,
+     "h": 93.8
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 724,
+     "bottom": 775,
+     "left": 36,
+     "right": 376,
+     "w": 340,
+     "h": 51
+    },
+    "bottomGap": 37,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 731,
+      "bottom": 775,
+      "left": 36,
+      "right": 146,
+      "w": 110,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 731,
+      "bottom": 775,
+      "left": 151,
+      "right": 277.5,
+      "w": 126.5,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 731,
+      "bottom": 775,
+      "left": 282.5,
+      "right": 376,
+      "w": 93.5,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -10.25,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "r134_sort_cycle_ctrls": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "r134_popup": {
+    "pop": {
+     "top": 366.8,
+     "left": 48,
+     "w": 316,
+     "h": 181.4
+    },
+    "x": {
+     "top": 386.8,
+     "left": 310,
+     "w": 34,
+     "h": 34
+    },
+    "xColor": "rgb(255, 255, 255)",
+    "text": "체력 물약 ×12 물약 · 보유 12개 ✕ 체력 35% 회복 구매 비용: 60G 구매 (60G) 사용"
+   },
+   "r134_popup_closed": true,
+   "r134_bottom": {
+    "modal": {
+     "top": 41,
+     "bottom": 812,
+     "left": 8,
+     "right": 404,
+     "w": 396,
+     "h": 771
+    },
+    "modalPad": "6px 9px 14px",
+    "bag": {
+     "top": 50,
+     "bottom": 795,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 745
+    },
+    "bagBorder": "14px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 64,
+     "bottom": 118,
+     "left": 36,
+     "right": 376,
+     "w": 340,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 69,
+     "bottom": 113,
+     "left": 322,
+     "right": 366,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 172,
+     "bottom": 719,
+     "left": 36,
+     "right": 376,
+     "w": 340,
+     "h": 547
+    },
+    "wrapScroll": {
+     "sh": 1398,
+     "ch": 547,
+     "st": 851
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": -678,
+     "bottom": -584.2,
+     "left": 38,
+     "right": 101.2,
+     "w": 63.2,
+     "h": 93.8
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 23,
+    "fullRows": 5,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 724,
+     "bottom": 775,
+     "left": 36,
+     "right": 376,
+     "w": 340,
+     "h": 51
+    },
+    "bottomGap": 37,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 731,
+      "bottom": 775,
+      "left": 36,
+      "right": 146,
+      "w": 110,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 731,
+      "bottom": 775,
+      "left": 151,
+      "right": 277.5,
+      "w": 126.5,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 731,
+      "bottom": 775,
+      "left": 282.5,
+      "right": 376,
+      "w": 93.5,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -10.25,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "mock_unselected": {
+    "modal": {
+     "top": 66,
+     "bottom": 828,
+     "left": 7,
+     "right": 405,
+     "w": 398,
+     "h": 762
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 346,
+     "right": 390,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 353,
+     "right": 383,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 280,
+     "w": 260,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 286,
+     "right": 392,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 771,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 604
+    },
+    "wrapScroll": {
+     "sh": 1386,
+     "ch": 604,
+     "st": 0
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": 169,
+     "bottom": 263,
+     "left": 22,
+     "right": 93.2,
+     "w": 71.2,
+     "h": 94
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 30,
+    "fullRows": 6,
+    "common": {
+     "top": 772,
+     "bottom": 818,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 774,
+      "bottom": 818,
+      "left": 20,
+      "right": 134.9,
+      "w": 114.9,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 774,
+      "bottom": 818,
+      "left": 139.9,
+      "right": 277.8,
+      "w": 137.9,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 774,
+      "bottom": 818,
+      "left": 282.8,
+      "right": 392,
+      "w": 109.2,
+      "h": 44
+     }
+    ],
+    "detailHidden": true,
+    "detail": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 166
+   },
+   "mock_selected": {
+    "modal": {
+     "top": 66,
+     "bottom": 828,
+     "left": 7,
+     "right": 405,
+     "w": 398,
+     "h": 762
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 346,
+     "right": 390,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 353,
+     "right": 383,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 280,
+     "w": 260,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 286,
+     "right": 392,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 615.5,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 448.5
+    },
+    "wrapScroll": {
+     "sh": 1386,
+     "ch": 449,
+     "st": 0
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": 169,
+     "bottom": 263,
+     "left": 22,
+     "right": 93.2,
+     "w": 71.2,
+     "h": 94
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 20,
+    "fullRows": 4,
+    "common": {
+     "top": 772,
+     "bottom": 818,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 774,
+      "bottom": 818,
+      "left": 20,
+      "right": 134.9,
+      "w": 114.9,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 774,
+      "bottom": 818,
+      "left": 139.9,
+      "right": 277.8,
+      "w": 137.9,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 774,
+      "bottom": 818,
+      "left": 282.8,
+      "right": 392,
+      "w": 109.2,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 615.5,
+     "bottom": 771,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 155.5
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 106
+   },
+   "mock_bottom": {
+    "modal": {
+     "top": 66,
+     "bottom": 828,
+     "left": 7,
+     "right": 405,
+     "w": 398,
+     "h": 762
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 346,
+     "right": 390,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 353,
+     "right": 383,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 280,
+     "w": 260,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 286,
+     "right": 392,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 615.5,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 448.5
+    },
+    "wrapScroll": {
+     "sh": 1386,
+     "ch": 449,
+     "st": 937
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": -768,
+     "bottom": -674,
+     "left": 22,
+     "right": 93.2,
+     "w": 71.2,
+     "h": 94
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 18,
+    "fullRows": 4,
+    "common": {
+     "top": 772,
+     "bottom": 818,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 774,
+      "bottom": 818,
+      "left": 20,
+      "right": 134.9,
+      "w": 114.9,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 774,
+      "bottom": 818,
+      "left": 139.9,
+      "right": 277.8,
+      "w": 137.9,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 774,
+      "bottom": 818,
+      "left": 282.8,
+      "right": 392,
+      "w": 109.2,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 615.5,
+     "bottom": 771,
+     "left": 20,
+     "right": 392,
+     "w": 372,
+     "h": 155.5
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 168
+   }
+  },
+  "430x932": {
+   "grant": 64,
+   "r134_unselected": {
+    "modal": {
+     "top": 41,
+     "bottom": 829,
+     "left": 8,
+     "right": 422,
+     "w": 414,
+     "h": 788
+    },
+    "modalPad": "6px 9px 14px",
+    "bag": {
+     "top": 50,
+     "bottom": 812,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 762
+    },
+    "bagBorder": "14px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 64,
+     "bottom": 118,
+     "left": 36,
+     "right": 394,
+     "w": 358,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 69,
+     "bottom": 113,
+     "left": 340,
+     "right": 384,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 172,
+     "bottom": 736,
+     "left": 36,
+     "right": 394,
+     "w": 358,
+     "h": 564
+    },
+    "wrapScroll": {
+     "sh": 1449,
+     "ch": 564,
+     "st": 0
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": 173,
+     "bottom": 270.4,
+     "left": 38,
+     "right": 104.8,
+     "w": 66.8,
+     "h": 97.4
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 25,
+    "fullRows": 5,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 741,
+     "bottom": 792,
+     "left": 36,
+     "right": 394,
+     "w": 358,
+     "h": 51
+    },
+    "bottomGap": 37,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 748,
+      "bottom": 792,
+      "left": 36,
+      "right": 152,
+      "w": 116,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 748,
+      "bottom": 792,
+      "left": 157,
+      "right": 290.4,
+      "w": 133.4,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 748,
+      "bottom": 792,
+      "left": 295.4,
+      "right": 394,
+      "w": 98.6,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -10.25,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "r134_sort_cycle_ctrls": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "r134_popup": {
+    "pop": {
+     "top": 375.3,
+     "left": 57,
+     "w": 316,
+     "h": 181.4
+    },
+    "x": {
+     "top": 395.3,
+     "left": 319,
+     "w": 34,
+     "h": 34
+    },
+    "xColor": "rgb(255, 255, 255)",
+    "text": "체력 물약 ×12 물약 · 보유 12개 ✕ 체력 35% 회복 구매 비용: 60G 구매 (60G) 사용"
+   },
+   "r134_popup_closed": true,
+   "r134_bottom": {
+    "modal": {
+     "top": 41,
+     "bottom": 829,
+     "left": 8,
+     "right": 422,
+     "w": 414,
+     "h": 788
+    },
+    "modalPad": "6px 9px 14px",
+    "bag": {
+     "top": 50,
+     "bottom": 812,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 762
+    },
+    "bagBorder": "14px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 64,
+     "bottom": 118,
+     "left": 36,
+     "right": 394,
+     "w": 358,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 69,
+     "bottom": 113,
+     "left": 340,
+     "right": 384,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 172,
+     "bottom": 736,
+     "left": 36,
+     "right": 394,
+     "w": 358,
+     "h": 564
+    },
+    "wrapScroll": {
+     "sh": 1449,
+     "ch": 564,
+     "st": 885
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": -712,
+     "bottom": -614.6,
+     "left": 38,
+     "right": 104.8,
+     "w": 66.8,
+     "h": 97.4
+    },
+    "gapX": 5,
+    "gapY": 6,
+    "cells": 68,
+    "fullCells": 23,
+    "fullRows": 5,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 741,
+     "bottom": 792,
+     "left": 36,
+     "right": 394,
+     "w": 358,
+     "h": 51
+    },
+    "bottomGap": 37,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 748,
+      "bottom": 792,
+      "left": 36,
+      "right": 152,
+      "w": 116,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 748,
+      "bottom": 792,
+      "left": 157,
+      "right": 290.4,
+      "w": 133.4,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 748,
+      "bottom": 792,
+      "left": 295.4,
+      "right": 394,
+      "w": 98.6,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -10.25,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "mock_unselected": {
+    "modal": {
+     "top": 66,
+     "bottom": 845,
+     "left": 7,
+     "right": 423,
+     "w": 416,
+     "h": 779
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 364,
+     "right": 408,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 371,
+     "right": 401,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 298,
+     "w": 278,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 304,
+     "right": 410,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 788,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 621
+    },
+    "wrapScroll": {
+     "sh": 1386,
+     "ch": 621,
+     "st": 0
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": 169,
+     "bottom": 263,
+     "left": 22,
+     "right": 96.8,
+     "w": 74.8,
+     "h": 94
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 30,
+    "fullRows": 6,
+    "common": {
+     "top": 789,
+     "bottom": 835,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 791,
+      "bottom": 835,
+      "left": 20,
+      "right": 140.6,
+      "w": 120.6,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 791,
+      "bottom": 835,
+      "left": 145.6,
+      "right": 290.4,
+      "w": 144.8,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 791,
+      "bottom": 835,
+      "left": 295.4,
+      "right": 410,
+      "w": 114.6,
+      "h": 44
+     }
+    ],
+    "detailHidden": true,
+    "detail": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 166
+   },
+   "mock_selected": {
+    "modal": {
+     "top": 66,
+     "bottom": 845,
+     "left": 7,
+     "right": 423,
+     "w": 416,
+     "h": 779
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 364,
+     "right": 408,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 371,
+     "right": 401,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 298,
+     "w": 278,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 304,
+     "right": 410,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 632.5,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 465.5
+    },
+    "wrapScroll": {
+     "sh": 1386,
+     "ch": 466,
+     "st": 0
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": 169,
+     "bottom": 263,
+     "left": 22,
+     "right": 96.8,
+     "w": 74.8,
+     "h": 94
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 20,
+    "fullRows": 4,
+    "common": {
+     "top": 789,
+     "bottom": 835,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 791,
+      "bottom": 835,
+      "left": 20,
+      "right": 140.6,
+      "w": 120.6,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 791,
+      "bottom": 835,
+      "left": 145.6,
+      "right": 290.4,
+      "w": 144.8,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 791,
+      "bottom": 835,
+      "left": 295.4,
+      "right": 410,
+      "w": 114.6,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 632.5,
+     "bottom": 788,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 155.5
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 114
+   },
+   "mock_bottom": {
+    "modal": {
+     "top": 66,
+     "bottom": 845,
+     "left": 7,
+     "right": 423,
+     "w": 416,
+     "h": 779
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 76,
+     "bottom": 120,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 44
+    },
+    "close": {
+     "top": 76,
+     "bottom": 120,
+     "left": 364,
+     "right": 408,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 83,
+     "bottom": 113,
+     "left": 371,
+     "right": 401,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 121,
+     "bottom": 165,
+     "left": 20,
+     "right": 298,
+     "w": 278,
+     "h": 44
+    },
+    "sort": {
+     "top": 121,
+     "bottom": 165,
+     "left": 304,
+     "right": 410,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 167,
+     "bottom": 632.5,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 465.5
+    },
+    "wrapScroll": {
+     "sh": 1386,
+     "ch": 466,
+     "st": 920
+    },
+    "gridGap": "5px 3px",
+    "cell": {
+     "top": -751,
+     "bottom": -657,
+     "left": 22,
+     "right": 96.8,
+     "w": 74.8,
+     "h": 94
+    },
+    "gapX": 3,
+    "gapY": 5,
+    "cells": 68,
+    "fullCells": 18,
+    "fullRows": 4,
+    "common": {
+     "top": 789,
+     "bottom": 835,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 791,
+      "bottom": 835,
+      "left": 20,
+      "right": 140.6,
+      "w": 120.6,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 791,
+      "bottom": 835,
+      "left": 145.6,
+      "right": 290.4,
+      "w": 144.8,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 791,
+      "bottom": 835,
+      "left": 295.4,
+      "right": 410,
+      "w": 114.6,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 632.5,
+     "bottom": 788,
+     "left": 20,
+     "right": 410,
+     "w": 390,
+     "h": 155.5
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 168
+   }
+  },
+  "844x390": {
+   "grant": 64,
+   "r134_unselected": {
+    "modal": {
+     "top": 8,
+     "bottom": 331,
+     "left": 8,
+     "right": 836,
+     "w": 828,
+     "h": 323
+    },
+    "modalPad": "4px 9px 14px",
+    "bag": {
+     "top": 15,
+     "bottom": 314,
+     "left": 20,
+     "right": 824,
+     "w": 804,
+     "h": 299
+    },
+    "bagBorder": "14px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 29,
+     "bottom": 83,
+     "left": 36,
+     "right": 808,
+     "w": 772,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 34,
+     "bottom": 78,
+     "left": 754,
+     "right": 798,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 137,
+     "bottom": 238,
+     "left": 36,
+     "right": 808,
+     "w": 772,
+     "h": 101
+    },
+    "wrapScroll": {
+     "sh": 733,
+     "ch": 101,
+     "st": 0
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": 138,
+     "bottom": 236.6,
+     "left": 59.5,
+     "right": 127.5,
+     "w": 68,
+     "h": 98.6
+    },
+    "gapX": 5,
+    "gapY": -98.6,
+    "cells": 68,
+    "fullCells": 10,
+    "fullRows": 1,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 243,
+     "bottom": 294,
+     "left": 36,
+     "right": 808,
+     "w": 772,
+     "h": 51
+    },
+    "bottomGap": 37,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 250,
+      "bottom": 294,
+      "left": 36,
+      "right": 290,
+      "w": 254,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 250,
+      "bottom": 294,
+      "left": 295,
+      "right": 587.1,
+      "w": 292.1,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 250,
+      "bottom": 294,
+      "left": 592.1,
+      "right": 808,
+      "w": 215.9,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -43.25,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "r134_sort_cycle_ctrls": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "r134_popup": {
+    "pop": {
+     "top": 108.3,
+     "left": 232,
+     "w": 380,
+     "h": 173.4
+    },
+    "x": {
+     "top": 128.3,
+     "left": 558,
+     "w": 34,
+     "h": 34
+    },
+    "xColor": "rgb(255, 255, 255)",
+    "text": "체력 물약 ×12 물약 · 보유 12개 ✕ 체력 35% 회복 구매 비용: 60G 구매 (60G) 사용"
+   },
+   "r134_popup_closed": true,
+   "r134_bottom": {
+    "modal": {
+     "top": 8,
+     "bottom": 331,
+     "left": 8,
+     "right": 836,
+     "w": 828,
+     "h": 323
+    },
+    "modalPad": "4px 9px 14px",
+    "bag": {
+     "top": 15,
+     "bottom": 314,
+     "left": 20,
+     "right": 824,
+     "w": 804,
+     "h": 299
+    },
+    "bagBorder": "14px",
+    "bagPad": "0px 2px 6px",
+    "head": {
+     "top": 29,
+     "bottom": 83,
+     "left": 36,
+     "right": 808,
+     "w": 772,
+     "h": 54
+    },
+    "headText": "가방 장비 64 · 물약 28 ✕",
+    "close": {
+     "top": 34,
+     "bottom": 78,
+     "left": 754,
+     "right": 798,
+     "w": 44,
+     "h": 44
+    },
+    "closeFont": "15px",
+    "wrap": {
+     "top": 137,
+     "bottom": 238,
+     "left": 36,
+     "right": 808,
+     "w": 772,
+     "h": 101
+    },
+    "wrapScroll": {
+     "sh": 733,
+     "ch": 101,
+     "st": 632
+    },
+    "gridGap": "6px 5px",
+    "cell": {
+     "top": -494,
+     "bottom": -395.4,
+     "left": 59.5,
+     "right": 127.5,
+     "w": 68,
+     "h": 98.6
+    },
+    "gapX": 5,
+    "gapY": -98.6,
+    "cells": 68,
+    "fullCells": 0,
+    "fullRows": 0,
+    "nameEllipsis": 0,
+    "auto": {
+     "top": 243,
+     "bottom": 294,
+     "left": 36,
+     "right": 808,
+     "w": 772,
+     "h": 51
+    },
+    "bottomGap": 37,
+    "btns": [
+     {
+      "id": "autoEquipBtn",
+      "top": 250,
+      "bottom": 294,
+      "left": 36,
+      "right": 290,
+      "w": 254,
+      "h": 44
+     },
+     {
+      "id": "autoDecomposeBtn",
+      "top": 250,
+      "bottom": 294,
+      "left": 295,
+      "right": 587.1,
+      "w": 292.1,
+      "h": 44
+     },
+     {
+      "id": "setToggle",
+      "top": 250,
+      "bottom": 294,
+      "left": 592.1,
+      "right": 808,
+      "w": 215.9,
+      "h": 44
+     }
+    ],
+    "ctrls": [],
+    "lvGap": -43.25,
+    "notice": null,
+    "toast": null,
+    "overflowX": 0,
+    "broken": 0
+   },
+   "mock_unselected": {
+    "modal": {
+     "top": 63,
+     "bottom": 303,
+     "left": 207,
+     "right": 637,
+     "w": 430,
+     "h": 240
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 73,
+     "bottom": 117,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 44
+    },
+    "close": {
+     "top": 73,
+     "bottom": 117,
+     "left": 578,
+     "right": 622,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 80,
+     "bottom": 110,
+     "left": 585,
+     "right": 615,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 118,
+     "bottom": 162,
+     "left": 220,
+     "right": 512,
+     "w": 292,
+     "h": 44
+    },
+    "sort": {
+     "top": 118,
+     "bottom": 162,
+     "left": 518,
+     "right": 624,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 164,
+     "bottom": 246,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 82
+    },
+    "wrapScroll": {
+     "sh": 1360,
+     "ch": 82,
+     "st": 0
+    },
+    "gridGap": "3px",
+    "cell": {
+     "top": 166,
+     "bottom": 260,
+     "left": 222,
+     "right": 299.6,
+     "w": 77.6,
+     "h": 94
+    },
+    "gapX": 3,
+    "gapY": 3,
+    "cells": 68,
+    "fullCells": 0,
+    "fullRows": 0,
+    "common": {
+     "top": 247,
+     "bottom": 293,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 249,
+      "bottom": 293,
+      "left": 220,
+      "right": 345.1,
+      "w": 125.1,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 249,
+      "bottom": 293,
+      "left": 350.1,
+      "right": 500.2,
+      "w": 150.1,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 249,
+      "bottom": 293,
+      "left": 505.2,
+      "right": 624,
+      "w": 118.8,
+      "h": 44
+     }
+    ],
+    "detailHidden": true,
+    "detail": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bottomGap": 10,
+    "overflowX": 0,
+    "broken": 166
+   },
+   "mock_selected": {
+    "modal": {
+     "top": 63,
+     "bottom": 303,
+     "left": 207,
+     "right": 637,
+     "w": 430,
+     "h": 240
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 73,
+     "bottom": 117,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 44
+    },
+    "close": {
+     "top": 73,
+     "bottom": 117,
+     "left": 578,
+     "right": 622,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 80,
+     "bottom": 110,
+     "left": 585,
+     "right": 615,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 118,
+     "bottom": 162,
+     "left": 220,
+     "right": 512,
+     "w": 292,
+     "h": 44
+    },
+    "sort": {
+     "top": 118,
+     "bottom": 162,
+     "left": 518,
+     "right": 624,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 164,
+     "bottom": 169,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 5
+    },
+    "wrapScroll": {
+     "sh": 1360,
+     "ch": 5,
+     "st": 94
+    },
+    "gridGap": "3px",
+    "cell": {
+     "top": 72,
+     "bottom": 166,
+     "left": 222,
+     "right": 299.6,
+     "w": 77.6,
+     "h": 94
+    },
+    "gapX": 3,
+    "gapY": 3,
+    "cells": 68,
+    "fullCells": 0,
+    "fullRows": 0,
+    "common": {
+     "top": 324.8,
+     "bottom": 370.8,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 326.8,
+      "bottom": 370.8,
+      "left": 220,
+      "right": 345.1,
+      "w": 125.1,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 326.8,
+      "bottom": 370.8,
+      "left": 350.1,
+      "right": 500.2,
+      "w": 150.1,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 326.8,
+      "bottom": 370.8,
+      "left": 505.2,
+      "right": 624,
+      "w": 118.8,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 169,
+     "bottom": 323.8,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 154.8
+    },
+    "bottomGap": -67.8,
+    "overflowX": 0,
+    "broken": 127
+   },
+   "mock_bottom": {
+    "modal": {
+     "top": 63,
+     "bottom": 303,
+     "left": 207,
+     "right": 637,
+     "w": 430,
+     "h": 240
+    },
+    "modalBorder": "8px",
+    "modalPad": "2px 5px",
+    "head": {
+     "top": 73,
+     "bottom": 117,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 44
+    },
+    "close": {
+     "top": 73,
+     "bottom": 117,
+     "left": 578,
+     "right": 622,
+     "w": 44,
+     "h": 44
+    },
+    "closeVisual": {
+     "top": 80,
+     "bottom": 110,
+     "left": 585,
+     "right": 615,
+     "w": 30,
+     "h": 30
+    },
+    "filter": {
+     "top": 118,
+     "bottom": 162,
+     "left": 220,
+     "right": 512,
+     "w": 292,
+     "h": 44
+    },
+    "sort": {
+     "top": 118,
+     "bottom": 162,
+     "left": 518,
+     "right": 624,
+     "w": 106,
+     "h": 44
+    },
+    "wrap": {
+     "top": 164,
+     "bottom": 169,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 5
+    },
+    "wrapScroll": {
+     "sh": 1360,
+     "ch": 5,
+     "st": 1355
+    },
+    "gridGap": "3px",
+    "cell": {
+     "top": -1189,
+     "bottom": -1095,
+     "left": 222,
+     "right": 299.6,
+     "w": 77.6,
+     "h": 94
+    },
+    "gapX": 3,
+    "gapY": 3,
+    "cells": 68,
+    "fullCells": 0,
+    "fullRows": 0,
+    "common": {
+     "top": 324.8,
+     "bottom": 370.8,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 46
+    },
+    "commonBtns": [
+     {
+      "t": "자동 장착",
+      "top": 326.8,
+      "bottom": 370.8,
+      "left": 220,
+      "right": 345.1,
+      "w": 125.1,
+      "h": 44
+     },
+     {
+      "t": "잉여 일괄 분해",
+      "top": 326.8,
+      "bottom": 370.8,
+      "left": 350.1,
+      "right": 500.2,
+      "w": 150.1,
+      "h": 44
+     },
+     {
+      "t": "세트 자세히",
+      "top": 326.8,
+      "bottom": 370.8,
+      "left": 505.2,
+      "right": 624,
+      "w": 118.8,
+      "h": 44
+     }
+    ],
+    "detailHidden": false,
+    "detail": {
+     "top": 169,
+     "bottom": 323.8,
+     "left": 220,
+     "right": 624,
+     "w": 404,
+     "h": 154.8
+    },
+    "bottomGap": -67.8,
+    "overflowX": 0,
+    "broken": 168
+   }
+  }
+ },
+ "errors": []
+}

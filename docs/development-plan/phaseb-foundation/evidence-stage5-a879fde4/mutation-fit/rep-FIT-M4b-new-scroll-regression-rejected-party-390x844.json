@@ -1,0 +1,1829 @@
+{
+  "mode": "screens",
+  "generated_at": "2027-01-01T07:57:26+0900",
+  "verdict": "FAIL",
+  "lock_version": "stage5-2-hold-20261231",
+  "lock_sha256": "585697e211036fda1d4788b67af0f38a245551b24f17c356089ed81dbeadab6d",
+  "verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+  "baseline": {
+    "ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+    "dir": "docs/development-plan/references/ui-redesign-v1",
+    "entry": "preview-character-xp-final.html",
+    "incremental_ref": "c89592b9e35ae0870a81cfff714bcb7f4d304d25",
+    "source": "git:468b2222d69953c22df6fbd8d3ad9e19941a87f3+incremental:c89592b9e35ae0870a81cfff714bcb7f4d304d25"
+  },
+  "incremental_approval": null,
+  "scope": "Stage 5 승인 디자인(도전·동료·퀘스트·출석·설정) 게이트 — 전체 승인 기준 468b2222 + 증분 승인 c89592b9(하단 전역 XP 바·하단 기준 앵커 14px 예약)를 적용한 단일 승인 기준. 지도(map) 제외, Stage 4(캐릭터·직업·전직·스킬) 게이트는 PR #41 동결 검증기 경로 그대로.",
+  "excluded": [
+    "map"
+  ],
+  "viewports": [
+    [
+      390,
+      844
+    ]
+  ],
+  "screens": [
+    "party"
+  ],
+  "tolerance": {
+    "abs_px": 2.0,
+    "rel_frac": 0.015,
+    "scroll_eps": 2,
+    "touch_min_px": 44,
+    "touch_eps": 0.1
+  },
+  "approval": "NOT_GRANTED - automated approved-design comparison only; independent QA and user approval still required",
+  "screenshots_local": "/workspace/.local/sr-stage5-final/mutation-fit/rep-FIT-M4b-new-scroll-regression-rejected-party-390x844-screens",
+  "candidate": {
+    "kind": "game",
+    "source": "http://127.0.0.1:33747/qa/index.html",
+    "url": "http://127.0.0.1:33747/qa/index.html"
+  },
+  "viewport_results": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "screen": "party",
+      "checks": {
+        "viewport_exact": true,
+        "modal_class": true,
+        "structure_matches_baseline": true,
+        "geometry_within_tolerance": false,
+        "counts_match_baseline": true,
+        "list_item_templates_match": true,
+        "tabs_match_baseline": true,
+        "footer_buttons_match": true,
+        "fixed_labels_match": true,
+        "header_controls": true,
+        "skill_sp_screen_presence": true,
+        "scroll_regions_match_baseline": false,
+        "scroll_policy_calibrated": true,
+        "scroll_not_regressed_from_baseline": false,
+        "no_page_scroll": true,
+        "no_horizontal_overflow": true,
+        "scroll_input_and_pinned": false,
+        "touch_targets_44_and_hit": true,
+        "forbidden_absent": true,
+        "approved_exceptions_valid": true,
+        "image_integrity": true,
+        "computed_styles_match_baseline": true,
+        "rendered_assets_match_baseline": true
+      },
+      "structural_diffs": [],
+      "geometry_diffs": [
+        {
+          "anchor": "body",
+          "baseline": [
+            16,
+            154,
+            358,
+            596
+          ],
+          "candidate": [
+            12,
+            154,
+            366,
+            596
+          ],
+          "fields": [
+            {
+              "field": "x",
+              "baseline": 16,
+              "candidate": 12,
+              "delta": 4,
+              "limit": 2.0
+            },
+            {
+              "field": "w",
+              "baseline": 358,
+              "candidate": 366,
+              "delta": 8,
+              "limit": 5.37
+            }
+          ]
+        },
+        {
+          "anchor": "list",
+          "baseline": [
+            17,
+            314,
+            356,
+            436
+          ],
+          "candidate": [
+            16,
+            314,
+            358,
+            548
+          ],
+          "fields": [
+            {
+              "field": "h",
+              "baseline": 436,
+              "candidate": 548,
+              "delta": 112,
+              "limit": 6.54
+            }
+          ]
+        },
+        {
+          "anchor": "companion[0]",
+          "baseline": [
+            17,
+            314,
+            356,
+            142.66
+          ],
+          "candidate": [
+            16,
+            314,
+            358,
+            180
+          ],
+          "fields": [
+            {
+              "field": "h",
+              "baseline": 142.66,
+              "candidate": 180,
+              "delta": 37.34,
+              "limit": 2.14
+            }
+          ]
+        },
+        {
+          "anchor": "companion[1]",
+          "baseline": [
+            17,
+            460.66,
+            356,
+            142.67
+          ],
+          "candidate": [
+            16,
+            498,
+            358,
+            180
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 460.66,
+              "candidate": 498,
+              "delta": 37.34,
+              "limit": 2.0
+            },
+            {
+              "field": "h",
+              "baseline": 142.67,
+              "candidate": 180,
+              "delta": 37.33,
+              "limit": 2.14
+            }
+          ]
+        },
+        {
+          "anchor": "companion[2]",
+          "baseline": [
+            17,
+            607.33,
+            356,
+            142.67
+          ],
+          "candidate": [
+            16,
+            682,
+            358,
+            180
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 607.33,
+              "candidate": 682,
+              "delta": 74.67,
+              "limit": 2.0
+            },
+            {
+              "field": "h",
+              "baseline": 142.67,
+              "candidate": 180,
+              "delta": 37.33,
+              "limit": 2.14
+            }
+          ]
+        },
+        {
+          "anchor": "portrait[0]",
+          "baseline": [
+            23,
+            317,
+            54,
+            136.66
+          ],
+          "candidate": [
+            22,
+            317,
+            54,
+            174
+          ],
+          "fields": [
+            {
+              "field": "h",
+              "baseline": 136.66,
+              "candidate": 174,
+              "delta": 37.34,
+              "limit": 2.05
+            }
+          ]
+        },
+        {
+          "anchor": "portrait[1]",
+          "baseline": [
+            23,
+            463.66,
+            54,
+            136.67
+          ],
+          "candidate": [
+            22,
+            501,
+            54,
+            174
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 463.66,
+              "candidate": 501,
+              "delta": 37.34,
+              "limit": 2.0
+            },
+            {
+              "field": "h",
+              "baseline": 136.67,
+              "candidate": 174,
+              "delta": 37.33,
+              "limit": 2.05
+            }
+          ]
+        },
+        {
+          "anchor": "portrait[2]",
+          "baseline": [
+            23,
+            610.33,
+            54,
+            136.67
+          ],
+          "candidate": [
+            22,
+            685,
+            54,
+            174
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 610.33,
+              "candidate": 685,
+              "delta": 74.67,
+              "limit": 2.0
+            },
+            {
+              "field": "h",
+              "baseline": 136.67,
+              "candidate": 174,
+              "delta": 37.33,
+              "limit": 2.05
+            }
+          ]
+        },
+        {
+          "anchor": "portrait_img[0]",
+          "baseline": [
+            27,
+            321,
+            46,
+            128.66
+          ],
+          "candidate": [
+            26,
+            321,
+            46,
+            166
+          ],
+          "fields": [
+            {
+              "field": "h",
+              "baseline": 128.66,
+              "candidate": 166,
+              "delta": 37.34,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "portrait_img[1]",
+          "baseline": [
+            27,
+            467.66,
+            46,
+            128.67
+          ],
+          "candidate": [
+            26,
+            505,
+            46,
+            166
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 467.66,
+              "candidate": 505,
+              "delta": 37.34,
+              "limit": 2.0
+            },
+            {
+              "field": "h",
+              "baseline": 128.67,
+              "candidate": 166,
+              "delta": 37.33,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "portrait_img[2]",
+          "baseline": [
+            27,
+            614.33,
+            46,
+            128.67
+          ],
+          "candidate": [
+            26,
+            689,
+            46,
+            166
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 614.33,
+              "candidate": 689,
+              "delta": 74.67,
+              "limit": 2.0
+            },
+            {
+              "field": "h",
+              "baseline": 128.67,
+              "candidate": 166,
+              "delta": 37.33,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "info[0]",
+          "baseline": [
+            82,
+            346.83,
+            285,
+            31
+          ],
+          "candidate": [
+            81,
+            365.5,
+            287,
+            31
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 346.83,
+              "candidate": 365.5,
+              "delta": 18.67,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "info[1]",
+          "baseline": [
+            82,
+            493.48,
+            285,
+            31
+          ],
+          "candidate": [
+            81,
+            549.5,
+            287,
+            31
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 493.48,
+              "candidate": 549.5,
+              "delta": 56.02,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "info[2]",
+          "baseline": [
+            82,
+            640.16,
+            285,
+            31
+          ],
+          "candidate": [
+            81,
+            733.5,
+            287,
+            31
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 640.16,
+              "candidate": 733.5,
+              "delta": 93.34,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "title[0]",
+          "baseline": [
+            82,
+            346.83,
+            285,
+            16
+          ],
+          "candidate": [
+            81,
+            365.5,
+            287,
+            16
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 346.83,
+              "candidate": 365.5,
+              "delta": 18.67,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "title[1]",
+          "baseline": [
+            82,
+            493.48,
+            285,
+            16
+          ],
+          "candidate": [
+            81,
+            549.5,
+            287,
+            16
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 493.48,
+              "candidate": 549.5,
+              "delta": 56.02,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "title[2]",
+          "baseline": [
+            82,
+            640.16,
+            285,
+            16
+          ],
+          "candidate": [
+            81,
+            733.5,
+            287,
+            16
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 640.16,
+              "candidate": 733.5,
+              "delta": 93.34,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "stats[0]",
+          "baseline": [
+            82,
+            364.83,
+            285,
+            13
+          ],
+          "candidate": [
+            81,
+            383.5,
+            287,
+            13
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 364.83,
+              "candidate": 383.5,
+              "delta": 18.67,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "stats[1]",
+          "baseline": [
+            82,
+            511.48,
+            285,
+            13
+          ],
+          "candidate": [
+            81,
+            567.5,
+            287,
+            13
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 511.48,
+              "candidate": 567.5,
+              "delta": 56.02,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "stats[2]",
+          "baseline": [
+            82,
+            658.16,
+            285,
+            13
+          ],
+          "candidate": [
+            81,
+            751.5,
+            287,
+            13
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 658.16,
+              "candidate": 751.5,
+              "delta": 93.34,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "controls[0]",
+          "baseline": [
+            82,
+            409.66,
+            285,
+            44
+          ],
+          "candidate": [
+            81,
+            447,
+            287,
+            44
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 409.66,
+              "candidate": 447,
+              "delta": 37.34,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "controls[1]",
+          "baseline": [
+            82,
+            556.33,
+            285,
+            44
+          ],
+          "candidate": [
+            81,
+            631,
+            287,
+            44
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 556.33,
+              "candidate": 631,
+              "delta": 74.67,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "controls[2]",
+          "baseline": [
+            82,
+            703,
+            285,
+            44
+          ],
+          "candidate": [
+            81,
+            815,
+            287,
+            44
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 703,
+              "candidate": 815,
+              "delta": 112,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "control_btn[0]",
+          "baseline": [
+            82,
+            409.66,
+            140.5,
+            44
+          ],
+          "candidate": [
+            81,
+            447,
+            141.5,
+            44
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 409.66,
+              "candidate": 447,
+              "delta": 37.34,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "control_btn[1]",
+          "baseline": [
+            226.5,
+            409.66,
+            140.5,
+            44
+          ],
+          "candidate": [
+            226.5,
+            447,
+            141.5,
+            44
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 409.66,
+              "candidate": 447,
+              "delta": 37.34,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "control_btn[2]",
+          "baseline": [
+            82,
+            556.33,
+            140.5,
+            44
+          ],
+          "candidate": [
+            81,
+            631,
+            141.5,
+            44
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 556.33,
+              "candidate": 631,
+              "delta": 74.67,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "control_btn[3]",
+          "baseline": [
+            226.5,
+            556.33,
+            140.5,
+            44
+          ],
+          "candidate": [
+            226.5,
+            631,
+            141.5,
+            44
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 556.33,
+              "candidate": 631,
+              "delta": 74.67,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "control_btn[4]",
+          "baseline": [
+            82,
+            703,
+            140.5,
+            44
+          ],
+          "candidate": [
+            81,
+            815,
+            141.5,
+            44
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 703,
+              "candidate": 815,
+              "delta": 112,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "anchor": "control_btn[5]",
+          "baseline": [
+            226.5,
+            703,
+            140.5,
+            44
+          ],
+          "candidate": [
+            226.5,
+            815,
+            141.5,
+            44
+          ],
+          "fields": [
+            {
+              "field": "y",
+              "baseline": 703,
+              "candidate": 815,
+              "delta": 112,
+              "limit": 2.0
+            }
+          ]
+        }
+      ],
+      "data_diffs": [
+        {
+          "role": "stats",
+          "baseline": [
+            "HP 401/476공 56방 36",
+            "HP 495/532공 48방 62",
+            "HP 560/612공 113방 51"
+          ],
+          "candidate": [
+            "HP 476/1,061공 129방 90",
+            "HP 532/769공 87방 84",
+            "HP 612/838공 165방 62"
+          ]
+        }
+      ],
+      "touch_failures": [],
+      "forbidden_hits": [],
+      "approved_exceptions_used": [],
+      "screenshots": {
+        "baseline": "390x844-party-baseline.png",
+        "candidate": "390x844-party-candidate.png"
+      },
+      "power_row_geometry_data_flexible": {},
+      "count_diffs": [],
+      "list_template_diffs": [],
+      "list_templates_seen": {},
+      "label_problems": [],
+      "baseline_scroll_overflow_any": [],
+      "candidate_scroll_overflow_any": [
+        {
+          "element": "div.body",
+          "overflowY": "auto",
+          "scrollHeight": 708,
+          "clientHeight": 596,
+          "delta": 112
+        }
+      ],
+      "candidate_scroll_overflow_clipped": [],
+      "scroll_regression": {
+        "regressions": [
+          {
+            "element": "div.body",
+            "baseline_delta": 0,
+            "candidate_delta": 112
+          }
+        ],
+        "baseline_scroll_overflow_any": [],
+        "candidate_scroll_overflow_any": [
+          {
+            "element": "div.body",
+            "overflowY": "auto",
+            "scrollHeight": 708,
+            "clientHeight": 596,
+            "delta": 112
+          }
+        ]
+      },
+      "scroll_behavior": {
+        "container": ".body",
+        "scrolled": true,
+        "pinned_unchanged": true,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 708,
+          "clientHeight": 596
+        },
+        "after": {
+          "scrollTop": 112,
+          "scrollHeight": 708,
+          "clientHeight": 596
+        },
+        "body_scroll_unchanged": false,
+        "window_scroll_unchanged": true
+      },
+      "bad_images": [],
+      "override_style_diffs_exempted": [],
+      "style_diffs": [],
+      "asset_usage_diffs": [],
+      "node_mapping_diffs": [],
+      "global_xp_bar": [
+        {
+          "rect": [
+            14,
+            828,
+            362,
+            12
+          ],
+          "text": "EXP 2,430 / 41,586 (5%)",
+          "matches_format": true,
+          "role": "progressbar",
+          "aria": "경험치",
+          "tag": "div",
+          "cls": "draft-global-xp",
+          "height": 12,
+          "position": "absolute",
+          "bottom": "4px",
+          "left": "14px",
+          "right": "14px",
+          "boxSizing": "border-box",
+          "overflow": "hidden",
+          "child_count": 2,
+          "children": [
+            {
+              "tag": "i",
+              "cls": "draft-xp-fill",
+              "rect": [
+                15,
+                829,
+                21.03,
+                10
+              ]
+            },
+            {
+              "tag": "span",
+              "cls": "draft-xp-value",
+              "rect": [
+                15,
+                829,
+                360,
+                10
+              ]
+            }
+          ]
+        }
+      ],
+      "nav_global_rect": [
+        8,
+        766,
+        374,
+        58
+      ],
+      "title_xp_probe": {
+        "title_visible": true,
+        "visible_xp_bars": 0,
+        "bars": []
+      },
+      "baseline_console_errors": [],
+      "candidate_console_errors": [
+        "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES",
+        "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES",
+        "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES",
+        "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES",
+        "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES",
+        "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES",
+        "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES",
+        "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+      ],
+      "baseline_scrollables": [],
+      "candidate_scrollables": [
+        "div.body"
+      ],
+      "baseline_anchors": {
+        "modal": [
+          8,
+          95,
+          374,
+          663
+        ],
+        "head": [
+          16,
+          103,
+          358,
+          44
+        ],
+        "body": [
+          16,
+          154,
+          358,
+          596
+        ],
+        "close": [
+          324,
+          103,
+          44,
+          44
+        ],
+        "head_icon": [
+          26,
+          113.5,
+          23,
+          23
+        ],
+        "nav": [
+          8,
+          766,
+          374,
+          58
+        ],
+        "party_line": [
+          17,
+          154,
+          356,
+          108
+        ],
+        "person": [
+          [
+            22,
+            160,
+            84.25,
+            96
+          ],
+          [
+            109.25,
+            160,
+            84.25,
+            96
+          ],
+          [
+            196.5,
+            160,
+            84.25,
+            96
+          ],
+          [
+            283.75,
+            160,
+            84.25,
+            96
+          ]
+        ],
+        "person_art": [
+          [
+            22,
+            160,
+            84.25,
+            75.31
+          ],
+          [
+            109.25,
+            160,
+            84.25,
+            75.31
+          ],
+          [
+            196.5,
+            160,
+            84.25,
+            75.31
+          ],
+          [
+            283.75,
+            160,
+            84.25,
+            75.31
+          ]
+        ],
+        "person_tag": [
+          [
+            48.13,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            135.38,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            222.63,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            309.88,
+            237.31,
+            32,
+            18.69
+          ]
+        ],
+        "actions": [
+          17,
+          266,
+          356,
+          44
+        ],
+        "list": [
+          17,
+          314,
+          356,
+          436
+        ],
+        "companion": [
+          [
+            17,
+            314,
+            356,
+            142.66
+          ],
+          [
+            17,
+            460.66,
+            356,
+            142.67
+          ],
+          [
+            17,
+            607.33,
+            356,
+            142.67
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            317,
+            54,
+            136.66
+          ],
+          [
+            23,
+            463.66,
+            54,
+            136.67
+          ],
+          [
+            23,
+            610.33,
+            54,
+            136.67
+          ]
+        ],
+        "portrait_img": [
+          [
+            27,
+            321,
+            46,
+            128.66
+          ],
+          [
+            27,
+            467.66,
+            46,
+            128.67
+          ],
+          [
+            27,
+            614.33,
+            46,
+            128.67
+          ]
+        ],
+        "info": [
+          [
+            82,
+            346.83,
+            285,
+            31
+          ],
+          [
+            82,
+            493.48,
+            285,
+            31
+          ],
+          [
+            82,
+            640.16,
+            285,
+            31
+          ]
+        ],
+        "title": [
+          [
+            82,
+            346.83,
+            285,
+            16
+          ],
+          [
+            82,
+            493.48,
+            285,
+            16
+          ],
+          [
+            82,
+            640.16,
+            285,
+            16
+          ]
+        ],
+        "stats": [
+          [
+            82,
+            364.83,
+            285,
+            13
+          ],
+          [
+            82,
+            511.48,
+            285,
+            13
+          ],
+          [
+            82,
+            658.16,
+            285,
+            13
+          ]
+        ],
+        "controls": [
+          [
+            82,
+            409.66,
+            285,
+            44
+          ],
+          [
+            82,
+            556.33,
+            285,
+            44
+          ],
+          [
+            82,
+            703,
+            285,
+            44
+          ]
+        ],
+        "control_btn": [
+          [
+            82,
+            409.66,
+            140.5,
+            44
+          ],
+          [
+            226.5,
+            409.66,
+            140.5,
+            44
+          ],
+          [
+            82,
+            556.33,
+            140.5,
+            44
+          ],
+          [
+            226.5,
+            556.33,
+            140.5,
+            44
+          ],
+          [
+            82,
+            703,
+            140.5,
+            44
+          ],
+          [
+            226.5,
+            703,
+            140.5,
+            44
+          ]
+        ],
+        "xp_bar": [
+          14,
+          828,
+          362,
+          12
+        ],
+        "xp_value": [
+          15,
+          829,
+          360,
+          10
+        ],
+        "inc_level_badge": null,
+        "inc_power_pair": null,
+        "inc_power_label": null,
+        "inc_power_value": null,
+        "global_xp_bar": [
+          14,
+          828,
+          362,
+          12
+        ]
+      },
+      "candidate_anchors": {
+        "modal": [
+          8,
+          95,
+          374,
+          663
+        ],
+        "head": [
+          16,
+          103,
+          358,
+          44
+        ],
+        "body": [
+          12,
+          154,
+          366,
+          596
+        ],
+        "close": [
+          324,
+          103,
+          44,
+          44
+        ],
+        "head_icon": [
+          26,
+          113.5,
+          23,
+          23
+        ],
+        "nav": [
+          8,
+          766,
+          374,
+          58
+        ],
+        "party_line": [
+          16,
+          154,
+          358,
+          108
+        ],
+        "person": [
+          [
+            21,
+            160,
+            84.75,
+            96
+          ],
+          [
+            108.75,
+            160,
+            84.75,
+            96
+          ],
+          [
+            196.5,
+            160,
+            84.75,
+            96
+          ],
+          [
+            284.25,
+            160,
+            84.75,
+            96
+          ]
+        ],
+        "person_art": [
+          [
+            21,
+            160,
+            84.75,
+            75.31
+          ],
+          [
+            108.75,
+            160,
+            84.75,
+            75.31
+          ],
+          [
+            196.5,
+            160,
+            84.75,
+            75.31
+          ],
+          [
+            284.25,
+            160,
+            84.75,
+            75.31
+          ]
+        ],
+        "person_tag": [
+          [
+            47.38,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            135.13,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            222.88,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            310.63,
+            237.31,
+            32,
+            18.69
+          ]
+        ],
+        "actions": [
+          16,
+          266,
+          358,
+          44
+        ],
+        "list": [
+          16,
+          314,
+          358,
+          548
+        ],
+        "companion": [
+          [
+            16,
+            314,
+            358,
+            180
+          ],
+          [
+            16,
+            498,
+            358,
+            180
+          ],
+          [
+            16,
+            682,
+            358,
+            180
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            317,
+            54,
+            174
+          ],
+          [
+            22,
+            501,
+            54,
+            174
+          ],
+          [
+            22,
+            685,
+            54,
+            174
+          ]
+        ],
+        "portrait_img": [
+          [
+            26,
+            321,
+            46,
+            166
+          ],
+          [
+            26,
+            505,
+            46,
+            166
+          ],
+          [
+            26,
+            689,
+            46,
+            166
+          ]
+        ],
+        "info": [
+          [
+            81,
+            365.5,
+            287,
+            31
+          ],
+          [
+            81,
+            549.5,
+            287,
+            31
+          ],
+          [
+            81,
+            733.5,
+            287,
+            31
+          ]
+        ],
+        "title": [
+          [
+            81,
+            365.5,
+            287,
+            16
+          ],
+          [
+            81,
+            549.5,
+            287,
+            16
+          ],
+          [
+            81,
+            733.5,
+            287,
+            16
+          ]
+        ],
+        "stats": [
+          [
+            81,
+            383.5,
+            287,
+            13
+          ],
+          [
+            81,
+            567.5,
+            287,
+            13
+          ],
+          [
+            81,
+            751.5,
+            287,
+            13
+          ]
+        ],
+        "controls": [
+          [
+            81,
+            447,
+            287,
+            44
+          ],
+          [
+            81,
+            631,
+            287,
+            44
+          ],
+          [
+            81,
+            815,
+            287,
+            44
+          ]
+        ],
+        "control_btn": [
+          [
+            81,
+            447,
+            141.5,
+            44
+          ],
+          [
+            226.5,
+            447,
+            141.5,
+            44
+          ],
+          [
+            81,
+            631,
+            141.5,
+            44
+          ],
+          [
+            226.5,
+            631,
+            141.5,
+            44
+          ],
+          [
+            81,
+            815,
+            141.5,
+            44
+          ],
+          [
+            226.5,
+            815,
+            141.5,
+            44
+          ]
+        ],
+        "xp_bar": [
+          14,
+          828,
+          362,
+          12
+        ],
+        "xp_value": [
+          15,
+          829,
+          360,
+          10
+        ],
+        "inc_level_badge": null,
+        "inc_power_pair": null,
+        "inc_power_label": null,
+        "inc_power_value": null,
+        "global_xp_bar": [
+          14,
+          828,
+          362,
+          12
+        ]
+      },
+      "baseline_counts": {
+        "person": 4,
+        "person_art": 4,
+        "ai_btn": 3,
+        "companion": 3,
+        "portrait": 3,
+        "companion_stats": 3,
+        "companion_req": 0,
+        "control_btn": 6,
+        "companion_title_b": 3
+      },
+      "candidate_counts": {
+        "person": 4,
+        "person_art": 4,
+        "ai_btn": 3,
+        "companion": 3,
+        "portrait": 3,
+        "companion_stats": 3,
+        "companion_req": 0,
+        "control_btn": 6,
+        "companion_title_b": 3
+      },
+      "baseline_edge_raw_count": 0,
+      "candidate_edge_raw_count": 0,
+      "deviations_observed": [],
+      "status": "FAIL",
+      "failed_checks": [
+        "geometry_within_tolerance",
+        "scroll_regions_match_baseline",
+        "scroll_not_regressed_from_baseline",
+        "scroll_input_and_pinned"
+      ],
+      "failure_summary": [
+        "geometry body: approved=[16, 154, 358, 596] candidate=[12, 154, 366, 596] [{'field': 'x', 'baseline': 16, 'candidate': 12, 'delta': 4, 'limit': 2.0}, {'field': 'w', 'baseline': 358, 'candidate': 366, 'delta': 8, 'limit': 5.37}]",
+        "geometry list: approved=[17, 314, 356, 436] candidate=[16, 314, 358, 548] [{'field': 'h', 'baseline': 436, 'candidate': 548, 'delta': 112, 'limit': 6.54}]",
+        "geometry companion[0]: approved=[17, 314, 356, 142.66] candidate=[16, 314, 358, 180] [{'field': 'h', 'baseline': 142.66, 'candidate': 180, 'delta': 37.34, 'limit': 2.14}]",
+        "geometry companion[1]: approved=[17, 460.66, 356, 142.67] candidate=[16, 498, 358, 180] [{'field': 'y', 'baseline': 460.66, 'candidate': 498, 'delta': 37.34, 'limit': 2.0}, {'field': 'h', 'baseline': 142.67, 'candidate': 180, 'delta': 37.33, 'limit': 2.14}]",
+        "geometry companion[2]: approved=[17, 607.33, 356, 142.67] candidate=[16, 682, 358, 180] [{'field': 'y', 'baseline': 607.33, 'candidate': 682, 'delta': 74.67, 'limit': 2.0}, {'field': 'h', 'baseline': 142.67, 'candidate': 180, 'delta': 37.33, 'limit': 2.14}]",
+        "geometry portrait[0]: approved=[23, 317, 54, 136.66] candidate=[22, 317, 54, 174] [{'field': 'h', 'baseline': 136.66, 'candidate': 174, 'delta': 37.34, 'limit': 2.05}]",
+        "geometry portrait[1]: approved=[23, 463.66, 54, 136.67] candidate=[22, 501, 54, 174] [{'field': 'y', 'baseline': 463.66, 'candidate': 501, 'delta': 37.34, 'limit': 2.0}, {'field': 'h', 'baseline': 136.67, 'candidate': 174, 'delta': 37.33, 'limit': 2.05}]",
+        "geometry portrait[2]: approved=[23, 610.33, 54, 136.67] candidate=[22, 685, 54, 174] [{'field': 'y', 'baseline': 610.33, 'candidate': 685, 'delta': 74.67, 'limit': 2.0}, {'field': 'h', 'baseline': 136.67, 'candidate': 174, 'delta': 37.33, 'limit': 2.05}]",
+        "geometry portrait_img[0]: approved=[27, 321, 46, 128.66] candidate=[26, 321, 46, 166] [{'field': 'h', 'baseline': 128.66, 'candidate': 166, 'delta': 37.34, 'limit': 2.0}]",
+        "geometry portrait_img[1]: approved=[27, 467.66, 46, 128.67] candidate=[26, 505, 46, 166] [{'field': 'y', 'baseline': 467.66, 'candidate': 505, 'delta': 37.34, 'limit': 2.0}, {'field': 'h', 'baseline': 128.67, 'candidate': 166, 'delta': 37.33, 'limit': 2.0}]",
+        "geometry portrait_img[2]: approved=[27, 614.33, 46, 128.67] candidate=[26, 689, 46, 166] [{'field': 'y', 'baseline': 614.33, 'candidate': 689, 'delta': 74.67, 'limit': 2.0}, {'field': 'h', 'baseline': 128.67, 'candidate': 166, 'delta': 37.33, 'limit': 2.0}]",
+        "geometry info[0]: approved=[82, 346.83, 285, 31] candidate=[81, 365.5, 287, 31] [{'field': 'y', 'baseline': 346.83, 'candidate': 365.5, 'delta': 18.67, 'limit': 2.0}]",
+        "geometry info[1]: approved=[82, 493.48, 285, 31] candidate=[81, 549.5, 287, 31] [{'field': 'y', 'baseline': 493.48, 'candidate': 549.5, 'delta': 56.02, 'limit': 2.0}]",
+        "geometry info[2]: approved=[82, 640.16, 285, 31] candidate=[81, 733.5, 287, 31] [{'field': 'y', 'baseline': 640.16, 'candidate': 733.5, 'delta': 93.34, 'limit': 2.0}]",
+        "geometry title[0]: approved=[82, 346.83, 285, 16] candidate=[81, 365.5, 287, 16] [{'field': 'y', 'baseline': 346.83, 'candidate': 365.5, 'delta': 18.67, 'limit': 2.0}]",
+        "geometry title[1]: approved=[82, 493.48, 285, 16] candidate=[81, 549.5, 287, 16] [{'field': 'y', 'baseline': 493.48, 'candidate': 549.5, 'delta': 56.02, 'limit': 2.0}]",
+        "geometry title[2]: approved=[82, 640.16, 285, 16] candidate=[81, 733.5, 287, 16] [{'field': 'y', 'baseline': 640.16, 'candidate': 733.5, 'delta': 93.34, 'limit': 2.0}]",
+        "geometry stats[0]: approved=[82, 364.83, 285, 13] candidate=[81, 383.5, 287, 13] [{'field': 'y', 'baseline': 364.83, 'candidate': 383.5, 'delta': 18.67, 'limit': 2.0}]",
+        "geometry stats[1]: approved=[82, 511.48, 285, 13] candidate=[81, 567.5, 287, 13] [{'field': 'y', 'baseline': 511.48, 'candidate': 567.5, 'delta': 56.02, 'limit': 2.0}]",
+        "geometry stats[2]: approved=[82, 658.16, 285, 13] candidate=[81, 751.5, 287, 13] [{'field': 'y', 'baseline': 658.16, 'candidate': 751.5, 'delta': 93.34, 'limit': 2.0}]",
+        "geometry controls[0]: approved=[82, 409.66, 285, 44] candidate=[81, 447, 287, 44] [{'field': 'y', 'baseline': 409.66, 'candidate': 447, 'delta': 37.34, 'limit': 2.0}]",
+        "geometry controls[1]: approved=[82, 556.33, 285, 44] candidate=[81, 631, 287, 44] [{'field': 'y', 'baseline': 556.33, 'candidate': 631, 'delta': 74.67, 'limit': 2.0}]",
+        "geometry controls[2]: approved=[82, 703, 285, 44] candidate=[81, 815, 287, 44] [{'field': 'y', 'baseline': 703, 'candidate': 815, 'delta': 112, 'limit': 2.0}]",
+        "geometry control_btn[0]: approved=[82, 409.66, 140.5, 44] candidate=[81, 447, 141.5, 44] [{'field': 'y', 'baseline': 409.66, 'candidate': 447, 'delta': 37.34, 'limit': 2.0}]",
+        "geometry control_btn[1]: approved=[226.5, 409.66, 140.5, 44] candidate=[226.5, 447, 141.5, 44] [{'field': 'y', 'baseline': 409.66, 'candidate': 447, 'delta': 37.34, 'limit': 2.0}]",
+        "geometry control_btn[2]: approved=[82, 556.33, 140.5, 44] candidate=[81, 631, 141.5, 44] [{'field': 'y', 'baseline': 556.33, 'candidate': 631, 'delta': 74.67, 'limit': 2.0}]",
+        "geometry control_btn[3]: approved=[226.5, 556.33, 140.5, 44] candidate=[226.5, 631, 141.5, 44] [{'field': 'y', 'baseline': 556.33, 'candidate': 631, 'delta': 74.67, 'limit': 2.0}]",
+        "geometry control_btn[4]: approved=[82, 703, 140.5, 44] candidate=[81, 815, 141.5, 44] [{'field': 'y', 'baseline': 703, 'candidate': 815, 'delta': 112, 'limit': 2.0}]",
+        "geometry control_btn[5]: approved=[226.5, 703, 140.5, 44] candidate=[226.5, 815, 141.5, 44] [{'field': 'y', 'baseline': 703, 'candidate': 815, 'delta': 112, 'limit': 2.0}]",
+        "scroll regions differ: approved=[] candidate=['div.body']",
+        "scroll input/pinned check failed: {'container': '.body', 'scrolled': True, 'pinned_unchanged': True, 'before': {'scrollTop': 0, 'scrollHeight': 708, 'clientHeight': 596}, 'after': {'scrollTop': 112, 'scrollHeight': 708, 'clientHeight': 596}, 'body_scroll_unchanged': False, 'window_scroll_unchanged': True}",
+        "scroll regression vs approved baseline: {'regressions': [{'element': 'div.body', 'baseline_delta': 0, 'candidate_delta': 112}], 'baseline_scroll_overflow_any': [], 'candidate_scroll_overflow_any': [{'element': 'div.body', 'overflowY': 'auto', 'scrollHeight': 708, 'clientHeight': 596, 'delta': 112}]}"
+      ]
+    }
+  ],
+  "assets": {
+    "pass": true,
+    "problems": [],
+    "skipped": "Stage 5 lock declares no new approved asset set; rendered <img>/background hashes are compared per screen (rendered_assets_match_baseline)."
+  },
+  "functional_preservation_deviations": {
+    "policy": "FUNCTIONAL_PRESERVATION_DEVIATION (APPROVED_USER_CONFIRMATION 2026-12-31 23:59 KST) — only the 8 user-confirmed items are approved; every other diff stays a failure. Default mode partitions only declared patterns into deviations_observed; --strict-baseline partitions nothing and reports the raw diff as FAIL.",
+    "approval": {
+      "approved_by": "Tomi (user)",
+      "approved_at": "2026-12-31 23:59 KST",
+      "source": "PR #42 Stage 5 최종 확정 지시 (user confirmation 2026-12-31 23:59 KST)",
+      "approved_count": 8
+    },
+    "strict_baseline_run": false,
+    "declared": [
+      {
+        "id": "DEV-CH-01-two-action-cards",
+        "screen": "challenge",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+        "approved_at": "2026-12-31 23:59 KST",
+        "reason": "실제 게임에 두 기능(도전/소탕, 일일/주간)이 있어 승인 시안의 단일 직접 버튼(button.btn) 대신 같은 액션 열에 44px .btn 2개를 담은 div.challenge-actions 래퍼를 둔다(카드 0·2)."
+      },
+      {
+        "id": "DEV-CH-01b-two-action-counts",
+        "screen": "challenge",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+        "approved_at": "2026-12-31 23:59 KST",
+        "reason": "위 DEV-CH-01 원인: 직접 버튼 4→2개, .challenge-actions 0→2개, .challenge-card>.btn 개수 4→2."
+      },
+      {
+        "id": "DEV-CH-01c-two-action-grid-width",
+        "screen": "challenge",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+        "approved_at": "2026-12-31 23:59 KST",
+        "reason": "위 DEV-CH-01 원인: 320×568·844×390 에서 2버튼 가로 배치로 카드 0·2 의 copy/heading 폭만 좁아진다(폭 w 필드만)."
+      },
+      {
+        "id": "DEV-CH-02-boss-art",
+        "screen": "challenge",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "도전 카드 2버튼 및 기존 실제 보스 아트",
+        "approved_at": "2026-12-31 23:59 KST",
+        "reason": "승인 시안의 임시 enemy/boss.webp·enemy/forestBoss.webp 대신 게임의 기존 실제 보스 아트(boss-abyss.webp·boss-forest-ent.webp)를 보존한다(기존 에셋 보존, 신규 에셋 0)."
+      },
+      {
+        "id": "DEV-PT-01-stats-wrap-320",
+        "screen": "party",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "320×568 동료 능력치 2줄 표시",
+        "approved_at": "2026-12-31 23:59 KST",
+        "reason": "승인 .companion-stats 는 flex-wrap:wrap. 실제 게임 Lv.30 수치(HP 476/1,061·공 129·방 90 등)가 승인 예시 수치보다 길어 320×568 120px 열에서 카드 0·2 만 2줄로 접힌다(세로 y/h 만 이동)."
+      },
+      {
+        "id": "DEV-ST-02-version-label",
+        "screen": "settings",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "설정 패치 내역 현재 버전 표시",
+        "approved_at": "2026-12-31 23:59 KST",
+        "reason": "기존 게임의 현재 버전 표기(현재 r138, #patchCurrentVersion)를 패치 내역 링크 strong 안에 span.settings-ver 로 유지한다(승인 시안에는 버전 텍스트 없음)."
+      },
+      {
+        "id": "HOLD-CH-01-challenge-320-lineheight",
+        "screen": "challenge",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "도전 문구 줄높이 미세 조정",
+        "approved_at": "2026-12-31 23:59 KST",
+        "reason": "HOLD 지시: 한 화면에 표시 가능한 콘텐츠는 스크롤 이동량 0px. 320×568 해금 상태(주간 레이드 설명 4줄)에서 카드 내용이 3px 넘쳐 2px 미세 스크롤이 생기던 것을 340px 이하에서만 문구 줄높이를 압축해 0px로 맞췄다(승인 기준은 320×568 잠금 상태만 측정되어 이 상태의 넘침이 드러나지 않음)."
+      },
+      {
+        "id": "HOLD-PT-02-party-fit",
+        "screen": "party",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "동료 목록 행 높이 자동 분배",
+        "approved_at": "2026-12-31 23:59 KST",
+        "reason": "HOLD 지시: 한 화면에 표시 가능한 콘텐츠는 스크롤 이동량 0px. 승인 기준은 이 3개 뷰포트에서 body 가 2/9/6px 넘쳐 스크롤(및 scroll rail 여백)이었다. 목록 최소 행 높이(64/89/48px)를 행 분배(1fr)로 바꿔 0px로 맞췄고, 그 결과 카드 행 높이·y 가 3~9px, 스크롤이 없어진 body 의 rail 여백(x·w 4/8px)만 달라진다."
+      },
+      {
+        "id": "HOLD-ST-03-settings-320-fit",
+        "screen": "settings",
+        "status": "APPROVED_USER_CONFIRMATION",
+        "approved_item": "설정 그룹 간격 미세 조정",
+        "approved_at": "2026-12-31 23:59 KST",
+        "reason": "FPS 표시 행 제거로 승인 4행 레이아웃과 같아진 뒤에도 승인 기준 자체가 320×568에서 3px 넘쳐 body 가 스크롤했다(272/269). HOLD 0px 요건에 따라 620px 이하 세로에서 그룹 간격·body gap 만 1px 씩 줄여 0px로 맞췄다. 결과: 스크롤 소멸로 body rail 여백(x·w)만 승인 기준과 다르다."
+      }
+    ],
+    "observed": [],
+    "observed_count": 0
+  },
+  "fit_improvement_policy": {
+    "rule": "candidate_fit_improvement",
+    "max_overflow_px": 1,
+    "requires_scroll_reduced_vs_baseline": true,
+    "rejects": [
+      "overflow > 1px in auto/scroll containers",
+      "overflow-y:hidden/clip masking (> 1px)",
+      "baseline-regression scroll increase (candidate scrolls more than approved baseline)"
+    ],
+    "note": "HOLD(2026-12-31) 규칙, 2027-01-01 변이 시험으로 강화: 승인 기준이 스크롤로 넘치던 화면에서 후보가 더 적은 스크롤로 맞추고(진부분집합) 후보 세로 overflow <= 1px + hidden/clip 마스킹 없음 + 기준 대비 스크롤 증가 없음일 때만 fit 개선으로 인정한다(허용오차 완화 아님, rec 에 기록)."
+  },
+  "failed_checks": [
+    "390x844 party: geometry_within_tolerance",
+    "390x844 party: scroll_regions_match_baseline",
+    "390x844 party: scroll_not_regressed_from_baseline",
+    "390x844 party: scroll_input_and_pinned"
+  ],
+  "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 4
+  },
+  "reasons": [
+    "390x844 party: geometry_within_tolerance",
+    "390x844 party: scroll_regions_match_baseline",
+    "390x844 party: scroll_not_regressed_from_baseline",
+    "390x844 party: scroll_input_and_pinned"
+  ]
+}
