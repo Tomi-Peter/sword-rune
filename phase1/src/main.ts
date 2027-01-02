@@ -2321,6 +2321,7 @@ class GameScene extends Phaser.Scene {
       else if (this.openNav === 'hero' && this.heroTab === 'stats'
         && $('modal').classList.contains('open') && $('modal').classList.contains('character-modal')) this.showHeroPanel();
       if ($('modal').classList.contains('open')) this.syncMenuScrollRails();
+      this.layoutBattleModeBadge();
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { this.hiddenAt = Date.now(); this.persist(); return; }
@@ -5114,6 +5115,85 @@ class GameScene extends Phaser.Scene {
     if (sub) { sub.textContent = info.sub; sub.hidden = !info.sub; }
     el.setAttribute('aria-label', info.sub ? `${info.title} · ${info.sub}` : info.title);
     el.hidden = false;
+    this.layoutBattleModeBadge();
+  }
+  // 2027-01-02: 전투 모드 배지 위치 보정 — 몬스터 스프라이트·이름표·HP 바와 HUD를 가리지 않는 빈 자리로 옮긴다.
+  // 세로: HUD 바로 아래, ATB 패널 오른쪽 ~ 지역 라벨 왼쪽 사이 빈 열 중앙.
+  // 가로: 지역 라벨 왼쪽 빈 공간(몬스터 무리 오른쪽)에 오른쪽 정렬.
+  // 빈 폭이 모자라면 제목 1줄 컴팩트(12px→10px)로 줄여 맞춘다.
+  layoutBattleModeBadge(): void {
+    const el = document.getElementById('battleModeBadge');
+    if (!el || el.hidden) return;
+    const sr = document.getElementById('shell')?.getBoundingClientRect();
+    const box = (id: string): DOMRect | null => {
+      const r = document.getElementById(id)?.getBoundingClientRect();
+      return r && r.width > 2 && r.height > 2 ? r : null;
+    };
+    const hud = box('hudTop'), atb = box('atbWrap'), reg = box('regionLabel');
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const sl = sr?.left ?? 0, st = sr?.top ?? 0;
+    // 전투 시작 직후처럼 ATB 패널이 아직 숨겨져 있으면 승인 CSS 값(좌 8 + min(148,42%), 우 8+95)으로 계산한다.
+    const atbR = atb ? atb.right - sl : 8 + Math.min(148, vw * 0.42);
+    const regL = reg ? reg.left - sl : vw - 103;
+    const topCss = Math.round((hud ? hud.bottom - st : 89) + 4);
+    el.style.top = `${topCss}px`;
+    const land = vw > vh;
+    const tiers: Array<[string, number]> = [['', 4], ['compact', 5], ['compact-xs', 5]];
+    for (const [cls, gap] of tiers) {
+      el.classList.toggle('compact', cls === 'compact');
+      el.classList.toggle('compact-xs', cls === 'compact-xs');
+      const w = el.getBoundingClientRect().width;
+      if (land) {
+        // 가로: 지역 라벨 왼쪽에 오른쪽 정렬(ATB 오른쪽을 넘어서면 ATB 오른쪽부터).
+        let left = regL - gap - w;
+        if (left < atbR + gap) left = atbR + gap;
+        if (left + w <= regL - 2 && left + w <= vw - 4) { el.style.left = `${left + w / 2}px`; return; }
+      } else {
+        const l = atbR + gap, r = regL - gap;
+        if (r - l >= w) { el.style.left = `${(l + r) / 2}px`; return; }
+      }
+    }
+    // 최후 폴백: 상단 빈 열에 들어가지 못하는 좁은 화면(예: 320px + 지역명이 긴 후반 지역)에서만
+    // HUD·몬스터·이름표·배너를 모두 피하는 빈 격자 자리를 찾아 상단 중앙에서 가장 가까운 곳에 둔다.
+    el.classList.add('compact-xs');
+    const w = el.getBoundingClientRect().width, h = el.getBoundingClientRect().height;
+    const obs: Array<{ l: number; t: number; r: number; b: number }> = [];
+    for (const id of ['hudTop', 'profile', 'currency', 'minimapWrap', 'regionLabel', 'atbWrap', 'quickLeft', 'quickRight', 'battleBtns', 'nav', 'globalXp', 'toast', 'regionBanner', 'fpsMeter']) {
+      const e = document.getElementById(id); if (!e) continue;
+      const cs = getComputedStyle(e);
+      if (id === 'regionBanner') { if (!e.classList.contains('show')) continue; }
+      else if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) continue;
+      const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+      obs.push({ l: r.left - sl, t: r.top - st, r: r.right - sl, b: r.bottom - st });
+    }
+    const cam = this.cameras.main, cv = this.game.canvas?.getBoundingClientRect();
+    if (cam && cv && cam.worldView.width > 0) {
+      const view = cam.worldView;
+      const wr = (x: number, y: number, ww: number, hh: number) => ({ l: cv.left + (x - view.x) * (cv.width / view.width) - sl, t: cv.top + (y - view.y) * (cv.height / view.height) - st, r: cv.left + (x + ww - view.x) * (cv.width / view.width) - sl, b: cv.top + (y + hh - view.y) * (cv.height / view.height) - st });
+      const k = this.cssK();
+      for (const f of this.foes) {
+        if (f.dead || !f.sprite?.active) continue;
+        const sb = f.sprite.getBounds(); obs.push(wr(sb.x, sb.y, sb.width, sb.height));
+        if (f.name?.active) obs.push(wr(f.name.x - f.name.width / 2, f.name.y, f.name.width, f.name.height));
+        const lx = f.labelLx ?? f.name.x;
+        obs.push(wr(lx - 47 * k, f.name.y + f.name.height + 2 * k, 94 * k, 5 * k));
+      }
+      for (const a of this.allies) { if (a.dead || !a.sprite?.active) continue; const sb = a.sprite.getBounds(); obs.push(wr(sb.x, sb.y, sb.width, sb.height)); }
+      if (this.heroSprite?.active) { const sb = this.heroSprite.getBounds(); obs.push(wr(sb.x, sb.y, sb.width, sb.height)); }
+    }
+    const hit = (x: number, y: number) => obs.some(o => Math.min(x + w, o.r) - Math.max(x, o.l) > -4 && Math.min(y + h, o.b) - Math.max(y, o.t) > -4);
+    const prefX = (atbR + regL) / 2 - w / 2;
+    let best: { d: number; x: number; y: number } | null = null;
+    for (let y = topCss; y <= vh - h - 4; y += 6) {
+      for (let x = 4; x <= vw - w - 4; x += 6) {
+        if (hit(x, y)) continue;
+        const d = (x - prefX) ** 2 + (y - topCss) ** 2 * 2;
+        if (!best || d < best.d) best = { d, x, y };
+      }
+    }
+    if (best) { el.style.left = `${best.x + w / 2}px`; el.style.top = `${best.y}px`; return; }
+    const mid = (atbR + Math.min(regL, vw - 4) + 5) / 2;
+    el.style.left = `${Math.max(w / 2 + 2, Math.min(vw - w / 2 - 2, mid))}px`;
   }
   // 현상금 대상·보상 — startBounty() 와 도전 창 미리보기가 같은 계산을 쓰도록 단일화한다.
   bountyPlan(kind: 'daily' | 'weekly'): { monsterId: string; monsterName: string; affixes: AffixId[]; gold: number; essence: number } {
@@ -7512,6 +7592,7 @@ class GameScene extends Phaser.Scene {
     if (!Object.keys(SKILL_ICON_DATA).length) {
       void loadSkillIcons().then(() => { if (Object.keys(SKILL_ICON_DATA).length) this.rebuildSkillButtons(); });
     }
+    this.layoutBattleModeBadge();
     this.layoutBattleLabels();
     this.buildAtbIcons();
     this.refreshBattleUi();
@@ -7540,7 +7621,7 @@ class GameScene extends Phaser.Scene {
     if (!view.width || !iw || !ih) return { x: homeX, y: homeY };
     const sx = iw / view.width, sy = ih / Math.max(1, view.height);
     const blockers: Array<{ x: number; y: number; w: number; h: number }> = [heroBox, ...placed];
-    for (const id of ['profile', 'currency', 'minimapWrap', 'regionLabel', 'quickLeft', 'quickRight', 'atbWrap', 'questChip', 'interactBtn', 'nav']) {
+    for (const id of ['profile', 'currency', 'minimapWrap', 'regionLabel', 'quickLeft', 'quickRight', 'atbWrap', 'questChip', 'interactBtn', 'nav', 'battleModeBadge']) {
       const el = document.getElementById(id);
       if (!el) continue;
       const cs = getComputedStyle(el);
@@ -7620,7 +7701,7 @@ class GameScene extends Phaser.Scene {
     const sx = view.width / window.innerWidth;
     const sy = view.height / Math.max(1, window.innerHeight);
     const boxes: Array<{ x: number; y: number; w: number; h: number }> = [];
-    for (const id of ['profile', 'atbWrap', 'currency', 'minimapWrap', 'regionLabel', 'quickLeft', 'quickRight', 'nav', 'questChip', 'interactBtn']) {
+    for (const id of ['profile', 'atbWrap', 'currency', 'minimapWrap', 'regionLabel', 'quickLeft', 'quickRight', 'nav', 'questChip', 'interactBtn', 'battleModeBadge']) {
       const el = document.getElementById(id);
       if (!el) continue;
       const r = el.getBoundingClientRect();
