@@ -4,6 +4,7 @@
 // crop, filter, tint, compression, or substitution is applied. Only
 // display size, layering, and gauge clipping are done at runtime.
 import { B_ASSET_PACKS } from './b-asset-packs';
+import { assetVersionQuery } from './buildInfo';
 import { WORLD_B_BG_LEGACY, WORLD_B_REGION_MAP, WORLD_B_SHARED_MAP } from './world-b-map';
 export { WORLD_B_BG_LEGACY };
 
@@ -63,11 +64,11 @@ const packPromises = new Map<string, Promise<boolean>>();
 // production) ship under qa/assets-b/ and are the retry candidate.
 export function bPackCandidates(file: string): string[] {
   const qa = /(^|\/)qa(\/|$)/.test(location.pathname);
-  const local = new URL(`assets-b/${file}?v=130`, location.href).href;
+  const local = new URL(`assets-b/${file}${assetVersionQuery()}`, location.href).href;
   if (!qa) return [local];
   // Absolute URLs only: a relative ../assets-b resolves against the
   // document <base> (production root) and escapes /sword-rune/ entirely.
-  const prod = new URL(`../assets-b/${file}?v=130`, location.href).href;
+  const prod = new URL(`../assets-b/${file}${assetVersionQuery()}`, location.href).href;
   // QA-only packs (core-11/12 staff/bow) ship under qa/assets-b/.
   // Lite packs ship with the candidate (qa/integrated/assets-b, qa/assets-b);
   // never fall back to production originals (duplicate download / masking).
