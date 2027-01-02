@@ -114,9 +114,21 @@ export function cloudRedirectUrl(): string {
   return window.location.origin + window.location.pathname;
 }
 
+/**
+ * Kakao consent items the app actually consumes (nickname + profile image).
+ * The Kakao app has no business number, so `account_email` is not an approved
+ * scope; when GoTrue falls back to its default scopes it requests
+ * `account_email` and Kakao rejects the authorize step with KOE205
+ * (`Unset consent item(s): account_email,profile_image,profile_nickname`).
+ * Passing `scopes` explicitly makes GoTrue request only these items.
+ */
+export const KAKAO_OAUTH_SCOPES = 'profile_nickname profile_image';
+
 /** GoTrue authorize endpoint (same URL supabase-js signInWithOAuth builds for the implicit flow). */
-export function cloudAuthorizeUrl(provider: string, redirectTo: string): string {
-  return `${SUPABASE_URL}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(redirectTo)}`;
+export function cloudAuthorizeUrl(provider: string, redirectTo: string, scopes?: string): string {
+  const base = `${SUPABASE_URL}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(redirectTo)}`;
+  const scopeParam = scopes ?? (provider === 'kakao' ? KAKAO_OAUTH_SCOPES : '');
+  return scopeParam ? `${base}&scopes=${encodeURIComponent(scopeParam)}` : base;
 }
 
 /**
