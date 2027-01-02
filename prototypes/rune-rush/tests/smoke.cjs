@@ -1,0 +1,25 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const nodes=new Map();function node(){return {classList:{toggle(){}},style:{},textContent:'',innerHTML:'',children:[],previousElementSibling:{},addEventListener(){},replaceChildren(){this.children=[]},append(v){this.children.push(v)},getBoundingClientRect(){return {width:390,height:844,left:0,top:0}},getContext(){return {}},setPointerCapture(){}}}
+const c={document:{getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)},addEventListener(){},createElement(){return node()}},window:{addEventListener(){}},Image:class{},localStorage:{getItem(){return null},setItem(){}},devicePixelRatio:1,performance:{now:()=>0},requestAnimationFrame(){},console,Math};
+vm.createContext(c);vm.runInContext(fs.readFileSync('dist/game.js','utf8'),c);
+const test=(name,code)=>{assert.equal(vm.runInContext(code,c),true,name);console.log('PASS',name)};
+test('run start', 'start(); mode==="playing"&&run.enemies.length===5&&run.p.hp===120');
+test('kill and XP create', 'let e=run.enemies[0];hit(e,999);e.dead&&run.kills===1&&run.gems.length>=1');
+test('loot pickup buffs', 'let power=run.p.damage;getLoot({kind:"gear",tier:"purple"});run.loot===1&&run.p.damage===power+5');
+test('upgrade pause and choice', 'run.xp=run.nextXP;openUpgrade();let pick=run.choice[0];choose(pick.id);mode==="playing"&&run.level===2&&run.upgrades[pick.id]===1');
+test('dash and burst', 'dash();burst();run.p.dashCd>0&&run.p.inv>0&&run.p.burstCd>0');
+test('boss spawn at 90 seconds', 'run.time=89.98;run.eliteAt=999;run.spawn=999;tick(.035);run.bossSpawned&&run.enemies.some(x=>x.boss)');
+test('boss victory ends run', 'hit(run.enemies.find(x=>x.boss),99999);tick(.03);mode==="end"&&run.bossDead');
+test('restart clears old run', 'start();run.level===1&&run.kills===0&&run.loot===0&&run.time===0');
+test('player defeat', 'run.p.hp=0;tick(.01);mode==="end"');
+test('faster base speed and attack interval','start();run.p.speed===232&&run.p.interval===.46&&run.p.burstMax===7');
+test('field tap creates target','setDestinationFromScreen(300,422);run.destination.x>0&&Math.abs(run.destination.y)<1');
+test('tap movement arrives and stops','run.enemies=[];run.spawn=999;let target={...run.destination};for(let j=0;j<40;j++)tick(.035);run.destination===null&&Math.abs(run.p.x-target.x)<.1&&Math.abs(run.p.y-target.y)<.1');
+test('keyboard overrides target','setDestinationFromScreen(300,600);keys.add("a");tick(.035);keys.clear();run.destination===null');
+test('dash cancels target','setDestinationFromScreen(300,500);dash();run.destination===null');
+
+test('boss warning at 80s', 'start();run.time=79.98;run.spawn=999;run.eliteAt=999;tick(.035);run.bossWarning&&!run.bossSpawned');
+test('boss spawns once with pressure', 'run.time=89.98;tick(.035);tick(.035);run.enemies.filter(e=>e.boss).length===1&&run.enemies.filter(e=>e.kind==="wolf").length===3');
+test('boss telegraphs target and can be dodged', 'let b=run.enemies.find(e=>e.boss);run.enemies=[b];b.x=run.p.x+190;b.y=run.p.y;b.special=0;tick(.035);let h=run.p.hp;let ax=b.attackX,ay=b.attackY;run.p.x=ax-200;run.p.y=ay;for(let k=0;k<32;k++)tick(.035);run.p.hp===h&&b.wind<=0');
+test('boss enrages under 45 percent', 'b.hp=b.maxHp*.44;tick(.035);b.enraged&&b.speed===150&&b.damage===40');
+test('three minute deadline', 'start();run.time=179.98;run.bossSpawned=true;run.spawn=999;run.eliteAt=999;tick(.035);mode==="end"');

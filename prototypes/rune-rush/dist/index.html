@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#141c22">
+<title>Rune Rush — 검과 룬</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<main id="game" aria-label="검과 룬 룬 러시">
+<canvas id="arena" aria-label="실시간 던전 전투"></canvas>
+<div class="vignette"></div>
+<header id="hud" class="hud hidden">
+  <div class="topline">
+    <div class="heroCard"><img src="art/hero.webp" alt="검사"><div><div class="lv" id="lv">Lv. 1</div><div class="hpTrack"><div id="hpFill"></div></div><div id="hpText" class="hpText">100 / 100</div></div></div>
+    <div class="clock"><span>보스까지</span><strong id="timer">01:30</strong><span id="wave">초원 · 1</span></div>
+    <button id="pauseBtn" aria-label="일시정지" class="pause">Ⅱ</button>
+  </div>
+  <div class="xpTrack"><div id="xpFill"></div></div>
+  <div class="runDigits"><span><b id="kills">0</b> 처치</span><span class="gold"><b id="gold">0</b> 골드</span><span id="dps">공격력 24</span></div>
+  <div id="buildbar" aria-label="현재 빌드"></div>
+  <div id="bossbar" class="hidden"><div><b id="bossName">룬 수호자 엔트</b><span id="bossHpText"></span></div><div class="bossTrack"><i id="bossFill"></i></div></div>
+</header>
+<div id="toast" role="status"></div>
+<div id="controls" class="hidden">
+  <div id="joystick" aria-label="이동 조이스틱"><div id="stick"><i></i></div><span>이동</span></div>
+  <div class="actions"><button class="skill dash" id="dashBtn" aria-label="회피 돌진"><span class="glyph">⇥</span><b>회피</b><small id="dashCd">SPACE</small></button><button class="skill burst" id="burstBtn" aria-label="룬 폭발"><span class="glyph">✧</span><b>룬 폭발</b><small id="burstCd">E</small></button></div>
+</div>
+<footer id="hint" class="hidden">바닥 터치 / 조이스틱 / WASD · Space 회피 · E 룬 폭발</footer>
+<section id="titleScreen" class="overlay">
+  <div class="titleArt"><img src="art/hero.webp" class="heroBig" alt="검사"><img src="art/slime.webp" class="enemyArt" alt=""></div>
+  <div class="titleContent"><div class="mark">SWORD &amp; RUNE</div><h1>RUNE <em>RUSH</em></h1><p class="sub">90초 후 보스 등장. 3분 안에 쓰러뜨려라.</p><div class="tagline"><span>실시간 전투</span><span>선택형 성장</span><span>장비 파밍</span></div><button id="startBtn" class="primary">전투 시작</button><p class="guide">바닥 터치 또는 조이스틱 이동 · 자동 공격<br>레벨마다 3개 능력 중 하나를 선택</p><div id="best" class="best"></div></div>
+</section>
+<section id="upgradeScreen" class="overlay hidden">
+  <div class="modal upgrade" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle">
+    <div class="eyebrow">LEVEL UP</div><h2 id="upgradeTitle">새로운 힘을 선택하세요</h2><p>이번 전투에만 적용되는 능력입니다.</p><div id="options"></div>
+  </div>
+</section>
+<section id="pauseScreen" class="overlay hidden"><div class="modal pauseModal"><h2>일시정지</h2><p>쉬었다가 계속 싸워도 됩니다.</p><button id="resumeBtn" class="primary">계속 싸우기</button><button id="quitBtn" class="secondary">새 게임</button></div></section>
+<section id="endScreen" class="overlay hidden"><div class="modal end"><div id="endBadge" class="eyebrow">RUN COMPLETE</div><h2 id="endTitle">전투 종료</h2><p id="endSubtitle"></p><div id="endStats" class="stats"></div><div id="endBuild" class="endBuild"></div><button id="restartBtn" class="primary">다시 도전</button><button id="homeBtn" class="secondary">타이틀로</button></div></section>
+</main>
+<script src="game.js?v=3"></script>
+</body>
+</html>

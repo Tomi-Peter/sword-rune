@@ -1,0 +1,14 @@
+# Sword & Rune — Rune Rush prototype
+Separate 3-minute browser prototype; no production Sword & Rune modifications.
+Original game artwork reused from the user-owned Sword & Rune QA build
+`9e73ddf0439868773249648ab7d0341b92d337fc`. Meadow backdrop extracted from
+the build's lite-world-meadow asset pack. No new audio, external services, or DB.
+Run dist/index.html on a static HTTP server. Mobile: joystick, dodge, rune blast.
+Desktop: WASD/arrows, Space, E. Basic attacks automatic. Level-up choices apply
+per run, loot buffs are per run; best score uses localStorage only.
+
+V2: tap or drag the arena to set a movement destination; joystick and keyboard override it. Faster player movement, attacks, spawn cadence, and skill recovery.
+
+V3: boss arrives at 90 seconds, 180-second deadline, more frequent waves and elites, telegraphed targeted and area attacks, enrage below 45% HP or after 45 seconds of boss combat. No production integration.
+
+Smoke test: run `node tests/smoke.cjs` from this directory. Play locally: `python -m http.server 8000 -d dist` then open localhost:8000.
