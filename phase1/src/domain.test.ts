@@ -266,9 +266,8 @@ describe('END-001 phase8 ruins region', () => {
 });
 
 describe('GP-007 companion unlock', () => {
-  it('gates ria 10 / somi 20 / kai 30, legacy recruited stays', () => {
-    expect(companionUnlocked(9,10,false)).toBe(false);
-    expect(companionUnlocked(10,10,false)).toBe(true);
+  it('gates somi 1 / ria 20 / kai 30, legacy recruited stays', () => {
+    expect(companionUnlocked(1,1,false)).toBe(true);
     expect(companionUnlocked(19,20,false)).toBe(false);
     expect(companionUnlocked(20,20,false)).toBe(true);
     expect(companionUnlocked(29,30,false)).toBe(false);

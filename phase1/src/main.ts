@@ -2171,6 +2171,14 @@ class GameScene extends Phaser.Scene {
       [900, 8010, 'foe-wolf-b', '협곡 늑대', 'canyonWolf'], [300, 7660, 'foe-shroom-b', '붉은 버섯 요정', 'canyonShroom'], [1150, 7850, 'foe-slime-b', '용암 슬라임', 'canyonSlime'],
       [900, 9180, 'foe-wolf-b', '황혼 늑대', 'ruinsWolf'], [300, 8830, 'foe-shroom-b', '폐허 버섯 요정', 'ruinsShroom'], [1150, 9020, 'foe-slime-b', '황혼 슬라임', 'ruinsSlime'], [520, 9250, 'boss-ent-b', '황혼 고목 정령', 'ruinsEnt'],
       [900, 10350, 'foe-wolf-b', '별빛 늑대', 'plateauWolf'], [300, 10000, 'foe-shroom-b', '별가루 버섯 요정', 'plateauShroom'], [1150, 10190, 'foe-slime-b', '별빛 슬라임', 'plateauSlime'], [520, 10420, 'boss-ent-b', '별빛 고목 정령', 'plateauEnt'], [1180, 10400, 'boss-golem-b', '별결정 골렘', 'plateauGolem'],
+      // Stage 11: 도감 60종 중 필드 미출현 7종 정식 배치(지역별 1종, 입구·기존 POI와 220px 이상 이격).
+      [830, 3050, 'foe-fog-owl', '안개 올빼미', 'forestOwl'],
+      [830, 4200, 'foe-dune-jackal', '모래 자칼', 'desertJackal'],
+      [830, 5370, 'foe-snow-hare', '눈토끼 기사', 'snowHare'],
+      [830, 6540, 'foe-abyss-moth', '심연 나방', 'dungeonMoth'],
+      [830, 7710, 'foe-canyon-goat', '협곡 산양', 'canyonGoat'],
+      [830, 8880, 'foe-ruins-cat', '폐허 고양이 망령', 'ruinsCat'],
+      [830, 10050, 'foe-plateau-deer', '별빛 사슴', 'plateauDeer'],
     ];
     for (const [x, y, tex, name, mid] of typeSpawns) this.addPoi('monster', x, y, tex, 78, name, mid, 2);
     // meadow event/gather + region portals (travel is the region gate)
@@ -2462,7 +2470,7 @@ class GameScene extends Phaser.Scene {
       el.style.fontSize = `${size}px`;
     }
   }
-  petVisible(): boolean { const st=this.save.companions.somi; return !!(st?.recruited && st.deployed); } // GP-007: no pet before Lv20 rescue/recruit
+  petVisible(): boolean { const st=this.save.companions.somi; return !!(st?.recruited && st.deployed); } // GP-007: pet only once somi is recruited & deployed (unlock Lv.1)
   refreshFollowers(): void {
     for (const f of this.followers) f.img.destroy();
     this.followers = [];
@@ -5947,7 +5955,7 @@ class GameScene extends Phaser.Scene {
     });
   }
   // 승인 시안의 동료 카드 짧은 해금 문구(전체 게임 해금 조건은 상세 팝업 def.unlockHint 에 그대로 표시).
-  companionReqHint(id: string): string { return ({ ria: '등대 재점화', somi: '사막에서 구출', kai: '설원에서 구조' } as Record<string, string>)[id] ?? ''; }
+  companionReqHint(id: string): string { return ({ ria: '재회', somi: '처음부터 합류', kai: '설원에서 구조' } as Record<string, string>)[id] ?? ''; }
   companionSprite(id: string): string { return ({ ria: compRia, kai: compKai, somi: compSomi } as Record<string, string>)[id] ?? compRia; }
   showMenuPop(overlayHtml: string, popup: 'party-detail' | 'party-enhance' | 'party-recruit' | 'play-help'): HTMLElement {
     const sheet = $('itemSheet');
@@ -6792,7 +6800,7 @@ class GameScene extends Phaser.Scene {
       if (this.save.quest === 'talk') {
         this.dialogue([
           ['리아', '토미! 드디어 왔구나. 안개 때문에 등대 불이 꺼져서 초원에 몬스터가 늘었어.'],
-          ['리아', '먼저 초원 몬스터 3마리를 처치해줘. 화면을 눌러 이동하고, 몬스터에게 다가가면 전투가 시작돼.'],
+          ['리아', `먼저 초원 몬스터 ${HUNT_GOAL}마리를 처치해줘. 화면을 눌러 이동하고, 몬스터에게 다가가면 전투가 시작돼.`],
           ['리아', '그다음 유적의 등대 수호자를 물리치고, 룬 등대에 불을 켜줘!'],
         ], () => {
           this.save.quest = 'hunt'; audio.playSfx('item_pickup'); this.persist(); this.refreshHud();
