@@ -93,9 +93,12 @@ export function audioAssetPath(kind: 'bgm' | 'sfx', stem: string, format: AudioF
   return `${kind}/${stem}.${format}`;
 }
 
-export function audioAssetUrl(kind: 'bgm' | 'sfx', stem: string, format: AudioFormat, baseUrl = './audio/'): string {
+export function audioAssetUrl(kind: 'bgm' | 'sfx', stem: string, format: AudioFormat, baseUrl = './audio/', version = ''): string {
   const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  return `${base}${audioAssetPath(kind, stem, format)}`;
+  const url = `${base}${audioAssetPath(kind, stem, format)}`;
+  // Stage 16: version query (?v=<build id>) lets a new deploy bypass cached
+  // audio entries; omitted (empty version) in unit tests / legacy callers.
+  return version ? `${url}?v=${encodeURIComponent(version)}` : url;
 }
 
 // ---------- minimal WebAudio surface (injectable for Node tests) ----------
@@ -147,6 +150,8 @@ export interface GestureTarget {
 
 export interface AudioManagerOptions {
   baseUrl?: string;
+  /** Build id appended as ?v= to every audio URL (cache busting across deploys). */
+  version?: string;
   format?: 'auto' | AudioFormat;
   enabled?: boolean;
   createContext?: () => AudioContextLike | null;
@@ -234,6 +239,7 @@ function errText(e: unknown): string {
 export class AudioManager {
   readonly format: AudioFormat;
   private readonly baseUrl: string;
+  private readonly version: string;
   private readonly createContext: () => AudioContextLike | null;
   private readonly fetchImpl: FetchLike;
   private readonly now: () => number;
@@ -280,6 +286,7 @@ export class AudioManager {
 
   constructor(options: AudioManagerOptions = {}) {
     this.baseUrl = options.baseUrl ?? './audio/';
+    this.version = options.version ?? '';
     const canPlayType = options.canPlayType ?? defaultCanPlayType();
     this.format = options.format && options.format !== 'auto' ? options.format : detectAudioFormat(canPlayType);
     this.createContext = options.createContext ?? defaultCreateContext;
@@ -608,7 +615,7 @@ export class AudioManager {
     const formats: AudioFormat[] = this.format === 'ogg' ? ['ogg', 'mp3'] : ['mp3'];
     const failures: string[] = [];
     for (const fmt of formats) {
-      const url = audioAssetUrl(kind, stem, fmt, this.baseUrl);
+      const url = audioAssetUrl(kind, stem, fmt, this.baseUrl, this.version);
       try {
         this.requested.push(url);
         if (this.requested.length > 300) this.requested.splice(0, this.requested.length - 300);

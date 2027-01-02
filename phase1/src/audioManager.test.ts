@@ -55,6 +55,7 @@ class FakeContext implements AudioContextLike {
 
 interface SetupOpts {
   format?: 'auto' | 'ogg' | 'mp3';
+  version?: string;
   crossfadeMs?: number;
   cooldownMs?: number;
   maxSfxVoices?: number;
@@ -90,6 +91,7 @@ function setup(opts: SetupOpts = {}) {
   };
   const manager = new AudioManager({
     baseUrl: 'https://example.test/audio/',
+    version: opts.version,
     format: opts.format ?? 'ogg',
     createContext: opts.noContext ? () => null : () => ctx as unknown as AudioContextLike,
     fetchImpl,
@@ -174,6 +176,28 @@ describe('Stage 9.5 AudioManager — approved mapping', () => {
     expect(audioAssetPath('sfx', 'sfx_sword_slash', 'mp3')).toBe('sfx/sfx_sword_slash.mp3');
     expect(audioAssetUrl('bgm', '06_story_cutscene', 'ogg', 'https://x.test/audio'))
       .toBe('https://x.test/audio/bgm/06_story_cutscene.ogg');
+    // Stage 16: build id version query for cache busting (empty version keeps the plain URL)
+    expect(audioAssetUrl('bgm', '06_story_cutscene', 'ogg', 'https://x.test/audio', 'abc123'))
+      .toBe('https://x.test/audio/bgm/06_story_cutscene.ogg?v=abc123');
+    expect(audioAssetUrl('sfx', 'sfx_sword_slash', 'mp3', 'https://x.test/audio/', 'b_2'))
+      .toBe('https://x.test/audio/sfx/sfx_sword_slash.mp3?v=b_2');
+  });
+
+  it('appends the build version query to BGM and SFX URLs (including the MP3 fallback)', async () => {
+    const t = setup({ version: 'build42' });
+    t.manager.setScene('title'); t.manager.unlock(); await flush();
+    expect(t.fetchUrls).toEqual(['https://example.test/audio/bgm/01_title_dawn_lighthouse.ogg?v=build42']);
+    expect(t.manager.state().currentUrl).toBe('https://example.test/audio/bgm/01_title_dawn_lighthouse.ogg?v=build42');
+    t.manager.playSfx('ui_tap'); await flush();
+    expect(t.fetchUrls).toContain('https://example.test/audio/sfx/sfx_ui_tap.ogg?v=build42');
+
+    const fb = setup({ version: 'build42', failFetch: url => url.includes('.ogg') });
+    fb.manager.setScene('cutscene'); fb.manager.unlock(); await flush();
+    expect(fb.fetchUrls).toEqual([
+      'https://example.test/audio/bgm/06_story_cutscene.ogg?v=build42',
+      'https://example.test/audio/bgm/06_story_cutscene.mp3?v=build42',
+    ]);
+    expect(fb.manager.state().currentUrl).toBe('https://example.test/audio/bgm/06_story_cutscene.mp3?v=build42');
   });
 
   it('auto format selects MP3 URLs when the browser reports no OGG support', async () => {

@@ -54,6 +54,7 @@ import worldMapArt from './assets/worldmap-fa182837.webp?url';
 import { normalizeBattleSpeed, nextBattleSpeed, scaleBattleMs, battleSpeedFactor, BattleSpeed } from './battleSpeed';
 import { battleModeBadge, battleEntryToast, bountyReward, type BattleCtxKind } from './bountyMode';
 import { AudioManager, type BgmScene, type SfxId } from './audioManager';
+import { BUILD_ID } from './buildInfo';
 import {
   STORY_MONSTERS, STORY_MONSTER_BY_ID, storyMonsterAssetUrl, storyMonsterTextureKey, StoryMonsterId,
 } from './story-monsters';
@@ -680,6 +681,8 @@ async function loadSave(): Promise<SaveState> {
 // No synthesized BGM timer remains; all BGM/SFX go through this one manager.
 const audio = new AudioManager({
   baseUrl: typeof document !== 'undefined' ? new URL('./audio/', document.baseURI).href : './audio/',
+  // Stage 16: ?v=<build id> on every BGM/SFX URL so a new deploy never reuses old cached audio.
+  version: BUILD_ID,
 });
 
 interface Obstacle { x: number; y: number; r: number; }
@@ -10712,8 +10715,8 @@ async function boot(): Promise<void> {
 }
 // PWA: service worker (offline) + install prompt
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  window.addEventListener('load', () => {
-    if (IS_QA) {
+  if (IS_QA) {
+    window.addEventListener('load', () => {
       // QA separation: a production SW (scope /sword-rune/) registered from
       // an earlier prod visit also controls /qa/. Unregister it and reload
       // once so the QA SW (scope /qa/) is the only controller; the prod
@@ -10729,10 +10732,31 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       }
       navigator.serviceWorker.register(`./qa-sw.js?v=${__BUILD_COMMIT__}`, { scope: './' })
         .catch(() => { /* offline unsupported */ });
-    } else {
-      navigator.serviceWorker.register('./sw.js').catch(() => { /* offline unsupported */ });
+    });
+  } else {
+    // Stage 16: versioned script URL + updateViaCache:'none' so each deploy's
+    // SW (new cache name from its build id) installs right away and drops the
+    // old cache — the old './sw.js' with a hardcoded cache name never updated.
+    // Register immediately instead of on window load so activation (and old
+    // cache purge) finishes while the title screen is still preloading.
+    // If the page loaded under an older SW (script URL without this build id),
+    // reload once on the title screen after the new SW claims so the first
+    // tap never plays audio from the old SW's ignoreSearch cache.
+    const ctrl = navigator.serviceWorker.controller;
+    const reloadKey = `sr-sw-reloaded-${BUILD_ID}`;
+    if (ctrl && !ctrl.scriptURL.includes(`v=${BUILD_ID}`)) {
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if ((window as unknown as { __srEntered?: boolean }).__srEntered) return;
+        try {
+          if (sessionStorage.getItem(reloadKey)) return;
+          sessionStorage.setItem(reloadKey, '1');
+        } catch { return; }
+        location.reload();
+      }, { once: true });
     }
-  });
+    navigator.serviceWorker.register(`./sw.js?v=${BUILD_ID}`, { updateViaCache: 'none' })
+      .catch(() => { /* offline unsupported */ });
+  }
 }
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
