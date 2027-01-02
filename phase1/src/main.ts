@@ -7,6 +7,7 @@ import './design-common-ui.css';
 import './tutorial.css';
 import './worldmap.css';
 import './cloud-save.css';
+import './battle-result.css';
 import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
 import {
   CutsceneQueue, TUTORIAL_SCRIPTS, TUTORIAL_CHOICES, TUTORIAL_FINAL_LINE, TUTORIAL_MOVE_GUIDE,
@@ -41,6 +42,8 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
 import { advancementStageOf, heroAdvArtKey, heroBaseArtKey, resolveHeroArtKey, type AdvancementStage } from './hero-art';
 import { skillVfxFor, type SkillVfxSpec } from './skill-vfx';
 import { bossPatternStyle, type BossPatternStyle } from './boss-patterns';
+import { type NpcArtId, npcArtIdForPoi, npcTextureKey, isNpcArtTextureKey, resolveNpcTextureKey } from './npc-art';
+import { battleResultHtml, type BattleResultModel, type BattleSummary } from './battle-result';
 import { isNewerSave, pickNewestSave } from './save';
 import { salePrice, sellNeedsConfirm, sellConfirmDanger, dismantleGoldCost, potionPurchaseBlock } from './sell';
 import {
@@ -142,6 +145,23 @@ import heroArcher from '../../assets/hero-archer-f.webp?url';
 import compRia from '../../assets/comp-ria.webp?url';
 import compKai from '../../assets/comp-kai.webp?url';
 import npcGirl from '../../assets/npc-girl.webp?url';
+// Stage 21 3차 [21-3]: 지역 안내 NPC 12명 전용 원화(투명 WebP, 420px, 경량).
+import npcNoa from './assets/npc/npc-noa.webp?url';
+import npcSera from './assets/npc/npc-sera.webp?url';
+import npcRumi from './assets/npc/npc-rumi.webp?url';
+import npcEve from './assets/npc/npc-eve.webp?url';
+import npcRen from './assets/npc/npc-ren.webp?url';
+import npcSein from './assets/npc/npc-sein.webp?url';
+import npcLuna from './assets/npc/npc-luna.webp?url';
+import npcCitadel from './assets/npc/npc-citadel.webp?url';
+import npcTrench from './assets/npc/npc-trench.webp?url';
+import npcForge from './assets/npc/npc-forge.webp?url';
+import npcStorm from './assets/npc/npc-storm.webp?url';
+import npcTemple from './assets/npc/npc-temple.webp?url';
+const NPC_ART_URLS: Record<NpcArtId, string> = {
+  noa: npcNoa, sera: npcSera, rumi: npcRumi, eve: npcEve, ren: npcRen, sein: npcSein,
+  luna: npcLuna, citadel: npcCitadel, trench: npcTrench, forge: npcForge, storm: npcStorm, temple: npcTemple,
+};
 import compSomi from '../../assets/comp-somi.webp?url'; // left-facing original; flip exception kept
 import heroKnightM from '../../assets/hero-knight-m.webp?url';
 import heroMageM from '../../assets/hero-mage-m.webp?url';
@@ -736,7 +756,7 @@ const ANIM_RATE: Record<AnimState, number> = {
   idle: 6, walk: 10, run: 14, attack: 12, cast: 10, skill: 12, hit: 12, dodge: 14, victory: 8, defeat: 6,
 };
 const CHAR_KEYS = new Set(['foe-slime','foe-shroom','foe-wolf','foe-goblin','foe-plant','foe-skeleton','boss-ent','boss-golem','boss-abyss','boss-ice-golem','boss-sand-lich', 'hero-knight', 'hero-mage', 'hero-guardian', 'hero-archer', 'hero-knight-adv1', 'hero-knight-adv2', 'hero-mage-adv1', 'hero-mage-adv2', 'hero-guardian-adv1', 'hero-guardian-adv2', 'hero-archer-adv1', 'hero-archer-adv2', 'hero-knight-m', 'hero-mage-m', 'hero-guardian-m', 'hero-archer-m', 'comp-ria', 'comp-kai',
-  'npc-girl', 'comp-somi', 'foe-slime-b', 'foe-shroom-b', 'foe-wolf-b', 'foe-goblin-b', 'foe-plant-b', 'foe-skeleton-b',
+  'npc-girl', 'comp-somi', 'npc-noa', 'npc-sera', 'npc-rumi', 'npc-eve', 'npc-ren', 'npc-sein', 'npc-luna', 'npc-citadel', 'npc-trench', 'npc-forge', 'npc-storm', 'npc-temple', 'foe-slime-b', 'foe-shroom-b', 'foe-wolf-b', 'foe-goblin-b', 'foe-plant-b', 'foe-skeleton-b',
   'boss-ent-b', 'boss-golem-b', 'boss-lich', 'boss-abyss-b', 'boss-ice-golem-b', 'boss-sand-lich-b', 'foe-ember-spirit', 'foe-spark-imp', 'foe-molten-golem', 'foe-anvil-guardian', 'foe-forge-foreman', 'boss-forge-colossus', 'foe-lightning-spirit', 'foe-lightning-rod-statue', 'foe-storm-falcon', 'foe-gale-titan', 'foe-thunder-drummer', 'boss-eye-of-storm', 'foe-judgement-eye', 'foe-prime-hound', 'foe-rune-statue', 'foe-oath-knight', 'foe-star-priest', 'boss-prime-rune-lord', 'boss-astel-shadow', 'boss-chaos-echo', 'foe-desert-bandit', 'foe-desert-sand-spirit', 'foe-desert-mummy', 'foe-desert-scorpion', 'foe-desert-scarab', 'boss-dune-lich', 'foe-frost-fox', 'foe-blizzard-wisp', 'foe-snow-yeti', 'foe-glacier-bat', 'foe-icicle-golem', 'boss-frost-giant', 'foe-chain-knight', 'foe-bat-swarm', 'foe-abyss-gargoyle', 'foe-shadow-mage', 'foe-abyss-leech', 'foe-gaze-horror', 'boss-abyss-lord', 'foe-canyon-lizard', 'foe-stone-golem', 'foe-rock-harpy', 'foe-canyon-hawk', 'foe-canyon-ibex', 'foe-magma-beetle', 'boss-canyon-titan', 'foe-armor-wraith', 'foe-ghost-butler', 'foe-raven-knight', 'foe-phantom-hound', 'foe-candle-wisp', 'foe-broken-bell', 'foe-dusk-idol', 'boss-ruins-lord', 'foe-zodiac-lion', 'foe-star-wisp', 'foe-sky-griffin', 'foe-meteor-elemental', 'foe-sky-whale', 'foe-crystal-wyvern', 'foe-constellation-keeper', 'foe-crystal-golem', 'foe-moon-hound', 'foe-citadel-knight', 'foe-silver-statue', 'foe-moon-weaver', 'boss-lunar-sovereign', 'foe-coral-beast', 'foe-star-jelly', 'foe-trench-crab', 'foe-star-shark', 'foe-trench-guide', 'boss-trench-nahar', 'boss-star-warden', 'foe-meadow-fox', 'foe-fog-owl', 'foe-dune-jackal', 'foe-snow-hare', 'foe-abyss-moth', 'foe-canyon-goat', 'foe-ruins-cat', 'foe-plateau-deer', 'foe-moon-moth', 'foe-trench-octopus', 'foe-forge-salamander', 'foe-storm-rabbit', 'foe-temple-serpent']);
 
 // Monster roster Batch3/4 fallback (spec appendix A): missing new texture
@@ -949,6 +969,12 @@ class GameScene extends Phaser.Scene {
   // open menu or a running battle (it waits as pendingResult instead).
   resultToken = 0;
   pendingResult: { token: number; show: () => void } | null = null;
+  // Stage 21 3차 [21-4]: 전투 결과 배너 요약(소요 시간·처치 수·최대 데미지)용 실측 추적.
+  battleStartedAt = 0;
+  battleKills = 0;
+  battleMaxHit = 0;
+  // Stage 21 3차 [21-3]: 로드에 실패한 텍스처 키. 전용 NPC 원화 누락 시 npc-girl 로 안전 폴백한다.
+  failedTextureKeys = new Set<string>();
   // r101 offline auto-hunt: elapsed time captured at load / tab return,
   // before any persist() refreshes lastSeen and would erase it.
   offlinePendingMs = 0; offlineToken = 0; hiddenAt = 0;
@@ -1007,6 +1033,10 @@ class GameScene extends Phaser.Scene {
       'foe-goblin': foeGoblin, 'foe-goblin-b': foeGoblinB, 'foe-plant': foePlant, 'foe-plant-b': foePlantB, 'foe-skeleton': foeSkeleton, 'foe-skeleton-b': foeSkeletonB,
       'boss-golem': bossGolem, 'boss-golem-b': bossGolemB, 'boss-lich': bossLich, 'boss-abyss': bossAbyss, 'boss-abyss-b': bossAbyssB, 'boss-ice-golem': bossIceGolem, 'boss-ice-golem-b': bossIceGolemB, 'boss-sand-lich': bossSandLich, 'boss-sand-lich-b': bossSandLichB, 'foe-ember-spirit': FoeEmberSpirit, 'foe-spark-imp': FoeSparkImp, 'foe-molten-golem': FoeMoltenGolem, 'foe-anvil-guardian': FoeAnvilGuardian, 'foe-forge-foreman': FoeForgeForeman, 'boss-forge-colossus': BossForgeColossus, 'foe-lightning-spirit': FoeLightningSpirit, 'foe-lightning-rod-statue': FoeLightningRodStatue, 'foe-storm-falcon': FoeStormFalcon, 'foe-gale-titan': FoeGaleTitan, 'foe-thunder-drummer': FoeThunderDrummer, 'boss-eye-of-storm': BossEyeOfStorm, 'foe-judgement-eye': FoeJudgementEye, 'foe-prime-hound': FoePrimeHound, 'foe-rune-statue': FoeRuneStatue, 'foe-oath-knight': FoeOathKnight, 'foe-star-priest': FoeStarPriest, 'boss-prime-rune-lord': BossPrimeRuneLord, 'boss-astel-shadow': BossAstelShadow, 'boss-chaos-echo': BossChaosEcho, 'foe-desert-bandit': FoeDesertBandit, 'foe-desert-sand-spirit': FoeDesertSandSpirit, 'foe-desert-mummy': FoeDesertMummy, 'foe-desert-scorpion': FoeDesertScorpion, 'foe-desert-scarab': FoeDesertScarab, 'boss-dune-lich': BossDuneLich, 'foe-frost-fox': FoeFrostFox, 'foe-blizzard-wisp': FoeBlizzardWisp, 'foe-snow-yeti': FoeSnowYeti, 'foe-glacier-bat': FoeGlacierBat, 'foe-icicle-golem': FoeIcicleGolem, 'boss-frost-giant': BossFrostGiant, 'foe-chain-knight': FoeChainKnight, 'foe-bat-swarm': FoeBatSwarm, 'foe-abyss-gargoyle': FoeAbyssGargoyle, 'foe-shadow-mage': FoeShadowMage, 'foe-abyss-leech': FoeAbyssLeech, 'foe-gaze-horror': FoeGazeHorror, 'boss-abyss-lord': BossAbyssLord, 'foe-canyon-lizard': FoeCanyonLizard, 'foe-stone-golem': FoeStoneGolem, 'foe-rock-harpy': FoeRockHarpy, 'foe-canyon-hawk': FoeCanyonHawk, 'foe-canyon-ibex': FoeCanyonIbex, 'foe-magma-beetle': FoeMagmaBeetle, 'boss-canyon-titan': BossCanyonTitan, 'foe-armor-wraith': FoeArmorWraith, 'foe-ghost-butler': FoeGhostButler, 'foe-raven-knight': FoeRavenKnight, 'foe-phantom-hound': FoePhantomHound, 'foe-candle-wisp': FoeCandleWisp, 'foe-broken-bell': FoeBrokenBell, 'foe-dusk-idol': FoeDuskIdol, 'boss-ruins-lord': BossRuinsLord, 'foe-zodiac-lion': FoeZodiacLion, 'foe-star-wisp': FoeStarWisp, 'foe-sky-griffin': FoeSkyGriffin, 'foe-meteor-elemental': FoeMeteorElemental, 'foe-sky-whale': FoeSkyWhale, 'foe-crystal-wyvern': FoeCrystalWyvern, 'foe-constellation-keeper': FoeConstellationKeeper, 'foe-crystal-golem': FoeCrystalGolem, 'foe-moon-hound': FoeMoonHound, 'foe-citadel-knight': FoeCitadelKnight, 'foe-silver-statue': FoeSilverStatue, 'foe-moon-weaver': FoeMoonWeaver, 'boss-lunar-sovereign': BossLunarSovereign, 'foe-coral-beast': FoeCoralBeast, 'foe-star-jelly': FoeStarJelly, 'foe-trench-crab': FoeTrenchCrab, 'foe-star-shark': FoeStarShark, 'foe-trench-guide': FoeTrenchGuide, 'boss-trench-nahar': BossTrenchNahar, 'boss-star-warden': BossStarWarden, 'foe-meadow-fox': FoeMeadowFox, 'foe-fog-owl': FoeFogOwl, 'foe-dune-jackal': FoeDuneJackal, 'foe-snow-hare': FoeSnowHare, 'foe-abyss-moth': FoeAbyssMoth, 'foe-canyon-goat': FoeCanyonGoat, 'foe-ruins-cat': FoeRuinsCat, 'foe-plateau-deer': FoePlateauDeer, 'foe-moon-moth': FoeMoonMoth, 'foe-trench-octopus': FoeTrenchOctopus, 'foe-forge-salamander': FoeForgeSalamander, 'foe-storm-rabbit': FoeStormRabbit, 'foe-temple-serpent': FoeTempleSerpent,
       'obj-cottage': objCottage, 'obj-lighthouse': objLighthouse, 'obj-well': objWell,
+      // Stage 21 3차 [21-3]: 지역 안내 NPC 12명 전용 원화.
+      'npc-noa': npcNoa, 'npc-sera': npcSera, 'npc-rumi': npcRumi, 'npc-eve': npcEve, 'npc-ren': npcRen,
+      'npc-sein': npcSein, 'npc-luna': npcLuna, 'npc-citadel': npcCitadel, 'npc-trench': npcTrench,
+      'npc-forge': npcForge, 'npc-storm': npcStorm, 'npc-temple': npcTemple,
       'obj-signpost': objSignpost, 'obj-pine': objPine, 'obj-tree': objTree, 'obj-bush': objBush,
       'obj-rock': objRock, 'obj-flowers': objFlowers, 'obj-mushroom': objMushroom,
       'obj-stump': objStump, 'prop-chest': propChest, 'prop-statue': propStatue, 'prop-portal': propPortal,
@@ -1015,7 +1045,10 @@ class GameScene extends Phaser.Scene {
       'obj-moon-crystal': objMoonCrystal, 'obj-coral-pearl': objCoralPearl, 'obj-anvil': objAnvil, 'obj-storm-rod': objStormRod, 'obj-temple-pillar': objTemplePillar, 'prop-chest-moon': propChestMoon,
     };
     this.load.on(Phaser.Loader.Events.PROGRESS, (v: number) => setTitleLoading(v * 100));
-    this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, () => { titleLoadFailures++; });
+    this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, (file?: { key?: string }) => {
+      titleLoadFailures++;
+      if (file?.key) this.failedTextureKeys.add(file.key);
+    });
     // Perf: only title + hero/companions/objects + start-region art blocks
     // title ready. Other regions' legacy foe/boss/bg textures (~5MB) load
     // in the background after ready and swap into POIs/backgrounds in
@@ -1484,9 +1517,8 @@ class GameScene extends Phaser.Scene {
         this.fitRegionBg(img, region);
       }
     }
-    const fixSprite = (sprite: Phaser.GameObjects.Sprite) => {
-      const key = sprite.getData('charKey') as string | undefined;
-      if (!key || !wanted.has(key) || !this.textures.exists(key)) return;
+    const applyCharKey = (sprite: Phaser.GameObjects.Sprite, key: string) => {
+      if (!this.textures.exists(key)) return;
       if (sprite.texture.key === `${key}-idle-f0`) return;
       this.ensureAnims(key, ['idle']);
       if (!this.textures.exists(`${key}-idle-f0`)) return;
@@ -1494,6 +1526,11 @@ class GameScene extends Phaser.Scene {
       this.fitChar(sprite, (sprite.getData('targetH') as number) || 64);
       sprite.setAlpha(1);
       this.playChar(sprite, 'idle', false);
+    };
+    const fixSprite = (sprite: Phaser.GameObjects.Sprite) => {
+      const key = sprite.getData('charKey') as string | undefined;
+      if (!key || !wanted.has(key) || !this.textures.exists(key)) return;
+      applyCharKey(sprite, key);
     };
     for (const img of this.decor) {
       const legacyKey = img.getData('legacyKey') as string | undefined;
@@ -1506,7 +1543,17 @@ class GameScene extends Phaser.Scene {
     if (this.heroSprite) fixSprite(this.heroSprite);
     if (this.pet) fixSprite(this.pet);
     for (const f of this.followers) fixSprite(f.img);
-    for (const poi of this.pois) fixSprite(poi.sprite);
+    for (const poi of this.pois) {
+      // Stage 21 3차 [21-3]: 전용 NPC 원화 로드가 실패하면 기존 npc-girl 로 안전 폴백한다.
+      // (아직 로드 전인 지연 텍스처는 failedTextureKeys 에 없으므로 건드리지 않는다.)
+      const ck = poi.sprite.getData('charKey') as string | undefined;
+      if (poi.kind === 'npc' && ck && isNpcArtTextureKey(ck)
+        && !this.textures.exists(ck) && this.failedTextureKeys.has(ck)) {
+        const fb = resolveNpcTextureKey(poi.id, (k) => this.textures.exists(k));
+        if (fb !== ck) { poi.sprite.setData('charKey', fb); applyCharKey(poi.sprite, fb); continue; }
+      }
+      fixSprite(poi.sprite);
+    }
     for (const foe of this.foes) fixSprite(foe.sprite);
     for (const ally of this.allies) fixSprite(ally.sprite);
   }
@@ -1991,7 +2038,8 @@ class GameScene extends Phaser.Scene {
     sprite.setDepth(y);
     sprite.setData('isPoi', true); sprite.setData('poiKind', kind);
     sprite.setData('poiId', opts.id); sprite.setData('poiH', h);
-    if (!monsterDef && opts.tint) sprite.setTint(opts.tint);
+    // Stage 21 3차 [21-3]: 전용 NPC 원화는 틴트하지 않는다(틴트는 폴백/장식 용도로만 유지).
+    if (!monsterDef && opts.tint && !(kind === 'npc' && isNpcArtTextureKey(spriteKey))) sprite.setTint(opts.tint);
     // Monster/boss nameplates sit above the sprite head (feet anchor y,
     // sprite height h*0.88) so they never overlap the hero standing at
     // the feet; other POI labels stay below the object.
@@ -2114,7 +2162,7 @@ class GameScene extends Phaser.Scene {
     tinted('obj-mushroom', 360, 2920, 95, 0, 0x9fffe0); tinted('obj-bush', 1180, 3020, 95, 0, 0x5fbf7d);
     tinted('obj-pine', 240, 3320, 185, 38, 0x7fd69a); tinted('obj-rock', 1260, 3340, 110, 50, 0x8fb8a0);
     tinted('obj-flowers', 620, 3180, 90, 0, 0xb8ffd0);
-    this.addPoi('npc', 560, 2580, 'npc-girl', 78, '숲지기 노아', undefined, 1, { id: 'noa', npcName: '숲지기 노아', tint: 0xb8ffc4 });
+    this.addPoi('npc', 560, 2580, 'npc-noa', 78, '숲지기 노아', undefined, 1, { id: 'noa', npcName: '숲지기 노아' });
     this.addPoi('monster', 420, 2820, 'foe-forest-plant', 78, '숲 식인꽃', 'forestPlant', 2);
     this.addPoi('monster', 1050, 2920, 'foe-goblin-b', 76, '숲 고블린', 'forestGoblin', 2);
     this.addPoi('monster', 650, 3180, 'foe-forest-wolf', 82, '그림자 늑대', 'forestWolf', 2);
@@ -2128,7 +2176,7 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 200, 3780, 130, 58, 0xffd28a); tinted('obj-stump', 1300, 3820, 95, 34, 0xe8b96b);
     tinted('obj-rock', 1180, 4220, 145, 64, 0xffcf87); tinted('obj-bush', 300, 4380, 85, 0, 0xd9a95c);
     tinted('obj-signpost', 620, 4020, 100, 14, 0xffe0a3); tinted('obj-flowers', 900, 4420, 80, 0, 0xffd28a);
-    this.addPoi('npc', 560, 3760, 'npc-girl', 78, '유적학자 세라', undefined, 1, { id: 'sera', npcName: '유적학자 세라', tint: 0xffd9a0 });
+    this.addPoi('npc', 560, 3760, 'npc-sera', 78, '유적학자 세라', undefined, 1, { id: 'sera', npcName: '유적학자 세라' });
     this.addPoi('monster', 430, 4020, 'foe-goblin-b', 78, '모래 고블린', 'desertGoblin', 2);
     this.addPoi('monster', 1080, 4100, 'foe-skeleton-b', 82, '유적 해골병', 'desertSkeleton', 2);
     this.addPoi('monster', 650, 4380, 'foe-plant-b', 86, '선인장 식인꽃', 'desertPlant', 2);
@@ -2142,7 +2190,7 @@ class GameScene extends Phaser.Scene {
     tinted('obj-pine', 190, 4940, 190, 38, 0xd9f3ff); tinted('obj-pine', 1340, 4980, 185, 38, 0xc9ecff);
     tinted('obj-rock', 300, 5380, 125, 56, 0xe8f7ff); tinted('obj-tree', 1240, 5420, 170, 40, 0xd9f3ff);
     tinted('obj-bush', 620, 5220, 85, 0, 0xeaf9ff); tinted('obj-flowers', 980, 5560, 80, 0, 0xbfe9ff);
-    this.addPoi('npc', 560, 4940, 'npc-girl', 78, '설원 안내자 루미', undefined, 1, { id: 'rumi', npcName: '설원 안내자 루미', tint: 0xd9f3ff });
+    this.addPoi('npc', 560, 4940, 'npc-rumi', 78, '설원 안내자 루미', undefined, 1, { id: 'rumi', npcName: '설원 안내자 루미' });
     this.addPoi('monster', 430, 5200, 'foe-wolf-b', 84, '설원 늑대', 'snowWolf', 2);
     this.addPoi('monster', 1080, 5280, 'foe-skeleton-b', 84, '얼어붙은 해골병', 'snowSkeleton', 2);
     this.addPoi('monster', 650, 5540, 'foe-shroom-b', 80, '서리 버섯 요정', 'snowShroom', 2);
@@ -2156,7 +2204,7 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 200, 6120, 140, 62, 0x8d7bb8); tinted('obj-mushroom', 1320, 6160, 100, 0, 0xc9a7ff);
     tinted('obj-rock', 1220, 6600, 150, 66, 0x7d6aa8); tinted('obj-stump', 300, 6760, 95, 34, 0x9a86c9);
     tinted('obj-bush', 620, 6400, 85, 0, 0x6b4fa1);
-    this.addPoi('npc', 560, 6120, 'npc-girl', 78, '심연 기록자 이브', undefined, 1, { id: 'eve', npcName: '심연 기록자 이브', tint: 0xc9a7ff });
+    this.addPoi('npc', 560, 6120, 'npc-eve', 78, '심연 기록자 이브', undefined, 1, { id: 'eve', npcName: '심연 기록자 이브' });
     this.addPoi('monster', 430, 6380, 'foe-skeleton-b', 88, '심연 해골기사', 'dungeonSkeleton', 2);
     this.addPoi('monster', 1080, 6460, 'foe-goblin-b', 82, '룬 고블린', 'dungeonGoblin', 2);
     this.addPoi('monster', 650, 6720, 'foe-plant-b', 92, '심연 식인꽃', 'dungeonPlant', 2);
@@ -2171,7 +2219,7 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 190, 7300, 170, 72, 0xc96a42); tinted('obj-rock', 1360, 7340, 180, 76, 0xb85c38);
     tinted('obj-rock', 260, 7860, 150, 64, 0xd97a4e); tinted('obj-stump', 1280, 7900, 95, 34, 0xa85a38);
     tinted('obj-bush', 620, 7580, 85, 0, 0xc9854d); tinted('obj-flowers', 960, 7980, 80, 0, 0xffb37a);
-    this.addPoi('npc', 560, 7300, 'npc-girl', 78, '협곡 탐사자 렌', undefined, 1, { id: 'ren', npcName: '협곡 탐사자 렌', tint: 0xffc9a3 });
+    this.addPoi('npc', 560, 7300, 'npc-ren', 78, '협곡 탐사자 렌', undefined, 1, { id: 'ren', npcName: '협곡 탐사자 렌' });
     this.addPoi('monster', 430, 7560, 'foe-goblin-b', 84, '협곡 약탈자', 'canyonGoblin', 2);
     this.addPoi('monster', 1080, 7640, 'foe-skeleton-b', 90, '협곡 룬 기사', 'canyonSkeleton', 2);
     this.addPoi('monster', 650, 7900, 'foe-plant-b', 94, '붉은 룬 식인꽃', 'canyonPlant', 2);
@@ -2185,7 +2233,7 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 190, 8470, 170, 72, 0x7d6aa8); tinted('obj-rock', 1360, 8510, 180, 76, 0x6b5578);
     tinted('obj-stump', 260, 9030, 110, 38, 0x8d7bb8); tinted('obj-rock', 1280, 9070, 150, 64, 0x7d6aa8);
     tinted('obj-bush', 620, 8750, 85, 0, 0x6b5578); tinted('obj-flowers', 960, 9150, 80, 0, 0xd8b8ff);
-    this.addPoi('npc', 560, 8470, 'npc-girl', 78, '폐허 기록자 세인', undefined, 1, { id: 'sein', npcName: '폐허 기록자 세인', tint: 0xd8b8ff });
+    this.addPoi('npc', 560, 8470, 'npc-sein', 78, '폐허 기록자 세인', undefined, 1, { id: 'sein', npcName: '폐허 기록자 세인' });
     this.addPoi('monster', 430, 8730, 'foe-skeleton-b', 90, '황혼 기사 망령', 'ruinsSkeleton', 2);
     this.addPoi('monster', 1080, 8810, 'foe-goblin-b', 86, '폐허 약탈자', 'ruinsGoblin', 2);
     this.addPoi('monster', 650, 9070, 'foe-plant-b', 96, '황혼 룬 식인꽃', 'ruinsPlant', 2);
@@ -2199,7 +2247,7 @@ class GameScene extends Phaser.Scene {
     tinted('obj-rock', 190, 9640, 170, 72, 0x4a6a9a); tinted('obj-pine', 1360, 9680, 185, 38, 0x8fc9ff);
     tinted('obj-rock', 260, 10200, 150, 64, 0x5a7ab8); tinted('obj-pine', 1280, 10240, 180, 38, 0xa8d8ff);
     tinted('obj-bush', 620, 9920, 85, 0, 0x3d5a8a); tinted('obj-flowers', 960, 10320, 80, 0, 0xa8d8ff);
-    this.addPoi('npc', 560, 9640, 'npc-girl', 78, '별빛 관측자 루나', undefined, 1, { id: 'luna', npcName: '별빛 관측자 루나', tint: 0xa8d8ff });
+    this.addPoi('npc', 560, 9640, 'npc-luna', 78, '별빛 관측자 루나', undefined, 1, { id: 'luna', npcName: '별빛 관측자 루나' });
     this.addPoi('monster', 430, 9900, 'foe-skeleton-b', 92, '별빛 기사 망령', 'plateauSkeleton', 2);
     this.addPoi('monster', 1080, 9980, 'foe-goblin-b', 88, '고원 약탈자', 'plateauGoblin', 2);
     this.addPoi('monster', 650, 10240, 'foe-plant-b', 98, '별꽃 식인꽃', 'plateauPlant', 2);
@@ -2221,8 +2269,9 @@ class GameScene extends Phaser.Scene {
         const y0 = region.y0, y1 = region.y1, tint = decoTint[region.id];
         tinted('obj-rock', 190, y0 + 300, 170, 72, tint); tinted('obj-pine', 1360, y0 + 320, 185, 38, tint);
         tinted('obj-rock', 260, y0 + 940, 150, 64, tint); tinted('obj-bush', 620, y0 + 700, 85, 0, tint);
-        this.addPoi('npc', 560, y0 + 280, 'npc-girl', 78, region.npcName ?? '안내자', undefined, 1,
-          { id: `${region.id}_npc`, npcName: region.npcName, tint });
+        // Stage 21 3차 [21-3]: Lv.200 5개 지역 안내 NPC도 전용 원화 키(‘npc-<지역>’)를 쓴다.
+        this.addPoi('npc', 560, y0 + 280, npcTextureKey(region.id as NpcArtId), 78, region.npcName ?? '안내자', undefined, 1,
+          { id: `${region.id}_npc`, npcName: region.npcName });
         const normals = Object.values(MONSTERS).filter(m => m.regionId === region.id && m.id !== region.bossId
           && !['raidAstel', 'towerMirror'].includes(m.id));
         const spots: Array<[number, number]> = [[430, 540], [1080, 620], [650, 880], [900, 760], [300, 700]];
@@ -3282,6 +3331,7 @@ class GameScene extends Phaser.Scene {
   // X / Escape: the patch-notes panel is a child of settings, so closing
   // it returns to the settings panel; every other panel closes outright.
   closeModal(): void {
+    if (this.battleResultOpen() && $('modal').style.display !== 'flex') { this.closeBattleResult(); return; }
     if (this.patchNotesOpen && this.modalOpen()) {
       this.patchNotesOpen = false;
       this.showSettingsPanel();
@@ -3399,7 +3449,57 @@ class GameScene extends Phaser.Scene {
     this.resultToken++;
     this.pendingResult = null;
   }
-  modalOpen(): boolean { return $('modal').style.display === 'flex'; }
+  // ---------- Stage 21 3차 [21-4]: 전투 결과 전용 배너 ----------
+  battleResultOpen(): boolean {
+    return !!document.getElementById('battleResult')?.classList.contains('show');
+  }
+  /** 이번 전투의 실측 요약. 추적 전(0) 값은 항목에서 빠진다(가짜 수치 없음). */
+  battleSummary(): BattleSummary {
+    const s: BattleSummary = {};
+    if (this.battleStartedAt > 0) s.elapsedMs = Math.max(0, Math.round(performance.now() - this.battleStartedAt));
+    if (this.battleKills > 0) s.kills = this.battleKills;
+    if (this.battleMaxHit > 0) s.maxHit = Math.round(this.battleMaxHit);
+    return s;
+  }
+  battleSubtitle(defs: Array<{ name: string }>): string {
+    const names = [...new Set(defs.map(d => d.name))];
+    if (!names.length) return '';
+    return names.length <= 2 ? names.join(' · ') : `${names.slice(0, 2).join(' · ')} 외 ${names.length - 2}종`;
+  }
+  showBattleResult(model: BattleResultModel): void {
+    const el = document.getElementById('battleResult');
+    if (!el) return;
+    el.innerHTML = battleResultHtml(model);
+    el.classList.toggle('is-victory', model.tone === 'victory');
+    el.classList.toggle('is-defeat', model.tone === 'defeat');
+    el.classList.add('show');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('battle-result-on');
+    const confirmId = model.confirmId ?? (model.tone === 'victory' ? 'victoryOk' : 'defeatOk');
+    const btn = document.getElementById(confirmId);
+    if (btn) btn.onclick = () => { audio.playSfx('ui_tap'); this.closeBattleResult(); };
+  }
+  closeBattleResult(): void {
+    const el = document.getElementById('battleResult');
+    if (!el) return;
+    el.classList.remove('show', 'is-victory', 'is-defeat');
+    el.innerHTML = '';
+    el.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('battle-result-on');
+    this.syncDialogueLayer();
+    this.onOverlayClosed();
+    // QA-035: another result that waited behind this overlay shows now.
+    if (this.pendingResult && !this.inBattle) {
+      const pending = this.pendingResult; this.pendingResult = null;
+      if (pending.token === this.resultToken) pending.show();
+    }
+    if (this.attendanceQueued && !this.pendingResult && !this.dialogueOpen
+      && !document.body.classList.contains('title-on') && this.deferredOfflineMs < 5 * 60000) {
+      this.attendanceQueued = false;
+      window.setTimeout(() => this.maybeOpenAttendance(), 60);
+    }
+  }
+  modalOpen(): boolean { return $('modal').style.display === 'flex' || this.battleResultOpen(); }
   tabsHtml(active: string, tabs: Array<[string, string]>): string {
     return `<div class="tabs">${tabs.map(([id, label]) =>
       `<button class="tabBtn ${active === id ? 'active' : ''}" data-tab="${id}">${label}</button>`).join('')}</div>`;
@@ -3848,6 +3948,7 @@ class GameScene extends Phaser.Scene {
       }
       const sheet = document.getElementById('itemSheet');
       if (sheet?.classList.contains('open')) { this.closeBagPopup(); return; }
+      if (this.battleResultOpen()) { this.closeBattleResult(); return; }
       if (this.modalOpen()) this.closeModal();
     });
     // Stage 3: 분류 메뉴 바깥 터치/클릭 시 메뉴만 닫는다 (승인 preview.js 와 동일, G1-07-B).
@@ -4666,7 +4767,11 @@ class GameScene extends Phaser.Scene {
   }
   mapPoiIconUrl(kind: string, id?: string): string {
     if (kind === 'lighthouse') return objLighthouse;
-    if (kind === 'npc') return id === 'ria' ? compRia : npcGirl;
+    if (kind === 'npc') {
+      // Stage 21 3차 [21-3]: 필드 지도 핀도 NPC 전용 원화를 쓴다(리아는 comp-ria, 그 외 미등록은 npc-girl 폴백).
+      const artId = npcArtIdForPoi(id);
+      return artId ? NPC_ART_URLS[artId] : (id === 'ria' ? compRia : npcGirl);
+    }
     if (kind === 'portal' || kind === 'dungeon') return propPortal;
     if (kind === 'chest') return propChest;
     if (kind === 'statue') return propStatue;
@@ -7659,9 +7764,25 @@ class GameScene extends Phaser.Scene {
   }
 
   // ---------- dialogue / interaction ----------
-  dialogue(lines: Array<[string, string]>, onDone?: () => void): void {
+  // Stage 21 3차 [21-3]: 대화 시트(#dialogue) 초상화에 화자 원화를 연결한다(없으면 숨김).
+  setDialoguePortrait(src: string | null, alt = ''): void {
+    const el = document.getElementById('dlgPortrait');
+    const img = document.getElementById('dlgPortraitImg') as HTMLImageElement | null;
+    if (!el || !img) return;
+    if (!src) { el.classList.remove('show'); return; }
+    if (img.getAttribute('src') !== src) img.src = src;
+    img.alt = alt;
+    el.classList.remove('show'); void el.offsetWidth; // restart the 0.25s slide-in
+    el.classList.add('show');
+  }
+  npcPortraitUrl(poiId: string | undefined): string | undefined {
+    const id = npcArtIdForPoi(poiId);
+    return id ? NPC_ART_URLS[id] : undefined;
+  }
+  dialogue(lines: Array<[string, string]>, onDone?: () => void, portraitSrc?: string): void {
     this.dialogueOpen = true; this.moveTarget = null;
     document.body.classList.add('dialogue-on');
+    this.setDialoguePortrait(portraitSrc ?? null, lines[0]?.[0] ?? '');
     let i = 0;
     const show = () => {
       $('dlgName').textContent = lines[i][0];
@@ -7678,6 +7799,7 @@ class GameScene extends Phaser.Scene {
         $('dialogue').style.display = 'none'; this.dialogueOpen = false;
         this.dlgShow = null; this.dialogueSuspended = false; this.dlgShown = false;
         document.body.classList.remove('dialogue-on');
+        document.getElementById('dlgPortrait')?.classList.remove('show');
         onDone?.();
       } else show();
     };
@@ -7732,11 +7854,11 @@ class GameScene extends Phaser.Scene {
         ], () => {
           this.save.quest = 'hunt'; audio.playSfx('item_pickup'); this.persist(); this.refreshHud();
           this.toast(`퀘스트: 초원 몬스터 처치 0/${HUNT_GOAL}`);
-        });
+        }, compRia);
       } else if (this.save.quest === 'done') {
-        this.dialogue([['리아', '등대에 불이 켜졌어! 마을이 다시 밝아졌어. 고마워, 토미!']]);
+        this.dialogue([['리아', '등대에 불이 켜졌어! 마을이 다시 밝아졌어. 고마워, 토미!']], undefined, compRia);
       } else {
-        this.dialogue([['리아', '힘내! 퀘스트 칩을 누르면 목표까지 자동으로 이동해.']]);
+        this.dialogue([['리아', '힘내! 퀘스트 칩을 누르면 목표까지 자동으로 이동해.']], undefined, compRia);
         const s = this.stats(); this.save.hp = s.maxHp; this.save.mp = s.maxMp;
         this.refreshHud(); this.toast('리아가 체력을 회복해줬다');
       }
@@ -7748,7 +7870,7 @@ class GameScene extends Phaser.Scene {
         [poi.npcName ?? '안내자', this.save.clearedBosses[region.id]
           ? '이 지역의 보스는 이미 물리쳤어. 퀘스트 화면에서 다음 지역으로 이동할 수 있어.'
           : `지역 보스 ${boss.name}을(를) 처치하면 다음 지역이 열려. 정예 몬스터와 탐험 이벤트도 찾아봐.`],
-      ]);
+      ], undefined, this.npcPortraitUrl(poi.id));
       const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
       this.persist(); this.refreshHud(); this.toast('체력·마나 회복!');
     } else if (poi.kind === 'portal') {
@@ -7901,6 +8023,8 @@ class GameScene extends Phaser.Scene {
     if (battleAffixes.length) def = applyAffixes(def, battleAffixes);
     this.heroDotStacks = 0; this.heroDefBreak = 0; this.heroDefBreakTurns = 0;
     this.inBattle = true; this.battlePoi = poi; this.battleId++;
+    // Stage 21 3차 [21-4]: 전투 결과 배너 요약용 실측값 초기화.
+    this.battleStartedAt = performance.now(); this.battleKills = 0; this.battleMaxHit = 0;
     this.battleIsBoss = !!def.boss;
     this.battleKindShown = ctx.kind;
     this.syncBattleModeBadge(ctx, def.name);
@@ -9483,6 +9607,7 @@ class GameScene extends Phaser.Scene {
       if (absorbed > 0) this.damageNumber(foe.sprite.x, foe.sprite.y - 130, `보호막 -${absorbed}`, '#7ac7ff');
     }
     foe.hp -= dmg;
+    if (dmg > this.battleMaxHit) this.battleMaxHit = dmg; // Stage 21 3차 [21-4]: 전투 최대 데미지 추적
     if (foe.def.archetype === 'warden' && dmg > 0) {
       const th = thornDamage(dmg, attackerMaxHp);
       if (isHero) { this.save.hp -= th; this.damageNumber(this.hero.x, this.hero.y - 140, `가시 -${th}`, '#ffb3a3'); }
@@ -9571,6 +9696,7 @@ class GameScene extends Phaser.Scene {
   }
   killFoe(foe: Foe): void {
     if (foe.dead) return;
+    this.battleKills++; // Stage 21 3차 [21-4]: 전투 처치 수 추적
     foe.dead = true; foe.bar.clear(); foe.bar.setVisible(false); foe.name.setVisible(false); foe.name.destroy();
     this.playChar(foe.sprite, 'defeat', false);
     this.burst(foe.homeX, foe.homeY - 46, 0xffd97a, 20, 160, 560);
@@ -9800,6 +9926,8 @@ class GameScene extends Phaser.Scene {
   }
   winBattle(): void {
     if (!this.inBattle) return; // QA-035: reward settles exactly once
+    // Stage 21 3차 [21-4]: 정산 전에 이번 전투의 실측 요약(소요 시간·처치 수·최대 데미지)을 캡처한다.
+    const battleSummary = this.battleSummary();
     const poi = this.battlePoi!;
     const ctx = this.battleCtx;
     const waveIndex = this.dungeonWave;
@@ -9942,9 +10070,10 @@ class GameScene extends Phaser.Scene {
     if (bossWin) audio.playSfx('boss_victory');
     if (leveled) { audio.playSfx('level_up'); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d); }
     const rewardText = `경험치 +${drop.exp} · 골드 +${drop.gold}${itemText}${leveled ? `<br><b>레벨 업! Lv.${this.save.level}</b> 체력·마나 회복` : ''}`;
+    const rewardNotesRaw = itemText.replace(`<br>룬 정수 +${essenceGain}`, '').replace(/^<br>/, '');
+    const rewardNotesHtml = `${rewardNotesRaw}${leveled ? `<br><b>레벨 업! Lv.${this.save.level}</b> 체력·마나 회복` : ''}`;
     const rewardHtml = `<div class="rewardGrid"><div>경험치<b>+${drop.exp}</b></div><div>골드<b>+${drop.gold}</b></div><div>룬 정수<b>+${essenceGain}</b></div></div>`
-      + (itemText.replace(`<br>룬 정수 +${essenceGain}`, '') || leveled
-        ? `<p class="rewardNotes">${itemText.replace(`<br>룬 정수 +${essenceGain}`, '').replace(/^<br>/, '')}${leveled ? `<br><b>레벨 업! Lv.${this.save.level}</b> 체력·마나 회복` : ''}</p>` : '');
+      + (rewardNotesRaw || leveled ? `<p class="rewardNotes">${rewardNotesHtml}</p>` : '');
     if (tutorialFight1 || tutorialFight2) {
       // Tutorial victory: no blocking result modal — the next cutscene queued
       // right after the victory pose (queued cleanly, one cutscene at a time).
@@ -10044,10 +10173,15 @@ class GameScene extends Phaser.Scene {
     }
     if (ctx.kind !== 'field') {
       this.battleCtx = { kind: 'field' };
+      // Stage 21 3차 [21-4]: 공통 showModal 대신 전투 결과 전용 배너로 표시한다(보상 정산은 그대로).
       this.scheduleResult(650, () => {
-        this.showModal(ctx.label ? `${ctx.label} 클리어!` : '전투 승리!',
-          `${rewardHtml}<div class="row"><button class="bigBtn" id="victoryOk">확인</button></div>`, 'dialog');
-        document.getElementById('victoryOk')!.onclick = () => this.hideModal();
+        this.showBattleResult({
+          tone: 'victory', title: ctx.label ? `${ctx.label} 클리어!` : '전투 승리!',
+          subtitle: this.battleSubtitle(defs),
+          rewards: { exp: drop.exp, gold: drop.gold, essence: essenceGain },
+          notesHtml: rewardNotesRaw || leveled ? rewardNotesHtml : '',
+          summary: battleSummary,
+        });
       });
       return;
     }
@@ -10067,13 +10201,19 @@ class GameScene extends Phaser.Scene {
       return;
     }
     this.scheduleResult(650, () => {
-      this.showModal(poi.kind === 'boss' ? '보스 격파!' : '전투 승리!',
-        `${rewardHtml}<div class="row"><button class="bigBtn" id="victoryOk">확인</button></div>`, 'dialog');
-      document.getElementById('victoryOk')!.onclick = () => this.hideModal();
+      this.showBattleResult({
+        tone: 'victory', title: poi.kind === 'boss' ? '보스 격파!' : '전투 승리!',
+        subtitle: this.battleSubtitle(defs),
+        rewards: { exp: drop.exp, gold: drop.gold, essence: essenceGain },
+        notesHtml: rewardNotesRaw || leveled ? rewardNotesHtml : '',
+        summary: battleSummary,
+      });
     });
   }
   loseBattle(): void {
     if (!this.inBattle) return;
+    // Stage 21 3차 [21-4]: 정리 전에 이번 전투의 실측 요약을 캡처한다.
+    const battleSummary = this.battleSummary();
     if (this.tutActive()) this.clearTutorialSpot(true);
     const poi = this.battlePoi!;
     const wasDungeon = this.dungeonWave >= 0; this.dungeonWave = -1; this.battleCtx = { kind: 'field' };
@@ -10098,9 +10238,12 @@ class GameScene extends Phaser.Scene {
     this.persist(); this.refreshHud();
     this.heroAnimState = ''; this.heroAnim('defeat');
     { const bid = this.battleId; window.setTimeout(() => { if (!this.inBattle && bid === this.battleId) { this.heroAnimState = ''; this.heroAnim('idle'); } }, scaleBattleMs(1600, this.effectiveBattleSpeed())); }
-    this.scheduleResult(750, () => this.showModal('쓰러졌다…',
-      `<p class="rewardNotes">${homeRegion.name} 입구로 돌아왔다. 체력·마나가 전량 회복됐다.<br>패배 보상금으로 <b>${lost.toLocaleString()}골드</b>를 잃었다. (보유 골드 3% · 레벨별 상한)<br>권장 레벨보다 높은 지역에서는 물약을 챙기고, 위험하면 전투 중 <b>도망</b> 버튼으로 퇴각하자.</p>
-       <div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog'));
+    this.scheduleResult(750, () => this.showBattleResult({
+      tone: 'defeat', title: '쓰러졌다…',
+      subtitle: `${homeRegion.name} 입구로 귀환`,
+      notesHtml: `${homeRegion.name} 입구로 돌아왔다. 체력·마나가 전량 회복됐다.<br>패배 보상금으로 <b>${lost.toLocaleString()}골드</b>를 잃었다. (보유 골드 3% · 레벨별 상한)<br>권장 레벨보다 높은 지역에서는 물약을 챙기고, 위험하면 전투 중 <b>도망</b> 버튼으로 퇴각하자.`,
+      summary: battleSummary,
+    }));
   }
   tryFlee(): void {
     if (!this.inBattle || this.acting) return;
