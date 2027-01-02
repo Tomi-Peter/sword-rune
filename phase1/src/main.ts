@@ -15,6 +15,7 @@ import {
   resolveTutorialState, stageAfterChoice, stageAfterCutscene, stageAfterEquip, stageAfterFight, stageNeedsCutscene,
   joinSomiOnTutorial, tutorialSomiJoined,
 } from './tutorial';
+import { TUTORIAL_ATTENDANCE_NOTICE, afterTutorialPopups, entryAttendanceAllowed } from './entryFlow';
 import { CODEX_PAGES, codexPage, codexEntries, codexKills, codexProgress, recordCodexKills, codexRegisterNotice,
   codexReward, codexClaimableRegions, claimCodexReward, normalizeCodexClaimed } from './codex';
 // Perf: skill icons (2.6MB of PNG data URLs) are a lazy chunk, loaded at
@@ -942,6 +943,7 @@ class GameScene extends Phaser.Scene {
   cloudLinkPromptPending = false;
   cloudLinkPromptTimer = 0;
   cloudLinkPromptTries = 0;
+  cloudLinkPromptAfterAttendance = false;
   cloudLastOAuthUrl = '';
   cloudBootstrapped = false;
   remoteSprites = new Map<string, { img: Phaser.GameObjects.Sprite; label: NamePlate; tx: number; ty: number }>();
@@ -2870,18 +2872,43 @@ class GameScene extends Phaser.Scene {
   }
   // Auto-open once per KST day, only when claimable, behind
   // dialogue/tutorial and settlement (queued by checkIdleSettlement).
-  maybeOpenAttendance(): void {
+  // Returns true when the popup actually opened.
+  maybeOpenAttendance(notice = ''): boolean {
     // QA 빌드(/qa/·QA_BUILD)에서는 자동 팝업을 건너뛴다: 자동 열림 검증은 운영 경로(루트 index.html)에서 따로 확인하고,
     // QA 게이트·고정 검증기(PR #41)는 메뉴 진입을 팝업이 가리지 않게 한다(수동 출석 버튼·수령·카운트다운은 QA에서도 동일).
-    if (IS_QA) return;
-    if (document.body.classList.contains('title-on') || this.dialogueOpen || this.modalOpen() || this.menuPopOpen()) return;
+    if (IS_QA) return false;
+    // 2027-01-02: 신규 유저는 튜토리얼(SC-001~SC-004 또는 #koSkip)을 먼저 끝낸다.
+    if (!entryAttendanceAllowed(this.save.tutorialDone)) return false;
+    if (document.body.classList.contains('title-on') || this.dialogueOpen || this.modalOpen() || this.menuPopOpen()) return false;
     const todayKey = kstDateKey(Date.now());
     const state = normalizeAttendance(this.save.attendance);
-    if (state.lastAutoOpenDate === todayKey) return;
-    if (!attendanceNextDay(state, todayKey)) return;
+    if (state.lastAutoOpenDate === todayKey) return false;
+    if (!attendanceNextDay(state, todayKey)) return false;
     this.save.attendance = { ...state, lastAutoOpenDate: todayKey };
     this.persist();
+    this.attNotice = notice; // '' for the normal entry popup, the one-line guide right after the tutorial
     this.showAttendancePanel();
+    return true;
+  }
+  // 2027-01-02: 튜토리얼 종료/스킵 직후 팝업 순서 — 출석 보상(1줄 안내) → 닫은 뒤 계정 연동 1회 안내.
+  // 두 팝업이 동시에 겹치지 않도록, 계정 연동 안내는 출석 팝업이 닫힌 뒤에만 예약한다.
+  runPostTutorialPopups(): void {
+    const todayKey = kstDateKey(Date.now());
+    const state = normalizeAttendance(this.save.attendance);
+    const seq = afterTutorialPopups({
+      tutorialDone: this.save.tutorialDone,
+      attendanceClaimable: !!attendanceNextDay(state, todayKey),
+      attendanceAutoOpenedToday: state.lastAutoOpenDate === todayKey,
+      cloudLinkPromptSeen: this.cloudLinkPromptSeen(),
+      cloudLinked: !!this.cloud?.state.userId,
+    });
+    const cloudNext = seq.includes('cloud-link');
+    if (seq[0] === 'attendance' && this.maybeOpenAttendance(TUTORIAL_ATTENDANCE_NOTICE)) {
+      this.cloudLinkPromptAfterAttendance = cloudNext;
+      return;
+    }
+    this.cloudLinkPromptAfterAttendance = false;
+    if (cloudNext) this.maybeScheduleCloudLinkPrompt(700);
   }
 // r101 offline auto-hunt settlement (ROADMAP 2.8): the hero kept hunting
   // the current region's normal monsters while the game was closed.
@@ -3373,8 +3400,9 @@ class GameScene extends Phaser.Scene {
     this.onOverlayClosed();
   }
   hideItemSheet(): void {
+    const wasAttendance = this.bagPopup === 'attendance';
     if (this._attOutsideClick) { document.removeEventListener('click', this._attOutsideClick, true); this._attOutsideClick = null; }
-    if (this.bagPopup === 'attendance') { this.clearAttendanceTimer(); this.attNotice = ''; this.attReceipt = ''; this.attPackTried = false; }
+    if (wasAttendance) { this.clearAttendanceTimer(); this.attNotice = ''; this.attReceipt = ''; this.attPackTried = false; }
     const sheet = document.getElementById('itemSheet');
     if (sheet) { sheet.classList.remove('open', 'menu-pop'); sheet.innerHTML = ''; sheet.style.bottom = ''; }
     this.bagPopup = null;
@@ -3386,6 +3414,11 @@ class GameScene extends Phaser.Scene {
       if (pending.token === this.resultToken) pending.show();
     }
     this.onOverlayClosed();
+    // After the post-tutorial attendance popup closes, offer the one-time account link prompt.
+    if (wasAttendance && this.cloudLinkPromptAfterAttendance) {
+      this.cloudLinkPromptAfterAttendance = false;
+      this.maybeScheduleCloudLinkPrompt(250);
+    }
   }
   // P1(가방 하단 버튼 잘림): 아이템 상세 팝업(#itemSheet)은 가방 하단 3버튼 줄(#modalFoot)을
   // 덮지 않고 그 위 영역만 덮는다 — 상세가 열려 있어도 3버튼은 항상 보이고 누를 수 있다.
@@ -7731,8 +7764,9 @@ class GameScene extends Phaser.Scene {
     document.body.classList.remove('cutscene-on', 'ko-dialogue-on', 'dialogue-on');
     this.syncTutorialUi();
     // Stage 14.5: one-time Kakao link prompt right after the tutorial finishes.
+    // 2027-01-02: attendance reward popup (with guide line) first, then the link prompt after it closes.
     this.cloud?.notifyGrowthEvent('tutorial-reward');
-    this.maybeScheduleCloudLinkPrompt(700);
+    this.runPostTutorialPopups();
     this.toast('튜토리얼 완료! 이제 자유롭게 모험할 수 있어요');
   }
   skipTutorial(): void {
@@ -7761,8 +7795,9 @@ class GameScene extends Phaser.Scene {
     document.body.classList.remove('cutscene-on', 'ko-dialogue-on', 'dialogue-on');
     this.syncTutorialUi();
     // Stage 14.5: one-time Kakao link prompt right after the tutorial is skipped.
+    // 2027-01-02: attendance reward popup (with guide line) first, then the link prompt after it closes.
     this.cloud?.notifyGrowthEvent('tutorial-reward');
-    this.maybeScheduleCloudLinkPrompt(700);
+    this.runPostTutorialPopups();
     this.toast(paid ? '튜토리얼을 건너뛰었습니다 · 보상이 지급됐어요' : '튜토리얼을 건너뛰었습니다');
   }
 
