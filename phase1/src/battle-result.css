@@ -1,0 +1,135 @@
+/* Stage 21 3차 [21-4] — 전투 결과 전용 배너(승리/패배).
+   showModal 공통 다이얼로그 대신 승리(골드·시안)/패배(크림슨) 전용 헤더 배너,
+   보상 카드 강조, 실측 전투 요약, 46px 확인 버튼을 가진 전용 레이어. */
+
+#shell > #battleResult.battle-result{
+  position:absolute; inset:0; z-index:18; display:none;
+  align-items:center; justify-content:center;
+  padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 85% at 50% 30%, rgba(10,16,34,.45), rgba(5,9,20,.8));
+  pointer-events:auto;
+}
+#shell > #battleResult.battle-result.show{display:flex}
+
+#battleResult .br-card{
+  position:relative; width:min(348px,100%); max-height:100%; min-height:0;
+  display:flex; flex-direction:column; overflow:hidden;
+  border:2.5px solid #b49a72; border-radius:20px;
+  background:linear-gradient(180deg,#fffaf0,#f2e4c4);
+  box-shadow:0 20px 44px rgba(3,7,18,.6), inset 0 1px 0 #fff;
+  animation:brPop .22s ease-out both;
+  font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
+  color:#34291c;
+}
+@keyframes brPop{from{transform:translateY(12px) scale(.95); opacity:0} to{transform:none; opacity:1}}
+@media (prefers-reduced-motion: reduce){#battleResult .br-card{animation:none}}
+
+/* ---- 헤더 배너 ---- */
+#battleResult .br-banner{
+  position:relative; flex:none; display:flex; align-items:center; gap:10px;
+  margin:8px 8px 0; padding:9px 12px 10px; border-radius:14px; overflow:hidden;
+  color:#fff8e6;
+}
+#battleResult .br-banner::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(105deg, transparent 32%, rgba(255,255,255,.22) 46%, transparent 60%);
+}
+#battleResult .br-victory .br-banner{
+  background:linear-gradient(135deg,#0b3550 0%,#0f6a7d 52%,#1fa6a4 100%);
+  border:1.6px solid #eac057;
+  box-shadow:inset 0 0 0 1px rgba(255,236,170,.42), 0 3px 0 rgba(6,20,34,.35);
+}
+#battleResult .br-defeat .br-banner{
+  background:linear-gradient(135deg,#36090f 0%,#7a1424 55%,#a82434 100%);
+  border:1.6px solid #e18a94;
+  box-shadow:inset 0 0 0 1px rgba(255,200,200,.28), 0 3px 0 rgba(20,4,8,.4);
+}
+#battleResult .br-banner-icon{display:grid; place-items:center; width:46px; height:46px; flex:none; border-radius:50%;}
+#battleResult .br-victory .br-banner-icon{
+  color:#ffe27a; border:1.6px solid rgba(234,192,87,.9);
+  background:radial-gradient(circle at 50% 35%, rgba(255,236,150,.34), rgba(8,44,60,.55));
+  box-shadow:0 0 16px rgba(255,220,120,.38);
+}
+#battleResult .br-defeat .br-banner-icon{
+  color:#ffd0cf; border:1.6px solid rgba(225,138,148,.9);
+  background:radial-gradient(circle at 50% 35%, rgba(255,150,150,.3), rgba(46,8,14,.6));
+}
+#battleResult .br-banner-text{display:flex; flex-direction:column; min-width:0; line-height:1.15;}
+#battleResult .br-kicker{font-size:9.5px; font-weight:800; letter-spacing:.18em; opacity:.85;}
+#battleResult .br-banner-title{font-size:27px; font-weight:900; letter-spacing:-.5px; line-height:1.08;}
+#battleResult .br-victory .br-banner-title{
+  color:#ffe47a; text-shadow:0 2px 0 rgba(74,44,4,.75), 0 0 14px rgba(255,224,120,.55);
+}
+#battleResult .br-defeat .br-banner-title{
+  color:#fff0ee; text-shadow:0 2px 0 rgba(40,4,10,.8), 0 0 12px rgba(255,120,130,.5);
+}
+#battleResult .br-banner-sub{font-size:12.5px; font-weight:800; margin-top:2px; color:#fff6dc; opacity:.95;}
+
+/* ---- 본문(스크롤 가능) ---- */
+#battleResult .br-body{
+  flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  display:flex; flex-direction:column; gap:7px; padding:8px 12px 2px;
+}
+#battleResult .br-target{margin:0; text-align:center; font-size:12px; font-weight:800; color:#6b5227; word-break:keep-all;}
+
+/* ---- 보상 카드 강조 ---- */
+#battleResult .br-rewards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;}
+#battleResult .br-reward{
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:7px 4px 6px; border-radius:12px; border:1.6px solid; text-align:center; line-height:1.25;
+}
+#battleResult .br-reward .br-rew-ic{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:22px; border-radius:50%; color:#fff;
+}
+#battleResult .br-reward .br-rew-label{font-size:10.5px; font-weight:800; color:#6b552c;}
+#battleResult .br-reward b{font-size:16px; font-weight:900; letter-spacing:-.3px; font-variant-numeric:tabular-nums;}
+#battleResult .br-reward.exp{background:linear-gradient(180deg,#eefaff,#d6eefc); border-color:#77b3d8;}
+#battleResult .br-reward.exp .br-rew-ic{background:linear-gradient(180deg,#49b6ea,#2279b4);}
+#battleResult .br-reward.exp b{color:#155e8f;}
+#battleResult .br-reward.gold{background:linear-gradient(180deg,#fff8dc,#ffe9a8); border-color:#d9a83c;}
+#battleResult .br-reward.gold .br-rew-ic{background:linear-gradient(180deg,#f6cf52,#c58b18); color:#fff8dc;}
+#battleResult .br-reward.gold b{color:#8a5a08;}
+#battleResult .br-reward.essence{background:linear-gradient(180deg,#f4efff,#e2d6fb); border-color:#a48bd8;}
+#battleResult .br-reward.essence .br-rew-ic{background:linear-gradient(180deg,#9d7bea,#6642b8);}
+#battleResult .br-reward.essence b{color:#4f3397;}
+
+#battleResult .br-notes{margin:0; font-size:12px; line-height:1.45; text-align:center; color:#3f3320; word-break:keep-all;}
+#battleResult .br-notes b{color:#1c2b4d;}
+
+/* ---- 전투 요약(소요 시간·처치 수·최대 데미지) ---- */
+#battleResult .br-summary{list-style:none; margin:0; padding:0; display:flex; gap:5px;}
+#battleResult .br-summary li{
+  flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:6px 4px 5px; border-radius:10px;
+  background:rgba(255,250,235,.85); border:1.3px solid rgba(138,109,47,.45);
+}
+#battleResult .br-summary span{font-size:10px; font-weight:800; color:#7a6134;}
+#battleResult .br-summary b{font-size:13.5px; font-weight:900; color:#22314f; letter-spacing:-.2px; font-variant-numeric:tabular-nums;}
+
+/* ---- 하단 확인 버튼(터치 44px 이상) ---- */
+#battleResult .br-actions{flex:none; padding:9px 12px 12px;}
+#battleResult .br-confirm{
+  display:flex; align-items:center; justify-content:center; width:100%;
+  min-height:46px; height:46px; padding:0 18px; border-radius:12px;
+  border:1.6px solid #ab7824; cursor:pointer;
+  background:linear-gradient(#ffdf87,#edaf36); color:#543709;
+  font-weight:900; font-size:15px; letter-spacing:.02em; font-family:inherit;
+  box-shadow:inset 0 1px 0 #ffefa6, 0 3px 0 #8a5c14;
+}
+#battleResult .br-confirm:active{transform:translateY(2px); box-shadow:inset 0 1px 0 #ffefa6, 0 1px 0 #8a5c14;}
+#battleResult .br-defeat .br-confirm{
+  background:linear-gradient(#f3d3d6,#d9a0a6); border-color:#8c4a52; color:#4c141b;
+  box-shadow:inset 0 1px 0 #fff0f0, 0 3px 0 #6e2a32;
+}
+
+@media (orientation:landscape) and (max-height:500px){
+  #battleResult .br-card{width:min(430px,100%);}
+  #battleResult .br-banner{padding:6px 12px 7px;}
+  #battleResult .br-banner-title{font-size:22px;}
+  #battleResult .br-banner-icon{width:38px; height:38px;}
+  #battleResult .br-reward{padding:5px 4px;}
+  #battleResult .br-body{padding-top:6px; gap:5px;}
+  #battleResult .br-actions{padding:6px 12px 9px;}
+  #battleResult .br-confirm{min-height:44px; height:44px;}
+}
