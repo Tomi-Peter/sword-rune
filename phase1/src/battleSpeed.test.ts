@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ALLOWED_SPEEDS, normalizeBattleSpeed, nextBattleSpeed, scaleBattleMs } from './battleSpeed';
+import { ALLOWED_SPEEDS, normalizeBattleSpeed, nextBattleSpeed, battleSpeedFactor, scaleBattleMs } from './battleSpeed';
 
 describe('Stage 12 battle speed helpers (×1 / ×1.5 / ×2)', () => {
   it('ALLOWED_SPEEDS is exactly ×1/×1.5/×2', () => {
@@ -50,19 +50,26 @@ describe('Stage 12 battle speed helpers (×1 / ×1.5 / ×2)', () => {
     expect(nextBattleSpeed(3)).toBe(1);
   });
 
-  it('scaleBattleMs divides by speed with a safe positive floor', () => {
-    expect(scaleBattleMs(1000, 1)).toBe(1000);
-    expect(scaleBattleMs(12000, 1.5)).toBe(8000);
-    expect(scaleBattleMs(12000, 2)).toBe(6000);
-    expect(scaleBattleMs(1000, 2)).toBe(500);
-    expect(scaleBattleMs(1200, 1.5)).toBe(800);
-    expect(scaleBattleMs(900, 1.5)).toBe(600);
-    expect(scaleBattleMs(900, 2)).toBe(450);
-    expect(scaleBattleMs(170, 2)).toBe(85);
-    expect(scaleBattleMs(190, 2)).toBe(95);
-    expect(scaleBattleMs(1400, 2)).toBe(700);
+  it('battleSpeedFactor maps ×1/×1.5/×2 to the pacing curve 1.25 / 1.55 / 1.85', () => {
+    expect(battleSpeedFactor(1)).toBe(1.25);
+    expect(battleSpeedFactor(1.5)).toBe(1.55);
+    expect(battleSpeedFactor(2)).toBe(1.85);
+  });
+
+  it('scaleBattleMs divides by the pacing factor with a safe positive floor', () => {
+    expect(scaleBattleMs(12000, 1)).toBe(9600);
+    expect(scaleBattleMs(12000, 1.5)).toBe(7742);
+    expect(scaleBattleMs(12000, 2)).toBe(6486);
+    expect(scaleBattleMs(1000, 1)).toBe(800);
+    expect(scaleBattleMs(1000, 2)).toBe(541);
+    expect(scaleBattleMs(1200, 1.5)).toBe(774);
+    expect(scaleBattleMs(900, 1.5)).toBe(581);
+    expect(scaleBattleMs(900, 2)).toBe(486);
+    expect(scaleBattleMs(170, 2)).toBe(92);
+    expect(scaleBattleMs(190, 2)).toBe(103);
+    expect(scaleBattleMs(1400, 2)).toBe(757);
     // legacy ×3 input clamps to ×2 pacing
-    expect(scaleBattleMs(1000, 3)).toBe(500);
+    expect(scaleBattleMs(1000, 3)).toBe(541);
     // floor: never zero or negative
     expect(scaleBattleMs(1, 2)).toBe(1);
     expect(scaleBattleMs(1, 1.5)).toBe(1);
@@ -70,8 +77,8 @@ describe('Stage 12 battle speed helpers (×1 / ×1.5 / ×2)', () => {
     expect(scaleBattleMs(-100, 2)).toBe(1);
     expect(scaleBattleMs(Number.NaN, 2)).toBe(1);
     // invalid speed falls back to ×1 pacing
-    expect(scaleBattleMs(500, 0)).toBe(500);
-    expect(scaleBattleMs(500, 99)).toBe(500);
+    expect(scaleBattleMs(500, 0)).toBe(400);
+    expect(scaleBattleMs(500, 99)).toBe(400);
   });
 
   it('save JSON round-trip keeps a valid speed and migrates missing legacy field to 1', () => {
