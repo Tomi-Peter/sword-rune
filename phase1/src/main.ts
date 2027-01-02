@@ -39,6 +39,7 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, regionById, regionAtY,
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
+import { salePrice, sellNeedsConfirm, sellConfirmDanger, dismantleGoldCost, potionPurchaseBlock } from './sell';
 import {
   buildWorldMapNodes, visibleWorldMapNodes, mapGeometry, constrainMapCamera, initialWorldMapCamera, meadowLandmarkPoints,
   WorldMapNode, WorldMapLandmarkPoint, WorldMapLayer, WORLD_MAP_META,
@@ -2959,9 +2960,13 @@ class GameScene extends Phaser.Scene {
   }
   buyPotion(id: string): boolean {
     const def = consumableById(id); if (!def) return false;
-    if (this.save.level < def.unlockLevel) { this.toast(`Lv.${def.unlockLevel}부터 구매할 수 있다`); return false; }
-    if (this.save.gold < def.price) { this.toast(`골드가 부족하다 (${def.price}G 필요)`); return false; }
+    // ② 정화의 물약(essencePrice 300): 골드·룬 정수를 둘 다 확인한 뒤 원자적으로 함께 차감한다.
+    const block = potionPurchaseBlock(def, { level: this.save.level, gold: this.save.gold, essence: this.save.essence });
+    if (block === 'locked') { this.toast(`Lv.${def.unlockLevel}부터 구매할 수 있다`); return false; }
+    if (block === 'gold') { this.toast(`골드가 부족하다 (${def.price.toLocaleString()}G 필요)`); return false; }
+    if (block === 'essence') { this.toast(`룬 정수가 부족하다 (${(def.essencePrice ?? 0).toLocaleString()} 필요)`); return false; }
     this.save.gold -= def.price;
+    if ((def.essencePrice ?? 0) > 0) this.save.essence -= def.essencePrice!;
     this.save.consumables[id] = this.potionCount(id) + 1;
     audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.refreshPotionBtn();
     this.toast(`${def.name} 구매 · 보유 ${this.potionCount(id)}개`);
@@ -2997,6 +3002,10 @@ class GameScene extends Phaser.Scene {
     const def = consumableById(id); if (!def) { this.hideItemSheet(); return; }
     const count = this.potionCount(id);
     const locked = this.save.level < def.unlockLevel;
+    const essencePrice = def.essencePrice ?? 0;
+    const buyBlocked = potionPurchaseBlock(def, { level: this.save.level, gold: this.save.gold, essence: this.save.essence }) !== null;
+    const costLabel = `${def.price.toLocaleString()}G${essencePrice > 0 ? ` · 룬 정수 ${essencePrice.toLocaleString()}` : ''}`;
+    const shortLabel = `${def.price.toLocaleString()}G${essencePrice > 0 ? `+정수 ${essencePrice.toLocaleString()}` : ''}`;
     const sheet = $('itemSheet');
     const tile = `<span class="slot" style="--frame:url('${bBagFrameUrl(this.potionFrame(id))}')"><img src="${bPotionIconUrl(id)}" alt="" draggable="false"><span class="slotbadge">×${count}</span></span>`;
     sheet.innerHTML = `
@@ -3010,11 +3019,11 @@ class GameScene extends Phaser.Scene {
             ${locked ? `<span class="tag">Lv.${def.unlockLevel} 해금</span>` : '<span class="tag green">사용 가능</span>'}
           </div>
         </div>
-        <div class="pnote">${def.desc}<br>구매 비용: ${def.price.toLocaleString()}G</div>
+        <div class="pnote">${def.desc}<br>구매 비용: ${costLabel}${essencePrice > 0 && this.save.essence < essencePrice ? `<br><b style="color:#b03a2e">룬 정수 부족 (${Math.floor(this.save.essence).toLocaleString()} / ${essencePrice.toLocaleString()})</b>` : ''}</div>
         ${this.inBattle ? '<div class="battleNotice">전투 중 — 장비 변경은 즉시 전투 수치에 반영된다.</div>' : ''}
       </div>
       <div class="foot">
-        <button type="button" class="btn" id="potionDetailBuy" ${locked || this.save.gold < def.price ? 'disabled' : ''}>구매 (${def.price.toLocaleString()}G)</button>
+        <button type="button" class="btn" id="potionDetailBuy" ${locked || buyBlocked ? 'disabled' : ''}>구매 (${shortLabel})</button>
         <button type="button" class="btn primary" id="potionDetailUse" ${count > 0 && !locked ? '' : 'disabled'}>사용</button>
       </div>
     </section>`;
@@ -6096,13 +6105,13 @@ class GameScene extends Phaser.Scene {
     this.toast('옵션 재련 완료!');
   }
   // G1 popup: confirm overlay above the item popup (z 55 > popup 45)
-  bagConfirm(title: string, rowsHtml: string, onYes: () => void): void {
+  bagConfirm(title: string, rowsHtml: string, onYes: () => void, opts?: { danger?: boolean; yesLabel?: string }): void {
     document.getElementById('bagConfirm')?.remove();
     const el = document.createElement('div');
-    el.id = 'bagConfirm'; el.className = 'bagConfirm';
-    el.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="${title}">
+    el.id = 'bagConfirm'; el.className = `bagConfirm${opts?.danger ? ' danger' : ''}`;
+    el.innerHTML = `<div class="box${opts?.danger ? ' danger' : ''}" role="dialog" aria-modal="true" aria-label="${title}">
       <h2>${title}</h2><div class="rows">${rowsHtml}</div>
-      <div class="btns"><button id="bagConfirmNo">취소</button><button class="gold" id="bagConfirmYes">적용</button></div></div>`;
+      <div class="btns"><button id="bagConfirmNo">취소</button><button class="${opts?.danger ? 'danger' : 'gold'}" id="bagConfirmYes">${opts?.yesLabel ?? '적용'}</button></div></div>`;
     document.body.appendChild(el);
     el.onclick = (e) => { if (e.target === el) el.remove(); };
     document.getElementById('bagConfirmNo')!.onclick = () => { el.remove(); this.toast('취소했습니다'); };
@@ -6117,17 +6126,49 @@ class GameScene extends Phaser.Scene {
     const inst = this.itemByUid(uid); if (!inst) return;
     if (Object.values(this.save.equipped).includes(uid)) { this.toast('장착 중인 장비는 분해 불가'); return; }
     const yieldEssence = decomposeYield(ITEMS[inst.defId].grade, inst.plus);
+    const fee = dismantleGoldCost(inst);
     const it = ITEMS[inst.defId];
     this.bagConfirm('장비 분해 확인',
-      `<div>${it.name}${inst.plus ? ` +${inst.plus}` : ''} (${it.grade})를 분해합니다.</div><div>룬 정수 +${yieldEssence.toLocaleString()}</div><div>분해한 장비는 되돌릴 수 없습니다.</div>`,
+      `<div>${it.name}${inst.plus ? ` +${inst.plus}` : ''} (${it.grade})를 분해합니다.</div><div>룬 정수 +${yieldEssence.toLocaleString()}</div><div>분해 수수료 골드 -${fee.toLocaleString()} (보유 ${this.save.gold.toLocaleString()}G)</div><div>분해한 장비는 되돌릴 수 없습니다.</div>`,
       () => {
-        if (!this.itemByUid(uid) || Object.values(this.save.equipped).includes(uid)) return;
+        // 판매·분해 경합/중복 클릭 대비: 콜백에서 UID·보유·미장착·수수료를 다시 확인한다.
+        const cur = this.itemByUid(uid);
+        if (!cur || Object.values(this.save.equipped).includes(uid)) return;
+        const curFee = dismantleGoldCost(cur);
+        if (this.save.gold < curFee) { this.toast(`분해 수수료 골드 ${curFee.toLocaleString()} 필요`); return; }
         this.save.items = this.save.items.filter(i => i.uid !== uid);
         if (this.selectedItemUid === uid) this.selectedItemUid = null;
+        this.save.gold -= curFee;
         this.save.essence += yieldEssence;
         audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showBagPanel();
-        this.toast(`분해 완료! 룬 정수 +${yieldEssence}`);
+        this.toast(`분해 완료! 룬 정수 +${yieldEssence}${curFee > 0 ? ` · 골드 -${curFee.toLocaleString()}` : ''}`);
       });
+  }
+  // 15번: 장비 단일 판매(무수수료, 골드 획득, 룬 정수 무변경).
+  // 일반·희귀 +0 은 즉시 판매, 영웅 이상 또는 +1 이상은 확인창(신화 이상/+5 이상은 danger 강조).
+  sellItem(uid: string): void {
+    const inst = this.itemByUid(uid); if (!inst) return;
+    if (Object.values(this.save.equipped).includes(uid)) { this.toast('장착 중인 장비는 판매 불가'); return; }
+    const it = ITEMS[inst.defId];
+    this.selectedItemUid = uid;
+    const doSell = () => {
+      // 콜백 내 UID + 보유 + 미장착 재확인(중복 클릭·판매↔분해 경합 차단).
+      const cur = this.itemByUid(uid);
+      if (!cur) return;
+      if (Object.values(this.save.equipped).includes(uid)) { this.toast('장착 중인 장비는 판매 불가'); return; }
+      const curDef = ITEMS[cur.defId];
+      const price = salePrice(cur.defId, cur.plus);
+      this.save.items = this.save.items.filter(i => i.uid !== uid);
+      if (this.selectedItemUid === uid) this.selectedItemUid = null;
+      this.save.gold += price;
+      audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showBagPanel();
+      this.toast(`판매 완료! ${curDef.name}${cur.plus ? ` +${cur.plus}` : ''} · 골드 +${price.toLocaleString()}`);
+    };
+    if (!sellNeedsConfirm(it.grade, inst.plus)) { doSell(); return; }
+    const price = salePrice(inst.defId, inst.plus);
+    this.bagConfirm('장비 판매 확인',
+      `<div>${it.name}${inst.plus ? ` +${inst.plus}` : ''} (${it.grade})를 판매합니다.</div><div>판매가: ${price.toLocaleString()}G</div><div>룬 정수 변동 없음</div><div>판매한 장비는 되돌릴 수 없습니다.</div>`,
+      doSell, { danger: sellConfirmDanger(it.grade, inst.plus), yesLabel: '판매' });
   }
   equipItem(uid: string): void {
     const inst = this.itemByUid(uid); if (!inst) return;
@@ -6160,6 +6201,7 @@ class GameScene extends Phaser.Scene {
     const curPot = cur ? Math.round(potentialScore(curSt.atk, curSt.def, curSt.hp, cur.plus, ITEMS[cur.defId].grade)) : 0;
     const cost = enhanceCost(inst.plus, it.tier ?? 0);
     const yieldEssence = decomposeYield(it.grade, inst.plus);
+    const sellPrice = salePrice(inst.defId, inst.plus);
     const maxed = inst.plus >= maxEnhancePlus(it.grade);
     const lack = this.save.gold < cost.gold || this.save.essence < cost.essence;
     const fmt = (n: number) => n.toLocaleString();
@@ -6204,6 +6246,7 @@ class GameScene extends Phaser.Scene {
           <span class="sep"></span>
           ${row('전투력', score, score - curScore)}
           ${row('잠재(강화 제외)', pot, pot - curPot)}
+          <span class="lab">판매가</span><span class="val" style="grid-column:2/4">${fmt(sellPrice)}G</span>
           <span class="lab">강화 비용</span><span class="val" style="grid-column:2/4">${maxed ? '최대 강화' : `${fmt(cost.gold)}G · 정수 ${fmt(cost.essence)}`}</span>
         </div>
         <div class="pnote">${optText} · <b>${setText}</b></div>
@@ -6213,6 +6256,7 @@ class GameScene extends Phaser.Scene {
       <div class="foot">
         <button type="button" class="btn" id="detailEnhance" ${maxed || lack ? 'disabled' : ''}>${maxed ? '최대 강화' : lack ? '강화 · 부족' : '강화'}</button>
         <button type="button" class="btn primary" id="detailEquip" ${equipped ? 'disabled' : ''}>${equipped ? '장착 중' : '장착'}</button>
+        <button type="button" class="btn" id="detailSell" ${equipped ? 'disabled' : ''}>${equipped ? '판매 불가' : '판매'}</button>
         <button type="button" class="btn" id="detailDecompose" ${equipped ? 'disabled' : ''}>${equipped ? '분해 불가' : `분해 (+${yieldEssence})`}</button>
       </div>
     </section>`;
@@ -6223,6 +6267,7 @@ class GameScene extends Phaser.Scene {
     $('itemSheetClose').onclick = () => this.closeBagPopup();
     const eq = document.getElementById('detailEquip'); if (eq) eq.onclick = () => this.equipItem(uid);
     const en = document.getElementById('detailEnhance'); if (en) en.onclick = () => this.enhanceItem(uid);
+    const se = document.getElementById('detailSell'); if (se) se.onclick = () => this.sellItem(uid);
     const de = document.getElementById('detailDecompose'); if (de) de.onclick = () => this.decomposeItem(uid);
     const rf = document.getElementById('detailRefine'); if (rf) rf.onclick = () => this.refineItem(uid);
   }
@@ -6258,7 +6303,8 @@ class GameScene extends Phaser.Scene {
   bulkSurplus(): { surplus: ItemInst[]; fee: number; gain: number } {
     const equippedUids = new Set(Object.values(this.save.equipped));
     const surplus = this.save.items.filter(i => !equippedUids.has(i.uid) && i.plus === 0);
-    const fee = surplus.length * 1000;
+    // ① 단건 분해와 같은 헬퍼(dismantleGoldCost)로 수수료를 합산한다.
+    const fee = surplus.reduce((a, i) => a + dismantleGoldCost(i), 0);
     const gain = surplus.reduce((a, i) => a + decomposeYield(ITEMS[i.defId].grade, i.plus), 0);
     return { surplus, fee, gain };
   }
