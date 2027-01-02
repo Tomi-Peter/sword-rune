@@ -487,6 +487,10 @@ export const REGIONS: RegionDef[] = [
     bossId: 'templeBoss', unlockText: '폭풍의 눈 조른 처치', minimap: '#8a8f9e', minimapAccent: '#ffe9a8', portal: { x: 1240, y: 16280 },
     levelCap: 200, scale: ENDGAME_RATES, chainRate: 0.25, rangeLabel: '180-200', npcName: '신전 수호 사제 아린' },
 ];
+// Stage 21 batch2 [21-1]: temple 입장 좌표(780,15640)와 주간 레이드 제단이
+// 정확히 겹쳐 '태초신 제단 (주간 레이드)' 라벨이 영웅 이름표를 가리던 결함 수정.
+// 제단을 입장점에서 160px 아래(y0+590)로 분리해 진입 즉시 라벨이 겹치지 않는다.
+export const TEMPLE_RAID_ALTAR_OFFSET = { x: 780, dy: 590 } as const;
 export const regionById = (id: RegionId): RegionDef => REGIONS.find(r => r.id === id)!;
 export const regionAtY = (y: number): RegionDef => REGIONS.find(r => y >= r.y0 && y < r.y1) ?? REGIONS[REGIONS.length - 1];
 
