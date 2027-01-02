@@ -5484,13 +5484,14 @@ class GameScene extends Phaser.Scene {
       b.classList.toggle('active', (b as HTMLElement).dataset.nav === nav));
   }
   // Stage 4 — 승인 468b2222 캐릭터·직업·전직·스킬(character-modal · jobs-modal · skill-modal).
-  // 기존 기능·데이터·로직(장비 상세, 직업 전환·전직, 스킬 강화·초기화·추천 빌드)은 그대로 두고
+  // 기존 기능·데이터·로직(장비 상세, 직업 전환·전직, 스킬 강화·초기화, 내부 프리셋 계산·적용)은 그대로 두고
   // 표시 DOM/CSS 만 승인 시안 구조로 복원한다. 특화 메뉴·특화 보너스·자동빌드 중복 버튼·
   // 캐릭터 성장/자동사냥 4행은 2026-12-29 확정에 따라 제거(세이브 필드는 호환용으로 유지).
+  // Stage 21-5(2027-01-02 STAGE21-DESIGN-HANDOFF): 스킬 탭 [추천 스킬 빌드] 진입 버튼·팝업 UI 제거.
+  // 내부 프리셋 데이터(BUILD_PRESETS·buildPreset 필드·presetPlan/applyBuildPreset)는 세이브 호환용으로 유지.
   heroJobStage: number | null = null;
   heroTreeNodes: Array<{ id: string; lv: number; row: number; col: number; prereqIds: string[] }> = [];
   heroSelInfo: { name: string; kind: string; prereqs: Array<{ id: string; name: string; lv: number }>; unlockLevel?: number } | null = null;
-  heroBuildPick: BuildPresetId | null = null;
   showHeroPanel(): void {
     this.setNavActive('hero');
     this.hideItemSheet();
@@ -5625,8 +5626,8 @@ class GameScene extends Phaser.Scene {
     });
   }
   // ② 직업·전직 — 승인 jobs: job-picker(4직업) + jobs-v2(기본/1차/2차 승인 전직 아트) + job-summary
-  // / foot = [직업 변경][1차·2차 전직]. 특화 메뉴·자동빌드 중복 버튼은 2026-12-29 확정에 따라 제거
-  // (자동빌드는 스킬 탭 [추천 스킬 빌드]로 통합).
+  // / foot = [직업 변경][1차·2차 전직]. 특화 메뉴·자동빌드 중복 버튼은 2026-12-29 확정에 따라 제거.
+  // 스킬 탭 [추천 스킬 빌드] 진입 UI도 2027-01-02 Stage 21-5 확정에 따라 제거(내부 프리셋 데이터만 유지).
   heroJobsHtml(): { body: string; foot: string } {
     const s = this.stats();
     const selId = this.classPreview ?? this.save.classId;
@@ -5748,7 +5749,8 @@ class GameScene extends Phaser.Scene {
       document.getElementById('confirmNo')!.onclick = () => this.showHeroPanel();
     };
   }
-  // ③ 스킬 — 승인 skill-modal: 통합 트리(30노드: 액티브 8·패시브 17·각성 5) + skill-info + foot 3버튼 + 헤더 SP 교환.
+  // ③ 스킬 — 승인 skill-modal: 통합 트리(30노드: 액티브 8·패시브 17·각성 5) + skill-info + foot [초기화][강화] + 헤더 SP 교환.
+  // (2027-01-02 21-5: [추천 스킬 빌드] 진입 제거 — foot 2버튼.)
   heroSkillsHtml(pts: { available: number; total: number }): { body: string; foot: string } {
     const actives = SKILLS.filter(k => k.classId === this.save.classId);
     const passives = PASSIVES.filter(k => k.classId === this.save.classId);
@@ -5851,7 +5853,7 @@ class GameScene extends Phaser.Scene {
     const ctaText = sel.lv >= sel.max ? '최대 레벨이에요'
       : sel.locked && sel.lv < 1 ? (awn ? `Lv.${awn.unlockLevel} 해금` : '선행 스킬 필요')
       : pts.available < cost ? 'SP가 부족해요' : '강화';
-    const foot = `<button type="button" class="btn" id="skillPresetEntry">추천 스킬 빌드</button><button type="button" class="btn" id="skillReset">초기화</button><button type="button" class="btn primary" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>`;
+    const foot = `<button type="button" class="btn" id="skillReset">초기화</button><button type="button" class="btn primary" data-invest="${sel.id}" ${ctaOff ? 'disabled' : ''}>${ctaText}</button>`;
     return { body, foot };
   }
   // 승인 nodeArt: 468b2222 preview.js atMap(10종)은 승인 스킬 아틀라스(동일 SHA 이미지) 좌표,
@@ -5872,8 +5874,6 @@ class GameScene extends Phaser.Scene {
     });
     const skillReset = document.getElementById('skillReset');
     if (skillReset) skillReset.onclick = () => this.resetSkills();
-    const preset = document.getElementById('skillPresetEntry');
-    if (preset) preset.onclick = () => this.showBuildPopup();
     const prereqTrigger = document.getElementById('prereqTrigger');
     if (prereqTrigger) prereqTrigger.onclick = () => this.showPrereqPopup();
     document.querySelectorAll('[data-invest]').forEach(b => {
@@ -5952,53 +5952,6 @@ class GameScene extends Phaser.Scene {
     sheet.classList.add('open');
     this.bagPopup = null;
     sheet.onclick = (e) => { if (e.target === sheet) this.hideItemSheet(); };
-  }
-  // 승인 buildPicker(): 추천 스킬 빌드(.pop.build-pop) — 3빌드 카드 + 실제 presetPlan SP/변경 요약.
-  showBuildPopup(): void {
-    const pts = this.skillPoints();
-    const ids = Object.keys(BUILD_PRESETS) as BuildPresetId[];
-    const actives = SKILLS.filter(k => k.classId === this.save.classId);
-    const icons: Record<BuildPresetId, string> = {
-      single: bBagIconUrl('weapon_ice_sword'), aoe: this.skillIconPng('active', 0, actives[0]?.id ?? ''),
-      survival: bBagIconUrl('armor_cobalt_plate'),
-    };
-    const skillName = (id: string) => SKILLS.find(k => k.id === id)?.name ?? PASSIVES.find(k => k.id === id)?.name ?? id;
-    const paint = () => {
-      const picked = this.heroBuildPick && ids.includes(this.heroBuildPick) ? this.heroBuildPick : null;
-      const plan = picked ? this.presetPlan(picked) : null;
-      const options = ids.map(id => `<button type="button" class="build-option${picked === id ? ' selected' : ''}" data-build-pick="${id}" aria-pressed="${picked === id}"><img src="${icons[id]}" alt="" draggable="false"><span><b>${BUILD_PRESETS[id].name}</b><small>${BUILD_PRESETS[id].desc}</small></span>${picked === id ? '<span class="selected-tick">✓</span>' : ''}</button>`).join('');
-      const summary = plan ? `<div class="build-summary card">
-          <div class="row spread"><b>SP 소모</b><b class="sp-value">${plan.spCost} / ${pts.available}</b></div>
-          <div class="small">보유 SP ${pts.available} → ${Math.max(0, pts.available - plan.spCost)}</div>
-          <div class="build-change-list">${plan.changes.length ? plan.changes.map(c => `<div class="row spread"><span>${skillName(c.id)}</span><b>Lv.${c.from} → ${c.to}</b></div>`).join('') : '<div class="small">추가 투자 없음</div>'}</div>
-          <div class="small"><b>장착 액티브</b> · ${plan.equippedActive.map(skillName).join(' · ') || '없음'}<br><b>장착 패시브</b> · ${plan.equippedPassive.map(skillName).join(' · ') || '없음'}</div>
-        </div>` : '<p class="small">카드를 선택하면 예상 SP와 변경 스킬이 표시됩니다.</p>';
-      this.heroSheetOpen(`<section class="pop build-pop" role="dialog" aria-modal="true" aria-label="추천 스킬 빌드">
-        <div class="mhead"><h2>추천 스킬 빌드</h2><button type="button" class="close" id="buildClose" aria-label="닫기"><span>×</span></button></div>
-        <div class="pop-body">
-          <div class="row spread"><span>빌드 선택</span><b>보유 SP ${pts.available}</b></div>
-          <div class="build-options">${options}</div>
-          ${summary}
-        </div>
-        <div class="foot">
-          <button type="button" class="btn" id="buildCancel">취소</button>
-          <button type="button" class="btn primary" id="buildApply" ${plan && plan.spCost <= pts.available ? '' : 'disabled'}>선택한 빌드 적용</button>
-        </div></section>`);
-      $('buildClose').onclick = () => this.hideItemSheet();
-      $('buildCancel').onclick = () => this.hideItemSheet();
-      document.querySelectorAll('[data-build-pick]').forEach(b => {
-        (b as HTMLButtonElement).onclick = () => { this.heroBuildPick = (b as HTMLElement).dataset.buildPick as BuildPresetId; paint(); };
-      });
-      const apply = document.getElementById('buildApply') as HTMLButtonElement | null;
-      if (apply && !apply.disabled) apply.onclick = () => {
-        const pick = this.heroBuildPick;
-        if (!pick) return;
-        const cur = this.presetPlan(pick);
-        if (cur.spCost > this.skillPoints().available) { this.toast('SP가 부족하다'); return; }
-        this.heroBuildPick = null; this.hideItemSheet(); this.applyBuildPreset(pick);
-      };
-    };
-    paint();
   }
   // 승인 선행 조건 팝업: 선행 스킬별 현재 Lv·충족 여부 + 탭하면 해당 노드로 이동(기존 동작 유지).
   showPrereqPopup(): void {
