@@ -188,3 +188,62 @@ html,body{touch-action:auto;overscroll-behavior:none}
 .actions .skill.cooldown .skillArt{opacity:.48}
 .actions .skill.cooldown small{font-size:calc(var(--skill-size)*.16);color:#fff}
 .actions .skill .cdMeter{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;transform:none;opacity:1;mask:radial-gradient(farthest-side,transparent 89%,#000 91%);-webkit-mask:radial-gradient(farthest-side,transparent 89%,#000 91%);background:conic-gradient(var(--skill-glow) 360deg,#09101999 0deg)}
+
+/* V21: keep pickups inside the top HUD, away from the player and movement controls. */
+#hud .weaponCard{position:relative;inset:auto;width:min(100%,352px);max-width:100%;margin:4px 0 0 auto;padding:5px 6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border-radius:9px;background:linear-gradient(135deg,#263746ee,#13212beb);box-shadow:0 3px 10px #0005;pointer-events:none}
+#hud .lootDetails{min-width:0;display:grid;gap:2px}
+#hud .lootHead{gap:5px;align-items:center}
+#hud .lootHead .weaponIcon{width:25px;height:25px}
+#hud .lootHead small{font-size:9px;line-height:1.1}
+#hud .lootHead strong{font-size:12px;line-height:1.15}
+#hud .lootStats{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:2px 5px;margin:0;font-size:9px;line-height:1.12}
+#hud .lootStats b{font-size:10px}
+#hud .lootCountdown{font-size:10px;line-height:1.15;text-align:left;margin:0}
+#hud .lootActions{gap:4px}
+#hud .lootActions button{width:44px;min-width:44px;min-height:44px;max-height:44px;padding:0;font-size:11px;pointer-events:auto;touch-action:manipulation}
+@media(max-width:380px){#hud .lootStats{grid-template-columns:repeat(2,minmax(0,auto));gap:2px 5px}#hud .weaponCard{margin-top:3px;padding:4px 5px}}
+@media(max-height:520px) and (orientation:landscape){#hud .weaponCard{width:270px;max-width:45%;margin-left:auto}#hud .lootStats{grid-template-columns:repeat(2,minmax(0,auto))}}
+
+/* V22: compact campaign HUD; the pickup is below the fixed camera-centered hero. */
+.stageName{font-size:11px;line-height:1.25;font-weight:850;color:#fff0c4;text-align:center;text-shadow:0 1px 3px #000;margin:3px 0 0}
+.lv small{font-size:10px;font-weight:750;color:#c7c6ba;white-space:nowrap}
+.heroCard .portrait{width:38px;height:43px;flex:0 0 38px;background-color:#c9a566;border-radius:8px;background-repeat:no-repeat;background-position:center;background-size:contain}
+.swordPreview{background-image:url('art/hero.webp');background-position:center;background-size:contain;background-repeat:no-repeat}
+.magePreview,.archerPreview{background-image:url('art/stage-actors.webp');background-size:400% 300%;background-repeat:no-repeat}
+.magePreview{background-position:0 0}.archerPreview{background-position:33.3333% 0}
+.heroCard .portrait.magePreview,.heroCard .portrait.archerPreview{background-size:400% 300%;width:38px;height:38px}
+.heroCard .portrait.magePreview{background-position:0 0}.heroCard .portrait.archerPreview{background-position:33.3333% 0}
+.classPreview{width:min(190px,100%);height:100%;max-height:190px;aspect-ratio:1/1}
+.classPreview.magePreview,.classPreview.archerPreview{width:auto;aspect-ratio:1}
+#titleScreen .titleArt{height:clamp(105px,23dvh,190px);align-items:center}
+#titleScreen .titleContent h1{font-size:clamp(42px,12vw,64px)}
+.classSelect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.classOption{min-width:0;display:grid;justify-items:center;gap:2px;min-height:76px;padding:5px;border:1px solid #9ba7a05a;border-radius:10px;background:#14242ecf;font-size:12px;color:#e3eadf}
+.classOption.selected{border-color:#ffdc91;background:linear-gradient(#344752,#22333f);box-shadow:inset 0 0 0 1px #f9d17f45}
+.classThumb{display:block;width:52px;height:52px}
+.classDesc{font-size:11px;color:#e6d2a0;margin:3px 0 12px}
+#titleScreen .guide{margin:9px 0;font-size:11px}
+#titleScreen .sub{margin:8px 0;font-size:13px}
+#titleScreen .best{margin:3px 0;font-size:11px}
+#game>.weaponCard{position:absolute;z-index:6;inset:auto;left:50%;top:calc(50% + 18px);transform:translateX(-50%);width:min(270px,calc(100% - 36px));max-width:100%;margin:0;padding:6px 7px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;border-radius:10px;background:linear-gradient(135deg,#263746f4,#13212bf2);box-shadow:0 3px 10px #0006;pointer-events:none}
+#game>.weaponCard .lootDetails{min-width:0;display:grid;gap:2px}
+#game>.weaponCard .lootHead{gap:5px;align-items:center}
+#game>.weaponCard .lootHead .weaponIcon{width:28px;height:28px;background-size:contain}
+#game>.weaponCard .lootHead small{font-size:10px;line-height:1.1}
+#game>.weaponCard .lootHead strong{font-size:12px;line-height:1.15}
+#game>.weaponCard .lootStats{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:2px 5px;margin:0;font-size:10px;line-height:1.12}
+#game>.weaponCard .lootStats b{font-size:11px}
+#game>.weaponCard .lootCountdown{font-size:11px;line-height:1.15;text-align:left;margin:0}
+#game>.weaponCard .lootActions{gap:4px}
+#game>.weaponCard .lootActions button{width:44px;min-width:44px;min-height:44px;max-height:44px;padding:0;font-size:11px;pointer-events:auto;touch-action:manipulation}
+#hitFlash{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 37%,#e91d2366 75%,#ef4249dc 100%)}
+.clearBanner,.bossAlert{position:absolute;top:29%;left:50%;transform:translate(-50%,-50%);z-index:5;max-width:90%;width:max-content;pointer-events:none;text-align:center;color:#ffe7a3;text-shadow:0 2px 5px #000,0 0 15px #000}
+.clearBanner small,.bossAlert small{display:block;letter-spacing:.18em;font-size:14px;font-weight:900}.clearBanner strong,.bossAlert strong{display:block;font-size:clamp(19px,5.5vw,30px);font-weight:950;line-height:1.25;margin:4px 0}.clearBanner span{font-size:12px}.bossAlert{padding:9px 20px;border-block:1px solid #ff7755;background:#311419d9;color:#ffb887}.bossAlert small{color:#ff8360}
+.metaShop{border:1px solid #d4bd7470;background:#15242d;padding:8px;border-radius:10px;margin:8px 0 12px}.metaHeading{display:flex;justify-content:space-between;align-items:center;color:#ffdf98;font-size:14px;padding:3px 3px 7px}.metaBuy{display:block;width:100%;min-height:44px;padding:5px;margin:4px 0;border-radius:8px;background:#344c5b;border:1px solid #d0ad6866;color:#fff1cd;font-size:12px}.metaBuy:disabled{opacity:.47;cursor:default}
+.end .stats{gap:5px;margin:8px 0}.end .stats div{padding:7px 3px}.end .stats b{font-size:19px}.end .endBuild{margin-bottom:7px;word-break:keep-all}.end .primary,.end .secondary{min-height:44px;padding:8px}.end .secondary{margin-top:7px}
+#pauseBuild{max-height:230px;overflow:auto;overflow-wrap:anywhere;line-height:1.65}
+@media(max-width:600px){.heroCard .portrait{width:32px;height:36px;flex-basis:32px}.heroCard .portrait.magePreview,.heroCard .portrait.archerPreview{width:32px;height:32px}#bossbar>div:first-child{font-size:11px;gap:5px}#bossHpText{white-space:nowrap}#buildbar{max-height:38px}#game>.weaponCard{top:calc(50% + 15px)}}
+@media(max-height:520px) and (orientation:landscape){#titleScreen .titleArt{display:none}.classThumb{width:32px;height:32px}.classOption{min-height:55px}#titleScreen .titleContent h1{font-size:33px}#titleScreen .guide{display:none}#game>.weaponCard{width:min(240px,42%);top:calc(50% + 12px)}.clearBanner,.bossAlert{top:32%}}
+/* Keep transient messages below the actual growing HUD rather than covering boss HP. */
+#toast{top:calc(var(--hud-bottom, 145px) + 7px)}
+.bossAlert{top:calc(var(--hud-bottom, 145px) + 8px);transform:translateX(-50%)}
