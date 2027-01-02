@@ -151,11 +151,14 @@ export interface MapGeometry {
   bh: number;
 }
 
-// 시안 mapGeometry: world=맵 전체가 보이게(min), field=현재 지역 필드가 뷰포트를 채우도록(max) 기준 스케일.
+// 기준 스케일은 두 레이어 모두 cover(Math.max) — 뷰포트를 빈 배경(레터박스) 없이 꽉 채운다.
+// - world(1:1 정사각 맵): 세로 화면이면 높이에 맞춰 좌우 끝만 드래그로 보고, 가로 화면이면 너비에 맞춘다.
+// - field(현재 지역 캔버스 비율): 뷰포트를 빈틈없이 채운다.
+// zoom 하한은 1 이며 cover 라서 pw>=w, ph>=h 가 항상 성립한다(빈 여백 0).
 export function mapGeometry(
-  w: number, h: number, aspect: number, layer: WorldMapLayer, zoom: number,
+  w: number, h: number, aspect: number, _layer: WorldMapLayer, zoom: number,
 ): MapGeometry {
-  const scale = layer === 'field' ? Math.max(w / aspect, h) : Math.min(w / aspect, h);
+  const scale = Math.max(w / aspect, h);
   const pw = scale * aspect * zoom;
   const ph = scale * zoom;
   return { w, h, pw, ph, bw: scale * aspect, bh: scale };
@@ -169,11 +172,98 @@ export interface MapConstrained extends MapGeometry {
 }
 
 // 시안 constrainMap: 맵이 뷰포트보다 작으면 중앙 고정, 크면 가장자리 밖으로 나가지 않게 카메라를 제한한다.
+// cover 스케일에서는 pw>=w, ph>=h 라서 left∈[w-pw,0], top∈[h-ph,0] — 빈 단색 바가 드러나지 않는다.
 export function constrainMapCamera(g: MapGeometry, camX: number, camY: number): MapConstrained {
   const lim = (c: number, v: number, p: number): number => (p <= v ? 0.5 : clamp(c, v / (2 * p), 1 - v / (2 * p)));
   const x = lim(camX, g.w, g.pw);
   const y = lim(camY, g.h, g.ph);
   return { ...g, x, y, left: g.w / 2 - x * g.pw, top: g.h / 2 - y * g.ph };
+}
+
+export interface MapCamera {
+  x: number;
+  y: number;
+  zoom: number;
+}
+
+// 지도 첫 화면 카메라(cover 스케일 zoom 1).
+// 현재 위치와 다음 잠금 등 노출 마커가 뷰포트 안에 자연스럽게 들어오도록 카메라 중심을 맞춘다.
+// - zoom 1 에서 노출 마커가 6개를 넘으면 카메라 중심에서 가까운 순으로 추려지므로(visibleWorldMapNodes),
+//   그 부분집합의 경계 상자 가운데를 카메라로 놓는 고정점을 반복해 찾는다.
+// - 가로로 아주 낮은 뷰포트처럼 한 번에 다 담기 어려운 경우를 위해 격자 후보까지 평가해
+//   "뷰포트 안에 들어오는 마커 수 → 여백(pad, 핀 반폭 24px)까지 지키는 수 → 중심에서 가까운 순"으로 고른다.
+export function initialWorldMapCamera(
+  w: number, h: number, nodes: readonly WorldMapNode[], pad = 24,
+): MapCamera {
+  if (!(w > 0) || !(h > 0)) return { x: 0.5, y: 0.5, zoom: 1 };
+  const base = nodes.filter(n => n.visible);
+  if (!base.length) return { x: 0.5, y: 0.5, zoom: 1 };
+  const g = mapGeometry(w, h, 1, 'world', 1);
+  const pw = g.pw, ph = g.ph;
+  const cminX = w / (2 * pw), cmaxX = 1 - cminX;
+  const cminY = h / (2 * ph), cmaxY = 1 - cminY;
+  const bboxOf = (list: readonly WorldMapNode[]) => {
+    let x0 = 1, x1 = 0, y0 = 1, y1 = 0;
+    for (const n of list) {
+      x0 = Math.min(x0, n.x / 100); x1 = Math.max(x1, n.x / 100);
+      y0 = Math.min(y0, n.y / 100); y1 = Math.max(y1, n.y / 100);
+    }
+    return { x0, x1, y0, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+  };
+  const fitAxis = (v: number, p: number, n0: number, n1: number, cmin: number, cmax: number): number => {
+    const mid = (n0 + n1) / 2;
+    const fit = (padPx: number): number | null => {
+      const half = Math.max(0, (v / 2 - padPx) / p);
+      const lo = Math.max(n1 - half, cmin), hi = Math.min(n0 + half, cmax);
+      return lo <= hi ? clamp(mid, lo, hi) : null;
+    };
+    const r = fit(pad);
+    if (r !== null) return r;
+    const r0 = fit(0);
+    return r0 !== null ? r0 : clamp(mid, cmin, cmax);
+  };
+  const focusOn = (shown: readonly WorldMapNode[]) => {
+    const b = bboxOf(shown);
+    return { x: fitAxis(w, pw, b.x0, b.x1, cminX, cmaxX), y: fitAxis(h, ph, b.y0, b.y1, cminY, cmaxY) };
+  };
+  const baseBB = bboxOf(base);
+  const candidates: Array<{ x: number; y: number }> = [];
+  let cam = { x: clamp(baseBB.cx, cminX, cmaxX), y: clamp(baseBB.cy, cminY, cmaxY) };
+  for (let i = 0; i < 8; i++) {
+    const next = focusOn(visibleWorldMapNodes(base, 1, cam.x, cam.y));
+    candidates.push(next);
+    if (Math.abs(next.x - cam.x) < 1e-6 && Math.abs(next.y - cam.y) < 1e-6) break;
+    cam = next;
+  }
+  const stepsX = cmaxX - cminX < 1e-6 ? 0 : 8;
+  const stepsY = cmaxY - cminY < 1e-6 ? 0 : 12;
+  for (let i = 0; i <= stepsX; i++) {
+    for (let j = 0; j <= stepsY; j++) {
+      candidates.push({
+        x: cminX + (cmaxX - cminX) * (stepsX ? i / stepsX : 0.5),
+        y: cminY + (cmaxY - cminY) * (stepsY ? j / stepsY : 0.5),
+      });
+    }
+  }
+  const score = (c: { x: number; y: number }): [number, number, number] => {
+    const shown = visibleWorldMapNodes(base, 1, c.x, c.y);
+    let inside = 0, inPad = 0;
+    for (const n of shown) {
+      const sx = w / 2 + (n.x / 100 - c.x) * pw, sy = h / 2 + (n.y / 100 - c.y) * ph;
+      if (sx >= 0 && sx <= w && sy >= 0 && sy <= h) inside++;
+      if (sx >= pad && sx <= w - pad && sy >= pad && sy <= h - pad) inPad++;
+    }
+    return [inside, inPad, -(Math.abs(c.x - baseBB.cx) + Math.abs(c.y - baseBB.cy))];
+  };
+  let best = candidates[0], bestScore = score(best);
+  for (let i = 1; i < candidates.length; i++) {
+    const s = score(candidates[i]);
+    if (s[0] > bestScore[0]
+      || (s[0] === bestScore[0] && (s[1] > bestScore[1] || (s[1] === bestScore[1] && s[2] > bestScore[2])))) {
+      best = candidates[i]; bestScore = s;
+    }
+  }
+  return { x: best.x, y: best.y, zoom: 1 };
 }
 
 // 시안 mapWorldItems 의 새벽 초원 확대 지점(zoom>=2.6 이고 현재 노드 근처): span 0.34 상자 안 상대 좌표.

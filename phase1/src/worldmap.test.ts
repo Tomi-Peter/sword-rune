@@ -2,8 +2,17 @@ import { describe, it, expect } from 'vitest';
 import { REGIONS, RegionId } from './data';
 import {
   WORLD_MAP_META, MEADOW_LANDMARKS, buildWorldMapNodes, visibleWorldMapNodes,
-  mapGeometry, constrainMapCamera, meadowLandmarkPoints, WorldMapInput,
+  mapGeometry, constrainMapCamera, initialWorldMapCamera, meadowLandmarkPoints, WorldMapInput, WorldMapNode,
 } from './worldmap';
+
+// 실측 지도 뷰포트(clientWidth×clientHeight, 모달 풀블리드·가로 2열 레이아웃 반영). 상세는 QA 결과 참조.
+const VIEWPORTS: Array<[number, number]> = [
+  [390, 508], [320, 232], [360, 404], [430, 596], [481, 246],
+];
+const screenOf = (w: number, h: number, cam: { x: number; y: number }, n: WorldMapNode) => {
+  const g = mapGeometry(w, h, 1, 'world', 1);
+  return { x: w / 2 + (n.x / 100 - cam.x) * g.pw, y: h / 2 + (n.y / 100 - cam.y) * g.ph };
+};
 
 const ALL_BOSSES = {
   forest: true, desert: true, snow: true, dungeon: true, canyon: true, ruins: true,
@@ -157,27 +166,47 @@ describe('worldmap marker subset — 시안 밀집 방지 규칙', () => {
   });
 });
 
-describe('worldmap geometry — 시안 mapGeometry / constrainMap', () => {
-  it('월드 zoom 1:0 은 정사각 맵을 뷰포트 안에 맞춰 중앙 배치한다(390×844 뷰포트)', () => {
+describe('worldmap geometry — cover 스케일(fa182837 "화면 꽉차게") / constrainMap', () => {
+  it('월드 zoom 1 은 cover(Math.max) 스케일로 뷰포트를 빈 배경 없이 꽉 채운다', () => {
     const g = mapGeometry(360, 480, 1, 'world', 1);
-    expect(g.pw).toBe(360); expect(g.ph).toBe(360);
+    expect(g.pw).toBe(480); expect(g.ph).toBe(480);
     const c = constrainMapCamera(g, 0.5, 0.5);
-    expect(c.left).toBe(0);
-    expect(c.top).toBe((480 - 360) / 2);
+    expect(c.left).toBe(-60); expect(c.top).toBe(0);
+    // 가로 뷰포트(844×390 2열 레이아웃 실측 481×246): 너비에 맞춰 채우고 높이는 뷰포트보다 크다(위아래 드래그로 이동)
+    const gl = mapGeometry(481, 246, 1, 'world', 1);
+    expect(gl.pw).toBe(481); expect(gl.ph).toBe(481);
+    const cl = constrainMapCamera(gl, 0.5, 0.5);
+    expect(cl.left).toBe(0); expect(cl.top).toBe((246 - 481) / 2);
   });
 
-  it('월드 zoom > 1: 카메라가 맵 밖으로 나가지 않게 제한된다', () => {
+  it('월드 zoom > 1: 카메라는 맵 밖으로 나가지 않게 제한된다', () => {
     const g = mapGeometry(360, 480, 1, 'world', 2.4);
-    expect(g.pw).toBeCloseTo(864);
+    expect(g.pw).toBeCloseTo(1152); // 480 * 2.4 (cover 기준)
     const c = constrainMapCamera(g, 0.5, 0.5);
     expect(c.x).toBeCloseTo(0.5);
     const edge = constrainMapCamera(g, 0, 1);
-    expect(edge.x).toBeCloseTo(360 / (2 * 864));
-    expect(edge.y).toBeCloseTo(1 - 480 / (2 * 864));
-    // 맵이 뷰포트보다 작으면 항상 중앙
+    expect(edge.x).toBeCloseTo(360 / (2 * 1152));
+    expect(edge.y).toBeCloseTo(1 - 480 / (2 * 1152));
+    expect(edge.left).toBeCloseTo(0);
+    expect(edge.top + edge.ph).toBeCloseTo(480);
+    // 맵이 뷰포트보다 작으면 항상 중앙(zoom<1 은 실제로는 도달하지 않는 방어 경로)
     const small = constrainMapCamera(mapGeometry(360, 480, 1, 'world', 0.5), 0.1, 0.9);
     expect(small.x).toBe(0.5); expect(small.y).toBe(0.5);
-    expect(small.left).toBe((360 - 180) / 2);
+    expect(small.left).toBe((360 - 240) / 2);
+  });
+
+  it('어느 뷰포트·줌·카메라에서도 지도가 뷰포트를 완전히 덮는다(빈 단색 바 0)', () => {
+    for (const [w, h] of VIEWPORTS) {
+      for (const zoom of [1, 1.01, 1.55, 2.4, 8]) {
+        for (const [cx, cy] of [[0, 0], [1, 1], [0.5, 0.5], [0.02, 0.98], [0.98, 0.02]]) {
+          const c = constrainMapCamera(mapGeometry(w, h, 1, 'world', zoom), cx, cy);
+          expect(c.left).toBeLessThanOrEqual(1e-9);
+          expect(c.top).toBeLessThanOrEqual(1e-9);
+          expect(c.left + c.pw).toBeGreaterThanOrEqual(w - 1e-9);
+          expect(c.top + c.ph).toBeGreaterThanOrEqual(h - 1e-9);
+        }
+      }
+    }
   });
 
   it('필드 레이어는 지역 캔버스 비율(새벽 초원 1560:2340)로 뷰포트를 채우고 제한한다', () => {
@@ -190,6 +219,93 @@ describe('worldmap geometry — 시안 mapGeometry / constrainMap', () => {
     const c = constrainMapCamera(g, 0.5, 0.5);
     expect(c.x).toBeCloseTo(0.5);
     expect(c.y).toBeCloseTo(0.5);
+  });
+
+  it('초기 카메라(신규 Lv.1): 현재 위치(새벽 초원)+다음 잠금(안개숲 Lv.10)이 5뷰포트 모두 첫 화면 안에 들어온다', () => {
+    const nodes = buildWorldMapNodes(input());
+    for (const [w, h] of VIEWPORTS) {
+      const cam = initialWorldMapCamera(w, h, nodes);
+      expect(cam.zoom).toBe(1);
+      const g = mapGeometry(w, h, 1, 'world', 1);
+      expect(cam.x).toBeGreaterThanOrEqual(w / (2 * g.pw) - 1e-9);
+      expect(cam.x).toBeLessThanOrEqual(1 - w / (2 * g.pw) + 1e-9);
+      expect(cam.y).toBeGreaterThanOrEqual(h / (2 * g.ph) - 1e-9);
+      expect(cam.y).toBeLessThanOrEqual(1 - h / (2 * g.ph) + 1e-9);
+      const shown = visibleWorldMapNodes(nodes, 1, cam.x, cam.y);
+      expect(shown.map(n => n.id)).toEqual(['meadow', 'forest']);
+      for (const n of shown) {
+        const p = screenOf(w, h, cam, n);
+        expect(p.x).toBeGreaterThanOrEqual(0); expect(p.x).toBeLessThanOrEqual(w);
+        expect(p.y).toBeGreaterThanOrEqual(0); expect(p.y).toBeLessThanOrEqual(h);
+      }
+    }
+  });
+
+  it('초기 카메라(Lv.11): 새벽 초원+안개숲+사막 Lv.20 세 마커가 첫 화면 안에 들어온다', () => {
+    const nodes = buildWorldMapNodes(input({ level: 11, lighthouseLit: true, unlocked: ['meadow', 'forest'], clearedBosses: {} }));
+    for (const [w, h] of VIEWPORTS) {
+      const cam = initialWorldMapCamera(w, h, nodes);
+      const shown = visibleWorldMapNodes(nodes, 1, cam.x, cam.y);
+      expect(shown.map(n => n.id)).toEqual(['meadow', 'forest', 'desert']);
+      for (const n of shown) {
+        const p = screenOf(w, h, cam, n);
+        expect(p.x).toBeGreaterThanOrEqual(0); expect(p.x).toBeLessThanOrEqual(w);
+        expect(p.y).toBeGreaterThanOrEqual(0); expect(p.y).toBeLessThanOrEqual(h);
+      }
+    }
+  });
+
+  it('초기 카메라(Lv.22): 현재 위치+다음 잠금(던전) 포함 노출 5마커가 첫 화면 안에 들어온다', () => {
+    const nodes = buildWorldMapNodes(input({
+      level: 22, lighthouseLit: true, unlocked: ['meadow', 'forest', 'desert', 'snow'],
+      clearedBosses: { forest: true, desert: true },
+    }));
+    for (const [w, h] of VIEWPORTS) {
+      const cam = initialWorldMapCamera(w, h, nodes);
+      const shown = visibleWorldMapNodes(nodes, 1, cam.x, cam.y);
+      expect(shown).toHaveLength(5);
+      expect(shown.some(n => n.id === 'dungeon' && n.locked)).toBe(true);
+      for (const n of shown) {
+        const p = screenOf(w, h, cam, n);
+        expect(p.x).toBeGreaterThanOrEqual(0); expect(p.x).toBeLessThanOrEqual(w);
+        expect(p.y).toBeGreaterThanOrEqual(0); expect(p.y).toBeLessThanOrEqual(h);
+      }
+    }
+  });
+
+  it('초기 카메라(전지역 해금): 현재 지역이 어디든 표시 6마커가 첫 화면 안에 들어오고 서로 겹치지 않는다', () => {
+    for (const currentId of REGIONS.map(r => r.id)) {
+      const nodes = buildWorldMapNodes(input({
+        level: 200, currentId, unlocked: REGIONS.map(r => r.id), clearedBosses: ALL_BOSSES, lighthouseLit: true,
+      }));
+      for (const [w, h] of VIEWPORTS) {
+        const cam = initialWorldMapCamera(w, h, nodes);
+        const shown = visibleWorldMapNodes(nodes, 1, cam.x, cam.y);
+        expect(shown).toHaveLength(6);
+        expect(shown.some(n => n.here)).toBe(true);
+        const pts = shown.map(n => screenOf(w, h, cam, n));
+        for (const p of pts) {
+          expect(p.x).toBeGreaterThanOrEqual(0); expect(p.x).toBeLessThanOrEqual(w);
+          expect(p.y).toBeGreaterThanOrEqual(0); expect(p.y).toBeLessThanOrEqual(h);
+        }
+        // 핀 실측 48×48 로 클램프(24px)했을 때 서로 겹치지 않는다(세로 화면 기준, 가로도 동일 규칙)
+        const clamped = pts.map(p => ({
+          x: Math.max(Math.min(24, w / 2), Math.min(w - Math.min(24, w / 2), p.x)),
+          y: Math.max(Math.min(24, h / 2), Math.min(h - Math.min(24, h / 2), p.y)),
+        }));
+        for (let i = 0; i < clamped.length; i++) {
+          for (let j = i + 1; j < clamped.length; j++) {
+            const dx = Math.abs(clamped[i].x - clamped[j].x), dy = Math.abs(clamped[i].y - clamped[j].y);
+            expect(dx < 48 && dy < 48).toBe(false);
+          }
+        }
+        // 뷰포트 중심에서 마커 무리 중심이 크게 벗어나지 않는다(가장자리 몰림 방지)
+        const xs = pts.map(p => p.x);
+        const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
+        const span = Math.max(...xs) - Math.min(...xs);
+        expect(Math.abs(mid - w / 2)).toBeLessThanOrEqual(Math.max(48, (w - span) / 2 + 24));
+      }
+    }
   });
 
   it('새벽 초원 확대 지점은 시안 span(0.34) 상자 안에 위치한다', () => {

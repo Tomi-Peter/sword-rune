@@ -37,7 +37,7 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
 import {
-  buildWorldMapNodes, visibleWorldMapNodes, mapGeometry, constrainMapCamera, meadowLandmarkPoints,
+  buildWorldMapNodes, visibleWorldMapNodes, mapGeometry, constrainMapCamera, initialWorldMapCamera, meadowLandmarkPoints,
   WorldMapNode, WorldMapLandmarkPoint, WorldMapLayer, WORLD_MAP_META,
 } from './worldmap';
 import worldMapArt from './assets/worldmap-fa182837.webp?url';
@@ -4320,7 +4320,11 @@ class GameScene extends Phaser.Scene {
       };
     }
     const vp = document.querySelector('#modalBody .zm-viewport') as HTMLElement | null;
-    if (vp) this.bindWorldMap(vp);
+    if (vp) {
+      // 첫 화면(cover 스케일 zoom 1): 현재 위치·다음 잠금 등 핵심 마커가 뷰포트 안에 들어오도록 카메라 중심을 맞춘다.
+      this.mapCam = initialWorldMapCamera(vp.clientWidth, vp.clientHeight, this.mapNodesModel());
+      this.bindWorldMap(vp);
+    }
     document.querySelectorAll<HTMLButtonElement>('#modalBody .zm-tools [data-map-act]').forEach(b => {
       b.onclick = (e) => { e.preventDefault(); audio.playSfx('ui_tap'); this.mapAct(b.dataset.mapAct!); };
     });
@@ -4663,7 +4667,9 @@ class GameScene extends Phaser.Scene {
         const visible = x >= 0 && x <= g.w && y >= 0 && y <= g.h;
         el.style.display = visible ? 'flex' : 'none';
         if (!visible) return;
-        const px = this.clampNum(x, 19, Math.max(19, g.w - 19)), py = this.clampNum(y, 25, Math.max(25, g.h - 25));
+        // 핀 실측 크기 48×48 의 절반(24px) 만큼 안쪽으로 클램프해야 마커가 뷰포트 가장자리에서 잘리지 않는다.
+        const halfW = Math.min(24, g.w / 2), halfH = Math.min(24, g.h / 2);
+        const px = this.clampNum(x, halfW, g.w - halfW), py = this.clampNum(y, halfH, g.h - halfH);
         el.style.left = px + 'px'; el.style.top = py + 'px';
         const tag = el.querySelector('.zm-tag') as HTMLElement | null;
         if (tag) {
