@@ -5,6 +5,7 @@ import './common-ui.css';
 import './app.css';
 import './design-common-ui.css';
 import './tutorial.css';
+import './worldmap.css';
 import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
 import {
   CutsceneQueue, TUTORIAL_SCRIPTS, TUTORIAL_CHOICES, TUTORIAL_FINAL_LINE, TUTORIAL_MOVE_GUIDE,
@@ -35,6 +36,11 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, regionById, regionAtY,
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
+import {
+  buildWorldMapNodes, visibleWorldMapNodes, mapGeometry, constrainMapCamera, initialWorldMapCamera, meadowLandmarkPoints,
+  WorldMapNode, WorldMapLandmarkPoint, WorldMapLayer, WORLD_MAP_META,
+} from './worldmap';
+import worldMapArt from './assets/worldmap-fa182837.webp?url';
 import { normalizeBattleSpeed, nextBattleSpeed, scaleBattleMs, battleSpeedFactor, BattleSpeed } from './battleSpeed';
 import { AudioManager, type BgmScene, type SfxId } from './audioManager';
 import {
@@ -48,6 +54,11 @@ import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bB
   WORLD_B_BG_LEGACY, WORLD_B_SHARED_KEYS } from './b-assets';
 // C-03/F-03: one number formatter for every screen (ko-KR commas).
 const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
+interface MapPinItem {
+  type: 'region' | 'landmark' | 'poi' | 'player'; id: string; x: number; y: number;
+  label: string; aria: string; here?: boolean; locked?: boolean; chosen: boolean;
+  iconUrl?: string; symbol?: string;
+}
 const fmtTextNums = (t: string): string => t.replace(/\d{4,}/g, m => Number(m).toLocaleString('ko-KR'));
 
 import bgField from '../../assets/bg-field-hd.webp?url';
@@ -854,7 +865,10 @@ class GameScene extends Phaser.Scene {
   // Stage 4 Final(c89592b9 `footer.remove()`): 캐릭터 모달은 #modalFoot 를 DOM 에서 떼어내고,
   // 다른 모달(직업·스킬·가방·확인 등)을 열 때 #modalBody 뒤 원래 자리에 다시 붙인다.
   modalFootRef: HTMLElement | null = null;
-  mapTab: 'region' | 'world' = 'region'; mapSelRegion: RegionId | null = null;
+  // 확정 월드맵 시안(fa182837 #map): 월드/필드 레이어 카메라와 선택 항목.
+  mapLayer: WorldMapLayer = 'world';
+  mapCam = { x: 0.5, y: 0.5, zoom: 1 };
+  mapSel: { type: 'region' | 'landmark' | 'poi' | 'player'; id: string } = { type: 'region', id: 'meadow' };
   heroAngle = -Math.PI / 2; decorPts: Array<{ key: string; x: number; y: number }> = [];
   // QA-035: delayed battle-result callbacks are tokenised; a newer battle,
   // travel or reset invalidates older ones, and a result never covers an
@@ -3082,7 +3096,7 @@ class GameScene extends Phaser.Scene {
     const samePanel = kind === 'panel' && this.modalOpen() && $('modalTitle').textContent === title;
     const prevScroll = samePanel ? body.scrollTop : 0;
     const modal = $('modal');
-    modal.classList.remove('mapModal', 'challenge-modal', 'bag-modal', 'character-modal', 'jobs-modal', 'skill-modal', 'party-modal', 'quest-modal', 'settings-modal', 'codex-tab',
+    modal.classList.remove('mapModal', 'map-modal', 'challenge-modal', 'bag-modal', 'character-modal', 'jobs-modal', 'skill-modal', 'party-modal', 'quest-modal', 'settings-modal', 'codex-tab',
       'draft-character', 'draft-outside', 'draft-passive-clip'); // Stage 4 Final c89592b9 상태 클래스 초기화
     $('modalTitle').textContent = title;
     $('modalHead').style.display = '';
@@ -3102,7 +3116,7 @@ class GameScene extends Phaser.Scene {
     body.classList.remove('fit');
     const headIcon = document.getElementById('modalHeadIcon') as HTMLImageElement | null;
     if (headIcon) {
-      const iconUrl = title === '도전' ? bHudIconUrl('nav_adventure') : title === '가방' ? bHudIconUrl('nav_bag')
+      const iconUrl = title === '도전' || title === '지도' ? bHudIconUrl('nav_adventure') : title === '가방' ? bHudIconUrl('nav_bag')
         : title === '동료 · 파티' ? bHudIconUrl('nav_companions') : title === '퀘스트' ? bHudIconUrl('nav_quests')
         : title === '설정' || title === '패치 내역' ? bHudIconUrl('nav_settings') : '';
       if (iconUrl) { headIcon.src = iconUrl; headIcon.hidden = false; } else { headIcon.hidden = true; headIcon.removeAttribute('src'); }
@@ -3650,7 +3664,7 @@ class GameScene extends Phaser.Scene {
         window.setTimeout(() => this.checkIdleSettlement(), 650);
       };
     }
-    const openMap = () => { if (this.tutActive()) return; this.mapTab = 'region'; this.mapSelRegion = this.currentRegion().id; this.showFullMap(); };
+    const openMap = () => { if (this.tutActive()) return; this.showFullMap(); };
     const mm = document.getElementById('minimapWrap'); if (mm) { mm.onclick = openMap; }
     const rl = document.getElementById('regionLabel'); if (rl) rl.onclick = openMap;
     const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => {
@@ -4267,115 +4281,429 @@ class GameScene extends Phaser.Scene {
     return ({ npc: '!', boss: '⚔', portal: '◆', dungeon: '⬟', lighthouse: '✦',
       chest: '▣', event: '✧', gather: '❀', statue: '♱', monster: '•' } as Record<string, string>)[kind] ?? '•';
   }
+  // ===== 확정 월드맵 시안(fa182837 #map) =====
+  // 시안 preview.js #map 의 카메라(팬·줌·핀치)·마커·안개·툴바·하단 상세를 실제 게임 데이터에 연결한다.
+  // - 월드 레이어: fa182837 지도 이미지 + REGIONS 13개 노드(해금/필요 레벨은 실제 코드 조건)
+  // - 필드 레이어: 실제 지역 필드 배경(월드와 동일 1560×rh 좌표계) + 현재 위치·POI·목표 마커
   showFullMap(): void {
-    if (!this.mapSelRegion) this.mapSelRegion = this.currentRegion().id;
-    const tab = this.mapTab;
-    const region = this.currentRegion();
-    const target = this.questTarget();
-    const visibleRegions = REGIONS; // world map shows every region node; progressive reveal applies to lists only
-    if (!visibleRegions.some(r => r.id === this.mapSelRegion)) this.mapSelRegion = region.id;
-    const sel = regionById(this.mapSelRegion);
-    const selUnlocked = this.unlocked().includes(sel.id);
-    const selLevelOk = regionEntryAllowed(this.save.level, sel.recommendedLevel);
-    const selCleared = sel.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[sel.id];
-    const isCurrent = sel.id === region.id;
-    let mapHtml = '';
-    if (tab === 'world') {
-      const nodes = visibleRegions.map(r => {
-        const [nx, ny] = this.mapArt(r.id).node;
-        const unlocked = this.unlocked().includes(r.id);
-        const cleared = r.id === 'meadow' ? this.save.lighthouseLit : !!this.save.clearedBosses[r.id];
-        const levelLocked = unlocked && r.id !== region.id && !regionEntryAllowed(this.save.level, r.recommendedLevel);
-        return `<button class="mapNode ${nx < 0.5 ? 'label-right' : 'label-left'} ${r.id === sel.id ? 'selected' : ''} ${unlocked ? '' : 'locked'} ${r.id === region.id ? 'is-current' : ''} ${levelLocked ? 'level-locked' : ''}"
-          data-map-region="${r.id}" style="left:${nx * 100}%;top:${ny * 100}%"
-          aria-label="${r.name} 권장 레벨 구간 ${regionLevelRange(r.recommendedLevel, r.rangeLabel)}${unlocked ? (cleared ? ' 클리어' : '') : ' 잠김'}${levelLocked ? ` Lv.${r.recommendedLevel} 필요` : ''}${r.id === region.id ? ' 현재 위치' : ''}">
-          <span class="mapNodePin">${unlocked ? (levelLocked ? '!' : cleared ? '✓' : '◆') : '🔒'}</span>
-          <span class="mapNodeLabel">${r.name}<small>${regionLevelRange(r.recommendedLevel, r.rangeLabel)}${r.id === region.id ? ' · 현재' : ''}</small></span>
-        </button>`;
-      }).join('');
-      mapHtml = `<div class="mapWrap world" style="--ar:0.357" aria-label="월드맵 (세로 스크롤)"><div class="worldMapInner"><canvas id="worldMap" width="1800" height="5040"></canvas>${nodes}</div></div>`;
-    } else {
-      const rh = region.y1 - region.y0;
-      const markers = this.pois
-        .filter(p => p.regionId === region.id && p.alive &&
-          ['npc', 'boss', 'portal', 'dungeon', 'lighthouse', 'chest', 'event', 'gather', 'statue'].includes(p.kind))
-        .map(p => {
-          const left = Math.min(93, Math.max(7, (p.x / WORLD_W) * 100)), top = Math.min(94, Math.max(6, ((p.y - region.y0) / rh) * 100));
-          const isTarget = target === p;
-          return `<button class="mapPoi poi-${p.kind} ${isTarget ? 'isTarget' : ''}"
-            data-map-poi="${p.kind}:${p.id ?? p.x + ',' + p.y}"
-            style="left:${left}%;top:${top}%" aria-label="${p.label.text}">
-            <span>${isTarget ? '★' : this.mapPoiIcon(p.kind)}</span></button>`;
-        }).join('');
-      const px = Math.min(93, Math.max(7, (this.hero.x / WORLD_W) * 100)), py = Math.min(94, Math.max(6, ((this.hero.y - region.y0) / rh) * 100));
-      const deg = (this.heroAngle * 180) / Math.PI + 90;
-      mapHtml = `<div class="mapWrap regMap" style="aspect-ratio:${WORLD_W}/${rh};--ar:${(WORLD_W / rh).toFixed(3)}">
-        <canvas id="regionMap" width="1560" height="${Math.round(1560 * rh / WORLD_W)}"></canvas>${markers}
-        <span class="mapEntrance" style="left:${(region.entrance.x / WORLD_W) * 100}%;top:${((region.entrance.y - region.y0) / rh) * 100}%" aria-label="지역 입구">⌂</span>
-        <span class="mapPlayer" style="left:${px}%;top:${py}%" aria-label="현재 위치">
-          <span style="transform:rotate(${deg}deg)">▲</span></span></div>`;
-    }
-    const detail = tab === 'world'
-      ? `<div class="mapDetailText"><b>${sel.name}</b> · 권장 ${regionLevelRange(sel.recommendedLevel, sel.rangeLabel)}
-          ${isCurrent ? '· 현재 지역' : selCleared ? '· 클리어' : ''}<br>
-          ${selUnlocked ? (selLevelOk || isCurrent ? `보스 ${MONSTERS[sel.bossId].name}` : `입장 불가: ${this.levelGateText(sel)}`) : `잠김: ${sel.unlockText}`}<br><small class="mapNote">연결선은 진행 순서이며 실제 길이 아니다.</small></div>
-         ${sel.id === 'dungeon' && selUnlocked
-           ? '<button class="equipBtn" id="mapDungeonBtn">던전 메뉴</button>' : ''}
-         <button class="bigBtn mapMoveBtn" id="mapMoveBtn" ${!selUnlocked || isCurrent || !selLevelOk ? 'disabled' : ''}>
-           ${isCurrent ? '현재 지역' : !selUnlocked ? '잠김' : !selLevelOk ? `Lv.${sel.recommendedLevel} 필요` : `${sel.name}(으)로 이동`}</button>`
-      : `<div class="mapDetailText" id="mapPoiDetail"><b>${region.name}</b> · 권장 ${regionLevelRange(region.recommendedLevel, region.rangeLabel)} ·
-          ▲현재 ★목표 ⚔보스 ◆포털 ⬟던전 ⌂입구 · 금색 점선=실제 자동 이동 경로</div>`;
+    const cur = this.currentRegion();
+    this.mapLayer = 'world';
+    this.mapCam = { x: 0.5, y: 0.5, zoom: 1 };
+    this.mapSel = { type: 'region', id: cur.id };
     this.showModal('지도', `
-      ${this.battleNoticeHtml()}
-      <div class="tabs mapTabs">
-        <button class="tabBtn ${tab === 'region' ? 'active' : ''}" data-map-tab="region">현재 지역</button>
-        <button class="tabBtn ${tab === 'world' ? 'active' : ''}" data-map-tab="world">월드맵</button>
+      <div class="zm-viewport" tabindex="0" aria-label="확대 축소 및 드래그 가능한 지도">
+        <div class="zm-art"></div>
+        <div class="zm-fog"></div>
+        <div class="zm-pins"></div>
       </div>
-      <p class="mapObjective"><b>현재 목표</b> · ${this.currentObjectiveHtml()}</p>
-      <div class="mapLayout"><div class="mapCol">${mapHtml}
-      <p class="mapLegend">▲ 현재 위치 · ★ 목표 · ⚔ 보스 · ◆ 포털 · ! NPC · 🔒 잠김</p>
-      </div><div class="mapDetail">${detail}</div></div>`);
-    document.getElementById('modal')?.classList.add('mapModal');
-    if (tab === 'world') {
-      this.paintWorldMap(document.getElementById('worldMap') as HTMLCanvasElement);
-      // r118: 13 regions no longer fit one screen — world map scrolls
-      // vertically; open centred on the current region node.
-      const wrap = document.querySelector('.mapWrap.world') as HTMLElement | null;
-      const cur = document.querySelector('.mapNode.is-current') as HTMLElement | null;
-      if (wrap && cur) wrap.scrollTop = Math.max(0, cur.offsetTop - wrap.clientHeight / 2);
+      <div class="zm-toolbar">
+        <div class="zm-status"><span class="zm-context"></span><span class="zm-scale"></span></div>
+        <div class="zm-tools" aria-label="지도 조작">
+          <button type="button" class="zm-home" data-map-act="home" aria-label="내 위치로 이동">⌖</button>
+          <button type="button" data-map-act="zoom-in" aria-label="지도 확대">+</button>
+          <button type="button" data-map-act="zoom-out" aria-label="지도 축소">−</button>
+        </div>
+      </div>`);
+    $('modal').classList.add('mapModal', 'map-modal');
+    $('modalBody').classList.add('fit');
+    const headChip = document.getElementById('modalHeadChip');
+    if (headChip) { headChip.hidden = false; headChip.innerHTML = `<span class="zm-level">Lv.${this.save.level}</span>`; }
+    this.attachFooter('<div class="zm-footer" aria-live="polite"></div>');
+    const foot = this.modalFootRef ?? document.getElementById('modalFoot');
+    if (foot) {
+      foot.onclick = (ev: MouseEvent) => {
+        const t = ev.target as Element | null;
+        if (!t || !t.closest) return;
+        const travel = t.closest('[data-map-travel]') as HTMLElement | null;
+        if (travel) { audio.playSfx('ui_tap'); this.travelTo(travel.dataset.mapTravel as RegionId); return; }
+        if (t.closest('[data-map-dungeon]')) { audio.playSfx('ui_tap'); this.showTravelPanel(); return; }
+      };
     }
-    else this.paintRegionMap(document.getElementById('regionMap') as HTMLCanvasElement, region);
-    document.querySelectorAll('[data-map-tab]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        this.mapTab = (b as HTMLElement).dataset.mapTab as 'region' | 'world';
-        this.showFullMap();
-      };
+    const vp = document.querySelector('#modalBody .zm-viewport') as HTMLElement | null;
+    if (vp) {
+      // 첫 화면(cover 스케일 zoom 1): 현재 위치·다음 잠금 등 핵심 마커가 뷰포트 안에 들어오도록 카메라 중심을 맞춘다.
+      this.mapCam = initialWorldMapCamera(vp.clientWidth, vp.clientHeight, this.mapNodesModel());
+      this.bindWorldMap(vp);
+    }
+    document.querySelectorAll<HTMLButtonElement>('#modalBody .zm-tools [data-map-act]').forEach(b => {
+      b.onclick = (e) => { e.preventDefault(); audio.playSfx('ui_tap'); this.mapAct(b.dataset.mapAct!); };
     });
-    document.querySelectorAll('[data-map-region]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        this.mapSelRegion = (b as HTMLElement).dataset.mapRegion as RegionId;
-        this.showFullMap(); // selection only; travel needs the explicit button
-      };
+    this.paintMapUI();
+  }
+  clampNum(v: number, lo: number, hi: number): number { return Math.max(lo, Math.min(hi, v)); }
+  mapEsc(s: string): string {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  }
+  mapNodesModel(): WorldMapNode[] {
+    return buildWorldMapNodes({
+      level: this.save.level, currentId: this.currentRegion().id,
+      unlocked: this.unlocked(), clearedBosses: this.save.clearedBosses, lighthouseLit: this.save.lighthouseLit,
     });
-    const moveBtn = document.getElementById('mapMoveBtn');
-    if (moveBtn) moveBtn.onclick = () => this.travelTo(sel.id);
-    const dunBtn = document.getElementById('mapDungeonBtn');
-    if (dunBtn) dunBtn.onclick = () => this.showMapPanel();
-    document.querySelectorAll('[data-map-poi]').forEach(b => {
-      (b as HTMLButtonElement).onclick = () => {
-        const key = (b as HTMLElement).dataset.mapPoi!;
-        const poi = this.pois.find(p => `${p.kind}:${p.id ?? p.x + ',' + p.y}` === key);
-        const el = document.getElementById('mapPoiDetail');
-        if (!poi || !el) return;
-        const kindName: Record<string, string> = { npc: 'NPC', boss: '보스', portal: '포털',
-          dungeon: '던전 입장', lighthouse: '룬 등대', chest: '보물상자', event: '탐험 흔적',
-          gather: '채집', statue: '여신상' };
-        el.innerHTML = `<b>${poi.label.text}</b> · ${kindName[poi.kind] ?? poi.kind}` +
-          (poi.kind === 'portal' ? '<br>지역 이동은 월드맵에서 지역을 선택한 뒤 이동 버튼을 눌러라.'
-            : poi.kind === 'dungeon' ? '<br>던전 난이도 선택은 월드맵에서 룬 심연을 선택해 던전 메뉴로.'
-            : target === poi ? '<br>현재 퀘스트 목표다.' : '');
-      };
+  }
+  mapAspect(): number {
+    if (this.mapLayer === 'world') return 1;
+    const cur = this.currentRegion();
+    return WORLD_W / Math.max(1, cur.y1 - cur.y0);
+  }
+  mapConstrained(vp: HTMLElement) {
+    const raw = mapGeometry(vp.clientWidth, vp.clientHeight, this.mapAspect(), this.mapLayer, this.mapCam.zoom);
+    const c = constrainMapCamera(raw, this.mapCam.x, this.mapCam.y);
+    this.mapCam.x = c.x; this.mapCam.y = c.y;
+    return c;
+  }
+  bindWorldMap(vp: HTMLElement): void {
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(() => { if (vp.isConnected) this.paintMapUI(); else observer.disconnect(); });
+      observer.observe(vp);
+    }
+    const points = new Map<number, { x: number; y: number }>();
+    let candidate: string | null = null, dragged = false, start: { x: number; y: number } | null = null;
+    const pt = (e: PointerEvent) => { const r = vp.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+    vp.addEventListener('pointerdown', (e) => {
+      if ((e.button !== 0 && e.pointerType === 'mouse') || (e.target as Element).closest('.zm-tools')) return;
+      const p = pt(e);
+      if (!points.size) {
+        start = p;
+        candidate = (e.target as Element).closest('[data-map-act]')?.getAttribute('data-map-act') ?? null;
+        dragged = false;
+      } else { dragged = true; candidate = null; }
+      points.set(e.pointerId, p);
+      try { vp.setPointerCapture(e.pointerId); } catch { /* pointer capture may be unavailable */ }
+      vp.classList.add('dragging');
     });
+    vp.addEventListener('pointermove', (e) => {
+      if (!points.has(e.pointerId)) return;
+      const old = points.get(e.pointerId)!, p = pt(e);
+      if (points.size >= 2) {
+        const other = [...points].find(([id]) => id !== e.pointerId)?.[1];
+        if (other) {
+          const d0 = dist(old, other), d1 = dist(p, other);
+          if (d0 > 4 && d1 > 4) {
+            this.mapZoomAt(this.clampNum(d1 / d0, .75, 1.33), (old.x + other.x) / 2, (old.y + other.y) / 2);
+            this.mapPan((p.x - old.x) / 2, (p.y - old.y) / 2);
+          }
+        }
+        dragged = true; candidate = null;
+      } else {
+        if (!dragged && start && dist(p, start) > 5) { dragged = true; candidate = null; }
+        if (dragged) this.mapPan(p.x - old.x, p.y - old.y);
+      }
+      points.set(e.pointerId, p);
+    });
+    const end = (e: PointerEvent) => {
+      if (!points.has(e.pointerId)) return;
+      const action = (!dragged && points.size === 1 && e.type === 'pointerup') ? candidate : null;
+      points.delete(e.pointerId);
+      if (!points.size) {
+        vp.classList.remove('dragging'); candidate = null; start = null;
+        if (action) this.mapAct(action);
+      }
+    };
+    vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end); vp.addEventListener('lostpointercapture', end);
+    vp.addEventListener('click', (e) => {
+      if (e.detail > 0 && !(e.target as Element).closest('.zm-tools')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    vp.addEventListener('wheel', (e) => {
+      if ((e.target as Element).closest('.zm-tools')) return;
+      e.preventDefault();
+      const p = pt(e as unknown as PointerEvent);
+      this.mapZoomAt(Math.exp(this.clampNum(-e.deltaY * .002, -.4, .4)), p.x, p.y);
+    }, { passive: false });
+    vp.addEventListener('keydown', (e) => {
+      if (e.target !== vp) return;
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-'].includes(e.key)) {
+        e.preventDefault();
+        if (e.key === '+' || e.key === '=') this.mapZoomAt(1.55);
+        else if (e.key === '-') this.mapZoomAt(1 / 1.55);
+        else this.mapPan(e.key === 'ArrowLeft' ? 30 : e.key === 'ArrowRight' ? -30 : 0,
+          e.key === 'ArrowUp' ? 30 : e.key === 'ArrowDown' ? -30 : 0);
+      }
+    });
+  }
+  mapAct(action: string): void {
+    const idx = action.indexOf(':');
+    const name = idx < 0 ? action : action.slice(0, idx);
+    const val = idx < 0 ? '' : action.slice(idx + 1);
+    if (name === 'select') {
+      const nodes = this.mapNodesModel();
+      if (nodes.some(n => n.id === val && n.visible)) this.mapSel = { type: 'region', id: val };
+    } else if (name === 'landmark') {
+      this.mapSel = { type: 'landmark', id: val || '0' };
+    } else if (name === 'poi') {
+      this.mapSel = { type: 'poi', id: val };
+    } else if (name === 'player') {
+      this.mapSel = { type: 'player', id: '0' };
+    } else if (name === 'zoom-in') {
+      this.mapZoomAt(1.55); return;
+    } else if (name === 'zoom-out') {
+      this.mapZoomAt(1 / 1.55); return;
+    } else if (name === 'home') {
+      this.mapHome(); return;
+    }
+    this.paintMapUI();
+  }
+  mapHome(): void {
+    const cur = this.currentRegion();
+    const rh = Math.max(1, cur.y1 - cur.y0);
+    this.mapLayer = 'field';
+    this.mapSel = { type: 'player', id: '0' };
+    this.mapCam = {
+      x: this.clampNum(this.hero.x / WORLD_W, 0, 1),
+      y: this.clampNum((this.hero.y - cur.y0) / rh, 0, 1),
+      zoom: 1.55,
+    };
+    this.paintMapUI();
+  }
+  mapZoomAt(factor: number, px?: number, py?: number): void {
+    const vp = document.querySelector('#modalBody .zm-viewport') as HTMLElement | null;
+    if (!vp) return;
+    const g = this.mapConstrained(vp);
+    px = px ?? g.w / 2; py = py ?? g.h / 2;
+    const ax = (px - g.left) / g.pw, ay = (py - g.top) / g.ph;
+    const raw = this.mapCam.zoom * factor;
+    const cur = this.currentRegion();
+    const curNode = WORLD_MAP_META[cur.id];
+    if (this.mapLayer === 'field' && raw < .95) {
+      this.mapLayer = 'world';
+      this.mapCam = { x: curNode.x / 100, y: curNode.y / 100, zoom: 3.4 };
+      this.mapSel = { type: 'region', id: cur.id };
+      this.paintMapUI(); return;
+    }
+    if (this.mapLayer === 'world' && raw >= 4.8
+      && Math.min(Math.hypot(ax - curNode.x / 100, ay - curNode.y / 100),
+        Math.hypot(this.mapCam.x - curNode.x / 100, this.mapCam.y - curNode.y / 100)) < .20) {
+      const rh = Math.max(1, cur.y1 - cur.y0);
+      this.mapLayer = 'field';
+      this.mapSel = { type: 'player', id: '0' };
+      this.mapCam = {
+        x: this.clampNum(this.hero.x / WORLD_W, 0, 1),
+        y: this.clampNum((this.hero.y - cur.y0) / rh, 0, 1),
+        zoom: 1.30,
+      };
+      this.paintMapUI(); return;
+    }
+    this.mapCam.zoom = this.clampNum(raw, 1, this.mapLayer === 'field' ? 4 : 8);
+    const next = mapGeometry(g.w, g.h, this.mapAspect(), this.mapLayer, this.mapCam.zoom);
+    this.mapCam.x = ax - (px - g.w / 2) / next.pw;
+    this.mapCam.y = ay - (py - g.h / 2) / next.ph;
+    this.paintMapUI();
+  }
+  mapPan(dx: number, dy: number): void {
+    const vp = document.querySelector('#modalBody .zm-viewport') as HTMLElement | null;
+    if (!vp) return;
+    const g = mapGeometry(vp.clientWidth, vp.clientHeight, this.mapAspect(), this.mapLayer, this.mapCam.zoom);
+    this.mapCam.x -= dx / g.pw; this.mapCam.y -= dy / g.ph;
+    this.paintMapUI();
+  }
+  mapIconUrl(key: string): string {
+    const m: Record<string, string> = {
+      'obj-lighthouse': objLighthouse, 'obj-tree': objTree, 'prop-statue': propStatue, 'obj-pine': objPine,
+      'prop-portal': propPortal, 'obj-rock': objRock, 'obj-moon-crystal': objMoonCrystal,
+      'prop-chest-moon': propChestMoon, 'obj-coral-pearl': objCoralPearl, 'obj-anvil': objAnvil,
+      'obj-storm-rod': objStormRod, 'obj-temple-pillar': objTemplePillar, 'obj-cottage': objCottage, 'obj-well': objWell,
+    };
+    return m[key] ?? '';
+  }
+  mapFieldArtUrl(region: RegionDef): string {
+    // 확정 시안 fa182837 필드 레이어와 같이 실제 지역 필드 배경(게임 월드와 동일 좌표계 1560×rh)을 쓴다.
+    const art: Record<RegionId, string> = {
+      meadow: bgField, forest: bgForest, desert: bgDesert, snow: bgSnow, dungeon: bgDungeon,
+      canyon: bgCanyon, ruins: bgRuins, plateau: bgPlateau, citadel: bgCitadel,
+      trench: bgTrench, forge: bgForge, storm: bgStorm, temple: bgTemple,
+    };
+    return art[region.id] ?? bgField;
+  }
+  mapPoiIconUrl(kind: string, id?: string): string {
+    if (kind === 'lighthouse') return objLighthouse;
+    if (kind === 'npc') return id === 'ria' ? compRia : npcGirl;
+    if (kind === 'portal' || kind === 'dungeon') return propPortal;
+    if (kind === 'chest') return propChest;
+    if (kind === 'statue') return propStatue;
+    if (kind === 'event') return objRock;
+    if (kind === 'gather') return objFlowers;
+    return '';
+  }
+  mapWorldItems(nodes: WorldMapNode[]): MapPinItem[] {
+    const shown = visibleWorldMapNodes(nodes, this.mapCam.zoom, this.mapCam.x, this.mapCam.y);
+    const out: MapPinItem[] = shown.map(n => ({
+      type: 'region', id: n.id, x: n.x / 100, y: n.y / 100, label: n.markerLabel, aria: n.ariaLabel,
+      here: n.status === 'here', locked: n.locked,
+      chosen: this.mapSel.type === 'region' && this.mapSel.id === n.id,
+      iconUrl: n.status === 'here' || n.locked ? '' : this.mapIconUrl(n.iconKey),
+    }));
+    const curNode = nodes.find(n => n.here);
+    if (this.mapCam.zoom >= 2.6 && curNode && curNode.id === 'meadow'
+      && Math.hypot(this.mapCam.x - curNode.x / 100, this.mapCam.y - curNode.y / 100) < .30) {
+      for (const p of meadowLandmarkPoints() as WorldMapLandmarkPoint[]) {
+        out.push({
+          type: 'landmark', id: p.id, x: p.nx, y: p.ny, label: p.label, aria: p.label,
+          chosen: this.mapSel.type === 'landmark' && this.mapSel.id === p.id,
+          iconUrl: this.mapIconUrl(p.iconKey),
+        });
+      }
+    }
+    return out;
+  }
+  mapFieldItems(): MapPinItem[] {
+    const region = this.currentRegion(); const rh = Math.max(1, region.y1 - region.y0);
+    const target = this.questTarget();
+    const kinds = ['npc', 'boss', 'portal', 'dungeon', 'lighthouse', 'chest', 'event', 'gather', 'statue'];
+    const out: MapPinItem[] = [];
+    for (const p of this.pois) {
+      if (p.regionId !== region.id || !p.alive || !kinds.includes(p.kind)) continue;
+      const key = `${p.kind}:${p.id ?? p.x + ',' + p.y}`;
+      const isTarget = target === p;
+      const iconUrl = isTarget ? '' : this.mapPoiIconUrl(p.kind, p.id);
+      out.push({
+        type: 'poi', id: key, x: p.x / WORLD_W, y: (p.y - region.y0) / rh,
+        label: p.label.text, aria: p.label.text,
+        chosen: this.mapSel.type === 'poi' && this.mapSel.id === key,
+        iconUrl, symbol: iconUrl ? '' : (isTarget ? '★' : this.mapPoiIcon(p.kind)),
+      });
+    }
+    out.push({
+      type: 'player', id: '0', x: this.hero.x / WORLD_W, y: (this.hero.y - region.y0) / rh,
+      label: '내 위치', aria: '내 위치', here: true, chosen: this.mapSel.type === 'player',
+    });
+    return out;
+  }
+  findMapPoi(key: string): Poi | null {
+    const region = this.currentRegion();
+    const kinds = ['npc', 'boss', 'portal', 'dungeon', 'lighthouse', 'chest', 'event', 'gather', 'statue'];
+    return this.pois.find(p => p.regionId === region.id && p.alive && kinds.includes(p.kind)
+      && `${p.kind}:${p.id ?? p.x + ',' + p.y}` === key) ?? null;
+  }
+  mapPinMarkup(o: MapPinItem, x: number, y: number): string {
+    const cls = 'zm-pin ' + (o.here ? 'here ' : o.locked ? 'locked ' : '') + (o.chosen ? 'chosen' : '');
+    const act = o.type === 'region' ? `select:${o.id}` : o.type === 'landmark' ? `landmark:${o.id}`
+      : o.type === 'player' ? 'player' : `poi:${o.id}`;
+    const mark = o.here ? '<span class="zm-arrow" aria-hidden="true">➤</span>'
+      : o.iconUrl ? `<span class="zm-icon" aria-hidden="true"><img src="${o.iconUrl}" alt="" draggable="false"></span>`
+        : o.symbol ? `<span class="zm-icon zm-sym" aria-hidden="true">${this.mapEsc(o.symbol)}</span>` : '';
+    const name = (o.locked ? '<i class="zm-lock" aria-hidden="true"></i>' : '') + this.mapEsc(o.label);
+    return `<button type="button" class="${cls}" style="left:${x}px;top:${y}px" data-zm-key="${this.mapEsc(o.type + '-' + o.id)}" data-map-act="${this.mapEsc(act)}" aria-label="${this.mapEsc(o.aria)}" aria-pressed="${o.chosen}">${mark}<span class="zm-tag">${name}</span></button>`;
+  }
+  mapFooterHtml(nodes: WorldMapNode[]): string {
+    const info = (name: string, sub: string, action = '') =>
+      `<div class="zm-info"><strong>${this.mapEsc(name)}</strong><span>${this.mapEsc(sub)}</span></div>${action}`;
+    if (this.mapSel.type === 'poi') {
+      const p = this.findMapPoi(this.mapSel.id);
+      if (p) {
+        const kindName: Record<string, string> = { npc: 'NPC', boss: '보스', portal: '포털', dungeon: '던전 입장',
+          lighthouse: '지역 내 탐험 지점', chest: '보물상자', event: '탐험 흔적', gather: '채집', statue: '여신상' };
+        const target = this.questTarget();
+        const extra = p.kind === 'portal' ? ' · 월드맵에서 지역을 선택해 이동할 수 있다'
+          : p.kind === 'dungeon' ? ' · 월드맵에서 룬 심연을 선택해 던전 메뉴로'
+            : target === p ? ' · 현재 퀘스트 목표' : '';
+        return info(p.label.text, `${kindName[p.kind] ?? p.kind}${extra}`);
+      }
+    }
+    if (this.mapSel.type === 'landmark') {
+      const lm = meadowLandmarkPoints()[Number(this.mapSel.id)];
+      if (lm) return info(lm.label, '지역 내 탐험 지점');
+    }
+    if (this.mapSel.type === 'player') return info('내 위치', '현재 필드의 캐릭터 위치');
+    const node = nodes.find(n => n.id === this.mapSel.id) ?? nodes.find(n => n.here) ?? nodes[0];
+    let action: string;
+    if (node.status === 'travelable') {
+      action = (node.id === 'dungeon' ? '<button type="button" class="btn map-dungeon-btn" data-map-dungeon>던전 메뉴</button>' : '')
+        + `<button type="button" class="btn primary" data-map-travel="${node.id}">${this.mapEsc(node.buttonLabel)}</button>`;
+    } else {
+      action = `<button type="button" class="btn" disabled>${this.mapEsc(node.buttonLabel)}</button>`;
+    }
+    return info(node.footerTitle, node.footerSub, action);
+  }
+  paintMapUI(): void {
+    const vp = document.querySelector('#modalBody .zm-viewport') as HTMLElement | null;
+    if (!vp || !vp.clientWidth || !vp.clientHeight) return;
+    const curRegion = this.currentRegion();
+    const g = this.mapConstrained(vp);
+    const art = vp.querySelector('.zm-art') as HTMLElement | null;
+    if (art) {
+      const field = this.mapLayer === 'field';
+      const source = field ? this.mapFieldArtUrl(curRegion) : worldMapArt;
+      const regionKey = field ? curRegion.id : '';
+      if (art.dataset.layer !== this.mapLayer || art.dataset.region !== regionKey) {
+        art.style.backgroundImage = `url("${source}")`;
+        art.dataset.layer = this.mapLayer;
+        art.dataset.region = regionKey;
+        vp.dataset.layer = this.mapLayer;
+      }
+      Object.assign(art.style, { left: g.left + 'px', top: g.top + 'px', width: g.pw + 'px', height: g.ph + 'px' });
+    }
+    const nodes = this.mapNodesModel();
+    const fogBox = vp.querySelector('.zm-fog') as HTMLElement | null;
+    if (fogBox) {
+      const fogIds = this.mapLayer === 'field' ? [] : nodes.map((n, i) => (n.visible ? -1 : i)).filter(i => i >= 0);
+      const fogSig = fogIds.join(',');
+      if (fogBox.dataset.signature !== fogSig) {
+        fogBox.innerHTML = fogIds.map(() => '<span></span>').join('');
+        fogBox.dataset.signature = fogSig;
+      }
+      const fogSize = Math.min(220, g.pw * .25);
+      fogIds.forEach((idx, j) => {
+        const el = fogBox.children[j] as HTMLElement | undefined;
+        if (!el) return;
+        const n = nodes[idx];
+        Object.assign(el.style, {
+          left: (g.left + n.x / 100 * g.pw) + 'px', top: (g.top + n.y / 100 * g.ph) + 'px',
+          width: fogSize + 'px', height: fogSize + 'px',
+        });
+      });
+    }
+    const items = this.mapLayer === 'field' ? this.mapFieldItems() : this.mapWorldItems(nodes);
+    const pinBox = vp.querySelector('.zm-pins') as HTMLElement | null;
+    if (pinBox) {
+      const sig = this.mapLayer + '|' + items.map(o => [o.type, o.id, o.label, o.here, o.locked, o.chosen, o.iconUrl, o.symbol].join(':')).join('|');
+      if (pinBox.dataset.signature !== sig) {
+        pinBox.innerHTML = items.map(o => this.mapPinMarkup(o, 0, 0)).join('');
+        pinBox.dataset.signature = sig;
+      }
+      const pins = [...pinBox.children] as HTMLElement[];
+      items.forEach((o, i) => {
+        const el = pins[i]; if (!el) return;
+        const x = g.left + o.x * g.pw, y = g.top + o.y * g.ph;
+        const visible = x >= 0 && x <= g.w && y >= 0 && y <= g.h;
+        el.style.display = visible ? 'flex' : 'none';
+        if (!visible) return;
+        // 핀 실측 크기 48×48 의 절반(24px) 만큼 안쪽으로 클램프해야 마커가 뷰포트 가장자리에서 잘리지 않는다.
+        const halfW = Math.min(24, g.w / 2), halfH = Math.min(24, g.h / 2);
+        const px = this.clampNum(x, halfW, g.w - halfW), py = this.clampNum(y, halfH, g.h - halfH);
+        el.style.left = px + 'px'; el.style.top = py + 'px';
+        const tag = el.querySelector('.zm-tag') as HTMLElement | null;
+        if (tag) {
+          const half = tag.offsetWidth / 2;
+          const labelX = this.clampNum(px, half + 4, Math.max(half + 4, g.w - half - 4));
+          tag.style.transform = `translateX(${labelX - px}px)`;
+        }
+      });
+    }
+    const contextEl = document.querySelector('#modalBody .zm-context') as HTMLElement | null;
+    const scaleEl = document.querySelector('#modalBody .zm-scale') as HTMLElement | null;
+    const field = this.mapLayer === 'field';
+    if (field) {
+      if (contextEl) contextEl.textContent = `${curRegion.name} · 필드`;
+      if (scaleEl) scaleEl.textContent = `필드 · ${this.mapCam.zoom.toFixed(1)}×`;
+    } else {
+      let context = '아우렐리아';
+      if (this.mapCam.zoom >= 2.6) {
+        let best: WorldMapNode | null = null, bestD = Infinity;
+        for (const n of nodes) {
+          const d = Math.hypot(n.x / 100 - this.mapCam.x, n.y / 100 - this.mapCam.y);
+          if (d < bestD) { bestD = d; best = n; }
+        }
+        if (best) context = best.name;
+      }
+      if (contextEl) contextEl.textContent = context;
+      if (scaleEl) scaleEl.textContent = `${this.mapCam.zoom >= 2.6 ? '지역' : '전체'} · ${this.mapCam.zoom.toFixed(1)}×`;
+    }
+    const minus = document.querySelector('#modalBody [data-map-act="zoom-out"]') as HTMLButtonElement | null;
+    const plus = document.querySelector('#modalBody [data-map-act="zoom-in"]') as HTMLButtonElement | null;
+    if (minus) minus.disabled = !field && this.mapCam.zoom <= 1.001;
+    if (plus) plus.disabled = field ? this.mapCam.zoom >= 3.99 : this.mapCam.zoom >= 7.99;
+    const footEl = document.querySelector('#modalFoot .zm-footer') as HTMLElement | null;
+    if (footEl) footEl.innerHTML = this.mapFooterHtml(nodes);
   }
 
   questKindVisible(kind: 'main' | 'sub' | 'explore' | 'daily') {
