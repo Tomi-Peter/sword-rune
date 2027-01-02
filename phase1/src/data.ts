@@ -419,11 +419,11 @@ export interface CompanionDef {
 }
 export const COMPANIONS: CompanionDef[] = [
   { id: 'ria', name: '리아', role: 'healer', roleName: '힐러', sprite: 'comp-ria',
-    desc: '마을의 치유사. 아군 체력이 낮으면 회복한다', cost: 0, unlockLevel: 10, unlockHint: '안개숲 진입 · 등대 재점화 후 합류', hpMult: 0.8, atkMult: 0.55, defMult: 0.8, spd: 58 },
+    desc: '마을의 치유사. 아군 체력이 낮으면 회복한다', cost: 0, unlockLevel: 20, unlockHint: 'Lv.20 재회 후 합류 (초원 마을의 치유사)', hpMult: 0.8, atkMult: 0.55, defMult: 0.8, spd: 58 },
   { id: 'kai', name: '카이', role: 'dps', roleName: '딜러', sprite: 'comp-kai',
     desc: '떠돌이 소서러. 광역 마법으로 적을 쓸어버린다', cost: 200, unlockLevel: 30, unlockHint: '서리 설원에서 조난한 카이 구조', hpMult: 0.85, atkMult: 0.95, defMult: 0.75, spd: 64 },
   { id: 'somi', name: '솜이', role: 'support', roleName: '서포터', sprite: 'comp-somi',
-    desc: '룬을 읽는 비숑 프리제. 아군 공격을 강화한다', cost: 100, unlockLevel: 20, unlockHint: '태양 유적 사막에서 룬에 갇힌 솜이 구출', hpMult: 0.7, atkMult: 0.45, defMult: 0.9, spd: 78 },
+    desc: '룬을 읽는 비숑 프리제. 아군 공격을 강화한다', cost: 100, unlockLevel: 1, unlockHint: '모험 시작부터 함께하는 작은 서포터', hpMult: 0.7, atkMult: 0.45, defMult: 0.9, spd: 78 },
 ];
 export const MAX_PARTY = 4; // hero + up to 3 companions
 
