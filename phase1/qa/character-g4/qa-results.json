@@ -1,0 +1,218 @@
+{
+ "total": 51,
+ "pass": 51,
+ "fail": 0,
+ "fails": [],
+ "results": {
+  "asset sha hero-knight-f.webp": {
+   "ok": true,
+   "detail": "34978"
+  },
+  "asset sha hero-knight-m.webp": {
+   "ok": true,
+   "detail": "33720"
+  },
+  "asset sha hero-mage-f.webp": {
+   "ok": true,
+   "detail": "43078"
+  },
+  "asset sha hero-mage-m.webp": {
+   "ok": true,
+   "detail": "38386"
+  },
+  "asset sha hero-guardian-f.webp": {
+   "ok": true,
+   "detail": "40884"
+  },
+  "asset sha hero-guardian-m.webp": {
+   "ok": true,
+   "detail": "39452"
+  },
+  "asset sha hero-archer-f.webp": {
+   "ok": true,
+   "detail": "37606"
+  },
+  "asset sha hero-archer-m.webp": {
+   "ok": true,
+   "detail": "38056"
+  },
+  "asset sha comp-ria.webp": {
+   "ok": true,
+   "detail": "53176"
+  },
+  "asset sha comp-kai.webp": {
+   "ok": true,
+   "detail": "43378"
+  },
+  "asset sha comp-somi.webp": {
+   "ok": true,
+   "detail": "44552"
+  },
+  "bundle embeds hero-knight-f.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "bundle embeds hero-knight-m.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "bundle embeds hero-mage-f.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "bundle embeds hero-mage-m.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "bundle embeds hero-guardian-f.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "bundle embeds hero-guardian-m.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "bundle embeds hero-archer-f.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "bundle embeds hero-archer-m.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "bundle embeds comp-ria.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "bundle embeds comp-kai.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "bundle embeds comp-somi.webp": {
+   "ok": true,
+   "detail": ""
+  },
+  "game booted": {
+   "ok": true,
+   "detail": ""
+  },
+  "texture hero-knight 246x420 43f": {
+   "ok": true,
+   "detail": "{'w': 246, 'h': 420, 'frames': 43, 'anims': 10}"
+  },
+  "texture hero-knight-m 250x420 43f": {
+   "ok": true,
+   "detail": "{'w': 250, 'h': 420, 'frames': 43, 'anims': 10}"
+  },
+  "texture hero-mage 266x420 43f": {
+   "ok": true,
+   "detail": "{'w': 266, 'h': 420, 'frames': 43, 'anims': 10}"
+  },
+  "texture hero-mage-m 264x420 43f": {
+   "ok": true,
+   "detail": "{'w': 264, 'h': 420, 'frames': 43, 'anims': 10}"
+  },
+  "texture hero-guardian 293x420 43f": {
+   "ok": true,
+   "detail": "{'w': 293, 'h': 420, 'frames': 43, 'anims': 10}"
+  },
+  "texture hero-guardian-m 283x420 43f": {
+   "ok": true,
+   "detail": "{'w': 283, 'h': 420, 'frames': 43, 'anims': 10}"
+  },
+  "texture hero-archer 235x420 43f": {
+   "ok": true,
+   "detail": "{'w': 235, 'h': 420, 'frames': 43, 'anims': 10}"
+  },
+  "texture hero-archer-m 250x420 43f": {
+   "ok": true,
+   "detail": "{'w': 250, 'h': 420, 'frames': 43, 'anims': 10}"
+  },
+  "texture comp-ria 312x420 43f": {
+   "ok": true,
+   "detail": "{'w': 312, 'h': 420, 'frames': 43, 'anims': 10}"
+  },
+  "texture comp-kai 315x420 43f": {
+   "ok": true,
+   "detail": "{'w': 315, 'h': 420, 'frames': 43, 'anims': 10}"
+  },
+  "texture comp-somi 420x383 43f": {
+   "ok": true,
+   "detail": "{'w': 420, 'h': 383, 'frames': 43, 'anims': 10}"
+  },
+  "village Ria comp-ria": {
+   "ok": true,
+   "detail": "[{'label': '리아', 'key': 'comp-ria'}]"
+  },
+  "guide NPCs npc-girl kept": {
+   "ok": true,
+   "detail": "[{'label': '숲지기 노아', 'key': 'npc-girl'}, {'label': '유적학자 세라', 'key': 'npc-girl'}, {'label': '설원 안내자 루미', 'key': 'npc-girl'}]"
+  },
+  "class swordsman legacy hero-knight portrait": {
+   "ok": true,
+   "detail": "{'key': 'hero-knight', 'portraitLen': 46663}"
+  },
+  "class mage legacy hero-mage portrait": {
+   "ok": true,
+   "detail": "{'key': 'hero-mage', 'portraitLen': 57463}"
+  },
+  "class guardian legacy hero-guardian portrait": {
+   "ok": true,
+   "detail": "{'key': 'hero-guardian', 'portraitLen': 54535}"
+  },
+  "class archer legacy hero-archer portrait": {
+   "ok": true,
+   "detail": "{'key': 'hero-archer', 'portraitLen': 50167}"
+  },
+  "hero flip left=true right=false": {
+   "ok": true,
+   "detail": "(True, False)"
+  },
+  "pet comp-somi flip exception state": {
+   "ok": true,
+   "detail": "{'key': 'comp-somi', 'flipX': True, 'petDir': 1}"
+  },
+  "battle entered": {
+   "ok": true,
+   "detail": "True"
+  },
+  "save reload compat, no appearance field": {
+   "ok": true,
+   "detail": "({'level': 40, 'classId': 'archer', 'hasAppearance': False}, {'level': 40, 'classId': 'archer', 'hasAppearance': False, 'heroKey': 'hero-archer'})"
+  },
+  "viewport 320x640 no h-overflow": {
+   "ok": true,
+   "detail": "0"
+  },
+  "viewport 360x740 no h-overflow": {
+   "ok": true,
+   "detail": "0"
+  },
+  "viewport 412x915 no h-overflow": {
+   "ok": true,
+   "detail": "0"
+  },
+  "viewport 430x932 no h-overflow": {
+   "ok": true,
+   "detail": "0"
+  },
+  "viewport 844x390 no h-overflow": {
+   "ok": true,
+   "detail": "0"
+  },
+  "console errors 0": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "request failures 0": {
+   "ok": true,
+   "detail": "[]"
+  }
+ },
+ "not_tested": [
+  "real device touch/FPS/sound/PWA",
+  "appearance selection (not approved)",
+  "ChatGPT/Tomi independent verification",
+  "long auto-hunt with new sprites"
+ ]
+}

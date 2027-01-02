@@ -1,0 +1,2696 @@
+{
+ "viewports": {
+  "320x568": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미룬 블레이드마스터Lv.127\n전투력 49,640\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장 · 자동사냥\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기",
+     "bodyScrollH": 615,
+     "bodyClientH": 294,
+     "overflow": 321,
+     "tree": null
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검사\n완료\n기본 직업\n듀얼리스트\n완료\nLv.50 · 골드 300\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 46,662→49,640\n공 1,173→1,248\n방 927→986\n체 11,731→12,480\n골드 1,500\n특화\n돌격 특화\n공격 +12%\n장착 중\n수호 특화\n체력 +15% · 방어 +12%\n선택 가능\n신속 특화\n속도 +12 · 치명타 +6%\n선택 가능\n빌드 프리셋\n전직하기 · 조건 부족",
+     "bodyScrollH": 702,
+     "bodyClientH": 294,
+     "overflow": 408,
+     "tree": null
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 64,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 19,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 324,
+     "bodyClientH": 324,
+     "overflow": 0,
+     "tree": {
+      "scrollHeight": 344,
+      "clientHeight": 186,
+      "overflow": 158
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 172
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 344,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 70,
+        "nodeMinH": 96,
+        "treeH": 186,
+        "treeOverflow": 158,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 172
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 452,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 70,
+        "nodeMinH": 96,
+        "treeH": 186,
+        "treeOverflow": 266,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 172
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 268,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 70,
+        "nodeMinH": 112,
+        "treeH": 186,
+        "treeOverflow": 82,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
+     },
+     "skill": {
+      "r01": {
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
+       "intersect": 0,
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 172
+      },
+      "r02": {
+       "padTop": 16,
+       "padBottom": 16,
+       "canvasH": 344,
+       "lines": 8,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
+       "lockEmoji": false,
+       "pngIcons": 9,
+       "pngComplete": 9,
+       "pngNatural": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+       ],
+       "nodeSvg": 0,
+       "rankOverlap": 0,
+       "lockedOpaque": true,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 70,
+       "nodeMinH": 96,
+       "treeH": 186,
+       "treeOverflow": 158,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 44,
+       "presetH": 44,
+       "presetW": 49.125,
+       "ctaH": 44,
+       "ctaW": 116,
+       "ctaBottomGap": 2
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "360x740": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미룬 블레이드마스터Lv.127\n전투력 49,640\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장 · 자동사냥\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기",
+     "bodyScrollH": 553,
+     "bodyClientH": 466,
+     "overflow": 87,
+     "tree": null
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검사\n완료\n기본 직업\n듀얼리스트\n완료\nLv.50 · 골드 300\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 46,662→49,640\n공 1,173→1,248\n방 927→986\n체 11,731→12,480\n골드 1,500\n특화\n돌격 특화\n공격 +12%\n장착 중\n수호 특화\n체력 +15% · 방어 +12%\n선택 가능\n신속 특화\n속도 +12 · 치명타 +6%\n선택 가능\n빌드 프리셋\n전직하기 · 조건 부족",
+     "bodyScrollH": 530,
+     "bodyClientH": 466,
+     "overflow": 64,
+     "tree": null
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 64,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 19,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 496,
+     "bodyClientH": 496,
+     "overflow": 0,
+     "tree": {
+      "scrollHeight": 358,
+      "clientHeight": 358,
+      "overflow": 0
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 212
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 358,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 83,
+        "nodeMinH": 96,
+        "treeH": 358,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 212
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 452,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 83,
+        "nodeMinH": 96,
+        "treeH": 358,
+        "treeOverflow": 94,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 212
+       },
+       "r02": {
+        "padTop": 53,
+        "padBottom": 53,
+        "canvasH": 358,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 83,
+        "nodeMinH": 112,
+        "treeH": 358,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
+     },
+     "skill": {
+      "r01": {
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
+       "intersect": 0,
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 212
+      },
+      "r02": {
+       "padTop": 16,
+       "padBottom": 16,
+       "canvasH": 358,
+       "lines": 8,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
+       "lockEmoji": false,
+       "pngIcons": 9,
+       "pngComplete": 9,
+       "pngNatural": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+       ],
+       "nodeSvg": 0,
+       "rankOverlap": 0,
+       "lockedOpaque": true,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 83,
+       "nodeMinH": 96,
+       "treeH": 358,
+       "treeOverflow": 0,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 44,
+       "presetH": 44,
+       "presetW": 49.125,
+       "ctaH": 44,
+       "ctaW": 116,
+       "ctaBottomGap": 2
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "390x720": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미룬 블레이드마스터Lv.127\n전투력 49,640\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장 · 자동사냥\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기",
+     "bodyScrollH": 540,
+     "bodyClientH": 446,
+     "overflow": 94,
+     "tree": null
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검사\n완료\n기본 직업\n듀얼리스트\n완료\nLv.50 · 골드 300\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 46,662→49,640\n공 1,173→1,248\n방 927→986\n체 11,731→12,480\n골드 1,500\n특화\n돌격 특화\n공격 +12%\n장착 중\n수호 특화\n체력 +15% · 방어 +12%\n선택 가능\n신속 특화\n속도 +12 · 치명타 +6%\n선택 가능\n빌드 프리셋\n전직하기 · 조건 부족",
+     "bodyScrollH": 530,
+     "bodyClientH": 446,
+     "overflow": 84,
+     "tree": null
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 64,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 19,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 476,
+     "bodyClientH": 476,
+     "overflow": 0,
+     "tree": {
+      "scrollHeight": 344,
+      "clientHeight": 338,
+      "overflow": 6
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 344,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 93,
+        "nodeMinH": 96,
+        "treeH": 338,
+        "treeOverflow": 6,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 452,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 93,
+        "nodeMinH": 96,
+        "treeH": 338,
+        "treeOverflow": 114,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 43,
+        "padBottom": 43,
+        "canvasH": 338,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 93,
+        "nodeMinH": 112,
+        "treeH": 338,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
+     },
+     "skill": {
+      "r01": {
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
+       "intersect": 0,
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 242
+      },
+      "r02": {
+       "padTop": 16,
+       "padBottom": 16,
+       "canvasH": 344,
+       "lines": 8,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
+       "lockEmoji": false,
+       "pngIcons": 9,
+       "pngComplete": 9,
+       "pngNatural": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+       ],
+       "nodeSvg": 0,
+       "rankOverlap": 0,
+       "lockedOpaque": true,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 93,
+       "nodeMinH": 96,
+       "treeH": 338,
+       "treeOverflow": 6,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 44,
+       "presetH": 44,
+       "presetW": 49.125,
+       "ctaH": 44,
+       "ctaW": 116,
+       "ctaBottomGap": 2
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "390x844": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미룬 블레이드마스터Lv.127\n전투력 49,640\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장 · 자동사냥\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기",
+     "bodyScrollH": 570,
+     "bodyClientH": 570,
+     "overflow": 0,
+     "tree": null
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검사\n완료\n기본 직업\n듀얼리스트\n완료\nLv.50 · 골드 300\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 46,662→49,640\n공 1,173→1,248\n방 927→986\n체 11,731→12,480\n골드 1,500\n특화\n돌격 특화\n공격 +12%\n장착 중\n수호 특화\n체력 +15% · 방어 +12%\n선택 가능\n신속 특화\n속도 +12 · 치명타 +6%\n선택 가능\n빌드 프리셋\n전직하기 · 조건 부족",
+     "bodyScrollH": 570,
+     "bodyClientH": 570,
+     "overflow": 0,
+     "tree": null
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 64,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 19,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 600,
+     "bodyClientH": 600,
+     "overflow": 0,
+     "tree": {
+      "scrollHeight": 462,
+      "clientHeight": 462,
+      "overflow": 0
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 59,
+        "padBottom": 59,
+        "canvasH": 462,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 93,
+        "nodeMinH": 96,
+        "treeH": 462,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 462,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 93,
+        "nodeMinH": 96,
+        "treeH": 462,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 242
+       },
+       "r02": {
+        "padTop": 105,
+        "padBottom": 105,
+        "canvasH": 462,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 93,
+        "nodeMinH": 112,
+        "treeH": 462,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
+     },
+     "skill": {
+      "r01": {
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
+       "intersect": 0,
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 242
+      },
+      "r02": {
+       "padTop": 59,
+       "padBottom": 59,
+       "canvasH": 462,
+       "lines": 8,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
+       "lockEmoji": false,
+       "pngIcons": 9,
+       "pngComplete": 9,
+       "pngNatural": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+       ],
+       "nodeSvg": 0,
+       "rankOverlap": 0,
+       "lockedOpaque": true,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 93,
+       "nodeMinH": 96,
+       "treeH": 462,
+       "treeOverflow": 0,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 44,
+       "presetH": 44,
+       "presetW": 49.125,
+       "ctaH": 44,
+       "ctaW": 116,
+       "ctaBottomGap": 2
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "412x915": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미룬 블레이드마스터Lv.127\n전투력 49,640\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장 · 자동사냥\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기",
+     "bodyScrollH": 641,
+     "bodyClientH": 641,
+     "overflow": 0,
+     "tree": null
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검사\n완료\n기본 직업\n듀얼리스트\n완료\nLv.50 · 골드 300\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 46,662→49,640\n공 1,173→1,248\n방 927→986\n체 11,731→12,480\n골드 1,500\n특화\n돌격 특화\n공격 +12%\n장착 중\n수호 특화\n체력 +15% · 방어 +12%\n선택 가능\n신속 특화\n속도 +12 · 치명타 +6%\n선택 가능\n빌드 프리셋\n전직하기 · 조건 부족",
+     "bodyScrollH": 641,
+     "bodyClientH": 641,
+     "overflow": 0,
+     "tree": null
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 64,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 19,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 671,
+     "bodyClientH": 671,
+     "overflow": 0,
+     "tree": {
+      "scrollHeight": 533,
+      "clientHeight": 533,
+      "overflow": 0
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 264
+       },
+       "r02": {
+        "padTop": 95,
+        "padBottom": 94,
+        "canvasH": 533,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 100,
+        "nodeMinH": 96,
+        "treeH": 533,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 264
+       },
+       "r02": {
+        "padTop": 33,
+        "padBottom": 32,
+        "canvasH": 533,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 100,
+        "nodeMinH": 96,
+        "treeH": 533,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 264
+       },
+       "r02": {
+        "padTop": 141,
+        "padBottom": 140,
+        "canvasH": 533,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 100,
+        "nodeMinH": 112,
+        "treeH": 533,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
+     },
+     "skill": {
+      "r01": {
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
+       "intersect": 0,
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 264
+      },
+      "r02": {
+       "padTop": 95,
+       "padBottom": 94,
+       "canvasH": 533,
+       "lines": 8,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
+       "lockEmoji": false,
+       "pngIcons": 9,
+       "pngComplete": 9,
+       "pngNatural": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+       ],
+       "nodeSvg": 0,
+       "rankOverlap": 0,
+       "lockedOpaque": true,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 100,
+       "nodeMinH": 96,
+       "treeH": 533,
+       "treeOverflow": 0,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 44,
+       "presetH": 44,
+       "presetW": 49.125,
+       "ctaH": 44,
+       "ctaW": 116,
+       "ctaBottomGap": 2
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "430x932": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미룬 블레이드마스터Lv.127\n전투력 49,640\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장 · 자동사냥\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기",
+     "bodyScrollH": 658,
+     "bodyClientH": 658,
+     "overflow": 0,
+     "tree": null
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 62,
+     "modalTop": 70,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검사\n완료\n기본 직업\n듀얼리스트\n완료\nLv.50 · 골드 300\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 46,662→49,640\n공 1,173→1,248\n방 927→986\n체 11,731→12,480\n골드 1,500\n특화\n돌격 특화\n공격 +12%\n장착 중\n수호 특화\n체력 +15% · 방어 +12%\n선택 가능\n신속 특화\n속도 +12 · 치명타 +6%\n선택 가능\n빌드 프리셋\n전직하기 · 조건 부족",
+     "bodyScrollH": 658,
+     "bodyClientH": 658,
+     "overflow": 0,
+     "tree": null
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 62,
+     "modalTop": 64,
+     "hudVisible": true,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 19,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 688,
+     "bodyClientH": 688,
+     "overflow": 0,
+     "tree": {
+      "scrollHeight": 550,
+      "clientHeight": 550,
+      "overflow": 0
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 167.34375,
+        "cardRight": 282
+       },
+       "r02": {
+        "padTop": 103,
+        "padBottom": 103,
+        "canvasH": 550,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 106,
+        "nodeMinH": 96,
+        "treeH": 550,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 282
+       },
+       "r02": {
+        "padTop": 41,
+        "padBottom": 41,
+        "canvasH": 550,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 106,
+        "nodeMinH": 96,
+        "treeH": 550,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 167.34375,
+        "cardRight": 282
+       },
+       "r02": {
+        "padTop": 149,
+        "padBottom": 149,
+        "canvasH": 550,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 106,
+        "nodeMinH": 112,
+        "treeH": 550,
+        "treeOverflow": 0,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": 2
+       }
+      }
+     },
+     "skill": {
+      "r01": {
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
+       "intersect": 0,
+       "nameW": 23.921875,
+       "badgeRight": 167.34375,
+       "cardRight": 282
+      },
+      "r02": {
+       "padTop": 103,
+       "padBottom": 103,
+       "canvasH": 550,
+       "lines": 8,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
+       "lockEmoji": false,
+       "pngIcons": 9,
+       "pngComplete": 9,
+       "pngNatural": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+       ],
+       "nodeSvg": 0,
+       "rankOverlap": 0,
+       "lockedOpaque": true,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 106,
+       "nodeMinH": 96,
+       "treeH": 550,
+       "treeOverflow": 0,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 44,
+       "presetH": 44,
+       "presetW": 49.125,
+       "ctaH": 44,
+       "ctaW": 116,
+       "ctaBottomGap": 2
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "844x390": {
+   "tabs": {
+    "stats": {
+     "tab": "stats",
+     "hudBottom": 0,
+     "modalTop": 6,
+     "hudVisible": false,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 14,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "토미룬 블레이드마스터Lv.127\n전투력 49,640\n경험치 8,817 / 11,014\n능력치\nHP\n12,480\nMP\n3,260\n공격\n1,248\n방어\n986\n속도\n142\n치명타\n38.5%\n장착 장비\n+10\n무기\n성휘의 검\n+9\n투구\n황금 날개 투구\n+10\n갑옷\n황금 갑옷\n+8\n신발\n청동 장화\n+7\n반지\n루비 반지\n+10\n목걸이\n청록 목걸이\n성장 · 자동사냥\n별빛 각성 3랭크\n공격 +9% · 다음 랭크 SP 2 필요\n각성\nSP 교환\n룬 정수 100 → SP 1 · 보유 SP 25\n교환\n방치 보상\n골드 12,480 수령 가능\n수령\n자동사냥\n켜짐 · 가까운 몬스터 우선\n끄기",
+     "bodyScrollH": 462,
+     "bodyClientH": 180,
+     "overflow": 282,
+     "tree": null
+    },
+    "class": {
+     "tab": "class",
+     "hudBottom": 0,
+     "modalTop": 6,
+     "hudVisible": false,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 16,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "검사\n마법사\n수호자\n궁수\n검사\n완료\n기본 직업\n듀얼리스트\n완료\nLv.50 · 골드 300\n룬 블레이드마스터\n현재\nLv.100 · 골드 1,500\n룬 블레이드마스터 · 근접 딜러\n전투력 46,662→49,640\n공 1,173→1,248\n방 927→986\n체 11,731→12,480\n골드 1,500\n특화\n돌격 특화\n공격 +12%\n장착 중\n수호 특화\n체력 +15% · 방어 +12%\n선택 가능\n신속 특화\n속도 +12 · 치명타 +6%\n선택 가능\n빌드 프리셋\n전직하기 · 조건 부족",
+     "bodyScrollH": 474,
+     "bodyClientH": 180,
+     "overflow": 294,
+     "tree": null
+    },
+    "skill": {
+     "tab": "skill",
+     "hudBottom": 0,
+     "modalTop": 8,
+     "hudVisible": false,
+     "overlap": 0,
+     "overflowX": 0,
+     "broken": 0,
+     "smallBtns": [],
+     "btnCount": 19,
+     "nav": [
+      "모험",
+      "캐릭터",
+      "가방",
+      "동료",
+      "퀘스트",
+      "설정"
+     ],
+     "navOn": "캐릭터",
+     "bodyText": "스킬트리 ▲\nSP 25/28\n프리셋\n초기화\n액티브9\n패시브11\n각성5\nA\nMAX\n룬 강타\n3/3\nA\nMAX\n회전 베기\n3/3\nA\nMAX\n새벽의 빛\n3/3\nA\nMAX\n돌진 베기\n3/3\nA\nMAX\n검기 파동\n3/3\nA\nMAX\n여명 검무\n3/3\nA\n별빛\n2/3\nA\n검무\n0/3\nA\n반격\n0/3\n별빛\n피해 ×1.50\n→\n피해 ×1.75\n2/3\n강화하기 SP 1",
+     "bodyScrollH": 206,
+     "bodyClientH": 202,
+     "overflow": 4,
+     "tree": {
+      "scrollHeight": 344,
+      "clientHeight": 62,
+      "overflow": 282
+     },
+     "subtabs": {
+      "active": {
+       "r01": {
+        "name": "별빛",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 23.921875,
+        "badgeRight": 261.34375,
+        "cardRight": 602
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 344,
+        "lines": 8,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 9,
+        "gradients": 7,
+        "maxRibbons": 6,
+        "ranks": 9,
+        "lockEmoji": false,
+        "pngIcons": 9,
+        "pngComplete": 9,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "active",
+        "iconMin": 56,
+        "nodeMinW": 182,
+        "nodeMinH": 96,
+        "treeH": 62,
+        "treeOverflow": 282,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": -2
+       }
+      },
+      "passive": {
+       "r01": {
+        "name": "룬 각인",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 261.34375,
+        "cardRight": 602
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 452,
+        "lines": 10,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 11,
+        "gradients": 6,
+        "maxRibbons": 2,
+        "ranks": 11,
+        "lockEmoji": false,
+        "pngIcons": 11,
+        "pngComplete": 11,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "passive",
+        "iconMin": 56,
+        "nodeMinW": 182,
+        "nodeMinH": 96,
+        "treeH": 62,
+        "treeOverflow": 390,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": -2
+       }
+      },
+      "awaken": {
+       "r01": {
+        "name": "등대 룬",
+        "badge": "SP 25/28",
+        "spChips": 1,
+        "intersect": 0,
+        "nameW": 39.5,
+        "badgeRight": 261.34375,
+        "cardRight": 602
+       },
+       "r02": {
+        "padTop": 16,
+        "padBottom": 16,
+        "canvasH": 268,
+        "lines": 4,
+        "linesOutside": 0
+       },
+       "r03": {
+        "nodes": 5,
+        "gradients": 0,
+        "maxRibbons": 0,
+        "ranks": 5,
+        "lockEmoji": false,
+        "pngIcons": 5,
+        "pngComplete": 5,
+        "pngNatural": [
+         256,
+         256,
+         256,
+         256,
+         256
+        ],
+        "nodeSvg": 0,
+        "rankOverlap": 0,
+        "lockedOpaque": true,
+        "tierRail": 0,
+        "subtabs": 3,
+        "kind": "awaken",
+        "iconMin": 64,
+        "nodeMinW": 182,
+        "nodeMinH": 112,
+        "treeH": 62,
+        "treeOverflow": 206,
+        "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+       },
+       "r04": {
+        "headH": 44,
+        "presetH": 44,
+        "presetW": 49.125,
+        "ctaH": 44,
+        "ctaW": 116,
+        "ctaBottomGap": -2
+       }
+      }
+     },
+     "skill": {
+      "r01": {
+       "name": "별빛",
+       "badge": "SP 25/28",
+       "spChips": 1,
+       "intersect": 0,
+       "nameW": 23.921875,
+       "badgeRight": 261.34375,
+       "cardRight": 602
+      },
+      "r02": {
+       "padTop": 16,
+       "padBottom": 16,
+       "canvasH": 344,
+       "lines": 8,
+       "linesOutside": 0
+      },
+      "r03": {
+       "nodes": 9,
+       "gradients": 7,
+       "maxRibbons": 6,
+       "ranks": 9,
+       "lockEmoji": false,
+       "pngIcons": 9,
+       "pngComplete": 9,
+       "pngNatural": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+       ],
+       "nodeSvg": 0,
+       "rankOverlap": 0,
+       "lockedOpaque": true,
+       "tierRail": 0,
+       "subtabs": 3,
+       "kind": "active",
+       "iconMin": 56,
+       "nodeMinW": 182,
+       "nodeMinH": 96,
+       "treeH": 62,
+       "treeOverflow": 282,
+       "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+      },
+      "r04": {
+       "headH": 44,
+       "presetH": 44,
+       "presetW": 49.125,
+       "ctaH": 44,
+       "ctaW": 116,
+       "ctaBottomGap": -2
+      }
+     }
+    }
+   },
+   "errors": []
+  },
+  "transitions": {
+   "before": {
+    "gold": 6361474,
+    "essence": 39366,
+    "sp": 25,
+    "awakening": 3,
+    "idle": 12480,
+    "auto": true,
+    "gearPlus": 8,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 8,
+     "atk": 47,
+     "def": 155,
+     "hp": 640,
+     "power": 5980
+    },
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 2,
+    "tab": "stats"
+   },
+   "popup": {
+    "open": true,
+    "name": "청동 장화 +8",
+    "cardW": 316
+   },
+   "afterEnhance": {
+    "gold": 6361154,
+    "essence": 39366,
+    "sp": 25,
+    "awakening": 3,
+    "idle": 12480,
+    "auto": true,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 2,
+    "tab": "stats"
+   },
+   "afterAwaken": {
+    "gold": 6361154,
+    "essence": 39366,
+    "sp": 23,
+    "awakening": 4,
+    "idle": 12480,
+    "auto": true,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 2,
+    "tab": "stats"
+   },
+   "afterExchange": {
+    "gold": 6361154,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 12480,
+    "auto": true,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 2,
+    "tab": "stats"
+   },
+   "afterIdle": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 0,
+    "auto": true,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 2,
+    "tab": "stats"
+   },
+   "afterAuto": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "swordsman",
+    "advSel": 2,
+    "skillLv": 2,
+    "tab": "stats"
+   },
+   "afterCls": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "mage",
+    "advSel": 2,
+    "skillLv": 2,
+    "tab": "class"
+   },
+   "afterAdv": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "mage",
+    "advSel": 1,
+    "skillLv": 2,
+    "tab": "class"
+   },
+   "skillBefore": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 24,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "mage",
+    "advSel": 1,
+    "skillLv": 2,
+    "tab": "skill"
+   },
+   "skillMeasure": {
+    "r01": {
+     "name": "별빛",
+     "badge": "SP 24/28",
+     "spChips": 1,
+     "intersect": 0,
+     "nameW": 23.921875,
+     "badgeRight": 167.34375,
+     "cardRight": 242
+    },
+    "r02": {
+     "padTop": 59,
+     "padBottom": 59,
+     "canvasH": 462,
+     "lines": 8,
+     "linesOutside": 0
+    },
+    "r03": {
+     "nodes": 9,
+     "gradients": 7,
+     "maxRibbons": 6,
+     "ranks": 9,
+     "lockEmoji": false,
+     "pngIcons": 9,
+     "pngComplete": 9,
+     "pngNatural": [
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256
+     ],
+     "nodeSvg": 0,
+     "rankOverlap": 0,
+     "lockedOpaque": true,
+     "tierRail": 0,
+     "subtabs": 3,
+     "kind": "active",
+     "iconMin": 56,
+     "nodeMinW": 93,
+     "nodeMinH": 96,
+     "treeH": 462,
+     "treeOverflow": 0,
+     "selRing": "rgb(255, 248, 230) 0px 0px 0px 3px, rgb(233, 185, 73) 0px 0px 0px 6px, rgb(255, 243, 196) 0px 0px 0px 8px"
+    },
+    "r04": {
+     "headH": 44,
+     "presetH": 44,
+     "presetW": 49.125,
+     "ctaH": 44,
+     "ctaW": 116,
+     "ctaBottomGap": 2
+    }
+   },
+   "armed": "정말 투자?",
+   "afterSkill": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 23,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "mage",
+    "advSel": 1,
+    "skillLv": 3,
+    "tab": "skill"
+   },
+   "afterReset": {
+    "gold": 6373634,
+    "essence": 39266,
+    "sp": 25,
+    "awakening": 4,
+    "idle": 0,
+    "auto": false,
+    "gearPlus": 9,
+    "gear": {
+     "slot": "신발",
+     "icon": "boots_bronze",
+     "name": "청동 장화",
+     "frame": "gold",
+     "grade": "전설",
+     "plus": 9,
+     "atk": 49,
+     "def": 161,
+     "hp": 666,
+     "power": 6100
+    },
+    "cls": "mage",
+    "advSel": 1,
+    "skillLv": 0,
+    "tab": "skill"
+   },
+   "errors": []
+  }
+ },
+ "checks": {
+  "320x568": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "noScroll390": true,
+   "treeNoScroll390": true,
+   "png25Complete": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
+  },
+  "360x740": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "noScroll390": true,
+   "treeNoScroll390": true,
+   "png25Complete": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
+  },
+  "390x720": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "noScroll390": true,
+   "treeNoScroll390": true,
+   "png25Complete": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
+  },
+  "390x844": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "noScroll390": true,
+   "treeNoScroll390": true,
+   "png25Complete": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
+  },
+  "412x915": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "noScroll390": true,
+   "treeNoScroll390": true,
+   "png25Complete": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
+  },
+  "430x932": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "noScroll390": true,
+   "treeNoScroll390": true,
+   "png25Complete": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
+  },
+  "844x390": {
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "hudNoOverlap": true,
+   "noScroll390": true,
+   "treeNoScroll390": true,
+   "png25Complete": true,
+   "navCharacter": true,
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true,
+   "subtabCounts": true,
+   "tree460NoScroll390": true,
+   "icon56": true
+  },
+  "transitions": {
+   "gearEnhance": true,
+   "awaken": true,
+   "exchange": true,
+   "idle": true,
+   "autoToggle": true,
+   "classSwitch": true,
+   "advSelect": true,
+   "skillInvest": true,
+   "skillReset": true
+  }
+ },
+ "notTested": [
+  "Design Freeze 독립 검증기 (보안 차단)",
+  "실기기 Android Chrome 주소창/회전",
+  "실게임·세이브 연동",
+  "원본 에셋 해시 재확인"
+ ]
+}

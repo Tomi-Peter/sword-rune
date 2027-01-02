@@ -1,0 +1,231 @@
+{
+ "bag390": {
+  "cells": 22,
+  "visibleFirstScreen": 22,
+  "bodyScrollH": 697,
+  "bodyClientH": 697,
+  "scrollPx": 0,
+  "modalH": 760,
+  "cellW": 69,
+  "cellH": 72,
+  "overflowX": 0
+ },
+ "bag390_overlap": [],
+ "detail_open": true,
+ "detail_text": "✕\n황금 유적 갑옷 +3\n영웅 · 갑옷 · 태양 유적 세트 · 전투력 점수 580\n공격 0 (+0)\n방어 39 (+27)\n체력 143 (+109)\n장착품 대비 점수 ↑ +417\n장착\n강화 (골드 145·정수 8)\n분해 (정수 +35)",
+ "filter_weapon_cells": 6,
+ "sort_name_first": "가죽 갑옷",
+ "autoequip_dialog": {
+  "title": "자동 장착 미리보기",
+  "h": 394,
+  "dialog": true
+ },
+ "menu_hero": {
+  "title": "토미 · 검사",
+  "scrollPx": 0,
+  "closeVisible": true
+ },
+ "menu_hero_overlap": [],
+ "menu_party": {
+  "title": "동료 · 파티",
+  "scrollPx": 0,
+  "closeVisible": true
+ },
+ "menu_party_overlap": [],
+ "menu_quest": {
+  "title": "퀘스트",
+  "scrollPx": 0,
+  "closeVisible": true
+ },
+ "menu_quest_overlap": [],
+ "menu_online": {
+  "title": "온라인 · 협동",
+  "scrollPx": 0,
+  "closeVisible": true
+ },
+ "menu_online_overlap": [],
+ "menu_settings": {
+  "title": "설정",
+  "scrollPx": 0,
+  "closeVisible": true
+ },
+ "menu_settings_overlap": [],
+ "hero_class_overlap": [],
+ "hero_skill_overlap": [],
+ "hero_stats_overlap": [],
+ "idle_dialog": {
+  "title": "방치 보상 정산",
+  "h": 229,
+  "dialog": true
+ },
+ "battle_started": true,
+ "battle_party": {
+  "notice": true,
+  "deployDisabled": true,
+  "deployedBefore": [
+   true,
+   true,
+   true
+  ],
+  "followersVisible": 0,
+  "allies": 3
+ },
+ "battle_lock_party": {
+  "blocked": true,
+  "unchanged": true
+ },
+ "battle_bag": {
+  "autoDisabled": true,
+  "notice": true
+ },
+ "result_pending": {
+  "modalTitle": "동료 · 파티",
+  "pending": true,
+  "inBattle": false
+ },
+ "result_after_close": {
+  "title": "전투 승리!",
+  "h": 228,
+  "dialog": true,
+  "visible": "flex"
+ },
+ "victory_gold_delta": 31,
+ "double_win_gold_delta": 0,
+ "followers_after_battle": {
+  "followers": 2,
+  "visible": 2
+ },
+ "canvas_390x844": {
+  "internal": [
+   390,
+   844
+  ],
+  "rect": [
+   390,
+   844
+  ],
+  "internalAspect": 0.462,
+  "rectAspect": 0.462,
+  "vp": [
+   390,
+   844
+  ],
+  "fillH": 1,
+  "fillW": 1
+ },
+ "canvas_500x860": {
+  "internal": [
+   390,
+   671
+  ],
+  "rect": [
+   500,
+   860
+  ],
+  "internalAspect": 0.581,
+  "rectAspect": 0.581,
+  "vp": [
+   500,
+   860
+  ],
+  "fillH": 1,
+  "fillW": 1
+ },
+ "canvas_360": {
+  "internal": [
+   390,
+   802
+  ],
+  "rect": [
+   360,
+   740
+  ],
+  "internalAspect": 0.486,
+  "rectAspect": 0.486,
+  "vp": [
+   360,
+   740
+  ],
+  "fillH": 1,
+  "fillW": 1
+ },
+ "canvas_320": {
+  "internal": [
+   390,
+   780
+  ],
+  "rect": [
+   320,
+   640
+  ],
+  "internalAspect": 0.5,
+  "rectAspect": 0.5,
+  "vp": [
+   320,
+   640
+  ],
+  "fillH": 1,
+  "fillW": 1
+ },
+ "bag_320": {
+  "cells": 23,
+  "visibleFirstScreen": 12,
+  "bodyScrollH": 684,
+  "bodyClientH": 493,
+  "scrollPx": 191,
+  "modalH": 556,
+  "cellW": 69,
+  "cellH": 72,
+  "overflowX": 0
+ },
+ "bag_320_overlap": [],
+ "canvas_landscape": {
+  "internal": [
+   844,
+   390
+  ],
+  "rect": [
+   844,
+   390
+  ],
+  "internalAspect": 2.164,
+  "rectAspect": 2.164,
+  "vp": [
+   844,
+   390
+  ],
+  "fillH": 1,
+  "fillW": 1
+ },
+ "bag_landscape": {
+  "cells": 23,
+  "visibleFirstScreen": 10,
+  "bodyScrollH": 385,
+  "bodyClientH": 261,
+  "scrollPx": 124,
+  "modalH": 324,
+  "cellW": 75,
+  "cellH": 64,
+  "overflowX": 0
+ },
+ "bag_landscape_overlap": [],
+ "canvas_back390": {
+  "internal": [
+   390,
+   844
+  ],
+  "rect": [
+   390,
+   844
+  ],
+  "internalAspect": 0.462,
+  "rectAspect": 0.462,
+  "vp": [
+   390,
+   844
+  ],
+  "fillH": 1,
+  "fillW": 1
+ },
+ "console_errors": []
+}

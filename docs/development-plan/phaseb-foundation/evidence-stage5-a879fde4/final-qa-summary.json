@@ -1,0 +1,59 @@
+{
+ "base_head": "0c383ffc06a7517bfcd4438da677282f084fb603",
+ "phase1_src_diff_vs_base_head": "EMPTY (0 files changed under phase1/src/)",
+ "strict_baseline_summary": "9/20 PASS, 11/20 FAIL, 28 failed checks",
+ "strict_baseline": {
+  "verdict": "FAIL",
+  "viewport_screen_pairs": 20,
+  "passed_pairs": 9,
+  "failed_pairs": 11,
+  "failed_checks": 28
+ },
+ "default_gate": {
+  "verdict": "PASS",
+  "viewport_screen_pairs": 20,
+  "passed_pairs": 20,
+  "failed_checks": 0,
+  "deviations_observed": 111,
+  "deviations_status": "APPROVED_USER_CONFIRMATION"
+ },
+ "baseline_self_check": {
+  "verdict": "PASS",
+  "viewport_screen_pairs": 20,
+  "passed_pairs": 20,
+  "failed_checks": 0
+ },
+ "stage5_verifier_sha256": "c33a739ed84db849da24e8d7f54a1986bda479a09b9a737e548f5f8124685a05",
+ "stage5_verifier_sha256_previous": "5e08ad4dd44ec0223bd4b4ae50836761b8fe2120e7e954b5c66bb8ffbf025581",
+ "stage5_lock_sha256": "64ea0f9d36c81e1027c806aacbaa0dce68aab3c1636cfb7fc79d4f728812b53b",
+ "lock_vpA_sha256": "a6aa3adfb4274a6603b93b704a4e8a77a118720c32e52a7fbed9dcf577832110",
+ "lock_vpB_sha256": "3b3c77d7898ba5addbc2154939c8d1e40c0b4e4bc9fb3a7ed9bc41c582408fd1",
+ "mutation_fit": {
+  "all_expected": true,
+  "count": 9,
+  "pass_controls": 3,
+  "fail_mutants": 6
+ },
+ "pr41_frozen": {
+  "branch_head": "0d714f9a489d42052cb57c75bc8e8c786180e5d7",
+  "verify_design_lock_py_sha256": "0d2e9e1dcad5e862901580eaa09806682e84291fad74ffee330124890d58c72f",
+  "design_lock_stage4_json_sha256": "5f436ea8518f9b88e9dd8e02eab5802798e5ee9b35a7abaef8c3dca6ee6a9be8",
+  "pr41_regression": {
+   "verdict": "PASS",
+   "summary": {
+    "viewport_screen_pairs": 12,
+    "passed_pairs": 12,
+    "failed_checks": 0
+   }
+  }
+ },
+ "main_head_at_verification": "d83417018fe080222019789158ba12deed800bc1",
+ "not_tested": [
+  "실기기 검증 (Android/iOS)",
+  "FPS/메모리/성능 수치",
+  "스크린리더 실기기 낭독",
+  "주관적 시각 검수"
+ ],
+ "approved_deviations_count": 8,
+ "approved_at": "2026-12-31 23:59 KST"
+}

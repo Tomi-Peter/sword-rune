@@ -1,0 +1,383 @@
+{
+ "checks": [
+  {
+   "name": "challenge_open_unlocked_state",
+   "pass": true,
+   "detail": {
+    "cards": 4,
+    "tower": [
+     true,
+     true
+    ],
+    "rush": true,
+    "bounty": [
+     true,
+     true
+    ],
+    "raid": true,
+    "foot": 0,
+    "h2": "도전",
+    "xp": {
+     "xpTop": 828,
+     "modalBottom": 758
+    }
+   }
+  },
+  {
+   "name": "challenge_no_overlap_with_xp_bar",
+   "pass": true,
+   "detail": {
+    "xpTop": 828,
+    "modalBottom": 758
+   }
+  },
+  {
+   "name": "challenge_rush_click_transitions",
+   "pass": true,
+   "detail": {
+    "modalOpen": false,
+    "toast": "마을의 리아에게 가보자",
+    "dlg": false
+   }
+  },
+  {
+   "name": "challenge_locked_state_disabled_buttons",
+   "pass": true,
+   "detail": {
+    "dis": 4,
+    "total": 6
+   }
+  },
+  {
+   "name": "party_open_full_state",
+   "pass": true,
+   "detail": {
+    "label": "파티 4/4",
+    "cards": 3,
+    "foot": 0,
+    "h2": "동료 · 파티"
+   }
+  },
+  {
+   "name": "party_aimode_toggle",
+   "pass": true,
+   "detail": {
+    "mode": "attack",
+    "pressed": "true",
+    "navy": true
+   }
+  },
+  {
+   "name": "party_enhance_popup_opens",
+   "pass": true,
+   "detail": {
+    "title": "리아 강화",
+    "step": "강화 단계+5 → +6",
+    "ok": true
+   }
+  },
+  {
+   "name": "party_enhance_confirm_applies",
+   "pass": true,
+   "detail": {
+    "before_gold": 58372,
+    "after": {
+     "gold": 54525,
+     "plus": 6,
+     "hp": 1152,
+     "maxHp": null,
+     "pop": false
+    }
+   }
+  },
+  {
+   "name": "party_deploy_toggle_off",
+   "pass": true,
+   "detail": {
+    "label": "파티 3/4",
+    "deployed": false
+   }
+  },
+  {
+   "name": "party_detail_popup",
+   "pass": true,
+   "detail": {
+    "title": "리아 · 힐러",
+    "text": "리아 · 힐러\n마을의 치유사. 아군 체력이 낮으면 회복한다\n\nHP 1,152/1,152 · 공격 140 · 방어 97 · 강화 비용 6,934 G"
+   }
+  },
+  {
+   "name": "party_detail_popup_escape_closes",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "party_unrecruited_shows_recruit",
+   "pass": true,
+   "detail": {
+    "recruitBtn": true,
+    "state": "리아 힐러 영입 가능"
+   }
+  },
+  {
+   "name": "party_recruit_popup",
+   "pass": true,
+   "detail": {
+    "title": "리아 영입",
+    "ok": true
+   }
+  },
+  {
+   "name": "party_recruit_confirm",
+   "pass": true,
+   "detail": {
+    "recruited": true,
+    "gold": 5000,
+    "pop": false
+   }
+  },
+  {
+   "name": "quest_open_sub_tab",
+   "pass": true,
+   "detail": {
+    "tabs": [
+     "메인",
+     "서브",
+     "탐험",
+     "일일"
+    ],
+    "selected": 1,
+    "cards": 10,
+    "goal": false,
+    "foot": [
+     "보상 일괄 받기",
+     "지도 보기"
+    ],
+    "att": true
+   }
+  },
+  {
+   "name": "quest_tab_main_shows_goal",
+   "pass": true,
+   "detail": {
+    "selected": 0,
+    "goal": true,
+    "goalText": "현재 목표　초원 몬스터 처치 0/30\n다음 지역 · 서리 설원",
+    "cards": 2
+   }
+  },
+  {
+   "name": "quest_ready_card_has_claim",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "quest_single_claim_applies",
+   "pass": true,
+   "detail": {
+    "before": 1619,
+    "after": {
+     "claimed": true,
+     "gold": 2119
+    }
+   }
+  },
+  {
+   "name": "quest_claim_all_applies",
+   "pass": true,
+   "detail": {
+    "before": 2119,
+    "after_gold": 3537,
+    "toast": "집중 대상: 월영 성주 셀린 (피해 +15%)",
+    "claimed_n": 3
+   }
+  },
+  {
+   "name": "quest_open_map_button",
+   "pass": true,
+   "detail": {
+    "open": true,
+    "cls": "modal open mapModal",
+    "h2": "지도"
+   }
+  },
+  {
+   "name": "attendance_popup_open",
+   "pass": true,
+   "detail": {
+    "title": "7일 출석",
+    "cells": 6,
+    "wide": 1,
+    "cur": "1,619\n232",
+    "btn": "Day 1 보상 받기",
+    "rule": "하루 빠져도 이어서 받아요 · 매일 00:00(KST) 초기화",
+    "overlay": true,
+    "menuPop": true
+   }
+  },
+  {
+   "name": "attendance_currency_matches_save",
+   "pass": true,
+   "detail": {
+    "cur": "1,619\n232",
+    "save": {
+     "g": "1,619",
+     "e": "232"
+    }
+   }
+  },
+  {
+   "name": "attendance_day1_claim",
+   "pass": true,
+   "detail": {
+    "before": {
+     "gold": 1619,
+     "ess": 232
+    },
+    "after": {
+     "day": 1,
+     "gold": 2119,
+     "ess": 252,
+     "btn": "",
+     "cd": "다음 출석까지 01:08:25",
+     "notice": "+500G · 정수 +20 · 체력 물약 ×3",
+     "claimedCells": 1
+    }
+   }
+  },
+  {
+   "name": "attendance_escape_closes",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "attendance_all_claimed_shows_countdown",
+   "pass": true,
+   "detail": {
+    "btn": false,
+    "cd": "다음 출석까지 01:08:24",
+    "top": true
+   }
+  },
+  {
+   "name": "settings_open",
+   "pass": true,
+   "detail": {
+    "rows": [
+     "소리:ON",
+     "자동사냥:ON",
+     "그래픽 품질:자동",
+     "화면 흔들림:ON"
+    ],
+    "links": [
+     "패치 내역 현재 r138",
+     "앱 설치",
+     "플레이 안내"
+    ],
+    "foot": [
+     "처음부터 초기화"
+    ],
+    "h2": "설정"
+   }
+  },
+  {
+   "name": "settings_fps_row_removed",
+   "pass": true,
+   "detail": {
+    "fpsToggle": false,
+    "fpsText": false,
+    "meter": true
+   }
+  },
+  {
+   "name": "settings_internal_perf_preserved",
+   "pass": true,
+   "detail": {
+    "on": "block",
+    "off": "none"
+   }
+  },
+  {
+   "name": "settings_sound_toggle",
+   "pass": true,
+   "detail": {
+    "sound": false,
+    "label": "OFF",
+    "aria": "소리: OFF"
+   }
+  },
+  {
+   "name": "settings_autohunt_toggle",
+   "pass": true,
+   "detail": {
+    "v": false,
+    "label": "OFF"
+   }
+  },
+  {
+   "name": "settings_quality_cycle",
+   "pass": true,
+   "detail": {
+    "q": "high",
+    "label": "높음"
+   }
+  },
+  {
+   "name": "settings_shake_toggle",
+   "pass": true,
+   "detail": false
+  },
+  {
+   "name": "settings_play_help_popup",
+   "pass": true,
+   "detail": {
+    "title": "플레이 안내",
+    "text": "조작\n이동 탭 · 키보드 WASD · 퀘스트 칩을 누르면 목표까지 자동으로 이동한다.\n자동사냥 · 방치 보상\n자동사냥 ON이면 게임을 종료해도 최대 12시간까지 오프라인 사냥을 정산한다. 방치 보상은 최대 36시간까지 쌓인다."
+   }
+  },
+  {
+   "name": "settings_patch_notes_opens",
+   "pass": true,
+   "detail": {
+    "open": true,
+    "h2": "패치 내역",
+    "cls": "modal open"
+   }
+  },
+  {
+   "name": "settings_reset_opens_confirm",
+   "pass": true,
+   "detail": {
+    "open": true,
+    "title": "처음부터 시작할까?",
+    "confirm": true,
+    "cancel": true
+   }
+  },
+  {
+   "name": "settings_reset_cancel_returns",
+   "pass": true,
+   "detail": {
+    "h2": "설정",
+    "resetBtn": true
+   }
+  },
+  {
+   "name": "no_webglcontextlost",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "zero_console_errors",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "console_errors": [],
+ "webglcontextlost": 0,
+ "step": "settings:reset",
+ "total": 38,
+ "passed": 38,
+ "failed": [],
+ "verdict": "PASS"
+}

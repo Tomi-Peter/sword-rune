@@ -1,0 +1,4175 @@
+{
+ "checks": {
+  "320x568": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true
+  },
+  "360x740": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true
+  },
+  "390x720": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true
+  },
+  "390x844": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true
+  },
+  "412x915": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true
+  },
+  "430x932": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true
+  },
+  "844x390": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true
+  },
+  "functional390": {
+   "potionUse": true,
+   "potionBuy": true,
+   "enhance": true,
+   "equip": true,
+   "decompose": true,
+   "autoCancel": true,
+   "autoApplied": true,
+   "bulkCancel": true,
+   "sortCycle": true
+  }
+ },
+ "allLocalPass": true,
+ "independentVerifier": "NOT_TESTED (보안 점검 차단, 우회 금지)",
+ "realDevice": "NOT_TESTED",
+ "realGameSave": "NOT_TESTED",
+ "results": {
+  "320x568": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     173
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 407,
+     "left": 24,
+     "width": 272,
+     "height": 59,
+     "bottom": 466,
+     "right": 296
+    },
+    "grid": {
+     "top": 222.34375,
+     "left": 24,
+     "width": 272,
+     "height": 184.65625,
+     "bottom": 407,
+     "right": 296
+    },
+    "gridScrollH": 967,
+    "gridClientH": 185,
+    "fullRows": 2,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 173.34375,
+      "left": 28,
+      "width": 182.109375,
+      "height": 44,
+      "bottom": 217.34375,
+      "right": 210.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 173.34375,
+      "left": 216.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 217.34375,
+      "right": 292,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 77,
+      "left": 246,
+      "width": 44,
+      "height": 44,
+      "bottom": 121,
+      "right": 290,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 414,
+      "left": 28,
+      "width": 84.65625,
+      "height": 44,
+      "bottom": 458,
+      "right": 112.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 414,
+      "left": 117.65625,
+      "width": 97.375,
+      "height": 44,
+      "bottom": 458,
+      "right": 215.03125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 414,
+      "left": 220.03125,
+      "width": 71.953125,
+      "height": 44,
+      "bottom": 458,
+      "right": 291.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     173
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 287.453125,
+     "left": 24,
+     "width": 272,
+     "height": 178.546875,
+     "bottom": 466,
+     "right": 296
+    },
+    "grid": {
+     "top": 222.34375,
+     "left": 24,
+     "width": 272,
+     "height": 65.109375,
+     "bottom": 287.453125,
+     "right": 296
+    },
+    "gridScrollH": 967,
+    "gridClientH": 65,
+    "fullRows": 0,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 173.34375,
+      "left": 28,
+      "width": 182.109375,
+      "height": 44,
+      "bottom": 217.34375,
+      "right": 210.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 173.34375,
+      "left": 216.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 217.34375,
+      "right": 292,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 77,
+      "left": 246,
+      "width": 44,
+      "height": 44,
+      "bottom": 121,
+      "right": 290,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 414,
+      "left": 28,
+      "width": 84.65625,
+      "height": 44,
+      "bottom": 458,
+      "right": 112.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 414,
+      "left": 117.65625,
+      "width": 97.375,
+      "height": 44,
+      "bottom": 458,
+      "right": 215.03125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 414,
+      "left": 220.03125,
+      "width": 71.953125,
+      "height": 44,
+      "bottom": 458,
+      "right": 291.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 364,
+      "left": 28,
+      "width": 81.921875,
+      "height": 44,
+      "bottom": 408,
+      "right": 109.921875,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 364,
+      "left": 114.921875,
+      "width": 90.140625,
+      "height": 44,
+      "bottom": 408,
+      "right": 205.0625,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 364,
+      "left": 210.0625,
+      "width": 81.9375,
+      "height": 44,
+      "bottom": 408,
+      "right": 292,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 294.453125,
+      "left": 248,
+      "width": 44,
+      "height": 44,
+      "bottom": 338.453125,
+      "right": 292,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     173
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 407,
+     "left": 24,
+     "width": 272,
+     "height": 59,
+     "bottom": 466,
+     "right": 296
+    },
+    "grid": {
+     "top": 222.34375,
+     "left": 24,
+     "width": 272,
+     "height": 184.65625,
+     "bottom": 407,
+     "right": 296
+    },
+    "gridScrollH": 967,
+    "gridClientH": 185,
+    "fullRows": 2,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 173.34375,
+      "left": 28,
+      "width": 182.109375,
+      "height": 44,
+      "bottom": 217.34375,
+      "right": 210.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 173.34375,
+      "left": 216.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 217.34375,
+      "right": 292,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 77,
+      "left": 246,
+      "width": 44,
+      "height": 44,
+      "bottom": 121,
+      "right": 290,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 414,
+      "left": 28,
+      "width": 84.65625,
+      "height": 44,
+      "bottom": 458,
+      "right": 112.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 414,
+      "left": 117.65625,
+      "width": 97.375,
+      "height": 44,
+      "bottom": 458,
+      "right": 215.03125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 414,
+      "left": 220.03125,
+      "width": 71.953125,
+      "height": 44,
+      "bottom": 458,
+      "right": 291.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     173
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 407,
+     "left": 24,
+     "width": 272,
+     "height": 59,
+     "bottom": 466,
+     "right": 296
+    },
+    "grid": {
+     "top": 222.34375,
+     "left": 24,
+     "width": 272,
+     "height": 184.65625,
+     "bottom": 407,
+     "right": 296
+    },
+    "gridScrollH": 967,
+    "gridClientH": 185,
+    "fullRows": 2,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 221.34375,
+     "left": 28,
+     "width": 240,
+     "height": 256.65625,
+     "bottom": 478,
+     "right": 268,
+     "scrollH": 360,
+     "clientH": 253,
+     "modalBottom": 480,
+     "viewportH": 568,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 173.34375,
+      "left": 28,
+      "width": 182.109375,
+      "height": 44,
+      "bottom": 217.34375,
+      "right": 210.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 173.34375,
+      "left": 216.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 217.34375,
+      "right": 292,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 77,
+      "left": 246,
+      "width": 44,
+      "height": 44,
+      "bottom": 121,
+      "right": 290,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 414,
+      "left": 28,
+      "width": 84.65625,
+      "height": 44,
+      "bottom": 458,
+      "right": 112.65625,
+      "hit": false,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 414,
+      "left": 117.65625,
+      "width": 97.375,
+      "height": 44,
+      "bottom": 458,
+      "right": 215.03125,
+      "hit": false,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 414,
+      "left": 220.03125,
+      "width": 71.953125,
+      "height": 44,
+      "bottom": 458,
+      "right": 291.984375,
+      "hit": false,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuScrollTop": 107,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "scrollMid": 291,
+   "scrollEnd": {
+    "top": 782,
+    "max": 782
+   },
+   "consoleErrors": []
+  },
+  "360x740": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     194
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 567,
+     "left": 30,
+     "width": 300,
+     "height": 65,
+     "bottom": 632,
+     "right": 330
+    },
+    "grid": {
+     "top": 244.671875,
+     "left": 30,
+     "width": 300,
+     "height": 322.328125,
+     "bottom": 567,
+     "right": 330
+    },
+    "gridScrollH": 1064,
+    "gridClientH": 322,
+    "fullRows": 4,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 193.671875,
+      "left": 34,
+      "width": 210.109375,
+      "height": 44,
+      "bottom": 237.671875,
+      "right": 244.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 193.671875,
+      "left": 250.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 237.671875,
+      "right": 326,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 280,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 324,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 576,
+      "left": 34,
+      "width": 94,
+      "height": 48,
+      "bottom": 624,
+      "right": 128,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 576,
+      "left": 133,
+      "width": 108.09375,
+      "height": 48,
+      "bottom": 624,
+      "right": 241.09375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 576,
+      "left": 246.09375,
+      "width": 79.90625,
+      "height": 48,
+      "bottom": 624,
+      "right": 326,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     194
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 443.5,
+     "left": 30,
+     "width": 300,
+     "height": 188.5,
+     "bottom": 632,
+     "right": 330
+    },
+    "grid": {
+     "top": 244.671875,
+     "left": 30,
+     "width": 300,
+     "height": 198.828125,
+     "bottom": 443.5,
+     "right": 330
+    },
+    "gridScrollH": 1064,
+    "gridClientH": 199,
+    "fullRows": 2,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 193.671875,
+      "left": 34,
+      "width": 210.109375,
+      "height": 44,
+      "bottom": 237.671875,
+      "right": 244.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 193.671875,
+      "left": 250.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 237.671875,
+      "right": 326,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 280,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 324,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 576,
+      "left": 34,
+      "width": 94,
+      "height": 48,
+      "bottom": 624,
+      "right": 128,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 576,
+      "left": 133,
+      "width": 108.09375,
+      "height": 48,
+      "bottom": 624,
+      "right": 241.09375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 576,
+      "left": 246.09375,
+      "width": 79.90625,
+      "height": 48,
+      "bottom": 624,
+      "right": 326,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 522,
+      "left": 34,
+      "width": 90.953125,
+      "height": 48,
+      "bottom": 570,
+      "right": 124.953125,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 522,
+      "left": 129.953125,
+      "width": 100.078125,
+      "height": 48,
+      "bottom": 570,
+      "right": 230.03125,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 522,
+      "left": 235.03125,
+      "width": 90.96875,
+      "height": 48,
+      "bottom": 570,
+      "right": 326,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 452.5,
+      "left": 282,
+      "width": 44,
+      "height": 44,
+      "bottom": 496.5,
+      "right": 326,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     194
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 567,
+     "left": 30,
+     "width": 300,
+     "height": 65,
+     "bottom": 632,
+     "right": 330
+    },
+    "grid": {
+     "top": 244.671875,
+     "left": 30,
+     "width": 300,
+     "height": 322.328125,
+     "bottom": 567,
+     "right": 330
+    },
+    "gridScrollH": 1064,
+    "gridClientH": 322,
+    "fullRows": 4,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 193.671875,
+      "left": 34,
+      "width": 210.109375,
+      "height": 44,
+      "bottom": 237.671875,
+      "right": 244.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 193.671875,
+      "left": 250.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 237.671875,
+      "right": 326,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 280,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 324,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 576,
+      "left": 34,
+      "width": 94,
+      "height": 48,
+      "bottom": 624,
+      "right": 128,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 576,
+      "left": 133,
+      "width": 108.09375,
+      "height": 48,
+      "bottom": 624,
+      "right": 241.09375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 576,
+      "left": 246.09375,
+      "width": 79.90625,
+      "height": 48,
+      "bottom": 624,
+      "right": 326,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     194
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 567,
+     "left": 30,
+     "width": 300,
+     "height": 65,
+     "bottom": 632,
+     "right": 330
+    },
+    "grid": {
+     "top": 244.671875,
+     "left": 30,
+     "width": 300,
+     "height": 322.328125,
+     "bottom": 567,
+     "right": 330
+    },
+    "gridScrollH": 1064,
+    "gridClientH": 322,
+    "fullRows": 4,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 241.671875,
+     "left": 34,
+     "width": 240,
+     "height": 364,
+     "bottom": 605.671875,
+     "right": 274,
+     "scrollH": 360,
+     "clientH": 360,
+     "modalBottom": 652,
+     "viewportH": 740,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 193.671875,
+      "left": 34,
+      "width": 210.109375,
+      "height": 44,
+      "bottom": 237.671875,
+      "right": 244.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 193.671875,
+      "left": 250.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 237.671875,
+      "right": 326,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 280,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 324,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 576,
+      "left": 34,
+      "width": 94,
+      "height": 48,
+      "bottom": 624,
+      "right": 128,
+      "hit": false,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 576,
+      "left": 133,
+      "width": 108.09375,
+      "height": 48,
+      "bottom": 624,
+      "right": 241.09375,
+      "hit": false,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 576,
+      "left": 246.09375,
+      "width": 79.90625,
+      "height": 48,
+      "bottom": 624,
+      "right": 326,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuScrollTop": 0,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "scrollMid": 567,
+   "scrollEnd": {
+    "top": 742,
+    "max": 742
+   },
+   "consoleErrors": []
+  },
+  "390x720": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     199
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 547,
+     "left": 30,
+     "width": 330,
+     "height": 65,
+     "bottom": 612,
+     "right": 360
+    },
+    "grid": {
+     "top": 249.671875,
+     "left": 30,
+     "width": 330,
+     "height": 297.328125,
+     "bottom": 547,
+     "right": 360
+    },
+    "gridScrollH": 1148,
+    "gridClientH": 297,
+    "fullRows": 3,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 34,
+      "width": 240.109375,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 274.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 280.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 310,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 354,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 556,
+      "left": 34,
+      "width": 104,
+      "height": 48,
+      "bottom": 604,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 556,
+      "left": 143,
+      "width": 119.59375,
+      "height": 48,
+      "bottom": 604,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 556,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 48,
+      "bottom": 604,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     199
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 435.5,
+     "left": 30,
+     "width": 330,
+     "height": 176.5,
+     "bottom": 612,
+     "right": 360
+    },
+    "grid": {
+     "top": 249.671875,
+     "left": 30,
+     "width": 330,
+     "height": 185.828125,
+     "bottom": 435.5,
+     "right": 360
+    },
+    "gridScrollH": 1148,
+    "gridClientH": 186,
+    "fullRows": 2,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 34,
+      "width": 240.109375,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 274.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 280.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 310,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 354,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 556,
+      "left": 34,
+      "width": 104,
+      "height": 48,
+      "bottom": 604,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 556,
+      "left": 143,
+      "width": 119.59375,
+      "height": 48,
+      "bottom": 604,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 556,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 48,
+      "bottom": 604,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 502,
+      "left": 34,
+      "width": 100.640625,
+      "height": 48,
+      "bottom": 550,
+      "right": 134.640625,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 502,
+      "left": 139.640625,
+      "width": 110.703125,
+      "height": 48,
+      "bottom": 550,
+      "right": 250.34375,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 502,
+      "left": 255.34375,
+      "width": 100.65625,
+      "height": 48,
+      "bottom": 550,
+      "right": 356,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 444.5,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 488.5,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     199
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 547,
+     "left": 30,
+     "width": 330,
+     "height": 65,
+     "bottom": 612,
+     "right": 360
+    },
+    "grid": {
+     "top": 249.671875,
+     "left": 30,
+     "width": 330,
+     "height": 297.328125,
+     "bottom": 547,
+     "right": 360
+    },
+    "gridScrollH": 1148,
+    "gridClientH": 297,
+    "fullRows": 3,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 34,
+      "width": 240.109375,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 274.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 280.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 310,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 354,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 556,
+      "left": 34,
+      "width": 104,
+      "height": 48,
+      "bottom": 604,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 556,
+      "left": 143,
+      "width": 119.59375,
+      "height": 48,
+      "bottom": 604,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 556,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 48,
+      "bottom": 604,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     199
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 547,
+     "left": 30,
+     "width": 330,
+     "height": 65,
+     "bottom": 612,
+     "right": 360
+    },
+    "grid": {
+     "top": 249.671875,
+     "left": 30,
+     "width": 330,
+     "height": 297.328125,
+     "bottom": 547,
+     "right": 360
+    },
+    "gridScrollH": 1148,
+    "gridClientH": 297,
+    "fullRows": 3,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 246.671875,
+     "left": 34,
+     "width": 240,
+     "height": 364,
+     "bottom": 610.671875,
+     "right": 274,
+     "scrollH": 360,
+     "clientH": 360,
+     "modalBottom": 632,
+     "viewportH": 720,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 34,
+      "width": 240.109375,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 274.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 280.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 310,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 354,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 556,
+      "left": 34,
+      "width": 104,
+      "height": 48,
+      "bottom": 604,
+      "right": 138,
+      "hit": false,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 556,
+      "left": 143,
+      "width": 119.59375,
+      "height": 48,
+      "bottom": 604,
+      "right": 262.59375,
+      "hit": false,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 556,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 48,
+      "bottom": 604,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuScrollTop": 0,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "scrollMid": 517,
+   "scrollEnd": {
+    "top": 851,
+    "max": 851
+   },
+   "consoleErrors": []
+  },
+  "390x844": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     199
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 671,
+     "left": 30,
+     "width": 330,
+     "height": 65,
+     "bottom": 736,
+     "right": 360
+    },
+    "grid": {
+     "top": 249.671875,
+     "left": 30,
+     "width": 330,
+     "height": 421.328125,
+     "bottom": 671,
+     "right": 360
+    },
+    "gridScrollH": 1148,
+    "gridClientH": 421,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 34,
+      "width": 240.109375,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 274.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 280.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 310,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 354,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 680,
+      "left": 34,
+      "width": 104,
+      "height": 48,
+      "bottom": 728,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 680,
+      "left": 143,
+      "width": 119.59375,
+      "height": 48,
+      "bottom": 728,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 680,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 48,
+      "bottom": 728,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     199
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 559.5,
+     "left": 30,
+     "width": 330,
+     "height": 176.5,
+     "bottom": 736,
+     "right": 360
+    },
+    "grid": {
+     "top": 249.671875,
+     "left": 30,
+     "width": 330,
+     "height": 309.828125,
+     "bottom": 559.5,
+     "right": 360
+    },
+    "gridScrollH": 1148,
+    "gridClientH": 310,
+    "fullRows": 3,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 34,
+      "width": 240.109375,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 274.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 280.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 310,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 354,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 680,
+      "left": 34,
+      "width": 104,
+      "height": 48,
+      "bottom": 728,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 680,
+      "left": 143,
+      "width": 119.59375,
+      "height": 48,
+      "bottom": 728,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 680,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 48,
+      "bottom": 728,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 626,
+      "left": 34,
+      "width": 100.640625,
+      "height": 48,
+      "bottom": 674,
+      "right": 134.640625,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 626,
+      "left": 139.640625,
+      "width": 110.703125,
+      "height": 48,
+      "bottom": 674,
+      "right": 250.34375,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 626,
+      "left": 255.34375,
+      "width": 100.65625,
+      "height": 48,
+      "bottom": 674,
+      "right": 356,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 568.5,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 612.5,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     199
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 671,
+     "left": 30,
+     "width": 330,
+     "height": 65,
+     "bottom": 736,
+     "right": 360
+    },
+    "grid": {
+     "top": 249.671875,
+     "left": 30,
+     "width": 330,
+     "height": 421.328125,
+     "bottom": 671,
+     "right": 360
+    },
+    "gridScrollH": 1148,
+    "gridClientH": 421,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 34,
+      "width": 240.109375,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 274.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 280.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 310,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 354,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 680,
+      "left": 34,
+      "width": 104,
+      "height": 48,
+      "bottom": 728,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 680,
+      "left": 143,
+      "width": 119.59375,
+      "height": 48,
+      "bottom": 728,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 680,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 48,
+      "bottom": 728,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     199
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 671,
+     "left": 30,
+     "width": 330,
+     "height": 65,
+     "bottom": 736,
+     "right": 360
+    },
+    "grid": {
+     "top": 249.671875,
+     "left": 30,
+     "width": 330,
+     "height": 421.328125,
+     "bottom": 671,
+     "right": 360
+    },
+    "gridScrollH": 1148,
+    "gridClientH": 421,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 246.671875,
+     "left": 34,
+     "width": 240,
+     "height": 364,
+     "bottom": 610.671875,
+     "right": 274,
+     "scrollH": 360,
+     "clientH": 360,
+     "modalBottom": 756,
+     "viewportH": 844,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 34,
+      "width": 240.109375,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 274.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 198.671875,
+      "left": 280.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 242.671875,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 310,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 354,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 680,
+      "left": 34,
+      "width": 104,
+      "height": 48,
+      "bottom": 728,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 680,
+      "left": 143,
+      "width": 119.59375,
+      "height": 48,
+      "bottom": 728,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 680,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 48,
+      "bottom": 728,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuScrollTop": 0,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "scrollMid": 727,
+   "scrollEnd": {
+    "top": 727,
+    "max": 727
+   },
+   "consoleErrors": []
+  },
+  "412x915": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     202
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 742,
+     "left": 30,
+     "width": 352,
+     "height": 65,
+     "bottom": 807,
+     "right": 382
+    },
+    "grid": {
+     "top": 253.34375,
+     "left": 30,
+     "width": 352,
+     "height": 488.65625,
+     "bottom": 742,
+     "right": 382
+    },
+    "gridScrollH": 1210,
+    "gridClientH": 489,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 202.34375,
+      "left": 34,
+      "width": 262.109375,
+      "height": 44,
+      "bottom": 246.34375,
+      "right": 296.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 202.34375,
+      "left": 302.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 246.34375,
+      "right": 378,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 332,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 376,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 751,
+      "left": 34,
+      "width": 111.328125,
+      "height": 48,
+      "bottom": 799,
+      "right": 145.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 751,
+      "left": 150.328125,
+      "width": 128.03125,
+      "height": 48,
+      "bottom": 799,
+      "right": 278.359375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 751,
+      "left": 283.359375,
+      "width": 94.640625,
+      "height": 48,
+      "bottom": 799,
+      "right": 378,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     202
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 630.5,
+     "left": 30,
+     "width": 352,
+     "height": 176.5,
+     "bottom": 807,
+     "right": 382
+    },
+    "grid": {
+     "top": 253.34375,
+     "left": 30,
+     "width": 352,
+     "height": 377.15625,
+     "bottom": 630.5,
+     "right": 382
+    },
+    "gridScrollH": 1210,
+    "gridClientH": 377,
+    "fullRows": 4,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 202.34375,
+      "left": 34,
+      "width": 262.109375,
+      "height": 44,
+      "bottom": 246.34375,
+      "right": 296.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 202.34375,
+      "left": 302.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 246.34375,
+      "right": 378,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 332,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 376,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 751,
+      "left": 34,
+      "width": 111.328125,
+      "height": 48,
+      "bottom": 799,
+      "right": 145.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 751,
+      "left": 150.328125,
+      "width": 128.03125,
+      "height": 48,
+      "bottom": 799,
+      "right": 278.359375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 751,
+      "left": 283.359375,
+      "width": 94.640625,
+      "height": 48,
+      "bottom": 799,
+      "right": 378,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 697,
+      "left": 34,
+      "width": 107.734375,
+      "height": 48,
+      "bottom": 745,
+      "right": 141.734375,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 697,
+      "left": 146.734375,
+      "width": 118.515625,
+      "height": 48,
+      "bottom": 745,
+      "right": 265.25,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 697,
+      "left": 270.25,
+      "width": 107.75,
+      "height": 48,
+      "bottom": 745,
+      "right": 378,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 639.5,
+      "left": 334,
+      "width": 44,
+      "height": 44,
+      "bottom": 683.5,
+      "right": 378,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     202
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 742,
+     "left": 30,
+     "width": 352,
+     "height": 65,
+     "bottom": 807,
+     "right": 382
+    },
+    "grid": {
+     "top": 253.34375,
+     "left": 30,
+     "width": 352,
+     "height": 488.65625,
+     "bottom": 742,
+     "right": 382
+    },
+    "gridScrollH": 1210,
+    "gridClientH": 489,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 202.34375,
+      "left": 34,
+      "width": 262.109375,
+      "height": 44,
+      "bottom": 246.34375,
+      "right": 296.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 202.34375,
+      "left": 302.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 246.34375,
+      "right": 378,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 332,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 376,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 751,
+      "left": 34,
+      "width": 111.328125,
+      "height": 48,
+      "bottom": 799,
+      "right": 145.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 751,
+      "left": 150.328125,
+      "width": 128.03125,
+      "height": 48,
+      "bottom": 799,
+      "right": 278.359375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 751,
+      "left": 283.359375,
+      "width": 94.640625,
+      "height": 48,
+      "bottom": 799,
+      "right": 378,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     202
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 742,
+     "left": 30,
+     "width": 352,
+     "height": 65,
+     "bottom": 807,
+     "right": 382
+    },
+    "grid": {
+     "top": 253.34375,
+     "left": 30,
+     "width": 352,
+     "height": 488.65625,
+     "bottom": 742,
+     "right": 382
+    },
+    "gridScrollH": 1210,
+    "gridClientH": 489,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 250.34375,
+     "left": 34,
+     "width": 240,
+     "height": 364,
+     "bottom": 614.34375,
+     "right": 274,
+     "scrollH": 360,
+     "clientH": 360,
+     "modalBottom": 827,
+     "viewportH": 915,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 202.34375,
+      "left": 34,
+      "width": 262.109375,
+      "height": 44,
+      "bottom": 246.34375,
+      "right": 296.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 202.34375,
+      "left": 302.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 246.34375,
+      "right": 378,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 332,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 376,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 751,
+      "left": 34,
+      "width": 111.328125,
+      "height": 48,
+      "bottom": 799,
+      "right": 145.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 751,
+      "left": 150.328125,
+      "width": 128.03125,
+      "height": 48,
+      "bottom": 799,
+      "right": 278.359375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 751,
+      "left": 283.359375,
+      "width": 94.640625,
+      "height": 48,
+      "bottom": 799,
+      "right": 378,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuScrollTop": 0,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "scrollMid": 721,
+   "scrollEnd": {
+    "top": 721,
+    "max": 721
+   },
+   "consoleErrors": []
+  },
+  "430x932": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     205
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 759,
+     "left": 30,
+     "width": 370,
+     "height": 65,
+     "bottom": 824,
+     "right": 400
+    },
+    "grid": {
+     "top": 256.34375,
+     "left": 30,
+     "width": 370,
+     "height": 502.65625,
+     "bottom": 759,
+     "right": 400
+    },
+    "gridScrollH": 1260,
+    "gridClientH": 503,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 205.34375,
+      "left": 34,
+      "width": 280.109375,
+      "height": 44,
+      "bottom": 249.34375,
+      "right": 314.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 205.34375,
+      "left": 320.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 249.34375,
+      "right": 396,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 350,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 394,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 768,
+      "left": 34,
+      "width": 117.328125,
+      "height": 48,
+      "bottom": 816,
+      "right": 151.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 768,
+      "left": 156.328125,
+      "width": 134.9375,
+      "height": 48,
+      "bottom": 816,
+      "right": 291.265625,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 768,
+      "left": 296.265625,
+      "width": 99.734375,
+      "height": 48,
+      "bottom": 816,
+      "right": 396,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     205
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 647.5,
+     "left": 30,
+     "width": 370,
+     "height": 176.5,
+     "bottom": 824,
+     "right": 400
+    },
+    "grid": {
+     "top": 256.34375,
+     "left": 30,
+     "width": 370,
+     "height": 391.15625,
+     "bottom": 647.5,
+     "right": 400
+    },
+    "gridScrollH": 1260,
+    "gridClientH": 391,
+    "fullRows": 4,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 205.34375,
+      "left": 34,
+      "width": 280.109375,
+      "height": 44,
+      "bottom": 249.34375,
+      "right": 314.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 205.34375,
+      "left": 320.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 249.34375,
+      "right": 396,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 350,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 394,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 768,
+      "left": 34,
+      "width": 117.328125,
+      "height": 48,
+      "bottom": 816,
+      "right": 151.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 768,
+      "left": 156.328125,
+      "width": 134.9375,
+      "height": 48,
+      "bottom": 816,
+      "right": 291.265625,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 768,
+      "left": 296.265625,
+      "width": 99.734375,
+      "height": 48,
+      "bottom": 816,
+      "right": 396,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 714,
+      "left": 34,
+      "width": 113.546875,
+      "height": 48,
+      "bottom": 762,
+      "right": 147.546875,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 714,
+      "left": 152.546875,
+      "width": 124.890625,
+      "height": 48,
+      "bottom": 762,
+      "right": 277.4375,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 714,
+      "left": 282.4375,
+      "width": 113.5625,
+      "height": 48,
+      "bottom": 762,
+      "right": 396,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 656.5,
+      "left": 352,
+      "width": 44,
+      "height": 44,
+      "bottom": 700.5,
+      "right": 396,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     205
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 759,
+     "left": 30,
+     "width": 370,
+     "height": 65,
+     "bottom": 824,
+     "right": 400
+    },
+    "grid": {
+     "top": 256.34375,
+     "left": 30,
+     "width": 370,
+     "height": 502.65625,
+     "bottom": 759,
+     "right": 400
+    },
+    "gridScrollH": 1260,
+    "gridClientH": 503,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 205.34375,
+      "left": 34,
+      "width": 280.109375,
+      "height": 44,
+      "bottom": 249.34375,
+      "right": 314.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 205.34375,
+      "left": 320.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 249.34375,
+      "right": 396,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 350,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 394,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 768,
+      "left": 34,
+      "width": 117.328125,
+      "height": 48,
+      "bottom": 816,
+      "right": 151.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 768,
+      "left": 156.328125,
+      "width": 134.9375,
+      "height": 48,
+      "bottom": 816,
+      "right": 291.265625,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 768,
+      "left": 296.265625,
+      "width": 99.734375,
+      "height": 48,
+      "bottom": 816,
+      "right": 396,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     205
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 759,
+     "left": 30,
+     "width": 370,
+     "height": 65,
+     "bottom": 824,
+     "right": 400
+    },
+    "grid": {
+     "top": 256.34375,
+     "left": 30,
+     "width": 370,
+     "height": 502.65625,
+     "bottom": 759,
+     "right": 400
+    },
+    "gridScrollH": 1260,
+    "gridClientH": 503,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 253.34375,
+     "left": 34,
+     "width": 240,
+     "height": 364,
+     "bottom": 617.34375,
+     "right": 274,
+     "scrollH": 360,
+     "clientH": 360,
+     "modalBottom": 844,
+     "viewportH": 932,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 205.34375,
+      "left": 34,
+      "width": 280.109375,
+      "height": 44,
+      "bottom": 249.34375,
+      "right": 314.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 205.34375,
+      "left": 320.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 249.34375,
+      "right": 396,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 86,
+      "left": 350,
+      "width": 44,
+      "height": 44,
+      "bottom": 130,
+      "right": 394,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 768,
+      "left": 34,
+      "width": 117.328125,
+      "height": 48,
+      "bottom": 816,
+      "right": 151.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 768,
+      "left": 156.328125,
+      "width": 134.9375,
+      "height": 48,
+      "bottom": 816,
+      "right": 291.265625,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 768,
+      "left": 296.265625,
+      "width": 99.734375,
+      "height": 48,
+      "bottom": 816,
+      "right": 396,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuScrollTop": 0,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "scrollMid": 757,
+   "scrollEnd": {
+    "top": 757,
+    "max": 757
+   },
+   "consoleErrors": []
+  },
+  "844x390": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     127
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 72,
+     "left": 476,
+     "width": 250,
+     "height": 216,
+     "bottom": 288,
+     "right": 726
+    },
+    "grid": {
+     "top": 176,
+     "left": 118,
+     "width": 350,
+     "height": 112,
+     "bottom": 288,
+     "right": 468
+    },
+    "gridScrollH": 1204,
+    "gridClientH": 112,
+    "fullRows": 1,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 127,
+      "left": 122,
+      "width": 260.109375,
+      "height": 44,
+      "bottom": 171,
+      "right": 382.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 127,
+      "left": 388.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 171,
+      "right": 464,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 24,
+      "left": 676,
+      "width": 44,
+      "height": 44,
+      "bottom": 68,
+      "right": 720,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 77,
+      "left": 482,
+      "width": 76.65625,
+      "height": 44,
+      "bottom": 121,
+      "right": 558.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 77,
+      "left": 563.65625,
+      "width": 88.171875,
+      "height": 44,
+      "bottom": 121,
+      "right": 651.828125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 77,
+      "left": 656.828125,
+      "width": 65.15625,
+      "height": 44,
+      "bottom": 121,
+      "right": 721.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     127
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 72,
+     "left": 476,
+     "width": 250,
+     "height": 216,
+     "bottom": 288,
+     "right": 726
+    },
+    "grid": {
+     "top": 176,
+     "left": 118,
+     "width": 350,
+     "height": 112,
+     "bottom": 288,
+     "right": 468
+    },
+    "gridScrollH": 1204,
+    "gridClientH": 112,
+    "fullRows": 1,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 127,
+      "left": 122,
+      "width": 260.109375,
+      "height": 44,
+      "bottom": 171,
+      "right": 382.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 127,
+      "left": 388.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 171,
+      "right": 464,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 24,
+      "left": 676,
+      "width": 44,
+      "height": 44,
+      "bottom": 68,
+      "right": 720,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 203.59375,
+      "left": 482,
+      "width": 76.65625,
+      "height": 44,
+      "bottom": 247.59375,
+      "right": 558.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 203.59375,
+      "left": 563.65625,
+      "width": 88.171875,
+      "height": 44,
+      "bottom": 247.59375,
+      "right": 651.828125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 203.59375,
+      "left": 656.828125,
+      "width": 65.15625,
+      "height": 44,
+      "bottom": 247.59375,
+      "right": 721.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 155.59375,
+      "left": 482,
+      "width": 74.1875,
+      "height": 44,
+      "bottom": 199.59375,
+      "right": 556.1875,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 155.59375,
+      "left": 561.1875,
+      "width": 81.609375,
+      "height": 44,
+      "bottom": 199.59375,
+      "right": 642.796875,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 155.59375,
+      "left": 647.796875,
+      "width": 74.203125,
+      "height": 44,
+      "bottom": 199.59375,
+      "right": 722,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 77,
+      "left": 678,
+      "width": 44,
+      "height": 44,
+      "bottom": 121,
+      "right": 722,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     127
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 72,
+     "left": 476,
+     "width": 250,
+     "height": 216,
+     "bottom": 288,
+     "right": 726
+    },
+    "grid": {
+     "top": 176,
+     "left": 118,
+     "width": 350,
+     "height": 112,
+     "bottom": 288,
+     "right": 468
+    },
+    "gridScrollH": 1204,
+    "gridClientH": 112,
+    "fullRows": 1,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 127,
+      "left": 122,
+      "width": 260.109375,
+      "height": 44,
+      "bottom": 171,
+      "right": 382.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 127,
+      "left": 388.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 171,
+      "right": 464,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 24,
+      "left": 676,
+      "width": 44,
+      "height": 44,
+      "bottom": 68,
+      "right": 720,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 77,
+      "left": 482,
+      "width": 76.65625,
+      "height": 44,
+      "bottom": 121,
+      "right": 558.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 77,
+      "left": 563.65625,
+      "width": 88.171875,
+      "height": 44,
+      "bottom": 121,
+      "right": 651.828125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 77,
+      "left": 656.828125,
+      "width": 65.15625,
+      "height": 44,
+      "bottom": 121,
+      "right": 721.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     127
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 72,
+     "left": 476,
+     "width": 250,
+     "height": 216,
+     "bottom": 288,
+     "right": 726
+    },
+    "grid": {
+     "top": 176,
+     "left": 118,
+     "width": 350,
+     "height": 112,
+     "bottom": 288,
+     "right": 468
+    },
+    "gridScrollH": 1204,
+    "gridClientH": 112,
+    "fullRows": 1,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 8,
+     "left": 122,
+     "width": 240,
+     "height": 115,
+     "bottom": 123,
+     "right": 362,
+     "scrollH": 360,
+     "clientH": 111,
+     "modalBottom": 302,
+     "viewportH": 390,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 127,
+      "left": 122,
+      "width": 260.109375,
+      "height": 44,
+      "bottom": 171,
+      "right": 382.109375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 127,
+      "left": 388.109375,
+      "width": 75.890625,
+      "height": 44,
+      "bottom": 171,
+      "right": 464,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 24,
+      "left": 676,
+      "width": 44,
+      "height": 44,
+      "bottom": 68,
+      "right": 720,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 77,
+      "left": 482,
+      "width": 76.65625,
+      "height": 44,
+      "bottom": 121,
+      "right": 558.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 77,
+      "left": 563.65625,
+      "width": 88.171875,
+      "height": 44,
+      "bottom": 121,
+      "right": 651.828125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 77,
+      "left": 656.828125,
+      "width": 65.15625,
+      "height": 44,
+      "bottom": 121,
+      "right": 721.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "navOn": "가방"
+   },
+   "menuScrollTop": 40,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "scrollMid": 146,
+   "scrollEnd": {
+    "top": 1092,
+    "max": 1092
+   },
+   "consoleErrors": []
+  },
+  "functional390": {
+   "potionBefore": {
+    "count": 12,
+    "gold": 6361474,
+    "hp": 82
+   },
+   "potionUse": {
+    "count": 11,
+    "hp": 100
+   },
+   "potionBuy": {
+    "count": 12,
+    "gold": 6361414
+   },
+   "enhance": {
+    "before": {
+     "uid": 1,
+     "plus": 7,
+     "gold": 6361414,
+     "essence": 39366,
+     "cost": {
+      "gold": 285,
+      "essence": 16
+     }
+    },
+    "plus": 8,
+    "gold": 6361129,
+    "essence": 39350
+   },
+   "equip": {
+    "equippedUid": 1,
+    "expected": 1,
+    "checks": 1
+   },
+   "decompose": {
+    "before": {
+     "uid": 0,
+     "yield": 72,
+     "items": 64,
+     "essence": 39350
+    },
+    "items": 63,
+    "essence": 39422,
+    "removed": true,
+    "selected": null
+   },
+   "autoPreview": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkPreview": true,
+   "bulkCancelNoChange": true,
+   "sortCycle": [
+    {
+     "sort": "power",
+     "label": "전투력순⇅"
+    },
+    {
+     "sort": "plus",
+     "label": "강화순⇅"
+    },
+    {
+     "sort": "grade",
+     "label": "등급순⇅"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,816 @@
+{
+ "viewports": {
+  "320x568": {
+   "before": {
+    "gold": 6361474,
+    "essence": 39366,
+    "items": 64,
+    "equipped": {
+     "weapon": 0,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 20,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 82,
+    "mp": 64
+   },
+   "cntText": "장비 64 · 물약 28",
+   "slotPlus": [
+    "+10",
+    "+9",
+    "+10",
+    "+8",
+    "+7",
+    "+10"
+   ],
+   "equipChecks": 6,
+   "scrollable": true,
+   "fixedStay": true,
+   "scrollPreservedOnSelect": true,
+   "potionDetailName": "체력 물약 ×12",
+   "potionNoDecompose": true,
+   "potionUse": {
+    "count": 11,
+    "expected": 11,
+    "hp": 100
+   },
+   "potionBuy": {
+    "count": 12,
+    "goldSpent": 60
+   },
+   "detailClosed": true,
+   "enhance": {
+    "plus": 8,
+    "expected": 8,
+    "goldSpent": 285,
+    "expectedGold": 285,
+    "essSpent": 16,
+    "expectedEss": 16
+   },
+   "equip": {
+    "equippedUid": 1,
+    "expected": 1,
+    "slotPlus": "+8",
+    "expectedPlus": "+8",
+    "checks": 1
+   },
+   "decompose": {
+    "items": 63,
+    "expected": 63,
+    "essGain": 72,
+    "expectedYield": 72,
+    "removed": true
+   },
+   "autoPreviewShown": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkPreviewShown": true,
+   "bulkCancelNoChange": true,
+   "modalClosed": true,
+   "modalReopened": true,
+   "scrollAfterReopen": 300,
+   "overflowX": 0,
+   "navSelected": "가방",
+   "minTouch": 44,
+   "brokenImages": 0,
+   "after": {
+    "gold": 6361129,
+    "essence": 39422,
+    "items": 63,
+    "equipped": {
+     "weapon": 25,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 45,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 100,
+    "mp": 64
+   },
+   "errors": []
+  },
+  "360x740": {
+   "before": {
+    "gold": 6361474,
+    "essence": 39366,
+    "items": 64,
+    "equipped": {
+     "weapon": 0,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 20,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 82,
+    "mp": 64
+   },
+   "cntText": "장비 64 · 물약 28",
+   "slotPlus": [
+    "+10",
+    "+9",
+    "+10",
+    "+8",
+    "+7",
+    "+10"
+   ],
+   "equipChecks": 6,
+   "scrollable": true,
+   "fixedStay": true,
+   "scrollPreservedOnSelect": true,
+   "potionDetailName": "체력 물약 ×12",
+   "potionNoDecompose": true,
+   "potionUse": {
+    "count": 11,
+    "expected": 11,
+    "hp": 100
+   },
+   "potionBuy": {
+    "count": 12,
+    "goldSpent": 60
+   },
+   "detailClosed": true,
+   "enhance": {
+    "plus": 8,
+    "expected": 8,
+    "goldSpent": 285,
+    "expectedGold": 285,
+    "essSpent": 16,
+    "expectedEss": 16
+   },
+   "equip": {
+    "equippedUid": 1,
+    "expected": 1,
+    "slotPlus": "+8",
+    "expectedPlus": "+8",
+    "checks": 1
+   },
+   "decompose": {
+    "items": 63,
+    "expected": 63,
+    "essGain": 72,
+    "expectedYield": 72,
+    "removed": true
+   },
+   "autoPreviewShown": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkPreviewShown": true,
+   "bulkCancelNoChange": true,
+   "modalClosed": true,
+   "modalReopened": true,
+   "scrollAfterReopen": 300,
+   "overflowX": 0,
+   "navSelected": "가방",
+   "minTouch": 44,
+   "brokenImages": 0,
+   "after": {
+    "gold": 6361129,
+    "essence": 39422,
+    "items": 63,
+    "equipped": {
+     "weapon": 25,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 45,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 100,
+    "mp": 64
+   },
+   "errors": []
+  },
+  "390x720": {
+   "before": {
+    "gold": 6361474,
+    "essence": 39366,
+    "items": 64,
+    "equipped": {
+     "weapon": 0,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 20,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 82,
+    "mp": 64
+   },
+   "cntText": "장비 64 · 물약 28",
+   "slotPlus": [
+    "+10",
+    "+9",
+    "+10",
+    "+8",
+    "+7",
+    "+10"
+   ],
+   "equipChecks": 6,
+   "scrollable": true,
+   "fixedStay": true,
+   "scrollPreservedOnSelect": true,
+   "potionDetailName": "체력 물약 ×12",
+   "potionNoDecompose": true,
+   "potionUse": {
+    "count": 11,
+    "expected": 11,
+    "hp": 100
+   },
+   "potionBuy": {
+    "count": 12,
+    "goldSpent": 60
+   },
+   "detailClosed": true,
+   "enhance": {
+    "plus": 8,
+    "expected": 8,
+    "goldSpent": 285,
+    "expectedGold": 285,
+    "essSpent": 16,
+    "expectedEss": 16
+   },
+   "equip": {
+    "equippedUid": 1,
+    "expected": 1,
+    "slotPlus": "+8",
+    "expectedPlus": "+8",
+    "checks": 1
+   },
+   "decompose": {
+    "items": 63,
+    "expected": 63,
+    "essGain": 72,
+    "expectedYield": 72,
+    "removed": true
+   },
+   "autoPreviewShown": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkPreviewShown": true,
+   "bulkCancelNoChange": true,
+   "modalClosed": true,
+   "modalReopened": true,
+   "scrollAfterReopen": 300,
+   "overflowX": 0,
+   "navSelected": "가방",
+   "minTouch": 44,
+   "brokenImages": 0,
+   "after": {
+    "gold": 6361129,
+    "essence": 39422,
+    "items": 63,
+    "equipped": {
+     "weapon": 25,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 45,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 100,
+    "mp": 64
+   },
+   "errors": []
+  },
+  "390x844": {
+   "before": {
+    "gold": 6361474,
+    "essence": 39366,
+    "items": 64,
+    "equipped": {
+     "weapon": 0,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 20,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 82,
+    "mp": 64
+   },
+   "cntText": "장비 64 · 물약 28",
+   "slotPlus": [
+    "+10",
+    "+9",
+    "+10",
+    "+8",
+    "+7",
+    "+10"
+   ],
+   "equipChecks": 6,
+   "scrollable": true,
+   "fixedStay": true,
+   "scrollPreservedOnSelect": true,
+   "potionDetailName": "체력 물약 ×12",
+   "potionNoDecompose": true,
+   "potionUse": {
+    "count": 11,
+    "expected": 11,
+    "hp": 100
+   },
+   "potionBuy": {
+    "count": 12,
+    "goldSpent": 60
+   },
+   "detailClosed": true,
+   "enhance": {
+    "plus": 8,
+    "expected": 8,
+    "goldSpent": 285,
+    "expectedGold": 285,
+    "essSpent": 16,
+    "expectedEss": 16
+   },
+   "equip": {
+    "equippedUid": 1,
+    "expected": 1,
+    "slotPlus": "+8",
+    "expectedPlus": "+8",
+    "checks": 1
+   },
+   "decompose": {
+    "items": 63,
+    "expected": 63,
+    "essGain": 72,
+    "expectedYield": 72,
+    "removed": true
+   },
+   "autoPreviewShown": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkPreviewShown": true,
+   "bulkCancelNoChange": true,
+   "modalClosed": true,
+   "modalReopened": true,
+   "scrollAfterReopen": 300,
+   "overflowX": 0,
+   "navSelected": "가방",
+   "minTouch": 44,
+   "brokenImages": 0,
+   "after": {
+    "gold": 6361129,
+    "essence": 39422,
+    "items": 63,
+    "equipped": {
+     "weapon": 25,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 45,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 100,
+    "mp": 64
+   },
+   "errors": []
+  },
+  "412x915": {
+   "before": {
+    "gold": 6361474,
+    "essence": 39366,
+    "items": 64,
+    "equipped": {
+     "weapon": 0,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 20,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 82,
+    "mp": 64
+   },
+   "cntText": "장비 64 · 물약 28",
+   "slotPlus": [
+    "+10",
+    "+9",
+    "+10",
+    "+8",
+    "+7",
+    "+10"
+   ],
+   "equipChecks": 6,
+   "scrollable": true,
+   "fixedStay": true,
+   "scrollPreservedOnSelect": true,
+   "potionDetailName": "체력 물약 ×12",
+   "potionNoDecompose": true,
+   "potionUse": {
+    "count": 11,
+    "expected": 11,
+    "hp": 100
+   },
+   "potionBuy": {
+    "count": 12,
+    "goldSpent": 60
+   },
+   "detailClosed": true,
+   "enhance": {
+    "plus": 8,
+    "expected": 8,
+    "goldSpent": 285,
+    "expectedGold": 285,
+    "essSpent": 16,
+    "expectedEss": 16
+   },
+   "equip": {
+    "equippedUid": 1,
+    "expected": 1,
+    "slotPlus": "+8",
+    "expectedPlus": "+8",
+    "checks": 1
+   },
+   "decompose": {
+    "items": 63,
+    "expected": 63,
+    "essGain": 72,
+    "expectedYield": 72,
+    "removed": true
+   },
+   "autoPreviewShown": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkPreviewShown": true,
+   "bulkCancelNoChange": true,
+   "modalClosed": true,
+   "modalReopened": true,
+   "scrollAfterReopen": 300,
+   "overflowX": 0,
+   "navSelected": "가방",
+   "minTouch": 44,
+   "brokenImages": 0,
+   "after": {
+    "gold": 6361129,
+    "essence": 39422,
+    "items": 63,
+    "equipped": {
+     "weapon": 25,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 45,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 100,
+    "mp": 64
+   },
+   "errors": []
+  },
+  "430x932": {
+   "before": {
+    "gold": 6361474,
+    "essence": 39366,
+    "items": 64,
+    "equipped": {
+     "weapon": 0,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 20,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 82,
+    "mp": 64
+   },
+   "cntText": "장비 64 · 물약 28",
+   "slotPlus": [
+    "+10",
+    "+9",
+    "+10",
+    "+8",
+    "+7",
+    "+10"
+   ],
+   "equipChecks": 6,
+   "scrollable": true,
+   "fixedStay": true,
+   "scrollPreservedOnSelect": true,
+   "potionDetailName": "체력 물약 ×12",
+   "potionNoDecompose": true,
+   "potionUse": {
+    "count": 11,
+    "expected": 11,
+    "hp": 100
+   },
+   "potionBuy": {
+    "count": 12,
+    "goldSpent": 60
+   },
+   "detailClosed": true,
+   "enhance": {
+    "plus": 8,
+    "expected": 8,
+    "goldSpent": 285,
+    "expectedGold": 285,
+    "essSpent": 16,
+    "expectedEss": 16
+   },
+   "equip": {
+    "equippedUid": 1,
+    "expected": 1,
+    "slotPlus": "+8",
+    "expectedPlus": "+8",
+    "checks": 1
+   },
+   "decompose": {
+    "items": 63,
+    "expected": 63,
+    "essGain": 72,
+    "expectedYield": 72,
+    "removed": true
+   },
+   "autoPreviewShown": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkPreviewShown": true,
+   "bulkCancelNoChange": true,
+   "modalClosed": true,
+   "modalReopened": true,
+   "scrollAfterReopen": 300,
+   "overflowX": 0,
+   "navSelected": "가방",
+   "minTouch": 44,
+   "brokenImages": 0,
+   "after": {
+    "gold": 6361129,
+    "essence": 39422,
+    "items": 63,
+    "equipped": {
+     "weapon": 25,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 45,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 100,
+    "mp": 64
+   },
+   "errors": []
+  },
+  "844x390": {
+   "before": {
+    "gold": 6361474,
+    "essence": 39366,
+    "items": 64,
+    "equipped": {
+     "weapon": 0,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 20,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 82,
+    "mp": 64
+   },
+   "cntText": "장비 64 · 물약 28",
+   "slotPlus": [
+    "+10",
+    "+9",
+    "+10",
+    "+8",
+    "+7",
+    "+10"
+   ],
+   "equipChecks": 6,
+   "scrollable": true,
+   "fixedStay": true,
+   "scrollPreservedOnSelect": true,
+   "potionDetailName": "체력 물약 ×12",
+   "potionNoDecompose": true,
+   "potionUse": {
+    "count": 11,
+    "expected": 11,
+    "hp": 100
+   },
+   "potionBuy": {
+    "count": 12,
+    "goldSpent": 60
+   },
+   "detailClosed": true,
+   "enhance": {
+    "plus": 8,
+    "expected": 8,
+    "goldSpent": 285,
+    "expectedGold": 285,
+    "essSpent": 16,
+    "expectedEss": 16
+   },
+   "equip": {
+    "equippedUid": 1,
+    "expected": 1,
+    "slotPlus": "+8",
+    "expectedPlus": "+8",
+    "checks": 1
+   },
+   "decompose": {
+    "items": 63,
+    "expected": 63,
+    "essGain": 72,
+    "expectedYield": 72,
+    "removed": true
+   },
+   "autoPreviewShown": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkPreviewShown": true,
+   "bulkCancelNoChange": true,
+   "modalClosed": true,
+   "modalReopened": true,
+   "scrollAfterReopen": 300,
+   "overflowX": 0,
+   "navSelected": "가방",
+   "minTouch": 44,
+   "brokenImages": 0,
+   "after": {
+    "gold": 6361129,
+    "essence": 39422,
+    "items": 63,
+    "equipped": {
+     "weapon": 25,
+     "helmet": 5,
+     "armor": 10,
+     "boots": 15,
+     "ring": 45,
+     "necklace": 22
+    },
+    "potions": [
+     12,
+     8,
+     5,
+     3
+    ],
+    "hp": 100,
+    "mp": 64
+   },
+   "errors": []
+  }
+ },
+ "errors": [],
+ "videoErrors": [],
+ "video": "/home/hatch/workspace/sword-rune/phase1/qa/bag-stable-prototype/bag-g1-prototype-390x844.webm",
+ "videoBytes": 2824973,
+ "checks": {
+  "320x568": {
+   "G1-01 cnt": true,
+   "G1-02 filter detail": true,
+   "G1-03 slot/check sync": true,
+   "G1-04 state transitions": true,
+   "G1-05 potion actions": true,
+   "G1-06 close/reopen": true,
+   "G1-08 touch>=44": true,
+   "scroll fixed": true,
+   "overflow/broken/errors": true
+  },
+  "360x740": {
+   "G1-01 cnt": true,
+   "G1-02 filter detail": true,
+   "G1-03 slot/check sync": true,
+   "G1-04 state transitions": true,
+   "G1-05 potion actions": true,
+   "G1-06 close/reopen": true,
+   "G1-08 touch>=44": true,
+   "scroll fixed": true,
+   "overflow/broken/errors": true
+  },
+  "390x720": {
+   "G1-01 cnt": true,
+   "G1-02 filter detail": true,
+   "G1-03 slot/check sync": true,
+   "G1-04 state transitions": true,
+   "G1-05 potion actions": true,
+   "G1-06 close/reopen": true,
+   "G1-08 touch>=44": true,
+   "scroll fixed": true,
+   "overflow/broken/errors": true
+  },
+  "390x844": {
+   "G1-01 cnt": true,
+   "G1-02 filter detail": true,
+   "G1-03 slot/check sync": true,
+   "G1-04 state transitions": true,
+   "G1-05 potion actions": true,
+   "G1-06 close/reopen": true,
+   "G1-08 touch>=44": true,
+   "scroll fixed": true,
+   "overflow/broken/errors": true
+  },
+  "412x915": {
+   "G1-01 cnt": true,
+   "G1-02 filter detail": true,
+   "G1-03 slot/check sync": true,
+   "G1-04 state transitions": true,
+   "G1-05 potion actions": true,
+   "G1-06 close/reopen": true,
+   "G1-08 touch>=44": true,
+   "scroll fixed": true,
+   "overflow/broken/errors": true
+  },
+  "430x932": {
+   "G1-01 cnt": true,
+   "G1-02 filter detail": true,
+   "G1-03 slot/check sync": true,
+   "G1-04 state transitions": true,
+   "G1-05 potion actions": true,
+   "G1-06 close/reopen": true,
+   "G1-08 touch>=44": true,
+   "scroll fixed": true,
+   "overflow/broken/errors": true
+  },
+  "844x390": {
+   "G1-01 cnt": true,
+   "G1-02 filter detail": true,
+   "G1-03 slot/check sync": true,
+   "G1-04 state transitions": true,
+   "G1-05 potion actions": true,
+   "G1-06 close/reopen": true,
+   "G1-08 touch>=44": true,
+   "scroll fixed": true,
+   "overflow/broken/errors": true
+  }
+ },
+ "verdict": "PASS"
+}

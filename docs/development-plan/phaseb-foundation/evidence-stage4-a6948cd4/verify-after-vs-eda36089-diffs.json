@@ -1,0 +1,169 @@
+{
+ "320x568": [
+  {
+   "path": ".jobs.jobsContent.sh",
+   "before": "179",
+   "after": "188"
+  },
+  {
+   "path": ".jobs.toast.b",
+   "before": "0",
+   "after": "198.8"
+  },
+  {
+   "path": ".jobs.toast.bottom",
+   "before": "auto",
+   "after": "369.219px"
+  },
+  {
+   "path": ".jobs.toast.display",
+   "before": "none",
+   "after": "block"
+  },
+  {
+   "path": ".jobs.toast.h",
+   "before": "0",
+   "after": "49.8"
+  },
+  {
+   "path": ".jobs.toast.left",
+   "before": "50%",
+   "after": "160px"
+  },
+  {
+   "path": ".jobs.toast.right",
+   "before": "auto",
+   "after": "0px"
+  },
+  {
+   "path": ".jobs.toast.visible",
+   "before": "False",
+   "after": "True"
+  },
+  {
+   "path": ".jobs.toast.w",
+   "before": "0",
+   "after": "160"
+  },
+  {
+   "path": ".jobs.toast.x",
+   "before": "0",
+   "after": "80"
+  },
+  {
+   "path": ".jobs.toast.y",
+   "before": "0",
+   "after": "149"
+  },
+  {
+   "path": ".jobs_lv50.jobsContent.sh",
+   "before": "179",
+   "after": "188"
+  }
+ ],
+ "360x674": [
+  {
+   "path": ".character.toast.b",
+   "before": "0",
+   "after": "198.8"
+  },
+  {
+   "path": ".character.toast.bottom",
+   "before": "auto",
+   "after": "475.219px"
+  },
+  {
+   "path": ".character.toast.display",
+   "before": "none",
+   "after": "block"
+  },
+  {
+   "path": ".character.toast.h",
+   "before": "0",
+   "after": "49.8"
+  },
+  {
+   "path": ".character.toast.left",
+   "before": "50%",
+   "after": "180px"
+  },
+  {
+   "path": ".character.toast.right",
+   "before": "auto",
+   "after": "0px"
+  },
+  {
+   "path": ".character.toast.visible",
+   "before": "False",
+   "after": "True"
+  },
+  {
+   "path": ".character.toast.w",
+   "before": "0",
+   "after": "180"
+  },
+  {
+   "path": ".character.toast.x",
+   "before": "0",
+   "after": "90"
+  },
+  {
+   "path": ".character.toast.y",
+   "before": "0",
+   "after": "149"
+  }
+ ],
+ "390x844": [],
+ "844x390": [
+  {
+   "path": ".character.toast.b",
+   "before": "181.9",
+   "after": "0"
+  },
+  {
+   "path": ".character.toast.bottom",
+   "before": "208.109px",
+   "after": "auto"
+  },
+  {
+   "path": ".character.toast.display",
+   "before": "block",
+   "after": "none"
+  },
+  {
+   "path": ".character.toast.h",
+   "before": "32.9",
+   "after": "0"
+  },
+  {
+   "path": ".character.toast.left",
+   "before": "422px",
+   "after": "50%"
+  },
+  {
+   "path": ".character.toast.right",
+   "before": "214px",
+   "after": "auto"
+  },
+  {
+   "path": ".character.toast.visible",
+   "before": "True",
+   "after": "False"
+  },
+  {
+   "path": ".character.toast.w",
+   "before": "208",
+   "after": "0"
+  },
+  {
+   "path": ".character.toast.x",
+   "before": "318",
+   "after": "0"
+  },
+  {
+   "path": ".character.toast.y",
+   "before": "149",
+   "after": "0"
+  }
+ ]
+}

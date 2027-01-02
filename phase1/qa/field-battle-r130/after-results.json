@@ -1,0 +1,589 @@
+{
+ "label": "after",
+ "fails": [],
+ "results": {
+  "320x568 R01 profile/currency overlap 0": {
+   "ok": true,
+   "detail": "profile={'x': 6, 'y': 6, 'w': 164, 'h': 54, 'right': 170, 'bottom': 60, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '토미 · 검사\\nLv.124\\n전투력 14,538'} gold={'x': 178.3125, 'y': 6, 'w': 135.6875, 'h': 35, 'right': 314, 'bottom': 41, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 255, 255)', 'text': '9,876,543\\n123,456'}"
+  },
+  "320x568 R09 toast/questChip overlap 0": {
+   "ok": true,
+   "detail": "toast={'x': 158.40625, 'y': 426.21875, 'w': 153.59375, 'h': 49.78125, 'right': 312, 'bottom': 476, 'display': 'block', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '승리! 골드 +12,340 · 경험치 +15,750'} chip={'x': 8, 'y': 411.25, 'w': 147.1875, 'h': 64.75, 'right': 155.1875, 'bottom': 476, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '황혼 폐허를 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자'}"
+  },
+  "320x568 overflow 0": {
+   "ok": true,
+   "detail": "0"
+  },
+  "320x568 R02/R04 foe0 spawn sync": {
+   "ok": true,
+   "detail": "dy=-42 spriteA=0.04 nameA=0 shadowA=0"
+  },
+  "320x568 R02/R04 foe1 spawn sync": {
+   "ok": true,
+   "detail": "dy=-42 spriteA=0.04 nameA=0 shadowA=0"
+  },
+  "320x568 R03 nameplate overlap 0": {
+   "ok": true,
+   "detail": "worst=0 boxes=[{'x': 622.5236836769199, 'y': 12147.417069308656, 'w': 135, 'h': 25, 'right': 757.5236836769199, 'bottom': 12172.417069308656, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 802.4763163230801, 'y': 12147.417069308656, 'w': 135, 'h': 25, 'right': 937.4763163230801, 'bottom': 12172.417069308656, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 685, 'y': 12272, 'w': 30, 'h': 21, 'right': 715, 'bottom': 12293, 'text': '리아', 'alpha': 1, 'visible': True}, {'x': 845, 'y': 12272, 'w': 30, 'h': 21, 'right': 875, 'bottom': 12293, 'text': '카이', 'alpha': 1, 'visible': True}, {'x': 765, 'y': 12338, 'w': 30, 'h': 21, 'right': 795, 'bottom': 12359, 'text': '솜이', 'alpha': 1, 'visible': True}]"
+  },
+  "320x568 R08 battle nameplates inside view": {
+   "ok": true,
+   "detail": "view={'x': 581, 'y': 11904, 'w': 398, 'h': 706, 'right': 979, 'bottom': 12610} clipped=[]"
+  },
+  "320x568 R06 poi shadows hidden in battle": {
+   "ok": true,
+   "detail": "0"
+  },
+  "320x568 R10 disabled skills exist (mp=0)": {
+   "ok": true,
+   "detail": "[{'id': 'skill-basic', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': None, 'text': '기본공격'}, {'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}, {'id': 'potionBtn', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': 'rgb(36, 91, 143)', 'text': '물약\\n3개'}]"
+  },
+  "320x568 R10 disabled opacity>=0.85": {
+   "ok": true,
+   "detail": "[{'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}]"
+  },
+  "320x568 console errors 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "320x568 request failures 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "360x740 R01 profile/currency overlap 0": {
+   "ok": true,
+   "detail": "profile={'x': 6, 'y': 6, 'w': 188, 'h': 54, 'right': 194, 'bottom': 60, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '토미 · 검사\\nLv.124\\n전투력 14,538'} gold={'x': 201.25, 'y': 6, 'w': 152.75, 'h': 37, 'right': 354, 'bottom': 43, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 255, 255)', 'text': '9,876,543\\n123,456'}"
+  },
+  "360x740 R09 toast/questChip overlap 0": {
+   "ok": true,
+   "detail": "toast={'x': 179.203125, 'y': 598.21875, 'w': 172.796875, 'h': 49.78125, 'right': 352, 'bottom': 648, 'display': 'block', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '승리! 골드 +12,340 · 경험치 +15,750'} chip={'x': 8, 'y': 583.25, 'w': 165.59375, 'h': 64.75, 'right': 173.59375, 'bottom': 648, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '황혼 폐허를 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자'}"
+  },
+  "360x740 overflow 0": {
+   "ok": true,
+   "detail": "0"
+  },
+  "360x740 R02/R04 foe0 spawn sync": {
+   "ok": true,
+   "detail": "dy=-38 spriteA=0.14 nameA=0 shadowA=0"
+  },
+  "360x740 R02/R04 foe1 spawn sync": {
+   "ok": true,
+   "detail": "dy=-38 spriteA=0.14 nameA=0 shadowA=0"
+  },
+  "360x740 R03 nameplate overlap 0": {
+   "ok": true,
+   "detail": "worst=0 boxes=[{'x': 622.5236836769199, 'y': 12147.417069308656, 'w': 135, 'h': 25, 'right': 757.5236836769199, 'bottom': 12172.417069308656, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 802.4763163230801, 'y': 12147.417069308656, 'w': 135, 'h': 25, 'right': 937.4763163230801, 'bottom': 12172.417069308656, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 685, 'y': 12272, 'w': 30, 'h': 21, 'right': 715, 'bottom': 12293, 'text': '리아', 'alpha': 1, 'visible': True}, {'x': 845, 'y': 12272, 'w': 30, 'h': 21, 'right': 875, 'bottom': 12293, 'text': '카이', 'alpha': 1, 'visible': True}, {'x': 765, 'y': 12338, 'w': 30, 'h': 21, 'right': 795, 'bottom': 12359, 'text': '솜이', 'alpha': 1, 'visible': True}]"
+  },
+  "360x740 R08 battle nameplates inside view": {
+   "ok": true,
+   "detail": "view={'x': 582, 'y': 11850, 'w': 396, 'h': 815, 'right': 978, 'bottom': 12665} clipped=[]"
+  },
+  "360x740 R06 poi shadows hidden in battle": {
+   "ok": true,
+   "detail": "0"
+  },
+  "360x740 R10 disabled skills exist (mp=0)": {
+   "ok": true,
+   "detail": "[{'id': 'skill-basic', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': None, 'text': '기본공격'}, {'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}, {'id': 'potionBtn', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': 'rgb(36, 91, 143)', 'text': '물약\\n3개'}]"
+  },
+  "360x740 R10 disabled opacity>=0.85": {
+   "ok": true,
+   "detail": "[{'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}]"
+  },
+  "360x740 console errors 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "360x740 request failures 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "390x720 R01 profile/currency overlap 0": {
+   "ok": true,
+   "detail": "profile={'x': 6, 'y': 6, 'w': 198, 'h': 58, 'right': 204, 'bottom': 64, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '토미 · 검사\\nLv.124\\n전투력 14,538'} gold={'x': 216.203125, 'y': 6, 'w': 167.796875, 'h': 40, 'right': 384, 'bottom': 46, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 255, 255)', 'text': '9,876,543\\n123,456'}"
+  },
+  "390x720 R09 toast/questChip overlap 0": {
+   "ok": true,
+   "detail": "toast={'x': 194.8125, 'y': 578.21875, 'w': 187.1875, 'h': 49.78125, 'right': 382, 'bottom': 628, 'display': 'block', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '승리! 골드 +12,340 · 경험치 +15,750'} chip={'x': 8, 'y': 563.25, 'w': 179.390625, 'h': 64.75, 'right': 187.390625, 'bottom': 628, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '황혼 폐허를 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자'}"
+  },
+  "390x720 overflow 0": {
+   "ok": true,
+   "detail": "0"
+  },
+  "390x720 R02/R04 foe0 spawn sync": {
+   "ok": true,
+   "detail": "dy=-42 spriteA=0.06 nameA=0 shadowA=0"
+  },
+  "390x720 R02/R04 foe1 spawn sync": {
+   "ok": true,
+   "detail": "dy=-42 spriteA=0.06 nameA=0 shadowA=0"
+  },
+  "390x720 R03 nameplate overlap 0": {
+   "ok": true,
+   "detail": "worst=0 boxes=[{'x': 622.5236836769199, 'y': 12147.417069308656, 'w': 135, 'h': 25, 'right': 757.5236836769199, 'bottom': 12172.417069308656, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 802.4763163230801, 'y': 12147.417069308656, 'w': 135, 'h': 25, 'right': 937.4763163230801, 'bottom': 12172.417069308656, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 685, 'y': 12272, 'w': 30, 'h': 21, 'right': 715, 'bottom': 12293, 'text': '리아', 'alpha': 1, 'visible': True}, {'x': 845, 'y': 12272, 'w': 30, 'h': 21, 'right': 875, 'bottom': 12293, 'text': '카이', 'alpha': 1, 'visible': True}, {'x': 765, 'y': 12338, 'w': 30, 'h': 21, 'right': 795, 'bottom': 12359, 'text': '솜이', 'alpha': 1, 'visible': True}]"
+  },
+  "390x720 R08 battle nameplates inside view": {
+   "ok": true,
+   "detail": "view={'x': 582, 'y': 11891, 'w': 397, 'h': 732, 'right': 979, 'bottom': 12623} clipped=[]"
+  },
+  "390x720 R06 poi shadows hidden in battle": {
+   "ok": true,
+   "detail": "0"
+  },
+  "390x720 R10 disabled skills exist (mp=0)": {
+   "ok": true,
+   "detail": "[{'id': 'skill-basic', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': None, 'text': '기본공격'}, {'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}, {'id': 'potionBtn', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': 'rgb(36, 91, 143)', 'text': '물약\\n3개'}]"
+  },
+  "390x720 R10 disabled opacity>=0.85": {
+   "ok": true,
+   "detail": "[{'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}]"
+  },
+  "390x720 console errors 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "390x720 request failures 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "390x844 R01 profile/currency overlap 0": {
+   "ok": true,
+   "detail": "profile={'x': 6, 'y': 6, 'w': 198, 'h': 58, 'right': 204, 'bottom': 64, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '토미 · 검사\\nLv.124\\n전투력 14,538'} gold={'x': 216.203125, 'y': 6, 'w': 167.796875, 'h': 40, 'right': 384, 'bottom': 46, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 255, 255)', 'text': '9,876,543\\n123,456'}"
+  },
+  "390x844 R09 toast/questChip overlap 0": {
+   "ok": true,
+   "detail": "toast={'x': 194.8125, 'y': 702.21875, 'w': 187.1875, 'h': 49.78125, 'right': 382, 'bottom': 752, 'display': 'block', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '승리! 골드 +12,340 · 경험치 +15,750'} chip={'x': 8, 'y': 687.25, 'w': 179.390625, 'h': 64.75, 'right': 187.390625, 'bottom': 752, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '황혼 폐허를 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자'}"
+  },
+  "390x844 overflow 0": {
+   "ok": true,
+   "detail": "0"
+  },
+  "390x844 R02/R04 foe0 spawn sync": {
+   "ok": true,
+   "detail": "dy=-42 spriteA=0.05 nameA=0 shadowA=0"
+  },
+  "390x844 R02/R04 foe1 spawn sync": {
+   "ok": true,
+   "detail": "dy=-42 spriteA=0.05 nameA=0 shadowA=0"
+  },
+  "390x844 R03 nameplate overlap 0": {
+   "ok": true,
+   "detail": "worst=0 boxes=[{'x': 622.5236836769199, 'y': 12147.417069308656, 'w': 135, 'h': 25, 'right': 757.5236836769199, 'bottom': 12172.417069308656, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 802.4763163230801, 'y': 12147.417069308656, 'w': 135, 'h': 25, 'right': 937.4763163230801, 'bottom': 12172.417069308656, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 685, 'y': 12272, 'w': 30, 'h': 21, 'right': 715, 'bottom': 12293, 'text': '리아', 'alpha': 1, 'visible': True}, {'x': 845, 'y': 12272, 'w': 30, 'h': 21, 'right': 875, 'bottom': 12293, 'text': '카이', 'alpha': 1, 'visible': True}, {'x': 765, 'y': 12338, 'w': 30, 'h': 21, 'right': 795, 'bottom': 12359, 'text': '솜이', 'alpha': 1, 'visible': True}]"
+  },
+  "390x844 R08 battle nameplates inside view": {
+   "ok": true,
+   "detail": "view={'x': 581, 'y': 11827, 'w': 398, 'h': 861, 'right': 979, 'bottom': 12688} clipped=[]"
+  },
+  "390x844 R06 poi shadows hidden in battle": {
+   "ok": true,
+   "detail": "0"
+  },
+  "390x844 R10 disabled skills exist (mp=0)": {
+   "ok": true,
+   "detail": "[{'id': 'skill-basic', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': None, 'text': '기본공격'}, {'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}, {'id': 'potionBtn', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': 'rgb(36, 91, 143)', 'text': '물약\\n3개'}]"
+  },
+  "390x844 R10 disabled opacity>=0.85": {
+   "ok": true,
+   "detail": "[{'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}]"
+  },
+  "390x844 R05 damage overlap 0": {
+   "ok": true,
+   "detail": "worst=0 [{'text': '12345', 'x': 641.7425793384003, 'y': 12015.802665209063, 'w': 96.56220867703917, 'h': 41.22880819918464, 'right': 738.3047880154395, 'bottom': 12057.031473408248}, {'text': '치명타!', 'x': 664.5236836769199, 'y': 11984.914630284266, 'w': 51, 'h': 21, 'right': 715.5236836769199, 'bottom': 12005.914630284266}, {'text': '가시 -321', 'x': 644.4385493006695, 'y': 12095.038823350409, 'w': 91.17026875250065, 'h': 26.75649191649427, 'right': 735.6088180531701, 'bottom': 12121.795315266903}, {'text': '9876', 'x': 780.2581729425175, 'y': 11993.038823350409, 'w': 51.53102146880474, 'h': 26.75649191649427, 'right': 831.7891944113222, 'bottom': 12019.795315266903}, {'text': '5432', 'x': 740.9411290744561, 'y': 12114.385595900407, 'w': 78.11774185108789, 'h': 41.22880819918464, 'right': 819.0588709255439, 'bottom': 12155.614404099591}, {'text': '치명타!', 'x': 754.5, 'y': 12083.49756097561, 'w': 51, 'h': 21, 'right': 805.5, 'bottom': 12104.49756097561}, {'text': '보호막 -777', 'x': 795.0005443938719, 'y': 12025.621754041753, 'w': 109.9989112122563, 'h': 26.75649191649427, 'right': 904.9994556061282, 'bottom': 12052.378245958247}, {'text': '독 -111 (2중첩)', 'x': 710.1358266624859, 'y': 12193.621754041753, 'w': 139.7283466750282, 'h': 26.75649191649427, 'right': 849.8641733375141, 'bottom': 12220.378245958247}]"
+  },
+  "390x844 R08 edge battle nameplates inside view": {
+   "ok": true,
+   "detail": "view={'x': 0, 'y': 11700, 'w': 390, 'h': 844, 'right': 390, 'bottom': 12544} clipped=[] foes=[{'name': '해구 인도자', 'dead': False, 'homeX': 78, 'homeY': 11788, 'spriteX': 78, 'spriteY': 11788, 'spriteAlpha': 1, 'spriteVisible': True, 'nameBox': {'x': 16.5, 'y': 11760, 'w': 123, 'h': 25, 'right': 139.5, 'bottom': 11785, 'text': '해구 인도자 Lv.124', 'alpha': 1, 'visible': True}, 'shadowAlpha': 1, 'shadowX': 78, 'shadowY': 11790, 'barAlpha': 1}, {'name': '해구 인도자', 'dead': False, 'homeX': 138, 'homeY': 11815, 'spriteX': 138, 'spriteY': 11815, 'spriteAlpha': 1, 'spriteVisible': True, 'nameBox': {'x': 76.5, 'y': 11915, 'w': 123, 'h': 25, 'right': 199.5, 'bottom': 11940, 'text': '해구 인도자 Lv.124', 'alpha': 1, 'visible': True}, 'shadowAlpha': 1, 'shadowX': 138, 'shadowY': 11817, 'barAlpha': 1}, {'name': '해구 인도자', 'dead': False, 'homeX': 194.61936395716648, 'homeY': 11834.855669847324, 'spriteX': 194.61936395716648, 'spriteY': 11834.855669847324, 'spriteAlpha': 1, 'spriteVisible': True, 'nameBox': {'x': 133.11936395716648, 'y': 11840.855669847324, 'w': 122.99999999999997, 'h': 25, 'right': 256.11936395716646, 'bottom': 11865.855669847324, 'text': '해구 인도자 Lv.124', 'alpha': 1, 'visible': True}, 'shadowAlpha': 1, 'shadowX': 194.61936395716648, 'shadowY': 11836.855669847324, 'barAlpha': 1}]"
+  },
+  "390x844 R03 edge 3-foe nameplate overlap 0": {
+   "ok": true,
+   "detail": "worst=0 [{'x': 16.5, 'y': 11760, 'w': 123, 'h': 25, 'right': 139.5, 'bottom': 11785, 'text': '해구 인도자 Lv.124', 'alpha': 1, 'visible': True}, {'x': 76.5, 'y': 11915, 'w': 123, 'h': 25, 'right': 199.5, 'bottom': 11940, 'text': '해구 인도자 Lv.124', 'alpha': 1, 'visible': True}, {'x': 133.11936395716648, 'y': 11840.855669847324, 'w': 122.99999999999997, 'h': 25, 'right': 256.11936395716646, 'bottom': 11865.855669847324, 'text': '해구 인도자 Lv.124', 'alpha': 1, 'visible': True}, {'x': 49, 'y': 11882, 'w': 30, 'h': 21, 'right': 79, 'bottom': 11903, 'text': '리아', 'alpha': 1, 'visible': True}, {'x': 135, 'y': 11882, 'w': 30, 'h': 21, 'right': 165, 'bottom': 11903, 'text': '카이', 'alpha': 1, 'visible': True}, {'x': 55, 'y': 11948, 'w': 30, 'h': 21, 'right': 85, 'bottom': 11969, 'text': '솜이', 'alpha': 1, 'visible': True}]"
+  },
+  "390x844 R08 edge foes inside region y": {
+   "ok": true,
+   "detail": "[11788, 11815, 11834.855669847324]"
+  },
+  "390x844 R06 repeat battle no residual foe shadows": {
+   "ok": true,
+   "detail": "{'counts': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'foes': 0, 'allies': 0, 'poiShadowsVisible': 129}"
+  },
+  "regions": [
+   {
+    "id": "meadow",
+    "region": "meadow",
+    "key": "world-b-bg-meadow",
+    "tex": [
+     1024,
+     1536
+    ],
+    "disp": [
+     1560,
+     2340
+    ],
+    "texRatio": 0.667,
+    "dispRatio": 0.667,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "forest",
+    "region": "forest",
+    "key": "world-b-bg-forest",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "desert",
+    "region": "desert",
+    "key": "world-b-bg-desert",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "snow",
+    "region": "snow",
+    "key": "world-b-bg-snow",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "dungeon",
+    "region": "dungeon",
+    "key": "world-b-bg-dungeon",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "canyon",
+    "region": "canyon",
+    "key": "world-b-bg-canyon",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "ruins",
+    "region": "ruins",
+    "key": "world-b-bg-ruins",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "plateau",
+    "region": "plateau",
+    "key": "world-b-bg-plateau",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "citadel",
+    "region": "citadel",
+    "key": "world-b-bg-citadel",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "trench",
+    "region": "trench",
+    "key": "world-b-bg-trench",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "forge",
+    "region": "forge",
+    "key": "world-b-bg-forge",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "storm",
+    "region": "storm",
+    "key": "world-b-bg-storm",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   },
+   {
+    "id": "temple",
+    "region": "temple",
+    "key": "world-b-bg-temple",
+    "tex": [
+     1024,
+     768
+    ],
+    "disp": [
+     1560,
+     1170
+    ],
+    "texRatio": 1.333,
+    "dispRatio": 1.333,
+    "scaleX": 1.523,
+    "scaleY": 1.523
+   }
+  ],
+  "R07 bg meadow uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'meadow', 'region': 'meadow', 'key': 'world-b-bg-meadow', 'tex': [1024, 1536], 'disp': [1560, 2340], 'texRatio': 0.667, 'dispRatio': 0.667, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg forest uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'forest', 'region': 'forest', 'key': 'world-b-bg-forest', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg desert uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'desert', 'region': 'desert', 'key': 'world-b-bg-desert', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg snow uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'snow', 'region': 'snow', 'key': 'world-b-bg-snow', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg dungeon uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'dungeon', 'region': 'dungeon', 'key': 'world-b-bg-dungeon', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg canyon uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'canyon', 'region': 'canyon', 'key': 'world-b-bg-canyon', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg ruins uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'ruins', 'region': 'ruins', 'key': 'world-b-bg-ruins', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg plateau uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'plateau', 'region': 'plateau', 'key': 'world-b-bg-plateau', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg citadel uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'citadel', 'region': 'citadel', 'key': 'world-b-bg-citadel', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg trench uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'trench', 'region': 'trench', 'key': 'world-b-bg-trench', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg forge uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'forge', 'region': 'forge', 'key': 'world-b-bg-forge', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg storm uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'storm', 'region': 'storm', 'key': 'world-b-bg-storm', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "R07 bg temple uniform scale": {
+   "ok": true,
+   "detail": "{'id': 'temple', 'region': 'temple', 'key': 'world-b-bg-temple', 'tex': [1024, 768], 'disp': [1560, 1170], 'texRatio': 1.333, 'dispRatio': 1.333, 'scaleX': 1.523, 'scaleY': 1.523}"
+  },
+  "390x844 console errors 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "390x844 request failures 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "430x932 R01 profile/currency overlap 0": {
+   "ok": true,
+   "detail": "profile={'x': 6, 'y': 6, 'w': 236, 'h': 58, 'right': 242, 'bottom': 64, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '토미 · 검사\\nLv.124\\n전투력 14,538'} gold={'x': 256.203125, 'y': 6, 'w': 167.796875, 'h': 40, 'right': 424, 'bottom': 46, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 255, 255)', 'text': '9,876,543\\n123,456'}"
+  },
+  "430x932 R09 toast/questChip overlap 0": {
+   "ok": true,
+   "detail": "toast={'x': 215.609375, 'y': 790.21875, 'w': 206.390625, 'h': 49.78125, 'right': 422, 'bottom': 840, 'display': 'block', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '승리! 골드 +12,340 · 경험치 +15,750'} chip={'x': 8, 'y': 775.25, 'w': 197.796875, 'h': 64.75, 'right': 205.796875, 'bottom': 840, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '황혼 폐허를 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자'}"
+  },
+  "430x932 overflow 0": {
+   "ok": true,
+   "detail": "0"
+  },
+  "430x932 R02/R04 foe0 spawn sync": {
+   "ok": true,
+   "detail": "dy=-42 spriteA=0.04 nameA=0 shadowA=0"
+  },
+  "430x932 R02/R04 foe1 spawn sync": {
+   "ok": true,
+   "detail": "dy=-42 spriteA=0.04 nameA=0 shadowA=0"
+  },
+  "430x932 R03 nameplate overlap 0": {
+   "ok": true,
+   "detail": "worst=0 boxes=[{'x': 622.5236836769199, 'y': 12147.417069308656, 'w': 135, 'h': 25, 'right': 757.5236836769199, 'bottom': 12172.417069308656, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 802.4763163230801, 'y': 12147.417069308656, 'w': 135, 'h': 25, 'right': 937.4763163230801, 'bottom': 12172.417069308656, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 685, 'y': 12272, 'w': 30, 'h': 21, 'right': 715, 'bottom': 12293, 'text': '리아', 'alpha': 1, 'visible': True}, {'x': 845, 'y': 12272, 'w': 30, 'h': 21, 'right': 875, 'bottom': 12293, 'text': '카이', 'alpha': 1, 'visible': True}, {'x': 765, 'y': 12338, 'w': 30, 'h': 21, 'right': 795, 'bottom': 12359, 'text': '솜이', 'alpha': 1, 'visible': True}]"
+  },
+  "430x932 R08 battle nameplates inside view": {
+   "ok": true,
+   "detail": "view={'x': 582, 'y': 11828, 'w': 397, 'h': 860, 'right': 979, 'bottom': 12688} clipped=[]"
+  },
+  "430x932 R06 poi shadows hidden in battle": {
+   "ok": true,
+   "detail": "0"
+  },
+  "430x932 R10 disabled skills exist (mp=0)": {
+   "ok": true,
+   "detail": "[{'id': 'skill-basic', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': None, 'text': '기본공격'}, {'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}, {'id': 'potionBtn', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': 'rgb(36, 91, 143)', 'text': '물약\\n3개'}]"
+  },
+  "430x932 R10 disabled opacity>=0.85": {
+   "ok": true,
+   "detail": "[{'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}]"
+  },
+  "430x932 console errors 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "430x932 request failures 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "844x390 R01 profile/currency overlap 0": {
+   "ok": true,
+   "detail": "profile={'x': 6, 'y': 6, 'w': 230, 'h': 54, 'right': 236, 'bottom': 60, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '토미 · 검사\\nLv.124\\n전투력 14,538'} gold={'x': 670.203125, 'y': 6, 'w': 167.796875, 'h': 40, 'right': 838, 'bottom': 46, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 255, 255)', 'text': '9,876,543\\n123,456'}"
+  },
+  "844x390 R09 toast/questChip overlap 0": {
+   "ok": true,
+   "detail": "toast={'x': 598.84375, 'y': 283.109375, 'w': 237.15625, 'h': 32.890625, 'right': 836, 'bottom': 316, 'display': 'block', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '승리! 골드 +12,340 · 경험치 +15,750'} chip={'x': 8, 'y': 271.5, 'w': 220, 'h': 44.5, 'right': 228, 'bottom': 316, 'display': 'flex', 'opacity': '1', 'filter': 'none', 'color': 'rgb(255, 248, 230)', 'text': '황혼 폐허를 넘어설 다음 지역을 기다리며 심연 던전을 탐사하자'}"
+  },
+  "844x390 overflow 0": {
+   "ok": true,
+   "detail": "0"
+  },
+  "844x390 R02/R04 foe0 spawn sync": {
+   "ok": true,
+   "detail": "dy=-40 spriteA=0.08 nameA=0 shadowA=0"
+  },
+  "844x390 R02/R04 foe1 spawn sync": {
+   "ok": true,
+   "detail": "dy=-40 spriteA=0.08 nameA=0 shadowA=0"
+  },
+  "844x390 R03 nameplate overlap 0": {
+   "ok": true,
+   "detail": "worst=0 boxes=[{'x': 641.6095689575733, 'y': 12141.904357637122, 'w': 135, 'h': 25, 'right': 776.6095689575733, 'bottom': 12166.904357637122, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 783.3904310424267, 'y': 12141.904357637122, 'w': 135, 'h': 25, 'right': 918.3904310424267, 'bottom': 12166.904357637122, 'text': '심해 갑각기사 Lv.124', 'alpha': 1, 'visible': True}, {'x': 679, 'y': 12264, 'w': 30, 'h': 21, 'right': 709, 'bottom': 12285, 'text': '리아', 'alpha': 1, 'visible': True}, {'x': 851, 'y': 12264, 'w': 30, 'h': 21, 'right': 881, 'bottom': 12285, 'text': '카이', 'alpha': 1, 'visible': True}, {'x': 765, 'y': 12304, 'w': 30, 'h': 21, 'right': 795, 'bottom': 12325, 'text': '솜이', 'alpha': 1, 'visible': True}]"
+  },
+  "844x390 R08 battle nameplates inside view": {
+   "ok": true,
+   "detail": "view={'x': 329, 'y': 12012, 'w': 903, 'h': 417, 'right': 1232, 'bottom': 12429} clipped=[]"
+  },
+  "844x390 R06 poi shadows hidden in battle": {
+   "ok": true,
+   "detail": "0"
+  },
+  "844x390 R10 disabled skills exist (mp=0)": {
+   "ok": true,
+   "detail": "[{'id': 'skill-basic', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': None, 'text': '기본공격'}, {'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}, {'id': 'potionBtn', 'disabled': False, 'opacity': '1', 'filter': 'none', 'nmColor': 'rgb(43, 33, 24)', 'mpColor': 'rgb(36, 91, 143)', 'text': '물약\\n3개'}]"
+  },
+  "844x390 R10 disabled opacity>=0.85": {
+   "ok": true,
+   "detail": "[{'id': 'skill-whirl', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '회전베기\\nMP 8'}, {'id': 'skill-heavy', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '룬강타\\nMP 6'}, {'id': 'skill-heal', 'disabled': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'nmColor': 'rgb(51, 36, 13)', 'mpColor': 'rgb(122, 31, 20)', 'text': '새벽의빛\\nMP 12'}]"
+  },
+  "844x390 console errors 0": {
+   "ok": true,
+   "detail": ""
+  },
+  "844x390 request failures 0": {
+   "ok": true,
+   "detail": ""
+  }
+ }
+}

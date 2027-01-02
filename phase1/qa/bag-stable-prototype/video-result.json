@@ -1,0 +1,18 @@
+{
+ "hud": {
+  "who": "토미 · 룬 블레이드마스터 Lv.127",
+  "hp": true,
+  "mp": true,
+  "cur": "🪙 6,361,474  ◆ 39,366"
+ },
+ "cells": 68,
+ "equipChecks": 6,
+ "scrollTop": 607,
+ "weaponCells": 15,
+ "potionCells": 4,
+ "overflowX": 0,
+ "navSelected": "가방",
+ "errors": [],
+ "video": "/home/hatch/workspace/sword-rune/phase1/qa/bag-stable-prototype/bag-stable-prototype-390x844.webm",
+ "videoBytes": 1530285
+}

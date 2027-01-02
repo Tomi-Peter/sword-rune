@@ -1,0 +1,242 @@
+{
+ "s0": {
+  "level": 11,
+  "gold": 1619,
+  "essence": 10,
+  "classId": "swordsman",
+  "adv": {},
+  "adv2": {},
+  "preset": null,
+  "spec": null,
+  "skillLevels": {
+   "whirl": 1,
+   "heavy": 1,
+   "heal": 1
+  },
+  "eqAct": [
+   "whirl",
+   "heavy",
+   "heal"
+  ],
+  "weapon": "eq1",
+  "atk": 79,
+  "def": 38,
+  "maxHp": 425,
+  "power": 2308,
+  "sp": 23
+ },
+ "s1_character": {
+  "power": "전투력 Lv.112,308",
+  "stats": [
+   "체력120/425",
+   "마나40/100",
+   "공격79",
+   "방어38",
+   "속도86",
+   "치명타20%"
+  ],
+  "slots": 6,
+  "growth": 4
+ },
+ "s2_equip": {
+  "level": 11,
+  "gold": 1619,
+  "essence": 10,
+  "classId": "swordsman",
+  "adv": {},
+  "adv2": {},
+  "preset": null,
+  "spec": null,
+  "skillLevels": {
+   "whirl": 1,
+   "heavy": 1,
+   "heal": 1
+  },
+  "eqAct": [
+   "whirl",
+   "heavy",
+   "heal"
+  ],
+  "weapon": "bagw",
+  "atk": 118,
+  "def": 38,
+  "maxHp": 417,
+  "power": 2763,
+  "sp": 23
+ },
+ "s3_character_after": {
+  "power": "전투력 Lv.112,763",
+  "stats": [
+   "체력120/417",
+   "마나40/100",
+   "공격118",
+   "방어38",
+   "속도86",
+   "치명타20%"
+  ],
+  "weapon": "무기 숲지기 검"
+ },
+ "s4_jobs_mage": {
+  "cards": [
+   "hero-mage-f-Cv273a",
+   "mage-stage1-3M4AtZ",
+   "mage-stage2-PWYJPl"
+  ],
+  "foot": [
+   "직업 변경",
+   "1차 전직[x]"
+  ]
+ },
+ "s5_adv1": {
+  "level": 50,
+  "gold": 300,
+  "essence": 10,
+  "classId": "swordsman",
+  "adv": {
+   "swordsman": true
+  },
+  "adv2": {},
+  "preset": null,
+  "spec": null,
+  "skillLevels": {
+   "whirl": 1,
+   "heavy": 1,
+   "heal": 1
+  },
+  "eqAct": [
+   "whirl",
+   "heavy",
+   "heal"
+  ],
+  "weapon": "bagw",
+  "atk": 343,
+  "def": 133,
+  "maxHp": 1466,
+  "power": 8266,
+  "sp": 101
+ },
+ "s6_switch_mage": {
+  "level": 50,
+  "gold": 300,
+  "essence": 10,
+  "classId": "mage",
+  "adv": {
+   "swordsman": true
+  },
+  "adv2": {},
+  "preset": null,
+  "spec": null,
+  "skillLevels": {
+   "whirl": 1,
+   "heavy": 1,
+   "heal": 1,
+   "firering": 1
+  },
+  "eqAct": [
+   "firering"
+  ],
+  "weapon": "bagw",
+  "atk": 317,
+  "def": 95,
+  "maxHp": 1095,
+  "power": 6963,
+  "sp": 100
+ },
+ "s7_spec": {
+  "spec": "assault",
+  "atk": "단계별 성장1차 전직 미리보기\n        전투력 7,395→ 8,456\n        공격353→406방"
+ },
+ "s8_skills": {
+  "nodes": 30,
+  "edges": 37,
+  "sp": "SP 100교환 ›"
+ },
+ "s9_prereq": [
+  "바람 보법미충족 · 필요 Lv.1 · 현재 Lv.0 ›",
+  "천검 낙하미충족 · 필요 Lv.1 · 현재 Lv.0 ›",
+  "여명 투사미충족 · 필요 Lv.1 · 현재 Lv.0 ›"
+ ],
+ "s10_jump": "바람 보법",
+ "s11_upgrade": {
+  "before": {
+   "whirl": 1,
+   "sp": 100
+  },
+  "after": {
+   "whirl": 2,
+   "sp": 99
+  }
+ },
+ "s12_build": "SP 소모10 / 99 보유 SP 99 → 89 룬 강타Lv.1 → 3회전 베기Lv.2 → 3새벽의 빛Lv.1 → 3검의 숙련Lv.0 → 1강인한 체력Lv.0 → 1룬 각인Lv.0 → 1여명 검세Lv.0 → 1전사의",
+ "s13_applied": {
+  "level": 50,
+  "gold": 300,
+  "essence": 10,
+  "classId": "swordsman",
+  "adv": {
+   "swordsman": true
+  },
+  "adv2": {},
+  "preset": "single",
+  "spec": "assault",
+  "skillLevels": {
+   "whirl": 3,
+   "heavy": 3,
+   "heal": 3,
+   "firering": 1,
+   "p_blade": 1,
+   "p_vital": 1,
+   "p_runeedge": 1,
+   "p_dawnedge": 1,
+   "p_warriorheart": 1
+  },
+  "eqAct": [
+   "heavy",
+   "whirl",
+   "heal"
+  ],
+  "weapon": "bagw",
+  "atk": 402,
+  "def": 133,
+  "maxHp": 1584,
+  "power": 9162,
+  "sp": 89
+ },
+ "s14_awaken_pop": "캐릭터 Lv.100 필요현재 Lv.50 · 미충족",
+ "s15_sp_exchange": {
+  "before": {
+   "sp": 89,
+   "essence": 10
+  },
+  "after": {
+   "sp": 88,
+   "essence": 310
+  }
+ },
+ "s16_reset": {
+  "level": 50,
+  "gold": 300,
+  "essence": 310,
+  "classId": "swordsman",
+  "adv": {
+   "swordsman": true
+  },
+  "adv2": {},
+  "preset": "single",
+  "spec": "assault",
+  "skillLevels": {
+   "firering": 1
+  },
+  "eqAct": [],
+  "weapon": "bagw",
+  "atk": 383,
+  "def": 133,
+  "maxHp": 1466,
+  "power": 8746,
+  "sp": 102
+ },
+ "errors": [],
+ "mp4": "/workspace/browser/stage4-char-job-skill.mp4",
+ "mp4_bytes": 1673850,
+ "duration_s": "53.360000"
+}

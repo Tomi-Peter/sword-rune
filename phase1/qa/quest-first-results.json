@@ -1,0 +1,49 @@
+{
+ "talk": {
+  "quest": "talk",
+  "targetKind": "npc",
+  "questMove": false,
+  "moveTarget": null,
+  "hero": {
+   "x": 448,
+   "y": 1028
+  },
+  "target": {
+   "x": 455,
+   "y": 965
+  },
+  "inBattle": false,
+  "dialogueOpen": true,
+  "interactWait": false
+ },
+ "portal": {
+  "targetKind": "portal",
+  "questMove": true,
+  "moveTarget": {
+   "x": 1240,
+   "y": 2310
+  },
+  "inBattle": false
+ },
+ "boss": {
+  "targetKind": "boss",
+  "targetRegion": "forest",
+  "inBattle": false,
+  "moveTarget": {
+   "x": 780,
+   "y": 3320
+  }
+ },
+ "cleared": {
+  "target": null,
+  "moveTarget": {
+   "x": 420,
+   "y": 2860
+  },
+  "inBattle": false
+ },
+ "errors": [],
+ "summary": {
+  "bad": []
+ }
+}

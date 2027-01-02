@@ -1,0 +1,101 @@
+{
+ "fails": [],
+ "results": {
+  "F02 josa 390": {
+   "ok": true,
+   "detail": "{'cls': '룬 블레이드마스터', 'obj': '별바다 포식자 나하르가 강하다 · 주변 몬스터 사냥해 성장하자'}"
+  },
+  "B04/F04/F10 HUD name fits 390": {
+   "ok": true,
+   "detail": "{'text': '토미 · 룬 블레이드마스터', 'sw': 126, 'cw': 126, 'fs': '12.5px'}"
+  },
+  "C01-C05 stats 390": {
+   "ok": true,
+   "detail": "{'n': 10, 'overflow': 0, 'texts': ['레벨 127', '경험치 1,224,374 / 702,993', '체력 16,991 / 28,320', '마나 1,072 / 1,080', '공격 2,706', '방어 4,071', '속도 329', '치명타 29%', '전투력 115,526', '룬 정수 39,366'], 'stage': '토미 · Lv.127\\n룬 블레이드마스터', 'slotOverflow': 0}"
+  },
+  "C03 commas 390": {
+   "ok": true,
+   "detail": "['레벨 127', '경험치 1,224,374 / 702,993', '체력 16,991 / 28,320', '마나 1,072 / 1,080', '공격 2,706', '방어 4,071', '속도 329', '치명타 29%', '전투력 115,526', '룬 정수 39,366']"
+  },
+  "B01 sort select 390": {
+   "ok": true,
+   "detail": "{'selW': 94, 'selText': '전투력순', 'padR': '16px', 'chipsOverflow': 0, 'autoBottom': 742.25, 'modalBottom': 728.59375, 'docOverflow': 0}"
+  },
+  "B02 auto button in modal 390": {
+   "ok": true,
+   "detail": "{'selW': 94, 'selText': '전투력순', 'padR': '16px', 'chipsOverflow': 0, 'autoBottom': 742.25, 'modalBottom': 728.59375, 'docOverflow': 0}"
+  },
+  "B03 toast not covering auto 390": {
+   "ok": true,
+   "detail": "{'toastTop': 112, 'toastBottom': 161.78125, 'autoTop': 692.25, 'overlap': False}"
+  },
+  "F08 arrival toast cleared 390": {
+   "ok": true,
+   "detail": "{'inBattle': True, 'toastVisible': False, 'heroDepth': 12439.402858562953, 'foeDepths': [17327.402858562953], 'foeX': [864], 'view': {'x': 655, 'right': 1052}}"
+  },
+  "F01 hero depth in battle space 390": {
+   "ok": true,
+   "detail": "{'inBattle': True, 'toastVisible': False, 'heroDepth': 12439.402858562953, 'foeDepths': [17327.402858562953], 'foeX': [864], 'view': {'x': 655, 'right': 1052}}"
+  },
+  "F05 foes inside view 390": {
+   "ok": true,
+   "detail": "{'inBattle': True, 'toastVisible': False, 'heroDepth': 12439.402858562953, 'foeDepths': [17327.402858562953], 'foeX': [864], 'view': {'x': 655, 'right': 1052}}"
+  },
+  "F06 cooldown hides name 390": {
+   "ok": true,
+   "detail": "{'hasCd': True, 'nmVis': 'hidden', 'cdText': '7', 'potionText': '물약 8초', 'potionOverflow': 2}"
+  },
+  "console 390": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "F02 josa 360": {
+   "ok": true,
+   "detail": "{'cls': '룬 블레이드마스터', 'obj': '별바다 포식자 나하르가 강하다 · 주변 몬스터 사냥해 성장하자'}"
+  },
+  "B04/F04/F10 HUD name fits 360": {
+   "ok": true,
+   "detail": "{'text': '토미 · 룬 블레이드마스터', 'sw': 122, 'cw': 122, 'fs': '12px'}"
+  },
+  "C01-C05 stats 360": {
+   "ok": true,
+   "detail": "{'n': 10, 'overflow': 0, 'texts': ['레벨 127', '경험치 1,224,374 / 702,993', '체력 16,991 / 28,320', '마나 1,072 / 1,080', '공격 2,706', '방어 4,071', '속도 329', '치명타 29%', '전투력 115,526', '룬 정수 39,366'], 'stage': '토미 · Lv.127\\n룬 블레이드마스터', 'slotOverflow': 0}"
+  },
+  "C03 commas 360": {
+   "ok": true,
+   "detail": "['레벨 127', '경험치 1,224,374 / 702,993', '체력 16,991 / 28,320', '마나 1,072 / 1,080', '공격 2,706', '방어 4,071', '속도 329', '치명타 29%', '전투력 115,526', '룬 정수 39,366']"
+  },
+  "B01 sort select 360": {
+   "ok": true,
+   "detail": "{'selW': 92, 'selText': '전투력순', 'padR': '16px', 'chipsOverflow': 0, 'autoBottom': 730.171875, 'modalBottom': 671, 'docOverflow': 0}"
+  },
+  "B02 auto button in modal 360": {
+   "ok": true,
+   "detail": "{'selW': 92, 'selText': '전투력순', 'padR': '16px', 'chipsOverflow': 0, 'autoBottom': 730.171875, 'modalBottom': 671, 'docOverflow': 0}"
+  },
+  "B03 toast not covering auto 360": {
+   "ok": true,
+   "detail": "{'toastTop': 112, 'toastBottom': 161.78125, 'autoTop': 680.171875, 'overlap': False}"
+  },
+  "F08 arrival toast cleared 360": {
+   "ok": true,
+   "detail": "{'inBattle': True, 'toastVisible': False, 'heroDepth': 12428.705695392779, 'foeDepths': [17316.70569539278], 'foeX': [854], 'view': {'x': 645, 'right': 1042}}"
+  },
+  "F01 hero depth in battle space 360": {
+   "ok": true,
+   "detail": "{'inBattle': True, 'toastVisible': False, 'heroDepth': 12428.705695392779, 'foeDepths': [17316.70569539278], 'foeX': [854], 'view': {'x': 645, 'right': 1042}}"
+  },
+  "F05 foes inside view 360": {
+   "ok": true,
+   "detail": "{'inBattle': True, 'toastVisible': False, 'heroDepth': 12428.705695392779, 'foeDepths': [17316.70569539278], 'foeX': [854], 'view': {'x': 645, 'right': 1042}}"
+  },
+  "F06 cooldown hides name 360": {
+   "ok": true,
+   "detail": "{'hasCd': True, 'nmVis': 'hidden', 'cdText': '7', 'potionText': '물약 8초', 'potionOverflow': 2}"
+  },
+  "console 360": {
+   "ok": true,
+   "detail": "[]"
+  }
+ }
+}

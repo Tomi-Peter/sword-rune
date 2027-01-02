@@ -1,0 +1,462 @@
+{
+ "challenge": {
+  "320x568": {
+   "before": {
+    "modal.body": 2
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "360x674": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "360x740": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "390x720": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "390x844": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "412x915": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "430x932": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "844x390": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  }
+ },
+ "party": {
+  "320x568": {
+   "before": {
+    "modal.body": 2
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "360x674": {
+   "before": {
+    "modal.body": 9
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "360x740": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "390x720": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "390x844": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "412x915": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "430x932": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "844x390": {
+   "before": {
+    "modal.body": 6
+   },
+   "after": {
+    "modal.body": 0
+   }
+  }
+ },
+ "quest_sub": {
+  "320x568": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 953
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 953
+   }
+  },
+  "360x674": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 832
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 832
+   }
+  },
+  "360x740": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 766
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 766
+   }
+  },
+  "390x720": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 756
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 756
+   }
+  },
+  "390x844": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 632
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 632
+   }
+  },
+  "412x915": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 546
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 546
+   }
+  },
+  "430x932": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 529
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 529
+   }
+  },
+  "844x390": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 1069
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 1069
+   }
+  }
+ },
+ "quest_main": {
+  "320x568": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 47
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 47
+   }
+  },
+  "360x674": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 0
+   }
+  },
+  "360x740": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 0
+   }
+  },
+  "390x720": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 0
+   }
+  },
+  "390x844": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 0
+   }
+  },
+  "412x915": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 0
+   }
+  },
+  "430x932": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 0
+   }
+  },
+  "844x390": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 178
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 178
+   }
+  }
+ },
+ "settings": {
+  "320x568": {
+   "before": {
+    "modal.body": 47
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "360x674": {
+   "before": {
+    "modal.body": 31
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "360x740": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "390x720": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "390x844": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "412x915": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "430x932": {
+   "before": {
+    "modal.body": 0
+   },
+   "after": {
+    "modal.body": 0
+   }
+  },
+  "844x390": {
+   "before": {
+    "modal.body": 61
+   },
+   "after": {
+    "modal.body": 17
+   }
+  }
+ },
+ "attendance": {
+  "320x568": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 47,
+    ".pop-body": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 953,
+    ".pop-body": 0
+   }
+  },
+  "360x674": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0,
+    ".pop-body": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 832,
+    ".pop-body": 0
+   }
+  },
+  "360x740": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0,
+    ".pop-body": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 766,
+    ".pop-body": 0
+   }
+  },
+  "390x720": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0,
+    ".pop-body": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 756,
+    ".pop-body": 0
+   }
+  },
+  "390x844": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0,
+    ".pop-body": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 632,
+    ".pop-body": 0
+   }
+  },
+  "412x915": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0,
+    ".pop-body": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 546,
+    ".pop-body": 0
+   }
+  },
+  "430x932": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 0,
+    ".pop-body": 0
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 529,
+    ".pop-body": 0
+   }
+  },
+  "844x390": {
+   "before": {
+    "modal.body": 0,
+    ".quest-list": 178,
+    ".pop-body": 25
+   },
+   "after": {
+    "modal.body": 0,
+    ".quest-list": 1069,
+    ".pop-body": 25
+   }
+  }
+ }
+}

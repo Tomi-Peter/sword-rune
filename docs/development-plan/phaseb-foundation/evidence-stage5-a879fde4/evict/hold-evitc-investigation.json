@@ -1,0 +1,398 @@
+{
+ "after": {
+  "S1_endgame_ui_buttons": {
+   "steps": [
+    {
+     "btn": "rushBtn",
+     "clicked": true,
+     "state": {
+      "inBattle": true,
+      "region": "meadow",
+      "saveY": 1010,
+      "heroY": 1010
+     },
+     "errs_so_far": 0
+    },
+    {
+     "btn": "towerBtn",
+     "clicked": true,
+     "state": {
+      "inBattle": true,
+      "region": "meadow",
+      "saveY": 1010,
+      "heroY": 1010
+     },
+     "errs_so_far": 0
+    },
+    {
+     "btn": "raidBtn",
+     "clicked": true,
+     "state": {
+      "inBattle": true,
+      "region": "meadow",
+      "saveY": 1010,
+      "heroY": 1010
+     },
+     "errs_so_far": 0
+    },
+    {
+     "btn": "bountyWeeklyBtn",
+     "clicked": true,
+     "state": {
+      "inBattle": true,
+      "region": "meadow",
+      "saveY": 1010,
+      "heroY": 1010
+     },
+     "errs_so_far": 0
+    },
+    {
+     "btn": "bountyDailyBtn",
+     "clicked": true,
+     "state": {
+      "inBattle": true,
+      "region": "meadow",
+      "saveY": 1010,
+      "heroY": 1010
+     },
+     "errs_so_far": 0
+    }
+   ],
+   "errors": 0,
+   "samples": []
+  },
+  "S2_rapid_travel": {
+   "steps": [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 0
+    },
+    {
+     "to": "dungeon",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 1
+    },
+    {
+     "to": "canyon",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 1
+    },
+    {
+     "to": "ruins",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 1
+    },
+    {
+     "to": "plateau",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 3
+    },
+    {
+     "to": "citadel",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 3
+    },
+    {
+     "to": "trench",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 3
+    },
+    {
+     "to": "forge",
+     "res": {
+      "ok": true,
+      "region": "trench"
+     },
+     "errs": 3
+    },
+    {
+     "to": "storm",
+     "res": {
+      "ok": true,
+      "region": "trench"
+     },
+     "errs": 3
+    },
+    {
+     "to": "temple",
+     "res": {
+      "ok": true,
+      "region": "trench"
+     },
+     "errs": 3
+    },
+    {
+     "to": "meadow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')"
+     },
+     "errs": 3
+    }
+   ],
+   "errors": 3,
+   "samples": [
+    {
+     "msg": "Cannot read properties of null (reading 'sourceSize')",
+     "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:234:7599)\n    at initialize.updateAndGetNextTick (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:222:3605)\n    at initialize.nextFrame (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:222:2888)\n    at initialize.update (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:234:7128)\n    at initialize.preUpdate (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:2079:660)\n    at initialize.sceneUpdate (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:1148:573)\n    at n.emit (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:1:3943)\n    at initialize.step (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:5034:786)"
+    },
+    {
+     "msg": "Cannot read properties of null (reading 'key')",
+     "stack": "TypeError: Cannot read properties of null (reading 'key')\n    at http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:6360:210607\n    at Array.some (<anonymous>)\n    at ih.evictFarWorldRegions (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:6360:210582)\n    at http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:6360:211326"
+    },
+    {
+     "msg": "Cannot read properties of null (reading 'key')",
+     "stack": "TypeError: Cannot read properties of null (reading 'key')\n    at http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:6360:210607\n    at Array.some (<anonymous>)\n    at ih.evictFarWorldRegions (http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:6360:210582)\n    at http://127.0.0.1:42053/qa/assets/index-BaT670i7.js:6360:211326"
+    }
+   ]
+  },
+  "S3_save_injection_live": {
+   "errors": 0,
+   "samples": []
+  },
+  "S4_loadRegionEnemies_rapid": {
+   "errors": 0,
+   "samples": []
+  },
+  "S5_entry_neighbor_prefetch_10s": {
+   "errors": 0,
+   "samples": []
+  }
+ },
+ "prefix_f5d1efda": {
+  "S1_endgame_ui_buttons": {
+   "steps": [
+    {
+     "btn": "rushBtn",
+     "clicked": true,
+     "state": {
+      "inBattle": true,
+      "region": "meadow",
+      "saveY": 1010,
+      "heroY": 1010
+     },
+     "errs_so_far": 0
+    },
+    {
+     "btn": "towerBtn",
+     "clicked": true,
+     "state": {
+      "inBattle": true,
+      "region": "meadow",
+      "saveY": 1010,
+      "heroY": 1010
+     },
+     "errs_so_far": 0
+    },
+    {
+     "btn": "raidBtn",
+     "clicked": true,
+     "state": {
+      "inBattle": true,
+      "region": "meadow",
+      "saveY": 1010,
+      "heroY": 1010
+     },
+     "errs_so_far": 0
+    },
+    {
+     "btn": "bountyWeeklyBtn",
+     "clicked": true,
+     "state": {
+      "inBattle": true,
+      "region": "meadow",
+      "saveY": 1010,
+      "heroY": 1010
+     },
+     "errs_so_far": 0
+    },
+    {
+     "btn": "bountyDailyBtn",
+     "clicked": true,
+     "state": {
+      "inBattle": true,
+      "region": "meadow",
+      "saveY": 1010,
+      "heroY": 1010
+     },
+     "errs_so_far": 0
+    }
+   ],
+   "errors": 0,
+   "samples": []
+  },
+  "S2_rapid_travel": {
+   "steps": [
+    {
+     "to": "forest",
+     "res": {
+      "ok": true,
+      "region": "forest"
+     },
+     "errs": 0
+    },
+    {
+     "to": "desert",
+     "res": {
+      "ok": true,
+      "region": "desert"
+     },
+     "errs": 0
+    },
+    {
+     "to": "snow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 0
+    },
+    {
+     "to": "dungeon",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 0
+    },
+    {
+     "to": "canyon",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 1
+    },
+    {
+     "to": "ruins",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 3
+    },
+    {
+     "to": "plateau",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 3
+    },
+    {
+     "to": "citadel",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 3
+    },
+    {
+     "to": "trench",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'sourceSize')"
+     },
+     "errs": 3
+    },
+    {
+     "to": "forge",
+     "res": {
+      "ok": true,
+      "region": "trench"
+     },
+     "errs": 3
+    },
+    {
+     "to": "storm",
+     "res": {
+      "ok": true,
+      "region": "trench"
+     },
+     "errs": 3
+    },
+    {
+     "to": "temple",
+     "res": {
+      "ok": true,
+      "region": "trench"
+     },
+     "errs": 3
+    },
+    {
+     "to": "meadow",
+     "res": {
+      "ok": false,
+      "err": "TypeError: Cannot read properties of null (reading 'key')"
+     },
+     "errs": 3
+    }
+   ],
+   "errors": 3,
+   "samples": [
+    {
+     "msg": "Cannot read properties of null (reading 'sourceSize')",
+     "stack": "TypeError: Cannot read properties of null (reading 'sourceSize')\n    at initialize.get [as realWidth] (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:5337:3926)\n    at initialize.setSizeToFrame (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:1321:373)\n    at initialize.setCurrentFrame (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:234:7599)\n    at initialize.updateAndGetNextTick (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:222:3605)\n    at initialize.nextFrame (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:222:2888)\n    at initialize.update (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:234:7128)\n    at initialize.preUpdate (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:2079:660)\n    at initialize.sceneUpdate (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:1148:573)\n    at n.emit (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:1:3943)\n    at initialize.step (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:5034:786)"
+    },
+    {
+     "msg": "Cannot read properties of null (reading 'key')",
+     "stack": "TypeError: Cannot read properties of null (reading 'key')\n    at http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:6360:210461\n    at Array.some (<anonymous>)\n    at ih.evictFarWorldRegions (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:6360:210436)\n    at http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:6360:211180"
+    },
+    {
+     "msg": "Cannot read properties of null (reading 'key')",
+     "stack": "TypeError: Cannot read properties of null (reading 'key')\n    at http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:6360:210461\n    at Array.some (<anonymous>)\n    at ih.evictFarWorldRegions (http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:6360:210436)\n    at http://127.0.0.1:37617/qa/assets/index-C7RaKwjR.js:6360:211180"
+    }
+   ]
+  },
+  "S3_save_injection_live": {
+   "errors": 0,
+   "samples": []
+  },
+  "S4_loadRegionEnemies_rapid": {
+   "errors": 0,
+   "samples": []
+  },
+  "S5_entry_neighbor_prefetch_10s": {
+   "errors": 0,
+   "samples": []
+  }
+ }
+}

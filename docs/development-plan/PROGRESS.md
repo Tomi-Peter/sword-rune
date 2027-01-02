@@ -859,3 +859,8 @@
 - 2026-12-30 — v10 UI-002/004/006, QA-010/029/033: [규격 §15](./UI_REDESIGN_EXECUTION_PLAN_20261229.md), [고정 시안](https://raw.githack.com/Tomi-Peter/sword-rune/9fe7af109aa6eb3aad60ccf81c558d462fd0104a/docs/development-plan/references/ui-redesign-v1/review.html), SHA `9fe7af109aa6eb3aad60ccf81c558d462fd0104a`. 직업·전직 탭 폭 305→326px(360px viewport), 세 화면 모달/헤더/body/탭/footer 동일 격자, 직업 독립 스크롤. 9×3=27 시안 브라우저 조합 rect 일치, 외부 overflow 0, hit true, 실제 탭 전환 확인. DESIGN_REVIEW_PENDING, 실게임·실기기·117 회귀 NOT_TESTED. 운영/PR22·25 변경 없음.
 
 - 2026-12-30 — v11 UI-002/004/006, QA-010/029/033: [규격 §16](./UI_REDESIGN_EXECUTION_PLAN_20261229.md), [고정 시안](https://raw.githack.com/Tomi-Peter/sword-rune/93dff117b7fea96c56c02a17e78b89ad02dd02fd/docs/development-plan/references/ui-redesign-v1/review.html), SHA `93dff117b7fea96c56c02a17e78b89ad02dd02fd`. 일괄 분해 92개→12종 집계, 세로 332px/가로 272px, 9해상도 outer/body/list scroll 0·합계92·버튼 hit 확인. 실제 기능/실기기/117회귀 NOT_TESTED, 시안 승인 대기.
+
+## 2026-12-30 출석 PR #31 KST 00:00 초기화 통일 (IMPLEMENTED, Draft)
+- 출석·일일 퀘스트·일일 현상금·일일 도전 매일 00:00 KST, 주간 월요일 00:00 KST로 통일. 공통 함수 kstDateKey/nextKstResetMs/weekKeyKst, 05:00 로직 제거.
+- 단위 테스트 전체 117/117 PASS (TZ=Pacific/Kiritimati), domain+endgame 92/92 PASS (TZ=America/New_York), tsc --noEmit OK.
+- ChatGPT 독립 QA·사용자 승인 전 병합·배포 금지. 실기기 NOT_TESTED.

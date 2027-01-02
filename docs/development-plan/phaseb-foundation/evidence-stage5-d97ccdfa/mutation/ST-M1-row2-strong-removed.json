@@ -1,0 +1,31 @@
+{
+ "id": "ST-M1-row2-strong-removed",
+ "screen": "settings",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "non-first element removal (row[1] strong)",
+ "desc": "2번째 설정 행(자동사냥) 라벨 strong 숨김",
+ "exit_code": 1,
+ "seconds": 4.8,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 2
+ },
+ "failed_checks": [
+  "geometry_within_tolerance",
+  "structure_matches_baseline"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [
+  "DEV-ST-01b-fps-row-counts"
+ ],
+ "caught": true,
+ "reason_sample": [
+  "390x844 settings: structure_matches_baseline",
+  "390x844 settings: geometry_within_tolerance"
+ ]
+}

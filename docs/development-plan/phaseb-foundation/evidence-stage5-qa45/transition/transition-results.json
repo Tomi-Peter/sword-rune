@@ -1,0 +1,3036 @@
+{
+ "generated_at": "2027-01-01T11:57:03+0900",
+ "candidate_package": "phase1/qa/stage5-a879fde4 (served under /qa/index.html)",
+ "fixture_source": "design-lock.stage5.qa45.json screens[*].candidate_setup (identical to gate fixtures)",
+ "session": "single browser context + single page; no reload between screens",
+ "transition": "360x674 -> 360x730 -> 360x674 (viewport resized while each screen modal/pop stays open)",
+ "screens": {
+  "challenge": {
+   "stages": {
+    "360x674_before": {
+     "viewport": {
+      "w": 360,
+      "h": 674
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 493,
+       "r": 352,
+       "b": 588
+      },
+      "cls": "modal open challenge-modal"
+     },
+     "modalOpen": true,
+     "title": "도전",
+     "doc": {
+      "scrollHeight": 674,
+      "clientHeight": 674,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 674,
+      "bodyClientHeight": 674,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.challenge-modal",
+       "sh": 489,
+       "ch": 489,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 426,
+       "ch": 426,
+       "deltaY": 0,
+       "sw": 328,
+       "cw": 328,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "auto"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 13,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 233,
+      "h": 20,
+      "r": 288,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 5962,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [
+        {
+         "text": "도전",
+         "id": "towerBtn",
+         "area": 563.23
+        }
+       ],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [
+        {
+         "text": "도전",
+         "id": "towerBtn",
+         "area": 563.23
+        }
+       ],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [
+        {
+         "text": "도전",
+         "id": "towerBtn",
+         "area": 563.23
+        }
+       ],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-challenge-360x674-before.png"
+    },
+    "360x730": {
+     "viewport": {
+      "w": 360,
+      "h": 730
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 549,
+       "r": 352,
+       "b": 644
+      },
+      "cls": "modal open challenge-modal"
+     },
+     "modalOpen": true,
+     "title": "도전",
+     "doc": {
+      "scrollHeight": 730,
+      "clientHeight": 730,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 730,
+      "bodyClientHeight": 730,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.challenge-modal",
+       "sh": 545,
+       "ch": 545,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 482,
+       "ch": 482,
+       "deltaY": 0,
+       "sw": 328,
+       "cw": 328,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "auto"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 13,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 233,
+      "h": 20,
+      "r": 288,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 7305.1,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [
+        {
+         "text": "도전",
+         "id": "towerBtn",
+         "area": 560.17
+        }
+       ],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [
+        {
+         "text": "도전",
+         "id": "towerBtn",
+         "area": 560.17
+        }
+       ],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [
+        {
+         "text": "도전",
+         "id": "towerBtn",
+         "area": 560.17
+        }
+       ],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-challenge-360x730.png"
+    },
+    "360x674_restored": {
+     "viewport": {
+      "w": 360,
+      "h": 674
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 493,
+       "r": 352,
+       "b": 588
+      },
+      "cls": "modal open challenge-modal"
+     },
+     "modalOpen": true,
+     "title": "도전",
+     "doc": {
+      "scrollHeight": 674,
+      "clientHeight": 674,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 674,
+      "bodyClientHeight": 674,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.challenge-modal",
+       "sh": 489,
+       "ch": 489,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 426,
+       "ch": 426,
+       "deltaY": 0,
+       "sw": 328,
+       "cw": 328,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "auto"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 13,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 233,
+      "h": 20,
+      "r": 288,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 8625.3,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [
+        {
+         "text": "도전",
+         "id": "towerBtn",
+         "area": 563.23
+        }
+       ],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [
+        {
+         "text": "도전",
+         "id": "towerBtn",
+         "area": 563.23
+        }
+       ],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [
+        {
+         "text": "도전",
+         "id": "towerBtn",
+         "area": 563.23
+        }
+       ],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-challenge-360x674-restored.png"
+    }
+   }
+  },
+  "party": {
+   "stages": {
+    "360x674_before": {
+     "viewport": {
+      "w": 360,
+      "h": 674
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 493,
+       "r": 352,
+       "b": 588
+      },
+      "cls": "modal open party-modal"
+     },
+     "modalOpen": true,
+     "title": "동료 · 파티",
+     "doc": {
+      "scrollHeight": 674,
+      "clientHeight": 674,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 674,
+      "bodyClientHeight": 674,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.party-modal",
+       "sh": 489,
+       "ch": 489,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 426,
+       "ch": 426,
+       "deltaY": 0,
+       "sw": 328,
+       "cw": 328,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "auto"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 19,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 233,
+      "h": 20,
+      "r": 288,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 11572.6,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-party-360x674-before.png"
+    },
+    "360x730": {
+     "viewport": {
+      "w": 360,
+      "h": 730
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 549,
+       "r": 352,
+       "b": 644
+      },
+      "cls": "modal open party-modal"
+     },
+     "modalOpen": true,
+     "title": "동료 · 파티",
+     "doc": {
+      "scrollHeight": 730,
+      "clientHeight": 730,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 730,
+      "bodyClientHeight": 730,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.party-modal",
+       "sh": 545,
+       "ch": 545,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 482,
+       "ch": 482,
+       "deltaY": 0,
+       "sw": 328,
+       "cw": 328,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "auto"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 19,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 233,
+      "h": 20,
+      "r": 288,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 12897.3,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-party-360x730.png"
+    },
+    "360x674_restored": {
+     "viewport": {
+      "w": 360,
+      "h": 674
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 493,
+       "r": 352,
+       "b": 588
+      },
+      "cls": "modal open party-modal"
+     },
+     "modalOpen": true,
+     "title": "동료 · 파티",
+     "doc": {
+      "scrollHeight": 674,
+      "clientHeight": 674,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 674,
+      "bodyClientHeight": 674,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.party-modal",
+       "sh": 489,
+       "ch": 489,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 426,
+       "ch": 426,
+       "deltaY": 0,
+       "sw": 328,
+       "cw": 328,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "auto"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 19,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 233,
+      "h": 20,
+      "r": 288,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 14230.9,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-party-360x674-restored.png"
+    }
+   }
+  },
+  "quest": {
+   "stages": {
+    "360x674_before": {
+     "viewport": {
+      "w": 360,
+      "h": 674
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 493,
+       "r": 352,
+       "b": 588
+      },
+      "cls": "modal open quest-modal"
+     },
+     "modalOpen": true,
+     "title": "퀘스트",
+     "doc": {
+      "scrollHeight": 674,
+      "clientHeight": 674,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 674,
+      "bodyClientHeight": 674,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.quest-modal",
+       "sh": 489,
+       "ch": 489,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 375,
+       "ch": 375,
+       "deltaY": 0,
+       "sw": 331,
+       "cw": 328,
+       "deltaX": 3,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "visible",
+       "ox": "visible"
+      },
+      {
+       "sel": ".quest-list.scroll-rail.sr-scroll-live",
+       "sh": 1159,
+       "ch": 327,
+       "deltaY": 832,
+       "sw": 334,
+       "cw": 334,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 832,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "hidden"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 15,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 176,
+      "h": 20,
+      "r": 231,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [
+      {
+       "text": "보상 일괄 받기",
+       "id": "questClaimAll",
+       "rect": {
+        "x": 16,
+        "y": 535,
+        "w": 162.5,
+        "h": 44,
+        "r": 178.5,
+        "b": 579
+       }
+      },
+      {
+       "text": "지도 보기",
+       "id": "questOpenMap",
+       "rect": {
+        "x": 181.5,
+        "y": 535,
+        "w": 162.5,
+        "h": 44,
+        "r": 344,
+        "b": 579
+       }
+      }
+     ],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 17001,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-quest-360x674-before.png"
+    },
+    "360x730": {
+     "viewport": {
+      "w": 360,
+      "h": 730
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 549,
+       "r": 352,
+       "b": 644
+      },
+      "cls": "modal open quest-modal"
+     },
+     "modalOpen": true,
+     "title": "퀘스트",
+     "doc": {
+      "scrollHeight": 730,
+      "clientHeight": 730,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 730,
+      "bodyClientHeight": 730,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.quest-modal",
+       "sh": 545,
+       "ch": 545,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 431,
+       "ch": 431,
+       "deltaY": 0,
+       "sw": 331,
+       "cw": 328,
+       "deltaX": 3,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "visible",
+       "ox": "visible"
+      },
+      {
+       "sel": ".quest-list.scroll-rail.sr-scroll-live",
+       "sh": 1159,
+       "ch": 383,
+       "deltaY": 776,
+       "sw": 334,
+       "cw": 334,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 776,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "hidden"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 15,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 176,
+      "h": 20,
+      "r": 231,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [
+      {
+       "text": "보상 일괄 받기",
+       "id": "questClaimAll",
+       "rect": {
+        "x": 16,
+        "y": 591,
+        "w": 162.5,
+        "h": 44,
+        "r": 178.5,
+        "b": 635
+       }
+      },
+      {
+       "text": "지도 보기",
+       "id": "questOpenMap",
+       "rect": {
+        "x": 181.5,
+        "y": 591,
+        "w": 162.5,
+        "h": 44,
+        "r": 344,
+        "b": 635
+       }
+      }
+     ],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 18330.8,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-quest-360x730.png"
+    },
+    "360x674_restored": {
+     "viewport": {
+      "w": 360,
+      "h": 674
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 493,
+       "r": 352,
+       "b": 588
+      },
+      "cls": "modal open quest-modal"
+     },
+     "modalOpen": true,
+     "title": "퀘스트",
+     "doc": {
+      "scrollHeight": 674,
+      "clientHeight": 674,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 674,
+      "bodyClientHeight": 674,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.quest-modal",
+       "sh": 489,
+       "ch": 489,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 375,
+       "ch": 375,
+       "deltaY": 0,
+       "sw": 331,
+       "cw": 328,
+       "deltaX": 3,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "visible",
+       "ox": "visible"
+      },
+      {
+       "sel": ".quest-list.scroll-rail.sr-scroll-live",
+       "sh": 1159,
+       "ch": 327,
+       "deltaY": 832,
+       "sw": 334,
+       "cw": 334,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 832,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "hidden"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 15,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 176,
+      "h": 20,
+      "r": 231,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [
+      {
+       "text": "보상 일괄 받기",
+       "id": "questClaimAll",
+       "rect": {
+        "x": 16,
+        "y": 535,
+        "w": 162.5,
+        "h": 44,
+        "r": 178.5,
+        "b": 579
+       }
+      },
+      {
+       "text": "지도 보기",
+       "id": "questOpenMap",
+       "rect": {
+        "x": 181.5,
+        "y": 535,
+        "w": 162.5,
+        "h": 44,
+        "r": 344,
+        "b": 579
+       }
+      }
+     ],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 19666.2,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-quest-360x674-restored.png"
+    }
+   }
+  },
+  "attendance": {
+   "stages": {
+    "360x674_before": {
+     "viewport": {
+      "w": 360,
+      "h": 674
+     },
+     "root": {
+      "sel": ".pop.att-pop",
+      "rect": {
+       "x": 18,
+       "y": 86.52,
+       "w": 324,
+       "h": 500.97,
+       "r": 342,
+       "b": 587.48
+      },
+      "cls": "pop att-pop"
+     },
+     "modalOpen": true,
+     "title": "7일 출석",
+     "doc": {
+      "scrollHeight": 674,
+      "clientHeight": 674,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 674,
+      "bodyClientHeight": 674,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": ".pop.att-pop",
+       "sh": 497,
+       "ch": 497,
+       "deltaY": 0,
+       "sw": 320,
+       "cw": 320,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "visible",
+       "ox": "visible"
+      },
+      {
+       "sel": ".pop-body.sr-scroll-fit",
+       "sh": 376,
+       "ch": 376,
+       "deltaY": 0,
+       "sw": 300,
+       "cw": 300,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "hidden"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 15,
+     "hitMiss": [
+      {
+       "scope": "nav",
+       "id": "",
+       "cls": "navBtn",
+       "tag": "BUTTON",
+       "w": 53,
+       "h": 44,
+       "text": "도전",
+       "disabled": false,
+       "cx": 47.5,
+       "cy": 625,
+       "top": "DIV.pop-overlay",
+       "hitOk": false
+      },
+      {
+       "scope": "nav",
+       "id": "",
+       "cls": "navBtn",
+       "tag": "BUTTON",
+       "w": 53,
+       "h": 44,
+       "text": "캐릭터",
+       "disabled": false,
+       "cx": 100.5,
+       "cy": 625,
+       "top": "DIV.pop-overlay",
+       "hitOk": false
+      },
+      {
+       "scope": "nav",
+       "id": "",
+       "cls": "navBtn",
+       "tag": "BUTTON",
+       "w": 53,
+       "h": 44,
+       "text": "가방",
+       "disabled": false,
+       "cx": 153.5,
+       "cy": 625,
+       "top": "DIV.pop-overlay",
+       "hitOk": false
+      },
+      {
+       "scope": "nav",
+       "id": "",
+       "cls": "navBtn",
+       "tag": "BUTTON",
+       "w": 53,
+       "h": 44,
+       "text": "동료",
+       "disabled": false,
+       "cx": 206.5,
+       "cy": 625,
+       "top": "DIV.pop-overlay",
+       "hitOk": false
+      },
+      {
+       "scope": "nav",
+       "id": "",
+       "cls": "navBtn active",
+       "tag": "BUTTON",
+       "w": 53,
+       "h": 44,
+       "text": "퀘스트",
+       "disabled": false,
+       "cx": 259.5,
+       "cy": 625,
+       "top": "DIV.pop-overlay",
+       "hitOk": false
+      },
+      {
+       "scope": "nav",
+       "id": "",
+       "cls": "navBtn",
+       "tag": "BUTTON",
+       "w": 53,
+       "h": 44,
+       "text": "설정",
+       "disabled": false,
+       "cx": 312.5,
+       "cy": 625,
+       "top": "DIV.pop-overlay",
+       "hitOk": false
+      }
+     ],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 40,
+      "y": 110.52,
+      "w": 135,
+      "h": 20,
+      "r": 175,
+      "b": 130.52
+     },
+     "close": {
+      "x": 280,
+      "y": 98.52,
+      "w": 44,
+      "h": 44,
+      "r": 324,
+      "b": 142.52
+     },
+     "footButtons": [
+      {
+       "text": "Day 1 보상 받기",
+       "id": "attClaimBtn",
+       "rect": {
+        "x": 30,
+        "y": 530.48,
+        "w": 300,
+        "h": 44,
+        "r": 330,
+        "b": 574.48
+       }
+      }
+     ],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 22716.5,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 147,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 196.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "147px",
+        "bottom": "477.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 147,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 196.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "147px",
+        "bottom": "477.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 147,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 196.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "147px",
+        "bottom": "477.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-attendance-360x674-before.png"
+    },
+    "360x730": {
+     "viewport": {
+      "w": 360,
+      "h": 730
+     },
+     "root": {
+      "sel": ".pop.att-pop",
+      "rect": {
+       "x": 18,
+       "y": 43.52,
+       "w": 324,
+       "h": 500.97,
+       "r": 342,
+       "b": 544.48
+      },
+      "cls": "pop att-pop"
+     },
+     "modalOpen": true,
+     "title": "7일 출석",
+     "doc": {
+      "scrollHeight": 730,
+      "clientHeight": 730,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 730,
+      "bodyClientHeight": 730,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": ".pop.att-pop",
+       "sh": 497,
+       "ch": 497,
+       "deltaY": 0,
+       "sw": 320,
+       "cw": 320,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "visible",
+       "ox": "visible"
+      },
+      {
+       "sel": ".pop-body.sr-scroll-fit",
+       "sh": 376,
+       "ch": 376,
+       "deltaY": 0,
+       "sw": 300,
+       "cw": 300,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "hidden"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 15,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 40,
+      "y": 67.52,
+      "w": 135,
+      "h": 20,
+      "r": 175,
+      "b": 87.52
+     },
+     "close": {
+      "x": 280,
+      "y": 55.52,
+      "w": 44,
+      "h": 44,
+      "r": 324,
+      "b": 99.52
+     },
+     "footButtons": [
+      {
+       "text": "Day 1 보상 받기",
+       "id": "attClaimBtn",
+       "rect": {
+        "x": 30,
+        "y": 487.48,
+        "w": 300,
+        "h": 44,
+        "r": 330,
+        "b": 531.48
+       }
+      }
+     ],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 24042.3,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 104,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 153.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "104px",
+        "bottom": "576.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 1419,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 104,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 153.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "104px",
+        "bottom": "576.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 1419,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 104,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 153.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "104px",
+        "bottom": "576.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 1419,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-attendance-360x730.png"
+    },
+    "360x674_restored": {
+     "viewport": {
+      "w": 360,
+      "h": 674
+     },
+     "root": {
+      "sel": ".pop.att-pop",
+      "rect": {
+       "x": 18,
+       "y": 18,
+       "w": 324,
+       "h": 496,
+       "r": 342,
+       "b": 514
+      },
+      "cls": "pop att-pop"
+     },
+     "modalOpen": true,
+     "title": "7일 출석",
+     "doc": {
+      "scrollHeight": 674,
+      "clientHeight": 674,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 674,
+      "bodyClientHeight": 674,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": ".pop.att-pop",
+       "sh": 492,
+       "ch": 492,
+       "deltaY": 0,
+       "sw": 320,
+       "cw": 320,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "visible",
+       "ox": "visible"
+      },
+      {
+       "sel": ".pop-body.sr-scroll-live",
+       "sh": 376,
+       "ch": 371,
+       "deltaY": 5,
+       "sw": 300,
+       "cw": 300,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 5,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "hidden"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 15,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 40,
+      "y": 42,
+      "w": 135,
+      "h": 20,
+      "r": 175,
+      "b": 62
+     },
+     "close": {
+      "x": 280,
+      "y": 30,
+      "w": 44,
+      "h": 44,
+      "r": 324,
+      "b": 74
+     },
+     "footButtons": [
+      {
+       "text": "Day 1 보상 받기",
+       "id": "attClaimBtn",
+       "rect": {
+        "x": 30,
+        "y": 457,
+        "w": 300,
+        "h": 44,
+        "r": 330,
+        "b": 501
+       }
+      }
+     ],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 25380.2,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 78,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 127.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "78px",
+        "bottom": "546.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 817.78,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 78,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 127.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "78px",
+        "bottom": "546.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 817.78,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 78,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 127.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "78px",
+        "bottom": "546.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 817.78,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-attendance-360x674-restored.png"
+    }
+   }
+  },
+  "settings": {
+   "stages": {
+    "360x674_before": {
+     "viewport": {
+      "w": 360,
+      "h": 674
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 493,
+       "r": 352,
+       "b": 588
+      },
+      "cls": "modal open settings-modal"
+     },
+     "modalOpen": true,
+     "title": "설정",
+     "doc": {
+      "scrollHeight": 674,
+      "clientHeight": 674,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 674,
+      "bodyClientHeight": 674,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.settings-modal",
+       "sh": 489,
+       "ch": 489,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 375,
+       "ch": 375,
+       "deltaY": 0,
+       "sw": 328,
+       "cw": 328,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "hidden"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 15,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 233,
+      "h": 20,
+      "r": 288,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [
+      {
+       "text": "처음부터 초기화",
+       "id": "saveReset",
+       "rect": {
+        "x": 16,
+        "y": 535,
+        "w": 328,
+        "h": 44,
+        "r": 344,
+        "b": 579
+       }
+      }
+     ],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 28437.7,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-settings-360x674-before.png"
+    },
+    "360x730": {
+     "viewport": {
+      "w": 360,
+      "h": 730
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 549,
+       "r": 352,
+       "b": 644
+      },
+      "cls": "modal open settings-modal"
+     },
+     "modalOpen": true,
+     "title": "설정",
+     "doc": {
+      "scrollHeight": 730,
+      "clientHeight": 730,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 730,
+      "bodyClientHeight": 730,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.settings-modal",
+       "sh": 545,
+       "ch": 545,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 431,
+       "ch": 431,
+       "deltaY": 0,
+       "sw": 328,
+       "cw": 328,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "hidden"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 15,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 233,
+      "h": 20,
+      "r": 288,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [
+      {
+       "text": "처음부터 초기화",
+       "id": "saveReset",
+       "rect": {
+        "x": 16,
+        "y": 591,
+        "w": 328,
+        "h": 44,
+        "r": 344,
+        "b": 635
+       }
+      }
+     ],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 29755.4,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "531.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-settings-360x730.png"
+    },
+    "360x674_restored": {
+     "viewport": {
+      "w": 360,
+      "h": 674
+     },
+     "root": {
+      "sel": ".modal",
+      "rect": {
+       "x": 8,
+       "y": 95,
+       "w": 344,
+       "h": 493,
+       "r": 352,
+       "b": 588
+      },
+      "cls": "modal open settings-modal"
+     },
+     "modalOpen": true,
+     "title": "설정",
+     "doc": {
+      "scrollHeight": 674,
+      "clientHeight": 674,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollHeight": 674,
+      "bodyClientHeight": 674,
+      "scrollY": 0,
+      "verticalOverflow": 0,
+      "horizontalOverflow": 0
+     },
+     "scrollers": [
+      {
+       "sel": "#modal.modal.open.settings-modal",
+       "sh": 489,
+       "ch": 489,
+       "deltaY": 0,
+       "sw": 340,
+       "cw": 340,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "hidden",
+       "ox": "hidden"
+      },
+      {
+       "sel": "#modalBody.body.sr-scroll-fit",
+       "sh": 375,
+       "ch": 375,
+       "deltaY": 0,
+       "sw": 328,
+       "cw": 328,
+       "deltaX": 0,
+       "scrollTop": 0,
+       "maxScrollY": 0,
+       "maxScrollX": 0,
+       "oy": "auto",
+       "ox": "hidden"
+      }
+     ],
+     "oob": [],
+     "clipped": [],
+     "small": [],
+     "controlsCount": 15,
+     "hitMiss": [],
+     "hitSkipped": [],
+     "overlaps": [],
+     "h2OverlapClose": 0,
+     "h2OverlapAtt": 0,
+     "h2": {
+      "x": 55,
+      "y": 115,
+      "w": 233,
+      "h": 20,
+      "r": 288,
+      "b": 135
+     },
+     "close": {
+      "x": 294,
+      "y": 103,
+      "w": 44,
+      "h": 44,
+      "r": 338,
+      "b": 147
+     },
+     "footButtons": [
+      {
+       "text": "처음부터 초기화",
+       "id": "saveReset",
+       "rect": {
+        "x": 16,
+        "y": 535,
+        "w": 328,
+        "h": 44,
+        "r": 344,
+        "b": 579
+       }
+      }
+     ],
+     "toast": {
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0,
+       "r": 0,
+       "b": 0
+      }
+     },
+     "dialogue": {
+      "display": "none",
+      "rect": null
+     },
+     "clock": 31074.5,
+     "toastProbes": {
+      "quest": {
+       "toastText": "퀘스트 보상 2건 수령! 골드 +1,200",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "focus": {
+       "toastText": "집중 대상: 안개 늑대 (피해 +15%)",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      },
+      "autohunt": {
+       "toastText": "자동사냥 ON · 게임을 꺼도 최대 12시간 오프라인 사냥",
+       "toastVisible": true,
+       "toast": {
+        "x": 90,
+        "y": 149,
+        "w": 180,
+        "h": 49.78,
+        "r": 270,
+        "b": 198.78
+       },
+       "toastStyle": {
+        "z": "90",
+        "top": "149px",
+        "bottom": "475.219px",
+        "display": "block"
+       },
+       "overlapTitle": 0,
+       "overlapClose": 0,
+       "overlapAtt": 0,
+       "overlapHead": 0,
+       "overlapActionButtons": [],
+       "overlapNav": 0
+      }
+     },
+     "screenshot": "transition/shots/360x674-to-360x730-settings-360x674-restored.png"
+    }
+   }
+  }
+ },
+ "errors": [],
+ "url": "http://127.0.0.1:55443/qa/index.html",
+ "elapsed_s": 34.1
+}

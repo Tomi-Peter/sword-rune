@@ -1,0 +1,170 @@
+{
+ "360x674": {
+  "readySec": 2.12,
+  "menus": {
+   "adventure": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "character": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "bag": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "companion": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "quest": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "settings": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   }
+  },
+  "data": {
+   "fontCheck": true,
+   "bodyFont": "\"Pretendard Variable\", Pretendard, \"Malgun Gothic\", \"Apple SD Gothic Neo\", sans-serif",
+   "heroName": "토미 · 검사",
+   "heroSize": "12.5px",
+   "heroWeight": "600",
+   "profileRect": [
+    148,
+    70
+   ],
+   "overflowX": 0,
+   "navY": [
+    604,
+    604,
+    604,
+    604,
+    604,
+    604
+   ]
+  },
+  "pageErrors": []
+ },
+ "360x730": {
+  "readySec": 2.16,
+  "menus": {
+   "adventure": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "character": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "bag": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "companion": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "quest": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "settings": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   }
+  },
+  "data": {
+   "fontCheck": true,
+   "bodyFont": "\"Pretendard Variable\", Pretendard, \"Malgun Gothic\", \"Apple SD Gothic Neo\", sans-serif",
+   "heroName": "토미 · 검사",
+   "heroSize": "12.5px",
+   "heroWeight": "600",
+   "profileRect": [
+    148,
+    70
+   ],
+   "overflowX": 0,
+   "navY": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ]
+  },
+  "pageErrors": []
+ },
+ "390x844": {
+  "readySec": 2.19,
+  "menus": {
+   "adventure": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "character": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "bag": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "companion": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "quest": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   },
+   "settings": {
+    "overflowX": 0,
+    "title": null,
+    "clipped": []
+   }
+  },
+  "data": {
+   "fontCheck": true,
+   "bodyFont": "\"Pretendard Variable\", Pretendard, \"Malgun Gothic\", \"Apple SD Gothic Neo\", sans-serif",
+   "heroName": "토미 · 검사",
+   "heroSize": "12.5px",
+   "heroWeight": "600",
+   "profileRect": [
+    152,
+    74
+   ],
+   "overflowX": 0,
+   "navY": [
+    769,
+    769,
+    769,
+    769,
+    769,
+    769
+   ]
+  },
+  "pageErrors": []
+ }
+}

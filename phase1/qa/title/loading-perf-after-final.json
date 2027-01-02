@@ -1,0 +1,531 @@
+{
+  "label": "after-final",
+  "unthrottled": {
+    "first": {
+      "marks": {
+        "sr:boot": 264,
+        "sr:save-loaded": 271,
+        "sr:preload-start": 499,
+        "sr:create-start": 723,
+        "sr:create-world-done": 1001,
+        "sr:create-ui-done": 1003,
+        "sr:title-ready": 1011
+      },
+      "readyMs": 1061,
+      "domContentLoadedMs": 265,
+      "responseEndMs": 9,
+      "firstProgressMs": null,
+      "progress87Ms": 592,
+      "resourceCount": 17,
+      "transferBytes": 782513,
+      "decodedBytes": 2269867,
+      "byType": {
+        "js": {
+          "count": 1,
+          "transfer": 459756,
+          "decoded": 1879996
+        },
+        "css": {
+          "count": 1,
+          "transfer": 7547,
+          "decoded": 40883
+        },
+        "webp": {
+          "count": 15,
+          "transfer": 315210,
+          "decoded": 348988
+        }
+      },
+      "slowest": [
+        {
+          "name": "index--dxASnz_.js",
+          "ms": 98,
+          "transfer": 459756
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "ms": 80,
+          "transfer": 0
+        },
+        {
+          "name": "foe-meadow-fox-BMJzaFBu.webp",
+          "ms": 76,
+          "transfer": 0
+        },
+        {
+          "name": "foe-slime-b-CJTt2Wlq.webp",
+          "ms": 75,
+          "transfer": 0
+        },
+        {
+          "name": "foe-shroom-b-CYKJn1hW.webp",
+          "ms": 74,
+          "transfer": 0
+        },
+        {
+          "name": "foe-wolf-b-NDLMJwXg.webp",
+          "ms": 74,
+          "transfer": 0
+        },
+        {
+          "name": "boss-ent-b-CHEX-SSq.webp",
+          "ms": 74,
+          "transfer": 0
+        },
+        {
+          "name": "comp-ria-g9kLHiKR.webp",
+          "ms": 66,
+          "transfer": 0
+        }
+      ],
+      "largest": [
+        {
+          "name": "index--dxASnz_.js",
+          "transfer": 459756,
+          "decoded": 1879996
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "transfer": 213474,
+          "decoded": 213174
+        },
+        {
+          "name": "comp-somi-Vx7LSxT-.webp",
+          "transfer": 44852,
+          "decoded": 44552
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "transfer": 35278,
+          "decoded": 34978
+        },
+        {
+          "name": "obj-lighthouse-D8FZAzCZ.webp",
+          "transfer": 21606,
+          "decoded": 21306
+        },
+        {
+          "name": "index-L6n9-Y1z.css",
+          "transfer": 7547,
+          "decoded": 40883
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "transfer": 0,
+          "decoded": 0
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "transfer": 0,
+          "decoded": 0
+        }
+      ],
+      "pageErrors": [],
+      "serverBytes": 1216975,
+      "serverRequests": 18,
+      "serverByExt": {
+        "html": 120654,
+        "webp": 593010,
+        "css": 7247,
+        "js": 460086,
+        "webmanifest": 35370,
+        "svg": 608
+      }
+    },
+    "revisit": {
+      "marks": {
+        "sr:boot": 328,
+        "sr:save-loaded": 379,
+        "sr:preload-start": 424,
+        "sr:create-start": 635,
+        "sr:create-world-done": 854,
+        "sr:create-ui-done": 855,
+        "sr:title-ready": 881
+      },
+      "readyMs": 894,
+      "domContentLoadedMs": 329,
+      "responseEndMs": 225,
+      "firstProgressMs": null,
+      "progress87Ms": 516,
+      "resourceCount": 33,
+      "transferBytes": 0,
+      "decodedBytes": 10898842,
+      "byType": {
+        "js": {
+          "count": 17,
+          "transfer": 0,
+          "decoded": 10508971
+        },
+        "css": {
+          "count": 1,
+          "transfer": 0,
+          "decoded": 40883
+        },
+        "webp": {
+          "count": 15,
+          "transfer": 0,
+          "decoded": 348988
+        }
+      },
+      "slowest": [
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "ms": 92,
+          "transfer": 0
+        },
+        {
+          "name": "index--dxASnz_.js",
+          "ms": 89,
+          "transfer": 0
+        },
+        {
+          "name": "index-L6n9-Y1z.css",
+          "ms": 68,
+          "transfer": 0
+        },
+        {
+          "name": "comp-somi-Vx7LSxT-.webp",
+          "ms": 68,
+          "transfer": 0
+        },
+        {
+          "name": "obj-lighthouse-D8FZAzCZ.webp",
+          "ms": 68,
+          "transfer": 0
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "ms": 68,
+          "transfer": 0
+        },
+        {
+          "name": "comp-ria-g9kLHiKR.webp",
+          "ms": 68,
+          "transfer": 0
+        },
+        {
+          "name": "comp-somi-Vx7LSxT-.webp",
+          "ms": 68,
+          "transfer": 0
+        }
+      ],
+      "largest": [
+        {
+          "name": "index--dxASnz_.js",
+          "transfer": 0,
+          "decoded": 1879996
+        },
+        {
+          "name": "index-L6n9-Y1z.css",
+          "transfer": 0,
+          "decoded": 40883
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "transfer": 0,
+          "decoded": 213174
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "transfer": 0,
+          "decoded": 34978
+        },
+        {
+          "name": "comp-somi-Vx7LSxT-.webp",
+          "transfer": 0,
+          "decoded": 44552
+        },
+        {
+          "name": "obj-lighthouse-D8FZAzCZ.webp",
+          "transfer": 0,
+          "decoded": 21306
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "transfer": 0,
+          "decoded": 0
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "transfer": 0,
+          "decoded": 0
+        }
+      ],
+      "pageErrors": [],
+      "serverBytes": 40218,
+      "serverRequests": 1,
+      "serverByExt": {
+        "html": 40218,
+        "webp": 0,
+        "css": 0,
+        "js": 0,
+        "webmanifest": 0,
+        "svg": 0
+      }
+    }
+  },
+  "regular4g_4mbps": {
+    "first": {
+      "marks": {
+        "sr:boot": 1698,
+        "sr:save-loaded": 1706,
+        "sr:preload-start": 2011,
+        "sr:create-start": 2310,
+        "sr:create-world-done": 2850,
+        "sr:create-ui-done": 2852,
+        "sr:title-ready": 2899
+      },
+      "readyMs": 2935,
+      "domContentLoadedMs": 1699,
+      "responseEndMs": 199,
+      "firstProgressMs": null,
+      "progress87Ms": 2111,
+      "resourceCount": 17,
+      "transferBytes": 782513,
+      "decodedBytes": 2269867,
+      "byType": {
+        "js": {
+          "count": 1,
+          "transfer": 459756,
+          "decoded": 1879996
+        },
+        "css": {
+          "count": 1,
+          "transfer": 7547,
+          "decoded": 40883
+        },
+        "webp": {
+          "count": 15,
+          "transfer": 315210,
+          "decoded": 348988
+        }
+      },
+      "slowest": [
+        {
+          "name": "index--dxASnz_.js",
+          "ms": 1551,
+          "transfer": 459756
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "ms": 1074,
+          "transfer": 213474
+        },
+        {
+          "name": "comp-somi-Vx7LSxT-.webp",
+          "ms": 427,
+          "transfer": 44852
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "ms": 372,
+          "transfer": 35278
+        },
+        {
+          "name": "obj-lighthouse-D8FZAzCZ.webp",
+          "ms": 353,
+          "transfer": 21606
+        },
+        {
+          "name": "index-L6n9-Y1z.css",
+          "ms": 115,
+          "transfer": 7547
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "ms": 85,
+          "transfer": 0
+        },
+        {
+          "name": "foe-wolf-b-NDLMJwXg.webp",
+          "ms": 83,
+          "transfer": 0
+        }
+      ],
+      "largest": [
+        {
+          "name": "index--dxASnz_.js",
+          "transfer": 459756,
+          "decoded": 1879996
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "transfer": 213474,
+          "decoded": 213174
+        },
+        {
+          "name": "comp-somi-Vx7LSxT-.webp",
+          "transfer": 44852,
+          "decoded": 44552
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "transfer": 35278,
+          "decoded": 34978
+        },
+        {
+          "name": "obj-lighthouse-D8FZAzCZ.webp",
+          "transfer": 21606,
+          "decoded": 21306
+        },
+        {
+          "name": "index-L6n9-Y1z.css",
+          "transfer": 7547,
+          "decoded": 40883
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "transfer": 0,
+          "decoded": 0
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "transfer": 0,
+          "decoded": 0
+        }
+      ],
+      "pageErrors": [],
+      "serverBytes": 1216975,
+      "serverRequests": 18,
+      "serverByExt": {
+        "html": 120654,
+        "webp": 593010,
+        "css": 7247,
+        "js": 460086,
+        "webmanifest": 35370,
+        "svg": 608
+      }
+    },
+    "revisit": {
+      "marks": {
+        "sr:boot": 502,
+        "sr:save-loaded": 506,
+        "sr:preload-start": 534,
+        "sr:create-start": 715,
+        "sr:create-world-done": 909,
+        "sr:create-ui-done": 910,
+        "sr:title-ready": 912
+      },
+      "readyMs": 921,
+      "domContentLoadedMs": 503,
+      "responseEndMs": 400,
+      "firstProgressMs": null,
+      "progress87Ms": 551,
+      "resourceCount": 33,
+      "transferBytes": 0,
+      "decodedBytes": 10898842,
+      "byType": {
+        "js": {
+          "count": 17,
+          "transfer": 0,
+          "decoded": 10508971
+        },
+        "css": {
+          "count": 1,
+          "transfer": 0,
+          "decoded": 40883
+        },
+        "webp": {
+          "count": 15,
+          "transfer": 0,
+          "decoded": 348988
+        }
+      },
+      "slowest": [
+        {
+          "name": "index--dxASnz_.js",
+          "ms": 103,
+          "transfer": 0
+        },
+        {
+          "name": "obj-lighthouse-D8FZAzCZ.webp",
+          "ms": 71,
+          "transfer": 0
+        },
+        {
+          "name": "index-L6n9-Y1z.css",
+          "ms": 70,
+          "transfer": 0
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "ms": 70,
+          "transfer": 0
+        },
+        {
+          "name": "comp-somi-Vx7LSxT-.webp",
+          "ms": 70,
+          "transfer": 0
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "ms": 69,
+          "transfer": 0
+        },
+        {
+          "name": "foe-wolf-b-NDLMJwXg.webp",
+          "ms": 5,
+          "transfer": 0
+        },
+        {
+          "name": "boss-ent-b-CHEX-SSq.webp",
+          "ms": 5,
+          "transfer": 0
+        }
+      ],
+      "largest": [
+        {
+          "name": "index--dxASnz_.js",
+          "transfer": 0,
+          "decoded": 1879996
+        },
+        {
+          "name": "index-L6n9-Y1z.css",
+          "transfer": 0,
+          "decoded": 40883
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "transfer": 0,
+          "decoded": 213174
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "transfer": 0,
+          "decoded": 34978
+        },
+        {
+          "name": "comp-somi-Vx7LSxT-.webp",
+          "transfer": 0,
+          "decoded": 44552
+        },
+        {
+          "name": "obj-lighthouse-D8FZAzCZ.webp",
+          "transfer": 0,
+          "decoded": 21306
+        },
+        {
+          "name": "bg-field-hd-Ct_QzRuf.webp",
+          "transfer": 0,
+          "decoded": 0
+        },
+        {
+          "name": "hero-knight-f-v3RRuPIz.webp",
+          "transfer": 0,
+          "decoded": 0
+        }
+      ],
+      "pageErrors": [],
+      "serverBytes": 1686316,
+      "serverRequests": 6,
+      "serverByExt": {
+        "html": 40218,
+        "webp": 0,
+        "css": 0,
+        "js": 1646098,
+        "webmanifest": 0,
+        "svg": 0
+      }
+    }
+  }
+}

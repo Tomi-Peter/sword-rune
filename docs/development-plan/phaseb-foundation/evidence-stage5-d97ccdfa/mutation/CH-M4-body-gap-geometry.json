@@ -1,0 +1,27 @@
+{
+ "id": "CH-M4-body-gap-geometry",
+ "screen": "challenge",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "geometry (grid row height via gap change)",
+ "desc": "도전 body gap 4→10px → 카드 높이/위치 이동(±허용 이상)",
+ "exit_code": 1,
+ "seconds": 4.0,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "geometry_within_tolerance"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 challenge: geometry_within_tolerance"
+ ]
+}

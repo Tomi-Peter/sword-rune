@@ -1,0 +1,89 @@
+{
+ "vp": "844x390",
+ "modalCls": "modal open mapModal",
+ "modal": {
+  "x": 101.27,
+  "y": 8,
+  "w": 641.47,
+  "h": 323,
+  "b": 331,
+  "r": 742.73
+ },
+ "modalCS": {
+  "top": "169.5px",
+  "maxHeight": "323px",
+  "transform": "matrix(1, 0, 0, 1, 0, -161.5)",
+  "overflow": "hidden"
+ },
+ "nav": {
+  "x": 101.27,
+  "y": 312,
+  "w": 641.47,
+  "h": 58,
+  "b": 370,
+  "r": 742.73
+ },
+ "xp": {
+  "x": 107.27,
+  "y": 374,
+  "w": 629.47,
+  "h": 12,
+  "b": 386,
+  "r": 736.73
+ },
+ "overlapNavY": 19,
+ "overlapNavX": 641.47,
+ "overlapXpY": 0,
+ "gapNavToModal": -19,
+ "body": {
+  "x": 109.27,
+  "y": 67,
+  "w": 625.47,
+  "h": 256,
+  "b": 323,
+  "r": 734.73
+ },
+ "bodyScroll": {
+  "sh": 284,
+  "ch": 256,
+  "st": 0,
+  "ow": "hidden"
+ },
+ "modalScroll": {
+  "sh": 319,
+  "ch": 319
+ },
+ "navHits": 11,
+ "navHitsSample": [
+  {
+   "tag": "DIV",
+   "cls": "body",
+   "oy": 11
+  },
+  {
+   "tag": "DIV",
+   "cls": "mapLayout",
+   "oy": 8
+  },
+  {
+   "tag": "DIV",
+   "cls": "mapCol",
+   "oy": 39.1
+  },
+  {
+   "tag": "DIV",
+   "cls": "mapWrap regMap",
+   "oy": 39.1
+  },
+  {
+   "tag": "CANVAS",
+   "cls": "",
+   "oy": 36.1
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "mapPoi poi-chest ",
+   "oy": 22.1
+  }
+ ]
+}

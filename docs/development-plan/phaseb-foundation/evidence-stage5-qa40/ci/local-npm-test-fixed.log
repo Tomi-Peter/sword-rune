@@ -1,0 +1,20 @@
+
+> sword-rune-phase1@0.1.0 test
+> vitest run
+
+
+ RUN  v1.6.1 /workspace/.local/sr-pr42-qa40/ci/phase1
+
+ ✓ src/online.test.ts  (6 tests) 35ms
+ ✓ src/endgame.test.ts  (30 tests) 14ms
+ ✓ src/domain.test.ts  (62 tests) 19ms
+ ✓ src/balance.test.ts  (7 tests) 5ms
+ ✓ src/b-assets.test.ts  (5 tests) 5ms
+ ✓ src/patch-notes.test.ts  (4 tests) 3ms
+ ✓ src/save.test.ts  (3 tests) 2ms
+
+ Test Files  7 passed (7)
+      Tests  117 passed (117)
+   Start at  10:51:48
+   Duration  926ms (transform 376ms, setup 1ms, collect 701ms, tests 83ms, environment 3ms, prepare 507ms)
+

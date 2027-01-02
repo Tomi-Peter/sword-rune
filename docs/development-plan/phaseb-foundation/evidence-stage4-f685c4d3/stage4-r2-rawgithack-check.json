@@ -1,0 +1,128 @@
+{
+ "url": "https://raw.githack.com/Tomi-Peter/sword-rune/d1b2de71d04f5e07b1e3a8be2d82571d50fca7d0/phase1/qa/stage4-f685c4d3/index.html",
+ "package_commit": "d1b2de71d04f5e07b1e3a8be2d82571d50fca7d0",
+ "http_index": [
+  200,
+  200
+ ],
+ "cold": {
+  "notice": true,
+  "character": {
+   "cls": "modal open character-modal",
+   "title": "토미 · 검사",
+   "exp": "0/9,708",
+   "bodySh": 563,
+   "bodyCh": 563,
+   "growth": false,
+   "power": "전투력 Lv.110/9,7082,308",
+   "slots": 6,
+   "heroOk": true,
+   "imgsBroken": 0,
+   "modal": [
+    8,
+    95,
+    374,
+    677
+   ]
+  },
+  "jobs": {
+   "cls": "modal open jobs-modal",
+   "spec": false,
+   "autoBuild": false,
+   "jcSh": 469,
+   "jcCh": 469,
+   "cards": [
+    {
+     "src": "hero-knight-f-v3RRuPIz",
+     "ok": true,
+     "sprite": false
+    },
+    {
+     "src": "knight-stage1-CRdK5uoY",
+     "ok": true,
+     "sprite": true
+    },
+    {
+     "src": "knight-stage2-RvRw677G",
+     "ok": true,
+     "sprite": true
+    }
+   ],
+   "foot": [
+    "직업 변경",
+    "1차 전직"
+   ]
+  },
+  "skills": {
+   "cls": "modal open skill-modal",
+   "nodes": 30,
+   "edges": 37,
+   "sp": "SP 23교환 ›",
+   "imgsBroken": 0,
+   "info": "회전 베기SP 1 · 액티브 · MP 8 모든 적에게 광역 피해 · 광역 ×1.25 → 광역 ×1.47 선행"
+  },
+  "loadSec": 9.5,
+  "errors": [],
+  "http4xx": []
+ },
+ "warm": {
+  "notice": true,
+  "character": {
+   "cls": "modal open character-modal",
+   "title": "토미 · 검사",
+   "exp": "0/9,708",
+   "bodySh": 563,
+   "bodyCh": 563,
+   "growth": false,
+   "power": "전투력 Lv.110/9,7082,308",
+   "slots": 6,
+   "heroOk": true,
+   "imgsBroken": 0,
+   "modal": [
+    8,
+    95,
+    374,
+    677
+   ]
+  },
+  "jobs": {
+   "cls": "modal open jobs-modal",
+   "spec": false,
+   "autoBuild": false,
+   "jcSh": 469,
+   "jcCh": 469,
+   "cards": [
+    {
+     "src": "hero-knight-f-v3RRuPIz",
+     "ok": true,
+     "sprite": false
+    },
+    {
+     "src": "knight-stage1-CRdK5uoY",
+     "ok": true,
+     "sprite": true
+    },
+    {
+     "src": "knight-stage2-RvRw677G",
+     "ok": true,
+     "sprite": true
+    }
+   ],
+   "foot": [
+    "직업 변경",
+    "1차 전직"
+   ]
+  },
+  "skills": {
+   "cls": "modal open skill-modal",
+   "nodes": 30,
+   "edges": 37,
+   "sp": "SP 23교환 ›",
+   "imgsBroken": 0,
+   "info": "회전 베기SP 1 · 액티브 · MP 8 모든 적에게 광역 피해 · 광역 ×1.25 → 광역 ×1.47 선행"
+  },
+  "loadSec": 7.6,
+  "errors": [],
+  "http4xx": []
+ }
+}

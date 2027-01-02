@@ -1,0 +1,689 @@
+{
+ "viewports": {
+  "320x568": {
+   "w": 320,
+   "h": 568,
+   "charGeomDiffs": {},
+   "skills": {
+    "nodes": 30,
+    "edges": 37,
+    "locked": 24,
+    "edgesDesignDOM": 74
+   },
+   "jobs": {
+    "jobsContent": {
+     "r": {
+      "x": 16,
+      "y": 244,
+      "w": 288,
+      "h": 179,
+      "b": 423,
+      "r": 304
+     },
+     "sh": 188,
+     "ch": 179,
+     "ow": "auto"
+    },
+    "diffs": {
+     "jobsContent.xw_known_preExisting_320": {
+      "d": [
+       12,
+       296
+      ],
+      "g": [
+       16,
+       288
+      ]
+     }
+    }
+   },
+   "jobsOverflow": 9,
+   "navTabs": {
+    "nav_challenge": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 320,
+      "ch": 320,
+      "st": 0,
+      "ow": "auto",
+      "sw": 290,
+      "cw": 290
+     },
+     "modalCls": "modal open challenge-modal"
+    },
+    "nav_bag": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 269,
+      "ch": 269,
+      "st": 0,
+      "ow": "visible",
+      "sw": 290,
+      "cw": 290
+     },
+     "modalCls": "modal open bag-modal"
+    },
+    "nav_party": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 491,
+      "ch": 320,
+      "st": 0,
+      "ow": "auto",
+      "sw": 290,
+      "cw": 290
+     },
+     "modalCls": "modal open"
+    },
+    "nav_quest": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 320,
+      "ch": 320,
+      "st": 0,
+      "ow": "auto",
+      "sw": 290,
+      "cw": 290
+     },
+     "modalCls": "modal open"
+    },
+    "nav_settings": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 525,
+      "ch": 320,
+      "st": 0,
+      "ow": "auto",
+      "sw": 290,
+      "cw": 290
+     },
+     "modalCls": "modal open"
+    }
+   },
+   "popup_dialog": {
+    "modal": {
+     "display": "flex",
+     "pos": "absolute",
+     "bottom": "69.0469px",
+     "top": "284px",
+     "left": "160px",
+     "right": "-132px",
+     "h": 215,
+     "y": 176.5,
+     "b": 391.5,
+     "x": 14,
+     "w": 292,
+     "z": "7",
+     "visible": true
+    },
+    "cls": "modal open modal-dialog"
+   },
+   "xp0": {
+    "text": "EXP 0 / 9,708 (0%)",
+    "fill": 0,
+    "inner": 294,
+    "valW": 294,
+    "lvl": "Lv.11",
+    "power": "2,258",
+    "stats": [
+     "체력422",
+     "마나100",
+     "공격76",
+     "방어37",
+     "속도86",
+     "치명타20%"
+    ]
+   },
+   "high": {
+    "text": "EXP 2,000,000 / 2,185,908 (91%)",
+    "fill": 269,
+    "inner": 294,
+    "valW": 294,
+    "lvl": "Lv.199",
+    "power": "24,478",
+    "stats": [
+     "체력4,972",
+     "마나1,228",
+     "공격945",
+     "방어413",
+     "속도462",
+     "치명타20%"
+    ]
+   },
+   "max": {
+    "text": "EXP MAX",
+    "fill": 294,
+    "inner": 294,
+    "valW": 294,
+    "lvl": "Lv.200",
+    "power": "24,601",
+    "stats": [
+     "체력4,996",
+     "마나1,234",
+     "공격950",
+     "방어415",
+     "속도464",
+     "치명타20%"
+    ]
+   },
+   "live": {
+    "text": "EXP 4,854 / 9,708 (50%)",
+    "fill": "50%",
+    "exp": 4854
+   },
+   "fails": [],
+   "pass": true
+  },
+  "360x674": {
+   "w": 360,
+   "h": 674,
+   "charGeomDiffs": {},
+   "skills": {
+    "nodes": 30,
+    "edges": 37,
+    "locked": 24,
+    "edgesDesignDOM": 74
+   },
+   "jobs": {
+    "jobsContent": {
+     "r": {
+      "x": 17,
+      "y": 244,
+      "w": 326,
+      "h": 285,
+      "b": 529,
+      "r": 343
+     },
+     "sh": 285,
+     "ch": 285,
+     "ow": "auto"
+    },
+    "diffs": {}
+   },
+   "jobsOverflow": 0,
+   "navTabs": {
+    "nav_challenge": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 426,
+      "ch": 426,
+      "st": 0,
+      "ow": "auto",
+      "sw": 328,
+      "cw": 328
+     },
+     "modalCls": "modal open challenge-modal"
+    },
+    "nav_bag": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 375,
+      "ch": 375,
+      "st": 0,
+      "ow": "visible",
+      "sw": 328,
+      "cw": 328
+     },
+     "modalCls": "modal open bag-modal"
+    },
+    "nav_party": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 491,
+      "ch": 426,
+      "st": 0,
+      "ow": "auto",
+      "sw": 328,
+      "cw": 328
+     },
+     "modalCls": "modal open"
+    },
+    "nav_quest": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 426,
+      "ch": 426,
+      "st": 0,
+      "ow": "auto",
+      "sw": 328,
+      "cw": 328
+     },
+     "modalCls": "modal open"
+    },
+    "nav_settings": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 525,
+      "ch": 426,
+      "st": 0,
+      "ow": "auto",
+      "sw": 328,
+      "cw": 328
+     },
+     "modalCls": "modal open"
+    }
+   },
+   "popup_dialog": {
+    "modal": {
+     "display": "flex",
+     "pos": "absolute",
+     "bottom": "122.047px",
+     "top": "337px",
+     "left": "180px",
+     "right": "-152px",
+     "h": 215,
+     "y": 229.5,
+     "b": 444.5,
+     "x": 14,
+     "w": 332,
+     "z": "7",
+     "visible": true
+    },
+    "cls": "modal open modal-dialog"
+   },
+   "xp0": {
+    "text": "EXP 0 / 9,708 (0%)",
+    "fill": 0,
+    "inner": 330,
+    "valW": 330,
+    "lvl": "Lv.11",
+    "power": "2,258",
+    "stats": [
+     "체력422",
+     "마나100",
+     "공격76",
+     "방어37",
+     "속도86",
+     "치명타20%"
+    ]
+   },
+   "high": {
+    "text": "EXP 2,000,000 / 2,185,908 (91%)",
+    "fill": 301.9,
+    "inner": 330,
+    "valW": 330,
+    "lvl": "Lv.199",
+    "power": "24,478",
+    "stats": [
+     "체력4,972",
+     "마나1,228",
+     "공격945",
+     "방어413",
+     "속도462",
+     "치명타20%"
+    ]
+   },
+   "max": {
+    "text": "EXP MAX",
+    "fill": 330,
+    "inner": 330,
+    "valW": 330,
+    "lvl": "Lv.200",
+    "power": "24,601",
+    "stats": [
+     "체력4,996",
+     "마나1,234",
+     "공격950",
+     "방어415",
+     "속도464",
+     "치명타20%"
+    ]
+   },
+   "live": {
+    "text": "EXP 4,854 / 9,708 (50%)",
+    "fill": "50%",
+    "exp": 4854
+   },
+   "fails": [],
+   "pass": true
+  },
+  "390x844": {
+   "w": 390,
+   "h": 844,
+   "charGeomDiffs": {},
+   "skills": {
+    "nodes": 30,
+    "edges": 37,
+    "locked": 24,
+    "edgesDesignDOM": 74
+   },
+   "jobs": {
+    "jobsContent": {
+     "r": {
+      "x": 17,
+      "y": 244,
+      "w": 356,
+      "h": 455,
+      "b": 699,
+      "r": 373
+     },
+     "sh": 455,
+     "ch": 455,
+     "ow": "auto"
+    },
+    "diffs": {}
+   },
+   "jobsOverflow": 0,
+   "navTabs": {
+    "nav_challenge": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 596,
+      "ch": 596,
+      "st": 0,
+      "ow": "auto",
+      "sw": 358,
+      "cw": 358
+     },
+     "modalCls": "modal open challenge-modal"
+    },
+    "nav_bag": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 545,
+      "ch": 545,
+      "st": 0,
+      "ow": "visible",
+      "sw": 358,
+      "cw": 358
+     },
+     "modalCls": "modal open bag-modal"
+    },
+    "nav_party": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 596,
+      "ch": 596,
+      "st": 0,
+      "ow": "auto",
+      "sw": 358,
+      "cw": 358
+     },
+     "modalCls": "modal open"
+    },
+    "nav_quest": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 596,
+      "ch": 596,
+      "st": 0,
+      "ow": "auto",
+      "sw": 358,
+      "cw": 358
+     },
+     "modalCls": "modal open"
+    },
+    "nav_settings": {
+     "modal": true,
+     "bottomGap": 86,
+     "bodyScroll": {
+      "sh": 596,
+      "ch": 596,
+      "st": 0,
+      "ow": "auto",
+      "sw": 358,
+      "cw": 358
+     },
+     "modalCls": "modal open"
+    }
+   },
+   "popup_dialog": {
+    "modal": {
+     "display": "flex",
+     "pos": "absolute",
+     "bottom": "207.047px",
+     "top": "422px",
+     "left": "195px",
+     "right": "-167px",
+     "h": 215,
+     "y": 314.5,
+     "b": 529.5,
+     "x": 14,
+     "w": 362,
+     "z": "7",
+     "visible": true
+    },
+    "cls": "modal open modal-dialog"
+   },
+   "xp0": {
+    "text": "EXP 0 / 9,708 (0%)",
+    "fill": 0,
+    "inner": 360,
+    "valW": 360,
+    "lvl": "Lv.11",
+    "power": "2,258",
+    "stats": [
+     "체력422",
+     "마나100",
+     "공격76",
+     "방어37",
+     "속도86",
+     "치명타20%"
+    ]
+   },
+   "high": {
+    "text": "EXP 2,000,000 / 2,185,908 (91%)",
+    "fill": 329.4,
+    "inner": 360,
+    "valW": 360,
+    "lvl": "Lv.199",
+    "power": "24,478",
+    "stats": [
+     "체력4,972",
+     "마나1,228",
+     "공격945",
+     "방어413",
+     "속도462",
+     "치명타20%"
+    ]
+   },
+   "max": {
+    "text": "EXP MAX",
+    "fill": 360,
+    "inner": 360,
+    "valW": 360,
+    "lvl": "Lv.200",
+    "power": "24,601",
+    "stats": [
+     "체력4,996",
+     "마나1,234",
+     "공격950",
+     "방어415",
+     "속도464",
+     "치명타20%"
+    ]
+   },
+   "live": {
+    "text": "EXP 4,854 / 9,708 (50%)",
+    "fill": "50%",
+    "exp": 4854
+   },
+   "fails": [],
+   "pass": true
+  },
+  "844x390": {
+   "w": 844,
+   "h": 390,
+   "charGeomDiffs": {},
+   "skills": {
+    "nodes": 30,
+    "edges": 37,
+    "locked": 24,
+    "edgesDesignDOM": 74
+   },
+   "jobs": {
+    "jobsContent": {
+     "r": {
+      "x": 110.3,
+      "y": 150,
+      "w": 327.8,
+      "h": 97,
+      "b": 247,
+      "r": 438
+     },
+     "sh": 265,
+     "ch": 97,
+     "ow": "auto"
+    },
+    "diffs": {}
+   },
+   "jobsOverflow": 168,
+   "navTabs": {
+    "nav_challenge": {
+     "modal": true,
+     "bottomGap": 84,
+     "bodyScroll": {
+      "sh": 170,
+      "ch": 144,
+      "st": 0,
+      "ow": "auto",
+      "sw": 625,
+      "cw": 625
+     },
+     "modalCls": "modal open challenge-modal"
+    },
+    "nav_bag": {
+     "modal": true,
+     "bottomGap": 84,
+     "bodyScroll": {
+      "sh": 93,
+      "ch": 93,
+      "st": 0,
+      "ow": "visible",
+      "sw": 625,
+      "cw": 625
+     },
+     "modalCls": "modal open bag-modal"
+    },
+    "nav_party": {
+     "modal": true,
+     "bottomGap": 84,
+     "bodyScroll": {
+      "sh": 475,
+      "ch": 144,
+      "st": 0,
+      "ow": "auto",
+      "sw": 625,
+      "cw": 625
+     },
+     "modalCls": "modal open"
+    },
+    "nav_quest": {
+     "modal": true,
+     "bottomGap": 84,
+     "bodyScroll": {
+      "sh": 241,
+      "ch": 144,
+      "st": 0,
+      "ow": "auto",
+      "sw": 625,
+      "cw": 625
+     },
+     "modalCls": "modal open"
+    },
+    "nav_settings": {
+     "modal": true,
+     "bottomGap": 84,
+     "bodyScroll": {
+      "sh": 509,
+      "ch": 144,
+      "st": 0,
+      "ow": "auto",
+      "sw": 625,
+      "cw": 625
+     },
+     "modalCls": "modal open"
+    }
+   },
+   "popup_dialog": {
+    "modal": {
+     "display": "flex",
+     "pos": "absolute",
+     "bottom": "-19.9531px",
+     "top": "195px",
+     "left": "422px",
+     "right": "58px",
+     "h": 215,
+     "y": 87.5,
+     "b": 302.5,
+     "x": 240,
+     "w": 364,
+     "z": "7",
+     "visible": true
+    },
+    "cls": "modal open modal-dialog"
+   },
+   "xp0": {
+    "text": "EXP 0 / 9,708 (0%)",
+    "fill": 0,
+    "inner": 627.5,
+    "valW": 627.5,
+    "lvl": "Lv.11",
+    "power": "2,258",
+    "stats": [
+     "체력422",
+     "마나100",
+     "공격76",
+     "방어37",
+     "속도86",
+     "치명타20%"
+    ]
+   },
+   "high": {
+    "text": "EXP 2,000,000 / 2,185,908 (91%)",
+    "fill": 574.1,
+    "inner": 627.5,
+    "valW": 627.5,
+    "lvl": "Lv.199",
+    "power": "24,478",
+    "stats": [
+     "체력4,972",
+     "마나1,228",
+     "공격945",
+     "방어413",
+     "속도462",
+     "치명타20%"
+    ]
+   },
+   "max": {
+    "text": "EXP MAX",
+    "fill": 627.5,
+    "inner": 627.5,
+    "valW": 627.5,
+    "lvl": "Lv.200",
+    "power": "24,601",
+    "stats": [
+     "체력4,996",
+     "마나1,234",
+     "공격950",
+     "방어415",
+     "속도464",
+     "치명타20%"
+    ]
+   },
+   "live": {
+    "text": "EXP 4,854 / 9,708 (50%)",
+    "fill": "50%",
+    "exp": 4854
+   },
+   "fails": [],
+   "pass": true
+  }
+ },
+ "overall": "PASS",
+ "allFails": []
+}

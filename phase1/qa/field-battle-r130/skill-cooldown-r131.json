@@ -1,0 +1,1037 @@
+{
+ "generatedAt": "2026-12-28T11:37:48.931799+09:00",
+ "overall": "PASS",
+ "summary": {
+  "total": 203,
+  "pass": 203,
+  "fail": 0,
+  "fails": [],
+  "repeat": {
+   "battles30": {
+    "completed": 30,
+    "seconds": 10.6
+   },
+   "autohunt-1x": "battle completed",
+   "autohunt-3x": "battle completed"
+  },
+  "consoleErrors": [],
+  "requestFailures": []
+ },
+ "rows": [
+  {
+   "id": "swordsman-equipped-8",
+   "verdict": "PASS",
+   "detail": "8 skills"
+  },
+  {
+   "id": "A-whirl",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"whirl\", \"mpCost\": 8, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-heavy",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heavy\", \"mpCost\": 6, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-heal",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heal\", \"mpCost\": 12, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-dawnblade",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"dawnblade\", \"mpCost\": 14, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-chargeblade",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"chargeblade\", \"mpCost\": 7, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-swordwave",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"swordwave\", \"mpCost\": 10, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-bloodoath",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"bloodoath\", \"mpCost\": 10, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-heavensword",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heavensword\", \"mpCost\": 15, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "B-whirl",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"whirl\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-heavy",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heavy\", \"mpCost\": 6, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-heal",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heal\", \"mpCost\": 12, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-dawnblade",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"dawnblade\", \"mpCost\": 14, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-chargeblade",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"chargeblade\", \"mpCost\": 7, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-swordwave",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"swordwave\", \"mpCost\": 10, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-bloodoath",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"bloodoath\", \"mpCost\": 10, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-heavensword",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heavensword\", \"mpCost\": 15, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-whirl",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"whirl\", \"mpCost\": 8, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-heavy",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heavy\", \"mpCost\": 6, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-heal",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heal\", \"mpCost\": 12, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-dawnblade",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"dawnblade\", \"mpCost\": 14, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-chargeblade",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"chargeblade\", \"mpCost\": 7, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-swordwave",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"swordwave\", \"mpCost\": 10, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-bloodoath",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"bloodoath\", \"mpCost\": 10, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-heavensword",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heavensword\", \"mpCost\": 15, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-whirl",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"whirl\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-heavy",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heavy\", \"mpCost\": 6, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-heal",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heal\", \"mpCost\": 12, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-dawnblade",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"dawnblade\", \"mpCost\": 14, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-chargeblade",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"chargeblade\", \"mpCost\": 7, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-swordwave",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"swordwave\", \"mpCost\": 10, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-bloodoath",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"bloodoath\", \"mpCost\": 10, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-heavensword",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"heavensword\", \"mpCost\": 15, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "E-exact-whirl",
+   "verdict": "PASS",
+   "detail": "mp=8"
+  },
+  {
+   "id": "E-minus1-whirl",
+   "verdict": "PASS",
+   "detail": "mp=7"
+  },
+  {
+   "id": "E-exact-heavy",
+   "verdict": "PASS",
+   "detail": "mp=6"
+  },
+  {
+   "id": "E-minus1-heavy",
+   "verdict": "PASS",
+   "detail": "mp=5"
+  },
+  {
+   "id": "E-exact-heal",
+   "verdict": "PASS",
+   "detail": "mp=12"
+  },
+  {
+   "id": "E-minus1-heal",
+   "verdict": "PASS",
+   "detail": "mp=11"
+  },
+  {
+   "id": "E-exact-dawnblade",
+   "verdict": "PASS",
+   "detail": "mp=14"
+  },
+  {
+   "id": "E-minus1-dawnblade",
+   "verdict": "PASS",
+   "detail": "mp=13"
+  },
+  {
+   "id": "E-exact-chargeblade",
+   "verdict": "PASS",
+   "detail": "mp=7"
+  },
+  {
+   "id": "E-minus1-chargeblade",
+   "verdict": "PASS",
+   "detail": "mp=6"
+  },
+  {
+   "id": "E-exact-swordwave",
+   "verdict": "PASS",
+   "detail": "mp=10"
+  },
+  {
+   "id": "E-minus1-swordwave",
+   "verdict": "PASS",
+   "detail": "mp=9"
+  },
+  {
+   "id": "E-exact-bloodoath",
+   "verdict": "PASS",
+   "detail": "mp=10"
+  },
+  {
+   "id": "E-minus1-bloodoath",
+   "verdict": "PASS",
+   "detail": "mp=9"
+  },
+  {
+   "id": "E-exact-heavensword",
+   "verdict": "PASS",
+   "detail": "mp=15"
+  },
+  {
+   "id": "E-minus1-heavensword",
+   "verdict": "PASS",
+   "detail": "mp=14"
+  },
+  {
+   "id": "mage-equipped-8",
+   "verdict": "PASS",
+   "detail": "8 skills"
+  },
+  {
+   "id": "A-firering",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"firering\", \"mpCost\": 9, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-frostbolt",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"frostbolt\", \"mpCost\": 7, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-manashield",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"manashield\", \"mpCost\": 10, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-meteor",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"meteor\", \"mpCost\": 16, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-chainlightning",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"chainlightning\", \"mpCost\": 10, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-icespear",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"icespear\", \"mpCost\": 9, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-manaspring",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"manaspring\", \"mpCost\": 11, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-meteorshower",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"meteorshower\", \"mpCost\": 17, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "B-firering",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"firering\", \"mpCost\": 9, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-frostbolt",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"frostbolt\", \"mpCost\": 7, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-manashield",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"manashield\", \"mpCost\": 10, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-meteor",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"meteor\", \"mpCost\": 16, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-chainlightning",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"chainlightning\", \"mpCost\": 10, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-icespear",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"icespear\", \"mpCost\": 9, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-manaspring",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"manaspring\", \"mpCost\": 11, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-meteorshower",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"meteorshower\", \"mpCost\": 17, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-firering",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"firering\", \"mpCost\": 9, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-frostbolt",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"frostbolt\", \"mpCost\": 7, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-manashield",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"manashield\", \"mpCost\": 10, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-meteor",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"meteor\", \"mpCost\": 16, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-chainlightning",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"chainlightning\", \"mpCost\": 10, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-icespear",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"icespear\", \"mpCost\": 9, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-manaspring",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"manaspring\", \"mpCost\": 11, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-meteorshower",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"meteorshower\", \"mpCost\": 17, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-firering",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"firering\", \"mpCost\": 9, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-frostbolt",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"frostbolt\", \"mpCost\": 7, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-manashield",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"manashield\", \"mpCost\": 10, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-meteor",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"meteor\", \"mpCost\": 16, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-chainlightning",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"chainlightning\", \"mpCost\": 10, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-icespear",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"icespear\", \"mpCost\": 9, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-manaspring",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"manaspring\", \"mpCost\": 11, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-meteorshower",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"meteorshower\", \"mpCost\": 17, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "E-exact-firering",
+   "verdict": "PASS",
+   "detail": "mp=9"
+  },
+  {
+   "id": "E-minus1-firering",
+   "verdict": "PASS",
+   "detail": "mp=8"
+  },
+  {
+   "id": "E-exact-frostbolt",
+   "verdict": "PASS",
+   "detail": "mp=7"
+  },
+  {
+   "id": "E-minus1-frostbolt",
+   "verdict": "PASS",
+   "detail": "mp=6"
+  },
+  {
+   "id": "E-exact-manashield",
+   "verdict": "PASS",
+   "detail": "mp=10"
+  },
+  {
+   "id": "E-minus1-manashield",
+   "verdict": "PASS",
+   "detail": "mp=9"
+  },
+  {
+   "id": "E-exact-meteor",
+   "verdict": "PASS",
+   "detail": "mp=16"
+  },
+  {
+   "id": "E-minus1-meteor",
+   "verdict": "PASS",
+   "detail": "mp=15"
+  },
+  {
+   "id": "E-exact-chainlightning",
+   "verdict": "PASS",
+   "detail": "mp=10"
+  },
+  {
+   "id": "E-minus1-chainlightning",
+   "verdict": "PASS",
+   "detail": "mp=9"
+  },
+  {
+   "id": "E-exact-icespear",
+   "verdict": "PASS",
+   "detail": "mp=9"
+  },
+  {
+   "id": "E-minus1-icespear",
+   "verdict": "PASS",
+   "detail": "mp=8"
+  },
+  {
+   "id": "E-exact-manaspring",
+   "verdict": "PASS",
+   "detail": "mp=11"
+  },
+  {
+   "id": "E-minus1-manaspring",
+   "verdict": "PASS",
+   "detail": "mp=10"
+  },
+  {
+   "id": "E-exact-meteorshower",
+   "verdict": "PASS",
+   "detail": "mp=17"
+  },
+  {
+   "id": "E-minus1-meteorshower",
+   "verdict": "PASS",
+   "detail": "mp=16"
+  },
+  {
+   "id": "guardian-equipped-8",
+   "verdict": "PASS",
+   "detail": "8 skills"
+  },
+  {
+   "id": "A-shieldbash",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"shieldbash\", \"mpCost\": 6, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-tauntwall",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"tauntwall\", \"mpCost\": 9, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-holylight",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"holylight\", \"mpCost\": 11, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-judgement",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"judgement\", \"mpCost\": 14, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-earthslam",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"earthslam\", \"mpCost\": 8, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-wallcharge",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"wallcharge\", \"mpCost\": 8, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-dawnprayer",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"dawnprayer\", \"mpCost\": 12, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-lighthousejudge",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"lighthousejudge\", \"mpCost\": 15, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "B-shieldbash",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"shieldbash\", \"mpCost\": 6, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-tauntwall",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"tauntwall\", \"mpCost\": 9, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-holylight",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"holylight\", \"mpCost\": 11, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-judgement",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"judgement\", \"mpCost\": 14, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-earthslam",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"earthslam\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-wallcharge",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"wallcharge\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-dawnprayer",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"dawnprayer\", \"mpCost\": 12, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-lighthousejudge",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"lighthousejudge\", \"mpCost\": 15, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-shieldbash",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"shieldbash\", \"mpCost\": 6, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-tauntwall",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"tauntwall\", \"mpCost\": 9, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-holylight",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"holylight\", \"mpCost\": 11, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-judgement",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"judgement\", \"mpCost\": 14, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-earthslam",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"earthslam\", \"mpCost\": 8, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-wallcharge",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"wallcharge\", \"mpCost\": 8, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-dawnprayer",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"dawnprayer\", \"mpCost\": 12, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-lighthousejudge",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"lighthousejudge\", \"mpCost\": 15, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-shieldbash",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"shieldbash\", \"mpCost\": 6, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-tauntwall",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"tauntwall\", \"mpCost\": 9, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-holylight",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"holylight\", \"mpCost\": 11, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-judgement",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"judgement\", \"mpCost\": 14, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-earthslam",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"earthslam\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-wallcharge",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"wallcharge\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-dawnprayer",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"dawnprayer\", \"mpCost\": 12, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-lighthousejudge",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"lighthousejudge\", \"mpCost\": 15, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "E-exact-shieldbash",
+   "verdict": "PASS",
+   "detail": "mp=6"
+  },
+  {
+   "id": "E-minus1-shieldbash",
+   "verdict": "PASS",
+   "detail": "mp=5"
+  },
+  {
+   "id": "E-exact-tauntwall",
+   "verdict": "PASS",
+   "detail": "mp=9"
+  },
+  {
+   "id": "E-minus1-tauntwall",
+   "verdict": "PASS",
+   "detail": "mp=8"
+  },
+  {
+   "id": "E-exact-holylight",
+   "verdict": "PASS",
+   "detail": "mp=11"
+  },
+  {
+   "id": "E-minus1-holylight",
+   "verdict": "PASS",
+   "detail": "mp=10"
+  },
+  {
+   "id": "E-exact-judgement",
+   "verdict": "PASS",
+   "detail": "mp=14"
+  },
+  {
+   "id": "E-minus1-judgement",
+   "verdict": "PASS",
+   "detail": "mp=13"
+  },
+  {
+   "id": "E-exact-earthslam",
+   "verdict": "PASS",
+   "detail": "mp=8"
+  },
+  {
+   "id": "E-minus1-earthslam",
+   "verdict": "PASS",
+   "detail": "mp=7"
+  },
+  {
+   "id": "E-exact-wallcharge",
+   "verdict": "PASS",
+   "detail": "mp=8"
+  },
+  {
+   "id": "E-minus1-wallcharge",
+   "verdict": "PASS",
+   "detail": "mp=7"
+  },
+  {
+   "id": "E-exact-dawnprayer",
+   "verdict": "PASS",
+   "detail": "mp=12"
+  },
+  {
+   "id": "E-minus1-dawnprayer",
+   "verdict": "PASS",
+   "detail": "mp=11"
+  },
+  {
+   "id": "E-exact-lighthousejudge",
+   "verdict": "PASS",
+   "detail": "mp=15"
+  },
+  {
+   "id": "E-minus1-lighthousejudge",
+   "verdict": "PASS",
+   "detail": "mp=14"
+  },
+  {
+   "id": "archer-equipped-8",
+   "verdict": "PASS",
+   "detail": "8 skills"
+  },
+  {
+   "id": "A-multishot",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"multishot\", \"mpCost\": 8, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-pierce",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"pierce\", \"mpCost\": 7, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-windstep",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"windstep\", \"mpCost\": 8, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-arrowrain",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"arrowrain\", \"mpCost\": 15, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-rapidshot",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"rapidshot\", \"mpCost\": 7, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-poisonarrow",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"poisonarrow\", \"mpCost\": 8, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-snaretrap",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"snaretrap\", \"mpCost\": 9, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "A-starsnipe",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"starsnipe\", \"mpCost\": 14, \"disabled\": false, \"noMp\": false, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"false\"}"
+  },
+  {
+   "id": "B-multishot",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"multishot\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-pierce",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"pierce\", \"mpCost\": 7, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-windstep",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"windstep\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-arrowrain",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"arrowrain\", \"mpCost\": 15, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-rapidshot",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"rapidshot\", \"mpCost\": 7, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-poisonarrow",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"poisonarrow\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-snaretrap",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"snaretrap\", \"mpCost\": 9, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "B-starsnipe",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"starsnipe\", \"mpCost\": 14, \"disabled\": true, \"noMp\": true, \"onCooldown\": false, \"cdDisplay\": \"none\", \"cdText\": \"\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-multishot",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"multishot\", \"mpCost\": 8, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-pierce",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"pierce\", \"mpCost\": 7, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-windstep",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"windstep\", \"mpCost\": 8, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-arrowrain",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"arrowrain\", \"mpCost\": 15, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-rapidshot",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"rapidshot\", \"mpCost\": 7, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-poisonarrow",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"poisonarrow\", \"mpCost\": 8, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-snaretrap",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"snaretrap\", \"mpCost\": 9, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "C-starsnipe",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"starsnipe\", \"mpCost\": 14, \"disabled\": true, \"noMp\": false, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-multishot",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"multishot\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-pierce",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"pierce\", \"mpCost\": 7, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-windstep",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"windstep\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-arrowrain",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"arrowrain\", \"mpCost\": 15, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-rapidshot",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"rapidshot\", \"mpCost\": 7, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-poisonarrow",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"poisonarrow\", \"mpCost\": 8, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-snaretrap",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"snaretrap\", \"mpCost\": 9, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "D-starsnipe",
+   "verdict": "PASS",
+   "detail": "{\"id\": \"starsnipe\", \"mpCost\": 14, \"disabled\": true, \"noMp\": true, \"onCooldown\": true, \"cdDisplay\": \"flex\", \"cdText\": \"4\", \"aria\": \"true\"}"
+  },
+  {
+   "id": "E-exact-multishot",
+   "verdict": "PASS",
+   "detail": "mp=8"
+  },
+  {
+   "id": "E-minus1-multishot",
+   "verdict": "PASS",
+   "detail": "mp=7"
+  },
+  {
+   "id": "E-exact-pierce",
+   "verdict": "PASS",
+   "detail": "mp=7"
+  },
+  {
+   "id": "E-minus1-pierce",
+   "verdict": "PASS",
+   "detail": "mp=6"
+  },
+  {
+   "id": "E-exact-windstep",
+   "verdict": "PASS",
+   "detail": "mp=8"
+  },
+  {
+   "id": "E-minus1-windstep",
+   "verdict": "PASS",
+   "detail": "mp=7"
+  },
+  {
+   "id": "E-exact-arrowrain",
+   "verdict": "PASS",
+   "detail": "mp=15"
+  },
+  {
+   "id": "E-minus1-arrowrain",
+   "verdict": "PASS",
+   "detail": "mp=14"
+  },
+  {
+   "id": "E-exact-rapidshot",
+   "verdict": "PASS",
+   "detail": "mp=7"
+  },
+  {
+   "id": "E-minus1-rapidshot",
+   "verdict": "PASS",
+   "detail": "mp=6"
+  },
+  {
+   "id": "E-exact-poisonarrow",
+   "verdict": "PASS",
+   "detail": "mp=8"
+  },
+  {
+   "id": "E-minus1-poisonarrow",
+   "verdict": "PASS",
+   "detail": "mp=7"
+  },
+  {
+   "id": "E-exact-snaretrap",
+   "verdict": "PASS",
+   "detail": "mp=9"
+  },
+  {
+   "id": "E-minus1-snaretrap",
+   "verdict": "PASS",
+   "detail": "mp=8"
+  },
+  {
+   "id": "E-exact-starsnipe",
+   "verdict": "PASS",
+   "detail": "mp=14"
+  },
+  {
+   "id": "E-minus1-starsnipe",
+   "verdict": "PASS",
+   "detail": "mp=13"
+  },
+  {
+   "id": "total-32-skills",
+   "verdict": "PASS",
+   "detail": "32"
+  },
+  {
+   "id": "GUARD-cd",
+   "verdict": "PASS",
+   "detail": "{\"q\": null, \"t\": \"회전 베기 재사용 대기 중\"}"
+  },
+  {
+   "id": "GUARD-nomp",
+   "verdict": "PASS",
+   "detail": "{\"q\": null, \"t\": \"마나가 부족하다\"}"
+  },
+  {
+   "id": "expiry-reenable",
+   "verdict": "PASS",
+   "detail": "{\"disabled\": false, \"onCooldown\": false}"
+  },
+  {
+   "id": "repeat-30-battles",
+   "verdict": "PASS",
+   "detail": "{\"completed\": 30, \"seconds\": 10.6}"
+  },
+  {
+   "id": "autohunt-1x",
+   "verdict": "PASS",
+   "detail": "battle completed"
+  },
+  {
+   "id": "autohunt-3x",
+   "verdict": "PASS",
+   "detail": "battle completed"
+  }
+ ]
+}

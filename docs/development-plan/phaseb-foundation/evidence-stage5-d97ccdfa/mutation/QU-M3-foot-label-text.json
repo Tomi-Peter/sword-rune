@@ -1,0 +1,29 @@
+{
+ "id": "QU-M3-foot-label-text",
+ "screen": "quest",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "fixed label text change (footer)",
+ "desc": "footer 버튼 '지도 보기' → '지도'",
+ "exit_code": 1,
+ "seconds": 5.8,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 2
+ },
+ "failed_checks": [
+  "fixed_labels_match",
+  "footer_buttons_match"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 quest: footer_buttons_match",
+  "390x844 quest: fixed_labels_match"
+ ]
+}

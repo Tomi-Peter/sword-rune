@@ -1,0 +1,31 @@
+{
+ "id": "AT-M1-cell3-removed",
+ "screen": "attendance",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "non-first element removal (cell[2])",
+ "desc": "3번째 출석 셀(DAY 3)을 숨김",
+ "exit_code": 1,
+ "seconds": 4.7,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 4
+ },
+ "failed_checks": [
+  "counts_match_baseline",
+  "geometry_within_tolerance",
+  "rendered_assets_match_baseline",
+  "structure_matches_baseline"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 attendance: structure_matches_baseline",
+  "390x844 attendance: geometry_within_tolerance"
+ ]
+}

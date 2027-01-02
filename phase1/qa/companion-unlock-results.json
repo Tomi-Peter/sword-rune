@@ -1,0 +1,28 @@
+{
+ "new_save": {
+  "level": 1,
+  "petVisible": false,
+  "cards": [
+   "??? · 힐러 | Lv.10 해금 · 안개숲 진입 · 등대 재점화 후 합류 | 현재 Lv.1 · 9레벨 부족 | Lv.10 해금",
+   "??? · 딜러 | Lv.30 해금 · 서리 설원에서 조난한 카이 구조 | 현재 Lv.1 · 29레벨 부족 | Lv.30 해금",
+   "??? · 서포터 | Lv.20 해금 · 태양 유적 사막에서 룬에 갇힌 솜이 구출 | 현재 Lv.1 · 19레벨 부족 | Lv.20 해금"
+  ],
+  "recruitDisabled": [
+   true,
+   true,
+   true
+  ]
+ },
+ "lv30": {
+  "recruitDisabled": [
+   false,
+   false,
+   false
+  ]
+ },
+ "legacy": {
+  "petVisible": true,
+  "card": true
+ },
+ "errors": []
+}

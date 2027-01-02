@@ -1,0 +1,33 @@
+--- /workspace/.local/sr-pr42-qa40/repo/docs/development-plan/phaseb-foundation/evidence-stage5-a879fde4/verify-lock/design-lock.stage5.json	2027-01-01 10:29:43.911940088 +0900
++++ design-lock.stage5.qa45.json	2027-01-01 11:51:22.472119127 +0900
+@@ -132,10 +132,30 @@
+    674
+   ],
+   [
++   360,
++   730
++  ],
++  [
++   360,
++   740
++  ],
++  [
++   390,
++   720
++  ],
++  [
+    390,
+    844
+   ],
+   [
++   412,
++   915
++  ],
++  [
++   430,
++   932
++  ],
++  [
+    844,
+    390
+   ]

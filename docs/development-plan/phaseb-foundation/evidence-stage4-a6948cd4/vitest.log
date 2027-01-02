@@ -1,0 +1,16 @@
+
+ RUN  v1.6.1 /workspace/.local/sr-stage4-work/phase1
+
+ ✓ src/online.test.ts  (6 tests) 45ms
+ ✓ src/domain.test.ts  (62 tests) 31ms
+ ✓ src/endgame.test.ts  (30 tests) 37ms
+ ✓ src/patch-notes.test.ts  (4 tests) 7ms
+ ✓ src/b-assets.test.ts  (5 tests) 9ms
+ ✓ src/balance.test.ts  (7 tests) 7ms
+ ✓ src/save.test.ts  (3 tests) 2ms
+
+ Test Files  7 passed (7)
+      Tests  117 passed (117)
+   Start at  18:29:31
+   Duration  1.52s (transform 531ms, setup 2ms, collect 1.01s, tests 138ms, environment 1ms, prepare 967ms)
+

@@ -1,0 +1,382 @@
+{
+ "steps": [
+  {
+   "name": "A_open_674",
+   "state": {
+    "vw": 360,
+    "vh": 674,
+    "sheetOpen": true,
+    "sheetCls": "open menu-pop",
+    "sheetInlineBottom": "",
+    "sheet": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 674,
+     "b": 674
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 674,
+     "b": 674
+    },
+    "popBody": {
+     "x": 30,
+     "y": 148.5,
+     "w": 300,
+     "h": 376,
+     "b": 524.5
+    },
+    "popBodyCls": "pop-body sr-scroll-fit",
+    "popBodySh": 376,
+    "popBodyCh": 376,
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "modalTitle": "퀘스트",
+    "openNav": "quest",
+    "navActive": [
+     "quest"
+    ]
+   },
+   "samples": [
+    {
+     "x": 180,
+     "y": 600,
+     "top": "DIV.pop-overlay",
+     "closestBtn": false
+    },
+    {
+     "x": 180,
+     "y": 620,
+     "top": "DIV.pop-overlay",
+     "closestBtn": false
+    },
+    {
+     "x": 180,
+     "y": 640,
+     "top": "DIV.pop-overlay",
+     "closestBtn": false
+    },
+    {
+     "x": 180,
+     "y": 660,
+     "top": "DIV.pop-overlay",
+     "closestBtn": false
+    },
+    {
+     "x": 47,
+     "y": 647,
+     "top": "DIV.pop-overlay",
+     "closestBtn": false
+    },
+    {
+     "x": 305,
+     "y": 647,
+     "top": "DIV.pop-overlay",
+     "closestBtn": false
+    },
+    {
+     "x": 180,
+     "y": 540,
+     "top": "#attClaimBtn.btn.primary",
+     "closestBtn": false
+    }
+   ]
+  },
+  {
+   "name": "B_resized_730",
+   "state": {
+    "vw": 360,
+    "vh": 730,
+    "sheetOpen": true,
+    "sheetCls": "open menu-pop",
+    "sheetInlineBottom": "142px",
+    "sheet": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 588,
+     "b": 588
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 588,
+     "b": 588
+    },
+    "popBody": {
+     "x": 30,
+     "y": 105.5,
+     "w": 300,
+     "h": 376,
+     "b": 481.5
+    },
+    "popBodyCls": "pop-body sr-scroll-fit",
+    "popBodySh": 376,
+    "popBodyCh": 376,
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "modalTitle": "퀘스트",
+    "openNav": "quest",
+    "navActive": [
+     "quest"
+    ]
+   },
+   "samples": [
+    {
+     "x": 180,
+     "y": 600,
+     "top": "#modalFoot.foot",
+     "closestBtn": false
+    },
+    {
+     "x": 180,
+     "y": 620,
+     "top": "#modalFoot.foot",
+     "closestBtn": false
+    },
+    {
+     "x": 180,
+     "y": 640,
+     "top": "#modal.modal.open",
+     "closestBtn": false
+    },
+    {
+     "x": 180,
+     "y": 660,
+     "top": "BUTTON.navBtn",
+     "closestBtn": true
+    },
+    {
+     "x": 47,
+     "y": 647,
+     "top": "CANVAS.",
+     "closestBtn": false
+    },
+    {
+     "x": 305,
+     "y": 647,
+     "top": "CANVAS.",
+     "closestBtn": false
+    },
+    {
+     "x": 180,
+     "y": 540,
+     "top": "SECTION.pop.att-pop",
+     "closestBtn": false
+    }
+   ]
+  },
+  {
+   "name": "B_tap_target",
+   "target": {
+    "x": 312.5,
+    "y": 681
+   },
+   "top": {
+    "tag": "IMG",
+    "cls": "b-loaded",
+    "navBtn": "settings"
+   }
+  },
+  {
+   "name": "B_after_real_tap_nav_center",
+   "state": {
+    "vw": 360,
+    "vh": 730,
+    "sheetOpen": false,
+    "sheetCls": "",
+    "sheetInlineBottom": "",
+    "sheet": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "b": 0
+    },
+    "overlay": null,
+    "popBody": null,
+    "popBodyCls": null,
+    "popBodySh": null,
+    "popBodyCh": null,
+    "modalOpen": true,
+    "modalCls": "modal open settings-modal",
+    "modalTitle": "설정",
+    "openNav": "settings",
+    "navActive": [
+     "settings"
+    ]
+   }
+  },
+  {
+   "name": "C_restored_674",
+   "state": {
+    "vw": 360,
+    "vh": 674,
+    "sheetOpen": true,
+    "sheetCls": "open menu-pop",
+    "sheetInlineBottom": "142px",
+    "sheet": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 532,
+     "b": 532
+    },
+    "overlay": {
+     "x": 0,
+     "y": 0,
+     "w": 360,
+     "h": 532,
+     "b": 532
+    },
+    "popBody": {
+     "x": 30,
+     "y": 80,
+     "w": 300,
+     "h": 371,
+     "b": 451
+    },
+    "popBodyCls": "pop-body sr-scroll-live",
+    "popBodySh": 376,
+    "popBodyCh": 371,
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "modalTitle": "퀘스트",
+    "openNav": "quest",
+    "navActive": [
+     "quest"
+    ]
+   },
+   "samples": [
+    {
+     "x": 180,
+     "y": 600,
+     "top": "#nav.nav",
+     "closestBtn": false
+    },
+    {
+     "x": 180,
+     "y": 620,
+     "top": "BUTTON.navBtn",
+     "closestBtn": true
+    },
+    {
+     "x": 180,
+     "y": 640,
+     "top": "BUTTON.navBtn",
+     "closestBtn": true
+    },
+    {
+     "x": 180,
+     "y": 660,
+     "top": "CANVAS.",
+     "closestBtn": false
+    },
+    {
+     "x": 47,
+     "y": 647,
+     "top": "#nav.nav",
+     "closestBtn": false
+    },
+    {
+     "x": 305,
+     "y": 647,
+     "top": "#nav.nav",
+     "closestBtn": false
+    },
+    {
+     "x": 180,
+     "y": 540,
+     "top": "#modalFoot.foot",
+     "closestBtn": false
+    }
+   ]
+  },
+  {
+   "name": "C_tap_target",
+   "target": {
+    "x": 47.5,
+    "y": 625
+   },
+   "top": {
+    "tag": "IMG",
+    "cls": "b-loaded",
+    "navBtn": "challenge"
+   }
+  },
+  {
+   "name": "C_after_real_tap_nav_center",
+   "state": {
+    "vw": 360,
+    "vh": 674,
+    "sheetOpen": false,
+    "sheetCls": "",
+    "sheetInlineBottom": "",
+    "sheet": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "b": 0
+    },
+    "overlay": null,
+    "popBody": null,
+    "popBodyCls": null,
+    "popBodySh": null,
+    "popBodyCh": null,
+    "modalOpen": true,
+    "modalCls": "modal open challenge-modal",
+    "modalTitle": "도전",
+    "openNav": "challenge",
+    "navActive": [
+     "challenge"
+    ]
+   }
+  },
+  {
+   "name": "D_control_noresize_tap_target",
+   "target": {
+    "x": 312.5,
+    "y": 625
+   },
+   "top": {
+    "tag": "DIV",
+    "cls": "pop-overlay",
+    "navBtn": null
+   }
+  },
+  {
+   "name": "D_control_after_real_tap",
+   "state": {
+    "vw": 360,
+    "vh": 674,
+    "sheetOpen": false,
+    "sheetCls": "",
+    "sheetInlineBottom": "",
+    "sheet": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "b": 0
+    },
+    "overlay": null,
+    "popBody": null,
+    "popBodyCls": null,
+    "popBodySh": null,
+    "popBodyCh": null,
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "modalTitle": "퀘스트",
+    "openNav": "quest",
+    "navActive": [
+     "quest"
+    ]
+   }
+  }
+ ]
+}

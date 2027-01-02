@@ -1,0 +1,75 @@
+NAVIGATED http://127.0.0.1:38271/index.html?qa=1&bqa=after
+fixture {'region': 'trench', 'level': 124, 'stats': {'atk': 5613, 'maxHp': 38453, 'maxMp': 1056}}
+PASS R01 HUD 320x568 swordsman stage0 검사 text='토미 · 검사' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 swordsman stage1 듀얼리스트 text='토미 · 듀얼리스트' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 swordsman stage2 룬 블레이드마스터 text='토미 · 룬 블레이드마스터' scrollW=103 clientW=103 font=10px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 mage stage0 마법사 text='토미 · 마법사' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 mage stage1 아크메이지 text='토미 · 아크메이지' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 mage stage2 새벽의 대현자 text='토미 · 새벽의 대현자' scrollW=103 clientW=103 font=12.5px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 guardian stage0 수호자 text='토미 · 수호자' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 guardian stage1 팔라딘 text='토미 · 팔라딘' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 guardian stage2 등대 성기사단장 text='토미 · 등대 성기사단장' scrollW=103 clientW=103 font=11px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 archer stage0 궁수 text='토미 · 궁수' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 archer stage1 레인저 text='토미 · 레인저' scrollW=103 clientW=103 font=13px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 320x568 archer stage2 바람의 명사수 text='토미 · 바람의 명사수' scrollW=103 clientW=103 font=12.5px profileRight=170 goldX=178 overflow=0
+PASS R01 HUD 360x740 swordsman stage0 검사 text='토미 · 검사' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 swordsman stage1 듀얼리스트 text='토미 · 듀얼리스트' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 swordsman stage2 룬 블레이드마스터 text='토미 · 룬 블레이드마스터' scrollW=122 clientW=122 font=12px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 mage stage0 마법사 text='토미 · 마법사' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 mage stage1 아크메이지 text='토미 · 아크메이지' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 mage stage2 새벽의 대현자 text='토미 · 새벽의 대현자' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 guardian stage0 수호자 text='토미 · 수호자' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 guardian stage1 팔라딘 text='토미 · 팔라딘' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 guardian stage2 등대 성기사단장 text='토미 · 등대 성기사단장' scrollW=122 clientW=122 font=13px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 archer stage0 궁수 text='토미 · 궁수' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 archer stage1 레인저 text='토미 · 레인저' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 360x740 archer stage2 바람의 명사수 text='토미 · 바람의 명사수' scrollW=122 clientW=122 font=14px profileRight=194 goldX=201 overflow=0
+PASS R01 HUD 390x844 swordsman stage0 검사 text='토미 · 검사' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 swordsman stage1 듀얼리스트 text='토미 · 듀얼리스트' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 swordsman stage2 룬 블레이드마스터 text='토미 · 룬 블레이드마스터' scrollW=126 clientW=126 font=12.5px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 mage stage0 마법사 text='토미 · 마법사' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 mage stage1 아크메이지 text='토미 · 아크메이지' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 mage stage2 새벽의 대현자 text='토미 · 새벽의 대현자' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 guardian stage0 수호자 text='토미 · 수호자' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 guardian stage1 팔라딘 text='토미 · 팔라딘' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 guardian stage2 등대 성기사단장 text='토미 · 등대 성기사단장' scrollW=126 clientW=126 font=13.5px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 archer stage0 궁수 text='토미 · 궁수' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 archer stage1 레인저 text='토미 · 레인저' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 390x844 archer stage2 바람의 명사수 text='토미 · 바람의 명사수' scrollW=126 clientW=126 font=15px profileRight=204 goldX=216 overflow=0
+PASS R01 HUD 430x932 swordsman stage0 검사 text='토미 · 검사' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 swordsman stage1 듀얼리스트 text='토미 · 듀얼리스트' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 swordsman stage2 룬 블레이드마스터 text='토미 · 룬 블레이드마스터' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 mage stage0 마법사 text='토미 · 마법사' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 mage stage1 아크메이지 text='토미 · 아크메이지' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 mage stage2 새벽의 대현자 text='토미 · 새벽의 대현자' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 guardian stage0 수호자 text='토미 · 수호자' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 guardian stage1 팔라딘 text='토미 · 팔라딘' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 guardian stage2 등대 성기사단장 text='토미 · 등대 성기사단장' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 archer stage0 궁수 text='토미 · 궁수' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 archer stage1 레인저 text='토미 · 레인저' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 430x932 archer stage2 바람의 명사수 text='토미 · 바람의 명사수' scrollW=164 clientW=164 font=15px profileRight=242 goldX=256 overflow=0
+PASS R01 HUD 844x390 swordsman stage0 검사 text='토미 · 검사' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 swordsman stage1 듀얼리스트 text='토미 · 듀얼리스트' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 swordsman stage2 룬 블레이드마스터 text='토미 · 룬 블레이드마스터' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 mage stage0 마법사 text='토미 · 마법사' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 mage stage1 아크메이지 text='토미 · 아크메이지' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 mage stage2 새벽의 대현자 text='토미 · 새벽의 대현자' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 guardian stage0 수호자 text='토미 · 수호자' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 guardian stage1 팔라딘 text='토미 · 팔라딘' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 guardian stage2 등대 성기사단장 text='토미 · 등대 성기사단장' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 archer stage0 궁수 text='토미 · 궁수' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 archer stage1 레인저 text='토미 · 레인저' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+PASS R01 HUD 844x390 archer stage2 바람의 명사수 text='토미 · 바람의 명사수' scrollW=164 clientW=164 font=15px profileRight=236 goldX=670 overflow=0
+skill cd {'id': 'whirl', 'name': '회전 베기', 'mpCost': 8, 'disabled': True, 'classes': 'skillBtn onCooldown', 'noMp': False, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'color': 'rgb(43, 33, 24)', 'bg': 'rgba(0, 0, 0, 0)', 'nm': {'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'}, 'mpEl': {'color': 'rgb(122, 31, 20)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'}, 'cd': {'display': 'flex', 'text': '4', 'color': 'rgb(255, 233, 176)', 'bg': 'rgba(16, 24, 48, 0.72)', 'opacity': '1'}} 
+skill mp {'id': 'whirl', 'name': '회전 베기', 'mpCost': 8, 'disabled': True, 'classes': 'skillBtn noMp', 'noMp': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'color': 'rgb(43, 33, 24)', 'bg': 'rgba(0, 0, 0, 0)', 'nm': {'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'}, 'mpEl': {'color': 'rgb(160, 28, 16)', 'bg': 'rgba(255, 250, 235, 0.75)', 'opacity': '1'}, 'cd': {'display': 'none', 'text': '', 'color': 'rgb(43, 33, 24)', 'bg': 'rgba(0, 0, 0, 0.62)', 'opacity': '1'}}
+PASS skill whirl cooldown-only vs noMp-only colour distinct cd: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(122, 31, 20)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} | noMp: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(160, 28, 16)', 'bg': 'rgba(255, 250, 235, 0.75)', 'opacity': '1'}
+skill cd {'id': 'heavy', 'name': '룬 강타', 'mpCost': 6, 'disabled': True, 'classes': 'skillBtn onCooldown', 'noMp': False, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'color': 'rgb(43, 33, 24)', 'bg': 'rgba(0, 0, 0, 0)', 'nm': {'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'}, 'mpEl': {'color': 'rgb(122, 31, 20)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'}, 'cd': {'display': 'flex', 'text': '4', 'color': 'rgb(255, 233, 176)', 'bg': 'rgba(16, 24, 48, 0.72)', 'opacity': '1'}} 
+skill mp {'id': 'heavy', 'name': '룬 강타', 'mpCost': 6, 'disabled': True, 'classes': 'skillBtn noMp', 'noMp': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'color': 'rgb(43, 33, 24)', 'bg': 'rgba(0, 0, 0, 0)', 'nm': {'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'}, 'mpEl': {'color': 'rgb(160, 28, 16)', 'bg': 'rgba(255, 250, 235, 0.75)', 'opacity': '1'}, 'cd': {'display': 'none', 'text': '', 'color': 'rgb(43, 33, 24)', 'bg': 'rgba(0, 0, 0, 0.62)', 'opacity': '1'}}
+PASS skill heavy cooldown-only vs noMp-only colour distinct cd: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(122, 31, 20)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} | noMp: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(160, 28, 16)', 'bg': 'rgba(255, 250, 235, 0.75)', 'opacity': '1'}
+skill cd {'id': 'heal', 'name': '새벽의 빛', 'mpCost': 12, 'disabled': True, 'classes': 'skillBtn onCooldown', 'noMp': False, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'color': 'rgb(43, 33, 24)', 'bg': 'rgba(0, 0, 0, 0)', 'nm': {'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'}, 'mpEl': {'color': 'rgb(122, 31, 20)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'}, 'cd': {'display': 'flex', 'text': '4', 'color': 'rgb(255, 233, 176)', 'bg': 'rgba(16, 24, 48, 0.72)', 'opacity': '1'}} 
+skill mp {'id': 'heal', 'name': '새벽의 빛', 'mpCost': 12, 'disabled': True, 'classes': 'skillBtn noMp', 'noMp': True, 'opacity': '0.94', 'filter': 'grayscale(0.45) brightness(1.06)', 'color': 'rgb(43, 33, 24)', 'bg': 'rgba(0, 0, 0, 0)', 'nm': {'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'}, 'mpEl': {'color': 'rgb(160, 28, 16)', 'bg': 'rgba(255, 250, 235, 0.75)', 'opacity': '1'}, 'cd': {'display': 'none', 'text': '', 'color': 'rgb(43, 33, 24)', 'bg': 'rgba(0, 0, 0, 0.62)', 'opacity': '1'}}
+PASS skill heal cooldown-only vs noMp-only colour distinct cd: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(122, 31, 20)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} | noMp: filter=grayscale(0.45) brightness(1.06) op=0.94 nm={'color': 'rgb(51, 36, 13)', 'bg': 'rgba(0, 0, 0, 0)', 'opacity': '1'} mp={'color': 'rgb(160, 28, 16)', 'bg': 'rgba(255, 250, 235, 0.75)', 'opacity': '1'}
+PASS console errors 0 
+PASS request failures 0 
+FAILS 0 []
+OUT /home/hatch/workspace/sword-rune/phase1/qa/battle-qa-r131/after-results-hud-skill.json

@@ -1,0 +1,740 @@
+{
+ "total": 26,
+ "caught": 26,
+ "not_caught": [],
+ "mutants": [
+  {
+   "id": "CH-M1-tag-2nd-removed",
+   "screen": "challenge",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "non-first element removal (tag[1])",
+   "desc": "2번째 도전 카드(보스 러시)의 상태 태그를 숨김",
+   "exit_code": 1,
+   "seconds": 5.0,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 2
+   },
+   "failed_checks": [
+    "counts_match_baseline",
+    "structure_matches_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 challenge: structure_matches_baseline",
+    "390x844 challenge: counts_match_baseline"
+   ]
+  },
+  {
+   "id": "CH-M2-empty-footer-added",
+   "screen": "challenge",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "element added (empty <footer>)",
+   "desc": "도전 모달에 빈 footer(.foot) 추가",
+   "exit_code": 1,
+   "seconds": 4.9,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 2
+   },
+   "failed_checks": [
+    "geometry_within_tolerance",
+    "structure_matches_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 challenge: structure_matches_baseline",
+    "390x844 challenge: geometry_within_tolerance"
+   ]
+  },
+  {
+   "id": "CH-M3-3rd-card-color",
+   "screen": "challenge",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "non-first color/border change",
+   "desc": "3번째 도전 카드(현상금) 테두리 색·라운드 변경",
+   "exit_code": 1,
+   "seconds": 4.2,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "computed_styles_match_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 challenge: computed_styles_match_baseline"
+   ]
+  },
+  {
+   "id": "CH-M4-body-gap-geometry",
+   "screen": "challenge",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "geometry (grid row height via gap change)",
+   "desc": "도전 body gap 4→10px → 카드 높이/위치 이동(±허용 이상)",
+   "exit_code": 1,
+   "seconds": 4.0,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "geometry_within_tolerance"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 challenge: geometry_within_tolerance"
+   ]
+  },
+  {
+   "id": "CH-M5-header-label-text",
+   "screen": "challenge",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "fixed label text change",
+   "desc": "헤더 제목 '도전' → '도전하기'",
+   "exit_code": 1,
+   "seconds": 4.1,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "fixed_labels_match"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 challenge: fixed_labels_match"
+   ]
+  },
+  {
+   "id": "PT-M1-stats-2nd-removed",
+   "screen": "party",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "non-first element removal (card[1] stats)",
+   "desc": "2번째 동료 카드(솜이)의 능력치 행을 숨김",
+   "exit_code": 1,
+   "seconds": 4.7,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 3
+   },
+   "failed_checks": [
+    "counts_match_baseline",
+    "geometry_within_tolerance",
+    "structure_matches_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 party: structure_matches_baseline",
+    "390x844 party: geometry_within_tolerance"
+   ]
+  },
+  {
+   "id": "PT-M2-ai-label-text",
+   "screen": "party",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "fixed label text change",
+   "desc": "AI 모드 버튼 '지원' → '서포트'",
+   "exit_code": 1,
+   "seconds": 4.1,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "fixed_labels_match"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 party: fixed_labels_match"
+   ]
+  },
+  {
+   "id": "PT-M3-person-3rd-color",
+   "screen": "party",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "non-first color change",
+   "desc": "3번째 파티 인원(솜이) 태그 배경/색 변경",
+   "exit_code": 1,
+   "seconds": 4.7,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "computed_styles_match_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 party: computed_styles_match_baseline"
+   ]
+  },
+  {
+   "id": "PT-M4-list-gap-overflow",
+   "screen": "party",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "geometry + scroll",
+   "desc": "동료 목록 gap 1→8px → 카드 y 이동 및 body 스크롤",
+   "exit_code": 1,
+   "seconds": 4.2,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "geometry_within_tolerance"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 party: geometry_within_tolerance"
+   ]
+  },
+  {
+   "id": "QU-M1-card4-reward-removed",
+   "screen": "quest",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "non-first element removal (card[3] reward)",
+   "desc": "4번째 퀘스트 카드의 보상 행을 숨김(비-첫 카드 템플릿 변이)",
+   "exit_code": 1,
+   "seconds": 6.0,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "list_item_templates_match"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 quest: list_item_templates_match"
+   ]
+  },
+  {
+   "id": "QU-M2-tab-label-text",
+   "screen": "quest",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "fixed label text change (tabs)",
+   "desc": "탭 '일일' → '매일'",
+   "exit_code": 1,
+   "seconds": 4.3,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 2
+   },
+   "failed_checks": [
+    "fixed_labels_match",
+    "tabs_match_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 quest: tabs_match_baseline",
+    "390x844 quest: fixed_labels_match"
+   ]
+  },
+  {
+   "id": "QU-M3-foot-label-text",
+   "screen": "quest",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "fixed label text change (footer)",
+   "desc": "footer 버튼 '지도 보기' → '지도'",
+   "exit_code": 1,
+   "seconds": 5.8,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 2
+   },
+   "failed_checks": [
+    "fixed_labels_match",
+    "footer_buttons_match"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 quest: footer_buttons_match",
+    "390x844 quest: fixed_labels_match"
+   ]
+  },
+  {
+   "id": "QU-M4-card4-border-color",
+   "screen": "quest",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "non-first color change (paired all-card role)",
+   "desc": "4번째 퀘스트 카드 테두리 색 변경",
+   "exit_code": 1,
+   "seconds": 5.3,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "computed_styles_match_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 quest: computed_styles_match_baseline"
+   ]
+  },
+  {
+   "id": "QU-M5-tab2-height-geometry",
+   "screen": "quest",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "geometry (tab[1] height)",
+   "desc": "2번째 탭 높이 44→40px",
+   "exit_code": 1,
+   "seconds": 6.3,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 3
+   },
+   "failed_checks": [
+    "geometry_within_tolerance",
+    "tabs_match_baseline",
+    "touch_targets_44_and_hit"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 quest: geometry_within_tolerance",
+    "390x844 quest: tabs_match_baseline"
+   ]
+  },
+  {
+   "id": "AT-M1-cell3-removed",
+   "screen": "attendance",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "non-first element removal (cell[2])",
+   "desc": "3번째 출석 셀(DAY 3)을 숨김",
+   "exit_code": 1,
+   "seconds": 4.7,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 4
+   },
+   "failed_checks": [
+    "counts_match_baseline",
+    "geometry_within_tolerance",
+    "rendered_assets_match_baseline",
+    "structure_matches_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 attendance: structure_matches_baseline",
+    "390x844 attendance: geometry_within_tolerance"
+   ]
+  },
+  {
+   "id": "AT-M2-rule-label-text",
+   "screen": "attendance",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "fixed label text change",
+   "desc": "출석 규칙 문구 변경",
+   "exit_code": 1,
+   "seconds": 4.9,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "fixed_labels_match"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 attendance: fixed_labels_match"
+   ]
+  },
+  {
+   "id": "AT-M3-cell2-color",
+   "screen": "attendance",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "non-first color change",
+   "desc": "2번째 출석 셀(DAY 2) 테두리/배경 색 변경",
+   "exit_code": 1,
+   "seconds": 5.4,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "computed_styles_match_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 attendance: computed_styles_match_baseline"
+   ]
+  },
+  {
+   "id": "AT-M4-rule-margin-geometry",
+   "screen": "attendance",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "geometry (rule y / pop height)",
+   "desc": "출석 규칙 행 margin-top 10px → 규칙·footer y 이동/팝업 높이 증가",
+   "exit_code": 1,
+   "seconds": 4.8,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "geometry_within_tolerance"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 attendance: geometry_within_tolerance"
+   ]
+  },
+  {
+   "id": "ST-M1-row2-strong-removed",
+   "screen": "settings",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "non-first element removal (row[1] strong)",
+   "desc": "2번째 설정 행(자동사냥) 라벨 strong 숨김",
+   "exit_code": 1,
+   "seconds": 4.8,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 2
+   },
+   "failed_checks": [
+    "geometry_within_tolerance",
+    "structure_matches_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [
+    "DEV-ST-01b-fps-row-counts"
+   ],
+   "caught": true,
+   "reason_sample": [
+    "390x844 settings: structure_matches_baseline",
+    "390x844 settings: geometry_within_tolerance"
+   ]
+  },
+  {
+   "id": "ST-M2-group-label-text",
+   "screen": "settings",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "fixed label text change",
+   "desc": "그룹 제목 '게임 정보' → '게임정보'",
+   "exit_code": 1,
+   "seconds": 3.9,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "fixed_labels_match"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 settings: fixed_labels_match"
+   ]
+  },
+  {
+   "id": "ST-M3-row2-strong-color",
+   "screen": "settings",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "non-first color change",
+   "desc": "2번째 설정 행 라벨 색 변경",
+   "exit_code": 1,
+   "seconds": 3.7,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "computed_styles_match_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 settings: computed_styles_match_baseline"
+   ]
+  },
+  {
+   "id": "ST-M4-link2-height-geometry",
+   "screen": "settings",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "geometry (non-first link[1] height)",
+   "desc": "2번째 설정 링크 높이 44→52px",
+   "exit_code": 1,
+   "seconds": 4.7,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "geometry_within_tolerance"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [
+    "DEV-ST-01c-fps-row-geometry"
+   ],
+   "caught": true,
+   "reason_sample": [
+    "390x844 settings: geometry_within_tolerance"
+   ]
+  },
+  {
+   "id": "ST-M5-extra-link-added",
+   "screen": "settings",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "element/count added (4th link)",
+   "desc": "게임 정보에 링크 1개 추가('도움말')",
+   "exit_code": 1,
+   "seconds": 4.9,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 4
+   },
+   "failed_checks": [
+    "computed_styles_match_baseline",
+    "counts_match_baseline",
+    "geometry_within_tolerance",
+    "structure_matches_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [
+    "DEV-ST-01b-fps-row-counts"
+   ],
+   "caught": true,
+   "reason_sample": [
+    "390x844 settings: structure_matches_baseline",
+    "390x844 settings: geometry_within_tolerance"
+   ]
+  },
+  {
+   "id": "XM-M1-xpbar-height-20",
+   "screen": "quest",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "Stage 1~4 chrome mutation (XP bar height 12→20)",
+   "desc": "하단 전역 경험치 바 높이 12→20px",
+   "exit_code": 1,
+   "seconds": 5.8,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "geometry_within_tolerance"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 quest: geometry_within_tolerance"
+   ]
+  },
+  {
+   "id": "XM-M2-xpfill-color",
+   "screen": "quest",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "Stage 1~4 chrome mutation (XP fill color)",
+   "desc": "경험치 바 채움 색 변경",
+   "exit_code": 1,
+   "seconds": 5.2,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "computed_styles_match_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 quest: computed_styles_match_baseline"
+   ]
+  },
+  {
+   "id": "XM-M3-nav-btn-color",
+   "screen": "party",
+   "viewport": [
+    390,
+    844
+   ],
+   "kind": "Stage 1~4 chrome mutation (nav button color)",
+   "desc": "하단 nav 버튼 색 변경",
+   "exit_code": 1,
+   "seconds": 4.7,
+   "verdict": "FAIL",
+   "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+   },
+   "failed_checks": [
+    "computed_styles_match_baseline"
+   ],
+   "status_of_pair": "FAIL",
+   "deviations_observed": [],
+   "caught": true,
+   "reason_sample": [
+    "390x844 party: computed_styles_match_baseline"
+   ]
+  }
+ ],
+ "note": "승인 기준 원본(468b2222+c89592b9, ref-c895)을 1건씩 변조한 후보를 Stage 5 확장 검증기 기본(deviation-aware) 모드로 실행. caught = FAIL(exit 1)."
+}

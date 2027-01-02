@@ -1,0 +1,10354 @@
+{
+ "baseCandidate": "59000c91c83604f5053b4368f1e80d907786da23",
+ "instructionCommit": "cfe89fb9ff54707d7eb2d973ca9ee2017813af22",
+ "designFreezeV2": "c9503cd1f574c21325256e1f04e770213f8e3674",
+ "rowsBeforeAfter": {
+  "320x568": {
+   "beforeGridH": 223,
+   "beforeFullRows": 3,
+   "afterGridH": 229,
+   "afterFullRows": 3
+  },
+  "360x740": {
+   "beforeGridH": 374,
+   "beforeFullRows": 4,
+   "afterGridH": 389,
+   "afterFullRows": 5
+  },
+  "390x720": {
+   "beforeGridH": 354,
+   "beforeFullRows": 4,
+   "afterGridH": 369,
+   "afterFullRows": 4
+  },
+  "390x844": {
+   "beforeGridH": 478,
+   "beforeFullRows": 5,
+   "afterGridH": 493,
+   "afterFullRows": 6
+  },
+  "412x915": {
+   "beforeGridH": 549,
+   "beforeFullRows": 6,
+   "afterGridH": 564,
+   "afterFullRows": 6
+  },
+  "430x932": {
+   "beforeGridH": 566,
+   "beforeFullRows": 6,
+   "afterGridH": 581,
+   "afterFullRows": 6
+  },
+  "844x390": {
+   "beforeGridH": 157,
+   "beforeFullRows": 1,
+   "afterGridH": 161,
+   "afterFullRows": 1
+  }
+ },
+ "checks": {
+  "320x568": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true,
+   "equipSlots0": true,
+   "eqcheck6MatchesEquippedUid": true,
+   "typography": true,
+   "fixedColumns8x3": true,
+   "menuGrid": true,
+   "outsideTapCloses": true
+  },
+  "360x740": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true,
+   "equipSlots0": true,
+   "eqcheck6MatchesEquippedUid": true,
+   "typography": true,
+   "fixedColumns8x3": true,
+   "menuGrid": true,
+   "outsideTapCloses": true
+  },
+  "390x720": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true,
+   "equipSlots0": true,
+   "eqcheck6MatchesEquippedUid": true,
+   "typography": true,
+   "fixedColumns8x3": true,
+   "menuGrid": true,
+   "outsideTapCloses": true
+  },
+  "390x844": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true,
+   "equipSlots0": true,
+   "eqcheck6MatchesEquippedUid": true,
+   "typography": true,
+   "fixedColumns8x3": true,
+   "menuGrid": true,
+   "outsideTapCloses": true
+  },
+  "412x915": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true,
+   "equipSlots0": true,
+   "eqcheck6MatchesEquippedUid": true,
+   "typography": true,
+   "fixedColumns8x3": true,
+   "menuGrid": true,
+   "outsideTapCloses": true
+  },
+  "430x932": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true,
+   "equipSlots0": true,
+   "eqcheck6MatchesEquippedUid": true,
+   "typography": true,
+   "fixedColumns8x3": true,
+   "menuGrid": true,
+   "outsideTapCloses": true
+  },
+  "844x390": {
+   "noNotice": true,
+   "initialUnselected": true,
+   "filterOneLine": true,
+   "gridRows>=2(portrait)": true,
+   "selectedShowsDetail": true,
+   "closeRestoresGrid": true,
+   "menuNotClipped": true,
+   "potionPickByTouch": true,
+   "gridScrolls": true,
+   "ops44HitInitial": true,
+   "ops44HitSelected": true,
+   "noDetailDoubleScroll": true,
+   "overflowX0": true,
+   "broken0": true,
+   "console0": true,
+   "navBag": true,
+   "equipSlots0": true,
+   "eqcheck6MatchesEquippedUid": true,
+   "typography": true,
+   "fixedColumns8x3": true,
+   "menuGrid": true,
+   "outsideTapCloses": true
+  },
+  "functional390": {
+   "potionUse": true,
+   "potionBuy": true,
+   "enhance": true,
+   "equip": true,
+   "decompose": true,
+   "autoCancel": true,
+   "autoApplied": true,
+   "bulkCancel": true,
+   "sortCycle": true
+  }
+ },
+ "allLocalPass": true,
+ "independentVerifier": "NOT_TESTED (보안 점검 차단, 우회 금지)",
+ "realDevice": "NOT_TESTED",
+ "realGameSave": "NOT_TESTED",
+ "results": {
+  "320x568": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     131
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 409,
+     "left": 24,
+     "width": 272,
+     "height": 57,
+     "bottom": 466,
+     "right": 296
+    },
+    "grid": {
+     "top": 180,
+     "left": 24,
+     "width": 272,
+     "height": 229,
+     "bottom": 409,
+     "right": 296
+    },
+    "gridScrollH": 964,
+    "gridClientH": 229,
+    "fullRows": 3,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 131,
+      "left": 28,
+      "width": 162,
+      "height": 44,
+      "bottom": 175,
+      "right": 190,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 131,
+      "left": 196,
+      "width": 96,
+      "height": 44,
+      "bottom": 175,
+      "right": 292,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 75,
+      "left": 248,
+      "width": 44,
+      "height": 44,
+      "bottom": 119,
+      "right": 292,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 416,
+      "left": 28,
+      "width": 84.65625,
+      "height": 44,
+      "bottom": 460,
+      "right": 112.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 416,
+      "left": 117.65625,
+      "width": 97.375,
+      "height": 44,
+      "bottom": 460,
+      "right": 215.03125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 416,
+      "left": 220.03125,
+      "width": 71.953125,
+      "height": 44,
+      "bottom": 460,
+      "right": 291.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 162,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 84.65625,
+      "height": 44
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 131,
+     "left": 28,
+     "width": 162,
+     "height": 44,
+     "bottom": 175,
+     "right": 190
+    },
+    "sortRect": {
+     "top": 131,
+     "left": 196,
+     "width": 96,
+     "height": 44,
+     "bottom": 175,
+     "right": 292
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     131
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 313,
+     "left": 24,
+     "width": 272,
+     "height": 153,
+     "bottom": 466,
+     "right": 296
+    },
+    "grid": {
+     "top": 180,
+     "left": 24,
+     "width": 272,
+     "height": 133,
+     "bottom": 313,
+     "right": 296
+    },
+    "gridScrollH": 964,
+    "gridClientH": 133,
+    "fullRows": 1,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 131,
+      "left": 28,
+      "width": 162,
+      "height": 44,
+      "bottom": 175,
+      "right": 190,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 131,
+      "left": 196,
+      "width": 96,
+      "height": 44,
+      "bottom": 175,
+      "right": 292,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 75,
+      "left": 248,
+      "width": 44,
+      "height": 44,
+      "bottom": 119,
+      "right": 292,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 416,
+      "left": 28,
+      "width": 84.65625,
+      "height": 44,
+      "bottom": 460,
+      "right": 112.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 416,
+      "left": 117.65625,
+      "width": 97.375,
+      "height": 44,
+      "bottom": 460,
+      "right": 215.03125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 416,
+      "left": 220.03125,
+      "width": 71.953125,
+      "height": 44,
+      "bottom": 460,
+      "right": 291.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 368,
+      "left": 28,
+      "width": 81.921875,
+      "height": 44,
+      "bottom": 412,
+      "right": 109.921875,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 368,
+      "left": 114.921875,
+      "width": 90.140625,
+      "height": 44,
+      "bottom": 412,
+      "right": 205.0625,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 368,
+      "left": 210.0625,
+      "width": 81.9375,
+      "height": 44,
+      "bottom": 412,
+      "right": 292,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 320,
+      "left": 248,
+      "width": 44,
+      "height": 44,
+      "bottom": 364,
+      "right": 292,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 162,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": {
+      "fontSize": 13.5,
+      "fontWeight": "800",
+      "width": 138.03125,
+      "height": 15
+     },
+     "dsub": {
+      "fontSize": 10.5,
+      "fontWeight": "600",
+      "width": 138.03125,
+      "height": 15
+     },
+     "dstat": {
+      "fontSize": 11.5,
+      "fontWeight": "700",
+      "width": 63.71875,
+      "height": 32
+     },
+     "action": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 81.921875,
+      "height": 44
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 131,
+     "left": 28,
+     "width": 162,
+     "height": 44,
+     "bottom": 175,
+     "right": 190
+    },
+    "sortRect": {
+     "top": 131,
+     "left": 196,
+     "width": 96,
+     "height": 44,
+     "bottom": 175,
+     "right": 292
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     131
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 409,
+     "left": 24,
+     "width": 272,
+     "height": 57,
+     "bottom": 466,
+     "right": 296
+    },
+    "grid": {
+     "top": 180,
+     "left": 24,
+     "width": 272,
+     "height": 229,
+     "bottom": 409,
+     "right": 296
+    },
+    "gridScrollH": 964,
+    "gridClientH": 229,
+    "fullRows": 3,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 131,
+      "left": 28,
+      "width": 162,
+      "height": 44,
+      "bottom": 175,
+      "right": 190,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 131,
+      "left": 196,
+      "width": 96,
+      "height": 44,
+      "bottom": 175,
+      "right": 292,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 75,
+      "left": 248,
+      "width": 44,
+      "height": 44,
+      "bottom": 119,
+      "right": 292,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 416,
+      "left": 28,
+      "width": 84.65625,
+      "height": 44,
+      "bottom": 460,
+      "right": 112.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 416,
+      "left": 117.65625,
+      "width": 97.375,
+      "height": 44,
+      "bottom": 460,
+      "right": 215.03125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 416,
+      "left": 220.03125,
+      "width": 71.953125,
+      "height": 44,
+      "bottom": 460,
+      "right": 291.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 162,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 84.65625,
+      "height": 44
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 131,
+     "left": 28,
+     "width": 162,
+     "height": 44,
+     "bottom": 175,
+     "right": 190
+    },
+    "sortRect": {
+     "top": 131,
+     "left": 196,
+     "width": 96,
+     "height": 44,
+     "bottom": 175,
+     "right": 292
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     131
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 409,
+     "left": 24,
+     "width": 272,
+     "height": 57,
+     "bottom": 466,
+     "right": 296
+    },
+    "grid": {
+     "top": 180,
+     "left": 24,
+     "width": 272,
+     "height": 229,
+     "bottom": 409,
+     "right": 296
+    },
+    "gridScrollH": 964,
+    "gridClientH": 229,
+    "fullRows": 3,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 179,
+     "left": 28,
+     "width": 264,
+     "height": 196,
+     "bottom": 375,
+     "right": 292,
+     "scrollH": 198,
+     "clientH": 192,
+     "modalBottom": 480,
+     "viewportH": 568,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 131,
+      "left": 28,
+      "width": 162,
+      "height": 44,
+      "bottom": 175,
+      "right": 190,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 131,
+      "left": 196,
+      "width": 96,
+      "height": 44,
+      "bottom": 175,
+      "right": 292,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 75,
+      "left": 248,
+      "width": 44,
+      "height": 44,
+      "bottom": 119,
+      "right": 292,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 416,
+      "left": 28,
+      "width": 84.65625,
+      "height": 44,
+      "bottom": 460,
+      "right": 112.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 416,
+      "left": 117.65625,
+      "width": 97.375,
+      "height": 44,
+      "bottom": 460,
+      "right": 215.03125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 416,
+      "left": 220.03125,
+      "width": 71.953125,
+      "height": 44,
+      "bottom": 460,
+      "right": 291.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 162,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 84.65625,
+      "height": 44
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 123,
+      "height": 44
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 21,
+      "height": 21
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 131,
+     "left": 28,
+     "width": 162,
+     "height": 44,
+     "bottom": 175,
+     "right": 190
+    },
+    "sortRect": {
+     "top": 131,
+     "left": 196,
+     "width": 96,
+     "height": 44,
+     "bottom": 175,
+     "right": 292
+    },
+    "menuOpts": [
+     {
+      "f": "all",
+      "top": 186,
+      "left": 35,
+      "width": 123,
+      "height": 44,
+      "bottom": 230,
+      "right": 158,
+      "label": "전체✓"
+     },
+     {
+      "f": "weapon",
+      "top": 186,
+      "left": 162,
+      "width": 123,
+      "height": 44,
+      "bottom": 230,
+      "right": 285,
+      "label": "무기"
+     },
+     {
+      "f": "helmet",
+      "top": 234,
+      "left": 35,
+      "width": 123,
+      "height": 44,
+      "bottom": 278,
+      "right": 158,
+      "label": "투구"
+     },
+     {
+      "f": "armor",
+      "top": 234,
+      "left": 162,
+      "width": 123,
+      "height": 44,
+      "bottom": 278,
+      "right": 285,
+      "label": "갑옷"
+     },
+     {
+      "f": "boots",
+      "top": 282,
+      "left": 35,
+      "width": 123,
+      "height": 44,
+      "bottom": 326,
+      "right": 158,
+      "label": "신발"
+     },
+     {
+      "f": "ring",
+      "top": 282,
+      "left": 162,
+      "width": 123,
+      "height": 44,
+      "bottom": 326,
+      "right": 285,
+      "label": "반지"
+     },
+     {
+      "f": "necklace",
+      "top": 330,
+      "left": 35,
+      "width": 123,
+      "height": 44,
+      "bottom": 374,
+      "right": 158,
+      "label": "목걸이"
+     },
+     {
+      "f": "potion",
+      "top": 330,
+      "left": 162,
+      "width": 123,
+      "height": 44,
+      "bottom": 374,
+      "right": 285,
+      "label": "물약"
+     }
+    ],
+    "navOn": "가방"
+   },
+   "menuScrollTop": 6,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "combos": [
+    {
+     "filter": "all",
+     "sort": "grade",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "all",
+     "sort": "power",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "all",
+     "sort": "plus",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "weapon",
+     "sort": "grade",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "weapon",
+     "sort": "power",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "weapon",
+     "sort": "plus",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "helmet",
+     "sort": "grade",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "helmet",
+     "sort": "power",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "helmet",
+     "sort": "plus",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "armor",
+     "sort": "grade",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "armor",
+     "sort": "power",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "armor",
+     "sort": "plus",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "boots",
+     "sort": "grade",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "boots",
+     "sort": "power",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "boots",
+     "sort": "plus",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "ring",
+     "sort": "grade",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "ring",
+     "sort": "power",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "ring",
+     "sort": "plus",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "necklace",
+     "sort": "grade",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "necklace",
+     "sort": "power",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "necklace",
+     "sort": "plus",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "potion",
+     "sort": "grade",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "potion",
+     "sort": "power",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    },
+    {
+     "filter": "potion",
+     "sort": "plus",
+     "filterRect": {
+      "x": 28,
+      "y": 131,
+      "width": 162,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 196,
+      "y": 131,
+      "width": 96,
+      "height": 44
+     },
+     "gridTop": 180
+    }
+   ],
+   "outsideClosed": true,
+   "scrollMid": 380,
+   "scrollEnd": {
+    "top": 735,
+    "max": 735
+   },
+   "consoleErrors": []
+  },
+  "360x740": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 573,
+     "left": 30,
+     "width": 300,
+     "height": 59,
+     "bottom": 632,
+     "right": 330
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 300,
+     "height": 389,
+     "bottom": 573,
+     "right": 330
+    },
+    "gridScrollH": 1061,
+    "gridClientH": 389,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 186.734375,
+      "height": 44,
+      "bottom": 179,
+      "right": 220.734375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 226.734375,
+      "width": 99.265625,
+      "height": 44,
+      "bottom": 179,
+      "right": 326,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 282,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 326,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 580,
+      "left": 34,
+      "width": 94,
+      "height": 46,
+      "bottom": 626,
+      "right": 128,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 580,
+      "left": 133,
+      "width": 108.09375,
+      "height": 46,
+      "bottom": 626,
+      "right": 241.09375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 580,
+      "left": 246.09375,
+      "width": 79.90625,
+      "height": 46,
+      "bottom": 626,
+      "right": 326,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 186.734375,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 94,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 186.734375,
+     "height": 44,
+     "bottom": 179,
+     "right": 220.734375
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 226.734375,
+     "width": 99.265625,
+     "height": 44,
+     "bottom": 179,
+     "right": 326
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 475,
+     "left": 30,
+     "width": 300,
+     "height": 157,
+     "bottom": 632,
+     "right": 330
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 300,
+     "height": 291,
+     "bottom": 475,
+     "right": 330
+    },
+    "gridScrollH": 1061,
+    "gridClientH": 291,
+    "fullRows": 3,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 186.734375,
+      "height": 44,
+      "bottom": 179,
+      "right": 220.734375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 226.734375,
+      "width": 99.265625,
+      "height": 44,
+      "bottom": 179,
+      "right": 326,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 282,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 326,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 580,
+      "left": 34,
+      "width": 94,
+      "height": 46,
+      "bottom": 626,
+      "right": 128,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 580,
+      "left": 133,
+      "width": 108.09375,
+      "height": 46,
+      "bottom": 626,
+      "right": 241.09375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 580,
+      "left": 246.09375,
+      "width": 79.90625,
+      "height": 46,
+      "bottom": 626,
+      "right": 326,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 530,
+      "left": 34,
+      "width": 90.953125,
+      "height": 46,
+      "bottom": 576,
+      "right": 124.953125,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 530,
+      "left": 129.953125,
+      "width": 100.078125,
+      "height": 46,
+      "bottom": 576,
+      "right": 230.03125,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 530,
+      "left": 235.03125,
+      "width": 90.96875,
+      "height": 46,
+      "bottom": 576,
+      "right": 326,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 482,
+      "left": 282,
+      "width": 44,
+      "height": 44,
+      "bottom": 526,
+      "right": 326,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 186.734375,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": {
+      "fontSize": 14,
+      "fontWeight": "800",
+      "width": 143.125,
+      "height": 16
+     },
+     "dsub": {
+      "fontSize": 11,
+      "fontWeight": "600",
+      "width": 143.125,
+      "height": 16
+     },
+     "dstat": {
+      "fontSize": 11.5,
+      "fontWeight": "700",
+      "width": 63.71875,
+      "height": 32
+     },
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 90.953125,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 186.734375,
+     "height": 44,
+     "bottom": 179,
+     "right": 220.734375
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 226.734375,
+     "width": 99.265625,
+     "height": 44,
+     "bottom": 179,
+     "right": 326
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 573,
+     "left": 30,
+     "width": 300,
+     "height": 59,
+     "bottom": 632,
+     "right": 330
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 300,
+     "height": 389,
+     "bottom": 573,
+     "right": 330
+    },
+    "gridScrollH": 1061,
+    "gridClientH": 389,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 186.734375,
+      "height": 44,
+      "bottom": 179,
+      "right": 220.734375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 226.734375,
+      "width": 99.265625,
+      "height": 44,
+      "bottom": 179,
+      "right": 326,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 282,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 326,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 580,
+      "left": 34,
+      "width": 94,
+      "height": 46,
+      "bottom": 626,
+      "right": 128,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 580,
+      "left": 133,
+      "width": 108.09375,
+      "height": 46,
+      "bottom": 626,
+      "right": 241.09375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 580,
+      "left": 246.09375,
+      "width": 79.90625,
+      "height": 46,
+      "bottom": 626,
+      "right": 326,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 186.734375,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 94,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 186.734375,
+     "height": 44,
+     "bottom": 179,
+     "right": 220.734375
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 226.734375,
+     "width": 99.265625,
+     "height": 44,
+     "bottom": 179,
+     "right": 326
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 573,
+     "left": 30,
+     "width": 300,
+     "height": 59,
+     "bottom": 632,
+     "right": 330
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 300,
+     "height": 389,
+     "bottom": 573,
+     "right": 330
+    },
+    "gridScrollH": 1061,
+    "gridClientH": 389,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 183,
+     "left": 34,
+     "width": 292,
+     "height": 196,
+     "bottom": 379,
+     "right": 326,
+     "scrollH": 198,
+     "clientH": 192,
+     "modalBottom": 652,
+     "viewportH": 740,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 186.734375,
+      "height": 44,
+      "bottom": 179,
+      "right": 220.734375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 226.734375,
+      "width": 99.265625,
+      "height": 44,
+      "bottom": 179,
+      "right": 326,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 282,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 326,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 580,
+      "left": 34,
+      "width": 94,
+      "height": 46,
+      "bottom": 626,
+      "right": 128,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 580,
+      "left": 133,
+      "width": 108.09375,
+      "height": 46,
+      "bottom": 626,
+      "right": 241.09375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 580,
+      "left": 246.09375,
+      "width": 79.90625,
+      "height": 46,
+      "bottom": 626,
+      "right": 326,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 186.734375,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 94,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 137,
+      "height": 44
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 21,
+      "height": 21
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 186.734375,
+     "height": 44,
+     "bottom": 179,
+     "right": 220.734375
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 226.734375,
+     "width": 99.265625,
+     "height": 44,
+     "bottom": 179,
+     "right": 326
+    },
+    "menuOpts": [
+     {
+      "f": "all",
+      "top": 190,
+      "left": 41,
+      "width": 137,
+      "height": 44,
+      "bottom": 234,
+      "right": 178,
+      "label": "전체✓"
+     },
+     {
+      "f": "weapon",
+      "top": 190,
+      "left": 182,
+      "width": 137,
+      "height": 44,
+      "bottom": 234,
+      "right": 319,
+      "label": "무기"
+     },
+     {
+      "f": "helmet",
+      "top": 238,
+      "left": 41,
+      "width": 137,
+      "height": 44,
+      "bottom": 282,
+      "right": 178,
+      "label": "투구"
+     },
+     {
+      "f": "armor",
+      "top": 238,
+      "left": 182,
+      "width": 137,
+      "height": 44,
+      "bottom": 282,
+      "right": 319,
+      "label": "갑옷"
+     },
+     {
+      "f": "boots",
+      "top": 286,
+      "left": 41,
+      "width": 137,
+      "height": 44,
+      "bottom": 330,
+      "right": 178,
+      "label": "신발"
+     },
+     {
+      "f": "ring",
+      "top": 286,
+      "left": 182,
+      "width": 137,
+      "height": 44,
+      "bottom": 330,
+      "right": 319,
+      "label": "반지"
+     },
+     {
+      "f": "necklace",
+      "top": 334,
+      "left": 41,
+      "width": 137,
+      "height": 44,
+      "bottom": 378,
+      "right": 178,
+      "label": "목걸이"
+     },
+     {
+      "f": "potion",
+      "top": 334,
+      "left": 182,
+      "width": 137,
+      "height": 44,
+      "bottom": 378,
+      "right": 319,
+      "label": "물약"
+     }
+    ],
+    "navOn": "가방"
+   },
+   "menuScrollTop": 6,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "combos": [
+    {
+     "filter": "all",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "all",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "all",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 186.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 226.734375,
+      "y": 135,
+      "width": 99.265625,
+      "height": 44
+     },
+     "gridTop": 184
+    }
+   ],
+   "outsideClosed": true,
+   "scrollMid": 672,
+   "scrollEnd": {
+    "top": 672,
+    "max": 672
+   },
+   "consoleErrors": []
+  },
+  "390x720": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 553,
+     "left": 30,
+     "width": 330,
+     "height": 59,
+     "bottom": 612,
+     "right": 360
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 330,
+     "height": 369,
+     "bottom": 553,
+     "right": 360
+    },
+    "gridScrollH": 1145,
+    "gridClientH": 369,
+    "fullRows": 4,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 206.53125,
+      "height": 44,
+      "bottom": 179,
+      "right": 240.53125,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 246.53125,
+      "width": 109.46875,
+      "height": 44,
+      "bottom": 179,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 560,
+      "left": 34,
+      "width": 104,
+      "height": 46,
+      "bottom": 606,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 560,
+      "left": 143,
+      "width": 119.59375,
+      "height": 46,
+      "bottom": 606,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 560,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 46,
+      "bottom": 606,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 206.53125,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 104,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 206.53125,
+     "height": 44,
+     "bottom": 179,
+     "right": 240.53125
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 246.53125,
+     "width": 109.46875,
+     "height": 44,
+     "bottom": 179,
+     "right": 356
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 455,
+     "left": 30,
+     "width": 330,
+     "height": 157,
+     "bottom": 612,
+     "right": 360
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 330,
+     "height": 271,
+     "bottom": 455,
+     "right": 360
+    },
+    "gridScrollH": 1145,
+    "gridClientH": 271,
+    "fullRows": 3,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 206.53125,
+      "height": 44,
+      "bottom": 179,
+      "right": 240.53125,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 246.53125,
+      "width": 109.46875,
+      "height": 44,
+      "bottom": 179,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 560,
+      "left": 34,
+      "width": 104,
+      "height": 46,
+      "bottom": 606,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 560,
+      "left": 143,
+      "width": 119.59375,
+      "height": 46,
+      "bottom": 606,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 560,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 46,
+      "bottom": 606,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 510,
+      "left": 34,
+      "width": 100.640625,
+      "height": 46,
+      "bottom": 556,
+      "right": 134.640625,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 510,
+      "left": 139.640625,
+      "width": 110.703125,
+      "height": 46,
+      "bottom": 556,
+      "right": 250.34375,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 510,
+      "left": 255.34375,
+      "width": 100.65625,
+      "height": 46,
+      "bottom": 556,
+      "right": 356,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 462,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 506,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 206.53125,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": {
+      "fontSize": 14,
+      "fontWeight": "800",
+      "width": 143.125,
+      "height": 16
+     },
+     "dsub": {
+      "fontSize": 11,
+      "fontWeight": "600",
+      "width": 143.125,
+      "height": 16
+     },
+     "dstat": {
+      "fontSize": 11.5,
+      "fontWeight": "700",
+      "width": 63.71875,
+      "height": 32
+     },
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 100.640625,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 206.53125,
+     "height": 44,
+     "bottom": 179,
+     "right": 240.53125
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 246.53125,
+     "width": 109.46875,
+     "height": 44,
+     "bottom": 179,
+     "right": 356
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 553,
+     "left": 30,
+     "width": 330,
+     "height": 59,
+     "bottom": 612,
+     "right": 360
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 330,
+     "height": 369,
+     "bottom": 553,
+     "right": 360
+    },
+    "gridScrollH": 1145,
+    "gridClientH": 369,
+    "fullRows": 4,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 206.53125,
+      "height": 44,
+      "bottom": 179,
+      "right": 240.53125,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 246.53125,
+      "width": 109.46875,
+      "height": 44,
+      "bottom": 179,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 560,
+      "left": 34,
+      "width": 104,
+      "height": 46,
+      "bottom": 606,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 560,
+      "left": 143,
+      "width": 119.59375,
+      "height": 46,
+      "bottom": 606,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 560,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 46,
+      "bottom": 606,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 206.53125,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 104,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 206.53125,
+     "height": 44,
+     "bottom": 179,
+     "right": 240.53125
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 246.53125,
+     "width": 109.46875,
+     "height": 44,
+     "bottom": 179,
+     "right": 356
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 553,
+     "left": 30,
+     "width": 330,
+     "height": 59,
+     "bottom": 612,
+     "right": 360
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 330,
+     "height": 369,
+     "bottom": 553,
+     "right": 360
+    },
+    "gridScrollH": 1145,
+    "gridClientH": 369,
+    "fullRows": 4,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 183,
+     "left": 34,
+     "width": 320,
+     "height": 196,
+     "bottom": 379,
+     "right": 354,
+     "scrollH": 198,
+     "clientH": 192,
+     "modalBottom": 632,
+     "viewportH": 720,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 206.53125,
+      "height": 44,
+      "bottom": 179,
+      "right": 240.53125,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 246.53125,
+      "width": 109.46875,
+      "height": 44,
+      "bottom": 179,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 560,
+      "left": 34,
+      "width": 104,
+      "height": 46,
+      "bottom": 606,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 560,
+      "left": 143,
+      "width": 119.59375,
+      "height": 46,
+      "bottom": 606,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 560,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 46,
+      "bottom": 606,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 206.53125,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 104,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 151,
+      "height": 44
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 21,
+      "height": 21
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 206.53125,
+     "height": 44,
+     "bottom": 179,
+     "right": 240.53125
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 246.53125,
+     "width": 109.46875,
+     "height": 44,
+     "bottom": 179,
+     "right": 356
+    },
+    "menuOpts": [
+     {
+      "f": "all",
+      "top": 190,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 234,
+      "right": 192,
+      "label": "전체✓"
+     },
+     {
+      "f": "weapon",
+      "top": 190,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 234,
+      "right": 347,
+      "label": "무기"
+     },
+     {
+      "f": "helmet",
+      "top": 238,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 282,
+      "right": 192,
+      "label": "투구"
+     },
+     {
+      "f": "armor",
+      "top": 238,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 282,
+      "right": 347,
+      "label": "갑옷"
+     },
+     {
+      "f": "boots",
+      "top": 286,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 330,
+      "right": 192,
+      "label": "신발"
+     },
+     {
+      "f": "ring",
+      "top": 286,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 330,
+      "right": 347,
+      "label": "반지"
+     },
+     {
+      "f": "necklace",
+      "top": 334,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 378,
+      "right": 192,
+      "label": "목걸이"
+     },
+     {
+      "f": "potion",
+      "top": 334,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 378,
+      "right": 347,
+      "label": "물약"
+     }
+    ],
+    "navOn": "가방"
+   },
+   "menuScrollTop": 6,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "combos": [
+    {
+     "filter": "all",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "all",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "all",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    }
+   ],
+   "outsideClosed": true,
+   "scrollMid": 660,
+   "scrollEnd": {
+    "top": 776,
+    "max": 776
+   },
+   "consoleErrors": []
+  },
+  "390x844": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 677,
+     "left": 30,
+     "width": 330,
+     "height": 59,
+     "bottom": 736,
+     "right": 360
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 330,
+     "height": 493,
+     "bottom": 677,
+     "right": 360
+    },
+    "gridScrollH": 1145,
+    "gridClientH": 493,
+    "fullRows": 6,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 206.53125,
+      "height": 44,
+      "bottom": 179,
+      "right": 240.53125,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 246.53125,
+      "width": 109.46875,
+      "height": 44,
+      "bottom": 179,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 684,
+      "left": 34,
+      "width": 104,
+      "height": 46,
+      "bottom": 730,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 684,
+      "left": 143,
+      "width": 119.59375,
+      "height": 46,
+      "bottom": 730,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 684,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 46,
+      "bottom": 730,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 206.53125,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 104,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 206.53125,
+     "height": 44,
+     "bottom": 179,
+     "right": 240.53125
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 246.53125,
+     "width": 109.46875,
+     "height": 44,
+     "bottom": 179,
+     "right": 356
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 579,
+     "left": 30,
+     "width": 330,
+     "height": 157,
+     "bottom": 736,
+     "right": 360
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 330,
+     "height": 395,
+     "bottom": 579,
+     "right": 360
+    },
+    "gridScrollH": 1145,
+    "gridClientH": 395,
+    "fullRows": 4,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 206.53125,
+      "height": 44,
+      "bottom": 179,
+      "right": 240.53125,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 246.53125,
+      "width": 109.46875,
+      "height": 44,
+      "bottom": 179,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 684,
+      "left": 34,
+      "width": 104,
+      "height": 46,
+      "bottom": 730,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 684,
+      "left": 143,
+      "width": 119.59375,
+      "height": 46,
+      "bottom": 730,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 684,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 46,
+      "bottom": 730,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 634,
+      "left": 34,
+      "width": 100.640625,
+      "height": 46,
+      "bottom": 680,
+      "right": 134.640625,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 634,
+      "left": 139.640625,
+      "width": 110.703125,
+      "height": 46,
+      "bottom": 680,
+      "right": 250.34375,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 634,
+      "left": 255.34375,
+      "width": 100.65625,
+      "height": 46,
+      "bottom": 680,
+      "right": 356,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 586,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 630,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 206.53125,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": {
+      "fontSize": 14,
+      "fontWeight": "800",
+      "width": 143.125,
+      "height": 16
+     },
+     "dsub": {
+      "fontSize": 11,
+      "fontWeight": "600",
+      "width": 143.125,
+      "height": 16
+     },
+     "dstat": {
+      "fontSize": 11.5,
+      "fontWeight": "700",
+      "width": 63.71875,
+      "height": 32
+     },
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 100.640625,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 206.53125,
+     "height": 44,
+     "bottom": 179,
+     "right": 240.53125
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 246.53125,
+     "width": 109.46875,
+     "height": 44,
+     "bottom": 179,
+     "right": 356
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 677,
+     "left": 30,
+     "width": 330,
+     "height": 59,
+     "bottom": 736,
+     "right": 360
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 330,
+     "height": 493,
+     "bottom": 677,
+     "right": 360
+    },
+    "gridScrollH": 1145,
+    "gridClientH": 493,
+    "fullRows": 6,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 206.53125,
+      "height": 44,
+      "bottom": 179,
+      "right": 240.53125,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 246.53125,
+      "width": 109.46875,
+      "height": 44,
+      "bottom": 179,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 684,
+      "left": 34,
+      "width": 104,
+      "height": 46,
+      "bottom": 730,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 684,
+      "left": 143,
+      "width": 119.59375,
+      "height": 46,
+      "bottom": 730,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 684,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 46,
+      "bottom": 730,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 206.53125,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 104,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 206.53125,
+     "height": 44,
+     "bottom": 179,
+     "right": 240.53125
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 246.53125,
+     "width": 109.46875,
+     "height": 44,
+     "bottom": 179,
+     "right": 356
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 677,
+     "left": 30,
+     "width": 330,
+     "height": 59,
+     "bottom": 736,
+     "right": 360
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 330,
+     "height": 493,
+     "bottom": 677,
+     "right": 360
+    },
+    "gridScrollH": 1145,
+    "gridClientH": 493,
+    "fullRows": 6,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 183,
+     "left": 34,
+     "width": 320,
+     "height": 196,
+     "bottom": 379,
+     "right": 354,
+     "scrollH": 198,
+     "clientH": 192,
+     "modalBottom": 756,
+     "viewportH": 844,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 206.53125,
+      "height": 44,
+      "bottom": 179,
+      "right": 240.53125,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 246.53125,
+      "width": 109.46875,
+      "height": 44,
+      "bottom": 179,
+      "right": 356,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 312,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 356,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 684,
+      "left": 34,
+      "width": 104,
+      "height": 46,
+      "bottom": 730,
+      "right": 138,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 684,
+      "left": 143,
+      "width": 119.59375,
+      "height": 46,
+      "bottom": 730,
+      "right": 262.59375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 684,
+      "left": 267.59375,
+      "width": 88.40625,
+      "height": 46,
+      "bottom": 730,
+      "right": 356,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 206.53125,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 104,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 151,
+      "height": 44
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 21,
+      "height": 21
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 206.53125,
+     "height": 44,
+     "bottom": 179,
+     "right": 240.53125
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 246.53125,
+     "width": 109.46875,
+     "height": 44,
+     "bottom": 179,
+     "right": 356
+    },
+    "menuOpts": [
+     {
+      "f": "all",
+      "top": 190,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 234,
+      "right": 192,
+      "label": "전체✓"
+     },
+     {
+      "f": "weapon",
+      "top": 190,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 234,
+      "right": 347,
+      "label": "무기"
+     },
+     {
+      "f": "helmet",
+      "top": 238,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 282,
+      "right": 192,
+      "label": "투구"
+     },
+     {
+      "f": "armor",
+      "top": 238,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 282,
+      "right": 347,
+      "label": "갑옷"
+     },
+     {
+      "f": "boots",
+      "top": 286,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 330,
+      "right": 192,
+      "label": "신발"
+     },
+     {
+      "f": "ring",
+      "top": 286,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 330,
+      "right": 347,
+      "label": "반지"
+     },
+     {
+      "f": "necklace",
+      "top": 334,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 378,
+      "right": 192,
+      "label": "목걸이"
+     },
+     {
+      "f": "potion",
+      "top": 334,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 378,
+      "right": 347,
+      "label": "물약"
+     }
+    ],
+    "navOn": "가방"
+   },
+   "menuScrollTop": 6,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "combos": [
+    {
+     "filter": "all",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "all",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "all",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 206.53125,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 246.53125,
+      "y": 135,
+      "width": 109.46875,
+      "height": 44
+     },
+     "gridTop": 184
+    }
+   ],
+   "outsideClosed": true,
+   "scrollMid": 652,
+   "scrollEnd": {
+    "top": 652,
+    "max": 652
+   },
+   "consoleErrors": []
+  },
+  "412x915": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 748,
+     "left": 30,
+     "width": 352,
+     "height": 59,
+     "bottom": 807,
+     "right": 382
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 352,
+     "height": 564,
+     "bottom": 748,
+     "right": 382
+    },
+    "gridScrollH": 1207,
+    "gridClientH": 564,
+    "fullRows": 6,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 221.046875,
+      "height": 44,
+      "bottom": 179,
+      "right": 255.046875,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 261.046875,
+      "width": 116.953125,
+      "height": 44,
+      "bottom": 179,
+      "right": 378,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 334,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 378,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 755,
+      "left": 34,
+      "width": 111.328125,
+      "height": 46,
+      "bottom": 801,
+      "right": 145.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 755,
+      "left": 150.328125,
+      "width": 128.03125,
+      "height": 46,
+      "bottom": 801,
+      "right": 278.359375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 755,
+      "left": 283.359375,
+      "width": 94.640625,
+      "height": 46,
+      "bottom": 801,
+      "right": 378,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 221.046875,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 111.328125,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 221.046875,
+     "height": 44,
+     "bottom": 179,
+     "right": 255.046875
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 261.046875,
+     "width": 116.953125,
+     "height": 44,
+     "bottom": 179,
+     "right": 378
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 650,
+     "left": 30,
+     "width": 352,
+     "height": 157,
+     "bottom": 807,
+     "right": 382
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 352,
+     "height": 466,
+     "bottom": 650,
+     "right": 382
+    },
+    "gridScrollH": 1207,
+    "gridClientH": 466,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 221.046875,
+      "height": 44,
+      "bottom": 179,
+      "right": 255.046875,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 261.046875,
+      "width": 116.953125,
+      "height": 44,
+      "bottom": 179,
+      "right": 378,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 334,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 378,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 755,
+      "left": 34,
+      "width": 111.328125,
+      "height": 46,
+      "bottom": 801,
+      "right": 145.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 755,
+      "left": 150.328125,
+      "width": 128.03125,
+      "height": 46,
+      "bottom": 801,
+      "right": 278.359375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 755,
+      "left": 283.359375,
+      "width": 94.640625,
+      "height": 46,
+      "bottom": 801,
+      "right": 378,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 705,
+      "left": 34,
+      "width": 107.734375,
+      "height": 46,
+      "bottom": 751,
+      "right": 141.734375,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 705,
+      "left": 146.734375,
+      "width": 118.515625,
+      "height": 46,
+      "bottom": 751,
+      "right": 265.25,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 705,
+      "left": 270.25,
+      "width": 107.75,
+      "height": 46,
+      "bottom": 751,
+      "right": 378,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 657,
+      "left": 334,
+      "width": 44,
+      "height": 44,
+      "bottom": 701,
+      "right": 378,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 221.046875,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": {
+      "fontSize": 14,
+      "fontWeight": "800",
+      "width": 143.125,
+      "height": 16
+     },
+     "dsub": {
+      "fontSize": 11,
+      "fontWeight": "600",
+      "width": 143.125,
+      "height": 16
+     },
+     "dstat": {
+      "fontSize": 11.5,
+      "fontWeight": "700",
+      "width": 63.71875,
+      "height": 32
+     },
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 107.734375,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 221.046875,
+     "height": 44,
+     "bottom": 179,
+     "right": 255.046875
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 261.046875,
+     "width": 116.953125,
+     "height": 44,
+     "bottom": 179,
+     "right": 378
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 748,
+     "left": 30,
+     "width": 352,
+     "height": 59,
+     "bottom": 807,
+     "right": 382
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 352,
+     "height": 564,
+     "bottom": 748,
+     "right": 382
+    },
+    "gridScrollH": 1207,
+    "gridClientH": 564,
+    "fullRows": 6,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 221.046875,
+      "height": 44,
+      "bottom": 179,
+      "right": 255.046875,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 261.046875,
+      "width": 116.953125,
+      "height": 44,
+      "bottom": 179,
+      "right": 378,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 334,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 378,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 755,
+      "left": 34,
+      "width": 111.328125,
+      "height": 46,
+      "bottom": 801,
+      "right": 145.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 755,
+      "left": 150.328125,
+      "width": 128.03125,
+      "height": 46,
+      "bottom": 801,
+      "right": 278.359375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 755,
+      "left": 283.359375,
+      "width": 94.640625,
+      "height": 46,
+      "bottom": 801,
+      "right": 378,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 221.046875,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 111.328125,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 221.046875,
+     "height": 44,
+     "bottom": 179,
+     "right": 255.046875
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 261.046875,
+     "width": 116.953125,
+     "height": 44,
+     "bottom": 179,
+     "right": 378
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 748,
+     "left": 30,
+     "width": 352,
+     "height": 59,
+     "bottom": 807,
+     "right": 382
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 352,
+     "height": 564,
+     "bottom": 748,
+     "right": 382
+    },
+    "gridScrollH": 1207,
+    "gridClientH": 564,
+    "fullRows": 6,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 183,
+     "left": 34,
+     "width": 320,
+     "height": 196,
+     "bottom": 379,
+     "right": 354,
+     "scrollH": 198,
+     "clientH": 192,
+     "modalBottom": 827,
+     "viewportH": 915,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 221.046875,
+      "height": 44,
+      "bottom": 179,
+      "right": 255.046875,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 261.046875,
+      "width": 116.953125,
+      "height": 44,
+      "bottom": 179,
+      "right": 378,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 334,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 378,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 755,
+      "left": 34,
+      "width": 111.328125,
+      "height": 46,
+      "bottom": 801,
+      "right": 145.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 755,
+      "left": 150.328125,
+      "width": 128.03125,
+      "height": 46,
+      "bottom": 801,
+      "right": 278.359375,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 755,
+      "left": 283.359375,
+      "width": 94.640625,
+      "height": 46,
+      "bottom": 801,
+      "right": 378,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 221.046875,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 111.328125,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 151,
+      "height": 44
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 21,
+      "height": 21
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 221.046875,
+     "height": 44,
+     "bottom": 179,
+     "right": 255.046875
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 261.046875,
+     "width": 116.953125,
+     "height": 44,
+     "bottom": 179,
+     "right": 378
+    },
+    "menuOpts": [
+     {
+      "f": "all",
+      "top": 190,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 234,
+      "right": 192,
+      "label": "전체✓"
+     },
+     {
+      "f": "weapon",
+      "top": 190,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 234,
+      "right": 347,
+      "label": "무기"
+     },
+     {
+      "f": "helmet",
+      "top": 238,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 282,
+      "right": 192,
+      "label": "투구"
+     },
+     {
+      "f": "armor",
+      "top": 238,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 282,
+      "right": 347,
+      "label": "갑옷"
+     },
+     {
+      "f": "boots",
+      "top": 286,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 330,
+      "right": 192,
+      "label": "신발"
+     },
+     {
+      "f": "ring",
+      "top": 286,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 330,
+      "right": 347,
+      "label": "반지"
+     },
+     {
+      "f": "necklace",
+      "top": 334,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 378,
+      "right": 192,
+      "label": "목걸이"
+     },
+     {
+      "f": "potion",
+      "top": 334,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 378,
+      "right": 347,
+      "label": "물약"
+     }
+    ],
+    "navOn": "가방"
+   },
+   "menuScrollTop": 6,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "combos": [
+    {
+     "filter": "all",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "all",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "all",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 221.046875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 261.046875,
+      "y": 135,
+      "width": 116.953125,
+      "height": 44
+     },
+     "gridTop": 184
+    }
+   ],
+   "outsideClosed": true,
+   "scrollMid": 643,
+   "scrollEnd": {
+    "top": 643,
+    "max": 643
+   },
+   "consoleErrors": []
+  },
+  "430x932": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 765,
+     "left": 30,
+     "width": 370,
+     "height": 59,
+     "bottom": 824,
+     "right": 400
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 370,
+     "height": 581,
+     "bottom": 765,
+     "right": 400
+    },
+    "gridScrollH": 1257,
+    "gridClientH": 581,
+    "fullRows": 6,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 232.921875,
+      "height": 44,
+      "bottom": 179,
+      "right": 266.921875,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 272.921875,
+      "width": 123.078125,
+      "height": 44,
+      "bottom": 179,
+      "right": 396,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 352,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 396,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 772,
+      "left": 34,
+      "width": 117.328125,
+      "height": 46,
+      "bottom": 818,
+      "right": 151.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 772,
+      "left": 156.328125,
+      "width": 134.9375,
+      "height": 46,
+      "bottom": 818,
+      "right": 291.265625,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 772,
+      "left": 296.265625,
+      "width": 99.734375,
+      "height": 46,
+      "bottom": 818,
+      "right": 396,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 232.921875,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 117.328125,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 232.921875,
+     "height": 44,
+     "bottom": 179,
+     "right": 266.921875
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 272.921875,
+     "width": 123.078125,
+     "height": 44,
+     "bottom": 179,
+     "right": 396
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 667,
+     "left": 30,
+     "width": 370,
+     "height": 157,
+     "bottom": 824,
+     "right": 400
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 370,
+     "height": 483,
+     "bottom": 667,
+     "right": 400
+    },
+    "gridScrollH": 1257,
+    "gridClientH": 483,
+    "fullRows": 5,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 232.921875,
+      "height": 44,
+      "bottom": 179,
+      "right": 266.921875,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 272.921875,
+      "width": 123.078125,
+      "height": 44,
+      "bottom": 179,
+      "right": 396,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 352,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 396,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 772,
+      "left": 34,
+      "width": 117.328125,
+      "height": 46,
+      "bottom": 818,
+      "right": 151.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 772,
+      "left": 156.328125,
+      "width": 134.9375,
+      "height": 46,
+      "bottom": 818,
+      "right": 291.265625,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 772,
+      "left": 296.265625,
+      "width": 99.734375,
+      "height": 46,
+      "bottom": 818,
+      "right": 396,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 722,
+      "left": 34,
+      "width": 113.546875,
+      "height": 46,
+      "bottom": 768,
+      "right": 147.546875,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 722,
+      "left": 152.546875,
+      "width": 124.890625,
+      "height": 46,
+      "bottom": 768,
+      "right": 277.4375,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 722,
+      "left": 282.4375,
+      "width": 113.5625,
+      "height": 46,
+      "bottom": 768,
+      "right": 396,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 674,
+      "left": 352,
+      "width": 44,
+      "height": 44,
+      "bottom": 718,
+      "right": 396,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 232.921875,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": {
+      "fontSize": 14,
+      "fontWeight": "800",
+      "width": 143.125,
+      "height": 16
+     },
+     "dsub": {
+      "fontSize": 11,
+      "fontWeight": "600",
+      "width": 143.125,
+      "height": 16
+     },
+     "dstat": {
+      "fontSize": 11.5,
+      "fontWeight": "700",
+      "width": 63.71875,
+      "height": 32
+     },
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 113.546875,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 232.921875,
+     "height": 44,
+     "bottom": 179,
+     "right": 266.921875
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 272.921875,
+     "width": 123.078125,
+     "height": 44,
+     "bottom": 179,
+     "right": 396
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 765,
+     "left": 30,
+     "width": 370,
+     "height": 59,
+     "bottom": 824,
+     "right": 400
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 370,
+     "height": 581,
+     "bottom": 765,
+     "right": 400
+    },
+    "gridScrollH": 1257,
+    "gridClientH": 581,
+    "fullRows": 6,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 232.921875,
+      "height": 44,
+      "bottom": 179,
+      "right": 266.921875,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 272.921875,
+      "width": 123.078125,
+      "height": 44,
+      "bottom": 179,
+      "right": 396,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 352,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 396,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 772,
+      "left": 34,
+      "width": 117.328125,
+      "height": 46,
+      "bottom": 818,
+      "right": 151.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 772,
+      "left": 156.328125,
+      "width": 134.9375,
+      "height": 46,
+      "bottom": 818,
+      "right": 291.265625,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 772,
+      "left": 296.265625,
+      "width": 99.734375,
+      "height": 46,
+      "bottom": 818,
+      "right": 396,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 232.921875,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 117.328125,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 232.921875,
+     "height": 44,
+     "bottom": 179,
+     "right": 266.921875
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 272.921875,
+     "width": 123.078125,
+     "height": 44,
+     "bottom": 179,
+     "right": 396
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     135
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 765,
+     "left": 30,
+     "width": 370,
+     "height": 59,
+     "bottom": 824,
+     "right": 400
+    },
+    "grid": {
+     "top": 184,
+     "left": 30,
+     "width": 370,
+     "height": 581,
+     "bottom": 765,
+     "right": 400
+    },
+    "gridScrollH": 1257,
+    "gridClientH": 581,
+    "fullRows": 6,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 183,
+     "left": 34,
+     "width": 320,
+     "height": 196,
+     "bottom": 379,
+     "right": 354,
+     "scrollH": 198,
+     "clientH": 192,
+     "modalBottom": 844,
+     "viewportH": 932,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 34,
+      "width": 232.921875,
+      "height": 44,
+      "bottom": 179,
+      "right": 266.921875,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 135,
+      "left": 272.921875,
+      "width": 123.078125,
+      "height": 44,
+      "bottom": 179,
+      "right": 396,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 84,
+      "left": 352,
+      "width": 44,
+      "height": 44,
+      "bottom": 128,
+      "right": 396,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 772,
+      "left": 34,
+      "width": 117.328125,
+      "height": 46,
+      "bottom": 818,
+      "right": 151.328125,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 772,
+      "left": 156.328125,
+      "width": 134.9375,
+      "height": 46,
+      "bottom": 818,
+      "right": 291.265625,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 772,
+      "left": 296.265625,
+      "width": 99.734375,
+      "height": 46,
+      "bottom": 818,
+      "right": 396,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 232.921875,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 117.328125,
+      "height": 46
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 151,
+      "height": 44
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 21,
+      "height": 21
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 135,
+     "left": 34,
+     "width": 232.921875,
+     "height": 44,
+     "bottom": 179,
+     "right": 266.921875
+    },
+    "sortRect": {
+     "top": 135,
+     "left": 272.921875,
+     "width": 123.078125,
+     "height": 44,
+     "bottom": 179,
+     "right": 396
+    },
+    "menuOpts": [
+     {
+      "f": "all",
+      "top": 190,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 234,
+      "right": 192,
+      "label": "전체✓"
+     },
+     {
+      "f": "weapon",
+      "top": 190,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 234,
+      "right": 347,
+      "label": "무기"
+     },
+     {
+      "f": "helmet",
+      "top": 238,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 282,
+      "right": 192,
+      "label": "투구"
+     },
+     {
+      "f": "armor",
+      "top": 238,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 282,
+      "right": 347,
+      "label": "갑옷"
+     },
+     {
+      "f": "boots",
+      "top": 286,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 330,
+      "right": 192,
+      "label": "신발"
+     },
+     {
+      "f": "ring",
+      "top": 286,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 330,
+      "right": 347,
+      "label": "반지"
+     },
+     {
+      "f": "necklace",
+      "top": 334,
+      "left": 41,
+      "width": 151,
+      "height": 44,
+      "bottom": 378,
+      "right": 192,
+      "label": "목걸이"
+     },
+     {
+      "f": "potion",
+      "top": 334,
+      "left": 196,
+      "width": 151,
+      "height": 44,
+      "bottom": 378,
+      "right": 347,
+      "label": "물약"
+     }
+    ],
+    "navOn": "가방"
+   },
+   "menuScrollTop": 6,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "combos": [
+    {
+     "filter": "all",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "all",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "all",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "weapon",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "helmet",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "armor",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "boots",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "ring",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "necklace",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "grade",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "power",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    },
+    {
+     "filter": "potion",
+     "sort": "plus",
+     "filterRect": {
+      "x": 34,
+      "y": 135,
+      "width": 232.921875,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 272.921875,
+      "y": 135,
+      "width": 123.078125,
+      "height": 44
+     },
+     "gridTop": 184
+    }
+   ],
+   "outsideClosed": true,
+   "scrollMid": 676,
+   "scrollEnd": {
+    "top": 676,
+    "max": 676
+   },
+   "consoleErrors": []
+  },
+  "844x390": {
+   "initial": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     78
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 68,
+     "left": 476,
+     "width": 250,
+     "height": 220,
+     "bottom": 288,
+     "right": 726
+    },
+    "grid": {
+     "top": 127,
+     "left": 118,
+     "width": 350,
+     "height": 161,
+     "bottom": 288,
+     "right": 468
+    },
+    "gridScrollH": 1201,
+    "gridClientH": 161,
+    "fullRows": 1,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 78,
+      "left": 122,
+      "width": 219.734375,
+      "height": 44,
+      "bottom": 122,
+      "right": 341.734375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 78,
+      "left": 347.734375,
+      "width": 116.265625,
+      "height": 44,
+      "bottom": 122,
+      "right": 464,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 22,
+      "left": 678,
+      "width": 44,
+      "height": 44,
+      "bottom": 66,
+      "right": 722,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 73,
+      "left": 482,
+      "width": 76.65625,
+      "height": 44,
+      "bottom": 117,
+      "right": 558.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 73,
+      "left": 563.65625,
+      "width": 88.171875,
+      "height": 44,
+      "bottom": 117,
+      "right": 651.828125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 73,
+      "left": 656.828125,
+      "width": 65.15625,
+      "height": 44,
+      "bottom": 117,
+      "right": 721.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 219.734375,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 76.65625,
+      "height": 44
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 78,
+     "left": 122,
+     "width": 219.734375,
+     "height": 44,
+     "bottom": 122,
+     "right": 341.734375
+    },
+    "sortRect": {
+     "top": 78,
+     "left": 347.734375,
+     "width": 116.265625,
+     "height": 44,
+     "bottom": 122,
+     "right": 464
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "selected": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     78
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 68,
+     "left": 476,
+     "width": 250,
+     "height": 220,
+     "bottom": 288,
+     "right": 726
+    },
+    "grid": {
+     "top": 127,
+     "left": 118,
+     "width": 350,
+     "height": 161,
+     "bottom": 288,
+     "right": 468
+    },
+    "gridScrollH": 1201,
+    "gridClientH": 161,
+    "fullRows": 1,
+    "detailScroll": false,
+    "dname": "황금 날개 투구 +9 · 전설",
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 78,
+      "left": 122,
+      "width": 219.734375,
+      "height": 44,
+      "bottom": 122,
+      "right": 341.734375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 78,
+      "left": 347.734375,
+      "width": 116.265625,
+      "height": 44,
+      "bottom": 122,
+      "right": 464,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 22,
+      "left": 678,
+      "width": 44,
+      "height": 44,
+      "bottom": 66,
+      "right": 722,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 189.59375,
+      "left": 482,
+      "width": 76.65625,
+      "height": 44,
+      "bottom": 233.59375,
+      "right": 558.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 189.59375,
+      "left": 563.65625,
+      "width": 88.171875,
+      "height": 44,
+      "bottom": 233.59375,
+      "right": 651.828125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 189.59375,
+      "left": 656.828125,
+      "width": 65.15625,
+      "height": 44,
+      "bottom": 233.59375,
+      "right": 721.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": true,
+      "top": 141.59375,
+      "left": 482,
+      "width": 74.1875,
+      "height": 44,
+      "bottom": 185.59375,
+      "right": 556.1875,
+      "hit": true,
+      "label": "강화",
+      "inViewport": true
+     },
+     "equip": {
+      "exists": true,
+      "top": 141.59375,
+      "left": 561.1875,
+      "width": 81.609375,
+      "height": 44,
+      "bottom": 185.59375,
+      "right": 642.796875,
+      "hit": true,
+      "label": "장착 중",
+      "inViewport": true
+     },
+     "decompose": {
+      "exists": true,
+      "top": 141.59375,
+      "left": 647.796875,
+      "width": 74.203125,
+      "height": 44,
+      "bottom": 185.59375,
+      "right": 722,
+      "hit": true,
+      "label": "분해 (+69)",
+      "inViewport": true
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": true,
+      "top": 73,
+      "left": 678,
+      "width": 44,
+      "height": 44,
+      "bottom": 117,
+      "right": 722,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 219.734375,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": {
+      "fontSize": 13.5,
+      "fontWeight": "800",
+      "width": 109.4375,
+      "height": 33.546875
+     },
+     "dsub": {
+      "fontSize": 11,
+      "fontWeight": "600",
+      "width": 120.28125,
+      "height": 27.5
+     },
+     "dstat": {
+      "fontSize": 11.5,
+      "fontWeight": "700",
+      "width": 63.71875,
+      "height": 32
+     },
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 74.1875,
+      "height": 44
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 78,
+     "left": 122,
+     "width": 219.734375,
+     "height": 44,
+     "bottom": 122,
+     "right": 341.734375
+    },
+    "sortRect": {
+     "top": 78,
+     "left": 347.734375,
+     "width": 116.265625,
+     "height": 44,
+     "bottom": 122,
+     "right": 464
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "closed": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     78
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 68,
+     "left": 476,
+     "width": 250,
+     "height": 220,
+     "bottom": 288,
+     "right": 726
+    },
+    "grid": {
+     "top": 127,
+     "left": 118,
+     "width": 350,
+     "height": 161,
+     "bottom": 288,
+     "right": 468
+    },
+    "gridScrollH": 1201,
+    "gridClientH": 161,
+    "fullRows": 1,
+    "detailScroll": false,
+    "dname": null,
+    "menu": null,
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 78,
+      "left": 122,
+      "width": 219.734375,
+      "height": 44,
+      "bottom": 122,
+      "right": 341.734375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 78,
+      "left": 347.734375,
+      "width": 116.265625,
+      "height": 44,
+      "bottom": 122,
+      "right": 464,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 22,
+      "left": 678,
+      "width": 44,
+      "height": 44,
+      "bottom": 66,
+      "right": 722,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 73,
+      "left": 482,
+      "width": 76.65625,
+      "height": 44,
+      "bottom": 117,
+      "right": 558.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 73,
+      "left": 563.65625,
+      "width": 88.171875,
+      "height": 44,
+      "bottom": 117,
+      "right": 651.828125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 73,
+      "left": 656.828125,
+      "width": 65.15625,
+      "height": 44,
+      "bottom": 117,
+      "right": 721.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 219.734375,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 76.65625,
+      "height": 44
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 78,
+     "left": 122,
+     "width": 219.734375,
+     "height": 44,
+     "bottom": 122,
+     "right": 341.734375
+    },
+    "sortRect": {
+     "top": 78,
+     "left": 347.734375,
+     "width": 116.265625,
+     "height": 44,
+     "bottom": 122,
+     "right": 464
+    },
+    "menuOpts": [],
+    "navOn": "가방"
+   },
+   "menuOpen": {
+    "notice": false,
+    "noticeText": false,
+    "chipTops": [
+     78
+    ],
+    "chipCount": 2,
+    "detail": {
+     "top": 68,
+     "left": 476,
+     "width": 250,
+     "height": 220,
+     "bottom": 288,
+     "right": 726
+    },
+    "grid": {
+     "top": 127,
+     "left": 118,
+     "width": 350,
+     "height": 161,
+     "bottom": 288,
+     "right": 468
+    },
+    "gridScrollH": 1201,
+    "gridClientH": 161,
+    "fullRows": 1,
+    "detailScroll": false,
+    "dname": null,
+    "menu": {
+     "top": 126,
+     "left": 122,
+     "width": 520,
+     "height": 96,
+     "bottom": 222,
+     "right": 642,
+     "scrollH": 102,
+     "clientH": 92,
+     "modalBottom": 302,
+     "viewportH": 390,
+     "clipped": false
+    },
+    "ops": {
+     "filterBtn": {
+      "exists": true,
+      "top": 78,
+      "left": 122,
+      "width": 219.734375,
+      "height": 44,
+      "bottom": 122,
+      "right": 341.734375,
+      "hit": true,
+      "label": "전체▾",
+      "inViewport": true
+     },
+     "sortBtn": {
+      "exists": true,
+      "top": 78,
+      "left": 347.734375,
+      "width": 116.265625,
+      "height": 44,
+      "bottom": 122,
+      "right": 464,
+      "hit": true,
+      "label": "등급순⇅",
+      "inViewport": true
+     },
+     "closeBtn": {
+      "exists": true,
+      "top": 22,
+      "left": 678,
+      "width": 44,
+      "height": 44,
+      "bottom": 66,
+      "right": 722,
+      "hit": true,
+      "label": "✕",
+      "inViewport": true
+     },
+     "auto": {
+      "exists": true,
+      "top": 73,
+      "left": 482,
+      "width": 76.65625,
+      "height": 44,
+      "bottom": 117,
+      "right": 558.65625,
+      "hit": true,
+      "label": "자동 장착",
+      "inViewport": true
+     },
+     "bulk": {
+      "exists": true,
+      "top": 73,
+      "left": 563.65625,
+      "width": 88.171875,
+      "height": 44,
+      "bottom": 117,
+      "right": 651.828125,
+      "hit": true,
+      "label": "잉여 일괄 분해",
+      "inViewport": true
+     },
+     "setToggle": {
+      "exists": true,
+      "top": 73,
+      "left": 656.828125,
+      "width": 65.15625,
+      "height": 44,
+      "bottom": 117,
+      "right": 721.984375,
+      "hit": true,
+      "label": "세트 자세히",
+      "inViewport": true
+     },
+     "enhance": {
+      "exists": false
+     },
+     "equip": {
+      "exists": false
+     },
+     "decompose": {
+      "exists": false
+     },
+     "use": {
+      "exists": false
+     },
+     "buy": {
+      "exists": false
+     },
+     "detailClose": {
+      "exists": false
+     }
+    },
+    "overflowX": 0,
+    "brokenImages": 0,
+    "cnt": "장비 64 · 물약 28",
+    "equipSlots": 0,
+    "eqchecks": 6,
+    "checkedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "fonts": {
+     "title": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 159.296875,
+      "height": 24
+     },
+     "titleIcon": {
+      "fontSize": 16,
+      "fontWeight": "800",
+      "width": 23,
+      "height": 23
+     },
+     "cnt": {
+      "fontSize": 11,
+      "fontWeight": "700",
+      "width": 96.84375,
+      "height": 20
+     },
+     "chip": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 219.734375,
+      "height": 44
+     },
+     "chipIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 20,
+      "height": 20
+     },
+     "dname": null,
+     "dsub": null,
+     "dstat": null,
+     "action": {
+      "fontSize": 12.5,
+      "fontWeight": "700",
+      "width": 76.65625,
+      "height": 44
+     },
+     "menuOpt": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 123.5,
+      "height": 44
+     },
+     "menuIcon": {
+      "fontSize": 12,
+      "fontWeight": "700",
+      "width": 21,
+      "height": 21
+     }
+    },
+    "headerH": 48,
+    "chipsH": 44,
+    "filterRect": {
+     "top": 78,
+     "left": 122,
+     "width": 219.734375,
+     "height": 44,
+     "bottom": 122,
+     "right": 341.734375
+    },
+    "sortRect": {
+     "top": 78,
+     "left": 347.734375,
+     "width": 116.265625,
+     "height": 44,
+     "bottom": 122,
+     "right": 464
+    },
+    "menuOpts": [
+     {
+      "f": "all",
+      "top": 133,
+      "left": 129,
+      "width": 123.5,
+      "height": 44,
+      "bottom": 177,
+      "right": 252.5,
+      "label": "전체✓"
+     },
+     {
+      "f": "weapon",
+      "top": 133,
+      "left": 256.5,
+      "width": 123.5,
+      "height": 44,
+      "bottom": 177,
+      "right": 380,
+      "label": "무기"
+     },
+     {
+      "f": "helmet",
+      "top": 133,
+      "left": 384,
+      "width": 123.5,
+      "height": 44,
+      "bottom": 177,
+      "right": 507.5,
+      "label": "투구"
+     },
+     {
+      "f": "armor",
+      "top": 133,
+      "left": 511.5,
+      "width": 123.5,
+      "height": 44,
+      "bottom": 177,
+      "right": 635,
+      "label": "갑옷"
+     },
+     {
+      "f": "boots",
+      "top": 181,
+      "left": 129,
+      "width": 123.5,
+      "height": 44,
+      "bottom": 225,
+      "right": 252.5,
+      "label": "신발"
+     },
+     {
+      "f": "ring",
+      "top": 181,
+      "left": 256.5,
+      "width": 123.5,
+      "height": 44,
+      "bottom": 225,
+      "right": 380,
+      "label": "반지"
+     },
+     {
+      "f": "necklace",
+      "top": 181,
+      "left": 384,
+      "width": 123.5,
+      "height": 44,
+      "bottom": 225,
+      "right": 507.5,
+      "label": "목걸이"
+     },
+     {
+      "f": "potion",
+      "top": 181,
+      "left": 511.5,
+      "width": 123.5,
+      "height": 44,
+      "bottom": 225,
+      "right": 635,
+      "label": "물약"
+     }
+    ],
+    "navOn": "가방"
+   },
+   "menuScrollTop": 10,
+   "potionPick": {
+    "filterLabel": "물약▾",
+    "cells": 4,
+    "dname": null
+   },
+   "combos": [
+    {
+     "filter": "all",
+     "sort": "grade",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "all",
+     "sort": "power",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "all",
+     "sort": "plus",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "weapon",
+     "sort": "grade",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "weapon",
+     "sort": "power",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "weapon",
+     "sort": "plus",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "helmet",
+     "sort": "grade",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "helmet",
+     "sort": "power",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "helmet",
+     "sort": "plus",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "armor",
+     "sort": "grade",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "armor",
+     "sort": "power",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "armor",
+     "sort": "plus",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "boots",
+     "sort": "grade",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "boots",
+     "sort": "power",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "boots",
+     "sort": "plus",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "ring",
+     "sort": "grade",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "ring",
+     "sort": "power",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "ring",
+     "sort": "plus",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "necklace",
+     "sort": "grade",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "necklace",
+     "sort": "power",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "necklace",
+     "sort": "plus",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "potion",
+     "sort": "grade",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "potion",
+     "sort": "power",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    },
+    {
+     "filter": "potion",
+     "sort": "plus",
+     "filterRect": {
+      "x": 122,
+      "y": 78,
+      "width": 219.734375,
+      "height": 44
+     },
+     "sortRect": {
+      "x": 347.734375,
+      "y": 78,
+      "width": 116.265625,
+      "height": 44
+     },
+     "gridTop": 127
+    }
+   ],
+   "outsideClosed": true,
+   "scrollMid": 244,
+   "scrollEnd": {
+    "top": 1040,
+    "max": 1040
+   },
+   "consoleErrors": []
+  },
+  "functional390": {
+   "potionBefore": {
+    "count": 12,
+    "gold": 6361474,
+    "hp": 82
+   },
+   "potionUse": {
+    "count": 11,
+    "hp": 100
+   },
+   "potionBuy": {
+    "count": 12,
+    "gold": 6361414
+   },
+   "enhance": {
+    "before": {
+     "uid": 1,
+     "plus": 7,
+     "gold": 6361414,
+     "essence": 39366,
+     "cost": {
+      "gold": 285,
+      "essence": 16
+     }
+    },
+    "plus": 8,
+    "gold": 6361129,
+    "essence": 39350
+   },
+   "equip": {
+    "equippedUid": 1,
+    "expected": 1,
+    "checksInWeaponFilter": 1,
+    "checkedInWeaponFilter": [
+     1
+    ],
+    "checks": 6,
+    "checkedUids": [
+     1,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equippedUids": [
+     1,
+     5,
+     10,
+     15,
+     20,
+     22
+    ],
+    "equipSlots": 0
+   },
+   "decompose": {
+    "before": {
+     "uid": 0,
+     "yield": 72,
+     "items": 64,
+     "essence": 39350
+    },
+    "items": 63,
+    "essence": 39422,
+    "removed": true,
+    "selected": null
+   },
+   "autoPreview": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkPreview": true,
+   "bulkCancelNoChange": true,
+   "sortCycle": [
+    {
+     "sort": "power",
+     "label": "전투력순⇅"
+    },
+    {
+     "sort": "plus",
+     "label": "강화순⇅"
+    },
+    {
+     "sort": "grade",
+     "label": "등급순⇅"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,972 @@
+{
+  "mode": "screens",
+  "generated_at": "2026-12-31T21:04:27+0900",
+  "verdict": "FAIL",
+  "lock_version": "stage5-1",
+  "lock_sha256": "4f67d0122ca7a8e044b7dc53d170fea322399813b8488abae0f55f1da844b318",
+  "verifier_sha256": "293ae9ea62169738a56e0afd11a92eeba4269d7ced8a80f9e7f9809f2de8f157",
+  "baseline": {
+    "ref": "468b2222d69953c22df6fbd8d3ad9e19941a87f3",
+    "dir": "docs/development-plan/references/ui-redesign-v1",
+    "entry": "preview-character-xp-final.html",
+    "incremental_ref": "c89592b9e35ae0870a81cfff714bcb7f4d304d25",
+    "source": "git:468b2222d69953c22df6fbd8d3ad9e19941a87f3+incremental:c89592b9e35ae0870a81cfff714bcb7f4d304d25"
+  },
+  "incremental_approval": null,
+  "scope": "Stage 5 승인 디자인(도전·동료·퀘스트·출석·설정) 게이트 — 전체 승인 기준 468b2222 + 증분 승인 c89592b9(하단 전역 XP 바·하단 기준 앵커 14px 예약)를 적용한 단일 승인 기준. 지도(map) 제외, Stage 4(캐릭터·직업·전직·스킬) 게이트는 PR #41 동결 검증기 경로 그대로.",
+  "excluded": [
+    "map"
+  ],
+  "viewports": [
+    [
+      390,
+      844
+    ]
+  ],
+  "screens": [
+    "party"
+  ],
+  "tolerance": {
+    "abs_px": 2.0,
+    "rel_frac": 0.015,
+    "scroll_eps": 2,
+    "touch_min_px": 44,
+    "touch_eps": 0.1
+  },
+  "approval": "NOT_GRANTED - automated approved-design comparison only; independent QA and user approval still required",
+  "screenshots_local": "/workspace/.local/sr-stage5/gate/out/mut/rep-PT-M3-person-3rd-color-screens",
+  "candidate": {
+    "kind": "mockup",
+    "source": "/workspace/.local/sr-stage5/mutants/PT-M3-person-3rd-color",
+    "url": "http://127.0.0.1:44439/preview-character-xp-final.html"
+  },
+  "viewport_results": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "screen": "party",
+      "checks": {
+        "viewport_exact": true,
+        "modal_class": true,
+        "structure_matches_baseline": true,
+        "geometry_within_tolerance": true,
+        "counts_match_baseline": true,
+        "list_item_templates_match": true,
+        "tabs_match_baseline": true,
+        "footer_buttons_match": true,
+        "fixed_labels_match": true,
+        "header_controls": true,
+        "skill_sp_screen_presence": true,
+        "scroll_regions_match_baseline": true,
+        "scroll_policy_calibrated": true,
+        "no_page_scroll": true,
+        "no_horizontal_overflow": true,
+        "scroll_input_and_pinned": true,
+        "touch_targets_44_and_hit": true,
+        "forbidden_absent": true,
+        "approved_exceptions_valid": true,
+        "image_integrity": true,
+        "computed_styles_match_baseline": false,
+        "rendered_assets_match_baseline": true
+      },
+      "structural_diffs": [],
+      "geometry_diffs": [],
+      "data_diffs": [],
+      "touch_failures": [],
+      "forbidden_hits": [],
+      "approved_exceptions_used": [],
+      "screenshots": {
+        "baseline": "390x844-party-baseline.png",
+        "candidate": "390x844-party-candidate.png"
+      },
+      "power_row_geometry_data_flexible": {},
+      "count_diffs": [],
+      "list_template_diffs": [],
+      "list_templates_seen": {},
+      "label_problems": [],
+      "scroll_behavior": {
+        "container": ".body",
+        "scrolled": false,
+        "pinned_unchanged": true,
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 596,
+          "clientHeight": 596
+        },
+        "after": {
+          "scrollTop": 0,
+          "scrollHeight": 596,
+          "clientHeight": 596
+        },
+        "body_scroll_unchanged": true,
+        "window_scroll_unchanged": true
+      },
+      "bad_images": [],
+      "override_style_diffs_exempted": [],
+      "style_diffs": [
+        {
+          "role": ".party-person .tag",
+          "selector": ".party-person .tag",
+          "index": 2,
+          "prop": "color",
+          "baseline": "rgb(244, 215, 142)",
+          "candidate": "rgb(255, 255, 255)"
+        },
+        {
+          "role": ".party-person .tag",
+          "selector": ".party-person .tag",
+          "index": 2,
+          "prop": "backgroundColor",
+          "baseline": "rgb(38, 60, 96)",
+          "candidate": "rgb(255, 0, 0)"
+        }
+      ],
+      "asset_usage_diffs": [],
+      "node_mapping_diffs": [],
+      "global_xp_bar": [
+        {
+          "rect": [
+            14,
+            828,
+            362,
+            12
+          ],
+          "text": "EXP 2,430 / 9,708 (25%)",
+          "matches_format": true,
+          "role": "progressbar",
+          "aria": "경험치",
+          "tag": "div",
+          "cls": "draft-global-xp",
+          "height": 12,
+          "position": "absolute",
+          "bottom": "4px",
+          "left": "14px",
+          "right": "14px",
+          "boxSizing": "border-box",
+          "overflow": "hidden",
+          "child_count": 2,
+          "children": [
+            {
+              "tag": "i",
+              "cls": "draft-xp-fill",
+              "rect": [
+                15,
+                829,
+                90.11,
+                10
+              ]
+            },
+            {
+              "tag": "span",
+              "cls": "draft-xp-value",
+              "rect": [
+                15,
+                829,
+                360,
+                10
+              ]
+            }
+          ]
+        }
+      ],
+      "nav_global_rect": [
+        8,
+        766,
+        374,
+        58
+      ],
+      "title_xp_probe": "NOT_APPLICABLE (approved mockup entry redirects #title to #character; title-hidden enforced on game candidates)",
+      "baseline_console_errors": [],
+      "candidate_console_errors": [],
+      "baseline_scrollables": [],
+      "candidate_scrollables": [],
+      "baseline_anchors": {
+        "modal": [
+          8,
+          95,
+          374,
+          663
+        ],
+        "head": [
+          16,
+          103,
+          358,
+          44
+        ],
+        "body": [
+          16,
+          154,
+          358,
+          596
+        ],
+        "close": [
+          324,
+          103,
+          44,
+          44
+        ],
+        "head_icon": [
+          26,
+          113.5,
+          23,
+          23
+        ],
+        "nav": [
+          8,
+          766,
+          374,
+          58
+        ],
+        "party_line": [
+          17,
+          154,
+          356,
+          108
+        ],
+        "person": [
+          [
+            22,
+            160,
+            84.25,
+            96
+          ],
+          [
+            109.25,
+            160,
+            84.25,
+            96
+          ],
+          [
+            196.5,
+            160,
+            84.25,
+            96
+          ],
+          [
+            283.75,
+            160,
+            84.25,
+            96
+          ]
+        ],
+        "person_art": [
+          [
+            22,
+            160,
+            84.25,
+            75.31
+          ],
+          [
+            109.25,
+            160,
+            84.25,
+            75.31
+          ],
+          [
+            196.5,
+            160,
+            84.25,
+            75.31
+          ],
+          [
+            283.75,
+            160,
+            84.25,
+            75.31
+          ]
+        ],
+        "person_tag": [
+          [
+            48.13,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            135.38,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            222.63,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            309.88,
+            237.31,
+            32,
+            18.69
+          ]
+        ],
+        "actions": [
+          17,
+          266,
+          356,
+          44
+        ],
+        "list": [
+          17,
+          314,
+          356,
+          436
+        ],
+        "companion": [
+          [
+            17,
+            314,
+            356,
+            142.66
+          ],
+          [
+            17,
+            460.66,
+            356,
+            142.67
+          ],
+          [
+            17,
+            607.33,
+            356,
+            142.67
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            317,
+            54,
+            136.66
+          ],
+          [
+            23,
+            463.66,
+            54,
+            136.67
+          ],
+          [
+            23,
+            610.33,
+            54,
+            136.67
+          ]
+        ],
+        "portrait_img": [
+          [
+            27,
+            321,
+            46,
+            128.66
+          ],
+          [
+            27,
+            467.66,
+            46,
+            128.67
+          ],
+          [
+            27,
+            614.33,
+            46,
+            128.67
+          ]
+        ],
+        "info": [
+          [
+            82,
+            346.83,
+            285,
+            31
+          ],
+          [
+            82,
+            493.48,
+            285,
+            31
+          ],
+          [
+            82,
+            640.16,
+            285,
+            31
+          ]
+        ],
+        "title": [
+          [
+            82,
+            346.83,
+            285,
+            16
+          ],
+          [
+            82,
+            493.48,
+            285,
+            16
+          ],
+          [
+            82,
+            640.16,
+            285,
+            16
+          ]
+        ],
+        "stats": [
+          [
+            82,
+            364.83,
+            285,
+            13
+          ],
+          [
+            82,
+            511.48,
+            285,
+            13
+          ],
+          [
+            82,
+            658.16,
+            285,
+            13
+          ]
+        ],
+        "controls": [
+          [
+            82,
+            409.66,
+            285,
+            44
+          ],
+          [
+            82,
+            556.33,
+            285,
+            44
+          ],
+          [
+            82,
+            703,
+            285,
+            44
+          ]
+        ],
+        "control_btn": [
+          [
+            82,
+            409.66,
+            140.5,
+            44
+          ],
+          [
+            226.5,
+            409.66,
+            140.5,
+            44
+          ],
+          [
+            82,
+            556.33,
+            140.5,
+            44
+          ],
+          [
+            226.5,
+            556.33,
+            140.5,
+            44
+          ],
+          [
+            82,
+            703,
+            140.5,
+            44
+          ],
+          [
+            226.5,
+            703,
+            140.5,
+            44
+          ]
+        ],
+        "xp_bar": [
+          14,
+          828,
+          362,
+          12
+        ],
+        "xp_value": [
+          15,
+          829,
+          360,
+          10
+        ],
+        "inc_level_badge": null,
+        "inc_power_pair": null,
+        "inc_power_label": null,
+        "inc_power_value": null,
+        "global_xp_bar": [
+          14,
+          828,
+          362,
+          12
+        ]
+      },
+      "candidate_anchors": {
+        "modal": [
+          8,
+          95,
+          374,
+          663
+        ],
+        "head": [
+          16,
+          103,
+          358,
+          44
+        ],
+        "body": [
+          16,
+          154,
+          358,
+          596
+        ],
+        "close": [
+          324,
+          103,
+          44,
+          44
+        ],
+        "head_icon": [
+          26,
+          113.5,
+          23,
+          23
+        ],
+        "nav": [
+          8,
+          766,
+          374,
+          58
+        ],
+        "party_line": [
+          17,
+          154,
+          356,
+          108
+        ],
+        "person": [
+          [
+            22,
+            160,
+            84.25,
+            96
+          ],
+          [
+            109.25,
+            160,
+            84.25,
+            96
+          ],
+          [
+            196.5,
+            160,
+            84.25,
+            96
+          ],
+          [
+            283.75,
+            160,
+            84.25,
+            96
+          ]
+        ],
+        "person_art": [
+          [
+            22,
+            160,
+            84.25,
+            75.31
+          ],
+          [
+            109.25,
+            160,
+            84.25,
+            75.31
+          ],
+          [
+            196.5,
+            160,
+            84.25,
+            75.31
+          ],
+          [
+            283.75,
+            160,
+            84.25,
+            75.31
+          ]
+        ],
+        "person_tag": [
+          [
+            48.13,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            135.38,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            222.63,
+            237.31,
+            32,
+            18.69
+          ],
+          [
+            309.88,
+            237.31,
+            32,
+            18.69
+          ]
+        ],
+        "actions": [
+          17,
+          266,
+          356,
+          44
+        ],
+        "list": [
+          17,
+          314,
+          356,
+          436
+        ],
+        "companion": [
+          [
+            17,
+            314,
+            356,
+            142.66
+          ],
+          [
+            17,
+            460.66,
+            356,
+            142.67
+          ],
+          [
+            17,
+            607.33,
+            356,
+            142.67
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            317,
+            54,
+            136.66
+          ],
+          [
+            23,
+            463.66,
+            54,
+            136.67
+          ],
+          [
+            23,
+            610.33,
+            54,
+            136.67
+          ]
+        ],
+        "portrait_img": [
+          [
+            27,
+            321,
+            46,
+            128.66
+          ],
+          [
+            27,
+            467.66,
+            46,
+            128.67
+          ],
+          [
+            27,
+            614.33,
+            46,
+            128.67
+          ]
+        ],
+        "info": [
+          [
+            82,
+            346.83,
+            285,
+            31
+          ],
+          [
+            82,
+            493.48,
+            285,
+            31
+          ],
+          [
+            82,
+            640.16,
+            285,
+            31
+          ]
+        ],
+        "title": [
+          [
+            82,
+            346.83,
+            285,
+            16
+          ],
+          [
+            82,
+            493.48,
+            285,
+            16
+          ],
+          [
+            82,
+            640.16,
+            285,
+            16
+          ]
+        ],
+        "stats": [
+          [
+            82,
+            364.83,
+            285,
+            13
+          ],
+          [
+            82,
+            511.48,
+            285,
+            13
+          ],
+          [
+            82,
+            658.16,
+            285,
+            13
+          ]
+        ],
+        "controls": [
+          [
+            82,
+            409.66,
+            285,
+            44
+          ],
+          [
+            82,
+            556.33,
+            285,
+            44
+          ],
+          [
+            82,
+            703,
+            285,
+            44
+          ]
+        ],
+        "control_btn": [
+          [
+            82,
+            409.66,
+            140.5,
+            44
+          ],
+          [
+            226.5,
+            409.66,
+            140.5,
+            44
+          ],
+          [
+            82,
+            556.33,
+            140.5,
+            44
+          ],
+          [
+            226.5,
+            556.33,
+            140.5,
+            44
+          ],
+          [
+            82,
+            703,
+            140.5,
+            44
+          ],
+          [
+            226.5,
+            703,
+            140.5,
+            44
+          ]
+        ],
+        "xp_bar": [
+          14,
+          828,
+          362,
+          12
+        ],
+        "xp_value": [
+          15,
+          829,
+          360,
+          10
+        ],
+        "inc_level_badge": null,
+        "inc_power_pair": null,
+        "inc_power_label": null,
+        "inc_power_value": null,
+        "global_xp_bar": [
+          14,
+          828,
+          362,
+          12
+        ]
+      },
+      "baseline_counts": {
+        "person": 4,
+        "person_art": 4,
+        "ai_btn": 3,
+        "companion": 3,
+        "portrait": 3,
+        "companion_stats": 3,
+        "companion_req": 0,
+        "control_btn": 6,
+        "companion_title_b": 3
+      },
+      "candidate_counts": {
+        "person": 4,
+        "person_art": 4,
+        "ai_btn": 3,
+        "companion": 3,
+        "portrait": 3,
+        "companion_stats": 3,
+        "companion_req": 0,
+        "control_btn": 6,
+        "companion_title_b": 3
+      },
+      "baseline_edge_raw_count": 0,
+      "candidate_edge_raw_count": 0,
+      "deviations_observed": [],
+      "status": "FAIL",
+      "failed_checks": [
+        "computed_styles_match_baseline"
+      ],
+      "failure_summary": [
+        "computed style .party-person .tag[2] (.party-person .tag) color: approved=rgb(244, 215, 142) candidate=rgb(255, 255, 255)",
+        "computed style .party-person .tag[2] (.party-person .tag) backgroundColor: approved=rgb(38, 60, 96) candidate=rgb(255, 0, 0)"
+      ]
+    }
+  ],
+  "assets": {
+    "pass": true,
+    "problems": [],
+    "skipped": "Stage 5 lock declares no new approved asset set; rendered <img>/background hashes are compared per screen (rendered_assets_match_baseline)."
+  },
+  "functional_preservation_deviations": {
+    "policy": "FUNCTIONAL_PRESERVATION_DEVIATION (PENDING_USER_CONFIRMATION) - NOT user-approved exceptions.",
+    "strict_baseline_run": false,
+    "declared": [
+      {
+        "id": "DEV-CH-01-two-action-cards",
+        "screen": "challenge",
+        "status": "PENDING_USER_CONFIRMATION",
+        "reason": "실제 게임에 두 기능(도전/소탕, 일일/주간)이 있어 승인 시안의 단일 직접 버튼(button.btn) 대신 같은 액션 열에 44px .btn 2개를 담은 div.challenge-actions 래퍼를 둔다(카드 0·2)."
+      },
+      {
+        "id": "DEV-CH-01b-two-action-counts",
+        "screen": "challenge",
+        "status": "PENDING_USER_CONFIRMATION",
+        "reason": "위 DEV-CH-01 원인: 직접 버튼 4→2개, .challenge-actions 0→2개, .challenge-card>.btn 개수 4→2."
+      },
+      {
+        "id": "DEV-CH-01c-two-action-grid-width",
+        "screen": "challenge",
+        "status": "PENDING_USER_CONFIRMATION",
+        "reason": "위 DEV-CH-01 원인: 320×568·844×390 에서 2버튼 가로 배치로 카드 0·2 의 copy/heading 폭만 좁아진다(폭 w 필드만)."
+      },
+      {
+        "id": "DEV-CH-02-boss-art",
+        "screen": "challenge",
+        "status": "PENDING_USER_CONFIRMATION",
+        "reason": "승인 시안의 임시 enemy/boss.webp·enemy/forestBoss.webp 대신 게임의 기존 실제 보스 아트(boss-abyss.webp·boss-forest-ent.webp)를 보존한다(기존 에셋 보존, 신규 에셋 0)."
+      },
+      {
+        "id": "DEV-PT-01-stats-wrap-320",
+        "screen": "party",
+        "status": "PENDING_USER_CONFIRMATION",
+        "reason": "승인 .companion-stats 는 flex-wrap:wrap. 실제 게임 Lv.30 수치(HP 476/1,061·공 129·방 90 등)가 승인 예시 수치보다 길어 320×568 120px 열에서 카드 0·2 만 2줄로 접힌다(세로 y/h 만 이동)."
+      },
+      {
+        "id": "DEV-ST-01-fps-row",
+        "screen": "settings",
+        "status": "PENDING_USER_CONFIRMATION",
+        "reason": "게임 고유 설정 토글 'FPS 표시'를 유지해 승인 4행 뒤에 5번째 .settings-row(div)를 추가한다."
+      },
+      {
+        "id": "DEV-ST-01b-fps-row-counts",
+        "screen": "settings",
+        "status": "PENDING_USER_CONFIRMATION",
+        "reason": "위 DEV-ST-01 원인: 행/strong/버튼 개수 4→5 및 해당 스타일 역할의 요소 수 4→5(개수 역할만)."
+      },
+      {
+        "id": "DEV-ST-01c-fps-row-geometry",
+        "screen": "settings",
+        "status": "PENDING_USER_CONFIRMATION",
+        "reason": "위 DEV-ST-01 원인: 게임 환경 카드/core 높이 h 만 +44px, 아래 그룹·링크·화살표는 y 만 이동(폭·높이 변화 없음)."
+      },
+      {
+        "id": "DEV-ST-01d-fps-row-scroll-360",
+        "screen": "settings",
+        "status": "PENDING_USER_CONFIRMATION",
+        "reason": "FPS 표시 5번째 행(+44px) 때문에 360×674 에서 body 가 스크롤된다(승인 시안은 무스크롤). 승인 .settings-modal>.body 는 overflow:auto 이므로 rail 확장으로 body x,w 만 달라진다."
+      },
+      {
+        "id": "DEV-ST-02-version-label",
+        "screen": "settings",
+        "status": "PENDING_USER_CONFIRMATION",
+        "reason": "기존 게임의 현재 버전 표기(현재 r138, #patchCurrentVersion)를 패치 내역 링크 strong 안에 span.settings-ver 로 유지한다(승인 시안에는 버전 텍스트 없음)."
+      }
+    ],
+    "observed": [],
+    "observed_count": 0
+  },
+  "failed_checks": [
+    "390x844 party: computed_styles_match_baseline"
+  ],
+  "summary": {
+    "viewport_screen_pairs": 1,
+    "passed_pairs": 0,
+    "failed_checks": 1
+  },
+  "reasons": [
+    "390x844 party: computed_styles_match_baseline"
+  ]
+}

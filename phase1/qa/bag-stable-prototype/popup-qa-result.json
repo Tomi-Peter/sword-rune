@@ -1,0 +1,2034 @@
+{
+ "baseCandidate": "e76d45da7fb7f8e828ac3f01d6eb8c2403ddebb4",
+ "reference": "main 7169112 bag-popup-mockup-20261228",
+ "fullRowsBeforeAfter": {
+  "320x568": {
+   "before": 3,
+   "after": 3
+  },
+  "360x740": {
+   "before": 4,
+   "after": 4
+  },
+  "390x720": {
+   "before": 4,
+   "after": 4
+  },
+  "390x844": {
+   "before": 5,
+   "after": 5
+  },
+  "412x915": {
+   "before": 5,
+   "after": 5
+  },
+  "430x932": {
+   "before": 5,
+   "after": 5
+  },
+  "844x390": {
+   "before": 1,
+   "after": 1
+  }
+ },
+ "checks": {
+  "320x568": {
+   "footerOnly": true,
+   "rows390ge5": true,
+   "popupOpen": true,
+   "popupStats6": true,
+   "popupBtns44Hit": true,
+   "closeXScrollKeep": true,
+   "closeDimScrollKeep": true,
+   "closeEscScrollKeep": true,
+   "equippedBadge": true,
+   "potionBtns2NoDupClose": true,
+   "ops44Hit": true,
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "cntLabel": true,
+   "nav6": true
+  },
+  "360x740": {
+   "footerOnly": true,
+   "rows390ge5": true,
+   "popupOpen": true,
+   "popupStats6": true,
+   "popupBtns44Hit": true,
+   "closeXScrollKeep": true,
+   "closeDimScrollKeep": true,
+   "closeEscScrollKeep": true,
+   "equippedBadge": true,
+   "potionBtns2NoDupClose": true,
+   "ops44Hit": true,
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "cntLabel": true,
+   "nav6": true
+  },
+  "390x720": {
+   "footerOnly": true,
+   "rows390ge5": true,
+   "popupOpen": true,
+   "popupStats6": true,
+   "popupBtns44Hit": true,
+   "closeXScrollKeep": true,
+   "closeDimScrollKeep": true,
+   "closeEscScrollKeep": true,
+   "equippedBadge": true,
+   "potionBtns2NoDupClose": true,
+   "ops44Hit": true,
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "cntLabel": true,
+   "nav6": true
+  },
+  "390x844": {
+   "footerOnly": true,
+   "rows390ge5": true,
+   "popupOpen": true,
+   "popupStats6": true,
+   "popupBtns44Hit": true,
+   "closeXScrollKeep": true,
+   "closeDimScrollKeep": true,
+   "closeEscScrollKeep": true,
+   "equippedBadge": true,
+   "potionBtns2NoDupClose": true,
+   "ops44Hit": true,
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "cntLabel": true,
+   "nav6": true
+  },
+  "412x915": {
+   "footerOnly": true,
+   "rows390ge5": true,
+   "popupOpen": true,
+   "popupStats6": true,
+   "popupBtns44Hit": true,
+   "closeXScrollKeep": true,
+   "closeDimScrollKeep": true,
+   "closeEscScrollKeep": true,
+   "equippedBadge": true,
+   "potionBtns2NoDupClose": true,
+   "ops44Hit": true,
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "cntLabel": true,
+   "nav6": true
+  },
+  "430x932": {
+   "footerOnly": true,
+   "rows390ge5": true,
+   "popupOpen": true,
+   "popupStats6": true,
+   "popupBtns44Hit": true,
+   "closeXScrollKeep": true,
+   "closeDimScrollKeep": true,
+   "closeEscScrollKeep": true,
+   "equippedBadge": true,
+   "potionBtns2NoDupClose": true,
+   "ops44Hit": true,
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "cntLabel": true,
+   "nav6": true
+  },
+  "844x390": {
+   "footerOnly": true,
+   "rows390ge5": true,
+   "popupOpen": true,
+   "popupStats6": true,
+   "popupBtns44Hit": true,
+   "closeXScrollKeep": true,
+   "closeDimScrollKeep": true,
+   "closeEscScrollKeep": true,
+   "equippedBadge": true,
+   "potionBtns2NoDupClose": true,
+   "ops44Hit": true,
+   "overflow0": true,
+   "broken0": true,
+   "console0": true,
+   "cntLabel": true,
+   "nav6": true
+  },
+  "functional390": {
+   "potionUse": true,
+   "potionBuy": true,
+   "enhance": true,
+   "equip": true,
+   "decomposeConfirmAbovePopup": true,
+   "decomposeCancelNoChange": true,
+   "decompose": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkCancelNoChange": true,
+   "console0": true
+  }
+ },
+ "allLocalPass": true,
+ "results": {
+  "320x568": {
+   "base": {
+    "gridH": 245,
+    "fullRows": 3,
+    "fullCells": 15,
+    "detailH": 51,
+    "footerBtns": 3,
+    "bottomDetailBox": false,
+    "popupHidden": true,
+    "ops": {
+     "filterBtn": {
+      "width": 162,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "width": 96,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "width": 84.65625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "width": 97.375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "width": 71.953125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "cnt": "장비 64 · 물약 28",
+    "nav": [
+     "모험",
+     "캐릭터",
+     "가방",
+     "동료",
+     "퀘스트",
+     "설정"
+    ]
+   },
+   "scroll0": 327,
+   "tappedUid": 36,
+   "popup": {
+    "open": true,
+    "card": {
+     "top": 120.34375,
+     "bottom": 447.65625,
+     "left": 16,
+     "right": 304,
+     "width": 288,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "은청 갑옷 +5 · 영웅",
+    "badge": "비교 황금 갑옷 +10",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "강화",
+      "width": 77.453125,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "equip",
+      "text": "장착",
+      "width": 89.078125,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "decompose",
+      "text": "분해 (+41)",
+      "width": 77.453125,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 327,
+    "overflowX": 0
+   },
+   "closeX": {
+    "hidden": true,
+    "scrollTop": 327,
+    "selected": null
+   },
+   "closeDim": {
+    "hidden": true,
+    "scrollTop": 327,
+    "selected": null
+   },
+   "closeEsc": {
+    "hidden": true,
+    "scrollTop": 327,
+    "selected": null
+   },
+   "equippedPopup": {
+    "open": true,
+    "card": {
+     "top": 120.34375,
+     "bottom": 447.65625,
+     "left": 16,
+     "right": 304,
+     "width": 288,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "성휘의 검 +10 · 전설",
+    "badge": "✓ 현재 장착 중",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "최대 강화",
+      "width": 77.453125,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "equip",
+      "text": "장착 중",
+      "width": 89.078125,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "decompose",
+      "text": "분해 불가",
+      "width": 77.453125,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "potionPopup": {
+    "open": true,
+    "card": {
+     "top": 193.3125,
+     "bottom": 374.6875,
+     "left": 16,
+     "right": 304,
+     "width": 288,
+     "height": 181.375,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 157,
+     "clientH": 157
+    },
+    "pname": "정화의 물약 ×3",
+    "badge": null,
+    "labs": [],
+    "note": "디버프 해제\n구매 비용: 1,500G",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "buy",
+      "text": "구매 (1,500G)",
+      "width": 113.625,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "use",
+      "text": "사용",
+      "width": 136.375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "consoleErrors": []
+  },
+  "360x740": {
+   "base": {
+    "gridH": 420,
+    "fullRows": 4,
+    "fullCells": 20,
+    "detailH": 48,
+    "footerBtns": 3,
+    "bottomDetailBox": false,
+    "popupHidden": true,
+    "ops": {
+     "filterBtn": {
+      "width": 186.734375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "width": 99.265625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "width": 94,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "width": 108.09375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "width": 79.90625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "cnt": "장비 64 · 물약 28",
+    "nav": [
+     "모험",
+     "캐릭터",
+     "가방",
+     "동료",
+     "퀘스트",
+     "설정"
+    ]
+   },
+   "scroll0": 360,
+   "tappedUid": 36,
+   "popup": {
+    "open": true,
+    "card": {
+     "top": 206.34375,
+     "bottom": 533.65625,
+     "left": 22,
+     "right": 338,
+     "width": 316,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "은청 갑옷 +5 · 영웅",
+    "badge": "비교 황금 갑옷 +10",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "강화",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "equip",
+      "text": "장착",
+      "width": 99.296875,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "decompose",
+      "text": "분해 (+41)",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 360,
+    "overflowX": 0
+   },
+   "closeX": {
+    "hidden": true,
+    "scrollTop": 360,
+    "selected": null
+   },
+   "closeDim": {
+    "hidden": true,
+    "scrollTop": 360,
+    "selected": null
+   },
+   "closeEsc": {
+    "hidden": true,
+    "scrollTop": 360,
+    "selected": null
+   },
+   "equippedPopup": {
+    "open": true,
+    "card": {
+     "top": 206.34375,
+     "bottom": 533.65625,
+     "left": 22,
+     "right": 338,
+     "width": 316,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "성휘의 검 +10 · 전설",
+    "badge": "✓ 현재 장착 중",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "최대 강화",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "equip",
+      "text": "장착 중",
+      "width": 99.296875,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "decompose",
+      "text": "분해 불가",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "potionPopup": {
+    "open": true,
+    "card": {
+     "top": 279.3125,
+     "bottom": 460.6875,
+     "left": 22,
+     "right": 338,
+     "width": 316,
+     "height": 181.375,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 157,
+     "clientH": 157
+    },
+    "pname": "정화의 물약 ×3",
+    "badge": null,
+    "labs": [],
+    "note": "디버프 해제\n구매 비용: 1,500G",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "buy",
+      "text": "구매 (1,500G)",
+      "width": 126.359375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "use",
+      "text": "사용",
+      "width": 151.640625,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "consoleErrors": []
+  },
+  "390x720": {
+   "base": {
+    "gridH": 400,
+    "fullRows": 4,
+    "fullCells": 20,
+    "detailH": 48,
+    "footerBtns": 3,
+    "bottomDetailBox": false,
+    "popupHidden": true,
+    "ops": {
+     "filterBtn": {
+      "width": 206.53125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "width": 109.46875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "width": 104,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "width": 119.59375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "width": 88.40625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "cnt": "장비 64 · 물약 28",
+    "nav": [
+     "모험",
+     "캐릭터",
+     "가방",
+     "동료",
+     "퀘스트",
+     "설정"
+    ]
+   },
+   "scroll0": 384,
+   "tappedUid": 36,
+   "popup": {
+    "open": true,
+    "card": {
+     "top": 196.34375,
+     "bottom": 523.65625,
+     "left": 37,
+     "right": 353,
+     "width": 316,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "은청 갑옷 +5 · 영웅",
+    "badge": "비교 황금 갑옷 +10",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "강화",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "equip",
+      "text": "장착",
+      "width": 99.296875,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "decompose",
+      "text": "분해 (+41)",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 384,
+    "overflowX": 0
+   },
+   "closeX": {
+    "hidden": true,
+    "scrollTop": 384,
+    "selected": null
+   },
+   "closeDim": {
+    "hidden": true,
+    "scrollTop": 384,
+    "selected": null
+   },
+   "closeEsc": {
+    "hidden": true,
+    "scrollTop": 384,
+    "selected": null
+   },
+   "equippedPopup": {
+    "open": true,
+    "card": {
+     "top": 196.34375,
+     "bottom": 523.65625,
+     "left": 37,
+     "right": 353,
+     "width": 316,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "성휘의 검 +10 · 전설",
+    "badge": "✓ 현재 장착 중",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "최대 강화",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "equip",
+      "text": "장착 중",
+      "width": 99.296875,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "decompose",
+      "text": "분해 불가",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "potionPopup": {
+    "open": true,
+    "card": {
+     "top": 269.3125,
+     "bottom": 450.6875,
+     "left": 37,
+     "right": 353,
+     "width": 316,
+     "height": 181.375,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 157,
+     "clientH": 157
+    },
+    "pname": "정화의 물약 ×3",
+    "badge": null,
+    "labs": [],
+    "note": "디버프 해제\n구매 비용: 1,500G",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "buy",
+      "text": "구매 (1,500G)",
+      "width": 126.359375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "use",
+      "text": "사용",
+      "width": 151.640625,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "consoleErrors": []
+  },
+  "390x844": {
+   "base": {
+    "gridH": 524,
+    "fullRows": 5,
+    "fullCells": 25,
+    "detailH": 48,
+    "footerBtns": 3,
+    "bottomDetailBox": false,
+    "popupHidden": true,
+    "ops": {
+     "filterBtn": {
+      "width": 206.53125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "width": 109.46875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "width": 104,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "width": 119.59375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "width": 88.40625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "cnt": "장비 64 · 물약 28",
+    "nav": [
+     "모험",
+     "캐릭터",
+     "가방",
+     "동료",
+     "퀘스트",
+     "설정"
+    ]
+   },
+   "scroll0": 384,
+   "tappedUid": 36,
+   "popup": {
+    "open": true,
+    "card": {
+     "top": 258.34375,
+     "bottom": 585.65625,
+     "left": 37,
+     "right": 353,
+     "width": 316,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "은청 갑옷 +5 · 영웅",
+    "badge": "비교 황금 갑옷 +10",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "강화",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "equip",
+      "text": "장착",
+      "width": 99.296875,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "decompose",
+      "text": "분해 (+41)",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 384,
+    "overflowX": 0
+   },
+   "closeX": {
+    "hidden": true,
+    "scrollTop": 384,
+    "selected": null
+   },
+   "closeDim": {
+    "hidden": true,
+    "scrollTop": 384,
+    "selected": null
+   },
+   "closeEsc": {
+    "hidden": true,
+    "scrollTop": 384,
+    "selected": null
+   },
+   "equippedPopup": {
+    "open": true,
+    "card": {
+     "top": 258.34375,
+     "bottom": 585.65625,
+     "left": 37,
+     "right": 353,
+     "width": 316,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "성휘의 검 +10 · 전설",
+    "badge": "✓ 현재 장착 중",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "최대 강화",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "equip",
+      "text": "장착 중",
+      "width": 99.296875,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "decompose",
+      "text": "분해 불가",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "potionPopup": {
+    "open": true,
+    "card": {
+     "top": 331.3125,
+     "bottom": 512.6875,
+     "left": 37,
+     "right": 353,
+     "width": 316,
+     "height": 181.375,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 157,
+     "clientH": 157
+    },
+    "pname": "정화의 물약 ×3",
+    "badge": null,
+    "labs": [],
+    "note": "디버프 해제\n구매 비용: 1,500G",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "buy",
+      "text": "구매 (1,500G)",
+      "width": 126.359375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "use",
+      "text": "사용",
+      "width": 151.640625,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "consoleErrors": []
+  },
+  "412x915": {
+   "base": {
+    "gridH": 595,
+    "fullRows": 5,
+    "fullCells": 25,
+    "detailH": 48,
+    "footerBtns": 3,
+    "bottomDetailBox": false,
+    "popupHidden": true,
+    "ops": {
+     "filterBtn": {
+      "width": 221.046875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "width": 116.953125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "width": 111.328125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "width": 128.03125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "width": 94.640625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "cnt": "장비 64 · 물약 28",
+    "nav": [
+     "모험",
+     "캐릭터",
+     "가방",
+     "동료",
+     "퀘스트",
+     "설정"
+    ]
+   },
+   "scroll0": 402,
+   "tappedUid": 36,
+   "popup": {
+    "open": true,
+    "card": {
+     "top": 293.84375,
+     "bottom": 621.15625,
+     "left": 48,
+     "right": 364,
+     "width": 316,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "은청 갑옷 +5 · 영웅",
+    "badge": "비교 황금 갑옷 +10",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "강화",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "equip",
+      "text": "장착",
+      "width": 99.296875,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "decompose",
+      "text": "분해 (+41)",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 402,
+    "overflowX": 0
+   },
+   "closeX": {
+    "hidden": true,
+    "scrollTop": 402,
+    "selected": null
+   },
+   "closeDim": {
+    "hidden": true,
+    "scrollTop": 402,
+    "selected": null
+   },
+   "closeEsc": {
+    "hidden": true,
+    "scrollTop": 402,
+    "selected": null
+   },
+   "equippedPopup": {
+    "open": true,
+    "card": {
+     "top": 293.84375,
+     "bottom": 621.15625,
+     "left": 48,
+     "right": 364,
+     "width": 316,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "성휘의 검 +10 · 전설",
+    "badge": "✓ 현재 장착 중",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "최대 강화",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "equip",
+      "text": "장착 중",
+      "width": 99.296875,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "decompose",
+      "text": "분해 불가",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "potionPopup": {
+    "open": true,
+    "card": {
+     "top": 366.8125,
+     "bottom": 548.1875,
+     "left": 48,
+     "right": 364,
+     "width": 316,
+     "height": 181.375,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 157,
+     "clientH": 157
+    },
+    "pname": "정화의 물약 ×3",
+    "badge": null,
+    "labs": [],
+    "note": "디버프 해제\n구매 비용: 1,500G",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "buy",
+      "text": "구매 (1,500G)",
+      "width": 126.359375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "use",
+      "text": "사용",
+      "width": 151.640625,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "consoleErrors": []
+  },
+  "430x932": {
+   "base": {
+    "gridH": 612,
+    "fullRows": 5,
+    "fullCells": 25,
+    "detailH": 48,
+    "footerBtns": 3,
+    "bottomDetailBox": false,
+    "popupHidden": true,
+    "ops": {
+     "filterBtn": {
+      "width": 232.921875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "width": 123.078125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "width": 117.328125,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "width": 134.9375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "width": 99.734375,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "cnt": "장비 64 · 물약 28",
+    "nav": [
+     "모험",
+     "캐릭터",
+     "가방",
+     "동료",
+     "퀘스트",
+     "설정"
+    ]
+   },
+   "scroll0": 416,
+   "tappedUid": 36,
+   "popup": {
+    "open": true,
+    "card": {
+     "top": 302.34375,
+     "bottom": 629.65625,
+     "left": 57,
+     "right": 373,
+     "width": 316,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "은청 갑옷 +5 · 영웅",
+    "badge": "비교 황금 갑옷 +10",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "강화",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "equip",
+      "text": "장착",
+      "width": 99.296875,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "decompose",
+      "text": "분해 (+41)",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 416,
+    "overflowX": 0
+   },
+   "closeX": {
+    "hidden": true,
+    "scrollTop": 416,
+    "selected": null
+   },
+   "closeDim": {
+    "hidden": true,
+    "scrollTop": 416,
+    "selected": null
+   },
+   "closeEsc": {
+    "hidden": true,
+    "scrollTop": 416,
+    "selected": null
+   },
+   "equippedPopup": {
+    "open": true,
+    "card": {
+     "top": 302.34375,
+     "bottom": 629.65625,
+     "left": 57,
+     "right": 373,
+     "width": 316,
+     "height": 327.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 303,
+     "clientH": 303
+    },
+    "pname": "성휘의 검 +10 · 전설",
+    "badge": "✓ 현재 장착 중",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "최대 강화",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "equip",
+      "text": "장착 중",
+      "width": 99.296875,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "decompose",
+      "text": "분해 불가",
+      "width": 86.34375,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "potionPopup": {
+    "open": true,
+    "card": {
+     "top": 375.3125,
+     "bottom": 556.6875,
+     "left": 57,
+     "right": 373,
+     "width": 316,
+     "height": 181.375,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 157,
+     "clientH": 157
+    },
+    "pname": "정화의 물약 ×3",
+    "badge": null,
+    "labs": [],
+    "note": "디버프 해제\n구매 비용: 1,500G",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "buy",
+      "text": "구매 (1,500G)",
+      "width": 126.359375,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "use",
+      "text": "사용",
+      "width": 151.640625,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "consoleErrors": []
+  },
+  "844x390": {
+   "base": {
+    "gridH": 118,
+    "fullRows": 1,
+    "fullCells": 5,
+    "detailH": 53,
+    "footerBtns": 3,
+    "bottomDetailBox": false,
+    "popupHidden": true,
+    "ops": {
+     "filterBtn": {
+      "width": 390,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "sortBtn": {
+      "width": 204,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "auto": {
+      "width": 196.65625,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "bulk": {
+      "width": 226.171875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     },
+     "setToggle": {
+      "width": 167.171875,
+      "height": 44,
+      "hit": true,
+      "inViewport": true
+     }
+    },
+    "overflowX": 0,
+    "broken": 0,
+    "cnt": "장비 64 · 물약 28",
+    "nav": [
+     "모험",
+     "캐릭터",
+     "가방",
+     "동료",
+     "퀘스트",
+     "설정"
+    ]
+   },
+   "scroll0": 478,
+   "tappedUid": 36,
+   "popup": {
+    "open": true,
+    "card": {
+     "top": 36.84375,
+     "bottom": 353.15625,
+     "left": 232,
+     "right": 612,
+     "width": 380,
+     "height": 316.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 292,
+     "clientH": 292
+    },
+    "pname": "은청 갑옷 +5 · 영웅",
+    "badge": "비교 황금 갑옷 +10",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "강화",
+      "width": 106.65625,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "equip",
+      "text": "장착",
+      "width": 122.671875,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "decompose",
+      "text": "분해 (+41)",
+      "width": 106.65625,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 478,
+    "overflowX": 0
+   },
+   "closeX": {
+    "hidden": true,
+    "scrollTop": 478,
+    "selected": null
+   },
+   "closeDim": {
+    "hidden": true,
+    "scrollTop": 478,
+    "selected": null
+   },
+   "closeEsc": {
+    "hidden": true,
+    "scrollTop": 478,
+    "selected": null
+   },
+   "equippedPopup": {
+    "open": true,
+    "card": {
+     "top": 36.84375,
+     "bottom": 353.15625,
+     "left": 232,
+     "right": 612,
+     "width": 380,
+     "height": 316.3125,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 292,
+     "clientH": 292
+    },
+    "pname": "성휘의 검 +10 · 전설",
+    "badge": "✓ 현재 장착 중",
+    "labs": [
+     "공격력",
+     "방어력",
+     "HP",
+     "전투력",
+     "잠재(강화 제외)",
+     "강화 비용"
+    ],
+    "note": "부가 옵션 없음 · 여명 6/6\n2세트: 공+10% · 4세트: 체+18% 방+10%",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "enhance",
+      "text": "최대 강화",
+      "width": 106.65625,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "equip",
+      "text": "장착 중",
+      "width": 122.671875,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     },
+     {
+      "act": "decompose",
+      "text": "분해 불가",
+      "width": 106.65625,
+      "height": 44,
+      "hit": true,
+      "disabled": true
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "potionPopup": {
+    "open": true,
+    "card": {
+     "top": 106.3125,
+     "bottom": 283.6875,
+     "left": 232,
+     "right": 612,
+     "width": 380,
+     "height": 177.375,
+     "inViewport": true,
+     "scrollable": false,
+     "scrollH": 153,
+     "clientH": 153
+    },
+    "pname": "정화의 물약 ×3",
+    "badge": null,
+    "labs": [],
+    "note": "디버프 해제\n구매 비용: 1,500G",
+    "btns": [
+     {
+      "act": "closeDetail",
+      "text": "✕",
+      "width": 44,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "buy",
+      "text": "구매 (1,500G)",
+      "width": 155.453125,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     },
+     {
+      "act": "use",
+      "text": "사용",
+      "width": 186.546875,
+      "height": 44,
+      "hit": true,
+      "disabled": false
+     }
+    ],
+    "closeBtns": 1,
+    "dimBg": "rgba(16, 22, 40, 0.58)",
+    "gridScrollTop": 0,
+    "overflowX": 0
+   },
+   "consoleErrors": []
+  },
+  "functional390": {
+   "potionBefore": {
+    "count": 12,
+    "gold": 6361474,
+    "popup": true
+   },
+   "potionUse": {
+    "count": 11,
+    "popup": true
+   },
+   "potionBuy": {
+    "count": 12,
+    "gold": 6361414
+   },
+   "enhance": {
+    "plus": 8,
+    "gold": 6361129,
+    "ess": 39350,
+    "popup": true
+   },
+   "enhanceTarget": {
+    "uid": 1,
+    "plus": 7,
+    "gold": 6361414,
+    "ess": 39366,
+    "cost": {
+     "gold": 285,
+     "essence": 16
+    }
+   },
+   "equip": {
+    "equipped": 1,
+    "checks": 1,
+    "badge": "✓ 현재 장착 중"
+   },
+   "decomposeConfirm": {
+    "shown": true,
+    "popupOpen": true,
+    "confirmZ": "50",
+    "popupZ": "40",
+    "yesHit": true
+   },
+   "decomposeCancel": {
+    "n": 64,
+    "ess": 39350,
+    "popup": true
+   },
+   "decompose": {
+    "n": 63,
+    "ess": 39422,
+    "removed": true,
+    "popupHidden": true
+   },
+   "decomposeTarget": {
+    "uid": 0,
+    "n": 64,
+    "ess": 39350,
+    "y": 72
+   },
+   "autoPreview": true,
+   "autoCancelNoChange": true,
+   "autoApplied": true,
+   "bulkPreview": true,
+   "bulkCancelNoChange": true,
+   "consoleErrors": []
+  }
+ },
+ "notTested": [
+  "Design Freeze 독립 검증기 (보안 차단)",
+  "실기기 Android Chrome 주소창/회전 재확인",
+  "실게임·세이브 연동",
+  "원본 에셋 해시 재확인"
+ ],
+ "shortViewport": {
+  "390x700": {
+   "cardTop": 186.34375,
+   "cardBottom": 513.65625,
+   "cardW": 316,
+   "cardH": 327.3125,
+   "headerVisibleAbove": true,
+   "headerBottom": 126,
+   "footerVisibleBelow": true,
+   "footerTop": 564,
+   "gapAboveHeader": 60.34375,
+   "gapBelowFooter": 50.34375,
+   "scrollable": false
+  },
+  "390x660": {
+   "cardTop": 166.34375,
+   "cardBottom": 493.65625,
+   "cardW": 316,
+   "cardH": 327.3125,
+   "headerVisibleAbove": true,
+   "headerBottom": 121,
+   "footerVisibleBelow": true,
+   "footerTop": 524,
+   "gapAboveHeader": 45.34375,
+   "gapBelowFooter": 30.34375,
+   "scrollable": false
+  },
+  "390x844": {
+   "cardTop": 258.34375,
+   "cardBottom": 585.65625,
+   "cardW": 316,
+   "cardH": 327.3125,
+   "headerVisibleAbove": true,
+   "headerBottom": 126,
+   "footerVisibleBelow": true,
+   "footerTop": 708,
+   "gapAboveHeader": 132.34375,
+   "gapBelowFooter": 122.34375,
+   "scrollable": false
+  }
+ }
+}

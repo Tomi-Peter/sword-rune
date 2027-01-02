@@ -1,0 +1,30 @@
+{
+ "id": "PT-M1-stats-2nd-removed",
+ "screen": "party",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "non-first element removal (card[1] stats)",
+ "desc": "2번째 동료 카드(솜이)의 능력치 행을 숨김",
+ "exit_code": 1,
+ "seconds": 4.7,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 3
+ },
+ "failed_checks": [
+  "counts_match_baseline",
+  "geometry_within_tolerance",
+  "structure_matches_baseline"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 party: structure_matches_baseline",
+  "390x844 party: geometry_within_tolerance"
+ ]
+}

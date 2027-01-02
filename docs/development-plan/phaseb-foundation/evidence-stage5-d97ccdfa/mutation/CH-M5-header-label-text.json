@@ -1,0 +1,27 @@
+{
+ "id": "CH-M5-header-label-text",
+ "screen": "challenge",
+ "viewport": [
+  390,
+  844
+ ],
+ "kind": "fixed label text change",
+ "desc": "헤더 제목 '도전' → '도전하기'",
+ "exit_code": 1,
+ "seconds": 4.1,
+ "verdict": "FAIL",
+ "summary": {
+  "viewport_screen_pairs": 1,
+  "passed_pairs": 0,
+  "failed_checks": 1
+ },
+ "failed_checks": [
+  "fixed_labels_match"
+ ],
+ "status_of_pair": "FAIL",
+ "deviations_observed": [],
+ "caught": true,
+ "reason_sample": [
+  "390x844 challenge: fixed_labels_match"
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "fails": [],
+ "regions": [
+  {
+   "id": "meadow",
+   "region": "meadow",
+   "key": "world-b-bg-meadow",
+   "tex": [
+    1024,
+    1536
+   ],
+   "disp": [
+    1560,
+    2340
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    1536
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "forest",
+   "region": "forest",
+   "key": "world-b-bg-forest",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "desert",
+   "region": "desert",
+   "key": "world-b-bg-desert",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "snow",
+   "region": "snow",
+   "key": "world-b-bg-snow",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "dungeon",
+   "region": "dungeon",
+   "key": "world-b-bg-dungeon",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "canyon",
+   "region": "canyon",
+   "key": "world-b-bg-canyon",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "ruins",
+   "region": "ruins",
+   "key": "world-b-bg-ruins",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "plateau",
+   "region": "plateau",
+   "key": "world-b-bg-plateau",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "citadel",
+   "region": "citadel",
+   "key": "world-b-bg-citadel",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "trench",
+   "region": "trench",
+   "key": "world-b-bg-trench",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "forge",
+   "region": "forge",
+   "key": "world-b-bg-forge",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "storm",
+   "region": "storm",
+   "key": "world-b-bg-storm",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  },
+  {
+   "id": "temple",
+   "region": "temple",
+   "key": "world-b-bg-temple",
+   "tex": [
+    1024,
+    768
+   ],
+   "disp": [
+    1560,
+    1170
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "scaleX": 1.523,
+   "scaleY": 1.523
+  }
+ ]
+}

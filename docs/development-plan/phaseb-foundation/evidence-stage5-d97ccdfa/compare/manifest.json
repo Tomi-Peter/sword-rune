@@ -1,0 +1,82 @@
+{
+ "320x568-challenge": {
+  "baseline": "compare/320x568-challenge-baseline.png",
+  "candidate": "compare/320x568-challenge-candidate.png"
+ },
+ "320x568-party": {
+  "baseline": "compare/320x568-party-baseline.png",
+  "candidate": "compare/320x568-party-candidate.png"
+ },
+ "320x568-quest": {
+  "baseline": "compare/320x568-quest-baseline.png",
+  "candidate": "compare/320x568-quest-candidate.png"
+ },
+ "320x568-attendance": {
+  "baseline": "compare/320x568-attendance-baseline.png",
+  "candidate": "compare/320x568-attendance-candidate.png"
+ },
+ "320x568-settings": {
+  "baseline": "compare/320x568-settings-baseline.png",
+  "candidate": "compare/320x568-settings-candidate.png"
+ },
+ "360x674-challenge": {
+  "baseline": "compare/360x674-challenge-baseline.png",
+  "candidate": "compare/360x674-challenge-candidate.png"
+ },
+ "360x674-party": {
+  "baseline": "compare/360x674-party-baseline.png",
+  "candidate": "compare/360x674-party-candidate.png"
+ },
+ "360x674-quest": {
+  "baseline": "compare/360x674-quest-baseline.png",
+  "candidate": "compare/360x674-quest-candidate.png"
+ },
+ "360x674-attendance": {
+  "baseline": "compare/360x674-attendance-baseline.png",
+  "candidate": "compare/360x674-attendance-candidate.png"
+ },
+ "360x674-settings": {
+  "baseline": "compare/360x674-settings-baseline.png",
+  "candidate": "compare/360x674-settings-candidate.png"
+ },
+ "390x844-challenge": {
+  "baseline": "compare/390x844-challenge-baseline.png",
+  "candidate": "compare/390x844-challenge-candidate.png"
+ },
+ "390x844-party": {
+  "baseline": "compare/390x844-party-baseline.png",
+  "candidate": "compare/390x844-party-candidate.png"
+ },
+ "390x844-quest": {
+  "baseline": "compare/390x844-quest-baseline.png",
+  "candidate": "compare/390x844-quest-candidate.png"
+ },
+ "390x844-attendance": {
+  "baseline": "compare/390x844-attendance-baseline.png",
+  "candidate": "compare/390x844-attendance-candidate.png"
+ },
+ "390x844-settings": {
+  "baseline": "compare/390x844-settings-baseline.png",
+  "candidate": "compare/390x844-settings-candidate.png"
+ },
+ "844x390-challenge": {
+  "baseline": "compare/844x390-challenge-baseline.png",
+  "candidate": "compare/844x390-challenge-candidate.png"
+ },
+ "844x390-party": {
+  "baseline": "compare/844x390-party-baseline.png",
+  "candidate": "compare/844x390-party-candidate.png"
+ },
+ "844x390-quest": {
+  "baseline": "compare/844x390-quest-baseline.png",
+  "candidate": "compare/844x390-quest-candidate.png"
+ },
+ "844x390-attendance": {
+  "baseline": "compare/844x390-attendance-baseline.png",
+  "candidate": "compare/844x390-attendance-candidate.png"
+ },
+ "844x390-settings": {
+  "baseline": "compare/844x390-settings-baseline.png",
+  "candidate": "compare/844x390-settings-candidate.png"
+ }
+}

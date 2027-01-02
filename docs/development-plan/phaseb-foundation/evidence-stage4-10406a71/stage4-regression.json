@@ -1,0 +1,75 @@
+{
+ "title": {
+  "started": true,
+  "logoReady": true,
+  "titleDisplay": "none"
+ },
+ "hud": {
+  "nav": 6,
+  "hpFill": true,
+  "gold": "1,619",
+  "name": "토미 · 검사",
+  "heroIcon": true
+ },
+ "bag": {
+  "cls": "modal open bag-modal",
+  "title": "가방",
+  "cells": 11,
+  "chips": 2,
+  "foot": [
+   "자동 장착",
+   "잉여 일괄 분해",
+   "세트 자세히"
+  ],
+  "footHidden": false,
+  "spHidden": true
+ },
+ "bag_item_pop": {
+  "open": true,
+  "title": "등대 수호 갑옷",
+  "equipBtn": "장착"
+ },
+ "bag_set_pop": {
+  "setPop": true,
+  "closeW": 44,
+  "closeH": 44
+ },
+ "party": {
+  "title": "동료 · 파티",
+  "cls": "modal open",
+  "rows": 2,
+  "spHidden": true
+ },
+ "quest": {
+  "title": "퀘스트",
+  "cls": "modal open",
+  "tabs": 5
+ },
+ "challenge": {
+  "title": "도전",
+  "cls": "modal open challenge-modal"
+ },
+ "settings": {
+  "title": "설정",
+  "cls": "modal open",
+  "rows": 0
+ },
+ "closed": {
+  "display": "none",
+  "open": false
+ },
+ "hero": {
+  "heroG3": false,
+  "cls": "modal open character-modal",
+  "tabs": [
+   "캐릭터",
+   "직업·전직",
+   "스킬"
+  ],
+  "tabH": 44,
+  "tabBtnPresent": false
+ },
+ "bag_after_hero": "modal open bag-modal",
+ "hero_after_bag": "modal open character-modal",
+ "errors": []
+}

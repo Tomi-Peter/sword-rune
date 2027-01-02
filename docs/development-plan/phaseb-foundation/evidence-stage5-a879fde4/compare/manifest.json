@@ -1,0 +1,226 @@
+{
+ "320x568-challenge": {
+  "before": "compare/320x568-challenge-before.png",
+  "after": "compare/320x568-challenge-after.png"
+ },
+ "320x568-party": {
+  "before": "compare/320x568-party-before.png",
+  "after": "compare/320x568-party-after.png"
+ },
+ "320x568-quest_sub": {
+  "before": "compare/320x568-quest_sub-before.png",
+  "after": "compare/320x568-quest_sub-after.png"
+ },
+ "320x568-quest_main": {
+  "before": "compare/320x568-quest_main-before.png",
+  "after": "compare/320x568-quest_main-after.png"
+ },
+ "320x568-settings": {
+  "before": "compare/320x568-settings-before.png",
+  "after": "compare/320x568-settings-after.png"
+ },
+ "320x568-attendance": {
+  "before": "compare/320x568-attendance-before.png",
+  "after": "compare/320x568-attendance-after.png"
+ },
+ "320x568-dialogue-settings": {
+  "before": "compare/320x568-dialogue-settings-before.png",
+  "after": "compare/320x568-dialogue-settings-after.png"
+ },
+ "360x674-challenge": {
+  "before": "compare/360x674-challenge-before.png",
+  "after": "compare/360x674-challenge-after.png"
+ },
+ "360x674-party": {
+  "before": "compare/360x674-party-before.png",
+  "after": "compare/360x674-party-after.png"
+ },
+ "360x674-quest_sub": {
+  "before": "compare/360x674-quest_sub-before.png",
+  "after": "compare/360x674-quest_sub-after.png"
+ },
+ "360x674-quest_main": {
+  "before": "compare/360x674-quest_main-before.png",
+  "after": "compare/360x674-quest_main-after.png"
+ },
+ "360x674-settings": {
+  "before": "compare/360x674-settings-before.png",
+  "after": "compare/360x674-settings-after.png"
+ },
+ "360x674-attendance": {
+  "before": "compare/360x674-attendance-before.png",
+  "after": "compare/360x674-attendance-after.png"
+ },
+ "360x674-dialogue-settings": {
+  "before": "compare/360x674-dialogue-settings-before.png",
+  "after": "compare/360x674-dialogue-settings-after.png"
+ },
+ "360x740-challenge": {
+  "before": "compare/360x740-challenge-before.png",
+  "after": "compare/360x740-challenge-after.png"
+ },
+ "360x740-party": {
+  "before": "compare/360x740-party-before.png",
+  "after": "compare/360x740-party-after.png"
+ },
+ "360x740-quest_sub": {
+  "before": "compare/360x740-quest_sub-before.png",
+  "after": "compare/360x740-quest_sub-after.png"
+ },
+ "360x740-quest_main": {
+  "before": "compare/360x740-quest_main-before.png",
+  "after": "compare/360x740-quest_main-after.png"
+ },
+ "360x740-settings": {
+  "before": "compare/360x740-settings-before.png",
+  "after": "compare/360x740-settings-after.png"
+ },
+ "360x740-attendance": {
+  "before": "compare/360x740-attendance-before.png",
+  "after": "compare/360x740-attendance-after.png"
+ },
+ "360x740-dialogue-settings": {
+  "before": "compare/360x740-dialogue-settings-before.png",
+  "after": "compare/360x740-dialogue-settings-after.png"
+ },
+ "390x720-challenge": {
+  "before": "compare/390x720-challenge-before.png",
+  "after": "compare/390x720-challenge-after.png"
+ },
+ "390x720-party": {
+  "before": "compare/390x720-party-before.png",
+  "after": "compare/390x720-party-after.png"
+ },
+ "390x720-quest_sub": {
+  "before": "compare/390x720-quest_sub-before.png",
+  "after": "compare/390x720-quest_sub-after.png"
+ },
+ "390x720-quest_main": {
+  "before": "compare/390x720-quest_main-before.png",
+  "after": "compare/390x720-quest_main-after.png"
+ },
+ "390x720-settings": {
+  "before": "compare/390x720-settings-before.png",
+  "after": "compare/390x720-settings-after.png"
+ },
+ "390x720-attendance": {
+  "before": "compare/390x720-attendance-before.png",
+  "after": "compare/390x720-attendance-after.png"
+ },
+ "390x720-dialogue-settings": {
+  "before": "compare/390x720-dialogue-settings-before.png",
+  "after": "compare/390x720-dialogue-settings-after.png"
+ },
+ "390x844-challenge": {
+  "before": "compare/390x844-challenge-before.png",
+  "after": "compare/390x844-challenge-after.png"
+ },
+ "390x844-party": {
+  "before": "compare/390x844-party-before.png",
+  "after": "compare/390x844-party-after.png"
+ },
+ "390x844-quest_sub": {
+  "before": "compare/390x844-quest_sub-before.png",
+  "after": "compare/390x844-quest_sub-after.png"
+ },
+ "390x844-quest_main": {
+  "before": "compare/390x844-quest_main-before.png",
+  "after": "compare/390x844-quest_main-after.png"
+ },
+ "390x844-settings": {
+  "before": "compare/390x844-settings-before.png",
+  "after": "compare/390x844-settings-after.png"
+ },
+ "390x844-attendance": {
+  "before": "compare/390x844-attendance-before.png",
+  "after": "compare/390x844-attendance-after.png"
+ },
+ "390x844-dialogue-settings": {
+  "before": "compare/390x844-dialogue-settings-before.png",
+  "after": "compare/390x844-dialogue-settings-after.png"
+ },
+ "412x915-challenge": {
+  "before": "compare/412x915-challenge-before.png",
+  "after": "compare/412x915-challenge-after.png"
+ },
+ "412x915-party": {
+  "before": "compare/412x915-party-before.png",
+  "after": "compare/412x915-party-after.png"
+ },
+ "412x915-quest_sub": {
+  "before": "compare/412x915-quest_sub-before.png",
+  "after": "compare/412x915-quest_sub-after.png"
+ },
+ "412x915-quest_main": {
+  "before": "compare/412x915-quest_main-before.png",
+  "after": "compare/412x915-quest_main-after.png"
+ },
+ "412x915-settings": {
+  "before": "compare/412x915-settings-before.png",
+  "after": "compare/412x915-settings-after.png"
+ },
+ "412x915-attendance": {
+  "before": "compare/412x915-attendance-before.png",
+  "after": "compare/412x915-attendance-after.png"
+ },
+ "412x915-dialogue-settings": {
+  "before": "compare/412x915-dialogue-settings-before.png",
+  "after": "compare/412x915-dialogue-settings-after.png"
+ },
+ "430x932-challenge": {
+  "before": "compare/430x932-challenge-before.png",
+  "after": "compare/430x932-challenge-after.png"
+ },
+ "430x932-party": {
+  "before": "compare/430x932-party-before.png",
+  "after": "compare/430x932-party-after.png"
+ },
+ "430x932-quest_sub": {
+  "before": "compare/430x932-quest_sub-before.png",
+  "after": "compare/430x932-quest_sub-after.png"
+ },
+ "430x932-quest_main": {
+  "before": "compare/430x932-quest_main-before.png",
+  "after": "compare/430x932-quest_main-after.png"
+ },
+ "430x932-settings": {
+  "before": "compare/430x932-settings-before.png",
+  "after": "compare/430x932-settings-after.png"
+ },
+ "430x932-attendance": {
+  "before": "compare/430x932-attendance-before.png",
+  "after": "compare/430x932-attendance-after.png"
+ },
+ "430x932-dialogue-settings": {
+  "before": "compare/430x932-dialogue-settings-before.png",
+  "after": "compare/430x932-dialogue-settings-after.png"
+ },
+ "844x390-challenge": {
+  "before": "compare/844x390-challenge-before.png",
+  "after": "compare/844x390-challenge-after.png"
+ },
+ "844x390-party": {
+  "before": "compare/844x390-party-before.png",
+  "after": "compare/844x390-party-after.png"
+ },
+ "844x390-quest_sub": {
+  "before": "compare/844x390-quest_sub-before.png",
+  "after": "compare/844x390-quest_sub-after.png"
+ },
+ "844x390-quest_main": {
+  "before": "compare/844x390-quest_main-before.png",
+  "after": "compare/844x390-quest_main-after.png"
+ },
+ "844x390-settings": {
+  "before": "compare/844x390-settings-before.png",
+  "after": "compare/844x390-settings-after.png"
+ },
+ "844x390-attendance": {
+  "before": "compare/844x390-attendance-before.png",
+  "after": "compare/844x390-attendance-after.png"
+ },
+ "844x390-dialogue-settings": {
+  "before": "compare/844x390-dialogue-settings-before.png",
+  "after": "compare/844x390-dialogue-settings-after.png"
+ }
+}

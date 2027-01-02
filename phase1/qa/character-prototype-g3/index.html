@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>검과 룬 — 캐릭터 G3 독립 프로토타입 (통합/배포 아님)</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#101826;color:#f5ecd7;font-family:system-ui,'Malgun Gothic',sans-serif;overflow-x:hidden}
+#wrap{max-width:480px;margin:0 auto;padding:8px}
+h1{font-size:16px;margin:4px 0} .sub{font-size:11px;color:#cbbf9f;margin-bottom:6px}
+#stage{position:relative;width:100%;aspect-ratio:390/560;background:#7fae5a;border:2px solid #c9a24d;border-radius:12px;overflow:hidden}
+canvas#game{width:100%;height:100%;display:block;touch-action:none}
+#hud{position:absolute;top:6px;left:6px;right:6px;display:flex;gap:6px;align-items:center;pointer-events:none}
+.chip{background:rgba(16,24,38,.82);border:1px solid #c9a24d;border-radius:10px;padding:4px 8px;font-size:11px;display:flex;gap:6px;align-items:center}
+.chip img{width:28px;height:28px;object-fit:contain;object-position:bottom}
+#atb{position:absolute;top:52px;left:6px;display:flex;gap:4px;pointer-events:none}
+#atb .slot{background:rgba(16,24,38,.82);border:1px solid #8a97ad;border-radius:8px;width:38px;text-align:center;font-size:9px;padding:2px}
+#atb .slot.next{border-color:#ffd97a;box-shadow:0 0 0 2px #ffd97a}
+#atb img{width:26px;height:26px;object-fit:contain;object-position:bottom}
+#banner{position:absolute;top:96px;left:50%;transform:translateX(-50%);background:rgba(16,24,38,.85);border:1px solid #c9a24d;border-radius:10px;padding:4px 12px;font-size:12px;display:none;white-space:nowrap}
+.panel{background:#f7efdb;color:#22304a;border:2px solid #c9a24d;border-radius:12px;padding:8px;margin-top:8px}
+.panel h2{font-size:13px;margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{background:#22304a;color:#f5ecd7;border:1px solid #c9a24d;border-radius:9px;padding:8px 10px;font-size:12px;min-height:40px;cursor:pointer}
+button.on{background:#c9a24d;color:#22304a;font-weight:700}
+button:disabled{opacity:.45}
+#compare{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#compare figure{margin:0;text-align:center;background:linear-gradient(#bfe3ff,#8fbf6f);border-radius:8px;padding:4px 2px}
+#compare img{height:86px;max-width:100%;object-fit:contain;object-position:bottom}
+#compare figcaption{font-size:10px;color:#22304a}
+#profile{display:flex;gap:10px;align-items:flex-end}
+#profile img{height:150px;object-fit:contain;object-position:bottom;background:linear-gradient(#bfe3ff,#8fbf6f);border-radius:10px;padding:4px}
+#log{font-size:11px;white-space:pre-wrap;max-height:120px;overflow:auto}
+@media (max-width:340px){#compare{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<div id="wrap">
+<h1>검과 룬 캐릭터 G3 독립 프로토타입</h1>
+<div class="sub">G2 승인 11종 · 기존 43프레임 베이크 재현 · 테스트 fixture 전용 (정식 외형 선택/세이브/통합/배포 아님)</div>
+<div id="stage">
+<canvas id="game" width="390" height="560"></canvas>
+<div id="hud"><div class="chip"><img id="hudImg" alt=""><span id="hudName">-</span><span>HP 120/120</span></div><div class="chip" id="regionChip">새벽 초원</div></div>
+<div id="atb"></div><div id="banner"></div>
+</div>
+<div class="panel"><h2>주인공 fixture (8종)</h2><div class="row" id="heroBtns"></div>
+<h2 style="margin-top:8px">동료 배치 (0~3)</h2><div class="row" id="compBtns"></div>
+<h2 style="margin-top:8px">지역 테마 (13)</h2><div class="row" id="regionBtns"></div></div>
+<div class="panel"><h2>이동 / 전투</h2><div class="row">
+<button data-move="left">◀ 좌</button><button data-move="right">우 ▶</button><button data-move="up">▲ 상</button><button data-move="down">▼ 하</button>
+<button id="battleBtn">전투 진입</button><button id="speedBtn">배속 1×</button></div>
+<div class="row" style="margin-top:6px">
+<button data-act="attack">공격</button><button data-act="cast">마법 시전</button><button data-act="skill">스킬</button>
+<button data-act="hit">피격</button><button data-act="dodge">회피</button><button data-act="victory">승리</button><button data-act="defeat">패배</button>
+<button id="seqBtn">전투 시퀀스 자동</button></div>
+<div class="sub" style="color:#5a6a86;margin-top:6px">키보드 방향키/WASD 이동 · Shift 달리기 · 캔버스 터치 이동</div></div>
+<div class="panel"><h2>메뉴 / 프로필 렌더링 (동일 원본)</h2>
+<div id="profile"><img id="profileImg" alt=""><div id="profileText" style="font-size:12px"></div></div></div>
+<div class="panel"><h2>11종 비교 (필드 70px 기준 · 동료 전투 62px · 솜이 전투 40px)</h2><div id="compare"></div></div>
+<div class="panel"><h2>검증 로그</h2><div id="log">로딩 중…</div></div>
+</div>
+<script>
+'use strict';
+// ---- G2 approved assets (pinned commit, hash-verified at runtime, unmodified) ----
+const PIN='36c11f9f3a360a4f4ac2588634fefc1703b782a2';
+const RAW=`https://raw.githubusercontent.com/Tomi-Peter/sword-rune/${PIN}/art/characters-b-v1/sprites/`;
+const ASSETS=[
+ {key:'hero-knight-f',name:'검사 ♀',legacy:'hero-knight',w:246,h:420,bytes:34978,sha:'dd065a2b82a2e939bfbb5b2121d45dae6be2901959c9b6ef1439ef7f91b17ad1'},
+ {key:'hero-knight-m',name:'검사 ♂',legacy:null,w:250,h:420,bytes:33720,sha:'cb8b8ab6fc66966182c871a53121a2bbbad4e6ce6bd44155a8d3e792d3528275'},
+ {key:'hero-mage-f',name:'마법사 ♀',legacy:'hero-mage',w:266,h:420,bytes:43078,sha:'74e461d370e456041646b0f4d8c8a90fdf7f9b2b6cd18b9e2705b7952e3772c5'},
+ {key:'hero-mage-m',name:'마법사 ♂',legacy:null,w:264,h:420,bytes:38386,sha:'920da936bb6770da44bedc36c38960e8f1bd061bba7d24e82c4fe9792c0deda9'},
+ {key:'hero-guardian-f',name:'수호자 ♀',legacy:'hero-guardian',w:293,h:420,bytes:40884,sha:'1257c1a928e5009367e2a8ffcc6156eb60bfb22c7dc37013f9e801225ae54b02'},
+ {key:'hero-guardian-m',name:'수호자 ♂',legacy:null,w:283,h:420,bytes:39452,sha:'b6bb81a7056a428a781dc68ba69045f4acd5cdfa59743139fb78ff8584f6d129'},
+ {key:'hero-archer-f',name:'궁수 ♀',legacy:'hero-archer',w:235,h:420,bytes:37606,sha:'85bd2e3b98809a32a6a87dea4420a21859748c130e5426486238a497d7938c84'},
+ {key:'hero-archer-m',name:'궁수 ♂',legacy:null,w:250,h:420,bytes:38056,sha:'7e1b9cde897df606ddb8e320e8ba4b5a9969557a1b8d6b53bc97ec3fc43913c6'},
+ {key:'comp-ria',name:'리아',legacy:'comp-ria',w:312,h:420,bytes:53176,sha:'75c23aa486ce605425ae50d0f6b08938a31f11ab5a3f7026464ce32e43880a27'},
+ {key:'comp-kai',name:'카이',legacy:'comp-kai',w:315,h:420,bytes:43378,sha:'65eb3475df7ac3a6d289cf3bace79c776e704164b4a0d495a0bb36ce665f21a0'},
+ {key:'comp-somi',name:'솜이',legacy:'comp-somi',w:420,h:383,bytes:44552,sha:'a9e0fdefb6f10c0adb3a21789559b719ab312a1bbaf8407a6080f9a68f454490',facesLeft:true},
+];
+const REGIONS=[['새벽 초원','#7fae5a','#5d8a3e'],['안개숲','#4d7a5e','#33543f'],['태양 유적','#d9b26a','#b08a3e'],['서리 설원','#cfe6f4','#9dbfd8'],['룬 심연','#3a3f5c','#23263d'],['룬 협곡','#b5764a','#8a5230'],['황혼 폐허','#8a6a7a','#5f4455'],['별빛 고원','#4a5a8a','#2e3a5f'],['폭풍 절벽','#6a7a8a','#45525f'],['성해 해구','#2e6a7a','#1c4552'],['용광로','#7a4a3a','#522c20'],['천공의 성채','#9ab0d8','#6a82b0'],['태초의 등대','#c9b88a','#9a865a']];
+// ---- Existing 43-frame animation system (phase1/src/main.ts ANIM_FRAMES/ANIM_RATE/ensureAnims, verbatim values) ----
+const ANIM_FRAMES={
+ idle:[{},{dy:-0.012,sy:1.012},{dy:-0.02,sy:1.02},{dy:-0.012,sy:1.012}],
+ walk:[{rot:-0.05,sy:0.985},{dy:-0.05,rot:0.02},{dy:-0.015,rot:0.055,sy:1.01},{rot:0.05,sy:0.985},{dy:-0.05,rot:-0.02},{dy:-0.015,rot:-0.055,sy:1.01}],
+ run:[{rot:0.1,sy:0.96,sx:1.04},{dy:-0.09,rot:0.16},{dy:-0.03,rot:0.12,sy:1.03},{rot:0.1,sy:0.96,sx:1.04},{dy:-0.09,rot:0.16},{dy:-0.03,rot:0.12,sy:1.03}],
+ attack:[{dx:-0.05,rot:-0.16,sy:0.97},{dx:0.07,rot:0.1,skew:-0.22,sx:1.1},{dx:0.13,rot:0.24,skew:-0.3,sx:1.14,sy:0.98},{dx:0.03,rot:0.05}],
+ cast:[{dy:0.01,sy:0.97},{dy:-0.05,rot:-0.06,sy:1.04},{dy:-0.09,rot:0.06,sy:1.07,sx:1.03},{dy:-0.03,sy:1.02}],
+ skill:[{dy:0.02,sy:0.93,sx:1.06},{dy:-0.1,rot:-0.28,sy:1.06},{dy:-0.14,rot:0.3,skew:-0.25,sx:1.12},{dy:-0.06,rot:0.14,skew:-0.12},{dy:-0.01,rot:0.03}],
+ hit:[{dx:-0.09,rot:-0.14,skew:0.28,sy:0.95},{dx:-0.05,rot:-0.07,skew:0.14},{dx:-0.01,rot:-0.02}],
+ dodge:[{dx:-0.1,rot:-0.18,alpha:0.75},{dx:-0.2,dy:-0.05,rot:-0.24,alpha:0.5},{dx:-0.14,dy:-0.02,rot:-0.12,alpha:0.8},{dx:-0.03,alpha:1}],
+ victory:[{dy:0.01,sy:0.95},{dy:-0.2,rot:-0.08,sy:1.05},{dy:-0.24,rot:0.08,sy:1.05},{dy:-0.02,sy:1.01}],
+ defeat:[{rot:0.35,dy:0.01,alpha:0.95},{rot:0.85,dy:0.05,alpha:0.85},{rot:1.35,dy:0.1,alpha:0.7}],
+};
+const ANIM_RATE={idle:6,walk:10,run:14,attack:12,cast:10,skill:12,hit:12,dodge:14,victory:8,defeat:6};
+const LOOP=new Set(['idle','walk','run','victory']);
+const STATES=Object.keys(ANIM_FRAMES);
+const TOTAL_FRAMES=STATES.reduce((s,k)=>s+ANIM_FRAMES[k].length,0); // 43
+
+const logEl=document.getElementById('log');const logs=[];
+function log(m){logs.push(m);logEl.textContent=logs.join('\n');}
+async function sha256(buf){const h=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+
+const chars={}; // key -> {asset,img,url,frames:{state:[canvas]},frac,bakeW,bakeH,hashOk}
+async function loadAsset(a){
+ let buf=null,src='';
+ for(const url of [`sprites/${a.key}.webp`,RAW+a.key+'.webp']){
+  try{const r=await fetch(url);if(r.ok){buf=await r.arrayBuffer();src=url;break;}}catch(e){}
+ }
+ if(!buf)throw new Error('load fail '+a.key);
+ const hash=await sha256(buf);
+ const url=URL.createObjectURL(new Blob([buf],{type:'image/webp'}));
+ const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});
+ // ensureAnims bake: scale 0.75, padX .34cw, padTop .30ch, padBot .06ch
+ const scale=0.75,cw=Math.round(img.width*scale),ch=Math.round(img.height*scale);
+ const padX=Math.round(cw*0.34),padTop=Math.round(ch*0.30),padBot=Math.round(ch*0.06);
+ const W=cw+padX*2,H=ch+padTop+padBot,frac=ch/H,frames={};
+ for(const state of STATES){frames[state]=ANIM_FRAMES[state].map(f=>{
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.translate(W/2+(f.dx??0)*ch,H-padBot+(f.dy??0)*ch);x.rotate(f.rot??0);
+  x.transform(1,0,f.skew??0,1,0,0);x.scale(f.sx??1,f.sy??1);x.globalAlpha=f.alpha??1;
+  x.drawImage(img,-cw/2,-ch,cw,ch);return c;});}
+ chars[a.key]={asset:a,img,url,frames,frac,bakeW:W,bakeH:H,hash,hashOk:hash===a.sha,bytes:buf.byteLength,src};
+ return chars[a.key];
+}
+
+// ---- Scene state ----
+const WORLD={w:1560,h:1200};
+const S={ready:false,heroKey:'hero-knight-f',companions:['comp-ria','comp-kai','comp-somi'],
+ x:430,y:600,facing:1,state:'idle',stateT:0,inBattle:false,speed:1,region:0,
+ camX:0,camY:0,keys:{},touchTarget:null,moveDir:null,moveUntil:0,errors:[],
+ party:{},fps:0,framesRendered:0,lastAction:null,battleCount:0};
+function partyInit(){
+ S.party={};
+ const mk=(key,x,y,h)=>({key,x,y,h,flip:false,state:'idle',t:Math.random(),dir:1});
+ S.party.hero=mk(S.heroKey,S.x,S.y,70);
+ S.companions.forEach((k,i)=>{S.party[k]=mk(k,S.x-66-i*58,S.y+16+i*18,k==='comp-somi'?34:56);});
+}
+function setState(p,state){if(p.state!==state){p.state=state;p.t=0;}}
+function frameOf(p){
+ const c=chars[p.key];if(!c)return null;
+ const rate=ANIM_RATE[p.state]*S.speed,n=ANIM_FRAMES[p.state].length;
+ let idx=Math.floor(p.t*rate);
+ if(LOOP.has(p.state))idx%=n;else idx=Math.min(idx,n-1);
+ return{canvas:c.frames[p.state][idx],idx,frac:c.frac};
+}
+function drawChar(ctx,p,sx,sy){
+ const f=frameOf(p);if(!f)return;
+ const c=chars[p.key];
+ const dispH=p.h/f.frac, dispW=dispH*(c.bakeW/c.bakeH); // fitChar: scale=targetH/(height*frac), origin(0.5,1)
+ // contact shadow at feet anchor (hero 44x14 alpha .3 in game)
+ ctx.save();ctx.fillStyle='rgba(0,0,0,0.3)';ctx.beginPath();
+ ctx.ellipse(sx,sy+2,Math.max(14,p.h*0.32),Math.max(5,p.h*0.1),0,0,Math.PI*2);ctx.fill();ctx.restore();
+ ctx.save();ctx.translate(sx,sy);if(p.flip)ctx.scale(-1,1);
+ ctx.drawImage(f.canvas,-dispW/2,-dispH,dispW,dispH);ctx.restore();
+ // nameplate + HP below feet (game: name at y+6)
+ const a=c.asset;ctx.save();ctx.font='bold 11px sans-serif';ctx.textAlign='center';
+ ctx.lineWidth=3;ctx.strokeStyle='#1c2b1c';ctx.strokeText(a.name,sx,sy+16);
+ ctx.fillStyle='#fff';ctx.fillText(a.name,sx,sy+16);
+ ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(sx-22,sy+19,44,5);
+ ctx.fillStyle='#6fe06f';ctx.fillRect(sx-21,sy+20,42,3);ctx.restore();
+ p._screen={x:sx,y:sy,dispW,dispH,frame:f.idx};
+}
+const cv=document.getElementById('game'),ctx=cv.getContext('2d');
+let lastTs=0,fpsAcc=0,fpsN=0;
+function tick(ts){
+ requestAnimationFrame(tick);
+ const dt=Math.min(0.05,(ts-lastTs)/1000||0.016);lastTs=ts;
+ fpsAcc+=dt;fpsN++;if(fpsAcc>=0.5){S.fps=Math.round(fpsN/fpsAcc);fpsAcc=0;fpsN=0;}
+ if(!S.ready)return;
+ update(dt);render();S.framesRendered++;
+}
+function update(dt){
+ const hero=S.party.hero;
+ let vx=0,vy=0;
+ if(S.keys.left)vx-=1;if(S.keys.right)vx+=1;if(S.keys.up)vy-=1;if(S.keys.down)vy+=1;
+ if(S.moveDir&&performance.now()<S.moveUntil){vx+=S.moveDir[0];vy+=S.moveDir[1];}
+ if(S.touchTarget){const dx=S.touchTarget.x-S.x,dy=S.touchTarget.y-S.y,d=Math.hypot(dx,dy);
+  if(d<6)S.touchTarget=null;else{vx=dx/d;vy=dy/d;}}
+ const moving=(vx||vy)&&!S.inBattle;
+ const running=!!S.keys.shift;
+ if(moving){
+  const len=Math.hypot(vx,vy),sp=(running?300:190)*dt;
+  S.x=Math.max(40,Math.min(WORLD.w-40,S.x+vx/len*sp));
+  S.y=Math.max(90,Math.min(WORLD.h-30,S.y+vy/len*sp));
+  if(vx!==0)S.facing=vx>0?1:-1;
+  hero.flip=S.facing<0;setState(hero,running?'run':'walk');
+ }else if(!S.inBattle&&LOOP.has(hero.state))setState(hero,'idle');
+ hero.x=S.x;hero.y=S.y;hero.key=S.heroKey;hero.h=70;
+ // companions follow (game formation offsets)
+ S.companions.forEach((k,i)=>{
+  const p=S.party[k];if(!p)return;
+  let tx,ty;
+  if(S.inBattle){tx=S.x-90;ty=S.y-84+i*92;p.h=k==='comp-somi'?40:62;}
+  else if(k==='comp-somi'){tx=S.x+S.facing*48;ty=S.y+12;p.h=34;}
+  else{tx=S.x-S.facing*(66+(i)*58);ty=S.y+16+i*18;p.h=56;}
+  const dx=(tx-p.x)*Math.min(1,dt*4),dy=(ty-p.y)*Math.min(1,dt*4);
+  p.x+=dx;p.y+=dy;
+  if(Math.abs(dx)>0.35)p.dir=dx>0?1:-1;
+  // somi asset faces left: flip when moving right (game exception); others flip when moving left
+  p.flip=k==='comp-somi'?p.dir>0:p.dir<0;
+  if(!S.inBattle)setState(p,moving?(running?'run':'walk'):'idle');
+ });
+ if(S.inBattle){hero.flip=false;}
+ // camera follow lerp 0.09 (game) + clamp to world bounds
+ const vw=cv.width,vh=cv.height;
+ const tx=Math.max(0,Math.min(WORLD.w-vw,S.x-vw/2)),ty=Math.max(0,Math.min(WORLD.h-vh,S.y-vh/2));
+ S.camX+=(tx-S.camX)*0.12;S.camY+=(ty-S.camY)*0.12;
+ for(const p of Object.values(S.party))p.t+=dt;
+}
+function render(){
+ const[rn,g1,g2]=REGIONS[S.region];
+ const grad=ctx.createLinearGradient(0,0,0,cv.height);grad.addColorStop(0,g1);grad.addColorStop(1,g2);
+ ctx.fillStyle=grad;ctx.fillRect(0,0,cv.width,cv.height);
+ // ground grid + encounter zone + world bounds
+ ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1;
+ for(let gx=-S.camX%90;gx<cv.width;gx+=90){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,cv.height);ctx.stroke();}
+ for(let gy=-S.camY%90;gy<cv.height;gy+=90){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(cv.width,gy);ctx.stroke();}
+ ctx.strokeStyle='#ffd97a';ctx.lineWidth=2;ctx.strokeRect(-S.camX,-S.camY,WORLD.w,WORLD.h);
+ ctx.fillStyle='rgba(255,90,90,.18)';ctx.beginPath();
+ ctx.ellipse(900-S.camX,600-S.camY,150,90,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';
+ ctx.fillText('조우 구역',900-S.camX,600-S.camY);
+ ctx.fillText(rn+(S.inBattle?' · 전투 중':' · 탐험'),cv.width/2,cv.height-10);
+ if(S.inBattle){ // foe placeholder silhouette target (not a character asset)
+  ctx.save();ctx.fillStyle='rgba(40,20,50,.75)';ctx.beginPath();
+  ctx.ellipse(S.x+110-S.camX,S.y-40-S.camY,34,52,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fff';ctx.fillText('훈련용 표적',S.x+110-S.camX,S.y+34-S.camY);ctx.restore();
+ }
+ const actors=Object.values(S.party).sort((a,b)=>a.y-b.y);
+ for(const p of actors)drawChar(ctx,p,p.x-S.camX,p.y-S.camY);
+}
+// ---- UI wiring ----
+const $=id=>document.getElementById(id);
+function refreshProfile(){
+ const c=chars[S.heroKey];if(!c)return;
+ $('hudImg').src=c.url;$('hudName').textContent=c.asset.name;
+ $('profileImg').src=c.url;
+ $('profileText').innerHTML=`<b>${c.asset.name}</b> (${c.asset.key})<br>legacy key: ${c.asset.legacy??'없음 (신규)'}<br>원본 ${c.asset.w}×${c.asset.h}px · ${c.bytes} bytes<br>SHA-256 ${c.hashOk?'일치 ✓':'불일치 ✗'}<br>표시 높이 필드/전투 70px · origin(0.5,1)`;
+ const atb=$('atb');atb.innerHTML='';
+ [S.heroKey,...S.companions].forEach((k,i)=>{
+  const d=document.createElement('div');d.className='slot'+(i===0?' next':'');
+  d.innerHTML=`<img src="${chars[k].url}"><div>${i===0?'▼ 다음 차례':(i+1)+'번'}</div>`;atb.appendChild(d);});
+ $('regionChip').textContent=REGIONS[S.region][0];
+ document.querySelectorAll('#heroBtns button').forEach(b=>b.classList.toggle('on',b.dataset.key===S.heroKey));
+ document.querySelectorAll('#regionBtns button').forEach((b,i)=>b.classList.toggle('on',i===S.region));
+}
+function banner(t){const b=$('banner');b.textContent=t;b.style.display=t?'block':'none';}
+function enterBattle(){if(S.inBattle)return;S.inBattle=true;S.battleCount++;
+ banner('전투 진입!');setState(S.party.hero,'idle');
+ S.companions.forEach(k=>S.party[k]&&setState(S.party[k],'idle'));
+ $('battleBtn').textContent='전투 종료';log('전투 진입 #'+S.battleCount);}
+function exitBattle(){if(!S.inBattle)return;S.inBattle=false;banner('');
+ setState(S.party.hero,'idle');S.companions.forEach(k=>S.party[k]&&setState(S.party[k],'idle'));
+ $('battleBtn').textContent='전투 진입';log('전투 종료 → 탐험 복귀');}
+function act(state){
+ if(!S.inBattle)enterBattle();
+ setState(S.party.hero,state);S.lastAction=state;
+ S.companions.forEach(k=>{if(S.party[k])setState(S.party[k],state==='hit'?'hit':state);});
+ banner({attack:'공격!',cast:'마법 시전!',skill:'스킬!',hit:'피격!',dodge:'회피!',victory:'승리!',defeat:'패배…'}[state]||state);
+ const dur=ANIM_FRAMES[state].length/ANIM_RATE[state]/S.speed*1000;
+ setTimeout(()=>{if(S.inBattle&&S.party.hero.state===state){setState(S.party.hero,'idle');
+  S.companions.forEach(k=>S.party[k]&&setState(S.party[k],'idle'));banner('전투 중');}},dur+60);
+ log('액션 '+state);
+}
+async function sequence(){
+ enterBattle();
+ for(const st of ['attack','cast','skill','hit','dodge','victory']){
+  act(st);await new Promise(r=>setTimeout(r,ANIM_FRAMES[st].length/ANIM_RATE[st]/S.speed*1000+350));}
+ exitBattle();log('전투 시퀀스 완료');
+}
+function buildUI(){
+ const hb=$('heroBtns');
+ ASSETS.slice(0,8).forEach(a=>{const b=document.createElement('button');b.textContent=a.name;b.dataset.key=a.key;
+  b.onclick=()=>{S.heroKey=a.key;partyInit();refreshProfile();log('fixture 주인공 '+a.key);};hb.appendChild(b);});
+ const cb=$('compBtns');
+ [0,1,2,3].forEach(n=>{const b=document.createElement('button');b.textContent='동료 '+n+'명';
+  b.onclick=()=>{S.companions=['comp-ria','comp-kai','comp-somi'].slice(0,n);partyInit();refreshProfile();
+   document.querySelectorAll('#compBtns button').forEach((x,i)=>x.classList.toggle('on',i===n));log('동료 '+n+'명');};
+  if(n===3)b.classList.add('on');cb.appendChild(b);});
+ const rb=$('regionBtns');
+ REGIONS.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r[0];
+  b.onclick=()=>{S.region=i;refreshProfile();};rb.appendChild(b);});
+ document.querySelectorAll('[data-move]').forEach(b=>{
+  const dirs={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
+  b.addEventListener('pointerdown',()=>{S.moveDir=dirs[b.dataset.move];S.moveUntil=performance.now()+900;});
+  b.addEventListener('pointerup',()=>{S.moveUntil=0;});});
+ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act));
+ $('battleBtn').onclick=()=>S.inBattle?exitBattle():enterBattle();
+ $('seqBtn').onclick=sequence;
+ $('speedBtn').onclick=e=>{S.speed=S.speed===1?3:1;e.target.textContent='배속 '+S.speed+'×';log('배속 '+S.speed+'×');};
+ const cmp=$('compare');
+ ASSETS.forEach(a=>{const f=document.createElement('figure');
+  f.innerHTML=`<img src="${chars[a.key].url}" alt="${a.name}"><figcaption>${a.name}<br>${a.key}</figcaption>`;cmp.appendChild(f);});
+}
+const keymap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ShiftLeft:'shift',ShiftRight:'shift'};
+addEventListener('keydown',e=>{const k=keymap[e.code];if(k){S.keys[k]=true;e.preventDefault();}});
+addEventListener('keyup',e=>{const k=keymap[e.code];if(k)S.keys[k]=false;});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();
+ S.touchTarget={x:(e.clientX-r.left)/r.width*cv.width+S.camX,y:(e.clientY-r.top)/r.height*cv.height+S.camY};});
+addEventListener('error',e=>S.errors.push(String(e.message)));
+
+(async()=>{
+ try{
+  for(const a of ASSETS){const c=await loadAsset(a);
+   log(`${a.key} ${c.bytes}B sha256 ${c.hashOk?'OK':'MISMATCH'} frames=${TOTAL_FRAMES} bake=${c.bakeW}x${c.bakeH}`);}
+  partyInit();buildUI();refreshProfile();S.ready=true;
+  log(`READY 11/11 hash=${ASSETS.every(a=>chars[a.key].hashOk)} totalFrames=${TOTAL_FRAMES*11}`);
+ }catch(e){S.errors.push(String(e));log('ERROR '+e);}
+ requestAnimationFrame(tick);
+})();
+// QA API (test fixture only)
+window.__g3={S,chars,ASSETS,ANIM_FRAMES,ANIM_RATE,TOTAL_FRAMES,REGIONS,
+ setHero:k=>{S.heroKey=k;partyInit();refreshProfile();},
+ setCompanions:n=>{S.companions=['comp-ria','comp-kai','comp-somi'].slice(0,n);partyInit();refreshProfile();},
+ setRegion:i=>{S.region=i;refreshProfile();},
+ move:(dx,dy,ms=900)=>{S.moveDir=[dx,dy];S.moveUntil=performance.now()+ms;},
+ teleport:(x,y)=>{S.x=x;S.y=y;},
+ enterBattle,exitBattle,act,sequence,
+ snapshot:()=>({ready:S.ready,heroKey:S.heroKey,x:Math.round(S.x),y:Math.round(S.y),facing:S.facing,
+  heroFlip:S.party.hero?.flip,heroState:S.party.hero?.state,inBattle:S.inBattle,speed:S.speed,
+  camX:Math.round(S.camX),camY:Math.round(S.camY),fps:S.fps,errors:S.errors,
+  party:Object.fromEntries(Object.entries(S.party).map(([k,p])=>[k,{key:p.key,x:Math.round(p.x),y:Math.round(p.y),h:p.h,flip:p.flip,state:p.state,screen:p._screen}]))})};
+</script></body></html>

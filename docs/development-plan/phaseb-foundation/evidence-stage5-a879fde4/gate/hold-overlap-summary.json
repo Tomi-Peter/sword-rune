@@ -1,0 +1,306 @@
+{
+ "toast_probes": 96,
+ "toast_overlaps_bad": [],
+ "popup_probes": 16,
+ "popup_overlaps_bad": [],
+ "dialogue": {
+  "320x568": {
+   "line1_visible": true,
+   "open_settings_hides_dialogue": true,
+   "overlap_after_open": 0,
+   "close_modal_restores_same_line": true,
+   "party_restores_same_line": true,
+   "done_quest": "hunt",
+   "done_toast": "퀘스트: 초원 몬스터 처치 0/30",
+   "extra_clicks_quest": "hunt",
+   "interact_while_menu_deferred": true,
+   "shown_after_menu_close": true
+  },
+  "360x674": {
+   "line1_visible": true,
+   "open_settings_hides_dialogue": true,
+   "overlap_after_open": 0,
+   "close_modal_restores_same_line": true,
+   "party_restores_same_line": true,
+   "done_quest": "hunt",
+   "done_toast": "퀘스트: 초원 몬스터 처치 0/30",
+   "extra_clicks_quest": "hunt",
+   "interact_while_menu_deferred": true,
+   "shown_after_menu_close": true
+  },
+  "360x740": {
+   "line1_visible": true,
+   "open_settings_hides_dialogue": true,
+   "overlap_after_open": 0,
+   "close_modal_restores_same_line": true,
+   "party_restores_same_line": true,
+   "done_quest": "hunt",
+   "done_toast": "퀘스트: 초원 몬스터 처치 0/30",
+   "extra_clicks_quest": "hunt",
+   "interact_while_menu_deferred": true,
+   "shown_after_menu_close": true
+  },
+  "390x720": {
+   "line1_visible": true,
+   "open_settings_hides_dialogue": true,
+   "overlap_after_open": 0,
+   "close_modal_restores_same_line": true,
+   "party_restores_same_line": true,
+   "done_quest": "hunt",
+   "done_toast": "퀘스트: 초원 몬스터 처치 0/30",
+   "extra_clicks_quest": "hunt",
+   "interact_while_menu_deferred": true,
+   "shown_after_menu_close": true
+  },
+  "390x844": {
+   "line1_visible": true,
+   "open_settings_hides_dialogue": true,
+   "overlap_after_open": 0,
+   "close_modal_restores_same_line": true,
+   "party_restores_same_line": true,
+   "done_quest": "hunt",
+   "done_toast": "퀘스트: 초원 몬스터 처치 0/30",
+   "extra_clicks_quest": "hunt",
+   "interact_while_menu_deferred": true,
+   "shown_after_menu_close": true
+  },
+  "412x915": {
+   "line1_visible": true,
+   "open_settings_hides_dialogue": true,
+   "overlap_after_open": 0,
+   "close_modal_restores_same_line": true,
+   "party_restores_same_line": true,
+   "done_quest": "hunt",
+   "done_toast": "퀘스트: 초원 몬스터 처치 0/30",
+   "extra_clicks_quest": "hunt",
+   "interact_while_menu_deferred": true,
+   "shown_after_menu_close": true
+  },
+  "430x932": {
+   "line1_visible": true,
+   "open_settings_hides_dialogue": true,
+   "overlap_after_open": 0,
+   "close_modal_restores_same_line": true,
+   "party_restores_same_line": true,
+   "done_quest": "hunt",
+   "done_toast": "퀘스트: 초원 몬스터 처치 0/30",
+   "extra_clicks_quest": "hunt",
+   "interact_while_menu_deferred": true,
+   "shown_after_menu_close": true
+  },
+  "844x390": {
+   "line1_visible": true,
+   "open_settings_hides_dialogue": true,
+   "overlap_after_open": 0,
+   "close_modal_restores_same_line": true,
+   "party_restores_same_line": true,
+   "done_quest": "hunt",
+   "done_toast": "퀘스트: 초원 몬스터 처치 0/30",
+   "extra_clicks_quest": "hunt",
+   "interact_while_menu_deferred": true,
+   "shown_after_menu_close": true
+  }
+ },
+ "touch": {
+  "320x568": {
+   "nav_click_while_popup_open_keeps_background": true,
+   "point_inside_pop_card": true,
+   "nav_state": {
+    "modalTitle": "퀘스트",
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "sheetOpen": true,
+    "sheetMenuPop": true,
+    "activeNav": "quest",
+    "pointInsidePopCard": true
+   },
+   "backdrop": {
+    "pt": {
+     "x": 4,
+     "y": 4,
+     "top": "pop-overlay"
+    },
+    "state": {
+     "sheetOpen": false,
+     "modalTitle": "퀘스트",
+     "modalOpen": false
+    }
+   }
+  },
+  "360x674": {
+   "nav_click_while_popup_open_keeps_background": true,
+   "point_inside_pop_card": false,
+   "nav_state": {
+    "modalTitle": "퀘스트",
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "sheetOpen": false,
+    "sheetMenuPop": false,
+    "activeNav": "quest",
+    "pointInsidePopCard": false
+   },
+   "backdrop": {
+    "pt": {
+     "x": 4,
+     "y": 4,
+     "top": "pop-overlay"
+    },
+    "state": {
+     "sheetOpen": false,
+     "modalTitle": "퀘스트",
+     "modalOpen": false
+    }
+   }
+  },
+  "360x740": {
+   "nav_click_while_popup_open_keeps_background": true,
+   "point_inside_pop_card": false,
+   "nav_state": {
+    "modalTitle": "퀘스트",
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "sheetOpen": false,
+    "sheetMenuPop": false,
+    "activeNav": "quest",
+    "pointInsidePopCard": false
+   },
+   "backdrop": {
+    "pt": {
+     "x": 4,
+     "y": 4,
+     "top": "pop-overlay"
+    },
+    "state": {
+     "sheetOpen": false,
+     "modalTitle": "퀘스트",
+     "modalOpen": false
+    }
+   }
+  },
+  "390x720": {
+   "nav_click_while_popup_open_keeps_background": true,
+   "point_inside_pop_card": false,
+   "nav_state": {
+    "modalTitle": "퀘스트",
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "sheetOpen": false,
+    "sheetMenuPop": false,
+    "activeNav": "quest",
+    "pointInsidePopCard": false
+   },
+   "backdrop": {
+    "pt": {
+     "x": 4,
+     "y": 4,
+     "top": "pop-overlay"
+    },
+    "state": {
+     "sheetOpen": false,
+     "modalTitle": "퀘스트",
+     "modalOpen": false
+    }
+   }
+  },
+  "390x844": {
+   "nav_click_while_popup_open_keeps_background": true,
+   "point_inside_pop_card": false,
+   "nav_state": {
+    "modalTitle": "퀘스트",
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "sheetOpen": false,
+    "sheetMenuPop": false,
+    "activeNav": "quest",
+    "pointInsidePopCard": false
+   },
+   "backdrop": {
+    "pt": {
+     "x": 4,
+     "y": 4,
+     "top": "pop-overlay"
+    },
+    "state": {
+     "sheetOpen": false,
+     "modalTitle": "퀘스트",
+     "modalOpen": false
+    }
+   }
+  },
+  "412x915": {
+   "nav_click_while_popup_open_keeps_background": true,
+   "point_inside_pop_card": false,
+   "nav_state": {
+    "modalTitle": "퀘스트",
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "sheetOpen": false,
+    "sheetMenuPop": false,
+    "activeNav": "quest",
+    "pointInsidePopCard": false
+   },
+   "backdrop": {
+    "pt": {
+     "x": 4,
+     "y": 4,
+     "top": "pop-overlay"
+    },
+    "state": {
+     "sheetOpen": false,
+     "modalTitle": "퀘스트",
+     "modalOpen": false
+    }
+   }
+  },
+  "430x932": {
+   "nav_click_while_popup_open_keeps_background": true,
+   "point_inside_pop_card": false,
+   "nav_state": {
+    "modalTitle": "퀘스트",
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "sheetOpen": false,
+    "sheetMenuPop": false,
+    "activeNav": "quest",
+    "pointInsidePopCard": false
+   },
+   "backdrop": {
+    "pt": {
+     "x": 4,
+     "y": 4,
+     "top": "pop-overlay"
+    },
+    "state": {
+     "sheetOpen": false,
+     "modalTitle": "퀘스트",
+     "modalOpen": false
+    }
+   }
+  },
+  "844x390": {
+   "nav_click_while_popup_open_keeps_background": true,
+   "point_inside_pop_card": true,
+   "nav_state": {
+    "modalTitle": "퀘스트",
+    "modalOpen": true,
+    "modalCls": "modal open quest-modal",
+    "sheetOpen": true,
+    "sheetMenuPop": true,
+    "activeNav": "quest",
+    "pointInsidePopCard": true
+   },
+   "backdrop": {
+    "pt": {
+     "x": 4,
+     "y": 4,
+     "top": "pop-overlay"
+    },
+    "state": {
+     "sheetOpen": false,
+     "modalTitle": "퀘스트",
+     "modalOpen": false
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2878 @@
+{
+ "schema": "sword-rune-stage3-verification-v1",
+ "source_commit": "77032d14f77c2f5a099b1f728829f764b95a8b2c",
+ "package_commit": "9062875abc8cc8ad02e90d031c682883eb5d34f1",
+ "package": "phase1/qa/stage3-77032d14",
+ "tsc": "0 errors",
+ "vitest": "117/117 (7 files)",
+ "build": "vite 5.4.21 / node v22.24.0 / warnings 0 / 같은 소스 2회 빌드 dist 171파일 SHA-256 전부 동일",
+ "viewport_process": "9뷰포트 각각 별도 python 프로세스 + 새 Chromium(headless) — webglcontextlost 0건",
+ "viewports": {
+  "320x568": {
+   "checks": {
+    "empty_btns_ok": true,
+    "full107_btns_ok": true,
+    "selected_btns_ok": true,
+    "empty_no_placeholders": true,
+    "no_old_bag_dom": true,
+    "modal_is_bag_modal": true,
+    "chip_text_ok": true,
+    "no_broken_imgs": true,
+    "no_hscroll": true,
+    "selected_overlay_above_foot": true,
+    "selected_footer_hits": [
+     true,
+     true,
+     true
+    ],
+    "selected_scrollables": [
+     "bagGridWrap",
+     "pop-body"
+    ],
+    "selected_pop_fits": true
+   },
+   "errors": [],
+   "webgl": [],
+   "modal": {
+    "x": 7,
+    "y": 95,
+    "w": 306,
+    "h": 401,
+    "bottom": 496,
+    "right": 313,
+    "cls": "modal open bag-modal",
+    "title": "가방"
+   },
+   "foot": {
+    "x": 15,
+    "y": 440,
+    "w": 290,
+    "h": 48,
+    "bottom": 488,
+    "right": 305,
+    "hidden": false,
+    "disp": "flex"
+   },
+   "btns": [
+    [
+     "#autoEquipBtn",
+     {
+      "x": 15,
+      "y": 443,
+      "w": 94.7,
+      "h": 44,
+      "bottom": 487,
+      "right": 109.7
+     },
+     true
+    ],
+    [
+     "#autoDecomposeBtn",
+     {
+      "x": 112.7,
+      "y": 443,
+      "w": 94.7,
+      "h": 44,
+      "bottom": 487,
+      "right": 207.3
+     },
+     true
+    ],
+    [
+     "#setToggle",
+     {
+      "x": 210.3,
+      "y": 443,
+      "w": 94.7,
+      "h": 44,
+      "bottom": 487,
+      "right": 305
+     },
+     true
+    ]
+   ],
+   "grid108": {
+    "sh": 1738,
+    "ch": 233
+   },
+   "gridEmpty": {
+    "sh": 233,
+    "ch": 233
+   },
+   "scrollEnd": {
+    "max": 1505,
+    "st": 1505,
+    "atEnd": true,
+    "lastBottom": 430.3,
+    "lastText": "↑+4\n        ",
+    "footTop": 440,
+    "lastVisibleAboveFoot": true,
+    "lastHit": true
+   },
+   "sorts": [
+    "전투력순⇅",
+    "등급순⇅",
+    "강화순⇅",
+    "이름순⇅"
+   ],
+   "chips": [
+    [
+     16,
+     154,
+     185.1,
+     44
+    ],
+    [
+     206.1,
+     154,
+     97.9,
+     44
+    ]
+   ],
+   "filterOpen": {
+    "x": 16,
+    "y": 202,
+    "w": 288,
+    "h": 200,
+    "cols": "136px 136px"
+   },
+   "outsideClose": {
+    "fmenu": false,
+    "title": "가방",
+    "cells": 109,
+    "modalOpen": true
+   },
+   "escClose": {
+    "fmenu": false,
+    "modalOpen": true
+   },
+   "filterWeapon": {
+    "cur": "무기▾",
+    "cells": 48,
+    "potions": 0,
+    "aria": "분류 선택, 현재 무기"
+   },
+   "selectedPop": {
+    "x": 16,
+    "y": 16,
+    "w": 288,
+    "h": 408,
+    "bottom": 424,
+    "right": 304,
+    "cls": "pop item-pop"
+   },
+   "popBody": {
+    "x": 32,
+    "y": 79,
+    "w": 256,
+    "h": 278,
+    "bottom": 357,
+    "right": 288,
+    "sh": 362,
+    "ch": 278
+   },
+   "overlayBottom": 440,
+   "footTop": 440,
+   "scrollables": [
+    "bagGridWrap",
+    "pop-body"
+   ],
+   "bulk": {
+    "delta": {
+     "items": 16,
+     "gold": 16000,
+     "essence": 324
+    },
+    "text": "분해 대상 +0 · 미장착 | 16개 · 16종 | 수수료 골드 | -16,000 | 룬 정수 | +324"
+   },
+   "guard": {
+    "stillBulk": true,
+    "dialog": false,
+    "before": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    },
+    "after": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    }
+   },
+   "setWhileDetail": {
+    "popTitle": "세트 자세히",
+    "sheetOpen": true
+   },
+   "autoEquipWhileDetail": {
+    "sheetOpen": false,
+    "dialog": true,
+    "title": "자동 장착 미리보기",
+    "yes": true,
+    "toast": "분해할 잉여 장비(+0, 미장착)가 없다"
+   },
+   "ops": {
+    "equip": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 0,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "detailAfter": {
+      "title": "별빛 룬검 +6",
+      "equipBtn": "장착 중",
+      "equipDisabled": true
+     }
+    },
+    "enhance": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "title": "별빛 룬검 +7",
+     "toast": "별빛 룬검 장착!"
+    },
+    "decompose": {
+     "before": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "confirm": {
+      "exists": true,
+      "text": "장비 분해 확인 | 별빛 룬검 +5 (신화)를 분해합니다. | 룬 정수 +75 | 분해한 장비는 되돌릴 수 없습니다. | 취소 | 적용"
+     },
+     "after": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "분해 완료! 룬 정수 +75"
+    },
+    "potionDetail": {
+     "title": "체력 물약",
+     "btns": [
+      {
+       "id": "potionDetailBuy",
+       "t": "구매 (60G)",
+       "dis": false
+      },
+      {
+       "id": "potionDetailUse",
+       "t": "사용",
+       "dis": false
+      }
+     ],
+     "body": "×3 | 체력 물약 | 체력 물약 ×3 | 물약 · 보유 3개 | 사용 가능 | 체력 35% 회복 | 구매 비용: 60G"
+    },
+    "potionUseBuy": {
+     "before": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "afterUse": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 2,
+      "level": 1
+     },
+     "afterBuy": {
+      "items": 90,
+      "gold": 283690,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "체력 물약 사용 · 체력 35% 회복 (남은 2개)"
+    }
+   }
+  },
+  "360x674": {
+   "checks": {
+    "empty_btns_ok": true,
+    "full107_btns_ok": true,
+    "selected_btns_ok": true,
+    "empty_no_placeholders": true,
+    "no_old_bag_dom": true,
+    "modal_is_bag_modal": true,
+    "chip_text_ok": true,
+    "no_broken_imgs": true,
+    "no_hscroll": true,
+    "selected_overlay_above_foot": true,
+    "selected_footer_hits": [
+     true,
+     true,
+     true
+    ],
+    "selected_scrollables": [
+     "bagGridWrap"
+    ],
+    "selected_pop_fits": true
+   },
+   "errors": [],
+   "webgl": [],
+   "modal": {
+    "x": 8,
+    "y": 95,
+    "w": 344,
+    "h": 507,
+    "bottom": 602,
+    "right": 352,
+    "cls": "modal open bag-modal",
+    "title": "가방"
+   },
+   "foot": {
+    "x": 16,
+    "y": 546,
+    "w": 328,
+    "h": 48,
+    "bottom": 594,
+    "right": 344,
+    "hidden": false,
+    "disp": "flex"
+   },
+   "btns": [
+    [
+     "#autoEquipBtn",
+     {
+      "x": 16,
+      "y": 549,
+      "w": 107.3,
+      "h": 44,
+      "bottom": 593,
+      "right": 123.3
+     },
+     true
+    ],
+    [
+     "#autoDecomposeBtn",
+     {
+      "x": 126.3,
+      "y": 549,
+      "w": 107.3,
+      "h": 44,
+      "bottom": 593,
+      "right": 233.7
+     },
+     true
+    ],
+    [
+     "#setToggle",
+     {
+      "x": 236.7,
+      "y": 549,
+      "w": 107.3,
+      "h": 44,
+      "bottom": 593,
+      "right": 344
+     },
+     true
+    ]
+   ],
+   "grid108": {
+    "sh": 1831,
+    "ch": 339
+   },
+   "gridEmpty": {
+    "sh": 339,
+    "ch": 339
+   },
+   "scrollEnd": {
+    "max": 1492,
+    "st": 1492,
+    "atEnd": true,
+    "lastBottom": 536.5,
+    "lastText": "↑+4\n        ",
+    "footTop": 546,
+    "lastVisibleAboveFoot": true,
+    "lastHit": true
+   },
+   "sorts": [
+    "전투력순⇅",
+    "등급순⇅",
+    "강화순⇅",
+    "이름순⇅"
+   ],
+   "chips": [
+    [
+     17,
+     154,
+     210.2,
+     44
+    ],
+    [
+     232.2,
+     154,
+     110.8,
+     44
+    ]
+   ],
+   "filterOpen": {
+    "x": 17,
+    "y": 202,
+    "w": 320,
+    "h": 200,
+    "cols": "152px 152px"
+   },
+   "outsideClose": {
+    "fmenu": false,
+    "title": "가방",
+    "cells": 109,
+    "modalOpen": true
+   },
+   "escClose": {
+    "fmenu": false,
+    "modalOpen": true
+   },
+   "filterWeapon": {
+    "cur": "무기▾",
+    "cells": 48,
+    "potions": 0,
+    "aria": "분류 선택, 현재 무기"
+   },
+   "selectedPop": {
+    "x": 16,
+    "y": 34.6,
+    "w": 328,
+    "h": 476.8,
+    "bottom": 511.4,
+    "right": 344,
+    "cls": "pop item-pop"
+   },
+   "popBody": {
+    "x": 32,
+    "y": 97.6,
+    "w": 296,
+    "h": 346.8,
+    "bottom": 444.4,
+    "right": 328,
+    "sh": 347,
+    "ch": 347
+   },
+   "overlayBottom": 546,
+   "footTop": 546,
+   "scrollables": [
+    "bagGridWrap"
+   ],
+   "bulk": {
+    "delta": {
+     "items": 16,
+     "gold": 16000,
+     "essence": 324
+    },
+    "text": "분해 대상 +0 · 미장착 | 16개 · 16종 | 수수료 골드 | -16,000 | 룬 정수 | +324"
+   },
+   "guard": {
+    "stillBulk": true,
+    "dialog": false,
+    "before": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    },
+    "after": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    }
+   },
+   "setWhileDetail": {
+    "popTitle": "세트 자세히",
+    "sheetOpen": true
+   },
+   "autoEquipWhileDetail": {
+    "sheetOpen": false,
+    "dialog": true,
+    "title": "자동 장착 미리보기",
+    "yes": true,
+    "toast": "분해할 잉여 장비(+0, 미장착)가 없다"
+   },
+   "ops": {
+    "equip": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 0,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "detailAfter": {
+      "title": "별빛 룬검 +6",
+      "equipBtn": "장착 중",
+      "equipDisabled": true
+     }
+    },
+    "enhance": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "title": "별빛 룬검 +7",
+     "toast": "별빛 룬검 장착!"
+    },
+    "decompose": {
+     "before": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "confirm": {
+      "exists": true,
+      "text": "장비 분해 확인 | 별빛 룬검 +5 (신화)를 분해합니다. | 룬 정수 +75 | 분해한 장비는 되돌릴 수 없습니다. | 취소 | 적용"
+     },
+     "after": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "분해 완료! 룬 정수 +75"
+    },
+    "potionDetail": {
+     "title": "체력 물약",
+     "btns": [
+      {
+       "id": "potionDetailBuy",
+       "t": "구매 (60G)",
+       "dis": false
+      },
+      {
+       "id": "potionDetailUse",
+       "t": "사용",
+       "dis": false
+      }
+     ],
+     "body": "×3 | 체력 물약 | 체력 물약 ×3 | 물약 · 보유 3개 | 사용 가능 | 체력 35% 회복 | 구매 비용: 60G"
+    },
+    "potionUseBuy": {
+     "before": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "afterUse": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 2,
+      "level": 1
+     },
+     "afterBuy": {
+      "items": 90,
+      "gold": 283690,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "체력 물약 사용 · 체력 35% 회복 (남은 2개)"
+    }
+   }
+  },
+  "360x730": {
+   "checks": {
+    "empty_btns_ok": true,
+    "full107_btns_ok": true,
+    "selected_btns_ok": true,
+    "empty_no_placeholders": true,
+    "no_old_bag_dom": true,
+    "modal_is_bag_modal": true,
+    "chip_text_ok": true,
+    "no_broken_imgs": true,
+    "no_hscroll": true,
+    "selected_overlay_above_foot": true,
+    "selected_footer_hits": [
+     true,
+     true,
+     true
+    ],
+    "selected_scrollables": [
+     "bagGridWrap"
+    ],
+    "selected_pop_fits": true
+   },
+   "errors": [],
+   "webgl": [],
+   "modal": {
+    "x": 8,
+    "y": 95,
+    "w": 344,
+    "h": 563,
+    "bottom": 658,
+    "right": 352,
+    "cls": "modal open bag-modal",
+    "title": "가방"
+   },
+   "foot": {
+    "x": 16,
+    "y": 602,
+    "w": 328,
+    "h": 48,
+    "bottom": 650,
+    "right": 344,
+    "hidden": false,
+    "disp": "flex"
+   },
+   "btns": [
+    [
+     "#autoEquipBtn",
+     {
+      "x": 16,
+      "y": 605,
+      "w": 107.3,
+      "h": 44,
+      "bottom": 649,
+      "right": 123.3
+     },
+     true
+    ],
+    [
+     "#autoDecomposeBtn",
+     {
+      "x": 126.3,
+      "y": 605,
+      "w": 107.3,
+      "h": 44,
+      "bottom": 649,
+      "right": 233.7
+     },
+     true
+    ],
+    [
+     "#setToggle",
+     {
+      "x": 236.7,
+      "y": 605,
+      "w": 107.3,
+      "h": 44,
+      "bottom": 649,
+      "right": 344
+     },
+     true
+    ]
+   ],
+   "grid108": {
+    "sh": 1831,
+    "ch": 395
+   },
+   "gridEmpty": {
+    "sh": 395,
+    "ch": 395
+   },
+   "scrollEnd": {
+    "max": 1436,
+    "st": 1436,
+    "atEnd": true,
+    "lastBottom": 592.5,
+    "lastText": "↑+4\n        ",
+    "footTop": 602,
+    "lastVisibleAboveFoot": true,
+    "lastHit": true
+   },
+   "sorts": [
+    "전투력순⇅",
+    "등급순⇅",
+    "강화순⇅",
+    "이름순⇅"
+   ],
+   "chips": [
+    [
+     17,
+     154,
+     210.2,
+     44
+    ],
+    [
+     232.2,
+     154,
+     110.8,
+     44
+    ]
+   ],
+   "filterOpen": {
+    "x": 17,
+    "y": 202,
+    "w": 320,
+    "h": 200,
+    "cols": "152px 152px"
+   },
+   "outsideClose": {
+    "fmenu": false,
+    "title": "가방",
+    "cells": 109,
+    "modalOpen": true
+   },
+   "escClose": {
+    "fmenu": false,
+    "modalOpen": true
+   },
+   "filterWeapon": {
+    "cur": "무기▾",
+    "cells": 48,
+    "potions": 0,
+    "aria": "분류 선택, 현재 무기"
+   },
+   "selectedPop": {
+    "x": 16,
+    "y": 62.6,
+    "w": 328,
+    "h": 476.8,
+    "bottom": 539.4,
+    "right": 344,
+    "cls": "pop item-pop"
+   },
+   "popBody": {
+    "x": 32,
+    "y": 125.6,
+    "w": 296,
+    "h": 346.8,
+    "bottom": 472.4,
+    "right": 328,
+    "sh": 347,
+    "ch": 347
+   },
+   "overlayBottom": 602,
+   "footTop": 602,
+   "scrollables": [
+    "bagGridWrap"
+   ],
+   "bulk": {
+    "delta": {
+     "items": 16,
+     "gold": 16000,
+     "essence": 324
+    },
+    "text": "분해 대상 +0 · 미장착 | 16개 · 16종 | 수수료 골드 | -16,000 | 룬 정수 | +324"
+   },
+   "guard": {
+    "stillBulk": true,
+    "dialog": false,
+    "before": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    },
+    "after": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    }
+   },
+   "setWhileDetail": {
+    "popTitle": "세트 자세히",
+    "sheetOpen": true
+   },
+   "autoEquipWhileDetail": {
+    "sheetOpen": false,
+    "dialog": true,
+    "title": "자동 장착 미리보기",
+    "yes": true,
+    "toast": "분해할 잉여 장비(+0, 미장착)가 없다"
+   },
+   "ops": {
+    "equip": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 0,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "detailAfter": {
+      "title": "별빛 룬검 +6",
+      "equipBtn": "장착 중",
+      "equipDisabled": true
+     }
+    },
+    "enhance": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "title": "별빛 룬검 +7",
+     "toast": "별빛 룬검 장착!"
+    },
+    "decompose": {
+     "before": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "confirm": {
+      "exists": true,
+      "text": "장비 분해 확인 | 별빛 룬검 +5 (신화)를 분해합니다. | 룬 정수 +75 | 분해한 장비는 되돌릴 수 없습니다. | 취소 | 적용"
+     },
+     "after": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "분해 완료! 룬 정수 +75"
+    },
+    "potionDetail": {
+     "title": "체력 물약",
+     "btns": [
+      {
+       "id": "potionDetailBuy",
+       "t": "구매 (60G)",
+       "dis": false
+      },
+      {
+       "id": "potionDetailUse",
+       "t": "사용",
+       "dis": false
+      }
+     ],
+     "body": "×3 | 체력 물약 | 체력 물약 ×3 | 물약 · 보유 3개 | 사용 가능 | 체력 35% 회복 | 구매 비용: 60G"
+    },
+    "potionUseBuy": {
+     "before": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "afterUse": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 2,
+      "level": 1
+     },
+     "afterBuy": {
+      "items": 90,
+      "gold": 283690,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "체력 물약 사용 · 체력 35% 회복 (남은 2개)"
+    }
+   }
+  },
+  "360x740": {
+   "checks": {
+    "empty_btns_ok": true,
+    "full107_btns_ok": true,
+    "selected_btns_ok": true,
+    "empty_no_placeholders": true,
+    "no_old_bag_dom": true,
+    "modal_is_bag_modal": true,
+    "chip_text_ok": true,
+    "no_broken_imgs": true,
+    "no_hscroll": true,
+    "selected_overlay_above_foot": true,
+    "selected_footer_hits": [
+     true,
+     true,
+     true
+    ],
+    "selected_scrollables": [
+     "bagGridWrap"
+    ],
+    "selected_pop_fits": true
+   },
+   "errors": [],
+   "webgl": [],
+   "modal": {
+    "x": 8,
+    "y": 95,
+    "w": 344,
+    "h": 573,
+    "bottom": 668,
+    "right": 352,
+    "cls": "modal open bag-modal",
+    "title": "가방"
+   },
+   "foot": {
+    "x": 16,
+    "y": 612,
+    "w": 328,
+    "h": 48,
+    "bottom": 660,
+    "right": 344,
+    "hidden": false,
+    "disp": "flex"
+   },
+   "btns": [
+    [
+     "#autoEquipBtn",
+     {
+      "x": 16,
+      "y": 615,
+      "w": 107.3,
+      "h": 44,
+      "bottom": 659,
+      "right": 123.3
+     },
+     true
+    ],
+    [
+     "#autoDecomposeBtn",
+     {
+      "x": 126.3,
+      "y": 615,
+      "w": 107.3,
+      "h": 44,
+      "bottom": 659,
+      "right": 233.7
+     },
+     true
+    ],
+    [
+     "#setToggle",
+     {
+      "x": 236.7,
+      "y": 615,
+      "w": 107.3,
+      "h": 44,
+      "bottom": 659,
+      "right": 344
+     },
+     true
+    ]
+   ],
+   "grid108": {
+    "sh": 1831,
+    "ch": 405
+   },
+   "gridEmpty": {
+    "sh": 405,
+    "ch": 405
+   },
+   "scrollEnd": {
+    "max": 1426,
+    "st": 1426,
+    "atEnd": true,
+    "lastBottom": 602.5,
+    "lastText": "↑+4\n        ",
+    "footTop": 612,
+    "lastVisibleAboveFoot": true,
+    "lastHit": true
+   },
+   "sorts": [
+    "전투력순⇅",
+    "등급순⇅",
+    "강화순⇅",
+    "이름순⇅"
+   ],
+   "chips": [
+    [
+     17,
+     154,
+     210.2,
+     44
+    ],
+    [
+     232.2,
+     154,
+     110.8,
+     44
+    ]
+   ],
+   "filterOpen": {
+    "x": 17,
+    "y": 202,
+    "w": 320,
+    "h": 200,
+    "cols": "152px 152px"
+   },
+   "outsideClose": {
+    "fmenu": false,
+    "title": "가방",
+    "cells": 109,
+    "modalOpen": true
+   },
+   "escClose": {
+    "fmenu": false,
+    "modalOpen": true
+   },
+   "filterWeapon": {
+    "cur": "무기▾",
+    "cells": 48,
+    "potions": 0,
+    "aria": "분류 선택, 현재 무기"
+   },
+   "selectedPop": {
+    "x": 16,
+    "y": 67.6,
+    "w": 328,
+    "h": 476.8,
+    "bottom": 544.4,
+    "right": 344,
+    "cls": "pop item-pop"
+   },
+   "popBody": {
+    "x": 32,
+    "y": 130.6,
+    "w": 296,
+    "h": 346.8,
+    "bottom": 477.4,
+    "right": 328,
+    "sh": 347,
+    "ch": 347
+   },
+   "overlayBottom": 612,
+   "footTop": 612,
+   "scrollables": [
+    "bagGridWrap"
+   ],
+   "bulk": {
+    "delta": {
+     "items": 16,
+     "gold": 16000,
+     "essence": 324
+    },
+    "text": "분해 대상 +0 · 미장착 | 16개 · 16종 | 수수료 골드 | -16,000 | 룬 정수 | +324"
+   },
+   "guard": {
+    "stillBulk": true,
+    "dialog": false,
+    "before": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    },
+    "after": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    }
+   },
+   "setWhileDetail": {
+    "popTitle": "세트 자세히",
+    "sheetOpen": true
+   },
+   "autoEquipWhileDetail": {
+    "sheetOpen": false,
+    "dialog": true,
+    "title": "자동 장착 미리보기",
+    "yes": true,
+    "toast": "분해할 잉여 장비(+0, 미장착)가 없다"
+   },
+   "ops": {
+    "equip": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 0,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "detailAfter": {
+      "title": "별빛 룬검 +6",
+      "equipBtn": "장착 중",
+      "equipDisabled": true
+     }
+    },
+    "enhance": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "title": "별빛 룬검 +7",
+     "toast": "별빛 룬검 장착!"
+    },
+    "decompose": {
+     "before": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "confirm": {
+      "exists": true,
+      "text": "장비 분해 확인 | 별빛 룬검 +5 (신화)를 분해합니다. | 룬 정수 +75 | 분해한 장비는 되돌릴 수 없습니다. | 취소 | 적용"
+     },
+     "after": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "분해 완료! 룬 정수 +75"
+    },
+    "potionDetail": {
+     "title": "체력 물약",
+     "btns": [
+      {
+       "id": "potionDetailBuy",
+       "t": "구매 (60G)",
+       "dis": false
+      },
+      {
+       "id": "potionDetailUse",
+       "t": "사용",
+       "dis": false
+      }
+     ],
+     "body": "×3 | 체력 물약 | 체력 물약 ×3 | 물약 · 보유 3개 | 사용 가능 | 체력 35% 회복 | 구매 비용: 60G"
+    },
+    "potionUseBuy": {
+     "before": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "afterUse": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 2,
+      "level": 1
+     },
+     "afterBuy": {
+      "items": 90,
+      "gold": 283690,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "체력 물약 사용 · 체력 35% 회복 (남은 2개)"
+    }
+   }
+  },
+  "390x720": {
+   "checks": {
+    "empty_btns_ok": true,
+    "full107_btns_ok": true,
+    "selected_btns_ok": true,
+    "empty_no_placeholders": true,
+    "no_old_bag_dom": true,
+    "modal_is_bag_modal": true,
+    "chip_text_ok": true,
+    "no_broken_imgs": true,
+    "no_hscroll": true,
+    "selected_overlay_above_foot": true,
+    "selected_footer_hits": [
+     true,
+     true,
+     true
+    ],
+    "selected_scrollables": [
+     "bagGridWrap"
+    ],
+    "selected_pop_fits": true
+   },
+   "errors": [],
+   "webgl": [],
+   "modal": {
+    "x": 8,
+    "y": 95,
+    "w": 374,
+    "h": 553,
+    "bottom": 648,
+    "right": 382,
+    "cls": "modal open bag-modal",
+    "title": "가방"
+   },
+   "foot": {
+    "x": 16,
+    "y": 592,
+    "w": 358,
+    "h": 48,
+    "bottom": 640,
+    "right": 374,
+    "hidden": false,
+    "disp": "flex"
+   },
+   "btns": [
+    [
+     "#autoEquipBtn",
+     {
+      "x": 16,
+      "y": 595,
+      "w": 117.3,
+      "h": 44,
+      "bottom": 639,
+      "right": 133.3
+     },
+     true
+    ],
+    [
+     "#autoDecomposeBtn",
+     {
+      "x": 136.3,
+      "y": 595,
+      "w": 117.3,
+      "h": 44,
+      "bottom": 639,
+      "right": 253.7
+     },
+     true
+    ],
+    [
+     "#setToggle",
+     {
+      "x": 256.7,
+      "y": 595,
+      "w": 117.3,
+      "h": 44,
+      "bottom": 639,
+      "right": 374
+     },
+     true
+    ]
+   ],
+   "grid108": {
+    "sh": 1963,
+    "ch": 385
+   },
+   "gridEmpty": {
+    "sh": 385,
+    "ch": 385
+   },
+   "scrollEnd": {
+    "max": 1578,
+    "st": 1578,
+    "atEnd": true,
+    "lastBottom": 582.5,
+    "lastText": "↑+4\n        ",
+    "footTop": 592,
+    "lastVisibleAboveFoot": true,
+    "lastHit": true
+   },
+   "sorts": [
+    "전투력순⇅",
+    "등급순⇅",
+    "강화순⇅",
+    "이름순⇅"
+   ],
+   "chips": [
+    [
+     17,
+     154,
+     230,
+     44
+    ],
+    [
+     252,
+     154,
+     121,
+     44
+    ]
+   ],
+   "filterOpen": {
+    "x": 17,
+    "y": 202,
+    "w": 320,
+    "h": 200,
+    "cols": "152px 152px"
+   },
+   "outsideClose": {
+    "fmenu": false,
+    "title": "가방",
+    "cells": 109,
+    "modalOpen": true
+   },
+   "escClose": {
+    "fmenu": false,
+    "modalOpen": true
+   },
+   "filterWeapon": {
+    "cur": "무기▾",
+    "cells": 48,
+    "potions": 0,
+    "aria": "분류 선택, 현재 무기"
+   },
+   "selectedPop": {
+    "x": 16,
+    "y": 57.6,
+    "w": 358,
+    "h": 476.8,
+    "bottom": 534.4,
+    "right": 374,
+    "cls": "pop item-pop"
+   },
+   "popBody": {
+    "x": 32,
+    "y": 120.6,
+    "w": 326,
+    "h": 346.8,
+    "bottom": 467.4,
+    "right": 358,
+    "sh": 347,
+    "ch": 347
+   },
+   "overlayBottom": 592,
+   "footTop": 592,
+   "scrollables": [
+    "bagGridWrap"
+   ],
+   "bulk": {
+    "delta": {
+     "items": 16,
+     "gold": 16000,
+     "essence": 324
+    },
+    "text": "분해 대상 +0 · 미장착 | 16개 · 16종 | 수수료 골드 | -16,000 | 룬 정수 | +324"
+   },
+   "guard": {
+    "stillBulk": true,
+    "dialog": false,
+    "before": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    },
+    "after": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    }
+   },
+   "setWhileDetail": {
+    "popTitle": "세트 자세히",
+    "sheetOpen": true
+   },
+   "autoEquipWhileDetail": {
+    "sheetOpen": false,
+    "dialog": true,
+    "title": "자동 장착 미리보기",
+    "yes": true,
+    "toast": "분해할 잉여 장비(+0, 미장착)가 없다"
+   },
+   "ops": {
+    "equip": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 0,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "detailAfter": {
+      "title": "별빛 룬검 +6",
+      "equipBtn": "장착 중",
+      "equipDisabled": true
+     }
+    },
+    "enhance": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "title": "별빛 룬검 +7",
+     "toast": "별빛 룬검 장착!"
+    },
+    "decompose": {
+     "before": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "confirm": {
+      "exists": true,
+      "text": "장비 분해 확인 | 별빛 룬검 +5 (신화)를 분해합니다. | 룬 정수 +75 | 분해한 장비는 되돌릴 수 없습니다. | 취소 | 적용"
+     },
+     "after": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "분해 완료! 룬 정수 +75"
+    },
+    "potionDetail": {
+     "title": "체력 물약",
+     "btns": [
+      {
+       "id": "potionDetailBuy",
+       "t": "구매 (60G)",
+       "dis": false
+      },
+      {
+       "id": "potionDetailUse",
+       "t": "사용",
+       "dis": false
+      }
+     ],
+     "body": "×3 | 체력 물약 | 체력 물약 ×3 | 물약 · 보유 3개 | 사용 가능 | 체력 35% 회복 | 구매 비용: 60G"
+    },
+    "potionUseBuy": {
+     "before": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "afterUse": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 2,
+      "level": 1
+     },
+     "afterBuy": {
+      "items": 90,
+      "gold": 283690,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "체력 물약 사용 · 체력 35% 회복 (남은 2개)"
+    }
+   }
+  },
+  "390x844": {
+   "checks": {
+    "empty_btns_ok": true,
+    "full107_btns_ok": true,
+    "selected_btns_ok": true,
+    "empty_no_placeholders": true,
+    "no_old_bag_dom": true,
+    "modal_is_bag_modal": true,
+    "chip_text_ok": true,
+    "no_broken_imgs": true,
+    "no_hscroll": true,
+    "selected_overlay_above_foot": true,
+    "selected_footer_hits": [
+     true,
+     true,
+     true
+    ],
+    "selected_scrollables": [
+     "bagGridWrap"
+    ],
+    "selected_pop_fits": true
+   },
+   "errors": [],
+   "webgl": [],
+   "modal": {
+    "x": 8,
+    "y": 95,
+    "w": 374,
+    "h": 677,
+    "bottom": 772,
+    "right": 382,
+    "cls": "modal open bag-modal",
+    "title": "가방"
+   },
+   "foot": {
+    "x": 16,
+    "y": 716,
+    "w": 358,
+    "h": 48,
+    "bottom": 764,
+    "right": 374,
+    "hidden": false,
+    "disp": "flex"
+   },
+   "btns": [
+    [
+     "#autoEquipBtn",
+     {
+      "x": 16,
+      "y": 719,
+      "w": 117.3,
+      "h": 44,
+      "bottom": 763,
+      "right": 133.3
+     },
+     true
+    ],
+    [
+     "#autoDecomposeBtn",
+     {
+      "x": 136.3,
+      "y": 719,
+      "w": 117.3,
+      "h": 44,
+      "bottom": 763,
+      "right": 253.7
+     },
+     true
+    ],
+    [
+     "#setToggle",
+     {
+      "x": 256.7,
+      "y": 719,
+      "w": 117.3,
+      "h": 44,
+      "bottom": 763,
+      "right": 374
+     },
+     true
+    ]
+   ],
+   "grid108": {
+    "sh": 1963,
+    "ch": 509
+   },
+   "gridEmpty": {
+    "sh": 509,
+    "ch": 509
+   },
+   "scrollEnd": {
+    "max": 1454,
+    "st": 1454,
+    "atEnd": true,
+    "lastBottom": 706.5,
+    "lastText": "↑+4\n        ",
+    "footTop": 716,
+    "lastVisibleAboveFoot": true,
+    "lastHit": true
+   },
+   "sorts": [
+    "전투력순⇅",
+    "등급순⇅",
+    "강화순⇅",
+    "이름순⇅"
+   ],
+   "chips": [
+    [
+     17,
+     154,
+     230,
+     44
+    ],
+    [
+     252,
+     154,
+     121,
+     44
+    ]
+   ],
+   "filterOpen": {
+    "x": 17,
+    "y": 202,
+    "w": 320,
+    "h": 200,
+    "cols": "152px 152px"
+   },
+   "outsideClose": {
+    "fmenu": false,
+    "title": "가방",
+    "cells": 109,
+    "modalOpen": true
+   },
+   "escClose": {
+    "fmenu": false,
+    "modalOpen": true
+   },
+   "filterWeapon": {
+    "cur": "무기▾",
+    "cells": 48,
+    "potions": 0,
+    "aria": "분류 선택, 현재 무기"
+   },
+   "selectedPop": {
+    "x": 16,
+    "y": 119.6,
+    "w": 358,
+    "h": 476.8,
+    "bottom": 596.4,
+    "right": 374,
+    "cls": "pop item-pop"
+   },
+   "popBody": {
+    "x": 32,
+    "y": 182.6,
+    "w": 326,
+    "h": 346.8,
+    "bottom": 529.4,
+    "right": 358,
+    "sh": 347,
+    "ch": 347
+   },
+   "overlayBottom": 716,
+   "footTop": 716,
+   "scrollables": [
+    "bagGridWrap"
+   ],
+   "bulk": {
+    "delta": {
+     "items": 16,
+     "gold": 16000,
+     "essence": 324
+    },
+    "text": "분해 대상 +0 · 미장착 | 16개 · 16종 | 수수료 골드 | -16,000 | 룬 정수 | +324"
+   },
+   "guard": {
+    "stillBulk": true,
+    "dialog": false,
+    "before": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    },
+    "after": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    }
+   },
+   "setWhileDetail": {
+    "popTitle": "세트 자세히",
+    "sheetOpen": true
+   },
+   "autoEquipWhileDetail": {
+    "sheetOpen": false,
+    "dialog": true,
+    "title": "자동 장착 미리보기",
+    "yes": true,
+    "toast": "분해할 잉여 장비(+0, 미장착)가 없다"
+   },
+   "ops": {
+    "equip": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 0,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "detailAfter": {
+      "title": "별빛 룬검 +6",
+      "equipBtn": "장착 중",
+      "equipDisabled": true
+     }
+    },
+    "enhance": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "title": "별빛 룬검 +7",
+     "toast": "별빛 룬검 장착!"
+    },
+    "decompose": {
+     "before": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "confirm": {
+      "exists": true,
+      "text": "장비 분해 확인 | 별빛 룬검 +5 (신화)를 분해합니다. | 룬 정수 +75 | 분해한 장비는 되돌릴 수 없습니다. | 취소 | 적용"
+     },
+     "after": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "분해 완료! 룬 정수 +75"
+    },
+    "potionDetail": {
+     "title": "체력 물약",
+     "btns": [
+      {
+       "id": "potionDetailBuy",
+       "t": "구매 (60G)",
+       "dis": false
+      },
+      {
+       "id": "potionDetailUse",
+       "t": "사용",
+       "dis": false
+      }
+     ],
+     "body": "×3 | 체력 물약 | 체력 물약 ×3 | 물약 · 보유 3개 | 사용 가능 | 체력 35% 회복 | 구매 비용: 60G"
+    },
+    "potionUseBuy": {
+     "before": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "afterUse": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 2,
+      "level": 1
+     },
+     "afterBuy": {
+      "items": 90,
+      "gold": 283690,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "체력 물약 사용 · 체력 35% 회복 (남은 2개)"
+    }
+   }
+  },
+  "412x915": {
+   "checks": {
+    "empty_btns_ok": true,
+    "full107_btns_ok": true,
+    "selected_btns_ok": true,
+    "empty_no_placeholders": true,
+    "no_old_bag_dom": true,
+    "modal_is_bag_modal": true,
+    "chip_text_ok": true,
+    "no_broken_imgs": true,
+    "no_hscroll": true,
+    "selected_overlay_above_foot": true,
+    "selected_footer_hits": [
+     true,
+     true,
+     true
+    ],
+    "selected_scrollables": [
+     "bagGridWrap"
+    ],
+    "selected_pop_fits": true
+   },
+   "errors": [],
+   "webgl": [],
+   "modal": {
+    "x": 8,
+    "y": 95,
+    "w": 396,
+    "h": 748,
+    "bottom": 843,
+    "right": 404,
+    "cls": "modal open bag-modal",
+    "title": "가방"
+   },
+   "foot": {
+    "x": 16,
+    "y": 787,
+    "w": 380,
+    "h": 48,
+    "bottom": 835,
+    "right": 396,
+    "hidden": false,
+    "disp": "flex"
+   },
+   "btns": [
+    [
+     "#autoEquipBtn",
+     {
+      "x": 16,
+      "y": 790,
+      "w": 124.7,
+      "h": 44,
+      "bottom": 834,
+      "right": 140.7
+     },
+     true
+    ],
+    [
+     "#autoDecomposeBtn",
+     {
+      "x": 143.7,
+      "y": 790,
+      "w": 124.7,
+      "h": 44,
+      "bottom": 834,
+      "right": 268.3
+     },
+     true
+    ],
+    [
+     "#setToggle",
+     {
+      "x": 271.3,
+      "y": 790,
+      "w": 124.7,
+      "h": 44,
+      "bottom": 834,
+      "right": 396
+     },
+     true
+    ]
+   ],
+   "grid108": {
+    "sh": 2060,
+    "ch": 580
+   },
+   "gridEmpty": {
+    "sh": 580,
+    "ch": 580
+   },
+   "scrollEnd": {
+    "max": 1480,
+    "st": 1480,
+    "atEnd": true,
+    "lastBottom": 777.4,
+    "lastText": "↑+4\n        ",
+    "footTop": 787,
+    "lastVisibleAboveFoot": true,
+    "lastHit": true
+   },
+   "sorts": [
+    "전투력순⇅",
+    "등급순⇅",
+    "강화순⇅",
+    "이름순⇅"
+   ],
+   "chips": [
+    [
+     17,
+     154,
+     244.5,
+     44
+    ],
+    [
+     266.5,
+     154,
+     128.5,
+     44
+    ]
+   ],
+   "filterOpen": {
+    "x": 17,
+    "y": 202,
+    "w": 320,
+    "h": 200,
+    "cols": "152px 152px"
+   },
+   "outsideClose": {
+    "fmenu": false,
+    "title": "가방",
+    "cells": 109,
+    "modalOpen": true
+   },
+   "escClose": {
+    "fmenu": false,
+    "modalOpen": true
+   },
+   "filterWeapon": {
+    "cur": "무기▾",
+    "cells": 48,
+    "potions": 0,
+    "aria": "분류 선택, 현재 무기"
+   },
+   "selectedPop": {
+    "x": 26,
+    "y": 155.1,
+    "w": 360,
+    "h": 476.8,
+    "bottom": 631.9,
+    "right": 386,
+    "cls": "pop item-pop"
+   },
+   "popBody": {
+    "x": 42,
+    "y": 218.1,
+    "w": 328,
+    "h": 346.8,
+    "bottom": 564.9,
+    "right": 370,
+    "sh": 347,
+    "ch": 347
+   },
+   "overlayBottom": 787,
+   "footTop": 787,
+   "scrollables": [
+    "bagGridWrap"
+   ],
+   "bulk": {
+    "delta": {
+     "items": 16,
+     "gold": 16000,
+     "essence": 324
+    },
+    "text": "분해 대상 +0 · 미장착 | 16개 · 16종 | 수수료 골드 | -16,000 | 룬 정수 | +324"
+   },
+   "guard": {
+    "stillBulk": true,
+    "dialog": false,
+    "before": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    },
+    "after": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    }
+   },
+   "setWhileDetail": {
+    "popTitle": "세트 자세히",
+    "sheetOpen": true
+   },
+   "autoEquipWhileDetail": {
+    "sheetOpen": false,
+    "dialog": true,
+    "title": "자동 장착 미리보기",
+    "yes": true,
+    "toast": "분해할 잉여 장비(+0, 미장착)가 없다"
+   },
+   "ops": {
+    "equip": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 0,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "detailAfter": {
+      "title": "별빛 룬검 +6",
+      "equipBtn": "장착 중",
+      "equipDisabled": true
+     }
+    },
+    "enhance": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "title": "별빛 룬검 +7",
+     "toast": "별빛 룬검 장착!"
+    },
+    "decompose": {
+     "before": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "confirm": {
+      "exists": true,
+      "text": "장비 분해 확인 | 별빛 룬검 +5 (신화)를 분해합니다. | 룬 정수 +75 | 분해한 장비는 되돌릴 수 없습니다. | 취소 | 적용"
+     },
+     "after": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "분해 완료! 룬 정수 +75"
+    },
+    "potionDetail": {
+     "title": "체력 물약",
+     "btns": [
+      {
+       "id": "potionDetailBuy",
+       "t": "구매 (60G)",
+       "dis": false
+      },
+      {
+       "id": "potionDetailUse",
+       "t": "사용",
+       "dis": false
+      }
+     ],
+     "body": "×3 | 체력 물약 | 체력 물약 ×3 | 물약 · 보유 3개 | 사용 가능 | 체력 35% 회복 | 구매 비용: 60G"
+    },
+    "potionUseBuy": {
+     "before": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "afterUse": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 2,
+      "level": 1
+     },
+     "afterBuy": {
+      "items": 90,
+      "gold": 283690,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "체력 물약 사용 · 체력 35% 회복 (남은 2개)"
+    }
+   }
+  },
+  "430x932": {
+   "checks": {
+    "empty_btns_ok": true,
+    "full107_btns_ok": true,
+    "selected_btns_ok": true,
+    "empty_no_placeholders": true,
+    "no_old_bag_dom": true,
+    "modal_is_bag_modal": true,
+    "chip_text_ok": true,
+    "no_broken_imgs": true,
+    "no_hscroll": true,
+    "selected_overlay_above_foot": true,
+    "selected_footer_hits": [
+     true,
+     true,
+     true
+    ],
+    "selected_scrollables": [
+     "bagGridWrap"
+    ],
+    "selected_pop_fits": true
+   },
+   "errors": [],
+   "webgl": [],
+   "modal": {
+    "x": 8,
+    "y": 95,
+    "w": 414,
+    "h": 765,
+    "bottom": 860,
+    "right": 422,
+    "cls": "modal open bag-modal",
+    "title": "가방"
+   },
+   "foot": {
+    "x": 16,
+    "y": 804,
+    "w": 398,
+    "h": 48,
+    "bottom": 852,
+    "right": 414,
+    "hidden": false,
+    "disp": "flex"
+   },
+   "btns": [
+    [
+     "#autoEquipBtn",
+     {
+      "x": 16,
+      "y": 807,
+      "w": 130.7,
+      "h": 44,
+      "bottom": 851,
+      "right": 146.7
+     },
+     true
+    ],
+    [
+     "#autoDecomposeBtn",
+     {
+      "x": 149.7,
+      "y": 807,
+      "w": 130.7,
+      "h": 44,
+      "bottom": 851,
+      "right": 280.3
+     },
+     true
+    ],
+    [
+     "#setToggle",
+     {
+      "x": 283.3,
+      "y": 807,
+      "w": 130.7,
+      "h": 44,
+      "bottom": 851,
+      "right": 414
+     },
+     true
+    ]
+   ],
+   "grid108": {
+    "sh": 2139,
+    "ch": 597
+   },
+   "gridEmpty": {
+    "sh": 597,
+    "ch": 597
+   },
+   "scrollEnd": {
+    "max": 1542,
+    "st": 1542,
+    "atEnd": true,
+    "lastBottom": 794.5,
+    "lastText": "↑+4\n        ",
+    "footTop": 804,
+    "lastVisibleAboveFoot": true,
+    "lastHit": true
+   },
+   "sorts": [
+    "전투력순⇅",
+    "등급순⇅",
+    "강화순⇅",
+    "이름순⇅"
+   ],
+   "chips": [
+    [
+     17,
+     154,
+     256.4,
+     44
+    ],
+    [
+     278.4,
+     154,
+     134.6,
+     44
+    ]
+   ],
+   "filterOpen": {
+    "x": 17,
+    "y": 202,
+    "w": 320,
+    "h": 200,
+    "cols": "152px 152px"
+   },
+   "outsideClose": {
+    "fmenu": false,
+    "title": "가방",
+    "cells": 109,
+    "modalOpen": true
+   },
+   "escClose": {
+    "fmenu": false,
+    "modalOpen": true
+   },
+   "filterWeapon": {
+    "cur": "무기▾",
+    "cells": 48,
+    "potions": 0,
+    "aria": "분류 선택, 현재 무기"
+   },
+   "selectedPop": {
+    "x": 35,
+    "y": 163.6,
+    "w": 360,
+    "h": 476.8,
+    "bottom": 640.4,
+    "right": 395,
+    "cls": "pop item-pop"
+   },
+   "popBody": {
+    "x": 51,
+    "y": 226.6,
+    "w": 328,
+    "h": 346.8,
+    "bottom": 573.4,
+    "right": 379,
+    "sh": 347,
+    "ch": 347
+   },
+   "overlayBottom": 804,
+   "footTop": 804,
+   "scrollables": [
+    "bagGridWrap"
+   ],
+   "bulk": {
+    "delta": {
+     "items": 16,
+     "gold": 16000,
+     "essence": 324
+    },
+    "text": "분해 대상 +0 · 미장착 | 16개 · 16종 | 수수료 골드 | -16,000 | 룬 정수 | +324"
+   },
+   "guard": {
+    "stillBulk": true,
+    "dialog": false,
+    "before": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    },
+    "after": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    }
+   },
+   "setWhileDetail": {
+    "popTitle": "세트 자세히",
+    "sheetOpen": true
+   },
+   "autoEquipWhileDetail": {
+    "sheetOpen": false,
+    "dialog": true,
+    "title": "자동 장착 미리보기",
+    "yes": true,
+    "toast": "분해할 잉여 장비(+0, 미장착)가 없다"
+   },
+   "ops": {
+    "equip": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 0,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "detailAfter": {
+      "title": "별빛 룬검 +6",
+      "equipBtn": "장착 중",
+      "equipDisabled": true
+     }
+    },
+    "enhance": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "title": "별빛 룬검 +7",
+     "toast": "별빛 룬검 장착!"
+    },
+    "decompose": {
+     "before": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "confirm": {
+      "exists": true,
+      "text": "장비 분해 확인 | 별빛 룬검 +5 (신화)를 분해합니다. | 룬 정수 +75 | 분해한 장비는 되돌릴 수 없습니다. | 취소 | 적용"
+     },
+     "after": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "분해 완료! 룬 정수 +75"
+    },
+    "potionDetail": {
+     "title": "체력 물약",
+     "btns": [
+      {
+       "id": "potionDetailBuy",
+       "t": "구매 (60G)",
+       "dis": false
+      },
+      {
+       "id": "potionDetailUse",
+       "t": "사용",
+       "dis": false
+      }
+     ],
+     "body": "×3 | 체력 물약 | 체력 물약 ×3 | 물약 · 보유 3개 | 사용 가능 | 체력 35% 회복 | 구매 비용: 60G"
+    },
+    "potionUseBuy": {
+     "before": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "afterUse": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 2,
+      "level": 1
+     },
+     "afterBuy": {
+      "items": 90,
+      "gold": 283690,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "체력 물약 사용 · 체력 35% 회복 (남은 2개)"
+    }
+   }
+  },
+  "844x390": {
+   "checks": {
+    "empty_btns_ok": true,
+    "full107_btns_ok": true,
+    "selected_btns_ok": true,
+    "empty_no_placeholders": true,
+    "no_old_bag_dom": true,
+    "modal_is_bag_modal": true,
+    "chip_text_ok": true,
+    "no_broken_imgs": true,
+    "no_hscroll": true,
+    "selected_overlay_above_foot": true,
+    "selected_footer_hits": [
+     true,
+     true,
+     true
+    ],
+    "selected_scrollables": [
+     "bagGridWrap",
+     "pop-body"
+    ],
+    "selected_pop_fits": true
+   },
+   "errors": [],
+   "webgl": [],
+   "modal": {
+    "x": 101.3,
+    "y": 95,
+    "w": 641.5,
+    "h": 225,
+    "bottom": 320,
+    "right": 742.7,
+    "cls": "modal open bag-modal",
+    "title": "가방"
+   },
+   "foot": {
+    "x": 109.3,
+    "y": 264,
+    "w": 625.5,
+    "h": 48,
+    "bottom": 312,
+    "right": 734.7,
+    "hidden": false,
+    "disp": "flex"
+   },
+   "btns": [
+    [
+     "#autoEquipBtn",
+     {
+      "x": 109.3,
+      "y": 267,
+      "w": 206.5,
+      "h": 44,
+      "bottom": 311,
+      "right": 315.8
+     },
+     true
+    ],
+    [
+     "#autoDecomposeBtn",
+     {
+      "x": 318.8,
+      "y": 267,
+      "w": 206.5,
+      "h": 44,
+      "bottom": 311,
+      "right": 525.3
+     },
+     true
+    ],
+    [
+     "#setToggle",
+     {
+      "x": 528.3,
+      "y": 267,
+      "w": 206.5,
+      "h": 44,
+      "bottom": 311,
+      "right": 734.7
+     },
+     true
+    ]
+   ],
+   "grid108": {
+    "sh": 2201,
+    "ch": 57
+   },
+   "gridEmpty": {
+    "sh": 101,
+    "ch": 57
+   },
+   "scrollEnd": {
+    "max": 2144,
+    "st": 2144,
+    "atEnd": true,
+    "lastBottom": 254,
+    "lastText": "↑+4\n        ",
+    "footTop": 264,
+    "lastVisibleAboveFoot": true,
+    "lastHit": true
+   },
+   "sorts": [
+    "전투력순⇅",
+    "등급순⇅",
+    "강화순⇅",
+    "이름순⇅"
+   ],
+   "chips": [
+    [
+     110.3,
+     154,
+     406.5,
+     44
+    ],
+    [
+     521.8,
+     154,
+     212,
+     44
+    ]
+   ],
+   "filterOpen": {
+    "x": 110.3,
+    "y": 154,
+    "w": 520,
+    "h": 104,
+    "cols": "124px 124px 124px 124px"
+   },
+   "outsideClose": {
+    "fmenu": false,
+    "title": "가방",
+    "cells": 109,
+    "modalOpen": true
+   },
+   "escClose": {
+    "fmenu": false,
+    "modalOpen": true
+   },
+   "filterWeapon": {
+    "cur": "무기▾",
+    "cells": 48,
+    "potions": 0,
+    "aria": "분류 선택, 현재 무기"
+   },
+   "selectedPop": {
+    "x": 242,
+    "y": 16,
+    "w": 360,
+    "h": 232,
+    "bottom": 248,
+    "right": 602,
+    "cls": "pop item-pop"
+   },
+   "popBody": {
+    "x": 258,
+    "y": 79,
+    "w": 328,
+    "h": 102,
+    "bottom": 181,
+    "right": 586,
+    "sh": 341,
+    "ch": 102
+   },
+   "overlayBottom": 264,
+   "footTop": 264,
+   "scrollables": [
+    "bagGridWrap",
+    "pop-body"
+   ],
+   "bulk": {
+    "delta": {
+     "items": 16,
+     "gold": 16000,
+     "essence": 324
+    },
+    "text": "분해 대상 +0 · 미장착 | 16개 · 16종 | 수수료 골드 | -16,000 | 룬 정수 | +324"
+   },
+   "guard": {
+    "stillBulk": true,
+    "dialog": false,
+    "before": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    },
+    "after": {
+     "items": 107,
+     "gold": 300000,
+     "essence": 10,
+     "equipped": 0,
+     "hpPot": 3,
+     "level": 1
+    }
+   },
+   "setWhileDetail": {
+    "popTitle": "세트 자세히",
+    "sheetOpen": true
+   },
+   "autoEquipWhileDetail": {
+    "sheetOpen": false,
+    "dialog": true,
+    "title": "자동 장착 미리보기",
+    "yes": true,
+    "toast": "분해할 잉여 장비(+0, 미장착)가 없다"
+   },
+   "ops": {
+    "equip": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 0,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "detailAfter": {
+      "title": "별빛 룬검 +6",
+      "equipBtn": "장착 중",
+      "equipDisabled": true
+     }
+    },
+    "enhance": {
+     "before": {
+      "items": 91,
+      "gold": 284000,
+      "essence": 334,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "after": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "title": "별빛 룬검 +7",
+     "toast": "별빛 룬검 장착!"
+    },
+    "decompose": {
+     "before": {
+      "items": 91,
+      "gold": 283750,
+      "essence": 320,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "confirm": {
+      "exists": true,
+      "text": "장비 분해 확인 | 별빛 룬검 +5 (신화)를 분해합니다. | 룬 정수 +75 | 분해한 장비는 되돌릴 수 없습니다. | 취소 | 적용"
+     },
+     "after": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "분해 완료! 룬 정수 +75"
+    },
+    "potionDetail": {
+     "title": "체력 물약",
+     "btns": [
+      {
+       "id": "potionDetailBuy",
+       "t": "구매 (60G)",
+       "dis": false
+      },
+      {
+       "id": "potionDetailUse",
+       "t": "사용",
+       "dis": false
+      }
+     ],
+     "body": "×3 | 체력 물약 | 체력 물약 ×3 | 물약 · 보유 3개 | 사용 가능 | 체력 35% 회복 | 구매 비용: 60G"
+    },
+    "potionUseBuy": {
+     "before": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "afterUse": {
+      "items": 90,
+      "gold": 283750,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 2,
+      "level": 1
+     },
+     "afterBuy": {
+      "items": 90,
+      "gold": 283690,
+      "essence": 395,
+      "equipped": 1,
+      "hpPot": 3,
+      "level": 1
+     },
+     "toast": "체력 물약 사용 · 체력 35% 회복 (남은 2개)"
+    }
+   }
+  }
+ }
+}
