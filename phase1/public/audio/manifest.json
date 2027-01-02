@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Stage 9.5 approved audio only — OGG(Opus) primary, MP3 fallback. WAV masters, demo HTML and the merged sfx_guard_evade candidate are intentionally excluded.",
+  "note": "Stage 9.5 approved audio layout — OGG(Opus) primary, MP3 fallback. SFX stems replaced by the v2heavy layered heavy/dark DSP pack (2027-01-02, user-approved direction: thicker 45-120Hz sub + 150-350Hz body, lowered pitch/harmonics, gentle 4kHz+ roll-off, dark short reverb). WAV masters, demo HTML and the merged sfx_guard_evade candidate are intentionally excluded.",
   "formatPreference": [
     "ogg",
     "mp3"
@@ -15,6 +15,11 @@
       "branch": "audio/review-v2-p1-sfx",
       "sha": "bb0d61e209f3b8f183ac69b457803881b8cd9018",
       "prefix": "assets/audio-review-p1"
+    },
+    "v2heavy": {
+      "kind": "procedural-dsp",
+      "note": "Layered heavy/dark fantasy RPG SFX pack synthesized in-house (2027-01-02); 44.1k stereo MP3 128k + 48k stereo Opus 64k",
+      "peakNormalization": "-1.0 dBFS"
     }
   },
   "excluded": [
@@ -149,19 +154,19 @@
       "id": "sword_slash",
       "stem": "sfx_sword_slash",
       "title": "검 베기",
-      "durationSec": 0.55,
+      "durationSec": 0.5,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_sword_slash.ogg",
-          "bytes": 3438,
-          "sha256": "9223780e421b78996b39e10dc426b5acfe16a31ac54a37c81534fd735f45ab23"
+          "bytes": 3649,
+          "sha256": "5c8ad08e39bbf25cdae7693ef4aa7038a9bc02215d2d01c24aca9efa6e3e34ff"
         },
         "mp3": {
           "path": "sfx/sfx_sword_slash.mp3",
-          "bytes": 7567,
-          "sha256": "8e00cf01a12ddfefc819c8cc11851d6114d6c58e05e720cd4824a1039001c752"
+          "bytes": 9238,
+          "sha256": "897b4d4d83054fd00d9f8426bc40ec77975d274ce6f0c4901b9031696ddd280f"
         }
       }
     },
@@ -169,19 +174,19 @@
       "id": "critical_hit",
       "stem": "sfx_critical_hit",
       "title": "치명타",
-      "durationSec": 0.95,
+      "durationSec": 0.68,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_critical_hit.ogg",
-          "bytes": 8820,
-          "sha256": "3b247d9b59a6ea3e3dd54603fbca44a2b2c9fc7deadf2307ac49d8ce578e96d7"
+          "bytes": 7539,
+          "sha256": "ccd2c63b32fe55087826ffc08f5f469374f2d4f09c802083eaa6ab0108be7d0b"
         },
         "mp3": {
           "path": "sfx/sfx_critical_hit.mp3",
-          "bytes": 12269,
-          "sha256": "2e9b5592b0803fdb8ca07462002bed285d6c43a7c056e6c0a411ca8f57c7230b"
+          "bytes": 12163,
+          "sha256": "7de9e9957ebe7b47340229f343e952afa938f06c530f5d96b6160dcef5bd4282"
         }
       }
     },
@@ -189,19 +194,19 @@
       "id": "player_hurt",
       "stem": "sfx_player_hurt",
       "title": "피격",
-      "durationSec": 0.45,
+      "durationSec": 0.5,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_player_hurt.ogg",
-          "bytes": 3118,
-          "sha256": "9f851f74caf6887955709795593a18dc5f001b706f2d1057d620ad709da97681"
+          "bytes": 3576,
+          "sha256": "0325b2d2281a952aa57cacc20cd71481c87748b2b926455fb06dba54d0a6bb11"
         },
         "mp3": {
           "path": "sfx/sfx_player_hurt.mp3",
-          "bytes": 6313,
-          "sha256": "8fbb4d1fded7d64b445330c6991657a1c7c6ab9d1a8b968d6b517c7a319627ac"
+          "bytes": 9238,
+          "sha256": "64f4b8f9ccb8e28e06df4bd5fb92b696be7856f1717a075a1cf1a372afc94a4f"
         }
       }
     },
@@ -209,19 +214,19 @@
       "id": "magic_attack",
       "stem": "sfx_magic_attack",
       "title": "마법 공격",
-      "durationSec": 1.15,
+      "durationSec": 0.76,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_magic_attack.ogg",
-          "bytes": 13045,
-          "sha256": "075ed064bae7c8fddbe70a6a9f5378d838dd52c7f34443d7e45483e5d097a623"
+          "bytes": 7361,
+          "sha256": "552dc7fa819e1c6b27193aa01592d49fbec3a61b48f372bde3a485d69d2e7037"
         },
         "mp3": {
           "path": "sfx/sfx_magic_attack.mp3",
-          "bytes": 14777,
-          "sha256": "f415a92e67c6c740fc2d472ce56b89d692106a926480626b54551910165afcaf"
+          "bytes": 13417,
+          "sha256": "12cc06df6a4ddfb948a566e98cdd6cf734dfdfc9636ca6396e79149b04bb834b"
         }
       }
     },
@@ -229,19 +234,19 @@
       "id": "heal",
       "stem": "sfx_heal",
       "title": "회복",
-      "durationSec": 1.55,
+      "durationSec": 1.45,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_heal.ogg",
-          "bytes": 17994,
-          "sha256": "7670fbeb74a8aed87cfe8c494f78a65294ed2e98b3edaaa8b14b29ec7ca93cfe"
+          "bytes": 13677,
+          "sha256": "edde506cfc526aa7238a264f916ddebe4634275e56cfe4cce0544b013a7063e6"
         },
         "mp3": {
           "path": "sfx/sfx_heal.mp3",
-          "bytes": 19479,
-          "sha256": "03e4fb30b61fef406cf572ccc3e5b2a971ecd2b396a1175eb8387346ed4fd32b"
+          "bytes": 24284,
+          "sha256": "e1f235f05d5cfce991dda64a4d60b1765dce3a25ff40645263a812816c06b0ca"
         }
       }
     },
@@ -249,19 +254,19 @@
       "id": "potion_use",
       "stem": "sfx_potion_use",
       "title": "물약 사용",
-      "durationSec": 0.95,
+      "durationSec": 0.94,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_potion_use.ogg",
-          "bytes": 11391,
-          "sha256": "a085599a8ef3df8780d78853edf8dc93148f654d1b9945151948711f24c18d1d"
+          "bytes": 8008,
+          "sha256": "2ec33d63cec53b69ed2e23ebe3779dd32b8aa713be0fae77943168cc75ae57cf"
         },
         "mp3": {
           "path": "sfx/sfx_potion_use.mp3",
-          "bytes": 12269,
-          "sha256": "2ce9ab9a6d9c9b241efa22ba2b31ff9d483c4fcf683806ae752fb0e3ef672e82"
+          "bytes": 15925,
+          "sha256": "de2d7373dd47080706dfb9e3be47675e388ed2d2dbaff0253c2dd4c979fecd86"
         }
       }
     },
@@ -269,19 +274,19 @@
       "id": "level_up",
       "stem": "sfx_level_up",
       "title": "레벨업",
-      "durationSec": 2.05,
+      "durationSec": 1.65,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_level_up.ogg",
-          "bytes": 24905,
-          "sha256": "68781f1afe6643dcb6d4e2db3a2551ee7823e86053f7b3e0a236531ea62397c1"
+          "bytes": 17382,
+          "sha256": "ffd7b00565321a78e47d5a6f7b748b2d61b5ed54b2bfe8a9cc3c41fc166ff945"
         },
         "mp3": {
           "path": "sfx/sfx_level_up.mp3",
-          "bytes": 25435,
-          "sha256": "f40f98e205ea5091bc23e5390c7216787c30f3d11376865b62001760f6f6f088"
+          "bytes": 27628,
+          "sha256": "46c7a5b2ebcf2c3f74603aaced30bc4f5745147b46c5d22bd67b20dddb247eb6"
         }
       }
     },
@@ -289,19 +294,19 @@
       "id": "class_advance",
       "stem": "sfx_class_advance",
       "title": "전직",
-      "durationSec": 2.75,
+      "durationSec": 2.65,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_class_advance.ogg",
-          "bytes": 25724,
-          "sha256": "3e3748f648962af40b1f29493d9bcd0425923849996ae35a3ceefa0d5f8cf9df"
+          "bytes": 28150,
+          "sha256": "998ef43abe2ec5597e5d01bf6cde775ed038d85eb2a0273fc89101680aba4e3d"
         },
         "mp3": {
           "path": "sfx/sfx_class_advance.mp3",
-          "bytes": 33898,
-          "sha256": "141ab8ae1613ca4cfd71b1199fec552878d268c08d2167cee461574ba228b159"
+          "bytes": 43510,
+          "sha256": "c86455c5cb91a4aaadfd9d2522d40cc19a7c5357bf442f52256dfe896adc71d3"
         }
       }
     },
@@ -311,17 +316,17 @@
       "title": "장비 강화",
       "durationSec": 1.25,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_equip_enhance.ogg",
-          "bytes": 14544,
-          "sha256": "80f3ed795686d9b423750ee6c2a1f31f34510fb2bb36202ecc114c84cc48081d"
+          "bytes": 13239,
+          "sha256": "9623e72352d7f8eb7290f5848e2271ca329fe8a420d0a7d2cb2f106d6f93bb65"
         },
         "mp3": {
           "path": "sfx/sfx_equip_enhance.mp3",
-          "bytes": 15717,
-          "sha256": "657ab9cdfb46abe20fd1ba0fce8814822f0f7a718a267a8b49d85a65baa0114f"
+          "bytes": 20941,
+          "sha256": "059d8fa7a95e27dd86924374c13ecd8b83b71a0c692c793c68aa14b94d7b739d"
         }
       }
     },
@@ -329,19 +334,19 @@
       "id": "item_pickup",
       "stem": "sfx_item_pickup",
       "title": "아이템 획득",
-      "durationSec": 0.7,
+      "durationSec": 0.72,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_item_pickup.ogg",
-          "bytes": 10830,
-          "sha256": "48386039e50913fa68435b228d4ad8271fd78b812a9f2f73b9215d665c9721bd"
+          "bytes": 7166,
+          "sha256": "1f7673415a2a36ae63c28b149e3cd56fe45730e408affbf5a697735a5e995117"
         },
         "mp3": {
           "path": "sfx/sfx_item_pickup.mp3",
-          "bytes": 9134,
-          "sha256": "0eac4fcd64598f29ecc8eb83cb8b04c93a78227a2c75de866e4385ffe9744ae1"
+          "bytes": 12581,
+          "sha256": "800282f4d01f5247f08ba4f64014951e31800243cf71d7757877b56286bb53b3"
         }
       }
     },
@@ -349,19 +354,19 @@
       "id": "ui_tap",
       "stem": "sfx_ui_tap",
       "title": "버튼 터치",
-      "durationSec": 0.2,
+      "durationSec": 0.12,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_ui_tap.ogg",
-          "bytes": 2892,
-          "sha256": "2732b9688d1728c6adba76fd97c216d7409aa6bce609c2cc9a8205ef83cd0358"
+          "bytes": 1850,
+          "sha256": "eda4d562bb240665080971575909c278109d75ca1fd6e6a01cba2f01eb041b65"
         },
         "mp3": {
           "path": "sfx/sfx_ui_tap.mp3",
-          "bytes": 3178,
-          "sha256": "10ac02dd71165bc01f8315a06a07a7056056975194c2373c052dd226b089373f"
+          "bytes": 2968,
+          "sha256": "ea29942ba192310187b2f68c705f5cd6292e7a1c136a1171c69e553b8f47d848"
         }
       }
     },
@@ -369,19 +374,19 @@
       "id": "boss_appear",
       "stem": "sfx_boss_appear",
       "title": "보스 등장",
-      "durationSec": 2.85,
+      "durationSec": 2.62,
       "loop": false,
-      "source": "v1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_boss_appear.ogg",
-          "bytes": 23342,
-          "sha256": "ba77d3807278c0065063fb29f15e72965f1bd9e6e1e7e13ae690f72cae9f1117"
+          "bytes": 19097,
+          "sha256": "1dff3ff599e5f0ee15c8d5c9bcd12d0ed229e8f1c889163ccba7bc661b7eb427"
         },
         "mp3": {
           "path": "sfx/sfx_boss_appear.mp3",
-          "bytes": 35152,
-          "sha256": "8d0886a8091b3067de7c09d6839672170f0d46cb61a4bc44d3685939a30ddf2d"
+          "bytes": 43092,
+          "sha256": "e11d1b7ae3d8598a5674f9ab5f2480aa5ecf53171fee962af2b739906b6e66bf"
         }
       }
     },
@@ -389,19 +394,19 @@
       "id": "boss_victory",
       "stem": "sfx_boss_victory",
       "title": "보스 승리 팡파레",
-      "durationSec": 3.4,
+      "durationSec": 3.3,
       "loop": false,
-      "source": "v2p1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_boss_victory.ogg",
-          "bytes": 30767,
-          "sha256": "6ef9839119ac75d491f20d9d76232e9fb868c5446f3461bcf54c379874ff494a"
+          "bytes": 32176,
+          "sha256": "a0039762354a3090d059b7f63477be22d8f2e47f0cfdd01a35e67933caf1c38c"
         },
         "mp3": {
           "path": "sfx/sfx_boss_victory.mp3",
-          "bytes": 41735,
-          "sha256": "7096f0d507ffe0869eca55abf66c3ed56094bb9509439b69ad300be18d37f2fe"
+          "bytes": 53959,
+          "sha256": "4a82ad541e6cdb49c8ed93458dfaa0106ce37f9e635e1844f2a9861fc6737a1a"
         }
       }
     },
@@ -409,19 +414,19 @@
       "id": "battle_defeat",
       "stem": "sfx_battle_defeat",
       "title": "전투 패배 징글",
-      "durationSec": 1.85,
+      "durationSec": 2.1,
       "loop": false,
-      "source": "v2p1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_battle_defeat.ogg",
-          "bytes": 15570,
-          "sha256": "da4def708be24981d425eccf0e9a64d31004fb69f87e14ef9cbabda0ff7801f2"
+          "bytes": 19964,
+          "sha256": "a5182914816a304d6d13e0b23479a7eb5705c24cf9f35a81ad17bf56cb7f7d9e"
         },
         "mp3": {
           "path": "sfx/sfx_battle_defeat.mp3",
-          "bytes": 22927,
-          "sha256": "c66fdd635a78cbaea85cd9e2781bd7e079427b9e24a3cb99f68a316109f3662e"
+          "bytes": 34733,
+          "sha256": "57832291807593d9b943c12b7786b7d237dc5d1b9b6a2dbf0029c1da3a948346"
         }
       }
     },
@@ -429,19 +434,19 @@
       "id": "bow_attack",
       "stem": "sfx_bow_attack",
       "title": "궁수 공격",
-      "durationSec": 0.46,
+      "durationSec": 0.42,
       "loop": false,
-      "source": "v2p1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_bow_attack.ogg",
-          "bytes": 3377,
-          "sha256": "f1cda3fe626cb9241627317e34b2e8b41e77a9d875e97ec1cdeca2e5d8cb4498"
+          "bytes": 2935,
+          "sha256": "4122942cdd2bf4b837e45ddad350a4ae6ccacaa1c7cfa9d6f7c1a0e15bf01764"
         },
         "mp3": {
           "path": "sfx/sfx_bow_attack.mp3",
-          "bytes": 6313,
-          "sha256": "589ac08b1487d8e8d403c3a9c4036dd4f84356d75f8a0fdda53e3d79d7f610fe"
+          "bytes": 7984,
+          "sha256": "807694477fe64b701e161ace0ae132f835c3eb58b3b1e33e7752794bde9839fa"
         }
       }
     },
@@ -449,19 +454,19 @@
       "id": "guard_block",
       "stem": "sfx_guard_block",
       "title": "방어 막기",
-      "durationSec": 0.42,
+      "durationSec": 0.5,
       "loop": false,
-      "source": "v2p1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_guard_block.ogg",
-          "bytes": 4730,
-          "sha256": "f6b4c241b5c9d97f15ceca554e52d4dd619b1b5f7b8b4a00689e0b8872e1b47c"
+          "bytes": 5111,
+          "sha256": "ba750093bca507443f30b3ffa4b5ee9f102e7c0eebdc9063693b4aafea93cf5e"
         },
         "mp3": {
           "path": "sfx/sfx_guard_block.mp3",
-          "bytes": 5999,
-          "sha256": "22c98d4fe9ed97f5737383f245daefd00a6e9db9c14f70c1e2e193fe874c07f5"
+          "bytes": 9238,
+          "sha256": "b5cc15423377b6f4a7e7e378bbfc9a508f321ed70829f5a94921d6dcc514194d"
         }
       }
     },
@@ -469,19 +474,19 @@
       "id": "evade_dodge",
       "stem": "sfx_evade_dodge",
       "title": "회피 이동",
-      "durationSec": 0.36,
+      "durationSec": 0.4,
       "loop": false,
-      "source": "v2p1",
+      "source": "v2heavy",
       "files": {
         "ogg": {
           "path": "sfx/sfx_evade_dodge.ogg",
-          "bytes": 3094,
-          "sha256": "c01091f1539a4f20b5fcf22606c962ff18dcf5ebf4673f4b97b6172db4ede73a"
+          "bytes": 3209,
+          "sha256": "7ee80cd485e57197b38003da62b13e7b9dc7c1ce53f94fe51daabc5e63d73680"
         },
         "mp3": {
           "path": "sfx/sfx_evade_dodge.mp3",
-          "bytes": 5059,
-          "sha256": "b27bcc18f40987298df89613fbec78522a78703f9041a31402a0266db40bbd8c"
+          "bytes": 7566,
+          "sha256": "a221836b63251066e90371c803cb90108c943c2a0cb7b7dbfebb3121160c416b"
         }
       }
     }
