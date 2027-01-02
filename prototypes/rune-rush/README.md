@@ -23,3 +23,5 @@ V6 (superseded): procedural dodge roll with fading afterimages and a directional
 V7: eight individually illustrated hero poses in an alpha sprite atlas; attack anticipation, swing, follow-through and ready; dodge crouch, tuck, landing and recovery. Whole-character rotation removed; feet anchors and horizontal facing retained. Combat mechanics unchanged.
 
 V8: five overhead downward-chop sprites and five shoulder-roll sprites including a genuinely inverted tucked frame. Downward sword-trail effect follows the side of the character. Attack frame timing adapts to faster attacks. Roll follows its starting direction with ground-contact poses; duplicate hero afterimages removed. Damage, cooldown, dash duration and speed retained.
+
+V9: independent ten-frame slash combo atlas, alternating downward and upward strikes with illustrated sword smears. Damage and contact sparks now occur on the active swing (~40% of attack animation); attack checks range at impact, and dodge cancels a pending strike. V8 roll atlas and dodge duration, movement, cooldown, and invulnerability remain unchanged.
