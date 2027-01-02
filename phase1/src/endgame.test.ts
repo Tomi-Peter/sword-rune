@@ -149,7 +149,7 @@ describe('equipment tiers / options / enhance', () => {
   it('enhance tier scaling, transcend +15, decompose', () => {
     expect(maxEnhancePlus('초월')).toBe(15);
     expect(maxEnhancePlus('신화')).toBe(10);
-    expect(enhanceCost(0, 6).gold).toBe(40 * 3200);
+    expect(enhanceCost(0, 6).gold).toBe(40 * 1050);
     expect(enhanceCost(0, 0).gold).toBe(40);
     expect(decomposeYield('초월', 10)).toBe(180);
   });

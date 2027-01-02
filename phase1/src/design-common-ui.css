@@ -880,6 +880,9 @@ body.in-battle .sr-ui #interactBtn{display:none!important}
 .sr-ui .item-pop .pstats{background:linear-gradient(#fffbec,#f6edd5);border:1px solid #cbb58a;border-radius:9px}
 .sr-ui .item-pop .pnote{background:#f3e8cc;border:1px dashed #c9b485;border-radius:8px}
 .sr-ui .item-pop .refineBtn{width:100%}
+/* 15번: 장비 상세 footer 4버튼(강화·장착·판매·분해 (+N)) 1줄 — 각 flex:1 · 최소 44px 높이. */
+.sr-ui .item-pop>.foot{gap:3px}
+.sr-ui .item-pop>.foot .btn{flex:1 1 0;min-width:0;min-height:44px;padding-inline:2px;white-space:normal;line-height:12px}
 
 /* 잉여 일괄 분해: 승인 bulk-pop 요약 아래 실제 수수료·룬 정수 행 */
 .sr-ui .bulk-note{font-size:10px;font-weight:500;color:#766142;white-space:nowrap}
