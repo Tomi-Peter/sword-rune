@@ -36,6 +36,7 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
 import { normalizeBattleSpeed, nextBattleSpeed, scaleBattleMs, battleSpeedFactor, BattleSpeed } from './battleSpeed';
+import { AudioManager, type BgmScene, type SfxId } from './audioManager';
 import {
   STORY_MONSTERS, STORY_MONSTER_BY_ID, storyMonsterAssetUrl, storyMonsterTextureKey, StoryMonsterId,
 } from './story-monsters';
@@ -590,42 +591,11 @@ async function loadSave(): Promise<SaveState> {
   return pickNewestSave(fromIdb, fromLs) ?? freshSave();
 }
 
-// ---------- sound: WebAudio synth, no external files ----------
-class SoundFx {
-  ctx: AudioContext | null = null;
-  enabled = true;
-  private bgmTimer: number | null = null;
-  ensure(): void {
-    if (!this.ctx) { try { this.ctx = new AudioContext(); } catch { /* no audio */ } }
-    if (this.ctx?.state === 'suspended') void this.ctx.resume();
-  }
-  tone(freq: number, dur = 0.15, type: OscillatorType = 'sine', vol = 0.12, slide = 0): void {
-    if (!this.enabled) return;
-    this.ensure(); if (!this.ctx) return;
-    const t = this.ctx.currentTime;
-    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, t);
-    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), t + dur);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    o.connect(g).connect(this.ctx.destination); o.start(t); o.stop(t + dur);
-  }
-  hit(): void { this.tone(220, 0.1, 'square', 0.07, -120); }
-  crit(): void { this.tone(660, 0.16, 'square', 0.09, 300); }
-  hurt(): void { this.tone(160, 0.14, 'sawtooth', 0.06, -60); }
-  skill(): void { this.tone(520, 0.25, 'triangle', 0.11, 420); }
-  heal(): void { this.tone(587, 0.3, 'sine', 0.1, 200); }
-  coin(): void { this.tone(988, 0.09, 'sine', 0.09); setTimeout(() => this.tone(1319, 0.14, 'sine', 0.09), 70); }
-  levelUp(): void { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => this.tone(f, 0.28, 'triangle', 0.11), i * 110)); }
-  quest(): void { [659, 880].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'triangle', 0.1), i * 120)); }
-  startBgm(): void {
-    if (this.bgmTimer !== null || !this.enabled) return;
-    const notes = [392, 494, 587, 494, 440, 587, 659, 587];
-    let i = 0;
-    const play = () => { if (this.enabled) this.tone(notes[i++ % notes.length], 0.9, 'sine', 0.028); };
-    play(); this.bgmTimer = window.setInterval(play, 950);
-  }
-}
-const sfx = new SoundFx();
+// ---------- audio: Stage 9.5 (ART-002) single AudioManager (approved BGM/SFX files) ----------
+// No synthesized BGM timer remains; all BGM/SFX go through this one manager.
+const audio = new AudioManager({
+  baseUrl: typeof document !== 'undefined' ? new URL('./audio/', document.baseURI).href : './audio/',
+});
 
 interface Obstacle { x: number; y: number; r: number; }
 interface Poi {
@@ -792,6 +762,10 @@ class GameScene extends Phaser.Scene {
   dlgShown = false;
   // battle
   inBattle = false;
+  battleIsBoss = false;
+  // Auto-hunt/continuous battles: keep the battle BGM during a short exit grace
+  // so back-to-back fights do not restart the same track.
+  battleBgmHold: { scene: 'battle' | 'boss'; until: number } | null = null;
   battleId = 0;
   foes: Foe[] = [];
   allies: Ally[] = [];
@@ -1118,6 +1092,21 @@ class GameScene extends Phaser.Scene {
     return `${this.particle(region.name, '은는')} Lv.${region.recommendedLevel}부터 입장할 수 있다 (현재 Lv.${this.save.level}, ${region.recommendedLevel - this.save.level}레벨 부족)`;
   }
   currentRegion() { return regionAtY(this.hero?.y ?? this.save.y); }
+  // Stage 9.5: single BGM scene selector (title > cutscene > battle/boss > village/field).
+  desiredBgmScene(): BgmScene {
+    if (document.body.classList.contains('title-on')) return 'title';
+    if (this.tutorialDialogue) return 'cutscene';
+    if (this.inBattle) return this.battleIsBoss ? 'boss' : 'battle';
+    if (this.battleBgmHold) {
+      if (Date.now() < this.battleBgmHold.until) return this.battleBgmHold.scene;
+      this.battleBgmHold = null;
+    }
+    return this.currentRegion()?.id === 'meadow' ? 'village' : 'field';
+  }
+  updateAudioScene(): void { audio.setScene(this.desiredBgmScene()); }
+  heroAttackSfx(): SfxId {
+    return this.save.classId === 'archer' ? 'bow_attack' : this.save.classId === 'mage' ? 'magic_attack' : 'sword_slash';
+  }
   addCounter(key: string, amount = 1): void {
     this.save.counters[key] = (this.save.counters[key] ?? 0) + amount;
   }
@@ -1926,7 +1915,11 @@ class GameScene extends Phaser.Scene {
 
   create(): void {
     performance.mark('sr:create-start');
-    sfx.enabled = this.save.sound;
+    audio.bindDocument(document as unknown as { hidden: boolean; addEventListener(type: string, listener: () => void): void });
+    audio.bindGesture(window as unknown as { addEventListener(type: string, listener: () => void, options?: unknown): void },
+      () => !document.body.classList.contains('title-on'));
+    audio.setEnabled(this.save.sound);
+    this.updateAudioScene();
     this.online = new OnlineClient(this.save.serverUrl.includes('supabase.co')
       ? new SupabaseAdapter(this.save.serverUrl)
       : this.save.serverUrl
@@ -2256,7 +2249,7 @@ class GameScene extends Phaser.Scene {
 
     // ---- input ----
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-      sfx.ensure(); sfx.startBgm();
+      audio.unlock();
       if (this.inBattle || this.dialogueOpen) return;
       if (this.tutActive()) {
         // Cutscene spotlight: only a tap inside the spotlight hole passes through
@@ -2388,6 +2381,7 @@ class GameScene extends Phaser.Scene {
         && new URLSearchParams(location.search).get('qa') === '1');
     if (qaEnabled) (window as unknown as { __game: unknown }).__game = {
       scene: this,
+      audio: () => audio.state(),
       state: () => ({ ...this.save, inBattle: this.inBattle, x: Math.round(this.hero.x), y: Math.round(this.hero.y) }),
       teleport: (x: number, y: number) => { this.hero.setPosition(x, y); this.moveTarget = null; },
       reset: () => { void this.resetGame(); },
@@ -2542,8 +2536,8 @@ class GameScene extends Phaser.Scene {
       this.save.gold += reward.gold; this.save.essence += reward.essence;
       const lv = gainExp(this.save.level, this.save.exp, reward.exp);
       this.save.level = lv.level; this.save.exp = lv.exp;
-      if (lv.levelsGained > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; sfx.levelUp(); }
-      sfx.coin(); this.persist(); this.refreshHud(); this.hideModal();
+      if (lv.levelsGained > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; audio.playSfx('level_up'); }
+      audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.hideModal();
       this.toast(`방치 보상 수령! 골드 +${reward.gold}`);
     };
   }
@@ -2649,7 +2643,7 @@ class GameScene extends Phaser.Scene {
   claimAttendanceFromPopup(day: number): void {
     const goldBefore = this.save.gold;
     if (this.claimAttendanceReward()) {
-      sfx.coin();
+      audio.playSfx('item_pickup');
       const r = ATTENDANCE_REWARDS[day - 1];
       const pot = r.consumableId ? ` · ${consumableById(r.consumableId)?.name ?? r.consumableId} ×${r.consumableQty}` : '';
       this.attNotice = '';
@@ -2756,7 +2750,7 @@ class GameScene extends Phaser.Scene {
       this.save.level = Math.max(this.save.level, reward.levelAfter);
       if (reward.levelAfter > levelBeforeClaim) this.save.exp = reward.expAfter;
       else { const lv = gainExp(this.save.level, this.save.exp, reward.exp); this.save.level = lv.level; this.save.exp = lv.exp; }
-      if (this.save.level > levelBeforeClaim) { const ns = this.stats(); this.save.hp = ns.maxHp; this.save.mp = ns.maxMp; sfx.levelUp(); }
+      if (this.save.level > levelBeforeClaim) { const ns = this.stats(); this.save.hp = ns.maxHp; this.save.mp = ns.maxMp; audio.playSfx('level_up'); }
       for (const id of itemIds) this.save.items.push(makeItem(id, this.rng));
       // potions: consume basic first, then large; drops are basic potions
       let toUse = reward.potionsUsed;
@@ -2774,7 +2768,7 @@ class GameScene extends Phaser.Scene {
         this.save.hunt += reward.kills;
         if (this.save.hunt >= HUNT_GOAL) this.save.quest = 'boss';
       }
-      sfx.coin(); this.persist(); this.refreshHud(); this.refreshPotionBtn(); this.hideModal();
+      audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.refreshPotionBtn(); this.hideModal();
       this.toast(`오프라인 자동사냥 정산! ${reward.kills}처치 · 골드 +${reward.gold.toLocaleString()}`);
       // A queued later period settles next, in order (QA-042).
       if (this.deferredOfflineMs >= 5 * 60000) {
@@ -2850,6 +2844,7 @@ class GameScene extends Phaser.Scene {
       this.save.consumables[id] = this.potionCount(id) - 1;
       this.cleanseCdUntil = Date.now() + 12000;
       this.heroDotStacks = 0; this.heroDefBreak = 0; this.heroDefBreakTurns = 0;
+      audio.playSfx('potion_use');
       this.toast(`${def.name} 사용 · 디버프 해제 (남은 ${this.potionCount(id)}개)`);
       this.persist(); this.refreshHud();
       return true;
@@ -2865,6 +2860,7 @@ class GameScene extends Phaser.Scene {
     this.potionCooldownUntil = now + POTION_COOLDOWN_MS;
     if (def.hpPct > 0) this.save.hp = Math.min(st.maxHp, this.save.hp + potionRestore(st.maxHp, def.hpPct));
     if (def.mpPct > 0) this.save.mp = Math.min(st.maxMp, this.save.mp + potionRestore(st.maxMp, def.mpPct));
+    audio.playSfx('potion_use');
     this.toast(`${def.name} 사용 · ${def.desc} (남은 ${this.potionCount(id)}개)`);
     this.persist(); this.refreshHud(); this.refreshPotionBtn();
     return true;
@@ -2875,7 +2871,7 @@ class GameScene extends Phaser.Scene {
     if (this.save.gold < def.price) { this.toast(`골드가 부족하다 (${def.price}G 필요)`); return false; }
     this.save.gold -= def.price;
     this.save.consumables[id] = this.potionCount(id) + 1;
-    sfx.coin(); this.persist(); this.refreshHud(); this.refreshPotionBtn();
+    audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.refreshPotionBtn();
     this.toast(`${def.name} 구매 · 보유 ${this.potionCount(id)}개`);
     return true;
   }
@@ -3631,13 +3627,15 @@ class GameScene extends Phaser.Scene {
         w.__srEntered = true;
         window.dispatchEvent(new Event('sr:entered'));
         syncShellVars();
-        sfx.ensure(); sfx.startBgm(); sfx.quest();
         // Early story: wait for the entry popups (attendance/offline settlement) to
         // open first; set the gate BEFORE loop.wake() (wake steps a frame immediately,
         // and that frame must not start SC-001 ahead of the attendance popup).
         this.tutorialGateUntil = Date.now() + 1200;
         this.tutorialEntryPending = true; // cleared by checkIdleSettlement (entry popups decided)
         title.classList.add('hide'); document.body.classList.remove('title-on');
+        this.updateAudioScene();
+        audio.unlock();
+        audio.playSfx('ui_tap');
         this.game.loop.wake();
         window.setTimeout(() => { title.style.display = 'none'; }, 600);
         // idle settlement waits behind the title; show it after starting
@@ -3648,12 +3646,12 @@ class GameScene extends Phaser.Scene {
     const mm = document.getElementById('minimapWrap'); if (mm) { mm.onclick = openMap; }
     const rl = document.getElementById('regionLabel'); if (rl) rl.onclick = openMap;
     const ah = document.getElementById('autoHuntHud'); if (ah) ah.onclick = () => {
-      sfx.ensure();
+      audio.unlock();
       if (this.save.tutorialStage === 'sc004_auto') { this.finishTutorialAutoHunt(); return; }
       if (this.tutActive()) return; // cutscene: ignore other taps
       this.toggleAutoHunt();
     };
-    const idleBtn = document.getElementById('idleRewardBtn'); if (idleBtn) idleBtn.onclick = () => { if (this.tutActive()) return; sfx.ensure(); this.openIdleReward(); };
+    const idleBtn = document.getElementById('idleRewardBtn'); if (idleBtn) idleBtn.onclick = () => { if (this.tutActive()) return; audio.unlock(); this.openIdleReward(); };
     const koSkipBtn = document.getElementById('koSkip'); if (koSkipBtn) koSkipBtn.onclick = () => this.skipTutorial();
     // Tap anywhere on the dialogue sheet advances (the #dlgNext button stays).
     const dlgSheet = $('dialogue');
@@ -3661,11 +3659,11 @@ class GameScene extends Phaser.Scene {
       if (!this.dialogueOpen) return;
       const t = e.target as HTMLElement | null;
       if (t && t.closest && (t.closest('#dlgNext') || t.closest('.ko-choice') || t.closest('#dlgChoices'))) return;
-      if (this.tutorialDialogue) { sfx.tone(560, 0.07, 'sine', 0.05); this.advanceTutorialDialogue(); return; }
+      if (this.tutorialDialogue) { audio.playSfx('ui_tap'); this.advanceTutorialDialogue(); return; }
       ($('dlgNext') as HTMLButtonElement | null)?.click();
     });
     this.syncAutoHuntHud();
-    $('modalClose').onclick = () => { sfx.tone(440, 0.08, 'sine', 0.06); this.closeModal(); };
+    $('modalClose').onclick = () => { audio.playSfx('ui_tap'); this.closeModal(); };
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       const confirm = document.getElementById('bagConfirm');
@@ -3691,7 +3689,7 @@ class GameScene extends Phaser.Scene {
     }, true);
     document.querySelectorAll('.navBtn').forEach(btn => {
       (btn as HTMLButtonElement).onclick = () => {
-        sfx.ensure(); sfx.tone(520, 0.08, 'sine', 0.06);
+        audio.unlock(); audio.playSfx('ui_tap');
         const nav = (btn as HTMLElement).dataset.nav;
         if (this.tutActive()) {
           const bagOk = this.save.tutorialStage === 'sc003_equip' && nav === 'bag';
@@ -3720,7 +3718,7 @@ class GameScene extends Phaser.Scene {
     };
     ($('interactLabel') as HTMLButtonElement).onclick = () => { if (this.tutActive()) return; this.interactWait = false; this.questMove = false; if (this.nearPoi) this.interact(this.nearPoi); };
     ($('battleSpeedBtn') as HTMLButtonElement).onclick = () => {
-      sfx.ensure();
+      audio.unlock();
       if (this.tutActive()) { this.toast('튜토리얼 중에는 배속을 바꿀 수 없어요'); return; }
       this.cycleBattleSpeed();
     };
@@ -3900,6 +3898,7 @@ class GameScene extends Phaser.Scene {
       return;
     }
     if (this.inBattle) { this.dungeonWave = -1; this.endBattleCleanup(); }
+    this.battleBgmHold = null;
     this.invalidatePendingResult();
     this.hero.setPosition(region.entrance.x, region.entrance.y);
     this.save.lastHuntRegion = id;
@@ -3913,7 +3912,8 @@ class GameScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, region.y0, WORLD_W, region.y1 - region.y0);
     this.cameras.main.centerOn(region.entrance.x, region.entrance.y);
     this.lastRegionId = id; this.loadRegionEnemies(id);
-    sfx.quest(); this.hideModal(); this.persist(); this.refreshHud();
+    this.updateAudioScene();
+    audio.playSfx('ui_tap'); this.hideModal(); this.persist(); this.refreshHud();
     this.showRegionBanner(region.name, `권장 ${regionLevelRange(region.recommendedLevel, region.rangeLabel)}`);
   }
   questProgress(counter: string): number {
@@ -3930,8 +3930,8 @@ class GameScene extends Phaser.Scene {
     this.save.gold += quest.gold; this.save.essence += quest.essence;
     const lv = gainExp(this.save.level, this.save.exp, quest.exp);
     this.save.level = lv.level; this.save.exp = lv.exp;
-    if (lv.levelsGained > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; sfx.levelUp(); }
-    sfx.coin(); this.persist(); this.refreshHud(); this.showQuestPanel();
+    if (lv.levelsGained > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; audio.playSfx('level_up'); }
+    audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.showQuestPanel();
     this.toast(`퀘스트 보상 수령! 골드 +${quest.gold}`);
   }
   showMapPanel(): void { this.showTravelPanel(); }
@@ -4499,8 +4499,8 @@ class GameScene extends Phaser.Scene {
       const lv = gainExp(this.save.level, this.save.exp, q.exp);
       this.save.level = lv.level; this.save.exp = lv.exp; levelled += lv.levelsGained;
     }
-    if (levelled > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; sfx.levelUp(); }
-    sfx.coin(); this.persist(); this.refreshHud(); this.showQuestPanel();
+    if (levelled > 0) { const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp; audio.playSfx('level_up'); }
+    audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.showQuestPanel();
     this.toast(`퀘스트 보상 ${ready.length}건 수령! 골드 +${gold.toLocaleString()}`);
   }
   // 레거시 지역 이동·던전 난이도·무한 심연 패널 (승인 5메뉴 밖 — 지도 모달의 던전 메뉴에서만 진입).
@@ -4726,7 +4726,7 @@ class GameScene extends Phaser.Scene {
     }
     t.highest = upto;
     this.save.gold += gold; this.save.essence += essence;
-    sfx.coin(); this.persist(); this.refreshHud(); this.showQuestPanel();
+    audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.showQuestPanel();
     this.toast(`탑 소탕 완료 · ${upto}층까지 골드 +${gold.toLocaleString()} · 정수 +${essence}`);
   }
   startBossRush(idx: number, startedAt?: number): void {
@@ -4776,7 +4776,7 @@ class GameScene extends Phaser.Scene {
     this.save.equippedActive = plan.equippedActive;
     this.save.equippedPassive = plan.equippedPassive;
     this.save.buildPreset = preset; this.classDetail = null;
-    sfx.quest(); this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
+    audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
     this.toast(`${BUILD_PRESETS[preset].name} 빌드 적용! (SP ${plan.spCost} 사용)`);
   }
   secondAdvance(): void {
@@ -4788,7 +4788,7 @@ class GameScene extends Phaser.Scene {
     this.save.gold -= SECOND_ADVANCE_GOLD;
     this.save.advanced2[this.save.classId] = true;
     const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
-    sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xc9a7ff);
+    audio.playSfx('class_advance'); this.sparkle(this.hero.x, this.hero.y - 70, 0xc9a7ff);
     this.heroJobStage = null;
     this.persist(); this.refreshHud(); this.refreshClassVisual(); this.showHeroPanel();
     this.toast(`2차 전직 완료! ${this.className()}`);
@@ -4810,7 +4810,7 @@ class GameScene extends Phaser.Scene {
     this.save.hp = Math.max(1, Math.round(after.maxHp * hpRatio));
     this.save.mp = Math.round(after.maxMp * mpRatio);
     this.heroJobStage = null;
-    sfx.quest(); this.persist(); this.refreshHud(); this.refreshClassVisual(); this.rebuildSkillButtons();
+    audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.refreshClassVisual(); this.rebuildSkillButtons();
     this.toast(`${this.className()}(으)로 전환!`);
     this.showHeroPanel();
   }
@@ -4846,7 +4846,7 @@ class GameScene extends Phaser.Scene {
       }
       list.push(id);
     }
-    sfx.coin(); this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
+    audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
   }
   toggleEquipSkill(id: string, passive: boolean): void {
     const list = passive ? this.save.equippedPassive : this.save.equippedActive;
@@ -4858,7 +4858,7 @@ class GameScene extends Phaser.Scene {
       if (list.length >= max) { this.toast(`최대 ${max}개까지 장착 가능`); return; }
       list.push(id);
     }
-    sfx.tone(620, 0.08, 'sine', 0.06);
+    audio.playSfx('ui_tap');
     this.persist(); this.refreshHud(); this.rebuildSkillButtons(); this.showHeroPanel();
   }
   advanceClass(): void {
@@ -4870,7 +4870,7 @@ class GameScene extends Phaser.Scene {
     this.save.advanced[this.save.classId] = true;
     const st = this.stats(); this.save.hp = st.maxHp; this.save.mp = st.maxMp;
     this.heroJobStage = null;
-    sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d);
+    audio.playSfx('class_advance'); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d);
     this.persist(); this.refreshHud(); this.refreshClassVisual();
     this.toast(`전직 완료! ${this.className()}`);
     this.showHeroPanel();
@@ -4904,7 +4904,7 @@ class GameScene extends Phaser.Scene {
       this.save.equippedActive = []; this.save.equippedPassive = [];
       const st = this.stats();
       this.save.hp = Math.min(this.save.hp, st.maxHp); this.save.mp = Math.min(this.save.mp, st.maxMp);
-      sfx.quest(); this.persist(); this.refreshHud(); this.rebuildSkillButtons();
+      audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.rebuildSkillButtons();
       this.heroTab = 'skill'; this.showHeroPanel();
       this.toast(`스킬 초기화 완료 · SP ${invested} 반환`);
     };
@@ -5324,7 +5324,7 @@ class GameScene extends Phaser.Scene {
           if (this.skillPoints().available < awn.spPerRank) { this.toast('SP가 부족하다'); return; }
           this.save.skillLevels[awn.id] = rank + 1;
           const st = this.stats(); this.save.hp = Math.min(st.maxHp, this.save.hp);
-          sfx.levelUp(); this.persist(); this.refreshHud(); this.showHeroPanel();
+          audio.playSfx('level_up'); this.persist(); this.refreshHud(); this.showHeroPanel();
           this.toast(`${awn.name} ${rank + 1}랭크!`);
         } else this.investSkill(id);
       };
@@ -5474,7 +5474,7 @@ class GameScene extends Phaser.Scene {
       if (this.skillPoints().available <= 0) { this.toast('교환할 SP가 없다'); return; }
       this.save.spExchanged = (this.save.spExchanged ?? 0) + 1;
       this.save.essence += 300;
-      sfx.coin(); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showHeroPanel();
+      audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showHeroPanel();
       this.toast('SP 1 → 룬 정수 +300');
     };
   }
@@ -5506,7 +5506,7 @@ class GameScene extends Phaser.Scene {
        <button class="bigBtn" id="autoEquipNo">취소</button></div>`, 'dialog');
     document.getElementById('autoEquipYes')!.onclick = () => {
       for (const c of changes) this.save.equipped[c.slot] = c.to.uid;
-      sfx.coin(); this.persist(); this.refreshHud(); this.showBagPanel();
+      audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.showBagPanel();
       this.toast(`자동 장착 완료 (${changes.length}개 교체)`);
     };
     document.getElementById('autoEquipNo')!.onclick = () => this.showBagPanel();
@@ -5519,7 +5519,7 @@ class GameScene extends Phaser.Scene {
       this.toast(`강화 비용 부족 (골드 ${cost.gold}, 정수 ${cost.essence})`); return;
     }
     this.save.gold -= cost.gold; this.save.essence -= cost.essence; inst.plus++;
-    sfx.levelUp(); this.persist(); this.refreshHud(); this.selectedItemUid = uid; this.showBagPanel(); this.showItemDetail(uid);
+    audio.playSfx('equip_enhance'); this.persist(); this.refreshHud(); this.selectedItemUid = uid; this.showBagPanel(); this.showItemDetail(uid);
     this.toast(`${ITEMS[inst.defId].name} +${inst.plus} 강화 성공!`);
   }
   refineItem(uid: string): void {
@@ -5533,7 +5533,7 @@ class GameScene extends Phaser.Scene {
     this.save.gold -= cost.gold; this.save.essence -= cost.essence;
     inst.opts = rollItemOptions(tier, this.rng);
     inst.refineCount = (inst.refineCount ?? 0) + 1;
-    sfx.levelUp(); this.persist(); this.refreshHud(); this.showBagPanel(); this.showItemDetail(uid);
+    audio.playSfx('equip_enhance'); this.persist(); this.refreshHud(); this.showBagPanel(); this.showItemDetail(uid);
     this.toast('옵션 재련 완료!');
   }
   // G1 popup: confirm overlay above the item popup (z 55 > popup 45)
@@ -5566,14 +5566,14 @@ class GameScene extends Phaser.Scene {
         this.save.items = this.save.items.filter(i => i.uid !== uid);
         if (this.selectedItemUid === uid) this.selectedItemUid = null;
         this.save.essence += yieldEssence;
-        sfx.coin(); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showBagPanel();
+        audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showBagPanel();
         this.toast(`분해 완료! 룬 정수 +${yieldEssence}`);
       });
   }
   equipItem(uid: string): void {
     const inst = this.itemByUid(uid); if (!inst) return;
     this.save.equipped[ITEMS[inst.defId].slot] = inst.uid;
-    sfx.coin(); this.persist(); this.refreshHud(); this.selectedItemUid = uid; this.showBagPanel(); this.showItemDetail(uid);
+    audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.selectedItemUid = uid; this.showBagPanel(); this.showItemDetail(uid);
     this.toast(`${ITEMS[inst.defId].name} 장착!`);
     // SC-003 → SC-004: equipping the tutorial weapon queues the final cutscene
     // (it starts once the bag modal closes, never overlapping it).
@@ -5748,7 +5748,7 @@ class GameScene extends Phaser.Scene {
       this.save.gold -= cur.fee; this.save.essence += cur.gain;
       this.save.items = this.save.items.filter(i => !ids.has(i.uid));
       if (this.selectedItemUid && ids.has(this.selectedItemUid)) this.selectedItemUid = null;
-      sfx.coin(); this.persist(); this.refreshHud();
+      audio.playSfx('item_pickup'); this.persist(); this.refreshHud();
       this.closeBagPopup();
       this.showBagPanel();
       this.toast(`잉여 ${cur.surplus.length}개 분해 · 정수 +${cur.gain} · 수수료 골드 -${cur.fee.toLocaleString()}`);
@@ -6004,7 +6004,7 @@ class GameScene extends Phaser.Scene {
       if (this.save.gold < c) { this.toast(`골드 ${c} 필요`); return; }
       this.save.gold -= c; cur.plus = (cur.plus ?? 0) + 1;
       cur.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, cur.plus).maxHp;
-      sfx.coin(); this.persist();
+      audio.playSfx('equip_enhance'); this.persist();
       this.hideItemSheet();
       this.showPartyPanel();
       this.toast(`${def.name} +${cur.plus} 강화!`);
@@ -6030,7 +6030,7 @@ class GameScene extends Phaser.Scene {
       const s = this.save.companions[def.id];
       s.recruited = true; s.deployed = true;
       s.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, s.plus ?? 0).maxHp;
-      sfx.levelUp(); this.persist(); this.refreshHud(); this.refreshFollowers();
+      audio.playSfx('level_up'); this.persist(); this.refreshHud(); this.refreshFollowers();
       this.hideItemSheet();
       this.showPartyPanel();
       this.toast(`${def.name} 영입! 파티에 합류했다`);
@@ -6180,7 +6180,7 @@ class GameScene extends Phaser.Scene {
     if (!isSim) this.applyServerCharacter(coop.character); // QA-016: sim rewards never touch the real save
     const myReward = this.online.account ? coop.rewards[this.online.account.accountId] : undefined;
     const log = coop.events.slice(-14).map(e => `${e.text}`).join('<br>');
-    sfx.levelUp();
+    audio.playSfx(coop.victory ? 'boss_victory' : 'battle_defeat');
     this.showModal(coop.victory ? '협동 던전 클리어!' : '협동 던전 실패', `
       <p>${coop.wavesCleared}/3 웨이브 클리어 · ${isSim ? '시뮬레이션 테스트 (보상 미반영)' : '서버 정산 완료'}</p>
       ${myReward ? `<div class="statGrid"><span>골드 <b>+${myReward.gold}</b></span><span>경험치 <b>+${myReward.exp}</b></span>
@@ -6316,7 +6316,7 @@ class GameScene extends Phaser.Scene {
     $('modal').classList.add('settings-modal');
     this.attachFooter(`<button type="button" class="btn danger" id="saveReset">처음부터 초기화</button>`);
     $('soundToggle').onclick = () => {
-      this.save.sound = !this.save.sound; sfx.enabled = this.save.sound;
+      this.save.sound = !this.save.sound; audio.setEnabled(this.save.sound);
       this.persist(); this.showSettingsPanel();
     };
     $('autoHuntToggle').onclick = () => { this.toggleAutoHunt(); this.showSettingsPanel(); };
@@ -6443,6 +6443,7 @@ class GameScene extends Phaser.Scene {
     this.tutorialDialogue = { scene, lines: [...script.lines], i: 0, choicesShown: false };
     this.dialogueOpen = true; this.moveTarget = null; this.questMove = false; this.interactWait = false;
     document.body.classList.add('dialogue-on', 'cutscene-on', 'ko-dialogue-on');
+    this.updateAudioScene();
     const portrait = document.getElementById('dlgPortrait');
     const pimg = document.getElementById('dlgPortraitImg') as HTMLImageElement | null;
     if (portrait && pimg) {
@@ -6458,7 +6459,7 @@ class GameScene extends Phaser.Scene {
     this.dlgShown = true; this.dialogueSuspended = false;
     ($('dlgNext') as HTMLButtonElement).onclick = () => {
       if (!this.tutorialDialogue) return;
-      sfx.tone(560, 0.07, 'sine', 0.05);
+      audio.playSfx('ui_tap');
       this.advanceTutorialDialogue();
     };
     const choices = $('dlgChoices'); choices.hidden = true; choices.innerHTML = '';
@@ -6503,7 +6504,7 @@ class GameScene extends Phaser.Scene {
       b.onclick = (e) => {
         e.stopPropagation();
         if (!this.tutorialDialogue || !this.tutorialDialogue.choicesShown) return;
-        sfx.tone(600, 0.08, 'sine', 0.06);
+        audio.playSfx('ui_tap');
         this.chooseTutorialOption(c.id);
       };
       row.appendChild(b);
@@ -6529,6 +6530,7 @@ class GameScene extends Phaser.Scene {
     this.closeTutorialDialogueUi();
     this.save.tutorialStage = stageAfterCutscene(scene, choice);
     this.persist();
+    this.updateAudioScene();
     this.cutsceneQueue.finish();
     this.tutorialGateUntil = Date.now() + 120;
     if (scene === 'sc001') this.toast(TUTORIAL_MOVE_GUIDE);
@@ -6689,13 +6691,14 @@ class GameScene extends Phaser.Scene {
     }
     this.persist(); this.refreshHud(); this.syncAutoHuntHud(); this.refreshFollowers();
     this.applyBattlePacing();
+    this.updateAudioScene();
     document.body.classList.remove('cutscene-on', 'ko-dialogue-on', 'dialogue-on');
     this.syncTutorialUi();
     this.toast('튜토리얼 완료! 이제 자유롭게 모험할 수 있어요');
   }
   skipTutorial(): void {
     if (!this.tutActive()) return;
-    sfx.tone(520, 0.08, 'sine', 0.06);
+    audio.playSfx('ui_tap');
     this.clearTutorialSpot(true);
     this.tutorialDialogue = null;
     this.closeTutorialDialogueUi();
@@ -6714,6 +6717,7 @@ class GameScene extends Phaser.Scene {
     }
     this.persist(); this.refreshHud(); this.refreshFollowers(); this.syncAutoHuntHud(); this.rebuildSkillButtons();
     this.applyBattlePacing();
+    this.updateAudioScene();
     document.body.classList.remove('cutscene-on', 'ko-dialogue-on', 'dialogue-on');
     this.syncTutorialUi();
     this.toast(paid ? '튜토리얼을 건너뛰었습니다 · 보상이 지급됐어요' : '튜토리얼을 건너뛰었습니다');
@@ -6733,7 +6737,7 @@ class GameScene extends Phaser.Scene {
     this.dlgShow = show; this.dlgShown = false; this.dialogueSuspended = false;
     ($('dlgNext') as HTMLButtonElement).onclick = () => {
       if (!this.dialogueOpen) return; // Stage 5 HOLD: 완료된 대화의 재클릭으로 onDone(퀘스트 진행·보상)이 중복 실행되지 않게
-      sfx.tone(560, 0.07, 'sine', 0.05);
+      audio.playSfx('ui_tap');
       i++;
       if (i >= lines.length) {
         $('dialogue').style.display = 'none'; this.dialogueOpen = false;
@@ -6783,7 +6787,7 @@ class GameScene extends Phaser.Scene {
     if (t && t.style.display === 'block') this.anchorToast(t);
   }
   interact(poi: Poi): void {
-    sfx.ensure();
+    audio.unlock();
     if (poi.kind === 'npc' && (!poi.id || poi.id === 'ria')) {
       if (this.save.quest === 'talk') {
         this.dialogue([
@@ -6791,7 +6795,7 @@ class GameScene extends Phaser.Scene {
           ['리아', '먼저 초원 몬스터 3마리를 처치해줘. 화면을 눌러 이동하고, 몬스터에게 다가가면 전투가 시작돼.'],
           ['리아', '그다음 유적의 등대 수호자를 물리치고, 룬 등대에 불을 켜줘!'],
         ], () => {
-          this.save.quest = 'hunt'; sfx.quest(); this.persist(); this.refreshHud();
+          this.save.quest = 'hunt'; audio.playSfx('item_pickup'); this.persist(); this.refreshHud();
           this.toast(`퀘스트: 초원 몬스터 처치 0/${HUNT_GOAL}`);
         });
       } else if (this.save.quest === 'done') {
@@ -6835,7 +6839,7 @@ class GameScene extends Phaser.Scene {
       const st = this.stats(); this.save.hp = Math.min(st.maxHp, this.save.hp + st.maxHp * 0.35);
       poi.alive = false; poi.sprite.setAlpha(0.45); poi.label.setText('발견한 흔적');
       poi.respawnAt = this.time.now + 30000;
-      sfx.quest(); this.sparkle(poi.x, poi.y - 70, 0x7ae8ff);
+      audio.playSfx('item_pickup'); this.sparkle(poi.x, poi.y - 70, 0x7ae8ff);
       this.persist(); this.refreshHud();
       this.showModal('탐험 이벤트 발견!', `<p class="rewardNotes">${first ? '숨겨진 룬의 흔적을 발견했다.' : '룬의 흔적이 다시 빛난다.'}</p><div class="rewardGrid"><div>골드<b>+${gold}</b></div><div>룬 정수<b>+${essence}</b></div><div>체력<b>+35%</b></div></div><div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog');
     } else if (poi.kind === 'gather' && poi.alive) {
@@ -6846,7 +6850,7 @@ class GameScene extends Phaser.Scene {
       this.addCounter('gathered'); this.addCounter('dailyGathered'); this.addCounter(`explore_${region.id}`);
       poi.alive = false; poi.sprite.setAlpha(0.35); poi.label.setText('채집 완료');
       poi.respawnAt = this.time.now + 20000;
-      sfx.coin(); this.sparkle(poi.x, poi.y - 45, 0x8dff9a);
+      audio.playSfx('item_pickup'); this.sparkle(poi.x, poi.y - 45, 0x8dff9a);
       this.persist(); this.refreshHud();
       this.toast(`채집 완료! 골드 +${gold}, 정수 +${essence}`);
     } else if (poi.kind === 'chest' && poi.alive) {
@@ -6862,11 +6866,11 @@ class GameScene extends Phaser.Scene {
       const itemId = chestId === 'meadow' ? 'armor1' : pool[Math.floor(this.rng() * pool.length)];
       this.save.gold += gold;
       this.save.items.push(makeItem(itemId, this.rng));
-      sfx.coin(); this.persist(); this.refreshHud();
+      audio.playSfx('item_pickup'); this.persist(); this.refreshHud();
       this.showModal('보물상자', `<div class="rewardGrid"><div>골드<b>+${gold}</b></div><div>장비<b>${ITEMS[itemId].grade}</b></div><div>획득<b>1개</b></div></div><p class="rewardNotes"><b>${ITEMS[itemId].name}</b> [${ITEMS[itemId].grade}] 획득!<br>가방에서 비교·장착할 수 있다.</p><div class="row"><button class="bigBtn" onclick="document.getElementById('modalClose').click()">확인</button></div>`, 'dialog');
     } else if (poi.kind === 'statue') {
       const s = this.stats(); this.save.hp = s.maxHp; this.save.mp = s.maxMp;
-      sfx.heal(); this.persist(); this.refreshHud();
+      audio.playSfx('heal'); this.persist(); this.refreshHud();
       this.toast('여신상의 축복으로 체력·마나 회복!');
       this.sparkle(this.hero.x, this.hero.y - 50, 0xffe9b0);
     } else if (poi.kind === 'lighthouse') {
@@ -6874,7 +6878,7 @@ class GameScene extends Phaser.Scene {
         this.save.quest = 'done'; this.save.lighthouseLit = true;
         const lv = gainExp(this.save.level, this.save.exp, LIGHTHOUSE_EXP);
         this.save.level = lv.level; this.save.exp = lv.exp;
-        sfx.levelUp(); this.persist(); this.refreshHud();
+        audio.playSfx('level_up'); this.persist(); this.refreshHud();
         this.fog.clear(); this.fog.fill(0x0d1f2b, 0.1);
         this.sparkle(845, 420, 0x7ae8ff); this.sparkle(845, 520, 0xffe9b0);
         this.cameras.main.flash(600, 255, 240, 190);
@@ -6960,6 +6964,9 @@ class GameScene extends Phaser.Scene {
     if (battleAffixes.length) def = applyAffixes(def, battleAffixes);
     this.heroDotStacks = 0; this.heroDefBreak = 0; this.heroDefBreakTurns = 0;
     this.inBattle = true; this.battlePoi = poi; this.battleId++;
+    this.battleIsBoss = !!def.boss;
+    this.battleBgmHold = null;
+    this.updateAudioScene();
     this.applyBattlePacing(); this.syncBattleSpeedHud();
     { const t = document.getElementById('toast'); if (t) t.style.display = 'none'; window.clearTimeout(this.toastTimer); } // F-08 no stale arrival toast in battle
     document.body.classList.add('battle');
@@ -7003,7 +7010,7 @@ class GameScene extends Phaser.Scene {
       : window.innerWidth <= 340 ? 0.78 : window.innerWidth <= 370 ? 0.86 : 0.98;
     this.cameras.main.zoomTo(battleZoom, 450);
     this.cameras.main.setFollowOffset(0, landscape ? 30 : -18);
-    sfx.skill();
+    if (def.boss) audio.playSfx('boss_appear');
     if (!def.boss) this.toast(ctx.label ? `${ctx.label} · ${def.name}` : this.dungeonEndless && wave ? `무한 심연 ${floor}층 · ${def.name}` : wave ? wave.label : `${poi.elite ? '정예 ' : ''}${def.name} 무리와 전투!`);
     const n = ctx.count ?? wave?.count ?? poi.count ?? 1;
     this.foes = [];
@@ -7412,7 +7419,7 @@ class GameScene extends Phaser.Scene {
   }
   queueSkill(id: string): void {
     if (!this.inBattle) return;
-    sfx.ensure();
+    audio.unlock();
     if (this.save.tutorialStage === 'sc002_skill' && id !== 'basic' && this.tutorialSpot?.kind === 'dom') {
       this.tutorialSkillUsed = true;
       this.clearTutorialSpot(); // spotlight on .skillBtn cleared once the skill is queued
@@ -7423,7 +7430,7 @@ class GameScene extends Phaser.Scene {
       if (this.save.mp < sk.mp) { this.toast('마나가 부족하다'); return; }
     }
     this.queuedSkill = id;
-    sfx.tone(700, 0.08, 'sine', 0.06);
+    audio.playSfx('ui_tap');
     this.refreshBattleUi();
   }
   damageNumber(x: number, y: number, text: string, color = '#ffffff', big = false): void {
@@ -7537,7 +7544,7 @@ class GameScene extends Phaser.Scene {
       this.heroAnim('cast');
       this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown;
       this.heroShield += Math.round(s.maxHp * sk.shield * (1 + 0.18 * ((this.save.skillLevels[sk.id] ?? 1) - 1)));
-      sfx.skill(); this.sparkle(homeX, homeY - 60, 0x7ac7ff);
+      audio.playSfx('guard_block'); this.sparkle(homeX, homeY - 60, 0x7ac7ff);
       this.damageNumber(homeX, homeY - 110, `보호막 +${this.heroShield}`, '#7ac7ff', true);
       await this.tweenP({ targets: this.heroSprite, y: -8, duration: 170, yoyo: true }); this.heroSprite.y = 0;
     } else if (sk?.heal) {
@@ -7545,7 +7552,7 @@ class GameScene extends Phaser.Scene {
       this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown;
       const amount = Math.round(s.maxHp * sk.heal);
       this.save.hp = Math.min(s.maxHp, this.save.hp + amount);
-      sfx.heal(); this.sparkle(homeX, homeY - 60, 0x8dff9a);
+      audio.playSfx('heal'); this.sparkle(homeX, homeY - 60, 0x8dff9a);
       this.damageNumber(homeX, homeY - 110, `+${amount}`, '#8dff9a', true);
       await this.tweenP({ targets: this.heroSprite, y: -8, duration: 170, yoyo: true }); this.heroSprite.y = 0;
     } else {
@@ -7570,10 +7577,12 @@ class GameScene extends Phaser.Scene {
         await this.tweenP({ targets: this.hero, x: homeX + (tx - homeX) * 0.55, y: homeY + (ty - homeY) * 0.55, duration: 170, ease: 'Quad.easeOut' });
       }
       if (id !== this.battleId) return;
-      if (sk) { this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown; sfx.skill(); } else sfx.hit();
+      if (sk) { this.save.mp -= sk.mp; this.cooldowns[sk.id] = sk.cooldown; }
+      audio.playSfx(this.heroAttackSfx());
       for (const foe of targets) {
         const mult = sk ? awakenedSkillMult(sk.mult, this.save.skillLevels[sk.id] ?? 1, !!this.save.advanced[this.save.classId] && SKILLS.filter(x => x.classId === this.save.classId)[3]?.id === sk.id, !!this.save.advanced2[this.save.classId] && SKILLS.filter(x => x.classId === this.save.classId)[3]?.id === sk.id) : 1;
         if (!sk && foe.def.archetype === 'assassin' && this.rng() < 0.25) {
+          audio.playSfx('evade_dodge');
           this.damageNumber(foe.sprite.x, foe.sprite.y - 105, '회피!', '#7ae8ff', true);
           continue;
         }
@@ -7583,7 +7592,7 @@ class GameScene extends Phaser.Scene {
         this.damageFoe(foe, hit.damage, s.maxHp, true);
         this.slashFx(foe.sprite.x, foe.sprite.y - 45, sk?.aoe ? 0x7ae8ff : 0xffe9b0, hit.crit || !!sk?.aoe);
         this.damageNumber(foe.sprite.x, foe.sprite.y - 105, String(hit.damage), hit.crit ? '#ffd93d' : '#ffffff', hit.crit);
-        if (hit.crit) { sfx.crit(); this.hitStop(85); }
+        if (hit.crit) { audio.playSfx('critical_hit'); this.hitStop(85); }
         else if (sk) this.hitStop(40);
         if (foe.hp > 0) this.playChar(foe.sprite, 'hit', false);
         this.tweens.add({ targets: foe.sprite, x: foe.homeX + (foe.homeX > homeX ? 14 : -14), duration: 70, yoyo: true });
@@ -7733,7 +7742,7 @@ class GameScene extends Phaser.Scene {
         const amount = Math.round(s.maxHp * 0.28);
         wounded[0].heal(amount);
         this.playChar(ally.sprite, 'cast', false);
-        sfx.heal(); this.sparkle(wounded[0].x, wounded[0].y - 55, 0x8dff9a);
+        audio.playSfx('heal'); this.sparkle(wounded[0].x, wounded[0].y - 55, 0x8dff9a);
         this.damageNumber(wounded[0].x, wounded[0].y - 105, `+${amount}`, '#8dff9a', true);
         await this.tweenP({ targets: ally.sprite, y: ally.homeY - 12, duration: 150, yoyo: true });
         if (!ally.dead) this.playChar(ally.sprite, 'idle', false);
@@ -7745,7 +7754,7 @@ class GameScene extends Phaser.Scene {
     if (ally.role === 'support' && ally.acts % (this.save.companionMode === 'support' ? 2 : 3) === 1) {
       this.partyAtkBuff = Math.min(0.3, this.partyAtkBuff + 0.1);
       this.playChar(ally.sprite, 'cast', false);
-      sfx.skill(); this.sparkle(this.hero.x, this.hero.y - 60, 0xffd97a);
+      audio.playSfx('magic_attack'); this.sparkle(this.hero.x, this.hero.y - 60, 0xffd97a);
       this.damageNumber(this.hero.x, this.hero.y - 110, '공격 강화!', '#ffd97a', true);
       await this.tweenP({ targets: ally.sprite, y: ally.homeY - 12, duration: 150, yoyo: true });
       this.acting = false; this.refreshBattleUi();
@@ -7761,7 +7770,7 @@ class GameScene extends Phaser.Scene {
       await this.tweenP({ targets: ally.sprite, x: ally.homeX + (tx - ally.homeX) * 0.5, y: ally.homeY + (ty - ally.homeY) * 0.5, duration: 160, ease: 'Quad.easeOut' });
     }
     if (id !== this.battleId) return;
-    sfx.hit();
+    audio.playSfx(ally.id === 'kai' ? 'bow_attack' : ally.id === 'ria' ? 'magic_attack' : 'sword_slash');
     for (const foe of targets) {
       const mult = ally.role === 'dps' ? (aoe ? 1.25 : 1.7) : ally.role === 'healer' ? 0.9 : 1.0;
       const hit = calcDamage(ally.atk * (1 + this.partyAtkBuff), foe.def.def, mult, 0.1, 1.7, this.rng);
@@ -7840,7 +7849,7 @@ class GameScene extends Phaser.Scene {
       this.damageNumber(hx, hy - 115, '회피!', '#7ae8ff', true);
       if (targetAlly) this.playChar(targetAlly.sprite, 'dodge', false);
       else { this.heroAnimState = ''; this.heroAnim('dodge'); }
-      sfx.tone(880, 0.12, 'sine', 0.06, 240);
+      audio.playSfx('evade_dodge');
       await this.tweenP({ targets: foe.sprite, x: foe.homeX, y: foe.homeY, duration: 210, ease: 'Quad.easeInOut' });
       if (!foe.dead) this.playChar(foe.sprite, 'idle', false);
       if (targetAlly && !targetAlly.dead) this.playChar(targetAlly.sprite, 'idle', false);
@@ -7859,7 +7868,7 @@ class GameScene extends Phaser.Scene {
     if (foe.affixes?.includes('vampiric')) {
       foe.hp = Math.min(foe.maxHp, foe.hp + Math.round(hit.damage * 0.3));
     }
-    sfx.hurt(); this.slashFx(hx, hy - 50, 0xff9a7a);
+    audio.playSfx('player_hurt'); this.slashFx(hx, hy - 50, 0xff9a7a);
     if (targetAlly) {
       targetAlly.hp -= hit.damage;
       this.damageNumber(hx, hy - 115, String(hit.damage), '#ff8a7a', hit.crit || bigAttack);
@@ -7876,7 +7885,7 @@ class GameScene extends Phaser.Scene {
       if (this.heroShield > 0) {
         const absorbed = Math.min(this.heroShield, dmg);
         this.heroShield -= absorbed; dmg -= absorbed;
-        if (absorbed > 0) this.damageNumber(hx, hy - 140, `보호막 -${absorbed}`, '#7ac7ff');
+        if (absorbed > 0) { audio.playSfx('guard_block'); this.damageNumber(hx, hy - 140, `보호막 -${absorbed}`, '#7ac7ff'); }
       }
       this.save.hp -= dmg;
       this.damageNumber(hx, hy - 115, String(dmg), '#ff8a7a', hit.crit || bigAttack);
@@ -7914,7 +7923,7 @@ class GameScene extends Phaser.Scene {
     for (const img of this.fadedDecor) if (img.active) img.setAlpha(1);
     this.fadedDecor = [];
     this.heroBar?.clear();
-    this.foes = []; this.inBattle = false; this.acting = false;
+    this.foes = []; this.inBattle = false; this.acting = false; this.battleIsBoss = false;
     this.refreshFollowers(); // QA-034: field sprites rebuilt once from saved party
     this.pet.setVisible(this.petVisible());
     document.body.classList.remove('in-battle');
@@ -7978,12 +7987,12 @@ class GameScene extends Phaser.Scene {
     if (this.save.quest === 'hunt' && poi.kind === 'monster' && regionId === 'meadow') {
       this.save.hunt += defs.length;
       if (this.save.hunt >= HUNT_GOAL) {
-        this.save.quest = 'boss'; sfx.quest();
+        this.save.quest = 'boss'; audio.playSfx('item_pickup');
         itemText += '<br><b>퀘스트 완료!</b> 유적의 등대 수호자를 처치하자.';
       }
     }
     if (poi.kind === 'boss' && regionId === 'meadow' && this.save.quest === 'boss') {
-      this.save.quest = 'light'; sfx.quest();
+      this.save.quest = 'light'; audio.playSfx('item_pickup');
       itemText += '<br><b>수호자 격파!</b> 룬 등대에 불을 켜자.';
     }
     if (poi.kind === 'boss' && regionId !== 'meadow' && waveIndex < 0 && ctx.kind === 'field') {
@@ -7991,7 +8000,7 @@ class GameScene extends Phaser.Scene {
       this.save.clearedBosses[regionId] = true;
       if (this.save.bossFails) delete this.save.bossFails[regionId];
       const next = REGIONS[REGIONS.findIndex(r => r.id === regionId) + 1];
-      sfx.quest();
+      audio.playSfx('item_pickup');
       itemText += firstClear
         ? `<br><b>${regionById(regionId).name} 보스 격파!</b>${next ? ` ${next.name} 포털이 열렸다.` : ' 아우렐리아에 새벽이 돌아왔다!'}`
         : '<br>지역 보스를 다시 물리쳤다.';
@@ -8048,7 +8057,12 @@ class GameScene extends Phaser.Scene {
       }
     }
     if (lv.overflowGold > 0) itemText += `<br>MAX 레벨 초과 경험치 → 골드 +${lv.overflowGold.toLocaleString()}`;
+    const bossWin = poi.kind === 'boss' || waveIndex === DUNGEON_WAVES.length - 1 || defs.some(d => d.boss);
+    // Keep battle BGM through a short exit grace so back-to-back auto-hunt fights
+    // do not restart the same track; boss victories hold the boss track briefly.
+    this.battleBgmHold = { scene: this.battleIsBoss ? 'boss' : 'battle', until: Date.now() + 2500 };
     this.endBattleCleanup();
+    this.updateAudioScene();
     this.persist(); this.refreshHud();
     // 도감 첫 등재 토스트는 그 몬스터의 첫 처치 때만 1회(이후 재처치는 조용히 누적).
     for (const id of codexNew) { const n = codexRegisterNotice(this.save.counters, id); if (n) this.toast(n.text); }
@@ -8057,7 +8071,9 @@ class GameScene extends Phaser.Scene {
     this.burst(this.hero.x, this.hero.y - 70, 0xffd93d, 26, 170, 700);
     this.burst(this.hero.x, this.hero.y - 70, 0x7ae8ff, 18, 140, 700);
     { const bid = this.battleId; window.setTimeout(() => { if (!this.inBattle && bid === this.battleId) { this.heroAnimState = ''; this.heroAnim('idle'); } }, scaleBattleMs(1400, this.effectiveBattleSpeed())); }
-    sfx.coin(); if (leveled) { sfx.levelUp(); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d); }
+    audio.playSfx('item_pickup');
+    if (bossWin) audio.playSfx('boss_victory');
+    if (leveled) { audio.playSfx('level_up'); this.sparkle(this.hero.x, this.hero.y - 70, 0xffd93d); }
     const rewardText = `경험치 +${drop.exp} · 골드 +${drop.gold}${itemText}${leveled ? `<br><b>레벨 업! Lv.${this.save.level}</b> 체력·마나 회복` : ''}`;
     const rewardHtml = `<div class="rewardGrid"><div>경험치<b>+${drop.exp}</b></div><div>골드<b>+${drop.gold}</b></div><div>룬 정수<b>+${essenceGain}</b></div></div>`
       + (itemText.replace(`<br>룬 정수 +${essenceGain}`, '') || leveled
@@ -8137,7 +8153,7 @@ class GameScene extends Phaser.Scene {
       const guaranteed = REGION_DROPS.dungeon.boss[Math.floor(this.rng() * REGION_DROPS.dungeon.boss.length)];
       this.save.items.push(makeItem(guaranteed, this.rng));
       this.dungeonWave = -1;
-      this.persist(); this.refreshHud(); sfx.levelUp();
+      this.persist(); this.refreshHud(); audio.playSfx('level_up');
       this.scheduleResult(650, () => this.showModal('룬 심연 던전 클리어!',
         `${rewardHtml}<p class="rewardNotes"><b>5층 최종 보상</b> 골드 +${reward.gold} · 경험치 +${reward.exp} · 룬 정수 +${reward.essence}<br>
          확정 장비: <b>${ITEMS[guaranteed].name}</b> [${ITEMS[guaranteed].grade}]<br>누적 클리어 ${this.save.dungeonClears}회 · 최고 ${this.save.dungeonBestFloor}층<br>상위 난이도와 무한 심연이 열렸다. 재도전은 퀘스트 화면에서 선택.</p>
@@ -8195,7 +8211,10 @@ class GameScene extends Phaser.Scene {
     const poi = this.battlePoi!;
     const wasDungeon = this.dungeonWave >= 0; this.dungeonWave = -1; this.battleCtx = { kind: 'field' };
     poi.cooldownUntil = this.time.now + 6000;
+    this.battleBgmHold = null;
     this.endBattleCleanup();
+    this.updateAudioScene();
+    audio.playSfx('battle_defeat');
     const s = this.stats();
     const revived = reviveStats(s.maxHp, s.maxMp); this.save.hp = revived.hp; this.save.mp = revived.mp; // 부활 시 HP/MP 전량 회복
     const lost = deathGoldLoss(this.save.gold, this.save.level);
@@ -8222,7 +8241,8 @@ class GameScene extends Phaser.Scene {
     if (this.rng() < 0.75) {
       this.battlePoi!.cooldownUntil = this.time.now + 6000;
       this.dungeonWave = -1; this.battleCtx = { kind: 'field' };
-      this.endBattleCleanup(); this.toast('무사히 도망쳤다');
+      this.battleBgmHold = null;
+      this.endBattleCleanup(); this.updateAudioScene(); this.toast('무사히 도망쳤다');
     } else {
       this.toast('도망에 실패했다!');
       this.heroGauge = 0;
@@ -8386,6 +8406,7 @@ class GameScene extends Phaser.Scene {
   }
   update(time: number, deltaMs: number): void {
     if (document.body.classList.contains('title-on')) return; // B-05
+    this.updateAudioScene();
     if (this.tutActive() || this.tutorialDialogue || this.tutorialSpot) { this.tutorialTick(); this.updateTutorialSpot(); }
     const dt = Math.min(0.05, deltaMs / 1000);
     if (this.hero) {
