@@ -174,3 +174,17 @@ html,body{touch-action:auto;overscroll-behavior:none}
 /* V15: lightly highlight the automatic three-second choice. */
 .upgrade .choice.autoChoice{border-color:#f3cf82;background:linear-gradient(125deg,#344650,#293e4b);box-shadow:inset 0 0 0 1px #f3cf8233}
 #upgradeCountdown{color:#f1ce86;font-weight:800;min-height:1.5em;overflow-wrap:anywhere}
+
+/* V16: jewel-like, circular skill controls; cooldown ring fills clockwise. */
+.actions .skill{border-radius:50%;padding:5% 3%;gap:0;overflow:hidden;border:2px solid var(--skill-glow);background:radial-gradient(ellipse at 50% 26%,var(--skill-top),#101a27 75%);box-shadow:0 4px 11px #0009,0 0 9px var(--skill-halo),inset 0 0 0 3px #101923b0,inset 0 -4px 7px #0006;}
+.actions .skill.spin{--skill-glow:#ffdc8b;--skill-top:#795721;--skill-halo:#ffbf4755}
+.actions .skill.wave{--skill-glow:#94f7ed;--skill-top:#235f68;--skill-halo:#24e6dc55}
+.actions .skill.thunder{--skill-glow:#d9b9ff;--skill-top:#58358b;--skill-halo:#b065ff55}
+.actions .skill.dash{--skill-glow:#a5ddff;--skill-top:#26547f;--skill-halo:#4abaff55}
+.actions .skill .skillArt{width:56%;height:48%;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 0 5px var(--skill-halo));pointer-events:none}
+.actions .skill b{font-size:calc(var(--skill-size)*.145);font-weight:900;line-height:1.12;white-space:nowrap;text-shadow:0 1px 3px #000;position:relative;z-index:1;}
+.actions .skill small{font-size:calc(var(--skill-size)*.135);font-weight:800;line-height:1.15;color:var(--skill-glow);position:relative;z-index:1}
+.actions .skill.cooldown{border-color:#83929c;background-blend-mode:multiply;box-shadow:0 3px 9px #0008,inset 0 0 0 3px #101923b0}
+.actions .skill.cooldown .skillArt{opacity:.48}
+.actions .skill.cooldown small{font-size:calc(var(--skill-size)*.16);color:#fff}
+.actions .skill .cdMeter{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;transform:none;opacity:1;mask:radial-gradient(farthest-side,transparent 89%,#000 91%);-webkit-mask:radial-gradient(farthest-side,transparent 89%,#000 91%);background:conic-gradient(var(--skill-glow) 360deg,#09101999 0deg)}

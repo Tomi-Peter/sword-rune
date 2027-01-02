@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141c22">
 <title>Rune Rush — 검과 룬</title>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <main id="game" aria-label="검과 룬 룬 러시">
@@ -34,10 +34,10 @@
 <div id="controls" class="hidden">
   <div id="joystick" aria-label="이동 조이스틱"><div id="stick"><i></i></div><span>이동</span></div>
   <div class="actions">
-  <button class="skill spin" id="spinBtn" aria-label="회전 검기"><span class="glyph">◉</span><b>회전 검기</b><small id="spinCd">준비</small><i class="cdMeter"></i></button>
-  <button class="skill wave" id="waveBtn" aria-label="검기 파동"><span class="glyph">≋</span><b>검기 파동</b><small id="waveCd">준비</small><i class="cdMeter"></i></button>
-  <button class="skill thunder" id="thunderBtn" aria-label="천뢰 낙검"><span class="glyph">ϟ</span><b>천뢰 낙검</b><small id="thunderCd">준비</small><i class="cdMeter"></i></button>
-  <button class="skill dash" id="dashBtn" aria-label="경공"><span class="glyph">⇥</span><b>경공</b><small id="dashCd">준비</small><i class="cdMeter"></i></button>
+  <button class="skill spin" id="spinBtn" aria-label="회전 검기"><img class="skillArt" src="art/skill-spin.webp" alt="" draggable="false"><b>회전 검기</b><small id="spinCd">준비</small><i class="cdMeter"></i></button>
+  <button class="skill wave" id="waveBtn" aria-label="검기 파동"><img class="skillArt" src="art/skill-wave.webp" alt="" draggable="false"><b>검기 파동</b><small id="waveCd">준비</small><i class="cdMeter"></i></button>
+  <button class="skill thunder" id="thunderBtn" aria-label="천뢰 낙검"><img class="skillArt" src="art/skill-thunder.webp" alt="" draggable="false"><b>천뢰 낙검</b><small id="thunderCd">준비</small><i class="cdMeter"></i></button>
+  <button class="skill dash" id="dashBtn" aria-label="경공"><img class="skillArt" src="art/skill-dash.webp" alt="" draggable="false"><b>경공</b><small id="dashCd">준비</small><i class="cdMeter"></i></button>
 </div>
 </div>
 <footer id="hint" class="hidden"><span class="mobileHint">바닥 터치 · 조이스틱 이동</span><span class="desktopHint">WASD / 터치 · 1 회전 · 2 파동 · 3 천뢰 · Space 경공</span></footer>
@@ -53,6 +53,6 @@
 <section id="pauseScreen" class="overlay hidden"><div class="modal pauseModal"><h2>일시정지</h2><p>쉬었다가 계속 싸워도 됩니다.</p><button id="resumeBtn" class="primary">계속 싸우기</button><button id="quitBtn" class="secondary">새 게임</button></div></section>
 <section id="endScreen" class="overlay hidden"><div class="modal end"><div id="endBadge" class="eyebrow">RUN COMPLETE</div><h2 id="endTitle">전투 종료</h2><p id="endSubtitle"></p><div id="endStats" class="stats"></div><div id="endBuild" class="endBuild"></div><button id="restartBtn" class="primary">다시 도전</button><button id="homeBtn" class="secondary">타이틀로</button></div></section>
 </main>
-<script src="game.js?v=15"></script>
+<script src="game.js?v=16"></script>
 </body>
 </html>
