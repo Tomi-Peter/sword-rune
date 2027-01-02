@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "note": "Stage 9.5 approved audio only — OGG(Opus) primary, MP3 fallback. WAV masters, demo HTML and the merged sfx_guard_evade candidate are intentionally excluded.",
+  "formatPreference": [
+    "ogg",
+    "mp3"
+  ],
+  "sources": {
+    "v1": {
+      "branch": "audio/review-v1",
+      "sha": "f2e313f86e880c57b85990347e9450805ecfdfc5",
+      "prefix": "assets/audio-review"
+    },
+    "v2p1": {
+      "branch": "audio/review-v2-p1-sfx",
+      "sha": "bb0d61e209f3b8f183ac69b457803881b8cd9018",
+      "prefix": "assets/audio-review-p1"
+    }
+  },
+  "excluded": [
+    "*.wav",
+    "*_demo.html",
+    "sfx_guard_evade.*"
+  ],
+  "bgm": [
+    {
+      "id": "01_title_dawn_lighthouse",
+      "scene": "title",
+      "title": "타이틀 — 새벽의 등대",
+      "durationSec": 73.85,
+      "loop": true,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "bgm/01_title_dawn_lighthouse.ogg",
+          "bytes": 891581,
+          "sha256": "1ad944d5f9485be9b7d9e477903450fb6710a1d6d3d749b4780e8569ab67acce"
+        },
+        "mp3": {
+          "path": "bgm/01_title_dawn_lighthouse.mp3",
+          "bytes": 1182449,
+          "sha256": "7a37a52234b2fd984f6dc277ff2f5f3fadb4d916b0a142e5c4e686c75093b784"
+        }
+      }
+    },
+    {
+      "id": "02_dawn_meadow_village",
+      "scene": "village",
+      "title": "새벽 초원·마을",
+      "durationSec": 70.0,
+      "loop": true,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "bgm/02_dawn_meadow_village.ogg",
+          "bytes": 879968,
+          "sha256": "a335f86178a42c6ecf0c4be298c14a7e1b433e10f1ccbd0de40e61be3b52d52a"
+        },
+        "mp3": {
+          "path": "bgm/02_dawn_meadow_village.mp3",
+          "bytes": 1121009,
+          "sha256": "edac97bd2a3abbd4ee76c21249b90dbf1944393cfcafaf23e6cd42c73a25ed09"
+        }
+      }
+    },
+    {
+      "id": "03_field_exploration",
+      "scene": "field",
+      "title": "필드 탐험",
+      "durationSec": 68.57,
+      "loop": true,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "bgm/03_field_exploration.ogg",
+          "bytes": 923928,
+          "sha256": "b509b5be0ca216550b9c80743a9f47fddf6b480a4bf96ac5125f16d683f33d52"
+        },
+        "mp3": {
+          "path": "bgm/03_field_exploration.mp3",
+          "bytes": 1098021,
+          "sha256": "d5a395c65f0b7f4856c7239b13318e9b5f7d9d7499ce2422e94fbbe42e2ba67d"
+        }
+      }
+    },
+    {
+      "id": "04_battle_normal",
+      "scene": "battle",
+      "title": "일반 전투",
+      "durationSec": 65.45,
+      "loop": true,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "bgm/04_battle_normal.ogg",
+          "bytes": 884591,
+          "sha256": "bfe6b02541a048998c5d48e596dc71149cbba036aaad7b72060dce74367ce071"
+        },
+        "mp3": {
+          "path": "bgm/04_battle_normal.mp3",
+          "bytes": 1048284,
+          "sha256": "9615ce584e958ec3529d5f7f7acc0bab332eca6de79fb98c72f6600043416cbd"
+        }
+      }
+    },
+    {
+      "id": "05_battle_boss",
+      "scene": "boss",
+      "title": "보스 전투",
+      "durationSec": 69.57,
+      "loop": true,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "bgm/05_battle_boss.ogg",
+          "bytes": 813180,
+          "sha256": "5f61d05df348161af87ab05b1b102827522a08906e435e6f6b5291211417fa67"
+        },
+        "mp3": {
+          "path": "bgm/05_battle_boss.mp3",
+          "bytes": 1114322,
+          "sha256": "a2a5cd0eb14706b048ab5bd55118e74de61de4fadf39cb8e38e7682e700fbcdd"
+        }
+      }
+    },
+    {
+      "id": "06_story_cutscene",
+      "scene": "cutscene",
+      "title": "스토리 컷씬",
+      "durationSec": 70.59,
+      "loop": true,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "bgm/06_story_cutscene.ogg",
+          "bytes": 896065,
+          "sha256": "b2a3f65248ca8953116928b44114030f8aaf46cb050a6718996a5386350ad627"
+        },
+        "mp3": {
+          "path": "bgm/06_story_cutscene.mp3",
+          "bytes": 1130622,
+          "sha256": "10c5cc14b04fb1c23d187292bef6904a8f13cd6fb56f6c16c6f213c87ac2f921"
+        }
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "id": "sword_slash",
+      "stem": "sfx_sword_slash",
+      "title": "검 베기",
+      "durationSec": 0.55,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_sword_slash.ogg",
+          "bytes": 3438,
+          "sha256": "9223780e421b78996b39e10dc426b5acfe16a31ac54a37c81534fd735f45ab23"
+        },
+        "mp3": {
+          "path": "sfx/sfx_sword_slash.mp3",
+          "bytes": 7567,
+          "sha256": "8e00cf01a12ddfefc819c8cc11851d6114d6c58e05e720cd4824a1039001c752"
+        }
+      }
+    },
+    {
+      "id": "critical_hit",
+      "stem": "sfx_critical_hit",
+      "title": "치명타",
+      "durationSec": 0.95,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_critical_hit.ogg",
+          "bytes": 8820,
+          "sha256": "3b247d9b59a6ea3e3dd54603fbca44a2b2c9fc7deadf2307ac49d8ce578e96d7"
+        },
+        "mp3": {
+          "path": "sfx/sfx_critical_hit.mp3",
+          "bytes": 12269,
+          "sha256": "2e9b5592b0803fdb8ca07462002bed285d6c43a7c056e6c0a411ca8f57c7230b"
+        }
+      }
+    },
+    {
+      "id": "player_hurt",
+      "stem": "sfx_player_hurt",
+      "title": "피격",
+      "durationSec": 0.45,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_player_hurt.ogg",
+          "bytes": 3118,
+          "sha256": "9f851f74caf6887955709795593a18dc5f001b706f2d1057d620ad709da97681"
+        },
+        "mp3": {
+          "path": "sfx/sfx_player_hurt.mp3",
+          "bytes": 6313,
+          "sha256": "8fbb4d1fded7d64b445330c6991657a1c7c6ab9d1a8b968d6b517c7a319627ac"
+        }
+      }
+    },
+    {
+      "id": "magic_attack",
+      "stem": "sfx_magic_attack",
+      "title": "마법 공격",
+      "durationSec": 1.15,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_magic_attack.ogg",
+          "bytes": 13045,
+          "sha256": "075ed064bae7c8fddbe70a6a9f5378d838dd52c7f34443d7e45483e5d097a623"
+        },
+        "mp3": {
+          "path": "sfx/sfx_magic_attack.mp3",
+          "bytes": 14777,
+          "sha256": "f415a92e67c6c740fc2d472ce56b89d692106a926480626b54551910165afcaf"
+        }
+      }
+    },
+    {
+      "id": "heal",
+      "stem": "sfx_heal",
+      "title": "회복",
+      "durationSec": 1.55,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_heal.ogg",
+          "bytes": 17994,
+          "sha256": "7670fbeb74a8aed87cfe8c494f78a65294ed2e98b3edaaa8b14b29ec7ca93cfe"
+        },
+        "mp3": {
+          "path": "sfx/sfx_heal.mp3",
+          "bytes": 19479,
+          "sha256": "03e4fb30b61fef406cf572ccc3e5b2a971ecd2b396a1175eb8387346ed4fd32b"
+        }
+      }
+    },
+    {
+      "id": "potion_use",
+      "stem": "sfx_potion_use",
+      "title": "물약 사용",
+      "durationSec": 0.95,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_potion_use.ogg",
+          "bytes": 11391,
+          "sha256": "a085599a8ef3df8780d78853edf8dc93148f654d1b9945151948711f24c18d1d"
+        },
+        "mp3": {
+          "path": "sfx/sfx_potion_use.mp3",
+          "bytes": 12269,
+          "sha256": "2ce9ab9a6d9c9b241efa22ba2b31ff9d483c4fcf683806ae752fb0e3ef672e82"
+        }
+      }
+    },
+    {
+      "id": "level_up",
+      "stem": "sfx_level_up",
+      "title": "레벨업",
+      "durationSec": 2.05,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_level_up.ogg",
+          "bytes": 24905,
+          "sha256": "68781f1afe6643dcb6d4e2db3a2551ee7823e86053f7b3e0a236531ea62397c1"
+        },
+        "mp3": {
+          "path": "sfx/sfx_level_up.mp3",
+          "bytes": 25435,
+          "sha256": "f40f98e205ea5091bc23e5390c7216787c30f3d11376865b62001760f6f6f088"
+        }
+      }
+    },
+    {
+      "id": "class_advance",
+      "stem": "sfx_class_advance",
+      "title": "전직",
+      "durationSec": 2.75,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_class_advance.ogg",
+          "bytes": 25724,
+          "sha256": "3e3748f648962af40b1f29493d9bcd0425923849996ae35a3ceefa0d5f8cf9df"
+        },
+        "mp3": {
+          "path": "sfx/sfx_class_advance.mp3",
+          "bytes": 33898,
+          "sha256": "141ab8ae1613ca4cfd71b1199fec552878d268c08d2167cee461574ba228b159"
+        }
+      }
+    },
+    {
+      "id": "equip_enhance",
+      "stem": "sfx_equip_enhance",
+      "title": "장비 강화",
+      "durationSec": 1.25,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_equip_enhance.ogg",
+          "bytes": 14544,
+          "sha256": "80f3ed795686d9b423750ee6c2a1f31f34510fb2bb36202ecc114c84cc48081d"
+        },
+        "mp3": {
+          "path": "sfx/sfx_equip_enhance.mp3",
+          "bytes": 15717,
+          "sha256": "657ab9cdfb46abe20fd1ba0fce8814822f0f7a718a267a8b49d85a65baa0114f"
+        }
+      }
+    },
+    {
+      "id": "item_pickup",
+      "stem": "sfx_item_pickup",
+      "title": "아이템 획득",
+      "durationSec": 0.7,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_item_pickup.ogg",
+          "bytes": 10830,
+          "sha256": "48386039e50913fa68435b228d4ad8271fd78b812a9f2f73b9215d665c9721bd"
+        },
+        "mp3": {
+          "path": "sfx/sfx_item_pickup.mp3",
+          "bytes": 9134,
+          "sha256": "0eac4fcd64598f29ecc8eb83cb8b04c93a78227a2c75de866e4385ffe9744ae1"
+        }
+      }
+    },
+    {
+      "id": "ui_tap",
+      "stem": "sfx_ui_tap",
+      "title": "버튼 터치",
+      "durationSec": 0.2,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_ui_tap.ogg",
+          "bytes": 2892,
+          "sha256": "2732b9688d1728c6adba76fd97c216d7409aa6bce609c2cc9a8205ef83cd0358"
+        },
+        "mp3": {
+          "path": "sfx/sfx_ui_tap.mp3",
+          "bytes": 3178,
+          "sha256": "10ac02dd71165bc01f8315a06a07a7056056975194c2373c052dd226b089373f"
+        }
+      }
+    },
+    {
+      "id": "boss_appear",
+      "stem": "sfx_boss_appear",
+      "title": "보스 등장",
+      "durationSec": 2.85,
+      "loop": false,
+      "source": "v1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_boss_appear.ogg",
+          "bytes": 23342,
+          "sha256": "ba77d3807278c0065063fb29f15e72965f1bd9e6e1e7e13ae690f72cae9f1117"
+        },
+        "mp3": {
+          "path": "sfx/sfx_boss_appear.mp3",
+          "bytes": 35152,
+          "sha256": "8d0886a8091b3067de7c09d6839672170f0d46cb61a4bc44d3685939a30ddf2d"
+        }
+      }
+    },
+    {
+      "id": "boss_victory",
+      "stem": "sfx_boss_victory",
+      "title": "보스 승리 팡파레",
+      "durationSec": 3.4,
+      "loop": false,
+      "source": "v2p1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_boss_victory.ogg",
+          "bytes": 30767,
+          "sha256": "6ef9839119ac75d491f20d9d76232e9fb868c5446f3461bcf54c379874ff494a"
+        },
+        "mp3": {
+          "path": "sfx/sfx_boss_victory.mp3",
+          "bytes": 41735,
+          "sha256": "7096f0d507ffe0869eca55abf66c3ed56094bb9509439b69ad300be18d37f2fe"
+        }
+      }
+    },
+    {
+      "id": "battle_defeat",
+      "stem": "sfx_battle_defeat",
+      "title": "전투 패배 징글",
+      "durationSec": 1.85,
+      "loop": false,
+      "source": "v2p1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_battle_defeat.ogg",
+          "bytes": 15570,
+          "sha256": "da4def708be24981d425eccf0e9a64d31004fb69f87e14ef9cbabda0ff7801f2"
+        },
+        "mp3": {
+          "path": "sfx/sfx_battle_defeat.mp3",
+          "bytes": 22927,
+          "sha256": "c66fdd635a78cbaea85cd9e2781bd7e079427b9e24a3cb99f68a316109f3662e"
+        }
+      }
+    },
+    {
+      "id": "bow_attack",
+      "stem": "sfx_bow_attack",
+      "title": "궁수 공격",
+      "durationSec": 0.46,
+      "loop": false,
+      "source": "v2p1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_bow_attack.ogg",
+          "bytes": 3377,
+          "sha256": "f1cda3fe626cb9241627317e34b2e8b41e77a9d875e97ec1cdeca2e5d8cb4498"
+        },
+        "mp3": {
+          "path": "sfx/sfx_bow_attack.mp3",
+          "bytes": 6313,
+          "sha256": "589ac08b1487d8e8d403c3a9c4036dd4f84356d75f8a0fdda53e3d79d7f610fe"
+        }
+      }
+    },
+    {
+      "id": "guard_block",
+      "stem": "sfx_guard_block",
+      "title": "방어 막기",
+      "durationSec": 0.42,
+      "loop": false,
+      "source": "v2p1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_guard_block.ogg",
+          "bytes": 4730,
+          "sha256": "f6b4c241b5c9d97f15ceca554e52d4dd619b1b5f7b8b4a00689e0b8872e1b47c"
+        },
+        "mp3": {
+          "path": "sfx/sfx_guard_block.mp3",
+          "bytes": 5999,
+          "sha256": "22c98d4fe9ed97f5737383f245daefd00a6e9db9c14f70c1e2e193fe874c07f5"
+        }
+      }
+    },
+    {
+      "id": "evade_dodge",
+      "stem": "sfx_evade_dodge",
+      "title": "회피 이동",
+      "durationSec": 0.36,
+      "loop": false,
+      "source": "v2p1",
+      "files": {
+        "ogg": {
+          "path": "sfx/sfx_evade_dodge.ogg",
+          "bytes": 3094,
+          "sha256": "c01091f1539a4f20b5fcf22606c962ff18dcf5ebf4673f4b97b6172db4ede73a"
+        },
+        "mp3": {
+          "path": "sfx/sfx_evade_dodge.mp3",
+          "bytes": 5059,
+          "sha256": "b27bcc18f40987298df89613fbec78522a78703f9041a31402a0266db40bbd8c"
+        }
+      }
+    }
+  ]
+}
