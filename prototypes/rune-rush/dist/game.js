@@ -21,7 +21,7 @@ const UPGRADES=[
  {id:'crit',name:'약점 간파',icon:'✷',color:'#ffc6a2',max:4,desc:'치명타 확률 +12%. 치명타는 두 배 피해.',apply:p=>p.crit+=.12}
 ];
 function createRun(){return {nextId:1,time:0,spawn:0,eliteAt:30,bossWarning:false,bossSpawned:false,bossDead:false,kills:0,gold:0,loot:0,level:1,xp:0,nextXP:6,upgrades:{},enemies:[],gems:[],effects:[],texts:[],p:{x:0,y:0,hp:120,maxHp:120,speed:232,damage:27,range:120,targets:2,interval:.46,attackCd:.25,dashCd:0,dashMax:2.5,burstCd:0,burstMax:7,burstDamage:92,burstRange:155,magnet:52,crit:.1,flame:0,lightning:0,orbit:0,orbitCd:0,leech:0,goldBonus:1,face:1,lastX:0,lastY:-1,inv:0,dashTime:0},choice:[],currentWave:1,destination:null};}
-function resize(){const rect=$('game').getBoundingClientRect();vw=Math.max(1,rect.width);vh=Math.max(1,rect.height);dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);scale=clamp((vw>vh&&vh<600)?Math.min(vw/440,vh/520):vw/440,.66,1.32);}
+function resize(){const rect=$('game').getBoundingClientRect();vw=Math.max(1,rect.width);vh=Math.max(1,rect.height);dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);scale=clamp((vw>vh&&vh<600)?Math.min(vw/440,vh/520):vw/440,.66,vw<=vh?2.65:1.32);}
 window.addEventListener('resize',resize);resize();
 function fmt(t){let n=Math.max(0,Math.ceil(t));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 function show(id,ok){$(id).classList.toggle('hidden',!ok);}

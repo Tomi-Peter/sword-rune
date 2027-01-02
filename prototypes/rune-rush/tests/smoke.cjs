@@ -25,3 +25,5 @@ test('boss enrages under 45 percent', 'b.hp=b.maxHp*.44;tick(.035);b.enraged&&b.
 test('three minute deadline', 'start();run.time=179.98;run.bossSpawned=true;run.spawn=999;run.eliteAt=999;tick(.035);mode==="end"');
 test('mobile viewport camera scale', 'let rectBefore=$("game").getBoundingClientRect;$("game").getBoundingClientRect=()=>({width:360,height:674,left:0,top:0});resize();let okPortrait=vw===360&&vh===674&&Math.abs(scale-360/440)<.001;$("game").getBoundingClientRect=()=>({width:844,height:390,left:0,top:0});resize();let okLandscape=Math.abs(scale-.75)<.001;$("game").getBoundingClientRect=rectBefore;resize();okPortrait&&okLandscape');
 test('mobile controls reset on pause', 'start();fieldPointer=2;joystick.id=3;joystick.x=1;setDestinationFromScreen(280,310);pause();fieldPointer===null&&joystick.id===null&&joystick.x===0&&run.destination===null');
+
+test('wide portrait webview camera', 'let initialRect=$("game").getBoundingClientRect;$("game").getBoundingClientRect=()=>({width:980,height:1830,left:0,top:0});resize();let wideOK=Math.abs(scale-980/440)<.001;$("game").getBoundingClientRect=initialRect;resize();wideOK');

@@ -15,3 +15,5 @@ Smoke test: run `node tests/smoke.cjs` from this directory. Play locally: `pytho
 
 V4 mobile-first: compact HUD, responsive joystick and skill controls, icon-only build chips on mobile, safe-area offsets, short landscape layout, and viewport-aware camera. Existing 3-minute encounter and artwork preserved.
 Future (not implemented): reuse the existing game motion assets for idle, walk, attack, dodge, hit and boss animations.
+
+V5 portrait fit: full-width portrait webviews (including desktop-width viewport reporting), maximum 1.95:1 height-to-width playfield, and proportional UI/camera scaling.

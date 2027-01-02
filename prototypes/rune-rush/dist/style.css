@@ -21,7 +21,7 @@ html,body{touch-action:auto;overscroll-behavior:none}
 .overlay{padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overscroll-behavior:contain;touch-action:pan-y}
 .modal{touch-action:pan-y;overscroll-behavior:contain}
 .mobileHint{display:none}
-@media(max-width:600px),(pointer:coarse) and (max-width:900px){
+@media(max-width:600px),(orientation:portrait),(pointer:coarse) and (max-width:900px){
  #game{width:100%;max-width:none}
  .hud{inset:max(env(safe-area-inset-top),8px) max(env(safe-area-inset-right),8px) auto max(env(safe-area-inset-left),8px)}
  .topline{display:grid;grid-template-columns:minmax(0,1fr) minmax(74px,82px) 44px;gap:7px}
@@ -81,4 +81,48 @@ html,body{touch-action:auto;overscroll-behavior:none}
  .choiceIcon{width:32px;height:32px;font-size:19px}.choice strong{font-size:13px}.choice .desc{font-size:12px}
  .choice .rank{position:absolute;top:10px;right:8px;font-size:10px}
  .stats{margin:8px 0;gap:5px}.stats div{padding:6px}.stats b{font-size:18px}.endBuild{margin-bottom:8px}
+}
+
+/* Portrait webviews may advertise a desktop-width viewport. Fit by aspect
+   ratio rather than a narrow-width breakpoint, and cap very tall screens. */
+@media(orientation:portrait){
+ #game{width:100%;max-width:none;height:min(100vh,195vw);height:min(100dvh,195vw)}
+ .titleArt{height:min(31dvh,52vw,250px)}
+}
+@media(orientation:portrait) and (min-width:601px){
+ #game{--u:clamp(1px,min(.255vw,.143dvh),2.6px)}
+ .hud{inset:max(env(safe-area-inset-top),calc(8 * var(--u))) max(env(safe-area-inset-right),calc(8 * var(--u))) auto max(env(safe-area-inset-left),calc(8 * var(--u)))}
+ .topline{grid-template-columns:minmax(0,1fr) calc(82 * var(--u)) calc(44 * var(--u));gap:calc(7 * var(--u))}
+ .heroCard{padding:calc(5 * var(--u)) calc(7 * var(--u));gap:calc(6 * var(--u));border-radius:calc(10 * var(--u))}
+ .heroCard img{width:calc(32 * var(--u));height:calc(38 * var(--u))}
+ .lv{font-size:calc(14 * var(--u))}.hpText{font-size:calc(11 * var(--u))}.hpTrack{height:calc(8 * var(--u));margin:calc(3 * var(--u)) 0 calc(1 * var(--u))}
+ .clock strong{font-size:calc(27 * var(--u))}.clock span{font-size:calc(11 * var(--u))}
+ .pause{width:calc(44 * var(--u));height:calc(44 * var(--u));font-size:calc(19 * var(--u));border-radius:calc(12 * var(--u))}
+ .xpTrack{height:calc(6 * var(--u));margin-top:calc(5 * var(--u))}
+ .runDigits{font-size:calc(12 * var(--u))}
+ #buildbar{gap:calc(3 * var(--u));max-height:calc(46 * var(--u))}
+ .buff{font-size:calc(12 * var(--u));padding:calc(2 * var(--u)) calc(5 * var(--u))}
+ .buffIcon{font-size:calc(14 * var(--u))}
+ #bossbar{padding:calc(5 * var(--u)) calc(8 * var(--u));margin-top:calc(4 * var(--u))}
+ #bossbar>div:first-child{font-size:calc(12 * var(--u))}.bossTrack{height:calc(9 * var(--u))}
+ #controls{left:max(calc(12 * var(--u)),env(safe-area-inset-left));right:max(calc(12 * var(--u)),env(safe-area-inset-right));bottom:max(calc(16 * var(--u)),calc(env(safe-area-inset-bottom) + 10px))}
+ #joystick{width:calc(108 * var(--u));height:calc(108 * var(--u))}
+ #stick{width:calc(48 * var(--u));height:calc(48 * var(--u))}
+ #joystick span{font-size:calc(11 * var(--u));bottom:calc(-14 * var(--u))}
+ .actions{gap:calc(9 * var(--u))}
+ .skill{width:calc(70 * var(--u));height:calc(70 * var(--u))}
+ .skill.burst{width:calc(82 * var(--u));height:calc(82 * var(--u))}
+ .skill .glyph{font-size:calc(24 * var(--u))}.skill b{font-size:calc(13 * var(--u))}.skill small{font-size:calc(11 * var(--u))}
+ #toast{font-size:calc(16 * var(--u))}
+ .titleArt{height:calc(190 * var(--u));width:calc(256 * var(--u));max-height:none}
+ .enemyArt{width:calc(89 * var(--u))}
+ .titleContent{width:min(86%,calc(340 * var(--u)))}
+ .titleContent h1{font-size:calc(56 * var(--u))}.mark{font-size:calc(13 * var(--u))}.sub{font-size:calc(15 * var(--u));margin:calc(9 * var(--u)) 0 calc(14 * var(--u))}
+ .primary{min-height:calc(56 * var(--u));font-size:calc(18 * var(--u));padding:calc(12 * var(--u));border-radius:calc(12 * var(--u))}
+ .guide,.best{font-size:calc(13 * var(--u))}.guide{margin:calc(12 * var(--u)) 0}
+ .modal{max-width:min(92%,calc(380 * var(--u)));padding:calc(14 * var(--u));border-radius:calc(19 * var(--u))}
+ .modal h2{font-size:calc(23 * var(--u))}.modal p{font-size:calc(13 * var(--u))}.eyebrow{font-size:calc(12 * var(--u))}
+ .upgrade #options{gap:calc(8 * var(--u))}.choice{min-height:calc(70 * var(--u));padding:calc(9 * var(--u));gap:calc(8 * var(--u))}
+ .choiceIcon{width:calc(38 * var(--u));height:calc(38 * var(--u));font-size:calc(24 * var(--u))}.choice strong{font-size:calc(15 * var(--u))}.choice .desc{font-size:calc(13 * var(--u))}.choice .rank{font-size:calc(11 * var(--u))}
+ .secondary{min-height:calc(44 * var(--u));font-size:calc(15 * var(--u))}.stats div{font-size:calc(12 * var(--u))}.stats b{font-size:calc(23 * var(--u))}.endBuild{font-size:calc(13 * var(--u))}
 }
