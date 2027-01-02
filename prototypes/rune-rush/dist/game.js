@@ -54,7 +54,7 @@ const UPGRADES=[
  {id:'magnet',name:'보물 사냥꾼',icon:'✥',color:'#ffe7a9',max:3,desc:'경험치·장비 획득 반경 +35, 골드 보너스.',apply:p=>{p.magnet+=35;p.goldBonus+=.25}},
  {id:'crit',name:'약점 간파',icon:'✷',color:'#ffc6a2',max:4,desc:'치명타 확률 +12%. 치명타는 두 배 피해.',apply:p=>p.crit+=.12}
 ];
-function createRun(){return {nextId:1,time:0,spawn:0,eliteAt:30,bossWarning:false,bossSpawned:false,bossDead:false,kills:0,gold:0,loot:0,dropCount:0,pendingItem:null,pendingResolveAt:null,combo:0,comboTimer:0,bestCombo:0,region:0,regionTimer:1.8,pendingCasts:[],level:1,xp:0,nextXP:6,upgrades:{},enemies:[],gems:[],effects:[],texts:[],p:{x:0,y:0,hp:120,maxHp:120,speed:232,damage:27,range:120,targets:2,interval:.46,attackCd:.25,dashCd:0,dashMax:2.5,skills:newSkills(),weapon:{...WEAPONS[0]},magnet:52,crit:.1,flame:0,lightning:0,orbit:0,orbitCd:0,leech:0,goldBonus:1,face:1,lastX:0,lastY:-1,inv:0,dashTime:0,slashTime:0,slashDuration:SLASH_MOTION,slashAngle:0,slashKind:0,nextSlash:0,skillPoseTime:0,skillPoseKind:0,guardTime:0,walkPhase:0,moving:false,pendingStrike:null,dodgeTime:0,dodgeX:0,dodgeY:-1,ghostCd:0},choice:[],currentWave:1,destination:null};}
+function createRun(){return {nextId:1,time:0,spawn:0,eliteAt:30,bossWarning:false,bossSpawned:false,bossDead:false,kills:0,gold:0,loot:0,dropCount:0,pendingItem:null,pendingResolveAt:null,combo:0,comboTimer:0,bestCombo:0,region:0,regionTimer:1.8,pendingCasts:[],level:1,xp:0,nextXP:6,upgrades:{},enemies:[],gems:[],effects:[],texts:[],p:{x:0,y:0,hp:120,maxHp:120,speed:232,damage:27,range:120,targets:2,interval:.46,attackCd:.25,dashCd:0,dashMax:2.5,skills:newSkills(),weapon:{...WEAPONS[0]},magnet:52,crit:.1,flame:0,lightning:0,orbit:0,orbitCd:0,leech:0,goldBonus:1,face:1,lastX:0,lastY:-1,inv:0,dashTime:0,slashTime:0,slashDuration:SLASH_MOTION,slashAngle:0,slashKind:0,nextSlash:0,skillPoseTime:0,skillPoseKind:0,guardTime:0,walkPhase:0,moving:false,pendingStrike:null,dodgeTime:0,dodgeX:0,dodgeY:-1,ghostCd:0},choice:[],upgradeDeadline:null,recommendedId:null,currentWave:1,destination:null};}
 function resize(){const rect=$('game').getBoundingClientRect();vw=Math.max(1,rect.width);vh=Math.max(1,rect.height);dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);scale=clamp((vw>vh&&vh<600)?Math.min(vw/440,vh/520):vw/440,.66,vw<=vh?2.65:1.32);}
 window.addEventListener('resize',resize);resize();
 function fmt(t){let n=Math.max(0,Math.ceil(t));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
@@ -134,8 +134,44 @@ function advanceStrike(dt){
  const near=attackTargets(p);if(!near.length)return;const first=near[0];
  for(const e of near.slice(0,p.targets)){const critical=Math.random()<effectiveCrit(p);hit(e,effectiveDamage(p)*(critical?2:1),critical,critical?p.weapon.color:null);effect('impact',e.x,e.y-e.size*.45,.10,{radius:21,color:'#fff2b1'});if(p.flame){effect('blast',e.x,e.y,.25,{radius:44+8*p.flame,color:'#ffa55d'});for(const other of run.enemies)if(!other.dead&&other.id!==e.id&&dist(e,other)<44+p.flame*8)hit(other,8*p.flame,true);}}
 if(p.lightning){let from=first;let seen=new Set([first.id]);for(let i=0;i<p.lightning+1;i++){const e=run.enemies.filter(e=>!e.dead&&!seen.has(e.id)&&dist(from,e)<145).sort((a,b)=>dist(from,a)-dist(from,b))[0];if(!e)break;seen.add(e.id);effect('bolt',from.x,from.y,.21,{x2:e.x,y2:e.y,color:'#baaaff'});hit(e,effectiveDamage(p)*.42+7*p.lightning,true);from=e;}}}
-function openUpgrade(){const r=run;if(mode!=='playing')return;r.xp-=r.nextXP;r.level++;r.nextXP=Math.round(7+r.level*3.4+r.level*r.level*.22);r.p.hp=Math.min(r.p.maxHp,r.p.hp+9);const pool=UPGRADES.filter(u=>(r.upgrades[u.id]||0)<u.max);if(!pool.length){r.p.damage+=5;return;}const choices=[];const skillPool=pool.filter(u=>u.skill);if(skillPool.length){const u=skillPool[Math.floor(Math.random()*skillPool.length)];choices.push(u);pool.splice(pool.indexOf(u),1);}while(choices.length<3&&pool.length){let u=pool.splice(Math.floor(Math.random()*pool.length),1)[0];choices.push(u)}r.choice=choices;const area=$('options');area.replaceChildren();for(const u of choices){const b=document.createElement('button');b.className='choice';b.innerHTML='<span class="choiceIcon" style="color:'+u.color+'">'+u.icon+'</span><span><strong>'+u.name+'</strong><span class="desc">'+u.desc+'</span></span><span class="rank">Lv. '+((r.upgrades[u.id]||0)+1)+'</span>';b.onclick=()=>choose(u.id);area.append(b)}setMode('upgrade');syncHUD();}
-function choose(id){if(mode!=='upgrade')return;let u=run.choice.find(x=>x.id===id);if(!u)return;run.upgrades[u.id]=(run.upgrades[u.id]||0)+1;u.apply(run.p);run.choice=[];setMode('playing');if(run.pendingItem)showWeaponCard();syncHUD();message(u.name+' 획득!');}
+// Estimate the value of each *offered* upgrade for the current build and encounter.
+// Apply upgrades to an isolated copy so recommendations never mutate the active character.
+function combatEstimate(p,boss){
+ const damage=effectiveDamage(p),interval=effectiveInterval(p),range=effectiveRange(p),crit=effectiveCrit(p);
+ const coverage=boss?1:1+Math.min(3,p.targets-1)*.42;
+ let value=damage*(1+crit)/interval*coverage*Math.pow(range/120,boss?.08:.35);
+ if(p.flame)value+=8*p.flame/interval*(boss?.20:1.6);
+ if(p.lightning)value+=(damage*.42+7*p.lightning)/interval*(boss?.30:Math.min(2.6,p.lightning+1)*.72);
+ if(p.orbit)value+=9*p.orbit/.60*(boss?.7:1.4);
+ for(const id of Object.keys(SKILLS)){const v=skillInfo(p,id);value+=.65*v.damage/v.cd*(boss?1:1.65*Math.pow(v.range/SKILLS[id].range,.45));}
+ return value;
+}
+function upgradeUtility(u,r){
+ const p=r.p,q={...p,weapon:{...p.weapon},skills:Object.fromEntries(Object.entries(p.skills).map(([k,v])=>[k,{...v}]))};
+ u.apply(q);
+ const boss=r.bossSpawned||r.time>=BOSS_AT-15,remaining=clamp((RUN_LIMIT-r.time)/RUN_LIMIT,0,1),hpRatio=p.hp/p.maxHp,missing=1-hpRatio;
+ const oldValue=combatEstimate(p,boss),newValue=combatEstimate(q,boss);
+ let score=(newValue-oldValue)/Math.max(1,oldValue);
+ // Immediate survival matters more at low health, especially near the boss.
+ const healed=Math.min(p.maxHp-p.hp,Math.max(0,q.hp-p.hp))/p.maxHp;
+ score+=healed*(.35+2.2*missing)+(q.maxHp-p.maxHp)/p.maxHp*(.23+.17*missing);
+ if(u.id==='health'&&hpRatio<=.30)score+=.40;
+ score+=(q.leech-p.leech)*(.018+.055*missing)*(boss?.55:1);
+ score+=(q.speed/p.speed-1)*(.40+.20*missing)+(p.dashMax-q.dashMax)/p.dashMax*(.23+.24*missing);
+ score+=(q.magnet-p.magnet)/35*.105*remaining*(boss?.45:1);
+ return score;
+}
+function recommendUpgrade(r,choices=r.choice){return choices.reduce((best,u)=>!best||upgradeUtility(u,r)>upgradeUtility(best,r)?u:best,null);}
+function advanceUpgrade(now){
+ if(mode!=='upgrade'||!run?.choice.length||run.upgradeDeadline===null)return false;
+ if(now>=run.upgradeDeadline){const u=run.choice.find(u=>u.id===run.recommendedId)??recommendUpgrade(run);if(u){choose(u.id);return true;}return false;}
+ const chosen=run.choice.find(u=>u.id===run.recommendedId),seconds=Math.max(1,Math.ceil((run.upgradeDeadline-now)/1000));
+ const label=seconds+'초 후 자동 선택 · '+(chosen?.name??'');const el=$('upgradeCountdown');if(el.textContent!==label)el.textContent=label;return false;
+}
+function openUpgrade(){const r=run;if(mode!=='playing')return;r.xp-=r.nextXP;r.level++;r.nextXP=Math.round(7+r.level*3.4+r.level*r.level*.22);r.p.hp=Math.min(r.p.maxHp,r.p.hp+9);const pool=UPGRADES.filter(u=>(r.upgrades[u.id]||0)<u.max);if(!pool.length){r.p.damage+=5;return;}const choices=[];const skillPool=pool.filter(u=>u.skill);if(skillPool.length){const u=skillPool[Math.floor(Math.random()*skillPool.length)];choices.push(u);pool.splice(pool.indexOf(u),1);}while(choices.length<3&&pool.length){let u=pool.splice(Math.floor(Math.random()*pool.length),1)[0];choices.push(u)}
+ r.choice=choices;r.recommendedId=recommendUpgrade(r,choices)?.id??null;r.upgradeDeadline=performance.now()+3000;
+ const area=$('options');area.replaceChildren();for(const u of choices){const b=document.createElement('button');b.className='choice'+(u.id===r.recommendedId?' autoChoice':'');b.innerHTML='<span class="choiceIcon" style="color:'+u.color+'">'+u.icon+'</span><span><strong>'+u.name+'</strong><span class="desc">'+u.desc+'</span></span><span class="rank">Lv. '+((r.upgrades[u.id]||0)+1)+'</span>';b.onclick=()=>choose(u.id);area.append(b)}setMode('upgrade');advanceUpgrade(performance.now());syncHUD();}
+function choose(id){if(mode!=='upgrade')return;let u=run.choice.find(x=>x.id===id);if(!u)return;run.upgrades[u.id]=(run.upgrades[u.id]||0)+1;u.apply(run.p);run.choice=[];run.upgradeDeadline=null;run.recommendedId=null;setMode('playing');if(run.pendingItem)showWeaponCard();syncHUD();message(u.name+' 획득!');}
 function setWeaponIcon(id,w){const el=$(id);el.style.backgroundImage='url("art/weapon-'+w.id+'.webp")';el.style.filter='drop-shadow(0 0 4px '+w.color+')';}
 // Compare expected basic-attack DPS (damage, attack interval and crit), with a modest range bonus.
 function weaponScore(p,w){const q={...p,weapon:w};return effectiveDamage(q)*(1+effectiveCrit(q))/effectiveInterval(q)*Math.pow(effectiveRange(q)/Math.max(1,p.range),.25);}
@@ -282,9 +318,6 @@ function draw(){
  if(run){
    const r=run;
    if(thunderAim?.point&&mode==='playing'){const a=thunderAim.point,rad=skillInfo(p,'thunder').range;ctx.save();ctx.fillStyle='#c9a0ff33';ctx.strokeStyle='#e9c9ff';ctx.lineWidth=2.5;ctx.setLineDash([7,5]);ctx.beginPath();ctx.arc(a.x,a.y,rad,0,TAU);ctx.fill();ctx.stroke();ctx.restore();}
-   if(r.destination&&mode==='playing'){
-     const d=r.destination,pulse=.6+.4*Math.sin(r.time*7);ctx.save();ctx.strokeStyle='#b7f7e0';ctx.lineWidth=2.5;ctx.globalAlpha=.65+pulse*.25;ctx.setLineDash([5,7]);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(d.x,d.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(104,255,214,.18)';ctx.beginPath();ctx.ellipse(d.x,d.y,14+3*pulse,9+2*pulse,0,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
-   }
    for(const g of r.gems){if(Math.abs(g.x-p.x)>w/2+25||Math.abs(g.y-p.y)>h/2+25)continue;ctx.save();ctx.translate(g.x,g.y);let bob=Math.sin(g.t*5)*2.5;ctx.translate(0,bob);if(g.kind==='xp'){ctx.fillStyle='#4bdaff';ctx.shadowColor='#4addff';ctx.shadowBlur=11;ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(5,0);ctx.lineTo(0,7);ctx.lineTo(-5,0);ctx.closePath();ctx.fill();ctx.fillStyle='#c3f7ff';ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(3,0);ctx.lineTo(0,5);ctx.closePath();ctx.fill();}else{const col=g.weapon.color;let grad=ctx.createLinearGradient(0,0,0,-75);grad.addColorStop(0,col+'bb');grad.addColorStop(1,col+'00');ctx.fillStyle=grad;ctx.fillRect(-3,-75,6,75);ctx.shadowColor=col;ctx.shadowBlur=10;ctx.fillStyle='#14222d';ctx.beginPath();ctx.arc(0,-7,17,0,TAU);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();const wi=images['weapon-'+g.weapon.id];if(wi?.complete&&wi.naturalWidth)ctx.drawImage(wi,-15,-22,30,30);else{ctx.fillStyle=col;ctx.fillRect(-5,-14,10,14);}}ctx.restore();}
    for(const fx of r.effects)if(fx.kind==='ghost'){const f=fx.life/fx.max;ctx.save();ctx.strokeStyle='#a6f2ff';ctx.globalAlpha=f*.35;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(fx.x,fx.y,19+10*(1-f),7,0,0,TAU);ctx.stroke();ctx.restore();}
    const actors=r.enemies.map(e=>({...e,isHero:false})).concat([{...p,size:82,isHero:true}]).sort((a,b)=>a.y-b.y);
@@ -298,5 +331,5 @@ function draw(){
  }else{sprite('slime',-105,55,83,1,.85);sprite('goblin',111,-40,90,-1,.85)}
  ctx.restore();
 }
-function frame(now){let elapsed=Math.min(.4,Math.max(0,(now-last)/1000));last=now;if(mode==='playing'){while(elapsed>0&&mode==='playing'){const dt=Math.min(.035,elapsed);tick(dt);elapsed-=dt;}syncHUD();}draw();if(toastUntil&&now>=toastUntil){$('toast').style.opacity=0;toastUntil=0}requestAnimationFrame(frame);}
+function frame(now){let elapsed=Math.min(.4,Math.max(0,(now-last)/1000));last=now;if(mode==='upgrade'){advanceUpgrade(now);}else if(mode==='playing'){while(elapsed>0&&mode==='playing'){const dt=Math.min(.035,elapsed);tick(dt);elapsed-=dt;}syncHUD();}draw();if(toastUntil&&now>=toastUntil){$('toast').style.opacity=0;toastUntil=0}requestAnimationFrame(frame);}
 showBest();setMode('title');requestAnimationFrame(frame);
