@@ -28,7 +28,10 @@ test('mobile controls reset on pause', 'start();fieldPointer=2;joystick.id=3;joy
 
 test('wide portrait webview camera', 'let initialRect=$("game").getBoundingClientRect;$("game").getBoundingClientRect=()=>({width:980,height:1830,left:0,top:0});resize();let wideOK=Math.abs(scale-980/440)<.001;$("game").getBoundingClientRect=initialRect;resize();wideOK');
 
-test('attack selects four distinct frames', 'start();run.enemies=[];run.spawn=999;spawnEnemy("slime",false,50);let foe=run.enemies[0];foe.x=run.p.x+60;foe.y=run.p.y;automaticAttack();let attackFrames=[0,.3,.6,.9].map(t=>{run.p.slashTime=SLASH_MOTION*(1-t);return heroPose(run.p).frame});attackFrames.join(",")==="0,1,2,3"&&heroPose(run.p).face===1');
+test('overhead chop selects five distinct frames', 'start();run.enemies=[];run.spawn=999;spawnEnemy("slime",false,50);let foe=run.enemies[0];foe.x=run.p.x+60;foe.y=run.p.y;automaticAttack();let attackFrames=[0,.2,.45,.7,.9].map(t=>{run.p.slashTime=run.p.slashDuration*(1-t);return heroPose(run.p).frame});attackFrames.join(",")==="0,1,2,3,4"&&heroPose(run.p).face===1');
 test('attack faces left without rotation', 'run.p.slashAngle=Math.PI;heroPose(run.p).face===-1&&!("angle" in heroPose(run.p))');
-test('dodge selects crouch tuck landing rise', 'start();run.enemies=[];run.spawn=999;keys.add("d");dash();keys.clear();tick(.035);let ghost=run.effects.some(e=>e.kind==="ghost");let dodgeFrames=[0,.3,.65,.9].map(t=>{run.p.dodgeTime=DODGE_MOTION*(1-t);return heroPose(run.p).frame});ghost&&dodgeFrames.join(",")==="4,5,6,7"&&heroPose(run.p).face===1&&!("angle" in heroPose(run.p))');
-test('motion returns to ready frame', 'run.enemies=[];run.spawn=999;for(let k=0;k<15;k++)tick(.035);run.p.dodgeTime===0&&run.p.slashTime===0&&heroPose(run.p).frame===3');
+test('fast attack retains full chop sequence', 'foe.dead=false;foe.hp=999;run.p.interval=.2;automaticAttack();run.p.slashDuration<.2&&run.p.slashDuration>0');
+test('dodge selects five frames including inverted roll', 'start();run.enemies=[];run.spawn=999;keys.add("d");dash();keys.clear();tick(.035);let ghost=run.effects.some(e=>e.kind==="ghost");let dodgeFrames=[0,.24,.45,.68,.92].map(t=>{run.p.dodgeTime=DODGE_MOTION*(1-t);return heroPose(run.p).frame});ghost&&dodgeFrames.join(",")==="5,6,7,8,9"&&heroPose(run.p).face===1&&!("angle" in heroPose(run.p))');
+test('motion returns to ready frame', 'run.enemies=[];run.spawn=999;for(let k=0;k<15;k++)tick(.035);run.p.dodgeTime===0&&run.p.slashTime===0&&heroPose(run.p).frame===0');
+
+test('all atlas cells within image', 'MOTION_CELLS.length===10&&MOTION_CELLS.every(([x,y,w,h,ax,ay])=>x>=0&&y>=0&&x+w<=1774&&y+h<=887&&ax>=0&&ax<=w&&ay>=0&&ay<=h)');
