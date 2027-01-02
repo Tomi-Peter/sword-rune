@@ -1039,6 +1039,8 @@ filter:drop-shadow(0 16px 32px rgba(8,12,26,.55));padding:4px 4px 6px;display:fl
 .bagConfirm .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .bagConfirm .btns button{min-height:48px;border:0;background:var(--b-button-cream) center/100% 100% no-repeat;font-size:14px;font-weight:var(--sr-weight-hud);color:#5a4310;cursor:pointer;font-family:inherit}
 .bagConfirm .btns button.gold{background-image:var(--b-button-gold);color:#4a2c05}
+.bagConfirm .box.danger h2{color:#9b352e}
+.bagConfirm .btns button.danger{background-image:linear-gradient(180deg,#b84a3e,#9b352e)!important;color:#fff!important}
 @media (max-height:480px){.popcard{max-width:380px}
 .pthumb{flex-basis:40px;width:40px;height:40px}
 .pstats{gap:2px 10px;font-size:11px;padding:5px 8px}

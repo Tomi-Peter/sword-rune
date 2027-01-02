@@ -6,11 +6,13 @@ import './app.css';
 import './design-common-ui.css';
 import './tutorial.css';
 import './worldmap.css';
+import './cloud-save.css';
 import { PATCH_NOTES, CURRENT_PATCH, currentPatchVersion } from './patch-notes';
 import {
   CutsceneQueue, TUTORIAL_SCRIPTS, TUTORIAL_CHOICES, TUTORIAL_FINAL_LINE, TUTORIAL_MOVE_GUIDE,
   TUTORIAL_REWARD, TUTORIAL_WEAPON_ID, TutorialChoiceId, TutorialCutsceneId, TutorialLine, TutorialStage,
   resolveTutorialState, stageAfterChoice, stageAfterCutscene, stageAfterEquip, stageAfterFight, stageNeedsCutscene,
+  joinSomiOnTutorial, tutorialSomiJoined,
 } from './tutorial';
 import { CODEX_PAGES, codexPage, codexEntries, codexKills, codexProgress, recordCodexKills, codexRegisterNotice,
   codexReward, codexClaimableRegions, claimCodexReward, normalizeCodexClaimed } from './codex';
@@ -37,6 +39,7 @@ import { MONSTERS, SKILLS, PASSIVES, ITEMS, SETS, SLOT_NAMES, CLASSES, COMPANION
   REGIONS, QUESTS, DUNGEON_WAVES, DUNGEON_DIFF_NAMES, BUILD_PRESETS, regionById, regionAtY,
   QuestStage, MonsterDef, ClassId, SlotId, RegionId, RegionDef, BuildPresetId, SpecializationId, CONSUMABLES, consumableById, POTION_COOLDOWN_MS, regionLevelRange } from './data';
 import { isNewerSave, pickNewestSave } from './save';
+import { salePrice, sellNeedsConfirm, sellConfirmDanger, dismantleGoldCost, potionPurchaseBlock } from './sell';
 import {
   buildWorldMapNodes, visibleWorldMapNodes, mapGeometry, constrainMapCamera, initialWorldMapCamera, meadowLandmarkPoints,
   WorldMapNode, WorldMapLandmarkPoint, WorldMapLayer, WORLD_MAP_META,
@@ -50,12 +53,20 @@ import {
 } from './story-monsters';
 import { OnlineClient, LocalAdapter, LocalAuthoritativeServer, WebSocketAdapter, SupabaseAdapter, SUPABASE_URL,
   browserStore, CharacterSnapshot, CommandResult } from './online';
+import { CloudSaveController, CloudStatus, CloudViewState, CloudSummary, summarizeCloudSave, checksumOfSave,
+  formatPlayTime, formatCloudTime } from './cloudSave';
+import {
+  supabase, getCloudSession, cloudSignOut, consumeCloudAuthRedirect, ensureFreshCloudSession,
+  createSupabaseCloudTransport, cloudStorage, cloudRedirectUrl, CLOUD_LINK_PROMPT_KEY, CLOUD_LOCAL_BACKUP_KEY,
+} from './cloudSupabase';
 import { FILTER_B_ICON, GRADE_B_FRAME, ITEM_B_ICON, bAssetData, bBagFrameUrl, bBagIconUrl,
   bEnemySpriteUrl, bEnemyTextureKey, bHudIconUrl, bPotionIconUrl, bWorldBgData, bWorldBgKey, bWorldObjData,
   applyBAssetDom, loadBAssetPack, loadBAssetPackHead, loadHudLitePack, worldDecorTexture, worldPoiTexture, worldRegionTextureKeys,
   WORLD_B_BG_LEGACY, WORLD_B_SHARED_KEYS } from './b-assets';
 // C-03/F-03: one number formatter for every screen (ko-KR commas).
 const fmtNum = (n: number): string => Math.round(n).toLocaleString('ko-KR');
+// Stage 14.5: HTML escape for the cloud-save cards/modals (values come from saves and the server).
+const escHtml = (t: string): string => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 interface MapPinItem {
   type: 'region' | 'landmark' | 'poi' | 'player'; id: string; x: number; y: number;
   label: string; aria: string; here?: boolean; locked?: boolean; chosen: boolean;
@@ -392,6 +403,9 @@ interface SaveState {
   tutorialStage: TutorialStage;
   tutorialRewardClaimed?: boolean;
   tutorialWeaponUid?: string | null;
+  // Stage 14.5: cloud save — one-time account link prompt flag + play time shown in the sync summary.
+  cloudLinkPrompted?: boolean;
+  playSeconds?: number;
   // Phase 5 online
   onlineName: string; onlineFriendCode: string; serverUrl: string;
   revision: number; savedAt: number; writerId: string; epoch: number;
@@ -437,6 +451,7 @@ const freshSave = (): SaveState => ({
   endlessMilestones: [], raid: { week: '', cleared: false },
   attendance: { day: 0, lastClaimDate: '', cycle: 1 },
   tutorialDone: false, tutorialStage: 'sc001', tutorialRewardClaimed: false, tutorialWeaponUid: null,
+  cloudLinkPrompted: false, playSeconds: 0,
   onlineName: '', onlineFriendCode: '', serverUrl: '',
   revision: 0, savedAt: 0, writerId: '', epoch: 0,
 });
@@ -493,6 +508,9 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   s.tutorialDone = tut.tutorialDone; s.tutorialStage = tut.tutorialStage;
   s.tutorialRewardClaimed = typeof raw.tutorialRewardClaimed === 'boolean' ? raw.tutorialRewardClaimed : tut.tutorialDone;
   s.tutorialWeaponUid = typeof raw.tutorialWeaponUid === 'string' ? raw.tutorialWeaponUid : null;
+  // Stage 14.5: cloud save link prompt flag + play time (legacy saves default to 0).
+  s.cloudLinkPrompted = raw.cloudLinkPrompted === true;
+  s.playSeconds = Math.max(0, Math.floor(typeof raw.playSeconds === 'number' && Number.isFinite(raw.playSeconds) ? raw.playSeconds : 0));
   // Balance 20261228 optional fields: old saves default without loss.
   s.lastHuntRegion = raw.lastHuntRegion ?? s.visitedRegions[s.visitedRegions.length - 1] ?? 'meadow';
   s.bossFails = raw.bossFails ?? {};
@@ -502,6 +520,17 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   s.battleSpeed = normalizeBattleSpeed(raw.battleSpeed);
   s.level = Math.min(MAX_LEVEL, Math.max(1, Math.floor(s.level || 1)));
   { const lv = gainExp(s.level, 0, s.exp); s.level = lv.level; s.exp = lv.exp; s.gold += lv.overflowGold; }
+  // 솜이 story join (SC-002~): legacy saves past/completed the tutorial already
+  // had "솜이가 파티에 합류했다" but never got her — grant owned for free (no gold),
+  // deploy only when a party slot is free (never bench anyone / never reset owned).
+  if (tutorialSomiJoined(s.tutorialDone, s.tutorialStage)) {
+    const joined = joinSomiOnTutorial(s.companions);
+    if (joined.newlyRecruited) {
+      const def = COMPANIONS.find(c => c.id === 'somi')!;
+      const st = s.companions.somi;
+      st.hp = companionStats(s.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
+    }
+  }
   s.dailyDate = raw.dailyDate ?? dailyKey();
   if (isNewDaily(s.dailyDate)) {
     s.dailyDate = dailyKey();
@@ -853,6 +882,17 @@ class GameScene extends Phaser.Scene {
   hitStopTimer: number | null = null;
   // Phase 5 online
   online!: OnlineClient;
+  // Stage 14.5: Kakao account link + Supabase cloud save (never blocks local play).
+  cloud!: CloudSaveController;
+  cloudInterval = 0;
+  cloudPrevStatus: CloudStatus = 'guest';
+  cloudSeenLevel: number | null = null;
+  cloudSeenEquip = '';
+  cloudLinkPromptPending = false;
+  cloudLinkPromptTimer = 0;
+  cloudLinkPromptTries = 0;
+  cloudLastOAuthUrl = '';
+  cloudBootstrapped = false;
   remoteSprites = new Map<string, { img: Phaser.GameObjects.Sprite; label: NamePlate; tx: number; ty: number }>();
   onlineTimer = 0; onlineMoveTimer = 0;
   isSaveLeader = true; leaderRetryTimer = 0;
@@ -1223,6 +1263,8 @@ class GameScene extends Phaser.Scene {
     this.save.writerId = TAB_ID;
     try { localStorage.setItem(LS_KEY, JSON.stringify(this.save)); } catch { /* IDB below */ }
     void idbWrite(this.save);
+    // Stage 14.5: flag local changes for the cloud scheduler (cheap, never awaited).
+    this.cloud?.markDirty();
   }
   adoptSave(next: SaveState): void {
     if ((next.epoch ?? 0) > (this.save.epoch ?? 0)) { this.inBattle = false; this.dungeonWave = -1; this.questMove = false; this.interactWait = false; this.battleCtx = { kind: 'field' }; this.battleKindShown = 'field'; this.syncBattleModeBadge(null, ''); }
@@ -1956,6 +1998,8 @@ class GameScene extends Phaser.Scene {
           friendCode: this.save.onlineFriendCode };
       }
     });
+    // Stage 14.5: Kakao link + Supabase cloud save (optional, guest play untouched).
+    this.initCloudSave();
     // ground: hand-painted field map as world base
     const bg = this.add.image(0, 0, 'bg-field').setOrigin(0, 0).setDepth(-1000);
     this.fitRegionBg(bg, REGIONS[0]);
@@ -2428,6 +2472,26 @@ class GameScene extends Phaser.Scene {
         snapshot: this.online.snapshot, remotes: this.remoteSprites.size }),
       onlineSend: (cmd: never) => this.online.send(cmd),
       showOnline: () => this.showOnlinePanel(),
+      // Stage 14.5 cloud save QA hooks (read/act on the real controller).
+      cloud: () => {
+        const modalEl = document.getElementById('modal');
+        const modalShown = !!modalEl && modalEl.style.display === 'flex';
+        return {
+          ...this.cloud.state,
+          oauthUrl: this.cloudLastOAuthUrl,
+          linkPromptVisible: modalShown && modalEl!.classList.contains('cloud-link-modal'),
+          conflictModalOpen: modalShown && modalEl!.classList.contains('cloud-conflict-modal'),
+          linkModalOpen: modalShown && modalEl!.classList.contains('cloud-link-modal'),
+          linkPrompted: !!this.save.cloudLinkPrompted,
+          bootstrapped: this.cloudBootstrapped,
+        };
+      },
+      cloudOpenSettings: () => this.showSettingsPanel(),
+      cloudOpenConflict: () => this.showCloudConflictModal(),
+      cloudSaveNow: () => this.cloud.saveNow(),
+      cloudResolve: (choice: 'local' | 'server') => this.cloud.resolveConflict(choice),
+      cloudNotify: (reason: string) => this.cloud.notifyGrowthEvent(reason),
+      cloudTick: () => this.cloudTick(),
       openAttendance: () => this.showAttendancePanel(),
       maybeOpenAttendance: () => this.maybeOpenAttendance(),
       persistNow: () => this.persist(),
@@ -2896,9 +2960,13 @@ class GameScene extends Phaser.Scene {
   }
   buyPotion(id: string): boolean {
     const def = consumableById(id); if (!def) return false;
-    if (this.save.level < def.unlockLevel) { this.toast(`Lv.${def.unlockLevel}부터 구매할 수 있다`); return false; }
-    if (this.save.gold < def.price) { this.toast(`골드가 부족하다 (${def.price}G 필요)`); return false; }
+    // ② 정화의 물약(essencePrice 300): 골드·룬 정수를 둘 다 확인한 뒤 원자적으로 함께 차감한다.
+    const block = potionPurchaseBlock(def, { level: this.save.level, gold: this.save.gold, essence: this.save.essence });
+    if (block === 'locked') { this.toast(`Lv.${def.unlockLevel}부터 구매할 수 있다`); return false; }
+    if (block === 'gold') { this.toast(`골드가 부족하다 (${def.price.toLocaleString()}G 필요)`); return false; }
+    if (block === 'essence') { this.toast(`룬 정수가 부족하다 (${(def.essencePrice ?? 0).toLocaleString()} 필요)`); return false; }
     this.save.gold -= def.price;
+    if ((def.essencePrice ?? 0) > 0) this.save.essence -= def.essencePrice!;
     this.save.consumables[id] = this.potionCount(id) + 1;
     audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.refreshPotionBtn();
     this.toast(`${def.name} 구매 · 보유 ${this.potionCount(id)}개`);
@@ -2934,6 +3002,10 @@ class GameScene extends Phaser.Scene {
     const def = consumableById(id); if (!def) { this.hideItemSheet(); return; }
     const count = this.potionCount(id);
     const locked = this.save.level < def.unlockLevel;
+    const essencePrice = def.essencePrice ?? 0;
+    const buyBlocked = potionPurchaseBlock(def, { level: this.save.level, gold: this.save.gold, essence: this.save.essence }) !== null;
+    const costLabel = `${def.price.toLocaleString()}G${essencePrice > 0 ? ` · 룬 정수 ${essencePrice.toLocaleString()}` : ''}`;
+    const shortLabel = `${def.price.toLocaleString()}G${essencePrice > 0 ? `+정수 ${essencePrice.toLocaleString()}` : ''}`;
     const sheet = $('itemSheet');
     const tile = `<span class="slot" style="--frame:url('${bBagFrameUrl(this.potionFrame(id))}')"><img src="${bPotionIconUrl(id)}" alt="" draggable="false"><span class="slotbadge">×${count}</span></span>`;
     sheet.innerHTML = `
@@ -2947,11 +3019,11 @@ class GameScene extends Phaser.Scene {
             ${locked ? `<span class="tag">Lv.${def.unlockLevel} 해금</span>` : '<span class="tag green">사용 가능</span>'}
           </div>
         </div>
-        <div class="pnote">${def.desc}<br>구매 비용: ${def.price.toLocaleString()}G</div>
+        <div class="pnote">${def.desc}<br>구매 비용: ${costLabel}${essencePrice > 0 && this.save.essence < essencePrice ? `<br><b style="color:#b03a2e">룬 정수 부족 (${Math.floor(this.save.essence).toLocaleString()} / ${essencePrice.toLocaleString()})</b>` : ''}</div>
         ${this.inBattle ? '<div class="battleNotice">전투 중 — 장비 변경은 즉시 전투 수치에 반영된다.</div>' : ''}
       </div>
       <div class="foot">
-        <button type="button" class="btn" id="potionDetailBuy" ${locked || this.save.gold < def.price ? 'disabled' : ''}>구매 (${def.price.toLocaleString()}G)</button>
+        <button type="button" class="btn" id="potionDetailBuy" ${locked || buyBlocked ? 'disabled' : ''}>구매 (${shortLabel})</button>
         <button type="button" class="btn primary" id="potionDetailUse" ${count > 0 && !locked ? '' : 'disabled'}>사용</button>
       </div>
     </section>`;
@@ -3104,7 +3176,7 @@ class GameScene extends Phaser.Scene {
     const prevScroll = samePanel ? body.scrollTop : 0;
     const modal = $('modal');
     modal.classList.remove('mapModal', 'map-modal', 'challenge-modal', 'bag-modal', 'character-modal', 'jobs-modal', 'skill-modal', 'party-modal', 'quest-modal', 'settings-modal', 'codex-tab',
-      'draft-character', 'draft-outside', 'draft-passive-clip'); // Stage 4 Final c89592b9 상태 클래스 초기화
+      'draft-character', 'draft-outside', 'draft-passive-clip', 'cloud-conflict-modal', 'cloud-link-modal'); // Stage 4 Final c89592b9 상태 클래스 초기화
     $('modalTitle').textContent = title;
     $('modalHead').style.display = '';
     // Stage 3: 헤더 chip·하단 footer 는 가방(승인 bag-modal)에서만 사용한다.
@@ -6033,13 +6105,13 @@ class GameScene extends Phaser.Scene {
     this.toast('옵션 재련 완료!');
   }
   // G1 popup: confirm overlay above the item popup (z 55 > popup 45)
-  bagConfirm(title: string, rowsHtml: string, onYes: () => void): void {
+  bagConfirm(title: string, rowsHtml: string, onYes: () => void, opts?: { danger?: boolean; yesLabel?: string }): void {
     document.getElementById('bagConfirm')?.remove();
     const el = document.createElement('div');
-    el.id = 'bagConfirm'; el.className = 'bagConfirm';
-    el.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="${title}">
+    el.id = 'bagConfirm'; el.className = `bagConfirm${opts?.danger ? ' danger' : ''}`;
+    el.innerHTML = `<div class="box${opts?.danger ? ' danger' : ''}" role="dialog" aria-modal="true" aria-label="${title}">
       <h2>${title}</h2><div class="rows">${rowsHtml}</div>
-      <div class="btns"><button id="bagConfirmNo">취소</button><button class="gold" id="bagConfirmYes">적용</button></div></div>`;
+      <div class="btns"><button id="bagConfirmNo">취소</button><button class="${opts?.danger ? 'danger' : 'gold'}" id="bagConfirmYes">${opts?.yesLabel ?? '적용'}</button></div></div>`;
     document.body.appendChild(el);
     el.onclick = (e) => { if (e.target === el) el.remove(); };
     document.getElementById('bagConfirmNo')!.onclick = () => { el.remove(); this.toast('취소했습니다'); };
@@ -6054,17 +6126,49 @@ class GameScene extends Phaser.Scene {
     const inst = this.itemByUid(uid); if (!inst) return;
     if (Object.values(this.save.equipped).includes(uid)) { this.toast('장착 중인 장비는 분해 불가'); return; }
     const yieldEssence = decomposeYield(ITEMS[inst.defId].grade, inst.plus);
+    const fee = dismantleGoldCost(inst);
     const it = ITEMS[inst.defId];
     this.bagConfirm('장비 분해 확인',
-      `<div>${it.name}${inst.plus ? ` +${inst.plus}` : ''} (${it.grade})를 분해합니다.</div><div>룬 정수 +${yieldEssence.toLocaleString()}</div><div>분해한 장비는 되돌릴 수 없습니다.</div>`,
+      `<div>${it.name}${inst.plus ? ` +${inst.plus}` : ''} (${it.grade})를 분해합니다.</div><div>룬 정수 +${yieldEssence.toLocaleString()}</div><div>분해 수수료 골드 -${fee.toLocaleString()} (보유 ${this.save.gold.toLocaleString()}G)</div><div>분해한 장비는 되돌릴 수 없습니다.</div>`,
       () => {
-        if (!this.itemByUid(uid) || Object.values(this.save.equipped).includes(uid)) return;
+        // 판매·분해 경합/중복 클릭 대비: 콜백에서 UID·보유·미장착·수수료를 다시 확인한다.
+        const cur = this.itemByUid(uid);
+        if (!cur || Object.values(this.save.equipped).includes(uid)) return;
+        const curFee = dismantleGoldCost(cur);
+        if (this.save.gold < curFee) { this.toast(`분해 수수료 골드 ${curFee.toLocaleString()} 필요`); return; }
         this.save.items = this.save.items.filter(i => i.uid !== uid);
         if (this.selectedItemUid === uid) this.selectedItemUid = null;
+        this.save.gold -= curFee;
         this.save.essence += yieldEssence;
         audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showBagPanel();
-        this.toast(`분해 완료! 룬 정수 +${yieldEssence}`);
+        this.toast(`분해 완료! 룬 정수 +${yieldEssence}${curFee > 0 ? ` · 골드 -${curFee.toLocaleString()}` : ''}`);
       });
+  }
+  // 15번: 장비 단일 판매(무수수료, 골드 획득, 룬 정수 무변경).
+  // 일반·희귀 +0 은 즉시 판매, 영웅 이상 또는 +1 이상은 확인창(신화 이상/+5 이상은 danger 강조).
+  sellItem(uid: string): void {
+    const inst = this.itemByUid(uid); if (!inst) return;
+    if (Object.values(this.save.equipped).includes(uid)) { this.toast('장착 중인 장비는 판매 불가'); return; }
+    const it = ITEMS[inst.defId];
+    this.selectedItemUid = uid;
+    const doSell = () => {
+      // 콜백 내 UID + 보유 + 미장착 재확인(중복 클릭·판매↔분해 경합 차단).
+      const cur = this.itemByUid(uid);
+      if (!cur) return;
+      if (Object.values(this.save.equipped).includes(uid)) { this.toast('장착 중인 장비는 판매 불가'); return; }
+      const curDef = ITEMS[cur.defId];
+      const price = salePrice(cur.defId, cur.plus);
+      this.save.items = this.save.items.filter(i => i.uid !== uid);
+      if (this.selectedItemUid === uid) this.selectedItemUid = null;
+      this.save.gold += price;
+      audio.playSfx('item_pickup'); this.persist(); this.refreshHud(); this.hideItemSheet(); this.showBagPanel();
+      this.toast(`판매 완료! ${curDef.name}${cur.plus ? ` +${cur.plus}` : ''} · 골드 +${price.toLocaleString()}`);
+    };
+    if (!sellNeedsConfirm(it.grade, inst.plus)) { doSell(); return; }
+    const price = salePrice(inst.defId, inst.plus);
+    this.bagConfirm('장비 판매 확인',
+      `<div>${it.name}${inst.plus ? ` +${inst.plus}` : ''} (${it.grade})를 판매합니다.</div><div>판매가: ${price.toLocaleString()}G</div><div>룬 정수 변동 없음</div><div>판매한 장비는 되돌릴 수 없습니다.</div>`,
+      doSell, { danger: sellConfirmDanger(it.grade, inst.plus), yesLabel: '판매' });
   }
   equipItem(uid: string): void {
     const inst = this.itemByUid(uid); if (!inst) return;
@@ -6097,6 +6201,7 @@ class GameScene extends Phaser.Scene {
     const curPot = cur ? Math.round(potentialScore(curSt.atk, curSt.def, curSt.hp, cur.plus, ITEMS[cur.defId].grade)) : 0;
     const cost = enhanceCost(inst.plus, it.tier ?? 0);
     const yieldEssence = decomposeYield(it.grade, inst.plus);
+    const sellPrice = salePrice(inst.defId, inst.plus);
     const maxed = inst.plus >= maxEnhancePlus(it.grade);
     const lack = this.save.gold < cost.gold || this.save.essence < cost.essence;
     const fmt = (n: number) => n.toLocaleString();
@@ -6141,6 +6246,7 @@ class GameScene extends Phaser.Scene {
           <span class="sep"></span>
           ${row('전투력', score, score - curScore)}
           ${row('잠재(강화 제외)', pot, pot - curPot)}
+          <span class="lab">판매가</span><span class="val" style="grid-column:2/4">${fmt(sellPrice)}G</span>
           <span class="lab">강화 비용</span><span class="val" style="grid-column:2/4">${maxed ? '최대 강화' : `${fmt(cost.gold)}G · 정수 ${fmt(cost.essence)}`}</span>
         </div>
         <div class="pnote">${optText} · <b>${setText}</b></div>
@@ -6150,6 +6256,7 @@ class GameScene extends Phaser.Scene {
       <div class="foot">
         <button type="button" class="btn" id="detailEnhance" ${maxed || lack ? 'disabled' : ''}>${maxed ? '최대 강화' : lack ? '강화 · 부족' : '강화'}</button>
         <button type="button" class="btn primary" id="detailEquip" ${equipped ? 'disabled' : ''}>${equipped ? '장착 중' : '장착'}</button>
+        <button type="button" class="btn" id="detailSell" ${equipped ? 'disabled' : ''}>${equipped ? '판매 불가' : '판매'}</button>
         <button type="button" class="btn" id="detailDecompose" ${equipped ? 'disabled' : ''}>${equipped ? '분해 불가' : `분해 (+${yieldEssence})`}</button>
       </div>
     </section>`;
@@ -6160,6 +6267,7 @@ class GameScene extends Phaser.Scene {
     $('itemSheetClose').onclick = () => this.closeBagPopup();
     const eq = document.getElementById('detailEquip'); if (eq) eq.onclick = () => this.equipItem(uid);
     const en = document.getElementById('detailEnhance'); if (en) en.onclick = () => this.enhanceItem(uid);
+    const se = document.getElementById('detailSell'); if (se) se.onclick = () => this.sellItem(uid);
     const de = document.getElementById('detailDecompose'); if (de) de.onclick = () => this.decomposeItem(uid);
     const rf = document.getElementById('detailRefine'); if (rf) rf.onclick = () => this.refineItem(uid);
   }
@@ -6195,7 +6303,8 @@ class GameScene extends Phaser.Scene {
   bulkSurplus(): { surplus: ItemInst[]; fee: number; gain: number } {
     const equippedUids = new Set(Object.values(this.save.equipped));
     const surplus = this.save.items.filter(i => !equippedUids.has(i.uid) && i.plus === 0);
-    const fee = surplus.length * 1000;
+    // ① 단건 분해와 같은 헬퍼(dismantleGoldCost)로 수수료를 합산한다.
+    const fee = surplus.reduce((a, i) => a + dismantleGoldCost(i), 0);
     const gain = surplus.reduce((a, i) => a + decomposeYield(ITEMS[i.defId].grade, i.plus), 0);
     return { surplus, fee, gain };
   }
@@ -6789,6 +6898,292 @@ class GameScene extends Phaser.Scene {
     }
     location.reload();
   }
+  // ======================= Stage 14.5: Kakao link + Supabase cloud save =======================
+  // Guest play is unchanged: nothing here runs unless the player links a Kakao account,
+  // and every cloud failure only updates the status shown in Settings (never blocks play
+  // or the LocalStorage/IndexedDB save).
+  cloudRegionName(): string {
+    const id = this.save?.lastHuntRegion ?? '';
+    return REGIONS.find(r => r.id === id)?.name ?? '';
+  }
+  cloudLocalSummary(): CloudSummary {
+    return summarizeCloudSave(this.save, this.cloudRegionName());
+  }
+  async cloudAccessToken(): Promise<string | null> {
+    const s = await ensureFreshCloudSession();
+    return s?.accessToken ?? null;
+  }
+  initCloudSave(): void {
+    this.cloudPrevStatus = 'guest';
+    this.cloud = new CloudSaveController({
+      transport: createSupabaseCloudTransport(() => this.cloudAccessToken()),
+      storage: cloudStorage(),
+      now: () => Date.now(),
+      isOnline: () => (typeof navigator === 'undefined' ? true : navigator.onLine !== false),
+      getLocal: () => ({ save: this.save, summary: this.cloudLocalSummary(), checksum: checksumOfSave(this.save) }),
+      applyRemote: (raw) => this.cloudApplyRemoteSave(raw),
+      backupLocal: (raw) => this.cloudBackupLocal(raw),
+      onChange: () => this.onCloudStateChanged(),
+    });
+    this.cloudSeenLevel = this.save.level;
+    this.cloudSeenEquip = `${JSON.stringify(this.save.equipped)}|${this.save.items?.length ?? 0}`;
+    this.cloud.setUser(getCloudSession()?.user?.id ?? null);
+    window.addEventListener('online', () => { this.cloud?.setOnline(true); });
+    window.addEventListener('offline', () => { this.cloud?.setOnline(false); });
+    this.cloudInterval = window.setInterval(() => this.cloudTick(), 5000);
+    void this.cloudBootstrap();
+  }
+  async cloudBootstrap(): Promise<void> {
+    try {
+      const redirect = await consumeCloudAuthRedirect();
+      if (redirect.error) this.toast(redirect.error);
+      const session = await ensureFreshCloudSession();
+      const uid = session?.user?.id ?? null;
+      if (uid !== this.cloud.state.userId) this.cloud.setUser(uid);
+      this.cloudBootstrapped = true;
+      if (uid) await this.cloud.sync('boot', { autoRestore: true });
+      this.refreshCloudAccountCard();
+      // Returning players (tutorial already done) who never saw the link prompt get it once.
+      this.maybeScheduleCloudLinkPrompt(2200);
+    } catch { /* cloud bootstrap must never block the game */ }
+  }
+  cloudTick(): void {
+    if (!this.cloud) return;
+    this.cloudWatchGrowth();
+    this.cloud.tick(Date.now());
+    if (this.cloudLinkPromptPending) this.tryShowCloudLinkPrompt();
+  }
+  // Growth / equipment / reward watcher (polled every 5s): feeds the debounced event hook.
+  cloudWatchGrowth(): void {
+    if (!this.cloud?.state.userId) return;
+    const lv = this.save.level;
+    const eq = `${JSON.stringify(this.save.equipped)}|${this.save.items?.length ?? 0}`;
+    if (this.cloudSeenLevel !== null && lv > this.cloudSeenLevel) this.cloud.notifyGrowthEvent('levelup');
+    if (this.cloudSeenEquip !== '' && eq !== this.cloudSeenEquip) this.cloud.notifyGrowthEvent('equip');
+    this.cloudSeenLevel = lv;
+    this.cloudSeenEquip = eq;
+  }
+  cloudBackupLocal(raw: unknown): void {
+    try { localStorage.setItem(CLOUD_LOCAL_BACKUP_KEY, JSON.stringify({ savedAt: Date.now(), save: raw })); } catch { /* quota: best effort */ }
+  }
+  cloudApplyRemoteSave(raw: unknown): void {
+    if (!raw || typeof raw !== 'object') return;
+    const next = migrateSave(raw as Partial<SaveState>);
+    next.revision = Math.max(this.save.revision, next.revision || 0) + 1;
+    next.savedAt = Date.now(); next.writerId = TAB_ID;
+    this.save = next;
+    if (this.hero) this.hero.setPosition(next.x, next.y);
+    this.moveTarget = null;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(this.save)); } catch { /* IDB below */ }
+    void idbWrite(this.save);
+    this.cloudSeenLevel = next.level;
+    this.cloudSeenEquip = `${JSON.stringify(next.equipped)}|${next.items?.length ?? 0}`;
+    this.refreshHud(); this.refreshClassVisual(); this.refreshFollowers(); this.rebuildSkillButtons(); this.syncAutoHuntHud();
+  }
+  cloudStatusLabel(st: CloudViewState): string {
+    switch (st.status) {
+      case 'guest': return '게스트 · 로컬 저장';
+      case 'idle': return '연동됨 · 저장 대기';
+      case 'dirty': return '변경됨 · 저장 대기';
+      case 'syncing': return '저장 중…';
+      case 'synced': return '동기화됨';
+      case 'offline': return '오프라인 · 기기에 저장 중';
+      case 'conflict': return '충돌 — 선택 필요';
+      case 'remote-newer': return '서버에 더 최신 저장 있음';
+      case 'error': return '저장 오류';
+      default: return '저장 대기';
+    }
+  }
+  onCloudStateChanged(): void {
+    const st = this.cloud?.state;
+    if (st && st.status !== this.cloudPrevStatus) {
+      // While a menu/dialog is open (or still on the title screen) a toast would sit on
+      // top of it; the Settings account card (and the comparison dialog) already show the state.
+      const canToast = !this.modalOpen() && !document.body.classList.contains('title-on');
+      if (st.status === 'conflict' && this.cloudPrevStatus !== 'conflict' && canToast) {
+        this.toast('저장 충돌이 감지됐어요. 설정 › 계정 · 클라우드 저장에서 선택해 주세요');
+      } else if (st.status === 'remote-newer' && this.cloudPrevStatus !== 'remote-newer' && canToast) {
+        this.toast('서버에 더 최신 저장이 있어요. 설정 › 계정 · 클라우드 저장에서 불러올 수 있어요');
+      }
+      this.cloudPrevStatus = st.status;
+    }
+    this.refreshCloudAccountCard();
+  }
+  cloudAccountCardHtml(): string {
+    const st = this.cloud?.state;
+    if (!st || !st.userId || st.status === 'guest') {
+      return `<div class="cloud-line"><strong class="cloud-title">게스트 · 로컬 저장</strong></div>`
+        + `<p class="cloud-desc">이 기기에만 저장되고 있어요. 카카오로 연동하면 다른 기기에서도 이어서 모험할 수 있어요.</p>`
+        + `<div class="cloud-actions"><button type="button" class="btn primary cloud-btn" id="cloudKakaoLink">카카오로 계정 연동</button></div>`;
+    }
+    const session = getCloudSession();
+    const who = session?.user?.nickname ? `카카오 · ${session.user.nickname}` : '카카오 계정 연동됨';
+    const local = this.cloudLocalSummary();
+    const pending = st.conflict ?? st.remoteOffer;
+    const label = this.cloudStatusLabel(st);
+    const tone = st.status === 'synced' ? 'ok' : st.status === 'conflict' || st.status === 'error' ? 'err' : st.status === 'remote-newer' ? 'warn' : 'wait';
+    return `<div class="cloud-line"><strong class="cloud-title" id="cloudAccountName">${escHtml(who)}</strong><span class="cloud-badge cloud-tone-${tone}" id="cloudStatusBadge">${escHtml(label)}</span></div>`
+      + `<dl class="cloud-facts">`
+      + `<div><dt>상태</dt><dd id="cloudStatusText">${escHtml(label)}</dd></div>`
+      + `<div><dt>마지막 서버 저장</dt><dd id="cloudLastSync">${escHtml(st.lastSyncAt ? formatCloudTime(st.lastSyncAt) : '기록 없음')}</dd></div>`
+      + `<div><dt>현재 저장</dt><dd>Lv.${local.level} · 골드 ${fmtNum(local.gold)}</dd></div>`
+      + (st.revision ? `<div><dt>서버 버전</dt><dd>revision ${st.revision}</dd></div>` : '')
+      + `</dl>`
+      + (st.lastError ? `<p class="cloud-error" role="status">${escHtml(st.lastError)}</p>` : '')
+      + (pending ? `<button type="button" class="btn danger cloud-btn cloud-conflict-open" id="cloudOpenConflict">${st.conflict ? '충돌 비교하고 선택하기' : '서버 최신 저장 비교하기'}</button>` : '')
+      + `<div class="cloud-actions">`
+      + `<button type="button" class="btn primary cloud-btn" id="cloudSaveNow"${st.status === 'syncing' ? ' disabled' : ''}>수동 저장</button>`
+      + `<button type="button" class="btn cloud-btn" id="cloudLogout">로그아웃</button>`
+      + `</div>`;
+  }
+  bindCloudAccountCard(): void {
+    const on = (id: string, fn: () => void) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+    on('cloudKakaoLink', () => { void this.cloudLinkKakao(); });
+    on('cloudSaveNow', () => { void this.cloudManualSave(); });
+    on('cloudLogout', () => { void this.cloudLogout(); });
+    on('cloudOpenConflict', () => this.showCloudConflictModal());
+  }
+  refreshCloudAccountCard(): void {
+    const card = document.getElementById('cloudAccountCard');
+    if (!card) return;
+    card.innerHTML = this.cloudAccountCardHtml();
+    this.bindCloudAccountCard();
+  }
+  async cloudLinkKakao(): Promise<void> {
+    audio.playSfx('ui_tap');
+    try {
+      const res = await supabase.auth.signInWithOAuth({ provider: 'kakao', options: { redirectTo: cloudRedirectUrl() } });
+      this.cloudLastOAuthUrl = res.data.url;
+      this.toast('카카오 로그인 화면으로 이동합니다…');
+    } catch {
+      this.toast('카카오 연동을 시작하지 못했어요. 잠시 후 다시 시도해 주세요');
+    }
+  }
+  async cloudManualSave(): Promise<void> {
+    if (!this.cloud?.state.userId) return;
+    audio.playSfx('ui_tap');
+    this.toast('서버에 저장하는 중…');
+    const status = await this.cloud.saveNow();
+    if (status === 'synced') this.toast('서버에 저장했다');
+    else if (status === 'conflict' || status === 'remote-newer') this.showCloudConflictModal();
+    else if (status === 'offline') this.toast('오프라인 상태 — 온라인으로 돌아오면 자동으로 저장돼요');
+    else this.toast(this.cloud.state.lastError ? `서버 저장 실패: ${this.cloud.state.lastError}` : '서버 저장에 실패했다');
+  }
+  async cloudLogout(): Promise<void> {
+    audio.playSfx('ui_tap');
+    await cloudSignOut(); // clears the local session first, then revokes server-side (best effort)
+    this.cloud.setUser(null);
+    this.refreshCloudAccountCard();
+    this.toast('카카오 연동을 해제했다. 게임은 이 기기에 계속 저장된다');
+  }
+  // One-time link prompt after the tutorial (SC-004 completion or skip). Never shown again once seen.
+  cloudLinkPromptSeen(): boolean {
+    if (this.save.cloudLinkPrompted === true) return true;
+    try { return localStorage.getItem(CLOUD_LINK_PROMPT_KEY) === '1'; } catch { return false; }
+  }
+  maybeScheduleCloudLinkPrompt(delayMs: number): void {
+    if (!this.save.tutorialDone || this.cloudLinkPromptSeen()) return;
+    if (this.cloud?.state.userId) return; // already linked
+    this.cloudLinkPromptPending = true;
+    this.cloudLinkPromptTries = 0;
+    window.clearTimeout(this.cloudLinkPromptTimer);
+    this.cloudLinkPromptTimer = window.setTimeout(() => this.tryShowCloudLinkPrompt(), delayMs);
+  }
+  tryShowCloudLinkPrompt(): void {
+    if (!this.cloudLinkPromptPending) return;
+    if (!this.save.tutorialDone || this.cloudLinkPromptSeen() || this.cloud?.state.userId) { this.cloudLinkPromptPending = false; return; }
+    if (document.body.classList.contains('title-on')) return; // try again later from cloudTick once entered
+    const busy = this.modalOpen() || this.menuPopOpen() || this.dialogueOpen || this.inBattle || !!this.pendingResult || this.offlineSettlementOpen;
+    if (busy) {
+      if (++this.cloudLinkPromptTries > 40) { this.cloudLinkPromptPending = false; return; }
+      this.cloudLinkPromptTimer = window.setTimeout(() => this.tryShowCloudLinkPrompt(), 700);
+      return;
+    }
+    this.cloudLinkPromptPending = false;
+    this.showCloudLinkPrompt();
+  }
+  showCloudLinkPrompt(): void {
+    // Flag is written the moment the prompt is shown (save + localStorage), so closing it with X
+    // or reloading never brings it back.
+    this.save.cloudLinkPrompted = true;
+    try { localStorage.setItem(CLOUD_LINK_PROMPT_KEY, '1'); } catch { /* save flag still set */ }
+    this.persist();
+    const html = `<section class="cloud-link-prompt" aria-label="계정 연동 안내">`
+      + `<p class="cloud-link-lead">모험 기록이 이 기기에만 저장되고 있어요.</p>`
+      + `<p class="cloud-link-desc">카카오로 연동하면 다른 기기에서도 이어서 모험할 수 있고, 기기를 바꿔도 기록이 남아요.</p>`
+      + `<div class="cloud-actions cloud-link-actions">`
+      + `<button type="button" class="bigBtn" id="cloudLinkKakaoBtn">카카오로 연동</button>`
+      + `<button type="button" class="btn" id="cloudLinkLaterBtn">나중에 하기</button>`
+      + `</div>`
+      + `<p class="cloud-note">나중에 설정 › 계정 · 클라우드 저장에서 언제든 연동할 수 있어요.</p>`
+      + `</section>`;
+    this.showModal('계정 연동', html, 'dialog');
+    $('modal').classList.add('cloud-link-modal');
+    $('cloudLinkKakaoBtn').onclick = () => { void this.cloudLinkKakao(); };
+    $('cloudLinkLaterBtn').onclick = () => {
+      audio.playSfx('ui_tap');
+      this.hideModal();
+      this.toast('나중에 설정 › 계정 · 클라우드 저장에서 연동할 수 있어요');
+    };
+  }
+  showCloudConflictModal(): void {
+    const st = this.cloud?.state;
+    const c = st?.conflict ?? st?.remoteOffer ?? null;
+    if (!st || !c) return;
+    const lead = c.reason === 'both-changed'
+      ? '이 기기와 서버가 모두 바뀌었어요. 어느 저장을 쓸지 직접 선택해 주세요.'
+      : c.reason === 'remote-newer'
+        ? '서버에 더 최신 저장이 있어요. 불러오면 지금 기기 저장은 백업으로 남아요.'
+        : '이 카카오 계정에 이미 다른 저장이 있어요. 둘 중 어느 것을 쓸지 선택해 주세요.';
+    const local = this.cloudLocalSummary();
+    const server = c.remote.summary;
+    const side = (title: string, s: CloudSummary, time: number, cls: string) => `<div class="cloud-side ${cls}"><h4>${escHtml(title)}</h4><dl>`
+      + `<div><dt>레벨</dt><dd>Lv.${s.level}</dd></div>`
+      + `<div><dt>골드</dt><dd>${fmtNum(s.gold)}</dd></div>`
+      + `<div><dt>지역</dt><dd>${escHtml(s.region || '-')}</dd></div>`
+      + `<div><dt>플레이 시간</dt><dd>${escHtml(formatPlayTime(s.playSeconds))}</dd></div>`
+      + `<div><dt>마지막 저장</dt><dd>${escHtml(formatCloudTime(time))}</dd></div>`
+      + `</dl></div>`;
+    const html = `<section class="cloud-conflict" aria-label="저장 충돌 비교">`
+      + `<p class="cloud-conflict-lead">${escHtml(lead)}</p>`
+      + `<div class="cloud-compare">${side('이 기기', local, this.save.savedAt, 'cloud-side-local')}${side('서버', server, c.remote.updatedAt, 'cloud-side-server')}</div>`
+      + `<div class="cloud-conflict-actions">`
+      + `<button type="button" class="bigBtn" id="cloudPickLocal">내 기기 데이터로 덮어쓰기</button>`
+      + `<button type="button" class="bigBtn" id="cloudPickServer">서버 데이터 불러오기</button>`
+      + `<button type="button" class="btn" id="cloudPickCancel">취소</button>`
+      + `</div>`
+      + `<p class="cloud-note">서버 데이터를 불러오면 지금 기기 저장은 백업으로 남겨요. 취소하면 아무것도 바뀌지 않아요.</p>`
+      + `</section>`;
+    this.showModal('저장 충돌', html, 'dialog');
+    $('modal').classList.add('cloud-conflict-modal');
+    $('cloudPickLocal').onclick = () => { void this.cloudResolveChoice('local'); };
+    $('cloudPickServer').onclick = () => { void this.cloudResolveChoice('server'); };
+    $('cloudPickCancel').onclick = () => {
+      audio.playSfx('ui_tap');
+      // Cancel changes nothing: the conflict stays pending and can be resolved later from Settings.
+      // hideModal() clears openNav, so remember where we came from first.
+      const backToSettings = this.openNav === 'settings';
+      this.hideModal();
+      if (backToSettings) this.showSettingsPanel();
+    };
+  }
+  async cloudResolveChoice(choice: 'local' | 'server'): Promise<void> {
+    audio.playSfx('ui_tap');
+    const r = await this.cloud.resolveConflict(choice);
+    if (r === 'ok') {
+      this.toast(choice === 'local' ? '내 기기 데이터로 서버를 덮어썼다' : '서버 데이터를 불러왔다 (이전 기기 저장은 백업으로 보관)');
+      this.openNav = 'settings';
+      this.showSettingsPanel();
+      return;
+    }
+    if (r === 'conflict') {
+      this.toast('그 사이 서버 저장이 또 바뀌었다. 최신 내용으로 다시 비교한다');
+      this.openNav = 'settings';
+      this.showCloudConflictModal();
+      return;
+    }
+    this.toast(this.cloud.state.lastError ? `처리하지 못했다: ${this.cloud.state.lastError}` : '처리하지 못했다. 잠시 후 다시 시도해 주세요');
+  }
   showSettingsPanel(): void {
     this.setNavActive('settings');
     this.hideItemSheet();
@@ -6807,7 +7202,8 @@ class GameScene extends Phaser.Scene {
       + `<button type="button" class="settings-row settings-link" id="installSettingsBtn"><strong>앱 설치</strong><span class="settings-chevron" aria-hidden="true">›</span></button>`
       + `<button type="button" class="settings-row settings-link" id="playHelpBtn"><strong>플레이 안내</strong><span class="settings-chevron" aria-hidden="true">›</span></button>`;
     const body = `<section class="settings-group settings-game" aria-label="게임 환경"><h3 class="settings-group-title">게임 환경</h3><div class="card settings-core">${core}</div></section>`
-      + `<section class="settings-group settings-info" aria-label="게임 정보"><h3 class="settings-group-title">게임 정보</h3><div class="card settings-links">${links}</div></section>`;
+      + `<section class="settings-group settings-info" aria-label="게임 정보"><h3 class="settings-group-title">게임 정보</h3><div class="card settings-links">${links}</div></section>`
+      + `<section class="settings-group settings-cloud" aria-label="계정 · 클라우드 저장"><h3 class="settings-group-title">계정 · 클라우드 저장</h3><div class="card settings-account" id="cloudAccountCard">${this.cloudAccountCardHtml()}</div></section>`;
     this.showModal('설정', body);
     $('modal').classList.add('settings-modal');
     this.attachFooter(`<button type="button" class="btn danger" id="saveReset">처음부터 초기화</button>`);
@@ -6827,6 +7223,7 @@ class GameScene extends Phaser.Scene {
     $('patchNotesOpen').onclick = () => this.showPatchNotesPanel();
     $('installSettingsBtn').onclick = () => { void (window as unknown as { __srInstall?: () => Promise<void> }).__srInstall?.(); };
     $('playHelpBtn').onclick = () => this.showPlayHelpPopup();
+    this.bindCloudAccountCard();
     this.syncMenuScrollRails();
   }
   showPlayHelpPopup(): void {
@@ -6861,6 +7258,15 @@ class GameScene extends Phaser.Scene {
   // Storyboard: docs/development-plan/story/STORY_EARLY_STORYBOARD_V1_20261229.md
   // One cutscene at a time via cutsceneQueue; overlays (#modal / #itemSheet menupop /
   // offline settlement / attendance) always win and the queue waits until they close.
+  /** SC-002 story join: 솜이 becomes owned (free — no gold) and deployed if a slot is free. */
+  joinTutorialSomi(): boolean {
+    const joined = joinSomiOnTutorial(this.save.companions);
+    if (!joined.newlyRecruited) return false;
+    const def = COMPANIONS.find(c => c.id === 'somi')!;
+    const st = this.save.companions.somi;
+    st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
+    return true;
+  }
   tutActive(): boolean { return this.save.tutorialStage !== 'done'; }
   tutStageNeedsCutscene(stage: TutorialStage): stage is TutorialCutsceneId {
     return stageNeedsCutscene(stage);
@@ -6931,6 +7337,8 @@ class GameScene extends Phaser.Scene {
   }
   startTutorialCutscene(scene: TutorialCutsceneId): void {
     const script = TUTORIAL_SCRIPTS[scene];
+    // "작은 서포터, 솜이가 파티에 합류했다" — SC-002 plays only after she joins for real.
+    if (scene === 'sc002' && this.joinTutorialSomi()) { this.persist(); this.refreshFollowers(); }
     // Preserve autoHunt across cutscenes: remember and turn it off while the cutscene plays.
     if (this.tutorialAutoHuntPrev === null) {
       this.tutorialAutoHuntPrev = !!this.save.autoHunt;
@@ -7185,11 +7593,15 @@ class GameScene extends Phaser.Scene {
         p.cooldownUntil = Math.max(p.cooldownUntil, this.time.now + 5000);
       }
     }
+    this.joinTutorialSomi();
     this.persist(); this.refreshHud(); this.syncAutoHuntHud(); this.refreshFollowers();
     this.applyBattlePacing();
     this.updateAudioScene();
     document.body.classList.remove('cutscene-on', 'ko-dialogue-on', 'dialogue-on');
     this.syncTutorialUi();
+    // Stage 14.5: one-time Kakao link prompt right after the tutorial finishes.
+    this.cloud?.notifyGrowthEvent('tutorial-reward');
+    this.maybeScheduleCloudLinkPrompt(700);
     this.toast('튜토리얼 완료! 이제 자유롭게 모험할 수 있어요');
   }
   skipTutorial(): void {
@@ -7199,7 +7611,8 @@ class GameScene extends Phaser.Scene {
     this.tutorialDialogue = null;
     this.closeTutorialDialogueUi();
     this.cutsceneQueue.clear();
-    // Same payout as a full completion (SC-002 weapon + SC-004 completion reward).
+    // Same payout as a full completion (SC-002 weapon + SC-004 completion reward + 솜이 합류).
+    this.joinTutorialSomi();
     this.grantTutorialWeapon();
     const paid = this.grantTutorialCompletion();
     this.save.tutorialStage = 'done';
@@ -7216,6 +7629,9 @@ class GameScene extends Phaser.Scene {
     this.updateAudioScene();
     document.body.classList.remove('cutscene-on', 'ko-dialogue-on', 'dialogue-on');
     this.syncTutorialUi();
+    // Stage 14.5: one-time Kakao link prompt right after the tutorial is skipped.
+    this.cloud?.notifyGrowthEvent('tutorial-reward');
+    this.maybeScheduleCloudLinkPrompt(700);
     this.toast(paid ? '튜토리얼을 건너뛰었습니다 · 보상이 지급됐어요' : '튜토리얼을 건너뛰었습니다');
   }
 
@@ -8915,6 +9331,8 @@ class GameScene extends Phaser.Scene {
     this.updateAudioScene();
     if (this.tutActive() || this.tutorialDialogue || this.tutorialSpot) { this.tutorialTick(); this.updateTutorialSpot(); }
     const dt = Math.min(0.05, deltaMs / 1000);
+    // Stage 14.5: play time for the cloud save summary (volatile compare-safe: counts as content).
+    this.save.playSeconds = (this.save.playSeconds ?? 0) + dt;
     if (this.hero) {
       const regionId = this.currentRegion().id;
       if (regionId !== this.lastRegionId) {

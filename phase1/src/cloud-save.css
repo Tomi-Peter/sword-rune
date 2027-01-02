@@ -1,0 +1,87 @@
+/* Stage 14.5 — Kakao account link + cloud save UI (additive rules only).
+   Existing settings rows, title screen and HUD keep their approved CSS files untouched. */
+
+/* Dialog modals added by 14.5 (link prompt / conflict compare): keep the body inside
+   the 294px landscape dialog box by letting the body scroll instead of overflowing. */
+#shell.sr-ui>.modal.cloud-conflict-modal>.body,
+#shell.sr-ui>.modal.cloud-link-modal>.body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+@media(orientation:landscape){
+  #shell.sr-ui>.modal.cloud-conflict-modal,
+  #shell.sr-ui>.modal.cloud-link-modal{width:min(560px,calc(100% - 28px))}
+}
+
+/* ----- Settings modal: 계정 · 클라우드 저장 section ----- */
+.sr-ui .settings-group.settings-cloud{flex:0 0 auto;min-width:0}
+/* Landscape settings body is a 56%/1fr grid sized for two groups; with the third group
+   make the rows content-sized and let the third section span both columns below, so
+   nothing overlaps and the body scrolls inside the modal (93px body viewport on 844×390). */
+@media(orientation:landscape){
+  .sr-ui .settings-modal>.body{grid-template-rows:none;grid-auto-rows:max-content;align-content:start}
+  .sr-ui .settings-modal>.body>.settings-cloud{grid-column:1/-1}
+  .sr-ui .settings-modal>.body>.settings-cloud .settings-account{padding:4px 6px;gap:4px}
+  .sr-ui .settings-modal>.body>.settings-cloud .cloud-desc{font-size:10.5px;line-height:13px}
+  .sr-ui .settings-modal>.body>.settings-cloud .cloud-actions{gap:4px}
+}
+.sr-ui #modal.settings-modal #modalBody .settings-account{
+  padding:6px 8px;display:flex;flex-direction:column;gap:6px;min-width:0;font-size:var(--sr-ui-font-body,#3c2f1b);line-height:1.35}
+.sr-ui .settings-account .cloud-line{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;flex-wrap:wrap}
+.sr-ui .settings-account .cloud-title{font-size:var(--sr-ui-font-body,13px);font-weight:800;min-width:0;overflow-wrap:anywhere}
+.sr-ui .settings-account .cloud-desc{margin:0;font-size:var(--sr-ui-font-small,11px);color:var(--sr-ui-muted,#6b5a3e);overflow-wrap:anywhere}
+.sr-ui .settings-account .cloud-note{margin:0;font-size:var(--sr-ui-font-small,11px);color:var(--sr-ui-muted,#6b5a3e);overflow-wrap:anywhere}
+.sr-ui .cloud-badge{
+  flex:none;display:inline-flex;align-items:center;min-height:22px;padding:1px 8px;border-radius:999px;
+  border:1px solid #cbb58a;font-size:var(--sr-ui-font-small,11px);font-weight:800;white-space:nowrap}
+.sr-ui .cloud-badge.cloud-tone-ok{background:#e3f3d9;border-color:#7fae63;color:#2f5a1c}
+.sr-ui .cloud-badge.cloud-tone-wait{background:#f7eed8;border-color:#cbb58a;color:#6b5a3e}
+.sr-ui .cloud-badge.cloud-tone-warn{background:#fff0c7;border-color:#d9a441;color:#7a4e08}
+.sr-ui .cloud-badge.cloud-tone-err{background:#fbe0da;border-color:#c85e4d;color:#8c2b22}
+.sr-ui .settings-account .cloud-facts{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:0;min-width:0}
+.sr-ui .settings-account .cloud-facts>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;min-width:0}
+.sr-ui .settings-account .cloud-facts dt{font-size:var(--sr-ui-font-small,11px);color:var(--sr-ui-muted,#6b5a3e);font-weight:700;white-space:nowrap}
+.sr-ui .settings-account .cloud-facts dd{margin:0;font-size:var(--sr-ui-font-body,12px);font-weight:750;min-width:0;overflow-wrap:anywhere;text-align:right}
+.sr-ui .settings-account .cloud-error{margin:0;padding:4px 6px;border-radius:8px;background:#fbe0da;border:1px solid #c85e4d;color:#8c2b22;font-size:var(--sr-ui-font-small,11px);overflow-wrap:anywhere}
+.sr-ui .settings-account .cloud-actions{display:flex;gap:6px;min-width:0;flex-wrap:wrap}
+.sr-ui .settings-account .cloud-actions .btn{flex:1 1 120px;min-width:0;min-height:var(--sr-ui-touch,44px)}
+.sr-ui .settings-account .cloud-conflict-open{width:100%;min-height:var(--sr-ui-touch,44px);white-space:normal}
+
+/* ----- One-time link prompt (after tutorial) and conflict comparison (dialog modals) ----- */
+.sr-ui #modal.cloud-link-modal>.body .cloud-link-prompt,
+.sr-ui #modal.cloud-conflict-modal>.body .cloud-conflict{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sr-ui .cloud-link-lead,.sr-ui .cloud-conflict-lead{margin:0;font-weight:800;font-size:var(--sr-ui-font-body,13px);line-height:1.4;overflow-wrap:anywhere}
+.sr-ui .cloud-link-desc{margin:0;font-size:var(--sr-ui-font-small,12px);line-height:1.45;color:#4a3a22;overflow-wrap:anywhere}
+.sr-ui .cloud-link-prompt .cloud-actions{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sr-ui .cloud-link-prompt .cloud-actions .bigBtn,
+.sr-ui .cloud-link-prompt .cloud-actions .btn{width:100%;min-height:44px;margin:0;white-space:normal}
+.sr-ui .cloud-link-prompt .cloud-note,
+.sr-ui .cloud-conflict .cloud-note{margin:0;font-size:var(--sr-ui-font-small,11px);line-height:1.4;color:var(--sr-ui-muted,#6b5a3e);overflow-wrap:anywhere}
+.sr-ui .cloud-conflict .cloud-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;min-width:0}
+.sr-ui .cloud-conflict .cloud-side{min-width:0;border:1px solid #cbb58a;border-radius:9px;background:linear-gradient(#fffbec,#f6edd5);padding:6px 7px;display:flex;flex-direction:column;gap:4px}
+.sr-ui .cloud-conflict .cloud-side-server{border-color:#8aa2c8;background:linear-gradient(#f3f7ff,#e4ecf8)}
+.sr-ui .cloud-conflict .cloud-side h4{margin:0;font-size:var(--sr-ui-font-small,12px);font-weight:800;color:#5b421c;overflow-wrap:anywhere}
+.sr-ui .cloud-conflict .cloud-side-server h4{color:#233a63}
+.sr-ui .cloud-conflict .cloud-side dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0}
+.sr-ui .cloud-conflict .cloud-side dl>div{display:flex;justify-content:space-between;gap:4px;min-width:0}
+.sr-ui .cloud-conflict .cloud-side dt{font-size:10.5px;color:#6b5a3e;font-weight:700;white-space:nowrap}
+.sr-ui .cloud-conflict .cloud-side dd{margin:0;font-size:11.5px;font-weight:800;min-width:0;overflow-wrap:anywhere;text-align:right}
+.sr-ui .cloud-conflict .cloud-conflict-actions{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sr-ui .cloud-conflict .cloud-conflict-actions .bigBtn,
+.sr-ui .cloud-conflict .cloud-conflict-actions .btn{width:100%;min-height:44px;margin:0;white-space:normal}
+.sr-ui .cloud-conflict .cloud-conflict-actions #cloudPickLocal{color:#fff;font-weight:800}
+.sr-ui #modalBody .cloud-conflict .cloud-conflict-actions #cloudPickLocal::before{background:linear-gradient(#c85e4d,#a33b32);border-color:#8c302b;box-shadow:none}
+@media(orientation:landscape){
+  /* 3 actions in one row (each 44px tall) so the whole comparison fits the 294px landscape dialog. */
+  .sr-ui .cloud-conflict .cloud-conflict-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .sr-ui .cloud-conflict .cloud-conflict-actions #cloudPickCancel{grid-column:auto}
+  .sr-ui .cloud-conflict .cloud-compare{gap:5px}
+  .sr-ui .cloud-conflict .cloud-side{padding:4px 6px;gap:2px}
+  .sr-ui .cloud-conflict .cloud-side h4{font-size:11px;line-height:14px}
+  .sr-ui .cloud-conflict .cloud-side dl{gap:1px}
+  .sr-ui .cloud-conflict .cloud-side dt,.sr-ui .cloud-conflict .cloud-side dd{font-size:10.5px;line-height:14px}
+  .sr-ui .cloud-conflict .cloud-conflict-lead{font-size:12px;line-height:16px}
+  .sr-ui .cloud-conflict .cloud-note{font-size:10px;line-height:13px}
+  .sr-ui .cloud-conflict,
+  .sr-ui .cloud-link-prompt{gap:6px}
+}
+@media(max-width:340px){
+  .sr-ui .cloud-conflict .cloud-compare{grid-template-columns:minmax(0,1fr)}
+}

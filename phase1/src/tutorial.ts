@@ -90,6 +90,54 @@ export const TUTORIAL_REWARD = { gold: 300, essence: 30, consumableId: 'hpPotion
 /** SC-002 reward weapon (초원의 검 — existing item, no new asset). */
 export const TUTORIAL_WEAPON_ID = 'sword1';
 
+/** Companion party slots (MAX_PARTY 4 − hero = 3 active companions). */
+export const TUTORIAL_MAX_DEPLOYED_COMPANIONS = 3;
+
+export interface TutorialCompanionSlot {
+  recruited: boolean;
+  deployed: boolean;
+  plus: number;
+  hp: number;
+}
+
+export interface TutorialSomiJoinResult {
+  changed: boolean;
+  newlyRecruited: boolean;
+  newlyDeployed: boolean;
+}
+
+/**
+ * Story join of 솜이 (SC-002 "작은 서포터, 솜이가 파티에 합류했다").
+ * - Free: only companion state is touched; gold is never deducted (the 100G
+ *   companion recruit cost is ignored because the story already joined her).
+ * - Idempotent: an already-recruited Somi (owned/deployed/benched, plus, hp)
+ *   is never added again or reset.
+ * - Party capacity: a new Somi is deployed only when a companion slot is free
+ *   (fewer than `maxDeployed` other deployed companions). A full-party legacy
+ *   save keeps every other companion as-is and only grants owned (recruited).
+ */
+export function joinSomiOnTutorial<T extends TutorialCompanionSlot>(
+  companions: Record<string, T | undefined>,
+  maxDeployed = TUTORIAL_MAX_DEPLOYED_COMPANIONS,
+): TutorialSomiJoinResult {
+  const cur = companions.somi;
+  if (!cur || cur.recruited) {
+    return { changed: false, newlyRecruited: false, newlyDeployed: false };
+  }
+  const othersDeployed = Object.entries(companions).filter(([id, st]) =>
+    id !== 'somi' && !!st && st.recruited && st.deployed).length;
+  const canDeploy = othersDeployed < Math.max(0, Math.floor(maxDeployed));
+  cur.recruited = true;
+  cur.deployed = canDeploy;
+  return { changed: true, newlyRecruited: true, newlyDeployed: canDeploy };
+}
+
+/** True once the tutorial story has reached the SC-002 join (or is finished). */
+export function tutorialSomiJoined(tutorialDone: boolean, stage: TutorialStage): boolean {
+  if (tutorialDone) return true;
+  return TUTORIAL_STAGES.indexOf(stage) >= TUTORIAL_STAGES.indexOf('sc002');
+}
+
 /** One dialogue page holds at most 3 script lines. */
 export const TUTORIAL_MAX_LINES_PER_PAGE = 3;
 

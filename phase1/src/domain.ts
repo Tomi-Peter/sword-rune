@@ -157,7 +157,11 @@ export function awakenedSkillMult(baseMult: number, skillLevel: number, advanced
 export function enhancedStat(base: number, plus: number): number {
   return Math.round(base * (1 + 0.12 * plus));
 }
-export const ENHANCE_TIER_MULT: Array<[number, number]> = [[1,1],[100,6],[220,10],[450,16],[900,26],[1700,40],[3200,70]];
+// ③ 고원(T0) → 성채(T1) 강화비 완화: 기존 [1, 100, 220, 450, 900, 1700, 3200] 은
+// T0→T1 골드 배수가 ×100 절벽이었다. T1=20 부터 T2~T6 를 매 단계 약 ×2.2 로
+// 매끄럽게 증가시킨다(20 → 45 → 100 → 220 → 480 → 1050). T0(1)는 그대로며
+// 정수 배율도 기존 값 유지. 저장된 강화 수치(+N)는 변경하지 않는다.
+export const ENHANCE_TIER_MULT: Array<[number, number]> = [[1,1],[20,6],[45,10],[100,16],[220,26],[480,40],[1050,70]];
 export function enhanceCost(plus: number, tier = 0): { gold: number; essence: number } {
   const [gm, em] = ENHANCE_TIER_MULT[Math.max(0, Math.min(6, Math.floor(tier)))];
   return { gold: (40 + plus * 35) * gm, essence: (2 + plus * 2) * em };
