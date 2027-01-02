@@ -28,6 +28,7 @@ test('mobile controls reset on pause', 'start();fieldPointer=2;joystick.id=3;joy
 
 test('wide portrait webview camera', 'let initialRect=$("game").getBoundingClientRect;$("game").getBoundingClientRect=()=>({width:980,height:1830,left:0,top:0});resize();let wideOK=Math.abs(scale-980/440)<.001;$("game").getBoundingClientRect=initialRect;resize();wideOK');
 
-test('attack pose follows target', 'start();run.enemies=[];run.spawn=999;spawnEnemy("slime",false,50);let foe=run.enemies[0];foe.x=run.p.x+60;foe.y=run.p.y;automaticAttack();let anim=run.p.slashTime===SLASH_MOTION&&Math.abs(run.p.slashAngle)<.001;run.p.slashTime*=.5;anim&&heroPose(run.p).dx>5&&Math.abs(heroPose(run.p).angle)>.1');
-test('dodge roll and afterimage', 'start();run.enemies=[];run.spawn=999;keys.add("d");dash();keys.clear();tick(.035);let ghost=run.effects.some(e=>e.kind==="ghost");let rpose=heroPose(run.p);ghost&&run.p.dodgeTime>0&&rpose.sy<1&&Math.abs(rpose.angle)>.1');
-test('motion returns to neutral', 'run.enemies=[];run.spawn=999;for(let k=0;k<15;k++)tick(.035);run.p.dodgeTime===0&&run.p.slashTime===0&&heroPose(run.p).angle===0&&heroPose(run.p).sy===1');
+test('attack selects four distinct frames', 'start();run.enemies=[];run.spawn=999;spawnEnemy("slime",false,50);let foe=run.enemies[0];foe.x=run.p.x+60;foe.y=run.p.y;automaticAttack();let attackFrames=[0,.3,.6,.9].map(t=>{run.p.slashTime=SLASH_MOTION*(1-t);return heroPose(run.p).frame});attackFrames.join(",")==="0,1,2,3"&&heroPose(run.p).face===1');
+test('attack faces left without rotation', 'run.p.slashAngle=Math.PI;heroPose(run.p).face===-1&&!("angle" in heroPose(run.p))');
+test('dodge selects crouch tuck landing rise', 'start();run.enemies=[];run.spawn=999;keys.add("d");dash();keys.clear();tick(.035);let ghost=run.effects.some(e=>e.kind==="ghost");let dodgeFrames=[0,.3,.65,.9].map(t=>{run.p.dodgeTime=DODGE_MOTION*(1-t);return heroPose(run.p).frame});ghost&&dodgeFrames.join(",")==="4,5,6,7"&&heroPose(run.p).face===1&&!("angle" in heroPose(run.p))');
+test('motion returns to ready frame', 'run.enemies=[];run.spawn=999;for(let k=0;k<15;k++)tick(.035);run.p.dodgeTime===0&&run.p.slashTime===0&&heroPose(run.p).frame===3');

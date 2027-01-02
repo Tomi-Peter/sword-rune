@@ -18,4 +18,6 @@ Future (not implemented): dedicated frame-by-frame idle/walk/hit/boss animation 
 
 V5 portrait fit: full-width portrait webviews (including desktop-width viewport reporting), maximum 1.95:1 height-to-width playfield, and proportional UI/camera scaling.
 
-V6: procedural dodge roll with fading afterimages and a directional alternating sword-sweep pose, using the existing hero image (not new frame-by-frame animation). Combat timing, cooldowns, and collision behavior retained.
+V6 (superseded): procedural dodge roll with fading afterimages and a directional alternating sword-sweep pose, using the existing hero image (not new frame-by-frame animation). Combat timing, cooldowns, and collision behavior retained.
+
+V7: eight individually illustrated hero poses in an alpha sprite atlas; attack anticipation, swing, follow-through and ready; dodge crouch, tuck, landing and recovery. Whole-character rotation removed; feet anchors and horizontal facing retained. Combat mechanics unchanged.
