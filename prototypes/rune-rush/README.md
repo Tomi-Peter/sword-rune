@@ -3,9 +3,9 @@ Separate 3-minute browser prototype; no production Sword & Rune modifications.
 Original game artwork reused from the user-owned Sword & Rune QA build
 `9e73ddf0439868773249648ab7d0341b92d337fc`. Meadow backdrop extracted from
 the build's lite-world-meadow asset pack. No new audio, external services, or DB.
-Run dist/index.html on a static HTTP server. Mobile: joystick, dodge, rune blast.
-Desktop: WASD/arrows, Space, E. Basic attacks automatic. Level-up choices apply
-per run, loot buffs are per run; best score uses localStorage only.
+Run dist/index.html on a static HTTP server. Mobile: tap/drag to move or use joystick; four manual skill buttons.
+Desktop: WASD/arrows, 1/2/3/Space. Basic attacks automatic. Level-up choices and
+equipment apply per run; best score uses localStorage only.
 
 V2: tap or drag the arena to set a movement destination; joystick and keyboard override it. Faster player movement, attacks, spawn cadence, and skill recovery.
 
@@ -25,3 +25,7 @@ V7: eight individually illustrated hero poses in an alpha sprite atlas; attack a
 V8: five overhead downward-chop sprites and five shoulder-roll sprites including a genuinely inverted tucked frame. Downward sword-trail effect follows the side of the character. Attack frame timing adapts to faster attacks. Roll follows its starting direction with ground-contact poses; duplicate hero afterimages removed. Damage, cooldown, dash duration and speed retained.
 
 V9: independent ten-frame slash combo atlas, alternating downward and upward strikes with illustrated sword smears. Damage and contact sparks now occur on the active swing (~40% of attack animation); attack checks range at impact, and dodge cancels a pending strike. V8 roll atlas and dodge duration, movement, cooldown, and invulnerability remain unchanged.
+
+V10: compact shoulder guards, weight-balanced and focused swordfighter poses, quicker five-frame attacks (230 ms maximum; first contact at 24% / about 55 ms instead of 136 ms), and a consistent low combat guard when idle. Damage, attack interval (460 ms base), cooldowns, and the unchanged V8 roll art/animation remain intact.
+
+V11: preserves the 180-second run, six 30-second waves, 90-second boss arrival, automatic basic attacks and three-choice level-ups. Adds circular spin, forward cone blade wave, targeted thunder (tap for automatic targeting or drag to aim), and the existing roll/dash, each with independent cooldowns. Consecutive kills build a 3-second combo. A single weapon slot supports drop cards, immediate equip/stat replacement or salvage without an inventory. Terrain changes automatically at 30/60/90 seconds (meadow, forest, ruins, sanctum). Skill upgrades appear among level-up choices. Initial tuning increases enemy density and boss HP to 2400. Alternate weapon blades use overlays on the existing hero poses, not bespoke full animation atlases. Automated tests cover combat, skills, gear, combo, region and mocked rendering; real-device play balance remains to be checked.

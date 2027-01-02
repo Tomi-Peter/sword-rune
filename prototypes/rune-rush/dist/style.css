@@ -126,3 +126,33 @@ html,body{touch-action:auto;overscroll-behavior:none}
  .choiceIcon{width:calc(38 * var(--u));height:calc(38 * var(--u));font-size:calc(24 * var(--u))}.choice strong{font-size:calc(15 * var(--u))}.choice .desc{font-size:calc(13 * var(--u))}.choice .rank{font-size:calc(11 * var(--u))}
  .secondary{min-height:calc(44 * var(--u));font-size:calc(15 * var(--u))}.stats div{font-size:calc(12 * var(--u))}.stats b{font-size:calc(23 * var(--u))}.endBuild{font-size:calc(13 * var(--u))}
 }
+
+/* V11 Musang combat — mobile single-screen HUD, four skills, one loot slot. */
+#controls{align-items:flex-end}
+.actions{display:grid;grid-template-columns:repeat(2,var(--skill-size,72px));gap:7px;align-items:center;justify-content:end;--skill-size:72px}
+.actions .skill{width:var(--skill-size);height:var(--skill-size);border-radius:17px;padding:4px 2px;justify-content:center;gap:1px;isolation:isolate;touch-action:none}
+.skill.spin{background:radial-gradient(circle at 50% 20%,#847335,#302817 78%);border-color:#f1cb76}
+.skill.wave{background:radial-gradient(circle at 50% 20%,#357c88,#12343f 78%);border-color:#87dce9}
+.skill.thunder{background:radial-gradient(circle at 50% 20%,#6952a7,#292046 78%);border-color:#c6afff}
+.skill.dash{background:radial-gradient(circle at 50% 20%,#355f7e,#142b3f 78%);border-color:#8fd8ff}
+.skill.spin .glyph{color:#ffe297;text-shadow:0 0 12px #ffba3f}.skill.wave .glyph{color:#b1fbf1;text-shadow:0 0 12px #6fe8ff}
+.skill.thunder .glyph{color:#f4dfff;text-shadow:0 0 12px #c59aff}
+.skill .glyph{font-size:25px}.skill b{font-size:11px;white-space:nowrap}.skill small{font-size:10px;font-variant-numeric:tabular-nums;color:#fff5db}
+.skill.cooldown{filter:none;background-blend-mode:multiply}.skill.cooldown .glyph{opacity:.54}.skill.cooldown small{font-size:13px;font-weight:900}
+.cdMeter{position:absolute;bottom:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#fff8d5,#e3b65a);transform-origin:left center;transform:scaleX(0);opacity:.85}
+.comboPanel{position:absolute;z-index:5;top:28%;right:12px;display:grid;justify-items:end;gap:0;pointer-events:none;filter:drop-shadow(0 3px 2px #101210);color:#ffe193;line-height:.92;transform:skewX(-7deg);text-align:right}
+.comboPanel #comboNum{font-size:clamp(38px,10vw,80px);font-weight:1000;letter-spacing:-.07em;text-shadow:1px 2px 0 #90551b,-1px -1px 0 #fff4c9,0 0 16px #ffb14d}
+.comboPanel strong{font-size:12px;font-weight:950;letter-spacing:.16em;color:#fff3d1;margin-top:2px}.comboTrack{height:3px;width:100%;background:#17171390;margin-top:5px}.comboTrack i{display:block;height:100%;background:#ffcd6c;transform:scaleX(1);transform-origin:right}
+.comboPanel.hot #comboNum{color:#ffb060;text-shadow:1px 2px 0 #7b311a,0 0 18px #ff6f30}
+.regionBanner{position:absolute;top:37%;left:50%;transform:translate(-50%,-50%);z-index:5;text-align:center;pointer-events:none;color:#f8e8c6;white-space:nowrap;text-shadow:0 3px 7px #000,0 0 14px #000}
+.regionBanner small{display:block;font-size:12px;letter-spacing:.2em;font-weight:800;margin-bottom:5px}.regionBanner strong{font-size:clamp(24px,7vw,44px);letter-spacing:-.06em;font-weight:900}
+.weaponHUD{display:flex;align-items:center;gap:4px;font-size:11px;color:#e7d9af;min-height:18px;margin-top:2px;text-shadow:0 1px 3px #000}
+.weaponIcon{display:inline-block;flex-shrink:0;width:22px;height:22px;background:center/100% 100% no-repeat var(--weapon-img,url('art/weapon-0.webp'));filter:drop-shadow(0 0 4px var(--weapon-color,#eac568))}
+.weaponCard{position:absolute;z-index:6;left:9px;top:26%;width:min(202px,58%);padding:10px;border:1px solid var(--weapon-color,#eac568);border-radius:12px;background:linear-gradient(145deg,#253342f5,#101c24f5);box-shadow:0 6px 28px #0009;pointer-events:auto}
+.lootHead{display:flex;gap:8px;align-items:center}.lootHead .weaponIcon{width:44px;height:44px;background-color:#10191f;border-radius:9px;border:1px solid #ffffff2d}.lootHead small{display:block;font-size:10px;color:var(--weapon-color,#eac568);font-weight:800}.lootHead strong{display:block;font-size:14px;letter-spacing:-.04em;line-height:1.3;color:#fff1cd}
+.lootStats{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px;margin:8px 0;font-size:11px;line-height:1.28;color:#b8c7cc}.lootStats b{display:block;color:#e6e6d6;font-size:12px}.lootStats b.better{color:#9af4b0}.lootStats b.worse{color:#ffa399}
+.lootActions{display:flex;gap:6px}.lootActions button{flex:1;min-height:44px;border-radius:8px;background:#304453;border:1px solid #ffffff2d;font-size:13px;font-weight:850}.lootActions .equipBtn{background:linear-gradient(#ffe0a0,#c99241);color:#322110;border-color:#f4d095}
+@media(max-width:600px),(orientation:portrait){.actions{--skill-size:clamp(61px,17vw,76px);gap:7px}.actions .skill{border-radius:15px}.skill .glyph{font-size:23px}.skill b{font-size:11px}#controls{bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px))}.comboPanel{top:27%;right:9px}.weaponCard{top:27%;left:8px}.weaponHUD{font-size:11px}}
+@media(max-width:350px){.actions{--skill-size:57px;gap:6px}.skill .glyph{font-size:21px}.skill b{font-size:10px}.weaponCard{width:175px;padding:8px}.lootStats{font-size:10px}}
+@media(max-height:520px) and (orientation:landscape){.actions{--skill-size:57px;gap:5px}.actions .skill{border-radius:13px}.skill .glyph{font-size:20px}.comboPanel{top:30%;right:18px}.comboPanel #comboNum{font-size:45px}.weaponCard{left:8px;top:35%;width:195px}.weaponHUD{margin:0}.weaponHUD .weaponIcon{width:18px;height:18px}.lootHead .weaponIcon{width:34px;height:34px}.lootActions button{min-height:44px}}
+@media(orientation:portrait) and (min-width:601px){.actions{--skill-size:calc(66 * var(--u));gap:calc(7 * var(--u))}.actions .skill{border-radius:calc(15 * var(--u))}.skill .glyph{font-size:calc(23 * var(--u))}.skill b{font-size:calc(11 * var(--u))}.skill small{font-size:calc(10 * var(--u))}.weaponHUD{font-size:calc(11 * var(--u))}.weaponIcon{width:calc(22 * var(--u));height:calc(22 * var(--u))}.weaponCard{width:calc(202 * var(--u));padding:calc(10 * var(--u));left:calc(9 * var(--u))}.lootHead .weaponIcon{width:calc(44 * var(--u));height:calc(44 * var(--u))}.lootHead strong{font-size:calc(14 * var(--u))}.lootHead small,.lootStats{font-size:calc(11 * var(--u))}.lootStats b{font-size:calc(12 * var(--u))}.lootActions button{min-height:calc(44 * var(--u));font-size:calc(13 * var(--u))}}
