@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id),TAU=Math.PI*2,clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const canvas=$('arena'),ctx=canvas.getContext('2d',{alpha:false});
-const images={};for(const name of ['hero','hero-motion','hero-slash','hero-walk','hero-slash-body','hero-walk-body','hero-roll-body','slime','goblin','wolf','boss','rock','pine','flowers','mushroom','meadow','forest','ruins','sanctum','weapon-0','weapon-1','weapon-2','weapon-3','fx-spin','fx-wave','fx-thunder','fx-dash']){const img=new Image;img.src='art/'+name+'.webp'+(name.endsWith('-body')?'?v=14':name==='hero-slash'||name==='hero-walk'?'?v=12':'');images[name]=img;}
+const images={};for(const name of ['hero','hero-motion','hero-slash','hero-walk','hero-slash-body','hero-walk-body','hero-roll-body','slime','goblin','wolf','boss','rock','pine','flowers','mushroom','meadow','forest','ruins','sanctum','weapon-0','weapon-1','weapon-2','weapon-3','fx-spin-cut','fx-wave','fx-thunder','fx-dash']){const img=new Image;img.src='art/'+name+'.webp'+(name.endsWith('-body')?'?v=14':name==='hero-slash'||name==='hero-walk'?'?v=12':'');images[name]=img;}
 let vw=420,vh=740,scale=1,dpr=1,mode='title',last=performance.now(),toastUntil=0,run=null,keys=new Set(),joystick={x:0,y:0,id:null},shake=0,fieldPointer=null,thunderAim=null;
 const FIELD_CHUNK=650,BOSS_AT=90,RUN_LIMIT=180,WAVE_SECONDS=30,SLASH_MOTION=.23,SLASH_HIT_PHASE=.24,DODGE_MOTION=.36,SPIN_MOTION=.48,AUTO_CHOICE_SECONDS=2,MIN_LEVEL_GAP=8;
 const REGIONS=[
@@ -103,7 +103,7 @@ function thunderTarget(p,radius){let candidates=run.enemies.filter(e=>!e.dead&&d
 function skillHit(e,damage,color){if(e.dead)return;if(run.effects.filter(f=>f.kind==='skillImpact').length<12)effect('skillImpact',e.x,e.y-e.size*.28,.38,{radius:Math.max(27,e.size*.58),color});hit(e,damage,true,color);if(!e.dead&&!e.boss){const p=run.p,d=dist(p,e)||1;e.x+=(e.x-p.x)/d*13;e.y+=(e.y-p.y)/d*13;}}
 function castSkill(id,point=null){if(mode!=='playing'||!run||!SKILLS[id]||run.p.skills[id].cd>0)return false;const p=run.p,data=skillInfo(p,id);p.skills[id].cd=data.cd;p.skillPoseTime=id==='spin'?SPIN_MOTION:id==='thunder'?.37:.24;if(id==='spin')p.spinFace=p.face||1;p.skillPoseKind=id==='thunder'?2:id==='wave'?1:0;
  const col=id==='spin'?'#ffbd55':id==='wave'?'#53f2ee':'#d9b2ff';
- if(id==='spin'){effect('spin',p.x,p.y,SPIN_MOTION,{radius:data.range,color:col});shake=Math.max(shake,4);for(const e of run.enemies)if(!e.dead&&dist(p,e)<=data.range+e.size*.2)skillHit(e,data.damage,col);}
+ if(id==='spin'){effect('spin',p.x,p.y,SPIN_MOTION,{radius:data.range,color:col});shake=Math.max(shake,2);for(const e of run.enemies)if(!e.dead&&dist(p,e)<=data.range+e.size*.2)skillHit(e,data.damage,col);}
  else if(id==='wave'){const angle=skillDirection(p);p.face=Math.cos(angle)<0?-1:1;effect('wave',p.x,p.y,.43,{angle,radius:data.range,color:col});for(const e of run.enemies){const a=Math.atan2(e.y-p.y,e.x-p.x),delta=Math.atan2(Math.sin(a-angle),Math.cos(a-angle));if(!e.dead&&dist(p,e)<=data.range+e.size*.2&&Math.abs(delta)<=Math.PI/3)skillHit(e,data.damage,col);}}
  else{const target=limitPoint(point??thunderTarget(p,data.range),p,340);run.pendingCasts.push({...target,remaining:.23,radius:data.range,damage:data.damage,color:'#d9b2ff'});effect('thunderMark',target.x,target.y,.23,{radius:data.range,color:'#d9b2ff'});}
  message(SKILLS[id].name+'!');return true;
@@ -189,7 +189,7 @@ $('equipBtn').onclick=equipPending;$('dismantleBtn').onclick=dismantlePending;
 function getLoot(g){if(g.kind==='xp'){run.xp+=g.value;return true;}if(run.pendingItem)return false;run.loot++;run.pendingItem=g.weapon??rollWeapon();run.pendingResolveAt=run.time+AUTO_CHOICE_SECONDS;showWeaponCard();return true;}
 function tick(dt){
  let r=run,p=r.p;r.time+=dt;advanceWeapon();r.currentWave=Math.min(6,Math.floor(r.time/WAVE_SECONDS)+1);const nextRegion=Math.min(3,r.currentWave-1);if(r.region!==nextRegion){r.region=nextRegion;r.regionTimer=2;}r.regionTimer=Math.max(0,r.regionTimer-dt);r.comboTimer=Math.max(0,r.comboTimer-dt);if(r.comboTimer===0)r.combo=0;shake=Math.max(0,shake-dt*38);
- p.slashTime=Math.max(0,p.slashTime-dt);p.skillPoseTime=Math.max(0,p.skillPoseTime-dt);p.guardTime=Math.max(0,p.guardTime-dt);p.dodgeTime=Math.max(0,p.dodgeTime-dt);p.ghostCd-=dt;if(p.dashTime>0&&p.ghostCd<=0){p.ghostCd=.045;effect('ghost',p.x,p.y,.2,{pose:heroPose(p),face:p.face,color:'#91f0ff'});}p.attackCd-=dt;p.dashCd=Math.max(0,p.dashCd-dt);for(const v of Object.values(p.skills))v.cd=Math.max(0,v.cd-dt);p.inv=Math.max(0,p.inv-dt);p.dashTime=Math.max(0,p.dashTime-dt);let i=input(),l=Math.hypot(i.x,i.y);
+ p.slashTime=Math.max(0,p.slashTime-dt);const prevSkillPose=p.skillPoseTime;p.skillPoseTime=Math.max(0,p.skillPoseTime-dt);if(p.skillPoseKind===0&&p.dodgeTime<=0){if(prevSkillPose>SPIN_MOTION*.78&&p.skillPoseTime<=SPIN_MOTION*.78)shake=Math.max(shake,5.5);if(prevSkillPose>SPIN_MOTION*.28&&p.skillPoseTime<=SPIN_MOTION*.28)shake=Math.max(shake,4.0);}p.guardTime=Math.max(0,p.guardTime-dt);p.dodgeTime=Math.max(0,p.dodgeTime-dt);p.ghostCd-=dt;if(p.dashTime>0&&p.ghostCd<=0){p.ghostCd=.045;effect('ghost',p.x,p.y,.2,{pose:heroPose(p),face:p.face,color:'#91f0ff'});}p.attackCd-=dt;p.dashCd=Math.max(0,p.dashCd-dt);for(const v of Object.values(p.skills))v.cd=Math.max(0,v.cd-dt);p.inv=Math.max(0,p.inv-dt);p.dashTime=Math.max(0,p.dashTime-dt);let i=input(),l=Math.hypot(i.x,i.y);
  if(l>.08){p.lastX=i.x/l;p.lastY=i.y/l;if(Math.abs(i.x)>.1)p.face=i.x<0?-1:1}
  const prevX=p.x,prevY=p.y;let vx=p.dashTime>0?p.dodgeX*730:i.x*p.speed,vy=p.dashTime>0?p.dodgeY*730:i.y*p.speed;
  if(r.destination&&p.dashTime<=0&&dist(p,r.destination)<=p.speed*dt+4){p.x=r.destination.x;p.y=r.destination.y;r.destination=null;}else{p.x+=vx*dt;p.y+=vy*dt;}
@@ -318,17 +318,23 @@ function visualSkillRadius(e){return e.kind==='thunderMark'?e.radius:Math.min(e.
 function spinPoseAt(phase,face){phase=clamp(phase,0,.9999);const second=phase>=.5,local=(phase*2)%1,frame=Math.min(4,Math.floor(local*5));return {set:'attack',frame:frame+(second?5:0),face:second?-face:face};}
 function spinBladeGeometry(pose,weapon,height=82){const [sx,sy,sw,sh,ax,ay]=SLASH_CELLS[pose.frame],[gx,gy,tx,ty]=SLASH_GRIPS[pose.frame],k=height/SLASH_UNIT,weaponScale=WEAPON_ART_GEOMETRY[weapon.id][4];return {hx:(gx-sx-ax)*k*pose.face,hy:(gy-sy-ay)*k,dx:(tx-gx)*k*pose.face*weaponScale,dy:(ty-gy)*k*weaponScale};}
 function drawSpinBladeTrail(e){const p=run?.p;if(!p||p.dodgeTime>0||p.skillPoseTime<=0||p.skillPoseKind!==0)return;const phase=clamp(1-p.skillPoseTime/SPIN_MOTION,0,.9999),local=(phase*2)%1,side=p.spinFace||p.face||1,pose=spinPoseAt(phase,side),b=spinBladeGeometry(pose,p.weapon),angle=Math.atan2(b.dy,b.dx),len=Math.hypot(b.dx,b.dy);
- const opacity=Math.min(1,local*6)*Math.min(1,(1-local)*5);
- if(opacity<.02)return;
- // An open, tapered energy blade starts at the actual sword tip and trails only the swing.
- ctx.save();ctx.translate(p.x+b.hx,p.y+b.hy);
- const sweep=.28+Math.min(1,local*2.5)*1.64,extension=Math.min(48,Math.max(18,visualSkillRadius(e)*.48)),outer=[],inner=[];
- for(let j=0;j<=24;j++){const u=j/24,a=angle-side*sweep*(1-u),bulge=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.72),ro=len*(.60+.40*u)+extension*bulge+4*u,thick=(len*.54+10)*Math.pow(Math.max(0,Math.sin(Math.PI*u*.83)),.85),ri=Math.max(5,ro-thick);outer.push([Math.cos(a)*ro,Math.sin(a)*ro]);inner.push([Math.cos(a)*ri,Math.sin(a)*ri]);}
- const g=ctx.createLinearGradient(outer[0][0],outer[0][1],outer[24][0],outer[24][1]);g.addColorStop(0,'#ffba4300');g.addColorStop(.32,'#ff9c2db0');g.addColorStop(.70,'#ffd36e');g.addColorStop(1,'#fff8cf');ctx.globalAlpha=opacity*.88;ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(...outer[0]);for(const v of outer.slice(1))ctx.lineTo(...v);for(const v of inner.slice().reverse())ctx.lineTo(...v);ctx.closePath();ctx.fill();
- // A narrower, filled hot edge adds depth without creating circular outlines.
- ctx.globalAlpha=opacity*.68;ctx.fillStyle='#fff2ad';ctx.beginPath();ctx.moveTo(...outer[0]);for(const v of outer.slice(1))ctx.lineTo(...v);for(let j=24;j>=0;j--){const o=outer[j],i=inner[j];ctx.lineTo(o[0]*.77+i[0]*.23,o[1]*.77+i[1]*.23);}ctx.closePath();ctx.fill();
- fxGlow(b.dx,b.dy,13,'#ffc559',opacity*.53,.85);
- for(let j=0;j<5;j++){const a=angle-side*(.25+j*.23),rad=len+8+j*2,x=Math.cos(a)*rad,y=Math.sin(a)*rad,s=2.2+(j%2);ctx.globalAlpha=opacity*(1-j*.13);ctx.fillStyle=j%2?'#ffe2a2':'#fff9dd';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*s*2,y+Math.sin(a)*s*2);ctx.lineTo(x-Math.sin(a)*s,y+Math.cos(a)*s);ctx.lineTo(x-Math.cos(a)*s,y-Math.sin(a)*s);ctx.closePath();ctx.fill();}
+ // Wind-up, very short power cut, then quickly dissipate. No full circle or constant halo.
+ const power=clamp((local-.09)/.18,0,1)*clamp((1-local)/.23,0,1);if(power<.025)return;
+ const size=Math.min(144,Math.max(86,visualSkillRadius(e)*1.27)),width=size*(.84+.16*power),height=width*.88;
+ ctx.save();ctx.translate(p.x+b.hx,p.y+b.hy);const art=images['fx-spin-cut'];
+ if(art?.complete&&art.naturalWidth){
+   // The painted crescent's bright interior at 73% x, 50% y sits exactly on the equipped sword tip.
+   ctx.save();ctx.translate(b.dx,b.dy);ctx.rotate(angle-side*.18);ctx.scale(1,side);ctx.globalAlpha=power*.91;ctx.drawImage(art,-width*.73,-height*.50,width,height);ctx.restore();
+   // Restrained trailing slice, moving in the same direction as the blade rather than orbiting.
+   if(local>.32&&local<.78){ctx.save();ctx.translate(b.dx,b.dy);ctx.rotate(angle-side*.43);ctx.scale(1,side);ctx.globalAlpha=power*.19;ctx.globalCompositeOperation='lighter';ctx.drawImage(art,-width*.69,-height*.49,width*.93,height*.94);ctx.restore();}
+ }else{
+   // Filled, tapered cutting blade until the texture is loaded; still attached to the exact tip.
+   ctx.save();ctx.translate(b.dx,b.dy);ctx.rotate(angle-side*.12);ctx.scale(1,side);const g=ctx.createLinearGradient(-30,-30,24,8);g.addColorStop(0,'#e67a2400');g.addColorStop(.38,'#e8792dcc');g.addColorStop(.88,'#ffcf5b');g.addColorStop(1,'#fff9da');ctx.globalAlpha=power*.86;ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-38,-42);ctx.lineTo(9,-20);ctx.lineTo(27,-3);ctx.lineTo(15,17);ctx.lineTo(-40,39);ctx.lineTo(-5,11);ctx.lineTo(-2,-8);ctx.closePath();ctx.fill();ctx.restore();
+ }
+ // Blade-contact flash and angular embers move outwards from the sword tip, never a ring around the hero.
+ fxGlow(b.dx,b.dy,15,'#ffca6a',power*.55,.80);
+ const follow=(local-.12)/.88;
+ for(let j=0;j<9;j++){const seed=.5+.5*Math.sin(j*21.7),a=angle-side*(.1+seed*1.65),d=9+follow*(20+38*seed),x=b.dx+Math.cos(a)*d,y=b.dy+Math.sin(a)*d,s=(1.8+seed*4)*(.55+.45*power);ctx.globalAlpha=power*(.36+.64*seed);ctx.fillStyle=j%3?'#ffd15d':'#fff8d8';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*s*2.5,y+Math.sin(a)*s*2.5);ctx.lineTo(x-Math.sin(a)*s*.65,y+Math.cos(a)*s*.65);ctx.lineTo(x-Math.cos(a)*s,y-Math.sin(a)*s);ctx.closePath();ctx.fill();}
  ctx.restore();
 }
 function drawSkillEffect(e,f){if(e.kind==='spin'){drawSpinBladeTrail(e);return;}f=clamp(f,0,1);const t=1-f,r=visualSkillRadius(e),q=1-Math.pow(1-t,3),alpha=Math.min(.78,1.25*f);ctx.translate(e.x,e.y);const [col,core]=SKILL_FX[e.kind==='thunderMark'?'thunder':e.kind];
