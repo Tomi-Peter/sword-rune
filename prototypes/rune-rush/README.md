@@ -12,3 +12,6 @@ V2: tap or drag the arena to set a movement destination; joystick and keyboard o
 V3: boss arrives at 90 seconds, 180-second deadline, more frequent waves and elites, telegraphed targeted and area attacks, enrage below 45% HP or after 45 seconds of boss combat. No production integration.
 
 Smoke test: run `node tests/smoke.cjs` from this directory. Play locally: `python -m http.server 8000 -d dist` then open localhost:8000.
+
+V4 mobile-first: compact HUD, responsive joystick and skill controls, icon-only build chips on mobile, safe-area offsets, short landscape layout, and viewport-aware camera. Existing 3-minute encounter and artwork preserved.
+Future (not implemented): reuse the existing game motion assets for idle, walk, attack, dodge, hit and boss animations.
