@@ -11,6 +11,7 @@ import {
   CutsceneQueue, TUTORIAL_SCRIPTS, TUTORIAL_CHOICES, TUTORIAL_FINAL_LINE, TUTORIAL_MOVE_GUIDE,
   TUTORIAL_REWARD, TUTORIAL_WEAPON_ID, TutorialChoiceId, TutorialCutsceneId, TutorialLine, TutorialStage,
   resolveTutorialState, stageAfterChoice, stageAfterCutscene, stageAfterEquip, stageAfterFight, stageNeedsCutscene,
+  joinSomiOnTutorial, tutorialSomiJoined,
 } from './tutorial';
 import { CODEX_PAGES, codexPage, codexEntries, codexKills, codexProgress, recordCodexKills, codexRegisterNotice,
   codexReward, codexClaimableRegions, claimCodexReward, normalizeCodexClaimed } from './codex';
@@ -502,6 +503,17 @@ function migrateSave(raw: Partial<SaveState>): SaveState {
   s.battleSpeed = normalizeBattleSpeed(raw.battleSpeed);
   s.level = Math.min(MAX_LEVEL, Math.max(1, Math.floor(s.level || 1)));
   { const lv = gainExp(s.level, 0, s.exp); s.level = lv.level; s.exp = lv.exp; s.gold += lv.overflowGold; }
+  // 솜이 story join (SC-002~): legacy saves past/completed the tutorial already
+  // had "솜이가 파티에 합류했다" but never got her — grant owned for free (no gold),
+  // deploy only when a party slot is free (never bench anyone / never reset owned).
+  if (tutorialSomiJoined(s.tutorialDone, s.tutorialStage)) {
+    const joined = joinSomiOnTutorial(s.companions);
+    if (joined.newlyRecruited) {
+      const def = COMPANIONS.find(c => c.id === 'somi')!;
+      const st = s.companions.somi;
+      st.hp = companionStats(s.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
+    }
+  }
   s.dailyDate = raw.dailyDate ?? dailyKey();
   if (isNewDaily(s.dailyDate)) {
     s.dailyDate = dailyKey();
@@ -6861,6 +6873,15 @@ class GameScene extends Phaser.Scene {
   // Storyboard: docs/development-plan/story/STORY_EARLY_STORYBOARD_V1_20261229.md
   // One cutscene at a time via cutsceneQueue; overlays (#modal / #itemSheet menupop /
   // offline settlement / attendance) always win and the queue waits until they close.
+  /** SC-002 story join: 솜이 becomes owned (free — no gold) and deployed if a slot is free. */
+  joinTutorialSomi(): boolean {
+    const joined = joinSomiOnTutorial(this.save.companions);
+    if (!joined.newlyRecruited) return false;
+    const def = COMPANIONS.find(c => c.id === 'somi')!;
+    const st = this.save.companions.somi;
+    st.hp = companionStats(this.save.level, def.hpMult, def.atkMult, def.defMult, def.spd, st.plus ?? 0).maxHp;
+    return true;
+  }
   tutActive(): boolean { return this.save.tutorialStage !== 'done'; }
   tutStageNeedsCutscene(stage: TutorialStage): stage is TutorialCutsceneId {
     return stageNeedsCutscene(stage);
@@ -6931,6 +6952,8 @@ class GameScene extends Phaser.Scene {
   }
   startTutorialCutscene(scene: TutorialCutsceneId): void {
     const script = TUTORIAL_SCRIPTS[scene];
+    // "작은 서포터, 솜이가 파티에 합류했다" — SC-002 plays only after she joins for real.
+    if (scene === 'sc002' && this.joinTutorialSomi()) { this.persist(); this.refreshFollowers(); }
     // Preserve autoHunt across cutscenes: remember and turn it off while the cutscene plays.
     if (this.tutorialAutoHuntPrev === null) {
       this.tutorialAutoHuntPrev = !!this.save.autoHunt;
@@ -7185,6 +7208,7 @@ class GameScene extends Phaser.Scene {
         p.cooldownUntil = Math.max(p.cooldownUntil, this.time.now + 5000);
       }
     }
+    this.joinTutorialSomi();
     this.persist(); this.refreshHud(); this.syncAutoHuntHud(); this.refreshFollowers();
     this.applyBattlePacing();
     this.updateAudioScene();
@@ -7199,7 +7223,8 @@ class GameScene extends Phaser.Scene {
     this.tutorialDialogue = null;
     this.closeTutorialDialogueUi();
     this.cutsceneQueue.clear();
-    // Same payout as a full completion (SC-002 weapon + SC-004 completion reward).
+    // Same payout as a full completion (SC-002 weapon + SC-004 completion reward + 솜이 합류).
+    this.joinTutorialSomi();
     this.grantTutorialWeapon();
     const paid = this.grantTutorialCompletion();
     this.save.tutorialStage = 'done';
